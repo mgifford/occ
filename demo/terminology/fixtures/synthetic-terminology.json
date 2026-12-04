@@ -1,0 +1,49 @@
+{
+  "schema_version": "1.0",
+  "status": "synthetic",
+  "note": "Synthetic codes only. Not SNOMED CT, LOINC, ICD or a real terminology. No restricted content.",
+  "code_systems": [
+    {
+      "id": "occ-synthetic",
+      "url": "https://example.org/occ/synthetic-terminology",
+      "name": "OCC synthetic terminology",
+      "version": "2026-12-04",
+      "concepts": [
+        {"code": "BP-SYS", "display": "Systolic blood pressure", "active": true,
+         "designations": [{"language": "en", "value": "Systolic blood pressure"}, {"language": "fr", "value": "Pression artérielle systolique"}]},
+        {"code": "BP-DIA", "display": "Diastolic blood pressure", "active": true,
+         "designations": [{"language": "en", "value": "Diastolic blood pressure"}, {"language": "fr", "value": "Pression artérielle diastolique"}]},
+        {"code": "BP-SYS-INACTIVE", "display": "Retired systolic concept", "active": false,
+         "designations": [{"language": "en", "value": "Retired systolic concept"}]},
+        {"code": "UNIT-MMHG", "display": "mm[Hg]", "active": true,
+         "designations": [{"language": "en", "value": "millimetres of mercury"}]}
+      ]
+    },
+    {
+      "id": "occ-local",
+      "url": "https://example.org/occ/local-codes",
+      "name": "OCC synthetic local codes",
+      "version": "2026-12-04",
+      "concepts": [
+        {"code": "LOCAL-001", "display": "BP upper", "active": true},
+        {"code": "LOCAL-002", "display": "BP lower", "active": true},
+        {"code": "LOCAL-003", "display": "Blood pressure (ambiguous local code)", "active": true}
+      ]
+    }
+  ],
+  "value_sets": [
+    {"id": "occ-vital-signs", "url": "https://example.org/occ/ValueSet/vital-signs", "version": "2026-12-04",
+     "system": "https://example.org/occ/synthetic-terminology", "includes": ["BP-SYS", "BP-DIA"]}
+  ],
+  "concept_maps": [
+    {"id": "occ-local-to-synthetic", "url": "https://example.org/occ/ConceptMap/local-to-synthetic", "version": "2026-12-04",
+     "source": "https://example.org/occ/local-codes",
+     "target": "https://example.org/occ/synthetic-terminology",
+     "elements": [
+       {"source_code": "LOCAL-001", "target_code": "BP-SYS", "equivalence": "equivalent"},
+       {"source_code": "LOCAL-002", "target_code": "BP-DIA", "equivalence": "equivalent"},
+       {"source_code": "LOCAL-003", "target_code": "BP-SYS", "equivalence": "wider"},
+       {"source_code": "LOCAL-003", "target_code": "BP-DIA", "equivalence": "wider"}
+     ]}
+  ]
+}

@@ -16,6 +16,7 @@
 - [openEHR to IPS mapping](docs/research/openehr-fhir-ips-mapping.md): What an IPS summary preserves and loses.
 - [OCL reference note](docs/reference-implementations/open-concept-lab.md): MPL-2.0 with healthcare disclaimer; beta FHIR; integration unverified.
 - [Snowstorm reference note](docs/reference-implementations/snowstorm.md): Apache-2.0; read-only FHIR plus specialist SNOMED API; content separate.
+- [Terminology T2](docs/profiles/terminology-capabilities.md): Minimum/optional capabilities, FHIR R4 fixtures and acceptance criteria (not executed).
 - [Terminology profile](docs/profiles/terminology.md): Responsibilities, capability tiers, OCL and Snowstorm comparison and failure handling.
 - [Terminology licensing](docs/research/terminology-licensing.md): SNOMED CT, GPS, OCL and Snowstorm rights, with unknown items marked.
 - [Terminology demonstrator plan](demo/terminology/README.md): Planned synthetic fixtures; no test executed.

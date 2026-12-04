@@ -63,7 +63,7 @@ It runs axe-core on every page in closed and expanded states, checks reflow at 3
 - `compare.html`: side-by-side comparison of three illustrations and their simplified flow diagrams. Linked from those disclosures; not part of the main navigation.
 - `docs/reference-implementations/`: EHRbase, DHIS2, Open Concept Lab and Snowstorm notes. `demo/ehrbase-dhis2/`: the reproducible demonstrator, with the executed EHRbase run captured in `evidence/run.json`.
 - `skills/`: OCC-specific agent skills with a manifest and an explicit upstream trust boundary.
-- `docs/profiles/`: healthcare profile notes for identity, consent, registries, information mediation and terminology.
+- `docs/profiles/`: healthcare profile notes for identity, consent, registries, information mediation and terminology, including T2 capability profiles and acceptance criteria.
 - `docs/exchange/`: exchange-model assessment (X-Road, OpenHIE/OpenHIM and alternatives).
 - `docs/adoption/`: transition readiness, change-plan template, patient charter and burden method.
 - `docs/adr/0005-dark-mode.md` and `0006-multilingual.md`: theme and locale decisions.
