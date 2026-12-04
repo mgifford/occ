@@ -2547,7 +2547,8 @@
         "limitations": [
           "Licence not verified from an upstream licence file at snapshot.",
           "OCC conformance has not been evaluated.",
-          "Only a documentation repository was identified; the engine repository was not."
+          "Only a documentation repository was identified; the engine repository was not.",
+          "Parked with dated evidence in docs/software/licence-backlog.md (2026-12-04)."
         ]
       }
     },
@@ -2758,7 +2759,8 @@
         "limitations": [
           "Licence not verified from an upstream licence file at snapshot.",
           "OCC conformance has not been evaluated.",
-          "Upstream repository is archived and no licence file was detected on 2026-12-04."
+          "Upstream repository is archived and no licence file was detected on 2026-12-04.",
+          "Parked with dated evidence in docs/software/licence-backlog.md (2026-12-04)."
         ]
       }
     },
@@ -3115,7 +3117,8 @@
         "limitations": [
           "Licence not verified from an upstream licence file at snapshot.",
           "OCC conformance has not been evaluated.",
-          "No authoritative repository was identified on 2026-12-04."
+          "No authoritative repository was identified on 2026-12-04.",
+          "Parked with dated evidence in docs/software/licence-backlog.md (2026-12-04)."
         ]
       }
     },
@@ -3358,7 +3361,8 @@
         "limitations": [
           "Licence not verified from an upstream licence file at snapshot.",
           "OCC conformance has not been evaluated.",
-          "Custom NLM/LOINC terms, not an OSI licence; review before redistribution."
+          "Custom NLM/LOINC terms, not an OSI licence; review before redistribution.",
+          "Parked with dated evidence in docs/software/licence-backlog.md (2026-12-04)."
         ]
       }
     },
@@ -3769,7 +3773,8 @@
         "reviewed_at": "2026-12-04",
         "limitations": [
           "Licence not verified from an upstream licence file at snapshot.",
-          "OCC conformance has not been evaluated."
+          "OCC conformance has not been evaluated.",
+          "Parked with dated evidence in docs/software/licence-backlog.md (2026-12-04)."
         ]
       }
     },
@@ -4022,7 +4027,8 @@
         "limitations": [
           "Licence not verified from an upstream licence file at snapshot.",
           "OCC conformance has not been evaluated.",
-          "No authoritative repository was identified on 2026-12-04."
+          "No authoritative repository was identified on 2026-12-04.",
+          "Parked with dated evidence in docs/software/licence-backlog.md (2026-12-04)."
         ]
       }
     },
@@ -4384,7 +4390,8 @@
         "limitations": [
           "Licence not verified from an upstream licence file at snapshot.",
           "OCC conformance has not been evaluated.",
-          "No authoritative repository was identified on 2026-12-04."
+          "No authoritative repository was identified on 2026-12-04.",
+          "Parked with dated evidence in docs/software/licence-backlog.md (2026-12-04)."
         ]
       }
     },
@@ -4626,7 +4633,8 @@
         "limitations": [
           "Licence not verified from an upstream licence file at snapshot.",
           "OCC conformance has not been evaluated.",
-          "The linked repository contains standards documents, not the deployable platform."
+          "The linked repository contains standards documents, not the deployable platform.",
+          "Parked with dated evidence in docs/software/licence-backlog.md (2026-12-04)."
         ]
       }
     },
