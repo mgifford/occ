@@ -4,31 +4,48 @@ The brief covers several phases. This roadmap keeps work reviewable: each item i
 
 ## Status
 
-**Delivered:** normalized blocks, software, WHO mappings and schemas; validator; `building-blocks.html` and `software.html`; generated exports; normalized substitution planner; accessibility suite; EHRbase reference note and executed run; ADRs; block classification; five-layer model; patient journeys; upstream questions; Phase 1 lessons.
+**Delivered:** normalized blocks, software, WHO mappings and schemas; validator; generated catalogue; patient journeys; evidence model; assurance and procurement guidance; governance; change plan; diagrams 1–5 and 7–10 with diagram 6 covered by existing art; licence backlog; dark-mode and multilingual ADRs.
 
-**Known blockers:** DHIS2 execution (Docker Desktop cannot start in this environment); GovStack versions/maturity are not published in a machine-readable form that could be verified; eight software licences remain unresolved.
+**In review:** dark-mode phase 1 (PR #28) and terminology Phase 1 (PR #29). Patient Stage 1 evidence, charter, audit and burden method are drafted on this branch.
+
+**Known blockers:** DHIS2 execution (Docker Desktop cannot start); GovStack versions/maturity have no machine-readable manifest; eight software licences remain parked; manual accessibility and patient participation need people.
+
+## Priority order
+
+The phases are a map, not a queue. This is the recommended order when capacity is limited.
+
+| Order | Work | Why now | Depends on |
+| --- | --- | --- | --- |
+| 0 | Land PR #28, PR #29 and the patient Stage 1 branch; resolve shared-index conflicts | In-flight work blocks clean reviews and duplicates the same files | Review |
+| 1 | Patient Stage 1: homepage, four structured journeys, patient requirements and gaps | Highest clarity per unit of effort; no new infrastructure; makes every later claim legible | Charter review |
+| 2 | Patient assurance: burden baseline, manual AT, patient criteria in procurement | Turns patient language into measured evidence and purchasing power | Stage 1 |
+| 3 | Evidence-bearing tests: DHIS2 execution, terminology T2–T4, EHRbase–DHIS2 integration | Addresses the largest unverified claims; without these, OCC remains a proposal | Docker, licensing, fixtures |
+| 4 | Platform quality: dark-mode SVG phase 2, multilingual implementation, GovStack versions and registry checks | Valuable but should follow stable content, or rework is wasted | Content freeze |
+| 5 | Upstream collaboration and remaining licences | Long external cycles; low local blocking | Drafts and approval |
+
+### Do not start yet
+
+- A full twelve-journey build-out before the charter and four journeys are reviewed.
+- A production patient portal or any clinical backend on GitHub Pages.
+- A terminology server before the content licence and synthetic fixtures are settled.
+- Multilingual string extraction before the homepage and journeys stop changing.
+- More architecture diagrams while the patient-facing explanation is still being rewritten.
 
 ## Status at a glance
 
 | Phase | State | Next |
 | --- | --- | --- |
 | 1 Foundation | Complete: ADRs, classification, journeys, layers, provenance | GovStack version manifest (blocked upstream) |
-| 2 Specs, evidence, knowledge | Complete: requirements, evidence tiers, corpus, skills | Extend evidence records as tests are run |
+| 2 Specs, evidence, knowledge | Complete: requirements, evidence tiers, corpus, skills | Extend as tests are executed |
 | 3 Demonstration | EHRbase executed; DHIS2 not executed | DHIS2 needs working Docker |
-| 4 Reusable infrastructure | Profiles, exchange assessment, QR/SHL research, IPS mapping | Journey and mapping already added; implementation untested |
-| 5 Ecosystem and procurement | Procurement, governance, change plan, upstream proposals | Post proposals upstream |
-| X Diagrams | 9 of 10 produced (diagram 6 covered by an existing illustration) | All accounted for; human visual review later |
-| X Licences/registry | 5 resolved, 8 parked | Verify registry listings |
+| 4 Reusable infrastructure | Profiles, exchange, QR/SHL, IPS mapping done | No implementation tested |
+| 5 Ecosystem and procurement | Procurement, governance, change plan, upstream drafts | Upstream submission and patient procurement |
+| 6 Inclusive presentation | Dark mode phase 1 in PR #28; i18n ADR | SVG phase 2; i18n after content stabilises |
+| 7 Terminology | T1 knowledge in PR #29 | T2 capability spec and fixtures |
+| 8 Patient experience | Stage 1 evidence, charter, audit and burden method written | Homepage, journeys, requirements, review |
+| X Diagrams | 9 of 10 produced; 6 covered by existing art | Human visual review later |
+| X Licences/registry | 5 resolved, 8 parked with evidence | Manual registry checks |
 | X Manual AT | Not started | Needs a person and assistive technology |
-
-## Phase 6 — inclusive presentation
-
-| ID | Task | Depends on | Acceptance evidence |
-| --- | --- | --- | --- |
-| P6-1 | Dark mode | — | All pages and SVGs readable and contrast-checked in both schemes, forced-colors and print; no JavaScript required |
-| P6-2 | Multilingual publishing | P6-1 content model | ADR, message catalogue, one reviewed pilot locale, accessible switcher, hreflang and locale sitemap |
-
-**P6 progress (2026-12-04):** dark-mode and multilingual ADRs written. Implementation not started; SVG theming and string extraction are the main costs.
 
 ## Phase 1 — architectural foundation
 
@@ -36,7 +53,6 @@ The brief covers several phases. This roadmap keeps work reviewable: each item i
 | --- | --- | --- | --- |
 | P1-1 | Pin GovStack specification version, date and maturity per block | — | Every `govstack-*` block has a verified version and maturity, or a dated decision that only an unversioned page exists |
 | P1-2 | Populate external registry links and review cadence | — | Each reference implementation has checked GovStack/DPG/openEHR registry entries with a `checked_at` date |
-| P1-3 | Merge Phase 1 PR (#4) | review | Merged PR, CI green, `main` deployed |
 
 **P1-1 progress (2026-12-04):** published variant paths recorded for all 14 GovStack blocks with a dated
 decision; no machine-readable version or maturity manifest exists upstream. See
@@ -116,6 +132,42 @@ has been completed.
 | P5-2 | Governance process and upstream collaboration issues | P1-1, P2-3 | Proposal/review/deprecation process documented; concrete issues opened with GovStack, openEHR/EHRbase and DHIS2 |
 | P5-3 | Change management: readiness, stakeholders, transition plan and metrics | P5-1, P4-1 | Completed plan with evidence, reviewed by a non-author, tied to one pathway |
 
+## Phase 6 — inclusive presentation
+
+| ID | Task | Depends on | Acceptance evidence |
+| --- | --- | --- | --- |
+| P6-1 | Dark mode | — | All pages and SVGs readable and contrast-checked in both schemes, forced-colors and print; no JavaScript required |
+| P6-2 | Multilingual publishing | P6-1 content model | ADR, message catalogue, one reviewed pilot locale, accessible switcher, hreflang and locale sitemap |
+
+**P6 progress (2026-12-04):** dark-mode ADR implemented for phase 1 (tokens, chrome, components) in **PR #28**, with a dark-mode axe scan. SVG figures stay light paper insets until phase 2. Multilingual remains at ADR stage; string extraction is the main cost.
+
+## Phase 7 — terminology and semantic interoperability
+
+| ID | Task | Depends on | Acceptance evidence |
+| --- | --- | --- | --- |
+| T1 | Terminology knowledge, records and public explanation | — | Verified OCL and Snowstorm records, licensing note, profile and public sections; no conformance claimed |
+| T2 | Capability specification, governance and fixtures | T1 | Minimum/optional profiles, binding lifecycle, test fixtures and acceptance criteria |
+| T3 | Reproducible terminology demonstration | T2 | Licensed or synthetic fixture, executed operations, versions and failures recorded in assessments |
+| T4 | OCL and Snowstorm comparison | T3 | Same edition and value sets; equivalent, different, incompatible or inconclusive recorded |
+| T5 | Integrated clinical journey | T3, P3-2 | EHRbase observations, FHIR exchange and DHIS2 aggregate with terminology evidence |
+| T6 | Upstream collaboration and procurement | T1-T5 | Reviewable upstream questions and functional procurement clauses |
+
+**T1 progress (2026-12-04):** OCL and Snowstorm records verified from upstream repositories and licence files; licensing evidence, terminology profile, procurement guidance and demonstrator plan added in **PR #29** (open, unmerged). No terminology service has been deployed and no OCC test has been executed.
+
+## Phase 8 — patient experience and burden
+
+| ID | Task | Depends on | Acceptance evidence |
+| --- | --- | --- | --- |
+| PE-1 | Evidence base, design charter, audit and burden method | — | Sourced evidence with geography, method and limits; first-person charter marked as design objectives; no invented testimony |
+| PE-2 | Patient-first homepage and structured journeys | PE-1 | Four questions answered before technical sections; journeys carry person, barriers, fallback, safety, evaluation and evidence status |
+| PE-3 | Patient requirements and gap register | PE-1 | Each need maps to a verifiable requirement and a test; institutional process gaps distinguished from software gaps |
+| PE-4 | Illustrations A–D and a synthetic static prototype | PE-2, PE-3 | Accessible SVG with text equivalents; prototype uses synthetic data, shows uncertainty and failure states, and is usable without JavaScript |
+| PE-5 | Participation and patient-oriented evaluation | PE-1, PE-3 | Patients and caregivers review before design freeze; burden and experience measures have a baseline, not invented targets |
+
+**PE progress (2026-12-04):** evidence note, audit, charter and burden method drafted. Homepage and
+journeys are not yet changed; no patient or caregiver has been consulted. No outcome or burden result
+is claimed.
+
 ## Cross-cutting
 
 | ID | Task | Depends on | Acceptance evidence |
@@ -123,19 +175,3 @@ has been completed.
 | X-1 | Refresh the ten diagrams as accessible SVG with text equivalents | P1-3 | Diagrams distinguish standards, software, capabilities and flows; no colour-only meaning |
 | X-2 | Resolve the eight remaining licences and verify registry listings | — | Each record is open-source with SPDX evidence, or explicitly parked with a dated note |
 | X-3 | Manual assistive-technology and accessibility testing | P1-3 | Keyboard and screen-reader results for journeys, planner and disclosures; automated scans are not sufficient |
-
-## Sequencing rules
-
-1. Merge Phase 1 before starting Phase 2, so later work builds on reviewed decisions.
-2. Requirement identifiers (P2-1) precede evidence work (P2-2); evidence must point at stable requirements.
-3. DHIS2 (P3-1) needs a working Docker environment; do not start P3-2 before it.
-4. Phase 4 profiles must reference upstream requirement IDs; do not create OCC-only requirements without a recorded reason.
-5. No task may claim conformance, clinical readiness or endorsement. Unknown remains a valid result.
-
-## Definition of done for a task
-
-- The change is on a review branch with a pull request.
-- `python3 tools/check.py` and `python3 tools/validate_catalogue.py` pass.
-- The browser accessibility suite passes for every page touched.
-- Evidence is captured in the repository, or the task explicitly records that it is unexecuted and why.
-- Limitations and upstream questions are written down, not implied.
