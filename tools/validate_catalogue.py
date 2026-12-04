@@ -139,6 +139,19 @@ def validate():
         for sid in g.get('software_ids', []):
             if sid not in sw_ids: errors.append(f'gap {g["id"]}: software missing {sid}')
 
+    health = load('software-health.json').get('items', [])
+    health_ids = set()
+    for h in health:
+        sid = h.get('software_id')
+        if sid not in sw_ids: errors.append(f'health: software missing {sid}')
+        if sid in health_ids: errors.append(f'health: duplicate {sid}')
+        health_ids.add(sid)
+        if h.get('band') not in {'strong','moderate','limited','weak','unknown'}:
+            errors.append(f'health {sid}: band invalid')
+        score = h.get('score')
+        if score is not None and not (0 <= score <= 100):
+            errors.append(f'health {sid}: score out of range')
+
     exported = load('catalogue.json')
     if [b['id'] for b in exported.get('blocks', [])] != [b['id'] for b in blocks]:
         errors.append('data/catalogue.json is stale; run tools/build.py')

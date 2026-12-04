@@ -1,0 +1,673 @@
+{
+  "schema_version": "1.0",
+  "generated_at": "2026-12-04",
+  "method": "GitHub metadata snapshot: contributors, last commit, licence, code of conduct, docs, homepage, archived. Heuristic score 0-100; not quality or security certification.",
+  "items": [
+    {
+      "software_id": "apache-fineract",
+      "repo": "apache/fineract",
+      "checked_at": "2026-12-04",
+      "metrics": {
+        "contributors": 466,
+        "last_commit": "2026-12-04T11:49:37Z",
+        "license": "Apache-2.0",
+        "code_of_conduct": "https://github.com/apache/fineract/blob/develop/CODE_OF_CONDUCT.md",
+        "has_docs": false,
+        "docs_url": null,
+        "homepage": "https://fineract.apache.org",
+        "archived": false,
+        "default_branch": "develop"
+      },
+      "score": 85,
+      "band": "strong"
+    },
+    {
+      "software_id": "apache-kafka",
+      "repo": "apache/kafka",
+      "checked_at": "2026-12-04",
+      "metrics": {
+        "contributors": 1828,
+        "last_commit": "2026-12-04T10:59:24Z",
+        "license": "Apache-2.0",
+        "code_of_conduct": "https://github.com/apache/.github/blob/main/.github/CODE_OF_CONDUCT.md",
+        "has_docs": true,
+        "docs_url": null,
+        "homepage": "https://kafka.apache.org/",
+        "archived": false,
+        "default_branch": "trunk"
+      },
+      "score": 100,
+      "band": "strong"
+    },
+    {
+      "software_id": "archie",
+      "repo": "openEHR/archie",
+      "checked_at": "2026-12-04",
+      "metrics": {
+        "contributors": 33,
+        "last_commit": "2026-11-27T13:38:53Z",
+        "license": "Apache-2.0",
+        "code_of_conduct": null,
+        "has_docs": true,
+        "docs_url": null,
+        "homepage": "https://github.com/openEHR/archie",
+        "archived": false,
+        "default_branch": "master"
+      },
+      "score": 90,
+      "band": "strong"
+    },
+    {
+      "software_id": "authentik",
+      "repo": null,
+      "checked_at": "2026-12-04",
+      "metrics": {},
+      "score": null,
+      "band": "unknown"
+    },
+    {
+      "software_id": "baserow",
+      "repo": "baserow/baserow",
+      "checked_at": "2026-12-04",
+      "metrics": {
+        "contributors": 80,
+        "last_commit": "2026-12-04T11:36:56Z",
+        "license": null,
+        "code_of_conduct": null,
+        "has_docs": true,
+        "docs_url": null,
+        "homepage": "https://baserow.io",
+        "archived": false,
+        "default_branch": "develop"
+      },
+      "score": 70,
+      "band": "moderate"
+    },
+    {
+      "software_id": "cabolabs-ehrserver",
+      "repo": "ppazos/cabolabs-ehrserver",
+      "checked_at": "2026-12-04",
+      "metrics": {
+        "contributors": 9,
+        "last_commit": "2023-03-13T05:23:27Z",
+        "license": "Apache-2.0",
+        "code_of_conduct": null,
+        "has_docs": true,
+        "docs_url": null,
+        "homepage": "https://cabolabs.com",
+        "archived": false,
+        "default_branch": "master"
+      },
+      "score": 66,
+      "band": "moderate"
+    },
+    {
+      "software_id": "community-health-toolkit",
+      "repo": null,
+      "checked_at": "2026-12-04",
+      "metrics": {},
+      "score": null,
+      "band": "unknown"
+    },
+    {
+      "software_id": "cql-engine",
+      "repo": "cqframework/clinical_quality_language",
+      "checked_at": "2026-12-04",
+      "metrics": {
+        "contributors": 65,
+        "last_commit": "2026-11-25T22:17:14Z",
+        "license": "Apache-2.0",
+        "code_of_conduct": "https://github.com/cqframework/clinical_quality_language/blob/main/CODE_OF_CONDUCT.md",
+        "has_docs": true,
+        "docs_url": null,
+        "homepage": "https://confluence.hl7.org/display/CDS/Clinical+Quality+Language",
+        "archived": false,
+        "default_branch": "main"
+      },
+      "score": 100,
+      "band": "strong"
+    },
+    {
+      "software_id": "datashield",
+      "repo": "datashield/dsBase",
+      "checked_at": "2026-12-04",
+      "metrics": {
+        "contributors": 22,
+        "last_commit": "2026-09-03T14:33:41Z",
+        "license": "GPL-3.0",
+        "code_of_conduct": null,
+        "has_docs": true,
+        "docs_url": null,
+        "homepage": "https://datashield.org/",
+        "archived": false,
+        "default_branch": "v6.3.6-dev"
+      },
+      "score": 82,
+      "band": "strong"
+    },
+    {
+      "software_id": "dhis2",
+      "repo": null,
+      "checked_at": "2026-12-04",
+      "metrics": {},
+      "score": null,
+      "band": "unknown"
+    },
+    {
+      "software_id": "diia-engine",
+      "repo": null,
+      "checked_at": "2026-12-04",
+      "metrics": {},
+      "score": null,
+      "band": "unknown"
+    },
+    {
+      "software_id": "ehrbase",
+      "repo": "ehrbase/ehrbase",
+      "checked_at": "2026-12-04",
+      "metrics": {
+        "contributors": 48,
+        "last_commit": "2026-12-03T11:50:58Z",
+        "license": "Apache-2.0",
+        "code_of_conduct": "https://github.com/ehrbase/ehrbase/blob/develop/CODE_OF_CONDUCT.md",
+        "has_docs": false,
+        "docs_url": null,
+        "homepage": "http://ehrbase.org",
+        "archived": false,
+        "default_branch": "develop"
+      },
+      "score": 85,
+      "band": "strong"
+    },
+    {
+      "software_id": "ferroehr",
+      "repo": null,
+      "checked_at": "2026-12-04",
+      "metrics": {},
+      "score": null,
+      "band": "unknown"
+    },
+    {
+      "software_id": "fhir-bridge",
+      "repo": "ehrbase/fhir-bridge",
+      "checked_at": "2026-12-04",
+      "metrics": {
+        "contributors": 27,
+        "last_commit": "2024-04-08T08:32:14Z",
+        "license": null,
+        "code_of_conduct": null,
+        "has_docs": false,
+        "docs_url": null,
+        "homepage": "https://github.com/ehrbase/fhir-bridge",
+        "archived": true,
+        "default_branch": "develop"
+      },
+      "score": 34,
+      "band": "limited"
+    },
+    {
+      "software_id": "fhir-ig-publisher",
+      "repo": "HL7/fhir-ig-publisher",
+      "checked_at": "2026-12-04",
+      "metrics": {
+        "contributors": 53,
+        "last_commit": "2026-12-03T04:48:45Z",
+        "license": "Apache-2.0",
+        "code_of_conduct": null,
+        "has_docs": false,
+        "docs_url": null,
+        "homepage": "https://github.com/HL7/fhir-ig-publisher",
+        "archived": false,
+        "default_branch": "master"
+      },
+      "score": 75,
+      "band": "strong"
+    },
+    {
+      "software_id": "flowable",
+      "repo": null,
+      "checked_at": "2026-12-04",
+      "metrics": {},
+      "score": null,
+      "band": "unknown"
+    },
+    {
+      "software_id": "geoserver",
+      "repo": "geoserver/geoserver",
+      "checked_at": "2026-12-04",
+      "metrics": {
+        "contributors": 565,
+        "last_commit": "2026-12-04T09:59:39Z",
+        "license": "GPL-2.0",
+        "code_of_conduct": "https://github.com/geoserver/geoserver/blob/main/CODE_OF_CONDUCT.md",
+        "has_docs": false,
+        "docs_url": null,
+        "homepage": "http://geoserver.org/",
+        "archived": false,
+        "default_branch": "main"
+      },
+      "score": 85,
+      "band": "strong"
+    },
+    {
+      "software_id": "gofr",
+      "repo": "intrahealth/gofr",
+      "checked_at": "2026-12-04",
+      "metrics": {
+        "contributors": 7,
+        "last_commit": "2024-01-15T15:08:33Z",
+        "license": "Apache-2.0",
+        "code_of_conduct": null,
+        "has_docs": true,
+        "docs_url": null,
+        "homepage": "https://intrahealth.github.io/gofr/",
+        "archived": false,
+        "default_branch": "master"
+      },
+      "score": 66,
+      "band": "moderate"
+    },
+    {
+      "software_id": "hapi-fhir",
+      "repo": null,
+      "checked_at": "2026-12-04",
+      "metrics": {},
+      "score": null,
+      "band": "unknown"
+    },
+    {
+      "software_id": "igrant-io",
+      "repo": null,
+      "checked_at": "2026-12-04",
+      "metrics": {},
+      "score": null,
+      "band": "unknown"
+    },
+    {
+      "software_id": "ihris",
+      "repo": "iHRIS/iHRIS",
+      "checked_at": "2026-12-04",
+      "metrics": {
+        "contributors": 13,
+        "last_commit": "2026-11-16T09:59:58Z",
+        "license": "LGPL-3.0",
+        "code_of_conduct": null,
+        "has_docs": false,
+        "docs_url": null,
+        "homepage": "https://globalcommunities.org/ihris/",
+        "archived": false,
+        "default_branch": "master"
+      },
+      "score": 75,
+      "band": "strong"
+    },
+    {
+      "software_id": "joget",
+      "repo": "jogetworkflow/jw-community",
+      "checked_at": "2026-12-04",
+      "metrics": {
+        "contributors": 35,
+        "last_commit": "2026-12-02T01:04:27Z",
+        "license": null,
+        "code_of_conduct": null,
+        "has_docs": false,
+        "docs_url": null,
+        "homepage": "https://www.joget.org",
+        "archived": false,
+        "default_branch": "9.1-RELEASE"
+      },
+      "score": 55,
+      "band": "moderate"
+    },
+    {
+      "software_id": "keycloak",
+      "repo": null,
+      "checked_at": "2026-12-04",
+      "metrics": {},
+      "score": null,
+      "band": "unknown"
+    },
+    {
+      "software_id": "lhc-forms",
+      "repo": "lhncbc/lforms",
+      "checked_at": "2026-12-04",
+      "metrics": {
+        "contributors": 25,
+        "last_commit": "2026-11-19T21:16:30Z",
+        "license": null,
+        "code_of_conduct": null,
+        "has_docs": false,
+        "docs_url": null,
+        "homepage": "https://github.com/lhncbc/lforms",
+        "archived": false,
+        "default_branch": "master"
+      },
+      "score": 55,
+      "band": "moderate"
+    },
+    {
+      "software_id": "llama-cpp",
+      "repo": "ggml-org/llama.cpp",
+      "checked_at": "2026-12-04",
+      "metrics": {
+        "contributors": 2360,
+        "last_commit": "2026-12-04T12:17:44Z",
+        "license": "MIT",
+        "code_of_conduct": null,
+        "has_docs": true,
+        "docs_url": null,
+        "homepage": "https://llama.app",
+        "archived": false,
+        "default_branch": "master"
+      },
+      "score": 90,
+      "band": "strong"
+    },
+    {
+      "software_id": "localai",
+      "repo": null,
+      "checked_at": "2026-12-04",
+      "metrics": {},
+      "score": null,
+      "band": "unknown"
+    },
+    {
+      "software_id": "medblocks-ui",
+      "repo": "medblocks/medblocks-ui",
+      "checked_at": "2026-12-04",
+      "metrics": {
+        "contributors": 7,
+        "last_commit": "2025-04-29T05:58:54Z",
+        "license": "Apache-2.0",
+        "code_of_conduct": null,
+        "has_docs": true,
+        "docs_url": null,
+        "homepage": "https://www.npmjs.com/package/medblocks-ui",
+        "archived": false,
+        "default_branch": "master"
+      },
+      "score": 66,
+      "band": "moderate"
+    },
+    {
+      "software_id": "medplum",
+      "repo": "medplum/medplum",
+      "checked_at": "2026-12-04",
+      "metrics": {
+        "contributors": 207,
+        "last_commit": "2026-12-04T01:31:52Z",
+        "license": "Apache-2.0",
+        "code_of_conduct": null,
+        "has_docs": false,
+        "docs_url": null,
+        "homepage": "https://medplum.com",
+        "archived": false,
+        "default_branch": "main"
+      },
+      "score": 75,
+      "band": "strong"
+    },
+    {
+      "software_id": "mosip",
+      "repo": "mosip/mosip",
+      "checked_at": "2026-12-04",
+      "metrics": {
+        "contributors": 7,
+        "last_commit": "2026-12-03T12:51:54Z",
+        "license": "MPL-2.0",
+        "code_of_conduct": null,
+        "has_docs": false,
+        "docs_url": null,
+        "homepage": "https://github.com/mosip/mosip",
+        "archived": false,
+        "default_branch": "master"
+      },
+      "score": 67,
+      "band": "moderate"
+    },
+    {
+      "software_id": "msupply",
+      "repo": null,
+      "checked_at": "2026-12-04",
+      "metrics": {},
+      "score": null,
+      "band": "unknown"
+    },
+    {
+      "software_id": "ohs-fhir-foundations",
+      "repo": null,
+      "checked_at": "2026-12-04",
+      "metrics": {},
+      "score": null,
+      "band": "unknown"
+    },
+    {
+      "software_id": "ohs-player",
+      "repo": "ohs-foundation/ohs-player",
+      "checked_at": "2026-12-04",
+      "metrics": {
+        "contributors": 3,
+        "last_commit": "2026-05-18T06:52:25Z",
+        "license": "Apache-2.0",
+        "code_of_conduct": "https://github.com/ohs-foundation/.github/blob/main/CODE_OF_CONDUCT.md",
+        "has_docs": false,
+        "docs_url": null,
+        "homepage": "https://docs.ohs.foundation/ohs-player/architecture/",
+        "archived": false,
+        "default_branch": "main"
+      },
+      "score": 69,
+      "band": "moderate"
+    },
+    {
+      "software_id": "open-concept-lab",
+      "repo": "OpenConceptLab/oclapi2",
+      "checked_at": "2026-12-04",
+      "metrics": {
+        "contributors": 18,
+        "last_commit": "2026-12-04T11:37:30Z",
+        "license": "MPL-2.0",
+        "code_of_conduct": null,
+        "has_docs": true,
+        "docs_url": "https://docs.openconceptlab.org/en/latest/ocl/hosting-options.html",
+        "homepage": "https://openconceptlab.org/tools/terminology-service",
+        "archived": false,
+        "default_branch": "master"
+      },
+      "score": 90,
+      "band": "strong"
+    },
+    {
+      "software_id": "open-policy-agent",
+      "repo": null,
+      "checked_at": "2026-12-04",
+      "metrics": {},
+      "score": null,
+      "band": "unknown"
+    },
+    {
+      "software_id": "opencr",
+      "repo": null,
+      "checked_at": "2026-12-04",
+      "metrics": {},
+      "score": null,
+      "band": "unknown"
+    },
+    {
+      "software_id": "openehr-ckm-mirror",
+      "repo": "openEHR/CKM-mirror",
+      "checked_at": "2026-12-04",
+      "metrics": {
+        "contributors": 13,
+        "last_commit": "2026-12-03T02:41:15Z",
+        "license": "CC-BY-SA-3.0",
+        "code_of_conduct": null,
+        "has_docs": false,
+        "docs_url": null,
+        "homepage": "https://ckm.openehr.org",
+        "archived": false,
+        "default_branch": "master"
+      },
+      "score": 75,
+      "band": "strong"
+    },
+    {
+      "software_id": "openfhir",
+      "repo": "openFHIR/openfhir",
+      "checked_at": "2026-12-04",
+      "metrics": {
+        "contributors": 4,
+        "last_commit": "2026-11-30T20:06:29Z",
+        "license": "Apache-2.0",
+        "code_of_conduct": null,
+        "has_docs": true,
+        "docs_url": null,
+        "homepage": "https://open-fhir.com/",
+        "archived": false,
+        "default_branch": "develop"
+      },
+      "score": 82,
+      "band": "strong"
+    },
+    {
+      "software_id": "openimis",
+      "repo": null,
+      "checked_at": "2026-12-04",
+      "metrics": {},
+      "score": null,
+      "band": "unknown"
+    },
+    {
+      "software_id": "openlmis",
+      "repo": null,
+      "checked_at": "2026-12-04",
+      "metrics": {},
+      "score": null,
+      "band": "unknown"
+    },
+    {
+      "software_id": "openspp",
+      "repo": "OpenSPP/openspp-modules",
+      "checked_at": "2026-12-04",
+      "metrics": {
+        "contributors": 25,
+        "last_commit": "2026-02-06T03:20:22Z",
+        "license": "LGPL-3.0",
+        "code_of_conduct": "https://github.com/OpenSPP/openspp-modules/blob/17.0/code_of_conduct.md",
+        "has_docs": false,
+        "docs_url": null,
+        "homepage": "https://openspp.org",
+        "archived": false,
+        "default_branch": "17.0"
+      },
+      "score": 77,
+      "band": "strong"
+    },
+    {
+      "software_id": "prozorro-sale",
+      "repo": null,
+      "checked_at": "2026-12-04",
+      "metrics": {},
+      "score": null,
+      "band": "unknown"
+    },
+    {
+      "software_id": "qgis",
+      "repo": "qgis/QGIS",
+      "checked_at": "2026-12-04",
+      "metrics": {
+        "contributors": 849,
+        "last_commit": "2026-12-03T23:38:53Z",
+        "license": "GPL-2.0",
+        "code_of_conduct": "https://github.com/qgis/.github/blob/master/CODE_OF_CONDUCT.md",
+        "has_docs": false,
+        "docs_url": null,
+        "homepage": "https://qgis.org",
+        "archived": false,
+        "default_branch": "master"
+      },
+      "score": 85,
+      "band": "strong"
+    },
+    {
+      "software_id": "snowstorm",
+      "repo": "IHTSDO/snowstorm",
+      "checked_at": "2026-12-04",
+      "metrics": {
+        "contributors": 48,
+        "last_commit": "2026-10-30T10:47:54Z",
+        "license": "Apache-2.0",
+        "code_of_conduct": null,
+        "has_docs": true,
+        "docs_url": "https://github.com/IHTSDO/snowstorm/blob/master/docs/using-docker.md",
+        "homepage": "https://github.com/IHTSDO/snowstorm",
+        "archived": false,
+        "default_branch": "master"
+      },
+      "score": 90,
+      "band": "strong"
+    },
+    {
+      "software_id": "sormas",
+      "repo": null,
+      "checked_at": "2026-12-04",
+      "metrics": {},
+      "score": null,
+      "band": "unknown"
+    },
+    {
+      "software_id": "sovereign-cloud-stack",
+      "repo": "SovereignCloudStack/standards",
+      "checked_at": "2026-12-04",
+      "metrics": {
+        "contributors": 75,
+        "last_commit": "2026-12-02T09:01:34Z",
+        "license": "CC-BY-SA-4.0",
+        "code_of_conduct": "https://github.com/SovereignCloudStack/.github/blob/main/CODE_OF_CONDUCT.md",
+        "has_docs": false,
+        "docs_url": null,
+        "homepage": "https://scs.community/",
+        "archived": false,
+        "default_branch": "main"
+      },
+      "score": 85,
+      "band": "strong"
+    },
+    {
+      "software_id": "vllm",
+      "repo": "vllm-project/vllm",
+      "checked_at": "2026-12-04",
+      "metrics": {
+        "contributors": 4313,
+        "last_commit": "2026-12-04T11:30:06Z",
+        "license": "Apache-2.0",
+        "code_of_conduct": "https://github.com/vllm-project/vllm/blob/main/.github/CODE_OF_CONDUCT.md",
+        "has_docs": true,
+        "docs_url": null,
+        "homepage": "https://vllm.ai",
+        "archived": false,
+        "default_branch": "main"
+      },
+      "score": 100,
+      "band": "strong"
+    },
+    {
+      "software_id": "x-road",
+      "repo": "nordic-institute/X-Road",
+      "checked_at": "2026-12-04",
+      "metrics": {
+        "contributors": 107,
+        "last_commit": "2026-12-04T11:41:15Z",
+        "license": "MIT",
+        "code_of_conduct": "https://github.com/nordic-institute/X-Road/blob/develop/CODE_OF_CONDUCT.md",
+        "has_docs": false,
+        "docs_url": null,
+        "homepage": "https://x-road.global",
+        "archived": false,
+        "default_branch": "develop"
+      },
+      "score": 85,
+      "band": "strong"
+    }
+  ]
+}
