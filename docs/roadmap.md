@@ -28,7 +28,7 @@ The brief covers several phases. This roadmap keeps work reviewable: each item i
 | P6-1 | Dark mode | — | All pages and SVGs readable and contrast-checked in both schemes, forced-colors and print; no JavaScript required |
 | P6-2 | Multilingual publishing | P6-1 content model | ADR, message catalogue, one reviewed pilot locale, accessible switcher, hreflang and locale sitemap |
 
-**P6 progress (2026-12-04):** dark-mode and multilingual ADRs written. Implementation not started; SVG theming and string extraction are the main costs.
+**P6 progress (2026-12-04):** dark-mode ADR implemented for phase 1 — tokens, chrome and components — with a dark-mode axe scan on every page. SVG figures remain light paper insets until phase 2. Multilingual remains at the ADR stage; string extraction is the main cost.
 
 ## Phase 1 — architectural foundation
 
