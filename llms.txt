@@ -11,6 +11,7 @@
 - [Blocks JSON](data/blocks.json), [software JSON](data/software.json), [WHO DPI-H mapping](data/who-dpi-h.json): Canonical machine-readable records.
 - [Consolidated catalogue](data/catalogue.json): Generated export of blocks, software and WHO mappings.
 - [OCC skills](skills/README.md): Operational instructions for architecture, GovStack alignment, software evaluation, evidence and adoption; upstream text is not reproduced.
+- [Exchange models](docs/exchange/alternatives.md): Requirements comparison of X-Road, OpenHIE/OpenHIM and alternatives; no mandatory product.
 - [Corpus map](docs/upstream/corpus-map.md): authoritative sources, verified MCP interfaces, versioning limits and access policy.
 - [GovStack provenance](docs/upstream/govstack-provenance.md): verified variant paths and the decision not to invent versions.
 - [EHRbase reference note](docs/reference-implementations/ehrbase.md) and [DHIS2 reference note](docs/reference-implementations/dhis2.md): verified facts, limitations and execution status.

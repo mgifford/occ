@@ -20,9 +20,9 @@ The brief covers several phases. This roadmap keeps work reviewable: each item i
 decision; no machine-readable version or maturity manifest exists upstream. See
 `docs/upstream/govstack-provenance.md`. Gap G13 remains open.
 
-**P2-1 progress (2026-12-04):** requirement identifiers, the 20-section block template and a
-validated `data/requirements.json` are in place for ten exemplar requirements. Extending them to
-every block remains.
+**P2-1 progress (2026-12-04):** requirement identifiers and the 20-section block template are in place,
+with 23 requirements covering all 15 healthcare/OCC blocks and six healthcare-relevant GovStack profiles.
+Direct-reuse GovStack blocks intentionally carry no OCC-specific requirement; upstream requirements apply.
 
 ## Phase 2 — specifications, evidence and knowledge
 
@@ -58,6 +58,10 @@ untrusted-source boundary. Review and installation remain operator decisions.
 | --- | --- | --- | --- |
 | P4-1 | Healthcare profiles for identity, consent, registries and information mediation | P1-1, P2-1 | Profile notes identify upstream requirement IDs, added healthcare constraints and security/privacy implications |
 | P4-2 | Assess additional exchange models (X-Road and alternatives) against real requirements | P4-1 | Written comparison tied to requirements, not catalogue popularity; no mandatory dependency |
+
+**P4-2 progress (2026-12-04):** X-Road, OpenHIE/OpenHIM, direct FHIR, API gateway and broker options
+compared against exchange, identity and consent requirements. No option is mandatory and none was
+deployed; operational cost and healthcare precedent remain open.
 
 ## Phase 5 — ecosystem and procurement
 
