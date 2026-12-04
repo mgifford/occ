@@ -65,6 +65,7 @@ It runs axe-core on every page in closed and expanded states, checks reflow at 3
 - `skills/`: OCC-specific agent skills with a manifest and an explicit upstream trust boundary.
 - `docs/profiles/`: healthcare profile notes for identity, consent, registries and information mediation.
 - `docs/exchange/`: exchange-model assessment (X-Road, OpenHIE/OpenHIM and alternatives).
+- `docs/adoption/`: transition readiness and change-plan template.
 - `GOVERNANCE.md`: roles, decision paths, review checklist, disagreement and deprecation.
 - `docs/procurement/`: procurement and implementation guidance tied to requirements and evidence tiers.
 - `docs/research/`: research notes, including CMS “Kill the Clipboard” and QR/SMART Health Link sharing.

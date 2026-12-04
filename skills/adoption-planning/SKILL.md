@@ -18,7 +18,10 @@ description: Design an incremental OCC adoption pathway that retains existing sy
 4. Define one bounded increment with measurable value.
 5. Define validation, reconciliation, fallback and rollback before go-live.
 6. Record procurement implications, costs, dependencies and exit terms.
-7. State criteria for the next stage and what must be true to proceed.
+7. Complete a readiness and change plan using `docs/adoption/change-plan-template.md`: readiness
+   evidence (not a score), stakeholders and decision rights, clinical/community engagement, workforce
+   and support, parallel run and tested fallback, adoption metrics.
+8. State criteria for the next stage and what must be true to proceed.
 
 ## Guardrails
 
