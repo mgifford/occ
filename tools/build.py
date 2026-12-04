@@ -360,6 +360,16 @@ page('building-blocks.html', 'Building blocks',
      head('Choose capabilities, not products',
           'A block describes a responsibility and an interface. GovStack provides reusable shared infrastructure; WHO DPI-H and openEHR inform the healthcare layer; OCC proposes what is missing. openEHR remains the required clinical foundation.',
           'Building blocks') +
+     section('How the pieces combine',
+             diagram('04-govstack-infrastructure.svg',
+                     'Nine reusable GovStack blocks in a grid, with identity, consent, registries and information mediation marked as needing a healthcare profile.',
+                     'Reusable GovStack infrastructure, with healthcare profiles only where the generic block is insufficient.',
+                     'Nine reusable blocks: identity, consent and registries in the first row; information mediator, workflow and messaging in the second; payments, credentials and trust services in the third. Identity, consent, registries and information mediation carry a healthcare profile. A note states that generic blocks are necessary but not sufficient: identity is not patient matching, consent is not the only lawful basis, a registry is not a clinical record, and an information mediator does not provide clinical semantics by itself.') +
+             diagram('05-clinical-to-dhis2.svg',
+                     'Four steps from a patient-level openEHR record through an AQL aggregate, an approved indicator mapping and a DHIS2 aggregate submission, with a correction loop and no patient identifiers.',
+                     'Clinical record to aggregate: AQL, indicator mapping and DHIS2, with the identifier boundary made explicit.',
+                     'The clinical record stays in openEHR with templates, versions and provenance. An AQL aggregate counts or measures by period and organisation unit and removes identifiers. An approved indicator definition maps the value to a DHIS2 data element and period, with a small-number check. DHIS2 receives an aggregate and applies validation rules and audit history. Corrections re-submit the period value and leave the prior value in the audit trail. Patient identifiers do not enter DHIS2 by default; individual-level reporting needs an explicit justification.'),
+             'Reusable infrastructure surrounds the clinical foundation. Aggregate reporting leaves identifiers behind.', cls='white') +
      section('Capability catalogue',
              callout('<p><strong>Evidence status:</strong> All OCC combinations are untested. GovStack specifications are upstream references, not OCC certifications. The listed projects are research candidates, not approved suppliers or certified DPGs. Some are complementary tools rather than alternatives, and some have commercial or source-available restrictions. Verify licences, versions, profiles and governance. Preserve openEHR clinical models and SNOMED CT bindings in every applicable comparison.</p>', True) +
              filters + grid(cards, 'two') +
