@@ -20,6 +20,10 @@ The brief covers several phases. This roadmap keeps work reviewable: each item i
 decision; no machine-readable version or maturity manifest exists upstream. See
 `docs/upstream/govstack-provenance.md`. Gap G13 remains open.
 
+**P2-1 progress (2026-12-04):** requirement identifiers, the 20-section block template and a
+validated `data/requirements.json` are in place for ten exemplar requirements. Extending them to
+every block remains.
+
 ## Phase 2 — specifications, evidence and knowledge
 
 | ID | Task | Depends on | Acceptance evidence |
