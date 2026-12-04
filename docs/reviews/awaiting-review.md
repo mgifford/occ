@@ -19,6 +19,8 @@ contact, publication of restricted content or a claim of conformance.
 | RV-06 | Approve public-demo terminology policy | Synthetic or redistributable fixtures only | No terminology demo with real content |
 | RV-07 | Approve patient criteria in procurement guidance | Approve as draft | Procurement remains technical-only |
 | RV-08 | Approve public claims and evidence wording | Approve "proposed, not validated" framing | No outcome or conformance claims |
+| RV-09 | Approve the research registry schema and publication rules | Approve; mark unverified figures as reported claims | Evidence section stays draft |
+| RV-10 | Approve the PROM/correction demonstration scope | Approve scope; defer execution until Docker, licence and synthetic fixtures exist | No clinical demo started |
 
 ## Standing constraints
 
