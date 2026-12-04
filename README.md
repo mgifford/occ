@@ -53,8 +53,15 @@ Every claimed candidate swap is unvalidated. A source-available repository may h
 
 ## Inclusion and sustainability
 
-The site uses semantic HTML, native controls, a skip link, visible keyboard focus, responsive layouts, forced-colors support and readable static fallbacks. It uses system fonts and no tracking or remote assets. The initial content is English; translations, manual assistive technology review and WCAG 2.2 AA conformance evaluation remain future work. Do not claim accessibility certification based on automated tests.
+The site uses semantic HTML, native controls, a skip link, visible keyboard focus, responsive layouts, forced-colors support and readable static fallbacks. It uses system fonts and no tracking or remote assets. Every deploy runs `tools/check.py` (internal links, headings, alt text, illustration and sitemap coverage). Automated axe-core scans run through a DOM harness, not a rendered browser, so they cannot confirm contrast, target size, focus order or keyboard behaviour. The initial content is English; rendered-browser testing, keyboard and assistive-technology review, and a WCAG 2.2 AA conformance evaluation remain outstanding. Do not claim accessibility certification based on automated tests.
 
 ## Feedback and licensing
 
-Feedback is welcomed via [Mike Gifford on LinkedIn](https://www.linkedin.com/in/mgifford/). This draft has not been assigned a publication licence; confirm the intended code and content licences before public release. Third-party source links do not imply ownership or endorsement. No patient data is included. Do not publish earlier private working materials without reviewing them.
+Feedback is welcomed via [Mike Gifford on LinkedIn](https://www.linkedin.com/in/mgifford/). Third-party source links do not imply ownership or endorsement. No patient data is included. Do not publish earlier private working materials without reviewing them.
+
+Copyright © 2026 Mike Gifford. The repository is dual-licensed by content type:
+
+- **Code** — `tools/`, `assets/site.js` and workflow files: [GNU Affero General Public License v3.0 only](https://www.gnu.org/licenses/agpl-3.0.html) (SPDX: `AGPL-3.0-only`). Full text in [`LICENSE`](LICENSE).
+- **Content** — page text, generated HTML, JSON data and the SVG artwork: [Creative Commons Attribution-ShareAlike 4.0 International](https://creativecommons.org/licenses/by-sa/4.0/) (CC BY-SA 4.0). Full text in [`LICENSE-CONTENT`](LICENSE-CONTENT).
+
+Reuse of the content must credit "Open Care Commons, Mike Gifford", link to the licence, and indicate any changes. Adapted content must be shared under the same licence. The AGPL applies to the scripts, not to the prose or diagrams.
