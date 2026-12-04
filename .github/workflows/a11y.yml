@@ -1,0 +1,47 @@
+name: Accessibility tests
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  a11y:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
+      - name: Install test dependencies
+        working-directory: tests
+        run: npm install --no-audit --no-fund
+
+      - name: Install Chromium
+        working-directory: tests
+        run: npx playwright install --with-deps chromium
+
+      - name: Serve the site
+        run: |
+          python3 -m http.server 8137 --bind 127.0.0.1 &
+          sleep 1
+          curl -sf http://127.0.0.1:8137/index.html > /dev/null
+
+      - name: Run accessibility suite
+        env:
+          BASE_URL: http://127.0.0.1:8137
+        run: node tests/a11y.mjs
+
+      - name: Upload results
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: a11y-results
+          path: tests/results
+          if-no-files-found: ignore

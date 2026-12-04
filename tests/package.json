@@ -1,0 +1,13 @@
+{
+  "name": "occ-a11y-tests",
+  "private": true,
+  "type": "module",
+  "description": "Browser-based accessibility checks for the Open Care Commons site. Dev-only; the site itself has no build step or runtime dependencies.",
+  "scripts": {
+    "test": "node a11y.mjs"
+  },
+  "dependencies": {
+    "axe-core": "4.14.1",
+    "playwright": "1.65.2"
+  }
+}

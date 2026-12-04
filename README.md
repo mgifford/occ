@@ -31,6 +31,19 @@ python3 -m http.server 8000
 
 Visit `http://localhost:8000/`. Stop the server with Ctrl-C. Python 3.10+ is recommended. The generator uses only the standard library. Edit the data and/or source generator, then regenerate and commit all affected files.
 
+The browser accessibility suite is development-only and is not needed to host the site:
+
+```zsh
+cd tests
+npm install
+npx playwright install chromium
+cd ..
+python3 -m http.server 8137 &
+BASE_URL=http://127.0.0.1:8137 node tests/a11y.mjs
+```
+
+It runs axe-core on every page in closed and expanded states, checks reflow at 320px, the skip link, visible keyboard focus and the disclosure toggles. CI runs the same suite on every push and pull request (`.github/workflows/a11y.yml`).
+
 ## Content structure
 
 - `index.html`: vision and guiding principles.
