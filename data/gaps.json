@@ -183,7 +183,7 @@
     },
     {
       "id": "G14",
-      "name": "Unresolved licensing evidence for software records",
+      "name": "Unresolved licensing evidence parked for eight records",
       "priority": "Implementation prerequisite",
       "blocks": [
         "lhr",
@@ -204,8 +204,8 @@
         "sovereign-cloud-stack"
       ],
       "why": "Unknown licensing prevents open-source classification and may hide commercial editions, content restrictions or source-available terms.",
-      "deliverable": "Upstream licence files checked per edition, SPDX expressions recorded, and open-core or source-available terms stated with the applicable component.",
-      "proof": "No record remains unknown without a review note, or each is explicitly parked as unidentified with a date and owner."
+      "deliverable": "A verified licence per record, or a dated backlog entry naming what was checked and the next action. Do not infer a licence from a repository badge.",
+      "proof": "Each unknown record has a dated backlog entry and remains outside the verified open-source filter; no record is removed without a recorded reason."
     }
   ]
 }
