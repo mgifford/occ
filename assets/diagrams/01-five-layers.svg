@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 780" width="1000" height="780" role="img" aria-labelledby="layers-title" aria-describedby="layers-desc" lang="en" xml:lang="en">
+<title id="layers-title">Open Care Commons architecture in five layers</title>
+<desc id="layers-desc">Five horizontal layers from patient and service interfaces at the top, through healthcare-specific services and the openEHR clinical information foundation, to reusable GovStack digital public infrastructure and operational infrastructure. A cross-cutting band covers accessibility, privacy and security, clinical safety, sustainability, governance and resilience.</desc>
+<rect x="1" y="1" width="998" height="778" rx="24" fill="#f7f8f4" stroke="#c6d5d2" stroke-width="2"/>
+<text x="40" y="52" font-family="system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="28" font-weight="750" fill="#112f3b">Open Care Commons in five layers</text>
+<text x="40" y="84" font-family="system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="16" fill="#435e68">Conceptual responsibilities, not a deployment topology. openEHR is the fixed clinical foundation; GovStack supplies reusable infrastructure.</text>
+
+<g font-family="system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif">
+  <rect x="40" y="112" width="920" height="104" rx="12" fill="#ffffff" stroke="#8eb8a9" stroke-width="2"/>
+  <text x="64" y="145" font-size="20" font-weight="750" fill="#142f39">1 · Patient and service interfaces</text>
+  <text x="64" y="174" font-size="15" fill="#435e68">Patient portals · clinician applications · mobile and community health worker tools</text>
+  <text x="64" y="196" font-size="15" fill="#435e68">Accessible public interfaces · offline and assisted channels</text>
+
+  <rect x="40" y="232" width="920" height="104" rx="12" fill="#ffffff" stroke="#8eb8a9" stroke-width="2"/>
+  <text x="64" y="265" font-size="20" font-weight="750" fill="#142f39">2 · Healthcare-specific services</text>
+  <text x="64" y="294" font-size="15" fill="#435e68">Clinical records · knowledge management · terminology · interoperability</text>
+  <text x="64" y="316" font-size="15" fill="#435e68">Care coordination · referrals · diagnostics · medication · public health reporting</text>
+
+  <rect x="40" y="352" width="920" height="104" rx="12" fill="#d6ed9a" stroke="#7d9c3f" stroke-width="2"/>
+  <text x="64" y="385" font-size="20" font-weight="750" fill="#142f39">3 · Foundational clinical information — openEHR</text>
+  <text x="64" y="414" font-size="15" fill="#142f39">Archetypes and templates · conforming repositories · AQL · clinical metadata</text>
+  <text x="64" y="436" font-size="15" fill="#142f39">Provenance and versioning · the record is not interchangeable with FHIR</text>
+
+  <rect x="40" y="472" width="920" height="104" rx="12" fill="#112f3b" stroke="#112f3b" stroke-width="2"/>
+  <text x="64" y="505" font-size="20" font-weight="750" fill="#ffffff">4 · Reusable digital public infrastructure — GovStack</text>
+  <text x="64" y="534" font-size="15" fill="#d7e3df">Identity · consent · registries · information mediation · workflow · messaging</text>
+  <text x="64" y="556" font-size="15" fill="#d7e3df">Payments · credentials · trust services, profiled only where healthcare requires it</text>
+
+  <rect x="40" y="592" width="920" height="88" rx="12" fill="#ffffff" stroke="#8eb8a9" stroke-width="2"/>
+  <text x="64" y="625" font-size="20" font-weight="750" fill="#142f39">5 · Operational infrastructure</text>
+  <text x="64" y="654" font-size="15" fill="#435e68">Hosting · security · observability · backup and recovery · deployment · configuration · synchronisation</text>
+
+  <rect x="40" y="696" width="920" height="56" rx="12" fill="#fff0ce" stroke="#c9a53d" stroke-width="2"/>
+  <text x="64" y="730" font-size="16" font-weight="650" fill="#142f39">Cross-cutting: accessibility · privacy and security · clinical safety · sustainability · governance · resilience</text>
+</g>
+</svg>

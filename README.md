@@ -68,6 +68,7 @@ It runs axe-core on every page in closed and expanded states, checks reflow at 3
 - `docs/adoption/`: transition readiness and change-plan template.
 - `GOVERNANCE.md`: roles, decision paths, review checklist, disagreement and deprecation.
 - `docs/procurement/`: procurement and implementation guidance tied to requirements and evidence tiers.
+- `docs/diagrams/`: diagram plan and accessibility rules. `assets/diagrams/`: published SVG diagrams.
 - `docs/research/`: research notes, including CMS “Kill the Clipboard” and QR/SMART Health Link sharing.
 - `docs/adr/`: architecture decision records. `docs/upstream/`: technical proposals, provenance, corpus map and questions for upstream communities. `docs/roadmap.md`: phased plan with dependencies and acceptance evidence.
 - `404.html`, `sitemap.xml` and `robots.txt`: GitHub Pages error page and discovery files. The 404 page uses absolute production URLs because it is served from arbitrary paths.
