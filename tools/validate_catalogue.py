@@ -7,6 +7,9 @@ ROOT = Path(__file__).resolve().parents[1]
 BLOCK_CATEGORIES = {'shared-public-infrastructure', 'healthcare-specific-infrastructure', 'proposed-occ-capability'}
 BLOCK_STATUS = {'required-foundation', 'occ-proposed', 'upstream-specification'}
 BLOCK_CLASSIFICATION = {'direct-reuse', 'healthcare-profile', 'extension', 'healthcare-native', 'cross-cutting', 'research'}
+REQ_TYPES = {'normative', 'informative'}
+REQ_STATUS = {'proposed', 'accepted', 'superseded', 'withdrawn'}
+REQ_ID = re.compile(r'^OCC-[A-Z0-9-]+-R[0-9]{3}$')
 BLOCK_ORIGINS = {'govstack', 'who', 'openEHR', 'HL7', 'SNOMED CT', 'occ'}
 LICENCE_CLASSES = {'open-source', 'open-core', 'source-available', 'proprietary', 'unknown'}
 REVIEW_STATUS = {'pending', 'reviewed', 'rejected'}
@@ -24,6 +27,7 @@ def validate():
     errors = []
     blocks = load('blocks.json'); software = load('software.json')
     who = load('who-dpi-h.json'); assessments = load('assessments.json'); gaps = load('gaps.json')
+    requirements = load('requirements.json')['items']
 
     def check_id(kind, item):
         if not ID.match(item.get('id', '')):
@@ -92,6 +96,27 @@ def validate():
     govstack = [b for b in blocks if b['id'].startswith('govstack-') and b['kind'] == 'building-block']
     if len(govstack) != 14: errors.append(f'expected 14 GovStack building blocks, found {len(govstack)}')
 
+    req_ids = set()
+    for r in requirements:
+        if not REQ_ID.match(r.get('id', '')):
+            errors.append(f'requirement id invalid: {r.get("id")!r}')
+        if r['id'] in req_ids:
+            errors.append(f'duplicate requirement id {r["id"]}')
+        req_ids.add(r['id'])
+        if r.get('block_id') not in block_ids:
+            errors.append(f'requirement {r["id"]}: block missing {r.get("block_id")}')
+        if r.get('type') not in REQ_TYPES:
+            errors.append(f'requirement {r["id"]}: bad type')
+        if r.get('status') not in REQ_STATUS:
+            errors.append(f'requirement {r["id"]}: bad status')
+        if r.get('source', {}).get('kind') not in ('upstream', 'occ'):
+            errors.append(f'requirement {r["id"]}: bad source')
+        if not r.get('verification'):
+            errors.append(f'requirement {r["id"]}: missing verification')
+        if (r.get('type') == 'normative' and r.get('source', {}).get('kind') == 'occ'
+                and not r.get('why_occ_specific')):
+            errors.append(f'requirement {r["id"]}: OCC normative requirement needs why_occ_specific')
+
     for a in assessments.get('items', []):
         if a.get('software_id') not in sw_ids: errors.append(f'assessment {a.get("id")}: software missing')
         if a.get('block_id') not in block_ids: errors.append(f'assessment {a.get("id")}: block missing')
@@ -109,6 +134,8 @@ def validate():
         errors.append('data/catalogue.json software is stale; run tools/build.py')
     if [w['id'] for w in exported.get('who_components', [])] != [w['id'] for w in who]:
         errors.append('data/catalogue.json WHO mapping is stale; run tools/build.py')
+    if [r['id'] for r in exported.get('requirements', [])] != [r['id'] for r in requirements]:
+        errors.append('data/catalogue.json requirements are stale; run tools/build.py')
 
     if errors:
         print(f'Catalogue validation FAILED with {len(errors)} error(s):')

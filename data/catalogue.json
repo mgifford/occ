@@ -28,7 +28,8 @@
     "govstack_blocks": 14,
     "who_components": 12,
     "software": 47,
-    "assessments": 0
+    "assessments": 0,
+    "requirements": 10
   },
   "blocks": [
     {
@@ -1453,6 +1454,147 @@
         "joget"
       ],
       "classification": "direct-reuse"
+    }
+  ],
+  "requirements": [
+    {
+      "id": "OCC-LHR-R001",
+      "block_id": "lhr",
+      "type": "normative",
+      "status": "proposed",
+      "statement": "The authoritative longitudinal clinical record shall be represented in openEHR, independent of the application or repository product.",
+      "rationale": "Applications and repository products are replaceable; clinical meaning, history and provenance are not.",
+      "source": {
+        "kind": "occ",
+        "reference": "docs/adr/0001-openehr-foundation.md"
+      },
+      "why_occ_specific": "No GovStack building block defines a longitudinal clinical record; generic registries and information mediation do not carry clinical semantics.",
+      "verification": "Substitution exercise preserving compositions, versions, provenance and AQL results across repository products."
+    },
+    {
+      "id": "OCC-LHR-R002",
+      "block_id": "lhr",
+      "type": "normative",
+      "status": "proposed",
+      "statement": "A correction shall create a new version; the prior version shall remain retrievable with its audit trail.",
+      "rationale": "Corrections must be attributable and reversible without destroying the record.",
+      "source": {
+        "kind": "occ",
+        "reference": "docs/adr/0001-openehr-foundation.md"
+      },
+      "why_occ_specific": "Generic audit requirements do not define clinical version semantics.",
+      "verification": "Create, correct and retrieve both versions; compare provenance and content."
+    },
+    {
+      "id": "OCC-MODELS-R001",
+      "block_id": "models",
+      "type": "normative",
+      "status": "proposed",
+      "statement": "Clinical models shall be governed and versioned under clinical authority; application code shall not define clinical meaning.",
+      "rationale": "Clinical knowledge must survive application replacement.",
+      "source": {
+        "kind": "occ",
+        "reference": "docs/adr/0001-openehr-foundation.md"
+      },
+      "why_occ_specific": "No GovStack block governs clinical model authorship and approval.",
+      "verification": "Review of model ownership, approval records and version history."
+    },
+    {
+      "id": "OCC-EXCHANGE-R001",
+      "block_id": "exchange",
+      "type": "normative",
+      "status": "proposed",
+      "statement": "Cross-organisation exchange shall use versioned FHIR profiles and shall declare mapping limitations rather than implying lossless equivalence.",
+      "rationale": "FHIR exchange is necessary but mappings are not automatically reversible.",
+      "source": {
+        "kind": "occ",
+        "reference": "docs/adr/0002-fhir-boundary.md"
+      },
+      "why_occ_specific": "GovStack information mediation does not define clinical profile binding or semantic loss disclosure.",
+      "verification": "Profile validation plus a documented mapping with fixtures and declared loss."
+    },
+    {
+      "id": "OCC-EXCHANGE-R002",
+      "block_id": "exchange",
+      "type": "informative",
+      "status": "proposed",
+      "statement": "FHIR-only systems may participate at the boundary without adopting openEHR internally.",
+      "rationale": "Incremental adoption should not require wholesale replacement.",
+      "source": {
+        "kind": "occ",
+        "reference": "docs/adr/0002-fhir-boundary.md"
+      },
+      "verification": "Exchange test with a FHIR-only participant."
+    },
+    {
+      "id": "OCC-TERMINOLOGY-R001",
+      "block_id": "terminology",
+      "type": "normative",
+      "status": "proposed",
+      "statement": "Terminology content licensing shall be verified per edition before deployment, and content shall not be redistributed without rights.",
+      "rationale": "SNOMED CT and other code systems carry separate content licences.",
+      "source": {
+        "kind": "occ",
+        "reference": "README.md#evidence-policy"
+      },
+      "why_occ_specific": "Software licensing does not establish terminology content rights.",
+      "verification": "Licence record per edition with territory and distribution constraints."
+    },
+    {
+      "id": "OCC-POPULATION-R001",
+      "block_id": "population",
+      "type": "normative",
+      "status": "proposed",
+      "statement": "Public-health reporting shall use aggregate values and shall not include patient identifiers by default.",
+      "rationale": "Reporting systems have different legal and disclosure risk from clinical records.",
+      "source": {
+        "kind": "occ",
+        "reference": "docs/reference-implementations/dhis2.md"
+      },
+      "why_occ_specific": "DHIS2 aggregate reporting requires an explicit clinical-to-aggregate boundary that GovStack does not define.",
+      "verification": "Submission fixture containing no identifiers; small-number suppression reviewed."
+    },
+    {
+      "id": "OCC-GOVSTACK-CONSENT-R001",
+      "block_id": "govstack-consent",
+      "type": "normative",
+      "status": "proposed",
+      "statement": "Where clinical sharing depends on consent, the record shall capture purpose, guardian or proxy, withdrawal and provenance in addition to the generic consent decision.",
+      "rationale": "Generic consent is necessary but not sufficient for clinical authorization.",
+      "source": {
+        "kind": "occ",
+        "reference": "docs/adr/0003-govstack-dependency.md"
+      },
+      "why_occ_specific": "GovStack consent does not model clinical purpose, guardianship or clinical provenance.",
+      "verification": "Consent scenario review covering guardian, withdrawal and purpose limitation."
+    },
+    {
+      "id": "OCC-IDENTITY-R001",
+      "block_id": "identity",
+      "type": "normative",
+      "status": "proposed",
+      "statement": "Patient matching shall not rely on national identity alone, and an unmatched patient shall still receive care.",
+      "rationale": "Identity infrastructure is not a clinical patient-matching service.",
+      "source": {
+        "kind": "occ",
+        "reference": "docs/adr/0003-govstack-dependency.md"
+      },
+      "why_occ_specific": "GovStack identity does not define clinical matching or emergency care without identity.",
+      "verification": "Matching test with duplicates and an unmatched emergency pathway."
+    },
+    {
+      "id": "OCC-AI-R001",
+      "block_id": "ai",
+      "type": "normative",
+      "status": "proposed",
+      "statement": "Essential care shall remain available with AI disabled, and AI shall not become the clinical or legal authority.",
+      "rationale": "AI is optional assistance; care continuity cannot depend on it.",
+      "source": {
+        "kind": "occ",
+        "reference": "docs/adr/0001-openehr-foundation.md"
+      },
+      "why_occ_specific": "No upstream block defines clinical continuity without AI.",
+      "verification": "Workflow run with all AI services disabled plus review of authority boundaries."
     }
   ],
   "software": [

@@ -1,0 +1,28 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://mgifford.github.io/occ/schemas/requirement.schema.json",
+  "title": "OCC requirement",
+  "description": "A normative or informative requirement with a stable identifier. Upstream requirements are referenced, not restated as new OCC requirements.",
+  "type": "object",
+  "required": ["id", "block_id", "type", "status", "statement", "rationale", "source", "verification"],
+  "properties": {
+    "id": {"type": "string", "pattern": "^OCC-[A-Z0-9-]+-R[0-9]{3}$"},
+    "block_id": {"type": "string"},
+    "type": {"enum": ["normative", "informative"]},
+    "status": {"enum": ["proposed", "accepted", "superseded", "withdrawn"]},
+    "statement": {"type": "string", "minLength": 1},
+    "rationale": {"type": "string", "minLength": 1},
+    "source": {
+      "type": "object",
+      "required": ["kind"],
+      "properties": {
+        "kind": {"enum": ["upstream", "occ"]},
+        "reference": {"type": "string"},
+        "url": {"type": "string"},
+        "version": {"type": ["string", "null"]}
+      }
+    },
+    "why_occ_specific": {"type": "string"},
+    "verification": {"type": "string", "minLength": 1}
+  }
+}

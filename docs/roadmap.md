@@ -16,6 +16,10 @@ The brief covers several phases. This roadmap keeps work reviewable: each item i
 | P1-2 | Populate external registry links and review cadence | — | Each reference implementation has checked GovStack/DPG/openEHR registry entries with a `checked_at` date |
 | P1-3 | Merge Phase 1 PR (#4) | review | Merged PR, CI green, `main` deployed |
 
+**P2-1 progress (2026-12-04):** requirement identifiers, the 20-section block template and a
+validated `data/requirements.json` are in place for ten exemplar requirements. Extending them to
+every block remains.
+
 ## Phase 2 — specifications, evidence and knowledge
 
 | ID | Task | Depends on | Acceptance evidence |

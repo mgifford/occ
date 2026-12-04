@@ -12,6 +12,10 @@ WHO_COMPONENTS = json.loads((ROOT/'data/who-dpi-h.json').read_text())
 BLOCKS_BY_ID = {b['id']: b for b in BLOCKS}
 SOFTWARE_BY_ID = {s['id']: s for s in SOFTWARE}
 WHO_BY_ID = {w['id']: w for w in WHO_COMPONENTS}
+REQUIREMENTS = json.loads((ROOT/'data/requirements.json').read_text())['items']
+REQUIREMENTS_BY_BLOCK = {}
+for _r in REQUIREMENTS:
+    REQUIREMENTS_BY_BLOCK.setdefault(_r['block_id'], []).append(_r)
 GAPS = json.loads((ROOT/'data/gaps.json').read_text())
 NAV = [('Vision','index.html'),('Journeys','journeys.html'),('Adoption','adoption.html'),('Architecture','architecture.html'),('Building blocks','building-blocks.html'),('Software','software.html'),('Sandbox','sandbox.html'),('Assurance','assurance.html'),('Gaps','gaps.html'),('Community','community.html')]
 ISSUES = 'https://github.com/mgifford/occ/issues'
@@ -46,8 +50,10 @@ FOUNDATION = {
         'who_components': len(WHO_COMPONENTS),
         'software': len(SOFTWARE),
         'assessments': len(json.loads((ROOT/'data/assessments.json').read_text()).get('items', [])),
+        'requirements': len(REQUIREMENTS),
     },
     'blocks': BLOCKS,
+    'requirements': REQUIREMENTS,
     'software': SOFTWARE,
     'who_components': WHO_COMPONENTS,
 }, indent=2, ensure_ascii=False) + '\n')
@@ -287,6 +293,11 @@ def block_card(b):
             link('building-blocks.html#' + r, BLOCKS_BY_ID[r]['name']) for r in b['related_blocks']) + '</p>')
     contract = (f'<h4>Proposed capability contract</h4><p>{e(b["capability_contract"])}</p>'
                 if b.get('capability_contract') else '')
+    reqs = ''
+    if REQUIREMENTS_BY_BLOCK.get(b['id']):
+        items = ''.join(f'<li><code>{e(r["id"])}</code> <small>{e(r["type"])}</small> {e(r["statement"])}</li>'
+                        for r in REQUIREMENTS_BY_BLOCK[b['id']])
+        reqs = f'<h4>Requirements</h4><ul class="candidates">{items}</ul>'
     tests = (f'<h4>Acceptance evidence</h4><p>{e(b["acceptance_tests"][0])}</p>'
              if b.get('acceptance_tests') else '')
     gap = (f'<h4>Missing or uncertain</h4><p>{e(b["known_gap"])}</p>' if b.get('known_gap') else '')
@@ -297,7 +308,7 @@ def block_card(b):
             f'<span class="tag gap">{e(STATUS_LABEL[b["status"]])}</span>'
             f'<span class="tag neutral">{e(CLASS_LABEL[b["classification"]])}</span></p>'
             f'<h3 class="card-title">{e(b["name"])}</h3><p class="reqs">Capability: {e(b["role"])}</p>'
-            f'<p>{e(b["purpose"])}</p>{spec_html}<div class="details">{contract}{sw}'
+            f'<p>{e(b["purpose"])}</p>{spec_html}<div class="details">{contract}{reqs}{sw}'
             f'<h4>Healthcare application</h4><p>{e(health["summary"])}</p><ul class="candidates">{extra}</ul>'
             f'{who}{tests}{gap}{rel}</div></article>')
 

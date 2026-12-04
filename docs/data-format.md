@@ -10,6 +10,7 @@ The catalogue is a set of canonical JSON records plus generated views. It is des
 | `data/software.json` | Independently identified software projects and artefacts. |
 | `data/who-dpi-h.json` | The twelve WHO DPI-H components and their candidate block mappings. |
 | `data/assessments.json` | Versioned evidence records. Currently empty: OCC has executed no assessments. |
+| `data/requirements.json` | Normative and informative requirements with stable `OCC-<BLOCK>-R<NNN>` identifiers. |
 | `data/gaps.json` | Prioritized gaps, referencing block identifiers and, where relevant, software identifiers. |
 | `data/catalogue.json` | **Generated** consolidated export. Do not edit. |
 | `data/legacy/catalogue-0.3.0.json` | Frozen input used by `tools/migrate_catalogue.py`. |
@@ -41,6 +42,14 @@ Required: `schema_version`, `id`, `name`, `kind`, `summary`, `homepage`, `licens
 - `licensing.classification`: `open-source`, `open-core`, `source-available`, `proprietary`, `unknown`. `open-source` requires a verified `spdx_expression` and `verified_at`.
 - `implementations[]` records the block mapping: `block_id`, `role`, `coverage`, versions and `evidence_ids`. Coverage and assessment provenance are separate.
 - `review.status`: `pending`, `reviewed`, `rejected`. Every record carries its limitations.
+
+## Requirements
+
+Requirements are separate from blocks and software. Each has `id`, `block_id`, `type`
+(`normative`/`informative`), `status`, `statement`, `rationale`, `source`, `verification` and, for
+OCC-specific normative requirements, `why_occ_specific`. Schema:
+[`schemas/requirement.schema.json`](../schemas/requirement.schema.json). The authoring template is
+[`docs/block-specification-template.md`](block-specification-template.md).
 
 ## Gaps
 

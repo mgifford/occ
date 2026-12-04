@@ -7,6 +7,7 @@
 - [Illustration comparison](compare.html): The same concepts as detailed SVG illustrations and as simplified flow diagrams.
 - [Capability catalogue](building-blocks.html): Normalized GovStack, healthcare-specific and proposed OCC building blocks.
 - [Software catalogue](software.html): Independently identified software records with licensing and limitations.
+- [Requirements JSON](data/requirements.json) and [block specification template](docs/block-specification-template.md): Stable requirement IDs and the twenty-section authoring format.
 - [Blocks JSON](data/blocks.json), [software JSON](data/software.json), [WHO DPI-H mapping](data/who-dpi-h.json): Canonical machine-readable records.
 - [Consolidated catalogue](data/catalogue.json): Generated export of blocks, software and WHO mappings.
 - [EHRbase reference note](docs/reference-implementations/ehrbase.md) and [DHIS2 reference note](docs/reference-implementations/dhis2.md): verified facts, limitations and execution status.
