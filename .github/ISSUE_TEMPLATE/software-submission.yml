@@ -1,0 +1,66 @@
+name: Software record submission
+description: Propose a software project or correct an existing record.
+title: "[software] "
+labels: ["catalogue"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for contributing. OCC never treats a submission as verified automatically. If a fact is unknown, say so rather than guessing.
+  - type: input
+    id: name
+    attributes:
+      label: Project name
+      placeholder: e.g. EHRbase
+    validations:
+      required: true
+  - type: input
+    id: source
+    attributes:
+      label: Canonical website or repository
+      description: The upstream project source, not a vendor landing page where possible.
+      placeholder: https://github.com/owner/repo
+    validations:
+      required: true
+  - type: textarea
+    id: summary
+    attributes:
+      label: What the software is
+      description: Describe the actual artefact type (server, library, adapter, content) and its scope.
+    validations:
+      required: true
+  - type: input
+    id: blocks
+    attributes:
+      label: Building block identifiers
+      description: Comma-separated identifiers from data/blocks.json.
+      placeholder: lhr, terminology
+    validations:
+      required: true
+  - type: input
+    id: licence
+    attributes:
+      label: Licence evidence
+      description: SPDX identifier or a link to the licence file that applies to the relevant edition.
+      placeholder: Apache-2.0 — https://github.com/owner/repo/blob/main/LICENSE
+    validations:
+      required: true
+  - type: textarea
+    id: limitations
+    attributes:
+      label: Known limitations
+      description: Partial coverage, archived status, commercial editions, clinical or terminology restrictions.
+  - type: textarea
+    id: evidence
+    attributes:
+      label: Existing evidence
+      description: Public assessments, conformance reports or deployments. Do not claim OCC conformance or GovStack compliance without a source.
+  - type: checkboxes
+    id: confirm
+    attributes:
+      label: Confirmations
+      options:
+        - label: This submission contains no patient information, credentials or confidential material.
+          required: true
+        - label: I understand the record will be marked pending until a human review is completed.
+          required: true

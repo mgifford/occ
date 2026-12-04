@@ -97,3 +97,31 @@ if (swap) {
   });
   selectScenario(); swap.hidden = false;
 }
+
+// Progressive enhancement for the software catalogue: static records remain visible without it.
+const softwareFilters = document.querySelector('#software-filters');
+if (softwareFilters) {
+  const softwareQuery = document.querySelector('#search-software');
+  const licenceFilter = document.querySelector('#licence-filter');
+  const kindFilter = document.querySelector('#kind-filter');
+  const softwareCards = Array.from(document.querySelectorAll('.software-card'));
+  const softwareCount = document.querySelector('#software-count');
+  function filterSoftware() {
+    const term = softwareQuery.value.trim().toLocaleLowerCase();
+    let visible = 0;
+    for (const card of softwareCards) {
+      const matches = (!licenceFilter.value || card.dataset.licence === licenceFilter.value) &&
+        (!kindFilter.value || card.dataset.kind === kindFilter.value) &&
+        (!term || card.textContent.toLocaleLowerCase().includes(term));
+      card.hidden = !matches;
+      if (matches) visible += 1;
+    }
+    softwareCount.textContent = `${visible} of ${softwareCards.length} software records shown.` +
+      (visible === 0 ? ' Change your search or filters to see results.' : ' Only records marked open-source are treated as verified open source.');
+  }
+  softwareQuery.addEventListener('input', filterSoftware);
+  licenceFilter.addEventListener('change', filterSoftware);
+  kindFilter.addEventListener('change', filterSoftware);
+  softwareFilters.hidden = false;
+  filterSoftware();
+}

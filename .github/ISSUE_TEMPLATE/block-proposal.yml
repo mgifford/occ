@@ -1,0 +1,57 @@
+name: Building block proposal
+description: Propose a missing capability or correct a GovStack, WHO DPI-H or openEHR mapping.
+title: "[block] "
+labels: ["catalogue", "building-block"]
+body:
+  - type: input
+    id: name
+    attributes:
+      label: Proposed block name
+    validations:
+      required: true
+  - type: dropdown
+    id: category
+    attributes:
+      label: Category
+      options:
+        - Shared public infrastructure
+        - Healthcare-specific infrastructure
+        - Proposed OCC capability
+    validations:
+      required: true
+  - type: textarea
+    id: purpose
+    attributes:
+      label: Responsibility
+      description: What capability does this block provide, and what is explicitly out of scope?
+    validations:
+      required: true
+  - type: textarea
+    id: healthcare
+    attributes:
+      label: Healthcare application
+      description: How does this apply to care delivery, clinical information or health governance?
+    validations:
+      required: true
+  - type: input
+    id: upstream
+    attributes:
+      label: Upstream specification
+      description: Official specification URL and version, if one exists.
+  - type: textarea
+    id: relationships
+    attributes:
+      label: Related blocks and standards
+      description: Existing block identifiers, WHO DPI-H components, standards or dependencies.
+  - type: textarea
+    id: gap
+    attributes:
+      label: What is missing today
+      description: Why is the existing coverage insufficient?
+  - type: checkboxes
+    id: confirm
+    attributes:
+      label: Confirmation
+      options:
+        - label: I understand OCC proposals are marked as proposed, not as established standards.
+          required: true

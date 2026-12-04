@@ -26,6 +26,7 @@ Do not switch Pages to "Deploy from a branch" unless you also remove that workfl
 
 ```zsh
 python3 tools/build.py
+python3 tools/check.py
 python3 -m http.server 8000
 ```
 
@@ -48,17 +49,19 @@ It runs axe-core on every page in closed and expanded states, checks reflow at 3
 
 - `index.html`: vision and guiding principles.
 - `architecture.html`: Existing standards, clinical modelling, federation, localization, AI.
-- `building-blocks.html`: capability-first catalogue, proposed contracts, candidates and evidence gaps.
+- `building-blocks.html`: capability-first catalogue of GovStack, healthcare-specific and proposed OCC blocks, with the software mapped to each.
+- `software.html`: software discovery view with licensing classification, block mappings, limitations and stable anchors.
 - `sandbox.html`: illustrative substitution planner and a proposed maternal/community care journey. It never calls a clinical system.
 - `assurance.html`: proposed conformance and evidence lifecycle.
 - `adoption.html`: three adoption pathways, staged coexistence with existing systems, government preparation, modular procurement and continuing supplier stewardship.
 - `gaps.html`: prioritized, provisional research and investment gaps.
 - `community.html`: LinkedIn feedback, provenance and references.
-- `data/catalogue.json` and `data/gaps.json`: editable source data; `data/scenarios.json` is generated from scenario definitions.
+- `data/blocks.json`, `data/software.json`, `data/who-dpi-h.json` and `data/assessments.json`: canonical records. `data/catalogue.json` is a generated consolidated export; `data/legacy/catalogue-0.3.0.json` is the frozen migration input.
+- `schemas/`: JSON Schemas for block, software and assessment records. `docs/data-format.md` documents the vocabularies and evidence rules; `CONTRIBUTING.md` explains submissions.
 - `assets/illustrations/`: nine SVG diagrams. Their alt text, captions and text equivalents live in `data/illustrations.json`, which `tools/build.py` reads; edit the JSON rather than the generated HTML. Where a concept existed earlier as a CSS flow diagram, that simpler version is kept in a disclosure beneath the illustration.
 - `compare.html`: side-by-side comparison of three illustrations and their simplified flow diagrams. Linked from those disclosures; not part of the main navigation.
 - `404.html`, `sitemap.xml` and `robots.txt`: GitHub Pages error page and discovery files. The 404 page uses absolute production URLs because it is served from arbitrary paths.
-- `tools/build.py`: site generator. `tools/check.py` verifies local links, one `h1` per page, image alternatives and that every illustration is used exactly once. `assets/`: CSS, brand mark and progressive enhancement.
+- `tools/build.py`: site generator. `tools/check.py` verifies local links, headings, image alternatives, illustration and sitemap coverage. `tools/validate_catalogue.py` checks identifiers, references, licensing evidence and GovStack/WHO coverage; `tools/migrate_catalogue.py` is the reproducible one-time migration. `assets/`: CSS, brand mark and progressive enhancement.
 
 ## Evidence policy
 

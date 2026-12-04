@@ -1,0 +1,27 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://mgifford.github.io/occ/schemas/assessment.schema.json",
+  "title": "OCC conformance evidence record",
+  "description": "Versioned evidence about a software release against a block and specification. OCC has not executed any assessment yet; the collection is empty.",
+  "type": "object",
+  "required": ["id", "software_id", "software_version", "block_id", "specification", "assessment_type", "result", "limitations"],
+  "properties": {
+    "id": {"type": "string", "pattern": "^[a-z0-9][a-z0-9-]*$"},
+    "software_id": {"type": "string"},
+    "software_version": {"type": ["string", "null"]},
+    "block_id": {"type": "string"},
+    "specification": {
+      "type": "object",
+      "required": ["name", "url"],
+      "properties": {"name": {"type": "string"}, "version": {"type": ["string", "null"]}, "url": {"type": "string", "format": "uri"}}
+    },
+    "assessment_type": {"enum": ["vendor-self-assessment", "govstack-assessment", "independent-conformance-testing", "deployment-demonstration", "api-test", "manual-technical-review", "security-assessment", "accessibility-evaluation", "clinical-validation", "data-portability-exercise", "component-substitution-exercise", "operational-resilience-test", "environmental-sustainability-evaluation", "proposed-test"]},
+    "assessor": {"type": ["string", "null"]},
+    "assessment_date": {"type": ["string", "null"]},
+    "requirements": {"type": "array", "items": {"type": "string"}},
+    "test_method": {"type": ["string", "null"]},
+    "result": {"enum": ["pass", "fail", "partial", "not-tested", "not-applicable", "inconclusive"]},
+    "artifacts": {"type": "array", "items": {"type": "string"}},
+    "limitations": {"type": "array", "items": {"type": "string"}}
+  }
+}

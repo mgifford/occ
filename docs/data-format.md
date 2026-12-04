@@ -1,0 +1,55 @@
+# Catalogue data format (version 1.0)
+
+The catalogue is a set of canonical JSON records plus generated views. It is designed to be readable, diffable and validatable with the Python standard library.
+
+## Canonical files
+
+| File | Role |
+| --- | --- |
+| `data/blocks.json` | Building blocks: shared public infrastructure, healthcare-specific infrastructure and proposed OCC capabilities. |
+| `data/software.json` | Independently identified software projects and artefacts. |
+| `data/who-dpi-h.json` | The twelve WHO DPI-H components and their candidate block mappings. |
+| `data/assessments.json` | Versioned evidence records. Currently empty: OCC has executed no assessments. |
+| `data/gaps.json` | Prioritized gaps, referencing block identifiers. |
+| `data/catalogue.json` | **Generated** consolidated export. Do not edit. |
+| `data/legacy/catalogue-0.3.0.json` | Frozen input used by `tools/migrate_catalogue.py`. |
+
+Schemas: [`schemas/block.schema.json`](../schemas/block.schema.json), [`schemas/software.schema.json`](../schemas/software.schema.json), [`schemas/assessment.schema.json`](../schemas/assessment.schema.json).
+
+## Identifiers
+
+Identifiers are lowercase ASCII, hyphenated and stable. Existing OCC block identifiers are preserved (`lhr`, `exchange`, `registry`). GovStack blocks use the `govstack-` prefix. WHO components use readable slugs such as `client-registry`.
+
+Software identifiers are derived from the project name. They are independent of block membership and must not change when mappings change.
+
+## Building block record
+
+Required: `id`, `name`, `category`, `origin`, `status`, `kind`, `purpose`, `healthcare_application`, `related_blocks`, `who_components`, `sources`, `software_ids`.
+
+- `category`: `shared-public-infrastructure`, `healthcare-specific-infrastructure`, `proposed-occ-capability`.
+- `origin`: `govstack`, `who`, `openEHR`, `HL7`, `SNOMED CT`, `occ`.
+- `status`: `required-foundation`, `occ-proposed`, `upstream-specification`.
+- `kind`: `building-block` or `shared-baseline`. A baseline is not an independently deployable block.
+- `specifications[]`: organization, URL, version, maturity and `checked_at`. A null version or `unknown` maturity means it was not verified — not that it does not exist.
+- `software_ids` is computed from the software records; the validator checks it matches.
+
+## Software record
+
+Required: `schema_version`, `id`, `name`, `kind`, `summary`, `homepage`, `licensing`, `implementations`, `sources`, `review`.
+
+- `kind` distinguishes a deployable implementation from a library, adapter, tooling, content or specification resource. A FHIR SDK is not a FHIR server.
+- `licensing.classification`: `open-source`, `open-core`, `source-available`, `proprietary`, `unknown`. `open-source` requires a verified `spdx_expression` and `verified_at`.
+- `implementations[]` records the block mapping: `block_id`, `role`, `coverage`, versions and `evidence_ids`. Coverage and assessment provenance are separate.
+- `review.status`: `pending`, `reviewed`, `rejected`. Every record carries its limitations.
+
+## Assessments
+
+An assessment links one software release to one block and specification, with an assessment type, method, result (`pass`, `fail`, `partial`, `not-tested`, `not-applicable`, `inconclusive`), artifacts and limitations. OCC does not generate results; the collection stays empty until real evidence exists.
+
+## Generated export and compatibility
+
+`data/catalogue.json` is rebuilt by `tools/build.py`. It keeps the legacy fields (`group`, `role`, `contract`, `test`, `gap`) for the original fifteen blocks so existing readers do not break, and adds the normalized structures. Its `schema_version` is `1.0.0`.
+
+## Validation
+
+`tools/validate_catalogue.py` checks identifier uniqueness, references, enums, licensing evidence, GovStack (14) and WHO (12) coverage, software-to-block consistency and export freshness. `tools/check.py` runs it alongside the site checks.

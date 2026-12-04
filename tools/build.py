@@ -6,16 +6,31 @@ from html import escape as e
 import re
 
 ROOT = Path(__file__).resolve().parents[1]
-CAT = json.loads((ROOT/'data/catalogue.json').read_text())
+BLOCKS = json.loads((ROOT/'data/blocks.json').read_text())
+SOFTWARE = json.loads((ROOT/'data/software.json').read_text())
+WHO_COMPONENTS = json.loads((ROOT/'data/who-dpi-h.json').read_text())
+BLOCKS_BY_ID = {b['id']: b for b in BLOCKS}
+SOFTWARE_BY_ID = {s['id']: s for s in SOFTWARE}
+WHO_BY_ID = {w['id']: w for w in WHO_COMPONENTS}
 GAPS = json.loads((ROOT/'data/gaps.json').read_text())
-NAV = [('Vision','index.html'),('Adoption','adoption.html'),('Architecture','architecture.html'),('Building blocks','building-blocks.html'),('Sandbox','sandbox.html'),('Assurance','assurance.html'),('Gaps','gaps.html'),('Community','community.html')]
+NAV = [('Vision','index.html'),('Adoption','adoption.html'),('Architecture','architecture.html'),('Building blocks','building-blocks.html'),('Software','software.html'),('Sandbox','sandbox.html'),('Assurance','assurance.html'),('Gaps','gaps.html'),('Community','community.html')]
 LINKEDIN = 'https://www.linkedin.com/in/mgifford/'
 WHO = 'https://worldhealthorganization.github.io/smart-ra/en/dpi-h-ra/'
 GOV = 'https://specs.govstack.global/architecture'
 OPEN = 'https://specifications.openehr.org/'
 FHIR = 'https://hl7.org/fhir/'
 SNOMED = 'https://www.snomed.org/'
-FOUNDATION = CAT['foundation']
+FOUNDATION = {
+    'clinical_information': {'standard': 'openEHR', 'role': 'required OCC clinical foundation',
+                             'replace_standard': False, 'implementation_choice': True,
+                             'source': 'https://specifications.openehr.org/'},
+    'exchange': {'standard': 'HL7 FHIR',
+                 'role': 'complementary health information exchange and application integration',
+                 'source': 'https://hl7.org/fhir/'},
+    'clinical_terminology': {'standard': 'SNOMED CT',
+                             'role': 'complementary clinical terminology and bindings; other code systems as required',
+                             'source': 'https://www.snomed.org/', 'licensing': 'https://www.snomed.org/get-snomed'},
+}
 
 def link(url, text): return f'<a href="{e(url,quote=True)}">{e(text)}</a>'
 def btn(url, text, secondary=False): return f'<a class="btn{" secondary" if secondary else ""}" href="{e(url,quote=True)}">{e(text)}</a>'
@@ -107,12 +122,154 @@ compare_body += section('Where they appear','<p>Each illustration is the primary
 page('compare.html','Two views of one concept','Compare the detailed SVG illustrations with the simplified CSS flow diagrams drawn from the same content.',compare_body)
 
 # Building block catalogue
-cards=[]
-for b in CAT['blocks']:
-    candidates=''.join(f'<li>{link(c["url"],c["name"])}<small>{e(c["note"])}</small></li>' for c in b['candidates'])
-    cards.append(f'''<article class="card block-card" id="{b['id']}" data-group="{e(b['group'],quote=True)}"><p class="statusline"><span class="tag neutral">{e(b['group'])}</span><span class="tag gap">{e(b['status'])}</span></p><h3 class="card-title">{e(b['name'])}</h3><p class="reqs">Capability: {e(b['role'])}</p><p>{e(b['purpose'])}</p><div class="details"><h4>Existing standards and proposed integration profile</h4><p>{e(b['contract'])}</p><h4>Candidate implementations / tools</h4><ul class="candidates">{candidates}</ul><h4>Evidence needed for a swap</h4><p>{e(b['test'])}</p><h4>Missing or uncertain</h4><p>{e(b['gap'])}</p><p class="small"><a href="{e(b['source'],quote=True)}" aria-label="Reference for {e(b['name'],quote=True)}">Reference</a></p></div></article>''')
-filters='''<div class="filters" id="catalogue-filters" hidden><div class="field"><label for="search-blocks">Search capabilities or software</label><input type="search" id="search-blocks" placeholder="e.g. FHIR or clinical models"></div><div class="field"><label for="group-filter">Capability group</label><select id="group-filter"><option value="">All groups</option><option>Clinical foundation</option><option>Exchange and trust</option><option>Care delivery</option><option>Health system services</option></select></div></div><p class="small" id="catalogue-count" role="status">15 proposed capability groups and blocks.</p>'''
-page('building-blocks.html','Building blocks','Explore the proposed contracts, candidate implementations, evidence required and unresolved gaps.',head('Choose capabilities, not products','A block describes a responsibility and an interface. openEHR is the required clinical foundation; candidate products implement or extend it. FHIR and SNOMED CT are complementary standards, not alternative clinical foundations.','Building blocks')+section('Capability catalogue',callout('<p><strong>Evidence status:</strong> All OCC combinations are untested. The listed projects are research candidates, not approved suppliers or certified DPGs. Some are complementary tools rather than alternatives, and some have commercial or source-available restrictions. Verify licences, versions, profiles and governance. Preserve openEHR clinical models and SNOMED CT bindings in every applicable comparison.</p>',True)+filters+grid(cards,'two')+'<p class="small">'+link('data/catalogue.json','Download the structured catalogue (JSON)')+'</p>','The catalogue brings together health-specific and shared government capabilities. Each entry references existing standards and candidate implementations; OCC does not define new competing standards. Not all capabilities have credible replacement pairs.')+section('Do not confuse compatibility with interchangeability','<p>For a real replacement, compare exact versions, profile support, operations, migration and rollback. A terminology service may share some FHIR operations with another while using different code-system versions or content licences. An identity provider may support OIDC without implementing clinical authorization.</p><div class="actions">'+btn('sandbox.html','Explore swap scenarios')+btn('gaps.html','View missing capabilities',True)+'</div>',cls='tinted'),True)
+CATEGORY_LABEL = {
+    'shared-public-infrastructure': 'Shared public infrastructure',
+    'healthcare-specific-infrastructure': 'Healthcare-specific infrastructure',
+    'proposed-occ-capability': 'Proposed OCC capabilities',
+}
+STATUS_LABEL = {
+    'required-foundation': 'Required foundation',
+    'occ-proposed': 'OCC proposal',
+    'upstream-specification': 'Upstream specification',
+}
+def block_card(b):
+    spec = (b.get('specifications') or [None])[0]
+    spec_html = ''
+    if spec:
+        spec_html = (f'<p class="small">Specification: {link(spec["url"], spec["organization"])} · '
+                     f'{e(spec.get("version") or "version not verified")} · '
+                     f'{e(spec.get("maturity") or "maturity unknown")}</p>')
+    if b['software_ids']:
+        sw = ('<h4>Software identified</h4><ul class="candidates">' + ''.join(
+            f'<li><a href="software.html#{sid}">{e(SOFTWARE_BY_ID[sid]["name"])}</a> '
+            f'<small>{e(SOFTWARE_BY_ID[sid]["licensing"]["classification"])}</small></li>'
+            for sid in b['software_ids']) + '</ul>')
+    else:
+        sw = ('<h4>Software identified</h4><p>None in this draft. This records a gap; it does not claim that no '
+              'implementation exists.</p>')
+    who = ''
+    if b['who_components']:
+        who = ('<h4>WHO DPI-H components</h4><ul class="candidates">' + ''.join(
+            f'<li>{e(WHO_BY_ID[w]["name"])}</li>' for w in b['who_components']) + '</ul>')
+    rel = ''
+    if b['related_blocks']:
+        rel = ('<p class="small">Related blocks: ' + ' · '.join(
+            link('building-blocks.html#' + r, BLOCKS_BY_ID[r]['name']) for r in b['related_blocks']) + '</p>')
+    contract = (f'<h4>Proposed capability contract</h4><p>{e(b["capability_contract"])}</p>'
+                if b.get('capability_contract') else '')
+    tests = (f'<h4>Acceptance evidence</h4><p>{e(b["acceptance_tests"][0])}</p>'
+             if b.get('acceptance_tests') else '')
+    gap = (f'<h4>Missing or uncertain</h4><p>{e(b["known_gap"])}</p>' if b.get('known_gap') else '')
+    health = b['healthcare_application']
+    extra = ''.join(f'<li>{e(x)}</li>' for x in health['additional_requirements'])
+    return (f'<article class="card block-card" id="{b["id"]}" data-group="{b["category"]}">'
+            f'<p class="statusline"><span class="tag neutral">{e(CATEGORY_LABEL[b["category"]])}</span>'
+            f'<span class="tag gap">{e(STATUS_LABEL[b["status"]])}</span></p>'
+            f'<h3 class="card-title">{e(b["name"])}</h3><p class="reqs">Capability: {e(b["role"])}</p>'
+            f'<p>{e(b["purpose"])}</p>{spec_html}<div class="details">{contract}{sw}'
+            f'<h4>Healthcare application</h4><p>{e(health["summary"])}</p><ul class="candidates">{extra}</ul>'
+            f'{who}{tests}{gap}{rel}</div></article>')
+
+cards = [block_card(b) for b in BLOCKS]
+
+def who_row(w):
+    mapped = ' · '.join(link('building-blocks.html#' + b, BLOCKS_BY_ID[b]['name']) for b in w['block_ids'])
+    return f'<tr><th scope="row">{e(w["name"])}</th><td>{e(w["summary"])}</td><td>{mapped}</td></tr>'
+who_table = ('<div class="tablewrap" tabindex="0" role="region" aria-label="WHO DPI-H components and mapped blocks">'
+             '<table><caption>WHO DPI-H components and candidate OCC block mappings</caption>'
+             '<thead><tr><th scope="col">Component</th><th scope="col">Purpose</th><th scope="col">Mapped blocks</th></tr></thead><tbody>'
+             + ''.join(who_row(w) for w in WHO_COMPONENTS) + '</tbody></table></div>')
+
+filters = ('''<div class="filters" id="catalogue-filters" hidden><div class="field">'''
+           '''<label for="search-blocks">Search capabilities, specifications or software</label>'''
+           '''<input type="search" id="search-blocks" placeholder="e.g. FHIR, consent or registry"></div>'''
+           '''<div class="field"><label for="group-filter">Architectural category</label><select id="group-filter">'''
+           '''<option value="">All categories</option>'''
+           '''<option value="shared-public-infrastructure">Shared public infrastructure</option>'''
+           '''<option value="healthcare-specific-infrastructure">Healthcare-specific infrastructure</option>'''
+           '''<option value="proposed-occ-capability">Proposed OCC capabilities</option></select></div></div>'''
+           f'<p class="small" id="catalogue-count" role="status">{len(BLOCKS)} building blocks: 14 GovStack '
+           '''capabilities, 15 healthcare and OCC blocks and one shared architecture baseline.</p>''')
+page('building-blocks.html', 'Building blocks',
+     'Explore the normalized catalogue of shared, healthcare-specific and proposed OCC capabilities.',
+     head('Choose capabilities, not products',
+          'A block describes a responsibility and an interface. GovStack provides reusable shared infrastructure; WHO DPI-H and openEHR inform the healthcare layer; OCC proposes what is missing. openEHR remains the required clinical foundation.',
+          'Building blocks') +
+     section('Capability catalogue',
+             callout('<p><strong>Evidence status:</strong> All OCC combinations are untested. GovStack specifications are upstream references, not OCC certifications. The listed projects are research candidates, not approved suppliers or certified DPGs. Some are complementary tools rather than alternatives, and some have commercial or source-available restrictions. Verify licences, versions, profiles and governance. Preserve openEHR clinical models and SNOMED CT bindings in every applicable comparison.</p>', True) +
+             filters + grid(cards, 'two') +
+             '<p class="small">' + link('data/catalogue.json', 'Download the consolidated catalogue (JSON)') + ' · ' +
+             link('data/who-dpi-h.json', 'WHO DPI-H mapping (JSON)') + '</p>',
+             'Every record states its origin, specification reference, healthcare application and the software identified so far. Missing software is recorded as a gap rather than filled with a plausible-looking example.') +
+     section('Do not confuse compatibility with interchangeability',
+             '<p>For a real replacement, compare exact versions, profile support, operations, migration and rollback. A terminology service may share some FHIR operations with another while using different code-system versions or content licences. An identity provider may support OIDC without implementing clinical authorization.</p><div class="actions">' +
+             btn('sandbox.html', 'Explore swap scenarios') + btn('software.html', 'Browse the software catalogue') + btn('gaps.html', 'View missing capabilities', True) + '</div>', cls='tinted') + section('WHO DPI-H components', who_table, 'All twelve components from the WHO DPI-H reference architecture are mapped to candidate OCC blocks. These are investigation leads, not verified equivalence claims.', cls='white'), True)
+
+# Software catalogue
+LICENCE_ORDER = ['open-source', 'open-core', 'source-available', 'proprietary', 'unknown']
+KIND_ORDER = ['clinical-data-repository', 'fhir-server', 'terminology-service', 'identity-provider',
+              'authorization-engine', 'application', 'server', 'library', 'adapter', 'tooling',
+              'workflow-engine', 'ai-runtime', 'registry', 'analysis-tool', 'infrastructure',
+              'clinical-modelling-asset', 'specification-resource']
+def software_card(s):
+    lic = s['licensing']
+    spdx = lic['spdx_expression'] or 'licence not verified'
+    impl = ''.join(
+        f'<li>{link("building-blocks.html#" + i["block_id"], BLOCKS_BY_ID[i["block_id"]]["name"])} '
+        f'<small>{e(i["role"])}, coverage {e(i["coverage"])}</small></li>' for i in s['implementations'])
+    repos = ''.join(f'<li>{link(r["url"], r["url"].replace("https://github.com/", "github.com/"))}</li>' for r in s['repositories'])
+    std = ''.join(f'<li>{link(x["url"], x["name"])}</li>' for x in s['standards'])
+    limits = ''.join(f'<li>{e(x)}</li>' for x in s['review']['limitations'])
+    std_html = f'<h4>Standards</h4><ul class="candidates">{std}</ul>' if std else ''
+    repos_html = f'<h4>Source repository</h4><ul class="candidates">{repos}</ul>' if repos else ''
+    return (f'<article class="card block-card software-card" id="{s["id"]}" data-licence="{lic["classification"]}" data-kind="{s["kind"]}">'
+            f'<p class="statusline"><span class="tag neutral">{e(s["kind"])}</span>'
+            f'<span class="tag gap">{e(lic["classification"])}</span></p>'
+            f'<h3 class="card-title">{e(s["name"])}</h3><p>{e(s["summary"])}</p>'
+            f'<p class="small">Licence: {e(spdx)} · Review: {e(s["review"]["status"])}</p>'
+            f'<div class="details"><h4>Building blocks supported</h4><ul class="candidates">{impl}</ul>'
+            f'{std_html}{repos_html}'
+            f'<h4>Limitations</h4><ul class="candidates">{limits}</ul>'
+            f'<h4>Homepage</h4><p class="small">{link(s["homepage"], s["homepage"])}</p></div></article>')
+
+software_cards = [software_card(s) for s in SOFTWARE]
+kinds = [k for k in KIND_ORDER if any(s['kind'] == k for s in SOFTWARE)]
+licences = [l for l in LICENCE_ORDER if any(s['licensing']['classification'] == l for s in SOFTWARE)]
+software_filters = (
+    '<div class="filters" id="software-filters" hidden><div class="field">'
+    '<label for="search-software">Search software, standards or blocks</label>'
+    '<input type="search" id="search-software" placeholder="e.g. FHIR, terminology or repository"></div>'
+    '<div class="field"><label for="licence-filter">Licensing classification</label><select id="licence-filter">'
+    '<option value="">All classifications</option>' +
+    ''.join(f'<option value="{l}">{l}</option>' for l in licences) + '</select></div>'
+    '<div class="field"><label for="kind-filter">Software type</label><select id="kind-filter">'
+    '<option value="">All types</option>' +
+    ''.join(f'<option value="{k}">{k}</option>' for k in kinds) + '</select></div></div>'
+    f'<p class="small" id="software-count" role="status">{len(SOFTWARE)} software records. '
+    'Only records marked open-source are treated as verified open source.</p>')
+page('software.html', 'Software catalogue',
+     'Discover open source and candidate implementations for shared, healthcare-specific and OCC building blocks.',
+     head('Software is separate from the capability',
+          'A building block defines a responsibility; software implements it. One project may support several blocks, and one block may have competing implementations. Licensing, evidence and limitations are recorded per project.',
+          'Software') +
+     section('Open software catalogue',
+             callout('<p><strong>Not an endorsement or assessment.</strong> Records combine upstream sources with an OCC review note. An open-source licence does not establish clinical suitability, GovStack compliance or DPG recognition. Unknown values mean the fact was not verified, not that it is absent.</p>', True) +
+             software_filters + grid(software_cards, 'two') +
+             '<p class="small">' + link('data/software.json', 'Download software records (JSON)') + ' · ' +
+             link('data/catalogue.json', 'Consolidated catalogue (JSON)') + '</p>',
+             'Filtering is a progressive enhancement; every record is present in the static page. Each project has a stable anchor so building block records can link to it directly.') +
+     section('How records are classified',
+             grid([card('Open-source', '<p>An OSI-approved licence verified against the upstream project. This is the primary discovery filter, not a claim of clinical fitness.</p>'),
+                   card('Open-core and source-available', '<p>Some components are open while editions, modules or production use are restricted. They remain visible but are excluded from the verified open-source filter.</p>'),
+                   card('Unknown', '<p>The licence or upstream repository could not be verified at the research snapshot. Treat the record as a lead, not a recommendation.</p>')]) +
+             '<p>Evidence is tracked separately from software descriptions. No assessment has been executed, so no results are shown.</p>',
+             cls='tinted') +
+     section('Submit or correct a record',
+             '<p>The catalogue is maintained through GitHub issues and pull requests. Submissions need a name, canonical source, short description, relevant blocks, licensing evidence and known limitations.</p><div class="actions">' +
+             btn('https://github.com/mgifford/occ/blob/main/CONTRIBUTING.md', 'Read the contribution guide') +
+             btn('https://github.com/mgifford/occ/issues/new/choose', 'Open a submission', True) + '</div>'),
+     True)
+
 
 # Sandbox
 scenarios=[('record','openEHR repository implementation','Same required openEHR clinical model, independent repository products','EHRbase','CaboLabs EHRServer','Pinned openEHR REST, RM, ADL/OPT and AQL; same approved models and terminology bindings','Compare validated templates and AQL results; preserve version history, composition identity and provenance; verify migration and rollback.','Candidate replacement only. Swap repository products, never the openEHR clinical foundation. API versions and full-history migration may differ.'),('fhir','FHIR service','One FHIR exchange profile, two servers; openEHR remains the clinical foundation','HAPI FHIR','Medplum','Pinned FHIR version, profile and CapabilityStatement','Run read/search/transaction tests with the same synthetic referral and observation; verify authorization, extensions and supported operations.','Candidate replacement only. Server capabilities, search behaviour and operational features differ.'),('terminology','Terminology server','Same licensed SNOMED CT edition and bindings, independent services','Snowstorm','Open Concept Lab','FHIR terminology operations and identical licensed SNOMED CT editions, extensions and other required code-system releases','Check $lookup, $validate-code and $expand outputs, versioning, filters and local language handling.','Overlap in operations, not full interchangeability. Keep clinical codes and meaning; verify legal access to content and licences.'),('identity','Identity provider','Same application sign-in, different providers','Keycloak','Authentik','OIDC discovery, token claims, OAuth flow and client registration','Test sign-in, token validation, expiry, role mappings, revocation and logout. Test clinical authorization separately.','Protocol-level candidate. A login provider does not enforce health-data permissions.'),('ai','Optional inference','Same bounded assistance task, alternate runtime','llama.cpp','LocalAI','Pinned inference API and structured output schema; scoped tools','Run the same evidence-grounded summarization and abstention fixtures; test forbidden access, leakage and resources. Disable AI entirely.','Inference interface compatibility is not model equivalence or clinical approval.')]
@@ -133,7 +290,7 @@ assurance=[('Interface conformance','Versioned specifications, OpenAPI contracts
 page('assurance.html','Assurance and evidence','Test the capability, the integration and the institution separately.',head('Interoperability is a claim. Evidence makes it credible.','OCC proposes independent verification with explicit scope and version. A product label, licence or registry entry cannot substitute for a safe and usable clinical service.','Assurance')+section('What to verify',grid([card(e(t),f'<p>{e(d)}</p>') for t,d in assurance],'two')+illus('05-repository-independence.svg'))+section('A requirement should lead to a test',figure(block('Clinical or service requirement','What outcome must the health system provide?','shared')+arrow()+block('Versioned implementation profile','Existing specifications · versions · required behaviour')+arrow()+f'<div class="diagram-grid two">{block("Observable evidence","API and workflow tests")}{block("Auditable evidence","Governance, code and operational review")}</div>'+arrow()+block('Versioned evidence bundle','Implementation versions · test fixtures · results · limitations','accent')+arrow()+block('Procurement and clinical acceptance','Independent assessment and accountable decision','shared'),'Proposed traceability mechanism informed by GovSpecs 2.0. Requirements and tests should have stable IDs.')+'<p>'+link('https://govstack.global/news/govstack-2-0-0-core-specifications-are-live-heres-the-rollout-and-alignment-plan/','GovSpecs 2.0 framework')+' · '+link('https://developer.openehr.org/conformance/','openEHR conformance resources')+' · '+link('https://inferno-framework.github.io/','Inferno FHIR testing')+'</p><p>Veredictum is an independent openEHR testing instrument. Its reports are not official openEHR certification; assess tool version, test independence, scope and results. No OCC test results exist yet.</p>',cls='white')+section('Separate decisions, separate evidence',grid([card('Product maturity and DPG recognition','<p>Assess the core solution’s licence, governance, roadmap, maintenance and applicable DPG criteria. Recognition is not local clinical approval.</p>'),card('Supplier stewardship','<p>Assess funded maintainers, actual contributions, maintenance capability, knowledge transfer and ability to support the relevant projects. Avoid raw commit-count incentives.</p>'),card('Institutional readiness','<p>Assess architecture ownership, legal authority, community governance, clinical assurance, procurement capacity and sustainable budgets.</p>')]),cls='tinted')+section('Proposed evidence record','<div class="tablewrap" tabindex="0" role="region" aria-label="Evidence record fields"><table><caption>Illustrative evidence schema</caption><thead><tr><th scope="col">Field</th><th scope="col">Meaning</th></tr></thead><tbody>'+''.join(f'<tr><th scope="row">{e(a)}</th><td>{e(b)}</td></tr>' for a,b in [('Requirement ID and version','The exact requirement evaluated.'),('Component / profile / version','Implementation and applicable normative references.'),('Test method and fixtures','Reproducible inputs; synthetic data only for public test artifacts.'),('Result','Pass, fail, not tested or not applicable with justification.'),('Assessor and date','Evidence origin and independence.'),('Exceptions and limitations','Unsupported operations, deviations, unresolved risks.'),('Artifact references','Logs, configuration, test scripts and review records; protect sensitive information.')])+'</tbody></table></div><p>Do not publish patient data, credentials, confidential security details or community-restricted knowledge as test evidence.</p>'))
 
 # Gaps
-blocks_by_id={x['id']:x for x in CAT['blocks']}
+blocks_by_id=BLOCKS_BY_ID
 gap_cards=[]
 for g in GAPS['items']:
     references=' · '.join(link('building-blocks.html#'+k,blocks_by_id[k]['name']) for k in g['blocks'])

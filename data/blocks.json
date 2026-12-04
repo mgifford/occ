@@ -1,0 +1,1395 @@
+[
+  {
+    "id": "workflow",
+    "name": "Care coordination and decision support",
+    "category": "healthcare-specific-infrastructure",
+    "origin": "occ",
+    "status": "occ-proposed",
+    "kind": "building-block",
+    "group": "Care delivery",
+    "role": "Computable Decision Support Engine; point-of-service applications",
+    "purpose": "Support multidisciplinary care plans, reminders and clinically governed decision support without embedding care pathways in one application.",
+    "capability_contract": "openEHR Task Planning, FHIR CarePlan/Task, WHO SMART assets, CQL and/or CDS Hooks as appropriate; operational workflow contract.",
+    "acceptance_tests": [
+      "Execute approved care-pathway scenarios, preserve clinical rationale and responsible professional sign-off; compare rule results with clinical fixtures."
+    ],
+    "known_gap": "Portable execution of clinical workflows and care plans with safety review and auditable exceptions.",
+    "healthcare_application": {
+      "summary": "Care coordination, task management and computable clinical decision support.",
+      "additional_requirements": [
+        "Clinical safety constraints",
+        "Decision-support explainability",
+        "Audit"
+      ]
+    },
+    "specifications": [
+      {
+        "organization": "OCC",
+        "url": "https://specifications.openehr.org/releases/PROC/latest/task_planning.html",
+        "version": null,
+        "maturity": "draft",
+        "checked_at": "2026-12-04",
+        "note": "Legacy OCC source reference; upstream version not re-verified."
+      }
+    ],
+    "related_blocks": [
+      "govstack-workflow",
+      "workspace"
+    ],
+    "who_components": [
+      "computable-decision-support-engine"
+    ],
+    "sources": [
+      {
+        "url": "https://specifications.openehr.org/releases/PROC/latest/task_planning.html",
+        "role": "legacy-occ-reference"
+      }
+    ],
+    "software_ids": [
+      "cql-engine",
+      "flowable"
+    ]
+  },
+  {
+    "id": "models",
+    "name": "Clinical knowledge and models",
+    "category": "healthcare-specific-infrastructure",
+    "origin": "openEHR",
+    "status": "occ-proposed",
+    "kind": "building-block",
+    "group": "Clinical foundation",
+    "role": "Logical Information Model Repository (LIMR)",
+    "purpose": "Govern reusable openEHR archetypes, context-specific templates, SNOMED CT bindings and other applicable terminologies, guidelines, mappings and revisions as independent assets.",
+    "capability_contract": "Required openEHR ADL and OPT; complementary FHIR StructureDefinition and ImplementationGuide; stable identifiers, versions, terminology bindings and approval status.",
+    "acceptance_tests": [
+      "Resolve dependencies, validate models, export approved artifacts and translations, reconstruct a release in another tool."
+    ],
+    "known_gap": "Accessible, open, multi-standard clinical knowledge governance and portable authoring workflows.",
+    "healthcare_application": {
+      "summary": "Governed archetypes, templates and implementation guides that define clinical meaning.",
+      "additional_requirements": [
+        "Model governance and review",
+        "Template versioning",
+        "Terminology bindings"
+      ]
+    },
+    "specifications": [
+      {
+        "organization": "OCC",
+        "url": "https://developer.openehr.org/tooling/",
+        "version": null,
+        "maturity": "draft",
+        "checked_at": "2026-12-04",
+        "note": "Legacy OCC source reference; upstream version not re-verified."
+      }
+    ],
+    "related_blocks": [
+      "lhr",
+      "terminology"
+    ],
+    "who_components": [
+      "logical-information-model-repository"
+    ],
+    "sources": [
+      {
+        "url": "https://developer.openehr.org/tooling/",
+        "role": "legacy-occ-reference"
+      }
+    ],
+    "software_ids": [
+      "archie",
+      "fhir-ig-publisher",
+      "openehr-ckm-mirror"
+    ]
+  },
+  {
+    "id": "offline",
+    "name": "Community and offline care",
+    "category": "healthcare-specific-infrastructure",
+    "origin": "occ",
+    "status": "occ-proposed",
+    "kind": "building-block",
+    "group": "Care delivery",
+    "role": "Point-of-service applications; resilient service delivery",
+    "purpose": "Allow home visits, remote clinics and community health services to continue safely during unreliable connectivity.",
+    "capability_contract": "FHIR resources/SDC or openEHR templates with a documented offline data model, local storage security and sync conflict contract.",
+    "acceptance_tests": [
+      "Record encounters offline, restart a device, reconnect, reconcile concurrent changes and demonstrate no silent data loss."
+    ],
+    "known_gap": "Portable offline synchronization and reconciliation profiles, device security, local-language accessibility.",
+    "healthcare_application": {
+      "summary": "Community and offline care workflows with safe reconciliation.",
+      "additional_requirements": [
+        "Offline authorisation",
+        "Conflict resolution",
+        "Synchronisation evidence"
+      ]
+    },
+    "specifications": [
+      {
+        "organization": "OCC",
+        "url": "https://ohs.foundation/",
+        "version": null,
+        "maturity": "draft",
+        "checked_at": "2026-12-04",
+        "note": "Legacy OCC source reference; upstream version not re-verified."
+      }
+    ],
+    "related_blocks": [
+      "workspace",
+      "lhr"
+    ],
+    "who_components": [],
+    "sources": [
+      {
+        "url": "https://ohs.foundation/",
+        "role": "legacy-occ-reference"
+      }
+    ],
+    "software_ids": [
+      "community-health-toolkit",
+      "ohs-fhir-foundations"
+    ]
+  },
+  {
+    "id": "workspace",
+    "name": "Configurable clinical workspaces",
+    "category": "healthcare-specific-infrastructure",
+    "origin": "occ",
+    "status": "occ-proposed",
+    "kind": "building-block",
+    "group": "Care delivery",
+    "role": "Point-of-service applications (OCC extension)",
+    "purpose": "Enable healthcare teams to configure accessible, multilingual forms, views and workflows using governed clinical information models.",
+    "capability_contract": "Governed openEHR templates and APIs; FHIR SDC Questionnaires where appropriate with validated mappings to the openEHR foundation; portable form and workflow configuration is a proposed OCC contract.",
+    "acceptance_tests": [
+      "Configure two different care-team views for the same model, verify accessibility and languages, reuse a configuration in a second implementation."
+    ],
+    "known_gap": "Portable accessible clinical forms, no-code/low-code authoring and care-team workflows; common runtime contract missing.",
+    "healthcare_application": {
+      "summary": "Configurable, accessible point-of-service clinical workspaces.",
+      "additional_requirements": [
+        "Clinical safety",
+        "Accessibility (WCAG 2.2 AA)",
+        "Offline behaviour"
+      ]
+    },
+    "specifications": [
+      {
+        "organization": "OCC",
+        "url": "https://developer.openehr.org/tooling/",
+        "version": null,
+        "maturity": "draft",
+        "checked_at": "2026-12-04",
+        "note": "Legacy OCC source reference; upstream version not re-verified."
+      }
+    ],
+    "related_blocks": [
+      "lhr",
+      "workflow"
+    ],
+    "who_components": [],
+    "sources": [
+      {
+        "url": "https://developer.openehr.org/tooling/",
+        "role": "legacy-occ-reference"
+      }
+    ],
+    "software_ids": [
+      "lhc-forms",
+      "medblocks-ui",
+      "ohs-player"
+    ]
+  },
+  {
+    "id": "facility",
+    "name": "Facility and workforce registries",
+    "category": "healthcare-specific-infrastructure",
+    "origin": "occ",
+    "status": "occ-proposed",
+    "kind": "building-block",
+    "group": "Exchange and trust",
+    "role": "Health Facility Registry; Health Workforce Registry",
+    "purpose": "Discover approved facilities, services and practitioners, including credentials and active care relationships.",
+    "capability_contract": "Agreed FHIR Organization, Location, Practitioner and PractitionerRole profiles; registry ownership and identifier lifecycle.",
+    "acceptance_tests": [
+      "Resolve facility and practitioner references, verify current credential status and propagate changes to dependent services."
+    ],
+    "known_gap": "Common profile for authoritative records, professional authorization and local jurisdiction.",
+    "healthcare_application": {
+      "summary": "Facility, service and workforce registries with credential status.",
+      "additional_requirements": [
+        "Facility services and locations",
+        "Workforce credentials",
+        "Registry ownership"
+      ]
+    },
+    "specifications": [],
+    "related_blocks": [
+      "govstack-registries"
+    ],
+    "who_components": [
+      "health-facility-registry",
+      "health-workforce-registry"
+    ],
+    "sources": [
+      {
+        "url": "community.html#sources",
+        "role": "legacy-occ-reference"
+      }
+    ],
+    "software_ids": [
+      "gofr",
+      "ihris"
+    ]
+  },
+  {
+    "id": "benefits",
+    "name": "Health benefits and financing",
+    "category": "healthcare-specific-infrastructure",
+    "origin": "occ",
+    "status": "occ-proposed",
+    "kind": "building-block",
+    "group": "Health system services",
+    "role": "Benefits Package Registry",
+    "purpose": "Make benefit definitions, eligibility and financing rules usable by authorized healthcare services.",
+    "capability_contract": "Jurisdiction-specific benefit identifiers, eligibility rules and FHIR financial profiles where applicable; compatible payment interfaces.",
+    "acceptance_tests": [
+      "Check eligibility under a versioned local policy, reconcile a payment or claim, validate auditable changes to benefit definitions."
+    ],
+    "known_gap": "Portable benefits-policy models and tested national financing profiles.",
+    "healthcare_application": {
+      "summary": "Health benefits, coverage and financing rules.",
+      "additional_requirements": [
+        "Entitlement rules",
+        "Claims linkage",
+        "Appeals and audit"
+      ]
+    },
+    "specifications": [],
+    "related_blocks": [
+      "govstack-payments"
+    ],
+    "who_components": [
+      "benefits-package-registry"
+    ],
+    "sources": [
+      {
+        "url": "community.html#sources",
+        "role": "legacy-occ-reference"
+      }
+    ],
+    "software_ids": [
+      "openimis"
+    ]
+  },
+  {
+    "id": "exchange",
+    "name": "Health information exchange",
+    "category": "healthcare-specific-infrastructure",
+    "origin": "HL7",
+    "status": "occ-proposed",
+    "kind": "building-block",
+    "group": "Exchange and trust",
+    "role": "Cross-cutting interoperability and exchange",
+    "purpose": "Make approved information available across independent systems through FHIR; the OCC authoritative clinical foundation remains openEHR.",
+    "capability_contract": "FHIR R4 or another pinned version, CapabilityStatement, named profiles, SMART/OAuth authorization and agreed search and transaction behaviour.",
+    "acceptance_tests": [
+      "Repeat a referral, lab result exchange, search and denied access against each server; compare supported profiles and operations. Check that the originating openEHR clinical record and terminology bindings are preserved."
+    ],
+    "known_gap": "Profile-specific compatibility, identity reconciliation, consent enforcement and reliable cross-service exchange.",
+    "healthcare_application": {
+      "summary": "Standards-based clinical information exchange between independent systems.",
+      "additional_requirements": [
+        "FHIR profiles and operations",
+        "Clinical provenance",
+        "Purpose-specific authorisation"
+      ]
+    },
+    "specifications": [
+      {
+        "organization": "OCC",
+        "url": "https://hl7.org/fhir/",
+        "version": null,
+        "maturity": "draft",
+        "checked_at": "2026-12-04",
+        "note": "Legacy OCC source reference; upstream version not re-verified."
+      }
+    ],
+    "related_blocks": [
+      "govstack-information-mediator",
+      "mapping"
+    ],
+    "who_components": [],
+    "sources": [
+      {
+        "url": "https://hl7.org/fhir/",
+        "role": "legacy-occ-reference"
+      }
+    ],
+    "software_ids": [
+      "hapi-fhir",
+      "medplum"
+    ]
+  },
+  {
+    "id": "lhr",
+    "name": "Lifelong health record",
+    "category": "healthcare-specific-infrastructure",
+    "origin": "openEHR",
+    "status": "required-foundation",
+    "kind": "building-block",
+    "group": "Clinical foundation",
+    "role": "Lifelong Health Record (LHR)",
+    "purpose": "Preserve a person's longitudinal clinical information, provenance and version history in openEHR, independently of applications and repository vendors, across approved governance boundaries.",
+    "capability_contract": "Required OCC foundation: pinned openEHR RM, ADL/OPT, REST API and AQL; preserve clinical models and SNOMED CT bindings. FHIR profiles support exchange at the boundary.",
+    "acceptance_tests": [
+      "Load the same templates, execute common AQL queries, preserve composition identifiers, versions and provenance through migration; check authorization and downtime. Do not replace openEHR with a different clinical architecture."
+    ],
+    "known_gap": "Portable migration of complete record history; validated equivalence across implementations.",
+    "healthcare_application": {
+      "summary": "The required OCC clinical information foundation: an openEHR-based lifelong record.",
+      "additional_requirements": [
+        "openEHR Reference Model and AQL",
+        "Versioned clinical models",
+        "Repository substitution evidence"
+      ]
+    },
+    "specifications": [
+      {
+        "organization": "OCC",
+        "url": "https://developer.openehr.org/tooling/comparison-table/",
+        "version": null,
+        "maturity": "draft",
+        "checked_at": "2026-12-04",
+        "note": "Legacy OCC source reference; upstream version not re-verified."
+      }
+    ],
+    "related_blocks": [
+      "govstack-registries"
+    ],
+    "who_components": [
+      "lifelong-health-record"
+    ],
+    "sources": [
+      {
+        "url": "https://developer.openehr.org/tooling/comparison-table/",
+        "role": "legacy-occ-reference"
+      }
+    ],
+    "software_ids": [
+      "cabolabs-ehrserver",
+      "ehrbase",
+      "ferroehr"
+    ]
+  },
+  {
+    "id": "registry",
+    "name": "Patient identity and client registry",
+    "category": "healthcare-specific-infrastructure",
+    "origin": "occ",
+    "status": "occ-proposed",
+    "kind": "building-block",
+    "group": "Exchange and trust",
+    "role": "Client Registry",
+    "purpose": "Resolve patient identities and link relevant records while including people without national identity credentials.",
+    "capability_contract": "FHIR Patient, appropriate IHE PIXm/PDQm profiles, local identifiers, matching and merge/unmerge policies.",
+    "acceptance_tests": [
+      "Register a person with local credentials, identify duplicates, reverse an erroneous match and resolve a cross-organization reference without exposing unrelated records."
+    ],
+    "known_gap": "Federated identity resolution, patient rights, reconciliation and alternative implementation evidence.",
+    "healthcare_application": {
+      "summary": "Patient identity and client registry with matching and consent-aware linkage.",
+      "additional_requirements": [
+        "Patient matching",
+        "Identifier lifecycle",
+        "Privacy and consent"
+      ]
+    },
+    "specifications": [
+      {
+        "organization": "OCC",
+        "url": "https://profiles.ihe.net/ITI/PIXm/",
+        "version": null,
+        "maturity": "draft",
+        "checked_at": "2026-12-04",
+        "note": "Legacy OCC source reference; upstream version not re-verified."
+      }
+    ],
+    "related_blocks": [
+      "govstack-identity",
+      "govstack-registries"
+    ],
+    "who_components": [
+      "client-registry"
+    ],
+    "sources": [
+      {
+        "url": "https://profiles.ihe.net/ITI/PIXm/",
+        "role": "legacy-occ-reference"
+      }
+    ],
+    "software_ids": [
+      "opencr"
+    ]
+  },
+  {
+    "id": "products",
+    "name": "Products, suppliers and supply chain",
+    "category": "healthcare-specific-infrastructure",
+    "origin": "occ",
+    "status": "occ-proposed",
+    "kind": "building-block",
+    "group": "Health system services",
+    "role": "Product Registry; Supplier Registry",
+    "purpose": "Identify health products and suppliers independently of the inventory, ordering or logistics application.",
+    "capability_contract": "Agreed product identifiers, coding systems, registry and transaction APIs; procurement and stock reconciliation interfaces.",
+    "acceptance_tests": [
+      "Reconcile a product identifier and stock transaction across systems, validate provenance and migration of authoritative registry data."
+    ],
+    "known_gap": "Distinct authoritative registry contracts versus application-owned inventory data; compatibility tests.",
+    "healthcare_application": {
+      "summary": "Regulated product, supplier and supply-chain registries.",
+      "additional_requirements": [
+        "Regulated identifiers",
+        "Supplier qualification",
+        "Recall and traceability"
+      ]
+    },
+    "specifications": [],
+    "related_blocks": [
+      "govstack-registries",
+      "govstack-emarketplace"
+    ],
+    "who_components": [
+      "product-registry",
+      "supplier-registry"
+    ],
+    "sources": [
+      {
+        "url": "community.html#sources",
+        "role": "legacy-occ-reference"
+      }
+    ],
+    "software_ids": [
+      "msupply",
+      "openlmis"
+    ]
+  },
+  {
+    "id": "population",
+    "name": "Public health and secondary use",
+    "category": "healthcare-specific-infrastructure",
+    "origin": "occ",
+    "status": "occ-proposed",
+    "kind": "building-block",
+    "group": "Health system services",
+    "role": "HMIS; Public Health Surveillance Platform",
+    "purpose": "Produce authorized indicators and surveillance reports without assuming unrestricted reuse or centralization of patient information.",
+    "capability_contract": "Versioned indicators, approved aggregate formats, disclosure controls and FHIR/analytics exchange profiles.",
+    "acceptance_tests": [
+      "Derive the same agreed indicator from validated records, verify denominators and disclosure control, reject unapproved secondary uses."
+    ],
+    "known_gap": "Clinical-to-indicator mappings, disclosure safeguards, federated query permissions and independently validated output equivalence.",
+    "healthcare_application": {
+      "summary": "Public-health reporting, surveillance and secondary use.",
+      "additional_requirements": [
+        "Aggregation and small-number suppression",
+        "Data quality",
+        "Surveillance governance"
+      ]
+    },
+    "specifications": [],
+    "related_blocks": [
+      "govstack-messaging"
+    ],
+    "who_components": [
+      "health-management-information-system",
+      "public-health-surveillance-platform"
+    ],
+    "sources": [
+      {
+        "url": "community.html#sources",
+        "role": "legacy-occ-reference"
+      }
+    ],
+    "software_ids": [
+      "datashield",
+      "dhis2",
+      "sormas"
+    ]
+  },
+  {
+    "id": "mapping",
+    "name": "Semantic mapping",
+    "category": "healthcare-specific-infrastructure",
+    "origin": "occ",
+    "status": "occ-proposed",
+    "kind": "building-block",
+    "group": "Exchange and trust",
+    "role": "Interoperability; LHR and LIMR integration",
+    "purpose": "Translate explicitly selected clinical concepts between information models without silently losing context.",
+    "capability_contract": "Versioned FHIRconnect mappings, source and target template/profile identifiers; documented loss and provenance rules.",
+    "acceptance_tests": [
+      "Round-trip selected observations with edge cases and missing fields; compare units, code, time, context and provenance; flag nonrepresentable content."
+    ],
+    "known_gap": "Clinically reviewed shared mapping catalogue and independent mapping-engine conformance.",
+    "healthcare_application": {
+      "summary": "Versioned semantic mapping between clinical models, FHIR representations and terminology.",
+      "additional_requirements": [
+        "Mapping provenance",
+        "Validation fixtures",
+        "Non-equivalence disclosure"
+      ]
+    },
+    "specifications": [
+      {
+        "organization": "OCC",
+        "url": "https://www.nature.com/articles/s44482-026-00037-3",
+        "version": null,
+        "maturity": "draft",
+        "checked_at": "2026-12-04",
+        "note": "Legacy OCC source reference; upstream version not re-verified."
+      }
+    ],
+    "related_blocks": [
+      "exchange",
+      "lhr"
+    ],
+    "who_components": [],
+    "sources": [
+      {
+        "url": "https://www.nature.com/articles/s44482-026-00037-3",
+        "role": "legacy-occ-reference"
+      }
+    ],
+    "software_ids": [
+      "fhir-bridge",
+      "openfhir"
+    ]
+  },
+  {
+    "id": "terminology",
+    "name": "Terminology services",
+    "category": "healthcare-specific-infrastructure",
+    "origin": "SNOMED CT",
+    "status": "occ-proposed",
+    "kind": "building-block",
+    "group": "Clinical foundation",
+    "role": "Terminology Service",
+    "purpose": "Use SNOMED CT for clinically meaningful codes and concepts where appropriate, with additional code systems and reviewed translations as required. Resolve codes, validate value sets and manage national extensions.",
+    "capability_contract": "FHIR Terminology API, named operations ($lookup, $validate-code, $expand), pinned SNOMED CT editions, extensions and other code-system versions; applicable content licences.",
+    "acceptance_tests": [
+      "Run equivalent code lookups, expansion and validation on the same licensed terminology release; check language and version handling."
+    ],
+    "known_gap": "Equivalent operation subsets, multilingual editions and licensing/access to SNOMED CT content, particularly in non-member territories.",
+    "healthcare_application": {
+      "summary": "Terminology distribution, binding and validation for clinical concepts.",
+      "additional_requirements": [
+        "Licensed editions and national extensions",
+        "Reference sets",
+        "Translation governance"
+      ]
+    },
+    "specifications": [
+      {
+        "organization": "OCC",
+        "url": "https://hl7.org/fhir/terminology-service.html",
+        "version": null,
+        "maturity": "draft",
+        "checked_at": "2026-12-04",
+        "note": "Legacy OCC source reference; upstream version not re-verified."
+      }
+    ],
+    "related_blocks": [
+      "models",
+      "mapping"
+    ],
+    "who_components": [
+      "terminology-service"
+    ],
+    "sources": [
+      {
+        "url": "https://hl7.org/fhir/terminology-service.html",
+        "role": "legacy-occ-reference"
+      }
+    ],
+    "software_ids": [
+      "open-concept-lab",
+      "snowstorm"
+    ]
+  },
+  {
+    "id": "ai",
+    "name": "Optional AI and knowledge access",
+    "category": "proposed-occ-capability",
+    "origin": "occ",
+    "status": "occ-proposed",
+    "kind": "building-block",
+    "group": "Exchange and trust",
+    "role": "Optional cross-cutting capability",
+    "purpose": "Use local or distributed models for bounded tasks with authorized, source-grounded access to information; essential care works without AI.",
+    "capability_contract": "Restricted task-specific APIs and MCP where appropriate; pinned inference API, model/knowledge versions, structured outputs and evaluation suite.",
+    "acceptance_tests": [
+      "Replace model/runtime for a bounded summarization task, test source attribution, abstention, data leakage and forbidden tool calls; run the workflow without AI."
+    ],
+    "known_gap": "Clinically validated multilingual tasks, policy-enforced tools, hallucination and security evaluation, model licensing and resource benchmarks.",
+    "healthcare_application": {
+      "summary": "Optional, governed AI and knowledge access that never becomes a care dependency.",
+      "additional_requirements": [
+        "Abstention and validation",
+        "Data minimisation",
+        "Works with AI disabled"
+      ]
+    },
+    "specifications": [
+      {
+        "organization": "OCC",
+        "url": "https://modelcontextprotocol.io/",
+        "version": null,
+        "maturity": "draft",
+        "checked_at": "2026-12-04",
+        "note": "Legacy OCC source reference; upstream version not re-verified."
+      }
+    ],
+    "related_blocks": [
+      "workspace"
+    ],
+    "who_components": [],
+    "sources": [
+      {
+        "url": "https://modelcontextprotocol.io/",
+        "role": "legacy-occ-reference"
+      }
+    ],
+    "software_ids": [
+      "llama-cpp",
+      "localai",
+      "vllm"
+    ]
+  },
+  {
+    "id": "identity",
+    "name": "Authentication and authorization",
+    "category": "shared-public-infrastructure",
+    "origin": "occ",
+    "status": "occ-proposed",
+    "kind": "building-block",
+    "group": "Exchange and trust",
+    "role": "Foundational DPI and trust services",
+    "purpose": "Authenticate people and services; evaluate access based on role, purpose, care relationship, consent and applicable law.",
+    "capability_contract": "OIDC/OAuth 2.0 discovery and tokens; separate clinical policy decision contract and audit events.",
+    "acceptance_tests": [
+      "Swap identity provider for representative OIDC flows, map claims consistently, revoke access; independently test clinical policies and break-glass procedures."
+    ],
+    "known_gap": "Interoperable purpose-based clinical authorization and community-approved data-use controls. OIDC alone cannot solve these.",
+    "healthcare_application": {
+      "summary": "Authentication and authorisation for people, services and clinical roles.",
+      "additional_requirements": [
+        "Clinical roles",
+        "Patient and caregiver access",
+        "Emergency access"
+      ]
+    },
+    "specifications": [
+      {
+        "organization": "OCC",
+        "url": "https://openid.net/developers/how-connect-works/",
+        "version": null,
+        "maturity": "draft",
+        "checked_at": "2026-12-04",
+        "note": "Legacy OCC source reference; upstream version not re-verified."
+      }
+    ],
+    "related_blocks": [
+      "govstack-identity"
+    ],
+    "who_components": [],
+    "sources": [
+      {
+        "url": "https://openid.net/developers/how-connect-works/",
+        "role": "legacy-occ-reference"
+      }
+    ],
+    "software_ids": [
+      "authentik",
+      "keycloak",
+      "open-policy-agent"
+    ]
+  },
+  {
+    "id": "govstack-cloud-infrastructure",
+    "name": "Cloud Infrastructure",
+    "category": "shared-public-infrastructure",
+    "origin": "govstack",
+    "status": "upstream-specification",
+    "kind": "building-block",
+    "group": "GovStack shared capability",
+    "role": "Cloud Infrastructure building block",
+    "purpose": "Provide scalable, resilient hosting and operational infrastructure for digital public services.",
+    "capability_contract": null,
+    "acceptance_tests": [],
+    "known_gap": null,
+    "healthcare_application": {
+      "summary": "Host clinical services with continuity, data-residency and recovery obligations.",
+      "additional_requirements": [
+        "Clinical continuity and disaster recovery",
+        "Health data residency",
+        "Accessible patient-facing services"
+      ]
+    },
+    "specifications": [
+      {
+        "organization": "GovStack",
+        "url": "https://specs.govstack.global/cloud-infrastructure",
+        "version": null,
+        "maturity": "unknown",
+        "checked_at": "2026-12-04",
+        "note": "Unversioned current page; published version and maturity were not verified at snapshot."
+      }
+    ],
+    "related_blocks": [],
+    "who_components": [],
+    "sources": [
+      {
+        "url": "https://specs.govstack.global/cloud-infrastructure",
+        "role": "normative-reference"
+      }
+    ],
+    "software_ids": [
+      "sovereign-cloud-stack"
+    ]
+  },
+  {
+    "id": "govstack-consent",
+    "name": "Consent",
+    "category": "shared-public-infrastructure",
+    "origin": "govstack",
+    "status": "upstream-specification",
+    "kind": "building-block",
+    "group": "GovStack shared capability",
+    "role": "Consent building block",
+    "purpose": "Record and enforce permissions for sharing personal information.",
+    "capability_contract": null,
+    "acceptance_tests": [],
+    "known_gap": null,
+    "healthcare_application": {
+      "summary": "Represent clinical consent, guardianship and purpose limitation for health information.",
+      "additional_requirements": [
+        "Guardianship and minors",
+        "Emergency access",
+        "Withdrawal and provenance of consent"
+      ]
+    },
+    "specifications": [
+      {
+        "organization": "GovStack",
+        "url": "https://specs.govstack.global/consent",
+        "version": null,
+        "maturity": "unknown",
+        "checked_at": "2026-12-04",
+        "note": "Unversioned current page; published version and maturity were not verified at snapshot."
+      }
+    ],
+    "related_blocks": [
+      "govstack-identity",
+      "identity"
+    ],
+    "who_components": [],
+    "sources": [
+      {
+        "url": "https://specs.govstack.global/consent",
+        "role": "normative-reference"
+      }
+    ],
+    "software_ids": [
+      "igrant-io"
+    ]
+  },
+  {
+    "id": "govstack-registries",
+    "name": "Digital Registries",
+    "category": "shared-public-infrastructure",
+    "origin": "govstack",
+    "status": "upstream-specification",
+    "kind": "building-block",
+    "group": "GovStack shared capability",
+    "role": "Digital Registries building block",
+    "purpose": "Maintain authoritative records for people, organisations and other entities.",
+    "capability_contract": null,
+    "acceptance_tests": [],
+    "known_gap": null,
+    "healthcare_application": {
+      "summary": "Underpin facility, workforce, product and patient registries.",
+      "additional_requirements": [
+        "Health-specific information models",
+        "Identifier lifecycle across facilities",
+        "Privacy of patient-level records"
+      ]
+    },
+    "specifications": [
+      {
+        "organization": "GovStack",
+        "url": "https://specs.govstack.global/registries",
+        "version": null,
+        "maturity": "unknown",
+        "checked_at": "2026-12-04",
+        "note": "Unversioned current page; published version and maturity were not verified at snapshot."
+      }
+    ],
+    "related_blocks": [
+      "facility",
+      "govstack-identity",
+      "products",
+      "registry"
+    ],
+    "who_components": [],
+    "sources": [
+      {
+        "url": "https://specs.govstack.global/registries",
+        "role": "normative-reference"
+      }
+    ],
+    "software_ids": [
+      "baserow",
+      "openspp"
+    ]
+  },
+  {
+    "id": "govstack-emarketplace",
+    "name": "E-Marketplace",
+    "category": "shared-public-infrastructure",
+    "origin": "govstack",
+    "status": "upstream-specification",
+    "kind": "building-block",
+    "group": "GovStack shared capability",
+    "role": "E-Marketplace building block",
+    "purpose": "Discover, compare and procure goods and services.",
+    "capability_contract": null,
+    "acceptance_tests": [],
+    "known_gap": null,
+    "healthcare_application": {
+      "summary": "Support procurement of medicines, devices and digital health services.",
+      "additional_requirements": [
+        "Supplier qualification",
+        "Regulated product metadata",
+        "Clinical evaluation evidence"
+      ]
+    },
+    "specifications": [
+      {
+        "organization": "GovStack",
+        "url": "https://specs.govstack.global/emarketplace",
+        "version": null,
+        "maturity": "unknown",
+        "checked_at": "2026-12-04",
+        "note": "Unversioned current page; published version and maturity were not verified at snapshot."
+      }
+    ],
+    "related_blocks": [
+      "products"
+    ],
+    "who_components": [],
+    "sources": [
+      {
+        "url": "https://specs.govstack.global/emarketplace",
+        "role": "normative-reference"
+      }
+    ],
+    "software_ids": [
+      "prozorro-sale"
+    ]
+  },
+  {
+    "id": "govstack-esignature",
+    "name": "E-Signature",
+    "category": "shared-public-infrastructure",
+    "origin": "govstack",
+    "status": "upstream-specification",
+    "kind": "building-block",
+    "group": "GovStack shared capability",
+    "role": "E-Signature building block",
+    "purpose": "Create, verify and retain electronic signatures.",
+    "capability_contract": null,
+    "acceptance_tests": [],
+    "known_gap": null,
+    "healthcare_application": {
+      "summary": "Support prescriptions, referrals, certificates and clinical attestations.",
+      "additional_requirements": [
+        "Clinical authority of the signer",
+        "Medico-legal retention",
+        "Signer identity assurance"
+      ]
+    },
+    "specifications": [
+      {
+        "organization": "GovStack",
+        "url": "https://specs.govstack.global/esignature",
+        "version": null,
+        "maturity": "unknown",
+        "checked_at": "2026-12-04",
+        "note": "Unversioned current page; published version and maturity were not verified at snapshot."
+      }
+    ],
+    "related_blocks": [
+      "govstack-identity",
+      "workflow"
+    ],
+    "who_components": [],
+    "sources": [
+      {
+        "url": "https://specs.govstack.global/esignature",
+        "role": "normative-reference"
+      }
+    ],
+    "software_ids": []
+  },
+  {
+    "id": "govstack-gis",
+    "name": "GIS",
+    "category": "shared-public-infrastructure",
+    "origin": "govstack",
+    "status": "upstream-specification",
+    "kind": "building-block",
+    "group": "GovStack shared capability",
+    "role": "GIS building block",
+    "purpose": "Store, analyse and publish geospatial information.",
+    "capability_contract": null,
+    "acceptance_tests": [],
+    "known_gap": null,
+    "healthcare_application": {
+      "summary": "Map facilities, catchments, services and surveillance signals.",
+      "additional_requirements": [
+        "Geographic privacy",
+        "Small-area suppression",
+        "Health facility typologies"
+      ]
+    },
+    "specifications": [
+      {
+        "organization": "GovStack",
+        "url": "https://specs.govstack.global/gis",
+        "version": null,
+        "maturity": "unknown",
+        "checked_at": "2026-12-04",
+        "note": "Unversioned current page; published version and maturity were not verified at snapshot."
+      }
+    ],
+    "related_blocks": [
+      "population"
+    ],
+    "who_components": [],
+    "sources": [
+      {
+        "url": "https://specs.govstack.global/gis",
+        "role": "normative-reference"
+      }
+    ],
+    "software_ids": [
+      "geoserver",
+      "qgis"
+    ]
+  },
+  {
+    "id": "govstack-architecture",
+    "name": "GovStack Architecture and Cross-Functional Requirements",
+    "category": "shared-public-infrastructure",
+    "origin": "govstack",
+    "status": "upstream-specification",
+    "kind": "shared-baseline",
+    "group": "GovStack shared baseline",
+    "role": "Cross-cutting architecture baseline, not an independently deployable building block",
+    "purpose": "Common architectural principles, interoperability expectations and cross-functional requirements for reusable digital public infrastructure.",
+    "capability_contract": null,
+    "acceptance_tests": [],
+    "known_gap": null,
+    "healthcare_application": {
+      "summary": "Provides the shared architecture, specification framework and cross-functional requirements that OCC reuses.",
+      "additional_requirements": [
+        "Health-specific profiles remain an OCC responsibility"
+      ]
+    },
+    "specifications": [
+      {
+        "organization": "GovStack",
+        "url": "https://specs.govstack.global/architecture/2.0.0",
+        "version": "2.0.0",
+        "maturity": "unknown",
+        "note": "Version taken from the published 2.0.0 path; maturity not verified.",
+        "checked_at": "2026-12-04"
+      }
+    ],
+    "related_blocks": [],
+    "who_components": [],
+    "sources": [
+      {
+        "url": "https://specs.govstack.global/architecture/2.0.0",
+        "role": "normative-reference"
+      }
+    ],
+    "software_ids": []
+  },
+  {
+    "id": "govstack-identity",
+    "name": "Identity",
+    "category": "shared-public-infrastructure",
+    "origin": "govstack",
+    "status": "upstream-specification",
+    "kind": "building-block",
+    "group": "GovStack shared capability",
+    "role": "Identity building block",
+    "purpose": "Authenticate people and services and manage identity claims.",
+    "capability_contract": null,
+    "acceptance_tests": [],
+    "known_gap": null,
+    "healthcare_application": {
+      "summary": "Authenticate patients, clinicians, caregivers and system-to-system callers.",
+      "additional_requirements": [
+        "Patient matching",
+        "Caregiver and proxy access",
+        "Emergency access"
+      ]
+    },
+    "specifications": [
+      {
+        "organization": "GovStack",
+        "url": "https://specs.govstack.global/identity",
+        "version": null,
+        "maturity": "unknown",
+        "checked_at": "2026-12-04",
+        "note": "Unversioned current page; published version and maturity were not verified at snapshot."
+      }
+    ],
+    "related_blocks": [
+      "identity"
+    ],
+    "who_components": [],
+    "sources": [
+      {
+        "url": "https://specs.govstack.global/identity",
+        "role": "normative-reference"
+      }
+    ],
+    "software_ids": [
+      "mosip"
+    ]
+  },
+  {
+    "id": "govstack-information-mediator",
+    "name": "Information Mediator",
+    "category": "shared-public-infrastructure",
+    "origin": "govstack",
+    "status": "upstream-specification",
+    "kind": "building-block",
+    "group": "GovStack shared capability",
+    "role": "Information Mediator building block",
+    "purpose": "Exchange information between independently operated services through governed interfaces.",
+    "capability_contract": null,
+    "acceptance_tests": [],
+    "known_gap": null,
+    "healthcare_application": {
+      "summary": "Move clinical information between institutions under explicit policy.",
+      "additional_requirements": [
+        "FHIR profiles",
+        "Clinical provenance",
+        "Semantic validation"
+      ]
+    },
+    "specifications": [
+      {
+        "organization": "GovStack",
+        "url": "https://specs.govstack.global/information-mediator",
+        "version": null,
+        "maturity": "unknown",
+        "checked_at": "2026-12-04",
+        "note": "Unversioned current page; published version and maturity were not verified at snapshot."
+      }
+    ],
+    "related_blocks": [
+      "exchange",
+      "govstack-consent",
+      "govstack-identity"
+    ],
+    "who_components": [],
+    "sources": [
+      {
+        "url": "https://specs.govstack.global/information-mediator",
+        "role": "normative-reference"
+      }
+    ],
+    "software_ids": [
+      "apache-kafka",
+      "x-road"
+    ]
+  },
+  {
+    "id": "govstack-messaging",
+    "name": "Messaging",
+    "category": "shared-public-infrastructure",
+    "origin": "govstack",
+    "status": "upstream-specification",
+    "kind": "building-block",
+    "group": "GovStack shared capability",
+    "role": "Messaging building block",
+    "purpose": "Send notifications and messages across supported channels.",
+    "capability_contract": null,
+    "acceptance_tests": [],
+    "known_gap": null,
+    "healthcare_application": {
+      "summary": "Carry appointment reminders, follow-up prompts and public-health notices.",
+      "additional_requirements": [
+        "Confidentiality",
+        "Accessibility and language",
+        "Consent-aware delivery"
+      ]
+    },
+    "specifications": [
+      {
+        "organization": "GovStack",
+        "url": "https://specs.govstack.global/messaging",
+        "version": null,
+        "maturity": "unknown",
+        "checked_at": "2026-12-04",
+        "note": "Unversioned current page; published version and maturity were not verified at snapshot."
+      }
+    ],
+    "related_blocks": [
+      "exchange",
+      "govstack-identity"
+    ],
+    "who_components": [],
+    "sources": [
+      {
+        "url": "https://specs.govstack.global/messaging",
+        "role": "normative-reference"
+      }
+    ],
+    "software_ids": []
+  },
+  {
+    "id": "govstack-payments",
+    "name": "Payments",
+    "category": "shared-public-infrastructure",
+    "origin": "govstack",
+    "status": "upstream-specification",
+    "kind": "building-block",
+    "group": "GovStack shared capability",
+    "role": "Payments building block",
+    "purpose": "Move money and reconcile financial transactions.",
+    "capability_contract": null,
+    "acceptance_tests": [],
+    "known_gap": null,
+    "healthcare_application": {
+      "summary": "Support reimbursement, claims and health financing arrangements.",
+      "additional_requirements": [
+        "Coverage and benefit rules",
+        "Claims adjudication",
+        "Audit and fraud controls"
+      ]
+    },
+    "specifications": [
+      {
+        "organization": "GovStack",
+        "url": "https://specs.govstack.global/payments",
+        "version": null,
+        "maturity": "unknown",
+        "checked_at": "2026-12-04",
+        "note": "Unversioned current page; published version and maturity were not verified at snapshot."
+      }
+    ],
+    "related_blocks": [
+      "benefits",
+      "govstack-identity"
+    ],
+    "who_components": [],
+    "sources": [
+      {
+        "url": "https://specs.govstack.global/payments",
+        "role": "normative-reference"
+      }
+    ],
+    "software_ids": [
+      "apache-fineract"
+    ]
+  },
+  {
+    "id": "govstack-registration",
+    "name": "Registration",
+    "category": "shared-public-infrastructure",
+    "origin": "govstack",
+    "status": "upstream-specification",
+    "kind": "building-block",
+    "group": "GovStack shared capability",
+    "role": "Registration building block",
+    "purpose": "Enrol and register people, organisations and programmes.",
+    "capability_contract": null,
+    "acceptance_tests": [],
+    "known_gap": null,
+    "healthcare_application": {
+      "summary": "Support patient and programme enrolment with clinical validation.",
+      "additional_requirements": [
+        "Clinical validation",
+        "Demographic matching",
+        "Consent at enrolment"
+      ]
+    },
+    "specifications": [
+      {
+        "organization": "GovStack",
+        "url": "https://specs.govstack.global/registration",
+        "version": null,
+        "maturity": "unknown",
+        "checked_at": "2026-12-04",
+        "note": "Unversioned current page; published version and maturity were not verified at snapshot."
+      }
+    ],
+    "related_blocks": [
+      "govstack-identity",
+      "govstack-registries",
+      "registry"
+    ],
+    "who_components": [],
+    "sources": [
+      {
+        "url": "https://specs.govstack.global/registration",
+        "role": "normative-reference"
+      }
+    ],
+    "software_ids": []
+  },
+  {
+    "id": "govstack-scheduler",
+    "name": "Scheduler",
+    "category": "shared-public-infrastructure",
+    "origin": "govstack",
+    "status": "upstream-specification",
+    "kind": "building-block",
+    "group": "GovStack shared capability",
+    "role": "Scheduler building block",
+    "purpose": "Manage availability, appointments and bookings.",
+    "capability_contract": null,
+    "acceptance_tests": [],
+    "known_gap": null,
+    "healthcare_application": {
+      "summary": "Book appointments, follow-up and referral slots.",
+      "additional_requirements": [
+        "Urgency and triage",
+        "Specialties and equipment",
+        "Accessibility of booking channels"
+      ]
+    },
+    "specifications": [
+      {
+        "organization": "GovStack",
+        "url": "https://specs.govstack.global/scheduler",
+        "version": null,
+        "maturity": "unknown",
+        "checked_at": "2026-12-04",
+        "note": "Unversioned current page; published version and maturity were not verified at snapshot."
+      }
+    ],
+    "related_blocks": [
+      "govstack-identity",
+      "workspace"
+    ],
+    "who_components": [],
+    "sources": [
+      {
+        "url": "https://specs.govstack.global/scheduler",
+        "role": "normative-reference"
+      }
+    ],
+    "software_ids": []
+  },
+  {
+    "id": "govstack-wallet",
+    "name": "Wallet",
+    "category": "shared-public-infrastructure",
+    "origin": "govstack",
+    "status": "upstream-specification",
+    "kind": "building-block",
+    "group": "GovStack shared capability",
+    "role": "Wallet building block",
+    "purpose": "Hold and present verifiable credentials.",
+    "capability_contract": null,
+    "acceptance_tests": [],
+    "known_gap": null,
+    "healthcare_application": {
+      "summary": "Carry portable health credentials such as immunisation and insurance evidence.",
+      "additional_requirements": [
+        "Selective disclosure",
+        "Revocation",
+        "Offline verification"
+      ]
+    },
+    "specifications": [
+      {
+        "organization": "GovStack",
+        "url": "https://specs.govstack.global/wallet",
+        "version": null,
+        "maturity": "unknown",
+        "checked_at": "2026-12-04",
+        "note": "Unversioned current page; published version and maturity were not verified at snapshot."
+      }
+    ],
+    "related_blocks": [
+      "govstack-identity",
+      "identity"
+    ],
+    "who_components": [],
+    "sources": [
+      {
+        "url": "https://specs.govstack.global/wallet",
+        "role": "normative-reference"
+      }
+    ],
+    "software_ids": []
+  },
+  {
+    "id": "govstack-workflow",
+    "name": "Workflow",
+    "category": "shared-public-infrastructure",
+    "origin": "govstack",
+    "status": "upstream-specification",
+    "kind": "building-block",
+    "group": "GovStack shared capability",
+    "role": "Workflow building block",
+    "purpose": "Coordinate tasks and business processes across services.",
+    "capability_contract": null,
+    "acceptance_tests": [],
+    "known_gap": null,
+    "healthcare_application": {
+      "summary": "Support referrals, care pathways and care coordination.",
+      "additional_requirements": [
+        "Clinical safety constraints",
+        "Separation from decision support",
+        "Audit of care tasks"
+      ]
+    },
+    "specifications": [
+      {
+        "organization": "GovStack",
+        "url": "https://specs.govstack.global/workflow",
+        "version": null,
+        "maturity": "unknown",
+        "checked_at": "2026-12-04",
+        "note": "Unversioned current page; published version and maturity were not verified at snapshot."
+      }
+    ],
+    "related_blocks": [
+      "govstack-identity",
+      "workflow"
+    ],
+    "who_components": [],
+    "sources": [
+      {
+        "url": "https://specs.govstack.global/workflow",
+        "role": "normative-reference"
+      }
+    ],
+    "software_ids": [
+      "diia-engine",
+      "joget"
+    ]
+  }
+]

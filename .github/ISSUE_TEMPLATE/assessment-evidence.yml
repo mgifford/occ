@@ -1,0 +1,78 @@
+name: Assessment evidence
+description: Provide versioned evidence about a software release against a block and specification.
+title: "[evidence] "
+labels: ["catalogue", "evidence"]
+body:
+  - type: input
+    id: software
+    attributes:
+      label: Software record identifier
+      placeholder: ehrbase
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: Software version assessed
+      placeholder: v2.39.0
+    validations:
+      required: true
+  - type: input
+    id: block
+    attributes:
+      label: Building block identifier
+      placeholder: lhr
+    validations:
+      required: true
+  - type: input
+    id: specification
+    attributes:
+      label: Specification and version
+      placeholder: openEHR Release 1.1.0 — https://specifications.openehr.org/
+    validations:
+      required: true
+  - type: dropdown
+    id: type
+    attributes:
+      label: Assessment type
+      options:
+        - Vendor self-assessment
+        - GovStack assessment
+        - Independent conformance testing
+        - Deployment demonstration
+        - API test
+        - Manual technical review
+        - Security assessment
+        - Accessibility evaluation
+        - Clinical validation
+        - Data portability exercise
+        - Component substitution exercise
+        - Operational resilience test
+        - Environmental sustainability evaluation
+    validations:
+      required: true
+  - type: dropdown
+    id: result
+    attributes:
+      label: Result
+      options: [Pass, Fail, Partial, Not tested, Not applicable, Inconclusive]
+    validations:
+      required: true
+  - type: textarea
+    id: method
+    attributes:
+      label: Method and artifacts
+      description: Reproducible method, fixtures, logs and where the artifacts can be reviewed. Never attach patient data or secrets.
+    validations:
+      required: true
+  - type: textarea
+    id: limitations
+    attributes:
+      label: Limitations and assessor independence
+  - type: checkboxes
+    id: confirm
+    attributes:
+      label: Confirmation
+      options:
+        - label: The evidence is real, versioned and reproducible; no results were generated or inferred.
+          required: true

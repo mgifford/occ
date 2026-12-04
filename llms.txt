@@ -1,10 +1,13 @@
 # Open Care Commons
 
-> Independent discussion draft, not a clinical product or endorsed standard. A proposed interoperable ecosystem preserving healthcare institutions' continuing freedom of choice. The required clinical information foundation is openEHR. Replace implementations, not the clinical architecture. HL7 FHIR and SNOMED CT are complementary standards; verify terminology content licensing. OCC is not a new standard. Start with one service or component, coexist with existing systems, and expand after validation.
+> Independent discussion draft, not a clinical product or endorsed standard. A proposed interoperable ecosystem preserving healthcare institutions' continuing freedom of choice. The required clinical information foundation is openEHR. GovStack specifications are referenced upstream; OCC requirements and mappings are proposals, not GovStack or WHO endorsements. Replace implementations, not the clinical architecture. HL7 FHIR and SNOMED CT are complementary standards; verify terminology content licensing. OCC is not a new standard. Start with one service or component, coexist with existing systems, and expand after validation.
 
 - [Architecture](architecture.html): GovStack, openEHR, FHIR and SNOMED CT, federation and local governance.
 - [Illustration comparison](compare.html): The same concepts as detailed SVG illustrations and as simplified flow diagrams.
-- [Capability catalogue](building-blocks.html): Proposed contracts and untested candidate alternatives.
+- [Capability catalogue](building-blocks.html): Normalized GovStack, healthcare-specific and proposed OCC building blocks.
+- [Software catalogue](software.html): Independently identified software records with licensing and limitations.
+- [Blocks JSON](data/blocks.json), [software JSON](data/software.json), [WHO DPI-H mapping](data/who-dpi-h.json): Canonical machine-readable records.
+- [Consolidated catalogue](data/catalogue.json): Generated export of blocks, software and WHO mappings.
 - [Catalogue JSON](data/catalogue.json): Structured capability and evidence-gap data.
 - [Sandbox](sandbox.html): Design-only substitution planner; no clinical system connected.
 - [Assurance](assurance.html): Independent conformance, semantic and operational testing.

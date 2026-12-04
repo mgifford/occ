@@ -26,3 +26,4 @@
 .compare-meta{font-size:.8rem;color:var(--muted);margin:.5rem 0 0}
 .compare-note{color:var(--muted);font-size:.9rem;max-width:92ch;margin:0 0 2rem}
 @media (max-width:900px){.compare-pair{grid-template-columns:1fr}}
+.footer .small{color:#d7e3df}

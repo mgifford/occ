@@ -1,0 +1,413 @@
+{
+  "schema_version": "0.3.0",
+  "status": "draft",
+  "reviewed": "2026-12-04",
+  "evidence_note": "Candidate projects and proposed capability contracts only. No OCC conformance or substitution tests have been run. DPG recognition is not asserted. Check licences, versions, governance, and deployment terms before procurement.",
+  "blocks": [
+    {
+      "id": "lhr",
+      "name": "Lifelong health record",
+      "group": "Clinical foundation",
+      "purpose": "Preserve a person's longitudinal clinical information, provenance and version history in openEHR, independently of applications and repository vendors, across approved governance boundaries.",
+      "contract": "Required OCC foundation: pinned openEHR RM, ADL/OPT, REST API and AQL; preserve clinical models and SNOMED CT bindings. FHIR profiles support exchange at the boundary.",
+      "candidates": [
+        {
+          "name": "EHRbase",
+          "url": "https://github.com/ehrbase/ehrbase",
+          "note": "Open-source openEHR repository; documented REST and AQL support."
+        },
+        {
+          "name": "CaboLabs EHRServer",
+          "url": "https://github.com/ppazos/cabolabs-ehrserver",
+          "note": "Independent openEHR repository candidate; confirm API and export coverage."
+        },
+        {
+          "name": "FerroEHR",
+          "url": "https://ferroehr.eu/",
+          "note": "Source-available, BSL 1.1 with production restrictions; NOT an unrestricted open-source alternative."
+        }
+      ],
+      "test": "Load the same templates, execute common AQL queries, preserve composition identifiers, versions and provenance through migration; check authorization and downtime. Do not replace openEHR with a different clinical architecture.",
+      "gap": "Portable migration of complete record history; validated equivalence across implementations.",
+      "status": "Required foundation; implementation swap untested",
+      "source": "https://developer.openehr.org/tooling/comparison-table/",
+      "role": "Lifelong Health Record (LHR)"
+    },
+    {
+      "id": "models",
+      "name": "Clinical knowledge and models",
+      "group": "Clinical foundation",
+      "purpose": "Govern reusable openEHR archetypes, context-specific templates, SNOMED CT bindings and other applicable terminologies, guidelines, mappings and revisions as independent assets.",
+      "contract": "Required openEHR ADL and OPT; complementary FHIR StructureDefinition and ImplementationGuide; stable identifiers, versions, terminology bindings and approval status.",
+      "candidates": [
+        {
+          "name": "openEHR CKM mirror",
+          "url": "https://github.com/openEHR/CKM-mirror",
+          "note": "Reusable model assets; CKM service software itself is not open source."
+        },
+        {
+          "name": "Archie",
+          "url": "https://github.com/openEHR/archie",
+          "note": "Model parsing and validation library, not a complete repository."
+        },
+        {
+          "name": "FHIR IG Publisher",
+          "url": "https://github.com/HL7/fhir-ig-publisher",
+          "note": "Builds FHIR implementation guides; complementary rather than equivalent."
+        }
+      ],
+      "test": "Resolve dependencies, validate models, export approved artifacts and translations, reconstruct a release in another tool.",
+      "gap": "Accessible, open, multi-standard clinical knowledge governance and portable authoring workflows.",
+      "status": "Partial tools; shared repository gap",
+      "source": "https://developer.openehr.org/tooling/",
+      "role": "Logical Information Model Repository (LIMR)"
+    },
+    {
+      "id": "exchange",
+      "name": "Health information exchange",
+      "group": "Exchange and trust",
+      "purpose": "Make approved information available across independent systems through FHIR; the OCC authoritative clinical foundation remains openEHR.",
+      "contract": "FHIR R4 or another pinned version, CapabilityStatement, named profiles, SMART/OAuth authorization and agreed search and transaction behaviour.",
+      "candidates": [
+        {
+          "name": "HAPI FHIR",
+          "url": "https://hapifhir.io/",
+          "note": "Open-source Java FHIR server and libraries."
+        },
+        {
+          "name": "Medplum",
+          "url": "https://github.com/medplum/medplum",
+          "note": "FHIR application platform/server candidate; assess self-hosted features and profile coverage."
+        }
+      ],
+      "test": "Repeat a referral, lab result exchange, search and denied access against each server; compare supported profiles and operations. Check that the originating openEHR clinical record and terminology bindings are preserved.",
+      "gap": "Profile-specific compatibility, identity reconciliation, consent enforcement and reliable cross-service exchange.",
+      "status": "Candidate pair; workflow untested",
+      "source": "https://hl7.org/fhir/",
+      "role": "Cross-cutting interoperability and exchange"
+    },
+    {
+      "id": "mapping",
+      "name": "Semantic mapping",
+      "group": "Exchange and trust",
+      "purpose": "Translate explicitly selected clinical concepts between information models without silently losing context.",
+      "contract": "Versioned FHIRconnect mappings, source and target template/profile identifiers; documented loss and provenance rules.",
+      "candidates": [
+        {
+          "name": "openFHIR",
+          "url": "https://open-fhir.com/",
+          "note": "FHIRconnect transformation engine."
+        },
+        {
+          "name": "FHIR Bridge",
+          "url": "https://github.com/ehrbase/fhir-bridge",
+          "note": "Alternative integration approach; do not assume it executes FHIRconnect mappings."
+        }
+      ],
+      "test": "Round-trip selected observations with edge cases and missing fields; compare units, code, time, context and provenance; flag nonrepresentable content.",
+      "gap": "Clinically reviewed shared mapping catalogue and independent mapping-engine conformance.",
+      "status": "Partial alternatives; not interchangeable",
+      "source": "https://www.nature.com/articles/s44482-026-00037-3",
+      "role": "Interoperability; LHR and LIMR integration"
+    },
+    {
+      "id": "terminology",
+      "name": "Terminology services",
+      "group": "Clinical foundation",
+      "purpose": "Use SNOMED CT for clinically meaningful codes and concepts where appropriate, with additional code systems and reviewed translations as required. Resolve codes, validate value sets and manage national extensions.",
+      "contract": "FHIR Terminology API, named operations ($lookup, $validate-code, $expand), pinned SNOMED CT editions, extensions and other code-system versions; applicable content licences.",
+      "candidates": [
+        {
+          "name": "Snowstorm",
+          "url": "https://github.com/IHTSDO/snowstorm",
+          "note": "SNOMED-oriented FHIR terminology server; content rights are separate."
+        },
+        {
+          "name": "Open Concept Lab",
+          "url": "https://openconceptlab.org/tools/terminology-service",
+          "note": "FHIR-enabled terminology service with local terminology management."
+        }
+      ],
+      "test": "Run equivalent code lookups, expansion and validation on the same licensed terminology release; check language and version handling.",
+      "gap": "Equivalent operation subsets, multilingual editions and licensing/access to SNOMED CT content, particularly in non-member territories.",
+      "status": "Candidate pair; operation tests needed",
+      "source": "https://hl7.org/fhir/terminology-service.html",
+      "role": "Terminology Service"
+    },
+    {
+      "id": "registry",
+      "name": "Patient identity and client registry",
+      "group": "Exchange and trust",
+      "purpose": "Resolve patient identities and link relevant records while including people without national identity credentials.",
+      "contract": "FHIR Patient, appropriate IHE PIXm/PDQm profiles, local identifiers, matching and merge/unmerge policies.",
+      "candidates": [
+        {
+          "name": "OpenCR",
+          "url": "https://www.openclientregistry.org/",
+          "note": "Candidate for client registry and matching; verify current deployment maturity."
+        }
+      ],
+      "test": "Register a person with local credentials, identify duplicates, reverse an erroneous match and resolve a cross-organization reference without exposing unrelated records.",
+      "gap": "Federated identity resolution, patient rights, reconciliation and alternative implementation evidence.",
+      "status": "Candidate; alternative needed",
+      "source": "https://profiles.ihe.net/ITI/PIXm/",
+      "role": "Client Registry"
+    },
+    {
+      "id": "facility",
+      "name": "Facility and workforce registries",
+      "group": "Exchange and trust",
+      "purpose": "Discover approved facilities, services and practitioners, including credentials and active care relationships.",
+      "contract": "Agreed FHIR Organization, Location, Practitioner and PractitionerRole profiles; registry ownership and identifier lifecycle.",
+      "candidates": [
+        {
+          "name": "GOFR",
+          "url": "https://github.com/intrahealth/gofr",
+          "note": "Facility registry candidate; assess current maintenance."
+        },
+        {
+          "name": "iHRIS",
+          "url": "https://globalcommunities.org/ihris/",
+          "note": "Health workforce software; complementary not equivalent."
+        }
+      ],
+      "test": "Resolve facility and practitioner references, verify current credential status and propagate changes to dependent services.",
+      "gap": "Common profile for authoritative records, professional authorization and local jurisdiction.",
+      "status": "Partial candidate coverage",
+      "source": "community.html#sources",
+      "role": "Health Facility Registry; Health Workforce Registry"
+    },
+    {
+      "id": "identity",
+      "name": "Authentication and authorization",
+      "group": "Exchange and trust",
+      "purpose": "Authenticate people and services; evaluate access based on role, purpose, care relationship, consent and applicable law.",
+      "contract": "OIDC/OAuth 2.0 discovery and tokens; separate clinical policy decision contract and audit events.",
+      "candidates": [
+        {
+          "name": "Keycloak",
+          "url": "https://www.keycloak.org/",
+          "note": "Open-source OIDC identity provider."
+        },
+        {
+          "name": "Authentik",
+          "url": "https://goauthentik.io/",
+          "note": "Identity provider candidate; confirm edition and feature scope."
+        },
+        {
+          "name": "Open Policy Agent",
+          "url": "https://www.openpolicyagent.org/",
+          "note": "Policy engine, complementary to identity providers."
+        }
+      ],
+      "test": "Swap identity provider for representative OIDC flows, map claims consistently, revoke access; independently test clinical policies and break-glass procedures.",
+      "gap": "Interoperable purpose-based clinical authorization and community-approved data-use controls. OIDC alone cannot solve these.",
+      "status": "Candidate pair for authentication only",
+      "source": "https://openid.net/developers/how-connect-works/",
+      "role": "Foundational DPI and trust services"
+    },
+    {
+      "id": "workspace",
+      "name": "Configurable clinical workspaces",
+      "group": "Care delivery",
+      "purpose": "Enable healthcare teams to configure accessible, multilingual forms, views and workflows using governed clinical information models.",
+      "contract": "Governed openEHR templates and APIs; FHIR SDC Questionnaires where appropriate with validated mappings to the openEHR foundation; portable form and workflow configuration is a proposed OCC contract.",
+      "candidates": [
+        {
+          "name": "Medblocks UI",
+          "url": "https://github.com/medblocks/medblocks-ui",
+          "note": "Clinical Web Components; not a complete configurable clinical workspace."
+        },
+        {
+          "name": "OHS Player",
+          "url": "https://docs.ohs.foundation/ohs-player/architecture/",
+          "note": "FHIR-oriented reference toolkit with offline capabilities; mappings and configuration work needed."
+        },
+        {
+          "name": "LHC Forms",
+          "url": "https://github.com/lhncbc/lforms",
+          "note": "FHIR questionnaire rendering; narrower capability."
+        }
+      ],
+      "test": "Configure two different care-team views for the same model, verify accessibility and languages, reuse a configuration in a second implementation.",
+      "gap": "Portable accessible clinical forms, no-code/low-code authoring and care-team workflows; common runtime contract missing.",
+      "status": "Partial alternatives; configuration gap",
+      "source": "https://developer.openehr.org/tooling/",
+      "role": "Point-of-service applications (OCC extension)"
+    },
+    {
+      "id": "workflow",
+      "name": "Care coordination and decision support",
+      "group": "Care delivery",
+      "purpose": "Support multidisciplinary care plans, reminders and clinically governed decision support without embedding care pathways in one application.",
+      "contract": "openEHR Task Planning, FHIR CarePlan/Task, WHO SMART assets, CQL and/or CDS Hooks as appropriate; operational workflow contract.",
+      "candidates": [
+        {
+          "name": "CQL engine",
+          "url": "https://github.com/cqframework/clinical_quality_language",
+          "note": "Computable knowledge tooling."
+        },
+        {
+          "name": "Flowable",
+          "url": "https://www.flowable.com/open-source",
+          "note": "General workflow engine; not a complete clinical decision support system."
+        }
+      ],
+      "test": "Execute approved care-pathway scenarios, preserve clinical rationale and responsible professional sign-off; compare rule results with clinical fixtures.",
+      "gap": "Portable execution of clinical workflows and care plans with safety review and auditable exceptions.",
+      "status": "Partial tools; validation needed",
+      "source": "https://specifications.openehr.org/releases/PROC/latest/task_planning.html",
+      "role": "Computable Decision Support Engine; point-of-service applications"
+    },
+    {
+      "id": "offline",
+      "name": "Community and offline care",
+      "group": "Care delivery",
+      "purpose": "Allow home visits, remote clinics and community health services to continue safely during unreliable connectivity.",
+      "contract": "FHIR resources/SDC or openEHR templates with a documented offline data model, local storage security and sync conflict contract.",
+      "candidates": [
+        {
+          "name": "OHS FHIR foundations",
+          "url": "https://docs.ohs.foundation/fhir-foundations/",
+          "note": "Offline-capable FHIR tooling."
+        },
+        {
+          "name": "Community Health Toolkit",
+          "url": "https://communityhealthtoolkit.org/",
+          "note": "Community health software with offline-first approach; not a drop-in equivalent."
+        }
+      ],
+      "test": "Record encounters offline, restart a device, reconnect, reconcile concurrent changes and demonstrate no silent data loss.",
+      "gap": "Portable offline synchronization and reconciliation profiles, device security, local-language accessibility.",
+      "status": "Partial alternatives; sync contract gap",
+      "source": "https://ohs.foundation/",
+      "role": "Point-of-service applications; resilient service delivery"
+    },
+    {
+      "id": "population",
+      "name": "Public health and secondary use",
+      "group": "Health system services",
+      "purpose": "Produce authorized indicators and surveillance reports without assuming unrestricted reuse or centralization of patient information.",
+      "contract": "Versioned indicators, approved aggregate formats, disclosure controls and FHIR/analytics exchange profiles.",
+      "candidates": [
+        {
+          "name": "DHIS2",
+          "url": "https://dhis2.org/",
+          "note": "Health information management and reporting."
+        },
+        {
+          "name": "SORMAS",
+          "url": "https://sormas.org/",
+          "note": "Surveillance and outbreak management; different scope."
+        },
+        {
+          "name": "DataSHIELD",
+          "url": "https://datashield.org/",
+          "note": "Federated statistical analysis; complementary."
+        }
+      ],
+      "test": "Derive the same agreed indicator from validated records, verify denominators and disclosure control, reject unapproved secondary uses.",
+      "gap": "Clinical-to-indicator mappings, disclosure safeguards, federated query permissions and independently validated output equivalence.",
+      "status": "Complementary tools; not interchangeable",
+      "source": "community.html#sources",
+      "role": "HMIS; Public Health Surveillance Platform"
+    },
+    {
+      "id": "products",
+      "name": "Products, suppliers and supply chain",
+      "group": "Health system services",
+      "purpose": "Identify health products and suppliers independently of the inventory, ordering or logistics application.",
+      "contract": "Agreed product identifiers, coding systems, registry and transaction APIs; procurement and stock reconciliation interfaces.",
+      "candidates": [
+        {
+          "name": "OpenLMIS",
+          "url": "https://openlmis.org/",
+          "note": "Supply chain information system."
+        },
+        {
+          "name": "mSupply",
+          "url": "https://msupply.foundation/",
+          "note": "Supply chain ecosystem; review licence and module scope."
+        }
+      ],
+      "test": "Reconcile a product identifier and stock transaction across systems, validate provenance and migration of authoritative registry data.",
+      "gap": "Distinct authoritative registry contracts versus application-owned inventory data; compatibility tests.",
+      "status": "Candidate tools; registry coverage partial",
+      "source": "community.html#sources",
+      "role": "Product Registry; Supplier Registry"
+    },
+    {
+      "id": "benefits",
+      "name": "Health benefits and financing",
+      "group": "Health system services",
+      "purpose": "Make benefit definitions, eligibility and financing rules usable by authorized healthcare services.",
+      "contract": "Jurisdiction-specific benefit identifiers, eligibility rules and FHIR financial profiles where applicable; compatible payment interfaces.",
+      "candidates": [
+        {
+          "name": "openIMIS",
+          "url": "https://openimis.org/",
+          "note": "Health financing and social protection software candidate."
+        },
+        {
+          "name": "GovStack Payments",
+          "url": "https://specs.govstack.global/technical-specifications/building-blocks",
+          "note": "Specification for a complementary payment capability, not software."
+        }
+      ],
+      "test": "Check eligibility under a versioned local policy, reconcile a payment or claim, validate auditable changes to benefit definitions.",
+      "gap": "Portable benefits-policy models and tested national financing profiles.",
+      "status": "Partial candidate coverage",
+      "source": "community.html#sources",
+      "role": "Benefits Package Registry"
+    },
+    {
+      "id": "ai",
+      "name": "Optional AI and knowledge access",
+      "group": "Exchange and trust",
+      "purpose": "Use local or distributed models for bounded tasks with authorized, source-grounded access to information; essential care works without AI.",
+      "contract": "Restricted task-specific APIs and MCP where appropriate; pinned inference API, model/knowledge versions, structured outputs and evaluation suite.",
+      "candidates": [
+        {
+          "name": "llama.cpp",
+          "url": "https://github.com/ggml-org/llama.cpp",
+          "note": "Local inference runtime with compatible HTTP endpoints."
+        },
+        {
+          "name": "LocalAI",
+          "url": "https://localai.io/",
+          "note": "Local inference gateway with multiple backends."
+        },
+        {
+          "name": "vLLM",
+          "url": "https://github.com/vllm-project/vllm",
+          "note": "Server inference option; hardware requirements differ."
+        }
+      ],
+      "test": "Replace model/runtime for a bounded summarization task, test source attribution, abstention, data leakage and forbidden tool calls; run the workflow without AI.",
+      "gap": "Clinically validated multilingual tasks, policy-enforced tools, hallucination and security evaluation, model licensing and resource benchmarks.",
+      "status": "API candidates; clinical equivalence unproven",
+      "source": "https://modelcontextprotocol.io/",
+      "role": "Optional cross-cutting capability"
+    }
+  ],
+  "foundation": {
+    "clinical_information": {
+      "standard": "openEHR",
+      "role": "required OCC clinical foundation",
+      "replace_standard": false,
+      "implementation_choice": true,
+      "source": "https://specifications.openehr.org/"
+    },
+    "exchange": {
+      "standard": "HL7 FHIR",
+      "role": "complementary health information exchange and application integration",
+      "source": "https://hl7.org/fhir/"
+    },
+    "clinical_terminology": {
+      "standard": "SNOMED CT",
+      "role": "complementary clinical terminology and bindings; other code systems as required",
+      "source": "https://www.snomed.org/",
+      "licensing": "https://www.snomed.org/get-snomed"
+    }
+  }
+}
