@@ -36,6 +36,10 @@ every block remains.
 **P2-2 progress (2026-12-04):** evidence tiers, requirement-linked assessment schema, validator guards
 and an assurance-page explanation are in place. The assessment collection remains intentionally empty.
 
+**P2-3 progress (2026-12-04):** GovStack MCP connectivity and tool inventory verified; its search cites
+real specification sections, while `askQuestion` timed out and no version manifest exists. OLN MCP manifest
+and sample records verified. Corpus map published at `docs/upstream/corpus-map.md`; OCC skills remain.
+
 ## Phase 3 — demonstration and conformance
 
 | ID | Task | Depends on | Acceptance evidence |
