@@ -131,3 +131,5 @@
   .health-score.limited { background:#3d2a1b; border-color:#c07a3e; color:#f3e6c8; }
   .health-score.weak { background:#3d211d; border-color:#c06a5a; color:#f3e6c8; }
 }
+.tag.dpg { background:#d6ed9a; border-color:#7d9c3f; color:#142f39; font-weight:750; }
+@media (prefers-color-scheme: dark) { .tag.dpg { background:#2f4a1f; border-color:#9ab86a; color:#e8f0ed; } }

@@ -5,7 +5,7 @@ Run manually (network required) and commit the generated JSON. The site build
 never calls GitHub. Metrics are a transparent heuristic, not a quality,
 security or sustainability rating.
 """
-import json, os, re, sys, time, urllib.error, urllib.request
+import argparse, json, os, re, sys, time, urllib.error, urllib.request
 from datetime import datetime, timezone
 from pathlib import Path
 
@@ -13,6 +13,7 @@ ROOT = Path(__file__).resolve().parents[1]
 TOKEN = os.environ.get('GITHUB_TOKEN')
 API = 'https://api.github.com'
 HEADERS = {'Accept': 'application/vnd.github+json', 'User-Agent': 'occ-health-snapshot'}
+RATE_LIMITED = False
 if TOKEN:
     HEADERS['Authorization'] = 'Bearer ' + TOKEN
 
@@ -22,6 +23,9 @@ def get(url):
         with urllib.request.urlopen(req, timeout=30) as r:
             return json.load(r), r.headers
     except urllib.error.HTTPError as e:
+        global RATE_LIMITED
+        if e.code in (403, 429) and (e.headers.get('X-RateLimit-Remaining') == '0'):
+            RATE_LIMITED = True
         return None, e.headers
     except Exception:
         return None, {}
@@ -90,10 +94,26 @@ def band(s):
     return 'weak'
 
 def main():
+    ap = argparse.ArgumentParser(description='GitHub health snapshot, resumable and paced.')
+    ap.add_argument('--limit', type=int, default=0, help='process at most N unchecked records this run')
+    ap.add_argument('--resume', action='store_true', help='keep previously checked records')
+    args = ap.parse_args()
     software = json.loads((ROOT / 'data/software.json').read_text())
     checked = datetime.now(timezone.utc).strftime('%Y-%m-%d')
+    previous = {}
+    if args.resume and (ROOT / 'data/software-health.json').exists():
+        for h in json.loads((ROOT / 'data/software-health.json').read_text()).get('items', []):
+            if h.get('score') is not None:
+                previous[h['software_id']] = h
     items = []
+    processed = 0
     for s in software:
+        if s['id'] in previous:
+            items.append(previous[s['id']])
+            continue
+        if args.limit and processed >= args.limit:
+            break
+        processed += 1
         repo = repo_from(s)
         entry = {'software_id': s['id'], 'repo': repo, 'checked_at': checked,
                  'metrics': {}, 'score': None, 'band': 'unknown'}
@@ -123,15 +143,22 @@ def main():
             else:
                 entry['error'] = 'repository metadata unavailable'
         items.append(entry)
+        if RATE_LIMITED:
+            break
         time.sleep(0.15)
+    complete = len(items) == len(software)
     out = {
         'schema_version': '1.0',
         'generated_at': checked,
+        'complete': complete,
         'method': 'GitHub metadata snapshot: contributors, last commit, licence, code of conduct, docs, homepage, archived. Heuristic score 0-100; not quality or security certification.',
         'items': items,
     }
     (ROOT / 'data/software-health.json').write_text(json.dumps(out, indent=2, ensure_ascii=False) + '\n')
-    print(f'Wrote {len(items)} health records; {sum(1 for i in items if i["score"] is not None)} checked.')
+    checked_n = sum(1 for i in items if i['score'] is not None)
+    print(f'Wrote {len(items)} of {len(software)} records; {checked_n} checked; complete={complete}.')
+    if RATE_LIMITED:
+        print('GitHub rate limit reached. Results are partial; rerun with --resume later, or set GITHUB_TOKEN.')
 
 if __name__ == '__main__':
     main()

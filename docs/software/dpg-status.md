@@ -25,6 +25,12 @@ The script matches each software record by, in order:
 A “not found” result does not prove the project is unregistered: names, websites and repositories may
 differ, and the registry changes. Verify manually before publishing a negative claim.
 
+## Nutrition label
+
+The software page shows DPG status as a badge, a table column and a card line. It is deliberately not
+part of the health score: a DPG listing is third-party vetting, while the score is a heuristic over
+repository metadata. Keep the checked date visible.
+
 ## Result
 
 **11 of 47** software records matched **165** registered DPGs on 2026-12-04:

@@ -12,6 +12,13 @@ The design follows the spirit of CHAOSS community health metrics — activity, c
 signals — without claiming CHAOSS conformance. It is deliberately small and reproducible from GitHub
 metadata.
 
+## DPG status
+
+A registered Digital Public Good is shown as a separate badge and table column. It is **not folded into
+the score**: DPG status is a third-party assessment against the DPG Standard, while the score is a
+heuristic over repository metadata. Governments can use the badge as a vetting signal without the score
+implying clinical or security approval. See `docs/software/dpg-status.md`.
+
 ## Score
 
 | Signal | Points | Rule |
@@ -45,10 +52,13 @@ record, and queries the GitHub API for repository metadata, contributors (includ
 latest commit, the community profile and root contents. It writes `data/software-health.json`.
 The site build reads that file only; **no network call happens during the build**.
 
-Refresh manually and commit the result:
+Refresh manually and commit the result. A token is optional: without one GitHub allows 60 requests/hour,
+which covers roughly 12 records. Use `--limit` and `--resume` to pace across sessions; the script stops
+cleanly when the limit is reached and keeps previous results.
 
 ```zsh
-GITHUB_TOKEN=... python3 tools/health_snapshot.py
+python3 tools/health_snapshot.py --limit 12 --resume   # repeat until complete
+GITHUB_TOKEN=... python3 tools/health_snapshot.py      # or one authenticated run
 python3 tools/build.py
 python3 tools/validate_catalogue.py
 python3 tools/check.py
