@@ -85,6 +85,10 @@ review checklist, disagreement, versioning, conflicts). Issue-ready upstream pro
 illustrative Pathway A shape, readiness dimensions, stakeholders, metrics and gates. No real plan
 has been completed.
 
+**P4-3 progress (2026-12-04):** CMS “Kill the Clipboard” research and patient-share requirements added;
+openEHR to IPS v2.0.1 mapping assessed with a loss taxonomy and test plan. No mapper or fixture has
+been validated.
+
 ## Phase 5 — ecosystem and procurement
 
 | ID | Task | Depends on | Acceptance evidence |
