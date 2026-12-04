@@ -1922,16 +1922,19 @@
       "kind": "analysis-tool",
       "summary": "Federated statistical analysis; complementary.",
       "homepage": "https://datashield.org/",
-      "repositories": [],
+      "repositories": [
+        {
+          "url": "https://github.com/datashield/dsBase",
+          "role": "primary-source"
+        }
+      ],
       "licensing": {
-        "classification": "unknown",
-        "spdx_expression": null,
-        "licence_url": null,
-        "applies_to": null,
-        "verified_at": null,
-        "limitations": [
-          "Licence not verified from an upstream licence file at snapshot."
-        ]
+        "classification": "open-source",
+        "spdx_expression": "GPL-3.0",
+        "licence_url": "https://github.com/datashield/dsBase",
+        "applies_to": "upstream project",
+        "verified_at": "2026-12-04",
+        "limitations": []
       },
       "governance": {
         "maintaining_organizations": [],
@@ -1961,6 +1964,10 @@
         {
           "url": "https://datashield.org/",
           "role": "candidate-source"
+        },
+        {
+          "url": "https://github.com/datashield/dsBase",
+          "role": "upstream-repository"
         }
       ],
       "review": {
@@ -2085,7 +2092,8 @@
         "reviewed_at": "2026-12-04",
         "limitations": [
           "Licence not verified from an upstream licence file at snapshot.",
-          "OCC conformance has not been evaluated."
+          "OCC conformance has not been evaluated.",
+          "Only a documentation repository was identified; the engine repository was not."
         ]
       }
     },
@@ -2295,7 +2303,8 @@
         "reviewed_at": "2026-12-04",
         "limitations": [
           "Licence not verified from an upstream licence file at snapshot.",
-          "OCC conformance has not been evaluated."
+          "OCC conformance has not been evaluated.",
+          "Upstream repository is archived and no licence file was detected on 2026-12-04."
         ]
       }
     },
@@ -2651,7 +2660,8 @@
         "reviewed_at": "2026-12-04",
         "limitations": [
           "Licence not verified from an upstream licence file at snapshot.",
-          "OCC conformance has not been evaluated."
+          "OCC conformance has not been evaluated.",
+          "No authoritative repository was identified on 2026-12-04."
         ]
       }
     },
@@ -2662,16 +2672,19 @@
       "kind": "application",
       "summary": "Health workforce software; complementary not equivalent.",
       "homepage": "https://globalcommunities.org/ihris/",
-      "repositories": [],
+      "repositories": [
+        {
+          "url": "https://github.com/iHRIS/iHRIS",
+          "role": "primary-source"
+        }
+      ],
       "licensing": {
-        "classification": "unknown",
-        "spdx_expression": null,
-        "licence_url": null,
-        "applies_to": null,
-        "verified_at": null,
-        "limitations": [
-          "Licence not verified from an upstream licence file at snapshot."
-        ]
+        "classification": "open-source",
+        "spdx_expression": "LGPL-3.0",
+        "licence_url": "https://github.com/iHRIS/iHRIS",
+        "applies_to": "upstream project",
+        "verified_at": "2026-12-04",
+        "limitations": []
       },
       "governance": {
         "maintaining_organizations": [],
@@ -2701,6 +2714,10 @@
         {
           "url": "https://globalcommunities.org/ihris/",
           "role": "candidate-source"
+        },
+        {
+          "url": "https://github.com/iHRIS/iHRIS",
+          "role": "upstream-repository"
         }
       ],
       "review": {
@@ -2844,7 +2861,7 @@
       "licensing": {
         "classification": "unknown",
         "spdx_expression": null,
-        "licence_url": null,
+        "licence_url": "https://github.com/lhncbc/lforms/blob/main/LICENSE.md",
         "applies_to": null,
         "verified_at": null,
         "limitations": [
@@ -2886,7 +2903,8 @@
         "reviewed_at": "2026-12-04",
         "limitations": [
           "Licence not verified from an upstream licence file at snapshot.",
-          "OCC conformance has not been evaluated."
+          "OCC conformance has not been evaluated.",
+          "Custom NLM/LOINC terms, not an OSI licence; review before redistribution."
         ]
       }
     },
@@ -3308,16 +3326,19 @@
       "kind": "application",
       "summary": "FHIR-oriented reference toolkit with offline capabilities; mappings and configuration work needed.",
       "homepage": "https://docs.ohs.foundation/ohs-player/architecture/",
-      "repositories": [],
+      "repositories": [
+        {
+          "url": "https://github.com/ohs-foundation/ohs-player",
+          "role": "primary-source"
+        }
+      ],
       "licensing": {
-        "classification": "unknown",
-        "spdx_expression": null,
-        "licence_url": null,
-        "applies_to": null,
-        "verified_at": null,
-        "limitations": [
-          "Licence not verified from an upstream licence file at snapshot."
-        ]
+        "classification": "open-source",
+        "spdx_expression": "Apache-2.0",
+        "licence_url": "https://github.com/ohs-foundation/ohs-player",
+        "applies_to": "upstream project",
+        "verified_at": "2026-12-04",
+        "limitations": []
       },
       "governance": {
         "maintaining_organizations": [],
@@ -3347,6 +3368,10 @@
         {
           "url": "https://docs.ohs.foundation/ohs-player/architecture/",
           "role": "candidate-source"
+        },
+        {
+          "url": "https://github.com/ohs-foundation/ohs-player",
+          "role": "upstream-repository"
         }
       ],
       "review": {
@@ -3365,16 +3390,19 @@
       "kind": "terminology-service",
       "summary": "FHIR-enabled terminology service with local terminology management.",
       "homepage": "https://openconceptlab.org/tools/terminology-service",
-      "repositories": [],
+      "repositories": [
+        {
+          "url": "https://github.com/OpenConceptLab/oclapi2",
+          "role": "primary-source"
+        }
+      ],
       "licensing": {
-        "classification": "unknown",
-        "spdx_expression": null,
-        "licence_url": null,
-        "applies_to": null,
-        "verified_at": null,
-        "limitations": [
-          "Licence not verified from an upstream licence file at snapshot."
-        ]
+        "classification": "open-source",
+        "spdx_expression": "MPL-2.0",
+        "licence_url": "https://github.com/OpenConceptLab/oclapi2",
+        "applies_to": "upstream project",
+        "verified_at": "2026-12-04",
+        "limitations": []
       },
       "governance": {
         "maintaining_organizations": [],
@@ -3417,6 +3445,10 @@
         {
           "url": "https://openconceptlab.org/tools/terminology-service",
           "role": "candidate-source"
+        },
+        {
+          "url": "https://github.com/OpenConceptLab/oclapi2",
+          "role": "upstream-repository"
         }
       ],
       "review": {
@@ -3535,7 +3567,8 @@
         "reviewed_at": "2026-12-04",
         "limitations": [
           "Licence not verified from an upstream licence file at snapshot.",
-          "OCC conformance has not been evaluated."
+          "OCC conformance has not been evaluated.",
+          "No authoritative repository was identified on 2026-12-04."
         ]
       }
     },
@@ -3612,16 +3645,19 @@
       "kind": "adapter",
       "summary": "FHIRconnect transformation engine.",
       "homepage": "https://open-fhir.com/",
-      "repositories": [],
+      "repositories": [
+        {
+          "url": "https://github.com/openFHIR/openfhir",
+          "role": "primary-source"
+        }
+      ],
       "licensing": {
-        "classification": "unknown",
-        "spdx_expression": null,
-        "licence_url": null,
-        "applies_to": null,
-        "verified_at": null,
-        "limitations": [
-          "Licence not verified from an upstream licence file at snapshot."
-        ]
+        "classification": "open-source",
+        "spdx_expression": "Apache-2.0",
+        "licence_url": "https://github.com/openFHIR/openfhir",
+        "applies_to": "upstream project",
+        "verified_at": "2026-12-04",
+        "limitations": []
       },
       "governance": {
         "maintaining_organizations": [],
@@ -3658,6 +3694,10 @@
         {
           "url": "https://open-fhir.com/",
           "role": "candidate-source"
+        },
+        {
+          "url": "https://github.com/openFHIR/openfhir",
+          "role": "upstream-repository"
         }
       ],
       "review": {
@@ -3889,7 +3929,8 @@
         "reviewed_at": "2026-12-04",
         "limitations": [
           "Licence not verified from an upstream licence file at snapshot.",
-          "OCC conformance has not been evaluated."
+          "OCC conformance has not been evaluated.",
+          "No authoritative repository was identified on 2026-12-04."
         ]
       }
     },
@@ -4130,7 +4171,8 @@
         "reviewed_at": "2026-12-04",
         "limitations": [
           "Licence not verified from an upstream licence file at snapshot.",
-          "OCC conformance has not been evaluated."
+          "OCC conformance has not been evaluated.",
+          "The linked repository contains standards documents, not the deployable platform."
         ]
       }
     },
