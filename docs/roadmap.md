@@ -8,6 +8,19 @@ The brief covers several phases. This roadmap keeps work reviewable: each item i
 
 **Known blockers:** DHIS2 execution (Docker Desktop cannot start in this environment); GovStack versions/maturity are not published in a machine-readable form that could be verified; eight software licences remain unresolved.
 
+## Status at a glance
+
+| Phase | State | Next |
+| --- | --- | --- |
+| 1 Foundation | Complete: ADRs, classification, journeys, layers, provenance | GovStack version manifest (blocked upstream) |
+| 2 Specs, evidence, knowledge | Complete: requirements, evidence tiers, corpus, skills | Extend evidence records as tests are run |
+| 3 Demonstration | EHRbase executed; DHIS2 not executed | DHIS2 needs working Docker |
+| 4 Reusable infrastructure | Profiles, exchange assessment, QR/SHL research, IPS mapping | Journey and mapping already added; implementation untested |
+| 5 Ecosystem and procurement | Procurement, governance, change plan, upstream proposals | Post proposals upstream |
+| X Diagrams | 1 of 10 produced | Nine diagrams per `docs/diagrams/plan.md` |
+| X Licences/registry | 5 resolved, 8 parked | Verify registry listings |
+| X Manual AT | Not started | Needs a person and assistive technology |
+
 ## Phase 1 — architectural foundation
 
 | ID | Task | Depends on | Acceptance evidence |
