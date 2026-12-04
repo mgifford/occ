@@ -18,6 +18,7 @@
 - [Diagram plan](docs/diagrams/plan.md): Ten accessible diagrams; one produced.
 - [Kill the Clipboard research](docs/research/kill-the-clipboard.md): CMS QR/SMART Health Link sharing, hazards and OCC requirements.
 - [Change plan template](docs/adoption/change-plan-template.md): Readiness, stakeholders, transition, fallback and adoption metrics for one pathway.
+- [Dark mode ADR](docs/adr/0005-dark-mode.md) and [multilingual ADR](docs/adr/0006-multilingual.md): Theme and locale strategy, including SVG theming and reviewed translation.
 - [Governance](GOVERNANCE.md) and [upstream collaboration proposals](docs/upstream/collaboration.md): Decision paths and issue-ready community asks.
 - [Procurement guidance](docs/procurement/guidance.md): Requirements, evidence to request, contract clauses and failure modes.
 - [EHRbase operations](docs/reference-implementations/ehrbase-operations.md): Deployment, backup, restore and upgrade; backup/restore unexecuted.
