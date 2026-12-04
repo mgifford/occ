@@ -11,8 +11,8 @@ Diagrams distinguish standards, software, capabilities, data flows and governanc
 | 3 | openEHR, FHIR and terminology | Architects | Record vs exchange vs codes; explicit boundary and lossy mapping | **Done** (`03-standards-roles.svg`) |
 | 4 | Reusable GovStack infrastructure | Architects, procurement | Identity, consent, registries, mediation, workflow, messaging, payments | **Done** (`04-govstack-infrastructure.svg`) |
 | 5 | EHRbase and DHIS2 integration | Developers | Clinical record → AQL aggregate → DHIS2; patient-level data excluded | **Done** (`05-clinical-to-dhis2.svg`) |
-| 6 | Federated architecture | Policymakers | Independent organisations, local records, authorised shared view, no central database | Planned |
-| 7 | Incremental adoption pathways | Programme leads | A–E entry points converging without a fixed sequence | Planned |
+| 6 | Federated architecture | Policymakers | Independent organisations, local records, authorised shared view, no central database | Covered by `assets/illustrations/07-federated-care.svg`; not separately produced |
+| 7 | Incremental adoption pathways | Programme leads | A–E entry points converging without a fixed sequence | **Done** (`07-adoption-pathways.svg`) |
 | 8 | Integration with existing systems | CIOs, clinicians | Legacy EHR, FHIR boundary, openEHR repository, coexistence | **Done** (`08-legacy-coexistence.svg`) |
 | 9 | OCC, OLN and upstream communities | Community | Who owns specifications, research, mappings, evidence | **Done** (`09-occ-oln-upstream.svg`) |
 | 10 | Trust boundaries and information flows | Security, privacy | Consent, purpose, audit, exchange boundaries and failure | **Done** (`10-trust-boundaries.svg`) |
