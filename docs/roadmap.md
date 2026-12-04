@@ -67,6 +67,10 @@ been tested with an implementation.
 compared against exchange, identity and consent requirements. No option is mandatory and none was
 deployed; operational cost and healthcare precedent remain open.
 
+**P5-2 progress (2026-12-04):** governance process published in `GOVERNANCE.md` (roles, decision paths,
+review checklist, disagreement, versioning, conflicts). Issue-ready upstream proposals drafted in
+`docs/upstream/collaboration.md`; none submitted.
+
 ## Phase 5 — ecosystem and procurement
 
 | ID | Task | Depends on | Acceptance evidence |
