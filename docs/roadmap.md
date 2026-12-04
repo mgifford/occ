@@ -21,6 +21,15 @@ The brief covers several phases. This roadmap keeps work reviewable: each item i
 | X Licences/registry | 5 resolved, 8 parked | Verify registry listings |
 | X Manual AT | Not started | Needs a person and assistive technology |
 
+## Phase 6 — inclusive presentation
+
+| ID | Task | Depends on | Acceptance evidence |
+| --- | --- | --- | --- |
+| P6-1 | Dark mode | — | All pages and SVGs readable and contrast-checked in both schemes, forced-colors and print; no JavaScript required |
+| P6-2 | Multilingual publishing | P6-1 content model | ADR, message catalogue, one reviewed pilot locale, accessible switcher, hreflang and locale sitemap |
+
+**P6 progress (2026-12-04):** dark-mode and multilingual ADRs written. Implementation not started; SVG theming and string extraction are the main costs.
+
 ## Phase 1 — architectural foundation
 
 | ID | Task | Depends on | Acceptance evidence |

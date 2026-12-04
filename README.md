@@ -66,6 +66,7 @@ It runs axe-core on every page in closed and expanded states, checks reflow at 3
 - `docs/profiles/`: healthcare profile notes for identity, consent, registries and information mediation.
 - `docs/exchange/`: exchange-model assessment (X-Road, OpenHIE/OpenHIM and alternatives).
 - `docs/adoption/`: transition readiness and change-plan template.
+- `docs/adr/0005-dark-mode.md` and `0006-multilingual.md`: theme and locale decisions.
 - `GOVERNANCE.md`: roles, decision paths, review checklist, disagreement and deprecation.
 - `docs/procurement/`: procurement and implementation guidance tied to requirements and evidence tiers.
 - `docs/diagrams/`: diagram plan and accessibility rules. `assets/diagrams/`: published SVG diagrams.
