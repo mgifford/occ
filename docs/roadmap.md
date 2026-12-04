@@ -33,6 +33,9 @@ every block remains.
 | P2-3 | Verify GovStack MCP endpoint, connect OLN, publish a corpus map | P1-1 | Connectivity and citation quality recorded; corpus map lists authoritative source, status, version and limitation |
 | P2-4 | OCC-specific AI skills for architecture, GovStack alignment, clinical modelling, FHIR, evaluation and adoption | P2-1, P2-3 | Skills exist separately from upstream knowledge and carry an untrusted-source boundary |
 
+**P2-2 progress (2026-12-04):** evidence tiers, requirement-linked assessment schema, validator guards
+and an assurance-page explanation are in place. The assessment collection remains intentionally empty.
+
 ## Phase 3 — demonstration and conformance
 
 | ID | Task | Depends on | Acceptance evidence |

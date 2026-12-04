@@ -51,6 +51,19 @@ OCC-specific normative requirements, `why_occ_specific`. Schema:
 [`schemas/requirement.schema.json`](../schemas/requirement.schema.json). The authoring template is
 [`docs/block-specification-template.md`](block-specification-template.md).
 
+## Evidence model
+
+Assessments separate what is claimed from what is established. Each record carries an
+`evidence_type`: `documented-capability`, `maintainer-claim`, `community-report`, `automated-test`,
+`manual-assessment`, `independent-verification`, `production-deployment`, `unknown` or `failed`.
+Records reference stable `requirement_ids` and keep the result (`pass`, `fail`, `partial`,
+`not-tested`, `not-applicable`, `inconclusive`) separate from the evidence tier. Independent
+verification requires an assessor, date and method; a failed result requires limitations. The
+collection is empty because OCC has executed no assessment.
+
+Schema: [`schemas/assessment.schema.json`](../schemas/assessment.schema.json). The tiers are
+explained on the assurance page.
+
 ## Gaps
 
 Each gap has `id`, `name`, `priority`, `blocks`, `why`, `deliverable` and `proof`. An optional
