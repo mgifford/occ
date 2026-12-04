@@ -70,7 +70,7 @@ It runs axe-core on every page in closed and expanded states, checks reflow at 3
 - `GOVERNANCE.md`: roles, decision paths, review checklist, disagreement and deprecation.
 - `docs/procurement/`: procurement and implementation guidance tied to requirements and evidence tiers.
 - `docs/diagrams/`: diagram plan and accessibility rules. `assets/diagrams/`: published SVG diagrams.
-- `docs/software/`: licence evidence backlog and the open-source health-snapshot method.
+- `docs/software/`: licence evidence backlog, the open-source health-snapshot method and DPG registry status.
 - `docs/research/terminology-licensing.md`: verified licensing evidence, GPS limits and a rights checklist.
 - `docs/research/`: research notes, including CMS “Kill the Clipboard” and QR/SMART Health Link sharing.
 - `docs/adr/`: architecture decision records. `docs/upstream/`: technical proposals, provenance, corpus map and questions for upstream communities. `docs/roadmap.md`: phased plan with dependencies and acceptance evidence.

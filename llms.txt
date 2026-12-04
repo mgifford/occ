@@ -19,6 +19,7 @@
 - [Terminology profile](docs/profiles/terminology.md): Responsibilities, capability tiers, OCL and Snowstorm comparison and failure handling.
 - [Terminology licensing](docs/research/terminology-licensing.md): SNOMED CT, GPS, OCL and Snowstorm rights, with unknown items marked.
 - [Terminology demonstrator plan](demo/terminology/README.md): Planned synthetic fixtures; no test executed.
+- [DPG registry status](docs/software/dpg-status.md): Which catalogue projects matched the public DPG registry, and the limits of the match.
 - [Health snapshot](docs/software/health-snapshot.md): Contributors, last commit, licence, code of conduct and docs, with the scoring method and limits.
 - [Licence backlog](docs/software/licence-backlog.md): Dated evidence for the eight records still unknown.
 - [Diagram plan](docs/diagrams/plan.md): Ten accessible diagrams; one produced.

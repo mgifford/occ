@@ -16,6 +16,8 @@ REQUIREMENTS = json.loads((ROOT/'data/requirements.json').read_text())['items']
 ASSESSMENTS = json.loads((ROOT/'data/assessments.json').read_text())['items']
 HEALTH = json.loads((ROOT/'data/software-health.json').read_text())['items']
 HEALTH_BY_ID = {h['software_id']: h for h in HEALTH}
+DPG = json.loads((ROOT/'data/dpg-status.json').read_text())
+DPG_BY_ID = {d['software_id']: d for d in DPG['items']}
 REQUIREMENTS_BY_BLOCK = {}
 for _r in REQUIREMENTS:
     REQUIREMENTS_BY_BLOCK.setdefault(_r['block_id'], []).append(_r)
@@ -415,6 +417,7 @@ def software_card(s):
             f'<h3 class="card-title">{e(s["name"])}</h3><p>{e(s["summary"])}</p>'
             f'<p class="small">Licence: {e(spdx)} · Review: {e(s["review"]["status"])}</p>'
             + (f'<p class="health-line"><a href="software.html#health-{s["id"]}">Health {HEALTH_BY_ID[s["id"]]["score"]}/100 · {e(HEALTH_BY_ID[s["id"]]["band"])}</a></p>' if s['id'] in HEALTH_BY_ID and HEALTH_BY_ID[s['id']]['score'] is not None else '<p class="health-line small">Health snapshot: not checked</p>') +
+            (f'<p class="health-line small"><a href="{DPG_BY_ID[s["id"]]["dpg_url"]}">Registered DPG</a> · checked {e(DPG["checked_at"])}</p>' if DPG_BY_ID.get(s['id'],{}).get('status')=='registered' else ('<p class="health-line small">Not found in the DPG registry · checked ' + e(DPG['checked_at']) + '</p>' if DPG_BY_ID.get(s['id'],{}).get('status')=='not-found' else '<p class="health-line small">DPG status: unknown</p>')) +
             f'<div class="details"><h4>Building blocks supported</h4><ul class="candidates">{impl}</ul>'
             f'{std_html}{repos_html}'
             f'<h4>Limitations</h4><ul class="candidates">{limits}</ul>'
@@ -448,6 +451,7 @@ health_rows = ''.join(
     + '<td>' + (e(h['metrics'].get('license')) if h['metrics'].get('license') else '—') + '</td>'
     + '<td>' + (link(h['metrics']['code_of_conduct'], 'Yes') if h['metrics'].get('code_of_conduct') else '—') + '</td>'
     + '<td>' + (('Yes' if h['metrics'].get('has_docs') else '—')) + '</td>'
+    + '<td>' + (link(DPG_BY_ID[h['software_id']]['dpg_url'], 'Yes') if DPG_BY_ID.get(h['software_id'],{}).get('status')=='registered' else ('Not found' if DPG_BY_ID.get(h['software_id'],{}).get('status')=='not-found' else 'Unknown')) + '</td>'
     + '<td>' + (link(h['metrics']['homepage'], 'Visit') if h['metrics'].get('homepage') else '—') + '</td></tr>'
     for h in health_sorted)
 
@@ -457,7 +461,7 @@ page('software.html', 'Software catalogue',
           'A building block defines a responsibility; software implements it. One project may support several blocks, and one block may have competing implementations. Licensing, evidence and limitations are recorded per project.',
           'Software') +
      section('Open-source health snapshot','<p class="section-intro">A quick scan of maintenance and governance signals from the upstream repository. This is a heuristic snapshot, not a quality, security or sustainability rating, and not a ranking.</p>'
-+'<div class="tablewrap" tabindex="0" role="region" aria-label="Open-source health snapshot"><table><caption>Health snapshot generated ' + e(next((h['checked_at'] for h in HEALTH if h.get('checked_at')), 'unknown')) + '. Checked projects are sorted by snapshot score.</caption><thead><tr><th scope="col">Project</th><th scope="col">Snapshot</th><th scope="col">Contributors</th><th scope="col">Last commit</th><th scope="col">Licence</th><th scope="col">Code of conduct</th><th scope="col">Docs</th><th scope="col">Site</th></tr></thead><tbody>'
++'<div class="tablewrap" tabindex="0" role="region" aria-label="Open-source health snapshot"><table><caption>Health snapshot generated ' + e(next((h['checked_at'] for h in HEALTH if h.get('checked_at')), 'unknown')) + '. Checked projects are sorted by snapshot score.</caption><thead><tr><th scope="col">Project</th><th scope="col">Snapshot</th><th scope="col">Contributors</th><th scope="col">Last commit</th><th scope="col">Licence</th><th scope="col">Code of conduct</th><th scope="col">Docs</th><th scope="col">DPG</th><th scope="col">Site</th></tr></thead><tbody>'
 + health_rows + '</tbody></table></div>'
 +'<p class="small">Score = licence 20 + code of conduct 10 + contributors 20 + recent commit 20 + docs 15 + homepage 10 + not archived 5. Missing facts score zero and are shown as “—”, not as absence. '+link('docs/software/health-snapshot.md','Method and limits')+' · '+link('data/software-health.json','Download snapshot (JSON)')+'</p>','Scan the signals, then read the record. A high score does not establish clinical suitability, security or community health; a low score may reflect missing metadata rather than a failing project.',cls='tinted')+section('Open software catalogue',
              callout('<p><strong>Not an endorsement or assessment.</strong> Records combine upstream sources with an OCC review note. An open-source licence does not establish clinical suitability, GovStack compliance or DPG recognition. Unknown values mean the fact was not verified, not that it is absent.</p>', True) +

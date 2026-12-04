@@ -1,0 +1,371 @@
+{
+  "schema_version": "1.0",
+  "checked_at": "2026-12-04",
+  "registry_count": 165,
+  "source": "https://raw.githubusercontent.com/DPGAlliance/dpg-api/main/docs/dpgs/index.json",
+  "registry_url": "https://digitalpublicgoods.net/registry",
+  "note": "Matched by repository URL, website host or exact name. Not found does not prove non-registration; verify manually.",
+  "items": [
+    {
+      "software_id": "apache-fineract",
+      "status": "registered",
+      "matched_by": "repository",
+      "dpg_id": "apache-fineract",
+      "dpg_name": "Apache Fineract",
+      "dpg_url": "https://digitalpublicgoods.net/registry/apache-fineract.html",
+      "website": "https://fineract.apache.org",
+      "repositories": [
+        {
+          "name": "main",
+          "url": "https://github.com/apache/fineract"
+        }
+      ]
+    },
+    {
+      "software_id": "apache-kafka",
+      "status": "not-found",
+      "matched_by": null
+    },
+    {
+      "software_id": "archie",
+      "status": "not-found",
+      "matched_by": null
+    },
+    {
+      "software_id": "authentik",
+      "status": "not-found",
+      "matched_by": null
+    },
+    {
+      "software_id": "baserow",
+      "status": "not-found",
+      "matched_by": null
+    },
+    {
+      "software_id": "cabolabs-ehrserver",
+      "status": "not-found",
+      "matched_by": null
+    },
+    {
+      "software_id": "community-health-toolkit",
+      "status": "registered",
+      "matched_by": "website",
+      "dpg_id": "community-health-toolkit",
+      "dpg_name": "Community Health Toolkit",
+      "dpg_url": "https://digitalpublicgoods.net/registry/community-health-toolkit.html",
+      "website": "https://communityhealthtoolkit.org/",
+      "repositories": [
+        {
+          "name": "main",
+          "url": "https://github.com/medic/cht-core"
+        }
+      ]
+    },
+    {
+      "software_id": "cql-engine",
+      "status": "not-found",
+      "matched_by": null
+    },
+    {
+      "software_id": "datashield",
+      "status": "not-found",
+      "matched_by": null
+    },
+    {
+      "software_id": "dhis2",
+      "status": "registered",
+      "matched_by": "website",
+      "dpg_id": "dhis2",
+      "dpg_name": "DHIS2",
+      "dpg_url": "https://digitalpublicgoods.net/registry/dhis2.html",
+      "website": "https://www.dhis2.org/",
+      "repositories": [
+        {
+          "name": "main",
+          "url": "https://github.com/dhis2/dhis2-core"
+        }
+      ]
+    },
+    {
+      "software_id": "diia-engine",
+      "status": "not-found",
+      "matched_by": null
+    },
+    {
+      "software_id": "ehrbase",
+      "status": "not-found",
+      "matched_by": null
+    },
+    {
+      "software_id": "ferroehr",
+      "status": "not-found",
+      "matched_by": null
+    },
+    {
+      "software_id": "fhir-bridge",
+      "status": "not-found",
+      "matched_by": null
+    },
+    {
+      "software_id": "fhir-ig-publisher",
+      "status": "not-found",
+      "matched_by": null
+    },
+    {
+      "software_id": "flowable",
+      "status": "not-found",
+      "matched_by": null
+    },
+    {
+      "software_id": "geoserver",
+      "status": "not-found",
+      "matched_by": null
+    },
+    {
+      "software_id": "gofr",
+      "status": "registered",
+      "matched_by": "repository",
+      "dpg_id": "global-open-facility-registry",
+      "dpg_name": "Global Open Facility Registry",
+      "dpg_url": "https://digitalpublicgoods.net/registry/global-open-facility-registry.html",
+      "website": "https://www.facilitymatch.net/",
+      "repositories": [
+        {
+          "name": "main",
+          "url": "https://github.com/intrahealth/gofr"
+        }
+      ]
+    },
+    {
+      "software_id": "hapi-fhir",
+      "status": "not-found",
+      "matched_by": null
+    },
+    {
+      "software_id": "igrant-io",
+      "status": "not-found",
+      "matched_by": null
+    },
+    {
+      "software_id": "ihris",
+      "status": "registered",
+      "matched_by": "repository",
+      "dpg_id": "ihris",
+      "dpg_name": "iHRIS",
+      "dpg_url": "https://digitalpublicgoods.net/registry/ihris.html",
+      "website": "https://www.ihris.org/",
+      "repositories": [
+        {
+          "name": "iHRIS",
+          "url": "https://github.com/iHRIS/iHRIS"
+        }
+      ]
+    },
+    {
+      "software_id": "joget",
+      "status": "not-found",
+      "matched_by": null
+    },
+    {
+      "software_id": "keycloak",
+      "status": "not-found",
+      "matched_by": null
+    },
+    {
+      "software_id": "lhc-forms",
+      "status": "not-found",
+      "matched_by": null
+    },
+    {
+      "software_id": "llama-cpp",
+      "status": "not-found",
+      "matched_by": null
+    },
+    {
+      "software_id": "localai",
+      "status": "not-found",
+      "matched_by": null
+    },
+    {
+      "software_id": "medblocks-ui",
+      "status": "not-found",
+      "matched_by": null
+    },
+    {
+      "software_id": "medplum",
+      "status": "not-found",
+      "matched_by": null
+    },
+    {
+      "software_id": "mosip",
+      "status": "registered",
+      "matched_by": "name",
+      "dpg_id": "modular-open-source-identity-platform",
+      "dpg_name": "Modular Open Source Identity Platform",
+      "dpg_url": "https://digitalpublicgoods.net/registry/modular-open-source-identity-platform.html",
+      "website": "https://mosip.io/",
+      "repositories": [
+        {
+          "name": "main",
+          "url": "https://github.com/mosip/commons"
+        }
+      ]
+    },
+    {
+      "software_id": "msupply",
+      "status": "not-found",
+      "matched_by": null
+    },
+    {
+      "software_id": "ohs-fhir-foundations",
+      "status": "not-found",
+      "matched_by": null
+    },
+    {
+      "software_id": "ohs-player",
+      "status": "not-found",
+      "matched_by": null
+    },
+    {
+      "software_id": "open-concept-lab",
+      "status": "not-found",
+      "matched_by": null
+    },
+    {
+      "software_id": "open-policy-agent",
+      "status": "not-found",
+      "matched_by": null
+    },
+    {
+      "software_id": "opencr",
+      "status": "not-found",
+      "matched_by": null
+    },
+    {
+      "software_id": "openehr-ckm-mirror",
+      "status": "not-found",
+      "matched_by": null
+    },
+    {
+      "software_id": "openfhir",
+      "status": "not-found",
+      "matched_by": null
+    },
+    {
+      "software_id": "openimis",
+      "status": "registered",
+      "matched_by": "website",
+      "dpg_id": "openimis",
+      "dpg_name": "openIMIS",
+      "dpg_url": "https://digitalpublicgoods.net/registry/openimis.html",
+      "website": "https://openimis.org",
+      "repositories": [
+        {
+          "name": "main",
+          "url": "https://github.com/openimis/web_app_vb"
+        }
+      ]
+    },
+    {
+      "software_id": "openlmis",
+      "status": "registered",
+      "matched_by": "website",
+      "dpg_id": "openlmis",
+      "dpg_name": "OpenLMIS",
+      "dpg_url": "https://digitalpublicgoods.net/registry/openlmis.html",
+      "website": "https://openlmis.org/",
+      "repositories": [
+        {
+          "name": "main",
+          "url": "https://github.com/OpenLMIS/openlmis-ref-distro"
+        }
+      ]
+    },
+    {
+      "software_id": "openspp",
+      "status": "registered",
+      "matched_by": "name",
+      "dpg_id": "openspp",
+      "dpg_name": "OpenSPP",
+      "dpg_url": "https://digitalpublicgoods.net/registry/openspp.html",
+      "website": "http://openspp.org/",
+      "repositories": [
+        {
+          "name": "OpenSPP registry",
+          "url": "https://github.com/openspp-project/openspp-registry"
+        },
+        {
+          "name": "OpenSPP program",
+          "url": "https://github.com/openspp-project/openspp-program"
+        },
+        {
+          "name": "OpenSPP grievance redress mechanism",
+          "url": "https://github.com/openspp-project/openspp-grievance-redress-mechanism"
+        },
+        {
+          "name": "OpenSPP documentation",
+          "url": "https://github.com/openspp-project/documentation"
+        },
+        {
+          "name": "OpenSPP docker",
+          "url": "https://github.com/openspp-project/openspp-docker"
+        }
+      ]
+    },
+    {
+      "software_id": "prozorro-sale",
+      "status": "not-found",
+      "matched_by": null
+    },
+    {
+      "software_id": "qgis",
+      "status": "not-found",
+      "matched_by": null
+    },
+    {
+      "software_id": "snowstorm",
+      "status": "not-found",
+      "matched_by": null
+    },
+    {
+      "software_id": "sormas",
+      "status": "registered",
+      "matched_by": "website",
+      "dpg_id": "surveillance-outbreak-response-management-and-analysis-system",
+      "dpg_name": "Surveillance Outbreak Response Management and Analysis System",
+      "dpg_url": "https://digitalpublicgoods.net/registry/surveillance-outbreak-response-management-and-analysis-system.html",
+      "website": "https://www.sormas.org",
+      "repositories": [
+        {
+          "name": "main",
+          "url": "https://github.com/hzi-braunschweig/SORMAS-Project"
+        }
+      ]
+    },
+    {
+      "software_id": "sovereign-cloud-stack",
+      "status": "not-found",
+      "matched_by": null
+    },
+    {
+      "software_id": "vllm",
+      "status": "not-found",
+      "matched_by": null
+    },
+    {
+      "software_id": "x-road",
+      "status": "registered",
+      "matched_by": "repository",
+      "dpg_id": "x-road",
+      "dpg_name": "X-Road",
+      "dpg_url": "https://digitalpublicgoods.net/registry/x-road.html",
+      "website": "https://x-road.global/",
+      "repositories": [
+        {
+          "name": "main",
+          "url": "https://github.com/nordic-institute/X-Road"
+        }
+      ]
+    }
+  ]
+}

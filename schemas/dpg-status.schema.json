@@ -1,0 +1,31 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "OCC DPG registry snapshot",
+  "type": "object",
+  "required": ["schema_version", "checked_at", "registry_count", "source", "items"],
+  "properties": {
+    "schema_version": {"type": "string"},
+    "checked_at": {"type": "string", "format": "date"},
+    "registry_count": {"type": "integer"},
+    "source": {"type": "string", "format": "uri"},
+    "registry_url": {"type": "string", "format": "uri"},
+    "note": {"type": "string"},
+    "items": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["software_id", "status"],
+        "properties": {
+          "software_id": {"type": "string"},
+          "status": {"enum": ["registered", "not-found", "unknown"]},
+          "matched_by": {"type": ["string", "null"]},
+          "dpg_id": {"type": "string"},
+          "dpg_name": {"type": "string"},
+          "dpg_url": {"type": "string"},
+          "website": {"type": "string"},
+          "repositories": {"type": "array"}
+        }
+      }
+    }
+  }
+}

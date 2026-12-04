@@ -152,6 +152,18 @@ def validate():
         if score is not None and not (0 <= score <= 100):
             errors.append(f'health {sid}: score out of range')
 
+    dpg = load('dpg-status.json')
+    dpg_ids = set()
+    for d in dpg.get('items', []):
+        sid = d.get('software_id')
+        if sid not in sw_ids: errors.append(f'dpg: software missing {sid}')
+        if sid in dpg_ids: errors.append(f'dpg: duplicate {sid}')
+        dpg_ids.add(sid)
+        if d.get('status') not in {'registered','not-found','unknown'}:
+            errors.append(f'dpg {sid}: status invalid')
+        if d.get('status') == 'registered' and not d.get('dpg_url'):
+            errors.append(f'dpg {sid}: registered without url')
+
     exported = load('catalogue.json')
     if [b['id'] for b in exported.get('blocks', [])] != [b['id'] for b in blocks]:
         errors.append('data/catalogue.json is stale; run tools/build.py')
