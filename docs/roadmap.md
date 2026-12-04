@@ -17,7 +17,7 @@ The brief covers several phases. This roadmap keeps work reviewable: each item i
 | 3 Demonstration | EHRbase executed; DHIS2 not executed | DHIS2 needs working Docker |
 | 4 Reusable infrastructure | Profiles, exchange assessment, QR/SHL research, IPS mapping | Journey and mapping already added; implementation untested |
 | 5 Ecosystem and procurement | Procurement, governance, change plan, upstream proposals | Post proposals upstream |
-| X Diagrams | 5 of 10 produced | Five diagrams per `docs/diagrams/plan.md` |
+| X Diagrams | 9 of 10 produced (diagram 6 covered by an existing illustration) | All accounted for; human visual review later |
 | X Licences/registry | 5 resolved, 8 parked | Verify registry listings |
 | X Manual AT | Not started | Needs a person and assistive technology |
 
