@@ -30,3 +30,88 @@
 /* Reflow guards for grid and figure content at 320px */
 .layout-split>*{min-width:0;max-width:100%}
 .diagram,.diagram-grid,.diagram-block,.tablewrap{min-width:0;max-width:100%}
+
+/* Dark mode: phase 1, page chrome and components. SVG figures remain light
+   paper insets until their self-theming phase. */
+@media (prefers-color-scheme: dark) {
+  :root {
+    --ink: #e8f0ed;
+    --muted: #b6c7c2;
+    --paper: #0f171a;
+    --white: #182327;
+    --line: #33474c;
+    --teal: #6fd0c1;
+    --teal-dark: #8fe0d3;
+    --mint: #16282b;
+    --navy: #0b1417;
+    --lime: #cfe89a;
+    --amber: #3a2f18;
+    --focus: #ffb86b;
+    color-scheme: dark;
+  }
+  body { background: var(--paper); color: var(--ink); }
+  .draftbar { background: #0b1417; color: #e8f0ed; border-bottom: 1px solid var(--line); }
+  .draftbar a { color: #cfe89a; }
+  .masthead { background: var(--paper); border-color: var(--line); }
+  .brand span { color: var(--ink); }
+  .brand small { color: var(--muted); }
+  .nav a { color: var(--ink); }
+  .nav a[aria-current=page] { color: #cfe89a; }
+  .hero { background: var(--navy); }
+  .pagehead { background: var(--paper); }
+  .pagehead h1, .pagehead .lede { color: var(--ink); }
+  .section { background: var(--paper); color: var(--ink); }
+  .section.white { background: var(--white); }
+  .section.tinted { background: var(--mint); }
+  .section-intro, .lede, .small, .muted, .occ-illustration figcaption, .alt-note, .compare-note, .compare-meta { color: var(--muted); }
+  .card { background: var(--white); border-color: var(--line); color: var(--ink); }
+  .card h3, .card h4, .card-title { color: var(--ink); }
+  .callout { background: var(--white); border-color: var(--line); color: var(--ink); }
+  .callout.warning { background: var(--amber); border-color: #b99a48; color: #f3e6c8; }
+  .callout.warning strong { color: #fff4d6; }
+  .btn { background: var(--teal); border-color: var(--teal); color: #08110f; }
+  .btn:hover { background: #8fe0d3; color: #08110f; }
+  .btn.secondary { background: transparent; color: var(--teal); border-color: var(--teal); }
+  .btn.secondary:hover { background: #16323a; color: var(--lime); }
+  .tag { background: var(--mint); border-color: var(--line); color: var(--ink); }
+  .tag.neutral { background: #223236; color: #dfe9e5; }
+  .tag.gap { background: #2b2415; color: #f1dfb4; border-color: #6a5a2c; }
+  .filters { background: var(--white); border-color: var(--line); }
+  select, input[type=search], input[type=text] { background: #0f171a; color: var(--ink); border-color: #688580; }
+  .tablewrap { background: var(--white); border-color: var(--line); }
+  table { color: var(--ink); }
+  th, td { border-color: var(--line); }
+  thead th { background: #223236; color: var(--ink); }
+  .footer { background: #0b1417; color: #e0ece9; }
+  .footer a { color: #d7f0a0; }
+  .footer h2, .footer h3 { color: #ffffff; }
+  .footer .small { color: #d7e3df; }
+  .skip { background: var(--white); color: var(--ink); }
+  .occ-illustration details { background: var(--white); border-color: var(--line); }
+  .occ-illustration img { border-color: var(--line); }
+  .alt-view { background: var(--white); border-color: var(--line); }
+  .nav a:focus-visible, a:focus-visible, button:focus-visible, select:focus-visible, summary:focus-visible, input:focus-visible { outline-color: var(--focus); }
+  /* Light paper insets: CSS diagrams and their captions keep light colours for contrast. */
+  .diagram { background: #ffffff; color: #142f39; border-color: #c6d5d2; }
+  .diagram figcaption { color: #435e68; }
+}
+
+/* Dark mode phase 1 corrections: remaining literal light surfaces. */
+@media (prefers-color-scheme: dark) {
+  .steps li, .config-form, .choice-list li, .federation-node, .block-card, .scenario {
+    background: var(--white);
+    color: var(--ink);
+    border-color: var(--line);
+  }
+  th { background: #223236; color: var(--ink); }
+  td { color: var(--ink); }
+  .tablewrap table { background: var(--white); }
+  .diagram-block, .diagram-block.light, .stack-layer { color: #142f39; }
+  .diagram-block.light, .stack-layer { background: #ffffff; }
+  .diagram-block.shared { background: #cfe89a; color: #142f39; }
+  .diagram-block.dark { background: #204c58; color: #ffffff; }
+  .diagram-block { background: #e2f1eb; border-color: #8eb8a9; }
+  .hero .diagram { background: #173f4a; color: #ffffff; }
+  .hero .btn:hover { background: #cfe89a; color: #08110f; }
+  .card .small, .card .reqs, .path-card .small { color: var(--muted); }
+}
