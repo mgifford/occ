@@ -106,6 +106,8 @@ if (softwareFilters) {
   const softwareQuery = document.querySelector('#search-software');
   const licenceFilter = document.querySelector('#licence-filter');
   const kindFilter = document.querySelector('#kind-filter');
+  const roleFilter = document.querySelector('#role-filter');
+  const dpgFilter = document.querySelector('#dpg-filter');
   const softwareCards = Array.from(document.querySelectorAll('.software-card'));
   const softwareCount = document.querySelector('#software-count');
   function filterSoftware() {
@@ -114,6 +116,8 @@ if (softwareFilters) {
     for (const card of softwareCards) {
       const matches = (!licenceFilter.value || card.dataset.licence === licenceFilter.value) &&
         (!kindFilter.value || card.dataset.kind === kindFilter.value) &&
+        (!roleFilter.value || card.dataset.role === roleFilter.value) &&
+        (!dpgFilter.value || card.dataset.dpg === dpgFilter.value) &&
         (!term || card.textContent.toLocaleLowerCase().includes(term));
       card.hidden = !matches;
       if (matches) visible += 1;
@@ -124,6 +128,8 @@ if (softwareFilters) {
   softwareQuery.addEventListener('input', filterSoftware);
   licenceFilter.addEventListener('change', filterSoftware);
   kindFilter.addEventListener('change', filterSoftware);
+  roleFilter.addEventListener('change', filterSoftware);
+  dpgFilter.addEventListener('change', filterSoftware);
   softwareFilters.hidden = false;
   filterSoftware();
 }

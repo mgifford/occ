@@ -142,6 +142,11 @@ def main():
                 entry['band'] = band(entry['score'])
             else:
                 entry['error'] = 'repository metadata unavailable'
+        if not repo:
+            entry['reason'] = ('specification-resource' if s.get('kind') == 'specification-resource'
+                               else 'no-public-repository')
+        elif entry.get('score') is None:
+            entry['reason'] = 'metadata-unavailable'
         items.append(entry)
         if RATE_LIMITED:
             break

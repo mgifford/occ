@@ -190,7 +190,12 @@
     "kind": "identity-provider",
     "summary": "Identity provider candidate; confirm edition and feature scope.",
     "homepage": "https://goauthentik.io/",
-    "repositories": [],
+    "repositories": [
+      {
+        "url": "https://github.com/goauthentik/authentik",
+        "role": "primary-source"
+      }
+    ],
     "licensing": {
       "classification": "open-core",
       "spdx_expression": "NOASSERTION",
@@ -229,6 +234,10 @@
       {
         "url": "https://goauthentik.io/",
         "role": "candidate-source"
+      },
+      {
+        "url": "https://github.com/goauthentik/authentik",
+        "role": "upstream-repository"
       }
     ],
     "review": {
@@ -375,7 +384,12 @@
     "kind": "application",
     "summary": "Community health software with offline-first approach; not a drop-in equivalent.",
     "homepage": "https://communityhealthtoolkit.org/",
-    "repositories": [],
+    "repositories": [
+      {
+        "url": "https://github.com/medic/cht-core",
+        "role": "primary-source"
+      }
+    ],
     "licensing": {
       "classification": "open-source",
       "spdx_expression": "AGPL-3.0",
@@ -412,6 +426,10 @@
       {
         "url": "https://communityhealthtoolkit.org/",
         "role": "candidate-source"
+      },
+      {
+        "url": "https://github.com/medic/cht-core",
+        "role": "upstream-repository"
       }
     ],
     "review": {
@@ -559,7 +577,12 @@
     "kind": "application",
     "summary": "Health information management and reporting.",
     "homepage": "https://dhis2.org/",
-    "repositories": [],
+    "repositories": [
+      {
+        "url": "https://github.com/dhis2/dhis2-core",
+        "role": "primary-source"
+      }
+    ],
     "licensing": {
       "classification": "open-source",
       "spdx_expression": "BSD-3-Clause",
@@ -600,6 +623,10 @@
       {
         "url": "https://github.com/mgifford/occ/blob/feat/normalized-catalogue/docs/reference-implementations/dhis2.md",
         "role": "occ-reference-note"
+      },
+      {
+        "url": "https://github.com/dhis2/dhis2-core",
+        "role": "upstream-repository"
       }
     ],
     "review": {
@@ -754,7 +781,12 @@
     "kind": "application",
     "summary": "Source-available, BSL 1.1 with production restrictions; NOT an unrestricted open-source alternative.",
     "homepage": "https://ferroehr.eu/",
-    "repositories": [],
+    "repositories": [
+      {
+        "url": "https://github.com/FerroHEALTH/FerroEHR",
+        "role": "primary-source"
+      }
+    ],
     "licensing": {
       "classification": "source-available",
       "spdx_expression": "BUSL-1.1",
@@ -794,6 +826,10 @@
       {
         "url": "https://ferroehr.eu/",
         "role": "candidate-source"
+      },
+      {
+        "url": "https://github.com/FerroHEALTH/FerroEHR",
+        "role": "upstream-repository"
       }
     ],
     "review": {
@@ -956,7 +992,12 @@
     "kind": "workflow-engine",
     "summary": "General workflow engine; not a complete clinical decision support system.",
     "homepage": "https://www.flowable.com/open-source",
-    "repositories": [],
+    "repositories": [
+      {
+        "url": "https://github.com/flowable/flowable-engine",
+        "role": "primary-source"
+      }
+    ],
     "licensing": {
       "classification": "open-source",
       "spdx_expression": "Apache-2.0",
@@ -993,6 +1034,10 @@
       {
         "url": "https://www.flowable.com/open-source",
         "role": "candidate-source"
+      },
+      {
+        "url": "https://github.com/flowable/flowable-engine",
+        "role": "upstream-repository"
       }
     ],
     "review": {
@@ -1128,7 +1173,12 @@
     "kind": "fhir-server",
     "summary": "Open-source Java FHIR server and libraries.",
     "homepage": "https://hapifhir.io/",
-    "repositories": [],
+    "repositories": [
+      {
+        "url": "https://github.com/hapifhir/hapi-fhir",
+        "role": "primary-source"
+      }
+    ],
     "licensing": {
       "classification": "open-source",
       "spdx_expression": "Apache-2.0",
@@ -1172,6 +1222,10 @@
       {
         "url": "https://hapifhir.io/",
         "role": "candidate-source"
+      },
+      {
+        "url": "https://github.com/hapifhir/hapi-fhir",
+        "role": "upstream-repository"
       }
     ],
     "review": {
@@ -1374,7 +1428,12 @@
     "kind": "identity-provider",
     "summary": "Open-source OIDC identity provider.",
     "homepage": "https://www.keycloak.org/",
-    "repositories": [],
+    "repositories": [
+      {
+        "url": "https://github.com/keycloak/keycloak",
+        "role": "primary-source"
+      }
+    ],
     "licensing": {
       "classification": "open-source",
       "spdx_expression": "Apache-2.0",
@@ -1411,6 +1470,10 @@
       {
         "url": "https://www.keycloak.org/",
         "role": "candidate-source"
+      },
+      {
+        "url": "https://github.com/keycloak/keycloak",
+        "role": "upstream-repository"
       }
     ],
     "review": {
@@ -1551,7 +1614,12 @@
     "kind": "ai-runtime",
     "summary": "Local inference gateway with multiple backends.",
     "homepage": "https://localai.io/",
-    "repositories": [],
+    "repositories": [
+      {
+        "url": "https://github.com/mudler/LocalAI",
+        "role": "primary-source"
+      }
+    ],
     "licensing": {
       "classification": "open-source",
       "spdx_expression": "MIT",
@@ -1588,6 +1656,10 @@
       {
         "url": "https://localai.io/",
         "role": "candidate-source"
+      },
+      {
+        "url": "https://github.com/mudler/LocalAI",
+        "role": "upstream-repository"
       }
     ],
     "review": {
@@ -1789,7 +1861,12 @@
     "kind": "application",
     "summary": "Supply chain ecosystem; review licence and module scope.",
     "homepage": "https://msupply.foundation/",
-    "repositories": [],
+    "repositories": [
+      {
+        "url": "https://github.com/msupply-foundation/open-msupply",
+        "role": "primary-source"
+      }
+    ],
     "licensing": {
       "classification": "source-available",
       "spdx_expression": null,
@@ -1828,6 +1905,10 @@
       {
         "url": "https://msupply.foundation/",
         "role": "candidate-source"
+      },
+      {
+        "url": "https://github.com/msupply-foundation/open-msupply",
+        "role": "upstream-repository"
       }
     ],
     "review": {
@@ -2094,7 +2175,12 @@
     "kind": "authorization-engine",
     "summary": "Policy engine, complementary to identity providers.",
     "homepage": "https://www.openpolicyagent.org/",
-    "repositories": [],
+    "repositories": [
+      {
+        "url": "https://github.com/open-policy-agent/opa",
+        "role": "primary-source"
+      }
+    ],
     "licensing": {
       "classification": "open-source",
       "spdx_expression": "Apache-2.0",
@@ -2131,6 +2217,10 @@
       {
         "url": "https://www.openpolicyagent.org/",
         "role": "candidate-source"
+      },
+      {
+        "url": "https://github.com/open-policy-agent/opa",
+        "role": "upstream-repository"
       }
     ],
     "review": {
@@ -2344,7 +2434,12 @@
     "kind": "application",
     "summary": "Health financing and social protection software candidate.",
     "homepage": "https://openimis.org/",
-    "repositories": [],
+    "repositories": [
+      {
+        "url": "https://github.com/openimis/openimis-be_py",
+        "role": "primary-source"
+      }
+    ],
     "licensing": {
       "classification": "open-source",
       "spdx_expression": "AGPL-3.0",
@@ -2381,6 +2476,10 @@
       {
         "url": "https://openimis.org/",
         "role": "candidate-source"
+      },
+      {
+        "url": "https://github.com/openimis/openimis-be_py",
+        "role": "upstream-repository"
       }
     ],
     "review": {
@@ -2398,7 +2497,12 @@
     "kind": "application",
     "summary": "Supply chain information system.",
     "homepage": "https://openlmis.org/",
-    "repositories": [],
+    "repositories": [
+      {
+        "url": "https://github.com/OpenLMIS/openlmis-ref-distro",
+        "role": "primary-source"
+      }
+    ],
     "licensing": {
       "classification": "open-source",
       "spdx_expression": "AGPL-3.0",
@@ -2435,6 +2539,10 @@
       {
         "url": "https://openlmis.org/",
         "role": "candidate-source"
+      },
+      {
+        "url": "https://github.com/OpenLMIS/openlmis-ref-distro",
+        "role": "upstream-repository"
       }
     ],
     "review": {
@@ -2731,7 +2839,12 @@
     "kind": "application",
     "summary": "Surveillance and outbreak management; different scope.",
     "homepage": "https://sormas.org/",
-    "repositories": [],
+    "repositories": [
+      {
+        "url": "https://github.com/SORMAS-Foundation/SORMAS-Project",
+        "role": "primary-source"
+      }
+    ],
     "licensing": {
       "classification": "open-source",
       "spdx_expression": "GPL-3.0",
@@ -2768,6 +2881,10 @@
       {
         "url": "https://sormas.org/",
         "role": "candidate-source"
+      },
+      {
+        "url": "https://github.com/SORMAS-Foundation/SORMAS-Project",
+        "role": "upstream-repository"
       }
     ],
     "review": {
