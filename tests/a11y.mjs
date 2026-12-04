@@ -68,6 +68,12 @@ for (const name of PAGES) {
   await page.waitForTimeout(100);
   entry.expanded = await axeScan(page);
 
+  await page.emulateMedia({ colorScheme: 'dark' });
+  await page.goto(url, { waitUntil: 'load' });
+  await page.waitForTimeout(100);
+  entry.dark = await axeScan(page);
+  await page.emulateMedia({ colorScheme: 'light' });
+
   await page.setViewportSize({ width: 320, height: 800 });
   await page.waitForTimeout(150);
   const measure = () => page.evaluate(() => {
@@ -125,18 +131,19 @@ for (const name of PAGES) {
 
   const vClosed = entry.closed.violations.length;
   const vExpanded = entry.expanded.violations.length;
+  const vDark = entry.dark.violations.length;
   const reflowBad = entry.reflow.overflow > 1;
   const keyboardBad = !skipTarget || !skipWorked || focusIssues.length > 0 || (disclosure && (!disclosure.opened || !disclosure.closed || !disclosure.focus.visible));
-  if (vClosed || vExpanded || reflowBad || keyboardBad) failures += 1;
+  if (vClosed || vExpanded || vDark || reflowBad || keyboardBad) failures += 1;
 
   report.pages[name] = entry;
   console.log(
-    `${name.padEnd(16)} axe ${vClosed}/${vExpanded} violations · reflow ${reflowBad ? 'FAIL' : 'ok'} · ` +
+    `${name.padEnd(16)} axe ${vClosed}/${vExpanded}/dark ${vDark} violations · reflow ${reflowBad ? 'FAIL' : 'ok'} · ` +
     `skip ${skipTarget && skipWorked ? 'ok' : 'FAIL'} · focus ${focusIssues.length ? `${focusIssues.length} FAIL` : 'ok'}` +
     (disclosure ? ` · disclosure ${disclosure.opened && disclosure.closed ? 'ok' : 'FAIL'}` : '') +
     (entry.errors.length ? ` · ${entry.errors.length} resource error(s)` : '')
   );
-  for (const v of [...entry.closed.violations, ...entry.expanded.violations]) {
+  for (const v of [...entry.closed.violations, ...entry.expanded.violations, ...entry.dark.violations]) {
     console.log(`   [${v.impact}] ${v.id}: ${v.help} (${v.nodes.length} node${v.nodes.length === 1 ? '' : 's'})`);
     for (const n of v.nodes.slice(0, 3)) console.log(`      ${JSON.stringify(n.target)} ${n.html}`);
   }

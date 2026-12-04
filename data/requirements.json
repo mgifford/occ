@@ -504,6 +504,48 @@
       },
       "why_occ_specific": "Patient agency and replacement continuity are not covered by generic interoperability requirements.",
       "verification": "AI-disabled run of essential tasks; attempted AI write is blocked or requires named human approval."
+    },
+    {
+      "id": "OCC-TERMINOLOGY-R002",
+      "block_id": "terminology",
+      "type": "normative",
+      "status": "proposed",
+      "statement": "Clinical records shall retain the terminology identifier, code system, edition or version and the display term as recorded; a later release shall not silently rewrite historical meaning.",
+      "rationale": "Display terms change, concepts become inactive and national editions differ; the record must explain what was recorded at the time.",
+      "source": {
+        "kind": "occ",
+        "reference": "docs/profiles/terminology.md"
+      },
+      "why_occ_specific": "Content servers evolve independently of the clinical record, so historical binding is an OCC requirement.",
+      "verification": "Fixture with a release change: historical code, version and display remain unchanged, with the mapping or deprecation recorded."
+    },
+    {
+      "id": "OCC-TERMINOLOGY-R003",
+      "block_id": "terminology",
+      "type": "normative",
+      "status": "proposed",
+      "statement": "Clinical workflows shall degrade safely when a terminology service is unavailable, using licensed cached bindings or explicit unknown states, without inventing codes or silently blocking urgent care.",
+      "rationale": "A remote terminology service is not the record; outages must not become clinical failures or fabricated data.",
+      "source": {
+        "kind": "occ",
+        "reference": "docs/profiles/terminology.md"
+      },
+      "why_occ_specific": "FHIR terminology interfaces define operations, not clinical failure semantics.",
+      "verification": "Simulated outage test with documented fallback, audit and no invented or silently substituted code."
+    },
+    {
+      "id": "OCC-MAPPING-R002",
+      "block_id": "mapping",
+      "type": "normative",
+      "status": "proposed",
+      "statement": "Every clinical mapping shall declare its type, source and target versions, direction, equivalence, clinical context, known loss, reviewer, approval status and applicable licensing; a matching identifier shall not be presented as clinical equivalence.",
+      "rationale": "Structural, terminology, classification and indicator mappings have different purposes and risks; unreviewed mappings can change clinical meaning.",
+      "source": {
+        "kind": "occ",
+        "reference": "docs/profiles/terminology.md"
+      },
+      "why_occ_specific": "FHIR ConceptMap defines a representation, not the review, approval and licensing evidence a clinical service needs.",
+      "verification": "Mapping fixtures including ambiguous, one-to-many and non-equivalent cases, with reviewer and approval recorded."
     }
   ]
 }

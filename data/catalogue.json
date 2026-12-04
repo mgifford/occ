@@ -29,7 +29,7 @@
     "who_components": 12,
     "software": 47,
     "assessments": 0,
-    "requirements": 36,
+    "requirements": 39,
     "research": 10
   },
   "blocks": [
@@ -573,18 +573,23 @@
       "kind": "building-block",
       "group": "Exchange and trust",
       "role": "Interoperability; LHR and LIMR integration",
-      "purpose": "Translate explicitly selected clinical concepts between information models without silently losing context.",
-      "capability_contract": "Versioned FHIRconnect mappings, source and target template/profile identifiers; documented loss and provenance rules.",
+      "purpose": "Translate explicitly selected clinical concepts between information models and code systems without silently losing context. Distinguish structural model mapping, terminology-to-terminology mapping, classification mapping and aggregate-indicator mapping.",
+      "capability_contract": "Versioned mappings with source and target identifiers and versions, direction, equivalence, clinical context, known loss, reviewer, approval, licensing and fixtures; FHIR ConceptMap where suitable.",
       "acceptance_tests": [
-        "Round-trip selected observations with edge cases and missing fields; compare units, code, time, context and provenance; flag nonrepresentable content."
+        "Round-trip selected observations with edge cases and missing fields; compare units, code, time, context and provenance; flag nonrepresentable content.",
+        "Test an ambiguous, one-to-many and non-equivalent terminology mapping; confirm the declared relationship and loss are returned, not a false equivalence.",
+        "Test a mapping after a terminology edition change; confirm the mapping version and reviewer remain traceable.",
+        "Remove the terminology service; confirm mappings fail explicitly and no code is guessed."
       ],
-      "known_gap": "Clinically reviewed shared mapping catalogue and independent mapping-engine conformance.",
+      "known_gap": "Clinically reviewed shared terminology mapping catalogue, review and approval workflow, licensing of derived mappings, and independent mapping-engine conformance.",
       "healthcare_application": {
         "summary": "Versioned semantic mapping between clinical models, FHIR representations and terminology.",
         "additional_requirements": [
-          "Mapping provenance",
-          "Validation fixtures",
-          "Non-equivalence disclosure"
+          "Mapping type: structural, terminology, classification or aggregate indicator",
+          "Equivalence, direction, clinical context and known information loss",
+          "Reviewer, review date, approval status and supporting evidence",
+          "Source and target versions, and applicable content licensing",
+          "Mapping provenance and validation fixtures"
         ]
       },
       "specifications": [
@@ -599,18 +604,28 @@
       ],
       "related_blocks": [
         "exchange",
-        "lhr"
+        "lhr",
+        "terminology"
       ],
       "who_components": [],
       "sources": [
         {
           "url": "https://www.nature.com/articles/s44482-026-00037-3",
           "role": "legacy-occ-reference"
+        },
+        {
+          "url": "https://hl7.org/fhir/conceptmap.html",
+          "role": "mapping-resource"
+        },
+        {
+          "url": "https://docs.openconceptlab.org/en/latest/oclfhir/conceptmap.html",
+          "role": "candidate-documentation"
         }
       ],
       "software_ids": [
         "fhir-bridge",
-        "openfhir"
+        "openfhir",
+        "open-concept-lab"
       ],
       "classification": "extension"
     },
@@ -623,28 +638,41 @@
       "kind": "building-block",
       "group": "Clinical foundation",
       "role": "Terminology Service",
-      "purpose": "Use SNOMED CT for clinically meaningful codes and concepts where appropriate, with additional code systems and reviewed translations as required. Resolve codes, validate value sets and manage national extensions.",
-      "capability_contract": "FHIR Terminology API, named operations ($lookup, $validate-code, $expand), pinned SNOMED CT editions, extensions and other code-system versions; applicable content licences.",
+      "purpose": "Use SNOMED CT for clinically meaningful codes and concepts where licensed, with LOINC, UCUM, ICD, CIEL and reviewed local codes as required. Resolve codes, validate value sets, manage mappings, national extensions and translations, and preserve historical bindings.",
+      "capability_contract": "Minimum: code-system and version metadata, lookup, validate-code, value-set validation and expansion, stable stored identifiers and a documented outage fallback. Optional: subsumption, ECL, reference sets, translation, authoring and offline caching. Governance: edition approval, clinical review, deprecation, translation approval and audit. Licensed content: full SNOMED CT relationships and hierarchies; GPS does not include them.",
       "acceptance_tests": [
-        "Run equivalent code lookups, expansion and validation on the same licensed terminology release; check language and version handling."
+        "Run lookup, validate-code and expand on the same licensed edition and value sets through each candidate service; record versions and differences.",
+        "Validate an inactive code, a wrong code system, a stale version and a missing translation; confirm explicit errors or unknown states.",
+        "Remove the terminology service during a simulated encounter; confirm the documented fallback and that no code is invented.",
+        "Re-read a historical record after a terminology release change; confirm the recorded code, system, version and display are unchanged."
       ],
-      "known_gap": "Equivalent operation subsets, multilingual editions and licensing/access to SNOMED CT content, particularly in non-member territories.",
+      "known_gap": "Licensing and access to full SNOMED CT, GPS limitations, multilingual editions, equivalent operation subsets, collaborative mapping governance and offline operation in low-connectivity settings.",
       "healthcare_application": {
         "summary": "Terminology distribution, binding and validation for clinical concepts.",
         "additional_requirements": [
-          "Licensed editions and national extensions",
-          "Reference sets",
-          "Translation governance"
+          "Capability profiles: minimum, optional advanced, governance and licensed content",
+          "Licensed editions, national extensions and reference sets",
+          "Preserved historical code system, version and display term",
+          "Documented failure handling when the terminology service is unavailable",
+          "Translation and mapping review by clinical and language reviewers"
         ]
       },
       "specifications": [
         {
-          "organization": "OCC",
+          "organization": "HL7",
           "url": "https://hl7.org/fhir/terminology-service.html",
           "version": null,
-          "maturity": "draft",
+          "maturity": "normative",
           "checked_at": "2026-12-04",
-          "note": "Legacy OCC source reference; upstream version not re-verified."
+          "note": "FHIR terminology service interfaces; pin the FHIR release per integration."
+        },
+        {
+          "organization": "SNOMED International",
+          "url": "https://www.snomed.org/gps",
+          "version": null,
+          "maturity": "published",
+          "checked_at": "2026-12-04",
+          "note": "GPS scope and exclusions verified from the public page."
         }
       ],
       "related_blocks": [
@@ -657,7 +685,23 @@
       "sources": [
         {
           "url": "https://hl7.org/fhir/terminology-service.html",
-          "role": "legacy-occ-reference"
+          "role": "exchange-interface"
+        },
+        {
+          "url": "https://www.snomed.org/gps",
+          "role": "terminology-content"
+        },
+        {
+          "url": "https://www.snomed.org/licensing",
+          "role": "terminology-licensing"
+        },
+        {
+          "url": "https://docs.openconceptlab.org/en/latest/oclfhir/overview.html",
+          "role": "candidate-documentation"
+        },
+        {
+          "url": "https://github.com/IHTSDO/snowstorm",
+          "role": "candidate-documentation"
         }
       ],
       "software_ids": [
@@ -2031,6 +2075,48 @@
       },
       "why_occ_specific": "Patient agency and replacement continuity are not covered by generic interoperability requirements.",
       "verification": "AI-disabled run of essential tasks; attempted AI write is blocked or requires named human approval."
+    },
+    {
+      "id": "OCC-TERMINOLOGY-R002",
+      "block_id": "terminology",
+      "type": "normative",
+      "status": "proposed",
+      "statement": "Clinical records shall retain the terminology identifier, code system, edition or version and the display term as recorded; a later release shall not silently rewrite historical meaning.",
+      "rationale": "Display terms change, concepts become inactive and national editions differ; the record must explain what was recorded at the time.",
+      "source": {
+        "kind": "occ",
+        "reference": "docs/profiles/terminology.md"
+      },
+      "why_occ_specific": "Content servers evolve independently of the clinical record, so historical binding is an OCC requirement.",
+      "verification": "Fixture with a release change: historical code, version and display remain unchanged, with the mapping or deprecation recorded."
+    },
+    {
+      "id": "OCC-TERMINOLOGY-R003",
+      "block_id": "terminology",
+      "type": "normative",
+      "status": "proposed",
+      "statement": "Clinical workflows shall degrade safely when a terminology service is unavailable, using licensed cached bindings or explicit unknown states, without inventing codes or silently blocking urgent care.",
+      "rationale": "A remote terminology service is not the record; outages must not become clinical failures or fabricated data.",
+      "source": {
+        "kind": "occ",
+        "reference": "docs/profiles/terminology.md"
+      },
+      "why_occ_specific": "FHIR terminology interfaces define operations, not clinical failure semantics.",
+      "verification": "Simulated outage test with documented fallback, audit and no invented or silently substituted code."
+    },
+    {
+      "id": "OCC-MAPPING-R002",
+      "block_id": "mapping",
+      "type": "normative",
+      "status": "proposed",
+      "statement": "Every clinical mapping shall declare its type, source and target versions, direction, equivalence, clinical context, known loss, reviewer, approval status and applicable licensing; a matching identifier shall not be presented as clinical equivalence.",
+      "rationale": "Structural, terminology, classification and indicator mappings have different purposes and risks; unreviewed mappings can change clinical meaning.",
+      "source": {
+        "kind": "occ",
+        "reference": "docs/profiles/terminology.md"
+      },
+      "why_occ_specific": "FHIR ConceptMap defines a representation, not the review, approval and licensing evidence a clinical service needs.",
+      "verification": "Mapping fixtures including ambiguous, one-to-many and non-equivalent cases, with reviewer and approval recorded."
     }
   ],
   "research": [
@@ -4462,29 +4548,57 @@
       "id": "open-concept-lab",
       "name": "Open Concept Lab",
       "kind": "terminology-service",
-      "summary": "FHIR-enabled terminology service with local terminology management.",
+      "summary": "Collaborative terminology management, mapping and a beta FHIR terminology service; code MPL-2.0 with the OCL Healthcare Disclaimer.",
       "homepage": "https://openconceptlab.org/tools/terminology-service",
       "repositories": [
         {
           "url": "https://github.com/OpenConceptLab/oclapi2",
           "role": "primary-source"
+        },
+        {
+          "url": "https://github.com/OpenConceptLab/oclweb2",
+          "role": "term-browser"
+        },
+        {
+          "url": "https://github.com/OpenConceptLab/oclweb3",
+          "role": "term-browser-unreleased"
+        },
+        {
+          "url": "https://github.com/OpenConceptLab/oclmap",
+          "role": "ai-mapping-tool"
+        },
+        {
+          "url": "https://github.com/OpenConceptLab/oclfhir",
+          "role": "fhir-service"
         }
       ],
       "licensing": {
         "classification": "open-source",
         "spdx_expression": "MPL-2.0",
-        "licence_url": "https://github.com/OpenConceptLab/oclapi2",
+        "licence_url": "https://raw.githubusercontent.com/OpenConceptLab/oclapi2/master/LICENSE.md",
         "applies_to": "upstream project",
         "verified_at": "2026-12-04",
-        "limitations": []
+        "limitations": [
+          "MPL-2.0 applies to code, with the OCL Healthcare Disclaimer; documentation is CC BY 4.0.",
+          "Imported content keeps its own licence; OCL does not grant SNOMED CT or other content rights.",
+          "The hosted FHIR service is documented as beta; OCC has not tested it."
+        ]
       },
       "governance": {
-        "maintaining_organizations": [],
+        "maintaining_organizations": [
+          "Open Concept Lab"
+        ],
         "governance_url": null,
-        "contribution_url": null,
+        "contribution_url": "https://github.com/OpenConceptLab/ocl_issues",
         "security_policy_url": null
       },
       "standards": [
+        {
+          "name": "HL7 FHIR",
+          "url": "https://docs.openconceptlab.org/en/latest/oclfhir/overview.html",
+          "version": null,
+          "support_status": "beta"
+        },
         {
           "name": "SNOMED CT",
           "url": "https://www.snomed.org/",
@@ -4496,23 +4610,43 @@
           "url": "https://loinc.org/",
           "version": null,
           "support_status": "documented"
+        },
+        {
+          "name": "CIEL",
+          "url": "https://cielterminology.org/",
+          "version": null,
+          "support_status": "documented"
         }
       ],
       "implementations": [
         {
           "block_id": "terminology",
           "role": "candidate-implementation",
-          "coverage": "unknown",
-          "software_version": null,
+          "coverage": "documented",
+          "software_version": "2.3.282",
+          "specification_version": null,
+          "evidence_ids": []
+        },
+        {
+          "block_id": "mapping",
+          "role": "candidate-implementation",
+          "coverage": "documented",
+          "software_version": "2.3.282",
           "specification_version": null,
           "evidence_ids": []
         }
       ],
       "external_registries": [],
       "deployment": {
-        "documentation_url": null,
-        "container_images": [],
-        "deployment_methods": [],
+        "documentation_url": "https://docs.openconceptlab.org/en/latest/ocl/hosting-options.html",
+        "container_images": [
+          "https://hub.docker.com/u/openconceptlab"
+        ],
+        "deployment_methods": [
+          "hosted service",
+          "managed deployment",
+          "self-hosted"
+        ],
         "dependencies": []
       },
       "sources": [
@@ -4526,11 +4660,12 @@
         }
       ],
       "review": {
-        "status": "pending",
+        "status": "reviewed",
         "reviewed_at": "2026-12-04",
         "limitations": [
-          "Licence not verified from an upstream licence file at snapshot.",
-          "OCC conformance has not been evaluated."
+          "Licence verified from the MPL-2.0 LICENSE.md including the OCL Healthcare Disclaimer.",
+          "FHIR service is beta; no OCC conformance test or integration with EHRbase has been executed.",
+          "Operational requirements and integration with OpenHIE, OpenMRS and DHIS2 are not evaluated here."
         ]
       }
     },
@@ -5074,32 +5209,59 @@
       "id": "snowstorm",
       "name": "Snowstorm",
       "kind": "terminology-service",
-      "summary": "SNOMED-oriented FHIR terminology server; content rights are separate.",
+      "summary": "Apache-2.0 SNOMED CT terminology server with a read-only FHIR API and a specialist authoring API; content licensing is separate.",
       "homepage": "https://github.com/IHTSDO/snowstorm",
       "repositories": [
         {
           "url": "https://github.com/IHTSDO/snowstorm",
           "role": "primary-source"
+        },
+        {
+          "url": "https://github.com/IHTSDO/snowstorm-mcp-server",
+          "role": "mcp-server"
         }
       ],
       "licensing": {
         "classification": "open-source",
         "spdx_expression": "Apache-2.0",
-        "licence_url": "https://github.com/IHTSDO/snowstorm",
+        "licence_url": "https://raw.githubusercontent.com/IHTSDO/snowstorm/master/LICENSE.md",
         "applies_to": "upstream project",
         "verified_at": "2026-12-04",
-        "limitations": []
+        "limitations": [
+          "Apache-2.0 covers the software, not SNOMED CT content or national editions.",
+          "SNOMED International does not provide commercial support; community support only."
+        ]
       },
       "governance": {
-        "maintaining_organizations": [],
+        "maintaining_organizations": [
+          "SNOMED International"
+        ],
         "governance_url": null,
-        "contribution_url": null,
+        "contribution_url": "https://github.com/IHTSDO/snowstorm",
         "security_policy_url": null
       },
       "standards": [
         {
+          "name": "HL7 FHIR",
+          "url": "https://github.com/IHTSDO/snowstorm",
+          "version": null,
+          "support_status": "documented"
+        },
+        {
           "name": "SNOMED CT",
           "url": "https://www.snomed.org/",
+          "version": null,
+          "support_status": "documented"
+        },
+        {
+          "name": "LOINC",
+          "url": "https://loinc.org/",
+          "version": null,
+          "support_status": "documented"
+        },
+        {
+          "name": "ICD-10",
+          "url": "https://www.who.int/standards/classifications",
           "version": null,
           "support_status": "documented"
         }
@@ -5108,18 +5270,25 @@
         {
           "block_id": "terminology",
           "role": "candidate-implementation",
-          "coverage": "unknown",
-          "software_version": null,
+          "coverage": "documented",
+          "software_version": "11.0.0",
           "specification_version": null,
           "evidence_ids": []
         }
       ],
       "external_registries": [],
       "deployment": {
-        "documentation_url": null,
-        "container_images": [],
-        "deployment_methods": [],
-        "dependencies": []
+        "documentation_url": "https://github.com/IHTSDO/snowstorm/blob/master/docs/using-docker.md",
+        "container_images": [
+          "https://hub.docker.com/r/snomedinternational/snowstorm"
+        ],
+        "deployment_methods": [
+          "Docker",
+          "self-hosted"
+        ],
+        "dependencies": [
+          "Elasticsearch"
+        ]
       },
       "sources": [
         {
@@ -5128,10 +5297,12 @@
         }
       ],
       "review": {
-        "status": "pending",
+        "status": "reviewed",
         "reviewed_at": "2026-12-04",
         "limitations": [
-          "OCC conformance has not been evaluated."
+          "Licence verified from Apache-2.0 LICENSE.md.",
+          "FHIR API is read-only; authoring uses the specialist SNOMED CT API.",
+          "No OCC test, load test or EHRbase integration has been executed; content licensing is not included."
         ]
       }
     },

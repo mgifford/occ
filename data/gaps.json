@@ -35,7 +35,7 @@
         "models"
       ],
       "why": "FHIR exchange and SNOMED CT terminology must complement the authoritative openEHR record. Mapping is not automatic equivalence.",
-      "deliverable": "Clinically governed FHIR/openEHR mappings, explicit loss policy, terminology bindings and round-trip fixtures.",
+      "deliverable": "Clinically governed mappings between openEHR, FHIR, SNOMED CT, classifications and aggregate indicators, with explicit loss, provenance, reviewer, approval and a shared place to publish non-restricted mappings.",
       "proof": "Blood pressure, observations and referrals retain required meaning across approved exchange profiles."
     },
     {
@@ -138,9 +138,9 @@
         "models",
         "mapping"
       ],
-      "why": "Open-source terminology servers do not confer rights to use or distribute SNOMED CT content. National extensions, translations and edition differences may affect clinical meaning and deployment cost.",
-      "deliverable": "A jurisdiction-specific terminology plan with edition identifiers, approved value sets, bindings, licensed access, national extensions, other required code systems and tested server operations.",
-      "proof": "Two candidate services return equivalent results for an agreed set of authorized terminology operations on the same editions and value sets. Clinical review and licensing approval are documented; restricted terminology content is not published without permission."
+      "why": "Open-source terminology servers do not confer SNOMED CT content rights. GPS exposes identifiers and names but not relationships or hierarchies; national editions, translations and licensing fees differ by territory and change over time.",
+      "deliverable": "A jurisdiction-specific terminology plan covering edition and territory, licensed access, GPS limits, approved value sets, bindings, national extensions, other code systems, server operations, offline fallback and mapping governance.",
+      "proof": "Two candidate services are compared on the same authorized edition and value sets, or the comparison is documented as inconclusive; clinical and licensing approval are recorded; restricted content is not published without permission."
     },
     {
       "id": "G12",

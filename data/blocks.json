@@ -539,18 +539,23 @@
     "kind": "building-block",
     "group": "Exchange and trust",
     "role": "Interoperability; LHR and LIMR integration",
-    "purpose": "Translate explicitly selected clinical concepts between information models without silently losing context.",
-    "capability_contract": "Versioned FHIRconnect mappings, source and target template/profile identifiers; documented loss and provenance rules.",
+    "purpose": "Translate explicitly selected clinical concepts between information models and code systems without silently losing context. Distinguish structural model mapping, terminology-to-terminology mapping, classification mapping and aggregate-indicator mapping.",
+    "capability_contract": "Versioned mappings with source and target identifiers and versions, direction, equivalence, clinical context, known loss, reviewer, approval, licensing and fixtures; FHIR ConceptMap where suitable.",
     "acceptance_tests": [
-      "Round-trip selected observations with edge cases and missing fields; compare units, code, time, context and provenance; flag nonrepresentable content."
+      "Round-trip selected observations with edge cases and missing fields; compare units, code, time, context and provenance; flag nonrepresentable content.",
+      "Test an ambiguous, one-to-many and non-equivalent terminology mapping; confirm the declared relationship and loss are returned, not a false equivalence.",
+      "Test a mapping after a terminology edition change; confirm the mapping version and reviewer remain traceable.",
+      "Remove the terminology service; confirm mappings fail explicitly and no code is guessed."
     ],
-    "known_gap": "Clinically reviewed shared mapping catalogue and independent mapping-engine conformance.",
+    "known_gap": "Clinically reviewed shared terminology mapping catalogue, review and approval workflow, licensing of derived mappings, and independent mapping-engine conformance.",
     "healthcare_application": {
       "summary": "Versioned semantic mapping between clinical models, FHIR representations and terminology.",
       "additional_requirements": [
-        "Mapping provenance",
-        "Validation fixtures",
-        "Non-equivalence disclosure"
+        "Mapping type: structural, terminology, classification or aggregate indicator",
+        "Equivalence, direction, clinical context and known information loss",
+        "Reviewer, review date, approval status and supporting evidence",
+        "Source and target versions, and applicable content licensing",
+        "Mapping provenance and validation fixtures"
       ]
     },
     "specifications": [
@@ -565,18 +570,28 @@
     ],
     "related_blocks": [
       "exchange",
-      "lhr"
+      "lhr",
+      "terminology"
     ],
     "who_components": [],
     "sources": [
       {
         "url": "https://www.nature.com/articles/s44482-026-00037-3",
         "role": "legacy-occ-reference"
+      },
+      {
+        "url": "https://hl7.org/fhir/conceptmap.html",
+        "role": "mapping-resource"
+      },
+      {
+        "url": "https://docs.openconceptlab.org/en/latest/oclfhir/conceptmap.html",
+        "role": "candidate-documentation"
       }
     ],
     "software_ids": [
       "fhir-bridge",
-      "openfhir"
+      "openfhir",
+      "open-concept-lab"
     ],
     "classification": "extension"
   },
@@ -589,28 +604,41 @@
     "kind": "building-block",
     "group": "Clinical foundation",
     "role": "Terminology Service",
-    "purpose": "Use SNOMED CT for clinically meaningful codes and concepts where appropriate, with additional code systems and reviewed translations as required. Resolve codes, validate value sets and manage national extensions.",
-    "capability_contract": "FHIR Terminology API, named operations ($lookup, $validate-code, $expand), pinned SNOMED CT editions, extensions and other code-system versions; applicable content licences.",
+    "purpose": "Use SNOMED CT for clinically meaningful codes and concepts where licensed, with LOINC, UCUM, ICD, CIEL and reviewed local codes as required. Resolve codes, validate value sets, manage mappings, national extensions and translations, and preserve historical bindings.",
+    "capability_contract": "Minimum: code-system and version metadata, lookup, validate-code, value-set validation and expansion, stable stored identifiers and a documented outage fallback. Optional: subsumption, ECL, reference sets, translation, authoring and offline caching. Governance: edition approval, clinical review, deprecation, translation approval and audit. Licensed content: full SNOMED CT relationships and hierarchies; GPS does not include them.",
     "acceptance_tests": [
-      "Run equivalent code lookups, expansion and validation on the same licensed terminology release; check language and version handling."
+      "Run lookup, validate-code and expand on the same licensed edition and value sets through each candidate service; record versions and differences.",
+      "Validate an inactive code, a wrong code system, a stale version and a missing translation; confirm explicit errors or unknown states.",
+      "Remove the terminology service during a simulated encounter; confirm the documented fallback and that no code is invented.",
+      "Re-read a historical record after a terminology release change; confirm the recorded code, system, version and display are unchanged."
     ],
-    "known_gap": "Equivalent operation subsets, multilingual editions and licensing/access to SNOMED CT content, particularly in non-member territories.",
+    "known_gap": "Licensing and access to full SNOMED CT, GPS limitations, multilingual editions, equivalent operation subsets, collaborative mapping governance and offline operation in low-connectivity settings.",
     "healthcare_application": {
       "summary": "Terminology distribution, binding and validation for clinical concepts.",
       "additional_requirements": [
-        "Licensed editions and national extensions",
-        "Reference sets",
-        "Translation governance"
+        "Capability profiles: minimum, optional advanced, governance and licensed content",
+        "Licensed editions, national extensions and reference sets",
+        "Preserved historical code system, version and display term",
+        "Documented failure handling when the terminology service is unavailable",
+        "Translation and mapping review by clinical and language reviewers"
       ]
     },
     "specifications": [
       {
-        "organization": "OCC",
+        "organization": "HL7",
         "url": "https://hl7.org/fhir/terminology-service.html",
         "version": null,
-        "maturity": "draft",
+        "maturity": "normative",
         "checked_at": "2026-12-04",
-        "note": "Legacy OCC source reference; upstream version not re-verified."
+        "note": "FHIR terminology service interfaces; pin the FHIR release per integration."
+      },
+      {
+        "organization": "SNOMED International",
+        "url": "https://www.snomed.org/gps",
+        "version": null,
+        "maturity": "published",
+        "checked_at": "2026-12-04",
+        "note": "GPS scope and exclusions verified from the public page."
       }
     ],
     "related_blocks": [
@@ -623,7 +651,23 @@
     "sources": [
       {
         "url": "https://hl7.org/fhir/terminology-service.html",
-        "role": "legacy-occ-reference"
+        "role": "exchange-interface"
+      },
+      {
+        "url": "https://www.snomed.org/gps",
+        "role": "terminology-content"
+      },
+      {
+        "url": "https://www.snomed.org/licensing",
+        "role": "terminology-licensing"
+      },
+      {
+        "url": "https://docs.openconceptlab.org/en/latest/oclfhir/overview.html",
+        "role": "candidate-documentation"
+      },
+      {
+        "url": "https://github.com/IHTSDO/snowstorm",
+        "role": "candidate-documentation"
       }
     ],
     "software_ids": [

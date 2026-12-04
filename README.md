@@ -61,9 +61,9 @@ It runs axe-core on every page in closed and expanded states, checks reflow at 3
 - `schemas/`: JSON Schemas for block, software and assessment records. `docs/data-format.md` documents the vocabularies and evidence rules; `CONTRIBUTING.md` explains submissions.
 - `assets/illustrations/`: nine SVG diagrams. Their alt text, captions and text equivalents live in `data/illustrations.json`, which `tools/build.py` reads; edit the JSON rather than the generated HTML. Where a concept existed earlier as a CSS flow diagram, that simpler version is kept in a disclosure beneath the illustration.
 - `compare.html`: side-by-side comparison of three illustrations and their simplified flow diagrams. Linked from those disclosures; not part of the main navigation.
-- `docs/reference-implementations/`: EHRbase and DHIS2 reference-implementation notes. `demo/ehrbase-dhis2/`: the reproducible demonstrator, with the executed EHRbase run captured in `evidence/run.json`.
+- `docs/reference-implementations/`: EHRbase, DHIS2, Open Concept Lab and Snowstorm notes. `demo/ehrbase-dhis2/`: the reproducible demonstrator, with the executed EHRbase run captured in `evidence/run.json`.
 - `skills/`: OCC-specific agent skills with a manifest and an explicit upstream trust boundary.
-- `docs/profiles/`: healthcare profile notes for identity, consent, registries and information mediation.
+- `docs/profiles/`: healthcare profile notes for identity, consent, registries, information mediation and terminology.
 - `docs/exchange/`: exchange-model assessment (X-Road, OpenHIE/OpenHIM and alternatives).
 - `docs/adoption/`: transition readiness, change-plan template, patient charter and burden method.
 - `docs/adr/0005-dark-mode.md` and `0006-multilingual.md`: theme and locale decisions.
@@ -72,8 +72,8 @@ It runs axe-core on every page in closed and expanded states, checks reflow at 3
 - `docs/procurement/`: procurement and implementation guidance tied to requirements and evidence tiers.
 - `docs/diagrams/`: diagram plan and accessibility rules. `assets/diagrams/`: published SVG diagrams.
 - `docs/software/`: licence evidence backlog for unresolved records.
-- `docs/research/`: research notes, including CMS “Kill the Clipboard”, QR/SMART Health Link sharing and the patient-experience evidence base. `data/research.json`: canonical research records with method, limits and review status.
-- `docs/adr/`: architecture decision records. `docs/upstream/`: technical proposals, provenance, corpus map and questions for upstream communities. `docs/roadmap.md`: phased plan with dependencies and acceptance evidence.
+- `docs/research/terminology-licensing.md`: verified licensing evidence, GPS limits and a rights checklist.
+- `docs/research/`: research notes, including CMS “Kill the Clipboard”, QR/SMART Health Link sharing and the patient-experience evidence base. `data/research.json`: canonical research records with method, limits and review status.- `docs/adr/`: architecture decision records. `docs/upstream/`: technical proposals, provenance, corpus map and questions for upstream communities. `docs/roadmap.md`: phased plan with dependencies and acceptance evidence.
 - `404.html`, `sitemap.xml` and `robots.txt`: GitHub Pages error page and discovery files. The 404 page uses absolute production URLs because it is served from arbitrary paths.
 - `tools/build.py`: site generator. `tools/check.py` verifies local links, headings, image alternatives, illustration and sitemap coverage. `tools/validate_catalogue.py` checks identifiers, references, licensing evidence and GovStack/WHO coverage; `tools/migrate_catalogue.py` is the reproducible one-time migration. `tools/monitor_sources.py` is an optional manual source check (availability and change markers); it never runs during the build. `assets/`: CSS, brand mark and progressive enhancement.
 
