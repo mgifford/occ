@@ -97,6 +97,8 @@ def validate():
     for g in gaps.get('items', []):
         for b in g.get('blocks', []):
             if b not in block_ids: errors.append(f'gap {g["id"]}: block missing {b}')
+        for sid in g.get('software_ids', []):
+            if sid not in sw_ids: errors.append(f'gap {g["id"]}: software missing {sid}')
 
     exported = load('catalogue.json')
     if [b['id'] for b in exported.get('blocks', [])] != [b['id'] for b in blocks]:

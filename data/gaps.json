@@ -141,6 +141,76 @@
       "why": "Open-source terminology servers do not confer rights to use or distribute SNOMED CT content. National extensions, translations and edition differences may affect clinical meaning and deployment cost.",
       "deliverable": "A jurisdiction-specific terminology plan with edition identifiers, approved value sets, bindings, licensed access, national extensions, other required code systems and tested server operations.",
       "proof": "Two candidate services return equivalent results for an agreed set of authorized terminology operations on the same editions and value sets. Clinical review and licensing approval are documented; restricted terminology content is not published without permission."
+    },
+    {
+      "id": "G12",
+      "name": "No identified implementation for five GovStack blocks",
+      "priority": "Implementation prerequisite",
+      "blocks": [
+        "govstack-esignature",
+        "govstack-messaging",
+        "govstack-registration",
+        "govstack-scheduler",
+        "govstack-wallet"
+      ],
+      "why": "The OCC software scan found no reusable open implementation for these blocks, so deployments currently depend on bespoke or supplier-specific work.",
+      "deliverable": "A targeted market scan and, where suitable, candidate records with verified licences and health-specific profiles for e-signature, messaging, registration, scheduling and wallet.",
+      "proof": "Each block has at least one candidate with a verified licence, a documented healthcare application and a coverage limitation, or a recorded decision that no candidate is suitable."
+    },
+    {
+      "id": "G13",
+      "name": "GovStack specification versions and maturity are unverified",
+      "priority": "First demonstrator",
+      "blocks": [
+        "govstack-cloud-infrastructure",
+        "govstack-consent",
+        "govstack-registries",
+        "govstack-emarketplace",
+        "govstack-esignature",
+        "govstack-gis",
+        "govstack-identity",
+        "govstack-information-mediator",
+        "govstack-messaging",
+        "govstack-payments",
+        "govstack-registration",
+        "govstack-scheduler",
+        "govstack-wallet",
+        "govstack-workflow"
+      ],
+      "why": "GovStack publishes multiple versions of each specification. OCC records the current page without asserting a version or maturity, which blocks precise conformance claims.",
+      "deliverable": "Per-block specification version, publication date, maturity and migration status, captured with a checked_at timestamp.",
+      "proof": "Every GovStack block has a non-null version and maturity, or an explicit decision that only an unversioned current page exists, with a review date."
+    },
+    {
+      "id": "G14",
+      "name": "Licence evidence incomplete for thirteen software records",
+      "priority": "Implementation prerequisite",
+      "blocks": [
+        "lhr",
+        "exchange",
+        "terminology",
+        "population",
+        "benefits",
+        "products"
+      ],
+      "software_ids": [
+        "datashield",
+        "diia-engine",
+        "fhir-bridge",
+        "igrant-io",
+        "ihris",
+        "lhc-forms",
+        "ohs-fhir-foundations",
+        "ohs-player",
+        "open-concept-lab",
+        "opencr",
+        "openfhir",
+        "prozorro-sale",
+        "sovereign-cloud-stack"
+      ],
+      "why": "Unknown licensing prevents open-source classification and may hide commercial editions, content restrictions or source-available terms.",
+      "deliverable": "Upstream licence files checked per edition, SPDX expressions recorded, and open-core or source-available terms stated with the applicable component.",
+      "proof": "No record remains unknown without a review note, or each is explicitly parked as unidentified with a date and owner."
     }
   ]
 }
