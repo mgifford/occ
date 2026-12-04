@@ -1,0 +1,57 @@
+# Open Care Commons (OCC)
+
+**Discussion draft v0.3.** Independent concept for person-centred, federated digital health infrastructure. Not an official initiative of any referenced organization. No certification, endorsement or live clinical service is claimed.
+
+The site draws on the GovStack specification, marketplace, testing and learning approach and existing clinical standards. It proposes a way to adopt and combine those standards, not a new clinical or exchange standard. Start with one useful clinical service or component replacement, connect to existing infrastructure, and expand as evidence permits. It makes continuing choice the objective: independently governed clinical knowledge and interoperable, replaceable capabilities. **openEHR is the required OCC clinical information foundation, not a selectable alternative.** Conformant repository products, applications and suppliers may change. HL7 FHIR complements openEHR for exchange; SNOMED CT supports clinical terminology in both. Check terminology content licensing and national extensions independently of software licensing. Candidate technologies are intentionally not presented as proven drop-in replacements.
+
+## Publish to GitHub Pages
+
+The package contains generated HTML, local CSS, JavaScript and JSON. No package manager, external CDN, build step or server runtime is needed for hosting. All internal links are relative so the site works in a project subdirectory.
+
+The public repository is [mgifford/occ](https://github.com/mgifford/occ). To publish a change from this directory:
+
+```zsh
+git init -b main                          # first time only
+git add .
+git commit -m 'Publish Open Care Commons discussion draft'
+git remote add origin https://github.com/mgifford/occ.git   # first time only
+git push -u origin main
+```
+
+In the repository, open **Settings > Pages**, select **Deploy from a branch**, choose `main` and `/ (root)`, then save. The expected URL is `https://mgifford.github.io/occ/` after Pages successfully deploys. Pushing does not enable Pages, so verify the actual deployment status rather than assuming the expected URL is live.
+
+Alternatively, upload the contents of this directory (including `.nojekyll`) through the GitHub web interface and enable Pages as above.
+
+## Local development
+
+```zsh
+python3 tools/build.py
+python3 -m http.server 8000
+```
+
+Visit `http://localhost:8000/`. Stop the server with Ctrl-C. Python 3.10+ is recommended. The generator uses only the standard library. Edit the data and/or source generator, then regenerate and commit all affected files.
+
+## Content structure
+
+- `index.html`: vision and guiding principles.
+- `architecture.html`: Existing standards, clinical modelling, federation, localization, AI.
+- `building-blocks.html`: capability-first catalogue, proposed contracts, candidates and evidence gaps.
+- `sandbox.html`: illustrative substitution planner and a proposed maternal/community care journey. It never calls a clinical system.
+- `assurance.html`: proposed conformance and evidence lifecycle.
+- `adoption.html`: three adoption pathways, staged coexistence with existing systems, government preparation, modular procurement and continuing supplier stewardship.
+- `gaps.html`: prioritized, provisional research and investment gaps.
+- `community.html`: LinkedIn feedback, provenance and references.
+- `data/catalogue.json` and `data/gaps.json`: editable source data; `data/scenarios.json` is generated from scenario definitions.
+- `tools/build.py`: site generator. `assets/`: CSS, brand mark and progressive enhancement.
+
+## Evidence policy
+
+Every claimed candidate swap is unvalidated. A source-available repository may have production restrictions: notably FerroEHR states that its BSL 1.1 licence restricts some production use. Do not label it an unrestricted open-source option. DPG status and product maturity must be individually verified. Publish exact versions, requirement IDs, tests, outcomes and limitations before making a compatibility claim. Do not add sensitive clinical or community information to the repository. Preserve the distinction between official requirements and proposed OCC profiles.
+
+## Inclusion and sustainability
+
+The site uses semantic HTML, native controls, a skip link, visible keyboard focus, responsive layouts, forced-colors support and readable static fallbacks. It uses system fonts and no tracking or remote assets. The initial content is English; translations, manual assistive technology review and WCAG 2.2 AA conformance evaluation remain future work. Do not claim accessibility certification based on automated tests.
+
+## Feedback and licensing
+
+Feedback is welcomed via [Mike Gifford on LinkedIn](https://www.linkedin.com/in/mgifford/). This draft has not been assigned a publication licence; confirm the intended code and content licences before public release. Third-party source links do not imply ownership or endorsement. No patient data is included. Do not publish earlier private working materials without reviewing them.

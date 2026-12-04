@@ -1,0 +1,146 @@
+{
+  "schema_version": "0.3.0",
+  "status": "draft",
+  "items": [
+    {
+      "id": "G01",
+      "name": "Portable clinical workspaces",
+      "priority": "First demonstrator",
+      "blocks": [
+        "workspace",
+        "models"
+      ],
+      "why": "Clinical teams should be able to adapt their tools without hiring a new application developer for every change.",
+      "deliverable": "A versioned configuration package for templates, accessible forms, queries, workflow, translations and validation evidence; import/export in two runtimes.",
+      "proof": "Two teams configure different views against the same clinical model and can transfer one package without data loss."
+    },
+    {
+      "id": "G02",
+      "name": "Substitution of openEHR repository implementations",
+      "priority": "First demonstrator",
+      "blocks": [
+        "lhr"
+      ],
+      "why": "Repository products must be replaceable without replacing the required openEHR information architecture or losing clinical meaning, provenance or history.",
+      "deliverable": "Pinned openEHR profile, synthetic fixtures, common query suite, documented migration/rollback procedure and independent test runner.",
+      "proof": "A second repository serves the required clinical workflow with preserved identifiers, versions and provenance."
+    },
+    {
+      "id": "G03",
+      "name": "Shared semantic mapping commons",
+      "priority": "First demonstrator",
+      "blocks": [
+        "mapping",
+        "exchange",
+        "models"
+      ],
+      "why": "FHIR exchange and SNOMED CT terminology must complement the authoritative openEHR record. Mapping is not automatic equivalence.",
+      "deliverable": "Clinically governed FHIR/openEHR mappings, explicit loss policy, terminology bindings and round-trip fixtures.",
+      "proof": "Blood pressure, observations and referrals retain required meaning across approved exchange profiles."
+    },
+    {
+      "id": "G04",
+      "name": "Federated authority and clinical access",
+      "priority": "First demonstrator",
+      "blocks": [
+        "identity",
+        "registry",
+        "lhr"
+      ],
+      "why": "Data residency and identity login alone do not establish purpose-specific permission or collective authority.",
+      "deliverable": "Cross-domain trust agreements, local policy enforcement, identifier matching, auditable decisions and emergency procedures.",
+      "proof": "Two independently governed services allow a justified referral and deny unapproved access; neither gains unrestricted access."
+    },
+    {
+      "id": "G05",
+      "name": "Accessible and multilingual authoring",
+      "priority": "First demonstrator",
+      "blocks": [
+        "workspace",
+        "models",
+        "terminology"
+      ],
+      "why": "Clinical staff and patients must be able to participate in their own language and with assistive technology.",
+      "deliverable": "WCAG 2.2 AA target, ATAG-informed authoring, localized strings, reviewed terminology and human evaluation in relevant languages.",
+      "proof": "Disabled users and clinical reviewers complete representative authoring and care workflows in at least two languages."
+    },
+    {
+      "id": "G06",
+      "name": "Offline and community care",
+      "priority": "Early extension",
+      "blocks": [
+        "offline",
+        "registry"
+      ],
+      "why": "Remote communities cannot depend on uninterrupted network connectivity or a single national identity service.",
+      "deliverable": "Local identity, encrypted offline capture, conflict resolution and recovery profiles co-designed with a participating community.",
+      "proof": "A synthetic home visit survives interruption, duplicate submissions and a controlled merge without silent loss."
+    },
+    {
+      "id": "G07",
+      "name": "Independent assurance and evidence registry",
+      "priority": "First demonstrator",
+      "blocks": [
+        "lhr",
+        "exchange",
+        "identity",
+        "workspace",
+        "ai"
+      ],
+      "why": "Procurement must distinguish self-claims, interface tests, independent clinical review and production evidence.",
+      "deliverable": "Versioned requirement IDs, test cases, signed or integrity-checked result bundles, documented limitations and supplier exit tests.",
+      "proof": "A second team reproduces results and identifies incompatible versions; no generic certification claims."
+    },
+    {
+      "id": "G08",
+      "name": "Sovereign, evidence-grounded AI",
+      "priority": "Early extension",
+      "blocks": [
+        "ai",
+        "models"
+      ],
+      "why": "AI should not become an indispensable intermediary or an unauthorized consumer of clinical information.",
+      "deliverable": "Read-only default tools, purpose-scoped authorization, structured source evidence, abstention, prompt-injection tests and optional local inference.",
+      "proof": "Swap runtime/model, compare bounded task results, block unauthorized calls, and complete the same workflow with AI disabled."
+    },
+    {
+      "id": "G09",
+      "name": "Institutional readiness and sustainable procurement",
+      "priority": "First demonstrator",
+      "blocks": [
+        "lhr",
+        "workspace",
+        "exchange"
+      ],
+      "why": "Choice is not practical if the institution cannot finance integration, oversee safety or change supplier.",
+      "deliverable": "Public architecture ownership, modular contract lots, funded upstream contribution, readiness gates and quarterly vendor evidence reviews.",
+      "proof": "Independent qualified staff can reproduce deployment, maintain assets and execute a contractual exit exercise."
+    },
+    {
+      "id": "G10",
+      "name": "Governed reporting and local law",
+      "priority": "Early extension",
+      "blocks": [
+        "population",
+        "benefits",
+        "identity"
+      ],
+      "why": "Reporting obligations and permitted secondary use vary by jurisdiction; community approval may also be required.",
+      "deliverable": "Versioned local policy packages and indicator definitions, disclosure controls, community protocols and human legal review.",
+      "proof": "Run approved aggregate queries while rejecting disallowed uses and verifying applicable policy versions."
+    },
+    {
+      "id": "G11",
+      "name": "Terminology access and portability",
+      "priority": "Implementation prerequisite",
+      "blocks": [
+        "terminology",
+        "models",
+        "mapping"
+      ],
+      "why": "Open-source terminology servers do not confer rights to use or distribute SNOMED CT content. National extensions, translations and edition differences may affect clinical meaning and deployment cost.",
+      "deliverable": "A jurisdiction-specific terminology plan with edition identifiers, approved value sets, bindings, licensed access, national extensions, other required code systems and tested server operations.",
+      "proof": "Two candidate services return equivalent results for an agreed set of authorized terminology operations on the same editions and value sets. Clinical review and licensing approval are documented; restricted terminology content is not published without permission."
+    }
+  ]
+}

@@ -1,0 +1,14 @@
+# Open Care Commons
+
+> Independent discussion draft, not a clinical product or endorsed standard. A proposed interoperable ecosystem preserving healthcare institutions' continuing freedom of choice. The required clinical information foundation is openEHR. Replace implementations, not the clinical architecture. HL7 FHIR and SNOMED CT are complementary standards; verify terminology content licensing. OCC is not a new standard. Start with one service or component, coexist with existing systems, and expand after validation.
+
+- [Architecture](architecture.html): GovStack, openEHR, FHIR and SNOMED CT, federation and local governance.
+- [Capability catalogue](building-blocks.html): Proposed contracts and untested candidate alternatives.
+- [Catalogue JSON](data/catalogue.json): Structured capability and evidence-gap data.
+- [Sandbox](sandbox.html): Design-only substitution planner; no clinical system connected.
+- [Assurance](assurance.html): Independent conformance, semantic and operational testing.
+- [Government adoption](adoption.html): Incremental adoption, coexistence with legacy EHRs, readiness, procurement, stewardship and exit.
+- [Gap register](data/gaps.json): Proposed investigations, not proven absence of implementations.
+- [References and community](community.html): Primary sources and feedback route.
+
+Do not interpret candidate examples as certified interchangeable products or DPG registrations. Verify specifications, versions, licences, clinical safety, local law and independent test evidence before making implementation or purchasing recommendations.

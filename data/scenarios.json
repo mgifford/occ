@@ -1,0 +1,86 @@
+{
+  "status": "illustrative-unvalidated",
+  "foundation": {
+    "clinical_information": {
+      "standard": "openEHR",
+      "role": "required OCC clinical foundation",
+      "replace_standard": false,
+      "implementation_choice": true,
+      "source": "https://specifications.openehr.org/"
+    },
+    "exchange": {
+      "standard": "HL7 FHIR",
+      "role": "complementary health information exchange and application integration",
+      "source": "https://hl7.org/fhir/"
+    },
+    "clinical_terminology": {
+      "standard": "SNOMED CT",
+      "role": "complementary clinical terminology and bindings; other code systems as required",
+      "source": "https://www.snomed.org/",
+      "licensing": "https://www.snomed.org/get-snomed"
+    }
+  },
+  "scenarios": [
+    {
+      "id": "record",
+      "title": "openEHR repository implementation",
+      "context": "Same required openEHR clinical model, independent repository products",
+      "options": [
+        "EHRbase",
+        "CaboLabs EHRServer"
+      ],
+      "contract": "Pinned openEHR REST, RM, ADL/OPT and AQL; same approved models and terminology bindings",
+      "test": "Compare validated templates and AQL results; preserve version history, composition identity and provenance; verify migration and rollback.",
+      "warning": "Candidate replacement only. Swap repository products, never the openEHR clinical foundation. API versions and full-history migration may differ."
+    },
+    {
+      "id": "fhir",
+      "title": "FHIR service",
+      "context": "One FHIR exchange profile, two servers; openEHR remains the clinical foundation",
+      "options": [
+        "HAPI FHIR",
+        "Medplum"
+      ],
+      "contract": "Pinned FHIR version, profile and CapabilityStatement",
+      "test": "Run read/search/transaction tests with the same synthetic referral and observation; verify authorization, extensions and supported operations.",
+      "warning": "Candidate replacement only. Server capabilities, search behaviour and operational features differ."
+    },
+    {
+      "id": "terminology",
+      "title": "Terminology server",
+      "context": "Same licensed SNOMED CT edition and bindings, independent services",
+      "options": [
+        "Snowstorm",
+        "Open Concept Lab"
+      ],
+      "contract": "FHIR terminology operations and identical licensed SNOMED CT editions, extensions and other required code-system releases",
+      "test": "Check $lookup, $validate-code and $expand outputs, versioning, filters and local language handling.",
+      "warning": "Overlap in operations, not full interchangeability. Keep clinical codes and meaning; verify legal access to content and licences."
+    },
+    {
+      "id": "identity",
+      "title": "Identity provider",
+      "context": "Same application sign-in, different providers",
+      "options": [
+        "Keycloak",
+        "Authentik"
+      ],
+      "contract": "OIDC discovery, token claims, OAuth flow and client registration",
+      "test": "Test sign-in, token validation, expiry, role mappings, revocation and logout. Test clinical authorization separately.",
+      "warning": "Protocol-level candidate. A login provider does not enforce health-data permissions."
+    },
+    {
+      "id": "ai",
+      "title": "Optional inference",
+      "context": "Same bounded assistance task, alternate runtime",
+      "options": [
+        "llama.cpp",
+        "LocalAI",
+        "No AI"
+      ],
+      "contract": "Pinned inference API and structured output schema; scoped tools",
+      "test": "Run the same evidence-grounded summarization and abstention fixtures; test forbidden access, leakage and resources. Disable AI entirely.",
+      "warning": "Inference interface compatibility is not model equivalence or clinical approval."
+    }
+  ]
+}

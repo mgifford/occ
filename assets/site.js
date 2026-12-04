@@ -1,0 +1,99 @@
+'use strict';
+// Progressive enhancement: static content remains usable without JavaScript.
+const filters = document.querySelector('#catalogue-filters');
+if (filters) {
+  const query = document.querySelector('#search-blocks');
+  const group = document.querySelector('#group-filter');
+  const cards = Array.from(document.querySelectorAll('.block-card'));
+  const count = document.querySelector('#catalogue-count');
+  function filterCatalogue() {
+    const term = query.value.trim().toLocaleLowerCase();
+    let visible = 0;
+    for (const card of cards) {
+      const matches = (!group.value || group.value === card.dataset.group) &&
+        (!term || card.textContent.toLocaleLowerCase().includes(term));
+      card.hidden = !matches;
+      if (matches) visible += 1;
+    }
+    count.textContent = `${visible} of ${cards.length} proposed capabilities shown.` +
+      (visible === 0 ? ' Change your search or group to see results.' : '');
+  }
+  query.addEventListener('input', filterCatalogue);
+  group.addEventListener('change', filterCatalogue);
+  filters.hidden = false;
+  filterCatalogue();
+}
+const swap = document.querySelector('#swap-interactive');
+if (swap) {
+  const scenarios = JSON.parse(document.querySelector('#scenario-data').textContent);
+  const scenario = document.querySelector('#scenario-select');
+  const before = document.querySelector('#before-select');
+  const after = document.querySelector('#after-select');
+  const diagram = document.querySelector('#result-diagram');
+  const status = document.querySelector('#result-status');
+  const exportButton = document.querySelector('#export-plan');
+  let plan = null;
+  function currentScenario() { return scenarios.find(item => item.id === scenario.value); }
+  function setOptions(element, values, selectedIndex) {
+    element.replaceChildren(...values.map(value => new Option(value, value)));
+    element.selectedIndex = selectedIndex;
+  }
+  function node(title, subtitle) {
+    const box = document.createElement('div');
+    box.className = 'diagram-block';
+    const strong = document.createElement('strong');
+    strong.textContent = title;
+    const small = document.createElement('span');
+    small.textContent = subtitle;
+    box.append(strong, small);
+    return box;
+  }
+  function render() {
+    const s = currentScenario();
+    const valid = before.value !== after.value;
+    const pair = document.createElement('div');
+    pair.className = 'diagram-grid two';
+    pair.append(node(before.value, 'Original'), node(after.value, 'Proposed replacement'));
+    const arrow = document.createElement('div');
+    arrow.className = 'connector';
+    arrow.textContent = '\u2195';
+    arrow.setAttribute('aria-hidden', 'true');
+    diagram.replaceChildren(pair, arrow, node('Preserve the openEHR clinical foundation', 'Approved models, clinical meaning, terminology bindings and test fixtures'));
+    document.querySelector('#result-title').textContent = s.title + ': proposed substitution';
+    status.textContent = valid ? 'Not tested. This is a candidate comparison, not a compatibility verdict.' : 'Select two different implementations to create a substitution plan.';
+    document.querySelector('#result-contract').textContent = s.contract;
+    document.querySelector('#result-test').textContent = s.test;
+    document.querySelector('#result-warning').textContent = s.warning;
+    if (s.id === 'ai' && (before.value === 'No AI' || after.value === 'No AI')) {
+      document.querySelector('#result-test').textContent += ' Verify every essential clinical workflow with AI disabled and ensure the system does not send information to an inference service.';
+    }
+    exportButton.disabled = !valid;
+    plan = valid ? {
+      schema_version: '0.3.0', status: 'proposed-not-tested', capability: s.title,
+      fixed_foundation: { clinical_information: 'openEHR', exchange: 'HL7 FHIR', clinical_terminology: 'SNOMED CT (licensed editions; other code systems as required)' },
+      original: before.value, replacement: after.value, contract: s.contract,
+      verification: document.querySelector('#result-test').textContent, limitation: s.warning,
+      required_before_execution: ['Pin implementation and specification versions', 'Preserve approved openEHR models and clinical terminology bindings', 'Verify applicable terminology content licensing', 'Obtain synthetic fixtures', 'Agree clinical and security acceptance criteria', 'Identify assessor and rollback plan'], result: null
+    } : null;
+  }
+  function selectScenario() {
+    const s = currentScenario();
+    setOptions(before, s.options, 0);
+    setOptions(after, s.options, 1);
+    render();
+  }
+  scenario.addEventListener('change', selectScenario);
+  before.addEventListener('change', render);
+  after.addEventListener('change', render);
+  document.querySelector('#swap-form').addEventListener('submit', event => { event.preventDefault(); render(); });
+  exportButton.addEventListener('click', () => {
+    if (!plan) return;
+    const url = URL.createObjectURL(new Blob([JSON.stringify(plan, null, 2) + '\n'], {type: 'application/json'}));
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = `occ-${scenario.value}-substitution-plan.json`;
+    document.body.append(a); a.click(); a.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 1000);
+  });
+  selectScenario(); swap.hidden = false;
+}
