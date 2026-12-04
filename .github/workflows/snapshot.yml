@@ -1,0 +1,62 @@
+name: Refresh software snapshots
+
+on:
+  schedule:
+    - cron: '0 6 1 * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pull-requests: write
+
+concurrency:
+  group: snapshot-refresh
+  cancel-in-progress: false
+
+jobs:
+  refresh:
+    if: github.repository == 'mgifford/occ'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Refresh GitHub health and DPG status
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          python3 tools/health_snapshot.py
+          python3 tools/dpg_snapshot.py
+
+      - name: Rebuild and validate
+        run: |
+          python3 tools/build.py
+          python3 tools/validate_catalogue.py
+          python3 tools/check.py
+
+      - name: Open a reviewable PR if data changed
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          RUN_ID: ${{ github.run_id }}
+        run: |
+          if git diff --quiet; then
+            echo "No snapshot changes."
+            exit 0
+          fi
+          branch="chore/snapshot-refresh-${RUN_ID}"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git checkout -b "$branch"
+          git add -A
+          git commit -m "Refresh software health and DPG snapshots"
+          git push origin "$branch"
+          gh pr create \
+            --base main \
+            --head "$branch" \
+            --title "Refresh software health and DPG snapshots" \
+            --body "Automated monthly refresh of GitHub health metrics and DPG registry matches. Build, catalogue validation and link/accessibility checks passed in this job. Review the changed scores and statuses before merging. This is not a quality or certification claim."

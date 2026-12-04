@@ -192,5 +192,5 @@ has been completed.
 | X-1 | Refresh the ten diagrams as accessible SVG with text equivalents | P1-3 | Diagrams distinguish standards, software, capabilities and flows; no colour-only meaning |
 | X-2 | Resolve the eight remaining licences and verify registry listings | — | Each record is open-source with SPDX evidence, or explicitly parked with a dated note |
 | X-3 | Manual assistive-technology and accessibility testing | P1-3 | Keyboard and screen-reader results for journeys, planner and disclosures; automated scans are not sufficient |
-| X-4 | Open-source health snapshot | — | Scripted GitHub snapshot, canonical JSON, scannable table and per-project labels; method and limits published |
-| X-5 | DPG registry status | — | Scripted match against the public DPG registry, canonical JSON, card/table status, method and limits |
+| X-4 | Open-source health snapshot | — | Scripted GitHub snapshot, canonical JSON, scannable table and per-project labels; method and limits published; monthly PR-based refresh workflow |
+| X-5 | DPG registry status | — | Scripted match against the public DPG registry, canonical JSON, card/table status, monthly PR-based refresh; method and limits |
