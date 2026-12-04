@@ -77,12 +77,17 @@ clauses, evaluation design and common failure modes. Draft; not legal advice.
 review checklist, disagreement, versioning, conflicts). Issue-ready upstream proposals drafted in
 `docs/upstream/collaboration.md`; none submitted.
 
+**P5-3 progress (2026-12-04):** transition readiness and change-plan template published, with an
+illustrative Pathway A shape, readiness dimensions, stakeholders, metrics and gates. No real plan
+has been completed.
+
 ## Phase 5 — ecosystem and procurement
 
 | ID | Task | Depends on | Acceptance evidence |
 | --- | --- | --- | --- |
 | P5-1 | Procurement and implementation guidance tied to verifiable standards | P2-1, P2-2 | Sample requirements map to standards and evidence fields; exit and portability terms included |
 | P5-2 | Governance process and upstream collaboration issues | P1-1, P2-3 | Proposal/review/deprecation process documented; concrete issues opened with GovStack, openEHR/EHRbase and DHIS2 |
+| P5-3 | Change management: readiness, stakeholders, transition plan and metrics | P5-1, P4-1 | Completed plan with evidence, reviewed by a non-author, tied to one pathway |
 
 ## Cross-cutting
 
