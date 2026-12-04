@@ -43,3 +43,31 @@ performs the work (patient, caregiver, clinician, administrator).
 - Treat caregiver burden as a patient-safety and equity issue.
 - Stop if participation requires disclosing sensitive information.
 - A faster clinician workflow that adds patient work is not an improvement.
+
+## Worksheet
+
+For each task, record the current and proposed state under comparable conditions.
+
+| Task | Who does it today | Steps | Time | Accounts/documents | Cost | Anxiety | Accessibility | Connectivity | Who absorbs it after change |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| Register or recover access |  |  |  |  |  |  |  |  |  |
+| Complete intake / repeat history |  |  |  |  |  |  |  |  |  |
+| Find and understand a result |  |  |  |  |  |  |  |  |  |
+| Confirm a referral |  |  |  |  |  |  |  |  |  |
+| Reconcile medications |  |  |  |  |  |  |  |  |  |
+| Request a correction |  |  |  |  |  |  |  |  |  |
+| Delegate or revoke caregiver access |  |  |  |  |  |  |  |  |  |
+| Follow up when no one responds |  |  |  |  |  |  |  |  |  |
+
+## Interpretation rules
+
+- Report patient, caregiver and workforce burden separately.
+- Distinguish a task the person values doing from one they do only because organisations are not coordinated.
+- A time saving for the institution is not an improvement if it adds work for the patient.
+- Record who was excluded from the comparison (no smartphone, no email, language, disability, rural).
+- Do not describe the worksheet as a validated instrument.
+
+## Baseline and follow-up
+
+Record the date, setting, participant selection, assistance given and whether the same people completed both rounds.
+If the baseline cannot be measured, say so and do not claim a reduction.

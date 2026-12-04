@@ -29,7 +29,8 @@
     "who_components": 12,
     "software": 47,
     "assessments": 0,
-    "requirements": 33
+    "requirements": 36,
+    "research": 10
   },
   "blocks": [
     {
@@ -1988,6 +1989,508 @@
       },
       "why_occ_specific": "Patient experience is not covered by generic interoperability requirements.",
       "verification": "Outage exercise: manual fallback, later reconciliation, no duplicate or lost record."
+    },
+    {
+      "id": "OCC-PATIENT-R009",
+      "block_id": "lhr",
+      "type": "normative",
+      "status": "proposed",
+      "statement": "Patient-reported information shall record who reported it, when, in which language and through which channel, and shall be distinguishable from clinician-verified information.",
+      "rationale": "Patient-reported and clinically verified information have different provenance and must not be conflated.",
+      "source": {
+        "kind": "occ",
+        "reference": "docs/adoption/patient-charter.md"
+      },
+      "why_occ_specific": "Patient agency and replacement continuity are not covered by generic interoperability requirements.",
+      "verification": "Two collection channels produce the same model with distinct provenance and a documented equivalence position."
+    },
+    {
+      "id": "OCC-PATIENT-R010",
+      "block_id": "lhr",
+      "type": "normative",
+      "status": "proposed",
+      "statement": "Replacing a clinical application or repository shall preserve required clinical information and outstanding care actions, with tested rollback and reconciliation.",
+      "rationale": "Institutional freedom to replace software must not reduce continuity or lose follow-up.",
+      "source": {
+        "kind": "occ",
+        "reference": "docs/adoption/patient-charter.md"
+      },
+      "why_occ_specific": "Patient agency and replacement continuity are not covered by generic interoperability requirements.",
+      "verification": "Component substitution exercise: records, provenance and outstanding actions survive, with rollback evidence."
+    },
+    {
+      "id": "OCC-PATIENT-R011",
+      "block_id": "ai",
+      "type": "normative",
+      "status": "proposed",
+      "statement": "Essential healthcare shall remain available without AI, and AI output shall not silently assign codes, alter records or approve mappings.",
+      "rationale": "AI is optional and independently replaceable; it cannot become a precondition or clinical authority.",
+      "source": {
+        "kind": "occ",
+        "reference": "docs/adoption/patient-charter.md"
+      },
+      "why_occ_specific": "Patient agency and replacement continuity are not covered by generic interoperability requirements.",
+      "verification": "AI-disabled run of essential tasks; attempted AI write is blocked or requires named human approval."
+    }
+  ],
+  "research": [
+    {
+      "id": "patient-information-continuity",
+      "title": "Building people-centred digital health systems: Lessons from PaRIS",
+      "published": "2026-03-25",
+      "authors": "OECD",
+      "organization": "OECD",
+      "url": "https://doi.org/10.1787/a1df0046-en",
+      "methodology": "Cross-country analysis of Patient-Reported Indicator Surveys (PaRIS)",
+      "geography": "OECD countries participating in PaRIS",
+      "population": "People living with chronic conditions; see the source for country and sample definitions",
+      "findings": [
+        "Patients who report repeating previously supplied medical information also report poorer person-centred care, experienced quality and trust.",
+        "The finding is an association, not a causal estimate."
+      ],
+      "quantitative": [
+        "Reported differences of about 20 percentage points in person-centred care and 15 percentage points in quality and trust. These figures were not independently verified in this review and must not be reproduced without checking the source definitions and denominators."
+      ],
+      "limitations": [
+        "Observational association.",
+        "The person-centred care measure itself includes an item about repeated information.",
+        "Country coverage and sample differ; do not generalise to all health systems."
+      ],
+      "occ_relevance": [
+        "Make information continuity an explicit cross-functional requirement.",
+        "Distinguish unavailable, withheld, outdated and absent information.",
+        "Keep clinical confirmation where safety requires it."
+      ],
+      "counterevidence": [
+        "Patients may prefer to restate some information; repetition is not always avoidable or harmful."
+      ],
+      "journeys": [
+        "living-with-chronic-conditions",
+        "managing-a-referral"
+      ],
+      "blocks": [
+        "lhr",
+        "exchange",
+        "terminology"
+      ],
+      "requirements": [
+        "OCC-PATIENT-R002"
+      ],
+      "gaps": [
+        "G18"
+      ],
+      "review_status": "proposed",
+      "verified_at": "2026-12-04"
+    },
+    {
+      "id": "patient-portal-fragmentation",
+      "title": "Individuals' Access and Use of Patient Portals and Smartphone Health Apps, 2024",
+      "published": "2024",
+      "authors": "ASTP/ONC",
+      "organization": "US Department of Health and Human Services",
+      "url": "https://healthit.gov/data/data-briefs/individuals-access-and-use-patient-portals-and-smartphone-health-apps-2024/",
+      "methodology": "National survey (HINTS 7)",
+      "geography": "United States",
+      "population": "Adults nationally; subgroups with chronic conditions and recent cancer diagnoses",
+      "findings": [
+        "Most adults were offered and accessed a portal, but many hold records with several organisations.",
+        "Few use an application that combines records across portals.",
+        "Proxy access more than doubled between 2020 and 2024."
+      ],
+      "quantitative": [
+        "65% were offered and accessed a portal.",
+        "59% had multiple portals or online records.",
+        "7% used an app to combine records.",
+        "Proxy access rose from 24% (2020) to 51% (2024)."
+      ],
+      "limitations": [
+        "Self-reported US survey.",
+        "Measures access and use, not understanding, accuracy or outcomes.",
+        "Percentages have different denominators; do not present them as stages of one population."
+      ],
+      "occ_relevance": [
+        "Do not create another mandatory portal.",
+        "Support several patient-facing applications and assisted access.",
+        "Institutional software choice should not become patient complexity."
+      ],
+      "counterevidence": [
+        "Portal access is associated with engagement and may support care for people who can use it."
+      ],
+      "journeys": [
+        "living-with-chronic-conditions",
+        "receiving-results"
+      ],
+      "blocks": [
+        "workspace",
+        "exchange"
+      ],
+      "requirements": [
+        "OCC-PATIENT-R001"
+      ],
+      "gaps": [
+        "G18"
+      ],
+      "review_status": "reviewed",
+      "verified_at": "2026-12-04"
+    },
+    {
+      "id": "patient-record-correction",
+      "title": "Frequency and Types of Patient-Reported Errors in Electronic Health Record Ambulatory Care Notes",
+      "published": "2020-06-02",
+      "authors": "Bell et al.",
+      "organization": "OpenNotes / JAMA Network Open",
+      "url": "https://doi.org/10.1001/jamanetworkopen.2020.5867",
+      "methodology": "Patient survey about errors in shared ambulatory notes",
+      "geography": "United States",
+      "population": "Patients who read notes and answered error questions",
+      "findings": [
+        "Some patients who read notes report perceived mistakes, including serious ones.",
+        "Patients can identify errors that clinicians and institutions need to review."
+      ],
+      "quantitative": [
+        "About 21% of respondents reported a perceived mistake; about 42% of those considered it serious. These are patient-reported figures and were not independently verified here."
+      ],
+      "limitations": [
+        "Patient-reported perceived errors, not confirmed clinical errors.",
+        "Respondents were a self-selected group of note readers."
+      ],
+      "occ_relevance": [
+        "Provenance and versioning are patient-safety capabilities.",
+        "Provide an accessible correction request and an accountable review.",
+        "Reconcile corrected information with downstream summaries."
+      ],
+      "counterevidence": [
+        "Some perceived errors reflect documentation nuance rather than factual error."
+      ],
+      "journeys": [
+        "receiving-results",
+        "living-with-chronic-conditions"
+      ],
+      "blocks": [
+        "lhr",
+        "mapping"
+      ],
+      "requirements": [
+        "OCC-PATIENT-R005"
+      ],
+      "gaps": [
+        "G19"
+      ],
+      "review_status": "proposed",
+      "verified_at": "2026-12-04"
+    },
+    {
+      "id": "closed-loop-clinical-care",
+      "title": "Test result communication and diagnostic safety",
+      "published": "2024",
+      "authors": "AHRQ",
+      "organization": "US Agency for Healthcare Research and Quality",
+      "url": "https://www.ahrq.gov/diagnostic-safety/resources/issue-briefs/dxsafety-test-result-communication4.html",
+      "methodology": "Issue brief and research synthesis",
+      "geography": "United States and international evidence",
+      "population": "Patients and clinicians in ambulatory and hospital care",
+      "findings": [
+        "Results can be delayed, lost or misunderstood even within integrated records.",
+        "Availability of a result does not establish that a clinician reviewed it or that follow-up happened."
+      ],
+      "quantitative": [],
+      "limitations": [
+        "Synthesis, not a single controlled study.",
+        "Health-system context varies."
+      ],
+      "occ_relevance": [
+        "Separate result availability from clinical acknowledgement.",
+        "Give outstanding actions an accountable owner and visible status.",
+        "Provide a contact route and escalation."
+      ],
+      "counterevidence": [
+        "Immediate access is valued by many patients and can support timely care."
+      ],
+      "journeys": [
+        "receiving-results"
+      ],
+      "blocks": [
+        "lhr",
+        "workflow",
+        "exchange"
+      ],
+      "requirements": [
+        "OCC-PATIENT-R004"
+      ],
+      "gaps": [
+        "G16"
+      ],
+      "review_status": "proposed",
+      "verified_at": "2026-12-04"
+    },
+    {
+      "id": "caregiver-delegation",
+      "title": "Caregiver proxy access and shared credentials",
+      "published": "2023",
+      "authors": "Ganta, Appel and Genes; Latulipe et al.",
+      "organization": "Journal of Medical Ethics; JMIR",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/35437282/",
+      "methodology": "Ethical analysis and qualitative interviews",
+      "geography": "United States",
+      "population": "Adult and older patients with chronic illness and their caregivers",
+      "findings": [
+        "Caregivers need access, but sharing the patient's credentials creates privacy and confidentiality risks.",
+        "Separate proxy accounts with scoped permissions are preferable."
+      ],
+      "quantitative": [
+        "The qualitative study interviewed 10 older adults; it is not a population estimate."
+      ],
+      "limitations": [
+        "Small qualitative sample and normative analysis.",
+        "Findings may not transfer to other legal and family contexts."
+      ],
+      "occ_relevance": [
+        "Separate credentials and granular, revocable authority.",
+        "Do not assume all family relationships are safe.",
+        "Support children, adolescents and changing capacity."
+      ],
+      "counterevidence": [
+        "Some patients want a caregiver to see everything and may find granular controls burdensome."
+      ],
+      "journeys": [
+        "living-with-chronic-conditions",
+        "care-without-connectivity"
+      ],
+      "blocks": [
+        "govstack-consent",
+        "identity"
+      ],
+      "requirements": [
+        "OCC-PATIENT-R006"
+      ],
+      "gaps": [
+        "G17"
+      ],
+      "review_status": "reviewed",
+      "verified_at": "2026-12-04"
+    },
+    {
+      "id": "digital-health-inclusion",
+      "title": "Inclusive digital healthcare and accessible telehealth",
+      "published": "2023-2024",
+      "authors": "NHS England; ITU-T; Nature Digital Medicine",
+      "organization": "NHS England, ITU-T and peer-reviewed research",
+      "url": "https://www.england.nhs.uk/long-read/inclusive-digital-healthcare-a-framework-for-nhs-action-on-digital-inclusion/",
+      "methodology": "Policy framework, international standard and review",
+      "geography": "United Kingdom and international",
+      "population": "People facing digital exclusion, including disabled, older, low-income and rural populations",
+      "findings": [
+        "Digital participation depends on devices, connectivity, affordability, skills, language, trust and human support.",
+        "Accessibility applies to the whole service, including authentication, documents and communication."
+      ],
+      "quantitative": [],
+      "limitations": [
+        "Frameworks and standards, not outcome trials.",
+        "Country contexts differ."
+      ],
+      "occ_relevance": [
+        "Design digital, assisted, paper and offline channels together.",
+        "Do not assume a personal smartphone, email or digital identity.",
+        "Apply WCAG 2.2 AA and ATAG to the whole service."
+      ],
+      "counterevidence": [
+        "Digital channels can widen access when designed with inclusion and support."
+      ],
+      "journeys": [
+        "care-without-connectivity",
+        "receiving-results"
+      ],
+      "blocks": [
+        "workspace",
+        "identity",
+        "offline"
+      ],
+      "requirements": [
+        "OCC-PATIENT-R001"
+      ],
+      "gaps": [
+        "G18"
+      ],
+      "review_status": "proposed",
+      "verified_at": "2026-12-04"
+    },
+    {
+      "id": "treatment-burden",
+      "title": "Burden of Treatment Theory and the Cumulative Complexity Model",
+      "published": "2014-2017",
+      "authors": "May et al.; Shippee et al.",
+      "organization": "BMC Medicine; Annals of Family Medicine",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5602768/",
+      "methodology": "Theory and related empirical reviews",
+      "geography": "High-income health systems, with wider applicability",
+      "population": "People with chronic conditions and their caregivers",
+      "findings": [
+        "Healthcare imposes workload on patients and caregivers; capacity varies with health, disability, income and support.",
+        "Adding digital tasks can increase burden rather than reduce it."
+      ],
+      "quantitative": [],
+      "limitations": [
+        "Theories are not implementation trials.",
+        "Workload measures vary."
+      ],
+      "occ_relevance": [
+        "Measure burden before and after implementation.",
+        "Do not transfer institutional work to patients.",
+        "Provide assisted alternatives."
+      ],
+      "counterevidence": [
+        "Some digital tasks are valued when they replace travel or repeated calls."
+      ],
+      "journeys": [
+        "living-with-chronic-conditions",
+        "managing-a-referral"
+      ],
+      "blocks": [
+        "workspace",
+        "exchange"
+      ],
+      "requirements": [
+        "OCC-PATIENT-R002"
+      ],
+      "gaps": [
+        "G18"
+      ],
+      "review_status": "reviewed",
+      "verified_at": "2026-12-04"
+    },
+    {
+      "id": "catalonia-openehr-implementation",
+      "title": "A 25-Year Retrospective of Health IT Infrastructure Building: Catalonia",
+      "published": "2024",
+      "authors": "Catalonia health information programme",
+      "organization": "Journal of Medical Internet Research",
+      "url": "https://www.jmir.org/2024/1/e58933/",
+      "methodology": "Implementation retrospective and conference abstracts",
+      "geography": "Catalonia, Spain",
+      "population": "Regional health system and patients using patient-reported measures",
+      "findings": [
+        "A regional programme used open information models, phased implementation and institutional coordination to address fragmented systems.",
+        "openEHR has been used for electronic patient-reported outcome measures."
+      ],
+      "quantitative": [
+        "Reported 789,294 questionnaires between November 2022 and October 2024, 42 validated questionnaires and a 78.5% completion rate. Definitions and population scope are not verified here."
+      ],
+      "limitations": [
+        "Peer-reviewed retrospective plus limited conference abstracts.",
+        "Catalonia does not implement OCC and does not validate OCC's architecture."
+      ],
+      "occ_relevance": [
+        "Clinical information should be independent of the collection channel.",
+        "Patient-reported information is a priority demonstration."
+      ],
+      "counterevidence": [
+        "Regional coordination, funding and workforce were central; technology alone did not produce the result."
+      ],
+      "journeys": [
+        "living-with-chronic-conditions",
+        "receiving-results"
+      ],
+      "blocks": [
+        "lhr",
+        "terminology"
+      ],
+      "requirements": [
+        "OCC-PATIENT-R002"
+      ],
+      "gaps": [
+        "G20"
+      ],
+      "review_status": "proposed",
+      "verified_at": "2026-12-04"
+    },
+    {
+      "id": "interoperability-outcomes",
+      "title": "Interoperability outcomes and the single-vendor counterexample",
+      "published": "2024-2025",
+      "authors": "Systematic review authors; Moran",
+      "organization": "Peer-reviewed reviews; Cowles Foundation working paper",
+      "url": "https://cowles.yale.edu/sites/default/files/2025-05/moran_jmp.pdf",
+      "methodology": "Systematic reviews and econometric working paper",
+      "geography": "Mostly United States and high-income systems",
+      "population": "Hospitals, emergency departments and inpatient care",
+      "findings": [
+        "Health information exchange benefits are conditional, inconsistent and sometimes inconclusive.",
+        "Hospitals sharing a single EHR vendor may achieve coordination that independent systems find harder."
+      ],
+      "quantitative": [],
+      "limitations": [
+        "Working paper not peer reviewed.",
+        "Outcome measures and contexts vary."
+      ],
+      "occ_relevance": [
+        "Measure whether shared information is retrieved and used, not only transported.",
+        "Test semantic interoperability and patient burden.",
+        "Publish failures and limitations."
+      ],
+      "counterevidence": [
+        "Independent architectures must demonstrate comparable coordination, not assume it."
+      ],
+      "journeys": [
+        "managing-a-referral",
+        "receiving-results"
+      ],
+      "blocks": [
+        "exchange",
+        "mapping"
+      ],
+      "requirements": [
+        "OCC-MAPPING-R001"
+      ],
+      "gaps": [
+        "G03"
+      ],
+      "review_status": "proposed",
+      "verified_at": "2026-12-04"
+    },
+    {
+      "id": "indigenous-led-digital-health",
+      "title": "Indigenous-led virtual health services and data governance",
+      "published": "2024",
+      "authors": "Indigenous-led research team",
+      "organization": "BMC / PMC; GIDA; FNIGC",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11671847/",
+      "methodology": "Co-creation and qualitative research; governance principles",
+      "geography": "Indigenous communities (context-specific)",
+      "population": "Indigenous patients, communities and health services",
+      "findings": [
+        "Cultural relevance, community involvement, autonomy, trust and confidentiality shape whether virtual care works.",
+        "Indigenous governance is not authority delegated by a national government."
+      ],
+      "quantitative": [],
+      "limitations": [
+        "Community-specific; do not generalise across Nations.",
+        "Governance principles are not a technical specification."
+      ],
+      "occ_relevance": [
+        "Communities must influence clinical configurations and sharing relationships.",
+        "Shared standards must not require a uniform model of care.",
+        "Do not assume archetypes represent every community's priorities."
+      ],
+      "counterevidence": [
+        "No single Indigenous governance model applies everywhere."
+      ],
+      "journeys": [
+        "care-without-connectivity",
+        "living-with-chronic-conditions"
+      ],
+      "blocks": [
+        "govstack-consent",
+        "lhr",
+        "workspace"
+      ],
+      "requirements": [
+        "OCC-PATIENT-R006"
+      ],
+      "gaps": [
+        "G05"
+      ],
+      "review_status": "proposed",
+      "verified_at": "2026-12-04"
     }
   ],
   "assessments": [],

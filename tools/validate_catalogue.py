@@ -139,6 +139,26 @@ def validate():
         for sid in g.get('software_ids', []):
             if sid not in sw_ids: errors.append(f'gap {g["id"]}: software missing {sid}')
 
+    research = load('research.json').get('items', [])
+    research_ids = set()
+    gap_ids = {g['id'] for g in gaps.get('items', [])}
+    for r in research:
+        if not ID.match(r.get('id','')):
+            errors.append(f'research id invalid: {r.get("id")!r}')
+        if r.get('id') in research_ids:
+            errors.append(f'duplicate research id: {r["id"]}')
+        research_ids.add(r.get('id'))
+        for key in ('title','authors','organization','methodology','geography','review_status','verified_at'):
+            if not r.get(key): errors.append(f'research {r.get("id")}: missing {key}')
+        if not URL.match(r.get('url','')):
+            errors.append(f'research {r.get("id")}: url invalid')
+        for b in r.get('blocks', []):
+            if b not in block_ids: errors.append(f'research {r["id"]}: block missing {b}')
+        for rid in r.get('requirements', []):
+            if rid not in req_ids: errors.append(f'research {r["id"]}: requirement missing {rid}')
+        for gid in r.get('gaps', []):
+            if gid not in gap_ids: errors.append(f'research {r["id"]}: gap missing {gid}')
+
     exported = load('catalogue.json')
     if [b['id'] for b in exported.get('blocks', [])] != [b['id'] for b in blocks]:
         errors.append('data/catalogue.json is stale; run tools/build.py')
@@ -150,6 +170,8 @@ def validate():
         errors.append('data/catalogue.json requirements are stale; run tools/build.py')
     if [a['id'] for a in exported.get('assessments', [])] != [a['id'] for a in assessments.get('items', [])]:
         errors.append('data/catalogue.json assessments are stale; run tools/build.py')
+    if [r['id'] for r in exported.get('research', [])] != [r['id'] for r in research]:
+        errors.append('data/catalogue.json research is stale; run tools/build.py')
 
     if errors:
         print(f'Catalogue validation FAILED with {len(errors)} error(s):')

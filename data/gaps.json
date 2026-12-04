@@ -269,6 +269,32 @@
       "why": "People need to correct errors and see who accessed their information.",
       "deliverable": "Traceable correction requests and an access-history view.",
       "proof": "Correction and access-history workflow test."
+    },
+    {
+      "id": "G20",
+      "name": "Patient-reported information and channel equivalence",
+      "priority": "First demonstrator",
+      "blocks": [
+        "lhr",
+        "terminology",
+        "workspace"
+      ],
+      "why": "Patient-reported data collected through self-report, assisted or offline channels may not be equivalent or comparable.",
+      "deliverable": "A governed model, provenance for collection method and language, and evidence about channel differences.",
+      "proof": "Same instrument captured through two channels, with provenance and a documented equivalence position."
+    },
+    {
+      "id": "G21",
+      "name": "Correction propagation and outstanding actions",
+      "priority": "Implementation prerequisite",
+      "blocks": [
+        "lhr",
+        "exchange",
+        "workflow"
+      ],
+      "why": "A corrected record may remain stale in downstream summaries and outstanding clinical actions can be lost during replacement.",
+      "deliverable": "Correction propagation rules, accountable owners and reconciliation of outstanding actions across systems.",
+      "proof": "Corrected result reaches recipients; an outstanding referral survives component replacement."
     }
   ]
 }
