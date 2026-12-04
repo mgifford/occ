@@ -235,3 +235,8 @@
 @media (prefers-reduced-motion: reduce){.theme-mode-btn{transition:none}}
 @media (forced-colors: active){#theme-selector{border:1px solid CanvasText}.theme-mode-btn[aria-pressed="true"]{border:2px solid Highlight;background:Highlight;color:HighlightText;forced-color-adjust:none}}
 .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+/* Hero diagrams keep their dark inset in both automatic and manual dark themes. */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) .hero .diagram figcaption { color: #d3e3e0; }
+}
+:root[data-theme="dark"] .hero .diagram figcaption { color: #d3e3e0; }
