@@ -44,6 +44,7 @@ Visit `http://localhost:8000/`. Stop the server with Ctrl-C. Python 3.10+ is rec
 - `data/catalogue.json` and `data/gaps.json`: editable source data; `data/scenarios.json` is generated from scenario definitions.
 - `assets/illustrations/`: nine SVG diagrams. Their alt text, captions and text equivalents live in `data/illustrations.json`, which `tools/build.py` reads; edit the JSON rather than the generated HTML. Where a concept existed earlier as a CSS flow diagram, that simpler version is kept in a disclosure beneath the illustration.
 - `compare.html`: side-by-side comparison of three illustrations and their simplified flow diagrams. Linked from those disclosures; not part of the main navigation.
+- `404.html`, `sitemap.xml` and `robots.txt`: GitHub Pages error page and discovery files. The 404 page uses absolute production URLs because it is served from arbitrary paths.
 - `tools/build.py`: site generator. `tools/check.py` verifies local links, one `h1` per page, image alternatives and that every illustration is used exactly once. `assets/`: CSS, brand mark and progressive enhancement.
 
 ## Evidence policy

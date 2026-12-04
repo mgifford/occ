@@ -23,6 +23,9 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
+      - name: Check site
+        run: python3 tools/check.py
+
       - name: Stage site
         run: |
           mkdir -p _site

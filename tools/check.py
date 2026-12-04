@@ -2,7 +2,7 @@
 from pathlib import Path
 from html.parser import HTMLParser
 from urllib.parse import urlsplit, unquote
-import json
+import json, re
 ROOT = Path(__file__).resolve().parents[1]
 class Check(HTMLParser):
     def __init__(self):
@@ -26,7 +26,7 @@ for p in sorted(ROOT.glob('*.html')):
     for img in parser.images:
         assert 'alt' in img, (p.name,img.get('src'))
         # The brand mark sits beside the visible wordmark, so it is decorative.
-        if img.get('src')!='assets/mark.svg':
+        if not img.get('src','').endswith('assets/mark.svg'):
             assert img['alt'].strip(), (p.name,img.get('src'))
 for p,parser in pages.items():
     for href in parser.links:
@@ -46,4 +46,8 @@ used={Path(img['src']).name for parser in pages.values() for img in parser.image
 assert art==used, (sorted(art-used), sorted(used-art))
 meta={i['file'] for i in json.loads((ROOT/'data/illustrations.json').read_text())}
 assert meta==art, (sorted(meta-art), sorted(art-meta))
+locs={x or 'index.html' for x in re.findall(r'<loc>https://mgifford[.]github[.]io/occ/([^<]*)</loc>', (ROOT/'sitemap.xml').read_text())}
+expected={p.name for p in pages if p.name!='404.html'}
+assert locs==expected, (sorted(expected-locs), sorted(locs-expected))
+assert (ROOT/'robots.txt').exists()
 print(f'{len(pages)} pages checked; {len(ids)} unique capabilities; {len(gaps["items"])} linked gaps; {len(art)} illustrations used once each. All local targets resolve.')
