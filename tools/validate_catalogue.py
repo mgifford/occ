@@ -9,6 +9,7 @@ BLOCK_STATUS = {'required-foundation', 'occ-proposed', 'upstream-specification'}
 BLOCK_CLASSIFICATION = {'direct-reuse', 'healthcare-profile', 'extension', 'healthcare-native', 'cross-cutting', 'research'}
 REQ_TYPES = {'normative', 'informative'}
 REQ_STATUS = {'proposed', 'accepted', 'superseded', 'withdrawn'}
+EVIDENCE_TYPES = {'documented-capability', 'maintainer-claim', 'community-report', 'automated-test', 'manual-assessment', 'independent-verification', 'production-deployment', 'unknown', 'failed'}
 REQ_ID = re.compile(r'^OCC-[A-Z0-9-]+-R[0-9]{3}$')
 BLOCK_ORIGINS = {'govstack', 'who', 'openEHR', 'HL7', 'SNOMED CT', 'occ'}
 LICENCE_CLASSES = {'open-source', 'open-core', 'source-available', 'proprietary', 'unknown'}
@@ -120,6 +121,15 @@ def validate():
     for a in assessments.get('items', []):
         if a.get('software_id') not in sw_ids: errors.append(f'assessment {a.get("id")}: software missing')
         if a.get('block_id') not in block_ids: errors.append(f'assessment {a.get("id")}: block missing')
+        if a.get('evidence_type') not in EVIDENCE_TYPES:
+            errors.append(f'assessment {a.get("id")}: bad evidence_type')
+        for rid in a.get('requirement_ids', []):
+            if rid not in req_ids: errors.append(f'assessment {a.get("id")}: requirement missing {rid}')
+        if a.get('evidence_type') == 'independent-verification':
+            for field in ('assessor', 'assessment_date', 'test_method'):
+                if not a.get(field): errors.append(f'assessment {a.get("id")}: independent evidence needs {field}')
+        if a.get('result') == 'failed' and not a.get('limitations'):
+            errors.append(f'assessment {a.get("id")}: failed result needs limitations')
 
     for g in gaps.get('items', []):
         for b in g.get('blocks', []):
@@ -136,6 +146,8 @@ def validate():
         errors.append('data/catalogue.json WHO mapping is stale; run tools/build.py')
     if [r['id'] for r in exported.get('requirements', [])] != [r['id'] for r in requirements]:
         errors.append('data/catalogue.json requirements are stale; run tools/build.py')
+    if [a['id'] for a in exported.get('assessments', [])] != [a['id'] for a in assessments.get('items', [])]:
+        errors.append('data/catalogue.json assessments are stale; run tools/build.py')
 
     if errors:
         print(f'Catalogue validation FAILED with {len(errors)} error(s):')

@@ -1664,6 +1664,7 @@
       "verification": "Workflow run with all AI services disabled plus review of authority boundaries."
     }
   ],
+  "assessments": [],
   "software": [
     {
       "schema_version": "1.0",
