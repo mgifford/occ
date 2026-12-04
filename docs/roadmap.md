@@ -59,6 +59,10 @@ and sample records verified. Corpus map published at `docs/upstream/corpus-map.m
 and information mediation, linked from the block records and mapped to OCC requirements. No profile has
 been tested with an implementation.
 
+**P4-2 progress (2026-12-04):** X-Road, OpenHIE/OpenHIM, direct FHIR, API gateway and broker options
+compared against exchange, identity and consent requirements. No option is mandatory and none was
+deployed; operational cost and healthcare precedent remain open.
+
 ## Phase 5 — ecosystem and procurement
 
 | ID | Task | Depends on | Acceptance evidence |
