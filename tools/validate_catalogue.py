@@ -1,0 +1,119 @@
+#!/usr/bin/env python3
+"""Validate the normalized catalogue. Standard library only; runs offline."""
+import json, re, sys
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+BLOCK_CATEGORIES = {'shared-public-infrastructure', 'healthcare-specific-infrastructure', 'proposed-occ-capability'}
+BLOCK_STATUS = {'required-foundation', 'occ-proposed', 'upstream-specification'}
+BLOCK_ORIGINS = {'govstack', 'who', 'openEHR', 'HL7', 'SNOMED CT', 'occ'}
+LICENCE_CLASSES = {'open-source', 'open-core', 'source-available', 'proprietary', 'unknown'}
+REVIEW_STATUS = {'pending', 'reviewed', 'rejected'}
+KINDS = {'clinical-data-repository', 'fhir-server', 'terminology-service', 'identity-provider',
+         'authorization-engine', 'application', 'server', 'library', 'adapter', 'tooling',
+         'workflow-engine', 'ai-runtime', 'registry', 'analysis-tool', 'infrastructure',
+         'clinical-modelling-asset', 'specification-resource'}
+ID = re.compile(r'^[a-z0-9][a-z0-9-]*$')
+URL = re.compile(r'^https?://')
+
+def load(name):
+    return json.loads((ROOT/'data'/name).read_text())
+
+def validate():
+    errors = []
+    blocks = load('blocks.json'); software = load('software.json')
+    who = load('who-dpi-h.json'); assessments = load('assessments.json'); gaps = load('gaps.json')
+
+    def check_id(kind, item):
+        if not ID.match(item.get('id', '')):
+            errors.append(f'{kind} id invalid: {item.get("id")!r}')
+        for key in ('purpose', 'sources'):
+            if key in item and not item[key]:
+                errors.append(f'{kind} {item.get("id")}: empty {key}')
+
+    seen = set()
+    for b in blocks:
+        check_id('block', b)
+        if b['id'] in seen: errors.append(f'duplicate block id {b["id"]}')
+        seen.add(b['id'])
+        if b.get('category') not in BLOCK_CATEGORIES: errors.append(f'{b["id"]}: bad category')
+        if b.get('status') not in BLOCK_STATUS: errors.append(f'{b["id"]}: bad status')
+        if b.get('origin') not in BLOCK_ORIGINS: errors.append(f'{b["id"]}: bad origin {b.get("origin")!r}')
+        if not b.get('healthcare_application', {}).get('summary'):
+            errors.append(f'{b["id"]}: missing healthcare application')
+        for spec in b.get('specifications', []):
+            if not URL.match(spec.get('url', '')): errors.append(f'{b["id"]}: bad specification url')
+            if spec.get('checked_at') is None: errors.append(f'{b["id"]}: unverified spec lacks checked_at')
+
+    block_ids = {b['id'] for b in blocks}
+    who_ids = {w['id'] for w in who}
+    for b in blocks:
+        for r in b.get('related_blocks', []):
+            if r not in block_ids: errors.append(f'{b["id"]}: related block missing {r}')
+            if r == b['id']: errors.append(f'{b["id"]}: self reference')
+        for w in b.get('who_components', []):
+            if w not in who_ids: errors.append(f'{b["id"]}: who component missing {w}')
+
+    sw_ids = set()
+    for s in software:
+        check_id('software', s)
+        if s['id'] in sw_ids: errors.append(f'duplicate software id {s["id"]}')
+        sw_ids.add(s['id'])
+        if s.get('kind') not in KINDS: errors.append(f'{s["id"]}: bad kind {s.get("kind")!r}')
+        lic = s.get('licensing', {})
+        if lic.get('classification') not in LICENCE_CLASSES: errors.append(f'{s["id"]}: bad licence class')
+        if lic.get('classification') == 'open-source' and not lic.get('spdx_expression'):
+            errors.append(f'{s["id"]}: open-source without SPDX expression')
+        if lic.get('classification') == 'open-source' and not lic.get('verified_at'):
+            errors.append(f'{s["id"]}: open-source without verification date')
+        if not URL.match(s.get('homepage', '')): errors.append(f'{s["id"]}: bad homepage')
+        if s.get('review', {}).get('status') not in REVIEW_STATUS: errors.append(f'{s["id"]}: bad review status')
+        if not s.get('implementations'): errors.append(f'{s["id"]}: no block mapping')
+        for i in s.get('implementations', []):
+            if i['block_id'] not in block_ids: errors.append(f'{s["id"]}: implementation block missing {i["block_id"]}')
+            if i.get('coverage') is None: errors.append(f'{s["id"]}: coverage missing')
+        if lic.get('classification') in ('open-core', 'source-available') and not lic.get('limitations'):
+            errors.append(f'{s["id"]}: restricted licence needs a limitation note')
+
+    for b in blocks:
+        expected = {s['id'] for s in software if any(i['block_id'] == b['id'] for i in s['implementations'])}
+        if set(b.get('software_ids', [])) != expected:
+            errors.append(f'{b["id"]}: software_ids does not match software mappings')
+        for sid in b.get('software_ids', []):
+            if sid not in sw_ids: errors.append(f'{b["id"]}: software id missing {sid}')
+
+    if len(who) != 12: errors.append(f'expected 12 WHO components, found {len(who)}')
+    for w in who:
+        for b in w.get('block_ids', []):
+            if b not in block_ids: errors.append(f'who {w["id"]}: block missing {b}')
+
+    govstack = [b for b in blocks if b['id'].startswith('govstack-') and b['kind'] == 'building-block']
+    if len(govstack) != 14: errors.append(f'expected 14 GovStack building blocks, found {len(govstack)}')
+
+    for a in assessments.get('items', []):
+        if a.get('software_id') not in sw_ids: errors.append(f'assessment {a.get("id")}: software missing')
+        if a.get('block_id') not in block_ids: errors.append(f'assessment {a.get("id")}: block missing')
+
+    for g in gaps.get('items', []):
+        for b in g.get('blocks', []):
+            if b not in block_ids: errors.append(f'gap {g["id"]}: block missing {b}')
+        for sid in g.get('software_ids', []):
+            if sid not in sw_ids: errors.append(f'gap {g["id"]}: software missing {sid}')
+
+    exported = load('catalogue.json')
+    if [b['id'] for b in exported.get('blocks', [])] != [b['id'] for b in blocks]:
+        errors.append('data/catalogue.json is stale; run tools/build.py')
+    if [s['id'] for s in exported.get('software', [])] != [s['id'] for s in software]:
+        errors.append('data/catalogue.json software is stale; run tools/build.py')
+    if [w['id'] for w in exported.get('who_components', [])] != [w['id'] for w in who]:
+        errors.append('data/catalogue.json WHO mapping is stale; run tools/build.py')
+
+    if errors:
+        print(f'Catalogue validation FAILED with {len(errors)} error(s):')
+        for e in errors: print(' -', e)
+        return False
+    print(f'Catalogue valid: {len(blocks)} blocks (14 GovStack), {len(who)} WHO components, {len(software)} software records, 0 assessments.')
+    return True
+
+if __name__ == '__main__':
+    sys.exit(0 if validate() else 1)

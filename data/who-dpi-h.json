@@ -1,0 +1,254 @@
+[
+  {
+    "id": "client-registry",
+    "name": "Client Registry",
+    "summary": "Authoritative identity and demographic record for people receiving care.",
+    "block_ids": [
+      "registry"
+    ],
+    "source": {
+      "url": "https://worldhealthorganization.github.io/smart-ra/en/dpi-h-ra/index.html",
+      "organization": "WHO",
+      "version": null,
+      "note": "WHO DPI-H reference architecture; publication version not verified at snapshot."
+    },
+    "review": {
+      "status": "draft",
+      "reviewed_at": "2026-12-04",
+      "limitations": [
+        "Mapping is a candidate for investigation, not a verified equivalence claim."
+      ]
+    }
+  },
+  {
+    "id": "health-facility-registry",
+    "name": "Health Facility Registry",
+    "summary": "Authoritative register of facilities, services and locations.",
+    "block_ids": [
+      "facility"
+    ],
+    "source": {
+      "url": "https://worldhealthorganization.github.io/smart-ra/en/dpi-h-ra/index.html",
+      "organization": "WHO",
+      "version": null,
+      "note": "WHO DPI-H reference architecture; publication version not verified at snapshot."
+    },
+    "review": {
+      "status": "draft",
+      "reviewed_at": "2026-12-04",
+      "limitations": [
+        "Mapping is a candidate for investigation, not a verified equivalence claim."
+      ]
+    }
+  },
+  {
+    "id": "health-workforce-registry",
+    "name": "Health Workforce Registry",
+    "summary": "Register of practitioners, credentials and active care relationships.",
+    "block_ids": [
+      "facility"
+    ],
+    "source": {
+      "url": "https://worldhealthorganization.github.io/smart-ra/en/dpi-h-ra/index.html",
+      "organization": "WHO",
+      "version": null,
+      "note": "WHO DPI-H reference architecture; publication version not verified at snapshot."
+    },
+    "review": {
+      "status": "draft",
+      "reviewed_at": "2026-12-04",
+      "limitations": [
+        "Mapping is a candidate for investigation, not a verified equivalence claim."
+      ]
+    }
+  },
+  {
+    "id": "product-registry",
+    "name": "Product Registry",
+    "summary": "Register of regulated products, identifiers and supply information.",
+    "block_ids": [
+      "products"
+    ],
+    "source": {
+      "url": "https://worldhealthorganization.github.io/smart-ra/en/dpi-h-ra/index.html",
+      "organization": "WHO",
+      "version": null,
+      "note": "WHO DPI-H reference architecture; publication version not verified at snapshot."
+    },
+    "review": {
+      "status": "draft",
+      "reviewed_at": "2026-12-04",
+      "limitations": [
+        "Mapping is a candidate for investigation, not a verified equivalence claim."
+      ]
+    }
+  },
+  {
+    "id": "lifelong-health-record",
+    "name": "Lifelong Health Record",
+    "summary": "Longitudinal, person-centred clinical record. In OCC this is the required openEHR foundation.",
+    "block_ids": [
+      "lhr"
+    ],
+    "source": {
+      "url": "https://worldhealthorganization.github.io/smart-ra/en/dpi-h-ra/index.html",
+      "organization": "WHO",
+      "version": null,
+      "note": "WHO DPI-H reference architecture; publication version not verified at snapshot."
+    },
+    "review": {
+      "status": "draft",
+      "reviewed_at": "2026-12-04",
+      "limitations": [
+        "Mapping is a candidate for investigation, not a verified equivalence claim."
+      ]
+    }
+  },
+  {
+    "id": "terminology-service",
+    "name": "Terminology Service",
+    "summary": "Distribute and bind clinical terminology and code systems.",
+    "block_ids": [
+      "terminology"
+    ],
+    "source": {
+      "url": "https://worldhealthorganization.github.io/smart-ra/en/dpi-h-ra/index.html",
+      "organization": "WHO",
+      "version": null,
+      "note": "WHO DPI-H reference architecture; publication version not verified at snapshot."
+    },
+    "review": {
+      "status": "draft",
+      "reviewed_at": "2026-12-04",
+      "limitations": [
+        "Mapping is a candidate for investigation, not a verified equivalence claim."
+      ]
+    }
+  },
+  {
+    "id": "logical-information-model-repository",
+    "name": "Logical Information Model Repository",
+    "summary": "Govern reusable clinical models, archetypes and implementation guides.",
+    "block_ids": [
+      "models"
+    ],
+    "source": {
+      "url": "https://worldhealthorganization.github.io/smart-ra/en/dpi-h-ra/index.html",
+      "organization": "WHO",
+      "version": null,
+      "note": "WHO DPI-H reference architecture; publication version not verified at snapshot."
+    },
+    "review": {
+      "status": "draft",
+      "reviewed_at": "2026-12-04",
+      "limitations": [
+        "Mapping is a candidate for investigation, not a verified equivalence claim."
+      ]
+    }
+  },
+  {
+    "id": "computable-decision-support-engine",
+    "name": "Computable Decision Support Engine",
+    "summary": "Evaluate computable clinical guidance against patient information.",
+    "block_ids": [
+      "workflow"
+    ],
+    "source": {
+      "url": "https://worldhealthorganization.github.io/smart-ra/en/dpi-h-ra/index.html",
+      "organization": "WHO",
+      "version": null,
+      "note": "WHO DPI-H reference architecture; publication version not verified at snapshot."
+    },
+    "review": {
+      "status": "draft",
+      "reviewed_at": "2026-12-04",
+      "limitations": [
+        "Mapping is a candidate for investigation, not a verified equivalence claim."
+      ]
+    }
+  },
+  {
+    "id": "supplier-registry",
+    "name": "Supplier Registry",
+    "summary": "Register of suppliers, contracts and stewardship obligations.",
+    "block_ids": [
+      "products"
+    ],
+    "source": {
+      "url": "https://worldhealthorganization.github.io/smart-ra/en/dpi-h-ra/index.html",
+      "organization": "WHO",
+      "version": null,
+      "note": "WHO DPI-H reference architecture; publication version not verified at snapshot."
+    },
+    "review": {
+      "status": "draft",
+      "reviewed_at": "2026-12-04",
+      "limitations": [
+        "Mapping is a candidate for investigation, not a verified equivalence claim."
+      ]
+    }
+  },
+  {
+    "id": "benefits-package-registry",
+    "name": "Benefits Package Registry",
+    "summary": "Define and administer covered benefits and entitlements.",
+    "block_ids": [
+      "benefits"
+    ],
+    "source": {
+      "url": "https://worldhealthorganization.github.io/smart-ra/en/dpi-h-ra/index.html",
+      "organization": "WHO",
+      "version": null,
+      "note": "WHO DPI-H reference architecture; publication version not verified at snapshot."
+    },
+    "review": {
+      "status": "draft",
+      "reviewed_at": "2026-12-04",
+      "limitations": [
+        "Mapping is a candidate for investigation, not a verified equivalence claim."
+      ]
+    }
+  },
+  {
+    "id": "health-management-information-system",
+    "name": "Health Management Information System",
+    "summary": "Aggregate service, programme and system performance information.",
+    "block_ids": [
+      "population"
+    ],
+    "source": {
+      "url": "https://worldhealthorganization.github.io/smart-ra/en/dpi-h-ra/index.html",
+      "organization": "WHO",
+      "version": null,
+      "note": "WHO DPI-H reference architecture; publication version not verified at snapshot."
+    },
+    "review": {
+      "status": "draft",
+      "reviewed_at": "2026-12-04",
+      "limitations": [
+        "Mapping is a candidate for investigation, not a verified equivalence claim."
+      ]
+    }
+  },
+  {
+    "id": "public-health-surveillance-platform",
+    "name": "Public Health Surveillance Platform",
+    "summary": "Detect, investigate and respond to public-health signals.",
+    "block_ids": [
+      "population"
+    ],
+    "source": {
+      "url": "https://worldhealthorganization.github.io/smart-ra/en/dpi-h-ra/index.html",
+      "organization": "WHO",
+      "version": null,
+      "note": "WHO DPI-H reference architecture; publication version not verified at snapshot."
+    },
+    "review": {
+      "status": "draft",
+      "reviewed_at": "2026-12-04",
+      "limitations": [
+        "Mapping is a candidate for investigation, not a verified equivalence claim."
+      ]
+    }
+  }
+]

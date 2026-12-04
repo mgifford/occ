@@ -60,7 +60,7 @@ if (swap) {
     arrow.setAttribute('aria-hidden', 'true');
     diagram.replaceChildren(pair, arrow, node('Preserve the openEHR clinical foundation', 'Approved models, clinical meaning, terminology bindings and test fixtures'));
     document.querySelector('#result-title').textContent = s.title + ': proposed substitution';
-    status.textContent = valid ? 'Not tested. This is a candidate comparison, not a compatibility verdict.' : 'Select two different implementations to create a substitution plan.';
+    status.textContent = valid ? 'Not tested. No OCC assessment evidence exists for this pair; this is a candidate comparison, not a compatibility verdict.' : 'Select two different implementations to create a substitution plan.';
     document.querySelector('#result-contract').textContent = s.contract;
     document.querySelector('#result-test').textContent = s.test;
     document.querySelector('#result-warning').textContent = s.warning;
@@ -72,6 +72,8 @@ if (swap) {
       schema_version: '0.3.0', status: 'proposed-not-tested', capability: s.title,
       fixed_foundation: { clinical_information: 'openEHR', exchange: 'HL7 FHIR', clinical_terminology: 'SNOMED CT (licensed editions; other code systems as required)' },
       original: before.value, replacement: after.value, contract: s.contract,
+      block_id: s.block_id, before_software_id: s.before_id, after_software_id: s.after_id,
+      relationship: s.relationship, evidence_ids: s.evidence_ids,
       verification: document.querySelector('#result-test').textContent, limitation: s.warning,
       required_before_execution: ['Pin implementation and specification versions', 'Preserve approved openEHR models and clinical terminology bindings', 'Verify applicable terminology content licensing', 'Obtain synthetic fixtures', 'Agree clinical and security acceptance criteria', 'Identify assessor and rollback plan'], result: null
     } : null;
@@ -96,4 +98,32 @@ if (swap) {
     setTimeout(() => URL.revokeObjectURL(url), 1000);
   });
   selectScenario(); swap.hidden = false;
+}
+
+// Progressive enhancement for the software catalogue: static records remain visible without it.
+const softwareFilters = document.querySelector('#software-filters');
+if (softwareFilters) {
+  const softwareQuery = document.querySelector('#search-software');
+  const licenceFilter = document.querySelector('#licence-filter');
+  const kindFilter = document.querySelector('#kind-filter');
+  const softwareCards = Array.from(document.querySelectorAll('.software-card'));
+  const softwareCount = document.querySelector('#software-count');
+  function filterSoftware() {
+    const term = softwareQuery.value.trim().toLocaleLowerCase();
+    let visible = 0;
+    for (const card of softwareCards) {
+      const matches = (!licenceFilter.value || card.dataset.licence === licenceFilter.value) &&
+        (!kindFilter.value || card.dataset.kind === kindFilter.value) &&
+        (!term || card.textContent.toLocaleLowerCase().includes(term));
+      card.hidden = !matches;
+      if (matches) visible += 1;
+    }
+    softwareCount.textContent = `${visible} of ${softwareCards.length} software records shown.` +
+      (visible === 0 ? ' Change your search or filters to see results.' : ' Only records marked open-source are treated as verified open source.');
+  }
+  softwareQuery.addEventListener('input', filterSoftware);
+  licenceFilter.addEventListener('change', filterSoftware);
+  kindFilter.addEventListener('change', filterSoftware);
+  softwareFilters.hidden = false;
+  filterSoftware();
 }

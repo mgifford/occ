@@ -29,9 +29,14 @@
         "EHRbase",
         "CaboLabs EHRServer"
       ],
-      "contract": "Pinned openEHR REST, RM, ADL/OPT and AQL; same approved models and terminology bindings",
-      "test": "Compare validated templates and AQL results; preserve version history, composition identity and provenance; verify migration and rollback.",
-      "warning": "Candidate replacement only. Swap repository products, never the openEHR clinical foundation. API versions and full-history migration may differ."
+      "contract": "Required OCC foundation: pinned openEHR RM, ADL/OPT, REST API and AQL; preserve clinical models and SNOMED CT bindings. FHIR profiles support exchange at the boundary.",
+      "test": "Load the same templates, execute common AQL queries, preserve composition identifiers, versions and provenance through migration; check authorization and downtime. Do not replace openEHR with a different clinical architecture.",
+      "warning": "Candidate replacement only. Swap repository products, never the openEHR clinical foundation. API versions and full-history migration may differ.",
+      "block_id": "lhr",
+      "before_id": "ehrbase",
+      "after_id": "cabolabs-ehrserver",
+      "relationship": "same-capability",
+      "evidence_ids": []
     },
     {
       "id": "fhir",
@@ -41,9 +46,14 @@
         "HAPI FHIR",
         "Medplum"
       ],
-      "contract": "Pinned FHIR version, profile and CapabilityStatement",
-      "test": "Run read/search/transaction tests with the same synthetic referral and observation; verify authorization, extensions and supported operations.",
-      "warning": "Candidate replacement only. Server capabilities, search behaviour and operational features differ."
+      "contract": "FHIR R4 or another pinned version, CapabilityStatement, named profiles, SMART/OAuth authorization and agreed search and transaction behaviour.",
+      "test": "Repeat a referral, lab result exchange, search and denied access against each server; compare supported profiles and operations. Check that the originating openEHR clinical record and terminology bindings are preserved.",
+      "warning": "Candidate replacement only. Server capabilities, search behaviour and operational features differ.",
+      "block_id": "exchange",
+      "before_id": "hapi-fhir",
+      "after_id": "medplum",
+      "relationship": "same-capability",
+      "evidence_ids": []
     },
     {
       "id": "terminology",
@@ -53,9 +63,14 @@
         "Snowstorm",
         "Open Concept Lab"
       ],
-      "contract": "FHIR terminology operations and identical licensed SNOMED CT editions, extensions and other required code-system releases",
-      "test": "Check $lookup, $validate-code and $expand outputs, versioning, filters and local language handling.",
-      "warning": "Overlap in operations, not full interchangeability. Keep clinical codes and meaning; verify legal access to content and licences."
+      "contract": "FHIR Terminology API, named operations ($lookup, $validate-code, $expand), pinned SNOMED CT editions, extensions and other code-system versions; applicable content licences.",
+      "test": "Run equivalent code lookups, expansion and validation on the same licensed terminology release; check language and version handling.",
+      "warning": "Overlap in operations, not full interchangeability. Keep clinical codes and meaning; verify legal access to content and licences.",
+      "block_id": "terminology",
+      "before_id": "snowstorm",
+      "after_id": "open-concept-lab",
+      "relationship": "same-capability",
+      "evidence_ids": []
     },
     {
       "id": "identity",
@@ -65,9 +80,14 @@
         "Keycloak",
         "Authentik"
       ],
-      "contract": "OIDC discovery, token claims, OAuth flow and client registration",
-      "test": "Test sign-in, token validation, expiry, role mappings, revocation and logout. Test clinical authorization separately.",
-      "warning": "Protocol-level candidate. A login provider does not enforce health-data permissions."
+      "contract": "OIDC/OAuth 2.0 discovery and tokens; separate clinical policy decision contract and audit events.",
+      "test": "Swap identity provider for representative OIDC flows, map claims consistently, revoke access; independently test clinical policies and break-glass procedures.",
+      "warning": "Protocol-level candidate. A login provider does not enforce health-data permissions.",
+      "block_id": "identity",
+      "before_id": "keycloak",
+      "after_id": "authentik",
+      "relationship": "same-capability",
+      "evidence_ids": []
     },
     {
       "id": "ai",
@@ -78,9 +98,14 @@
         "LocalAI",
         "No AI"
       ],
-      "contract": "Pinned inference API and structured output schema; scoped tools",
-      "test": "Run the same evidence-grounded summarization and abstention fixtures; test forbidden access, leakage and resources. Disable AI entirely.",
-      "warning": "Inference interface compatibility is not model equivalence or clinical approval."
+      "contract": "Restricted task-specific APIs and MCP where appropriate; pinned inference API, model/knowledge versions, structured outputs and evaluation suite.",
+      "test": "Replace model/runtime for a bounded summarization task, test source attribution, abstention, data leakage and forbidden tool calls; run the workflow without AI.",
+      "warning": "Inference interface compatibility is not model equivalence or clinical approval.",
+      "block_id": "ai",
+      "before_id": "llama-cpp",
+      "after_id": "localai",
+      "relationship": "supporting-component",
+      "evidence_ids": []
     }
   ]
 }
