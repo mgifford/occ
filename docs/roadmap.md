@@ -73,6 +73,10 @@ Install and clinical flow are verified; backup, restore and upgrade are explicit
 **P5-1 progress (2026-12-04):** procurement guidance maps requirement IDs to evidence tiers, contract
 clauses, evaluation design and common failure modes. Draft; not legal advice.
 
+**P5-2 progress (2026-12-04):** governance process published in `GOVERNANCE.md` (roles, decision paths,
+review checklist, disagreement, versioning, conflicts). Issue-ready upstream proposals drafted in
+`docs/upstream/collaboration.md`; none submitted.
+
 ## Phase 5 — ecosystem and procurement
 
 | ID | Task | Depends on | Acceptance evidence |

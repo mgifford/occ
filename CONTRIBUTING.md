@@ -30,6 +30,8 @@ Do not claim GovStack compliance, DPG recognition, clinical validation or OCC co
 
 ## Review process
 
+The decision paths and reviewer roles are in [`GOVERNANCE.md`](GOVERNANCE.md).
+
 1. A submission creates or updates a record with review status `pending`.
 2. A reviewer checks identity, provenance, licensing and block mappings against upstream sources.
 3. Reviewed records keep their limitations and evidence links; review does not imply clinical suitability.
