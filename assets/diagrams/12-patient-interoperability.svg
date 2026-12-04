@@ -1,0 +1,71 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 660" width="1000" height="660" role="img" aria-labelledby="pi-title" aria-describedby="pi-desc" lang="en" xml:lang="en">
+<title id="pi-title">The patient should not be the interoperability layer</title>
+<desc id="pi-desc">On the left, a clinic and a hospital do not exchange directly, so the patient carries printouts, repeats history and makes phone calls between them. On the right, the organisations exchange authorised information directly, while the patient can still hold or share a summary if they choose.</desc>
+<style>
+  .pi-bg{fill:#f7f8f4}.pi-card{fill:#ffffff;stroke:#8eb8a9}.pi-ink{fill:#142f39}.pi-muted{fill:#435e68}
+  .pi-accent{fill:#d6ed9a;stroke:#7d9c3f}.pi-warn{fill:#fff0ce;stroke:#c9a53d}.pi-line{stroke:#006c63}.pi-arrow{fill:#006c63}
+  @media (prefers-color-scheme: dark){
+    .pi-bg{fill:#0f171a}.pi-card{fill:#182327;stroke:#4f6b70}.pi-ink{fill:#e8f0ed}
+    .pi-muted{fill:#b6c7c2}.pi-accent{fill:#2f4a1f;stroke:#9ab86a}.pi-warn{fill:#3a2f18;stroke:#b99a48}
+    .pi-line{stroke:#6fd0c1}.pi-arrow{fill:#6fd0c1}
+  }
+  @media (forced-colors: active){
+    .pi-bg,.pi-card,.pi-accent,.pi-warn{fill:Canvas;stroke:CanvasText}.pi-ink,.pi-muted{fill:CanvasText}
+    .pi-line{stroke:CanvasText}.pi-arrow{fill:CanvasText}
+  }
+</style>
+<defs><marker id="pi-arrowhead" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path class="pi-arrow" d="M0 0 L10 5 L0 10 z"/></marker></defs>
+<rect class="pi-bg" x="1" y="1" width="998" height="658" rx="24" stroke="#c6d5d2" stroke-width="2"/>
+<g font-family="system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif">
+<text class="pi-ink" x="40" y="46" font-size="27" font-weight="750">The patient should not be the interoperability layer</text>
+<text class="pi-muted" x="40" y="76" font-size="15">Coordination is an institutional responsibility. Patient-held summaries are an option, not a substitute.</text>
+
+<text class="pi-ink" x="250" y="112" font-size="19" font-weight="750" text-anchor="middle">Today: the person carries the join</text>
+<rect class="pi-card" x="40" y="130" width="180" height="80" rx="10" stroke-width="2"/>
+<text class="pi-ink" x="130" y="160" font-size="15" font-weight="700" text-anchor="middle">Community clinic</text>
+<text class="pi-muted" x="130" y="182" font-size="12" text-anchor="middle">its own record and portal</text>
+<rect class="pi-card" x="280" y="130" width="180" height="80" rx="10" stroke-width="2"/>
+<text class="pi-ink" x="370" y="160" font-size="15" font-weight="700" text-anchor="middle">Regional hospital</text>
+<text class="pi-muted" x="370" y="182" font-size="12" text-anchor="middle">another record and portal</text>
+<path class="pi-line" d="M220 170 L280 170" stroke-width="3" stroke-dasharray="7 5"/>
+<text class="pi-muted" x="250" y="212" font-size="12" text-anchor="middle">no direct exchange</text>
+
+<rect class="pi-warn" x="140" y="260" width="220" height="96" rx="12" stroke-width="2"/>
+<text class="pi-ink" x="250" y="292" font-size="16" font-weight="700" text-anchor="middle">Patient and caregiver</text>
+<text class="pi-ink" x="250" y="314" font-size="12" text-anchor="middle">carry printouts, repeat history</text>
+<text class="pi-ink" x="250" y="334" font-size="12" text-anchor="middle">call to confirm, reconcile lists</text>
+
+<line class="pi-line" x1="150" y1="212" x2="190" y2="256" stroke-width="3" marker-end="url(#pi-arrowhead)"/>
+<line class="pi-line" x1="350" y1="212" x2="310" y2="256" stroke-width="3" marker-end="url(#pi-arrowhead)"/>
+<text class="pi-muted" x="115" y="244" font-size="11" text-anchor="middle">paper</text>
+<text class="pi-muted" x="392" y="244" font-size="11" text-anchor="middle">calls</text>
+
+<text class="pi-ink" x="750" y="112" font-size="19" font-weight="750" text-anchor="middle">With coordination: organisations exchange</text>
+<rect class="pi-card" x="520" y="130" width="180" height="80" rx="10" stroke-width="2"/>
+<text class="pi-ink" x="610" y="160" font-size="15" font-weight="700" text-anchor="middle">Community clinic</text>
+<text class="pi-muted" x="610" y="182" font-size="12" text-anchor="middle">authorised view</text>
+<rect class="pi-card" x="800" y="130" width="160" height="80" rx="10" stroke-width="2"/>
+<text class="pi-ink" x="880" y="160" font-size="15" font-weight="700" text-anchor="middle">Regional hospital</text>
+<text class="pi-muted" x="880" y="182" font-size="12" text-anchor="middle">authorised view</text>
+<line class="pi-line" x1="700" y1="170" x2="796" y2="170" stroke-width="3" marker-end="url(#pi-arrowhead)"/>
+<line class="pi-line" x1="800" y1="190" x2="704" y2="190" stroke-width="3" marker-end="url(#pi-arrowhead)"/>
+<text class="pi-muted" x="750" y="218" font-size="12" text-anchor="middle">FHIR exchange · consent · provenance</text>
+
+<rect class="pi-accent" x="610" y="260" width="220" height="96" rx="12" stroke-width="2"/>
+<text class="pi-ink" x="720" y="292" font-size="16" font-weight="700" text-anchor="middle">Patient and caregiver</text>
+<text class="pi-ink" x="720" y="314" font-size="12" text-anchor="middle">can see a summary and corrections</text>
+<text class="pi-ink" x="720" y="334" font-size="12" text-anchor="middle">not required to be the courier</text>
+<line class="pi-line" x1="610" y1="212" x2="690" y2="256" stroke-width="3" marker-end="url(#pi-arrowhead)"/>
+<text class="pi-muted" x="660" y="244" font-size="11" text-anchor="middle">summary if wanted</text>
+
+<rect class="pi-card" x="40" y="400" width="920" height="96" rx="12" stroke-width="2"/>
+<text class="pi-ink" x="500" y="432" font-size="16" font-weight="700" text-anchor="middle">Both sides are needed: institutional coordination and patient-controlled sharing.</text>
+<text class="pi-muted" x="500" y="456" font-size="14" text-anchor="middle">A lost phone, missing QR code or inaccessible portal must not prevent essential care.</text>
+<text class="pi-muted" x="500" y="478" font-size="14" text-anchor="middle">A patient-held summary supplements provider-to-provider exchange; it does not replace it.</text>
+
+<rect class="pi-warn" x="40" y="514" width="920" height="100" rx="12" stroke-width="2"/>
+<text class="pi-ink" x="500" y="544" font-size="15" font-weight="650" text-anchor="middle">Foreseeable failure: the person becomes responsible for safety because systems are not joined.</text>
+<text class="pi-ink" x="500" y="568" font-size="14" text-anchor="middle">Repeating history, reconciling medicines and chasing referrals are institutional failures, not patient tasks.</text>
+<text class="pi-ink" x="500" y="590" font-size="14" text-anchor="middle">Design for assisted access, explicit unknown states and a named human fallback.</text>
+</g>
+</svg>
