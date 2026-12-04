@@ -3,6 +3,7 @@
 > Independent discussion draft, not a clinical product or endorsed standard. A proposed interoperable ecosystem preserving healthcare institutions' continuing freedom of choice. The required clinical information foundation is openEHR. Replace implementations, not the clinical architecture. HL7 FHIR and SNOMED CT are complementary standards; verify terminology content licensing. OCC is not a new standard. Start with one service or component, coexist with existing systems, and expand after validation.
 
 - [Architecture](architecture.html): GovStack, openEHR, FHIR and SNOMED CT, federation and local governance.
+- [Illustration comparison](compare.html): The same concepts as detailed SVG illustrations and as simplified flow diagrams.
 - [Capability catalogue](building-blocks.html): Proposed contracts and untested candidate alternatives.
 - [Catalogue JSON](data/catalogue.json): Structured capability and evidence-gap data.
 - [Sandbox](sandbox.html): Design-only substitution planner; no clinical system connected.

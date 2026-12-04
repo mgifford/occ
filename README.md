@@ -42,7 +42,8 @@ Visit `http://localhost:8000/`. Stop the server with Ctrl-C. Python 3.10+ is rec
 - `gaps.html`: prioritized, provisional research and investment gaps.
 - `community.html`: LinkedIn feedback, provenance and references.
 - `data/catalogue.json` and `data/gaps.json`: editable source data; `data/scenarios.json` is generated from scenario definitions.
-- `assets/illustrations/`: nine SVG diagrams. Their alt text, captions and text equivalents live in `data/illustrations.json`, which `tools/build.py` reads; edit the JSON rather than the generated HTML.
+- `assets/illustrations/`: nine SVG diagrams. Their alt text, captions and text equivalents live in `data/illustrations.json`, which `tools/build.py` reads; edit the JSON rather than the generated HTML. Where a concept existed earlier as a CSS flow diagram, that simpler version is kept in a disclosure beneath the illustration.
+- `compare.html`: side-by-side comparison of three illustrations and their simplified flow diagrams. Linked from those disclosures; not part of the main navigation.
 - `tools/build.py`: site generator. `tools/check.py` verifies local links, one `h1` per page, image alternatives and that every illustration is used exactly once. `assets/`: CSS, brand mark and progressive enhancement.
 
 ## Evidence policy

@@ -10,3 +10,19 @@
 .occ-illustration summary{cursor:pointer;font-weight:650}
 .occ-illustration details p{margin:.6rem 0 0;font-size:.95rem}
 .prose{max-width:74ch}
+
+/* Secondary flow diagrams (disclosure) and the side-by-side comparison page */
+.alt-view{margin-top:1.1rem;border:1px solid var(--line);border-radius:12px;background:var(--white);padding:.7rem 1rem}
+.alt-view summary{cursor:pointer;font-weight:650}
+.alt-view .diagram{margin:1rem 0 0;border:0;padding:0;background:transparent;max-width:860px}
+.alt-note{color:var(--muted);font-size:.9rem;max-width:80ch}
+.section.compare-wide .wrap{max-width:min(1500px,100%)}
+.compare-pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1.25rem;align-items:start;margin:1.2rem 0 .4rem}
+.compare-pair h2{margin-top:2rem}
+.compare-cell{min-width:0}
+.compare-cell h3{font-size:.95rem;margin:0 0 .6rem}
+.compare-cell > img{width:100%;height:auto;display:block;border:1px solid var(--line);border-radius:12px}
+.compare-cell .diagram{margin:0}
+.compare-meta{font-size:.8rem;color:var(--muted);margin:.5rem 0 0}
+.compare-note{color:var(--muted);font-size:.9rem;max-width:92ch;margin:0 0 2rem}
+@media (max-width:900px){.compare-pair{grid-template-columns:1fr}}
