@@ -20,9 +20,9 @@ The brief covers several phases. This roadmap keeps work reviewable: each item i
 decision; no machine-readable version or maturity manifest exists upstream. See
 `docs/upstream/govstack-provenance.md`. Gap G13 remains open.
 
-**P2-1 progress (2026-12-04):** requirement identifiers, the 20-section block template and a
-validated `data/requirements.json` are in place for ten exemplar requirements. Extending them to
-every block remains.
+**P2-1 progress (2026-12-04):** requirement identifiers and the 20-section block template are in place,
+with 23 requirements covering all 15 healthcare/OCC blocks and six healthcare-relevant GovStack profiles.
+Direct-reuse GovStack blocks intentionally carry no OCC-specific requirement; upstream requirements apply.
 
 ## Phase 2 — specifications, evidence and knowledge
 

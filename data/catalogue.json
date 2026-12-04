@@ -29,7 +29,7 @@
     "who_components": 12,
     "software": 47,
     "assessments": 0,
-    "requirements": 10
+    "requirements": 23
   },
   "blocks": [
     {
@@ -1662,6 +1662,188 @@
       },
       "why_occ_specific": "No upstream block defines clinical continuity without AI.",
       "verification": "Workflow run with all AI services disabled plus review of authority boundaries."
+    },
+    {
+      "id": "OCC-MAPPING-R001",
+      "block_id": "mapping",
+      "type": "normative",
+      "status": "proposed",
+      "statement": "Mappings between clinical models, FHIR representations and terminology shall be versioned with provenance, fixtures and declared limitations; equivalence shall not be claimed without test evidence.",
+      "rationale": "A mapping is a clinical and technical artefact, not a guarantee of semantic equivalence.",
+      "source": {
+        "kind": "occ",
+        "reference": "docs/block-specification-template.md"
+      },
+      "why_occ_specific": "Upstream standards define exchange formats, not mapping evidence or non-equivalence disclosure.",
+      "verification": "Versioned mapping fixtures with published loss and failure cases."
+    },
+    {
+      "id": "OCC-REGISTRY-R001",
+      "block_id": "registry",
+      "type": "normative",
+      "status": "proposed",
+      "statement": "Client registry matching shall handle duplicate and unresolved matches, and merges shall be auditable and reversible.",
+      "rationale": "Unsafe merging can attach one person’s record to another.",
+      "source": {
+        "kind": "occ",
+        "reference": "docs/block-specification-template.md"
+      },
+      "why_occ_specific": "GovStack identity and registries do not define clinical patient matching or unmerge.",
+      "verification": "Duplicate, unresolved-match and unmerge test fixtures with audit review."
+    },
+    {
+      "id": "OCC-FACILITY-R001",
+      "block_id": "facility",
+      "type": "normative",
+      "status": "proposed",
+      "statement": "Facility and workforce identifiers shall persist across reorganisation, renaming and credential change, with effective dates.",
+      "rationale": "Care relationships and credentials change while historical references remain valid.",
+      "source": {
+        "kind": "occ",
+        "reference": "docs/block-specification-template.md"
+      },
+      "why_occ_specific": "Generic registries do not define health workforce credential history or facility reorganisation semantics.",
+      "verification": "Identifier lifecycle test across a merger and a credential expiry."
+    },
+    {
+      "id": "OCC-WORKSPACE-R001",
+      "block_id": "workspace",
+      "type": "normative",
+      "status": "proposed",
+      "statement": "Clinical workspaces shall meet WCAG 2.2 AA and remain operable with assistive technology and during offline use.",
+      "rationale": "Clinicians and community workers include disabled users and low-connectivity settings.",
+      "source": {
+        "kind": "occ",
+        "reference": "docs/block-specification-template.md"
+      },
+      "why_occ_specific": "No GovStack block defines accessible clinical workspaces or offline clinical capture.",
+      "verification": "Accessibility audit plus keyboard and screen-reader test in offline mode."
+    },
+    {
+      "id": "OCC-WORKFLOW-R001",
+      "block_id": "workflow",
+      "type": "normative",
+      "status": "proposed",
+      "statement": "Safety-critical workflow and decision-support actions shall record the rule or model version applied and require explicit human confirmation.",
+      "rationale": "Automation must be attributable and reversible in clinical use.",
+      "source": {
+        "kind": "occ",
+        "reference": "docs/block-specification-template.md"
+      },
+      "why_occ_specific": "Administrative workflow engines do not require clinical decision traceability or human confirmation.",
+      "verification": "Audit of a decision record showing version, actor and confirmation."
+    },
+    {
+      "id": "OCC-OFFLINE-R001",
+      "block_id": "offline",
+      "type": "normative",
+      "status": "proposed",
+      "statement": "Offline capture shall reconcile conflicts explicitly with human review; silent last-write-wins is prohibited.",
+      "rationale": "Rural and emergency care continues without connectivity.",
+      "source": {
+        "kind": "occ",
+        "reference": "docs/block-specification-template.md"
+      },
+      "why_occ_specific": "No upstream block defines clinical offline reconciliation.",
+      "verification": "Conflict fixtures covering concurrent edits and reconciliation decisions."
+    },
+    {
+      "id": "OCC-PRODUCTS-R001",
+      "block_id": "products",
+      "type": "normative",
+      "status": "proposed",
+      "statement": "Product and supplier records shall preserve regulated identifiers and recall traceability across updates.",
+      "rationale": "Recalls and regulated products require an auditable identifier history.",
+      "source": {
+        "kind": "occ",
+        "reference": "docs/block-specification-template.md"
+      },
+      "why_occ_specific": "Generic registries do not define regulated product identifiers or recall propagation.",
+      "verification": "Recall trace test from product identifier to affected records."
+    },
+    {
+      "id": "OCC-BENEFITS-R001",
+      "block_id": "benefits",
+      "type": "normative",
+      "status": "proposed",
+      "statement": "Benefit rules shall be versioned with effective dates and retain an appeal and audit trail.",
+      "rationale": "Entitlement decisions affect access to care and must be explainable.",
+      "source": {
+        "kind": "occ",
+        "reference": "docs/block-specification-template.md"
+      },
+      "why_occ_specific": "Payments infrastructure does not define health benefit rules or appeals.",
+      "verification": "Rule version test covering a change, an appeal and an audit export."
+    },
+    {
+      "id": "OCC-GOVSTACK-IDENTITY-R001",
+      "block_id": "govstack-identity",
+      "type": "normative",
+      "status": "proposed",
+      "statement": "Authentication shall not substitute for clinical authorization; role, purpose and care context shall be evaluated for clinical access.",
+      "rationale": "A valid login does not establish a right to view clinical information.",
+      "source": {
+        "kind": "occ",
+        "reference": "docs/block-specification-template.md"
+      },
+      "why_occ_specific": "GovStack identity authenticates; it does not define clinical authorization.",
+      "verification": "Access test showing an authenticated user denied without clinical role and purpose."
+    },
+    {
+      "id": "OCC-GOVSTACK-REGISTRIES-R001",
+      "block_id": "govstack-registries",
+      "type": "normative",
+      "status": "proposed",
+      "statement": "A generic registry shall not be treated as a longitudinal clinical record; health data models and clinical access controls shall be added before clinical use.",
+      "rationale": "Similarly named registries and clinical records are not interchangeable.",
+      "source": {
+        "kind": "occ",
+        "reference": "docs/block-specification-template.md"
+      },
+      "why_occ_specific": "Generic registry specifications do not define clinical content or record semantics.",
+      "verification": "Architecture review and record-model gap analysis."
+    },
+    {
+      "id": "OCC-GOVSTACK-INFORMATION-MEDIATOR-R001",
+      "block_id": "govstack-information-mediator",
+      "type": "normative",
+      "status": "proposed",
+      "statement": "Clinical exchange through an information mediator shall validate purpose, clinical profile and provenance, not transport alone.",
+      "rationale": "Moving data securely is not the same as exchanging clinically valid information.",
+      "source": {
+        "kind": "occ",
+        "reference": "docs/block-specification-template.md"
+      },
+      "why_occ_specific": "The mediator specification does not bind clinical profiles or semantic validation.",
+      "verification": "Exchange test rejecting a payload that is well-formed but clinically invalid."
+    },
+    {
+      "id": "OCC-GOVSTACK-WORKFLOW-R001",
+      "block_id": "govstack-workflow",
+      "type": "normative",
+      "status": "proposed",
+      "statement": "Administrative workflow shall not encode clinical decision logic without clinical governance, versioning and human confirmation.",
+      "rationale": "Workflow engines can silently become clinical systems.",
+      "source": {
+        "kind": "occ",
+        "reference": "docs/block-specification-template.md"
+      },
+      "why_occ_specific": "GovStack workflow is administrative; clinical decision support needs separate governance.",
+      "verification": "Review of workflow definitions for clinical logic and approvals."
+    },
+    {
+      "id": "OCC-GOVSTACK-MESSAGING-R001",
+      "block_id": "govstack-messaging",
+      "type": "normative",
+      "status": "proposed",
+      "statement": "Patient messaging shall preserve confidentiality, consent and accessibility, including language and alternative channels.",
+      "rationale": "Reminders and public-health messages can disclose or exclude.",
+      "source": {
+        "kind": "occ",
+        "reference": "docs/block-specification-template.md"
+      },
+      "why_occ_specific": "Messaging specifications do not define clinical confidentiality, consent-aware delivery or accessibility.",
+      "verification": "Message test covering consent withdrawal, language and a non-digital channel."
     }
   ],
   "assessments": [],

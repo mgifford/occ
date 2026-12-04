@@ -51,6 +51,11 @@ OCC-specific normative requirements, `why_occ_specific`. Schema:
 [`schemas/requirement.schema.json`](../schemas/requirement.schema.json). The authoring template is
 [`docs/block-specification-template.md`](block-specification-template.md).
 
+Coverage rule: every healthcare/OCC block has at least one requirement. GovStack blocks classified
+`direct-reuse` carry no OCC-specific normative requirement; their upstream requirements apply and are
+referenced rather than restated. A `healthcare-profile` block may add requirements where the generic
+specification is insufficient.
+
 ## Evidence model
 
 Assessments separate what is claimed from what is established. Each record carries an
