@@ -7,8 +7,8 @@ Diagrams distinguish standards, software, capabilities, data flows and governanc
 | # | Diagram | Audience | Content | Status |
 | --- | --- | --- | --- | --- |
 | 1 | Five layers | Everyone | Patient interfaces → healthcare services → openEHR → GovStack → operations; cross-cutting band | **Done** (`assets/diagrams/01-five-layers.svg`) |
-| 2 | Patient and ecosystem | Patients, policymakers | Person, caregivers, community, primary, specialist, public health; what is shared and what is not | Planned |
-| 3 | openEHR, FHIR and terminology | Architects | Record vs exchange vs codes; explicit boundary and lossy mapping | Planned |
+| 2 | Patient and ecosystem | Patients, policymakers | Person, caregivers, community, primary, specialist, public health; what is shared and what is not | **Done** (`02-patient-ecosystem.svg`) |
+| 3 | openEHR, FHIR and terminology | Architects | Record vs exchange vs codes; explicit boundary and lossy mapping | **Done** (`03-standards-roles.svg`) |
 | 4 | Reusable GovStack infrastructure | Architects, procurement | Identity, consent, registries, mediation, workflow, messaging, payments | Planned |
 | 5 | EHRbase and DHIS2 integration | Developers | Clinical record → AQL aggregate → DHIS2; patient-level data excluded | Planned |
 | 6 | Federated architecture | Policymakers | Independent organisations, local records, authorised shared view, no central database | Planned |
