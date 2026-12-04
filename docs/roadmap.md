@@ -4,9 +4,9 @@ The brief covers several phases. This roadmap keeps work reviewable: each item i
 
 ## Status
 
-**Delivered:** normalized blocks, software, WHO mappings and schemas; validator; generated catalogue; patient journeys; evidence model; assurance and procurement guidance; governance; change plan; diagrams 1–5 and 7–10 with diagram 6 covered by existing art; licence backlog; dark-mode and multilingual ADRs.
+**Delivered:** normalized blocks, software, WHO mappings and schemas; validator; generated catalogue; patient journeys; evidence model; assurance and procurement guidance; governance; change plan; diagrams 1–5 and 7–10 with diagram 6 covered by existing art; licence backlog; dark-mode and multilingual ADRs; dark mode phase 1; terminology Phase 1; patient Stage 1, research registry and procurement criteria; health and DPG snapshots.
 
-**In review:** dark-mode phase 1 (PR #28) and terminology Phase 1 (PR #29). Patient Stage 1 evidence, charter, audit and burden method are drafted on this branch.
+**In review:** PR #33 (monthly snapshot refresh) and PR #34 (five patient illustrations).
 
 **Known blockers:** DHIS2 execution (Docker Desktop cannot start); GovStack versions/maturity have no machine-readable manifest; eight software licences remain parked; manual accessibility and patient participation need people.
 
@@ -16,12 +16,13 @@ The phases are a map, not a queue. This is the recommended order when capacity i
 
 | Order | Work | Why now | Depends on |
 | --- | --- | --- | --- |
-| 0 | Land PR #28 (dark), PR #30 (roadmap/patient), PR #29 (terminology); resolve shared indexes | Three open PRs touch the same files; the canonical roadmap is shared so only build/page indexes should need resolution | Review |
-| 1 | Patient Stage 1: homepage, four structured journeys, patient requirements and gaps | Highest clarity per unit of effort; no new infrastructure; makes every later claim legible | Charter review |
-| 2 | Patient assurance: burden baseline, manual AT, patient criteria in procurement | Turns patient language into measured evidence and purchasing power | Stage 1 |
-| 3 | Evidence-bearing tests: DHIS2 execution, terminology T2–T4, EHRbase–DHIS2 integration | Addresses the largest unverified claims; without these, OCC remains a proposal | Docker, licensing, fixtures |
-| 4 | Platform quality: dark-mode SVG phase 2, multilingual implementation, GovStack versions and registry checks | Valuable but should follow stable content, or rework is wasted | Content freeze |
-| 5 | Upstream collaboration and remaining licences | Long external cycles; low local blocking | Drafts and approval |
+| 0 | Land PR #33 and PR #34 | Two reviewable changes are open; #34 touches journeys/build, #33 only workflow/docs | Review |
+| 1 | Human review gate: manual AT, patient/caregiver reading, visual checks | The site now makes strong patient-facing claims; automated scans do not establish usability | People |
+| 2 | Terminology T2: capability profile, binding lifecycle, synthetic fixtures and acceptance criteria | Unblocked documentation and test design; prepares T3 without needing a server yet | T1 (merged) |
+| 3 | Patient assurance: burden baseline, patient criteria in live procurement | Converts the charter into measured evidence | Stage 1, people |
+| 4 | Evidence tests: T3/T4, DHIS2, PROM/correction demonstrations | Largest unverified claims; needs Docker, licensing and a validated instrument | Docker, licence |
+| 5 | Platform: dark-mode SVG phase 2, multilingual implementation, GovStack versions/registry | Valuable but after content and review stabilise | Content freeze |
+| 6 | Upstream collaboration and remaining licences | Long external cycles | Drafts and approval |
 
 ### Do not start yet
 
@@ -57,12 +58,12 @@ Phases are numbered for stable references, but the work is organised around the 
 | 4 Reusable infrastructure | Profiles, exchange, QR/SHL, IPS mapping done | No implementation tested |
 | 5 Ecosystem and procurement | Procurement, governance, change plan, upstream drafts | Upstream submission and patient procurement |
 | 6 Inclusive presentation | Dark mode phase 1 merged; i18n ADR | SVG phase 2; i18n after content stabilises |
-| 7 Terminology | T1 complete in PR #29 (open) | T2 capability spec, fixtures and B–D |
-| 8 Patient experience | Stage 1 evidence, charter, audit and burden method written | Homepage, journeys, requirements, review |
+| 7 Terminology | T1 complete and merged | T2 capability spec, fixtures and B–D |
+| 8 Patient experience | Stage 1, research, procurement criteria and five illustrations | Human review; PROM/correction blocked |
 | X Diagrams | 9 of 10 produced; 6 covered by existing art | Human visual review later |
 | X Licences/registry | 5 resolved, 8 parked with evidence | Manual registry checks |
 | X Manual AT | Not started | Needs a person and assistive technology |
-| X Health snapshot | 29 of 47 checked | Refresh manually; 18 have no GitHub repository |
+| X Health/DPG snapshot | 29 of 47 checked; 11 DPGs | Monthly refresh in PR #33 |
 
 
 ## Phase 1 — architectural foundation
@@ -183,7 +184,7 @@ has been completed.
 | PE-5 | Participation, patient-oriented evaluation and procurement criteria | PE-1, PE-3 | Patients and caregivers review before design freeze; burden and experience measures have a baseline; procurement asks for representative journeys |
 | PE-6 | Patient-reported outcome and correction demonstrations | PE-1, PE-3, P3-2 | Validated instrument and licence; synthetic data; self-report, assisted and offline channels; correction lifecycle with unresolved disagreement |
 
-**PE progress (2026-12-04):** evidence note, audit, charter and burden worksheet; patient-first homepage; four freedoms; research registry (10 records) and evidence section; four structured journeys with research links; eleven patient requirements and seven patient gaps; PROM/correction demonstration plan; patient-experience procurement criteria, five reference configurations and the first five PE-4 illustrations (interoperability layer; workload and capacity; correction workflow; closed-loop care; access channels). Fit review maps the research brief to PE-1–PE-6. No patient or caregiver has been consulted, no outcome or burden result is claimed, and the demonstrations are not started.
+**PE progress (2026-12-04):** evidence note, audit, charter and burden worksheet; patient-first homepage; four freedoms; research registry (10 records) and evidence section; four structured journeys with research links; eleven patient requirements and seven patient gaps; PROM/correction demonstration plan; patient-experience procurement criteria, five reference configurations and the five PE-4 illustrations (interoperability layer; workload and capacity; correction workflow; closed-loop care; access channels); further illustrations deferred. Fit review maps the research brief to PE-1–PE-6. No patient or caregiver has been consulted, no outcome or burden result is claimed, and the demonstrations are not started.
 
 ## Cross-cutting
 
