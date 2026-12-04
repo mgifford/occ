@@ -27,7 +27,7 @@ implying clinical or security approval. See `docs/software/dpg-status.md`.
 | Code of conduct | 10 | GitHub community profile reports one |
 | Contributors | 20 | 10+ = 20, 3–9 = 12, 1–2 = 6 |
 | Last commit | 20 | ≤90 days = 20, ≤365 = 12, older = 4 |
-| Documentation | 15 | `docs/` or `documentation/` directory, or a recorded docs URL |
+| Documentation | 15 | `docs/` or `documentation/` directory, a recorded catalogue docs URL, or a docs/documentation link found in the repository README |
 | Homepage | 10 | Repository or catalogue homepage present |
 | Not archived | 5 | Repository is active |
 
@@ -51,6 +51,8 @@ A high score is not an endorsement. A low score is not proof of abandonment; it 
 record, and queries the GitHub API for repository metadata, contributors (including anonymous), the
 latest commit, the community profile and root contents. It writes `data/software-health.json`.
 The site build reads that file only; **no network call happens during the build**.
+
+The README fallback was added after EHRbase's `docs.ehrbase.org` was missed by directory-only detection.
 
 Refresh manually and commit the result. A token is optional: without one GitHub allows 60 requests/hour,
 which covers roughly 12 records. Use `--limit` and `--resume` to pace across sessions; the script stops

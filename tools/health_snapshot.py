@@ -5,7 +5,7 @@ Run manually (network required) and commit the generated JSON. The site build
 never calls GitHub. Metrics are a transparent heuristic, not a quality,
 security or sustainability rating.
 """
-import argparse, json, os, re, sys, time, urllib.error, urllib.request
+import argparse, base64, json, os, re, sys, time, urllib.error, urllib.request
 from datetime import datetime, timezone
 from pathlib import Path
 
@@ -59,6 +59,15 @@ def root_names(repo):
     if not isinstance(data, list):
         return []
     return [x.get('name') for x in data if x.get('name')]
+
+def readme_text(repo):
+    data, _ = get(f'{API}/repos/{repo}/readme')
+    if isinstance(data, dict) and data.get('content'):
+        try:
+            return base64.b64decode(data['content']).decode('utf-8', 'ignore')
+        except Exception:
+            return ''
+    return ''
 
 def community(repo):
     data, _ = get(f'{API}/repos/{repo}/community/profile')
@@ -123,6 +132,12 @@ def main():
                 names = root_names(repo)
                 docs_url = (s.get('deployment') or {}).get('documentation_url')
                 has_docs = any(n.lower() in ('docs', 'documentation') for n in names) or bool(docs_url)
+                if not has_docs:
+                    text = readme_text(repo)
+                    found = re.search(r'https?://[^\s)\]"\']*(?:docs\.|/docs|documentation)[^\s)\]"\']*', text, re.I)
+                    if found:
+                        docs_url = found.group(0).rstrip('.,')
+                        has_docs = True
                 m = {
                     'contributors': contributors_count(repo),
                     'last_commit': last_commit(repo),
@@ -130,7 +145,7 @@ def main():
                     'code_of_conduct': community(repo),
                     'has_docs': has_docs,
                     'docs_url': docs_url,
-                    'homepage': meta.get('homepage') or s.get('homepage'),
+                    'homepage': s.get('homepage') or meta.get('homepage'),
                     'archived': meta.get('archived'),
                     'default_branch': meta.get('default_branch'),
                 }

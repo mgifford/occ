@@ -3259,7 +3259,7 @@
       "name": "EHRbase",
       "kind": "clinical-data-repository",
       "summary": "Open-source openEHR repository; documented REST and AQL support.",
-      "homepage": "https://github.com/ehrbase/ehrbase",
+      "homepage": "https://www.ehrbase.org/",
       "repositories": [
         {
           "url": "https://github.com/ehrbase/ehrbase",
@@ -3300,22 +3300,32 @@
       ],
       "external_registries": [],
       "deployment": {
-        "documentation_url": null,
+        "documentation_url": "https://docs.ehrbase.org/",
         "container_images": [],
-        "deployment_methods": [],
+        "deployment_methods": [
+          "Docker"
+        ],
         "dependencies": []
       },
       "sources": [
         {
-          "url": "https://github.com/ehrbase/ehrbase",
-          "role": "candidate-source"
+          "url": "https://www.ehrbase.org/",
+          "role": "project-homepage"
         },
         {
-          "url": "https://github.com/mgifford/occ/blob/feat/normalized-catalogue/docs/reference-implementations/ehrbase.md",
+          "url": "https://docs.ehrbase.org/",
+          "role": "project-documentation"
+        },
+        {
+          "url": "https://github.com/ehrbase/ehrbase",
+          "role": "upstream-repository"
+        },
+        {
+          "url": "https://github.com/mgifford/occ/blob/main/docs/reference-implementations/ehrbase.md",
           "role": "occ-reference-note"
         },
         {
-          "url": "https://github.com/mgifford/occ/tree/feat/normalized-catalogue/demo/ehrbase-dhis2",
+          "url": "https://github.com/mgifford/occ/tree/main/demo/ehrbase-dhis2",
           "role": "reproducible-demonstrator"
         }
       ],
@@ -3323,6 +3333,7 @@
         "status": "reviewed",
         "reviewed_at": "2026-12-04",
         "limitations": [
+          "Licence verified from Apache-2.0; documentation at docs.ehrbase.org.",
           "OCC conformance has not been evaluated.",
           "Live smoke test executed 2026-12-04 on EHRbase 2.39.0; no formal conformance assessment."
         ]
