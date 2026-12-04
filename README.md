@@ -55,7 +55,7 @@ It runs axe-core on every page in closed and expanded states, checks reflow at 3
 - `assurance.html`: proposed conformance and evidence lifecycle.
 - `adoption.html`: three adoption pathways, staged coexistence with existing systems, government preparation, modular procurement and continuing supplier stewardship.
 - `gaps.html`: prioritized, provisional research and investment gaps.
-- `community.html`: LinkedIn feedback, provenance and references.
+- `community.html`: GitHub issue feedback, provenance and references.
 - `data/blocks.json`, `data/software.json`, `data/who-dpi-h.json` and `data/assessments.json`: canonical records. `data/catalogue.json` is a generated consolidated export; `data/legacy/catalogue-0.3.0.json` is the frozen migration input.
 - `schemas/`: JSON Schemas for block, software and assessment records. `docs/data-format.md` documents the vocabularies and evidence rules; `CONTRIBUTING.md` explains submissions.
 - `assets/illustrations/`: nine SVG diagrams. Their alt text, captions and text equivalents live in `data/illustrations.json`, which `tools/build.py` reads; edit the JSON rather than the generated HTML. Where a concept existed earlier as a CSS flow diagram, that simpler version is kept in a disclosure beneath the illustration.
@@ -75,7 +75,7 @@ The site uses semantic HTML, native controls, a skip link, visible keyboard focu
 
 ## Feedback and licensing
 
-Feedback is welcomed via [Mike Gifford on LinkedIn](https://www.linkedin.com/in/mgifford/). Third-party source links do not imply ownership or endorsement. No patient data is included. Do not publish earlier private working materials without reviewing them.
+Feedback is welcomed through [GitHub issues](https://github.com/mgifford/occ/issues). Third-party source links do not imply ownership or endorsement. No patient data is included. Do not publish earlier private working materials without reviewing them.
 
 Copyright © 2026 Mike Gifford. The repository is dual-licensed by content type:
 
