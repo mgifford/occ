@@ -10,7 +10,7 @@
       "checked_at": "2026-12-04",
       "metrics": {
         "contributors": 466,
-        "last_commit": "2026-12-04T14:23:10Z",
+        "last_commit": "2026-12-04T15:26:10Z",
         "license": "Apache-2.0",
         "code_of_conduct": "https://github.com/apache/fineract/blob/develop/CODE_OF_CONDUCT.md",
         "has_docs": true,
@@ -238,7 +238,7 @@
       "checked_at": "2026-12-04",
       "metrics": {
         "contributors": 565,
-        "last_commit": "2026-12-04T09:59:39Z",
+        "last_commit": "2026-12-04T15:20:00Z",
         "license": "GPL-2.0",
         "code_of_conduct": "https://github.com/geoserver/geoserver/blob/main/CODE_OF_CONDUCT.md",
         "has_docs": true,
@@ -352,7 +352,7 @@
       "checked_at": "2026-12-04",
       "metrics": {
         "contributors": 2361,
-        "last_commit": "2026-12-04T14:09:59Z",
+        "last_commit": "2026-12-04T15:30:31Z",
         "license": "MIT",
         "code_of_conduct": null,
         "has_docs": true,
@@ -451,14 +451,14 @@
         "last_commit": "2026-05-18T06:52:25Z",
         "license": "Apache-2.0",
         "code_of_conduct": "https://github.com/ohs-foundation/.github/blob/main/CODE_OF_CONDUCT.md",
-        "has_docs": false,
-        "docs_url": null,
+        "has_docs": true,
+        "docs_url": "https://docs.ohs.foundation/ohs-player/",
         "homepage": "https://docs.ohs.foundation/ohs-player/architecture/",
         "archived": false,
         "default_branch": "main"
       },
-      "score": 69,
-      "band": "moderate"
+      "score": 84,
+      "band": "strong"
     },
     {
       "software_id": "open-concept-lab",
@@ -505,7 +505,7 @@
         "code_of_conduct": null,
         "has_docs": false,
         "docs_url": null,
-        "homepage": "https://github.com/openEHR/CKM-mirror",
+        "homepage": "https://ckm.openehr.org/ckm/",
         "archived": false,
         "default_branch": "master"
       },
@@ -555,13 +555,13 @@
         "last_commit": "2026-02-06T03:20:22Z",
         "license": "LGPL-3.0",
         "code_of_conduct": "https://github.com/OpenSPP/openspp-modules/blob/17.0/code_of_conduct.md",
-        "has_docs": false,
-        "docs_url": null,
-        "homepage": "https://github.com/OpenSPP/openspp-modules",
+        "has_docs": true,
+        "docs_url": "https://docs.openspp.org/",
+        "homepage": "https://openspp.org/",
         "archived": false,
         "default_branch": "17.0"
       },
-      "score": 77,
+      "score": 92,
       "band": "strong"
     },
     {
@@ -640,7 +640,7 @@
       "checked_at": "2026-12-04",
       "metrics": {
         "contributors": 4315,
-        "last_commit": "2026-12-04T15:10:19Z",
+        "last_commit": "2026-12-04T15:34:48Z",
         "license": "Apache-2.0",
         "code_of_conduct": "https://github.com/vllm-project/vllm/blob/main/.github/CODE_OF_CONDUCT.md",
         "has_docs": true,

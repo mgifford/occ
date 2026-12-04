@@ -1948,7 +1948,7 @@
     ],
     "external_registries": [],
     "deployment": {
-      "documentation_url": null,
+      "documentation_url": "https://docs.ohs.foundation/ohs-player/",
       "container_images": [],
       "deployment_methods": [],
       "dependencies": []
@@ -2217,7 +2217,7 @@
     "name": "openEHR CKM mirror",
     "kind": "clinical-modelling-asset",
     "summary": "Reusable model assets; CKM service software itself is not open source.",
-    "homepage": "https://github.com/openEHR/CKM-mirror",
+    "homepage": "https://ckm.openehr.org/ckm/",
     "repositories": [
       {
         "url": "https://github.com/openEHR/CKM-mirror",
@@ -2267,6 +2267,10 @@
       {
         "url": "https://github.com/openEHR/CKM-mirror",
         "role": "candidate-source"
+      },
+      {
+        "url": "https://ckm.openehr.org/ckm/",
+        "role": "project-homepage"
       }
     ],
     "review": {
@@ -2462,7 +2466,7 @@
     "name": "OpenSPP",
     "kind": "application",
     "summary": "Social protection registries; not a health client registry.",
-    "homepage": "https://github.com/OpenSPP/openspp-modules",
+    "homepage": "https://openspp.org/",
     "repositories": [
       {
         "url": "https://github.com/OpenSPP/openspp-modules",
@@ -2496,7 +2500,7 @@
     ],
     "external_registries": [],
     "deployment": {
-      "documentation_url": null,
+      "documentation_url": "https://docs.openspp.org/",
       "container_images": [],
       "deployment_methods": [],
       "dependencies": []
@@ -2505,6 +2509,10 @@
       {
         "url": "https://github.com/OpenSPP/openspp-modules",
         "role": "candidate-source"
+      },
+      {
+        "url": "https://docs.openspp.org/",
+        "role": "project-documentation"
       }
     ],
     "review": {
