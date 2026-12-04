@@ -70,10 +70,22 @@ for (const name of PAGES) {
 
   await page.setViewportSize({ width: 320, height: 800 });
   await page.waitForTimeout(150);
-  entry.reflow = await page.evaluate(() => {
+  const measure = () => page.evaluate(() => {
     const html = document.documentElement;
-    return { innerWidth: window.innerWidth, scrollWidth: html.scrollWidth, overflow: html.scrollWidth - window.innerWidth };
+    const vw = window.innerWidth;
+    const offenders = [...document.querySelectorAll('*')].map(el => ({ el, r: el.getBoundingClientRect() }))
+      .filter(x => x.r.width > 0 && x.r.right > vw + 1)
+      .sort((a, b) => b.r.right - a.r.right)
+      .slice(0, 5)
+      .map(x => ({ tag: x.el.tagName.toLowerCase(), cls: String(x.el.className || '').slice(0, 60),
+                   right: Math.round(x.r.right), width: Math.round(x.r.width),
+                   text: (x.el.textContent || '').trim().replace(/\s+/g, ' ').slice(0, 50) }));
+    return { innerWidth: vw, scrollWidth: html.scrollWidth, overflow: html.scrollWidth - vw, offenders };
   });
+  entry.reflowOpen = await measure();
+  await page.$$eval('details', ds => ds.forEach(d => { d.open = false; }));
+  await page.waitForTimeout(100);
+  entry.reflow = await measure();
 
   await page.setViewportSize({ width: 1280, height: 900 });
   await page.goto(url, { waitUntil: 'load' });
@@ -122,7 +134,14 @@ for (const name of PAGES) {
     console.log(`   [${v.impact}] ${v.id}: ${v.help} (${v.nodes.length} node${v.nodes.length === 1 ? '' : 's'})`);
     for (const n of v.nodes.slice(0, 3)) console.log(`      ${JSON.stringify(n.target)} ${n.html}`);
   }
-  if (reflowBad) console.log(`   reflow: page is ${entry.reflow.overflow}px wider than a 320px viewport`);
+  if (reflowBad) {
+    console.log(`   reflow (closed): page is ${entry.reflow.overflow}px wider than a 320px viewport`);
+    for (const o of entry.reflow.offenders) console.log(`      <${o.tag} class="${o.cls}"> right=${o.right} width=${o.width} "${o.text}"`);
+  }
+  if (entry.reflowOpen.overflow > 1) {
+    console.log(`   reflow (disclosures open): ${entry.reflowOpen.overflow}px overflow`);
+    for (const o of entry.reflowOpen.offenders) console.log(`      <${o.tag} class="${o.cls}"> right=${o.right} width=${o.width} "${o.text}"`);
+  }
   if (!skipTarget) console.log(`   skip link: first Tab stops at ${skip.tag} "${skip.name}"`);
   if (!skipWorked) console.log('   skip link: Enter did not move focus to #main-content');
   for (const f of focusIssues) console.log(`   focus not visible on <${f.tag}> "${f.name}" (${f.outline})`);
