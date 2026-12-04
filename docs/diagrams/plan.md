@@ -23,4 +23,5 @@ Diagrams distinguish standards, software, capabilities, data flows and governanc
 - Never imply that all clinical information flows to one repository.
 - Prefer accessible SVG text over paths for labels.
 - Keep labels legible at 320px or provide a simplified view.
+- Self-theme every SVG with internal dark and forced-colors rules; test the asset, not only the page.
 - Link the full-size SVG and the text equivalent.

@@ -1,6 +1,6 @@
 # 0005 — Dark mode as a first-class theme
 
-Status: accepted (2026-12-04). Implementation not started.
+Status: accepted (2026-12-04). Phase 1 (tokens/chrome) and SVG self-theming implemented; manual visual and forced-colors review pending.
 
 ## Context
 
@@ -34,7 +34,7 @@ and high-contrast modes, which must not be broken.
 
 1. CSS tokens and page chrome.
 2. SVG illustrations and diagrams, including text and border colours.
-3. Contrast matrix, forced-colors and print checks; manual AT later.
+3. Contrast matrix, forced-colors and print checks; manual AT later. SVG self-theming and the dark axe scan are in place; visual review of every asset remains.
 
 ## Open questions
 

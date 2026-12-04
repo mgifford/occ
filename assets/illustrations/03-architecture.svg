@@ -57,4 +57,34 @@
 <text x="36" y="837" font-size="13" font-weight="750" fill="#00534e" text-anchor="start"><tspan x="36" dy="0">OCC  /  DISCUSSION DRAFT</tspan></text>
 <text x="964" y="837" font-size="13" font-weight="500" fill="#435e68" text-anchor="end"><tspan x="964" dy="0">Solid: authorized interfaces. Dashed: supporting relationships.</tspan></text>
 </g>
+<style>
+  /* OCC theme: self-theming SVG for dark and forced-colors modes. */
+  @media (prefers-color-scheme: dark) {
+    [fill="#f7f8f4"] { fill: #0f171a; }
+    rect[fill="#ffffff"] { fill: #182327; }
+    text[fill="#ffffff"], tspan[fill="#ffffff"] { fill: #e8f0ed; }
+    [fill="#142f39"] { fill: #e8f0ed; }
+    [fill="#435e68"] { fill: #b6c7c2; }
+    [fill="#00534e"] { fill: #8fe0d3; }
+    [fill="#006c63"] { fill: #6fd0c1; }
+    [stroke="#006c63"] { stroke: #6fd0c1; }
+    [fill="#1d5272"] { fill: #8fc7e8; }
+    [fill="#112f3b"] { fill: #0b1417; }
+    [fill="#d6ed9a"] { fill: #2f4a1f; }
+    [stroke="#7d9c3f"] { stroke: #9ab86a; }
+    [fill="#fff0ce"] { fill: #3a2f18; }
+    [stroke="#c9a53d"] { stroke: #b99a48; }
+    [fill="#dceee7"] { fill: #16282b; }
+    [fill="#e4eef6"] { fill: #1a2f3a; }
+    [stroke="#c6d5d2"] { stroke: #33474c; }
+    [stroke="#8eb8a9"] { stroke: #4f6b70; }
+  }
+  @media (forced-colors: active) {
+    [fill="#f7f8f4"], rect[fill="#ffffff"], [fill="#d6ed9a"], [fill="#fff0ce"],
+    [fill="#dceee7"], [fill="#e4eef6"], [fill="#112f3b"] { fill: Canvas; stroke: CanvasText; }
+    [fill="#142f39"], [fill="#435e68"], [fill="#00534e"], [fill="#1d5272"],
+    [fill="#006c63"], text[fill="#ffffff"], tspan[fill="#ffffff"] { fill: CanvasText; }
+    [stroke="#006c63"], [stroke="#c6d5d2"], [stroke="#8eb8a9"], [stroke="#7d9c3f"], [stroke="#c9a53d"] { stroke: CanvasText; }
+  }
+</style>
 </svg>

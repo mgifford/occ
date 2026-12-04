@@ -55,6 +55,13 @@ skill_ids={s['id'] for s in skills}
 assert len(skill_ids)==len(skills), 'duplicate skill id'
 for s in skills:
     assert (ROOT/s['path']).exists(), s['path']
+svg_assets = sorted((ROOT/'assets/illustrations').glob('*.svg')) + sorted((ROOT/'assets/diagrams').glob('*.svg'))
+for f in svg_assets:
+    text = f.read_text()
+    assert '<title' in text and '<desc' in text, f'{f.name}: missing title or desc'
+    assert 'prefers-color-scheme' in text, f'{f.name}: missing dark theme'
+    assert 'forced-colors' in text, f'{f.name}: missing forced-colors theme'
+
 from validate_catalogue import validate
 assert validate()
-print(f'{len(pages)} pages checked; {len(ids)} unique capabilities; {len(gaps["items"])} linked gaps; {len(art)} illustrations used once each. All local targets resolve.')
+print(f'{len(pages)} pages checked; {len(ids)} unique capabilities; {len(gaps["items"])} linked gaps; {len(art)} illustrations used once each; {len(svg_assets)} SVG assets themed. All local targets resolve.')
