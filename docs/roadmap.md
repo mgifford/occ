@@ -174,13 +174,14 @@ has been completed.
 
 | ID | Task | Depends on | Acceptance evidence |
 | --- | --- | --- | --- |
-| PE-1 | Evidence base, design charter, audit and burden method | — | Sourced evidence with geography, method and limits; first-person charter marked as design objectives; no invented testimony |
-| PE-2 | Patient-first homepage and structured journeys | PE-1 | Four questions answered before technical sections; journeys carry person, barriers, fallback, safety, evaluation and evidence status |
+| PE-1 | Evidence base, research registry, charter, audit and burden method | — | Canonical research records with method, geography, limits and review status; first-person charter marked as design objectives; burden worksheet; no invented testimony |
+| PE-2 | Patient-first homepage, four freedoms, evidence section and research-linked journeys | PE-1 | Four questions answered before technical sections; research IDs on journeys; evidence section organised by need, not paper titles |
 | PE-3 | Patient requirements and gap register | PE-1 | Each need maps to a verifiable requirement and a test; institutional process gaps distinguished from software gaps |
 | PE-4 | Illustrations A–D and a synthetic static prototype | PE-2, PE-3 | Accessible SVG with text equivalents; prototype uses synthetic data, shows uncertainty and failure states, and is usable without JavaScript |
-| PE-5 | Participation and patient-oriented evaluation | PE-1, PE-3 | Patients and caregivers review before design freeze; burden and experience measures have a baseline, not invented targets |
+| PE-5 | Participation, patient-oriented evaluation and procurement criteria | PE-1, PE-3 | Patients and caregivers review before design freeze; burden and experience measures have a baseline; procurement asks for representative journeys |
+| PE-6 | Patient-reported outcome and correction demonstrations | PE-1, PE-3, P3-2 | Validated instrument and licence; synthetic data; self-report, assisted and offline channels; correction lifecycle with unresolved disagreement |
 
-**PE progress (2026-12-04):** evidence note, audit, charter and burden method drafted; patient-first homepage, four structured journeys, eight patient requirements and five patient gaps added. No patient or caregiver has been consulted and no outcome or burden result is claimed. Illustrations and the synthetic prototype remain.
+**PE progress (2026-12-04):** evidence note, audit, charter and burden method drafted; patient-first homepage, four structured journeys, eight patient requirements and five patient gaps added. Fit review maps the research brief to PE-1–PE-6. Research registry, evidence section, four freedoms, PROM and correction demonstrations remain. No patient or caregiver has been consulted and no outcome or burden result is claimed.
 
 ## Cross-cutting
 
