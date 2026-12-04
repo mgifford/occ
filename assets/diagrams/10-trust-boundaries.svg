@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 680" width="1000" height="680" role="img" aria-labelledby="trust-title" aria-describedby="trust-desc" lang="en" xml:lang="en">
+<title id="trust-title">Trust boundaries and information flows</title>
+<desc id="trust-desc">Four zones from left to right: person, care team, organisation, and external or public-health recipients. Boundaries between them enforce consent and purpose, role and authorization, and aggregation without identifiers. Notes cover audit, minimum data, emergency access, consent withdrawal and correction.</desc>
+<defs><marker id="trust-arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#006c63"/></marker></defs>
+<rect x="1" y="1" width="998" height="678" rx="24" fill="#f7f8f4" stroke="#c6d5d2" stroke-width="2"/>
+<g font-family="system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif">
+<text x="40" y="52" font-size="28" font-weight="750" fill="#112f3b">Trust boundaries</text>
+<text x="40" y="84" font-size="16" fill="#435e68">Every boundary enforces a decision. Sharing is not the default; it is authorised, minimal and audited.</text>
+
+<rect x="30" y="150" width="210" height="270" rx="14" fill="#d6ed9a" stroke="#7d9c3f" stroke-width="2"/>
+<text x="135" y="186" font-size="18" font-weight="750" fill="#142f39" text-anchor="middle">Person</text>
+<text x="135" y="212" font-size="13" fill="#142f39" text-anchor="middle">goals and preferences</text>
+<text x="135" y="234" font-size="13" fill="#142f39" text-anchor="middle">consent choices</text>
+<text x="135" y="256" font-size="13" fill="#142f39" text-anchor="middle">access and correction</text>
+<text x="135" y="292" font-size="13" font-weight="650" fill="#142f39" text-anchor="middle">can refuse or withdraw</text>
+<text x="135" y="330" font-size="12" fill="#142f39" text-anchor="middle">assisted and printed</text>
+<text x="135" y="350" font-size="12" fill="#142f39" text-anchor="middle">channels available</text>
+
+<rect x="270" y="150" width="210" height="270" rx="14" fill="#ffffff" stroke="#8eb8a9" stroke-width="2"/>
+<text x="375" y="186" font-size="18" font-weight="750" fill="#142f39" text-anchor="middle">Care team</text>
+<text x="375" y="212" font-size="13" fill="#435e68" text-anchor="middle">clinicians and community</text>
+<text x="375" y="234" font-size="13" fill="#435e68" text-anchor="middle">clinical record access</text>
+<text x="375" y="256" font-size="13" fill="#435e68" text-anchor="middle">care relationship</text>
+<text x="375" y="292" font-size="13" font-weight="650" fill="#435e68" text-anchor="middle">role and purpose</text>
+<text x="375" y="330" font-size="12" fill="#435e68" text-anchor="middle">emergency access is</text>
+<text x="375" y="350" font-size="12" fill="#435e68" text-anchor="middle">time-bound and reviewed</text>
+
+<rect x="510" y="150" width="210" height="270" rx="14" fill="#ffffff" stroke="#8eb8a9" stroke-width="2"/>
+<text x="615" y="186" font-size="18" font-weight="750" fill="#142f39" text-anchor="middle">Organisation</text>
+<text x="615" y="212" font-size="13" fill="#435e68" text-anchor="middle">local governance</text>
+<text x="615" y="234" font-size="13" fill="#435e68" text-anchor="middle">record stewardship</text>
+<text x="615" y="256" font-size="13" fill="#435e68" text-anchor="middle">audit and retention</text>
+<text x="615" y="292" font-size="13" font-weight="650" fill="#435e68" text-anchor="middle">lawful basis</text>
+<text x="615" y="330" font-size="12" fill="#435e68" text-anchor="middle">transfers need an</text>
+<text x="615" y="350" font-size="12" fill="#435e68" text-anchor="middle">agreement, not a login</text>
+
+<rect x="750" y="150" width="220" height="270" rx="14" fill="#112f3b" stroke="#112f3b" stroke-width="2"/>
+<text x="860" y="186" font-size="18" font-weight="750" fill="#ffffff" text-anchor="middle">External / public health</text>
+<text x="860" y="212" font-size="13" fill="#d7e3df" text-anchor="middle">aggregate reporting</text>
+<text x="860" y="234" font-size="13" fill="#d7e3df" text-anchor="middle">no patient identifiers</text>
+<text x="860" y="256" font-size="13" fill="#d7e3df" text-anchor="middle">small-number suppression</text>
+<text x="860" y="292" font-size="13" font-weight="650" fill="#d7e3df" text-anchor="middle">minimum necessary</text>
+<text x="860" y="330" font-size="12" fill="#d7e3df" text-anchor="middle">individual-level reporting</text>
+<text x="860" y="350" font-size="12" fill="#d7e3df" text-anchor="middle">needs explicit justification</text>
+
+<line x1="240" y1="285" x2="266" y2="285" stroke="#006c63" stroke-width="3" marker-end="url(#trust-arrow)"/>
+<line x1="480" y1="285" x2="506" y2="285" stroke="#006c63" stroke-width="3" marker-end="url(#trust-arrow)"/>
+<line x1="720" y1="285" x2="746" y2="285" stroke="#006c63" stroke-width="3" marker-end="url(#trust-arrow)"/>
+
+<text x="253" y="130" font-size="11" fill="#435e68" text-anchor="middle">consent</text>
+<text x="493" y="130" font-size="11" fill="#435e68" text-anchor="middle">role</text>
+<text x="733" y="130" font-size="11" fill="#435e68" text-anchor="middle">aggregate</text>
+
+<rect x="30" y="452" width="940" height="88" rx="12" fill="#fff0ce" stroke="#c9a53d" stroke-width="2"/>
+<text x="500" y="482" font-size="15" font-weight="650" fill="#142f39" text-anchor="middle">Audit every access and disclosure; keep the minimum data; support correction and withdrawal.</text>
+<text x="500" y="506" font-size="14" fill="#142f39" text-anchor="middle">A valid login is not authorization. Consent is not the only lawful basis. Aggregation is not anonymisation by default.</text>
+
+<rect x="30" y="562" width="940" height="82" rx="12" fill="#ffffff" stroke="#c6d5d2" stroke-width="2"/>
+<text x="500" y="592" font-size="15" font-weight="650" fill="#142f39" text-anchor="middle">Failure states are part of the boundary.</text>
+<text x="500" y="616" font-size="14" fill="#435e68" text-anchor="middle">If consent, identity or exchange is unavailable, care continues through an audited fallback.</text>
+<text x="500" y="636" font-size="14" fill="#435e68" text-anchor="middle">No silent last-write-wins, no unexplained disclosure.</text>
+</g>
+</svg>
