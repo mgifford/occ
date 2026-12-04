@@ -158,7 +158,7 @@ has been completed.
 | P6-1 | Dark mode | — | All pages and SVGs readable and contrast-checked in both schemes, forced-colors and print; no JavaScript required |
 | P6-2 | Multilingual publishing | P6-1 content model | ADR, message catalogue, one reviewed pilot locale, accessible switcher, hreflang and locale sitemap |
 
-**P6 progress (2026-12-04):** dark mode phase 1 is merged — tokens, chrome, components and a dark-mode axe scan. SVG figures remain light paper insets until phase 2. Multilingual remains at ADR stage; string extraction is the main cost.
+**P6 progress (2026-12-05):** dark mode phase 1 is merged — tokens, chrome, components and a dark-mode axe scan. SVG phase 2 is implemented: all diagrams and illustrations self-theme through internal dark and forced-colors media queries. Manual visual, forced-colors and print review remains. Multilingual remains at ADR stage; string extraction is the main cost.
 
 ## Phase 7 — terminology and semantic interoperability
 
