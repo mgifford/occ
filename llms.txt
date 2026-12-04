@@ -34,6 +34,7 @@
 - [Dark mode ADR](docs/adr/0005-dark-mode.md) and [multilingual ADR](docs/adr/0006-multilingual.md): Theme and locale strategy, including SVG theming and reviewed translation.
 - [Patient procurement criteria](docs/procurement/patient-criteria.md): Mandatory gates and demonstration scenarios for patient experience.
 - [Reference configurations](docs/adoption/reference-configurations.md): Continuity, participation, coordination, community and population configurations.
+- [Manual review plan](docs/assurance/manual-review-plan.md): AT matrix, SVG visual checks, patient reading and severity rules.
 - [Decisions awaiting review](docs/reviews/awaiting-review.md): What needs approval, with a recommendation and the cost of delay.
 - [Governance](GOVERNANCE.md) and [upstream collaboration proposals](docs/upstream/collaboration.md): Decision paths and issue-ready community asks.
 - [Procurement guidance](docs/procurement/guidance.md): Requirements, evidence to request, contract clauses and failure modes.

@@ -186,7 +186,7 @@ has been completed.
 | PE-5 | Participation, patient-oriented evaluation and procurement criteria | PE-1, PE-3 | Patients and caregivers review before design freeze; burden and experience measures have a baseline; procurement asks for representative journeys |
 | PE-6 | Patient-reported outcome and correction demonstrations | PE-1, PE-3, P3-2 | Validated instrument and licence; synthetic data; self-report, assisted and offline channels; correction lifecycle with unresolved disagreement |
 
-**PE progress (2026-12-04):** evidence note, audit, charter and burden worksheet; patient-first homepage; four freedoms; research registry (10 records) and evidence section; four structured journeys with research links; eleven patient requirements and seven patient gaps; PROM/correction demonstration plan; patient-experience procurement criteria, five reference configurations and the five PE-4 illustrations (interoperability layer; workload and capacity; correction workflow; closed-loop care; access channels); further illustrations deferred. Fit review maps the research brief to PE-1–PE-6. No patient or caregiver has been consulted, no outcome or burden result is claimed, and the demonstrations are not started.
+**PE progress (2026-12-05):** evidence note, audit, charter and burden worksheet; patient-first homepage; four freedoms; research registry and evidence section; four structured journeys; eleven patient requirements and seven gaps; procurement criteria; five reference configurations; five illustrations. Manual accessibility, visual and patient-review plan added. Remaining illustrations deferred; the next gate is executing the manual review.
 
 ## Cross-cutting
 
