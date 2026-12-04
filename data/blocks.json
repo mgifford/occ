@@ -760,7 +760,7 @@
         "version": null,
         "maturity": "unknown",
         "checked_at": "2026-12-04",
-        "note": "Unversioned current page; published version and maturity were not verified at snapshot."
+        "note": "Reviewed 2026-12-04: no machine-readable per-block version or maturity metadata was found (specifications repository has no tags or version manifest; current page is unversioned). Published variant paths: cloud-infrastructure-development."
       }
     ],
     "related_blocks": [],
@@ -774,7 +774,10 @@
     "software_ids": [
       "sovereign-cloud-stack"
     ],
-    "classification": "direct-reuse"
+    "classification": "direct-reuse",
+    "upstream_variants": [
+      "cloud-infrastructure-development"
+    ]
   },
   {
     "id": "govstack-consent",
@@ -804,7 +807,7 @@
         "version": null,
         "maturity": "unknown",
         "checked_at": "2026-12-04",
-        "note": "Unversioned current page; published version and maturity were not verified at snapshot."
+        "note": "Reviewed 2026-12-04: no machine-readable per-block version or maturity metadata was found (specifications repository has no tags or version manifest; current page is unversioned). Published variant paths: consent-1.0, consent-23q4, consent-23q4.1, consent-development."
       }
     ],
     "related_blocks": [
@@ -821,7 +824,13 @@
     "software_ids": [
       "igrant-io"
     ],
-    "classification": "direct-reuse"
+    "classification": "direct-reuse",
+    "upstream_variants": [
+      "consent-1.0",
+      "consent-23q4",
+      "consent-23q4.1",
+      "consent-development"
+    ]
   },
   {
     "id": "govstack-registries",
@@ -851,7 +860,7 @@
         "version": null,
         "maturity": "unknown",
         "checked_at": "2026-12-04",
-        "note": "Unversioned current page; published version and maturity were not verified at snapshot."
+        "note": "Reviewed 2026-12-04: no machine-readable per-block version or maturity metadata was found (specifications repository has no tags or version manifest; current page is unversioned). Published variant paths: development, registries-1.0, registries-23q4."
       }
     ],
     "related_blocks": [
@@ -871,7 +880,12 @@
       "baserow",
       "openspp"
     ],
-    "classification": "direct-reuse"
+    "classification": "direct-reuse",
+    "upstream_variants": [
+      "development",
+      "registries-1.0",
+      "registries-23q4"
+    ]
   },
   {
     "id": "govstack-emarketplace",
@@ -901,7 +915,7 @@
         "version": null,
         "maturity": "unknown",
         "checked_at": "2026-12-04",
-        "note": "Unversioned current page; published version and maturity were not verified at snapshot."
+        "note": "Reviewed 2026-12-04: no machine-readable per-block version or maturity metadata was found (specifications repository has no tags or version manifest; current page is unversioned). Published variant paths: emarketplace-development."
       }
     ],
     "related_blocks": [
@@ -917,7 +931,10 @@
     "software_ids": [
       "prozorro-sale"
     ],
-    "classification": "direct-reuse"
+    "classification": "direct-reuse",
+    "upstream_variants": [
+      "emarketplace-development"
+    ]
   },
   {
     "id": "govstack-esignature",
@@ -947,7 +964,7 @@
         "version": null,
         "maturity": "unknown",
         "checked_at": "2026-12-04",
-        "note": "Unversioned current page; published version and maturity were not verified at snapshot."
+        "note": "Reviewed 2026-12-04: no machine-readable per-block version or maturity metadata was found (specifications repository has no tags or version manifest; current page is unversioned). Published variant paths: esignature-1.0, esignature-development."
       }
     ],
     "related_blocks": [
@@ -962,7 +979,11 @@
       }
     ],
     "software_ids": [],
-    "classification": "direct-reuse"
+    "classification": "direct-reuse",
+    "upstream_variants": [
+      "esignature-1.0",
+      "esignature-development"
+    ]
   },
   {
     "id": "govstack-gis",
@@ -992,7 +1013,7 @@
         "version": null,
         "maturity": "unknown",
         "checked_at": "2026-12-04",
-        "note": "Unversioned current page; published version and maturity were not verified at snapshot."
+        "note": "Reviewed 2026-12-04: no machine-readable per-block version or maturity metadata was found (specifications repository has no tags or version manifest; current page is unversioned). Published variant paths: gis-development."
       }
     ],
     "related_blocks": [
@@ -1009,7 +1030,10 @@
       "geoserver",
       "qgis"
     ],
-    "classification": "direct-reuse"
+    "classification": "direct-reuse",
+    "upstream_variants": [
+      "gis-development"
+    ]
   },
   {
     "id": "govstack-architecture",
@@ -1079,7 +1103,7 @@
         "version": null,
         "maturity": "unknown",
         "checked_at": "2026-12-04",
-        "note": "Unversioned current page; published version and maturity were not verified at snapshot."
+        "note": "Reviewed 2026-12-04: no machine-readable per-block version or maturity metadata was found (specifications repository has no tags or version manifest; current page is unversioned). Published variant paths: identity-1.0, identity-1.0.1, identity-23q4, identity-23q4.1, identity-development."
       }
     ],
     "related_blocks": [
@@ -1095,7 +1119,14 @@
     "software_ids": [
       "mosip"
     ],
-    "classification": "direct-reuse"
+    "classification": "direct-reuse",
+    "upstream_variants": [
+      "identity-1.0",
+      "identity-1.0.1",
+      "identity-23q4",
+      "identity-23q4.1",
+      "identity-development"
+    ]
   },
   {
     "id": "govstack-information-mediator",
@@ -1125,7 +1156,7 @@
         "version": null,
         "maturity": "unknown",
         "checked_at": "2026-12-04",
-        "note": "Unversioned current page; published version and maturity were not verified at snapshot."
+        "note": "Reviewed 2026-12-04: no machine-readable per-block version or maturity metadata was found (specifications repository has no tags or version manifest; current page is unversioned). Published variant paths: mediator-1.0, mediator-23q4, mediator-development."
       }
     ],
     "related_blocks": [
@@ -1144,7 +1175,12 @@
       "apache-kafka",
       "x-road"
     ],
-    "classification": "direct-reuse"
+    "classification": "direct-reuse",
+    "upstream_variants": [
+      "mediator-1.0",
+      "mediator-23q4",
+      "mediator-development"
+    ]
   },
   {
     "id": "govstack-messaging",
@@ -1174,7 +1210,7 @@
         "version": null,
         "maturity": "unknown",
         "checked_at": "2026-12-04",
-        "note": "Unversioned current page; published version and maturity were not verified at snapshot."
+        "note": "Reviewed 2026-12-04: no machine-readable per-block version or maturity metadata was found (specifications repository has no tags or version manifest; current page is unversioned). Published variant paths: messaging-1.0, messaging-23q4, messaging-development."
       }
     ],
     "related_blocks": [
@@ -1189,7 +1225,12 @@
       }
     ],
     "software_ids": [],
-    "classification": "direct-reuse"
+    "classification": "direct-reuse",
+    "upstream_variants": [
+      "messaging-1.0",
+      "messaging-23q4",
+      "messaging-development"
+    ]
   },
   {
     "id": "govstack-payments",
@@ -1219,7 +1260,7 @@
         "version": null,
         "maturity": "unknown",
         "checked_at": "2026-12-04",
-        "note": "Unversioned current page; published version and maturity were not verified at snapshot."
+        "note": "Reviewed 2026-12-04: no machine-readable per-block version or maturity metadata was found (specifications repository has no tags or version manifest; current page is unversioned). Published variant paths: payments-1.0, payments-23q4, payments-development."
       }
     ],
     "related_blocks": [
@@ -1236,7 +1277,12 @@
     "software_ids": [
       "apache-fineract"
     ],
-    "classification": "direct-reuse"
+    "classification": "direct-reuse",
+    "upstream_variants": [
+      "payments-1.0",
+      "payments-23q4",
+      "payments-development"
+    ]
   },
   {
     "id": "govstack-registration",
@@ -1266,7 +1312,7 @@
         "version": null,
         "maturity": "unknown",
         "checked_at": "2026-12-04",
-        "note": "Unversioned current page; published version and maturity were not verified at snapshot."
+        "note": "Reviewed 2026-12-04: no machine-readable per-block version or maturity metadata was found (specifications repository has no tags or version manifest; current page is unversioned). Published variant paths: registration-1.0, registration-1.0.1, registration-development."
       }
     ],
     "related_blocks": [
@@ -1282,7 +1328,12 @@
       }
     ],
     "software_ids": [],
-    "classification": "direct-reuse"
+    "classification": "direct-reuse",
+    "upstream_variants": [
+      "registration-1.0",
+      "registration-1.0.1",
+      "registration-development"
+    ]
   },
   {
     "id": "govstack-scheduler",
@@ -1312,7 +1363,7 @@
         "version": null,
         "maturity": "unknown",
         "checked_at": "2026-12-04",
-        "note": "Unversioned current page; published version and maturity were not verified at snapshot."
+        "note": "Reviewed 2026-12-04: no machine-readable per-block version or maturity metadata was found (specifications repository has no tags or version manifest; current page is unversioned). Published variant paths: scheduler-1.0, scheduler-1.0.1, scheduler-development."
       }
     ],
     "related_blocks": [
@@ -1327,7 +1378,12 @@
       }
     ],
     "software_ids": [],
-    "classification": "direct-reuse"
+    "classification": "direct-reuse",
+    "upstream_variants": [
+      "scheduler-1.0",
+      "scheduler-1.0.1",
+      "scheduler-development"
+    ]
   },
   {
     "id": "govstack-wallet",
@@ -1357,7 +1413,7 @@
         "version": null,
         "maturity": "unknown",
         "checked_at": "2026-12-04",
-        "note": "Unversioned current page; published version and maturity were not verified at snapshot."
+        "note": "Reviewed 2026-12-04: no machine-readable per-block version or maturity metadata was found (specifications repository has no tags or version manifest; current page is unversioned). Published variant paths: 1.1.0, wallet-1.0.0, wallet-1.0.0-rc, wallet-development."
       }
     ],
     "related_blocks": [
@@ -1372,7 +1428,13 @@
       }
     ],
     "software_ids": [],
-    "classification": "direct-reuse"
+    "classification": "direct-reuse",
+    "upstream_variants": [
+      "1.1.0",
+      "wallet-1.0.0",
+      "wallet-1.0.0-rc",
+      "wallet-development"
+    ]
   },
   {
     "id": "govstack-workflow",
@@ -1402,7 +1464,7 @@
         "version": null,
         "maturity": "unknown",
         "checked_at": "2026-12-04",
-        "note": "Unversioned current page; published version and maturity were not verified at snapshot."
+        "note": "Reviewed 2026-12-04: no machine-readable per-block version or maturity metadata was found (specifications repository has no tags or version manifest; current page is unversioned). Published variant paths: workflow-1.0, workflow-1.0.1, workflow-development."
       }
     ],
     "related_blocks": [
@@ -1420,6 +1482,11 @@
       "diia-engine",
       "joget"
     ],
-    "classification": "direct-reuse"
+    "classification": "direct-reuse",
+    "upstream_variants": [
+      "workflow-1.0",
+      "workflow-1.0.1",
+      "workflow-development"
+    ]
   }
 ]
