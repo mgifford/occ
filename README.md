@@ -71,10 +71,11 @@ It runs axe-core on every page in closed and expanded states, checks reflow at 3
 - `GOVERNANCE.md`: roles, decision paths, review checklist, disagreement and deprecation.
 - `docs/procurement/`: procurement and implementation guidance tied to requirements and evidence tiers.
 - `docs/diagrams/`: diagram plan and accessibility rules. `assets/diagrams/`: published SVG diagrams.
-- `docs/software/`: licence evidence backlog for unresolved records.
+- `docs/software/`: licence evidence backlog, the open-source health-snapshot method and DPG registry status.
 - `docs/research/terminology-licensing.md`: verified licensing evidence, GPS limits and a rights checklist.
 - `docs/research/`: research notes, including CMS “Kill the Clipboard”, QR/SMART Health Link sharing and the patient-experience evidence base. `data/research.json`: canonical research records with method, limits and review status.- `docs/adr/`: architecture decision records. `docs/upstream/`: technical proposals, provenance, corpus map and questions for upstream communities. `docs/roadmap.md`: phased plan with dependencies and acceptance evidence.
 - `404.html`, `sitemap.xml` and `robots.txt`: GitHub Pages error page and discovery files. The 404 page uses absolute production URLs because it is served from arbitrary paths.
+- `tools/health_snapshot.py`: manual GitHub metadata snapshot for the software health labels; the site build never calls GitHub.
 - `tools/build.py`: site generator. `tools/check.py` verifies local links, headings, image alternatives, illustration and sitemap coverage. `tools/validate_catalogue.py` checks identifiers, references, licensing evidence and GovStack/WHO coverage; `tools/migrate_catalogue.py` is the reproducible one-time migration. `tools/monitor_sources.py` is an optional manual source check (availability and change markers); it never runs during the build. `assets/`: CSS, brand mark and progressive enhancement.
 
 ## Evidence policy

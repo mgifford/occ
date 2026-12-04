@@ -139,6 +139,31 @@ def validate():
         for sid in g.get('software_ids', []):
             if sid not in sw_ids: errors.append(f'gap {g["id"]}: software missing {sid}')
 
+    health = load('software-health.json').get('items', [])
+    health_ids = set()
+    for h in health:
+        sid = h.get('software_id')
+        if sid not in sw_ids: errors.append(f'health: software missing {sid}')
+        if sid in health_ids: errors.append(f'health: duplicate {sid}')
+        health_ids.add(sid)
+        if h.get('band') not in {'strong','moderate','limited','weak','unknown'}:
+            errors.append(f'health {sid}: band invalid')
+        score = h.get('score')
+        if score is not None and not (0 <= score <= 100):
+            errors.append(f'health {sid}: score out of range')
+
+    dpg = load('dpg-status.json')
+    dpg_ids = set()
+    for d in dpg.get('items', []):
+        sid = d.get('software_id')
+        if sid not in sw_ids: errors.append(f'dpg: software missing {sid}')
+        if sid in dpg_ids: errors.append(f'dpg: duplicate {sid}')
+        dpg_ids.add(sid)
+        if d.get('status') not in {'registered','not-found','unknown'}:
+            errors.append(f'dpg {sid}: status invalid')
+        if d.get('status') == 'registered' and not d.get('dpg_url'):
+            errors.append(f'dpg {sid}: registered without url')
+
     research = load('research.json').get('items', [])
     research_ids = set()
     gap_ids = {g['id'] for g in gaps.get('items', [])}

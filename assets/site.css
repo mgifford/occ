@@ -115,3 +115,21 @@
   .hero .btn:hover { background: #cfe89a; color: #08110f; }
   .card .small, .card .reqs, .path-card .small { color: var(--muted); }
 }
+
+/* Open-source health snapshot: a scannable label, not a certification. */
+.health-line { margin:.35rem 0 .6rem; font-size:.86rem; }
+.health-line a { font-weight:650; }
+.health-score { display:inline-block; min-width:5.2rem; padding:.18rem .5rem; border-radius:999px; font-size:.82rem; font-weight:750; text-align:center; border:1px solid var(--line); color:var(--ink); background:var(--white); }
+.health-score.strong { background:#d6ed9a; border-color:#7d9c3f; color:#142f39; }
+.health-score.moderate { background:#fff0ce; border-color:#c9a53d; color:#142f39; }
+.health-score.limited { background:#ffe0c2; border-color:#b26a2b; color:#142f39; }
+.health-score.weak { background:#f6d6d0; border-color:#a3412f; color:#142f39; }
+.health-score.unknown { background:transparent; color:var(--muted); font-weight:600; }
+@media (prefers-color-scheme: dark) {
+  .health-score.strong { background:#2f4a1f; border-color:#9ab86a; color:#e8f0ed; }
+  .health-score.moderate { background:#3a2f18; border-color:#b99a48; color:#f3e6c8; }
+  .health-score.limited { background:#3d2a1b; border-color:#c07a3e; color:#f3e6c8; }
+  .health-score.weak { background:#3d211d; border-color:#c06a5a; color:#f3e6c8; }
+}
+.tag.dpg { background:#d6ed9a; border-color:#7d9c3f; color:#142f39; font-weight:750; }
+@media (prefers-color-scheme: dark) { .tag.dpg { background:#2f4a1f; border-color:#9ab86a; color:#e8f0ed; } }
