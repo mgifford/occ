@@ -16,7 +16,7 @@ The phases are a map, not a queue. This is the recommended order when capacity i
 
 | Order | Work | Why now | Depends on |
 | --- | --- | --- | --- |
-| 0 | Land PR #28, PR #29 and the patient Stage 1 branch; resolve shared-index conflicts | In-flight work blocks clean reviews and duplicates the same files | Review |
+| 0 | Land PR #28 (dark), PR #30 (roadmap/patient), PR #29 (terminology); resolve shared indexes | Three open PRs touch the same files; the canonical roadmap is shared so only build/page indexes should need resolution | Review |
 | 1 | Patient Stage 1: homepage, four structured journeys, patient requirements and gaps | Highest clarity per unit of effort; no new infrastructure; makes every later claim legible | Charter review |
 | 2 | Patient assurance: burden baseline, manual AT, patient criteria in procurement | Turns patient language into measured evidence and purchasing power | Stage 1 |
 | 3 | Evidence-bearing tests: DHIS2 execution, terminology T2–T4, EHRbase–DHIS2 integration | Addresses the largest unverified claims; without these, OCC remains a proposal | Docker, licensing, fixtures |
@@ -41,7 +41,7 @@ The phases are a map, not a queue. This is the recommended order when capacity i
 | 4 Reusable infrastructure | Profiles, exchange, QR/SHL, IPS mapping done | No implementation tested |
 | 5 Ecosystem and procurement | Procurement, governance, change plan, upstream drafts | Upstream submission and patient procurement |
 | 6 Inclusive presentation | Dark mode phase 1 in PR #28; i18n ADR | SVG phase 2; i18n after content stabilises |
-| 7 Terminology | T1 knowledge in PR #29 | T2 capability spec and fixtures |
+| 7 Terminology | T1 complete in PR #29 (open) | T2 capability spec, fixtures and B–D |
 | 8 Patient experience | Stage 1 evidence, charter, audit and burden method written | Homepage, journeys, requirements, review |
 | X Diagrams | 9 of 10 produced; 6 covered by existing art | Human visual review later |
 | X Licences/registry | 5 resolved, 8 parked with evidence | Manual registry checks |
@@ -152,7 +152,7 @@ has been completed.
 | T5 | Integrated clinical journey | T3, P3-2 | EHRbase observations, FHIR exchange and DHIS2 aggregate with terminology evidence |
 | T6 | Upstream collaboration and procurement | T1-T5 | Reviewable upstream questions and functional procurement clauses |
 
-**T1 progress (2026-12-04):** OCL and Snowstorm records verified from upstream repositories and licence files; licensing evidence, terminology profile, procurement guidance and demonstrator plan added in **PR #29** (open, unmerged). No terminology service has been deployed and no OCC test has been executed.
+**T1 progress (2026-12-04):** OCL and Snowstorm records verified; licensing evidence, terminology profile, procurement guidance, reference notes, mapping block and requirement, static comparison, and illustration A added in **PR #29** (open, unmerged). No terminology service has been deployed and no OCC test has been executed. Illustrations B–D, fixtures and comparison remain.
 
 ## Phase 8 — patient experience and burden
 
