@@ -303,6 +303,8 @@ def block_card(b):
     tests = (f'<h4>Acceptance evidence</h4><p>{e(b["acceptance_tests"][0])}</p>'
              if b.get('acceptance_tests') else '')
     gap = (f'<h4>Missing or uncertain</h4><p>{e(b["known_gap"])}</p>' if b.get('known_gap') else '')
+    profile = (f'<p class="small">Healthcare profile: <a href="{e(b["profile_document"], quote=True)}">read the profile</a></p>'
+               if b.get('profile_document') else '')
     health = b['healthcare_application']
     extra = ''.join(f'<li>{e(x)}</li>' for x in health['additional_requirements'])
     return (f'<article class="card block-card" id="{b["id"]}" data-group="{b["category"]}">'
@@ -312,7 +314,7 @@ def block_card(b):
             f'<h3 class="card-title">{e(b["name"])}</h3><p class="reqs">Capability: {e(b["role"])}</p>'
             f'<p>{e(b["purpose"])}</p>{spec_html}<div class="details">{contract}{reqs}{sw}'
             f'<h4>Healthcare application</h4><p>{e(health["summary"])}</p><ul class="candidates">{extra}</ul>'
-            f'{who}{tests}{gap}{rel}</div></article>')
+            f'{who}{tests}{gap}{rel}{profile}</div></article>')
 
 cards = [block_card(b) for b in BLOCKS]
 
