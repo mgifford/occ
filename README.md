@@ -18,9 +18,9 @@ git remote add origin https://github.com/mgifford/occ.git   # first time only
 git push -u origin main
 ```
 
-In the repository, open **Settings > Pages**, select **Deploy from a branch**, choose `main` and `/ (root)`, then save. The expected URL is `https://mgifford.github.io/occ/` after Pages successfully deploys. Pushing does not enable Pages, so verify the actual deployment status rather than assuming the expected URL is live.
+Pages is configured with **Source: GitHub Actions**. The workflow in `.github/workflows/pages.yml` publishes the repository root on every push to `main`, so no build step or manual upload is needed. The expected URL is `https://mgifford.github.io/occ/` after the deploy job succeeds; check the Actions run rather than assuming a push is live.
 
-Alternatively, upload the contents of this directory (including `.nojekyll`) through the GitHub web interface and enable Pages as above.
+Do not switch Pages to "Deploy from a branch" unless you also remove that workflow. Publishing is automatic only on `main`; changes on other branches stay unpublished.
 
 ## Local development
 
