@@ -72,3 +72,16 @@ CHAOSS defines metrics across activity, community, diversity, evolution, risk an
 uses a small subset — contributors and commit recency — and adds licence, code of conduct and
 documentation because they affect adoption and governance. It does not implement CHAOSS metrics
 formally; a future version should adopt the relevant metric definitions and document deviations.
+
+## Scheduled refresh
+
+`.github/workflows/snapshot.yml` runs on the first day of each month and can be started manually.
+It uses the workflow `GITHUB_TOKEN` (higher rate limit, no personal token), runs both snapshot scripts,
+rebuilds the site, validates the catalogue and runs the local checks. If data changed it opens a PR
+against `main`; it never pushes directly.
+
+The repository must allow GitHub Actions to create pull requests (Settings → Actions → General → Workflow permissions). If that setting is disabled, the job stops after pushing a branch and reports it.
+
+PRs created with the workflow token may not trigger other workflows. The refresh job runs build,
+validation and `check.py` itself, but review the diff and run the accessibility suite if the software
+page changed. A maintainer can close the PR if the upstream data looks wrong.
