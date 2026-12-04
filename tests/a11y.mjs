@@ -74,7 +74,7 @@ for (const name of PAGES) {
     const html = document.documentElement;
     const vw = window.innerWidth;
     const offenders = [...document.querySelectorAll('*')].map(el => ({ el, r: el.getBoundingClientRect() }))
-      .filter(x => x.r.width > 0 && x.r.right > vw + 1)
+      .filter(x => x.r.width > 0 && (x.r.right > vw + 1 || x.r.width > vw + 1))
       .sort((a, b) => b.r.right - a.r.right)
       .slice(0, 5)
       .map(x => ({ tag: x.el.tagName.toLowerCase(), cls: String(x.el.className || '').slice(0, 60),

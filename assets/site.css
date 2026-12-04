@@ -27,3 +27,6 @@
 .compare-note{color:var(--muted);font-size:.9rem;max-width:92ch;margin:0 0 2rem}
 @media (max-width:900px){.compare-pair{grid-template-columns:1fr}}
 .footer .small{color:#d7e3df}
+/* Reflow guards for grid and figure content at 320px */
+.layout-split>*{min-width:0;max-width:100%}
+.diagram,.diagram-grid,.diagram-block,.tablewrap{min-width:0;max-width:100%}
