@@ -45,6 +45,8 @@ def validate():
         if b.get('category') not in BLOCK_CATEGORIES: errors.append(f'{b["id"]}: bad category')
         if b.get('status') not in BLOCK_STATUS: errors.append(f'{b["id"]}: bad status')
         if b.get('classification') not in BLOCK_CLASSIFICATION: errors.append(f'{b["id"]}: bad classification')
+        if b.get('profile_document') and not (ROOT/b['profile_document']).exists():
+            errors.append(f'{b["id"]}: profile document missing')
         if b.get('origin') not in BLOCK_ORIGINS: errors.append(f'{b["id"]}: bad origin {b.get("origin")!r}')
         if not b.get('healthcare_application', {}).get('summary'):
             errors.append(f'{b["id"]}: missing healthcare application')
