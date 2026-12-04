@@ -56,12 +56,13 @@ Phases are numbered for stable references, but the work is organised around the 
 | 3 Demonstration | EHRbase executed; DHIS2 not executed | DHIS2 needs working Docker |
 | 4 Reusable infrastructure | Profiles, exchange, QR/SHL, IPS mapping done | No implementation tested |
 | 5 Ecosystem and procurement | Procurement, governance, change plan, upstream drafts | Upstream submission and patient procurement |
-| 6 Inclusive presentation | Dark mode phase 1 in PR #28; i18n ADR | SVG phase 2; i18n after content stabilises |
+| 6 Inclusive presentation | Dark mode phase 1 merged; i18n ADR | SVG phase 2; i18n after content stabilises |
 | 7 Terminology | T1 complete in PR #29 (open) | T2 capability spec, fixtures and B–D |
 | 8 Patient experience | Stage 1 evidence, charter, audit and burden method written | Homepage, journeys, requirements, review |
 | X Diagrams | 9 of 10 produced; 6 covered by existing art | Human visual review later |
 | X Licences/registry | 5 resolved, 8 parked with evidence | Manual registry checks |
 | X Manual AT | Not started | Needs a person and assistive technology |
+
 
 ## Phase 1 — architectural foundation
 
@@ -155,7 +156,7 @@ has been completed.
 | P6-1 | Dark mode | — | All pages and SVGs readable and contrast-checked in both schemes, forced-colors and print; no JavaScript required |
 | P6-2 | Multilingual publishing | P6-1 content model | ADR, message catalogue, one reviewed pilot locale, accessible switcher, hreflang and locale sitemap |
 
-**P6 progress (2026-12-04):** dark-mode ADR implemented for phase 1 (tokens, chrome, components) in **PR #28**, with a dark-mode axe scan. SVG figures stay light paper insets until phase 2. Multilingual remains at ADR stage; string extraction is the main cost.
+**P6 progress (2026-12-04):** dark mode phase 1 is merged — tokens, chrome, components and a dark-mode axe scan. SVG figures remain light paper insets until phase 2. Multilingual remains at ADR stage; string extraction is the main cost.
 
 ## Phase 7 — terminology and semantic interoperability
 
