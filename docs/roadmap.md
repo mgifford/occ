@@ -91,16 +91,13 @@ clauses, evaluation design and common failure modes. Draft; not legal advice.
 review checklist, disagreement, versioning, conflicts). Issue-ready upstream proposals drafted in
 `docs/upstream/collaboration.md`; none submitted.
 
-**P4-3 progress (2026-12-04):** CMS “Kill the Clipboard” research note added; two patient-share requirements
-(time-limited, revocable, audited token; assisted/printed pathway). No implementation or journey update yet.
+**P4-3 progress (2026-12-04):** CMS “Kill the Clipboard” research, two patient-share requirements, a
+check-in journey and an openEHR to IPS v2.0.1 mapping assessment with a loss taxonomy and test plan.
+No mapper, SHL implementation or fixture has been validated.
 
 **P5-3 progress (2026-12-04):** transition readiness and change-plan template published, with an
 illustrative Pathway A shape, readiness dimensions, stakeholders, metrics and gates. No real plan
 has been completed.
-
-**P4-3 progress (2026-12-04):** CMS “Kill the Clipboard” research and patient-share requirements added;
-openEHR to IPS v2.0.1 mapping assessed with a loss taxonomy and test plan. No mapper or fixture has
-been validated.
 
 ## Phase 5 — ecosystem and procurement
 
