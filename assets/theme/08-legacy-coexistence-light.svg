@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 680" width="1000" height="680" role="img" aria-labelledby="legacy-title" aria-describedby="legacy-desc" lang="en" xml:lang="en">
+<title id="legacy-title">Coexistence with an existing healthcare system</title>
+<desc id="legacy-desc">An existing EHR keeps its clinical applications and current authority on the left. A FHIR boundary with versioned profiles and declared loss sits in the middle. The openEHR clinical foundation and new applications sit on the right. A note states that legacy records remain authoritative within an agreed scope, migration is optional, and changes require validation and rollback.</desc>
+<defs><marker id="legacy-arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#006c63"/></marker></defs>
+<rect x="1" y="1" width="998" height="678" rx="24" fill="#f7f8f4" stroke="#c6d5d2" stroke-width="2"/>
+<g font-family="system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif">
+<text x="40" y="52" font-size="28" font-weight="750" fill="#112f3b">Coexistence, not forced replacement</text>
+<text x="40" y="84" font-size="16" fill="#435e68">Keep what works. Add one bounded capability. Define who is authoritative for which information.</text>
+
+<rect x="40" y="130" width="280" height="160" rx="14" fill="#ffffff" stroke="#8eb8a9" stroke-width="2"/>
+<text x="180" y="164" font-size="19" font-weight="750" fill="#142f39" text-anchor="middle">Existing EHR</text>
+<text x="180" y="190" font-size="14" fill="#435e68" text-anchor="middle">clinical applications</text>
+<text x="180" y="212" font-size="14" fill="#435e68" text-anchor="middle">current workflows</text>
+<text x="180" y="234" font-size="14" fill="#435e68" text-anchor="middle">records and contracts</text>
+<text x="180" y="266" font-size="14" font-weight="650" fill="#142f39" text-anchor="middle">remains in service</text>
+
+<rect x="370" y="130" width="260" height="160" rx="14" fill="#fff0ce" stroke="#c9a53d" stroke-width="2"/>
+<text x="500" y="164" font-size="19" font-weight="750" fill="#142f39" text-anchor="middle">FHIR boundary</text>
+<text x="500" y="190" font-size="14" fill="#142f39" text-anchor="middle">versioned profiles</text>
+<text x="500" y="212" font-size="14" fill="#142f39" text-anchor="middle">declared mapping loss</text>
+<text x="500" y="234" font-size="14" fill="#142f39" text-anchor="middle">identity and consent</text>
+<text x="500" y="266" font-size="14" font-weight="650" fill="#142f39" text-anchor="middle">validate before use</text>
+
+<rect x="680" y="130" width="280" height="160" rx="14" fill="#d6ed9a" stroke="#7d9c3f" stroke-width="2"/>
+<text x="820" y="164" font-size="19" font-weight="750" fill="#142f39" text-anchor="middle">openEHR foundation</text>
+<text x="820" y="190" font-size="14" fill="#142f39" text-anchor="middle">longitudinal clinical record</text>
+<text x="820" y="212" font-size="14" fill="#142f39" text-anchor="middle">templates and versions</text>
+<text x="820" y="234" font-size="14" fill="#142f39" text-anchor="middle">AQL and provenance</text>
+<text x="820" y="266" font-size="14" font-weight="650" fill="#142f39" text-anchor="middle">new bounded service</text>
+
+<line x1="320" y1="210" x2="366" y2="210" stroke="#006c63" stroke-width="3" marker-end="url(#legacy-arrow)"/>
+<line x1="634" y1="210" x2="676" y2="210" stroke="#006c63" stroke-width="3" marker-end="url(#legacy-arrow)"/>
+
+<rect x="680" y="322" width="280" height="84" rx="12" fill="#ffffff" stroke="#8eb8a9" stroke-width="2"/>
+<text x="820" y="352" font-size="15" font-weight="700" fill="#142f39" text-anchor="middle">New applications</text>
+<text x="820" y="376" font-size="13" fill="#435e68" text-anchor="middle">one clinical domain at a time</text>
+<text x="820" y="394" font-size="13" fill="#435e68" text-anchor="middle">same clinical foundation</text>
+
+<rect x="40" y="322" width="590" height="84" rx="12" fill="#ffffff" stroke="#c6d5d2" stroke-width="2"/>
+<text x="335" y="352" font-size="15" font-weight="700" fill="#142f39" text-anchor="middle">Agreed authority per information domain</text>
+<text x="335" y="376" font-size="13" fill="#435e68" text-anchor="middle">who may read, who may write, and which system is authoritative</text>
+<text x="335" y="394" font-size="13" fill="#435e68" text-anchor="middle">decided before the first exchange</text>
+
+<rect x="40" y="436" width="920" height="98" rx="12" fill="#112f3b" stroke="#112f3b" stroke-width="2"/>
+<text x="500" y="468" font-size="16" font-weight="700" fill="#ffffff" text-anchor="middle">Migration is optional. Replacement is one pathway, not a requirement.</text>
+<text x="500" y="492" font-size="14" fill="#d7e3df" text-anchor="middle">Legacy records remain authoritative within the agreed scope until an approved, tested transition.</text>
+<text x="500" y="514" font-size="14" fill="#d7e3df" text-anchor="middle">Read-only exchange is a legitimate long-term arrangement.</text>
+
+<rect x="40" y="558" width="920" height="88" rx="12" fill="#fff0ce" stroke="#c9a53d" stroke-width="2"/>
+<text x="500" y="588" font-size="15" font-weight="650" fill="#142f39" text-anchor="middle">Every change needs validation, reconciliation, fallback and human oversight.</text>
+<text x="500" y="612" font-size="14" fill="#142f39" text-anchor="middle">Do not assume compatibility with a legacy product; test it, including rollback.</text>
+</g>
+<style>
+  /* OCC theme: self-theming SVG for dark and forced-colors modes. */
+  
+  @media (forced-colors: active) {
+    [fill="#f7f8f4"], rect[fill="#ffffff"], [fill="#d6ed9a"], [fill="#fff0ce"],
+    [fill="#dceee7"], [fill="#e4eef6"], [fill="#112f3b"] { fill: Canvas; stroke: CanvasText; }
+    [fill="#142f39"], [fill="#435e68"], [fill="#00534e"], [fill="#1d5272"],
+    [fill="#006c63"], text[fill="#ffffff"], tspan[fill="#ffffff"] { fill: CanvasText; }
+    [stroke="#006c63"], [stroke="#c6d5d2"], [stroke="#8eb8a9"], [stroke="#7d9c3f"], [stroke="#c9a53d"] { stroke: CanvasText; }
+  }
+</style>
+</svg>

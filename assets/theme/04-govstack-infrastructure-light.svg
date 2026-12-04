@@ -1,0 +1,74 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 760" width="1000" height="760" role="img" aria-labelledby="gv-title" aria-describedby="gv-desc" lang="en" xml:lang="en">
+<title id="gv-title">Reusable GovStack infrastructure for healthcare</title>
+<desc id="gv-desc">Nine reusable blocks arranged in a grid: identity, consent and registries; information mediator, workflow and messaging; payments, credentials and trust services. Identity, consent, registries and information mediation are marked as requiring a healthcare profile. A note says to reuse upstream blocks and avoid recreating generic infrastructure.</desc>
+<rect x="1" y="1" width="998" height="758" rx="24" fill="#f7f8f4" stroke="#c6d5d2" stroke-width="2"/>
+<g font-family="system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif">
+<text x="40" y="52" font-size="28" font-weight="750" fill="#112f3b">Reusable infrastructure, profiled for health</text>
+<text x="40" y="84" font-size="16" fill="#435e68">GovStack supplies the shared digital public infrastructure. OCC adds healthcare constraints only where needed.</text>
+
+<rect x="40" y="118" width="280" height="104" rx="12" fill="#d6ed9a" stroke="#7d9c3f" stroke-width="2"/>
+<text x="180" y="152" font-size="18" font-weight="750" fill="#142f39" text-anchor="middle">Identity</text>
+<text x="180" y="176" font-size="13" fill="#142f39" text-anchor="middle">healthcare profile</text>
+<text x="180" y="198" font-size="13" fill="#142f39" text-anchor="middle">auth ≠ clinical authorization</text>
+
+<rect x="360" y="118" width="280" height="104" rx="12" fill="#d6ed9a" stroke="#7d9c3f" stroke-width="2"/>
+<text x="500" y="152" font-size="18" font-weight="750" fill="#142f39" text-anchor="middle">Consent</text>
+<text x="500" y="176" font-size="13" fill="#142f39" text-anchor="middle">healthcare profile</text>
+<text x="500" y="198" font-size="13" fill="#142f39" text-anchor="middle">purpose · guardian · withdrawal</text>
+
+<rect x="680" y="118" width="280" height="104" rx="12" fill="#d6ed9a" stroke="#7d9c3f" stroke-width="2"/>
+<text x="820" y="152" font-size="18" font-weight="750" fill="#142f39" text-anchor="middle">Registries</text>
+<text x="820" y="176" font-size="13" fill="#142f39" text-anchor="middle">healthcare profile</text>
+<text x="820" y="198" font-size="13" fill="#142f39" text-anchor="middle">facility · workforce · matching</text>
+
+<rect x="40" y="242" width="280" height="104" rx="12" fill="#d6ed9a" stroke="#7d9c3f" stroke-width="2"/>
+<text x="180" y="276" font-size="18" font-weight="750" fill="#142f39" text-anchor="middle">Information mediator</text>
+<text x="180" y="300" font-size="13" fill="#142f39" text-anchor="middle">healthcare profile</text>
+<text x="180" y="322" font-size="13" fill="#142f39" text-anchor="middle">clinical profile · provenance</text>
+
+<rect x="360" y="242" width="280" height="104" rx="12" fill="#ffffff" stroke="#8eb8a9" stroke-width="2"/>
+<text x="500" y="276" font-size="18" font-weight="750" fill="#142f39" text-anchor="middle">Workflow</text>
+<text x="500" y="300" font-size="13" fill="#435e68" text-anchor="middle">care coordination</text>
+<text x="500" y="322" font-size="13" fill="#435e68" text-anchor="middle">human confirmation for safety</text>
+
+<rect x="680" y="242" width="280" height="104" rx="12" fill="#ffffff" stroke="#8eb8a9" stroke-width="2"/>
+<text x="820" y="276" font-size="18" font-weight="750" fill="#142f39" text-anchor="middle">Messaging</text>
+<text x="820" y="300" font-size="13" fill="#435e68" text-anchor="middle">appointments and notices</text>
+<text x="820" y="322" font-size="13" fill="#435e68" text-anchor="middle">consent-aware delivery</text>
+
+<rect x="40" y="366" width="280" height="104" rx="12" fill="#ffffff" stroke="#8eb8a9" stroke-width="2"/>
+<text x="180" y="400" font-size="18" font-weight="750" fill="#142f39" text-anchor="middle">Payments</text>
+<text x="180" y="424" font-size="13" fill="#435e68" text-anchor="middle">reimbursement and financing</text>
+<text x="180" y="446" font-size="13" fill="#435e68" text-anchor="middle">coverage and audit</text>
+
+<rect x="360" y="366" width="280" height="104" rx="12" fill="#ffffff" stroke="#8eb8a9" stroke-width="2"/>
+<text x="500" y="400" font-size="18" font-weight="750" fill="#142f39" text-anchor="middle">Credentials</text>
+<text x="500" y="424" font-size="13" fill="#435e68" text-anchor="middle">portable health credentials</text>
+<text x="500" y="446" font-size="13" fill="#435e68" text-anchor="middle">selective disclosure · revocation</text>
+
+<rect x="680" y="366" width="280" height="104" rx="12" fill="#ffffff" stroke="#8eb8a9" stroke-width="2"/>
+<text x="820" y="400" font-size="18" font-weight="750" fill="#142f39" text-anchor="middle">Trust services</text>
+<text x="820" y="424" font-size="13" fill="#435e68" text-anchor="middle">agreements and verification</text>
+<text x="820" y="446" font-size="13" fill="#435e68" text-anchor="middle">participant onboarding</text>
+
+<rect x="40" y="506" width="920" height="84" rx="12" fill="#112f3b" stroke="#112f3b" stroke-width="2"/>
+<text x="500" y="540" font-size="17" font-weight="700" fill="#ffffff" text-anchor="middle">Reuse the upstream block. Do not rebuild generic infrastructure for health.</text>
+<text x="500" y="566" font-size="14" fill="#d7e3df" text-anchor="middle">A healthcare profile adds constraints; it does not create a new specification by default.</text>
+
+<rect x="40" y="610" width="920" height="106" rx="12" fill="#fff0ce" stroke="#c9a53d" stroke-width="2"/>
+<text x="500" y="642" font-size="15" font-weight="650" fill="#142f39" text-anchor="middle">Generic blocks are necessary, not sufficient.</text>
+<text x="500" y="668" font-size="14" fill="#142f39" text-anchor="middle">Identity is not patient matching. Consent is not the only lawful basis. A registry is not a clinical record.</text>
+<text x="500" y="692" font-size="14" fill="#142f39" text-anchor="middle">An information mediator does not provide clinical semantics by itself.</text>
+</g>
+<style>
+  /* OCC theme: self-theming SVG for dark and forced-colors modes. */
+  
+  @media (forced-colors: active) {
+    [fill="#f7f8f4"], rect[fill="#ffffff"], [fill="#d6ed9a"], [fill="#fff0ce"],
+    [fill="#dceee7"], [fill="#e4eef6"], [fill="#112f3b"] { fill: Canvas; stroke: CanvasText; }
+    [fill="#142f39"], [fill="#435e68"], [fill="#00534e"], [fill="#1d5272"],
+    [fill="#006c63"], text[fill="#ffffff"], tspan[fill="#ffffff"] { fill: CanvasText; }
+    [stroke="#006c63"], [stroke="#c6d5d2"], [stroke="#8eb8a9"], [stroke="#7d9c3f"], [stroke="#c9a53d"] { stroke: CanvasText; }
+  }
+</style>
+</svg>
