@@ -63,7 +63,7 @@ It runs axe-core on every page in closed and expanded states, checks reflow at 3
 - `docs/reference-implementations/`: EHRbase and DHIS2 reference-implementation notes. `demo/ehrbase-dhis2/`: the reproducible demonstrator, with the executed EHRbase run captured in `evidence/run.json`.
 - `docs/upstream/`: technical proposals for upstream communities.
 - `404.html`, `sitemap.xml` and `robots.txt`: GitHub Pages error page and discovery files. The 404 page uses absolute production URLs because it is served from arbitrary paths.
-- `tools/build.py`: site generator. `tools/check.py` verifies local links, headings, image alternatives, illustration and sitemap coverage. `tools/validate_catalogue.py` checks identifiers, references, licensing evidence and GovStack/WHO coverage; `tools/migrate_catalogue.py` is the reproducible one-time migration. `assets/`: CSS, brand mark and progressive enhancement.
+- `tools/build.py`: site generator. `tools/check.py` verifies local links, headings, image alternatives, illustration and sitemap coverage. `tools/validate_catalogue.py` checks identifiers, references, licensing evidence and GovStack/WHO coverage; `tools/migrate_catalogue.py` is the reproducible one-time migration. `tools/monitor_sources.py` is an optional manual source check (availability and change markers); it never runs during the build. `assets/`: CSS, brand mark and progressive enhancement.
 
 ## Evidence policy
 

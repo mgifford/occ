@@ -56,6 +56,18 @@ An assessment links one software release to one block and specification, with an
 
 `data/catalogue.json` is rebuilt by `tools/build.py`. It keeps the legacy fields (`group`, `role`, `contract`, `test`, `gap`) for the original fifteen blocks so existing readers do not break, and adds the normalized structures. Its `schema_version` is `1.0.0`.
 
+## Source monitoring
+
+`tools/monitor_sources.py` collects upstream URLs from the canonical records and checks their
+availability and HTTP change markers. It writes a review report only; it never edits canonical
+records, never promotes a candidate, and never runs during the site build.
+
+```zsh
+python3 tools/monitor_sources.py --out /tmp/source-report.json
+```
+
+Treat the report as a prompt for human review, not as evidence of conformance or version currency.
+
 ## Validation
 
 `tools/validate_catalogue.py` checks identifier uniqueness, references, enums, licensing evidence, GovStack (14) and WHO (12) coverage, software-to-block consistency and export freshness. `tools/check.py` runs it alongside the site checks.

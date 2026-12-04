@@ -183,7 +183,7 @@
     },
     {
       "id": "G14",
-      "name": "Licence evidence incomplete for thirteen software records",
+      "name": "Unresolved licensing evidence for software records",
       "priority": "Implementation prerequisite",
       "blocks": [
         "lhr",
@@ -194,17 +194,12 @@
         "products"
       ],
       "software_ids": [
-        "datashield",
         "diia-engine",
         "fhir-bridge",
         "igrant-io",
-        "ihris",
         "lhc-forms",
         "ohs-fhir-foundations",
-        "ohs-player",
-        "open-concept-lab",
         "opencr",
-        "openfhir",
         "prozorro-sale",
         "sovereign-cloud-stack"
       ],
