@@ -63,6 +63,7 @@ Phases are numbered for stable references, but the work is organised around the 
 | X Diagrams | 9 of 10 produced; 6 covered by existing art | Human visual review later |
 | X Licences/registry | 5 resolved, 8 parked with evidence | Manual registry checks |
 | X Manual AT | Not started | Needs a person and assistive technology |
+| X SEO/AEO | Not started | After content/review freeze; scope in `docs/discoverability-plan.md` |
 | X Health/DPG snapshot | 29 of 47 checked; 11 DPGs | Monthly refresh in PR #33 |
 
 
@@ -197,3 +198,4 @@ has been completed.
 | X-3 | Manual assistive-technology and accessibility testing | P1-3 | Keyboard and screen-reader results for journeys, planner and disclosures; automated scans are not sufficient |
 | X-4 | Open-source health snapshot | — | Scripted GitHub snapshot, canonical JSON, scannable table and per-project labels; method and limits published; monthly PR-based refresh workflow |
 | X-5 | DPG registry status | — | Scripted match against the public DPG registry, canonical JSON, card/table status, monthly PR-based refresh; method and limits |
+| X-6 | Search and answer-engine discoverability (SEO/AEO) | X-1, P6-1 | Valid metadata, canonicals and JSON-LD; sitemap/robots/llms current; answer-first summaries with citations and limits; no cloaking, tracking or invented FAQs |

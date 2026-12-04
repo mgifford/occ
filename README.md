@@ -68,6 +68,7 @@ It runs axe-core on every page in closed and expanded states, checks reflow at 3
 - `docs/adoption/`: transition readiness, change-plan template, patient charter and burden method.
 - `docs/adr/0005-dark-mode.md` and `0006-multilingual.md`: theme and locale decisions.
 - `docs/assurance/manual-review-plan.md`: accessibility, visual and patient-review plan with severity and record templates.
+- `docs/discoverability-plan.md`: planned SEO/AEO scope, non-goals and acceptance evidence.
 - `docs/reviews/awaiting-review.md`: decisions needing maintainer review or approval, with recommendations.
 - `GOVERNANCE.md`: roles, decision paths, review checklist, disagreement and deprecation.
 - `docs/procurement/`: procurement and implementation guidance, including patient-experience criteria, tied to requirements and evidence tiers. `docs/adoption/reference-configurations.md`: five proposed configurations.
