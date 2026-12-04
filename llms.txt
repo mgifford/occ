@@ -13,6 +13,7 @@
 - [OCC skills](skills/README.md): Operational instructions for architecture, GovStack alignment, software evaluation, evidence and adoption; upstream text is not reproduced.
 - [Healthcare profiles](docs/profiles/README.md): Added clinical constraints for identity, consent, registries and information mediation.
 - [Exchange models](docs/exchange/alternatives.md): Requirements comparison of X-Road, OpenHIE/OpenHIM and alternatives; no mandatory product.
+- [openEHR to IPS mapping](docs/research/openehr-fhir-ips-mapping.md): What an IPS summary preserves and loses.
 - [Change plan template](docs/adoption/change-plan-template.md): Readiness, stakeholders, transition, fallback and adoption metrics for one pathway.
 - [Governance](GOVERNANCE.md) and [upstream collaboration proposals](docs/upstream/collaboration.md): Decision paths and issue-ready community asks.
 - [Procurement guidance](docs/procurement/guidance.md): Requirements, evidence to request, contract clauses and failure modes.

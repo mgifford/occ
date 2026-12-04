@@ -58,6 +58,7 @@ untrusted-source boundary. Review and installation remain operator decisions.
 | --- | --- | --- | --- |
 | P4-1 | Healthcare profiles for identity, consent, registries and information mediation | P1-1, P2-1 | Profile notes identify upstream requirement IDs, added healthcare constraints and security/privacy implications |
 | P4-2 | Assess additional exchange models (X-Road and alternatives) against real requirements | P4-1 | Written comparison tied to requirements, not catalogue popularity; no mandatory dependency |
+| P4-3 | Patient-controlled QR / SMART Health Link sharing | P2-1, P4-1 | Research, share-token requirements, journey and IPS mapping assessment |
 
 **P4-1 progress (2026-12-04):** healthcare profile notes drafted for GovStack identity, consent, registries
 and information mediation, linked from the block records and mapped to OCC requirements. No profile has
@@ -80,6 +81,10 @@ review checklist, disagreement, versioning, conflicts). Issue-ready upstream pro
 **P5-3 progress (2026-12-04):** transition readiness and change-plan template published, with an
 illustrative Pathway A shape, readiness dimensions, stakeholders, metrics and gates. No real plan
 has been completed.
+
+**P4-3 progress (2026-12-04):** CMS “Kill the Clipboard” research and patient-share requirements added;
+openEHR to IPS v2.0.1 mapping assessed with a loss taxonomy and test plan. No mapper or fixture has
+been validated.
 
 ## Phase 5 — ecosystem and procurement
 
