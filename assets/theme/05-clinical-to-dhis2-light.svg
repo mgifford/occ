@@ -1,0 +1,69 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 680" width="1000" height="680" role="img" aria-labelledby="dhis-title" aria-describedby="dhis-desc" lang="en" xml:lang="en">
+<title id="dhis-title">From clinical record to public-health aggregate</title>
+<desc id="dhis-desc">Four steps move from a patient-level openEHR record, through an AQL aggregate with identifiers removed, an approved indicator mapping, to a DHIS2 aggregate submission with validation. A lower note states that identifiers do not enter DHIS2 by default, small-number suppression applies, and corrections replace the period value with an audit trail.</desc>
+<defs><marker id="dhis-arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#006c63"/></marker></defs>
+<rect x="1" y="1" width="998" height="678" rx="24" fill="#f7f8f4" stroke="#c6d5d2" stroke-width="2"/>
+<g font-family="system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif">
+<text x="40" y="52" font-size="28" font-weight="750" fill="#112f3b">Clinical record to public-health aggregate</text>
+<text x="40" y="84" font-size="16" fill="#435e68">The clinical record stays in openEHR. Only an aggregate crosses into DHIS2.</text>
+
+<rect x="30" y="150" width="210" height="170" rx="12" fill="#d6ed9a" stroke="#7d9c3f" stroke-width="2"/>
+<text x="135" y="184" font-size="17" font-weight="750" fill="#142f39" text-anchor="middle">Clinical record</text>
+<text x="135" y="210" font-size="13" fill="#142f39" text-anchor="middle">openEHR · patient-level</text>
+<text x="135" y="232" font-size="13" fill="#142f39" text-anchor="middle">templates · versions</text>
+<text x="135" y="254" font-size="13" fill="#142f39" text-anchor="middle">provenance</text>
+<text x="135" y="286" font-size="13" font-weight="650" fill="#142f39" text-anchor="middle">stays here</text>
+
+<line x1="240" y1="235" x2="282" y2="235" stroke="#006c63" stroke-width="3" marker-end="url(#dhis-arrow)"/>
+
+<rect x="288" y="150" width="200" height="170" rx="12" fill="#ffffff" stroke="#006c63" stroke-width="2"/>
+<text x="388" y="184" font-size="17" font-weight="750" fill="#142f39" text-anchor="middle">AQL aggregate</text>
+<text x="388" y="210" font-size="13" fill="#435e68" text-anchor="middle">count or measure</text>
+<text x="388" y="232" font-size="13" fill="#435e68" text-anchor="middle">by period and unit</text>
+<text x="388" y="254" font-size="13" fill="#435e68" text-anchor="middle">identifiers removed</text>
+<text x="388" y="286" font-size="13" font-weight="650" fill="#006c63" text-anchor="middle">de-identified</text>
+
+<line x1="488" y1="235" x2="530" y2="235" stroke="#006c63" stroke-width="3" marker-end="url(#dhis-arrow)"/>
+
+<rect x="536" y="150" width="210" height="170" rx="12" fill="#fff0ce" stroke="#c9a53d" stroke-width="2"/>
+<text x="641" y="184" font-size="17" font-weight="750" fill="#142f39" text-anchor="middle">Indicator mapping</text>
+<text x="641" y="210" font-size="13" fill="#142f39" text-anchor="middle">approved definition</text>
+<text x="641" y="232" font-size="13" fill="#142f39" text-anchor="middle">data element and period</text>
+<text x="641" y="254" font-size="13" fill="#142f39" text-anchor="middle">small-number check</text>
+<text x="641" y="286" font-size="13" font-weight="650" fill="#142f39" text-anchor="middle">governed rule</text>
+
+<line x1="746" y1="235" x2="788" y2="235" stroke="#006c63" stroke-width="3" marker-end="url(#dhis-arrow)"/>
+
+<rect x="794" y="150" width="176" height="170" rx="12" fill="#112f3b" stroke="#112f3b" stroke-width="2"/>
+<text x="882" y="184" font-size="17" font-weight="750" fill="#ffffff" text-anchor="middle">DHIS2</text>
+<text x="882" y="210" font-size="13" fill="#d7e3df" text-anchor="middle">aggregate submission</text>
+<text x="882" y="232" font-size="13" fill="#d7e3df" text-anchor="middle">validation rules</text>
+<text x="882" y="254" font-size="13" fill="#d7e3df" text-anchor="middle">audit history</text>
+<text x="882" y="286" font-size="13" font-weight="650" fill="#d7e3df" text-anchor="middle">reporting</text>
+
+<rect x="536" y="356" width="434" height="64" rx="10" fill="#ffffff" stroke="#c6d5d2" stroke-width="2"/>
+<text x="753" y="382" font-size="14" font-weight="650" fill="#142f39" text-anchor="middle">Correction: re-submit the period value</text>
+<text x="753" y="404" font-size="13" fill="#435e68" text-anchor="middle">previous value and change remain in the audit trail</text>
+<line x1="882" y1="420" x2="641" y2="420" stroke="#006c63" stroke-width="2" stroke-dasharray="6 4" marker-end="url(#dhis-arrow)"/>
+
+<rect x="40" y="456" width="920" height="92" rx="12" fill="#ffffff" stroke="#c6d5d2" stroke-width="2"/>
+<text x="500" y="486" font-size="15" font-weight="650" fill="#142f39" text-anchor="middle">Patient identifiers do not enter DHIS2 by default.</text>
+<text x="500" y="510" font-size="14" fill="#435e68" text-anchor="middle">Provenance is aggregate-level: period, organisation unit, data element and mapping version.</text>
+<text x="500" y="532" font-size="14" fill="#435e68" text-anchor="middle">Small-population disclosure risk must be reviewed before publication.</text>
+
+<rect x="40" y="568" width="920" height="84" rx="12" fill="#fff0ce" stroke="#c9a53d" stroke-width="2"/>
+<text x="500" y="600" font-size="15" font-weight="650" fill="#142f39" text-anchor="middle">Individual-level reporting needs an explicit clinical, legal and operational justification.</text>
+<text x="500" y="626" font-size="14" fill="#142f39" text-anchor="middle">Aggregate reporting is the default, not a limitation to work around.</text>
+</g>
+<style>
+  /* OCC theme: self-theming SVG for dark and forced-colors modes. */
+  
+  @media (forced-colors: active) {
+    [fill="#f7f8f4"], rect[fill="#ffffff"], [fill="#d6ed9a"], [fill="#fff0ce"],
+    [fill="#dceee7"], [fill="#e4eef6"], [fill="#112f3b"] { fill: Canvas; stroke: CanvasText; }
+    [fill="#142f39"], [fill="#435e68"], [fill="#00534e"], [fill="#1d5272"],
+    [fill="#006c63"], text[fill="#ffffff"], tspan[fill="#ffffff"] { fill: CanvasText; }
+    [stroke="#006c63"], [stroke="#c6d5d2"], [stroke="#8eb8a9"], [stroke="#7d9c3f"], [stroke="#c9a53d"] { stroke: CanvasText; }
+  }
+</style>
+</svg>

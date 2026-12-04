@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 779" width="1000" height="779" role="img" aria-labelledby="05-repository-independence-title" aria-describedby="05-repository-independence-desc" lang="en" xml:lang="en">
+<title id="05-repository-independence-title">Change the repository, not the clinical model</title>
+<desc id="05-repository-independence-desc">A governed openEHR information architecture is held constant. An existing repository implementation and a candidate independent openEHR repository use the same applicable models and contracts. An explicit, controlled export and migration experiment tests preservation of compositions, clinical semantics, identifiers, version histories, provenance, query results and access requirements. Migrate only with validated evidence, an agreed downtime window and rollback. This is a proposed experiment and not a claim of interoperability or a requirement to change repository products.</desc>
+<defs><marker id="05-repository-independence-arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0 L10 5 L0 10 Z" fill="#006c63"/></marker><marker id="05-repository-independence-muted" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0 L10 5 L0 10 Z" fill="#435e68"/></marker><marker id="05-repository-independence-arr-start" viewBox="0 0 10 10" refX="1" refY="5" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto"><path d="M10 0 L0 5 L10 10 Z" fill="#006c63"/></marker><marker id="05-repository-independence-muted-start" viewBox="0 0 10 10" refX="1" refY="5" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto"><path d="M10 0 L0 5 L10 10 Z" fill="#435e68"/></marker></defs>
+<g font-family="system-ui, -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" shape-rendering="geometricPrecision">
+<rect x="1" y="1" width="998" height="777" rx="24" fill="#f7f8f4" stroke="#c6d5d2" stroke-width="2"/>
+<text x="36" y="39" font-size="15" font-weight="800" fill="#00534e" text-anchor="start"><tspan x="36" dy="0">05  /  CLINICAL INFORMATION INDEPENDENCE</tspan></text>
+<text x="36" y="79" font-size="32" font-weight="750" fill="#142f39" text-anchor="start"><tspan x="36" dy="0">Change the repository, not the clinical model</tspan></text>
+<text x="36" y="111" font-size="19" font-weight="400" fill="#435e68" text-anchor="start"><tspan x="36" dy="0">The standard and the clinical knowledge remain fixed. The implementation may change.</tspan></text>
+<rect x="36" y="141" width="928" height="100" rx="15" fill="#112f3b" stroke="#112f3b" stroke-width="2"/>
+<g transform="translate(56 165) scale(1.0416666666666667)" fill="none" stroke="#d6ed9a" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+<path d="M24 12C17 7 10 7 5 9v29c7-3 13-2 19 2 6-4 12-5 19-2V9c-5-2-12-2-19 3zM24 12v28"/></g>
+<text x="125" y="177" font-size="27" font-weight="750" fill="#ffffff" text-anchor="start"><tspan x="125" dy="0">Required openEHR clinical foundation</tspan></text>
+<text x="125" y="209" font-size="18" font-weight="450" fill="#ffffff" text-anchor="start"><tspan x="125" dy="0">Reference model • archetypes • templates • terminology bindings • agreed APIs and AQL</tspan></text>
+<path d="M500 241 V261 H250 V284" fill="none" stroke="#006c63" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#05-repository-independence-arr)"/>
+<path d="M500 261 H750 V284" fill="none" stroke="#006c63" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#05-repository-independence-arr)"/>
+<rect x="36" y="295" width="432" height="125" rx="14" fill="#e4eef6" stroke="#c6d5d2" stroke-width="2"/>
+<g transform="translate(56 315) scale(1.0833333333333333)" fill="none" stroke="#006c63" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+<ellipse cx="24" cy="9" rx="18" ry="6"/><path d="M6 9v28c0 8 36 8 36 0V9M6 19c0 8 36 8 36 0M6 28c0 8 36 8 36 0"/></g>
+<text x="124" y="332" font-size="24" font-weight="750" fill="#142f39" text-anchor="start"><tspan x="124" dy="0">Existing repository</tspan></text>
+<text x="124" y="361" font-size="17" font-weight="500" fill="#435e68" text-anchor="start"><tspan x="124" dy="0">Example: EHRbase</tspan></text>
+<text x="124" y="390" font-size="16" font-weight="500" fill="#435e68" text-anchor="start"><tspan x="124" dy="0">Version and contract must be verified</tspan></text>
+<rect x="532" y="295" width="432" height="125" rx="14" fill="#dceee7" stroke="#c6d5d2" stroke-width="2"/>
+<g transform="translate(552 315) scale(1.0833333333333333)" fill="none" stroke="#006c63" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+<ellipse cx="24" cy="9" rx="18" ry="6"/><path d="M6 9v28c0 8 36 8 36 0V9M6 19c0 8 36 8 36 0M6 28c0 8 36 8 36 0"/></g>
+<text x="620" y="332" font-size="24" font-weight="750" fill="#142f39" text-anchor="start"><tspan x="620" dy="0">Candidate replacement</tspan></text>
+<text x="620" y="361" font-size="17" font-weight="500" fill="#435e68" text-anchor="start"><tspan x="620" dy="0">Independent openEHR implementation</tspan></text>
+<text x="620" y="390" font-size="16" font-weight="500" fill="#435e68" text-anchor="start"><tspan x="620" dy="0">Version and contract must be verified</tspan></text>
+<g transform="translate(476 335) scale(1.0)" fill="none" stroke="#006c63" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+<path d="M6 15h35l-8-8M41 15l-8 8M42 33H7l8-8M7 33l8 8"/></g>
+<path d="M252 420 V447 H748 V420" fill="none" stroke="#006c63" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M500 447 L500 468" fill="none" stroke="#006c63" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#05-repository-independence-arr)"/>
+<rect x="36" y="479" width="928" height="180" rx="14" fill="#ffffff" stroke="#c6d5d2" stroke-width="2"/>
+<text x="56" y="511" font-size="24" font-weight="750" fill="#142f39" text-anchor="start"><tspan x="56" dy="0">Evidence to establish before migration</tspan></text>
+<rect x="55" y="528" width="285" height="105" rx="10" fill="#f7f8f4" stroke="#c6d5d2" stroke-width="2"/>
+<rect x="71" y="546" width="23" height="23" rx="4" fill="#ffffff" stroke="#006c63" stroke-width="2"/>
+<text x="108" y="564" font-size="19" font-weight="750" fill="#142f39" text-anchor="start"><tspan x="108" dy="0">Clinical meaning</tspan></text>
+<text x="71" y="593" font-size="16" font-weight="450" fill="#435e68" text-anchor="start"><tspan x="71" dy="0">Same model constraints</tspan><tspan x="71" dy="20">and units</tspan></text>
+<rect x="360" y="528" width="285" height="105" rx="10" fill="#f7f8f4" stroke="#c6d5d2" stroke-width="2"/>
+<rect x="376" y="546" width="23" height="23" rx="4" fill="#ffffff" stroke="#006c63" stroke-width="2"/>
+<text x="413" y="564" font-size="19" font-weight="750" fill="#142f39" text-anchor="start"><tspan x="413" dy="0">Longitudinal history</tspan></text>
+<text x="376" y="593" font-size="16" font-weight="450" fill="#435e68" text-anchor="start"><tspan x="376" dy="0">Versions, identifiers</tspan><tspan x="376" dy="20">and provenance</tspan></text>
+<rect x="665" y="528" width="285" height="105" rx="10" fill="#f7f8f4" stroke="#c6d5d2" stroke-width="2"/>
+<rect x="681" y="546" width="23" height="23" rx="4" fill="#ffffff" stroke="#006c63" stroke-width="2"/>
+<text x="718" y="564" font-size="19" font-weight="750" fill="#142f39" text-anchor="start"><tspan x="718" dy="0">Operational continuity</tspan></text>
+<text x="681" y="593" font-size="16" font-weight="450" fill="#435e68" text-anchor="start"><tspan x="681" dy="0">Authorization, queries</tspan><tspan x="681" dy="20">and rollback</tspan></text>
+<text x="500" y="703" font-size="20" font-weight="650" fill="#00534e" text-anchor="middle"><tspan x="500" dy="0">A shared standard alone does not prove migration is safe.</tspan></text>
+<path d="M36 733 L964 733" fill="none" stroke="#c6d5d2" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="36" y="758" font-size="13" font-weight="750" fill="#00534e" text-anchor="start"><tspan x="36" dy="0">OCC  /  DISCUSSION DRAFT</tspan></text>
+<text x="964" y="758" font-size="13" font-weight="500" fill="#435e68" text-anchor="end"><tspan x="964" dy="0">Proposed test; no repository replacement has been validated.</tspan></text>
+</g>
+<style>
+  /* OCC theme: self-theming SVG for dark and forced-colors modes. */
+  
+  @media (forced-colors: active) {
+    [fill="#f7f8f4"], rect[fill="#ffffff"], [fill="#d6ed9a"], [fill="#fff0ce"],
+    [fill="#dceee7"], [fill="#e4eef6"], [fill="#112f3b"] { fill: Canvas; stroke: CanvasText; }
+    [fill="#142f39"], [fill="#435e68"], [fill="#00534e"], [fill="#1d5272"],
+    [fill="#006c63"], text[fill="#ffffff"], tspan[fill="#ffffff"] { fill: CanvasText; }
+    [stroke="#006c63"], [stroke="#c6d5d2"], [stroke="#8eb8a9"], [stroke="#7d9c3f"], [stroke="#c9a53d"] { stroke: CanvasText; }
+  }
+</style>
+</svg>

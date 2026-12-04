@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 780" width="1000" height="780" role="img" aria-labelledby="01-patient-first-title" aria-describedby="01-patient-first-desc" lang="en" xml:lang="en">
+<title id="01-patient-first-title">Care starts with the person</title>
+<desc id="01-patient-first-desc">A person and their goals sit at the centre of four care relationships: primary care, community care, specialist care and family or caregivers. Care teams use appropriate, accessible tools. With authorization, information can contribute to a longitudinal clinical view grounded in openEHR. The person can participate in decisions and see appropriate information. Shared information does not imply universal access or a central database.</desc>
+<defs><marker id="01-patient-first-arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0 L10 5 L0 10 Z" fill="#006c63"/></marker><marker id="01-patient-first-muted" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0 L10 5 L0 10 Z" fill="#435e68"/></marker><marker id="01-patient-first-arr-start" viewBox="0 0 10 10" refX="1" refY="5" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto"><path d="M10 0 L0 5 L10 10 Z" fill="#006c63"/></marker><marker id="01-patient-first-muted-start" viewBox="0 0 10 10" refX="1" refY="5" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto"><path d="M10 0 L0 5 L10 10 Z" fill="#435e68"/></marker></defs>
+<g font-family="system-ui, -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" shape-rendering="geometricPrecision">
+<rect x="1" y="1" width="998" height="778" rx="24" fill="#f7f8f4" stroke="#c6d5d2" stroke-width="2"/>
+<text x="36" y="39" font-size="15" font-weight="800" fill="#00534e" text-anchor="start"><tspan x="36" dy="0">01  /  THE VISION</tspan></text>
+<text x="36" y="79" font-size="32" font-weight="750" fill="#142f39" text-anchor="start"><tspan x="36" dy="0">Care starts with the person</tspan></text>
+<text x="36" y="111" font-size="19" font-weight="400" fill="#435e68" text-anchor="start"><tspan x="36" dy="0">Different care relationships. One coherent clinical information foundation.</tspan></text>
+<circle cx="500" cy="361" r="199" fill="none" stroke="#c6d5d2" stroke-width="2"/>
+<circle cx="500" cy="361" r="145" fill="#dceee7" stroke="#006c63" stroke-width="3"/>
+<circle cx="500" cy="338" r="63" fill="#ffffff" stroke="#006c63" stroke-width="2"/>
+<g transform="translate(462 300) scale(1.5833333333333333)" fill="none" stroke="#00534e" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+<circle cx="24" cy="12" r="7"/><path d="M10 40v-7c0-7 6-12 14-12s14 5 14 12v7M17 40v-6m14 6v-6"/></g>
+<text x="500" y="428" font-size="32" font-weight="800" fill="#142f39" text-anchor="middle"><tspan x="500" dy="0">Person</tspan></text>
+<text x="500" y="454" font-size="17" font-weight="600" fill="#435e68" text-anchor="middle"><tspan x="500" dy="0">Goals • needs • preferences</tspan></text>
+<path d="M255 250 L372 303" fill="none" stroke="#006c63" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#01-patient-first-arr)" marker-start="url(#01-patient-first-arr-start)"/>
+<path d="M745 250 L628 303" fill="none" stroke="#006c63" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#01-patient-first-arr)" marker-start="url(#01-patient-first-arr-start)"/>
+<path d="M255 473 L372 421" fill="none" stroke="#006c63" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#01-patient-first-arr)" marker-start="url(#01-patient-first-arr-start)"/>
+<path d="M745 473 L628 421" fill="none" stroke="#006c63" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#01-patient-first-arr)" marker-start="url(#01-patient-first-arr-start)"/>
+<rect x="34" y="189" width="220" height="116" rx="14" fill="#ffffff" stroke="#c6d5d2" stroke-width="2"/>
+<g transform="translate(50 206) scale(0.7916666666666666)" fill="none" stroke="#006c63" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+<circle cx="17" cy="12" r="6"/><circle cx="34" cy="16" r="5"/><path d="M5 39v-6c0-8 5-12 12-12s12 4 12 12v6m1-14c9-1 14 4 14 11v3"/></g>
+<text x="98" y="222" font-size="20" font-weight="750" fill="#142f39" text-anchor="start"><tspan x="98" dy="0">Primary care</tspan></text>
+<text x="98" y="249" font-size="17" font-weight="450" fill="#435e68" text-anchor="start"><tspan x="98" dy="0">Ongoing care</tspan><tspan x="98" dy="22">and prevention</tspan></text>
+<rect x="746" y="189" width="220" height="116" rx="14" fill="#ffffff" stroke="#c6d5d2" stroke-width="2"/>
+<g transform="translate(762 206) scale(0.7916666666666666)" fill="none" stroke="#006c63" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+<rect x="9" y="8" width="30" height="35" rx="3"/><path d="M24 13v12m-6-6h12M17 43V32h14v11"/></g>
+<text x="810" y="222" font-size="19" font-weight="750" fill="#142f39" text-anchor="start"><tspan x="810" dy="0">Specialist care</tspan></text>
+<text x="810" y="249" font-size="17" font-weight="450" fill="#435e68" text-anchor="start"><tspan x="810" dy="0">Different tools,</tspan><tspan x="810" dy="22">shared meaning</tspan></text>
+<rect x="34" y="418" width="220" height="116" rx="14" fill="#ffffff" stroke="#c6d5d2" stroke-width="2"/>
+<g transform="translate(50 435) scale(0.7916666666666666)" fill="none" stroke="#006c63" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+<path d="M5 22 24 6l19 16M10 20v22h28V20M20 42V29h8v13"/><path d="M24 18v7m-3.5-3.5h7"/></g>
+<text x="98" y="451" font-size="18" font-weight="750" fill="#142f39" text-anchor="start"><tspan x="98" dy="0">Community care</tspan></text>
+<text x="98" y="478" font-size="17" font-weight="450" fill="#435e68" text-anchor="start"><tspan x="98" dy="0">Local needs</tspan><tspan x="98" dy="22">and language</tspan></text>
+<rect x="746" y="418" width="220" height="116" rx="14" fill="#ffffff" stroke="#c6d5d2" stroke-width="2"/>
+<g transform="translate(762 435) scale(0.7916666666666666)" fill="none" stroke="#006c63" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+<circle cx="17" cy="12" r="6"/><circle cx="34" cy="16" r="5"/><path d="M5 39v-6c0-8 5-12 12-12s12 4 12 12v6m1-14c9-1 14 4 14 11v3"/></g>
+<text x="810" y="451" font-size="20" font-weight="750" fill="#142f39" text-anchor="start"><tspan x="810" dy="0">Caregivers</tspan></text>
+<text x="810" y="478" font-size="17" font-weight="450" fill="#435e68" text-anchor="start"><tspan x="810" dy="0">Involvement</tspan><tspan x="810" dy="22">as authorized</tspan></text>
+<text x="500" y="561" font-size="19" font-weight="700" fill="#00534e" text-anchor="middle"><tspan x="500" dy="0">Authorized care relationships</tspan></text>
+<path d="M500 579 L500 608" fill="none" stroke="#006c63" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#01-patient-first-arr)"/>
+<rect x="87" y="620" width="826" height="90" rx="16" fill="#112f3b" stroke="#112f3b" stroke-width="2"/>
+<g transform="translate(110 637) scale(1.0625)" fill="none" stroke="#d6ed9a" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+<path d="M13 5h18l9 9v29H13zM31 5v10h9M20 23h13m-13 7h13m-13 7h9"/></g>
+<text x="182" y="652" font-size="25" font-weight="750" fill="#ffffff" text-anchor="start"><tspan x="182" dy="0">A longitudinal clinical information foundation</tspan></text>
+<text x="182" y="682" font-size="17" font-weight="450" fill="#ffffff" text-anchor="start"><tspan x="182" dy="0">openEHR  •  governed clinical models  •  accessible, appropriate information</tspan></text>
+<path d="M36 734 L964 734" fill="none" stroke="#c6d5d2" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="36" y="759" font-size="13" font-weight="750" fill="#00534e" text-anchor="start"><tspan x="36" dy="0">OCC  /  DISCUSSION DRAFT</tspan></text>
+<text x="964" y="759" font-size="13" font-weight="500" fill="#435e68" text-anchor="end"><tspan x="964" dy="0">Conceptual illustration; no universal access implied.</tspan></text>
+</g>
+<style>
+  /* OCC theme: self-theming SVG for dark and forced-colors modes. */
+  
+  @media (forced-colors: active) {
+    [fill="#f7f8f4"], rect[fill="#ffffff"], [fill="#d6ed9a"], [fill="#fff0ce"],
+    [fill="#dceee7"], [fill="#e4eef6"], [fill="#112f3b"] { fill: Canvas; stroke: CanvasText; }
+    [fill="#142f39"], [fill="#435e68"], [fill="#00534e"], [fill="#1d5272"],
+    [fill="#006c63"], text[fill="#ffffff"], tspan[fill="#ffffff"] { fill: CanvasText; }
+    [stroke="#006c63"], [stroke="#c6d5d2"], [stroke="#8eb8a9"], [stroke="#7d9c3f"], [stroke="#c9a53d"] { stroke: CanvasText; }
+  }
+</style>
+</svg>

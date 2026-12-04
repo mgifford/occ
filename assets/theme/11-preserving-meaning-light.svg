@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 500" width="1000" height="500" role="img" aria-labelledby="pm-title" aria-describedby="pm-desc" lang="en" xml:lang="en">
+<title id="pm-title">The same clinical meaning across different applications</title>
+<desc id="pm-desc">A person's encounter is recorded as coded clinical facts using SNOMED CT, LOINC and UCUM, stored in a versioned openEHR record with provenance, and read later by a different care team using another application. The code, code system, version and display term are retained, so the meaning survives the software change.</desc>
+<style>
+  .pm-bg{fill:#f7f8f4}.pm-card{fill:#ffffff;stroke:#8eb8a9}.pm-ink{fill:#142f39}.pm-muted{fill:#435e68}
+  .pm-accent{fill:#d6ed9a;stroke:#7d9c3f}.pm-line{stroke:#006c63}.pm-arrow{fill:#006c63}
+  
+  @media (forced-colors: active){
+    .pm-bg,.pm-card,.pm-accent{fill:Canvas;stroke:CanvasText}.pm-ink,.pm-muted{fill:CanvasText}
+    .pm-line{stroke:CanvasText}.pm-arrow{fill:CanvasText}
+  }
+</style>
+<defs><marker id="pm-arrowhead" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path class="pm-arrow" d="M0 0 L10 5 L0 10 z"/></marker></defs>
+<rect class="pm-bg" x="1" y="1" width="998" height="498" rx="24" stroke="#c6d5d2" stroke-width="2"/>
+<g font-family="system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif">
+<text class="pm-ink" x="40" y="48" font-size="27" font-weight="750">The same meaning, a different application</text>
+<text class="pm-muted" x="40" y="78" font-size="15">The record outlasts the software. The coding keeps its meaning when the care team and app change.</text>
+
+<rect class="pm-card" x="30" y="110" width="210" height="150" rx="12" stroke-width="2"/>
+<text class="pm-ink" x="135" y="142" font-size="17" font-weight="700" text-anchor="middle">Person and encounter</text>
+<text class="pm-muted" x="135" y="168" font-size="13" text-anchor="middle">symptoms, history, goals</text>
+<text class="pm-muted" x="135" y="190" font-size="13" text-anchor="middle">blood pressure measured</text>
+<text class="pm-muted" x="135" y="212" font-size="13" text-anchor="middle">in a community clinic</text>
+<text class="pm-muted" x="135" y="242" font-size="12" text-anchor="middle">the person, not the app</text>
+
+<line class="pm-line" x1="242" y1="185" x2="286" y2="185" stroke-width="3" marker-end="url(#pm-arrowhead)"/>
+
+<rect class="pm-accent" x="292" y="110" width="210" height="150" rx="12" stroke-width="2"/>
+<text class="pm-ink" x="397" y="142" font-size="17" font-weight="700" text-anchor="middle">Coded clinical facts</text>
+<text class="pm-ink" x="397" y="168" font-size="13" text-anchor="middle">SNOMED CT concepts</text>
+<text class="pm-ink" x="397" y="190" font-size="13" text-anchor="middle">LOINC observations</text>
+<text class="pm-ink" x="397" y="212" font-size="13" text-anchor="middle">UCUM units</text>
+<text class="pm-ink" x="397" y="242" font-size="12" text-anchor="middle">code + system + version</text>
+
+<line class="pm-line" x1="504" y1="185" x2="548" y2="185" stroke-width="3" marker-end="url(#pm-arrowhead)"/>
+
+<rect class="pm-card" x="554" y="110" width="210" height="150" rx="12" stroke-width="2"/>
+<text class="pm-ink" x="659" y="142" font-size="17" font-weight="700" text-anchor="middle">openEHR record</text>
+<text class="pm-muted" x="659" y="168" font-size="13" text-anchor="middle">versioned composition</text>
+<text class="pm-muted" x="659" y="190" font-size="13" text-anchor="middle">provenance and author</text>
+<text class="pm-muted" x="659" y="212" font-size="13" text-anchor="middle">correction keeps history</text>
+<text class="pm-muted" x="659" y="242" font-size="12" text-anchor="middle">the clinical foundation</text>
+
+<line class="pm-line" x1="766" y1="185" x2="810" y2="185" stroke-width="3" marker-end="url(#pm-arrowhead)"/>
+
+<rect class="pm-card" x="816" y="110" width="154" height="150" rx="12" stroke-width="2"/>
+<text class="pm-ink" x="893" y="142" font-size="16" font-weight="700" text-anchor="middle">Later care</text>
+<text class="pm-muted" x="893" y="168" font-size="12" text-anchor="middle">another team</text>
+<text class="pm-muted" x="893" y="188" font-size="12" text-anchor="middle">another app</text>
+<text class="pm-muted" x="893" y="208" font-size="12" text-anchor="middle">another region</text>
+<text class="pm-muted" x="893" y="238" font-size="12" text-anchor="middle">same meaning</text>
+
+<rect class="pm-card" x="30" y="300" width="940" height="82" rx="12" stroke-width="2"/>
+<text class="pm-ink" x="500" y="332" font-size="16" font-weight="700" text-anchor="middle">The application can be replaced without erasing the clinical fact.</text>
+<text class="pm-muted" x="500" y="356" font-size="14" text-anchor="middle">Store the code, code-system identifier, edition or version and the display term as recorded.</text>
+<text class="pm-muted" x="500" y="376" font-size="14" text-anchor="middle">A later terminology release must not silently rewrite the record.</text>
+
+<rect class="pm-bg" x="30" y="402" width="940" height="66" rx="12" stroke="#c6d5d2" stroke-width="2"/>
+<text class="pm-muted" x="500" y="430" font-size="14" text-anchor="middle">Terminology supports the record. FHIR carries exchange. openEHR is the record.</text>
+<text class="pm-muted" x="500" y="452" font-size="13" text-anchor="middle">Accessible text equivalent on the page; no colour-only meaning.</text>
+</g>
+</svg>

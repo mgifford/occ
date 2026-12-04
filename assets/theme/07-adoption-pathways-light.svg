@@ -1,0 +1,79 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 700" width="1000" height="700" role="img" aria-labelledby="path-title" aria-describedby="path-desc" lang="en" xml:lang="en">
+<title id="path-title">Five adoption pathways converging on the OCC architecture</title>
+<desc id="path-desc">Five independent pathways: improve population health reporting, introduce an openEHR repository, improve patient access, establish shared healthcare infrastructure, and build a new service. Each can start independently and converge on the shared openEHR foundation and reusable infrastructure. A note states there is no fixed sequence, existing systems are retained, and every pathway needs validation, fallback and rollback.</desc>
+<defs><marker id="path-arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#006c63"/></marker></defs>
+<rect x="1" y="1" width="998" height="698" rx="24" fill="#f7f8f4" stroke="#c6d5d2" stroke-width="2"/>
+<g font-family="system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif">
+<text x="40" y="52" font-size="28" font-weight="750" fill="#112f3b">Five pathways, no fixed sequence</text>
+<text x="40" y="84" font-size="16" fill="#435e68">Start where the organisation is. Retain existing systems. Each pathway has validation, fallback and rollback.</text>
+
+<rect x="28" y="120" width="176" height="170" rx="12" fill="#ffffff" stroke="#006c63" stroke-width="2"/>
+<text x="116" y="150" font-size="24" font-weight="800" fill="#006c63" text-anchor="middle">A</text>
+<text x="116" y="180" font-size="14" font-weight="700" fill="#142f39" text-anchor="middle">Improve population</text>
+<text x="116" y="199" font-size="14" font-weight="700" fill="#142f39" text-anchor="middle">health reporting</text>
+<text x="116" y="228" font-size="12" fill="#435e68" text-anchor="middle">DHIS2 aggregates</text>
+<text x="116" y="248" font-size="12" fill="#435e68" text-anchor="middle">from existing systems</text>
+<text x="116" y="274" font-size="12" fill="#435e68" text-anchor="middle">keep clinical apps</text>
+
+<rect x="220" y="120" width="176" height="170" rx="12" fill="#ffffff" stroke="#006c63" stroke-width="2"/>
+<text x="308" y="150" font-size="24" font-weight="800" fill="#006c63" text-anchor="middle">B</text>
+<text x="308" y="180" font-size="14" font-weight="700" fill="#142f39" text-anchor="middle">Introduce an</text>
+<text x="308" y="199" font-size="14" font-weight="700" fill="#142f39" text-anchor="middle">openEHR repository</text>
+<text x="308" y="228" font-size="12" fill="#435e68" text-anchor="middle">one clinical domain</text>
+<text x="308" y="248" font-size="12" fill="#435e68" text-anchor="middle">safe exchange</text>
+<text x="308" y="274" font-size="12" fill="#435e68" text-anchor="middle">validate fidelity</text>
+
+<rect x="412" y="120" width="176" height="170" rx="12" fill="#ffffff" stroke="#006c63" stroke-width="2"/>
+<text x="500" y="150" font-size="24" font-weight="800" fill="#006c63" text-anchor="middle">C</text>
+<text x="500" y="180" font-size="14" font-weight="700" fill="#142f39" text-anchor="middle">Improve</text>
+<text x="500" y="199" font-size="14" font-weight="700" fill="#142f39" text-anchor="middle">patient access</text>
+<text x="500" y="228" font-size="12" fill="#435e68" text-anchor="middle">standards-based APIs</text>
+<text x="500" y="248" font-size="12" fill="#435e68" text-anchor="middle">accessible interfaces</text>
+<text x="500" y="274" font-size="12" fill="#435e68" text-anchor="middle">identity and consent</text>
+
+<rect x="604" y="120" width="176" height="170" rx="12" fill="#ffffff" stroke="#006c63" stroke-width="2"/>
+<text x="692" y="150" font-size="24" font-weight="800" fill="#006c63" text-anchor="middle">D</text>
+<text x="692" y="180" font-size="14" font-weight="700" fill="#142f39" text-anchor="middle">Shared healthcare</text>
+<text x="692" y="199" font-size="14" font-weight="700" fill="#142f39" text-anchor="middle">infrastructure</text>
+<text x="692" y="228" font-size="12" fill="#435e68" text-anchor="middle">registries · trust</text>
+<text x="692" y="248" font-size="12" fill="#435e68" text-anchor="middle">information exchange</text>
+<text x="692" y="274" font-size="12" fill="#435e68" text-anchor="middle">gradual clinical data</text>
+
+<rect x="796" y="120" width="176" height="170" rx="12" fill="#ffffff" stroke="#006c63" stroke-width="2"/>
+<text x="884" y="150" font-size="24" font-weight="800" fill="#006c63" text-anchor="middle">E</text>
+<text x="884" y="180" font-size="14" font-weight="700" fill="#142f39" text-anchor="middle">Build a new</text>
+<text x="884" y="199" font-size="14" font-weight="700" fill="#142f39" text-anchor="middle">healthcare service</text>
+<text x="884" y="228" font-size="12" fill="#435e68" text-anchor="middle">openEHR foundation</text>
+<text x="884" y="248" font-size="12" fill="#435e68" text-anchor="middle">reuse GovStack</text>
+<text x="884" y="274" font-size="12" fill="#435e68" text-anchor="middle">DHIS2 where needed</text>
+
+<line x1="116" y1="290" x2="116" y2="376" stroke="#006c63" stroke-width="3" marker-end="url(#path-arrow)"/>
+<line x1="308" y1="290" x2="308" y2="376" stroke="#006c63" stroke-width="3" marker-end="url(#path-arrow)"/>
+<line x1="500" y1="290" x2="500" y2="376" stroke="#006c63" stroke-width="3" marker-end="url(#path-arrow)"/>
+<line x1="692" y1="290" x2="692" y2="376" stroke="#006c63" stroke-width="3" marker-end="url(#path-arrow)"/>
+<line x1="884" y1="290" x2="884" y2="376" stroke="#006c63" stroke-width="3" marker-end="url(#path-arrow)"/>
+
+<rect x="28" y="382" width="944" height="96" rx="14" fill="#112f3b" stroke="#112f3b" stroke-width="2"/>
+<text x="500" y="416" font-size="20" font-weight="750" fill="#ffffff" text-anchor="middle">Shared OCC architecture</text>
+<text x="500" y="442" font-size="14" fill="#d7e3df" text-anchor="middle">openEHR clinical foundation · reusable digital public infrastructure · evidence and assurance</text>
+<text x="500" y="464" font-size="14" fill="#d7e3df" text-anchor="middle">Pathways converge on the architecture, not on a single product or a fixed order.</text>
+
+<rect x="28" y="502" width="944" height="88" rx="12" fill="#fff0ce" stroke="#c9a53d" stroke-width="2"/>
+<text x="500" y="532" font-size="15" font-weight="650" fill="#142f39" text-anchor="middle">Incremental migration is not automatically safe.</text>
+<text x="500" y="556" font-size="14" fill="#142f39" text-anchor="middle">Each stage needs validation, reconciliation, fallback and human oversight.</text>
+
+<rect x="28" y="606" width="944" height="62" rx="12" fill="#ffffff" stroke="#c6d5d2" stroke-width="2"/>
+<text x="500" y="644" font-size="14" fill="#435e68" text-anchor="middle">A jurisdiction may combine pathways, pause, or stop. No organisation must follow all five.</text>
+</g>
+<style>
+  /* OCC theme: self-theming SVG for dark and forced-colors modes. */
+  
+  @media (forced-colors: active) {
+    [fill="#f7f8f4"], rect[fill="#ffffff"], [fill="#d6ed9a"], [fill="#fff0ce"],
+    [fill="#dceee7"], [fill="#e4eef6"], [fill="#112f3b"] { fill: Canvas; stroke: CanvasText; }
+    [fill="#142f39"], [fill="#435e68"], [fill="#00534e"], [fill="#1d5272"],
+    [fill="#006c63"], text[fill="#ffffff"], tspan[fill="#ffffff"] { fill: CanvasText; }
+    [stroke="#006c63"], [stroke="#c6d5d2"], [stroke="#8eb8a9"], [stroke="#7d9c3f"], [stroke="#c9a53d"] { stroke: CanvasText; }
+  }
+</style>
+</svg>
