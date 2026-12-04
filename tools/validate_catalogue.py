@@ -6,6 +6,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 BLOCK_CATEGORIES = {'shared-public-infrastructure', 'healthcare-specific-infrastructure', 'proposed-occ-capability'}
 BLOCK_STATUS = {'required-foundation', 'occ-proposed', 'upstream-specification'}
+BLOCK_CLASSIFICATION = {'direct-reuse', 'healthcare-profile', 'extension', 'healthcare-native', 'cross-cutting', 'research'}
 BLOCK_ORIGINS = {'govstack', 'who', 'openEHR', 'HL7', 'SNOMED CT', 'occ'}
 LICENCE_CLASSES = {'open-source', 'open-core', 'source-available', 'proprietary', 'unknown'}
 REVIEW_STATUS = {'pending', 'reviewed', 'rejected'}
@@ -38,6 +39,7 @@ def validate():
         seen.add(b['id'])
         if b.get('category') not in BLOCK_CATEGORIES: errors.append(f'{b["id"]}: bad category')
         if b.get('status') not in BLOCK_STATUS: errors.append(f'{b["id"]}: bad status')
+        if b.get('classification') not in BLOCK_CLASSIFICATION: errors.append(f'{b["id"]}: bad classification')
         if b.get('origin') not in BLOCK_ORIGINS: errors.append(f'{b["id"]}: bad origin {b.get("origin")!r}')
         if not b.get('healthcare_application', {}).get('summary'):
             errors.append(f'{b["id"]}: missing healthcare application')

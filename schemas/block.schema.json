@@ -4,7 +4,7 @@
   "title": "OCC building block",
   "description": "A capability record: shared public infrastructure, healthcare-specific infrastructure, or a proposed OCC capability. Unknown values are null, never guesses.",
   "type": "object",
-  "required": ["id", "name", "category", "origin", "status", "kind", "purpose", "healthcare_application", "related_blocks", "who_components", "sources", "software_ids"],
+  "required": ["id", "name", "category", "origin", "status", "kind", "classification", "purpose", "healthcare_application", "related_blocks", "who_components", "sources", "software_ids"],
   "properties": {
     "id": {"type": "string", "pattern": "^[a-z0-9][a-z0-9-]*$"},
     "name": {"type": "string", "minLength": 1},
@@ -12,6 +12,7 @@
     "origin": {"enum": ["govstack", "who", "openEHR", "HL7", "SNOMED CT", "occ"]},
     "status": {"enum": ["required-foundation", "occ-proposed", "upstream-specification"]},
     "kind": {"enum": ["building-block", "shared-baseline"]},
+    "classification": {"enum": ["direct-reuse", "healthcare-profile", "extension", "healthcare-native", "cross-cutting", "research"]},
     "purpose": {"type": "string", "minLength": 1},
     "capability_contract": {"type": ["string", "null"]},
     "acceptance_tests": {"type": "array", "items": {"type": "string"}},

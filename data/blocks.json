@@ -48,7 +48,8 @@
     "software_ids": [
       "cql-engine",
       "flowable"
-    ]
+    ],
+    "classification": "healthcare-profile"
   },
   {
     "id": "models",
@@ -100,7 +101,8 @@
       "archie",
       "fhir-ig-publisher",
       "openehr-ckm-mirror"
-    ]
+    ],
+    "classification": "healthcare-native"
   },
   {
     "id": "offline",
@@ -149,7 +151,8 @@
     "software_ids": [
       "community-health-toolkit",
       "ohs-fhir-foundations"
-    ]
+    ],
+    "classification": "extension"
   },
   {
     "id": "workspace",
@@ -199,7 +202,8 @@
       "lhc-forms",
       "medblocks-ui",
       "ohs-player"
-    ]
+    ],
+    "classification": "extension"
   },
   {
     "id": "facility",
@@ -241,7 +245,8 @@
     "software_ids": [
       "gofr",
       "ihris"
-    ]
+    ],
+    "classification": "healthcare-profile"
   },
   {
     "id": "benefits",
@@ -281,7 +286,8 @@
     ],
     "software_ids": [
       "openimis"
-    ]
+    ],
+    "classification": "extension"
   },
   {
     "id": "exchange",
@@ -330,7 +336,8 @@
     "software_ids": [
       "hapi-fhir",
       "medplum"
-    ]
+    ],
+    "classification": "healthcare-native"
   },
   {
     "id": "lhr",
@@ -381,7 +388,8 @@
       "cabolabs-ehrserver",
       "ehrbase",
       "ferroehr"
-    ]
+    ],
+    "classification": "healthcare-native"
   },
   {
     "id": "registry",
@@ -431,7 +439,8 @@
     ],
     "software_ids": [
       "opencr"
-    ]
+    ],
+    "classification": "healthcare-profile"
   },
   {
     "id": "products",
@@ -474,7 +483,8 @@
     "software_ids": [
       "msupply",
       "openlmis"
-    ]
+    ],
+    "classification": "healthcare-profile"
   },
   {
     "id": "population",
@@ -517,7 +527,8 @@
       "datashield",
       "dhis2",
       "sormas"
-    ]
+    ],
+    "classification": "healthcare-native"
   },
   {
     "id": "mapping",
@@ -566,7 +577,8 @@
     "software_ids": [
       "fhir-bridge",
       "openfhir"
-    ]
+    ],
+    "classification": "extension"
   },
   {
     "id": "terminology",
@@ -617,7 +629,8 @@
     "software_ids": [
       "open-concept-lab",
       "snowstorm"
-    ]
+    ],
+    "classification": "healthcare-native"
   },
   {
     "id": "ai",
@@ -666,7 +679,8 @@
       "llama-cpp",
       "localai",
       "vllm"
-    ]
+    ],
+    "classification": "research"
   },
   {
     "id": "identity",
@@ -715,7 +729,8 @@
       "authentik",
       "keycloak",
       "open-policy-agent"
-    ]
+    ],
+    "classification": "healthcare-profile"
   },
   {
     "id": "govstack-cloud-infrastructure",
@@ -758,7 +773,8 @@
     ],
     "software_ids": [
       "sovereign-cloud-stack"
-    ]
+    ],
+    "classification": "direct-reuse"
   },
   {
     "id": "govstack-consent",
@@ -804,7 +820,8 @@
     ],
     "software_ids": [
       "igrant-io"
-    ]
+    ],
+    "classification": "direct-reuse"
   },
   {
     "id": "govstack-registries",
@@ -853,7 +870,8 @@
     "software_ids": [
       "baserow",
       "openspp"
-    ]
+    ],
+    "classification": "direct-reuse"
   },
   {
     "id": "govstack-emarketplace",
@@ -898,7 +916,8 @@
     ],
     "software_ids": [
       "prozorro-sale"
-    ]
+    ],
+    "classification": "direct-reuse"
   },
   {
     "id": "govstack-esignature",
@@ -942,7 +961,8 @@
         "role": "normative-reference"
       }
     ],
-    "software_ids": []
+    "software_ids": [],
+    "classification": "direct-reuse"
   },
   {
     "id": "govstack-gis",
@@ -988,7 +1008,8 @@
     "software_ids": [
       "geoserver",
       "qgis"
-    ]
+    ],
+    "classification": "direct-reuse"
   },
   {
     "id": "govstack-architecture",
@@ -1027,7 +1048,8 @@
         "role": "normative-reference"
       }
     ],
-    "software_ids": []
+    "software_ids": [],
+    "classification": "cross-cutting"
   },
   {
     "id": "govstack-identity",
@@ -1072,7 +1094,8 @@
     ],
     "software_ids": [
       "mosip"
-    ]
+    ],
+    "classification": "direct-reuse"
   },
   {
     "id": "govstack-information-mediator",
@@ -1120,7 +1143,8 @@
     "software_ids": [
       "apache-kafka",
       "x-road"
-    ]
+    ],
+    "classification": "direct-reuse"
   },
   {
     "id": "govstack-messaging",
@@ -1164,7 +1188,8 @@
         "role": "normative-reference"
       }
     ],
-    "software_ids": []
+    "software_ids": [],
+    "classification": "direct-reuse"
   },
   {
     "id": "govstack-payments",
@@ -1210,7 +1235,8 @@
     ],
     "software_ids": [
       "apache-fineract"
-    ]
+    ],
+    "classification": "direct-reuse"
   },
   {
     "id": "govstack-registration",
@@ -1255,7 +1281,8 @@
         "role": "normative-reference"
       }
     ],
-    "software_ids": []
+    "software_ids": [],
+    "classification": "direct-reuse"
   },
   {
     "id": "govstack-scheduler",
@@ -1299,7 +1326,8 @@
         "role": "normative-reference"
       }
     ],
-    "software_ids": []
+    "software_ids": [],
+    "classification": "direct-reuse"
   },
   {
     "id": "govstack-wallet",
@@ -1343,7 +1371,8 @@
         "role": "normative-reference"
       }
     ],
-    "software_ids": []
+    "software_ids": [],
+    "classification": "direct-reuse"
   },
   {
     "id": "govstack-workflow",
@@ -1390,6 +1419,7 @@
     "software_ids": [
       "diia-engine",
       "joget"
-    ]
+    ],
+    "classification": "direct-reuse"
   }
 ]

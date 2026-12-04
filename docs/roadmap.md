@@ -1,0 +1,72 @@
+# OCC programme roadmap
+
+The brief covers several phases. This roadmap keeps work reviewable: each item is independently useful, has an owner-supplied acceptance check, and states its dependencies. It is a plan, not evidence of completion.
+
+## Status
+
+**Delivered:** normalized blocks, software, WHO mappings and schemas; validator; `building-blocks.html` and `software.html`; generated exports; normalized substitution planner; accessibility suite; EHRbase reference note and executed run; ADRs; block classification; five-layer model; patient journeys; upstream questions; Phase 1 lessons.
+
+**Known blockers:** DHIS2 execution (Docker Desktop cannot start in this environment); GovStack versions/maturity are not published in a machine-readable form that could be verified; eight software licences remain unresolved.
+
+## Phase 1 — architectural foundation
+
+| ID | Task | Depends on | Acceptance evidence |
+| --- | --- | --- | --- |
+| P1-1 | Pin GovStack specification version, date and maturity per block | — | Every `govstack-*` block has a verified version and maturity, or a dated decision that only an unversioned page exists |
+| P1-2 | Populate external registry links and review cadence | — | Each reference implementation has checked GovStack/DPG/openEHR registry entries with a `checked_at` date |
+| P1-3 | Merge Phase 1 PR (#4) | review | Merged PR, CI green, `main` deployed |
+
+## Phase 2 — specifications, evidence and knowledge
+
+| ID | Task | Depends on | Acceptance evidence |
+| --- | --- | --- | --- |
+| P2-1 | 20-part block specification template and stable requirement IDs | P1-3 | Template published; requirement IDs resolve in the validator; normative vs informative marked |
+| P2-2 | Evidence model: documented capability, vendor claim, community report, automated test, independent verification, manual assessment, production evidence, unknown, failed | P2-1 | Assessment schema and software page show evidence type separately from coverage and licensing |
+| P2-3 | Verify GovStack MCP endpoint, connect OLN, publish a corpus map | P1-1 | Connectivity and citation quality recorded; corpus map lists authoritative source, status, version and limitation |
+| P2-4 | OCC-specific AI skills for architecture, GovStack alignment, clinical modelling, FHIR, evaluation and adoption | P2-1, P2-3 | Skills exist separately from upstream knowledge and carry an untrusted-source boundary |
+
+## Phase 3 — demonstration and conformance
+
+| ID | Task | Depends on | Acceptance evidence |
+| --- | --- | --- | --- |
+| P3-1 | Execute DHIS2: metadata bootstrap, validation rule, submission, correction, audit | working Docker, P1-3 | Recorded run with HTTP results, period value, audit history and correction; no patient identifiers |
+| P3-2 | EHRbase–DHIS2 integration evidence and tests | P3-1 | Reproducible script and captured evidence for the aggregate path; limitations documented |
+| P3-3 | Deployment, backup/recovery and operations documentation | P3-1 | Install, upgrade, backup, restore and failure-recovery steps reviewed against a real environment |
+
+## Phase 4 — reusable infrastructure
+
+| ID | Task | Depends on | Acceptance evidence |
+| --- | --- | --- | --- |
+| P4-1 | Healthcare profiles for identity, consent, registries and information mediation | P1-1, P2-1 | Profile notes identify upstream requirement IDs, added healthcare constraints and security/privacy implications |
+| P4-2 | Assess additional exchange models (X-Road and alternatives) against real requirements | P4-1 | Written comparison tied to requirements, not catalogue popularity; no mandatory dependency |
+
+## Phase 5 — ecosystem and procurement
+
+| ID | Task | Depends on | Acceptance evidence |
+| --- | --- | --- | --- |
+| P5-1 | Procurement and implementation guidance tied to verifiable standards | P2-1, P2-2 | Sample requirements map to standards and evidence fields; exit and portability terms included |
+| P5-2 | Governance process and upstream collaboration issues | P1-1, P2-3 | Proposal/review/deprecation process documented; concrete issues opened with GovStack, openEHR/EHRbase and DHIS2 |
+
+## Cross-cutting
+
+| ID | Task | Depends on | Acceptance evidence |
+| --- | --- | --- | --- |
+| X-1 | Refresh the ten diagrams as accessible SVG with text equivalents | P1-3 | Diagrams distinguish standards, software, capabilities and flows; no colour-only meaning |
+| X-2 | Resolve the eight remaining licences and verify registry listings | — | Each record is open-source with SPDX evidence, or explicitly parked with a dated note |
+| X-3 | Manual assistive-technology and accessibility testing | P1-3 | Keyboard and screen-reader results for journeys, planner and disclosures; automated scans are not sufficient |
+
+## Sequencing rules
+
+1. Merge Phase 1 before starting Phase 2, so later work builds on reviewed decisions.
+2. Requirement identifiers (P2-1) precede evidence work (P2-2); evidence must point at stable requirements.
+3. DHIS2 (P3-1) needs a working Docker environment; do not start P3-2 before it.
+4. Phase 4 profiles must reference upstream requirement IDs; do not create OCC-only requirements without a recorded reason.
+5. No task may claim conformance, clinical readiness or endorsement. Unknown remains a valid result.
+
+## Definition of done for a task
+
+- The change is on a review branch with a pull request.
+- `python3 tools/check.py` and `python3 tools/validate_catalogue.py` pass.
+- The browser accessibility suite passes for every page touched.
+- Evidence is captured in the repository, or the task explicitly records that it is unexecuted and why.
+- Limitations and upstream questions are written down, not implied.

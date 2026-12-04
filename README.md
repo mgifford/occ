@@ -48,6 +48,7 @@ It runs axe-core on every page in closed and expanded states, checks reflow at 3
 ## Content structure
 
 - `index.html`: vision and guiding principles.
+- `journeys.html`: patient-centred journeys with building blocks, standards, failure modes and evidence status.
 - `architecture.html`: Existing standards, clinical modelling, federation, localization, AI.
 - `building-blocks.html`: capability-first catalogue of GovStack, healthcare-specific and proposed OCC blocks, with the software mapped to each.
 - `software.html`: software discovery view with licensing classification, block mappings, limitations and stable anchors.
@@ -61,7 +62,7 @@ It runs axe-core on every page in closed and expanded states, checks reflow at 3
 - `assets/illustrations/`: nine SVG diagrams. Their alt text, captions and text equivalents live in `data/illustrations.json`, which `tools/build.py` reads; edit the JSON rather than the generated HTML. Where a concept existed earlier as a CSS flow diagram, that simpler version is kept in a disclosure beneath the illustration.
 - `compare.html`: side-by-side comparison of three illustrations and their simplified flow diagrams. Linked from those disclosures; not part of the main navigation.
 - `docs/reference-implementations/`: EHRbase and DHIS2 reference-implementation notes. `demo/ehrbase-dhis2/`: the reproducible demonstrator, with the executed EHRbase run captured in `evidence/run.json`.
-- `docs/upstream/`: technical proposals for upstream communities.
+- `docs/adr/`: architecture decision records. `docs/upstream/`: technical proposals and questions for upstream communities. `docs/roadmap.md`: phased plan with dependencies and acceptance evidence.
 - `404.html`, `sitemap.xml` and `robots.txt`: GitHub Pages error page and discovery files. The 404 page uses absolute production URLs because it is served from arbitrary paths.
 - `tools/build.py`: site generator. `tools/check.py` verifies local links, headings, image alternatives, illustration and sitemap coverage. `tools/validate_catalogue.py` checks identifiers, references, licensing evidence and GovStack/WHO coverage; `tools/migrate_catalogue.py` is the reproducible one-time migration. `tools/monitor_sources.py` is an optional manual source check (availability and change markers); it never runs during the build. `assets/`: CSS, brand mark and progressive enhancement.
 
