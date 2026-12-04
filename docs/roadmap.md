@@ -67,6 +67,16 @@ been tested with an implementation.
 compared against exchange, identity and consent requirements. No option is mandatory and none was
 deployed; operational cost and healthcare precedent remain open.
 
+**P3-3 progress (2026-12-04):** EHRbase deployment, backup, restore, upgrade and rollback documented.
+Install and clinical flow are verified; backup, restore and upgrade are explicitly unexecuted.
+
+**P5-1 progress (2026-12-04):** procurement guidance maps requirement IDs to evidence tiers, contract
+clauses, evaluation design and common failure modes. Draft; not legal advice.
+
+**P5-2 progress (2026-12-04):** governance process published in `GOVERNANCE.md` (roles, decision paths,
+review checklist, disagreement, versioning, conflicts). Issue-ready upstream proposals drafted in
+`docs/upstream/collaboration.md`; none submitted.
+
 **P5-3 progress (2026-12-04):** transition readiness and change-plan template published, with an
 illustrative Pathway A shape, readiness dimensions, stakeholders, metrics and gates. No real plan
 has been completed.
