@@ -59,6 +59,10 @@ untrusted-source boundary. Review and installation remain operator decisions.
 | P4-1 | Healthcare profiles for identity, consent, registries and information mediation | P1-1, P2-1 | Profile notes identify upstream requirement IDs, added healthcare constraints and security/privacy implications |
 | P4-2 | Assess additional exchange models (X-Road and alternatives) against real requirements | P4-1 | Written comparison tied to requirements, not catalogue popularity; no mandatory dependency |
 
+**P4-1 progress (2026-12-04):** healthcare profile notes drafted for GovStack identity, consent, registries
+and information mediation, linked from the block records and mapped to OCC requirements. No profile has
+been tested with an implementation.
+
 **P4-2 progress (2026-12-04):** X-Road, OpenHIE/OpenHIM, direct FHIR, API gateway and broker options
 compared against exchange, identity and consent requirements. No option is mandatory and none was
 deployed; operational cost and healthcare precedent remain open.

@@ -830,7 +830,8 @@
       "consent-23q4",
       "consent-23q4.1",
       "consent-development"
-    ]
+    ],
+    "profile_document": "docs/profiles/consent.md"
   },
   {
     "id": "govstack-registries",
@@ -885,7 +886,8 @@
       "development",
       "registries-1.0",
       "registries-23q4"
-    ]
+    ],
+    "profile_document": "docs/profiles/registries.md"
   },
   {
     "id": "govstack-emarketplace",
@@ -1126,7 +1128,8 @@
       "identity-23q4",
       "identity-23q4.1",
       "identity-development"
-    ]
+    ],
+    "profile_document": "docs/profiles/identity.md"
   },
   {
     "id": "govstack-information-mediator",
@@ -1180,7 +1183,8 @@
       "mediator-1.0",
       "mediator-23q4",
       "mediator-development"
-    ]
+    ],
+    "profile_document": "docs/profiles/information-mediation.md"
   },
   {
     "id": "govstack-messaging",
