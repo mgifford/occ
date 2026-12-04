@@ -1,0 +1,70 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 640" width="1000" height="640" role="img" aria-labelledby="ac-title" aria-describedby="ac-desc" lang="en" xml:lang="en">
+<title id="ac-title">One clinical record, several access channels</title>
+<desc id="ac-desc">A person can reach care through a digital app, telephone, in-person or assisted desk, paper, or a community health worker. Each channel works with the same governed clinical record, so the information does not depend on one application. No channel is a precondition for essential care.</desc>
+<style>
+  .ac-bg{fill:#f7f8f4}.ac-card{fill:#ffffff;stroke:#8eb8a9}.ac-ink{fill:#142f39}.ac-muted{fill:#435e68}
+  .ac-accent{fill:#d6ed9a;stroke:#7d9c3f}.ac-warn{fill:#fff0ce;stroke:#c9a53d}.ac-line{stroke:#006c63}.ac-arrow{fill:#006c63}
+  @media (prefers-color-scheme: dark){
+    .ac-bg{fill:#0f171a}.ac-card{fill:#182327;stroke:#4f6b70}.ac-ink{fill:#e8f0ed}
+    .ac-muted{fill:#b6c7c2}.ac-accent{fill:#2f4a1f;stroke:#9ab86a}.ac-warn{fill:#3a2f18;stroke:#b99a48}
+    .ac-line{stroke:#6fd0c1}.ac-arrow{fill:#6fd0c1}
+  }
+  @media (forced-colors: active){
+    .ac-bg,.ac-card,.ac-accent,.ac-warn{fill:Canvas;stroke:CanvasText}.ac-ink,.ac-muted{fill:CanvasText}
+    .ac-line{stroke:CanvasText}.ac-arrow{fill:CanvasText}
+  }
+</style>
+<defs><marker id="ac-arrowhead" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path class="ac-arrow" d="M0 0 L10 5 L0 10 z"/></marker></defs>
+<rect class="ac-bg" x="1" y="1" width="998" height="638" rx="24" stroke="#c6d5d2" stroke-width="2"/>
+<g font-family="system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif">
+<text class="ac-ink" x="40" y="46" font-size="27" font-weight="750">One record, several ways in</text>
+<text class="ac-muted" x="40" y="76" font-size="15">No channel should be a precondition for essential care. The meaning stays the same when the route changes.</text>
+
+<rect class="ac-accent" x="350" y="250" width="300" height="120" rx="14" stroke-width="2"/>
+<text class="ac-ink" x="500" y="286" font-size="19" font-weight="750" text-anchor="middle">Governed clinical record</text>
+<text class="ac-ink" x="500" y="312" font-size="13" text-anchor="middle">openEHR · provenance · versioning</text>
+<text class="ac-muted" x="500" y="334" font-size="13" text-anchor="middle">same meaning through every channel</text>
+<text class="ac-muted" x="500" y="354" font-size="13" text-anchor="middle">access controls and audit</text>
+
+<rect class="ac-card" x="40" y="120" width="180" height="90" rx="10" stroke-width="2"/>
+<text class="ac-ink" x="130" y="150" font-size="15" font-weight="700" text-anchor="middle">Digital app</text>
+<text class="ac-muted" x="130" y="174" font-size="12" text-anchor="middle">portal or smartphone</text>
+<text class="ac-muted" x="130" y="194" font-size="12" text-anchor="middle">not assumed</text>
+<line class="ac-line" x1="220" y1="210" x2="356" y2="252" stroke-width="3" marker-end="url(#ac-arrowhead)"/>
+
+<rect class="ac-card" x="40" y="250" width="180" height="90" rx="10" stroke-width="2"/>
+<text class="ac-ink" x="130" y="280" font-size="15" font-weight="700" text-anchor="middle">Telephone</text>
+<text class="ac-muted" x="130" y="304" font-size="12" text-anchor="middle">call, confirm, discuss</text>
+<text class="ac-muted" x="130" y="324" font-size="12" text-anchor="middle">interpreter available</text>
+<line class="ac-line" x1="220" y1="295" x2="346" y2="295" stroke-width="3" marker-end="url(#ac-arrowhead)"/>
+
+<rect class="ac-card" x="40" y="380" width="180" height="90" rx="10" stroke-width="2"/>
+<text class="ac-ink" x="130" y="410" font-size="15" font-weight="700" text-anchor="middle">In person</text>
+<text class="ac-muted" x="130" y="434" font-size="12" text-anchor="middle">reception and assisted desk</text>
+<text class="ac-muted" x="130" y="454" font-size="12" text-anchor="middle">paper and large print</text>
+<line class="ac-line" x1="220" y1="420" x2="356" y2="350" stroke-width="3" marker-end="url(#ac-arrowhead)"/>
+
+<rect class="ac-card" x="780" y="120" width="180" height="90" rx="10" stroke-width="2"/>
+<text class="ac-ink" x="870" y="150" font-size="15" font-weight="700" text-anchor="middle">Community worker</text>
+<text class="ac-muted" x="870" y="174" font-size="12" text-anchor="middle">visit, offline recording</text>
+<text class="ac-muted" x="870" y="194" font-size="12" text-anchor="middle">shared device</text>
+<line class="ac-line" x1="780" y1="210" x2="644" y2="252" stroke-width="3" marker-end="url(#ac-arrowhead)"/>
+
+<rect class="ac-card" x="780" y="250" width="180" height="90" rx="10" stroke-width="2"/>
+<text class="ac-ink" x="870" y="280" font-size="15" font-weight="700" text-anchor="middle">Paper</text>
+<text class="ac-muted" x="870" y="304" font-size="12" text-anchor="middle">printed summary, letter</text>
+<text class="ac-muted" x="870" y="324" font-size="12" text-anchor="middle">and fallback form</text>
+<line class="ac-line" x1="780" y1="295" x2="654" y2="295" stroke-width="3" marker-end="url(#ac-arrowhead)"/>
+
+<rect class="ac-card" x="780" y="380" width="180" height="90" rx="10" stroke-width="2"/>
+<text class="ac-ink" x="870" y="410" font-size="15" font-weight="700" text-anchor="middle">Caregiver</text>
+<text class="ac-muted" x="870" y="434" font-size="12" text-anchor="middle">separate, scoped access</text>
+<text class="ac-muted" x="870" y="454" font-size="12" text-anchor="middle">revocable</text>
+<line class="ac-line" x1="780" y1="420" x2="644" y2="350" stroke-width="3" marker-end="url(#ac-arrowhead)"/>
+
+<rect class="ac-card" x="40" y="500" width="920" height="92" rx="12" stroke-width="2"/>
+<text class="ac-ink" x="500" y="530" font-size="16" font-weight="700" text-anchor="middle">The channel can change without changing the clinical meaning.</text>
+<text class="ac-muted" x="500" y="554" font-size="14" text-anchor="middle">Assisted and paper routes are not inferior versions of care; they are part of the same service.</text>
+<text class="ac-muted" x="500" y="576" font-size="14" text-anchor="middle">Accessibility, language and authentication must work on every route.</text>
+</g>
+</svg>

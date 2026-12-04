@@ -1,0 +1,87 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 620" width="1000" height="620" role="img" aria-labelledby="cor-title" aria-describedby="cor-desc" lang="en" xml:lang="en">
+<title id="cor-title">Correcting a clinical record without erasing history</title>
+<desc id="cor-desc">Five steps: a patient notices an error and submits an accessible request; an accountable clinician reviews it and accepts, declines or escalates with a reason; a new openEHR version is created while the earlier version and provenance remain; relevant downstream summaries are reconciled; the patient receives a plain-language outcome. Patients do not overwrite verified records, and unresolved disagreement is recorded.</desc>
+<style>
+  .cor-bg{fill:#f7f8f4}.cor-card{fill:#ffffff;stroke:#8eb8a9}.cor-ink{fill:#142f39}.cor-muted{fill:#435e68}
+  .cor-accent{fill:#d6ed9a;stroke:#7d9c3f}.cor-warn{fill:#fff0ce;stroke:#c9a53d}.cor-line{stroke:#006c63}.cor-arrow{fill:#006c63}
+  @media (prefers-color-scheme: dark){
+    .cor-bg{fill:#0f171a}.cor-card{fill:#182327;stroke:#4f6b70}.cor-ink{fill:#e8f0ed}
+    .cor-muted{fill:#b6c7c2}.cor-accent{fill:#2f4a1f;stroke:#9ab86a}.cor-warn{fill:#3a2f18;stroke:#b99a48}
+    .cor-line{stroke:#6fd0c1}.cor-arrow{fill:#6fd0c1}
+  }
+  @media (forced-colors: active){
+    .cor-bg,.cor-card,.cor-accent,.cor-warn{fill:Canvas;stroke:CanvasText}.cor-ink,.cor-muted{fill:CanvasText}
+    .cor-line{stroke:CanvasText}.cor-arrow{fill:CanvasText}
+  }
+</style>
+<defs><marker id="cor-arrowhead" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path class="cor-arrow" d="M0 0 L10 5 L0 10 z"/></marker></defs>
+<rect class="cor-bg" x="1" y="1" width="998" height="618" rx="24" stroke="#c6d5d2" stroke-width="2"/>
+<g font-family="system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif">
+<text class="cor-ink" x="40" y="46" font-size="27" font-weight="750">Correcting a record without erasing history</text>
+<text class="cor-muted" x="40" y="76" font-size="15">The patient can challenge inaccurate information. The institution remains accountable for a trustworthy record.</text>
+
+<rect class="cor-warn" x="30" y="120" width="170" height="200" rx="12" stroke-width="2"/>
+<text class="cor-ink" x="115" y="150" font-size="16" font-weight="750" text-anchor="middle">1. Notice</text>
+<text class="cor-ink" x="115" y="176" font-size="12" text-anchor="middle">person sees an error</text>
+<text class="cor-ink" x="115" y="196" font-size="12" text-anchor="middle">in their record</text>
+<text class="cor-muted" x="115" y="226" font-size="12" text-anchor="middle">accessible request:</text>
+<text class="cor-muted" x="115" y="246" font-size="12" text-anchor="middle">portal, phone, paper,</text>
+<text class="cor-muted" x="115" y="266" font-size="12" text-anchor="middle">or assisted service</text>
+<text class="cor-muted" x="115" y="296" font-size="12" text-anchor="middle">no medical detail in public</text>
+
+<line class="cor-line" x1="202" y1="220" x2="226" y2="220" stroke-width="3" marker-end="url(#cor-arrowhead)"/>
+
+<rect class="cor-card" x="232" y="120" width="170" height="200" rx="12" stroke-width="2"/>
+<text class="cor-ink" x="317" y="150" font-size="16" font-weight="750" text-anchor="middle">2. Review</text>
+<text class="cor-ink" x="317" y="176" font-size="12" text-anchor="middle">named clinician</text>
+<text class="cor-ink" x="317" y="196" font-size="12" text-anchor="middle">checks the request</text>
+<text class="cor-muted" x="317" y="226" font-size="12" text-anchor="middle">accept, decline or</text>
+<text class="cor-muted" x="317" y="246" font-size="12" text-anchor="middle">escalate with a reason</text>
+<text class="cor-muted" x="317" y="276" font-size="12" text-anchor="middle">reviewer and date</text>
+<text class="cor-muted" x="317" y="296" font-size="12" text-anchor="middle">recorded</text>
+
+<line class="cor-line" x1="404" y1="220" x2="428" y2="220" stroke-width="3" marker-end="url(#cor-arrowhead)"/>
+
+<rect class="cor-accent" x="434" y="120" width="170" height="200" rx="12" stroke-width="2"/>
+<text class="cor-ink" x="519" y="150" font-size="16" font-weight="750" text-anchor="middle">3. Version</text>
+<text class="cor-ink" x="519" y="176" font-size="12" text-anchor="middle">new openEHR version</text>
+<text class="cor-ink" x="519" y="196" font-size="12" text-anchor="middle">if accepted</text>
+<text class="cor-muted" x="519" y="226" font-size="12" text-anchor="middle">earlier version and</text>
+<text class="cor-muted" x="519" y="246" font-size="12" text-anchor="middle">provenance retained</text>
+<text class="cor-muted" x="519" y="276" font-size="12" text-anchor="middle">disagreement recorded</text>
+<text class="cor-muted" x="519" y="296" font-size="12" text-anchor="middle">not silently overwritten</text>
+
+<line class="cor-line" x1="606" y1="220" x2="630" y2="220" stroke-width="3" marker-end="url(#cor-arrowhead)"/>
+
+<rect class="cor-card" x="636" y="120" width="160" height="200" rx="12" stroke-width="2"/>
+<text class="cor-ink" x="716" y="150" font-size="16" font-weight="750" text-anchor="middle">4. Reconcile</text>
+<text class="cor-ink" x="716" y="176" font-size="12" text-anchor="middle">downstream summaries</text>
+<text class="cor-ink" x="716" y="196" font-size="12" text-anchor="middle">and recipients</text>
+<text class="cor-muted" x="716" y="226" font-size="12" text-anchor="middle">corrected result must</text>
+<text class="cor-muted" x="716" y="246" font-size="12" text-anchor="middle">not stay stale</text>
+<text class="cor-muted" x="716" y="276" font-size="12" text-anchor="middle">sync failures visible</text>
+<text class="cor-muted" x="716" y="296" font-size="12" text-anchor="middle">and retried</text>
+
+<line class="cor-line" x1="798" y1="220" x2="822" y2="220" stroke-width="3" marker-end="url(#cor-arrowhead)"/>
+
+<rect class="cor-accent" x="828" y="120" width="142" height="200" rx="12" stroke-width="2"/>
+<text class="cor-ink" x="899" y="150" font-size="16" font-weight="750" text-anchor="middle">5. Explain</text>
+<text class="cor-ink" x="899" y="176" font-size="12" text-anchor="middle">plain-language</text>
+<text class="cor-ink" x="899" y="196" font-size="12" text-anchor="middle">outcome</text>
+<text class="cor-muted" x="899" y="226" font-size="12" text-anchor="middle">what changed</text>
+<text class="cor-muted" x="899" y="246" font-size="12" text-anchor="middle">and why</text>
+<text class="cor-muted" x="899" y="276" font-size="12" text-anchor="middle">who to contact</text>
+<text class="cor-muted" x="899" y="296" font-size="12" text-anchor="middle">if unresolved</text>
+
+<rect class="cor-card" x="30" y="348" width="940" height="92" rx="12" stroke-width="2"/>
+<text class="cor-ink" x="500" y="380" font-size="16" font-weight="700" text-anchor="middle">Patients contribute information; they do not overwrite clinically verified records.</text>
+<text class="cor-muted" x="500" y="404" font-size="14" text-anchor="middle">A correction request is not the same as an amendment. The institution decides, explains and remains accountable.</text>
+<text class="cor-muted" x="500" y="426" font-size="14" text-anchor="middle">Accessibility: request and outcome available by phone, paper and assisted service as well as digital.</text>
+
+<rect class="cor-warn" x="30" y="458" width="940" height="110" rx="12" stroke-width="2"/>
+<text class="cor-ink" x="500" y="488" font-size="15" font-weight="650" text-anchor="middle">Failure states to design for</text>
+<text class="cor-ink" x="500" y="512" font-size="13" text-anchor="middle">unauthorised correction · concurrent update · duplicate request · wrong-patient match · stalled notification</text>
+<text class="cor-ink" x="500" y="534" font-size="13" text-anchor="middle">delayed downstream sync · disputed decision · access to historical versions</text>
+<text class="cor-muted" x="500" y="556" font-size="13" text-anchor="middle">Version history is necessary but not sufficient: resolution needs a named human process.</text>
+</g>
+</svg>
