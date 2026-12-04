@@ -40,6 +40,10 @@ and an assurance-page explanation are in place. The assessment collection remain
 real specification sections, while `askQuestion` timed out and no version manifest exists. OLN MCP manifest
 and sample records verified. Corpus map published at `docs/upstream/corpus-map.md`; OCC skills remain.
 
+**P2-4 progress (2026-12-04):** five OCC skills (architecture, GovStack alignment, software evaluation,
+conformance evidence, adoption planning) separated from upstream knowledge, with a manifest and
+untrusted-source boundary. Review and installation remain operator decisions.
+
 ## Phase 3 — demonstration and conformance
 
 | ID | Task | Depends on | Acceptance evidence |

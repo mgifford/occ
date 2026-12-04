@@ -1,0 +1,12 @@
+{
+  "schema_version": "1.0",
+  "status": "draft",
+  "reviewed": "2026-12-04",
+  "skills": [
+    {"id": "occ-architecture", "path": "skills/occ-architecture/SKILL.md", "purpose": "Apply OCC decisions and boundaries to new work.", "review": "draft"},
+    {"id": "govstack-alignment", "path": "skills/govstack-alignment/SKILL.md", "purpose": "Classify a capability as reuse, profile, extension, native, cross-cutting or research.", "review": "draft"},
+    {"id": "software-evaluation", "path": "skills/software-evaluation/SKILL.md", "purpose": "Verify and record a software implementation without overclaiming.", "review": "draft"},
+    {"id": "conformance-evidence", "path": "skills/conformance-evidence/SKILL.md", "purpose": "Map requirements to evidence tiers and record results.", "review": "draft"},
+    {"id": "adoption-planning", "path": "skills/adoption-planning/SKILL.md", "purpose": "Design an incremental pathway with validation and rollback.", "review": "draft"}
+  ]
+}

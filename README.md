@@ -62,6 +62,7 @@ It runs axe-core on every page in closed and expanded states, checks reflow at 3
 - `assets/illustrations/`: nine SVG diagrams. Their alt text, captions and text equivalents live in `data/illustrations.json`, which `tools/build.py` reads; edit the JSON rather than the generated HTML. Where a concept existed earlier as a CSS flow diagram, that simpler version is kept in a disclosure beneath the illustration.
 - `compare.html`: side-by-side comparison of three illustrations and their simplified flow diagrams. Linked from those disclosures; not part of the main navigation.
 - `docs/reference-implementations/`: EHRbase and DHIS2 reference-implementation notes. `demo/ehrbase-dhis2/`: the reproducible demonstrator, with the executed EHRbase run captured in `evidence/run.json`.
+- `skills/`: OCC-specific agent skills with a manifest and an explicit upstream trust boundary.
 - `docs/exchange/`: exchange-model assessment (X-Road, OpenHIE/OpenHIM and alternatives).
 - `docs/adr/`: architecture decision records. `docs/upstream/`: technical proposals, provenance, corpus map and questions for upstream communities. `docs/roadmap.md`: phased plan with dependencies and acceptance evidence.
 - `404.html`, `sitemap.xml` and `robots.txt`: GitHub Pages error page and discovery files. The 404 page uses absolute production URLs because it is served from arbitrary paths.

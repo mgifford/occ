@@ -50,6 +50,11 @@ locs={x or 'index.html' for x in re.findall(r'<loc>https://mgifford[.]github[.]i
 expected={p.name for p in pages if p.name!='404.html'}
 assert locs==expected, (sorted(expected-locs), sorted(locs-expected))
 assert (ROOT/'robots.txt').exists()
+skills=json.loads((ROOT/'skills/manifest.json').read_text())['skills']
+skill_ids={s['id'] for s in skills}
+assert len(skill_ids)==len(skills), 'duplicate skill id'
+for s in skills:
+    assert (ROOT/s['path']).exists(), s['path']
 from validate_catalogue import validate
 assert validate()
 print(f'{len(pages)} pages checked; {len(ids)} unique capabilities; {len(gaps["items"])} linked gaps; {len(art)} illustrations used once each. All local targets resolve.')
