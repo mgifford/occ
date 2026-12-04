@@ -80,7 +80,13 @@ for (const name of PAGES) {
       .map(x => ({ tag: x.el.tagName.toLowerCase(), cls: String(x.el.className || '').slice(0, 60),
                    right: Math.round(x.r.right), width: Math.round(x.r.width),
                    text: (x.el.textContent || '').trim().replace(/\s+/g, ' ').slice(0, 50) }));
-    return { innerWidth: vw, scrollWidth: html.scrollWidth, overflow: html.scrollWidth - vw, offenders };
+    const wide = [...document.querySelectorAll('*')].map(el => ({ el, sw: el.scrollWidth, cw: el.clientWidth }))
+      .filter(x => x.cw > 0 && x.sw > x.cw + 1)
+      .sort((a, b) => b.sw - a.sw).slice(0, 5)
+      .map(x => ({ tag: x.el.tagName.toLowerCase(), cls: String(x.el.className || '').slice(0, 50),
+                   scrollWidth: x.sw, clientWidth: x.cw, overflowX: getComputedStyle(x.el).overflowX,
+                   text: (x.el.textContent || '').trim().replace(/\s+/g, ' ').slice(0, 40) }));
+    return { innerWidth: vw, scrollWidth: html.scrollWidth, overflow: html.scrollWidth - vw, offenders, wide };
   });
   entry.reflowOpen = await measure();
   await page.$$eval('details', ds => ds.forEach(d => { d.open = false; }));
@@ -137,6 +143,7 @@ for (const name of PAGES) {
   if (reflowBad) {
     console.log(`   reflow (closed): page is ${entry.reflow.overflow}px wider than a 320px viewport`);
     for (const o of entry.reflow.offenders) console.log(`      <${o.tag} class="${o.cls}"> right=${o.right} width=${o.width} "${o.text}"`);
+    for (const o of entry.reflow.wide) console.log(`      wide <${o.tag} class="${o.cls}"> scroll=${o.scrollWidth} client=${o.clientWidth} overflow-x=${o.overflowX} "${o.text}"`);
   }
   if (entry.reflowOpen.overflow > 1) {
     console.log(`   reflow (disclosures open): ${entry.reflowOpen.overflow}px overflow`);
