@@ -95,3 +95,23 @@
   .diagram { background: #ffffff; color: #142f39; border-color: #c6d5d2; }
   .diagram figcaption { color: #435e68; }
 }
+
+/* Dark mode phase 1 corrections: remaining literal light surfaces. */
+@media (prefers-color-scheme: dark) {
+  .steps li, .config-form, .choice-list li, .federation-node, .block-card, .scenario {
+    background: var(--white);
+    color: var(--ink);
+    border-color: var(--line);
+  }
+  th { background: #223236; color: var(--ink); }
+  td { color: var(--ink); }
+  .tablewrap table { background: var(--white); }
+  .diagram-block, .diagram-block.light, .stack-layer { color: #142f39; }
+  .diagram-block.light, .stack-layer { background: #ffffff; }
+  .diagram-block.shared { background: #cfe89a; color: #142f39; }
+  .diagram-block.dark { background: #204c58; color: #ffffff; }
+  .diagram-block { background: #e2f1eb; border-color: #8eb8a9; }
+  .hero .diagram { background: #173f4a; color: #ffffff; }
+  .hero .btn:hover { background: #cfe89a; color: #08110f; }
+  .card .small, .card .reqs, .path-card .small { color: var(--muted); }
+}
