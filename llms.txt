@@ -13,6 +13,7 @@
 - [OCC skills](skills/README.md): Operational instructions for architecture, GovStack alignment, software evaluation, evidence and adoption; upstream text is not reproduced.
 - [Healthcare profiles](docs/profiles/README.md): Added clinical constraints for identity, consent, registries and information mediation.
 - [Exchange models](docs/exchange/alternatives.md): Requirements comparison of X-Road, OpenHIE/OpenHIM and alternatives; no mandatory product.
+- [Governance](GOVERNANCE.md) and [upstream collaboration proposals](docs/upstream/collaboration.md): Decision paths and issue-ready community asks.
 - [Corpus map](docs/upstream/corpus-map.md): authoritative sources, verified MCP interfaces, versioning limits and access policy.
 - [GovStack provenance](docs/upstream/govstack-provenance.md): verified variant paths and the decision not to invent versions.
 - [EHRbase reference note](docs/reference-implementations/ehrbase.md) and [DHIS2 reference note](docs/reference-implementations/dhis2.md): verified facts, limitations and execution status.
