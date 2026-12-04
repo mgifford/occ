@@ -31,6 +31,22 @@ The phases are a map, not a queue. This is the recommended order when capacity i
 - Multilingual string extraction before the homepage and journeys stop changing.
 - More architecture diagrams while the patient-facing explanation is still being rewritten.
 
+## Issue map
+
+Phases are numbered for stable references, but the work is organised around the problem it addresses.
+
+| Issue | Who feels it | Work | Phase |
+| --- | --- | --- | --- |
+| Repeated history and fragmented portals | Patients, caregivers, clinicians | Patient-first homepage, reuse requirement, burden measure | 8, 5 |
+| Referral uncertainty and lost follow-up | Patients, referring clinicians | Traceable referral ownership and status; journey C | 8 |
+| Results without review or explanation | Patients, clinicians | Result status, contact route, correction; journey D | 8 |
+| Caregiver access and coercion risk | Patients, caregivers | Separate scoped credentials, revocation; journey E | 8 |
+| Digital exclusion and offline care | Rural, disabled, older, low-income people | Assisted route, offline journey, accessibility tests | 8, 6 |
+| Clinical meaning and terminology licensing | Patients, institutions, vendors | Terminology profile, OCL/Snowstorm evidence, licensing | 7 |
+| Unverified interoperability claims | Procurers, clinicians, patients | DHIS2, terminology and integration tests | 3, 7 |
+| Institutional adoption and procurement | Governments, institutions | Procurement, change plan, patient criteria | 5, 8 |
+| Platform accessibility and language | Disabled people, language minorities | Dark-mode SVG phase 2, multilingual implementation | 6 |
+
 ## Status at a glance
 
 | Phase | State | Next |
@@ -164,9 +180,7 @@ has been completed.
 | PE-4 | Illustrations A–D and a synthetic static prototype | PE-2, PE-3 | Accessible SVG with text equivalents; prototype uses synthetic data, shows uncertainty and failure states, and is usable without JavaScript |
 | PE-5 | Participation and patient-oriented evaluation | PE-1, PE-3 | Patients and caregivers review before design freeze; burden and experience measures have a baseline, not invented targets |
 
-**PE progress (2026-12-04):** evidence note, audit, charter and burden method drafted. Homepage and
-journeys are not yet changed; no patient or caregiver has been consulted. No outcome or burden result
-is claimed.
+**PE progress (2026-12-04):** evidence note, audit, charter and burden method drafted; patient-first homepage, four structured journeys, eight patient requirements and five patient gaps added. No patient or caregiver has been consulted and no outcome or burden result is claimed. Illustrations and the synthetic prototype remain.
 
 ## Cross-cutting
 
