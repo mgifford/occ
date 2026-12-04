@@ -1,6 +1,6 @@
 # Healthcare profiles
 
-Four GovStack building blocks need healthcare-specific constraints before clinical use. These notes
+Four GovStack building blocks and the terminology layer need healthcare-specific constraints before clinical use. These notes
 record what the upstream specification covers, what OCC adds, and what should be contributed upstream.
 
 | Profile | Upstream block | OCC requirements |
@@ -9,6 +9,7 @@ record what the upstream specification covers, what OCC adds, and what should be
 | [Consent](consent.md) | `govstack-consent` | `OCC-GOVSTACK-CONSENT-R001` |
 | [Registries](registries.md) | `govstack-registries` | `OCC-GOVSTACK-REGISTRIES-R001`, `OCC-REGISTRY-R001`, `OCC-FACILITY-R001` |
 | [Information mediation](information-mediation.md) | `govstack-information-mediator` | `OCC-GOVSTACK-INFORMATION-MEDIATOR-R001`, `OCC-EXCHANGE-R001` |
+| [Terminology](terminology.md) | `terminology` (SNOMED CT, LOINC, UCUM, ICD) | `OCC-TERMINOLOGY-R001`, `OCC-TERMINOLOGY-R002`, `OCC-TERMINOLOGY-R003` |
 
 ## Method
 

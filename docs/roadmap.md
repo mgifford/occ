@@ -20,6 +20,7 @@ The brief covers several phases. This roadmap keeps work reviewable: each item i
 | X Diagrams | 9 of 10 produced (diagram 6 covered by an existing illustration) | All accounted for; human visual review later |
 | X Licences/registry | 5 resolved, 8 parked | Verify registry listings |
 | X Manual AT | Not started | Needs a person and assistive technology |
+| 7 Terminology | T1 knowledge started | Capability spec, demo and comparison |
 
 ## Phase 6 — inclusive presentation
 
@@ -29,6 +30,19 @@ The brief covers several phases. This roadmap keeps work reviewable: each item i
 | P6-2 | Multilingual publishing | P6-1 content model | ADR, message catalogue, one reviewed pilot locale, accessible switcher, hreflang and locale sitemap |
 
 **P6 progress (2026-12-04):** dark-mode and multilingual ADRs written. Implementation not started; SVG theming and string extraction are the main costs.
+
+## Phase 7 — terminology and semantic interoperability
+
+| ID | Task | Depends on | Acceptance evidence |
+| --- | --- | --- | --- |
+| T1 | Terminology knowledge, records and public explanation | — | Verified OCL and Snowstorm records, licensing note, profile and public sections; no conformance claimed |
+| T2 | Capability specification, governance and fixtures | T1 | Minimum/optional profiles, binding lifecycle, test fixtures and acceptance criteria |
+| T3 | Reproducible terminology demonstration | T2 | Licensed or synthetic fixture, executed operations, versions and failures recorded in assessments |
+| T4 | OCL and Snowstorm comparison | T3 | Same edition and value sets; equivalent, different, incompatible or inconclusive recorded |
+| T5 | Integrated clinical journey | T3, P3-2 | EHRbase observations, FHIR exchange and DHIS2 aggregate with terminology evidence |
+| T6 | Upstream collaboration and procurement | T1-T5 | Reviewable upstream questions and functional procurement clauses |
+
+**T1 progress (2026-12-04):** OCL and Snowstorm records verified from upstream repositories and licence files; licensing evidence, terminology profile, procurement guidance and demonstrator plan added. No terminology service has been deployed and no OCC test has been executed. Illustrations and the static comparison remain outstanding.
 
 ## Phase 1 — architectural foundation
 

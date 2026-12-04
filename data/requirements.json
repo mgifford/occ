@@ -76,14 +76,14 @@
       "block_id": "terminology",
       "type": "normative",
       "status": "proposed",
-      "statement": "Terminology content licensing shall be verified per edition before deployment, and content shall not be redistributed without rights.",
-      "rationale": "SNOMED CT and other code systems carry separate content licences.",
+      "statement": "Terminology content licensing shall be verified per code system, edition and territory before deployment, and content shall not be hosted, redistributed, translated or published without the applicable rights.",
+      "rationale": "SNOMED CT, GPS, LOINC, ICD and local dictionaries carry different rights; a software licence does not grant content rights.",
       "source": {
         "kind": "occ",
         "reference": "README.md#evidence-policy"
       },
       "why_occ_specific": "Software licensing does not establish terminology content rights.",
-      "verification": "Licence record per edition with territory and distribution constraints."
+      "verification": "Licence record per edition with territory, rights checklist, Statement of Usage obligations and public-demo approval."
     },
     {
       "id": "OCC-POPULATION-R001",
@@ -350,6 +350,34 @@
       },
       "why_occ_specific": "SMART Health Links assume a device; equity requires a non-digital route.",
       "verification": "Service test with a printed card and an assisted desk, including error recovery."
+    },
+    {
+      "id": "OCC-TERMINOLOGY-R002",
+      "block_id": "terminology",
+      "type": "normative",
+      "status": "proposed",
+      "statement": "Clinical records shall retain the terminology identifier, code system, edition or version and the display term as recorded; a later release shall not silently rewrite historical meaning.",
+      "rationale": "Display terms change, concepts become inactive and national editions differ; the record must explain what was recorded at the time.",
+      "source": {
+        "kind": "occ",
+        "reference": "docs/profiles/terminology.md"
+      },
+      "why_occ_specific": "Content servers evolve independently of the clinical record, so historical binding is an OCC requirement.",
+      "verification": "Fixture with a release change: historical code, version and display remain unchanged, with the mapping or deprecation recorded."
+    },
+    {
+      "id": "OCC-TERMINOLOGY-R003",
+      "block_id": "terminology",
+      "type": "normative",
+      "status": "proposed",
+      "statement": "Clinical workflows shall degrade safely when a terminology service is unavailable, using licensed cached bindings or explicit unknown states, without inventing codes or silently blocking urgent care.",
+      "rationale": "A remote terminology service is not the record; outages must not become clinical failures or fabricated data.",
+      "source": {
+        "kind": "occ",
+        "reference": "docs/profiles/terminology.md"
+      },
+      "why_occ_specific": "FHIR terminology interfaces define operations, not clinical failure semantics.",
+      "verification": "Simulated outage test with documented fallback, audit and no invented or silently substituted code."
     }
   ]
 }
