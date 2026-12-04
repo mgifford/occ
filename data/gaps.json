@@ -206,6 +206,95 @@
       "why": "Unknown licensing prevents open-source classification and may hide commercial editions, content restrictions or source-available terms.",
       "deliverable": "A verified licence per record, or a dated backlog entry naming what was checked and the next action. Do not infer a licence from a repository badge.",
       "proof": "Each unknown record has a dated backlog entry and remains outside the verified open-source filter; no record is removed without a recorded reason."
+    },
+    {
+      "id": "G15",
+      "name": "Referral accountability and visible status",
+      "priority": "Implementation prerequisite",
+      "blocks": [
+        "workflow",
+        "exchange",
+        "lhr"
+      ],
+      "why": "A referral can be sent successfully and still be lost, unowned or invisible to the patient.",
+      "deliverable": "Referrals with an accountable owner, traceable status, escalation route and return of information.",
+      "proof": "End-to-end referral test including no-response escalation."
+    },
+    {
+      "id": "G16",
+      "name": "Result follow-up and understandable presentation",
+      "priority": "Implementation prerequisite",
+      "blocks": [
+        "lhr",
+        "workspace",
+        "terminology"
+      ],
+      "why": "A result in a portal does not show whether a clinician reviewed it or who acts next.",
+      "deliverable": "Review status, plain-language presentation, contact route and correction handling.",
+      "proof": "Result usability test with patients; critical-result escalation exercise."
+    },
+    {
+      "id": "G17",
+      "name": "Caregiver delegation and revocation",
+      "priority": "Implementation prerequisite",
+      "blocks": [
+        "govstack-consent",
+        "identity"
+      ],
+      "why": "Sharing credentials is unsafe; proxy access must be scoped, lawful and revocable.",
+      "deliverable": "Separate proxy identity, granular scope, expiry, revocation and transition for children.",
+      "proof": "Proxy access test including coercion and unauthorised denial."
+    },
+    {
+      "id": "G18",
+      "name": "Patient and caregiver burden",
+      "priority": "First demonstrator",
+      "blocks": [
+        "workspace",
+        "offline",
+        "exchange"
+      ],
+      "why": "Digital tools can move work to patients and caregivers rather than reducing it.",
+      "deliverable": "A burden baseline covering time, steps, cost, anxiety and accessibility.",
+      "proof": "Measured before/after comparison for intake, referral and results."
+    },
+    {
+      "id": "G19",
+      "name": "Correction and access transparency",
+      "priority": "Implementation prerequisite",
+      "blocks": [
+        "lhr",
+        "govstack-consent"
+      ],
+      "why": "People need to correct errors and see who accessed their information.",
+      "deliverable": "Traceable correction requests and an access-history view.",
+      "proof": "Correction and access-history workflow test."
+    },
+    {
+      "id": "G20",
+      "name": "Patient-reported information and channel equivalence",
+      "priority": "First demonstrator",
+      "blocks": [
+        "lhr",
+        "terminology",
+        "workspace"
+      ],
+      "why": "Patient-reported data collected through self-report, assisted or offline channels may not be equivalent or comparable.",
+      "deliverable": "A governed model, provenance for collection method and language, and evidence about channel differences.",
+      "proof": "Same instrument captured through two channels, with provenance and a documented equivalence position."
+    },
+    {
+      "id": "G21",
+      "name": "Correction propagation and outstanding actions",
+      "priority": "Implementation prerequisite",
+      "blocks": [
+        "lhr",
+        "exchange",
+        "workflow"
+      ],
+      "why": "A corrected record may remain stale in downstream summaries and outstanding clinical actions can be lost during replacement.",
+      "deliverable": "Correction propagation rules, accountable owners and reconciliation of outstanding actions across systems.",
+      "proof": "Corrected result reaches recipients; an outstanding referral survives component replacement."
     }
   ]
 }

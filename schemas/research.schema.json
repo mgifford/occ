@@ -1,0 +1,30 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "OCC research evidence record",
+  "type": "object",
+  "required": ["id", "title", "published", "authors", "organization", "url", "methodology", "geography", "findings", "limitations", "occ_relevance", "review_status", "verified_at"],
+  "properties": {
+    "id": {"type": "string", "pattern": "^[a-z0-9][a-z0-9-]*$"},
+    "title": {"type": "string", "minLength": 1},
+    "published": {"type": "string"},
+    "authors": {"type": "string"},
+    "organization": {"type": "string"},
+    "url": {"type": "string", "format": "uri"},
+    "doi": {"type": ["string", "null"]},
+    "methodology": {"type": "string"},
+    "geography": {"type": "string"},
+    "population": {"type": "string"},
+    "findings": {"type": "array", "items": {"type": "string"}},
+    "quantitative": {"type": "array", "items": {"type": "string"}},
+    "limitations": {"type": "array", "items": {"type": "string"}},
+    "occ_relevance": {"type": "array", "items": {"type": "string"}},
+    "counterevidence": {"type": "array", "items": {"type": "string"}},
+    "journeys": {"type": "array", "items": {"type": "string"}},
+    "blocks": {"type": "array", "items": {"type": "string"}},
+    "requirements": {"type": "array", "items": {"type": "string"}},
+    "gaps": {"type": "array", "items": {"type": "string"}},
+    "review_status": {"enum": ["proposed", "reviewed"]},
+    "verified_at": {"type": "string", "format": "date"}
+  },
+  "additionalProperties": false
+}
