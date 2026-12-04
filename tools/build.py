@@ -272,13 +272,45 @@ page('software.html', 'Software catalogue',
 
 
 # Sandbox
-scenarios=[('record','openEHR repository implementation','Same required openEHR clinical model, independent repository products','EHRbase','CaboLabs EHRServer','Pinned openEHR REST, RM, ADL/OPT and AQL; same approved models and terminology bindings','Compare validated templates and AQL results; preserve version history, composition identity and provenance; verify migration and rollback.','Candidate replacement only. Swap repository products, never the openEHR clinical foundation. API versions and full-history migration may differ.'),('fhir','FHIR service','One FHIR exchange profile, two servers; openEHR remains the clinical foundation','HAPI FHIR','Medplum','Pinned FHIR version, profile and CapabilityStatement','Run read/search/transaction tests with the same synthetic referral and observation; verify authorization, extensions and supported operations.','Candidate replacement only. Server capabilities, search behaviour and operational features differ.'),('terminology','Terminology server','Same licensed SNOMED CT edition and bindings, independent services','Snowstorm','Open Concept Lab','FHIR terminology operations and identical licensed SNOMED CT editions, extensions and other required code-system releases','Check $lookup, $validate-code and $expand outputs, versioning, filters and local language handling.','Overlap in operations, not full interchangeability. Keep clinical codes and meaning; verify legal access to content and licences.'),('identity','Identity provider','Same application sign-in, different providers','Keycloak','Authentik','OIDC discovery, token claims, OAuth flow and client registration','Test sign-in, token validation, expiry, role mappings, revocation and logout. Test clinical authorization separately.','Protocol-level candidate. A login provider does not enforce health-data permissions.'),('ai','Optional inference','Same bounded assistance task, alternate runtime','llama.cpp','LocalAI','Pinned inference API and structured output schema; scoped tools','Run the same evidence-grounded summarization and abstention fixtures; test forbidden access, leakage and resources. Disable AI entirely.','Inference interface compatibility is not model equivalence or clinical approval.')]
-scenario_json=[{'id':id,'title':title,'context':context,'options':[a,b]+(['No AI'] if id=='ai' else []),'contract':contract,'test':test,'warning':warn} for id,title,context,a,b,contract,test,warn in scenarios]
+SCENARIO_DEFS = [
+    ('record', 'openEHR repository implementation', 'lhr', 'ehrbase', 'cabolabs-ehrserver',
+     'Same required openEHR clinical model, independent repository products',
+     'Candidate replacement only. Swap repository products, never the openEHR clinical foundation. API versions and full-history migration may differ.'),
+    ('fhir', 'FHIR service', 'exchange', 'hapi-fhir', 'medplum',
+     'One FHIR exchange profile, two servers; openEHR remains the clinical foundation',
+     'Candidate replacement only. Server capabilities, search behaviour and operational features differ.'),
+    ('terminology', 'Terminology server', 'terminology', 'snowstorm', 'open-concept-lab',
+     'Same licensed SNOMED CT edition and bindings, independent services',
+     'Overlap in operations, not full interchangeability. Keep clinical codes and meaning; verify legal access to content and licences.'),
+    ('identity', 'Identity provider', 'identity', 'keycloak', 'authentik',
+     'Same application sign-in, different providers',
+     'Protocol-level candidate. A login provider does not enforce health-data permissions.'),
+    ('ai', 'Optional inference', 'ai', 'llama-cpp', 'localai',
+     'Same bounded assistance task, alternate runtime',
+     'Inference interface compatibility is not model equivalence or clinical approval.'),
+]
+scenario_json = []
+for sid, title, block_id, before_id, after_id, context, warn in SCENARIO_DEFS:
+    b = BLOCKS_BY_ID[block_id]
+    scenario_json.append({
+        'id': sid, 'title': title, 'context': context,
+        'options': [SOFTWARE_BY_ID[before_id]['name'], SOFTWARE_BY_ID[after_id]['name']] + (['No AI'] if sid == 'ai' else []),
+        'contract': b['capability_contract'], 'test': b['acceptance_tests'][0], 'warning': warn,
+        'block_id': block_id, 'before_id': before_id, 'after_id': after_id,
+        'relationship': 'supporting-component' if sid == 'ai' else 'same-capability',
+        'evidence_ids': [],
+    })
+scenarios = [(x['id'], x['title'], x['context'], x['options'][0], x['options'][1],
+              x['contract'], x['test'], x['warning']) for x in scenario_json]
 (ROOT/'data/scenarios.json').write_text(json.dumps({'status':'illustrative-unvalidated','foundation':FOUNDATION,'scenarios':scenario_json},indent=2)+'\n')
 static_cards=[]
 # Static examples are available without scripts.
-for sid,title,context,a,b,contract,test,warn in scenarios:
-    static_cards.append(card(e(title),f'<p>{e(context)}</p>'+figure('<div class="diagram-grid two">'+block(a,'Implementation A')+block(b,'Implementation B')+'</div>'+arrow()+block('Shared contract',contract),'Candidate comparison, not a validated swap.')+f'<p><strong>Verification:</strong> {e(test)}</p><p class="small">{e(warn)}</p>'))
+for x in scenario_json:
+    a, b = x['options'][0], x['options'][1]
+    provenance = (f'<p class="small">Block: {link("building-blocks.html#" + x["block_id"], BLOCKS_BY_ID[x["block_id"]]["name"])} · '
+                  f'Software: {link("software.html#" + x["before_id"], a)} vs {link("software.html#" + x["after_id"], b)} · '
+                  f'Evidence: none recorded.</p>')
+    static_cards.append(card(e(x['title']),f'<p>{e(x["context"])}</p>'+figure('<div class="diagram-grid two">'+block(a,'Implementation A')+block(b,'Implementation B')+'</div>'+arrow()+block('Shared contract',x['contract']),'Candidate comparison, not a validated swap.')+f'<p><strong>Verification:</strong> {e(x["test"])}</p><p class="small">{e(x["warning"])}</p>'+provenance))
 opts=''.join(f'<option value="{x["id"]}">{e(x["title"])}</option>' for x in scenario_json)
 encoded_scenarios=json.dumps(scenario_json).replace('</','<\\/')
 config=f'''<div id="swap-interactive" hidden class="scenario"><form class="config-form" id="swap-form"><fieldset><legend>Choose a capability</legend><div class="field"><label for="scenario-select">Building block</label><select id="scenario-select">{opts}</select></div><div class="field"><label for="before-select">Original implementation</label><select id="before-select"></select></div><div class="field"><label for="after-select">Proposed replacement</label><select id="after-select"></select></div><button type="submit" class="btn">Compare replacement</button></fieldset></form><div class="config-output" id="swap-result"><div class="card"><h3 id="result-title">Proposed substitution</h3><div id="result-diagram"></div><p id="result-status" class="status-message" role="status"></p><h4>Interface to preserve</h4><p id="result-contract"></p><h4>Acceptance test</h4><p id="result-test"></p><h4>Known uncertainty</h4><p id="result-warning"></p><button class="btn secondary" id="export-plan" type="button">Download test plan (JSON)</button></div></div></div><script type="application/json" id="scenario-data">{encoded_scenarios}</script>'''

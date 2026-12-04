@@ -60,7 +60,7 @@ if (swap) {
     arrow.setAttribute('aria-hidden', 'true');
     diagram.replaceChildren(pair, arrow, node('Preserve the openEHR clinical foundation', 'Approved models, clinical meaning, terminology bindings and test fixtures'));
     document.querySelector('#result-title').textContent = s.title + ': proposed substitution';
-    status.textContent = valid ? 'Not tested. This is a candidate comparison, not a compatibility verdict.' : 'Select two different implementations to create a substitution plan.';
+    status.textContent = valid ? 'Not tested. No OCC assessment evidence exists for this pair; this is a candidate comparison, not a compatibility verdict.' : 'Select two different implementations to create a substitution plan.';
     document.querySelector('#result-contract').textContent = s.contract;
     document.querySelector('#result-test').textContent = s.test;
     document.querySelector('#result-warning').textContent = s.warning;
@@ -72,6 +72,8 @@ if (swap) {
       schema_version: '0.3.0', status: 'proposed-not-tested', capability: s.title,
       fixed_foundation: { clinical_information: 'openEHR', exchange: 'HL7 FHIR', clinical_terminology: 'SNOMED CT (licensed editions; other code systems as required)' },
       original: before.value, replacement: after.value, contract: s.contract,
+      block_id: s.block_id, before_software_id: s.before_id, after_software_id: s.after_id,
+      relationship: s.relationship, evidence_ids: s.evidence_ids,
       verification: document.querySelector('#result-test').textContent, limitation: s.warning,
       required_before_execution: ['Pin implementation and specification versions', 'Preserve approved openEHR models and clinical terminology bindings', 'Verify applicable terminology content licensing', 'Obtain synthetic fixtures', 'Agree clinical and security acceptance criteria', 'Identify assessor and rollback plan'], result: null
     } : null;
