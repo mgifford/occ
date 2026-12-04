@@ -63,8 +63,8 @@
         "Snowstorm",
         "Open Concept Lab"
       ],
-      "contract": "FHIR Terminology API, named operations ($lookup, $validate-code, $expand), pinned SNOMED CT editions, extensions and other code-system versions; applicable content licences.",
-      "test": "Run equivalent code lookups, expansion and validation on the same licensed terminology release; check language and version handling.",
+      "contract": "Minimum: code-system and version metadata, lookup, validate-code, value-set validation and expansion, stable stored identifiers and a documented outage fallback. Optional: subsumption, ECL, reference sets, translation, authoring and offline caching. Governance: edition approval, clinical review, deprecation, translation approval and audit. Licensed content: full SNOMED CT relationships and hierarchies; GPS does not include them.",
+      "test": "Run lookup, validate-code and expand on the same licensed edition and value sets through each candidate service; record versions and differences.",
       "warning": "Overlap in operations, not full interchangeability. Keep clinical codes and meaning; verify legal access to content and licences.",
       "block_id": "terminology",
       "before_id": "snowstorm",

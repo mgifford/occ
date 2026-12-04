@@ -14,6 +14,11 @@
 - [Healthcare profiles](docs/profiles/README.md): Added clinical constraints for identity, consent, registries and information mediation.
 - [Exchange models](docs/exchange/alternatives.md): Requirements comparison of X-Road, OpenHIE/OpenHIM and alternatives; no mandatory product.
 - [openEHR to IPS mapping](docs/research/openehr-fhir-ips-mapping.md): What an IPS summary preserves and loses.
+- [OCL reference note](docs/reference-implementations/open-concept-lab.md): MPL-2.0 with healthcare disclaimer; beta FHIR; integration unverified.
+- [Snowstorm reference note](docs/reference-implementations/snowstorm.md): Apache-2.0; read-only FHIR plus specialist SNOMED API; content separate.
+- [Terminology profile](docs/profiles/terminology.md): Responsibilities, capability tiers, OCL and Snowstorm comparison and failure handling.
+- [Terminology licensing](docs/research/terminology-licensing.md): SNOMED CT, GPS, OCL and Snowstorm rights, with unknown items marked.
+- [Terminology demonstrator plan](demo/terminology/README.md): Planned synthetic fixtures; no test executed.
 - [Licence backlog](docs/software/licence-backlog.md): Dated evidence for the eight records still unknown.
 - [Diagram plan](docs/diagrams/plan.md): Ten accessible diagrams; one produced.
 - [Kill the Clipboard research](docs/research/kill-the-clipboard.md): CMS QR/SMART Health Link sharing, hazards and OCC requirements.
