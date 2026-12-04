@@ -177,9 +177,9 @@
         "govstack-wallet",
         "govstack-workflow"
       ],
-      "why": "GovStack publishes multiple versions of each specification. OCC records the current page without asserting a version or maturity, which blocks precise conformance claims.",
-      "deliverable": "Per-block specification version, publication date, maturity and migration status, captured with a checked_at timestamp.",
-      "proof": "Every GovStack block has a non-null version and maturity, or an explicit decision that only an unversioned current page exists, with a review date."
+      "why": "GovStack publishes an unversioned current page and named variant paths, but no machine-readable per-block version, publication date or maturity manifest was found on 2026-12-04. OCC therefore cannot claim a precise specification version.",
+      "deliverable": "A GovStack-published version manifest or explicit version statement per block. Until then, OCC pins the current page at a checked_at date and lists the published variant paths.",
+      "proof": "Either each block records a verified version, date and maturity, or GovStack confirms that the unversioned current page is authoritative, with a review date."
     },
     {
       "id": "G14",

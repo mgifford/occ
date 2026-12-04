@@ -13,6 +13,7 @@
     "status": {"enum": ["required-foundation", "occ-proposed", "upstream-specification"]},
     "kind": {"enum": ["building-block", "shared-baseline"]},
     "classification": {"enum": ["direct-reuse", "healthcare-profile", "extension", "healthcare-native", "cross-cutting", "research"]},
+    "upstream_variants": {"type": "array", "items": {"type": "string"}},
     "purpose": {"type": "string", "minLength": 1},
     "capability_contract": {"type": ["string", "null"]},
     "acceptance_tests": {"type": "array", "items": {"type": "string"}},
