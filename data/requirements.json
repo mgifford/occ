@@ -350,6 +350,118 @@
       },
       "why_occ_specific": "SMART Health Links assume a device; equity requires a non-digital route.",
       "verification": "Service test with a printed card and an assisted desk, including error recovery."
+    },
+    {
+      "id": "OCC-PATIENT-R001",
+      "block_id": "workspace",
+      "type": "normative",
+      "status": "proposed",
+      "statement": "Essential care shall remain available through an assisted route without requiring a smartphone, a personal account, continuous connectivity or digital literacy.",
+      "rationale": "Digital participation must not become a precondition for care.",
+      "source": {
+        "kind": "occ",
+        "reference": "docs/adoption/patient-charter.md"
+      },
+      "why_occ_specific": "Patient experience is not covered by generic interoperability requirements.",
+      "verification": "OCC-ASSISTED-R001 fixture: complete intake and result discussion by phone or in person with no smartphone."
+    },
+    {
+      "id": "OCC-PATIENT-R002",
+      "block_id": "exchange",
+      "type": "normative",
+      "status": "proposed",
+      "statement": "Authorised clinical information shall be reused at intake where lawful and clinically appropriate; a person shall not be asked to repeat it solely because systems are not joined.",
+      "rationale": "Repeated history is a coordination failure and an avoidable burden.",
+      "source": {
+        "kind": "occ",
+        "reference": "docs/adoption/patient-charter.md"
+      },
+      "why_occ_specific": "Patient experience is not covered by generic interoperability requirements.",
+      "verification": "Comparative intake test: forms, time and repeated items with and without authorised reuse."
+    },
+    {
+      "id": "OCC-PATIENT-R003",
+      "block_id": "workflow",
+      "type": "normative",
+      "status": "proposed",
+      "statement": "Every referral shall have an accountable owner and a traceable status visible to the person and the referring team, with an escalation route when no response is received.",
+      "rationale": "A referral without ownership can delay diagnosis and leave the person chasing.",
+      "source": {
+        "kind": "occ",
+        "reference": "docs/adoption/patient-charter.md"
+      },
+      "why_occ_specific": "Patient experience is not covered by generic interoperability requirements.",
+      "verification": "End-to-end referral test: acknowledgement, acceptance, appointment, escalation and return of information."
+    },
+    {
+      "id": "OCC-PATIENT-R004",
+      "block_id": "lhr",
+      "type": "normative",
+      "status": "proposed",
+      "statement": "Results presented to patients shall show clinical review status, follow-up responsibility and a contact route; a portal entry shall not be treated as evidence that follow-up is complete.",
+      "rationale": "A visible result is not a reviewed result; false reassurance and missed follow-up are foreseeable harms.",
+      "source": {
+        "kind": "occ",
+        "reference": "docs/adoption/patient-charter.md"
+      },
+      "why_occ_specific": "Patient experience is not covered by generic interoperability requirements.",
+      "verification": "Result workflow test with unreviewed, reviewed and corrected results, including a critical-result escalation."
+    },
+    {
+      "id": "OCC-PATIENT-R005",
+      "block_id": "lhr",
+      "type": "normative",
+      "status": "proposed",
+      "statement": "Correction requests shall be traceable from request to decision, preserve prior versions and provenance, and record disagreement and downstream notification where appropriate.",
+      "rationale": "People must be able to challenge inaccurate information without losing the audit history.",
+      "source": {
+        "kind": "occ",
+        "reference": "docs/adoption/patient-charter.md"
+      },
+      "why_occ_specific": "Patient experience is not covered by generic interoperability requirements.",
+      "verification": "Correction workflow test: request, review, amendment, disagreement and downstream notification."
+    },
+    {
+      "id": "OCC-PATIENT-R006",
+      "block_id": "govstack-consent",
+      "type": "normative",
+      "status": "proposed",
+      "statement": "Caregivers shall receive separate, scoped and revocable credentials; a patient shall not be required to share their own credentials.",
+      "rationale": "Shared credentials remove the patient's control and make inappropriate access hard to detect.",
+      "source": {
+        "kind": "occ",
+        "reference": "docs/adoption/patient-charter.md"
+      },
+      "why_occ_specific": "Patient experience is not covered by generic interoperability requirements.",
+      "verification": "Proxy access test: scope, expiry, revocation, child-to-adult transition and unauthorised-access denial."
+    },
+    {
+      "id": "OCC-PATIENT-R007",
+      "block_id": "govstack-consent",
+      "type": "normative",
+      "status": "proposed",
+      "statement": "Where applicable, patients shall be able to see who accessed their information and how to report inappropriate access.",
+      "rationale": "Access transparency supports trust and accountability.",
+      "source": {
+        "kind": "occ",
+        "reference": "docs/adoption/patient-charter.md"
+      },
+      "why_occ_specific": "Patient experience is not covered by generic interoperability requirements.",
+      "verification": "Access-history view with purpose and time; report and response path."
+    },
+    {
+      "id": "OCC-PATIENT-R008",
+      "block_id": "lhr",
+      "type": "normative",
+      "status": "proposed",
+      "statement": "When digital systems are unavailable, a documented fallback shall preserve essential care and record reconciliation and outstanding actions.",
+      "rationale": "Outages must not become clinical failures or silent data loss.",
+      "source": {
+        "kind": "occ",
+        "reference": "docs/adoption/patient-charter.md"
+      },
+      "why_occ_specific": "Patient experience is not covered by generic interoperability requirements.",
+      "verification": "Outage exercise: manual fallback, later reconciliation, no duplicate or lost record."
     }
   ]
 }
