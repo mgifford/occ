@@ -29,7 +29,7 @@
     "who_components": 12,
     "software": 47,
     "assessments": 0,
-    "requirements": 23
+    "requirements": 25
   },
   "blocks": [
     {
@@ -1848,6 +1848,34 @@
       },
       "why_occ_specific": "Messaging specifications do not define clinical confidentiality, consent-aware delivery or accessibility.",
       "verification": "Message test covering consent withdrawal, language and a non-digital channel."
+    },
+    {
+      "id": "OCC-PATIENT-SHARE-R001",
+      "block_id": "workspace",
+      "type": "normative",
+      "status": "proposed",
+      "statement": "A patient-controlled share token shall be time-limited, purpose-bound, revocable and audited, and shall not grant standing access to the clinical record.",
+      "rationale": "A QR code or link is a bearer token; possession alone must not create durable access.",
+      "source": {
+        "kind": "occ",
+        "reference": "docs/research/kill-the-clipboard.md"
+      },
+      "why_occ_specific": "Upstream exchange standards define the token format, not the clinical consent, revocation and audit obligations.",
+      "verification": "Security test covering expiry, revocation, replay, screenshot reuse and audit entry."
+    },
+    {
+      "id": "OCC-PATIENT-SHARE-R002",
+      "block_id": "workspace",
+      "type": "normative",
+      "status": "proposed",
+      "statement": "Sharing shall offer an assisted or printed pathway that does not require a smartphone, camera or continuous connectivity.",
+      "rationale": "Patients without devices or connectivity must still be able to share and receive information.",
+      "source": {
+        "kind": "occ",
+        "reference": "docs/research/kill-the-clipboard.md"
+      },
+      "why_occ_specific": "SMART Health Links assume a device; equity requires a non-digital route.",
+      "verification": "Service test with a printed card and an assisted desk, including error recovery."
     }
   ],
   "assessments": [],
