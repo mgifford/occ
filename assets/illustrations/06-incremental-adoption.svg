@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 867" width="1000" height="867" role="img" aria-labelledby="06-incremental-adoption-title" aria-describedby="06-incremental-adoption-desc" lang="en" xml:lang="en">
+<title id="06-incremental-adoption-title">Start with one service. Expand when ready.</title>
+<desc id="06-incremental-adoption-desc">Four illustrative stages show a healthcare institution continuing to use its existing EHR, adding one bounded openEHR-backed service with validated exchange, adding more independent applications and gradually replacing components as evidence permits. Define the authoritative source for each information domain and preserve clinical continuity. Existing systems may remain in service. No single migration schedule or complete replacement is required.</desc>
+<defs><marker id="06-incremental-adoption-arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0 L10 5 L0 10 Z" fill="#006c63"/></marker><marker id="06-incremental-adoption-muted" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0 L10 5 L0 10 Z" fill="#435e68"/></marker><marker id="06-incremental-adoption-arr-start" viewBox="0 0 10 10" refX="1" refY="5" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto"><path d="M10 0 L0 5 L10 10 Z" fill="#006c63"/></marker><marker id="06-incremental-adoption-muted-start" viewBox="0 0 10 10" refX="1" refY="5" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto"><path d="M10 0 L0 5 L10 10 Z" fill="#435e68"/></marker></defs>
+<g font-family="system-ui, -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" shape-rendering="geometricPrecision">
+<rect x="1" y="1" width="998" height="865" rx="24" fill="#f7f8f4" stroke="#c6d5d2" stroke-width="2"/>
+<text x="36" y="39" font-size="15" font-weight="800" fill="#00534e" text-anchor="start"><tspan x="36" dy="0">06  /  INCREMENTAL ADOPTION</tspan></text>
+<text x="36" y="79" font-size="32" font-weight="750" fill="#142f39" text-anchor="start"><tspan x="36" dy="0">Start with one service. Expand when ready.</tspan></text>
+<text x="36" y="111" font-size="19" font-weight="400" fill="#435e68" text-anchor="start"><tspan x="36" dy="0">Keep existing investments. Make each new capability independently useful.</tspan></text>
+<circle cx="63" cy="175" r="24" fill="#006c63" stroke="none" stroke-width="2"/>
+<text x="63" y="183" font-size="24" font-weight="800" fill="#ffffff" text-anchor="middle"><tspan x="63" dy="0">1</tspan></text>
+<text x="101" y="170" font-size="24" font-weight="750" fill="#142f39" text-anchor="start"><tspan x="101" dy="0">Keep what works</tspan></text>
+<text x="101" y="196" font-size="17" font-weight="450" fill="#435e68" text-anchor="start"><tspan x="101" dy="0">Existing EHR and clinical applications continue.</tspan></text>
+<path d="M63 203 L63 297" fill="none" stroke="#435e68" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="5 5"/>
+<rect x="101" y="213" width="863" height="67" rx="12" fill="#ffffff" stroke="#c6d5d2" stroke-width="2"/>
+<g transform="translate(124 226) scale(0.875)" fill="none" stroke="#006c63" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+<rect x="5" y="6" width="38" height="29" rx="3"/><path d="M5 13h38M17 43h14m-7-8v8M12 25l5-5 5 5 8-8 6 5"/></g>
+<text x="187" y="254" font-size="24" font-weight="700" fill="#142f39" text-anchor="start"><tspan x="187" dy="0">Current systems</tspan></text>
+<circle cx="63" cy="344" r="24" fill="#006c63" stroke="none" stroke-width="2"/>
+<text x="63" y="352" font-size="24" font-weight="800" fill="#ffffff" text-anchor="middle"><tspan x="63" dy="0">2</tspan></text>
+<text x="101" y="339" font-size="24" font-weight="750" fill="#142f39" text-anchor="start"><tspan x="101" dy="0">Add a bounded service</tspan></text>
+<text x="101" y="365" font-size="17" font-weight="450" fill="#435e68" text-anchor="start"><tspan x="101" dy="0">Connect using authorized, validated exchange.</tspan></text>
+<path d="M63 372 L63 466" fill="none" stroke="#435e68" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="5 5"/>
+<rect x="101" y="382" width="270" height="46" rx="8" fill="#ffffff" stroke="#c6d5d2" stroke-width="2"/>
+<text x="236" y="411" font-size="20" font-weight="650" fill="#142f39" text-anchor="middle"><tspan x="236" dy="0">Existing EHR</tspan></text>
+<path d="M372 405 L405 405" fill="none" stroke="#006c63" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#06-incremental-adoption-arr)" marker-start="url(#06-incremental-adoption-arr-start)"/>
+<rect x="414" y="382" width="550" height="46" rx="8" fill="#e4eef6" stroke="#c6d5d2" stroke-width="2"/>
+<text x="689" y="411" font-size="21" font-weight="750" fill="#1d5272" text-anchor="middle"><tspan x="689" dy="0">New service</tspan></text>
+<path d="M689 428 L689 439" fill="none" stroke="#006c63" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#06-incremental-adoption-arr)"/>
+<rect x="414" y="445" width="550" height="28" rx="6" fill="#112f3b" stroke="#112f3b" stroke-width="2"/>
+<text x="689" y="465" font-size="17" font-weight="750" fill="#ffffff" text-anchor="middle"><tspan x="689" dy="0">openEHR clinical foundation</tspan></text>
+<circle cx="63" cy="513" r="24" fill="#006c63" stroke="none" stroke-width="2"/>
+<text x="63" y="521" font-size="24" font-weight="800" fill="#ffffff" text-anchor="middle"><tspan x="63" dy="0">3</tspan></text>
+<text x="101" y="508" font-size="24" font-weight="750" fill="#142f39" text-anchor="start"><tspan x="101" dy="0">Extend the clinical foundation</tspan></text>
+<text x="101" y="534" font-size="17" font-weight="450" fill="#435e68" text-anchor="start"><tspan x="101" dy="0">Add applications as needs and evidence justify.</tspan></text>
+<path d="M63 541 L63 635" fill="none" stroke="#435e68" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="5 5"/>
+<rect x="101" y="551" width="270" height="46" rx="8" fill="#ffffff" stroke="#c6d5d2" stroke-width="2"/>
+<text x="236" y="580" font-size="20" font-weight="650" fill="#142f39" text-anchor="middle"><tspan x="236" dy="0">Existing EHR</tspan></text>
+<path d="M372 574 L405 574" fill="none" stroke="#006c63" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#06-incremental-adoption-arr)" marker-start="url(#06-incremental-adoption-arr-start)"/>
+<rect x="414" y="551" width="550" height="46" rx="8" fill="#e4eef6" stroke="#c6d5d2" stroke-width="2"/>
+<text x="689" y="580" font-size="21" font-weight="750" fill="#1d5272" text-anchor="middle"><tspan x="689" dy="0">Care apps + portal</tspan></text>
+<path d="M689 597 L689 608" fill="none" stroke="#006c63" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#06-incremental-adoption-arr)"/>
+<rect x="414" y="614" width="550" height="28" rx="6" fill="#112f3b" stroke="#112f3b" stroke-width="2"/>
+<text x="689" y="634" font-size="17" font-weight="750" fill="#ffffff" text-anchor="middle"><tspan x="689" dy="0">openEHR clinical foundation</tspan></text>
+<circle cx="63" cy="682" r="24" fill="#006c63" stroke="none" stroke-width="2"/>
+<text x="63" y="690" font-size="24" font-weight="800" fill="#ffffff" text-anchor="middle"><tspan x="63" dy="0">4</tspan></text>
+<text x="101" y="677" font-size="24" font-weight="750" fill="#142f39" text-anchor="start"><tspan x="101" dy="0">Replace selectively</tspan></text>
+<text x="101" y="703" font-size="17" font-weight="450" fill="#435e68" text-anchor="start"><tspan x="101" dy="0">Retain the clinical models and verify each change.</tspan></text>
+<rect x="101" y="720" width="270" height="46" rx="8" fill="#ffffff" stroke="#c6d5d2" stroke-width="2"/>
+<text x="236" y="749" font-size="20" font-weight="650" fill="#142f39" text-anchor="middle"><tspan x="236" dy="0">Keep or retire</tspan></text>
+<path d="M372 743 L405 743" fill="none" stroke="#006c63" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#06-incremental-adoption-arr)" marker-start="url(#06-incremental-adoption-arr-start)"/>
+<rect x="414" y="720" width="550" height="46" rx="8" fill="#e4eef6" stroke="#c6d5d2" stroke-width="2"/>
+<text x="689" y="749" font-size="21" font-weight="750" fill="#1d5272" text-anchor="middle"><tspan x="689" dy="0">Alternative components</tspan></text>
+<path d="M689 766 L689 777" fill="none" stroke="#006c63" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#06-incremental-adoption-arr)"/>
+<rect x="414" y="783" width="550" height="28" rx="6" fill="#112f3b" stroke="#112f3b" stroke-width="2"/>
+<text x="689" y="803" font-size="17" font-weight="750" fill="#ffffff" text-anchor="middle"><tspan x="689" dy="0">openEHR clinical foundation</tspan></text>
+<path d="M36 821 L964 821" fill="none" stroke="#c6d5d2" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="36" y="846" font-size="13" font-weight="750" fill="#00534e" text-anchor="start"><tspan x="36" dy="0">OCC  /  DISCUSSION DRAFT</tspan></text>
+<text x="964" y="846" font-size="13" font-weight="500" fill="#435e68" text-anchor="end"><tspan x="964" dy="0">Coexistence and migration depend on clinical and local validation.</tspan></text>
+</g>
+</svg>

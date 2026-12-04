@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 816" width="1000" height="816" role="img" aria-labelledby="04-component-substitution-title" aria-describedby="04-component-substitution-desc" lang="en" xml:lang="en">
+<title id="04-component-substitution-title">Change a component, preserve the clinical foundation</title>
+<desc id="04-component-substitution-desc">Two proposed substitution experiments. In experiment A, clinical application A is replaced with application B, while the same openEHR repository and clinical models remain. In experiment B, a FHIR service such as HAPI FHIR is compared with Medplum for a defined overlapping set of FHIR profiles and operations; the openEHR foundation remains unchanged. Both experiments require testing and may need adapters or configuration changes. Compare data, semantics, workflows, access controls, operational continuity and rollback; do not assume a drop-in replacement.</desc>
+<defs><marker id="04-component-substitution-arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0 L10 5 L0 10 Z" fill="#006c63"/></marker><marker id="04-component-substitution-muted" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0 L10 5 L0 10 Z" fill="#435e68"/></marker><marker id="04-component-substitution-arr-start" viewBox="0 0 10 10" refX="1" refY="5" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto"><path d="M10 0 L0 5 L10 10 Z" fill="#006c63"/></marker><marker id="04-component-substitution-muted-start" viewBox="0 0 10 10" refX="1" refY="5" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto"><path d="M10 0 L0 5 L10 10 Z" fill="#435e68"/></marker></defs>
+<g font-family="system-ui, -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" shape-rendering="geometricPrecision">
+<rect x="1" y="1" width="998" height="814" rx="24" fill="#f7f8f4" stroke="#c6d5d2" stroke-width="2"/>
+<text x="36" y="39" font-size="15" font-weight="800" fill="#00534e" text-anchor="start"><tspan x="36" dy="0">04  /  CONTINUING CHOICE</tspan></text>
+<text x="36" y="79" font-size="32" font-weight="750" fill="#142f39" text-anchor="start"><tspan x="36" dy="0">Change a component, preserve the foundation</tspan></text>
+<text x="36" y="111" font-size="19" font-weight="400" fill="#435e68" text-anchor="start"><tspan x="36" dy="0">A replacement is a claim to test, not a promise based on a shared standard.</tspan></text>
+<text x="36" y="154" font-size="16" font-weight="800" fill="#00534e" text-anchor="start"><tspan x="36" dy="0">EXPERIMENT A  /  CLINICAL APPLICATION</tspan></text>
+<rect x="36" y="169" width="432" height="156" rx="14" fill="#ffffff" stroke="#c6d5d2" stroke-width="2"/>
+<text x="54" y="198" font-size="18" font-weight="750" fill="#435e68" text-anchor="start"><tspan x="54" dy="0">Before</tspan></text>
+<rect x="54" y="211" width="396" height="52" rx="9" fill="#e4eef6" stroke="#c6d5d2" stroke-width="2"/>
+<g transform="translate(63 218) scale(0.75)" fill="none" stroke="#006c63" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+<rect x="5" y="6" width="38" height="29" rx="3"/><path d="M5 13h38M17 43h14m-7-8v8M12 25l5-5 5 5 8-8 6 5"/></g>
+<text x="114" y="245" font-size="24" font-weight="750" fill="#142f39" text-anchor="start"><tspan x="114" dy="0">Clinical application A</tspan></text>
+<text x="252" y="300" font-size="18" font-weight="500" fill="#435e68" text-anchor="middle"><tspan x="252" dy="0">Same required clinical interface</tspan></text>
+<rect x="532" y="169" width="432" height="156" rx="14" fill="#ffffff" stroke="#c6d5d2" stroke-width="2"/>
+<text x="550" y="198" font-size="18" font-weight="750" fill="#435e68" text-anchor="start"><tspan x="550" dy="0">After</tspan></text>
+<rect x="550" y="211" width="396" height="52" rx="9" fill="#dceee7" stroke="#c6d5d2" stroke-width="2"/>
+<g transform="translate(559 218) scale(0.75)" fill="none" stroke="#006c63" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+<rect x="5" y="6" width="38" height="29" rx="3"/><path d="M5 13h38M17 43h14m-7-8v8M12 25l5-5 5 5 8-8 6 5"/></g>
+<text x="610" y="245" font-size="24" font-weight="750" fill="#142f39" text-anchor="start"><tspan x="610" dy="0">Clinical application B</tspan></text>
+<text x="748" y="300" font-size="18" font-weight="500" fill="#435e68" text-anchor="middle"><tspan x="748" dy="0">Same required clinical interface</tspan></text>
+<g transform="translate(476 228) scale(1.0)" fill="none" stroke="#006c63" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+<path d="M6 15h35l-8-8M41 15l-8 8M42 33H7l8-8M7 33l8 8"/></g>
+<path d="M252 325 V343 H748 V325" fill="none" stroke="#006c63" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M500 343 L500 359" fill="none" stroke="#006c63" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#04-component-substitution-arr)"/>
+<rect x="36" y="369" width="928" height="65" rx="12" fill="#112f3b" stroke="#112f3b" stroke-width="2"/>
+<text x="500" y="397" font-size="25" font-weight="750" fill="#ffffff" text-anchor="middle"><tspan x="500" dy="0">Same openEHR repository and clinical models</tspan></text>
+<text x="500" y="419" font-size="16" font-weight="450" fill="#ffffff" text-anchor="middle"><tspan x="500" dy="0">Verify the required workflow, records and access control</tspan></text>
+<text x="36" y="473" font-size="16" font-weight="800" fill="#00534e" text-anchor="start"><tspan x="36" dy="0">EXPERIMENT B  /  FHIR SERVICE</tspan></text>
+<rect x="36" y="488" width="432" height="76" rx="12" fill="#e4eef6" stroke="#c6d5d2" stroke-width="2"/>
+<g transform="translate(56 502) scale(0.9166666666666666)" fill="none" stroke="#006c63" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+<path d="M14 4v12m20-12v12M9 16h30v7c0 8-5 13-15 13S9 31 9 23zM24 36v8"/></g>
+<text x="119" y="520" font-size="25" font-weight="750" fill="#142f39" text-anchor="start"><tspan x="119" dy="0">HAPI FHIR</tspan></text>
+<text x="119" y="544" font-size="17" font-weight="500" fill="#435e68" text-anchor="start"><tspan x="119" dy="0">Candidate implementation</tspan></text>
+<rect x="532" y="488" width="432" height="76" rx="12" fill="#dceee7" stroke="#c6d5d2" stroke-width="2"/>
+<g transform="translate(552 502) scale(0.9166666666666666)" fill="none" stroke="#006c63" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+<path d="M14 4v12m20-12v12M9 16h30v7c0 8-5 13-15 13S9 31 9 23zM24 36v8"/></g>
+<text x="615" y="520" font-size="25" font-weight="750" fill="#142f39" text-anchor="start"><tspan x="615" dy="0">Medplum</tspan></text>
+<text x="615" y="544" font-size="17" font-weight="500" fill="#435e68" text-anchor="start"><tspan x="615" dy="0">Candidate implementation</tspan></text>
+<g transform="translate(476 501) scale(1.0)" fill="none" stroke="#006c63" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+<path d="M6 15h35l-8-8M41 15l-8 8M42 33H7l8-8M7 33l8 8"/></g>
+<path d="M252 564 V581 H748 V564" fill="none" stroke="#006c63" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M500 581 L500 594" fill="none" stroke="#006c63" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#04-component-substitution-arr)"/>
+<rect x="36" y="605" width="928" height="54" rx="12" fill="#ffffff" stroke="#006c63" stroke-width="2"/>
+<text x="500" y="639" font-size="22" font-weight="750" fill="#00534e" text-anchor="middle"><tspan x="500" dy="0">Test the same FHIR profiles and required operations</tspan></text>
+<path d="M500 659 L500 681" fill="none" stroke="#006c63" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#04-component-substitution-arr)"/>
+<rect x="36" y="690" width="928" height="69" rx="12" fill="#112f3b" stroke="#112f3b" stroke-width="2"/>
+<text x="500" y="718" font-size="23" font-weight="750" fill="#ffffff" text-anchor="middle"><tspan x="500" dy="0">openEHR remains the clinical foundation</tspan></text>
+<text x="500" y="741" font-size="16" font-weight="450" fill="#ffffff" text-anchor="middle"><tspan x="500" dy="0">Mapping, security, data preservation and rollback still require verification</tspan></text>
+<path d="M36 770 L964 770" fill="none" stroke="#c6d5d2" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="36" y="795" font-size="13" font-weight="750" fill="#00534e" text-anchor="start"><tspan x="36" dy="0">OCC  /  DISCUSSION DRAFT</tspan></text>
+<text x="964" y="795" font-size="13" font-weight="500" fill="#435e68" text-anchor="end"><tspan x="964" dy="0">Candidate examples only; no tested compatibility is claimed.</tspan></text>
+</g>
+</svg>

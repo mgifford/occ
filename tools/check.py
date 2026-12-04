@@ -6,9 +6,10 @@ import json
 ROOT = Path(__file__).resolve().parents[1]
 class Check(HTMLParser):
     def __init__(self):
-        super().__init__(); self.ids=set(); self.links=[]; self.count={}; self.duplicates=[]
+        super().__init__(); self.ids=set(); self.links=[]; self.count={}; self.duplicates=[]; self.images=[]
     def handle_starttag(self, tag, attrs):
         attrs=dict(attrs); self.count[tag]=self.count.get(tag,0)+1
+        if tag=='img': self.images.append(attrs)
         if 'id' in attrs:
             if attrs['id'] in self.ids: self.duplicates.append(attrs['id'])
             self.ids.add(attrs['id'])
@@ -22,6 +23,11 @@ for p in sorted(ROOT.glob('*.html')):
     assert parser.count.get('main')==1, p
     assert 'main-content' in parser.ids, p
     assert not parser.duplicates, (p,parser.duplicates)
+    for img in parser.images:
+        assert 'alt' in img, (p.name,img.get('src'))
+        # The brand mark sits beside the visible wordmark, so it is decorative.
+        if img.get('src')!='assets/mark.svg':
+            assert img['alt'].strip(), (p.name,img.get('src'))
 for p,parser in pages.items():
     for href in parser.links:
         parts=urlsplit(href)
@@ -34,4 +40,10 @@ gaps=json.loads((ROOT/'data/gaps.json').read_text())
 ids={b['id'] for b in cat['blocks']}
 assert len(ids)==len(cat['blocks'])
 assert all(set(g['blocks'])<=ids for g in gaps['items'])
-print(f'{len(pages)} pages checked; {len(ids)} unique capabilities; {len(gaps["items"])} linked gaps. All local targets resolve.')
+art={f.name for f in (ROOT/'assets/illustrations').glob('*.svg')}
+used={Path(img['src']).name for parser in pages.values() for img in parser.images
+      if img.get('src','').startswith('assets/illustrations/')}
+assert art==used, (sorted(art-used), sorted(used-art))
+meta={i['file'] for i in json.loads((ROOT/'data/illustrations.json').read_text())}
+assert meta==art, (sorted(meta-art), sorted(art-meta))
+print(f'{len(pages)} pages checked; {len(ids)} unique capabilities; {len(gaps["items"])} linked gaps; {len(art)} illustrations used once each. All local targets resolve.')

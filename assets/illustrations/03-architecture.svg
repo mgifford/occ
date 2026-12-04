@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 858" width="1000" height="858" role="img" aria-labelledby="03-architecture-title" aria-describedby="03-architecture-desc" lang="en" xml:lang="en">
+<title id="03-architecture-title">An interoperable architecture, not a platform</title>
+<desc id="03-architecture-desc">At the top, people and care teams use replaceable applications. Applications may use openEHR APIs and AQL to access the required openEHR clinical information foundation, or use FHIR interfaces where appropriate. FHIR exchange connects authorized external and legacy systems through validated mappings. SNOMED CT and other applicable terminology support both the clinical models and exchanged information. Identity, access control, registries, hosting, audit, scheduling and other reusable supporting services operate across these boundaries. Optional AI consumes governed interfaces, not unrestricted records. The blocks are conceptual and their compatibility must be tested.</desc>
+<defs><marker id="03-architecture-arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0 L10 5 L0 10 Z" fill="#006c63"/></marker><marker id="03-architecture-muted" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0 L10 5 L0 10 Z" fill="#435e68"/></marker><marker id="03-architecture-arr-start" viewBox="0 0 10 10" refX="1" refY="5" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto"><path d="M10 0 L0 5 L10 10 Z" fill="#006c63"/></marker><marker id="03-architecture-muted-start" viewBox="0 0 10 10" refX="1" refY="5" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto"><path d="M10 0 L0 5 L10 10 Z" fill="#435e68"/></marker></defs>
+<g font-family="system-ui, -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" shape-rendering="geometricPrecision">
+<rect x="1" y="1" width="998" height="856" rx="24" fill="#f7f8f4" stroke="#c6d5d2" stroke-width="2"/>
+<text x="36" y="39" font-size="15" font-weight="800" fill="#00534e" text-anchor="start"><tspan x="36" dy="0">03  /  TECHNICAL ARCHITECTURE</tspan></text>
+<text x="36" y="79" font-size="32" font-weight="750" fill="#142f39" text-anchor="start"><tspan x="36" dy="0">An architecture, not a platform</tspan></text>
+<text x="36" y="111" font-size="19" font-weight="400" fill="#435e68" text-anchor="start"><tspan x="36" dy="0">Use each established standard for its strengths. Replace implementations, not meaning.</tspan></text>
+<rect x="245" y="135" width="510" height="66" rx="14" fill="#ffffff" stroke="#c6d5d2" stroke-width="2"/>
+<g transform="translate(265 149) scale(0.7916666666666666)" fill="none" stroke="#006c63" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+<circle cx="17" cy="12" r="6"/><circle cx="34" cy="16" r="5"/><path d="M5 39v-6c0-8 5-12 12-12s12 4 12 12v6m1-14c9-1 14 4 14 11v3"/></g>
+<text x="500" y="176" font-size="25" font-weight="750" fill="#142f39" text-anchor="middle"><tspan x="500" dy="0">People and healthcare teams</tspan></text>
+<path d="M500 201 L500 223" fill="none" stroke="#006c63" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#03-architecture-arr)" marker-start="url(#03-architecture-arr-start)"/>
+<rect x="36" y="233" width="650" height="132" rx="15" fill="#ffffff" stroke="#c6d5d2" stroke-width="2"/>
+<text x="55" y="261" font-size="21" font-weight="750" fill="#142f39" text-anchor="start"><tspan x="55" dy="0">Replaceable applications and services</tspan></text>
+<rect x="55" y="277" width="199" height="70" rx="9" fill="#f7f8f4" stroke="#c6d5d2" stroke-width="2"/>
+<text x="154.5" y="305" font-size="19" font-weight="650" fill="#142f39" text-anchor="middle"><tspan x="154.5" dy="0">Patient</tspan><tspan x="154.5" dy="22">interfaces</tspan></text>
+<rect x="261" y="277" width="199" height="70" rx="9" fill="#f7f8f4" stroke="#c6d5d2" stroke-width="2"/>
+<text x="360.5" y="305" font-size="19" font-weight="650" fill="#142f39" text-anchor="middle"><tspan x="360.5" dy="0">Clinical</tspan><tspan x="360.5" dy="22">workspaces</tspan></text>
+<rect x="467" y="277" width="199" height="70" rx="9" fill="#f7f8f4" stroke="#c6d5d2" stroke-width="2"/>
+<text x="566.5" y="305" font-size="19" font-weight="650" fill="#142f39" text-anchor="middle"><tspan x="566.5" dy="0">Care</tspan><tspan x="566.5" dy="22">coordination</tspan></text>
+<rect x="710" y="233" width="254" height="132" rx="15" fill="#ffffff" stroke="#c6d5d2" stroke-width="2"/>
+<g transform="translate(726 252) scale(0.7916666666666666)" fill="none" stroke="#006c63" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+<rect x="5" y="6" width="38" height="29" rx="3"/><path d="M5 13h38M17 43h14m-7-8v8M12 25l5-5 5 5 8-8 6 5"/></g>
+<text x="774" y="270" font-size="20" font-weight="750" fill="#142f39" text-anchor="start"><tspan x="774" dy="0">Existing systems</tspan></text>
+<text x="727" y="310" font-size="18" font-weight="500" fill="#435e68" text-anchor="start"><tspan x="727" dy="0">External EHRs and</tspan><tspan x="727" dy="24">legacy applications</tspan></text>
+<path d="M330 365 L330 395" fill="none" stroke="#006c63" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#03-architecture-arr)" marker-start="url(#03-architecture-arr-start)"/>
+<path d="M600 365 V385 H710 V396" fill="none" stroke="#006c63" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#03-architecture-arr)" marker-start="url(#03-architecture-arr-start)"/>
+<path d="M843 365 L843 395" fill="none" stroke="#006c63" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#03-architecture-arr)" marker-start="url(#03-architecture-arr-start)"/>
+<rect x="37" y="406" width="586" height="73" rx="12" fill="#e4eef6" stroke="#c6d5d2" stroke-width="2"/>
+<text x="330" y="434" font-size="23" font-weight="750" fill="#1d5272" text-anchor="middle"><tspan x="330" dy="0">openEHR interfaces</tspan></text>
+<text x="330" y="458" font-size="18" font-weight="500" fill="#1d5272" text-anchor="middle"><tspan x="330" dy="0">REST APIs and AQL</tspan></text>
+<rect x="649" y="406" width="315" height="73" rx="12" fill="#e4eef6" stroke="#c6d5d2" stroke-width="2"/>
+<text x="806.5" y="434" font-size="23" font-weight="750" fill="#1d5272" text-anchor="middle"><tspan x="806.5" dy="0">FHIR exchange</tspan></text>
+<text x="806.5" y="458" font-size="17" font-weight="500" fill="#1d5272" text-anchor="middle"><tspan x="806.5" dy="0">Profiles and mappings</tspan></text>
+<path d="M330 479 L330 516" fill="none" stroke="#006c63" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#03-architecture-arr)" marker-start="url(#03-architecture-arr-start)"/>
+<path d="M806 479 V495 H577 V516" fill="none" stroke="#006c63" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#03-architecture-arr)" marker-start="url(#03-architecture-arr-start)"/>
+<rect x="36" y="528" width="620" height="155" rx="16" fill="#112f3b" stroke="#112f3b" stroke-width="2"/>
+<g transform="translate(56 553) scale(1.25)" fill="none" stroke="#d6ed9a" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+<ellipse cx="24" cy="9" rx="18" ry="6"/><path d="M6 9v28c0 8 36 8 36 0V9M6 19c0 8 36 8 36 0M6 28c0 8 36 8 36 0"/></g>
+<text x="133" y="557" font-size="21" font-weight="650" fill="#d6ed9a" text-anchor="start"><tspan x="133" dy="0">Required clinical foundation</tspan></text>
+<text x="133" y="595" font-size="34" font-weight="800" fill="#ffffff" text-anchor="start"><tspan x="133" dy="0">openEHR</tspan></text>
+<text x="133" y="626" font-size="18" font-weight="450" fill="#ffffff" text-anchor="start"><tspan x="133" dy="0">Archetypes • templates • longitudinal records</tspan><tspan x="133" dy="25">Versioning • provenance • clinical queries</tspan></text>
+<rect x="679" y="528" width="285" height="155" rx="16" fill="#dceee7" stroke="#006c63" stroke-width="2"/>
+<text x="699" y="558" font-size="22" font-weight="750" fill="#142f39" text-anchor="start"><tspan x="699" dy="0">Shared terminology</tspan></text>
+<text x="699" y="594" font-size="26" font-weight="800" fill="#00534e" text-anchor="start"><tspan x="699" dy="0">SNOMED CT</tspan></text>
+<text x="699" y="624" font-size="17" font-weight="450" fill="#435e68" text-anchor="start"><tspan x="699" dy="0">Supports clinical models</tspan><tspan x="699" dy="23">and exchanged data</tspan></text>
+<path d="M656 607 L679 607" fill="none" stroke="#435e68" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="4 4"/>
+<path d="M881 528 V479" fill="none" stroke="#435e68" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="5 5"/>
+<rect x="36" y="710" width="928" height="84" rx="13" fill="#ffffff" stroke="#c6d5d2" stroke-width="2"/>
+<text x="55" y="738" font-size="21" font-weight="750" fill="#142f39" text-anchor="start"><tspan x="55" dy="0">Shared supporting capabilities</tspan></text>
+<text x="55" y="768" font-size="18" font-weight="500" fill="#435e68" text-anchor="start"><tspan x="55" dy="0">Identity • authorization • registries • audit • hosting • scheduling • governed optional AI</tspan></text>
+<path d="M155 683 L155 709" fill="none" stroke="#435e68" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="5 5"/>
+<path d="M845 683 L845 709" fill="none" stroke="#435e68" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="5 5"/>
+<path d="M36 812 L964 812" fill="none" stroke="#c6d5d2" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="36" y="837" font-size="13" font-weight="750" fill="#00534e" text-anchor="start"><tspan x="36" dy="0">OCC  /  DISCUSSION DRAFT</tspan></text>
+<text x="964" y="837" font-size="13" font-weight="500" fill="#435e68" text-anchor="end"><tspan x="964" dy="0">Solid: authorized interfaces. Dashed: supporting relationships.</tspan></text>
+</g>
+</svg>

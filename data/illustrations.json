@@ -1,0 +1,74 @@
+[
+  {
+    "file": "01-patient-first.svg",
+    "title": "Care starts with the person",
+    "alt": "Person at the centre of primary, specialist, community and caregiver relationships; authorized information contributes to an openEHR clinical foundation.",
+    "caption": "The patient comes before the technology. Different teams can choose appropriate tools while sharing authorized, clinically meaningful information.",
+    "description": "A person and their goals sit at the centre of four care relationships: primary care, community care, specialist care and family or caregivers. Care teams use appropriate, accessible tools. With authorization, information can contribute to a longitudinal clinical view grounded in openEHR. The person can participate in decisions and see appropriate information. Shared information does not imply universal access or a central database.",
+    "placement": "Homepage hero or first vision section."
+  },
+  {
+    "file": "02-clinical-models.svg",
+    "title": "One clinical concept, different care environments",
+    "alt": "A shared blood pressure concept branches into three care-specific templates and interfaces, all using openEHR.",
+    "caption": "Archetypes define reusable clinical concepts; templates constrain and combine them for a particular setting. Independent applications can then present those models in different ways.",
+    "description": "An illustrative blood pressure observation originates in a person's care. A shared openEHR archetype defines the concept and its constraints, with terminology bindings where appropriate. Community, maternal and specialist templates select or combine relevant information; their independent user interfaces present it differently. All record structured information using the same openEHR foundation. The field examples are not a validated archetype or a clinical protocol.",
+    "placement": "Architecture / clinical modelling explorer."
+  },
+  {
+    "file": "03-architecture.svg",
+    "title": "An interoperable architecture, not a platform",
+    "alt": "Replaceable applications use openEHR APIs or FHIR exchange; SNOMED CT supports both; openEHR remains the required clinical foundation.",
+    "caption": "openEHR is the stable clinical information foundation. FHIR and clinical terminology are complementary. Supporting services and applications can be selected, integrated and replaced within verified boundaries.",
+    "description": "At the top, people and care teams use replaceable applications. Applications may use openEHR APIs and AQL to access the required openEHR clinical information foundation, or use FHIR interfaces where appropriate. FHIR exchange connects authorized external and legacy systems through validated mappings. SNOMED CT and other applicable terminology support both the clinical models and exchanged information. Identity, access control, registries, hosting, audit, scheduling and other reusable supporting services operate across these boundaries. Optional AI consumes governed interfaces, not unrestricted records. The blocks are conceptual and their compatibility must be tested.",
+    "placement": "Architecture overview / technical landing page."
+  },
+  {
+    "file": "04-component-substitution.svg",
+    "title": "Change a component, preserve the clinical foundation",
+    "alt": "Two proposed experiments replace clinical application A with B or compare HAPI FHIR with Medplum, while preserving the openEHR foundation.",
+    "caption": "Two ways to preserve choice: replace a clinical application without changing the underlying repository, or test alternative FHIR services against the same required operations. Neither experiment is claimed as validated.",
+    "description": "Two proposed substitution experiments. In experiment A, clinical application A is replaced with application B, while the same openEHR repository and clinical models remain. In experiment B, a FHIR service such as HAPI FHIR is compared with Medplum for a defined overlapping set of FHIR profiles and operations; the openEHR foundation remains unchanged. Both experiments require testing and may need adapters or configuration changes. Compare data, semantics, workflows, access controls, operational continuity and rollback; do not assume a drop-in replacement.",
+    "placement": "Sandbox / assurance / catalogue."
+  },
+  {
+    "file": "05-repository-independence.svg",
+    "title": "Change the repository, not the clinical model",
+    "alt": "The required openEHR model stays fixed while an existing repository and an independent replacement candidate are evaluated through migration tests.",
+    "caption": "The institution can retain the openEHR architecture while evaluating other repository products. Full clinical history migration must be independently tested, not assumed from API conformance.",
+    "description": "A governed openEHR information architecture is held constant. An existing repository implementation and a candidate independent openEHR repository use the same applicable models and contracts. An explicit, controlled export and migration experiment tests preservation of compositions, clinical semantics, identifiers, version histories, provenance, query results and access requirements. Migrate only with validated evidence, an agreed downtime window and rollback. This is a proposed experiment and not a claim of interoperability or a requirement to change repository products.",
+    "placement": "Architecture / sandbox / assurance."
+  },
+  {
+    "file": "06-incremental-adoption.svg",
+    "title": "Start with one service. Expand when ready.",
+    "alt": "Four stages: retain current systems, add one openEHR-backed service, extend it, then selectively replace components.",
+    "caption": "Adoption need not mean replacing an EHR. Start with one bounded service and a governed clinical foundation, keep existing systems working, and expand only after validation.",
+    "description": "Four illustrative stages show a healthcare institution continuing to use its existing EHR, adding one bounded openEHR-backed service with validated exchange, adding more independent applications and gradually replacing components as evidence permits. Define the authoritative source for each information domain and preserve clinical continuity. Existing systems may remain in service. No single migration schedule or complete replacement is required.",
+    "placement": "Homepage / adoption pathway."
+  },
+  {
+    "file": "07-federated-care.svg",
+    "title": "Share care without surrendering authority",
+    "alt": "A person receives care from three independently governed organizations with separate openEHR stores and an authorized shared clinical view.",
+    "caption": "A federation can combine information for care without requiring every participating institution or Indigenous community to surrender control of its records or clinical working environments.",
+    "description": "A person receives care from independently governed primary care, regional hospital and community health organizations. A coordinated, authorized clinical view uses shared standards, trust and exchange. Each organization may operate its own openEHR repository, local applications and governance rules. Authorized exchange does not imply that every participant can access all data, that data must be centralized, or that Indigenous community authority is delegated by another government. Patient access depends on applicable legal and governance arrangements.",
+    "placement": "Architecture / governance / community health."
+  },
+  {
+    "file": "08-evidence-and-stewardship.svg",
+    "title": "From existing standards to sustainable choice",
+    "alt": "A six-step cycle links existing standards, implementation, testing, procurement, operations and upstream work around better care and continuing choice.",
+    "caption": "Public acquisition should strengthen the existing software and standards communities. Evidence supports procurement, operations generate new evidence, and funded improvements flow upstream.",
+    "description": "The OCC project connects existing standards and clinical requirements to versioned implementation guidance, candidate software configurations, reproducible tests, and procurement and operations. Evidence and operational lessons feed upstream contributions to standards and software communities, improving shared assets for future adopters. This is a proposed project lifecycle, not a certification process or evidence that any candidate already passes.",
+    "placement": "Assurance / adoption / community pages."
+  },
+  {
+    "file": "09-optional-ai.svg",
+    "title": "Intelligence is optional. Clinical information is not.",
+    "alt": "The essential clinical application works without AI; optional models use governed tools to access authorized records, models, terminology and local knowledge.",
+    "caption": "AI can help with bounded, evidence-grounded tasks, but care must work without it. Models use restricted interfaces and never define the clinical information architecture.",
+    "description": "A person and healthcare team use an essential clinical application that continues to function without AI. The application can access authorized clinical services. An optional local or approved AI model accesses narrow governed APIs or MCP tools, with source authorization, data minimization and auditing. Authoritative information includes openEHR records, clinical models, terminology and approved local guidance. Structured retrieval and validation can improve evidence grounding but do not eliminate errors or hallucinations. AI does not receive unrestricted record access.",
+    "placement": "Architecture / optional AI guidance."
+  }
+]
