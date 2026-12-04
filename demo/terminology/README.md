@@ -1,6 +1,6 @@
 # Terminology demonstrator plan
 
-Status: planned, 2026-12-04. No terminology server has been deployed and no test has been executed.
+Status: fixtures defined, 2026-12-04. No terminology server has been deployed and no case has been executed.
 
 ## Scope
 
@@ -17,6 +17,10 @@ must not provide clinical advice, use real patient data or publish restricted te
 6. Validate the FHIR representation against a pinned profile.
 7. Derive a synthetic aggregate for DHIS2 without identifiers.
 8. Correct the record and verify version history and audit.
+
+## Fixtures
+
+`fixtures/synthetic-terminology.json` defines synthetic codes, a value set and a concept map; `fixtures/cases.json` defines 13 protocol cases. Validate with `python3 tools/check_terminology_fixtures.py`. No restricted content.
 
 ## Fixtures to cover
 

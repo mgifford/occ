@@ -171,7 +171,9 @@ has been completed.
 | T5 | Integrated clinical journey | T3, P3-2 | EHRbase observations, FHIR exchange and DHIS2 aggregate with terminology evidence |
 | T6 | Upstream collaboration and procurement | T1-T5 | Reviewable upstream questions and functional procurement clauses |
 
-**T1 progress (2026-12-04):** OCL and Snowstorm records verified; licensing evidence, terminology profile, procurement guidance, reference notes, mapping block and requirement, static comparison, and illustration A added in **PR #29** (open, unmerged). No terminology service has been deployed and no OCC test has been executed. Illustrations B–D, fixtures and comparison remain.
+**T1 progress (2026-12-04):** T1 merged. OCL and Snowstorm records verified; licensing evidence, terminology profile, procurement guidance, reference notes, mapping block and requirement, static comparison and illustration A added.
+
+**T2 progress (2026-12-04):** capability profiles, FHIR R4 pin, synthetic fixtures and 13 protocol cases defined; fixture integrity check passes. Clinical terminologist review, execution against OCL/Snowstorm and assessment records remain. Specification-complete, execution-incomplete.
 
 ## Phase 8 — patient experience and burden
 

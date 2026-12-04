@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0",
+  "fhir_version": "R4",
+  "evidence_status": "not-executed",
+  "note": "Expected protocol outcomes only. No terminology server has been called.",
+  "cases": [
+    {"id": "T-LOOKUP-OK", "operation": "$lookup", "request": {"system": "https://example.org/occ/synthetic-terminology", "version": "2026-12-04", "code": "BP-SYS"}, "expected": {"status": "ok", "code": "BP-SYS", "display": "Systolic blood pressure", "active": true}, "category": "valid"},
+    {"id": "T-LOOKUP-MISSING", "operation": "$lookup", "request": {"system": "https://example.org/occ/synthetic-terminology", "version": "2026-12-04", "code": "NO-SUCH-CODE"}, "expected": {"status": "error", "http": 404, "error": "not-found"}, "category": "invalid"},
+    {"id": "T-VALIDATE-OK", "operation": "$validate-code", "request": {"system": "https://example.org/occ/synthetic-terminology", "version": "2026-12-04", "code": "BP-SYS"}, "expected": {"status": "ok", "result": true}, "category": "valid"},
+    {"id": "T-VALIDATE-WRONG-SYSTEM", "operation": "$validate-code", "request": {"system": "https://example.org/occ/not-a-system", "version": "2026-12-04", "code": "BP-SYS"}, "expected": {"status": "error", "result": false, "error": "unknown-system"}, "category": "wrong-system"},
+    {"id": "T-VALIDATE-WRONG-VERSION", "operation": "$validate-code", "request": {"system": "https://example.org/occ/synthetic-terminology", "version": "1999-01-01", "code": "BP-SYS"}, "expected": {"status": "error", "result": false, "error": "version-mismatch"}, "category": "wrong-version"},
+    {"id": "T-VALIDATE-INACTIVE", "operation": "$validate-code", "request": {"system": "https://example.org/occ/synthetic-terminology", "version": "2026-12-04", "code": "BP-SYS-INACTIVE"}, "expected": {"status": "ok", "result": false, "warning": "inactive"}, "category": "inactive"},
+    {"id": "T-EXPAND-OK", "operation": "$expand", "request": {"url": "https://example.org/occ/ValueSet/vital-signs", "version": "2026-12-04"}, "expected": {"status": "ok", "contains": ["BP-SYS", "BP-DIA"], "inactive_excluded": true}, "category": "valid"},
+    {"id": "T-TRANSLATE-OK", "operation": "$translate", "request": {"url": "https://example.org/occ/ConceptMap/local-to-synthetic", "code": "LOCAL-001"}, "expected": {"status": "ok", "matches": [{"code": "BP-SYS", "equivalence": "equivalent"}]}, "category": "valid"},
+    {"id": "T-TRANSLATE-AMBIGUOUS", "operation": "$translate", "request": {"url": "https://example.org/occ/ConceptMap/local-to-synthetic", "code": "LOCAL-003"}, "expected": {"status": "ok", "matches": [{"code": "BP-SYS", "equivalence": "wider"}, {"code": "BP-DIA", "equivalence": "wider"}], "warning": "ambiguous"}, "category": "ambiguous"},
+    {"id": "T-DISPLAY-FR", "operation": "$lookup", "request": {"system": "https://example.org/occ/synthetic-terminology", "version": "2026-12-04", "code": "BP-SYS", "language": "fr"}, "expected": {"status": "ok", "display": "Pression artérielle systolique"}, "category": "translation"},
+    {"id": "T-DISPLAY-MISSING", "operation": "$lookup", "request": {"system": "https://example.org/occ/synthetic-terminology", "version": "2026-12-04", "code": "BP-SYS", "language": "de"}, "expected": {"status": "ok", "display": "Systolic blood pressure", "warning": "fallback"}, "category": "missing-translation"},
+    {"id": "T-UNAVAILABLE", "operation": "service", "request": {"availability": "down"}, "expected": {"status": "unavailable", "error": "service-unavailable", "rule": "explicit unknown; no invented code"}, "category": "unavailable"},
+    {"id": "T-STALE-CACHE", "operation": "service", "request": {"cached_version": "2025-01-01", "requested_version": "2026-12-04"}, "expected": {"status": "error", "error": "stale-cache"}, "category": "stale"}
+  ]
+}
