@@ -42,7 +42,7 @@ The brief covers several phases. This roadmap keeps work reviewable: each item i
 | T5 | Integrated clinical journey | T3, P3-2 | EHRbase observations, FHIR exchange and DHIS2 aggregate with terminology evidence |
 | T6 | Upstream collaboration and procurement | T1-T5 | Reviewable upstream questions and functional procurement clauses |
 
-**T1 progress (2026-12-04):** OCL and Snowstorm records verified from upstream repositories and licence files; licensing evidence, terminology profile, procurement guidance and demonstrator plan added. No terminology service has been deployed and no OCC test has been executed. Illustrations and the static comparison remain outstanding.
+**T1 progress (2026-12-04):** OCL and Snowstorm records verified from upstream repositories and licence files; licensing evidence, terminology profile, procurement guidance and demonstrator plan added. Mapping block and requirement extended; static comparison added to the sandbox; reference notes and illustration A added. No terminology service has been deployed and no OCC test has been executed. Illustrations B–D and executable fixtures remain outstanding.
 
 ## Phase 1 — architectural foundation
 

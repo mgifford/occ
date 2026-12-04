@@ -2044,6 +2044,14 @@
         "software_version": "2.3.282",
         "specification_version": null,
         "evidence_ids": []
+      },
+      {
+        "block_id": "mapping",
+        "role": "candidate-implementation",
+        "coverage": "documented",
+        "software_version": "2.3.282",
+        "specification_version": null,
+        "evidence_ids": []
       }
     ],
     "external_registries": [],

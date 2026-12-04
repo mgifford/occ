@@ -378,6 +378,20 @@
       },
       "why_occ_specific": "FHIR terminology interfaces define operations, not clinical failure semantics.",
       "verification": "Simulated outage test with documented fallback, audit and no invented or silently substituted code."
+    },
+    {
+      "id": "OCC-MAPPING-R002",
+      "block_id": "mapping",
+      "type": "normative",
+      "status": "proposed",
+      "statement": "Every clinical mapping shall declare its type, source and target versions, direction, equivalence, clinical context, known loss, reviewer, approval status and applicable licensing; a matching identifier shall not be presented as clinical equivalence.",
+      "rationale": "Structural, terminology, classification and indicator mappings have different purposes and risks; unreviewed mappings can change clinical meaning.",
+      "source": {
+        "kind": "occ",
+        "reference": "docs/profiles/terminology.md"
+      },
+      "why_occ_specific": "FHIR ConceptMap defines a representation, not the review, approval and licensing evidence a clinical service needs.",
+      "verification": "Mapping fixtures including ambiguous, one-to-many and non-equivalent cases, with reviewer and approval recorded."
     }
   ]
 }

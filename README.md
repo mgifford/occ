@@ -61,7 +61,7 @@ It runs axe-core on every page in closed and expanded states, checks reflow at 3
 - `schemas/`: JSON Schemas for block, software and assessment records. `docs/data-format.md` documents the vocabularies and evidence rules; `CONTRIBUTING.md` explains submissions.
 - `assets/illustrations/`: nine SVG diagrams. Their alt text, captions and text equivalents live in `data/illustrations.json`, which `tools/build.py` reads; edit the JSON rather than the generated HTML. Where a concept existed earlier as a CSS flow diagram, that simpler version is kept in a disclosure beneath the illustration.
 - `compare.html`: side-by-side comparison of three illustrations and their simplified flow diagrams. Linked from those disclosures; not part of the main navigation.
-- `docs/reference-implementations/`: EHRbase and DHIS2 reference-implementation notes. `demo/ehrbase-dhis2/`: the reproducible demonstrator, with the executed EHRbase run captured in `evidence/run.json`.
+- `docs/reference-implementations/`: EHRbase, DHIS2, Open Concept Lab and Snowstorm notes. `demo/ehrbase-dhis2/`: the reproducible demonstrator, with the executed EHRbase run captured in `evidence/run.json`.
 - `skills/`: OCC-specific agent skills with a manifest and an explicit upstream trust boundary.
 - `docs/profiles/`: healthcare profile notes for identity, consent, registries, information mediation and terminology.
 - `docs/exchange/`: exchange-model assessment (X-Road, OpenHIE/OpenHIM and alternatives).

@@ -131,3 +131,41 @@ each has a distinct, tested role.
 - How should OCL and Snowstorm be routed per code system without creating a central bottleneck?
 - What evidence would justify two servers rather than one?
 - Who owns the mapping when OCL and Snowstorm disagree?
+
+## Governance roles
+
+Terminology is not maintained by software alone. A sustainable service needs:
+
+- **Clinical professionals** to approve concepts, value sets and mappings.
+- **Terminologists** to manage relationships, reference sets and equivalence.
+- **Health information managers** to maintain releases, history and corrections.
+- **National standards bodies** to own editions, extensions and licences.
+- **Ministry representatives** to fund and mandate the service.
+- **Language specialists** to approve translations and display terms.
+- **Software maintainers** to operate interfaces, backups and upgrades.
+- **Data protection and security** to review access, audit and disclosure.
+- **Patients and community representatives** to challenge unclear or harmful terminology.
+
+Processes: propose a local concept, review a mapping, approve a translation, publish a value set,
+release an edition, deprecate a concept, resolve disagreement, report an error, and retain historical
+references. Decisions are recorded with reviewer, date and rationale; they are not delegated to
+software developers or AI systems.
+
+## AI-assisted terminology
+
+Existing tools include OCL Mapper (beta), snowstorm-mcp-server, terminology search APIs and research
+interfaces such as OLN.
+
+Permitted uses: finding candidate concepts, exploring relationships, comparing releases, detecting
+duplicate local concepts and drafting documentation. AI output is an **unverified suggestion** until a
+named reviewer approves it. AI must not silently assign codes, alter records or approve mappings.
+
+Prefer existing MCP servers to new OCC-specific ones. An MCP knowledge interface is not an operational
+terminology service and must not receive identifiable patient data or restricted content.
+
+## Institutional responsibility
+
+A national terminology authority can retain local ownership while contributing to international
+interoperability by publishing its edition, extensions, value sets and mapping policy, and by
+participating in SNOMED International and openEHR/FHIR communities. It should not depend on one hosted
+service or supplier for access to its own governed terminology.

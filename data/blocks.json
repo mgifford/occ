@@ -539,18 +539,23 @@
     "kind": "building-block",
     "group": "Exchange and trust",
     "role": "Interoperability; LHR and LIMR integration",
-    "purpose": "Translate explicitly selected clinical concepts between information models without silently losing context.",
-    "capability_contract": "Versioned FHIRconnect mappings, source and target template/profile identifiers; documented loss and provenance rules.",
+    "purpose": "Translate explicitly selected clinical concepts between information models and code systems without silently losing context. Distinguish structural model mapping, terminology-to-terminology mapping, classification mapping and aggregate-indicator mapping.",
+    "capability_contract": "Versioned mappings with source and target identifiers and versions, direction, equivalence, clinical context, known loss, reviewer, approval, licensing and fixtures; FHIR ConceptMap where suitable.",
     "acceptance_tests": [
-      "Round-trip selected observations with edge cases and missing fields; compare units, code, time, context and provenance; flag nonrepresentable content."
+      "Round-trip selected observations with edge cases and missing fields; compare units, code, time, context and provenance; flag nonrepresentable content.",
+      "Test an ambiguous, one-to-many and non-equivalent terminology mapping; confirm the declared relationship and loss are returned, not a false equivalence.",
+      "Test a mapping after a terminology edition change; confirm the mapping version and reviewer remain traceable.",
+      "Remove the terminology service; confirm mappings fail explicitly and no code is guessed."
     ],
-    "known_gap": "Clinically reviewed shared mapping catalogue and independent mapping-engine conformance.",
+    "known_gap": "Clinically reviewed shared terminology mapping catalogue, review and approval workflow, licensing of derived mappings, and independent mapping-engine conformance.",
     "healthcare_application": {
       "summary": "Versioned semantic mapping between clinical models, FHIR representations and terminology.",
       "additional_requirements": [
-        "Mapping provenance",
-        "Validation fixtures",
-        "Non-equivalence disclosure"
+        "Mapping type: structural, terminology, classification or aggregate indicator",
+        "Equivalence, direction, clinical context and known information loss",
+        "Reviewer, review date, approval status and supporting evidence",
+        "Source and target versions, and applicable content licensing",
+        "Mapping provenance and validation fixtures"
       ]
     },
     "specifications": [
@@ -565,18 +570,28 @@
     ],
     "related_blocks": [
       "exchange",
-      "lhr"
+      "lhr",
+      "terminology"
     ],
     "who_components": [],
     "sources": [
       {
         "url": "https://www.nature.com/articles/s44482-026-00037-3",
         "role": "legacy-occ-reference"
+      },
+      {
+        "url": "https://hl7.org/fhir/conceptmap.html",
+        "role": "mapping-resource"
+      },
+      {
+        "url": "https://docs.openconceptlab.org/en/latest/oclfhir/conceptmap.html",
+        "role": "candidate-documentation"
       }
     ],
     "software_ids": [
       "fhir-bridge",
-      "openfhir"
+      "openfhir",
+      "open-concept-lab"
     ],
     "classification": "extension"
   },
