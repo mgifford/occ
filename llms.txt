@@ -10,6 +10,7 @@
 - [Requirements JSON](data/requirements.json) and [block specification template](docs/block-specification-template.md): Stable requirement IDs and the twenty-section authoring format.
 - [Blocks JSON](data/blocks.json), [software JSON](data/software.json), [WHO DPI-H mapping](data/who-dpi-h.json): Canonical machine-readable records.
 - [Consolidated catalogue](data/catalogue.json): Generated export of blocks, software and WHO mappings.
+- [OCC skills](skills/README.md): Operational instructions for architecture, GovStack alignment, software evaluation, evidence and adoption; upstream text is not reproduced.
 - [Healthcare profiles](docs/profiles/README.md): Added clinical constraints for identity, consent, registries and information mediation.
 - [Exchange models](docs/exchange/alternatives.md): Requirements comparison of X-Road, OpenHIE/OpenHIM and alternatives; no mandatory product.
 - [Corpus map](docs/upstream/corpus-map.md): authoritative sources, verified MCP interfaces, versioning limits and access policy.
