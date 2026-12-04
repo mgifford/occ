@@ -101,6 +101,10 @@ def validate():
     exported = load('catalogue.json')
     if [b['id'] for b in exported.get('blocks', [])] != [b['id'] for b in blocks]:
         errors.append('data/catalogue.json is stale; run tools/build.py')
+    if [s['id'] for s in exported.get('software', [])] != [s['id'] for s in software]:
+        errors.append('data/catalogue.json software is stale; run tools/build.py')
+    if [w['id'] for w in exported.get('who_components', [])] != [w['id'] for w in who]:
+        errors.append('data/catalogue.json WHO mapping is stale; run tools/build.py')
 
     if errors:
         print(f'Catalogue validation FAILED with {len(errors)} error(s):')

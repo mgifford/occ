@@ -1,0 +1,56 @@
+# Local demonstrator. Demo credentials only; never expose this stack.
+services:
+  ehrdb:
+    image: ehrbase/ehrbase-v2-postgres:16.2
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres
+      EHRBASE_USER_ADMIN: ehrbase
+      EHRBASE_PASSWORD_ADMIN: ehrbase
+      EHRBASE_USER: ehrbase_restricted
+      EHRBASE_PASSWORD: ehrbase_restricted
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres"]
+      interval: 5s
+      timeout: 5s
+      retries: 12
+
+  ehrbase:
+    image: ehrbase/ehrbase:2.39.0
+    depends_on:
+      ehrdb:
+        condition: service_healthy
+    environment:
+      DB_URL: jdbc:postgresql://ehrdb:5432/ehrbase
+      DB_USER_ADMIN: ehrbase
+      DB_PASS_ADMIN: ehrbase
+      DB_USER: ehrbase_restricted
+      DB_PASS: ehrbase_restricted
+      SECURITY_AUTHUSER: ehrbase-user
+      SECURITY_AUTHPASSWORD: SuperSecretPassword
+      SECURITY_AUTHADMINUSER: ehrbase-admin
+      SECURITY_AUTHADMINPASSWORD: EvenMoreSecretPassword
+      SERVER_NODENAME: local.ehrbase.org
+    ports:
+      - "8080:8080"
+
+  # Optional DHIS2 half. Not executed in the OCC environment; see README.
+  dhis2-db:
+    profiles: ["dhis2"]
+    image: postgres:16
+    environment:
+      POSTGRES_USER: dhis
+      POSTGRES_DB: dhis
+      POSTGRES_PASSWORD: dhis
+
+  dhis2:
+    profiles: ["dhis2"]
+    image: dhis2/core:2.41.11
+    depends_on:
+      - dhis2-db
+    volumes:
+      - ./dhis.conf:/opt/dhis2/dhis.conf:ro
+    environment:
+      JAVA_OPTS: "-Xmx2g"
+    ports:
+      - "8090:8080"

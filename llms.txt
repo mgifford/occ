@@ -8,6 +8,8 @@
 - [Software catalogue](software.html): Independently identified software records with licensing and limitations.
 - [Blocks JSON](data/blocks.json), [software JSON](data/software.json), [WHO DPI-H mapping](data/who-dpi-h.json): Canonical machine-readable records.
 - [Consolidated catalogue](data/catalogue.json): Generated export of blocks, software and WHO mappings.
+- [EHRbase reference note](docs/reference-implementations/ehrbase.md) and [DHIS2 reference note](docs/reference-implementations/dhis2.md): verified facts, limitations and execution status.
+- [EHRbase-DHIS2 demonstrator](demo/ehrbase-dhis2/): reproducible harness; EHRbase half executed, DHIS2 half not executed.
 - [Catalogue JSON](data/catalogue.json): Structured capability and evidence-gap data.
 - [Sandbox](sandbox.html): Design-only substitution planner; no clinical system connected.
 - [Assurance](assurance.html): Independent conformance, semantic and operational testing.

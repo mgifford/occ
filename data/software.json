@@ -571,8 +571,8 @@
     "implementations": [
       {
         "block_id": "population",
-        "role": "candidate-implementation",
-        "coverage": "unknown",
+        "role": "reference-implementation",
+        "coverage": "documented-implementation",
         "software_version": null,
         "specification_version": null,
         "evidence_ids": []
@@ -589,15 +589,21 @@
       {
         "url": "https://dhis2.org/",
         "role": "candidate-source"
+      },
+      {
+        "url": "https://github.com/mgifford/occ/blob/feat/normalized-catalogue/docs/reference-implementations/dhis2.md",
+        "role": "occ-reference-note"
       }
     ],
     "review": {
       "status": "pending",
       "reviewed_at": "2026-12-04",
       "limitations": [
-        "OCC conformance has not been evaluated."
+        "OCC conformance has not been evaluated.",
+        "Selected as the initial aggregate reporting reference; not executed in the OCC environment."
       ]
-    }
+    },
+    "reference_implementation": true
   },
   {
     "schema_version": "1.0",
@@ -694,8 +700,8 @@
     "implementations": [
       {
         "block_id": "lhr",
-        "role": "candidate-implementation",
-        "coverage": "unknown",
+        "role": "reference-implementation",
+        "coverage": "documented-implementation",
         "software_version": null,
         "specification_version": null,
         "evidence_ids": []
@@ -712,15 +718,25 @@
       {
         "url": "https://github.com/ehrbase/ehrbase",
         "role": "candidate-source"
+      },
+      {
+        "url": "https://github.com/mgifford/occ/blob/feat/normalized-catalogue/docs/reference-implementations/ehrbase.md",
+        "role": "occ-reference-note"
+      },
+      {
+        "url": "https://github.com/mgifford/occ/tree/feat/normalized-catalogue/demo/ehrbase-dhis2",
+        "role": "reproducible-demonstrator"
       }
     ],
     "review": {
-      "status": "pending",
+      "status": "reviewed",
       "reviewed_at": "2026-12-04",
       "limitations": [
-        "OCC conformance has not been evaluated."
+        "OCC conformance has not been evaluated.",
+        "Live smoke test executed 2026-12-04 on EHRbase 2.39.0; no formal conformance assessment."
       ]
-    }
+    },
+    "reference_implementation": true
   },
   {
     "schema_version": "1.0",

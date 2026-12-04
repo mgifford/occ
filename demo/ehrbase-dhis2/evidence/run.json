@@ -1,0 +1,95 @@
+{
+  "started_at": "2026-12-04T05:00:47.281211+00:00",
+  "fixture_pin": "cef54d6b5eab17c619f6d95adacd158c94fa0fd7",
+  "steps": {
+    "template_upload": {
+      "status": 201,
+      "body": ""
+    },
+    "ehr_create": {
+      "status": 201,
+      "ehr_id": "74e05496-c956-45ad-90bf-335f6b3ed269"
+    },
+    "composition_create": {
+      "status": 201,
+      "uid": "e51caa23-bb0a-49bd-9786-395a6f56e958::local.ehrbase.org::1"
+    },
+    "aql_count": {
+      "status": 200,
+      "count": 1
+    },
+    "correction": {
+      "status": 200,
+      "uid": "e51caa23-bb0a-49bd-9786-395a6f56e958::local.ehrbase.org::2"
+    },
+    "versions": {
+      "1": {
+        "status": 200,
+        "uid": "e51caa23-bb0a-49bd-9786-395a6f56e958::local.ehrbase.org::1"
+      },
+      "2": {
+        "status": 200,
+        "uid": "e51caa23-bb0a-49bd-9786-395a6f56e958::local.ehrbase.org::2"
+      }
+    },
+    "dhis2": {
+      "status": "skipped",
+      "reason": "DHIS2_URL not configured"
+    }
+  },
+  "fhir_observation": {
+    "resourceType": "Observation",
+    "id": "e51caa23-bb0a-49bd-9786-395a6f56e958",
+    "status": "final",
+    "category": [
+      {
+        "coding": [
+          {
+            "system": "http://terminology.hl7.org/CodeSystem/observation-category",
+            "code": "community",
+            "display": "Community"
+          }
+        ]
+      }
+    ],
+    "code": {
+      "text": "Postpartum contact"
+    },
+    "subject": {
+      "identifier": {
+        "system": "urn:occ:synthetic-ehr",
+        "value": "74e05496-c956-45ad-90bf-335f6b3ed269"
+      }
+    },
+    "effectiveDateTime": "2019-04-16T21:10:30.385Z",
+    "valueString": "Synthetic postpartum contact recorded for the OCC EHRbase-DHIS2 demonstrator.",
+    "derivedFrom": [
+      {
+        "display": "openEHR composition e51caa23-bb0a-49bd-9786-395a6f56e958::local.ehrbase.org::2"
+      }
+    ],
+    "meta": {
+      "tag": [
+        {
+          "system": "urn:occ:provenance",
+          "code": "synthetic"
+        }
+      ],
+      "source": "openEHR"
+    }
+  },
+  "dhis2_payload": {
+    "dataSet": "OCC_POSTPARTUM_REPORTING",
+    "period": "202612",
+    "orgUnit": "OCC_DEMO_FACILITY",
+    "completeDate": null,
+    "dataValues": [
+      {
+        "dataElement": "OCC_POSTPARTUM_CONTACTS",
+        "value": "1",
+        "comment": "Derived from an AQL count of openEHR postpartum contacts; synthetic only."
+      }
+    ]
+  },
+  "finished_at": "2026-12-04T05:00:51.375528+00:00"
+}

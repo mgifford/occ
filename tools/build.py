@@ -32,6 +32,26 @@ FOUNDATION = {
                              'source': 'https://www.snomed.org/', 'licensing': 'https://www.snomed.org/get-snomed'},
 }
 
+# Consolidated export is generated here so canonical records and the published
+# data/catalogue.json cannot drift apart.
+(ROOT/'data/catalogue.json').write_text(json.dumps({
+    'schema_version': '1.0.0',
+    'status': 'draft',
+    'reviewed': '2026-12-04',
+    'evidence_note': 'All OCC combinations are untested. External specifications and assessments are referenced, not reproduced. No OCC assessment has been executed.',
+    'foundation': FOUNDATION,
+    'counts': {
+        'blocks': len(BLOCKS),
+        'govstack_blocks': sum(1 for b in BLOCKS if b['id'].startswith('govstack-') and b['kind'] == 'building-block'),
+        'who_components': len(WHO_COMPONENTS),
+        'software': len(SOFTWARE),
+        'assessments': len(json.loads((ROOT/'data/assessments.json').read_text()).get('items', [])),
+    },
+    'blocks': BLOCKS,
+    'software': SOFTWARE,
+    'who_components': WHO_COMPONENTS,
+}, indent=2, ensure_ascii=False) + '\n')
+
 def link(url, text): return f'<a href="{e(url,quote=True)}">{e(text)}</a>'
 def btn(url, text, secondary=False): return f'<a class="btn{" secondary" if secondary else ""}" href="{e(url,quote=True)}">{e(text)}</a>'
 def block(title, sub='', cls=''): return f'<div class="diagram-block {cls}"><strong>{e(title)}</strong>{f"<span>{e(sub)}</span>" if sub else ""}</div>'
