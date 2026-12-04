@@ -200,6 +200,15 @@ JOURNEYS = [
      'failure': 'A mapping that cannot preserve meaning is rejected and logged rather than guessed.',
      'access': 'Patient-facing summaries produced from the exchanged content remain accessible.',
      'status': 'Designed only; no FHIR exchange test exists.'},
+    {'title': 'A patient shares their history at check-in',
+     'scenario': 'A patient presents a QR code or SMART Health Link so their summary arrives without re-entering it on a clipboard.',
+     'people': 'Patient, caregiver, reception staff, clinician, privacy officer.',
+     'information': 'Problems, allergies and medications in an International Patient Summary; not the full record.',
+     'blocks': ['workspace', 'exchange', 'identity', 'lhr'],
+     'standards': 'FHIR International Patient Summary IG v2.0.1; SMART Health Cards and Links IG v1.0.0; openEHR remains the record.',
+     'failure': 'If the code is expired, unreadable or the device is unavailable, staff use an assisted lookup or usual care; care is never refused.',
+     'access': 'Printed card, assisted desk, plain language and no smartphone requirement.',
+     'status': 'Designed only; no SHL implementation or IPS mapper has been tested.'},
 ]
 
 def journey_section(j):
