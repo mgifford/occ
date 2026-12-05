@@ -29,7 +29,7 @@ Run locally against the built site on `127.0.0.1:8199`, plus the live MCP endpoi
 | --- | --- |
 | `tools/build.py` / `tools/check.py` | Pass: 12 pages, local targets, fragments and duplicate IDs |
 | axe WCAG 2.2 A/AA, 11 pages × light/dark | 0 violations |
-| axe at 320px | 0 violations |
+| axe at 320px on `software.html` | 0 violations |
 | 320px document reflow | 320/320 on all 11 pages |
 | Forced-colors and print | No horizontal overflow on `software.html` |
 | Theme control | Explicit light/dark applied; preference persisted; `aria-pressed` correct |
