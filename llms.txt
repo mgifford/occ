@@ -5,6 +5,32 @@ Sitemap: https://mgifford.github.io/occ/sitemap.xml
 
 > Independent discussion draft, not a clinical product or endorsed standard. A proposed interoperable ecosystem preserving healthcare institutions' continuing freedom of choice. The required clinical information foundation is openEHR. GovStack specifications are referenced upstream; OCC requirements and mappings are proposals, not GovStack or WHO endorsements. Replace implementations, not the clinical architecture. HL7 FHIR and SNOMED CT are complementary standards; verify terminology content licensing. OCC is not a new standard. Start with one service or component, coexist with existing systems, and expand after validation.
 
+## MCP server (read-only)
+
+A reference implementation, not a clinical service. Streamable HTTP, no auth, no writes.
+Endpoint: https://occ-mcp.mike-gifford.workers.dev/mcp
+Health: https://occ-mcp.mike-gifford.workers.dev/health
+Server card: https://mgifford.github.io/occ/.well-known/mcp.json
+
+Tools: search, get_block, get_software, list_requirements, list_gaps, get_research, get_health, list_dpg.
+Resources: occ://catalogue, occ://software, occ://requirements, occ://gaps, occ://research,
+occ://software-health, occ://dpg-status, occ://summary.
+
+Datasets:
+- https://mgifford.github.io/occ/data/catalogue.json
+- https://mgifford.github.io/occ/data/software.json
+- https://mgifford.github.io/occ/data/requirements.json
+- https://mgifford.github.io/occ/data/gaps.json
+- https://mgifford.github.io/occ/data/research.json
+- https://mgifford.github.io/occ/data/software-health.json
+- https://mgifford.github.io/occ/data/dpg-status.json
+
+Client:
+    claude mcp add --transport http occ https://occ-mcp.mike-gifford.workers.dev/mcp
+
+JSON:
+    {"mcpServers":{"occ":{"url":"https://occ-mcp.mike-gifford.workers.dev/mcp"}}}
+
 - [Patient journeys](journeys.html): Practical care scenarios with building blocks, standards, failure modes and evidence status.
 - [Architecture](architecture.html): GovStack, openEHR, FHIR and SNOMED CT, federation and local governance.
 - [Illustration comparison](compare.html): The same concepts as detailed SVG illustrations and as simplified flow diagrams.

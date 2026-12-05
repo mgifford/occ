@@ -1,0 +1,56 @@
+{
+  "name": "OCC Knowledge",
+  "serverInfo": {
+    "name": "occ-mcp",
+    "version": "0.1.0"
+  },
+  "description": "A read-only server exposing the Open Care Commons draft's catalogue, requirements, gap register and research data.",
+  "url": "https://occ-mcp.mike-gifford.workers.dev/mcp",
+  "transport": {
+    "type": "streamable-http",
+    "url": "https://occ-mcp.mike-gifford.workers.dev/mcp"
+  },
+  "capabilities": {
+    "tools": true,
+    "resources": true,
+    "prompts": false
+  },
+  "tools": [
+    {
+      "name": "search",
+      "description": "Search OCC blocks, software, requirements, gaps and research. Use for discovery, then call a get_* tool for detail."
+    },
+    {
+      "name": "get_block",
+      "description": "Get one OCC building block by id, with purpose, contract, requirements and software."
+    },
+    {
+      "name": "get_software",
+      "description": "Get one software record by id, with licence, repositories, limitations, DPG and health status."
+    },
+    {
+      "name": "list_requirements",
+      "description": "List requirements, optionally filtered by block id."
+    },
+    {
+      "name": "list_gaps",
+      "description": "List open gaps, optionally filtered by priority."
+    },
+    {
+      "name": "get_research",
+      "description": "Get one or all patient-experience research records, including limits and review status."
+    },
+    {
+      "name": "get_health",
+      "description": "Get the open-source health snapshot, optionally for one software id. Heuristic, not certification."
+    },
+    {
+      "name": "list_dpg",
+      "description": "List DPG registry matches, optionally filtered by status. Not found does not prove non-registration."
+    }
+  ],
+  "authentication": {
+    "type": "none",
+    "description": "Public, unauthenticated read-only access."
+  }
+}
