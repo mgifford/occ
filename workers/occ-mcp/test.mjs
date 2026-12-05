@@ -31,6 +31,13 @@ const tools = await rpc({ jsonrpc: '2.0', id: 2, method: 'tools/list' }, session
 if (tools.json.result.tools.length < 12) throw new Error('tools/list failed');
 if (!tools.json.result.tools.every(t => t.annotations?.readOnlyHint === true && t.title)) throw new Error('tool annotations/titles missing');
 const card = JSON.parse(fs.readFileSync(path.join(ROOT, '.well-known/mcp.json'), 'utf8'));
+
+for (const field of ['name', 'version']) {
+  if (card.serverInfo[field] !== init.json.result.serverInfo[field]) {
+    throw new Error(`Server card identity mismatch: ${field}`);
+  }
+}
+
 const cardNames = card.tools.map(t => t.name).sort();
 const liveNames = tools.json.result.tools.map(t => t.name).sort();
 if (JSON.stringify(cardNames) !== JSON.stringify(liveNames)) throw new Error('server card/tool mismatch');

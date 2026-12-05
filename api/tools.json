@@ -4,7 +4,7 @@
   "mcp_endpoint": "https://occ-mcp.mike-gifford.workers.dev/mcp",
   "server_card": "https://mgifford.github.io/occ/.well-known/mcp.json",
   "server": {
-    "name": "occ-mcp",
+    "name": "occ-knowledge",
     "version": "0.2.0"
   },
   "tools": [

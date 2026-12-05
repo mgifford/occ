@@ -1,7 +1,7 @@
 {
   "name": "OCC Knowledge",
   "serverInfo": {
-    "name": "occ-mcp",
+    "name": "occ-knowledge",
     "version": "0.2.0"
   },
   "description": "A read-only server exposing the Open Care Commons draft’s journeys, research, requirements, gaps, building blocks, software and relationships.",
