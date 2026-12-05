@@ -21,7 +21,7 @@ The phases are a map, not a queue. This is the recommended order when capacity i
 | 2 | Assessment starter pack (3–5 proposed records) | Proves schema, validator and rendering without inventing results | P2-2 |
 | 3 | X-6 completion: Search Console, snippet sampling, crawler policy | Metadata implemented; external validation remains | Owner account |
 | 4 | PE-7 illustrated journeys: pilot, review, then the remaining 13 | Assets and plan ready; pilot must pass content/theme/accessibility review first | Confidence gate |
-| 5 | Platform: expanded nutrition signals, US English pass, multilingual implementation | After content/review freeze | Content freeze |
+| 5 | Platform: nutrition-label review, US English pass, multilingual implementation | After content/review freeze | Content freeze |
 | 6 | Evidence tests: DHIS2, PROM/correction | Blocked on Docker/licensing | Environment |
 | 7 | Upstream collaboration and remaining licences | Long external cycles | Approval |
 
@@ -68,7 +68,7 @@ Phases are numbered for stable references, but the work is organised around the 
 | X Review | Automated gate done; external reviewers not recruited | Recruit 3 reviewers (X-11) |
 | X SEO/AEO | Automated canonical/JSON-LD/sitemap pass; Search Console not verified | Snippets and crawler policy |
 | X Link check | Weekly internal/external workflow live; 0 broken after URL repair | Fix regressions when the weekly issue opens |
-| X Health/DPG snapshot | 45 of 47 checked; 11 DPGs; registry URLs repaired | Expanded signals (X-10); two genuine gaps |
+| X Health/DPG snapshot | 45 of 47 checked; 11 DPGs; expanded signals implemented | Review weights/label; two genuine gaps |
 
 
 ## Phase 1 — architectural foundation
@@ -220,4 +220,6 @@ has been completed.
 | X-8 | US English spelling standard | X-6 | Style guide; public/docs converted; automated check for common UK variants with exceptions; code keys, URLs and quoted titles unchanged |
 | X-9 | Weekly internal and external link check | X-6 | Scheduled workflow, markdown/JSON report, one issue for broken links, clean-run closure, documented categories |
 | X-10 | Expand nutrition-label signals | X-4 | Add source-dated `ACCESSIBILITY.md`, security process/policy, stars, forks and downloads; publish weights; keep DPG and clinical quality separate |
+
+**X-10 progress (2026-12-05):** GitHub snapshot now records star/fork counts, `ACCESSIBILITY.md`, `SECURITY.md` and release-asset downloads; the score is reweighted and the card label is score-first. Human review of the weights and the full vertical/tabular label remains.
 | X-11 | Recruit external reviewers | — | Public bounded review asks; at least three reviewers across clinical, terminology, accessibility or security; record consent and what changed |
