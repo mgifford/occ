@@ -21,6 +21,30 @@ extend. A pass is scoped to what was reviewed; it is not a certification.
 | Governance/procurement | Patient criteria, open-contracting references, change plan | Named owner; legal/community review where required | Institution |
 | Data freshness | Health/DPG snapshots, terminology editions, software versions | Checked date; stale data labelled | Maintainer |
 
+## Automated gate — 2026-12-05
+
+Run locally against the built site on `127.0.0.1:8199`, plus the live MCP endpoint and the weekly link-check workflow.
+
+| Check | Result |
+| --- | --- |
+| `tools/build.py` / `tools/check.py` | Pass: 12 pages, local targets, fragments and duplicate IDs |
+| axe WCAG 2.2 A/AA, 11 pages × light/dark | 0 violations |
+| axe at 320px | 0 violations |
+| 320px document reflow | 320/320 on all 11 pages |
+| Forced-colors and print | No horizontal overflow on `software.html` |
+| Theme control | Explicit light/dark applied; preference persisted; `aria-pressed` correct |
+| Keyboard | Skip link first; DPG link gets a 3px focus outline; opens in a new tab |
+| SEO/metadata | 11 unique titles/descriptions; canonical + JSON-LD URLs match; sitemap 11; robots/llms/MCP card present |
+| MCP | 8 tools, 8 resources, health OK, GET `/mcp` 405, CORS present |
+| Weekly links | 219 checked, 211 OK, 8 blocked, 0 broken |
+
+**Finding fixed:** `.nutrition-badge` did not override `.health-score.strong` in forced-colors mode because of
+selector specificity. The rule now uses `.health-score.nutrition-badge`; computed colours are Canvas/CanvasText.
+
+**Scanner limits:** axe reports footer contrast failures under Chrome's forced-colors emulation even though
+the rendered footer uses system colours; actual forced-colors rendering was checked visually. Manual screen
+reader, real OS high-contrast, browser zoom and print review remain.
+
 ## Rules
 
 - Any critical safety, privacy, accessibility or data-exposure finding blocks further claims in that area.

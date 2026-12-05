@@ -267,7 +267,7 @@ a.tag.dpg:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; 
   .nutrition-badge { right: .8rem; bottom: .8rem; padding: .45rem .65rem; }
 }
 @media (forced-colors: active) {
-  .nutrition-badge {
+  .health-score.nutrition-badge {
     border: 2px solid CanvasText;
     background: Canvas;
     color: CanvasText;
