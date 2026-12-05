@@ -21,6 +21,12 @@ contact, publication of restricted content or a claim of conformance.
 | RV-08 | Approve public claims and evidence wording | Approve "proposed, not validated" framing | No outcome or conformance claims |
 | RV-09 | Approve the research registry schema and publication rules | Approve; mark unverified figures as reported claims | Evidence section stays draft |
 | RV-10 | Approve the PROM/correction demonstration scope | Approve scope; defer execution until Docker, licence and synthetic fixtures exist | No clinical demo started |
+| RV-11 | Deploy and test the OCC MCP Worker | Deploy with owner's Cloudflare account; test with Inspector | No remote MCP endpoint |
+| RV-12 | Approve MCP data exposure and CORS policy | Confirm public-data-only, no auth, rate limits | Worker stays local |
+| RV-13 | Visual review of 24 SVGs in light/dark/forced-colors and theme toggle | Check every asset; record failures | Theme claims stay provisional |
+| RV-14 | Clinician review of clinically led design and handover scenarios | Sign off R001/R002 and four scenarios | No clinical confidence |
+| RV-15 | Decide AI-crawler training policy and Search Console verification | Explicit allow/disallow decision | SEO/AEO incomplete |
+| RV-16 | Patient/caregiver reading and manual AT | Record comprehension, burden and AT findings | No patient-facing confidence |
 
 ## Standing constraints
 
