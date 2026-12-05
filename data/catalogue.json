@@ -3373,10 +3373,11 @@
           "status": "listed",
           "assessor": "Open Government Partnership",
           "url": "https://www.opengovpartnership.org/the-open-gov-challenge/ukraine-institutionalize-the-diia-engine-platform-for-digital-public-ser/",
-          "result": "Challenge entry on institutionalising Diia.Engine for digital public services; treat as a policy commitment, not implementation evidence.",
+          "result": "Challenge entry describes Diia.Engine as fully open-source and auditable, with every component published, and proposes institutionalising it plus an international replication toolkit. Treat the reform targets and impact figures as commitments, not verified outcomes.",
           "limitations": [
-            "No independent technical assessment.",
-            "Verify current commitments and implementation status."
+            "Policy commitment and self-description, not an independent technical or clinical evaluation.",
+            "Reform targets and savings are projections; no independent verification.",
+            "The source page was Cloudflare-protected; content was read through a text reader on 2026-12-05."
           ],
           "checked_at": "2026-12-05"
         }
@@ -3433,7 +3434,8 @@
           "OCC conformance has not been evaluated.",
           "GovStack candidate fit-gap is third-party evidence, not OCC independent verification.",
           "OECD/OGP/EU listings are contextual, not implementation or clinical evidence.",
-          "The Diia app (diia-open-source, EUPL-1.2) is a separate codebase and licence."
+          "The Diia app (diia-open-source, EUPL-1.2) is a separate codebase and licence.",
+          "The EU for Digital article on the separate Diia app could not be read through repeated automated requests (Cloudflare 403); it is retained as a source pointer, not used for factual claims."
         ]
       }
     },

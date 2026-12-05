@@ -1512,6 +1512,16 @@
       }
     },
     {
+      "id": "limitation:diia-engine:6",
+      "collection": "limitations",
+      "key": "6",
+      "title": "The EU for Digital article on the separate Diia app could not be read through repeated automated requests (Cloudflare 403); it is retained as a source pointer, not used for factual claims.",
+      "url": "software.html#diia-engine",
+      "fields": {
+        "text": "The EU for Digital article on the separate Diia app could not be read through repeated automated requests (Cloudflare 403); it is retained as a source pointer, not used for factual claims."
+      }
+    },
+    {
       "id": "limitation:ehrbase:1",
       "collection": "limitations",
       "key": "1",
@@ -3547,12 +3557,12 @@
       "url": "software.html#diia-engine",
       "fields": {
         "summary": "Government registries, registration and workflow platform (not the Diia mobile app); GovStack candidate fit-gap assessment (2023) is third-party, not an OCC evaluation.",
-        "limitations": "Complete diia-engine distribution and third-party dependency licences remain unverified; some repositories have no detected licence. OCC conformance has not been evaluated. GovStack candidate fit-gap is third-party evidence, not OCC independent verification. OECD/OGP/EU listings are contextual, not implementation or clinical evidence. The Diia app (diia-open-source, EUPL-1.2) is a separate codebase and licence.",
+        "limitations": "Complete diia-engine distribution and third-party dependency licences remain unverified; some repositories have no detected licence. OCC conformance has not been evaluated. GovStack candidate fit-gap is third-party evidence, not OCC independent verification. OECD/OGP/EU listings are contextual, not implementation or clinical evidence. The Diia app (diia-open-source, EUPL-1.2) is a separate codebase and licence. The EU for Digital article on the separate Diia app could not be read through repeated automated requests (Cloudflare 403); it is retained as a source pointer, not used for factual claims.",
         "licensing": "open-source Apache-2.0 https://github.com/diia-engine/diia-engine-documentation public diia-engine component and documentation repositories 2026-12-05 Some diia-engine repositories have no detected licence; the complete distribution and third-party dependency licences were not verified. The separate Diia app (diia-open-source) is EUPL-1.2 and is not part of this classification.",
         "standards": "GovStack Building Block specifications https://govstack.global/software/ 0.9 candidate fit-gap; not current or clinically assessed",
         "kind": "application",
         "sources": "https://diia-engine.github.io/diia-engine-documentation/ official documentation https://github.com/diia-engine/edp-ddm-architecture architecture repository https://github.com/diia-open-source related Diia app source, not the engine https://govstack-global.atlassian.net/wiki/spaces/GH/pages/235536385/Compliance+Evaluation+Platform+of+Registries+Diia.engine third-party compliance evaluation https://govstack.global/software/ GovStack software listing https://interoperable-europe.ec.europa.eu/collection/egovernment/solution/diiaengine-open-source-low-code-platform European Commission solution listing https://oecd-opsi.org/innovations/diia-engine/ OECD OPSI case study https://www.opengovpartnership.org/the-open-gov-challenge/ukraine-institutionalize-the-diia-engine-platform-for-digital-public-ser/ OGP challenge entry https://eufordigital.eu/ukraines-diia-state-app-is-now-available-worldwide-as-open-source-code/ Diia app article (separate EUPL project)",
-        "external_registries": "GovStack compliance evaluation / fit-gap candidate 2023-04-18 EPAM 0.9 https://govstack-global.atlassian.net/wiki/spaces/GH/pages/235536385/Compliance+Evaluation+Platform+of+Registries+Diia.engine govstack-registries govstack-registration govstack-workflow Candidate fit-gap. Many registry, registration and workflow functions are recorded as implemented; several are partial or could be implemented. No OCC, clinical, accessibility or current-version assessment. Candidate status against GovStack BB spec 0.9, dated 2023-04-18. Reviewed by EPAM, not independently by OCC. Not evidence of clinical safety or openEHR conformance. Current GovStack compliance and current software version were not re-verified. 2026-12-05 Interoperable Europe open-source solution listing listed European Commission / Interoperable Europe https://interoperable-europe.ec.europa.eu/collection/egovernment/solution/diiaengine-open-source-low-code-platform Describes Diia.Engine as an open-source low-code platform owned by Ukraine’s Ministry of Digital Transformation; reports a GovStack fit-gap above 70% and a completed solution status. Listing and self-description, not an OCC assessment. Page is marked archived/completed and does not pin a software version. The >70% GovStack fit-gap claim is not independently reproduced here. 2026-12-05 OECD OPSI public-sector innovation case study listed OECD Observatory of Public Sector Innovation https://oecd-opsi.org/innovations/diia-engine/ Case study reports 20 ministries/agencies, more than 50 registers and over 100 public services, with cost/time and service-continuity claims. Case study and self-reported impacts, not an independent technical or clinical evaluation. Figures were not re-verified by OCC. 2026-12-05 Open Government Partnership open government challenge entry listed Open Government Partnership https://www.opengovpartnership.org/the-open-gov-challenge/ukraine-institutionalize-the-diia-engine-platform-for-digital-public-ser/ Challenge entry on institutionalising Diia.Engine for digital public services; treat as a policy commitment, not implementation evidence. No independent technical assessment. Verify current commitments and implementation status. 2026-12-05",
+        "external_registries": "GovStack compliance evaluation / fit-gap candidate 2023-04-18 EPAM 0.9 https://govstack-global.atlassian.net/wiki/spaces/GH/pages/235536385/Compliance+Evaluation+Platform+of+Registries+Diia.engine govstack-registries govstack-registration govstack-workflow Candidate fit-gap. Many registry, registration and workflow functions are recorded as implemented; several are partial or could be implemented. No OCC, clinical, accessibility or current-version assessment. Candidate status against GovStack BB spec 0.9, dated 2023-04-18. Reviewed by EPAM, not independently by OCC. Not evidence of clinical safety or openEHR conformance. Current GovStack compliance and current software version were not re-verified. 2026-12-05 Interoperable Europe open-source solution listing listed European Commission / Interoperable Europe https://interoperable-europe.ec.europa.eu/collection/egovernment/solution/diiaengine-open-source-low-code-platform Describes Diia.Engine as an open-source low-code platform owned by Ukraine’s Ministry of Digital Transformation; reports a GovStack fit-gap above 70% and a completed solution status. Listing and self-description, not an OCC assessment. Page is marked archived/completed and does not pin a software version. The >70% GovStack fit-gap claim is not independently reproduced here. 2026-12-05 OECD OPSI public-sector innovation case study listed OECD Observatory of Public Sector Innovation https://oecd-opsi.org/innovations/diia-engine/ Case study reports 20 ministries/agencies, more than 50 registers and over 100 public services, with cost/time and service-continuity claims. Case study and self-reported impacts, not an independent technical or clinical evaluation. Figures were not re-verified by OCC. 2026-12-05 Open Government Partnership open government challenge entry listed Open Government Partnership https://www.opengovpartnership.org/the-open-gov-challenge/ukraine-institutionalize-the-diia-engine-platform-for-digital-public-ser/ Challenge entry describes Diia.Engine as fully open-source and auditable, with every component published, and proposes institutionalising it plus an international replication toolkit. Treat the reform targets and impact figures as commitments, not verified outcomes. Policy commitment and self-description, not an independent technical or clinical evaluation. Reform targets and savings are projections; no independent verification. The source page was Cloudflare-protected; content was read through a text reader on 2026-12-05. 2026-12-05",
         "status": "pending"
       },
       "status": "pending",
@@ -7476,6 +7486,12 @@
       "basis": "explicit"
     },
     {
+      "from": "limitation:diia-engine:6",
+      "to": "software:diia-engine",
+      "type": "limitation.of_software",
+      "basis": "explicit"
+    },
+    {
       "from": "limitation:ehrbase:1",
       "to": "software:ehrbase",
       "type": "limitation.of_software",
@@ -9001,6 +9017,12 @@
     {
       "from": "software:diia-engine",
       "to": "limitation:diia-engine:5",
+      "type": "software.has_limitation",
+      "basis": "explicit"
+    },
+    {
+      "from": "software:diia-engine",
+      "to": "limitation:diia-engine:6",
       "type": "software.has_limitation",
       "basis": "explicit"
     },

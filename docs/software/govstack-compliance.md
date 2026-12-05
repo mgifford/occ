@@ -44,8 +44,8 @@ level. Treat those as claims tied to their assessment scope and date, not as cur
 
 - [Interoperable Europe](https://interoperable-europe.ec.europa.eu/collection/egovernment/solution/diiaengine-open-source-low-code-platform): describes Diia.Engine as an open-source low-code platform owned by Ukraine's Ministry of Digital Transformation; reports a GovStack fit-gap above 70% and a completed status. The page is marked archived/completed and does not pin a software version.
 - [OECD OPSI](https://oecd-opsi.org/innovations/diia-engine/): public-sector innovation case study reporting 20 ministries/agencies, 50+ registers and 100+ services. Self-reported; not independently verified by OCC.
-- [Open Government Partnership](https://www.opengovpartnership.org/the-open-gov-challenge/ukraine-institutionalize-the-diia-engine-platform-for-digital-public-ser/): policy challenge entry on institutionalising the platform; a commitment, not implementation evidence.
-- The separate [Diia app](https://eufordigital.eu/ukraines-diia-state-app-is-now-available-worldwide-as-open-source-code/) is EUPL-1.2; it is not Diia.Engine.
+- [Open Government Partnership](https://www.opengovpartnership.org/the-open-gov-challenge/ukraine-institutionalize-the-diia-engine-platform-for-digital-public-ser/): challenge entry describing Diia.Engine as “fully open-source, auditable” with every component published; proposes institutionalisation and an international replication toolkit. Targets and savings are commitments, not verified outcomes.
+- The separate [Diia app](https://eufordigital.eu/ukraines-diia-state-app-is-now-available-worldwide-as-open-source-code/) is EUPL-1.2; it is not Diia.Engine. The EU for Digital article was Cloudflare-blocked on repeated attempts, so it is a source pointer rather than a verified quotation.
 
 These are recorded as **external listings**, not OCC assessments.
 
