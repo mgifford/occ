@@ -130,6 +130,38 @@ if (softwareFilters) {
   kindFilter.addEventListener('change', filterSoftware);
   roleFilter.addEventListener('change', filterSoftware);
   dpgFilter.addEventListener('change', filterSoftware);
+  const filterSelects = {kind: kindFilter, role: roleFilter, licence: licenceFilter, dpg: dpgFilter};
+  document.querySelectorAll('.filter-tag').forEach(button => {
+    button.disabled = false;
+    button.addEventListener('click', () => {
+      const select = filterSelects[button.dataset.filterField];
+      if (!select) return;
+      select.value = button.dataset.filterValue;
+      filterSoftware();
+    });
+  });
   softwareFilters.hidden = false;
   filterSoftware();
 }
+
+
+// Progressive enhancement: show commit age, with the exact date kept in datetime/title.
+function relativeDateText(raw) {
+  if (!raw) return '';
+  const then = new Date(raw + 'T00:00:00');
+  if (Number.isNaN(then.getTime())) return raw;
+  const now = new Date();
+  const days = Math.floor((new Date(now.getFullYear(), now.getMonth(), now.getDate()) - then) / 86400000);
+  if (days <= 0) return 'today';
+  if (days === 1) return 'yesterday';
+  if (days < 30) return `${days} days ago`;
+  if (days < 365) {
+    const months = Math.floor(days / 30);
+    return `${months} month${months === 1 ? '' : 's'} ago`;
+  }
+  return raw;
+}
+document.querySelectorAll('time[data-relative-date]').forEach(el => {
+  const text = relativeDateText(el.getAttribute('datetime'));
+  if (text) el.textContent = text;
+});

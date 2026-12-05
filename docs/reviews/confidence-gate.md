@@ -1,11 +1,30 @@
 # Confidence gate: what must be reviewed manually
 
-Status: open, 2026-12-05. No sign-off recorded. Automated checks are not a substitute.
+Status: aspirational, 2026-12-05. Automated checks pass; no external sign-off is recorded. OCC is currently maintained by one person, so this is a target for invited review, not a gate that one person must satisfy before the draft can exist.
 
 ## Purpose
 
 Before OCC continues building, these reviews decide whether existing claims and interfaces are safe to
 extend. A pass is scoped to what was reviewed; it is not a certification.
+
+## How this works now
+
+The gate separates three things:
+
+1. **Automated checks** — run on every build or weekly schedule; these are evidence of technical consistency, not usability or clinical safety.
+2. **Maintainer review** — claims, sources, versions and limitations checked by the person maintaining the draft.
+3. **External review** — clinicians, terminologists, disabled people, patient/caregiver groups and security reviewers. This is the part that is genuinely missing.
+
+Until external reviewers join, record the gate as **aspirational**. Do not claim that clinical, terminology, patient or accessibility validation has happened.
+
+## How to involve others
+
+- Ask for a **bounded review**, not a general endorsement: one journey, one terminology fixture, one screen-reader flow or one MCP security question.
+- Offer asynchronous review by issue or short call; publish a named reviewer only with consent.
+- Recruit through clinical informatics and openEHR communities, SNOMED/LOINC/OCL forums, disabled technologists and accessibility groups, patient/caregiver organisations, and Cloudflare/MCP security communities.
+- Compensate patient and disabled reviewers where resources allow; do not treat lived experience as free labour.
+- Publish what was reviewed, by whom (with consent), what changed and what remains unknown.
+- Start with three reviewers across different areas rather than waiting for a complete panel.
 
 ## Gate
 
@@ -52,11 +71,11 @@ reader, real OS high-contrast, browser zoom and print review remain.
 - Record findings with environment, task, result, severity, evidence, owner and date.
 - “No finding” is different from “not tested”. Mark untested areas explicitly.
 
-## Exit criteria
+## Target exit criteria (not a blocker for publishing the draft)
 
 - No open critical findings.
 - Serious findings fixed or waived with a named owner and date.
-- Clinician sign-off on the clinical design and handover test design.
+- Clinician sign-off on the clinical design and handover test design, or an explicit “not yet reviewed” label.
 - One screen-reader pass per major flow and one visual pass per SVG colour mode.
 - MCP Worker tested remotely with a real MCP client; no write capability.
 - SEO metadata validated; crawler policy decided; no false snippet claim.

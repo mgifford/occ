@@ -16,18 +16,14 @@ The phases are a map, not a queue. This is the recommended order when capacity i
 
 | Order | Work | Why now | Depends on |
 | --- | --- | --- | --- |
-| 0 | Confidence gate: automated checks, then clinical/terminology/patient sign-off | All feature and evidence claims are now public; automated checks are done, human review is not | People |
+| 0 | Confidence gate: automated checks done; recruit external reviewers | All feature/evidence claims are public; automated evidence is complete but human sign-off is not | People |
 | 1 | Terminology T2 clinical review, then T3 execution | T2 specification/fixtures complete; needs terminologist and service | Reviewer + service |
-| 2 | X-6 completion: Search Console, snippet sampling, crawler policy | Metadata implemented; external validation remains | Owner account |
-| 3 | PE-7 illustrated journeys: pilot, review, then the remaining 13 | Assets and plan ready; pilot must pass content/theme/accessibility review first | Confidence gate |
-| 4 | Platform: US English pass, multilingual implementation, remaining PE-4 illustrations | After content/review freeze | Content freeze |
-| 5 | Evidence tests: DHIS2, PROM/correction | Blocked on Docker/licensing | Environment |
-| 6 | Upstream collaboration and remaining licences | Long external cycles | Approval |
-
-**Automated confidence gate (2026-12-05):** 11 pages × light/dark axe clean; 320px reflow pass; forced-colors,
-print, theme persistence and keyboard checks pass; SEO metadata and live MCP probes pass; weekly links clean
-after the DPG/OpenCR repair. One forced-colors specificity defect was fixed. Manual clinical, terminology,
-patient, screen-reader, Search Console and crawler-policy review remain. See `docs/reviews/confidence-gate.md`.
+| 2 | Assessment starter pack (3–5 proposed records) | Proves schema, validator and rendering without inventing results | P2-2 |
+| 3 | X-6 completion: Search Console, snippet sampling, crawler policy | Metadata implemented; external validation remains | Owner account |
+| 4 | PE-7 illustrated journeys: pilot, review, then the remaining 13 | Assets and plan ready; pilot must pass content/theme/accessibility review first | Confidence gate |
+| 5 | Platform: expanded nutrition signals, US English pass, multilingual implementation | After content/review freeze | Content freeze |
+| 6 | Evidence tests: DHIS2, PROM/correction | Blocked on Docker/licensing | Environment |
+| 7 | Upstream collaboration and remaining licences | Long external cycles | Approval |
 
 ### Do not start yet
 
@@ -58,7 +54,7 @@ Phases are numbered for stable references, but the work is organised around the 
 | Phase | State | Next |
 | --- | --- | --- |
 | 1 Foundation | Complete: ADRs, classification, journeys, layers, provenance | GovStack version manifest (blocked upstream) |
-| 2 Specs, evidence, knowledge | Complete: requirements, evidence tiers, corpus, skills | Extend as tests are executed |
+| 2 Specs, evidence, knowledge | Complete: requirements, evidence tiers, corpus, skills | Assessment starter pack; extend as tests are executed |
 | 3 Demonstration | EHRbase executed; DHIS2 not executed | DHIS2 needs working Docker |
 | 4 Reusable infrastructure | Profiles, exchange, QR/SHL, IPS mapping done | No implementation tested |
 | 5 Ecosystem and procurement | Procurement, governance, change plan, upstream drafts | Upstream submission and patient procurement |
@@ -69,9 +65,10 @@ Phases are numbered for stable references, but the work is organised around the 
 | X Diagrams | 9 of 10 produced; 6 covered by existing art | Human visual review later |
 | X Licences/registry | 5 resolved, 8 parked with evidence | Manual registry checks |
 | X Manual AT | Automated axe/theme/reflow/keyboard gate passed; manual AT not started | Needs a person and assistive technology |
+| X Review | Automated gate done; external reviewers not recruited | Recruit 3 reviewers (X-11) |
 | X SEO/AEO | Automated canonical/JSON-LD/sitemap pass; Search Console not verified | Snippets and crawler policy |
 | X Link check | Weekly internal/external workflow live; 0 broken after URL repair | Fix regressions when the weekly issue opens |
-| X Health/DPG snapshot | 45 of 47 checked; 11 DPGs; registry URLs repaired | Refresh workflow; two genuine gaps |
+| X Health/DPG snapshot | 45 of 47 checked; 11 DPGs; registry URLs repaired | Expanded signals (X-10); two genuine gaps |
 
 
 ## Phase 1 — architectural foundation
@@ -97,6 +94,7 @@ Direct-reuse GovStack blocks intentionally carry no OCC-specific requirement; up
 | P2-2 | Evidence model: documented capability, vendor claim, community report, automated test, independent verification, manual assessment, production evidence, unknown, failed | P2-1 | Assessment schema and software page show evidence type separately from coverage and licensing |
 | P2-3 | Verify GovStack MCP endpoint, connect OLN, publish a corpus map | P1-1 | Connectivity and citation quality recorded; corpus map lists authoritative source, status, version and limitation |
 | P2-4 | OCC-specific AI skills for architecture, GovStack alignment, clinical modelling, FHIR, evaluation and adoption | P2-1, P2-3 | Skills exist separately from upstream knowledge and carry an untrusted-source boundary |
+| P2-5 | Assessment starter pack: 3–5 proposed records | P2-2 | Schema-valid records marked `proposed-not-tested`; no conformance or clinical claim; validates schema, validator and page rendering |
 
 **P2-2 progress (2026-12-04):** evidence tiers, requirement-linked assessment schema, validator guards
 and an assurance-page explanation are in place. The assessment collection remains intentionally empty.
@@ -221,3 +219,5 @@ has been completed.
 | X-7 | Open contracting alignment | P5-1 | Review Open Contracting Partnership resources; map disclosure, lifecycle and monitoring practices into procurement guidance; cite the source; no compliance or endorsement claim |
 | X-8 | US English spelling standard | X-6 | Style guide; public/docs converted; automated check for common UK variants with exceptions; code keys, URLs and quoted titles unchanged |
 | X-9 | Weekly internal and external link check | X-6 | Scheduled workflow, markdown/JSON report, one issue for broken links, clean-run closure, documented categories |
+| X-10 | Expand nutrition-label signals | X-4 | Add source-dated `ACCESSIBILITY.md`, security process/policy, stars, forks and downloads; publish weights; keep DPG and clinical quality separate |
+| X-11 | Recruit external reviewers | — | Public bounded review asks; at least three reviewers across clinical, terminology, accessibility or security; record consent and what changed |

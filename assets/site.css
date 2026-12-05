@@ -274,3 +274,29 @@ a.tag.dpg:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; 
     forced-color-adjust: none;
   }
 }
+
+/* Review feedback: tags that filter, readable journey facts, mobile health table. */
+.filter-tag { font: inherit; cursor: pointer; text-align: left; }
+.filter-tag:disabled { cursor: default; opacity: .8; }
+.filter-tag:hover:not(:disabled) { background: #d3e9df; }
+:root[data-theme="dark"] .filter-tag:hover:not(:disabled) { background: #244a42; }
+.journey-facts { margin: 1rem 0 0; }
+.journey-facts dt { font-size: 1.08rem; font-weight: 800; color: var(--ink); margin-top: 1.1rem; }
+.journey-facts dt:first-child { margin-top: 0; }
+.journey-facts dd { margin: .25rem 0 0; color: var(--muted); }
+.table-note { display: none; font-weight: 500; font-size: .84rem; color: var(--muted); }
+@media (max-width: 640px) {
+  .health-table { table-layout: fixed; font-size: .88rem; }
+  .health-table th, .health-table td { padding: .5rem .4rem; overflow-wrap: anywhere; }
+  .health-table th:nth-child(1), .health-table td:nth-child(1) { width: 50%; }
+  .health-table th:nth-child(2), .health-table td:nth-child(2) { width: 32%; }
+  .health-table th:nth-child(8), .health-table td:nth-child(8) { width: 18%; }
+  .health-table .health-score { font-size: .78rem; padding: .15rem .35rem; }
+  .health-table th:nth-child(3), .health-table td:nth-child(3),
+  .health-table th:nth-child(4), .health-table td:nth-child(4),
+  .health-table th:nth-child(5), .health-table td:nth-child(5),
+  .health-table th:nth-child(6), .health-table td:nth-child(6),
+  .health-table th:nth-child(7), .health-table td:nth-child(7),
+  .health-table th:nth-child(9), .health-table td:nth-child(9) { display: none; }
+  .health-table .table-note { display: block; margin-top: .35rem; }
+}
