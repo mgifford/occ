@@ -240,3 +240,6 @@
   :root:not([data-theme="light"]) .hero .diagram figcaption { color: #d3e3e0; }
 }
 :root[data-theme="dark"] .hero .diagram figcaption { color: #d3e3e0; }
+/* Commands and code must wrap at narrow widths instead of forcing page scroll. */
+pre{max-width:100%;white-space:pre-wrap;overflow-wrap:anywhere}
+pre code,code{overflow-wrap:anywhere}
