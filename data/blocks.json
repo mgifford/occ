@@ -923,7 +923,8 @@
     ],
     "software_ids": [
       "baserow",
-      "openspp"
+      "openspp",
+      "diia-engine"
     ],
     "classification": "direct-reuse",
     "upstream_variants": [
@@ -1375,7 +1376,9 @@
         "role": "normative-reference"
       }
     ],
-    "software_ids": [],
+    "software_ids": [
+      "diia-engine"
+    ],
     "classification": "direct-reuse",
     "upstream_variants": [
       "registration-1.0",

@@ -13,6 +13,12 @@ The design follows the spirit of CHAOSS community health metrics — activity, c
 signals — without claiming CHAOSS conformance. It is deliberately small and reproducible from GitHub
 metadata.
 
+## External assessments
+
+GovStack compliance evaluations are recorded in `external_registries`, separately from the health
+score and DPG status. They are third-party, dated and scoped; they are not OCC verification or clinical
+approval. See `docs/software/govstack-compliance.md`.
+
 ## DPG status
 
 A registered Digital Public Good is shown as a separate badge and table column. It is **not folded into

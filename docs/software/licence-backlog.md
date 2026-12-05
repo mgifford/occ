@@ -14,7 +14,7 @@ what would resolve each one, so unknown is a dated, reviewable state rather than
 
 | Record | Checked | Finding | Next action |
 | --- | --- | --- | --- |
-| `diia-engine` | GitHub search; only `diia-engine/diia-engine-documentation` (Apache-2.0) | The engine repository was not identified; documentation licence does not cover the platform | Obtain the official engine repository from the Diia.engine maintainers |
+| `diia-engine` | GitHub org, documentation, architecture and component repositories; GovStack candidate fit-gap | Documentation and many component repositories are Apache-2.0, but no consolidated engine distribution or complete dependency-licence set was verified | Confirm the official distribution, bundled components and third-party licences with the maintainers |
 | `fhir-bridge` | Repository metadata and licence files | Archived; no licence file detected | Treat as unmaintained; do not rely on it for a new integration |
 | `igrant-io` | Site and repository search | No authoritative repository or licence identified | Ask iGrant.io for the applicable edition and licence |
 | `lhc-forms` | `LICENSE.md` | Custom NLM/LOINC terms, not an OSI licence; LOINC content conditions apply | Legal review of the terms before redistribution or hosted use |

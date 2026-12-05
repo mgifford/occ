@@ -68,6 +68,7 @@ JSON:
 - [Terminology licensing](docs/research/terminology-licensing.md): SNOMED CT, GPS, OCL and Snowstorm rights, with unknown items marked.
 - [Terminology demonstrator plan](demo/terminology/README.md): Planned synthetic fixtures; no test executed.
 - [DPG registry status](docs/software/dpg-status.md): Which catalogue projects matched the public DPG registry, and the limits of the match.
+- [GovStack compliance evidence](docs/software/govstack-compliance.md): Diia.engine candidate fit-gap, limits and external-assessment metadata.
 - [Knowledge search, relationships and API](docs/knowledge-search.md): Shared lexical search, controlled vocabulary, typed graph and static API.
 - [OCC MCP server](workers/occ-mcp/README.md): Read-only Cloudflare Worker (Streamable HTTP) over the public JSON; deploy and Inspector instructions.
 - [Health snapshot](docs/software/health-snapshot.md): Contributors, last commit, licence, code of conduct and docs, with the scoring method and limits.

@@ -127,6 +127,7 @@ untrusted-source boundary. Review and installation remain operator decisions.
 | P4-2 | Assess additional exchange models (X-Road and alternatives) against real requirements | P4-1 | Written comparison tied to requirements, not catalogue popularity; no mandatory dependency |
 | P4-3 | Patient-controlled QR / SMART Health Link sharing | P2-1, P4-1 | Research note, share-token and no-smartphone requirements, journey and mapping assessment |
 | P4-4 | Evaluate OHS/AI Commons/Isaree as optional application and AI layers | P4-1, P4-3 | Synthetic OHS Player→FHIR façade→openEHR test with no parallel record; licence/security review; AI Commons eval/MCP assessment; Isaree watchlist until code/licence; Indigenous governance input |
+| P4-5 | Record third-party GovStack compliance evidence | P4-1 | `external_registries` metadata with assessor, date, spec version, blocks, result, limits and URL; never folded into OCC score or clinical claims |
 
 **P4-1 progress (2026-12-04):** healthcare profile notes drafted for GovStack identity, consent, registries
 and information mediation, linked from the block records and mapped to OCC requirements. No profile has
@@ -149,6 +150,8 @@ review checklist, disagreement, versioning, conflicts). Issue-ready upstream pro
 **P4-3 progress (2026-12-04):** CMS “Kill the Clipboard” research, two patient-share requirements, a
 check-in journey and an openEHR to IPS v2.0.1 mapping assessment with a loss taxonomy and test plan.
 No mapper, SHL implementation or fixture has been validated.
+
+**P4-5 progress (2026-12-05):** GovStack candidate fit-gap for Diia.engine (2023-04-18, EPAM, spec 0.9) recorded for Digital Registries, Registration and Workflow, with result/limits and separate display. The complete engine distribution and current compliance remain unverified.
 
 **P4-4 progress (2026-12-05):** source review published in `docs/research/ai-ecosystem-fit.md`. OHS is
 FHIR-native application/edge infrastructure, not an openEHR record; OHS AI Commons is an optional

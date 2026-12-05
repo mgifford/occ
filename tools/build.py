@@ -432,6 +432,14 @@ def software_card(s):
     limits = ''.join(f'<li>{e(x)}</li>' for x in s['review']['limitations'])
     std_html = f'<h4>Standards</h4><ul class="candidates">{std}</ul>' if std else ''
     repos_html = f'<h4>Source repository</h4><ul class="candidates">{repos}</ul>' if repos else ''
+    external = ''
+    for x in s.get('external_registries') or []:
+        bits = [e(x.get('registry', 'External assessment'))]
+        if x.get('status'): bits.append(e(x['status']))
+        if x.get('assessed_at'): bits.append('assessed ' + e(x['assessed_at']))
+        if x.get('specification_version'): bits.append('spec ' + e(x['specification_version']))
+        external += f'<li>{link(x["url"], " · ".join(bits))}<small>{e(x.get("result", ""))}</small></li>'
+    ext_html = f'<h4>External assessment (third-party, not OCC)</h4><ul class="candidates">{external}</ul>' if external else ''
     health = HEALTH_BY_ID.get(s['id'])
     dpg = DPG_BY_ID.get(s['id'], {})
     badge_html = ''
@@ -454,6 +462,7 @@ def software_card(s):
     else:
         reason = health.get('reason') if health else None
         label = ('specification resource; no repository expected' if reason == 'specification-resource'
+                 else 'no consolidated engine repository identified' if reason == 'no-consolidated-repository'
                  else 'no public repository identified' if reason == 'no-public-repository'
                  else 'metadata unavailable')
         health_html = f'<p class="health-line small">Nutrition label: {label}.</p>'
@@ -478,7 +487,7 @@ def software_card(s):
             f'<p class="small">Licence: {e(spdx)} · Review: {e(s["review"]["status"])}</p>'
             + health_html + dpg_html +
             f'<div class="details"><h4>Building blocks supported</h4><ul class="candidates">{impl}</ul>'
-            f'{std_html}{repos_html}'
+            f'{std_html}{repos_html}{ext_html}'
             f'<h4>Limitations</h4><ul class="candidates">{limits}</ul>'
             f'<h4>Homepage</h4><p class="small">{link(s["homepage"], s["homepage"])}</p></div>'
             + badge_html + '</article>')

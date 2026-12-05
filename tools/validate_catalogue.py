@@ -78,6 +78,13 @@ def validate():
         if not URL.match(s.get('homepage', '')): errors.append(f'{s["id"]}: bad homepage')
         if s.get('review', {}).get('status') not in REVIEW_STATUS: errors.append(f'{s["id"]}: bad review status')
         if not s.get('implementations'): errors.append(f'{s["id"]}: no block mapping')
+        for x in s.get('external_registries', []):
+            if x.get('status') not in {'candidate', 'assessed', 'listed', 'unknown'}:
+                errors.append(f'{s["id"]}: bad external registry status {x.get("status")!r}')
+            if not x.get('registry') or not URL.match(x.get('url', '')):
+                errors.append(f'{s["id"]}: incomplete external registry entry')
+            for bid in x.get('blocks', []):
+                if bid not in block_ids: errors.append(f'{s["id"]}: external registry block missing {bid}')
         for i in s.get('implementations', []):
             if i['block_id'] not in block_ids: errors.append(f'{s["id"]}: implementation block missing {i["block_id"]}')
             if i.get('coverage') is None: errors.append(f'{s["id"]}: coverage missing')
