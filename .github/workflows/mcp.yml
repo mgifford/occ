@@ -1,0 +1,17 @@
+name: MCP smoke test
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - name: Test the read-only OCC MCP Worker
+        run: node workers/occ-mcp/test.mjs
