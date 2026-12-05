@@ -61,7 +61,7 @@ Phases are numbered for stable references, but the work is organised around the 
 | 5 Ecosystem and procurement | Procurement, governance, change plan, upstream drafts | Upstream submission and patient procurement |
 | 6 Inclusive presentation | Dark mode and SVG phase 2 merged; i18n ADR | Multilingual implementation after content freeze |
 | 7 Terminology | T1 and T2 spec/fixtures complete | Clinical review and T3 execution |
-| 8 Patient experience | Stage 1, research, criteria, five illustrations, handover tests; illustrated pilot built | Review pilot; build remaining 13; PROM/correction blocked |
+| 8 Patient experience | Stage 1, research, criteria, five illustrations, handover tests; all 14 illustrated journeys built | Review illustrated set; PROM/correction blocked |
 | 9 Clinical leadership | Position, requirements, gap, handover design | Clinician review and tests |
 | X Diagrams | 9 of 10 produced; 6 covered by existing art | Human visual review later |
 | X Licences/registry | 5 resolved, 8 parked with evidence | Manual registry checks |
@@ -207,7 +207,7 @@ has been completed.
 | PE-6 | Patient-reported outcome and correction demonstrations | PE-1, PE-3, P3-2 | Validated instrument and licence; synthetic data; self-report, assisted and offline channels; correction lifecycle with unresolved disagreement |
 | PE-7 | Illustrated patient journeys: index and 14 detail pages | PE-2, PE-4 | 42 SVGs + manifest; one pilot then 13 pages; theme/alt/text equivalents; sitemap/canonical; nested-page tests; content reconciled |
 
-**PE-7 progress (2026-12-05):** 14 system-theme SVGs, 28 explicit light/dark variants and the manifest are imported; `journeys/multiple-conditions.html` is the first illustrated page, linked from the full journey. The other 13 pages remain unbuilt pending pilot review.
+**PE-7 progress (2026-12-05):** 14 system-theme SVGs, 28 explicit light/dark variants and the manifest are imported; all 14 illustrated pages are built with previous/next navigation and linked from the full journey text. Clinical, patient and accessibility review remains before treating them as validated.
 
 **PE progress (2026-12-05):** evidence note, audit, charter and burden worksheet; patient-first homepage; four freedoms; research registry and evidence section; four structured journeys; eleven patient requirements and seven gaps; procurement criteria; five reference configurations; five illustrations. Manual accessibility, visual and patient-review plan added. Remaining illustrations deferred; the next gate is executing the manual review.
 
