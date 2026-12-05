@@ -197,7 +197,7 @@ has been completed.
 | CL-1 | Clinically led design method and requirement | PE-1 | Clinical/patient design review, handover simulation and explicit unknown handling |
 | CL-2 | National public-health alignment | CL-1, P3-2 | Minimum data set derived from care pathways; indicator traceable to clinical definitions; missingness published |
 
-**CL progress (2026-12-05):** position, requirements `OCC-CLINICAL-R001`/`R002` and gap G22 added. No clinical usability, handover or indicator-reconciliation test has been run.
+**CL progress (2026-12-05):** position, requirements `OCC-CLINICAL-R001`/`R002`, gap G22, handover test design and four synthetic fixtures added. No clinical usability, handover or indicator-reconciliation test has been run.
 
 ## Cross-cutting
 
