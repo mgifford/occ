@@ -5,7 +5,7 @@
   "manifest": {
     "schema_version": "1.0",
     "snapshot": "2026-12-05",
-    "source_commit": "5d8960b",
+    "source_commit": "825d259",
     "generated_from": [
       "data/blocks.json",
       "data/journeys.json",
@@ -25,7 +25,7 @@
       "gaps": 22,
       "software": 47
     },
-    "relationships": 978,
+    "relationships": 974,
     "review_status": {
       "proposed": 7,
       "reviewed": 3
