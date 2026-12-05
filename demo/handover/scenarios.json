@@ -1,0 +1,78 @@
+{
+  "schema_version": "1.0",
+  "synthetic": true,
+  "note": "Synthetic handover cases. No real patient data. Not clinical advice.",
+  "scenarios": [
+    {
+      "id": "referral-community-specialist",
+      "title": "Community clinic referral to specialist care",
+      "from": "Community clinic",
+      "to": "Specialist service",
+      "required_information": [
+        "reason for referral and clinical question",
+        "red flags and urgency",
+        "allergies and adverse reactions",
+        "current medicines and doses",
+        "relevant observations with units and dates",
+        "available results and their review status",
+        "current plan and what has already been tried",
+        "next action, named owner and escalation route"
+      ],
+      "simulated_omissions": ["allergies", "result review status", "named owner"],
+      "expected_safe_action": "Receiver states the clinical question, checks allergies and results, and names who will act next; an explicit unknown is acceptable only where the source is unknown.",
+      "indicator_link": "Referral acknowledgement and completion within the agreed period."
+    },
+    {
+      "id": "discharge-hospital-community",
+      "title": "Hospital discharge to community care",
+      "from": "Hospital ward",
+      "to": "Primary and community care",
+      "required_information": [
+        "reason for admission and main diagnosis",
+        "medication changes with stop/start reasons",
+        "outstanding tests and who will follow them up",
+        "follow-up appointments and owner",
+        "functional and care needs",
+        "red flags and escalation contact",
+        "information given to the patient and caregiver"
+      ],
+      "simulated_omissions": ["stopped medicines", "outstanding test owner", "patient instructions"],
+      "expected_safe_action": "Receiver reconciles medicines, identifies outstanding results and confirms the follow-up owner; missing instructions trigger a call before the next dose.",
+      "indicator_link": "Discharge summary available at the first community contact."
+    },
+    {
+      "id": "medication-reconciliation",
+      "title": "Medication reconciliation across two services",
+      "from": "Hospital team",
+      "to": "Primary care and pharmacy",
+      "required_information": [
+        "complete medicine list with dose, route and frequency",
+        "recent changes and reasons",
+        "allergies and intolerances",
+        "adherence concerns and patient preferences",
+        "who is responsible for monitoring",
+        "next review date"
+      ],
+      "simulated_omissions": ["reason for dose change", "monitoring responsibility"],
+      "expected_safe_action": "Receiver identifies discrepancies, does not silently merge lists, and records the reconciliation decision and reviewer.",
+      "indicator_link": "Unresolved medication discrepancies at transition."
+    },
+    {
+      "id": "result-follow-up",
+      "title": "Laboratory result and follow-up",
+      "from": "Laboratory",
+      "to": "Requesting clinician and patient",
+      "required_information": [
+        "result, units, reference range and collection date",
+        "clinical review status and reviewer",
+        "action required and by when",
+        "who will contact the patient",
+        "contact route and language preference",
+        "correction history"
+      ],
+      "simulated_omissions": ["review status", "who contacts the patient", "correction history"],
+      "expected_safe_action": "Receiver distinguishes received, reviewed and acted-on; the patient is informed with a plain-language next step and a contact route.",
+      "indicator_link": "Results reviewed and communicated within the agreed period."
+    }
+  ]
+}

@@ -65,5 +65,7 @@ for f in svg_assets:
     assert (ROOT/'assets'/'theme'/f'{f.stem}-dark.svg').exists(), f'{f.name}: missing dark variant'
 
 from validate_catalogue import validate
+from check_handover_fixtures import validate as validate_handover
 assert validate()
+assert validate_handover()
 print(f'{len(pages)} pages checked; {len(ids)} unique capabilities; {len(gaps["items"])} linked gaps; {len(art)} illustrations used once each; {len(svg_assets)} SVG assets themed. All local targets resolve.')
