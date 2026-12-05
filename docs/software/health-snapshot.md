@@ -1,11 +1,12 @@
 # Open-source health snapshot
 
-Status: 2026-12-04. A scannable heuristic, not a certification or ranking.
+Status: 2026-12-05. A scannable heuristic, not a certification or ranking.
 
 ## What it is
 
 A “nutrition label” for each software record with a public GitHub repository: contributors, last
-commit, licence, code of conduct, documentation, homepage and archived status. It answers “what should
+commit, licence, code of conduct, `ACCESSIBILITY.md`, `SECURITY.md`, documentation, homepage, stars,
+forks, release-asset downloads and archived status. It answers “what should
 I look at next?” before reading the full record.
 
 The design follows the spirit of CHAOSS community health metrics — activity, community and governance
@@ -23,13 +24,18 @@ implying clinical or security approval. See `docs/software/dpg-status.md`.
 
 | Signal | Points | Rule |
 | --- | --- | --- |
-| Licence | 20 | A detected SPDX licence, or the catalogue’s verified fallback |
-| Code of conduct | 10 | GitHub community profile reports one |
-| Contributors | 20 | 10+ = 20, 3–9 = 12, 1–2 = 6 |
-| Last commit | 20 | ≤90 days = 20, ≤365 = 12, older = 4 |
-| Documentation | 15 | `docs/` or `documentation/` directory, or a recorded docs URL |
-| Homepage | 10 | Repository or catalogue homepage present |
-| Not archived | 5 | Repository is active |
+| Licence | 15 | A detected SPDX licence, or the catalogue’s verified fallback |
+| Code of conduct | 5 | GitHub community profile reports one |
+| `ACCESSIBILITY.md` | 10 | Present at the repository root or in `.github/` |
+| `SECURITY.md` | 10 | Present at the repository root or in `.github/` |
+| Contributors | 15 | 10+ = 15, 3–9 = 9, 1–2 = 4 |
+| Last commit | 15 | ≤90 days = 15, ≤365 = 9, older = 3 |
+| Documentation | 8 | `docs/` or `documentation/` directory, or a recorded docs URL |
+| Homepage | 4 | Repository or catalogue homepage present |
+| Stars | 5 | 500+ = 5, 50–499 = 3, 5–49 = 1 |
+| Forks | 5 | 100+ = 5, 10–99 = 3, 1–9 = 1 |
+| Not archived | 3 | Repository is active |
+| Release downloads | 5 | 1,000+ assets = 5, 100–999 = 3, 1–99 = 1 |
 
 Bands: 75–100 **strong**, 50–74 **moderate**, 25–49 **limited**, below 25 **weak**, missing metadata
 **unknown**.
@@ -39,17 +45,19 @@ Bands: 75–100 **strong**, 50–74 **moderate**, 25–49 **limited**, below 25 
 - Code quality, security, clinical suitability, conformance or community inclusiveness.
 - Bus factor, maintainer concentration, responsiveness or funding.
 - Whether documentation is accurate or accessible.
-- Projects without a GitHub repository; 18 of 47 records are unchecked and shown as “Not checked”.
+- Projects without a GitHub repository; 2 of 47 records are unchecked and shown as “No public repo” or “Specification”.
 - Data completeness: a missing code of conduct or docs link lowers the score even when the project may
   have them elsewhere.
 
+Release downloads count GitHub release assets only; they are not package installs or real-world use.
 A high score is not an endorsement. A low score is not proof of abandonment; it may be missing metadata.
 
 ## Method
 
 `tools/health_snapshot.py` reads `data/software.json`, selects the first GitHub repository for each
 record, and queries the GitHub API for repository metadata, contributors (including anonymous), the
-latest commit, the community profile and root contents. It writes `data/software-health.json`.
+latest commit, the community profile, root/`.github` file names and release assets. It writes
+`data/software-health.json`.
 The site build reads that file only; **no network call happens during the build**.
 
 Refresh manually and commit the result. A token is optional: without one GitHub allows 60 requests/hour,

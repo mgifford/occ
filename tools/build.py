@@ -85,6 +85,30 @@ def reltime(value):
     raw = str(value)[:10]
     return f'<time datetime="{e(raw,quote=True)}" title="{e(raw,quote=True)}" data-relative-date>{e(raw)}</time>'
 
+def fmt_count(value):
+    if value is None:
+        return '—'
+    if value >= 1000000:
+        return f'{value / 1000000:.1f}m'
+    if value >= 1000:
+        return f'{value / 1000:.1f}k'
+    return str(value)
+
+def signal_line(health):
+    m = health.get('metrics', {})
+    bits = []
+    if m.get('stars') is not None:
+        bits.append(f"{fmt_count(m['stars'])} stars")
+    if m.get('forks') is not None:
+        bits.append(f"{fmt_count(m['forks'])} forks")
+    if m.get('has_accessibility') is not None:
+        bits.append(f"ACCESSIBILITY.md {'yes' if m['has_accessibility'] else 'no'}")
+    if m.get('has_security') is not None:
+        bits.append(f"SECURITY.md {'yes' if m['has_security'] else 'no'}")
+    if m.get('release_downloads'):
+        bits.append(f"release downloads {fmt_count(m['release_downloads'])}")
+    return ' · '.join(bits)
+
 def filter_tag(text, field, label, cls='neutral'):
     return (f'<button type="button" class="tag {cls} filter-tag" '
             f'data-filter-field="{e(field,quote=True)}" data-filter-value="{e(text,quote=True)}" '
@@ -579,10 +603,14 @@ def software_card(s):
         if m.get('last_commit'):
             bits.append(f"last commit {reltime(m['last_commit'])}")
         health_html = '<p class="health-line">' + ' · '.join(bits) + '</p>'
+        signals = signal_line(health)
+        if signals:
+            health_html += f'<p class="health-signals small">{signals}</p>'
         band_class = str(health['band']).lower().replace(' ', '-')
         badge_html = (
             f'<span class="health-score nutrition-badge {e(band_class)}" aria-hidden="true">'
-            f'{e(str(health["score"]))}/100 · {e(health["band"])}</span>')
+            f'<strong>{e(str(health["score"]))}/100</strong>'
+            f'<span>{e(health["band"])}</span></span>')
     else:
         reason = health.get('reason') if health else None
         label = ('specification resource; no repository expected' if reason == 'specification-resource'
@@ -665,7 +693,7 @@ page('software.html', 'Software catalogue',
      section('Open-source nutrition labels',f'<p class="section-intro">A nutrition-label scan of maintenance and governance signals, plus whether the project is a registered Digital Public Good. {health_checked} of {len(HEALTH)} records checked; the rest have no public repository or are specification resources. The score is a heuristic, not a ranking; DPG status is separate third-party vetting and is not folded into the score.</p>'
 +'<div class="tablewrap" tabindex="0" role="region" aria-label="Open-source health snapshot"><table class="health-table"><caption>Health snapshot generated ' + e(next((h['checked_at'] for h in HEALTH if h.get('checked_at')), 'unknown')) + '. Checked projects are sorted by snapshot score. <span class="table-note">On small screens, contributor, commit, licence, conduct, docs and site columns are hidden; full data is in the JSON.</span></caption><thead><tr><th scope="col">Project</th><th scope="col">Snapshot</th><th scope="col">Contributors</th><th scope="col">Last commit</th><th scope="col">Licence</th><th scope="col">Code of conduct</th><th scope="col">Docs</th><th scope="col">DPG</th><th scope="col">Site</th></tr></thead><tbody>'
 + health_rows + '</tbody></table></div>'
-+'<p class="small">Score = licence 20 + code of conduct 10 + contributors 20 + recent commit 20 + docs 15 + homepage 10 + not archived 5. Missing facts score zero and are shown as “—”, not as absence. '+link('docs/software/health-snapshot.md','Method and limits')+' · '+link('data/software-health.json','Download snapshot (JSON)')+'</p>','Scan the signals, then read the record. A high score does not establish clinical suitability, security or community health; a low score may reflect missing metadata rather than a failing project.',cls='tinted')+section('Open software catalogue',
++'<p class="small">Score = licence 15 + code of conduct 5 + ACCESSIBILITY.md 10 + SECURITY.md 10 + contributors 15 + recent commit 15 + docs 8 + homepage 4 + stars 5 + forks 5 + not archived 3 + release downloads 5. Release downloads count GitHub release assets only, not package installs. Missing facts score zero and are shown as “—”, not as absence. '+link('docs/software/health-snapshot.md','Method and limits')+' · '+link('data/software-health.json','Download snapshot (JSON)')+'</p>','Scan the signals, then read the record. A high score does not establish clinical suitability, security or community health; a low score may reflect missing metadata rather than a failing project.',cls='tinted')+section('Open software catalogue',
              callout('<p><strong>Not an endorsement or assessment.</strong> Records combine upstream sources with an OCC review note. An open-source licence does not establish clinical suitability, GovStack compliance or DPG recognition. Unknown values mean the fact was not verified, not that it is absent.</p>', True) +
              software_filters + grid(software_cards, 'two') +
              '<p class="small">' + link('data/software.json', 'Download software records (JSON)') + ' · ' +
