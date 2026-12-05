@@ -29,6 +29,7 @@
 - [Patient demonstrations](docs/adoption/patient-demonstrations.md): PROM and correction plan; not started.
 - [Patient charter](docs/adoption/patient-charter.md): First-person design objectives and their limits.
 - [Patient burden](docs/adoption/patient-burden.md): Method for measuring time, effort, cost and anxiety.
+- [Clinically led design](docs/research/clinically-led-design.md): Why recording meaning determines safe reuse, and what a national public-health strategy needs.
 - [Patient experience evidence](docs/research/patient-experience.md): Sourced findings with context and limits.
 - [Change plan template](docs/adoption/change-plan-template.md): Readiness, stakeholders, transition, fallback and adoption metrics for one pathway.
 - [Dark mode ADR](docs/adr/0005-dark-mode.md) and [multilingual ADR](docs/adr/0006-multilingual.md): Theme and locale strategy, including SVG theming and reviewed translation.

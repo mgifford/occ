@@ -60,6 +60,7 @@ Phases are numbered for stable references, but the work is organised around the 
 | 6 Inclusive presentation | Dark mode phase 1 merged; i18n ADR | SVG phase 2; i18n after content stabilises |
 | 7 Terminology | T1 complete and merged | T2 capability spec, fixtures and B–D |
 | 8 Patient experience | Stage 1, research, procurement criteria and five illustrations | Human review; PROM/correction blocked |
+| 9 Clinical leadership | Position, requirements and gap | National strategy review and tests |
 | X Diagrams | 9 of 10 produced; 6 covered by existing art | Human visual review later |
 | X Licences/registry | 5 resolved, 8 parked with evidence | Manual registry checks |
 | X Manual AT | Not started | Needs a person and assistive technology |
@@ -188,6 +189,15 @@ has been completed.
 | PE-6 | Patient-reported outcome and correction demonstrations | PE-1, PE-3, P3-2 | Validated instrument and licence; synthetic data; self-report, assisted and offline channels; correction lifecycle with unresolved disagreement |
 
 **PE progress (2026-12-05):** evidence note, audit, charter and burden worksheet; patient-first homepage; four freedoms; research registry and evidence section; four structured journeys; eleven patient requirements and seven gaps; procurement criteria; five reference configurations; five illustrations. Manual accessibility, visual and patient-review plan added. Remaining illustrations deferred; the next gate is executing the manual review.
+
+## Phase 9 — clinical leadership and national strategy
+
+| ID | Task | Depends on | Acceptance evidence |
+| --- | --- | --- | --- |
+| CL-1 | Clinically led design method and requirement | PE-1 | Clinical/patient design review, handover simulation and explicit unknown handling |
+| CL-2 | National public-health alignment | CL-1, P3-2 | Minimum data set derived from care pathways; indicator traceable to clinical definitions; missingness published |
+
+**CL progress (2026-12-05):** position, requirements `OCC-CLINICAL-R001`/`R002` and gap G22 added. No clinical usability, handover or indicator-reconciliation test has been run.
 
 ## Cross-cutting
 
