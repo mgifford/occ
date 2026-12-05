@@ -67,6 +67,20 @@ precision:
 accessibility/authoring gap. The engine does not treat natural-language “and” as Boolean, so a query like
 “patient care and transfers” remains a ranked query.
 
+### Why the counts differ
+
+- `ATAG WCAG` is a **ranked** query. It may also match vocabulary expansions such as “accessible” or
+  “accessibility”; that is why it can return more than the literal pair.
+- `ATAG | WCAG` is an **explicit literal OR**. It returns records containing ATAG or WCAG, not their
+  broader accessibility synonyms.
+- `ATAG & WCAG` is an **explicit literal AND**. At the 2026-12-05 snapshot it returns two records:
+  `gaps:G05` and `research:digital-health-inclusion`.
+- `patient -mistakes` excludes any record whose indexed fields contain “mistake”/“mistakes”. Before the
+  negation fix, the filter checked only query terms and wrongly kept the patient-errors record.
+
+Each search result reports `Matched:` terms in the UI and `explanation.matched_terms` in the API, so you can
+see which side of an OR matched.
+
 Use the collection filter in the MCP tool (`kind`) or the API (`kind=research`) when you want one
 collection. Use `get_related`/`/api/related` for graph edges; search alone does not create relationships.
 

@@ -15,7 +15,7 @@ function engine() {
   return enginePromise;
 }
 
-function render(query, results) {
+function render(query, results, total = results.length) {
   list.replaceChildren();
   if (!query.trim()) {
     status.textContent = 'Enter a query to search.';
@@ -25,7 +25,7 @@ function render(query, results) {
     status.textContent = `No matches for “${query}”. Try fewer or different words; no unrelated records are shown.`;
     return;
   }
-  status.textContent = `${results.length} result${results.length === 1 ? '' : 's'} for “${query}”.`;
+  status.textContent = `${total} result${total === 1 ? '' : 's'} for “${query}”.` + (total > results.length ? ` Showing the first ${results.length}.` : '');
   const ul = document.createElement('ul');
   ul.className = 'search-results';
   for (const r of results) {
@@ -52,7 +52,8 @@ function render(query, results) {
 async function run(query) {
   try {
     const e = await engine();
-    render(query, e.search(query, { limit: 20 }));
+    const all = e.search(query, { limit: 50 });
+    render(query, all.slice(0, 20), all.length);
   } catch (err) {
     status.textContent = 'Search is temporarily unavailable. Use the static search index or API instead.';
   }

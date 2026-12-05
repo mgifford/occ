@@ -164,7 +164,26 @@
     },
     {
       "query": "ATAG | WCAG",
-      "min_results": 1
+      "min_results": 5,
+      "expect_any": [
+        "gaps:G05",
+        "research:digital-health-inclusion"
+      ]
+    },
+    {
+      "query": "ATAG & WCAG",
+      "min_results": 2,
+      "expect_any": [
+        "gaps:G05",
+        "research:digital-health-inclusion"
+      ]
+    },
+    {
+      "query": "patient -mistakes",
+      "min_results": 1,
+      "forbid_any": [
+        "research:patient-record-correction"
+      ]
     },
     {
       "query": "drupal & atag",
