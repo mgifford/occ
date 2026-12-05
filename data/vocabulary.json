@@ -1,0 +1,281 @@
+{
+  "schema_version": "1.0",
+  "status": "draft",
+  "updated": "2026-12-05",
+  "notes": "Search expansion only. Related concepts are not equivalent. openEHR, FHIR and SNOMED CT have different roles and must never be treated as interchangeable.",
+  "concepts": [
+    {
+      "id": "patient-experience",
+      "label": "patient experience",
+      "terms": [
+        "patient experience",
+        "patient experiences",
+        "experience of care",
+        "person-centred care",
+        "person-centered care",
+        "patient-centred",
+        "patient-centered",
+        "people-centred",
+        "people-centered"
+      ],
+      "related": [
+        "patient-burden",
+        "caregiver"
+      ]
+    },
+    {
+      "id": "patient-burden",
+      "label": "patient burden",
+      "terms": [
+        "patient burden",
+        "treatment burden",
+        "administrative burden",
+        "caregiver burden",
+        "burden of care",
+        "repeated history",
+        "repeat their history"
+      ],
+      "related": [
+        "patient-experience",
+        "caregiver"
+      ]
+    },
+    {
+      "id": "caregiver",
+      "label": "caregiver",
+      "terms": [
+        "caregiver",
+        "caregivers",
+        "carer",
+        "carers",
+        "proxy access",
+        "proxy",
+        "delegation",
+        "delegated access",
+        "representative access"
+      ],
+      "related": [
+        "patient-experience",
+        "consent"
+      ]
+    },
+    {
+      "id": "referral-continuity",
+      "label": "referral and continuity",
+      "terms": [
+        "referral",
+        "referrals",
+        "handover",
+        "handovers",
+        "continuity of care",
+        "follow-up",
+        "follow up",
+        "followup",
+        "closed loop",
+        "closed-loop",
+        "transition of care"
+      ],
+      "related": [
+        "interoperability"
+      ]
+    },
+    {
+      "id": "accessibility",
+      "label": "accessibility and disability",
+      "terms": [
+        "accessibility",
+        "accessible",
+        "disability",
+        "disabilities",
+        "disabled people",
+        "digital inclusion",
+        "digital exclusion",
+        "screen reader",
+        "colour blindness",
+        "color blindness",
+        "reduced motion",
+        "forced colors",
+        "WCAG"
+      ],
+      "related": [
+        "offline-access",
+        "patient-experience"
+      ]
+    },
+    {
+      "id": "interoperability",
+      "label": "interoperability and exchange",
+      "terms": [
+        "interoperability",
+        "interoperable",
+        "information exchange",
+        "data exchange",
+        "semantic mapping",
+        "mapping",
+        "FHIR",
+        "HL7 FHIR",
+        "interface",
+        "exchange"
+      ],
+      "related": [
+        "clinical-record",
+        "terminology"
+      ]
+    },
+    {
+      "id": "clinical-record",
+      "label": "clinical record and repository",
+      "terms": [
+        "health record",
+        "health records",
+        "clinical record",
+        "clinical repository",
+        "longitudinal record",
+        "EHR",
+        "EMR",
+        "openEHR",
+        "archetype",
+        "template",
+        "composition"
+      ],
+      "related": [
+        "interoperability",
+        "terminology"
+      ]
+    },
+    {
+      "id": "terminology",
+      "label": "clinical terminology",
+      "terms": [
+        "terminology",
+        "SNOMED CT",
+        "SNOMED",
+        "LOINC",
+        "ICD",
+        "UCUM",
+        "code system",
+        "value set",
+        "binding",
+        "clinical coding"
+      ],
+      "related": [
+        "clinical-record",
+        "interoperability"
+      ],
+      "not_equivalent": "Terminology supplies codes; it is not the record or the exchange protocol."
+    },
+    {
+      "id": "indigenous-data-governance",
+      "label": "Indigenous data governance",
+      "terms": [
+        "Indigenous data governance",
+        "Indigenous data sovereignty",
+        "data sovereignty",
+        "collective data rights",
+        "community authority",
+        "free prior and informed consent",
+        "FPIC",
+        "OCAP"
+      ],
+      "related": [
+        "governance",
+        "consent"
+      ]
+    },
+    {
+      "id": "offline-access",
+      "label": "offline and intermittent connectivity",
+      "terms": [
+        "offline",
+        "off-line",
+        "intermittent connectivity",
+        "limited connectivity",
+        "low bandwidth",
+        "no internet",
+        "connection drops",
+        "disconnected",
+        "store and forward",
+        "internet",
+        "connectivity",
+        "connection",
+        "connect",
+        "network",
+        "unreliable network",
+        "no connection"
+      ],
+      "related": [
+        "accessibility"
+      ]
+    },
+    {
+      "id": "open-source-sustainability",
+      "label": "open source and supplier independence",
+      "terms": [
+        "open source",
+        "open-source",
+        "digital public good",
+        "DPG",
+        "supplier independence",
+        "vendor lock-in",
+        "lock-in",
+        "exit plan",
+        "portability",
+        "maintainer"
+      ],
+      "related": [
+        "governance"
+      ]
+    },
+    {
+      "id": "governance",
+      "label": "governance and consent",
+      "terms": [
+        "governance",
+        "consent",
+        "authorization",
+        "authorisation",
+        "audit",
+        "privacy",
+        "data protection",
+        "lawful basis",
+        "correction"
+      ],
+      "related": [
+        "indigenous-data-governance",
+        "open-source-sustainability"
+      ]
+    },
+    {
+      "id": "evidence-status",
+      "label": "validation and evidence status",
+      "terms": [
+        "not validated",
+        "not yet validated",
+        "unvalidated",
+        "not tested",
+        "untested",
+        "proposed",
+        "limitations",
+        "review status",
+        "no evidence",
+        "evidence gap",
+        "counterevidence"
+      ],
+      "related": [
+        "governance"
+      ]
+    }
+  ],
+  "acronyms": {
+    "EHR": "electronic health record",
+    "EMR": "electronic medical record",
+    "FHIR": "Fast Healthcare Interoperability Resources",
+    "HL7": "Health Level Seven",
+    "DPG": "digital public good",
+    "MCP": "Model Context Protocol",
+    "WCAG": "Web Content Accessibility Guidelines",
+    "OCAP": "ownership control access possession",
+    "FPIC": "free prior and informed consent",
+    "A11Y": "accessibility"
+  }
+}

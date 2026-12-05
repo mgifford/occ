@@ -1,0 +1,276 @@
+#!/usr/bin/env python3
+"""Build the shared OCC knowledge index, relationships and static API.
+
+Deterministic, standard-library only. The MCP Worker and browser search read
+the generated JSON; no network call is made here.
+"""
+import json, re, subprocess
+from datetime import date
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+DATA = ROOT / 'data'
+API = ROOT / 'api'
+SCHEMA = '1.0'
+
+def load(name):
+    return json.loads((DATA / name).read_text())
+
+def text(value):
+    if value is None:
+        return ''
+    if isinstance(value, str):
+        return value
+    if isinstance(value, (int, float)):
+        return str(value)
+    if isinstance(value, list):
+        return ' '.join(text(v) for v in value)
+    if isinstance(value, dict):
+        return ' '.join(text(v) for v in value.values())
+    return str(value)
+
+def url_for(collection, key):
+    return {
+        'blocks': 'building-blocks.html#' + key,
+        'software': 'software.html#' + key,
+        'requirements': 'requirements.html#' + key,
+        'gaps': 'gaps.html#' + key,
+        'research': 'assurance.html#research-' + key,
+        'journeys': 'journeys.html#' + key,
+    }.get(collection, 'index.html')
+
+def doc(collection, key, title, fields, **extra):
+    out = {'id': f'{collection}:{key}', 'key': key, 'collection': collection,
+           'title': title, 'url': url_for(collection, key),
+           'fields': {k: text(v) for k, v in fields.items() if text(v).strip()}}
+    out.update(extra)
+    return out
+
+def build_documents():
+    blocks = load('blocks.json')
+    journeys = load('journeys.json')['items']
+    requirements = load('requirements.json')['items']
+    gaps = load('gaps.json')['items']
+    research = load('research.json')['items']
+    software = load('software.json')
+    docs = []
+    for b in blocks:
+        docs.append(doc('blocks', b['id'], b['name'], {
+            'purpose': b.get('purpose'), 'role': b.get('role'), 'classification': b.get('classification'),
+            'group': b.get('group'), 'contract': b.get('capability_contract'),
+            'gaps': b.get('known_gap'), 'sources': b.get('sources'), 'specifications': b.get('specifications'),
+            'status': b.get('status'),
+        }, status=b.get('status')))
+    for j in journeys:
+        docs.append(doc('journeys', j['id'], j['title'], {
+            'scenario': j.get('scenario'), 'person': j.get('person'), 'matters': j.get('matters'),
+            'barriers': j.get('barriers'), 'current': j.get('current'), 'future': j.get('future'),
+            'fallback': j.get('fallback'), 'safety': j.get('safety'), 'evaluation': j.get('evaluation'),
+            'people': j.get('people'), 'information': j.get('information'), 'standards': j.get('standards'),
+            'access': j.get('access'), 'failure': j.get('failure'), 'status': j.get('status'),
+        }, blocks=j.get('blocks', []), research=j.get('research', [])))
+    for r in research:
+        docs.append(doc('research', r['id'], r['title'], {
+            'findings': r.get('findings'), 'limitations': r.get('limitations'),
+            'counterevidence': r.get('counterevidence'), 'methodology': r.get('methodology'),
+            'population': r.get('population'), 'quantitative': r.get('quantitative'),
+            'geography': r.get('geography'), 'authors': r.get('authors'), 'organization': r.get('organization'),
+            'occ_relevance': r.get('occ_relevance'), 'review_status': r.get('review_status'),
+        }, published=r.get('published'), review_status=r.get('review_status'), verified_at=r.get('verified_at'),
+           source_url=r.get('url'), journeys=r.get('journeys', []), blocks=r.get('blocks', []),
+           requirements=r.get('requirements', []), gaps=r.get('gaps', [])))
+    for r in requirements:
+        docs.append(doc('requirements', r['id'], r['id'], {
+            'statement': r.get('statement'), 'rationale': r.get('rationale'),
+            'why_occ_specific': r.get('why_occ_specific'), 'verification': r.get('verification'),
+            'block_id': r.get('block_id'), 'source': r.get('source'), 'status': r.get('status'),
+        }, status=r.get('status'), requirement_type=r.get('type')))
+    for g in gaps:
+        docs.append(doc('gaps', g['id'], g['name'], {
+            'why': g.get('why'), 'deliverable': g.get('deliverable'), 'proof': g.get('proof'),
+            'priority': g.get('priority'), 'blocks': g.get('blocks'),
+        }))
+    for s in software:
+        docs.append(doc('software', s['id'], s['name'], {
+            'summary': s.get('summary'), 'limitations': s.get('review', {}).get('limitations'),
+            'licensing': s.get('licensing'), 'standards': s.get('standards'), 'kind': s.get('kind'),
+            'repositories': s.get('repositories'), 'sources': s.get('sources'), 'status': (s.get('review') or {}).get('status'),
+        }, status=(s.get('review') or {}).get('status')))
+    return docs
+
+def add_edge(edges, by_id, source, target, kind, basis='explicit', field=None):
+    if source not in by_id or target not in by_id:
+        return False
+    edges.append({'from': source, 'to': target, 'type': kind, 'basis': basis,
+                  **({'source_field': field} if field else {})})
+    reverse = {
+        'research.supports_journey': 'journey.supported_by_research',
+        'research.uses_block': 'block.researched_by',
+        'research.informs_requirement': 'requirement.researched_by',
+        'research.addresses_gap': 'gap.researched_by',
+        'requirement.for_block': 'block.has_requirement',
+        'gap.affects_block': 'block.affected_by_gap',
+        'software.implements_block': 'block.has_software',
+        'gap.candidate_software': 'software.candidate_for_gap',
+        'software.has_limitation': 'limitation.of_software',
+        'software.has_dpg': 'dpg.of_software',
+    }.get(kind)
+    if reverse:
+        edges.append({'from': target, 'to': source, 'type': reverse, 'basis': basis,
+                      **({'source_field': field} if field else {})})
+    return True
+
+def build_relationships(docs):
+    by_id = {d['id']: d for d in docs}
+    edges = []
+    missing = set()
+    # Explicit research links.
+    for d in docs:
+        if d['collection'] != 'research':
+            continue
+        rid = d['id']
+        for jid in d.get('journeys', []):
+            if not add_edge(edges, by_id, rid, f'journeys:{jid}', 'research.supports_journey'):
+                missing.add(f'journeys:{jid}')
+        raw = next(x for x in load('research.json')['items'] if x['id'] == d['key'])
+        for bid in raw.get('blocks', []):
+            if not add_edge(edges, by_id, rid, f'blocks:{bid}', 'research.uses_block'):
+                missing.add(f'blocks:{bid}')
+        for qid in raw.get('requirements', []):
+            if not add_edge(edges, by_id, rid, f'requirements:{qid}', 'research.informs_requirement'):
+                missing.add(f'requirements:{qid}')
+        for gid in raw.get('gaps', []):
+            if not add_edge(edges, by_id, rid, f'gaps:{gid}', 'research.addresses_gap'):
+                missing.add(f'gaps:{gid}')
+    for r in load('requirements.json')['items']:
+        src = f"requirements:{r['id']}"; target = f"blocks:{r['block_id']}"
+        if not add_edge(edges, by_id, src, target, 'requirement.for_block'):
+            missing.add(target)
+    for g in load('gaps.json')['items']:
+        for bid in g.get('blocks', []):
+            if not add_edge(edges, by_id, f"gaps:{g['id']}", f'blocks:{bid}', 'gap.affects_block'):
+                missing.add(f'blocks:{bid}')
+    # Software -> block and inferred gap candidates.
+    for s in load('software.json'):
+        for impl in s.get('implementations', []):
+            bid = impl.get('block_id')
+            if bid and add_edge(edges, by_id, f"software:{s['id']}", f'blocks:{bid}', 'software.implements_block'):
+                for g in load('gaps.json')['items']:
+                    if bid in g.get('blocks', []):
+                        add_edge(edges, by_id, f"gaps:{g['id']}", f"software:{s['id']}", 'gap.candidate_software', 'inferred', 'shared block')
+            elif bid:
+                missing.add(f'blocks:{bid}')
+    # Virtual limitation/DPG nodes.
+    health = {h['software_id']: h for h in load('software-health.json')['items']}
+    dpg = {d['software_id']: d for d in load('dpg-status.json')['items']}
+    for s in load('software.json'):
+        sid = f"software:{s['id']}"
+        for i, limit in enumerate((s.get('review') or {}).get('limitations') or []):
+            nid = f"limitation:{s['id']}:{i + 1}"
+            by_id[nid] = {'id': nid, 'collection': 'limitations', 'key': str(i + 1),
+                          'title': text(limit), 'url': 'software.html#' + s['id'], 'fields': {'text': text(limit)}}
+            add_edge(edges, by_id, sid, nid, 'software.has_limitation')
+        if dpg.get(s['id'], {}).get('status') == 'registered':
+            nid = f"dpg:{s['id']}"
+            by_id[nid] = {'id': nid, 'collection': 'dpg', 'key': s['id'],
+                          'title': f"Registered DPG: {s['name']}", 'url': dpg[s['id']]['dpg_url'],
+                          'fields': {'text': 'registered Digital Public Good'}}
+            add_edge(edges, by_id, sid, nid, 'software.has_dpg')
+        if health.get(s['id']):
+            d = by_id[sid]
+            d['health'] = {k: health[s['id']].get(k) for k in ('score', 'band', 'checked_at', 'reason')}
+    # Deduplicate edges deterministically.
+    unique = {tuple(sorted((e['from'], e['to'], e['type'], e['basis'], e.get('source_field', '')))): e for e in edges}
+    edges = sorted(unique.values(), key=lambda e: (e['from'], e['type'], e['to']))
+    nodes = sorted(by_id.values(), key=lambda n: n['id'])
+    return nodes, edges, sorted(missing)
+
+def git_commit():
+    try:
+        return subprocess.check_output(['git', 'rev-parse', '--short', 'HEAD'], cwd=ROOT, text=True).strip()
+    except Exception:
+        return 'unknown'
+
+def build_knowledge():
+    API.mkdir(exist_ok=True)
+    vocabulary = load('vocabulary.json')
+    docs = build_documents()
+    nodes, edges, missing = build_relationships(docs)
+    counts = {}
+    for d in docs:
+        counts[d['collection']] = counts.get(d['collection'], 0) + 1
+    review = {}
+    for d in docs:
+        if d['collection'] == 'research':
+            review[d.get('review_status') or 'unknown'] = review.get(d.get('review_status') or 'unknown', 0) + 1
+    manifest = {
+        'schema_version': SCHEMA,
+        'snapshot': date.today().isoformat(),
+        'source_commit': git_commit(),
+        'generated_from': ['data/blocks.json', 'data/journeys.json', 'data/research.json',
+                           'data/requirements.json', 'data/gaps.json', 'data/software.json',
+                           'data/software-health.json', 'data/dpg-status.json', 'data/vocabulary.json'],
+        'counts': counts,
+        'relationships': len(edges),
+        'review_status': review,
+        'known_limitations': [
+            'Lexical search only; no embeddings or semantic inference.',
+            'Relationships are explicit source fields or clearly labelled inferred links.',
+            'Research review status does not mean every claim was independently verified.',
+            'The OCC draft is not a validated clinical architecture.',
+            'Some research records synthesise multiple publications but expose only one canonical source URL; claim-level source mapping remains incomplete.',
+        ],
+        'orphaned_references': missing,
+    }
+    bundle = {'manifest': manifest, 'documents': docs, 'nodes': nodes, 'edges': edges, 'vocabulary': vocabulary}
+    (API / 'knowledge.json').write_text(json.dumps(bundle, indent=2, ensure_ascii=False) + '\n')
+    (API / 'search-index.json').write_text(json.dumps({
+        'schema_version': SCHEMA, 'snapshot': manifest['snapshot'], 'documents': docs,
+        'vocabulary': vocabulary, 'counts': counts}, indent=2, ensure_ascii=False) + '\n')
+    (API / 'summary.json').write_text(json.dumps({
+        'name': 'Open Care Commons', 'url': 'https://mgifford.github.io/occ/',
+        'mcp': 'https://occ-mcp.mike-gifford.workers.dev/mcp',
+        'manifest': manifest,
+        'note': 'Independent discussion draft. Lexical search is not clinical validation.'}, indent=2, ensure_ascii=False) + '\n')
+    for collection, fname in [('journeys', 'journeys.json'), ('research', 'research.json'),
+                              ('requirements', 'requirements.json'), ('gaps', 'gaps.json')]:
+        (API / fname).write_text(json.dumps({'schema_version': SCHEMA, 'snapshot': manifest['snapshot'],
+                                             'collection': collection,
+                                             'items': [d for d in docs if d['collection'] == collection]},
+                                            indent=2, ensure_ascii=False) + '\n')
+    (API / 'related.json').write_text(json.dumps({'schema_version': SCHEMA, 'snapshot': manifest['snapshot'],
+                                                  'nodes': nodes, 'edges': edges}, indent=2, ensure_ascii=False) + '\n')
+    try:
+        card = json.loads((ROOT / '.well-known/mcp.json').read_text())
+        (API / 'tools.json').write_text(json.dumps({
+            'schema_version': SCHEMA, 'snapshot': manifest['snapshot'],
+            'mcp_endpoint': card.get('transport', {}).get('url'),
+            'server_card': 'https://mgifford.github.io/occ/.well-known/mcp.json',
+            'server': card.get('serverInfo'), 'tools': card.get('tools', []),
+            'note': 'Read-only public knowledge. Tool descriptions are duplicated from the canonical server card by build.'},
+            indent=2, ensure_ascii=False) + '\n')
+    except FileNotFoundError:
+        pass
+    (API / 'openapi.json').write_text(json.dumps({
+        'openapi': '3.1.0',
+        'info': {'title': 'OCC knowledge API', 'version': SCHEMA,
+                 'description': 'Static, read-only knowledge endpoints. The dynamic search endpoint is served by the OCC MCP Worker.'},
+        'servers': [{'url': 'https://mgifford.github.io/occ'}, {'url': 'https://occ-mcp.mike-gifford.workers.dev'}],
+        'paths': {
+            '/api/summary.json': {'get': {'summary': 'Collection counts and knowledge manifest'}},
+            '/api/journeys.json': {'get': {'summary': 'Design-scenario journeys'}},
+            '/api/research.json': {'get': {'summary': 'Patient-experience research records with limits'}},
+            '/api/requirements.json': {'get': {'summary': 'OCC requirements'}},
+            '/api/gaps.json': {'get': {'summary': 'Gap register'}},
+            '/api/related.json': {'get': {'summary': 'Knowledge graph nodes and typed edges'}},
+            '/api/search-index.json': {'get': {'summary': 'Documents and vocabulary for client-side lexical search'}},
+            '/api/tools.json': {'get': {'summary': 'MCP endpoint and canonical tool descriptions'}},
+            '/api/search': {'get': {'summary': 'Dynamic search served by the Worker; q, kind, limit parameters'}},
+        },
+        'components': {'securitySchemes': {'none': {'type': 'apiKey', 'in': 'header', 'name': 'X-Public-Read-Only'}}},
+    }, indent=2, ensure_ascii=False) + '\n')
+    print(f'Knowledge: {len(docs)} documents, {len(edges)} relationships, {len(missing)} orphaned references.')
+    return manifest
+
+if __name__ == '__main__':
+    build_knowledge()

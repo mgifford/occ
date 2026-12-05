@@ -15,3 +15,5 @@ jobs:
           node-version: '24'
       - name: Test the read-only OCC MCP Worker
         run: node workers/occ-mcp/test.mjs
+      - name: Test shared knowledge search
+        run: node tests/knowledge/search_test.mjs

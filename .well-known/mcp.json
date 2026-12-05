@@ -2,9 +2,9 @@
   "name": "OCC Knowledge",
   "serverInfo": {
     "name": "occ-mcp",
-    "version": "0.1.0"
+    "version": "0.2.0"
   },
-  "description": "A read-only server exposing the Open Care Commons draft's catalogue, requirements, gap register and research data.",
+  "description": "A read-only server exposing the Open Care Commons draft’s journeys, research, requirements, gaps, building blocks, software and relationships.",
   "url": "https://occ-mcp.mike-gifford.workers.dev/mcp",
   "transport": {
     "type": "streamable-http",
@@ -18,23 +18,47 @@
   "tools": [
     {
       "name": "search",
-      "description": "Search OCC blocks, software, requirements, gaps and research. Use for discovery, then call a get_* tool for detail."
+      "description": "Search all OCC knowledge collections with ranked lexical matching, synonyms and phrase boosts."
     },
     {
       "name": "get_block",
-      "description": "Get one OCC building block by id, with purpose, contract, requirements and software."
+      "description": "Get one OCC building block by id, with purpose, contract, requirements, software and related records."
     },
     {
       "name": "get_software",
-      "description": "Get one software record by id, with licence, repositories, limitations, DPG and health status."
+      "description": "Get one software record by id, with licence, repositories, limitations, standards, DPG and health status."
+    },
+    {
+      "name": "get_journey",
+      "description": "Get one design-scenario journey by id, including barriers, future, failure handling and evidence status."
+    },
+    {
+      "name": "list_journeys",
+      "description": "List OCC design-scenario journeys."
+    },
+    {
+      "name": "get_gap",
+      "description": "Get one gap register entry by id, including deliverable, proof and affected blocks."
+    },
+    {
+      "name": "get_requirement",
+      "description": "Get one OCC requirement by id, including statement, rationale, verification and block."
+    },
+    {
+      "name": "get_related",
+      "description": "Traverse typed explicit and inferred relationships from a record with bounded depth and limit."
+    },
+    {
+      "name": "get_evidence",
+      "description": "Get research evidence for a record or id, preserving limits, counterevidence and review status."
     },
     {
       "name": "list_requirements",
-      "description": "List requirements, optionally filtered by block id."
+      "description": "List OCC requirements, optionally filtered by block id."
     },
     {
       "name": "list_gaps",
-      "description": "List open gaps, optionally filtered by priority."
+      "description": "List open OCC gaps, optionally filtered by priority."
     },
     {
       "name": "get_research",
@@ -42,11 +66,11 @@
     },
     {
       "name": "get_health",
-      "description": "Get the open-source health snapshot, optionally for one software id. Heuristic, not certification."
+      "description": "Get the GitHub health snapshot for one or all software records. Heuristic, not certification."
     },
     {
       "name": "list_dpg",
-      "description": "List DPG registry matches, optionally filtered by status. Not found does not prove non-registration."
+      "description": "List Digital Public Good registry matches, optionally filtered by status."
     }
   ],
   "authentication": {

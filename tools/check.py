@@ -81,4 +81,24 @@ from validate_catalogue import validate
 from check_handover_fixtures import validate as validate_handover
 assert validate()
 assert validate_handover()
+
+# Shared knowledge index, graph and API consistency.
+knowledge = json.loads((ROOT/'api/knowledge.json').read_text())
+docs = knowledge['documents']
+node_ids = {n['id'] for n in knowledge['nodes']}
+assert len({d['id'] for d in docs}) == len(docs), 'duplicate knowledge document ids'
+assert len({(e['from'], e['to'], e['type']) for e in knowledge['edges']}) == len(knowledge['edges']), 'duplicate knowledge edges'
+assert all(e['from'] in node_ids and e['to'] in node_ids for e in knowledge['edges']), 'edge points to missing node'
+assert not knowledge['manifest']['orphaned_references'], knowledge['manifest']['orphaned_references']
+for d in docs:
+    parts = urlsplit(d['url'])
+    target = (ROOT / parts.path).resolve()
+    assert target.exists(), (d['id'], d['url'])
+    if parts.fragment and target in pages:
+        assert unquote(parts.fragment) in pages[target].ids, (d['id'], d['url'])
+for name in ('search-index.json', 'summary.json', 'journeys.json', 'research.json',
+             'requirements.json', 'gaps.json', 'related.json', 'openapi.json', 'tools.json'):
+    assert (ROOT/'api'/name).exists(), name
+assert len(json.loads((ROOT/'api/search-index.json').read_text())['documents']) == len(docs)
+
 print(f'{len(pages)} pages checked; {len(ids)} unique capabilities; {len(gaps["items"])} linked gaps; {len(art)} illustrations used once each; {len(svg_assets)} SVG assets themed. All local targets resolve.')

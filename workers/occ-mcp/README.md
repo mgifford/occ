@@ -7,10 +7,14 @@ It exposes the published OCC JSON as tools and resources. No writes, accounts, p
 
 - `POST /mcp` — Streamable HTTP JSON-RPC (JSON or SSE response).
 - `GET /health` — `{ "status": "ok", ... }`.
-- Tools: `search`, `get_block`, `get_software`, `list_requirements`, `list_gaps`, `get_research`,
+- Tools: `search`, `get_block`, `get_software`, `get_journey`, `list_journeys`, `get_gap`,
+  `get_requirement`, `get_related`, `get_evidence`, `list_requirements`, `list_gaps`, `get_research`,
   `get_health`, `list_dpg`.
 - Resources: `occ://catalogue`, `occ://software`, `occ://requirements`, `occ://gaps`, `occ://research`,
-  `occ://software-health`, `occ://dpg-status`, `occ://summary`.
+  `occ://journeys`, `occ://relationships`, `occ://manifest`, `occ://software-health`,
+  `occ://dpg-status`, `occ://summary`.
+- API: `/api/search`, `/api/related`, `/api/summary`, `/api/knowledge` on the Worker; static
+  `/api/*.json` on GitHub Pages.
 - Data is fetched from `https://mgifford.github.io/occ/data/` and cached for five minutes.
 
 ## Test locally

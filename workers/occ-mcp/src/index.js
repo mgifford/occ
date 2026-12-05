@@ -2,10 +2,13 @@
  * Read-only OCC MCP server for Cloudflare Workers.
  * Streamable HTTP at POST /mcp; health at GET /health. No writes, no secrets.
  */
+import { createSearchEngine, related as relatedGraph } from '../../../assets/knowledge-search.js';
+
 const PROTOCOL = '2025-06-18';
 const BASE = 'https://mgifford.github.io/occ/';
 const DATA = BASE + 'data/';
-const SERVER = { name: 'occ-knowledge', version: '0.1.0' };
+const API = BASE + 'api/';
+const SERVER = { name: 'occ-knowledge', version: '0.2.0' };
 const CORS = {
   'Access-Control-Allow-Origin': '*',
   'Access-Control-Allow-Methods': 'GET, POST, OPTIONS',
@@ -24,67 +27,133 @@ async function load(name) {
   return json;
 }
 
+const READ_ONLY = { readOnlyHint: true, destructiveHint: false, idempotentHint: true, openWorldHint: false };
 const TOOLS = [
-  { name: 'search', description: 'Search OCC blocks, software, requirements, gaps and research. Use for discovery, then call a get_* tool for detail.',
-    inputSchema: { type: 'object', properties: { query: { type: 'string' }, kind: { type: 'string', enum: ['blocks', 'software', 'requirements', 'gaps', 'research'] }, limit: { type: 'integer', minimum: 1, maximum: 25 } }, required: ['query'] } },
-  { name: 'get_block', description: 'Get one OCC building block by id, with purpose, contract, requirements and software.',
+  { name: 'search', title: 'Search OCC knowledge',
+    description: 'Search all OCC knowledge collections (journeys, research, blocks, requirements, gaps and software) with ranked lexical matching, synonyms, spelling variants and phrase boosts. Use this first; then use get_* or get_related for detail.',
+    annotations: READ_ONLY,
+    inputSchema: { type: 'object', properties: {
+      query: { type: 'string', description: 'Natural-language words or a phrase.' },
+      kind: { type: 'string', enum: ['journeys', 'research', 'blocks', 'requirements', 'gaps', 'software'], description: 'Optional collection filter.' },
+      limit: { type: 'integer', minimum: 1, maximum: 50, description: 'Maximum results (default 8).' } }, required: ['query'] },
+    outputSchema: { type: 'object', properties: { query: { type: 'string' }, count: { type: 'integer' }, results: { type: 'array' } } } },
+  { name: 'get_block', title: 'Get building block',
+    description: 'Get one OCC building block by id, with purpose, contract, requirements, software and related records.',
+    annotations: READ_ONLY,
     inputSchema: { type: 'object', properties: { id: { type: 'string' } }, required: ['id'] } },
-  { name: 'get_software', description: 'Get one software record by id, with licence, repositories, limitations, DPG and health status.',
+  { name: 'get_software', title: 'Get software record',
+    description: 'Get one software record by id, with licence, repositories, limitations, standards, DPG status and health status.',
+    annotations: READ_ONLY,
     inputSchema: { type: 'object', properties: { id: { type: 'string' } }, required: ['id'] } },
-  { name: 'list_requirements', description: 'List requirements, optionally filtered by block id.',
-    inputSchema: { type: 'object', properties: { block_id: { type: 'string' } } } },
-  { name: 'list_gaps', description: 'List open gaps, optionally filtered by priority.',
-    inputSchema: { type: 'object', properties: { priority: { type: 'string' } } } },
-  { name: 'get_research', description: 'Get one or all patient-experience research records, including limits and review status.',
+  { name: 'get_journey', title: 'Get patient or care journey',
+    description: 'Get one design-scenario journey by id, including people, barriers, proposed future, failure handling, accessibility and evidence status.',
+    annotations: READ_ONLY,
+    inputSchema: { type: 'object', properties: { id: { type: 'string' } }, required: ['id'] } },
+  { name: 'list_journeys', title: 'List journeys',
+    description: 'List OCC design-scenario journeys. Use get_journey for a full record.',
+    annotations: READ_ONLY,
+    inputSchema: { type: 'object', properties: {} } },
+  { name: 'get_gap', title: 'Get gap',
+    description: 'Get one gap register entry by id, including why it matters, deliverable, proof and affected blocks.',
+    annotations: READ_ONLY,
+    inputSchema: { type: 'object', properties: { id: { type: 'string' } }, required: ['id'] } },
+  { name: 'get_requirement', title: 'Get requirement',
+    description: 'Get one OCC requirement by id, including statement, rationale, verification and block.',
+    annotations: READ_ONLY,
+    inputSchema: { type: 'object', properties: { id: { type: 'string' } }, required: ['id'] } },
+  { name: 'get_related', title: 'Follow relationships',
+    description: 'Traverse typed relationships from a record (journey, research, block, requirement, gap or software) with bounded depth and limit. Explicit and inferred edges are labelled.',
+    annotations: READ_ONLY,
+    inputSchema: { type: 'object', properties: {
+      id: { type: 'string', description: 'Record key or global id, e.g. caregiver-delegation or research:caregiver-delegation.' },
+      depth: { type: 'integer', minimum: 1, maximum: 3, description: 'Traversal depth (default 1).' },
+      limit: { type: 'integer', minimum: 1, maximum: 100, description: 'Maximum nodes (default 20).' } }, required: ['id'] } },
+  { name: 'get_evidence', title: 'Get evidence records',
+    description: 'Get research evidence for a record or id, preserving findings, limitations, counterevidence, review status and source identifiers.',
+    annotations: READ_ONLY,
     inputSchema: { type: 'object', properties: { id: { type: 'string' } } } },
-  { name: 'get_health', description: 'Get the open-source health snapshot, optionally for one software id. Heuristic, not certification.',
+  { name: 'list_requirements', title: 'List requirements',
+    description: 'List OCC requirements, optionally filtered by block id.',
+    annotations: READ_ONLY,
+    inputSchema: { type: 'object', properties: { block_id: { type: 'string' } } } },
+  { name: 'list_gaps', title: 'List gaps',
+    description: 'List open OCC gaps, optionally filtered by priority.',
+    annotations: READ_ONLY,
+    inputSchema: { type: 'object', properties: { priority: { type: 'string' } } } },
+  { name: 'get_research', title: 'Get research record',
+    description: 'Get one or all patient-experience research records, including limits and review status. Prefer get_evidence when following relationships.',
+    annotations: READ_ONLY,
+    inputSchema: { type: 'object', properties: { id: { type: 'string' } } } },
+  { name: 'get_health', title: 'Get software health',
+    description: 'Get the GitHub health snapshot for one or all software records. Heuristic, not certification.',
+    annotations: READ_ONLY,
     inputSchema: { type: 'object', properties: { software_id: { type: 'string' } } } },
-  { name: 'list_dpg', description: 'List DPG registry matches, optionally filtered by status. Not found does not prove non-registration.',
+  { name: 'list_dpg', title: 'List DPG matches',
+    description: 'List Digital Public Good registry matches, optionally filtered by status. Not found does not prove non-registration.',
+    annotations: READ_ONLY,
     inputSchema: { type: 'object', properties: { status: { type: 'string', enum: ['registered', 'not-found', 'unknown'] } } } },
 ];
-
 const RESOURCES = {
-  'occ://catalogue': ['catalogue.json', 'OCC catalogue'],
-  'occ://software': ['software.json', 'Software records'],
-  'occ://requirements': ['requirements.json', 'Requirements'],
-  'occ://gaps': ['gaps.json', 'Gap register'],
-  'occ://research': ['research.json', 'Patient-experience research'],
-  'occ://software-health': ['software-health.json', 'Health snapshot'],
-  'occ://dpg-status': ['dpg-status.json', 'DPG registry status'],
-  'occ://summary': [null, 'OCC summary'],
+  'occ://catalogue': { path: 'data/catalogue.json', name: 'OCC catalogue', description: 'Blocks, software, requirements and foundation metadata.', url: BASE + 'data/catalogue.json' },
+  'occ://software': { path: 'data/software.json', name: 'Software records', description: 'Software records with licensing, limits and implementations.', url: BASE + 'data/software.json' },
+  'occ://requirements': { path: 'data/requirements.json', name: 'Requirements', description: 'OCC requirements and verification expectations.', url: BASE + 'data/requirements.json' },
+  'occ://gaps': { path: 'data/gaps.json', name: 'Gap register', description: 'Open OCC gaps and proposed deliverables.', url: BASE + 'data/gaps.json' },
+  'occ://research': { path: 'data/research.json', name: 'Patient-experience research', description: 'Research records with findings, limitations and counterevidence.', url: BASE + 'data/research.json' },
+  'occ://journeys': { path: 'api/journeys.json', name: 'Journeys', description: 'Design-scenario journeys and their explicit relationships.', url: BASE + 'api/journeys.json' },
+  'occ://relationships': { path: 'api/related.json', name: 'Knowledge relationships', description: 'Typed graph nodes and edges, explicit and inferred.', url: BASE + 'api/related.json' },
+  'occ://manifest': { path: 'api/summary.json', name: 'Knowledge manifest', description: 'Snapshot, counts, review status and known limitations.', url: BASE + 'api/summary.json' },
+  'occ://software-health': { path: 'data/software-health.json', name: 'Health snapshot', description: 'GitHub health signals for software records.', url: BASE + 'data/software-health.json' },
+  'occ://dpg-status': { path: 'data/dpg-status.json', name: 'DPG registry status', description: 'Third-party Digital Public Good match status.', url: BASE + 'data/dpg-status.json' },
+  'occ://summary': { path: null, name: 'OCC summary', description: 'Counts and foundation summary.', url: BASE + 'api/summary.json' },
 };
 
-async function summary() {
-  const catalogue = await load('catalogue.json');
-  return {
-    name: 'Open Care Commons',
-    url: BASE,
-    counts: { blocks: catalogue.blocks?.length || 0, software: catalogue.software?.length || 0, requirements: catalogue.requirements?.length || 0 },
-    foundation: 'openEHR clinical record; FHIR exchange; SNOMED CT terminology',
-    note: 'Independent discussion draft. No conformance, clinical or deployment claim.',
-  };
+let knowledgeCache = null;
+let engineCache = null;
+
+async function loadPath(path) {
+  const key = BASE + path;
+  if (cache.has(key)) return cache.get(key);
+  const res = await fetch(key, { cf: { cacheTtl: 300, cacheEverything: true } });
+  if (!res.ok) throw new Error(`data unavailable: ${path}`);
+  const json = await res.json();
+  cache.set(key, json);
+  return json;
 }
 
-async function flatten() {
-  const [catalogue, gaps, research] = await Promise.all([load('catalogue.json'), load('gaps.json'), load('research.json')]);
-  const out = [];
-  for (const b of catalogue.blocks || []) out.push(['blocks', b.id, b.name, b.purpose || '']);
-  for (const s of catalogue.software || []) out.push(['software', s.id, s.name, s.summary || '']);
-  for (const r of catalogue.requirements || []) out.push(['requirements', r.id, r.id, r.statement || '']);
-  for (const g of gaps.items || []) out.push(['gaps', g.id, g.name, g.why || '']);
-  for (const r of research.items || []) out.push(['research', r.id, r.title, (r.findings || []).join(' ')]);
-  return out;
+async function knowledge() {
+  if (!knowledgeCache) knowledgeCache = await loadPath('api/knowledge.json');
+  return knowledgeCache;
+}
+
+async function engine() {
+  if (!engineCache) engineCache = createSearchEngine(await knowledge());
+  return engineCache;
+}
+
+function apiResponse(value, status = 200) {
+  return new Response(JSON.stringify(value), { status,
+    headers: { ...CORS, 'Content-Type': 'application/json', 'Cache-Control': 'public, max-age=300' } });
+}
+
+async function summary() {
+  try { return await loadPath('api/summary.json'); }
+  catch {
+    const catalogue = await load('catalogue.json');
+    return { name: 'Open Care Commons', url: BASE, manifest: { counts: {
+      blocks: catalogue.blocks?.length || 0, software: catalogue.software?.length || 0,
+      requirements: catalogue.requirements?.length || 0 } },
+      note: 'Independent discussion draft. No conformance, clinical or deployment claim.' };
+  }
 }
 
 async function search(args) {
-  const q = String(args.query || '').trim().toLowerCase();
-  if (!q) return [];
-  const limit = Math.min(Number(args.limit) || 8, 25);
-  const rows = await flatten();
-  return rows
-    .filter(([kind, id, title, text]) => (!args.kind || kind === args.kind) && `${id} ${title} ${text}`.toLowerCase().includes(q))
-    .map(([kind, id, title, text]) => ({ collection: kind, id, title, snippet: String(text).slice(0, 220) }))
-    .slice(0, limit);
+  const query = String(args.query || '').trim();
+  if (!query) return [];
+  return (await engine()).search(query, { kind: args.kind, limit: args.limit });
+}
+
+function findDoc(bundle, collection, id) {
+  return (bundle.documents || []).find(d => d.collection === collection && d.key === id) || null;
 }
 
 async function call(name, args = {}) {
@@ -99,10 +168,47 @@ async function call(name, args = {}) {
     const c = await load('catalogue.json');
     const item = (c.software || []).find(x => x.id === args.id);
     if (!item) throw new Error('unknown software id');
-    const [health, dpg] = await Promise.all([load('software-health.json'), load('dpg-status.json')]);
+    const [health, dpg, graph] = await Promise.all([load('software-health.json'), load('dpg-status.json'), knowledge()]);
     return { software: item,
       health: (health.items || []).find(x => x.software_id === item.id) || null,
-      dpg: (dpg.items || []).find(x => x.software_id === item.id) || null };
+      dpg: (dpg.items || []).find(x => x.software_id === item.id) || null,
+      related: relatedGraph(graph, `software:${item.id}`, { depth: 1, limit: 20 }) };
+  }
+  if (name === 'get_journey') {
+    const item = findDoc(await knowledge(), 'journeys', args.id);
+    if (!item) throw new Error('unknown journey id');
+    return item;
+  }
+  if (name === 'list_journeys') {
+    return (await knowledge()).documents.filter(d => d.collection === 'journeys');
+  }
+  if (name === 'get_gap') {
+    const item = findDoc(await knowledge(), 'gaps', args.id);
+    if (!item) throw new Error('unknown gap id');
+    return item;
+  }
+  if (name === 'get_requirement') {
+    const item = findDoc(await knowledge(), 'requirements', args.id);
+    if (!item) throw new Error('unknown requirement id');
+    return item;
+  }
+  if (name === 'get_related') {
+    const graph = await knowledge();
+    const result = relatedGraph(graph, args.id, { depth: args.depth, limit: args.limit });
+    if (!result) throw new Error('unknown record id');
+    return result;
+  }
+  if (name === 'get_evidence') {
+    const bundle = await knowledge();
+    const research = bundle.documents.filter(d => d.collection === 'research');
+    if (!args.id) return { records: research, note: 'Research status is not verification of every claim.' };
+    if (research.some(d => d.key === args.id || d.id === args.id)) {
+      return { records: research.filter(d => d.key === args.id || d.id === args.id), note: 'Review status and limitations travel with the record.' };
+    }
+    const graph = relatedGraph(bundle, args.id, { depth: 2, limit: 100 });
+    if (!graph) throw new Error('unknown record id');
+    const ids = new Set(graph.nodes.filter(n => n.collection === 'research').map(n => n.id));
+    return { records: research.filter(d => ids.has(d.id)), edges: graph.edges, note: 'Research linked to the requested record; review status and limitations travel with each record.' };
   }
   if (name === 'list_requirements') {
     const c = await load('catalogue.json');
@@ -128,10 +234,10 @@ async function call(name, args = {}) {
 }
 
 async function resourceText(uri) {
-  if (uri === 'occ://summary') return JSON.stringify(await summary(), null, 2);
   const entry = RESOURCES[uri];
-  if (!entry || !entry[0]) throw new Error('unknown resource');
-  return JSON.stringify(await load(entry[0]), null, 2);
+  if (!entry) throw new Error('unknown resource');
+  if (!entry.path) return JSON.stringify(await summary(), null, 2);
+  return JSON.stringify(await loadPath(entry.path), null, 2);
 }
 
 function rpcResult(id, result, session, accept) {
@@ -167,13 +273,18 @@ async function handleRpc(msg, session) {
   if (method === 'tools/call') {
     try {
       const value = await call(msg.params?.name, msg.params?.arguments || {});
-      return rpcResult(id, { content: [{ type: 'text', text: JSON.stringify(value, null, 2) }], isError: false }, session, accept);
+      const structured = Array.isArray(value)
+        ? { query: msg.params?.arguments?.query || null, count: value.length, results: value }
+        : value;
+      return rpcResult(id, { content: [{ type: 'text', text: JSON.stringify(value, null, 2) }],
+        structuredContent: structured, isError: false }, session, accept);
     } catch (e) {
       return rpcResult(id, { content: [{ type: 'text', text: String(e.message || e) }], isError: true }, session, accept);
     }
   }
   if (method === 'resources/list') {
-    return rpcResult(id, { resources: Object.entries(RESOURCES).map(([uri, [, name]]) => ({ uri, name, mimeType: 'application/json' })) }, session, accept);
+    return rpcResult(id, { resources: Object.entries(RESOURCES).map(([uri, r]) => ({
+      uri, name: r.name, description: r.description, mimeType: 'application/json' })) }, session, accept);
   }
   if (method === 'resources/read') {
     try {
@@ -191,9 +302,32 @@ export default {
     const url = new URL(request.url);
     if (request.method === 'OPTIONS') return new Response(null, { status: 204, headers: CORS });
     if (url.pathname === '/health') {
-      return new Response(JSON.stringify({ status: 'ok', service: SERVER, protocol: PROTOCOL }), {
+      const manifest = await summary().catch(() => null);
+      return new Response(JSON.stringify({ status: 'ok', service: SERVER, protocol: PROTOCOL,
+        knowledge: manifest?.manifest ? { snapshot: manifest.manifest.snapshot,
+          source_commit: manifest.manifest.source_commit, counts: manifest.manifest.counts } : null }), {
         headers: { ...CORS, 'Content-Type': 'application/json' },
       });
+    }
+    if (url.pathname === '/api/search' && request.method === 'GET') {
+      const q = url.searchParams.get('q') || '';
+      if (!q.trim()) return apiResponse({ error: 'q is required' }, 400);
+      const results = await search({ query: q, kind: url.searchParams.get('kind') || undefined,
+        limit: url.searchParams.get('limit') || undefined });
+      return apiResponse({ query: q, count: results.length, results });
+    }
+    if (url.pathname === '/api/summary' && request.method === 'GET') {
+      return apiResponse(await summary());
+    }
+    if (url.pathname === '/api/knowledge' && request.method === 'GET') {
+      return apiResponse(await knowledge());
+    }
+    if (url.pathname === '/api/related' && request.method === 'GET') {
+      const id = url.searchParams.get('id');
+      if (!id) return apiResponse({ error: 'id is required' }, 400);
+      const result = relatedGraph(await knowledge(), id, {
+        depth: url.searchParams.get('depth') || 1, limit: url.searchParams.get('limit') || 20 });
+      return apiResponse(result || { error: 'unknown id' }, result ? 200 : 404);
     }
     if (!url.pathname.startsWith('/mcp')) return new Response('Not found', { status: 404, headers: CORS });
     if (request.method === 'GET') return new Response('Use POST /mcp for Streamable HTTP', { status: 405, headers: { ...CORS, Allow: 'POST' } });
