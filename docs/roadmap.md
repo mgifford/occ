@@ -4,9 +4,9 @@ The brief covers several phases. This roadmap keeps work reviewable: each item i
 
 ## Status
 
-**Delivered:** normalized blocks, software, WHO mappings and schemas; validator; generated catalogue; patient journeys; evidence model; assurance and procurement guidance; governance; change plan; diagrams 1–5 and 7–10 with diagram 6 covered by existing art; licence backlog; dark-mode and multilingual ADRs; dark mode phase 1; terminology Phase 1; patient Stage 1, research registry and procurement criteria; health and DPG snapshots.
+**Delivered:** normalized blocks, software, WHO mappings and schemas; validator; generated catalogue; patient journeys; evidence model; assurance and procurement guidance; governance; change plan; diagrams and 24 themed SVGs; licence backlog; dark-mode and multilingual ADRs; dark mode; terminology T1/T2 specification; patient Stage 1, research registry and procurement criteria; clinically led design position, handover test design; SEO/AEO fundamentals; health and DPG snapshots (45 of 47).
 
-**In review:** PR #33 (monthly snapshot refresh) and PR #34 (five patient illustrations).
+**In review:** PR #47 (read-only OCC MCP Worker). No remote MCP deployment yet.
 
 **Known blockers:** DHIS2 execution (Docker Desktop cannot start); GovStack versions/maturity have no machine-readable manifest; eight software licences remain parked; manual accessibility and patient participation need people.
 
@@ -16,13 +16,13 @@ The phases are a map, not a queue. This is the recommended order when capacity i
 
 | Order | Work | Why now | Depends on |
 | --- | --- | --- | --- |
-| 0 | Land PR #33 and PR #34 | Two reviewable changes are open; #34 touches journeys/build, #33 only workflow/docs | Review |
-| 1 | Human review gate: manual AT, patient/caregiver reading, visual checks | The site now makes strong patient-facing claims; automated scans do not establish usability | People |
-| 2 | Terminology T2: capability profile, binding lifecycle, synthetic fixtures and acceptance criteria | Unblocked documentation and test design; prepares T3 without needing a server yet | T1 (merged) |
-| 3 | Patient assurance: burden baseline, patient criteria in live procurement | Converts the charter into measured evidence | Stage 1, people |
-| 4 | Evidence tests: T3/T4, DHIS2, PROM/correction demonstrations | Largest unverified claims; needs Docker, licensing and a validated instrument | Docker, licence |
-| 5 | Platform: dark-mode SVG phase 2, multilingual implementation, GovStack versions/registry | Valuable but after content and review stabilise | Content freeze |
-| 6 | Upstream collaboration and remaining licences | Long external cycles | Drafts and approval |
+| 0 | Review and merge PR #47; deploy/test the MCP Worker | Only open change; needs a real MCP client and Cloudflare account | Owner review |
+| 1 | Confidence gate: clinical, visual/AT, MCP security, patient reading, SEO policy | Existing claims now exceed verified evidence; see `docs/reviews/confidence-gate.md` | People |
+| 2 | Terminology T2 clinical review, then T3 execution | T2 specification/fixtures complete; needs terminologist and service | Reviewer + service |
+| 3 | X-6 completion: Search Console, snippet sampling, crawler policy | Metadata implemented; external validation remains | Owner account |
+| 4 | Platform: multilingual implementation, remaining PE-4 illustrations | After content/review freeze | Content freeze |
+| 5 | Evidence tests: DHIS2, PROM/correction | Blocked on Docker/licensing | Environment |
+| 6 | Upstream collaboration and remaining licences | Long external cycles | Approval |
 
 ### Do not start yet
 
@@ -57,15 +57,15 @@ Phases are numbered for stable references, but the work is organised around the 
 | 3 Demonstration | EHRbase executed; DHIS2 not executed | DHIS2 needs working Docker |
 | 4 Reusable infrastructure | Profiles, exchange, QR/SHL, IPS mapping done | No implementation tested |
 | 5 Ecosystem and procurement | Procurement, governance, change plan, upstream drafts | Upstream submission and patient procurement |
-| 6 Inclusive presentation | Dark mode phase 1 merged; i18n ADR | SVG phase 2; i18n after content stabilises |
-| 7 Terminology | T1 complete and merged | T2 capability spec, fixtures and B–D |
-| 8 Patient experience | Stage 1, research, procurement criteria and five illustrations | Human review; PROM/correction blocked |
-| 9 Clinical leadership | Position, requirements and gap | National strategy review and tests |
+| 6 Inclusive presentation | Dark mode and SVG phase 2 merged; i18n ADR | Multilingual implementation after content freeze |
+| 7 Terminology | T1 and T2 spec/fixtures complete | Clinical review and T3 execution |
+| 8 Patient experience | Stage 1, research, criteria, five illustrations, handover tests | Human review; PROM/correction blocked |
+| 9 Clinical leadership | Position, requirements, gap, handover design | Clinician review and tests |
 | X Diagrams | 9 of 10 produced; 6 covered by existing art | Human visual review later |
 | X Licences/registry | 5 resolved, 8 parked with evidence | Manual registry checks |
 | X Manual AT | Not started | Needs a person and assistive technology |
-| X SEO/AEO | Not started | After content/review freeze; scope in `docs/discoverability-plan.md` |
-| X Health/DPG snapshot | 29 of 47 checked; 11 DPGs | Monthly refresh in PR #33 |
+| X SEO/AEO | Canonicals, JSON-LD and sitemap done | Search Console, snippets and crawler policy |
+| X Health/DPG snapshot | 45 of 47 checked; 11 DPGs | Refresh workflow; two genuine gaps |
 
 
 ## Phase 1 — architectural foundation

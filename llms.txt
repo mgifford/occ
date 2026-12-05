@@ -42,6 +42,7 @@ Sitemap: https://mgifford.github.io/occ/sitemap.xml
 - [Discoverability plan](docs/discoverability-plan.md): Planned SEO/AEO work, non-goals and acceptance evidence.
 - [Handover test design](docs/assurance/handover-test-design.md): Synthetic scenarios, measures and limits; not executed.
 - [Manual review plan](docs/assurance/manual-review-plan.md): AT matrix, SVG visual checks, patient reading and severity rules.
+- [Confidence gate](docs/reviews/confidence-gate.md): What must be reviewed manually before extending claims.
 - [Decisions awaiting review](docs/reviews/awaiting-review.md): What needs approval, with a recommendation and the cost of delay.
 - [Governance](GOVERNANCE.md) and [upstream collaboration proposals](docs/upstream/collaboration.md): Decision paths and issue-ready community asks.
 - [Procurement guidance](docs/procurement/guidance.md): Requirements, evidence to request, contract clauses and failure modes.
