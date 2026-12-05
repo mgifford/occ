@@ -49,6 +49,7 @@ JSON:
     {"mcpServers":{"occ":{"url":"https://occ-mcp.mike-gifford.workers.dev/mcp"}}}
 
 - [Requirements register](requirements.html): Stable requirement IDs, statements and verification expectations.
+- [Illustrated journey pilot](journeys/multiple-conditions.html): One reviewed-shape illustrated journey; fictional and conceptual.
 - [Patient journeys](journeys.html): Practical care scenarios with building blocks, standards, failure modes and evidence status.
 - [Architecture](architecture.html): GovStack, openEHR, FHIR and SNOMED CT, federation and local governance.
 - [Illustration comparison](compare.html): The same concepts as detailed SVG illustrations and as simplified flow diagrams.
