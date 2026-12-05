@@ -1,3 +1,6 @@
 .DS_Store
 __pycache__/
 *.pyc
+
+link-report.md
+link-report.json
