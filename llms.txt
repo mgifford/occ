@@ -40,6 +40,7 @@ Sitemap: https://mgifford.github.io/occ/sitemap.xml
 - [Procurement guidance](docs/procurement/guidance.md): Requirements, evidence, contract clauses and an open-contracting reference section.
 - [Patient procurement criteria](docs/procurement/patient-criteria.md): Mandatory gates and demonstration scenarios for patient experience.
 - [Reference configurations](docs/adoption/reference-configurations.md): Continuity, participation, coordination, community and population configurations.
+- [Style guide](docs/style-guide.md): US English spelling, scope and exceptions.
 - [Discoverability plan](docs/discoverability-plan.md): Planned SEO/AEO work, non-goals and acceptance evidence.
 - [Handover test design](docs/assurance/handover-test-design.md): Synthetic scenarios, measures and limits; not executed.
 - [Manual review plan](docs/assurance/manual-review-plan.md): AT matrix, SVG visual checks, patient reading and severity rules.

@@ -70,6 +70,7 @@ It runs axe-core on every page in closed and expanded states, checks reflow at 3
 - `docs/assurance/manual-review-plan.md`: accessibility, visual and patient-review plan with severity and record templates.
 - `docs/assurance/handover-test-design.md`: synthetic handover and data-quality test design.
 - `docs/discoverability-plan.md`: planned SEO/AEO scope, non-goals and acceptance evidence.
+- `docs/style-guide.md`: US English spelling standard and exceptions.
 - `docs/reviews/awaiting-review.md`: decisions needing maintainer review or approval, with recommendations.
 - `docs/reviews/confidence-gate.md`: the manual clinical, accessibility, security, SEO and patient review gate.
 - `GOVERNANCE.md`: roles, decision paths, review checklist, disagreement and deprecation.
