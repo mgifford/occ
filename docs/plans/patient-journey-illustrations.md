@@ -1,6 +1,6 @@
 # Illustrated patient journeys: planned integration
 
-Status: planned, 2026-12-05. Assets are **not imported**. Source package: user-supplied
+Status: pilot implemented, 2026-12-05. Assets are imported; one of 14 pages is built. Source package: user-supplied
 `occ-patient-journeys-svg.zip` (14 journeys, 42 SVGs, manifest, generator, integration prompt).
 
 ## Objective
@@ -18,6 +18,14 @@ architecture and evidence. Keep the current technical/research fields and eviden
 - Generator and authoring data in a clearly named directory such as `tools/journey-art/`.
 - Keep existing architecture illustrations and IDs; do not overwrite them.
 - Do not ship preview PNGs or the standalone gallery as a public page.
+
+## Pilot status
+
+- Imported: 14 system SVGs, 28 light/dark SVGs, `data/journey-illustrations.json`, and the generator/data under `tools/journey-art/`.
+- **Provenance/licence:** artwork supplied by the maintainer; confirm the intended content licence before final publication. Do not assume it is covered by the repository’s CC BY-SA content licence without that confirmation.
+- Built: `journeys/multiple-conditions.html` (current journey `living-with-chronic-conditions`).
+- Linked from the full journey and included in the sitemap.
+- Remaining: review the pilot, then generate 13 pages from reconciled manifest mappings.
 
 ## Pages
 

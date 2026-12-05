@@ -17,7 +17,7 @@ class Check(HTMLParser):
             if key in attrs: self.links.append(attrs[key])
         if tag=='label' and 'for' in attrs: self.links.append('#'+attrs['for'])
 pages={}
-for p in sorted(ROOT.glob('*.html')):
+for p in sorted(ROOT.rglob('*.html')):
     parser=Check(); parser.feed(p.read_text()); pages[p]=parser
     assert parser.count.get('h1')==1, p
     assert parser.count.get('main')==1, p
@@ -50,6 +50,8 @@ import json as _json
 for _name in pages:
     if Path(_name).name == '404.html':
         continue
+    _rel = Path(_name).relative_to(ROOT).as_posix()
+    _want = 'https://mgifford.github.io/occ/' if _rel == 'index.html' else 'https://mgifford.github.io/occ/' + _rel
     _text = (ROOT/_name).read_text()
     assert 'rel="canonical"' in _text, f'{_name}: missing canonical'
     _blocks = re.findall(r'<script type="application/ld\+json">(.*?)</script>', _text, re.S)
@@ -57,10 +59,10 @@ for _name in pages:
     for _block in _blocks:
         _data = _json.loads(_block)
         assert _data.get('@context') == 'https://schema.org', f'{_name}: bad JSON-LD context'
-        assert _data.get('url'), f'{_name}: JSON-LD missing url'
+        assert _data.get('url') == _want, f'{_name}: JSON-LD url mismatch'
 
 locs={x or 'index.html' for x in re.findall(r'<loc>https://mgifford[.]github[.]io/occ/([^<]*)</loc>', (ROOT/'sitemap.xml').read_text())}
-expected={p.name for p in pages if p.name!='404.html'}
+expected={p.relative_to(ROOT).as_posix() for p in pages if p.name!='404.html'}
 assert locs==expected, (sorted(expected-locs), sorted(locs-expected))
 assert (ROOT/'robots.txt').exists()
 skills=json.loads((ROOT/'skills/manifest.json').read_text())['skills']
@@ -76,6 +78,23 @@ for f in svg_assets:
     assert 'forced-colors' in text, f'{f.name}: missing forced-colors theme'
     assert (ROOT/'assets'/'theme'/f'{f.stem}-light.svg').exists(), f'{f.name}: missing light variant'
     assert (ROOT/'assets'/'theme'/f'{f.stem}-dark.svg').exists(), f'{f.name}: missing dark variant'
+
+# Journey illustration assets and their canonical manifest.
+import xml.etree.ElementTree as _ET
+_journey_art = json.loads((ROOT/'data/journey-illustrations.json').read_text())['items']
+assert len(_journey_art) == 14, len(_journey_art)
+_journey_titles = {j['title'] for j in json.loads((ROOT/'data/journeys.json').read_text())['items']}
+assert {x['title'] for x in _journey_art} <= _journey_titles
+for _art in _journey_art:
+    for _key in ('theme_default', 'theme_light', 'theme_dark'):
+        _f = ROOT/_art[_key]
+        assert _f.exists(), _f
+        _xml = _f.read_text()
+        _root = _ET.fromstring(_xml)
+        assert _root.find('{http://www.w3.org/2000/svg}title') is not None, _f
+        assert _root.find('{http://www.w3.org/2000/svg}desc') is not None, _f
+        assert '<script' not in _xml and '<image' not in _xml, f'{_f}: script or raster image'
+        assert 'http://' not in _xml.replace('http://www.w3.org/2000/svg','') and 'https://' not in _xml, f'{_f}: external resource'
 
 from validate_catalogue import validate
 from check_handover_fixtures import validate as validate_handover

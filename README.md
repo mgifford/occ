@@ -73,7 +73,7 @@ It runs axe-core on every page in closed and expanded states, checks reflow at 3
 - `docs/style-guide.md`: US English spelling standard and exceptions.
 - `docs/reviews/awaiting-review.md`: decisions needing maintainer review or approval, with recommendations.
 - `docs/reviews/confidence-gate.md`: the manual clinical, accessibility, security, SEO and patient review gate.
-- `docs/plans/patient-journey-illustrations.md`: planned index and 14 illustrated journey pages.
+- `docs/plans/patient-journey-illustrations.md`: illustrated journey pilot and remaining rollout.
 - `GOVERNANCE.md`: roles, decision paths, review checklist, disagreement and deprecation.
 - `docs/procurement/`: procurement and implementation guidance, including patient-experience criteria and open-contracting references, tied to requirements and evidence tiers. `docs/adoption/reference-configurations.md`: five proposed configurations.
 - `docs/diagrams/`: diagram plan and accessibility rules. `assets/diagrams/`: published SVG diagrams.
