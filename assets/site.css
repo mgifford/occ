@@ -243,3 +243,34 @@
 /* Commands and code must wrap at narrow widths instead of forcing page scroll. */
 pre{max-width:100%;white-space:pre-wrap;overflow-wrap:anywhere}
 pre code,code{overflow-wrap:anywhere}
+
+/* Nutrition score as a visual card badge. */
+.software-card { position: relative; padding-bottom: 5.75rem; }
+.nutrition-badge {
+  position: absolute;
+  right: 1rem;
+  bottom: 1rem;
+  min-width: 6.5rem;
+  padding: .55rem .75rem;
+  border-radius: 10px;
+  box-shadow: 0 1px 4px rgba(0,0,0,.18);
+  font-size: .95rem;
+  text-align: center;
+  z-index: 1;
+}
+a.tag.dpg { text-decoration: none; }
+a.tag.dpg:hover { text-decoration: underline; }
+a.tag.dpg:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
+
+@media (max-width: 560px) {
+  .software-card { padding-bottom: 6.25rem; }
+  .nutrition-badge { right: .8rem; bottom: .8rem; padding: .45rem .65rem; }
+}
+@media (forced-colors: active) {
+  .nutrition-badge {
+    border: 2px solid CanvasText;
+    background: Canvas;
+    color: CanvasText;
+    forced-color-adjust: none;
+  }
+}
