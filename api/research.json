@@ -20,7 +20,9 @@
         "authors": "OECD",
         "organization": "OECD",
         "occ_relevance": "Make information continuity an explicit cross-functional requirement. Distinguish unavailable, withheld, outdated and absent information. Keep clinical confirmation where safety requires it.",
-        "review_status": "proposed"
+        "review_status": "proposed",
+        "id": "patient-information-continuity",
+        "record_id": "research:patient-information-continuity"
       },
       "published": "2026-03-25",
       "review_status": "proposed",
@@ -59,7 +61,9 @@
         "authors": "ASTP/ONC",
         "organization": "US Department of Health and Human Services",
         "occ_relevance": "Do not create another mandatory portal. Support several patient-facing applications and assisted access. Institutional software choice should not become patient complexity.",
-        "review_status": "reviewed"
+        "review_status": "reviewed",
+        "id": "patient-portal-fragmentation",
+        "record_id": "research:patient-portal-fragmentation"
       },
       "published": "2024",
       "review_status": "reviewed",
@@ -97,7 +101,9 @@
         "authors": "Bell et al.",
         "organization": "OpenNotes / JAMA Network Open",
         "occ_relevance": "Provenance and versioning are patient-safety capabilities. Provide an accessible correction request and an accountable review. Reconcile corrected information with downstream summaries.",
-        "review_status": "proposed"
+        "review_status": "proposed",
+        "id": "patient-record-correction",
+        "record_id": "research:patient-record-correction"
       },
       "published": "2020-06-02",
       "review_status": "proposed",
@@ -134,7 +140,9 @@
         "authors": "AHRQ",
         "organization": "US Agency for Healthcare Research and Quality",
         "occ_relevance": "Separate result availability from clinical acknowledgement. Give outstanding actions an accountable owner and visible status. Provide a contact route and escalation.",
-        "review_status": "proposed"
+        "review_status": "proposed",
+        "id": "closed-loop-clinical-care",
+        "record_id": "research:closed-loop-clinical-care"
       },
       "published": "2024",
       "review_status": "proposed",
@@ -172,7 +180,9 @@
         "authors": "Ganta, Appel and Genes; Latulipe et al.",
         "organization": "Journal of Medical Ethics; JMIR",
         "occ_relevance": "Separate credentials and granular, revocable authority. Do not assume all family relationships are safe. Support children, adolescents and changing capacity.",
-        "review_status": "reviewed"
+        "review_status": "reviewed",
+        "id": "caregiver-delegation",
+        "record_id": "research:caregiver-delegation"
       },
       "published": "2023",
       "review_status": "reviewed",
@@ -209,7 +219,9 @@
         "authors": "NHS England; ITU-T; Nature Digital Medicine",
         "organization": "NHS England, ITU-T and peer-reviewed research",
         "occ_relevance": "Design digital, assisted, paper and offline channels together. Do not assume a personal smartphone, email or digital identity. Apply WCAG 2.2 AA and ATAG to the whole service.",
-        "review_status": "proposed"
+        "review_status": "proposed",
+        "id": "digital-health-inclusion",
+        "record_id": "research:digital-health-inclusion"
       },
       "published": "2023-2024",
       "review_status": "proposed",
@@ -247,7 +259,9 @@
         "authors": "May et al.; Shippee et al.",
         "organization": "BMC Medicine; Annals of Family Medicine",
         "occ_relevance": "Measure burden before and after implementation. Do not transfer institutional work to patients. Provide assisted alternatives.",
-        "review_status": "reviewed"
+        "review_status": "reviewed",
+        "id": "treatment-burden",
+        "record_id": "research:treatment-burden"
       },
       "published": "2014-2017",
       "review_status": "reviewed",
@@ -285,7 +299,9 @@
         "authors": "Catalonia health information programme",
         "organization": "Journal of Medical Internet Research",
         "occ_relevance": "Clinical information should be independent of the collection channel. Patient-reported information is a priority demonstration.",
-        "review_status": "proposed"
+        "review_status": "proposed",
+        "id": "catalonia-openehr-implementation",
+        "record_id": "research:catalonia-openehr-implementation"
       },
       "published": "2024",
       "review_status": "proposed",
@@ -322,7 +338,9 @@
         "authors": "Systematic review authors; Moran",
         "organization": "Peer-reviewed reviews; Cowles Foundation working paper",
         "occ_relevance": "Measure whether shared information is retrieved and used, not only transported. Test semantic interoperability and patient burden. Publish failures and limitations.",
-        "review_status": "proposed"
+        "review_status": "proposed",
+        "id": "interoperability-outcomes",
+        "record_id": "research:interoperability-outcomes"
       },
       "published": "2024-2025",
       "review_status": "proposed",
@@ -359,7 +377,9 @@
         "authors": "Indigenous-led research team",
         "organization": "BMC / PMC; GIDA; FNIGC",
         "occ_relevance": "Communities must influence clinical configurations and sharing relationships. Shared standards must not require a uniform model of care. Do not assume archetypes represent every community's priorities.",
-        "review_status": "proposed"
+        "review_status": "proposed",
+        "id": "indigenous-led-digital-health",
+        "record_id": "research:indigenous-led-digital-health"
       },
       "published": "2024",
       "review_status": "proposed",

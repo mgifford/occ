@@ -145,5 +145,30 @@
         "research:catalonia-openehr-implementation"
       ]
     }
+  ],
+  "boolean_cases": [
+    {
+      "query": "caregiver & consent",
+      "expect_any": [
+        "gaps:G17",
+        "research:caregiver-delegation"
+      ],
+      "max_rank": 3
+    },
+    {
+      "query": "G05",
+      "expect_any": [
+        "gaps:G05"
+      ],
+      "max_rank": 1
+    },
+    {
+      "query": "ATAG | WCAG",
+      "min_results": 1
+    },
+    {
+      "query": "drupal & atag",
+      "expect_zero": true
+    }
   ]
 }

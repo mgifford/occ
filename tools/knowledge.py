@@ -43,6 +43,8 @@ def doc(collection, key, title, fields, **extra):
     out = {'id': f'{collection}:{key}', 'key': key, 'collection': collection,
            'title': title, 'url': url_for(collection, key),
            'fields': {k: text(v) for k, v in fields.items() if text(v).strip()}}
+    out['fields']['id'] = key
+    out['fields']['record_id'] = f'{collection}:{key}'
     out.update(extra)
     return out
 

@@ -33,6 +33,43 @@ normalization, synonym, plural, acronym or ranking layer**. Journeys were not in
   variants, acronym expansion, phrase boosts, token matching and deterministic ranking.
 - The Worker loads `api/knowledge.json`; it does not maintain a second corpus.
 
+## Run and query locally
+
+```zsh
+cd /Users/mgifford/occ
+python3 -m http.server 8199
+# http://127.0.0.1:8199/search.html
+```
+
+The page loads `api/search-index.json`; no server-side process is required. You can also query the
+deployed Worker directly:
+
+```zsh
+curl -G 'https://occ-mcp.mike-gifford.workers.dev/api/search' \
+  --data-urlencode 'q=patient experience' --data-urlencode 'limit=5'
+```
+
+### Query syntax
+
+Plain words remain a ranked, forgiving lexical search. Explicit operators are available when you need
+precision:
+
+| Syntax | Meaning | Example |
+| --- | --- | --- |
+| `word word` | Ranked token/phrase matching, not strict AND | `patient experience` |
+| `"exact phrase"` | Require the phrase | `"patient experience"` |
+| `a & b` | Require both terms/phrases | `caregiver & consent` |
+| `a \| b` | Either group | `ATAG \| WCAG` |
+| `-term` | Exclude records containing the term | `patient -caregiver` |
+| `ID` | Search stable IDs | `G05`, `OCC-LHR-R001` |
+
+`drupal & atag` correctly returns **zero** because OCC has no Drupal record; `atag` alone finds the
+accessibility/authoring gap. The engine does not treat natural-language “and” as Boolean, so a query like
+“patient care and transfers” remains a ranked query.
+
+Use the collection filter in the MCP tool (`kind`) or the API (`kind=research`) when you want one
+collection. Use `get_related`/`/api/related` for graph edges; search alone does not create relationships.
+
 ## Before and after (research collection)
 
 | Query | Before | After |

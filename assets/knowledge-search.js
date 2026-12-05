@@ -135,7 +135,7 @@ export function createSearchEngine(bundle) {
   const avgLength = docs.length ? totalLength / docs.length : 1;
   const N = docs.length || 1;
 
-  function search(query, options = {}) {
+  function rankedSearch(query, options = {}) {
     const q = expandQuery(query, vocabulary, acronyms);
     if (!q.normalized) return [];
     const kinds = options.kind ? (Array.isArray(options.kind) ? options.kind : [options.kind]) : null;
@@ -205,6 +205,66 @@ export function createSearchEngine(bundle) {
     }
     results.sort((a, b) => b.score - a.score || a.title.localeCompare(b.title) || a.record_id.localeCompare(b.record_id));
     return results.slice(0, limit);
+  }
+
+  // Optional explicit Boolean syntax. Plain natural-language queries remain unchanged.
+  // Supports: "exact phrase", & (AND), | (OR), -term (exclude).
+  function parseBoolean(raw) {
+    const text = String(raw || '');
+    if (!/[&|"]|(^|\s)-[\p{L}\p{N}]/u.test(text)) return null;
+    const groups = [];
+    for (const part of text.split('|')) {
+      const positives = [], negatives = [], phrases = [];
+      const re = /"([^"]+)"|(\S+)/g;
+      let m;
+      while ((m = re.exec(part))) {
+        if (m[1]) { phrases.push(normalize(m[1])); continue; }
+        const token = m[2];
+        if (token === '&') continue;
+        const neg = token.startsWith('-') && token.length > 1;
+        const value = neg ? token.slice(1).replace(/^["']|["']$/g, '') : token;
+        if (!value) continue;
+        if (value.includes('"')) continue;
+        const normalized = normalize(value);
+        if (!normalized) continue;
+        if (neg) negatives.push(...tokenize(normalized));
+        else positives.push(...tokenize(normalized));
+      }
+      if (positives.length || negatives.length || phrases.length) groups.push({ positives, negatives, phrases });
+    }
+    return groups.length ? groups : null;
+  }
+
+  function booleanSearch(query, options = {}) {
+    const groups = parseBoolean(query);
+    if (!groups) return null;
+    const limit = Math.max(1, Math.min(Number(options.limit) || 8, 50));
+    const byId = new Map();
+    for (const group of groups) {
+      const terms = [...group.phrases, ...group.positives];
+      if (!terms.length) continue;
+      const candidateOptions = { ...options, limit: 50 };
+      const candidates = rankedSearch(terms.join(' '), candidateOptions);
+      for (const r of candidates) {
+        const matched = new Set(r.explanation.matched_terms || []);
+        const phraseOk = group.phrases.every(p => r.explanation.phrase_match && r.explanation.matched_fields.length > 0);
+        const positiveOk = group.positives.every(t => matched.has(t));
+        const negative = group.negatives.some(t => matched.has(t));
+        if (phraseOk && positiveOk && !negative) {
+          const copy = { ...r, explanation: { ...r.explanation, boolean: {
+            groups: groups.length, operator: groups.length > 1 ? 'OR' : 'AND' } } };
+          const prev = byId.get(copy.record_id);
+          if (!prev || copy.score > prev.score) byId.set(copy.record_id, copy);
+        }
+      }
+    }
+    return [...byId.values()]
+      .sort((a, b) => b.score - a.score || a.title.localeCompare(b.title) || a.record_id.localeCompare(b.record_id))
+      .slice(0, limit);
+  }
+
+  function search(query, options = {}) {
+    return booleanSearch(query, options) ?? rankedSearch(query, options);
   }
   return { search, documents: docs };
 }
