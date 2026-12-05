@@ -1,0 +1,63 @@
+# OCC MCP server (Cloudflare Worker)
+
+A read-only Model Context Protocol server for OCC, served as Streamable HTTP from a Cloudflare Worker.
+It exposes the published OCC JSON as tools and resources. No writes, accounts, patient data or secrets.
+
+## What it serves
+
+- `POST /mcp` — Streamable HTTP JSON-RPC (JSON or SSE response).
+- `GET /health` — `{ "status": "ok", ... }`.
+- Tools: `search`, `get_block`, `get_software`, `list_requirements`, `list_gaps`, `get_research`,
+  `get_health`, `list_dpg`.
+- Resources: `occ://catalogue`, `occ://software`, `occ://requirements`, `occ://gaps`, `occ://research`,
+  `occ://software-health`, `occ://dpg-status`, `occ://summary`.
+- Data is fetched from `https://mgifford.github.io/occ/data/` and cached for five minutes.
+
+## Test locally
+
+```sh
+cd workers/occ-mcp
+node test.mjs          # no install needed; tests initialize, tools, search, resources, SSE, health
+npx wrangler dev       # http://localhost:8787/mcp
+```
+
+## Deploy
+
+Requires a Cloudflare account and Workers enabled.
+
+```sh
+cd workers/occ-mcp
+npx wrangler login
+npx wrangler deploy
+```
+
+Wrangler prints the URL, normally:
+
+- `https://occ-mcp.<your-subdomain>.workers.dev/mcp`
+- `https://occ-mcp.<your-subdomain>.workers.dev/health`
+
+Set a custom domain/route in `wrangler.jsonc` if required.
+
+## Test with MCP Inspector
+
+```sh
+npx @modelcontextprotocol/inspector
+```
+
+Choose **Streamable HTTP**, enter the deployed `/mcp` URL (or `http://localhost:8787/mcp` for
+`wrangler dev`), connect, list tools and call `search` with `{"query":"openEHR"}`.
+
+Inspector may open a GET stream; this server returns `405` for GET because it does not hold a session
+stream. POST requests are the supported transport.
+
+## Test with an online playground
+
+Use the deployed `https://…/mcp` URL. Playgrounds that only support stdio cannot connect to a Worker.
+The Worker sends CORS headers so browser-based clients can call it.
+
+## Limits
+
+- Public data only; not a clinical service and not an endorsement.
+- A successful MCP call is not conformance, clinical validation or proof that the data is current.
+- The server fetches the public site; if that site is down, tools return an error.
+- Cloudflare rate limits and abuse protection apply; no separate auth is implemented.
