@@ -1243,7 +1243,12 @@
     "kind": "application",
     "summary": "Consent and data-exchange tooling; assessed release not identified.",
     "homepage": "https://igrant.io/",
-    "repositories": [],
+    "repositories": [
+      {
+        "url": "https://github.com/L3-iGrant/platform-deployment",
+        "role": "primary-source"
+      }
+    ],
     "licensing": {
       "classification": "unknown",
       "spdx_expression": null,
@@ -1282,6 +1287,10 @@
       {
         "url": "https://igrant.io/",
         "role": "candidate-source"
+      },
+      {
+        "url": "https://github.com/L3-iGrant/platform-deployment",
+        "role": "upstream-repository"
       }
     ],
     "review": {
@@ -2237,8 +2246,13 @@
     "name": "OpenCR",
     "kind": "registry",
     "summary": "Candidate for client registry and matching; verify current deployment maturity.",
-    "homepage": "https://www.openclientregistry.org/",
-    "repositories": [],
+    "homepage": "https://openclientregistry.com/",
+    "repositories": [
+      {
+        "url": "https://github.com/intrahealth/client-registry",
+        "role": "primary-source"
+      }
+    ],
     "licensing": {
       "classification": "unknown",
       "spdx_expression": null,
@@ -2277,6 +2291,10 @@
       {
         "url": "https://www.openclientregistry.org/",
         "role": "candidate-source"
+      },
+      {
+        "url": "https://github.com/intrahealth/client-registry",
+        "role": "upstream-repository"
       }
     ],
     "review": {
@@ -2619,7 +2637,12 @@
     "kind": "application",
     "summary": "Electronic auction marketplace; deployment evidence not reviewed.",
     "homepage": "https://prozorro.sale/",
-    "repositories": [],
+    "repositories": [
+      {
+        "url": "https://github.com/prozorro-sale/openprocurement.api",
+        "role": "primary-source"
+      }
+    ],
     "licensing": {
       "classification": "unknown",
       "spdx_expression": null,
@@ -2658,6 +2681,10 @@
       {
         "url": "https://prozorro.sale/",
         "role": "candidate-source"
+      },
+      {
+        "url": "https://github.com/prozorro-sale/openprocurement.api",
+        "role": "upstream-repository"
       }
     ],
     "review": {

@@ -28,7 +28,7 @@
       "checked_at": "2026-12-04",
       "metrics": {
         "contributors": 1829,
-        "last_commit": "2026-12-04T22:26:14Z",
+        "last_commit": "2026-12-04T23:56:46Z",
         "license": "Apache-2.0",
         "code_of_conduct": "https://github.com/apache/.github/blob/main/.github/CODE_OF_CONDUCT.md",
         "has_docs": true,
@@ -339,12 +339,21 @@
     },
     {
       "software_id": "igrant-io",
-      "repo": null,
+      "repo": "L3-iGrant/platform-deployment",
       "checked_at": "2026-12-04",
-      "metrics": {},
-      "score": null,
-      "band": "unknown",
-      "reason": "no-public-repository"
+      "metrics": {
+        "contributors": 1,
+        "last_commit": "2026-11-25T20:51:48Z",
+        "license": "Apache-2.0",
+        "code_of_conduct": null,
+        "has_docs": true,
+        "docs_url": null,
+        "homepage": "https://docs.igrant.io",
+        "archived": false,
+        "default_branch": "main"
+      },
+      "score": 76,
+      "band": "strong"
     },
     {
       "software_id": "ihris",
@@ -591,12 +600,21 @@
     },
     {
       "software_id": "opencr",
-      "repo": null,
+      "repo": "intrahealth/client-registry",
       "checked_at": "2026-12-04",
-      "metrics": {},
-      "score": null,
-      "band": "unknown",
-      "reason": "no-public-repository"
+      "metrics": {
+        "contributors": 14,
+        "last_commit": "2025-04-01T15:50:02Z",
+        "license": "MIT",
+        "code_of_conduct": null,
+        "has_docs": true,
+        "docs_url": null,
+        "homepage": "https://openclientregistry.com",
+        "archived": false,
+        "default_branch": "master"
+      },
+      "score": 74,
+      "band": "moderate"
     },
     {
       "software_id": "openehr-ckm-mirror",
@@ -690,12 +708,21 @@
     },
     {
       "software_id": "prozorro-sale",
-      "repo": null,
+      "repo": "prozorro-sale/openprocurement.api",
       "checked_at": "2026-12-04",
-      "metrics": {},
-      "score": null,
-      "band": "unknown",
-      "reason": "no-public-repository"
+      "metrics": {
+        "contributors": 17,
+        "last_commit": "2018-02-21T15:59:42Z",
+        "license": "Apache-2.0",
+        "code_of_conduct": null,
+        "has_docs": true,
+        "docs_url": null,
+        "homepage": "https://prozorro.sale/",
+        "archived": false,
+        "default_branch": "master"
+      },
+      "score": 74,
+      "band": "moderate"
     },
     {
       "software_id": "qgis",
