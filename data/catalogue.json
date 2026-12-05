@@ -4856,7 +4856,7 @@
       "name": "OpenCR",
       "kind": "registry",
       "summary": "Candidate for client registry and matching; verify current deployment maturity.",
-      "homepage": "https://openclientregistry.com/",
+      "homepage": "https://www.openclientregistry.org/",
       "repositories": [
         {
           "url": "https://github.com/intrahealth/client-registry",

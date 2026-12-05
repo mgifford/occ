@@ -3,7 +3,7 @@
   "checked_at": "2026-12-05",
   "registry_count": 165,
   "source": "https://raw.githubusercontent.com/DPGAlliance/dpg-api/main/docs/dpgs/index.json",
-  "registry_url": "https://digitalpublicgoods.net/registry",
+  "registry_url": "https://www.digitalpublicgoods.net/registry",
   "note": "Matched by repository URL, website host or exact name. Not found does not prove non-registration; verify manually.",
   "items": [
     {
@@ -12,7 +12,7 @@
       "matched_by": "repository",
       "dpg_id": "apache-fineract",
       "dpg_name": "Apache Fineract",
-      "dpg_url": "https://digitalpublicgoods.net/registry/apache-fineract.html",
+      "dpg_url": "https://www.digitalpublicgoods.net/r/apache-fineract",
       "website": "https://fineract.apache.org",
       "repositories": [
         {
@@ -52,7 +52,7 @@
       "matched_by": "repository",
       "dpg_id": "community-health-toolkit",
       "dpg_name": "Community Health Toolkit",
-      "dpg_url": "https://digitalpublicgoods.net/registry/community-health-toolkit.html",
+      "dpg_url": "https://www.digitalpublicgoods.net/r/community-health-toolkit",
       "website": "https://communityhealthtoolkit.org/",
       "repositories": [
         {
@@ -77,7 +77,7 @@
       "matched_by": "repository",
       "dpg_id": "dhis2",
       "dpg_name": "DHIS2",
-      "dpg_url": "https://digitalpublicgoods.net/registry/dhis2.html",
+      "dpg_url": "https://www.digitalpublicgoods.net/r/dhis2",
       "website": "https://www.dhis2.org/",
       "repositories": [
         {
@@ -127,7 +127,7 @@
       "matched_by": "repository",
       "dpg_id": "global-open-facility-registry",
       "dpg_name": "Global Open Facility Registry",
-      "dpg_url": "https://digitalpublicgoods.net/registry/global-open-facility-registry.html",
+      "dpg_url": "https://www.digitalpublicgoods.net/r/global-open-facility-registry",
       "website": "https://www.facilitymatch.net/",
       "repositories": [
         {
@@ -152,7 +152,7 @@
       "matched_by": "repository",
       "dpg_id": "ihris",
       "dpg_name": "iHRIS",
-      "dpg_url": "https://digitalpublicgoods.net/registry/ihris.html",
+      "dpg_url": "https://www.digitalpublicgoods.net/r/ihris",
       "website": "https://www.ihris.org/",
       "repositories": [
         {
@@ -202,7 +202,7 @@
       "matched_by": "name",
       "dpg_id": "modular-open-source-identity-platform",
       "dpg_name": "Modular Open Source Identity Platform",
-      "dpg_url": "https://digitalpublicgoods.net/registry/modular-open-source-identity-platform.html",
+      "dpg_url": "https://www.digitalpublicgoods.net/r/modular-open-source-identity-platform",
       "website": "https://mosip.io/",
       "repositories": [
         {
@@ -257,7 +257,7 @@
       "matched_by": "website",
       "dpg_id": "openimis",
       "dpg_name": "openIMIS",
-      "dpg_url": "https://digitalpublicgoods.net/registry/openimis.html",
+      "dpg_url": "https://www.digitalpublicgoods.net/r/openimis",
       "website": "https://openimis.org",
       "repositories": [
         {
@@ -272,7 +272,7 @@
       "matched_by": "repository",
       "dpg_id": "openlmis",
       "dpg_name": "OpenLMIS",
-      "dpg_url": "https://digitalpublicgoods.net/registry/openlmis.html",
+      "dpg_url": "https://www.digitalpublicgoods.net/r/openlmis",
       "website": "https://openlmis.org/",
       "repositories": [
         {
@@ -287,7 +287,7 @@
       "matched_by": "name",
       "dpg_id": "openspp",
       "dpg_name": "OpenSPP",
-      "dpg_url": "https://digitalpublicgoods.net/registry/openspp.html",
+      "dpg_url": "https://www.digitalpublicgoods.net/r/openspp",
       "website": "http://openspp.org/",
       "repositories": [
         {
@@ -333,7 +333,7 @@
       "matched_by": "website",
       "dpg_id": "surveillance-outbreak-response-management-and-analysis-system",
       "dpg_name": "Surveillance Outbreak Response Management and Analysis System",
-      "dpg_url": "https://digitalpublicgoods.net/registry/surveillance-outbreak-response-management-and-analysis-system.html",
+      "dpg_url": "https://www.digitalpublicgoods.net/r/surveillance-outbreak-response-management-and-analysis-system",
       "website": "https://www.sormas.org",
       "repositories": [
         {
@@ -358,7 +358,7 @@
       "matched_by": "repository",
       "dpg_id": "x-road",
       "dpg_name": "X-Road",
-      "dpg_url": "https://digitalpublicgoods.net/registry/x-road.html",
+      "dpg_url": "https://www.digitalpublicgoods.net/r/x-road",
       "website": "https://x-road.global/",
       "repositories": [
         {
