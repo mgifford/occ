@@ -14,7 +14,9 @@
         "deliverable": "A versioned configuration package for templates, accessible forms, queries, workflow, translations and validation evidence; import/export in two runtimes.",
         "proof": "Two teams configure different views against the same clinical model and can transfer one package without data loss.",
         "priority": "First demonstrator",
-        "blocks": "workspace models"
+        "blocks": "workspace models",
+        "id": "G01",
+        "record_id": "gaps:G01"
       }
     },
     {
@@ -28,7 +30,9 @@
         "deliverable": "Pinned openEHR profile, synthetic fixtures, common query suite, documented migration/rollback procedure and independent test runner.",
         "proof": "A second repository serves the required clinical workflow with preserved identifiers, versions and provenance.",
         "priority": "First demonstrator",
-        "blocks": "lhr"
+        "blocks": "lhr",
+        "id": "G02",
+        "record_id": "gaps:G02"
       }
     },
     {
@@ -42,7 +46,9 @@
         "deliverable": "Clinically governed mappings between openEHR, FHIR, SNOMED CT, classifications and aggregate indicators, with explicit loss, provenance, reviewer, approval and a shared place to publish non-restricted mappings.",
         "proof": "Blood pressure, observations and referrals retain required meaning across approved exchange profiles.",
         "priority": "First demonstrator",
-        "blocks": "mapping exchange models"
+        "blocks": "mapping exchange models",
+        "id": "G03",
+        "record_id": "gaps:G03"
       }
     },
     {
@@ -56,7 +62,9 @@
         "deliverable": "Cross-domain trust agreements, local policy enforcement, identifier matching, auditable decisions and emergency procedures.",
         "proof": "Two independently governed services allow a justified referral and deny unapproved access; neither gains unrestricted access.",
         "priority": "First demonstrator",
-        "blocks": "identity registry lhr"
+        "blocks": "identity registry lhr",
+        "id": "G04",
+        "record_id": "gaps:G04"
       }
     },
     {
@@ -70,7 +78,9 @@
         "deliverable": "WCAG 2.2 AA target, ATAG-informed authoring, localized strings, reviewed terminology and human evaluation in relevant languages.",
         "proof": "Disabled users and clinical reviewers complete representative authoring and care workflows in at least two languages.",
         "priority": "First demonstrator",
-        "blocks": "workspace models terminology"
+        "blocks": "workspace models terminology",
+        "id": "G05",
+        "record_id": "gaps:G05"
       }
     },
     {
@@ -84,7 +94,9 @@
         "deliverable": "Local identity, encrypted offline capture, conflict resolution and recovery profiles co-designed with a participating community.",
         "proof": "A synthetic home visit survives interruption, duplicate submissions and a controlled merge without silent loss.",
         "priority": "Early extension",
-        "blocks": "offline registry"
+        "blocks": "offline registry",
+        "id": "G06",
+        "record_id": "gaps:G06"
       }
     },
     {
@@ -98,7 +110,9 @@
         "deliverable": "Versioned requirement IDs, test cases, signed or integrity-checked result bundles, documented limitations and supplier exit tests.",
         "proof": "A second team reproduces results and identifies incompatible versions; no generic certification claims.",
         "priority": "First demonstrator",
-        "blocks": "lhr exchange identity workspace ai"
+        "blocks": "lhr exchange identity workspace ai",
+        "id": "G07",
+        "record_id": "gaps:G07"
       }
     },
     {
@@ -112,7 +126,9 @@
         "deliverable": "Read-only default tools, purpose-scoped authorization, structured source evidence, abstention, prompt-injection tests and optional local inference.",
         "proof": "Swap runtime/model, compare bounded task results, block unauthorized calls, and complete the same workflow with AI disabled.",
         "priority": "Early extension",
-        "blocks": "ai models"
+        "blocks": "ai models",
+        "id": "G08",
+        "record_id": "gaps:G08"
       }
     },
     {
@@ -126,7 +142,9 @@
         "deliverable": "Public architecture ownership, modular contract lots, funded upstream contribution, readiness gates and quarterly vendor evidence reviews.",
         "proof": "Independent qualified staff can reproduce deployment, maintain assets and execute a contractual exit exercise.",
         "priority": "First demonstrator",
-        "blocks": "lhr workspace exchange"
+        "blocks": "lhr workspace exchange",
+        "id": "G09",
+        "record_id": "gaps:G09"
       }
     },
     {
@@ -140,7 +158,9 @@
         "deliverable": "Versioned local policy packages and indicator definitions, disclosure controls, community protocols and human legal review.",
         "proof": "Run approved aggregate queries while rejecting disallowed uses and verifying applicable policy versions.",
         "priority": "Early extension",
-        "blocks": "population benefits identity"
+        "blocks": "population benefits identity",
+        "id": "G10",
+        "record_id": "gaps:G10"
       }
     },
     {
@@ -154,7 +174,9 @@
         "deliverable": "A jurisdiction-specific terminology plan covering edition and territory, licensed access, GPS limits, approved value sets, bindings, national extensions, other code systems, server operations, offline fallback and mapping governance.",
         "proof": "Two candidate services are compared on the same authorized edition and value sets, or the comparison is documented as inconclusive; clinical and licensing approval are recorded; restricted content is not published without permission.",
         "priority": "Implementation prerequisite",
-        "blocks": "terminology models mapping"
+        "blocks": "terminology models mapping",
+        "id": "G11",
+        "record_id": "gaps:G11"
       }
     },
     {
@@ -168,7 +190,9 @@
         "deliverable": "A targeted market scan and, where suitable, candidate records with verified licences and health-specific profiles for e-signature, messaging, registration, scheduling and wallet.",
         "proof": "Each block has at least one candidate with a verified licence, a documented healthcare application and a coverage limitation, or a recorded decision that no candidate is suitable.",
         "priority": "Implementation prerequisite",
-        "blocks": "govstack-esignature govstack-messaging govstack-registration govstack-scheduler govstack-wallet"
+        "blocks": "govstack-esignature govstack-messaging govstack-registration govstack-scheduler govstack-wallet",
+        "id": "G12",
+        "record_id": "gaps:G12"
       }
     },
     {
@@ -182,7 +206,9 @@
         "deliverable": "A GovStack-published version manifest or explicit version statement per block. Until then, OCC pins the current page at a checked_at date and lists the published variant paths.",
         "proof": "Either each block records a verified version, date and maturity, or GovStack confirms that the unversioned current page is authoritative, with a review date.",
         "priority": "First demonstrator",
-        "blocks": "govstack-cloud-infrastructure govstack-consent govstack-registries govstack-emarketplace govstack-esignature govstack-gis govstack-identity govstack-information-mediator govstack-messaging govstack-payments govstack-registration govstack-scheduler govstack-wallet govstack-workflow"
+        "blocks": "govstack-cloud-infrastructure govstack-consent govstack-registries govstack-emarketplace govstack-esignature govstack-gis govstack-identity govstack-information-mediator govstack-messaging govstack-payments govstack-registration govstack-scheduler govstack-wallet govstack-workflow",
+        "id": "G13",
+        "record_id": "gaps:G13"
       }
     },
     {
@@ -196,7 +222,9 @@
         "deliverable": "A verified licence per record, or a dated backlog entry naming what was checked and the next action. Do not infer a licence from a repository badge.",
         "proof": "Each unknown record has a dated backlog entry and remains outside the verified open-source filter; no record is removed without a recorded reason.",
         "priority": "Implementation prerequisite",
-        "blocks": "lhr exchange terminology population benefits products"
+        "blocks": "lhr exchange terminology population benefits products",
+        "id": "G14",
+        "record_id": "gaps:G14"
       }
     },
     {
@@ -210,7 +238,9 @@
         "deliverable": "Referrals with an accountable owner, traceable status, escalation route and return of information.",
         "proof": "End-to-end referral test including no-response escalation.",
         "priority": "Implementation prerequisite",
-        "blocks": "workflow exchange lhr"
+        "blocks": "workflow exchange lhr",
+        "id": "G15",
+        "record_id": "gaps:G15"
       }
     },
     {
@@ -224,7 +254,9 @@
         "deliverable": "Review status, plain-language presentation, contact route and correction handling.",
         "proof": "Result usability test with patients; critical-result escalation exercise.",
         "priority": "Implementation prerequisite",
-        "blocks": "lhr workspace terminology"
+        "blocks": "lhr workspace terminology",
+        "id": "G16",
+        "record_id": "gaps:G16"
       }
     },
     {
@@ -238,7 +270,9 @@
         "deliverable": "Separate proxy identity, granular scope, expiry, revocation and transition for children.",
         "proof": "Proxy access test including coercion and unauthorised denial.",
         "priority": "Implementation prerequisite",
-        "blocks": "govstack-consent identity"
+        "blocks": "govstack-consent identity",
+        "id": "G17",
+        "record_id": "gaps:G17"
       }
     },
     {
@@ -252,7 +286,9 @@
         "deliverable": "A burden baseline covering time, steps, cost, anxiety and accessibility.",
         "proof": "Measured before/after comparison for intake, referral and results.",
         "priority": "First demonstrator",
-        "blocks": "workspace offline exchange"
+        "blocks": "workspace offline exchange",
+        "id": "G18",
+        "record_id": "gaps:G18"
       }
     },
     {
@@ -266,7 +302,9 @@
         "deliverable": "Traceable correction requests and an access-history view.",
         "proof": "Correction and access-history workflow test.",
         "priority": "Implementation prerequisite",
-        "blocks": "lhr govstack-consent"
+        "blocks": "lhr govstack-consent",
+        "id": "G19",
+        "record_id": "gaps:G19"
       }
     },
     {
@@ -280,7 +318,9 @@
         "deliverable": "A governed model, provenance for collection method and language, and evidence about channel differences.",
         "proof": "Same instrument captured through two channels, with provenance and a documented equivalence position.",
         "priority": "First demonstrator",
-        "blocks": "lhr terminology workspace"
+        "blocks": "lhr terminology workspace",
+        "id": "G20",
+        "record_id": "gaps:G20"
       }
     },
     {
@@ -294,7 +334,9 @@
         "deliverable": "Correction propagation rules, accountable owners and reconciliation of outstanding actions across systems.",
         "proof": "Corrected result reaches recipients; an outstanding referral survives component replacement.",
         "priority": "Implementation prerequisite",
-        "blocks": "lhr exchange workflow"
+        "blocks": "lhr exchange workflow",
+        "id": "G21",
+        "record_id": "gaps:G21"
       }
     },
     {
@@ -308,7 +350,9 @@
         "deliverable": "Clinical design method, clinically defined minimum data set, handover tests, national governance model and indicator reconciliation.",
         "proof": "Handover simulation and data-quality audit; indicator traceable to a clinical definition; duplicate entry measured before and after.",
         "priority": "First demonstrator",
-        "blocks": "lhr population mapping"
+        "blocks": "lhr population mapping",
+        "id": "G22",
+        "record_id": "gaps:G22"
       }
     }
   ]

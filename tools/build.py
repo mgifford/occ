@@ -667,7 +667,7 @@ page('search.html', 'Search OCC knowledge',
              '<label for="knowledge-query">Words or a phrase</label>'
              '<div class="search-row"><input id="knowledge-query" name="q" type="search" autocomplete="off" placeholder="e.g. patient experience, caregiver access, offline">'
              '<button class="btn" type="submit">Search</button></div>'
-             '<p class="small">Results are lexical matches, not clinical advice. Empty results are reported rather than filled with unrelated records.</p></form>'
+             '<p class="small">Plain words are ranked. Use <code>"exact phrase"</code>, <code>&amp;</code> for AND, <code>|</code> for OR, or <code>-term</code> to exclude. Results are lexical matches, not clinical advice; empty results are reported rather than filled with unrelated records.</p></form>'
              '<p id="search-status" role="status" aria-live="polite">Enter a query to search.</p>'
              '<div id="search-results"></div>'
              '<noscript><p class="no-js">JavaScript is needed for interactive search. The same knowledge is available as <a href="api/search-index.json">a static search index</a> and through the <a href="api/summary.json">API</a>.</p></noscript>',

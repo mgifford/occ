@@ -16,7 +16,9 @@
         "standards": "openEHR archetypes and templates for the clinical content; local terminology where SNOMED CT is not licensed.",
         "access": "Large targets, plain language, keyboard and screen-reader support, works without a personal smartphone.",
         "failure": "If the device fails, the observation is held locally with a clear unsent state and reconciled on reconnect; care is never blocked by the record.",
-        "status": "Designed only; no field or usability test has been run."
+        "status": "Designed only; no field or usability test has been run.",
+        "id": "a-community-health-clinic-visit",
+        "record_id": "journeys:a-community-health-clinic-visit"
       },
       "blocks": [
         "workspace",
@@ -39,7 +41,9 @@
         "standards": "openEHR for clinical content; FHIR for the patient-facing API; OIDC for authentication.",
         "access": "WCAG 2.2 AA, no reliance on a smartphone app, printable summary available.",
         "failure": "If identity verification is unavailable, assisted access uses an audited in-person process rather than excluding the patient.",
-        "status": "Designed only; no patient-facing implementation exists."
+        "status": "Designed only; no patient-facing implementation exists.",
+        "id": "a-patient-accesses-their-own-information",
+        "record_id": "journeys:a-patient-accesses-their-own-information"
       },
       "blocks": [
         "workspace",
@@ -62,7 +66,9 @@
         "standards": "FHIR resources for referral and appointment exchange; openEHR remains the clinical record.",
         "access": "Accessible referral letters and appointment notices in local languages.",
         "failure": "If the receiving system is unavailable, the referral is queued and tracked; the patient receives a printed summary.",
-        "status": "Designed only; no cross-organisation referral test exists."
+        "status": "Designed only; no cross-organisation referral test exists.",
+        "id": "a-referral-to-another-provider",
+        "record_id": "journeys:a-referral-to-another-provider"
       },
       "blocks": [
         "workflow",
@@ -85,7 +91,9 @@
         "standards": "LOINC codes, UCUM units, FHIR DiagnosticReport/Observation exchange, openEHR result recording.",
         "access": "Results presented with plain-language context and no colour-only abnormality cues.",
         "failure": "Duplicate or late results are reconciled explicitly; an unreviewed result is never silently merged.",
-        "status": "Designed only; no laboratory interface has been tested."
+        "status": "Designed only; no laboratory interface has been tested.",
+        "id": "a-laboratory-result-becomes-available",
+        "record_id": "journeys:a-laboratory-result-becomes-available"
       },
       "blocks": [
         "exchange",
@@ -108,7 +116,9 @@
         "standards": "openEHR AQL for aggregation, DHIS2 data value sets and indicators for reporting.",
         "access": "Reporting interfaces and dashboards need WCAG 2.2 AA; critical indicator entry and confirmation should meet AAA where feasible. Test keyboard-only and screen-reader analysts, glare/high-contrast conditions, and never use colour alone for status.",
         "failure": "A failed submission is retried idempotently; corrections replace the period value with an audit trail.",
-        "status": "Partially demonstrated: EHRbase aggregation executed, DHIS2 submission not executed."
+        "status": "Partially demonstrated: EHRbase aggregation executed, DHIS2 submission not executed.",
+        "id": "a-public-health-indicator-is-reported",
+        "record_id": "journeys:a-public-health-indicator-is-reported"
       },
       "blocks": [
         "lhr",
@@ -130,7 +140,9 @@
         "standards": "openEHR versioning for corrections; local audit and consent policy.",
         "access": "Request forms and status updates usable without email or a smartphone.",
         "failure": "If the audit trail is incomplete, the request is escalated rather than answered with an unsupported claim.",
-        "status": "Designed only; no audit or correction workflow has been built."
+        "status": "Designed only; no audit or correction workflow has been built.",
+        "id": "access-history-and-a-correction-request",
+        "record_id": "journeys:access-history-and-a-correction-request"
       },
       "blocks": [
         "identity",
@@ -152,7 +164,9 @@
         "standards": "openEHR templates for structured offline capture; local synchronisation protocol.",
         "access": "Low-bandwidth interfaces, printable fallbacks and no dependency on continuous internet.",
         "failure": "Conflicts are surfaced for human resolution; no silent last-write-wins.",
-        "status": "Designed only; no offline synchronisation test exists."
+        "status": "Designed only; no offline synchronisation test exists.",
+        "id": "care-with-limited-connectivity",
+        "record_id": "journeys:care-with-limited-connectivity"
       },
       "blocks": [
         "offline",
@@ -175,7 +189,9 @@
         "standards": "FHIR profiles for exchange; openEHR for the longitudinal record; explicit mapping limitations.",
         "access": "Patient-facing summaries produced from the exchanged content remain accessible.",
         "failure": "A mapping that cannot preserve meaning is rejected and logged rather than guessed.",
-        "status": "Designed only; no FHIR exchange test exists."
+        "status": "Designed only; no FHIR exchange test exists.",
+        "id": "an-existing-system-exchanges-information",
+        "record_id": "journeys:an-existing-system-exchanges-information"
       },
       "blocks": [
         "exchange",
@@ -197,7 +213,9 @@
         "standards": "FHIR International Patient Summary IG v2.0.1; SMART Health Cards and Links IG v1.0.0; openEHR remains the record.",
         "access": "Printed card, assisted desk, plain language and no smartphone requirement.",
         "failure": "If the code is expired, unreadable or the device is unavailable, staff use an assisted lookup or usual care; care is never refused.",
-        "status": "Designed only; no SHL implementation or IPS mapper has been tested."
+        "status": "Designed only; no SHL implementation or IPS mapper has been tested.",
+        "id": "a-patient-shares-their-history-at-check-in",
+        "record_id": "journeys:a-patient-shares-their-history-at-check-in"
       },
       "blocks": [
         "workspace",
@@ -228,7 +246,9 @@
         "standards": "openEHR record; SNOMED CT and LOINC where licensed; FHIR exchange; IPS summary.",
         "access": "Large text, telephone option, no smartphone requirement, and support to use the portal if wanted.",
         "failure": "If the summary is unavailable or lists conflict, the clinician uses the phone and documents reconciliation; nothing is silently merged.",
-        "status": "Proposed. OCC has not researched this person or tested this journey."
+        "status": "Proposed. OCC has not researched this person or tested this journey.",
+        "id": "living-with-chronic-conditions",
+        "record_id": "journeys:living-with-chronic-conditions"
       },
       "blocks": [
         "lhr",
@@ -264,7 +284,9 @@
         "standards": "openEHR record; FHIR referral and exchange profiles; agreed status codes.",
         "access": "Plain-language status, phone updates, interpreter and transport information.",
         "failure": "If no acknowledgement arrives, an escalation path is shown and the referring team remains accountable.",
-        "status": "Proposed. Digital coordination does not create specialist capacity or remove waiting lists."
+        "status": "Proposed. Digital coordination does not create specialist capacity or remove waiting lists.",
+        "id": "managing-a-referral",
+        "record_id": "journeys:managing-a-referral"
       },
       "blocks": [
         "workflow",
@@ -298,7 +320,9 @@
         "standards": "openEHR record; LOINC and UCUM; FHIR Observation and DiagnosticReport; IPS where appropriate.",
         "access": "Plain language, screen-reader support, large text, and a phone route.",
         "failure": "A critical result that has not been reviewed must trigger a human follow-up process, not rely on the portal.",
-        "status": "Proposed. A portal entry is not evidence that follow-up happened."
+        "status": "Proposed. A portal entry is not evidence that follow-up happened.",
+        "id": "receiving-results",
+        "record_id": "journeys:receiving-results"
       },
       "blocks": [
         "lhr",
@@ -332,7 +356,9 @@
         "standards": "openEHR offline capture; FHIR exchange when connected; local language terminology.",
         "access": "Low-bandwidth interface, shared-device support, local language, and no assumption of a personal phone.",
         "failure": "Conflicting offline updates are surfaced for reconciliation; nothing is silently overwritten.",
-        "status": "Proposed. No offline OCC implementation or field test exists."
+        "status": "Proposed. No offline OCC implementation or field test exists.",
+        "id": "care-without-connectivity",
+        "record_id": "journeys:care-without-connectivity"
       },
       "blocks": [
         "lhr",
@@ -358,7 +384,9 @@
         "standards": "openEHR record; SNOMED CT, LOINC, UCUM and ICD as licensed; FHIR exchange and terminology operations.",
         "access": "Translated display terms, plain-language labels and an assisted route when a patient cannot use the portal.",
         "failure": "If the terminology service is unavailable, the clinician records against a reviewed local value set or an explicit unknown; care is not blocked and no code is invented.",
-        "status": "Designed only; no terminology service, binding or cross-institution test has been executed."
+        "status": "Designed only; no terminology service, binding or cross-institution test has been executed.",
+        "id": "the-same-clinical-meaning-across-institutions",
+        "record_id": "journeys:the-same-clinical-meaning-across-institutions"
       },
       "blocks": [
         "lhr",

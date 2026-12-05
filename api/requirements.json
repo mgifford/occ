@@ -16,7 +16,9 @@
         "verification": "Substitution exercise preserving compositions, versions, provenance and AQL results across repository products.",
         "block_id": "lhr",
         "source": "occ docs/adr/0001-openehr-foundation.md",
-        "status": "proposed"
+        "status": "proposed",
+        "id": "OCC-LHR-R001",
+        "record_id": "requirements:OCC-LHR-R001"
       },
       "status": "proposed",
       "requirement_type": "normative"
@@ -34,7 +36,9 @@
         "verification": "Create, correct and retrieve both versions; compare provenance and content.",
         "block_id": "lhr",
         "source": "occ docs/adr/0001-openehr-foundation.md",
-        "status": "proposed"
+        "status": "proposed",
+        "id": "OCC-LHR-R002",
+        "record_id": "requirements:OCC-LHR-R002"
       },
       "status": "proposed",
       "requirement_type": "normative"
@@ -52,7 +56,9 @@
         "verification": "Review of model ownership, approval records and version history.",
         "block_id": "models",
         "source": "occ docs/adr/0001-openehr-foundation.md",
-        "status": "proposed"
+        "status": "proposed",
+        "id": "OCC-MODELS-R001",
+        "record_id": "requirements:OCC-MODELS-R001"
       },
       "status": "proposed",
       "requirement_type": "normative"
@@ -70,7 +76,9 @@
         "verification": "Profile validation plus a documented mapping with fixtures and declared loss.",
         "block_id": "exchange",
         "source": "occ docs/adr/0002-fhir-boundary.md",
-        "status": "proposed"
+        "status": "proposed",
+        "id": "OCC-EXCHANGE-R001",
+        "record_id": "requirements:OCC-EXCHANGE-R001"
       },
       "status": "proposed",
       "requirement_type": "normative"
@@ -87,7 +95,9 @@
         "verification": "Exchange test with a FHIR-only participant.",
         "block_id": "exchange",
         "source": "occ docs/adr/0002-fhir-boundary.md",
-        "status": "proposed"
+        "status": "proposed",
+        "id": "OCC-EXCHANGE-R002",
+        "record_id": "requirements:OCC-EXCHANGE-R002"
       },
       "status": "proposed",
       "requirement_type": "informative"
@@ -105,7 +115,9 @@
         "verification": "Licence record per edition with territory and distribution constraints.",
         "block_id": "terminology",
         "source": "occ README.md#evidence-policy",
-        "status": "proposed"
+        "status": "proposed",
+        "id": "OCC-TERMINOLOGY-R001",
+        "record_id": "requirements:OCC-TERMINOLOGY-R001"
       },
       "status": "proposed",
       "requirement_type": "normative"
@@ -123,7 +135,9 @@
         "verification": "Submission fixture containing no identifiers; small-number suppression reviewed.",
         "block_id": "population",
         "source": "occ docs/reference-implementations/dhis2.md",
-        "status": "proposed"
+        "status": "proposed",
+        "id": "OCC-POPULATION-R001",
+        "record_id": "requirements:OCC-POPULATION-R001"
       },
       "status": "proposed",
       "requirement_type": "normative"
@@ -141,7 +155,9 @@
         "verification": "Consent scenario review covering guardian, withdrawal and purpose limitation.",
         "block_id": "govstack-consent",
         "source": "occ docs/adr/0003-govstack-dependency.md",
-        "status": "proposed"
+        "status": "proposed",
+        "id": "OCC-GOVSTACK-CONSENT-R001",
+        "record_id": "requirements:OCC-GOVSTACK-CONSENT-R001"
       },
       "status": "proposed",
       "requirement_type": "normative"
@@ -159,7 +175,9 @@
         "verification": "Matching test with duplicates and an unmatched emergency pathway.",
         "block_id": "identity",
         "source": "occ docs/adr/0003-govstack-dependency.md",
-        "status": "proposed"
+        "status": "proposed",
+        "id": "OCC-IDENTITY-R001",
+        "record_id": "requirements:OCC-IDENTITY-R001"
       },
       "status": "proposed",
       "requirement_type": "normative"
@@ -177,7 +195,9 @@
         "verification": "Workflow run with all AI services disabled plus review of authority boundaries.",
         "block_id": "ai",
         "source": "occ docs/adr/0001-openehr-foundation.md",
-        "status": "proposed"
+        "status": "proposed",
+        "id": "OCC-AI-R001",
+        "record_id": "requirements:OCC-AI-R001"
       },
       "status": "proposed",
       "requirement_type": "normative"
@@ -195,7 +215,9 @@
         "verification": "Versioned mapping fixtures with published loss and failure cases.",
         "block_id": "mapping",
         "source": "occ docs/block-specification-template.md",
-        "status": "proposed"
+        "status": "proposed",
+        "id": "OCC-MAPPING-R001",
+        "record_id": "requirements:OCC-MAPPING-R001"
       },
       "status": "proposed",
       "requirement_type": "normative"
@@ -213,7 +235,9 @@
         "verification": "Duplicate, unresolved-match and unmerge test fixtures with audit review.",
         "block_id": "registry",
         "source": "occ docs/block-specification-template.md",
-        "status": "proposed"
+        "status": "proposed",
+        "id": "OCC-REGISTRY-R001",
+        "record_id": "requirements:OCC-REGISTRY-R001"
       },
       "status": "proposed",
       "requirement_type": "normative"
@@ -231,7 +255,9 @@
         "verification": "Identifier lifecycle test across a merger and a credential expiry.",
         "block_id": "facility",
         "source": "occ docs/block-specification-template.md",
-        "status": "proposed"
+        "status": "proposed",
+        "id": "OCC-FACILITY-R001",
+        "record_id": "requirements:OCC-FACILITY-R001"
       },
       "status": "proposed",
       "requirement_type": "normative"
@@ -249,7 +275,9 @@
         "verification": "Accessibility audit plus keyboard and screen-reader test in offline mode.",
         "block_id": "workspace",
         "source": "occ docs/block-specification-template.md",
-        "status": "proposed"
+        "status": "proposed",
+        "id": "OCC-WORKSPACE-R001",
+        "record_id": "requirements:OCC-WORKSPACE-R001"
       },
       "status": "proposed",
       "requirement_type": "normative"
@@ -267,7 +295,9 @@
         "verification": "Audit of a decision record showing version, actor and confirmation.",
         "block_id": "workflow",
         "source": "occ docs/block-specification-template.md",
-        "status": "proposed"
+        "status": "proposed",
+        "id": "OCC-WORKFLOW-R001",
+        "record_id": "requirements:OCC-WORKFLOW-R001"
       },
       "status": "proposed",
       "requirement_type": "normative"
@@ -285,7 +315,9 @@
         "verification": "Conflict fixtures covering concurrent edits and reconciliation decisions.",
         "block_id": "offline",
         "source": "occ docs/block-specification-template.md",
-        "status": "proposed"
+        "status": "proposed",
+        "id": "OCC-OFFLINE-R001",
+        "record_id": "requirements:OCC-OFFLINE-R001"
       },
       "status": "proposed",
       "requirement_type": "normative"
@@ -303,7 +335,9 @@
         "verification": "Recall trace test from product identifier to affected records.",
         "block_id": "products",
         "source": "occ docs/block-specification-template.md",
-        "status": "proposed"
+        "status": "proposed",
+        "id": "OCC-PRODUCTS-R001",
+        "record_id": "requirements:OCC-PRODUCTS-R001"
       },
       "status": "proposed",
       "requirement_type": "normative"
@@ -321,7 +355,9 @@
         "verification": "Rule version test covering a change, an appeal and an audit export.",
         "block_id": "benefits",
         "source": "occ docs/block-specification-template.md",
-        "status": "proposed"
+        "status": "proposed",
+        "id": "OCC-BENEFITS-R001",
+        "record_id": "requirements:OCC-BENEFITS-R001"
       },
       "status": "proposed",
       "requirement_type": "normative"
@@ -339,7 +375,9 @@
         "verification": "Access test showing an authenticated user denied without clinical role and purpose.",
         "block_id": "govstack-identity",
         "source": "occ docs/block-specification-template.md",
-        "status": "proposed"
+        "status": "proposed",
+        "id": "OCC-GOVSTACK-IDENTITY-R001",
+        "record_id": "requirements:OCC-GOVSTACK-IDENTITY-R001"
       },
       "status": "proposed",
       "requirement_type": "normative"
@@ -357,7 +395,9 @@
         "verification": "Architecture review and record-model gap analysis.",
         "block_id": "govstack-registries",
         "source": "occ docs/block-specification-template.md",
-        "status": "proposed"
+        "status": "proposed",
+        "id": "OCC-GOVSTACK-REGISTRIES-R001",
+        "record_id": "requirements:OCC-GOVSTACK-REGISTRIES-R001"
       },
       "status": "proposed",
       "requirement_type": "normative"
@@ -375,7 +415,9 @@
         "verification": "Exchange test rejecting a payload that is well-formed but clinically invalid.",
         "block_id": "govstack-information-mediator",
         "source": "occ docs/block-specification-template.md",
-        "status": "proposed"
+        "status": "proposed",
+        "id": "OCC-GOVSTACK-INFORMATION-MEDIATOR-R001",
+        "record_id": "requirements:OCC-GOVSTACK-INFORMATION-MEDIATOR-R001"
       },
       "status": "proposed",
       "requirement_type": "normative"
@@ -393,7 +435,9 @@
         "verification": "Review of workflow definitions for clinical logic and approvals.",
         "block_id": "govstack-workflow",
         "source": "occ docs/block-specification-template.md",
-        "status": "proposed"
+        "status": "proposed",
+        "id": "OCC-GOVSTACK-WORKFLOW-R001",
+        "record_id": "requirements:OCC-GOVSTACK-WORKFLOW-R001"
       },
       "status": "proposed",
       "requirement_type": "normative"
@@ -411,7 +455,9 @@
         "verification": "Message test covering consent withdrawal, language and a non-digital channel.",
         "block_id": "govstack-messaging",
         "source": "occ docs/block-specification-template.md",
-        "status": "proposed"
+        "status": "proposed",
+        "id": "OCC-GOVSTACK-MESSAGING-R001",
+        "record_id": "requirements:OCC-GOVSTACK-MESSAGING-R001"
       },
       "status": "proposed",
       "requirement_type": "normative"
@@ -429,7 +475,9 @@
         "verification": "Security test covering expiry, revocation, replay, screenshot reuse and audit entry.",
         "block_id": "workspace",
         "source": "occ docs/research/kill-the-clipboard.md",
-        "status": "proposed"
+        "status": "proposed",
+        "id": "OCC-PATIENT-SHARE-R001",
+        "record_id": "requirements:OCC-PATIENT-SHARE-R001"
       },
       "status": "proposed",
       "requirement_type": "normative"
@@ -447,7 +495,9 @@
         "verification": "Service test with a printed card and an assisted desk, including error recovery.",
         "block_id": "workspace",
         "source": "occ docs/research/kill-the-clipboard.md",
-        "status": "proposed"
+        "status": "proposed",
+        "id": "OCC-PATIENT-SHARE-R002",
+        "record_id": "requirements:OCC-PATIENT-SHARE-R002"
       },
       "status": "proposed",
       "requirement_type": "normative"
@@ -465,7 +515,9 @@
         "verification": "OCC-ASSISTED-R001 fixture: complete intake and result discussion by phone or in person with no smartphone.",
         "block_id": "workspace",
         "source": "occ docs/adoption/patient-charter.md",
-        "status": "proposed"
+        "status": "proposed",
+        "id": "OCC-PATIENT-R001",
+        "record_id": "requirements:OCC-PATIENT-R001"
       },
       "status": "proposed",
       "requirement_type": "normative"
@@ -483,7 +535,9 @@
         "verification": "Comparative intake test: forms, time and repeated items with and without authorised reuse.",
         "block_id": "exchange",
         "source": "occ docs/adoption/patient-charter.md",
-        "status": "proposed"
+        "status": "proposed",
+        "id": "OCC-PATIENT-R002",
+        "record_id": "requirements:OCC-PATIENT-R002"
       },
       "status": "proposed",
       "requirement_type": "normative"
@@ -501,7 +555,9 @@
         "verification": "End-to-end referral test: acknowledgement, acceptance, appointment, escalation and return of information.",
         "block_id": "workflow",
         "source": "occ docs/adoption/patient-charter.md",
-        "status": "proposed"
+        "status": "proposed",
+        "id": "OCC-PATIENT-R003",
+        "record_id": "requirements:OCC-PATIENT-R003"
       },
       "status": "proposed",
       "requirement_type": "normative"
@@ -519,7 +575,9 @@
         "verification": "Result workflow test with unreviewed, reviewed and corrected results, including a critical-result escalation.",
         "block_id": "lhr",
         "source": "occ docs/adoption/patient-charter.md",
-        "status": "proposed"
+        "status": "proposed",
+        "id": "OCC-PATIENT-R004",
+        "record_id": "requirements:OCC-PATIENT-R004"
       },
       "status": "proposed",
       "requirement_type": "normative"
@@ -537,7 +595,9 @@
         "verification": "Correction workflow test: request, review, amendment, disagreement and downstream notification.",
         "block_id": "lhr",
         "source": "occ docs/adoption/patient-charter.md",
-        "status": "proposed"
+        "status": "proposed",
+        "id": "OCC-PATIENT-R005",
+        "record_id": "requirements:OCC-PATIENT-R005"
       },
       "status": "proposed",
       "requirement_type": "normative"
@@ -555,7 +615,9 @@
         "verification": "Proxy access test: scope, expiry, revocation, child-to-adult transition and unauthorised-access denial.",
         "block_id": "govstack-consent",
         "source": "occ docs/adoption/patient-charter.md",
-        "status": "proposed"
+        "status": "proposed",
+        "id": "OCC-PATIENT-R006",
+        "record_id": "requirements:OCC-PATIENT-R006"
       },
       "status": "proposed",
       "requirement_type": "normative"
@@ -573,7 +635,9 @@
         "verification": "Access-history view with purpose and time; report and response path.",
         "block_id": "govstack-consent",
         "source": "occ docs/adoption/patient-charter.md",
-        "status": "proposed"
+        "status": "proposed",
+        "id": "OCC-PATIENT-R007",
+        "record_id": "requirements:OCC-PATIENT-R007"
       },
       "status": "proposed",
       "requirement_type": "normative"
@@ -591,7 +655,9 @@
         "verification": "Outage exercise: manual fallback, later reconciliation, no duplicate or lost record.",
         "block_id": "lhr",
         "source": "occ docs/adoption/patient-charter.md",
-        "status": "proposed"
+        "status": "proposed",
+        "id": "OCC-PATIENT-R008",
+        "record_id": "requirements:OCC-PATIENT-R008"
       },
       "status": "proposed",
       "requirement_type": "normative"
@@ -609,7 +675,9 @@
         "verification": "Two collection channels produce the same model with distinct provenance and a documented equivalence position.",
         "block_id": "lhr",
         "source": "occ docs/adoption/patient-charter.md",
-        "status": "proposed"
+        "status": "proposed",
+        "id": "OCC-PATIENT-R009",
+        "record_id": "requirements:OCC-PATIENT-R009"
       },
       "status": "proposed",
       "requirement_type": "normative"
@@ -627,7 +695,9 @@
         "verification": "Component substitution exercise: records, provenance and outstanding actions survive, with rollback evidence.",
         "block_id": "lhr",
         "source": "occ docs/adoption/patient-charter.md",
-        "status": "proposed"
+        "status": "proposed",
+        "id": "OCC-PATIENT-R010",
+        "record_id": "requirements:OCC-PATIENT-R010"
       },
       "status": "proposed",
       "requirement_type": "normative"
@@ -645,7 +715,9 @@
         "verification": "AI-disabled run of essential tasks; attempted AI write is blocked or requires named human approval.",
         "block_id": "ai",
         "source": "occ docs/adoption/patient-charter.md",
-        "status": "proposed"
+        "status": "proposed",
+        "id": "OCC-PATIENT-R011",
+        "record_id": "requirements:OCC-PATIENT-R011"
       },
       "status": "proposed",
       "requirement_type": "normative"
@@ -663,7 +735,9 @@
         "verification": "Fixture with a release change: historical code, version and display remain unchanged, with the mapping or deprecation recorded.",
         "block_id": "terminology",
         "source": "occ docs/profiles/terminology.md",
-        "status": "proposed"
+        "status": "proposed",
+        "id": "OCC-TERMINOLOGY-R002",
+        "record_id": "requirements:OCC-TERMINOLOGY-R002"
       },
       "status": "proposed",
       "requirement_type": "normative"
@@ -681,7 +755,9 @@
         "verification": "Simulated outage test with documented fallback, audit and no invented or silently substituted code.",
         "block_id": "terminology",
         "source": "occ docs/profiles/terminology.md",
-        "status": "proposed"
+        "status": "proposed",
+        "id": "OCC-TERMINOLOGY-R003",
+        "record_id": "requirements:OCC-TERMINOLOGY-R003"
       },
       "status": "proposed",
       "requirement_type": "normative"
@@ -699,7 +775,9 @@
         "verification": "Mapping fixtures including ambiguous, one-to-many and non-equivalent cases, with reviewer and approval recorded.",
         "block_id": "mapping",
         "source": "occ docs/profiles/terminology.md",
-        "status": "proposed"
+        "status": "proposed",
+        "id": "OCC-MAPPING-R002",
+        "record_id": "requirements:OCC-MAPPING-R002"
       },
       "status": "proposed",
       "requirement_type": "normative"
@@ -717,7 +795,9 @@
         "verification": "Clinical design review plus a handover simulation: receiving clinicians can identify medicines, results, allergies, unknowns and next actions.",
         "block_id": "lhr",
         "source": "occ docs/research/clinically-led-design.md",
-        "status": "proposed"
+        "status": "proposed",
+        "id": "OCC-CLINICAL-R001",
+        "record_id": "requirements:OCC-CLINICAL-R001"
       },
       "status": "proposed",
       "requirement_type": "normative"
@@ -735,7 +815,9 @@
         "verification": "Indicator reconciliation to clinical records, duplicate-entry baseline and a published missingness report.",
         "block_id": "population",
         "source": "occ docs/research/clinically-led-design.md",
-        "status": "proposed"
+        "status": "proposed",
+        "id": "OCC-CLINICAL-R002",
+        "record_id": "requirements:OCC-CLINICAL-R002"
       },
       "status": "proposed",
       "requirement_type": "normative"
