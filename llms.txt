@@ -49,7 +49,7 @@ JSON:
     {"mcpServers":{"occ":{"url":"https://occ-mcp.mike-gifford.workers.dev/mcp"}}}
 
 - [Requirements register](requirements.html): Stable requirement IDs, statements and verification expectations.
-- [Illustrated journey pilot](journeys/multiple-conditions.html): One reviewed-shape illustrated journey; fictional and conceptual.
+- [Illustrated journeys](journeys/community-clinic.html): 14 fictional illustrated journey pages with previous/next navigation; conceptual, not validated.
 - [Patient journeys](journeys.html): Practical care scenarios with building blocks, standards, failure modes and evidence status.
 - [Architecture](architecture.html): GovStack, openEHR, FHIR and SNOMED CT, federation and local governance.
 - [Illustration comparison](compare.html): The same concepts as detailed SVG illustrations and as simplified flow diagrams.
@@ -70,6 +70,7 @@ JSON:
 - [Terminology demonstrator plan](demo/terminology/README.md): Planned synthetic fixtures; no test executed.
 - [DPG registry status](docs/software/dpg-status.md): Which catalogue projects matched the public DPG registry, and the limits of the match.
 - [GovStack compliance evidence](docs/software/govstack-compliance.md): Diia.engine candidate fit-gap, limits and external-assessment metadata.
+- [Heading anchors](docs/anchor-links.md): Stable section fragments and accessible permalinks.
 - [Knowledge search, relationships and API](docs/knowledge-search.md): Shared lexical search, controlled vocabulary, typed graph and static API.
 - [OCC MCP server](workers/occ-mcp/README.md): Read-only Cloudflare Worker (Streamable HTTP) over the public JSON; deploy and Inspector instructions.
 - [Health snapshot](docs/software/health-snapshot.md): Contributors, last commit, licence, code of conduct and docs, with the scoring method and limits.

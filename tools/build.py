@@ -123,8 +123,22 @@ def arrow(): return '<div class="connector" aria-hidden="true">↕</div>'
 def card(title,body,idx=None,cls=''):
     return f'<article class="card {cls}">{f"<p class=card-index>{e(idx)}</p>" if idx else ""}<h3>{title}</h3>{body}</article>'
 def grid(items,cls=''): return f'<div class="grid {cls}">{"".join(items)}</div>'
+def slugify_heading(title):
+    plain = re.sub(r'<[^>]+>', '', title)
+    plain = re.sub(r'[^a-z0-9]+', '-', plain.lower()).strip('-')
+    return plain
+
 def section(title, body, intro='', cls='', ident=''):
-    return f'<section class="section {cls}" {f"id={ident}" if ident else ""}><div class="wrap">{f"<h2>{title}</h2>" if title else ""}{f"<p class=section-intro>{intro}</p>" if intro else ""}{body}</div></section>'
+    section_id = ident or (slugify_heading(title) if title else '')
+    heading = ''
+    if title:
+        permalink = ''
+        if section_id:
+            label = re.sub(r'<[^>]+>', '', title)
+            permalink = (f'<a class="heading-permalink" href="#{e(section_id, quote=True)}">'
+                         f'<span aria-hidden="true">#</span><span class="sr-only">Permalink to {e(label)}</span></a>')
+        heading = f'<div class="heading-row"><h2>{title}</h2>{permalink}</div>'
+    return f'<section class="section {cls}" {f"id={e(section_id, quote=True)}" if section_id else ""}><div class="wrap">{heading}{f"<p class=section-intro>{intro}</p>" if intro else ""}{body}</div></section>'
 def research_card(r):
     refs = []
     for b in r.get('blocks', []):
@@ -206,6 +220,9 @@ THEME_SELECTOR = """<div id="theme-selector" role="group" aria-label="Colour the
 
 def page(file,title,desc,body,js=False):
     base = '../' * file.count('/')
+    body = re.sub(r'<div class="tablewrap">',
+                  '<div class="tablewrap" tabindex="0" role="region" aria-label="Scrollable table">',
+                  body)
     canonical = SITE if file == 'index.html' else SITE + file
     full_title = f'{title} | {SITE_NAME}' if title != SITE_NAME else title
     schema_type = 'WebSite' if file == 'index.html' else ('CollectionPage' if file in ('software.html', 'building-blocks.html', 'gaps.html', 'community.html') else 'WebPage')
@@ -269,8 +286,9 @@ def journey_section(j):
             f'<dt>Failure and fallback</dt><dd>{e(j["failure"])}</dd>'
             f'<dt>Accessibility</dt><dd>{e(j["access"])}</dd>'
             f'<dt>Evidence status</dt><dd>{e(j["status"])}</dd></dl>')
-    if j['id'] == 'living-with-chronic-conditions':
-        body += '<p><a href="journeys/multiple-conditions.html">View the illustrated pilot for this journey</a></p>'
+    art = JOURNEY_ART_BY_TITLE.get(j['title'])
+    if art:
+        body += f'<p><a href="journeys/{e(art["id"])}.html">View the illustrated version of this journey</a></p>'
     return section(j['title'], body, cls='white', ident=j.get('id'))
 
 page('journeys.html', 'Patient journeys',
@@ -642,15 +660,43 @@ evidence_section = section('Evidence strength',
     'This model separates documented capability, claims, automated tests, manual review, independent verification and production evidence.',
     'white')
 
-def pilot_journey_page():
-    j = next(x for x in JOURNEYS if x['id'] == 'living-with-chronic-conditions')
+def journey_pager(index, position='top'):
+    prev_j = JOURNEYS[index - 1] if index > 0 else None
+    next_j = JOURNEYS[index + 1] if index + 1 < len(JOURNEYS) else None
+    prev_art = JOURNEY_ART_BY_TITLE[prev_j['title']] if prev_j else None
+    next_art = JOURNEY_ART_BY_TITLE[next_j['title']] if next_j else None
+    parts = [f'<nav class="journey-pager" aria-label="Journey slides, {position}">']
+    if prev_j:
+        parts.append(f'<a rel="prev" href="{prev_art["id"]}.html">← Previous: {e(prev_j["title"])}</a>')
+    else:
+        parts.append('<span class="journey-pager-disabled">Start of journeys</span>')
+    parts.append(f'<span class="journey-pager-count">Journey {index + 1} of {len(JOURNEYS)}</span>')
+    if next_j:
+        parts.append(f'<a rel="next" href="{next_art["id"]}.html">Next: {e(next_j["title"])} →</a>')
+    else:
+        parts.append('<span class="journey-pager-disabled">End of journeys</span>')
+    parts.append('<a href="../journeys.html">All journeys</a></nav>')
+    return ''.join(parts)
+
+
+def journey_detail_page(index, j):
     art = JOURNEY_ART_BY_TITLE[j['title']]
+    person = j.get('person') or j.get('people') or 'People affected by this scenario.'
+    current = j.get('current') or j['scenario']
+    barriers = j.get('barriers') or ' '.join(art.get('friction', [])) or 'See the illustrated comparison.'
+    future = j.get('future') or 'The illustration proposes: ' + ' '.join(art.get('proposed', []))
+    safety = j.get('safety') or 'No clinical safety test has been run for this scenario.'
+    evaluation = j.get('evaluation') or 'Define task success, failure and accessibility measures before testing.'
+    fallback = j.get('fallback') or art.get('fallback', '')
     blocks = ' · '.join(link('../building-blocks.html#' + b, BLOCKS_BY_ID[b]['name']) for b in j['blocks'])
     research = ' · '.join(link('../assurance.html#research-' + rid, RESEARCH_BY_ID[rid]['title'])
                          for rid in j.get('research', []) if rid in RESEARCH_BY_ID)
-    body = (head(j['title'], 'An illustrated pilot of one proposed OCC journey. Fictional, conceptual and not a validated deployment.', 'Illustrated journey pilot', base='../') +
+    research_html = (f'<p><strong>Research:</strong> {research}</p>' if research
+                     else '<p><strong>Research:</strong> No linked research record; this is a design scenario.</p>')
+    body = (head(j['title'], 'An illustrated, fictional OCC journey. A proposed experience, not a validated deployment.', 'Illustrated journey', base='../') +
+            journey_pager(index) +
             section('The person, not the portal',
-                    f'<div class="prose"><p><strong>{e(j["person"])}</strong></p>'
+                    f'<div class="prose"><p><strong>{e(person)}</strong></p>'
                     f'<p>{e(j["scenario"])}</p>'
                     f'<p>This is a fictional design scenario, not patient testimony. The illustration is a proposed experience; OCC has not tested this journey.</p></div>',
                     cls='white') +
@@ -665,38 +711,41 @@ def pilot_journey_page():
                     'A proposed improvement, not a validated deployment. The full journey text remains on the journeys page.',
                     cls='tinted') +
             section('What is happening',
-                    f'<div class="grid two"><article class="card"><h3>Today</h3><p>{e(j["current"])}</p>'
-                    f'<p><strong>Barriers:</strong> {e(j["barriers"])}</p></article>'
+                    f'<div class="grid two"><article class="card"><h3>Today</h3><p>{e(current)}</p>'
+                    f'<p><strong>Barriers:</strong> {e(barriers)}</p></article>'
                     f'<article class="card"><h3>What is lost</h3><p>{e(" · ".join(art.get("losses", [])))}</p>'
                     f'<p>{e(" ".join(art.get("friction", [])))}</p></article></div>',
                     cls='white') +
             section('What would be better',
-                    f'<div class="prose"><p>{e(j["future"])}</p><p><strong>Proposed in the illustration:</strong> {e(" ".join(art.get("proposed", [])))}</p>'
+                    f'<div class="prose"><p>{e(future)}</p><p><strong>Proposed in the illustration:</strong> {e(" ".join(art.get("proposed", [])))}</p>'
                     f'<p><strong>What makes it possible:</strong> {e(j["standards"])}</p>'
                     f'<p><strong>Building blocks:</strong> {blocks}</p></div>',
                     cls='tinted') +
             section('When things go wrong',
                     f'<div class="prose"><p><strong>Failure and fallback:</strong> {e(j["failure"])}</p>'
-                    f'<p><strong>Safety:</strong> {e(j["safety"])}</p>'
-                    f'<p><strong>Fallback:</strong> {e(j.get("fallback", art.get("fallback", "")))}</p></div>',
+                    f'<p><strong>Safety:</strong> {e(safety)}</p>'
+                    f'<p><strong>Fallback:</strong> {e(fallback)}</p></div>',
                     'Care continues through a human route; nothing is silently merged.', cls='white') +
             section('Access, people and evidence',
                     f'<div class="prose"><p><strong>People:</strong> {e(j["people"])}</p>'
                     f'<p><strong>Information:</strong> {e(j["information"])}</p>'
                     f'<p><strong>Accessibility and access:</strong> {e(j["access"])}</p>'
-                    f'<p><strong>How we would know:</strong> {e(j.get("evaluation", ""))}</p>'
+                    f'<p><strong>How we would know:</strong> {e(evaluation)}</p>'
                     f'<p><strong>Evidence status:</strong> {e(j["status"])}</p>'
-                    f'<p><strong>Research:</strong> {research}</p></div>',
+                    f'{research_html}</div>',
                     cls='tinted') +
-            section('Pilot status',
-                    '<p>This is the first illustrated journey pilot. The other 13 journeys remain text-only until this page is reviewed for content, theme, alt text and mobile layout.</p>'
-                    '<p><a href="../journeys.html#living-with-chronic-conditions">Read the full journey text</a> · <a href="../journeys.html">All journeys</a></p>',
-                    cls='white'))
+            section('Illustration status',
+                    '<p>This illustrated page is a design prototype. It is fictional, not patient testimony, and has not been clinically or usability tested. The full text journey remains the authoritative description.</p>'
+                    f'<p><a href="../journeys.html#{e(j["id"])}">Read the full journey text</a> · <a href="../journeys.html">All journeys</a></p>',
+                    cls='white') +
+            journey_pager(index, 'bottom'))
     return body
 
-page('journeys/multiple-conditions.html', 'Living with several long-term conditions: illustrated journey',
-     'An illustrated, fictional OCC journey showing conflicting medication lists and a proposed reconciled next step.',
-     pilot_journey_page())
+for index, j in enumerate(JOURNEYS):
+    art = JOURNEY_ART_BY_TITLE[j['title']]
+    page(f'journeys/{art["id"]}.html', j['title'] + ': illustrated journey',
+         f'An illustrated, fictional OCC journey: {j["scenario"]}',
+         journey_detail_page(index, j))
 
 page('assurance.html','Assurance and evidence','Test the capability, the integration and the institution separately.',head('Interoperability is a claim. Evidence makes it credible.','OCC proposes independent verification with explicit scope and version. A product label, licence or registry entry cannot substitute for a safe and usable clinical service.','Assurance')+section('Patient experience and research evidence','<div class="prose"><p>These records summarise research that shapes OCC requirements. They are not evidence that OCC works. Each record states its method, geography, limits and what it does not show; unverified figures are labelled as reported claims.</p><p><a href="docs/research/patient-experience.md">Patient experience evidence note</a> · <a href="data/research.json">Research records (JSON)</a> · <a href="docs/reviews/research-integration-fit.md">How this research maps to phases</a></p></div>'+grid([research_card(r) for r in RESEARCH],'two'),'Read the limits before the numbers. A study about fragmented care is not evidence that a particular implementation fixes it.',cls='tinted')+section('What to verify',grid([card(e(t),f'<p>{e(d)}</p>') for t,d in assurance],'two')+illus('05-repository-independence.svg'))+section('A requirement should lead to a test',figure(block('Clinical or service requirement','What outcome must the health system provide?','shared')+arrow()+block('Versioned implementation profile','Existing specifications · versions · required behaviour')+arrow()+f'<div class="diagram-grid two">{block("Observable evidence","API and workflow tests")}{block("Auditable evidence","Governance, code and operational review")}</div>'+arrow()+block('Versioned evidence bundle','Implementation versions · test fixtures · results · limitations','accent')+arrow()+block('Procurement and clinical acceptance','Independent assessment and accountable decision','shared'),'Proposed traceability mechanism informed by GovSpecs 2.0. Requirements and tests should have stable IDs.')+'<p>'+link('https://govstack.global/news/govstack-2-0-0-core-specifications-are-live-heres-the-rollout-and-alignment-plan/','GovSpecs 2.0 framework')+' · '+link('https://developer.openehr.org/conformance/','openEHR conformance resources')+' · '+link('https://inferno-framework.github.io/','Inferno FHIR testing')+'</p><p>Veredictum is an independent openEHR testing instrument. Its reports are not official openEHR certification; assess tool version, test independence, scope and results. No OCC test results exist yet.</p>',cls='white')+section('Separate decisions, separate evidence',grid([card('Product maturity and DPG recognition','<p>Assess the core solution’s licence, governance, roadmap, maintenance and applicable DPG criteria. Recognition is not local clinical approval.</p>'),card('Supplier stewardship','<p>Assess funded maintainers, actual contributions, maintenance capability, knowledge transfer and ability to support the relevant projects. Avoid raw commit-count incentives.</p>'),card('Institutional readiness','<p>Assess architecture ownership, legal authority, community governance, clinical assurance, procurement capacity and sustainable budgets.</p>')]),cls='tinted')+section('Proposed evidence record','<div class="tablewrap" tabindex="0" role="region" aria-label="Evidence record fields"><table><caption>Illustrative evidence schema</caption><thead><tr><th scope="col">Field</th><th scope="col">Meaning</th></tr></thead><tbody>'+''.join(f'<tr><th scope="row">{e(a)}</th><td>{e(b)}</td></tr>' for a,b in [('Requirement ID and version','The exact requirement evaluated.'),('Component / profile / version','Implementation and applicable normative references.'),('Test method and fixtures','Reproducible inputs; synthetic data only for public test artifacts.'),('Result','Pass, fail, not tested or not applicable with justification.'),('Assessor and date','Evidence origin and independence.'),('Exceptions and limitations','Unsupported operations, deviations, unresolved risks.'),('Artifact references','Logs, configuration, test scripts and review records; protect sensitive information.')])+'</tbody></table></div><p>Do not publish patient data, credentials, confidential security details or community-restricted knowledge as test evidence.</p>') + evidence_section)
 
