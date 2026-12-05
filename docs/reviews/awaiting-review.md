@@ -27,6 +27,7 @@ contact, publication of restricted content or a claim of conformance.
 | RV-14 | Clinician review of clinically led design and handover scenarios | Sign off R001/R002 and four scenarios | No clinical confidence |
 | RV-15 | Decide AI-crawler training policy and Search Console verification | Explicit allow/disallow decision | SEO/AEO incomplete |
 | RV-16 | Patient/caregiver reading and manual AT | Record comprehension, burden and AT findings | No patient-facing confidence |
+| RV-17 | Review the illustrated-journey pilot before generating 13 more | Check pilot content, theme, alt/text, mobile and evidence status | Remaining pages stay unbuilt |
 
 ## Standing constraints
 
