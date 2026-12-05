@@ -83,6 +83,8 @@ Phases are numbered for stable references, but the work is organised around the 
 decision; no machine-readable version or maturity manifest exists upstream. See
 `docs/upstream/govstack-provenance.md`. Gap G13 remains open.
 
+**P2-6 progress (2026-12-05):** 164 documents across journeys, research, blocks, requirements, gaps and software; controlled vocabulary; 966 typed explicit/inferred edges; static `/api` endpoints; MCP search and relationship tools; regression tests. Lexical only, not a clinical inference system.
+
 **P2-1 progress (2026-12-04):** requirement identifiers and the 20-section block template are in place,
 with 23 requirements covering all 15 healthcare/OCC blocks and six healthcare-relevant GovStack profiles.
 Direct-reuse GovStack blocks intentionally carry no OCC-specific requirement; upstream requirements apply.
@@ -96,6 +98,7 @@ Direct-reuse GovStack blocks intentionally carry no OCC-specific requirement; up
 | P2-3 | Verify GovStack MCP endpoint, connect OLN, publish a corpus map | P1-1 | Connectivity and citation quality recorded; corpus map lists authoritative source, status, version and limitation |
 | P2-4 | OCC-specific AI skills for architecture, GovStack alignment, clinical modelling, FHIR, evaluation and adoption | P2-1, P2-3 | Skills exist separately from upstream knowledge and carry an untrusted-source boundary |
 | P2-5 | Assessment starter pack: 3–5 proposed records | P2-2 | Schema-valid records marked `proposed-not-tested`; no conformance or clinical claim; validates schema, validator and page rendering |
+| P2-6 | Shared knowledge search, relationships, API and MCP discovery | P2-1 | One deterministic index; lexical search with explanations; typed graph; static API and Worker routes; regression tests; no invented records |
 
 **P2-2 progress (2026-12-04):** evidence tiers, requirement-linked assessment schema, validator guards
 and an assurance-page explanation are in place. The assessment collection remains intentionally empty.

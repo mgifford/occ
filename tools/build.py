@@ -4,6 +4,7 @@ from pathlib import Path
 import json
 from html import escape as e
 import re
+from knowledge import build_knowledge
 
 ROOT = Path(__file__).resolve().parents[1]
 BLOCKS = json.loads((ROOT/'data/blocks.json').read_text())
@@ -79,6 +80,8 @@ FOUNDATION = {
     'software': SOFTWARE,
     'who_components': WHO_COMPONENTS,
 }, indent=2, ensure_ascii=False) + '\n')
+
+build_knowledge()
 
 def link(url, text): return f'<a href="{e(url,quote=True)}">{e(text)}</a>'
 def reltime(value):
@@ -219,7 +222,7 @@ def page(file,title,desc,body,js=False):
           f'<meta property="og:url" content="{e(canonical, quote=True)}">'
           f'<meta name="twitter:card" content="summary">')
     nav=''.join(f'<a href="{f}"'+(' aria-current="page"' if f==file else '')+f'>{t}</a>' for t,f in NAV)
-    footer=f'''<footer class="footer"><div class="wrap"><div class="grid"><div><h2>Open Care Commons</h2><p>Independent draft concept for person-centred, interoperable digital public infrastructure for health. Shared knowledge. Local authority. Continuing choice.</p><p>{link(ISSUES,'Discuss on GitHub')}</p></div><div><h3>Explore</h3><ul><li><a href="building-blocks.html">Capability catalogue</a></li><li><a href="gaps.html">Open questions and gaps</a></li><li><a href="adoption.html">Government implementation</a></li><li><a href="community.html#sources">Research and references</a></li></ul></div><div><h3>Independent proposal</h3><p>An independent proposal. References to standards, software and organizations do not imply affiliation, endorsement or conformance.</p><p><a href="data/catalogue.json">Catalogue JSON</a> · <a href="data/gaps.json">Gap register JSON</a></p><p class="small">Code <a href="https://www.gnu.org/licenses/agpl-3.0.html">AGPL-3.0</a> · Content <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a></p></div></div><p class="bottom">Draft v0.3 · 4 December 2026 · Candidate examples are not procurement recommendations or clinical advice.</p></div></footer>'''
+    footer=f'''<footer class="footer"><div class="wrap"><div class="grid"><div><h2>Open Care Commons</h2><p>Independent draft concept for person-centred, interoperable digital public infrastructure for health. Shared knowledge. Local authority. Continuing choice.</p><p>{link(ISSUES,'Discuss on GitHub')}</p></div><div><h3>Explore</h3><ul><li><a href="building-blocks.html">Capability catalogue</a></li><li><a href="search.html">Search knowledge</a></li><li><a href="gaps.html">Open questions and gaps</a></li><li><a href="requirements.html">Requirements register</a></li><li><a href="adoption.html">Government implementation</a></li><li><a href="community.html#sources">Research and references</a></li></ul></div><div><h3>Independent proposal</h3><p>An independent proposal. References to standards, software and organizations do not imply affiliation, endorsement or conformance.</p><p><a href="data/catalogue.json">Catalogue JSON</a> · <a href="data/gaps.json">Gap register JSON</a></p><p class="small">Code <a href="https://www.gnu.org/licenses/agpl-3.0.html">AGPL-3.0</a> · Content <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a></p></div></div><p class="bottom">Draft v0.3 · 4 December 2026 · Candidate examples are not procurement recommendations or clinical advice.</p></div></footer>'''
     html=f'''<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="{e(desc,quote=True)}"><meta name="theme-color" content="#112f3b"><link rel="canonical" href="{e(canonical, quote=True)}">{og}<title>{e(full_title)}</title>{ld}<link rel="icon" href="assets/mark.svg" type="image/svg+xml"><link rel="license" href="https://creativecommons.org/licenses/by-sa/4.0/">{THEME_BOOT}<link rel="stylesheet" href="assets/site.css"><script src="assets/theme.js" defer></script>{ '<script src="assets/site.js" defer></script>' if js else ''}</head><body><a class="skip" href="#main-content">Skip to main content</a><div class="draftbar" role="region" aria-label="Draft notice"><div class="wrap"><span>DISCUSSION DRAFT · Not a product or certification</span>{link(ISSUES,'Feedback via GitHub issues')}</div></div><header class="masthead"><div class="wrap"><a class="brand" href="index.html"><img src="assets/mark.svg" width="40" height="40" alt=""><span>Open Care Commons<small>Care first. Choice always.</small></span></a><nav class="nav" aria-label="Main navigation">{nav}</nav>{THEME_SELECTOR}</div></header><main id="main-content" tabindex="-1">{body}</main>{footer}</body></html>'''
     (ROOT/file).write_text(html+'\n')
 
@@ -237,173 +240,10 @@ hero_diagram=figure(block('Person and care team','A clinical model chosen around
 hero=f'''<section class="hero"><div class="wrap layout"><div><p class="eyebrow">A practical vision for digital health</p><h1>Care first.<br>Choice always.</h1><p>Digital health infrastructure should adapt to people and healthcare teams, not force them to adapt to a software vendor.</p><p>Open Care Commons (OCC) proposes a federated ecosystem of interoperable building blocks, built on openEHR as its clinical information foundation. Keep your existing systems where they serve you well. Introduce new capabilities one at a time, then choose, replace and maintain conformant software and suppliers without changing that clinical foundation.</p><div class="actions">{btn('adoption.html','Find your starting point')}{btn('architecture.html','Explore the architecture',True)}</div></div>{hero_diagram}</div></section>'''
 principles=[('Clinical knowledge before software','Healthcare teams shape clinical information using governed openEHR archetypes and templates, independent of application code.'),('Replaceable by design','Keep the openEHR clinical foundation stable while testing alternative implementations and suppliers against shared contracts. Open source alone does not remove lock-in.'),('Federation, not uniformity','National services, independent institutions and Indigenous communities can participate under appropriate governance without pooling all records.'),('Accessible and multilingual','Support local languages, clinical terminology, legislation, offline care and disability inclusion from the beginning.'),('Optional, governed AI','Local or distributed models use scoped APIs and MCP tools. Authoritative records and validated care remain usable without AI.'),('Public investment in the commons','Procurement funds integration, maintenance, clinical knowledge and upstream contributions, not just a one-off deployment.')]
 entry=[('01','Specify','Architecture and health-specific capability contracts.','architecture.html'),('02','Discover','Explore candidate implementations and their limits.','building-blocks.html'),('03','Experiment','See how alternatives could be selected and verified.','sandbox.html'),('04','Assure','Require evidence of conformance, safety and exit.','assurance.html'),('05','Adopt','Organize a public-sector acquisition and delivery programme.','adoption.html'),('06','Collaborate','Prioritize missing capabilities and contribute feedback.','gaps.html')]
-page('index.html','Care first. Choice always.','An independent draft for federated, person-centred health infrastructure.',hero+section('Your care should not fragment because the software does','<div class="prose"><p>Your healthcare should not become fragmented because the organisations caring for you use different computer systems. Open Care Commons explores how institutions can share clinically meaningful information, adapt their digital tools to local needs and preserve continuity as technology changes.</p><p>It uses existing open standards and interoperable components, rather than requiring every organisation to adopt the same platform. The aim is care that is easier to receive, understand and take part in, with less unnecessary administrative work.</p></div>','Care first. Choice always. The technology should be invisible when it is working, and accountable when it is not.',cls='white')+section('Four freedoms, one goal',grid([card('Freedom for the person','<p>Understandable, accessible and coordinated care through the channel that works for them — digital, telephone, in person or paper.</p>'),card('Freedom for healthcare teams','<p>Adapt working environments around clinical needs and governed information models, not around a supplier\'s roadmap.</p>'),card('Freedom for communities','<p>Participate in shared infrastructure while retaining authority, language and cultural relevance.</p>'),card('Freedom for institutions','<p>Select, maintain and replace interoperable software and suppliers without losing clinical information independence.</p>')],'two'),'These freedoms interact. Institutional replacement must not reduce patient access; team configuration must not break shared semantics; shared infrastructure must not override community authority.',cls='white')+section('What makes care feel fragmented',grid([card('You tell the story again','<p>Your history is requested at every new service because the information is not reused where it is lawful and clinically appropriate.</p>'),card('You become the filing system','<p>Several portals, printouts, forwarded letters and your own memory hold the join between organisations.</p>'),card('The referral disappears','<p>You do not know whether it was received, accepted, or who owns the next step.</p>'),card('The result arrives without context','<p>A number appears in a portal. You cannot tell whether a clinician has reviewed it or what happens next.</p>'),card('The medication list disagrees','<p>Hospital and community lists differ, and reconciling them becomes your job.</p>'),card('A smartphone is assumed','<p>Access, identity and appointments increasingly require a device, connectivity and digital confidence you may not have.</p>')],'three'),'These are coordination failures, not patient failures. They are the problems the architecture is meant to reduce.',cls='tinted')+section('Four questions this project tries to answer',grid([card('Why does healthcare feel fragmented?','<p>Records live in different systems with different meanings. Exchange can move data without preserving context, and portals multiply without joining up.</p><p><a href="architecture.html">How the architecture separates structure, meaning and exchange</a></p>'),card('What could better infrastructure make possible?','<p>Authorised information reused at intake, referrals with a named owner, results with review status, corrections that keep history, and care that continues when a supplier changes.</p><p><a href="journeys.html">Follow the patient journeys</a></p>'),card('How could institutions begin?','<p>Start with one bounded service, keep existing systems, agree who is authoritative, and test substitution and fallback before expanding.</p><p><a href="adoption.html">See incremental adoption</a></p>'),card('What evidence exists?','<p>Standards and reference implementations are documented; OCC has executed a limited EHRbase flow. Patient outcomes, terminology conformance and DHIS2 remain untested.</p><p><a href="assurance.html">Read the evidence boundaries</a></p>')],'two'),'The project is a discussion draft. It does not claim clinical readiness, institutional endorsement or that these approaches have been validated with patients.',cls='white')+section('A different kind of health infrastructure',grid([card('One platform','<p>Even an open-source monolith can bind clinical information, workflows, configuration and support to one implementation.</p>'),card('A common clinical foundation','<p>Use openEHR for longitudinal clinical records and govern reusable archetypes and locally adapted templates. FHIR and SNOMED CT complement this foundation.</p>'),card('Many possible solutions','<p>Choose compatible applications, openEHR repositories, exchange services, trust services and optional AI. Test each replacement while preserving clinical information.</p>',cls='card-accent')])+illus('01-patient-first.svg',eager=True),'OCC is not another EHR, a mandatory distribution or a single vendor marketplace. It is a proposal for making alternatives practical.')+section('Start where you are',path_cards(True)+'<div class="actions">'+btn('adoption.html','Plan a first increment')+'</div>','No nationwide replacement programme is required. Start with an independently useful service or a single dependency, while retaining a stable long-term clinical architecture.','tinted',ident='start')+section('Explore the proposed ecosystem',grid([card(f'<a href="{url}">{title}</a>',f'<p>{description}</p>',n) for n,title,description,url in entry]),'Inspired by GovStack’s specifications, testing, market discovery, learning and implementation approach. OCC has its own independent identity and proposed scope.','white')+section('Six commitments',grid([card(e(t),f'<p>{e(d)}</p>') for t,d in principles]),cls='tinted')+section('Use this with an AI agent','<p>OCC exposes a read-only MCP server over the same public JSON: catalogue, requirements, gaps and research. It is a reference implementation, not a clinical service.</p>''<p><code>https://occ-mcp.mike-gifford.workers.dev/mcp</code></p>''<pre><code>claude mcp add --transport http occ https://occ-mcp.mike-gifford.workers.dev/mcp</code></pre>''<p><a href="llms.txt">llms.txt</a> · <a href=".well-known/mcp.json">MCP server card</a></p>','Optional AI is not required for care, and the server exposes no patient data.',cls='white')+section('Built on existing foundations',grid([card('Reuse, do not reinvent','<p>OCC is an adoption approach, not a new clinical or interoperability standard. Select existing standards for their strengths, use their published conformance mechanisms and contribute gaps back to their communities.</p><p><a href="community.html#sources">Research and references</a></p>'),card('GovStack',f'<p>Provides an approach to reusable specifications, building blocks, implementation, testing and public procurement.</p><p>{link("https://govstack.global/offerings/","Explore GovStack")}</p>'),card('openEHR, FHIR and SNOMED CT',f'<p>openEHR is the required clinical information architecture in OCC. FHIR provides interoperability and SNOMED CT supplies clinical terminology. These roles complement one another.</p><p>{link(OPEN,"openEHR")} · {link(FHIR,"FHIR")} · {link(SNOMED,"SNOMED International")}</p>')]),cls='white')+section('Help shape the next iteration',f'<p class="lede">Which blocks are ready? Which interfaces lack evidence? Which governance requirements are missing? We welcome critical feedback from clinical teams, public health authorities, Indigenous communities, standards groups and maintainers.</p><div class="actions">{btn(ISSUES,"Share feedback on GitHub")}{btn("gaps.html","Review the gap register",True)}</div>'))
+page('index.html','Care first. Choice always.','An independent draft for federated, person-centred health infrastructure.',hero+section('Your care should not fragment because the software does','<div class="prose"><p>Your healthcare should not become fragmented because the organisations caring for you use different computer systems. Open Care Commons explores how institutions can share clinically meaningful information, adapt their digital tools to local needs and preserve continuity as technology changes.</p><p>It uses existing open standards and interoperable components, rather than requiring every organisation to adopt the same platform. The aim is care that is easier to receive, understand and take part in, with less unnecessary administrative work.</p></div>','Care first. Choice always. The technology should be invisible when it is working, and accountable when it is not.',cls='white')+section('Four freedoms, one goal',grid([card('Freedom for the person','<p>Understandable, accessible and coordinated care through the channel that works for them — digital, telephone, in person or paper.</p>'),card('Freedom for healthcare teams','<p>Adapt working environments around clinical needs and governed information models, not around a supplier\'s roadmap.</p>'),card('Freedom for communities','<p>Participate in shared infrastructure while retaining authority, language and cultural relevance.</p>'),card('Freedom for institutions','<p>Select, maintain and replace interoperable software and suppliers without losing clinical information independence.</p>')],'two'),'These freedoms interact. Institutional replacement must not reduce patient access; team configuration must not break shared semantics; shared infrastructure must not override community authority.',cls='white')+section('What makes care feel fragmented',grid([card('You tell the story again','<p>Your history is requested at every new service because the information is not reused where it is lawful and clinically appropriate.</p>'),card('You become the filing system','<p>Several portals, printouts, forwarded letters and your own memory hold the join between organisations.</p>'),card('The referral disappears','<p>You do not know whether it was received, accepted, or who owns the next step.</p>'),card('The result arrives without context','<p>A number appears in a portal. You cannot tell whether a clinician has reviewed it or what happens next.</p>'),card('The medication list disagrees','<p>Hospital and community lists differ, and reconciling them becomes your job.</p>'),card('A smartphone is assumed','<p>Access, identity and appointments increasingly require a device, connectivity and digital confidence you may not have.</p>')],'three'),'These are coordination failures, not patient failures. They are the problems the architecture is meant to reduce.',cls='tinted')+section('Four questions this project tries to answer',grid([card('Why does healthcare feel fragmented?','<p>Records live in different systems with different meanings. Exchange can move data without preserving context, and portals multiply without joining up.</p><p><a href="architecture.html">How the architecture separates structure, meaning and exchange</a></p>'),card('What could better infrastructure make possible?','<p>Authorised information reused at intake, referrals with a named owner, results with review status, corrections that keep history, and care that continues when a supplier changes.</p><p><a href="journeys.html">Follow the patient journeys</a></p>'),card('How could institutions begin?','<p>Start with one bounded service, keep existing systems, agree who is authoritative, and test substitution and fallback before expanding.</p><p><a href="adoption.html">See incremental adoption</a></p>'),card('What evidence exists?','<p>Standards and reference implementations are documented; OCC has executed a limited EHRbase flow. Patient outcomes, terminology conformance and DHIS2 remain untested.</p><p><a href="assurance.html">Read the evidence boundaries</a></p>')],'two'),'The project is a discussion draft. It does not claim clinical readiness, institutional endorsement or that these approaches have been validated with patients.',cls='white')+section('A different kind of health infrastructure',grid([card('One platform','<p>Even an open-source monolith can bind clinical information, workflows, configuration and support to one implementation.</p>'),card('A common clinical foundation','<p>Use openEHR for longitudinal clinical records and govern reusable archetypes and locally adapted templates. FHIR and SNOMED CT complement this foundation.</p>'),card('Many possible solutions','<p>Choose compatible applications, openEHR repositories, exchange services, trust services and optional AI. Test each replacement while preserving clinical information.</p>',cls='card-accent')])+illus('01-patient-first.svg',eager=True),'OCC is not another EHR, a mandatory distribution or a single vendor marketplace. It is a proposal for making alternatives practical.')+section('Start where you are',path_cards(True)+'<div class="actions">'+btn('adoption.html','Plan a first increment')+'</div>','No nationwide replacement programme is required. Start with an independently useful service or a single dependency, while retaining a stable long-term clinical architecture.','tinted',ident='start')+section('Explore the proposed ecosystem',grid([card(f'<a href="{url}">{title}</a>',f'<p>{description}</p>',n) for n,title,description,url in entry]),'Inspired by GovStack’s specifications, testing, market discovery, learning and implementation approach. OCC has its own independent identity and proposed scope.','white')+section('Six commitments',grid([card(e(t),f'<p>{e(d)}</p>') for t,d in principles]),cls='tinted')+section('Use this with an AI agent','<p>OCC exposes a read-only MCP server over the same public JSON: catalogue, requirements, gaps and research. It is a reference implementation, not a clinical service.</p>''<p><code>https://occ-mcp.mike-gifford.workers.dev/mcp</code></p>''<pre><code>claude mcp add --transport http occ https://occ-mcp.mike-gifford.workers.dev/mcp</code></pre>''<p><a href="llms.txt">llms.txt</a> · <a href=".well-known/mcp.json">MCP server card</a> · <a href="api/summary.json">Knowledge API</a> · <a href="search.html">Search OCC</a></p>','Optional AI is not required for care, and the server exposes no patient data.',cls='white')+section('Built on existing foundations',grid([card('Reuse, do not reinvent','<p>OCC is an adoption approach, not a new clinical or interoperability standard. Select existing standards for their strengths, use their published conformance mechanisms and contribute gaps back to their communities.</p><p><a href="community.html#sources">Research and references</a></p>'),card('GovStack',f'<p>Provides an approach to reusable specifications, building blocks, implementation, testing and public procurement.</p><p>{link("https://govstack.global/offerings/","Explore GovStack")}</p>'),card('openEHR, FHIR and SNOMED CT',f'<p>openEHR is the required clinical information architecture in OCC. FHIR provides interoperability and SNOMED CT supplies clinical terminology. These roles complement one another.</p><p>{link(OPEN,"openEHR")} · {link(FHIR,"FHIR")} · {link(SNOMED,"SNOMED International")}</p>')]),cls='white')+section('Help shape the next iteration',f'<p class="lede">Which blocks are ready? Which interfaces lack evidence? Which governance requirements are missing? We welcome critical feedback from clinical teams, public health authorities, Indigenous communities, standards groups and maintainers.</p><div class="actions">{btn(ISSUES,"Share feedback on GitHub")}{btn("gaps.html","Review the gap register",True)}</div>'))
 
 # Patient journeys
-JOURNEYS = [
-    {'title': 'A community health clinic visit',
-     'scenario': 'A community health worker records a structured observation for a person with limited connectivity.',
-     'people': 'Patient, community health worker, supervising clinician.',
-     'information': 'Presenting concern, observations, care advice and follow-up date.',
-     'blocks': ['workspace', 'offline', 'lhr', 'models'],
-     'standards': 'openEHR archetypes and templates for the clinical content; local terminology where SNOMED CT is not licensed.',
-     'failure': 'If the device fails, the observation is held locally with a clear unsent state and reconciled on reconnect; care is never blocked by the record.',
-     'access': 'Large targets, plain language, keyboard and screen-reader support, works without a personal smartphone.',
-     'status': 'Designed only; no field or usability test has been run.'},
-    {'title': 'A patient accesses their own information',
-     'scenario': 'A person views recent observations and care plans from a phone or an assisted service desk.',
-     'people': 'Patient, caregiver acting with consent, service-desk staff.',
-     'information': 'Selected observations, care plans and the source organisation for each item.',
-     'blocks': ['workspace', 'identity', 'lhr', 'exchange'],
-     'standards': 'openEHR for clinical content; FHIR for the patient-facing API; OIDC for authentication.',
-     'failure': 'If identity verification is unavailable, assisted access uses an audited in-person process rather than excluding the patient.',
-     'access': 'WCAG 2.2 AA, no reliance on a smartphone app, printable summary available.',
-     'status': 'Designed only; no patient-facing implementation exists.'},
-    {'title': 'A referral to another provider',
-     'scenario': 'A clinician refers a patient to a specialist service in another organisation.',
-     'people': 'Referring clinician, specialist, patient, administrative staff.',
-     'information': 'Referral reason, relevant clinical summary, appointments and response.',
-     'blocks': ['workflow', 'exchange', 'facility', 'lhr'],
-     'standards': 'FHIR resources for referral and appointment exchange; openEHR remains the clinical record.',
-     'failure': 'If the receiving system is unavailable, the referral is queued and tracked; the patient receives a printed summary.',
-     'access': 'Accessible referral letters and appointment notices in local languages.',
-     'status': 'Designed only; no cross-organisation referral test exists.'},
-    {'title': 'A laboratory result becomes available',
-     'scenario': 'A laboratory result is filed into the clinical record and flagged to the responsible clinician.',
-     'people': 'Laboratory scientist, clinician, patient.',
-     'information': 'Result value, units, reference range, specimen time and laboratory identity.',
-     'blocks': ['exchange', 'lhr', 'terminology', 'mapping'],
-     'standards': 'LOINC codes, UCUM units, FHIR DiagnosticReport/Observation exchange, openEHR result recording.',
-     'failure': 'Duplicate or late results are reconciled explicitly; an unreviewed result is never silently merged.',
-     'access': 'Results presented with plain-language context and no colour-only abnormality cues.',
-     'status': 'Designed only; no laboratory interface has been tested.'},
-    {'title': 'A public health indicator is reported',
-     'scenario': 'Aggregate postpartum contacts are derived from clinical records and submitted to DHIS2.',
-     'people': 'Clinical team, public health analyst, data protection officer.',
-     'information': 'Counts by period and organisation unit; no patient identifiers.',
-     'blocks': ['lhr', 'population', 'terminology'],
-     'standards': 'openEHR AQL for aggregation, DHIS2 data value sets and indicators for reporting.',
-     'failure': 'A failed submission is retried idempotently; corrections replace the period value with an audit trail.',
-     'access': 'Reporting interfaces and dashboards need WCAG 2.2 AA; critical indicator entry and confirmation should meet AAA where feasible. Test keyboard-only and screen-reader analysts, glare/high-contrast conditions, and never use colour alone for status.',
-     'status': 'Partially demonstrated: EHRbase aggregation executed, DHIS2 submission not executed.'},
-    {'title': 'Access history and a correction request',
-     'scenario': 'A patient asks who accessed their information and requests a correction.',
-     'people': 'Patient, privacy officer, clinician, records team.',
-     'information': 'Audit entries, the disputed item, the correction and its provenance.',
-     'blocks': ['identity', 'lhr', 'workflow'],
-     'standards': 'openEHR versioning for corrections; local audit and consent policy.',
-     'failure': 'If the audit trail is incomplete, the request is escalated rather than answered with an unsupported claim.',
-     'access': 'Request forms and status updates usable without email or a smartphone.',
-     'status': 'Designed only; no audit or correction workflow has been built.'},
-    {'title': 'Care with limited connectivity',
-     'scenario': 'A rural clinic loses connectivity for a day while continuing to provide care.',
-     'people': 'Clinical team, patients, regional support.',
-     'information': 'Queued observations, cached reference data and clear conflict markers.',
-     'blocks': ['offline', 'workspace', 'lhr', 'identity'],
-     'standards': 'openEHR templates for structured offline capture; local synchronisation protocol.',
-     'failure': 'Conflicts are surfaced for human resolution; no silent last-write-wins.',
-     'access': 'Low-bandwidth interfaces, printable fallbacks and no dependency on continuous internet.',
-     'status': 'Designed only; no offline synchronisation test exists.'},
-    {'title': 'An existing system exchanges information',
-     'scenario': 'A hospital system already using FHIR exchanges a discharge summary with an OCC service.',
-     'people': 'Hospital clinician, receiving care team, integration engineer.',
-     'information': 'Discharge summary, diagnoses, medications and follow-up.',
-     'blocks': ['exchange', 'mapping', 'lhr'],
-     'standards': 'FHIR profiles for exchange; openEHR for the longitudinal record; explicit mapping limitations.',
-     'failure': 'A mapping that cannot preserve meaning is rejected and logged rather than guessed.',
-     'access': 'Patient-facing summaries produced from the exchanged content remain accessible.',
-     'status': 'Designed only; no FHIR exchange test exists.'},
-    {'title': 'A patient shares their history at check-in',
-     'scenario': 'A patient presents a QR code or SMART Health Link so their summary arrives without re-entering it on a clipboard.',
-     'people': 'Patient, caregiver, reception staff, clinician, privacy officer.',
-     'information': 'Problems, allergies and medications in an International Patient Summary; not the full record.',
-     'blocks': ['workspace', 'exchange', 'identity', 'lhr'],
-     'standards': 'FHIR International Patient Summary IG v2.0.1; SMART Health Cards and Links IG v1.0.0; openEHR remains the record.',
-     'failure': 'If the code is expired, unreadable or the device is unavailable, staff use an assisted lookup or usual care; care is never refused.',
-     'access': 'Printed card, assisted desk, plain language and no smartphone requirement.',
-          'status': 'Designed only; no SHL implementation or IPS mapper has been tested.'},
-    {'id': 'living-with-chronic-conditions', 'title': 'Living with several long-term conditions',
-     'scenario': 'A retired teacher lives alone with diabetes, heart failure and arthritis. Primary care, a hospital clinic, a laboratory and a pharmacy each hold part of the picture.',
-     'person': 'A retired teacher who wants to stay independent and avoid another hospital admission.',
-     'matters': 'Knowing which appointment matters most, keeping medications straight, and not repeating the same history at every visit.',
-     'barriers': 'Three portals, conflicting medication lists, and no single view of what changed after the last hospital visit.',
-     'current': 'Keeps a folder of printouts, calls the clinic to confirm referrals, and asks a neighbour to help with the portal.',
-     'future': 'One authorised summary, a reconciled medication list, and a clear note of what changed and who owns the next step.',
-     'people': 'Patient, caregiver, GP, practice nurse, cardiologist, pharmacist and laboratory.',
-     'information': 'Problems, allergies, medications, care plan, recent results and appointments, with source and date.',
-     'blocks': ['lhr', 'terminology', 'exchange', 'govstack-consent', 'workspace'],
-     'standards': 'openEHR record; SNOMED CT and LOINC where licensed; FHIR exchange; IPS summary.',
-     'failure': 'If the summary is unavailable or lists conflict, the clinician uses the phone and documents reconciliation; nothing is silently merged.',
-     'fallback': 'Reception, practice nurse and pharmacist can act by phone; a printed summary is accepted.',
-     'safety': 'Conflicting medicines must be flagged for human reconciliation, not resolved by the software.',
-     'access': 'Large text, telephone option, no smartphone requirement, and support to use the portal if wanted.',
-     'evaluation': 'Time spent repeating history; medication discrepancies; whether the person can state the next step.',
-     'research': ['patient-information-continuity', 'patient-portal-fragmentation', 'treatment-burden'],
-     'status': 'Proposed. OCC has not researched this person or tested this journey.'},
-    {'id': 'managing-a-referral', 'title': 'Waiting to hear about a referral',
-     'scenario': 'A parent is referred from a community clinic to a paediatric specialist. Weeks pass without confirmation.',
-     'person': 'A parent coordinating care for a child while working and managing other family responsibilities.',
-     'matters': 'Knowing whether the referral arrived, whether it was accepted, when the appointment is, and what to do if nothing happens.',
-     'barriers': 'No acknowledgement, no named owner, and no way to see whether the referral is waiting, accepted or lost.',
-     'current': 'Calls the clinic repeatedly; the clinic calls the hospital; information is faxed or posted.',
-     'future': 'A referral with a traceable status, a named responsible service, expected next steps and an escalation route.',
-     'people': 'Parent, child, community clinician, referral coordinator, specialist service and transport support.',
-     'information': 'Reason for referral, relevant history, urgency, appointments, acceptance and follow-up.',
-     'blocks': ['workflow', 'exchange', 'lhr', 'terminology'],
-     'standards': 'openEHR record; FHIR referral and exchange profiles; agreed status codes.',
-     'failure': 'If no acknowledgement arrives, an escalation path is shown and the referring team remains accountable.',
-     'fallback': 'Telephone and printed referral continue; a person confirms receipt.',
-     'safety': 'A delayed diagnosis or lost result must be visible as a safety risk, not an administrative delay.',
-     'access': 'Plain-language status, phone updates, interpreter and transport information.',
-     'evaluation': 'Time to acknowledgement; referrals with a named owner; follow-up completion.',
-     'research': ['patient-information-continuity', 'closed-loop-clinical-care'],
-     'status': 'Proposed. Digital coordination does not create specialist capacity or remove waiting lists.'},
-    {'id': 'receiving-results', 'title': 'Receiving a test result',
-     'scenario': 'A patient sees a laboratory result in a portal before anyone has explained it.',
-     'person': 'A patient with a new symptom who is anxious about what the result means.',
-     'matters': 'Understanding the result, knowing whether it has been reviewed, and knowing whom to contact.',
-     'barriers': 'Raw values without context, no review status, and no clear route for questions.',
-     'current': 'Refreshes the portal, searches the internet, and calls the clinic when someone answers.',
-     'future': 'A result shown with its status, a plain-language explanation, the responsible clinician and a contact route.',
-     'people': 'Patient, laboratory, requesting clinician, practice staff and caregiver if chosen.',
-     'information': 'Result, units, reference range, review status, follow-up plan and correction history.',
-     'blocks': ['lhr', 'terminology', 'exchange', 'workspace'],
-     'standards': 'openEHR record; LOINC and UCUM; FHIR Observation and DiagnosticReport; IPS where appropriate.',
-     'failure': 'A critical result that has not been reviewed must trigger a human follow-up process, not rely on the portal.',
-     'fallback': 'A clinician calls the patient; the result remains visible with its review status.',
-     'safety': 'False reassurance and missed follow-up are foreseeable harms; the patient is not left to interpret or chase.',
-     'access': 'Plain language, screen-reader support, large text, and a phone route.',
-     'evaluation': 'Time to clinical review; whether the patient knows the review status and next step; correction time.',
-     'research': ['closed-loop-clinical-care', 'patient-record-correction'],
-     'status': 'Proposed. A portal entry is not evidence that follow-up happened.'},
-    {'id': 'care-without-connectivity', 'title': 'Care where the connection drops',
-     'scenario': 'A community health worker visits a remote household with a shared tablet, intermittent power and no signal.',
-     'person': 'A community health worker supporting a family that relies on paper and local services.',
-     'matters': 'Recording care now, synchronising later, and avoiding duplicate or conflicting records.',
-     'barriers': 'No connectivity, shared devices, limited electricity, and paper forms that are re-entered later.',
-     'current': 'Paper notes are carried to a clinic and typed in days later; duplicates and omissions are common.',
-     'future': 'Offline recording with a clear sync state, conflict reconciliation, local language and a paper fallback.',
-     'people': 'Community health worker, patient, family, clinic supervisor and district team.',
-     'information': 'Observations, referrals, medicines and follow-up, with author, time and source.',
-     'blocks': ['lhr', 'workflow', 'identity', 'exchange'],
-     'standards': 'openEHR offline capture; FHIR exchange when connected; local language terminology.',
-     'failure': 'Conflicting offline updates are surfaced for reconciliation; nothing is silently overwritten.',
-     'fallback': 'Paper record, verified entry later, and a named person accountable for reconciliation.',
-     'safety': 'Wrong-patient linking and lost records are the main harms; identity is confirmed locally.',
-     'access': 'Low-bandwidth interface, shared-device support, local language, and no assumption of a personal phone.',
-     'evaluation': 'Sync success; duplicate rate; reconciliation time; records available at the next visit.',
-     'research': ['digital-health-inclusion', 'caregiver-delegation'],
-     'status': 'Proposed. No offline OCC implementation or field test exists.'},
-    {'title': 'The same clinical meaning across institutions',
-     'scenario': 'A patient moves between a community clinic, a regional hospital and a specialist service in another language area. Each system records and reads the same clinical concepts.',
-     'people': 'Patient, community health worker, clinician, laboratory, specialist, terminator and health information manager.',
-     'information': 'Coded observations, diagnoses, units and value sets, with the code system and version retained.',
-     'blocks': ['lhr', 'terminology', 'mapping', 'exchange'],
-     'standards': 'openEHR record; SNOMED CT, LOINC, UCUM and ICD as licensed; FHIR exchange and terminology operations.',
-     'failure': 'If the terminology service is unavailable, the clinician records against a reviewed local value set or an explicit unknown; care is not blocked and no code is invented.',
-     'access': 'Translated display terms, plain-language labels and an assisted route when a patient cannot use the portal.',
-     'status': 'Designed only; no terminology service, binding or cross-institution test has been executed.'},
-]
+JOURNEYS = json.loads((ROOT / 'data/journeys.json').read_text())['items']
 
 
 def journey_section(j):
@@ -797,6 +637,43 @@ for g in GAPS['items']:
     if g.get('software_ids'):
         references += ' · Software: ' + ' · '.join(link('software.html#'+sid, SOFTWARE_BY_ID[sid]['name']) for sid in g['software_ids'])
     gap_cards.append(f'<article class="card gap-card" id="{g["id"]}"><span class="tag gap">{e(g["priority"])}</span><p class="small">{e(g["id"])} · Proposed investigation</p><h3>{e(g["name"])}</h3><p>{e(g["why"])}</p><dl><dt>Proposed deliverable</dt><dd>{e(g["deliverable"])}</dd><dt>Evidence of completion</dt><dd>{e(g["proof"])}</dd><dt>Related capabilities</dt><dd>{references}</dd></dl></article>')
+def requirement_card(r):
+    block = BLOCKS_BY_ID.get(r.get('block_id'), {})
+    src = r.get('source') or {}
+    source = ''
+    if isinstance(src, dict) and src.get('reference'):
+        source = f"<p class='small'>Source: {e(src['reference'])}</p>"
+    return (f'<article class="card" id="{e(r["id"])}"><p class="small"><span class="tag neutral">{e(r.get("type", "requirement"))}</span> '
+            f'{e(r.get("id"))}</p><h3>{e(r.get("statement", ""))}</h3>'
+            f'<p>{e(r.get("rationale", ""))}</p>'
+            f'<p class="small"><strong>Block:</strong> <a href="building-blocks.html#{e(r.get("block_id", ""))}">{e(block.get("name", r.get("block_id", "")))}</a></p>'
+            f'<p class="small"><strong>Verification:</strong> {e(r.get("verification", ""))}</p>{source}</article>')
+
+page('search.html', 'Search OCC knowledge',
+     'Search OCC journeys, research, building blocks, requirements, gaps and software.',
+     head('Search the OCC knowledge base',
+          'Search across the draft using the same deterministic lexical index used by the MCP server and public API. Results explain which fields matched; no patient data or external model is involved.',
+          'Search') +
+     section('Search', '<form class="search-form" role="search" action="search.html" method="get">'
+             '<label for="knowledge-query">Words or a phrase</label>'
+             '<div class="search-row"><input id="knowledge-query" name="q" type="search" autocomplete="off" placeholder="e.g. patient experience, caregiver access, offline">'
+             '<button class="btn" type="submit">Search</button></div>'
+             '<p class="small">Results are lexical matches, not clinical advice. Empty results are reported rather than filled with unrelated records.</p></form>'
+             '<p id="search-status" role="status" aria-live="polite">Enter a query to search.</p>'
+             '<div id="search-results"></div>'
+             '<noscript><p class="no-js">JavaScript is needed for interactive search. The same knowledge is available as <a href="api/search-index.json">a static search index</a> and through the <a href="api/summary.json">API</a>.</p></noscript>',
+             'The search index covers every knowledge collection and preserves research limitations and counterevidence.', cls='white') +
+     '<script type="module" src="assets/search-ui.js"></script>')
+
+page('requirements.html', 'Requirements register',
+     'Stable identifiers and verification expectations for OCC requirements.',
+     head('Requirements with stable identifiers',
+          'Each requirement belongs to a building block and states how it could be verified. Requirements are proposed, not evidence of implementation.',
+          'Requirements') +
+     section('Requirements register', grid([requirement_card(r) for r in REQUIREMENTS], 'two'),
+             'Use these identifiers in procurement, issues and assessment records. Requirement status is shown as proposed unless a record says otherwise.', cls='white') +
+     section('Related registers', '<p><a href="building-blocks.html">Capability catalogue</a> · <a href="gaps.html">Gap register</a> · <a href="assurance.html">Assurance and evidence</a></p>', cls='tinted'))
+
 page('gaps.html','Gaps and roadmap','Identify missing integration, clinical governance, testing and public stewardship capabilities.',head('Where investment could make a difference','The greatest opportunity may be the work between projects: common clinical models, portable configuration, tested interfaces, governance and continuing maintenance.','Gaps')+section('Open gap register',grid(gap_cards,'two')+'<p>'+link('data/gaps.json','Download the gap register (JSON)')+'</p>','These are provisional gaps, not claims that no relevant project exists. Help identify overlooked implementations, documented evidence and upstream work. Priorities refer to the proposed first demonstrator, not clinical or procurement rankings.')+section('Terminology evidence','<div class="prose"><p>Test the operations, the versions and the failure behaviour separately. Record the server and release, the terminology edition, the value set, the request and the result.</p><ul><li>Lookup, validation and expansion return the expected result for the same authorized edition.</li><li>An inactive code, wrong code system, stale version and missing translation produce explicit errors or unknown states.</li><li>With the service removed, the documented fallback works and no code is invented.</li><li>A release change does not rewrite the historical record.</li><li>Mappings are reviewed and their loss and direction are recorded; matching identifiers are not treated as clinical equivalence.</li></ul><p>Protocol conformance is not clinical interoperability. Neither OCL nor Snowstorm has been executed by OCC; the planned fixtures are in <a href="demo/terminology/README.md">demo/terminology</a>.</p></div>','A successful HTTP response is not semantic equivalence. Evidence covers operations, versions, failure and review.',cls='white')+section('Handover and data-quality tests',"<div class=\"prose\"><p>Four synthetic scenarios test whether the receiver can act safely: community referral, hospital discharge, medication reconciliation and result follow-up. Each lists required information, simulated omissions, the expected safe response and one indicator link.</p><p>Measures include unsafe omissions, wrong facts, explicit unknown handling, time to a named next action, duplicate entry, indicator traceability and accessibility barriers. Any unsafe omission is a design failure, not a participant error. An indicator that cannot be reconstructed from clinical records is not ready for public reporting.</p><p><a href=\"docs/assurance/handover-test-design.md\">Test design and method</a> · <a href=\"demo/handover/scenarios.json\">Synthetic scenarios (JSON)</a>. No handover simulation or data-quality audit has been run.</p></div>","Test the handover, not only the database. The receiving clinician is the acceptance test.",cls='tinted')+section('Sequence work around evidence','<ol class="steps">'+''.join(f'<li><strong>{e(t)}</strong>{e(d)}</li>' for t,d in [('Map and agree','Map care needs to existing GovStack interfaces and clinical standards. Identify genuine gaps and engage upstream communities before defining additional requirements.'),('Select a minimum implementation profile','Pin standards and requirements for a synthetic community-to-hospital workflow. Make clinical and local governance explicit.'),('Assemble two implementations','Use existing projects where practical and document configuration, versions and dependencies.'),('Test substitutions','Run shared tests and publish failures as well as successes. Improve upstream projects rather than maintain unnecessary forks.'),('Adapt and procure','Work with public institutions and communities on readiness, financing, procurement, accessibility and legal review.'),('Expand only with evidence','Add more health capabilities, local languages and optional AI as justified.')])+'</ol><div class="actions">'+btn(ISSUES,'Suggest a missing project or gap')+'</div>',cls='tinted'))
 
 # Adoption

@@ -12,9 +12,26 @@ Endpoint: https://occ-mcp.mike-gifford.workers.dev/mcp
 Health: https://occ-mcp.mike-gifford.workers.dev/health
 Server card: https://mgifford.github.io/occ/.well-known/mcp.json
 
-Tools: search, get_block, get_software, list_requirements, list_gaps, get_research, get_health, list_dpg.
+Tools: search, get_block, get_software, get_journey, list_journeys, get_gap, get_requirement,
+get_related, get_evidence, list_requirements, list_gaps, get_research, get_health, list_dpg.
 Resources: occ://catalogue, occ://software, occ://requirements, occ://gaps, occ://research,
-occ://software-health, occ://dpg-status, occ://summary.
+occ://journeys, occ://relationships, occ://manifest, occ://software-health, occ://dpg-status, occ://summary.
+
+Static knowledge API:
+- https://mgifford.github.io/occ/api/summary.json
+- https://mgifford.github.io/occ/api/journeys.json
+- https://mgifford.github.io/occ/api/research.json
+- https://mgifford.github.io/occ/api/requirements.json
+- https://mgifford.github.io/occ/api/gaps.json
+- https://mgifford.github.io/occ/api/related.json
+- https://mgifford.github.io/occ/api/search-index.json
+- https://mgifford.github.io/occ/api/knowledge.json
+- https://mgifford.github.io/occ/api/tools.json
+- https://mgifford.github.io/occ/openapi.json
+
+Dynamic search and relationships (Worker):
+- https://occ-mcp.mike-gifford.workers.dev/api/search?q=patient+experience
+- https://occ-mcp.mike-gifford.workers.dev/api/related?id=research:caregiver-delegation
 
 Datasets:
 - https://mgifford.github.io/occ/data/catalogue.json
@@ -31,6 +48,7 @@ Client:
 JSON:
     {"mcpServers":{"occ":{"url":"https://occ-mcp.mike-gifford.workers.dev/mcp"}}}
 
+- [Requirements register](requirements.html): Stable requirement IDs, statements and verification expectations.
 - [Patient journeys](journeys.html): Practical care scenarios with building blocks, standards, failure modes and evidence status.
 - [Architecture](architecture.html): GovStack, openEHR, FHIR and SNOMED CT, federation and local governance.
 - [Illustration comparison](compare.html): The same concepts as detailed SVG illustrations and as simplified flow diagrams.
@@ -50,6 +68,7 @@ JSON:
 - [Terminology licensing](docs/research/terminology-licensing.md): SNOMED CT, GPS, OCL and Snowstorm rights, with unknown items marked.
 - [Terminology demonstrator plan](demo/terminology/README.md): Planned synthetic fixtures; no test executed.
 - [DPG registry status](docs/software/dpg-status.md): Which catalogue projects matched the public DPG registry, and the limits of the match.
+- [Knowledge search, relationships and API](docs/knowledge-search.md): Shared lexical search, controlled vocabulary, typed graph and static API.
 - [OCC MCP server](workers/occ-mcp/README.md): Read-only Cloudflare Worker (Streamable HTTP) over the public JSON; deploy and Inspector instructions.
 - [Health snapshot](docs/software/health-snapshot.md): Contributors, last commit, licence, code of conduct and docs, with the scoring method and limits.
 - [Licence backlog](docs/software/licence-backlog.md): Dated evidence for the eight records still unknown.

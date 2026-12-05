@@ -1,4 +1,19 @@
 import worker from './src/index.js';
+import fs from 'fs';
+import path from 'path';
+
+const ROOT = path.resolve(import.meta.dirname, '../..');
+const realFetch = globalThis.fetch;
+globalThis.fetch = async (input, init) => {
+  const url = typeof input === 'string' ? input : input.url;
+  const prefix = 'https://mgifford.github.io/occ/';
+  if (url.startsWith(prefix)) {
+    const file = path.join(ROOT, decodeURIComponent(url.slice(prefix.length).split('?')[0]));
+    if (!fs.existsSync(file)) return new Response('not found', { status: 404 });
+    return new Response(fs.readFileSync(file), { status: 200, headers: { 'Content-Type': 'application/json' } });
+  }
+  return realFetch(input, init);
+};
 
 async function rpc(payload, session) {
   const res = await worker.fetch(new Request('https://example.com/mcp', {
@@ -13,13 +28,26 @@ const init = await rpc({ jsonrpc: '2.0', id: 1, method: 'initialize', params: { 
 if (!init.json.result?.serverInfo?.name) throw new Error('initialize failed');
 const session = init.res.headers.get('Mcp-Session-Id');
 const tools = await rpc({ jsonrpc: '2.0', id: 2, method: 'tools/list' }, session);
-if (tools.json.result.tools.length < 6) throw new Error('tools/list failed');
-const search = await rpc({ jsonrpc: '2.0', id: 3, method: 'tools/call', params: { name: 'search', arguments: { query: 'openEHR', limit: 3 } } }, session);
+if (tools.json.result.tools.length < 12) throw new Error('tools/list failed');
+if (!tools.json.result.tools.every(t => t.annotations?.readOnlyHint === true && t.title)) throw new Error('tool annotations/titles missing');
+const card = JSON.parse(fs.readFileSync(path.join(ROOT, '.well-known/mcp.json'), 'utf8'));
+const cardNames = card.tools.map(t => t.name).sort();
+const liveNames = tools.json.result.tools.map(t => t.name).sort();
+if (JSON.stringify(cardNames) !== JSON.stringify(liveNames)) throw new Error('server card/tool mismatch');
+const search = await rpc({ jsonrpc: '2.0', id: 3, method: 'tools/call', params: { name: 'search', arguments: { query: 'patient experience', limit: 5 } } }, session);
 const hits = JSON.parse(search.json.result.content[0].text);
 if (!hits.length) throw new Error('search returned no results');
-const read = await rpc({ jsonrpc: '2.0', id: 4, method: 'resources/read', params: { uri: 'occ://summary' } }, session);
+if (!search.json.result.structuredContent?.results?.length) throw new Error('search structuredContent missing');
+const journey = await rpc({ jsonrpc: '2.0', id: 4, method: 'tools/call', params: { name: 'get_journey', arguments: { id: 'living-with-chronic-conditions' } } }, session);
+if (!journey.json.result.structuredContent?.id) throw new Error('get_journey failed');
+const related = await rpc({ jsonrpc: '2.0', id: 5, method: 'tools/call', params: { name: 'get_related', arguments: { id: 'research:caregiver-delegation', depth: 1, limit: 10 } } }, session);
+if (!related.json.result.structuredContent?.nodes?.length) throw new Error('get_related failed');
+const read = await rpc({ jsonrpc: '2.0', id: 6, method: 'resources/read', params: { uri: 'occ://summary' } }, session);
 if (!read.json.result.contents[0].text.includes('Open Care Commons')) throw new Error('resource read failed');
-console.log(`MCP smoke test passed: ${tools.json.result.tools.length} tools, ${hits.length} search hits, session ${session.slice(0, 8)}.`);
+const api = await worker.fetch(new Request('https://example.com/api/search?q=patient%20experience&limit=3'), {}, {});
+if (api.status !== 200) throw new Error('api search failed');
+const apiJson = await api.json();
+if (!apiJson.results?.length) throw new Error('api search returned no results');
 
 const health = await worker.fetch(new Request('https://example.com/health'), {}, {});
 if (health.status !== 200) throw new Error('health failed');
@@ -36,4 +64,4 @@ if (!(sseRes.headers.get('Content-Type') || '').includes('text/event-stream')) t
 const sseText = await sseRes.text();
 if (!sseText.includes('event: message') || !sseText.includes('occ-knowledge')) throw new Error('SSE payload failed');
 
-console.log('MCP SSE and health checks passed.');
+console.log(`MCP smoke test passed: ${tools.json.result.tools.length} tools, ${hits.length} search hits, related ${related.json.result.structuredContent.nodes.length} nodes, API search ${apiJson.results.length}.`);

@@ -1,0 +1,43 @@
+{
+  "name": "Open Care Commons",
+  "url": "https://mgifford.github.io/occ/",
+  "mcp": "https://occ-mcp.mike-gifford.workers.dev/mcp",
+  "manifest": {
+    "schema_version": "1.0",
+    "snapshot": "2026-12-05",
+    "source_commit": "f18c1dd",
+    "generated_from": [
+      "data/blocks.json",
+      "data/journeys.json",
+      "data/research.json",
+      "data/requirements.json",
+      "data/gaps.json",
+      "data/software.json",
+      "data/software-health.json",
+      "data/dpg-status.json",
+      "data/vocabulary.json"
+    ],
+    "counts": {
+      "blocks": 30,
+      "journeys": 14,
+      "research": 10,
+      "requirements": 41,
+      "gaps": 22,
+      "software": 47
+    },
+    "relationships": 966,
+    "review_status": {
+      "proposed": 7,
+      "reviewed": 3
+    },
+    "known_limitations": [
+      "Lexical search only; no embeddings or semantic inference.",
+      "Relationships are explicit source fields or clearly labelled inferred links.",
+      "Research review status does not mean every claim was independently verified.",
+      "The OCC draft is not a validated clinical architecture.",
+      "Some research records synthesise multiple publications but expose only one canonical source URL; claim-level source mapping remains incomplete."
+    ],
+    "orphaned_references": []
+  },
+  "note": "Independent discussion draft. Lexical search is not clinical validation."
+}

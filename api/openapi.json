@@ -1,0 +1,72 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "OCC knowledge API",
+    "version": "1.0",
+    "description": "Static, read-only knowledge endpoints. The dynamic search endpoint is served by the OCC MCP Worker."
+  },
+  "servers": [
+    {
+      "url": "https://mgifford.github.io/occ"
+    },
+    {
+      "url": "https://occ-mcp.mike-gifford.workers.dev"
+    }
+  ],
+  "paths": {
+    "/api/summary.json": {
+      "get": {
+        "summary": "Collection counts and knowledge manifest"
+      }
+    },
+    "/api/journeys.json": {
+      "get": {
+        "summary": "Design-scenario journeys"
+      }
+    },
+    "/api/research.json": {
+      "get": {
+        "summary": "Patient-experience research records with limits"
+      }
+    },
+    "/api/requirements.json": {
+      "get": {
+        "summary": "OCC requirements"
+      }
+    },
+    "/api/gaps.json": {
+      "get": {
+        "summary": "Gap register"
+      }
+    },
+    "/api/related.json": {
+      "get": {
+        "summary": "Knowledge graph nodes and typed edges"
+      }
+    },
+    "/api/search-index.json": {
+      "get": {
+        "summary": "Documents and vocabulary for client-side lexical search"
+      }
+    },
+    "/api/tools.json": {
+      "get": {
+        "summary": "MCP endpoint and canonical tool descriptions"
+      }
+    },
+    "/api/search": {
+      "get": {
+        "summary": "Dynamic search served by the Worker; q, kind, limit parameters"
+      }
+    }
+  },
+  "components": {
+    "securitySchemes": {
+      "none": {
+        "type": "apiKey",
+        "in": "header",
+        "name": "X-Public-Read-Only"
+      }
+    }
+  }
+}

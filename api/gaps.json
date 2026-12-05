@@ -1,0 +1,315 @@
+{
+  "schema_version": "1.0",
+  "snapshot": "2026-12-05",
+  "collection": "gaps",
+  "items": [
+    {
+      "id": "gaps:G01",
+      "key": "G01",
+      "collection": "gaps",
+      "title": "Portable clinical workspaces",
+      "url": "gaps.html#G01",
+      "fields": {
+        "why": "Clinical teams should be able to adapt their tools without hiring a new application developer for every change.",
+        "deliverable": "A versioned configuration package for templates, accessible forms, queries, workflow, translations and validation evidence; import/export in two runtimes.",
+        "proof": "Two teams configure different views against the same clinical model and can transfer one package without data loss.",
+        "priority": "First demonstrator",
+        "blocks": "workspace models"
+      }
+    },
+    {
+      "id": "gaps:G02",
+      "key": "G02",
+      "collection": "gaps",
+      "title": "Substitution of openEHR repository implementations",
+      "url": "gaps.html#G02",
+      "fields": {
+        "why": "Repository products must be replaceable without replacing the required openEHR information architecture or losing clinical meaning, provenance or history.",
+        "deliverable": "Pinned openEHR profile, synthetic fixtures, common query suite, documented migration/rollback procedure and independent test runner.",
+        "proof": "A second repository serves the required clinical workflow with preserved identifiers, versions and provenance.",
+        "priority": "First demonstrator",
+        "blocks": "lhr"
+      }
+    },
+    {
+      "id": "gaps:G03",
+      "key": "G03",
+      "collection": "gaps",
+      "title": "Shared semantic mapping commons",
+      "url": "gaps.html#G03",
+      "fields": {
+        "why": "FHIR exchange and SNOMED CT terminology must complement the authoritative openEHR record. Mapping is not automatic equivalence.",
+        "deliverable": "Clinically governed mappings between openEHR, FHIR, SNOMED CT, classifications and aggregate indicators, with explicit loss, provenance, reviewer, approval and a shared place to publish non-restricted mappings.",
+        "proof": "Blood pressure, observations and referrals retain required meaning across approved exchange profiles.",
+        "priority": "First demonstrator",
+        "blocks": "mapping exchange models"
+      }
+    },
+    {
+      "id": "gaps:G04",
+      "key": "G04",
+      "collection": "gaps",
+      "title": "Federated authority and clinical access",
+      "url": "gaps.html#G04",
+      "fields": {
+        "why": "Data residency and identity login alone do not establish purpose-specific permission or collective authority.",
+        "deliverable": "Cross-domain trust agreements, local policy enforcement, identifier matching, auditable decisions and emergency procedures.",
+        "proof": "Two independently governed services allow a justified referral and deny unapproved access; neither gains unrestricted access.",
+        "priority": "First demonstrator",
+        "blocks": "identity registry lhr"
+      }
+    },
+    {
+      "id": "gaps:G05",
+      "key": "G05",
+      "collection": "gaps",
+      "title": "Accessible and multilingual authoring",
+      "url": "gaps.html#G05",
+      "fields": {
+        "why": "Clinical staff and patients must be able to participate in their own language and with assistive technology.",
+        "deliverable": "WCAG 2.2 AA target, ATAG-informed authoring, localized strings, reviewed terminology and human evaluation in relevant languages.",
+        "proof": "Disabled users and clinical reviewers complete representative authoring and care workflows in at least two languages.",
+        "priority": "First demonstrator",
+        "blocks": "workspace models terminology"
+      }
+    },
+    {
+      "id": "gaps:G06",
+      "key": "G06",
+      "collection": "gaps",
+      "title": "Offline and community care",
+      "url": "gaps.html#G06",
+      "fields": {
+        "why": "Remote communities cannot depend on uninterrupted network connectivity or a single national identity service.",
+        "deliverable": "Local identity, encrypted offline capture, conflict resolution and recovery profiles co-designed with a participating community.",
+        "proof": "A synthetic home visit survives interruption, duplicate submissions and a controlled merge without silent loss.",
+        "priority": "Early extension",
+        "blocks": "offline registry"
+      }
+    },
+    {
+      "id": "gaps:G07",
+      "key": "G07",
+      "collection": "gaps",
+      "title": "Independent assurance and evidence registry",
+      "url": "gaps.html#G07",
+      "fields": {
+        "why": "Procurement must distinguish self-claims, interface tests, independent clinical review and production evidence.",
+        "deliverable": "Versioned requirement IDs, test cases, signed or integrity-checked result bundles, documented limitations and supplier exit tests.",
+        "proof": "A second team reproduces results and identifies incompatible versions; no generic certification claims.",
+        "priority": "First demonstrator",
+        "blocks": "lhr exchange identity workspace ai"
+      }
+    },
+    {
+      "id": "gaps:G08",
+      "key": "G08",
+      "collection": "gaps",
+      "title": "Sovereign, evidence-grounded AI",
+      "url": "gaps.html#G08",
+      "fields": {
+        "why": "AI should not become an indispensable intermediary or an unauthorized consumer of clinical information.",
+        "deliverable": "Read-only default tools, purpose-scoped authorization, structured source evidence, abstention, prompt-injection tests and optional local inference.",
+        "proof": "Swap runtime/model, compare bounded task results, block unauthorized calls, and complete the same workflow with AI disabled.",
+        "priority": "Early extension",
+        "blocks": "ai models"
+      }
+    },
+    {
+      "id": "gaps:G09",
+      "key": "G09",
+      "collection": "gaps",
+      "title": "Institutional readiness and sustainable procurement",
+      "url": "gaps.html#G09",
+      "fields": {
+        "why": "Choice is not practical if the institution cannot finance integration, oversee safety or change supplier.",
+        "deliverable": "Public architecture ownership, modular contract lots, funded upstream contribution, readiness gates and quarterly vendor evidence reviews.",
+        "proof": "Independent qualified staff can reproduce deployment, maintain assets and execute a contractual exit exercise.",
+        "priority": "First demonstrator",
+        "blocks": "lhr workspace exchange"
+      }
+    },
+    {
+      "id": "gaps:G10",
+      "key": "G10",
+      "collection": "gaps",
+      "title": "Governed reporting and local law",
+      "url": "gaps.html#G10",
+      "fields": {
+        "why": "Reporting obligations and permitted secondary use vary by jurisdiction; community approval may also be required.",
+        "deliverable": "Versioned local policy packages and indicator definitions, disclosure controls, community protocols and human legal review.",
+        "proof": "Run approved aggregate queries while rejecting disallowed uses and verifying applicable policy versions.",
+        "priority": "Early extension",
+        "blocks": "population benefits identity"
+      }
+    },
+    {
+      "id": "gaps:G11",
+      "key": "G11",
+      "collection": "gaps",
+      "title": "Terminology access and portability",
+      "url": "gaps.html#G11",
+      "fields": {
+        "why": "Open-source terminology servers do not confer SNOMED CT content rights. GPS exposes identifiers and names but not relationships or hierarchies; national editions, translations and licensing fees differ by territory and change over time.",
+        "deliverable": "A jurisdiction-specific terminology plan covering edition and territory, licensed access, GPS limits, approved value sets, bindings, national extensions, other code systems, server operations, offline fallback and mapping governance.",
+        "proof": "Two candidate services are compared on the same authorized edition and value sets, or the comparison is documented as inconclusive; clinical and licensing approval are recorded; restricted content is not published without permission.",
+        "priority": "Implementation prerequisite",
+        "blocks": "terminology models mapping"
+      }
+    },
+    {
+      "id": "gaps:G12",
+      "key": "G12",
+      "collection": "gaps",
+      "title": "No identified implementation for five GovStack blocks",
+      "url": "gaps.html#G12",
+      "fields": {
+        "why": "The OCC software scan found no reusable open implementation for these blocks, so deployments currently depend on bespoke or supplier-specific work.",
+        "deliverable": "A targeted market scan and, where suitable, candidate records with verified licences and health-specific profiles for e-signature, messaging, registration, scheduling and wallet.",
+        "proof": "Each block has at least one candidate with a verified licence, a documented healthcare application and a coverage limitation, or a recorded decision that no candidate is suitable.",
+        "priority": "Implementation prerequisite",
+        "blocks": "govstack-esignature govstack-messaging govstack-registration govstack-scheduler govstack-wallet"
+      }
+    },
+    {
+      "id": "gaps:G13",
+      "key": "G13",
+      "collection": "gaps",
+      "title": "GovStack specification versions and maturity are unverified",
+      "url": "gaps.html#G13",
+      "fields": {
+        "why": "GovStack publishes an unversioned current page and named variant paths, but no machine-readable per-block version, publication date or maturity manifest was found on 2026-12-04. OCC therefore cannot claim a precise specification version.",
+        "deliverable": "A GovStack-published version manifest or explicit version statement per block. Until then, OCC pins the current page at a checked_at date and lists the published variant paths.",
+        "proof": "Either each block records a verified version, date and maturity, or GovStack confirms that the unversioned current page is authoritative, with a review date.",
+        "priority": "First demonstrator",
+        "blocks": "govstack-cloud-infrastructure govstack-consent govstack-registries govstack-emarketplace govstack-esignature govstack-gis govstack-identity govstack-information-mediator govstack-messaging govstack-payments govstack-registration govstack-scheduler govstack-wallet govstack-workflow"
+      }
+    },
+    {
+      "id": "gaps:G14",
+      "key": "G14",
+      "collection": "gaps",
+      "title": "Unresolved licensing evidence parked for eight records",
+      "url": "gaps.html#G14",
+      "fields": {
+        "why": "Unknown licensing prevents open-source classification and may hide commercial editions, content restrictions or source-available terms.",
+        "deliverable": "A verified licence per record, or a dated backlog entry naming what was checked and the next action. Do not infer a licence from a repository badge.",
+        "proof": "Each unknown record has a dated backlog entry and remains outside the verified open-source filter; no record is removed without a recorded reason.",
+        "priority": "Implementation prerequisite",
+        "blocks": "lhr exchange terminology population benefits products"
+      }
+    },
+    {
+      "id": "gaps:G15",
+      "key": "G15",
+      "collection": "gaps",
+      "title": "Referral accountability and visible status",
+      "url": "gaps.html#G15",
+      "fields": {
+        "why": "A referral can be sent successfully and still be lost, unowned or invisible to the patient.",
+        "deliverable": "Referrals with an accountable owner, traceable status, escalation route and return of information.",
+        "proof": "End-to-end referral test including no-response escalation.",
+        "priority": "Implementation prerequisite",
+        "blocks": "workflow exchange lhr"
+      }
+    },
+    {
+      "id": "gaps:G16",
+      "key": "G16",
+      "collection": "gaps",
+      "title": "Result follow-up and understandable presentation",
+      "url": "gaps.html#G16",
+      "fields": {
+        "why": "A result in a portal does not show whether a clinician reviewed it or who acts next.",
+        "deliverable": "Review status, plain-language presentation, contact route and correction handling.",
+        "proof": "Result usability test with patients; critical-result escalation exercise.",
+        "priority": "Implementation prerequisite",
+        "blocks": "lhr workspace terminology"
+      }
+    },
+    {
+      "id": "gaps:G17",
+      "key": "G17",
+      "collection": "gaps",
+      "title": "Caregiver delegation and revocation",
+      "url": "gaps.html#G17",
+      "fields": {
+        "why": "Sharing credentials is unsafe; proxy access must be scoped, lawful and revocable.",
+        "deliverable": "Separate proxy identity, granular scope, expiry, revocation and transition for children.",
+        "proof": "Proxy access test including coercion and unauthorised denial.",
+        "priority": "Implementation prerequisite",
+        "blocks": "govstack-consent identity"
+      }
+    },
+    {
+      "id": "gaps:G18",
+      "key": "G18",
+      "collection": "gaps",
+      "title": "Patient and caregiver burden",
+      "url": "gaps.html#G18",
+      "fields": {
+        "why": "Digital tools can move work to patients and caregivers rather than reducing it.",
+        "deliverable": "A burden baseline covering time, steps, cost, anxiety and accessibility.",
+        "proof": "Measured before/after comparison for intake, referral and results.",
+        "priority": "First demonstrator",
+        "blocks": "workspace offline exchange"
+      }
+    },
+    {
+      "id": "gaps:G19",
+      "key": "G19",
+      "collection": "gaps",
+      "title": "Correction and access transparency",
+      "url": "gaps.html#G19",
+      "fields": {
+        "why": "People need to correct errors and see who accessed their information.",
+        "deliverable": "Traceable correction requests and an access-history view.",
+        "proof": "Correction and access-history workflow test.",
+        "priority": "Implementation prerequisite",
+        "blocks": "lhr govstack-consent"
+      }
+    },
+    {
+      "id": "gaps:G20",
+      "key": "G20",
+      "collection": "gaps",
+      "title": "Patient-reported information and channel equivalence",
+      "url": "gaps.html#G20",
+      "fields": {
+        "why": "Patient-reported data collected through self-report, assisted or offline channels may not be equivalent or comparable.",
+        "deliverable": "A governed model, provenance for collection method and language, and evidence about channel differences.",
+        "proof": "Same instrument captured through two channels, with provenance and a documented equivalence position.",
+        "priority": "First demonstrator",
+        "blocks": "lhr terminology workspace"
+      }
+    },
+    {
+      "id": "gaps:G21",
+      "key": "G21",
+      "collection": "gaps",
+      "title": "Correction propagation and outstanding actions",
+      "url": "gaps.html#G21",
+      "fields": {
+        "why": "A corrected record may remain stale in downstream summaries and outstanding clinical actions can be lost during replacement.",
+        "deliverable": "Correction propagation rules, accountable owners and reconciliation of outstanding actions across systems.",
+        "proof": "Corrected result reaches recipients; an outstanding referral survives component replacement.",
+        "priority": "Implementation prerequisite",
+        "blocks": "lhr exchange workflow"
+      }
+    },
+    {
+      "id": "gaps:G22",
+      "key": "G22",
+      "collection": "gaps",
+      "title": "Clinically led design and national public-health alignment",
+      "url": "gaps.html#G22",
+      "fields": {
+        "why": "Clinicians often record data designed for reporting, then work around it; public-health indicators are hard to trace to clinical definitions.",
+        "deliverable": "Clinical design method, clinically defined minimum data set, handover tests, national governance model and indicator reconciliation.",
+        "proof": "Handover simulation and data-quality audit; indicator traceable to a clinical definition; duplicate entry measured before and after.",
+        "priority": "First demonstrator",
+        "blocks": "lhr population mapping"
+      }
+    }
+  ]
+}
