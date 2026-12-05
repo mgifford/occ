@@ -570,13 +570,10 @@ def software_card(s):
         if m.get('last_commit'):
             bits.append(f"last commit {e(str(m['last_commit'])[:10])}")
         health_html = '<p class="health-line">' + ' · '.join(bits) + '</p>'
-        band_class = re.sub(r'[^a-z0-9]+', '-', str(health['band']).lower()).strip('-') or 'unknown'
+        band_class = str(health['band']).lower().replace(' ', '-')
         badge_html = (
-            f'<span class="nutrition-badge nutrition-{e(band_class)}" aria-hidden="true">'
-            f'<span class="nutrition-kicker">Nutrition</span>'
-            f'<span class="nutrition-score">{e(str(health["score"]))}</span>'
-            f'<span class="nutrition-max">/100</span>'
-            f'<span class="nutrition-band">{e(health["band"])}</span></span>')
+            f'<span class="health-score nutrition-badge {e(band_class)}" aria-hidden="true">'
+            f'{e(str(health["score"]))}/100 · {e(health["band"])}</span>')
     else:
         reason = health.get('reason') if health else None
         label = ('specification resource; no repository expected' if reason == 'specification-resource'
@@ -584,21 +581,31 @@ def software_card(s):
                  else 'metadata unavailable')
         health_html = f'<p class="health-line small">Nutrition label: {label}.</p>'
     if dpg.get('status') == 'registered':
-        dpg_html = f'<p class="health-line small"><a href="{dpg["dpg_url"]}">Registered DPG</a> · checked {e(DPG["checked_at"])}</p>'
+        dpg_html = (
+            f'<p class="health-line small"><a href="{dpg["dpg_url"]}">Registered DPG</a>'
+            f' · checked {e(DPG["checked_at"])}</p>')
+        dpg_tag = (
+            f'<a class="tag dpg" href="{e(dpg["dpg_url"])}" target="_blank" rel="noopener" '
+            'aria-label="DPG: registered Digital Public Good; opens the registry entry in a new tab">DPG</a>')
     elif dpg.get('status') == 'not-found':
-        dpg_html = f'<p class="health-line small">Not found in the DPG registry · checked {e(DPG["checked_at"])}</p>'
+        dpg_html = (
+            f'<p class="health-line small">Not found in the DPG registry'
+            f' · checked {e(DPG["checked_at"])}</p>')
+        dpg_tag = ''
     else:
         dpg_html = '<p class="health-line small">DPG status: unknown</p>'
+        dpg_tag = ''
     return (f'<article class="card block-card software-card" id="{s["id"]}" data-licence="{lic["classification"]}" data-kind="{s["kind"]}" data-role="{ROLE_BY_KIND.get(s["kind"],"other")}" data-dpg="{DPG_BY_ID.get(s["id"],{}).get("status","unknown")}">'
             f'<p class="statusline"><span class="tag neutral">{e(s["kind"])}</span><span class="tag neutral">{e(ROLE_BY_KIND.get(s["kind"], "other"))}</span>'
-            f'<span class="tag gap">{e(lic["classification"])}</span>' + ('<span class="tag dpg">DPG</span>' if DPG_BY_ID.get(s['id'],{}).get('status')=='registered' else '') + '</p>'
+            f'<span class="tag gap">{e(lic["classification"])}</span>' + dpg_tag + '</p>'
             f'<h3 class="card-title">{e(s["name"])}</h3><p>{e(s["summary"])}</p>'
             f'<p class="small">Licence: {e(spdx)} · Review: {e(s["review"]["status"])}</p>'
             + health_html + dpg_html +
             f'<div class="details"><h4>Building blocks supported</h4><ul class="candidates">{impl}</ul>'
             f'{std_html}{repos_html}'
             f'<h4>Limitations</h4><ul class="candidates">{limits}</ul>'
-            f'<h4>Homepage</h4><p class="small">{link(s["homepage"], s["homepage"])}</p></div></article>')
+            f'<h4>Homepage</h4><p class="small">{link(s["homepage"], s["homepage"])}</p></div>'
+            + badge_html + '</article>')
 
 software_cards = [software_card(s) for s in SOFTWARE]
 kinds = [k for k in KIND_ORDER if any(s['kind'] == k for s in SOFTWARE)]
