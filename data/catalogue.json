@@ -3257,7 +3257,7 @@
       "id": "diia-engine",
       "name": "Diia.engine",
       "kind": "application",
-      "summary": "Government registries, registration and workflow platform; GovStack candidate fit-gap assessment (2023) is third-party, not an OCC evaluation.",
+      "summary": "Government registries, registration and workflow platform (not the Diia mobile app); GovStack candidate fit-gap assessment (2023) is third-party, not an OCC evaluation.",
       "homepage": "https://diia-engine.github.io/diia-engine-documentation/",
       "repositories": [],
       "licensing": {
@@ -3356,6 +3356,10 @@
           "role": "architecture repository"
         },
         {
+          "url": "https://github.com/diia-open-source",
+          "role": "related Diia app source, not the engine"
+        },
+        {
           "url": "https://govstack-global.atlassian.net/wiki/spaces/GH/pages/235536385/Compliance+Evaluation+Platform+of+Registries+Diia.engine",
           "role": "third-party compliance evaluation"
         },
@@ -3368,11 +3372,13 @@
         "status": "pending",
         "reviewed_at": "2026-12-04",
         "limitations": [
+          "The Diia app (diia-open-source, EUPL-1.2) is a separate codebase and licence from the Diia.engine platform assessed here.",
           "Licence not verified for a complete official engine distribution; component repositories are mostly Apache-2.0.",
           "OCC conformance has not been evaluated.",
           "No consolidated official engine repository was identified; documentation and architecture repositories exist.",
           "GovStack candidate fit-gap is third-party evidence, not OCC independent verification.",
-          "Parked with dated evidence in docs/software/licence-backlog.md (2026-12-04)."
+          "Parked with dated evidence in docs/software/licence-backlog.md (2026-12-04).",
+          "Diia.engine component repositories are mostly Apache-2.0; no EUPL licence was detected in the checked engine sample."
         ]
       }
     },
