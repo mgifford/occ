@@ -2,7 +2,7 @@
 """Generate a dependency-free static website from reviewed editorial content and JSON."""
 from pathlib import Path
 import json
-from html import escape as e
+from html import escape as e, unescape as unescape_html
 import re
 from knowledge import build_knowledge
 
@@ -124,9 +124,33 @@ def card(title,body,idx=None,cls=''):
     return f'<article class="card {cls}">{f"<p class=card-index>{e(idx)}</p>" if idx else ""}<h3>{title}</h3>{body}</article>'
 def grid(items,cls=''): return f'<div class="grid {cls}">{"".join(items)}</div>'
 def slugify_heading(title):
-    plain = re.sub(r'<[^>]+>', '', title)
+    plain = unescape_html(re.sub(r'<[^>]+>', '', title))
     plain = re.sub(r'[^a-z0-9]+', '-', plain.lower()).strip('-')
     return plain
+
+def add_h3_permalinks(body):
+    used = set(re.findall(r'\bid="([^"]+)"', body))
+    def repl(match):
+        attrs, inner = match.group(1), match.group(2)
+        plain = unescape_html(re.sub(r'<[^>]+>', '', inner)).strip()
+        if not plain:
+            return match.group(0)
+        existing = re.search(r'\bid="([^"]+)"', attrs)
+        if existing:
+            hid = existing.group(1)
+        else:
+            base = slugify_heading(inner)[:80].strip('-') or 'section'
+            hid = base
+            n = 2
+            while hid in used:
+                hid = f'{base}-{n}'; n += 1
+            used.add(hid)
+            attrs += f' id="{e(hid, quote=True)}"'
+        label = plain if len(plain) <= 100 else plain[:97].rstrip() + '…'
+        return (f'<div class="heading-row heading-row-h3"><h3{attrs}>{inner}</h3>'
+                f'<a class="heading-permalink heading-permalink-h3" href="#{e(hid, quote=True)}">'
+                f'<span aria-hidden="true">#</span><span class="sr-only">Permalink to {e(label)}</span></a></div>')
+    return re.sub(r'<h3([^>]*)>(.*?)</h3>', repl, body, flags=re.S)
 
 def section(title, body, intro='', cls='', ident=''):
     section_id = ident or (slugify_heading(title) if title else '')
@@ -220,6 +244,7 @@ THEME_SELECTOR = """<div id="theme-selector" role="group" aria-label="Colour the
 
 def page(file,title,desc,body,js=False):
     base = '../' * file.count('/')
+    body = add_h3_permalinks(body)
     body = re.sub(r'<div class="tablewrap">',
                   '<div class="tablewrap" tabindex="0" role="region" aria-label="Scrollable table">',
                   body)

@@ -2,7 +2,7 @@
   "manifest": {
     "schema_version": "1.0",
     "snapshot": "2026-12-05",
-    "source_commit": "3773c0d",
+    "source_commit": "fa3bb73",
     "generated_from": [
       "data/blocks.json",
       "data/journeys.json",

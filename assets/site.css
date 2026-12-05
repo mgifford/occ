@@ -331,3 +331,5 @@ html { scroll-padding-block-start: 1.5rem; }
 .journey-pager a[rel="next"] { margin-inline-start: auto; text-align: end; }
 @media (max-width: 600px) { .journey-pager { align-items: flex-start; } .journey-pager a[rel="next"] { margin-inline-start: 0; } }
 .tablewrap:focus-visible { outline: 3px solid var(--focus); outline-offset: 3px; }
+.heading-row-h3 { gap: .2rem; }
+.heading-permalink-h3 { min-width: 36px; min-height: 36px; font-size: .95rem; opacity: .5; }
