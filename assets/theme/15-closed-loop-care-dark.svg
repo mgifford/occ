@@ -1,0 +1,88 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 640" width="1000" height="640" role="img" aria-labelledby="cl-title" aria-describedby="cl-desc" lang="en" xml:lang="en">
+<title id="cl-title">Closed-loop care: delivery is not follow-up</title>
+<desc id="cl-desc">Six stages for a referral or result: transmitted, received, reviewed, responsibility accepted, action completed and patient informed. Each needs an owner, time, status and escalation. A successful API call only establishes transmission; it does not establish that care happened.</desc>
+<style>
+  .cl-bg{fill:#f7f8f4}.cl-card{fill:#ffffff;stroke:#8eb8a9}.cl-ink{fill:#142f39}.cl-muted{fill:#435e68}
+  .cl-accent{fill:#d6ed9a;stroke:#7d9c3f}.cl-warn{fill:#fff0ce;stroke:#c9a53d}.cl-line{stroke:#006c63}.cl-arrow{fill:#006c63}
+  @media all{
+    .cl-bg{fill:#0f171a}.cl-card{fill:#182327;stroke:#4f6b70}.cl-ink{fill:#e8f0ed}
+    .cl-muted{fill:#b6c7c2}.cl-accent{fill:#2f4a1f;stroke:#9ab86a}.cl-warn{fill:#3a2f18;stroke:#b99a48}
+    .cl-line{stroke:#6fd0c1}.cl-arrow{fill:#6fd0c1}
+  }
+  @media (forced-colors: active){
+    .cl-bg,.cl-card,.cl-accent,.cl-warn{fill:Canvas;stroke:CanvasText}.cl-ink,.cl-muted{fill:CanvasText}
+    .cl-line{stroke:CanvasText}.cl-arrow{fill:CanvasText}
+  }
+</style>
+<defs><marker id="cl-arrowhead" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path class="cl-arrow" d="M0 0 L10 5 L0 10 z"/></marker></defs>
+<rect class="cl-bg" x="1" y="1" width="998" height="638" rx="24" stroke="#c6d5d2" stroke-width="2"/>
+<g font-family="system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif">
+<text class="cl-ink" x="40" y="46" font-size="27" font-weight="750">Closed-loop care: delivery is not follow-up</text>
+<text class="cl-muted" x="40" y="76" font-size="15">A referral or result is not complete when the message is sent. It is complete when the action is done and the person knows.</text>
+
+<rect class="cl-card" x="24" y="120" width="150" height="170" rx="10" stroke-width="2"/>
+<text class="cl-ink" x="99" y="150" font-size="15" font-weight="750" text-anchor="middle">1. Transmitted</text>
+<text class="cl-muted" x="99" y="176" font-size="12" text-anchor="middle">message accepted</text>
+<text class="cl-muted" x="99" y="198" font-size="12" text-anchor="middle">by the interface</text>
+<text class="cl-muted" x="99" y="228" font-size="12" text-anchor="middle">proves transport,</text>
+<text class="cl-muted" x="99" y="248" font-size="12" text-anchor="middle">not care</text>
+
+<line class="cl-line" x1="176" y1="205" x2="196" y2="205" stroke-width="3" marker-end="url(#cl-arrowhead)"/>
+
+<rect class="cl-card" x="202" y="120" width="150" height="170" rx="10" stroke-width="2"/>
+<text class="cl-ink" x="277" y="150" font-size="15" font-weight="750" text-anchor="middle">2. Received</text>
+<text class="cl-muted" x="277" y="176" font-size="12" text-anchor="middle">arrived in the</text>
+<text class="cl-muted" x="277" y="198" font-size="12" text-anchor="middle">right service</text>
+<text class="cl-muted" x="277" y="228" font-size="12" text-anchor="middle">acknowledgement</text>
+<text class="cl-muted" x="277" y="248" font-size="12" text-anchor="middle">recorded</text>
+
+<line class="cl-line" x1="354" y1="205" x2="374" y2="205" stroke-width="3" marker-end="url(#cl-arrowhead)"/>
+
+<rect class="cl-card" x="380" y="120" width="150" height="170" rx="10" stroke-width="2"/>
+<text class="cl-ink" x="455" y="150" font-size="15" font-weight="750" text-anchor="middle">3. Reviewed</text>
+<text class="cl-muted" x="455" y="176" font-size="12" text-anchor="middle">a clinician has</text>
+<text class="cl-muted" x="455" y="198" font-size="12" text-anchor="middle">read the result</text>
+<text class="cl-muted" x="455" y="228" font-size="12" text-anchor="middle">reviewer and time</text>
+<text class="cl-muted" x="455" y="248" font-size="12" text-anchor="middle">visible</text>
+
+<line class="cl-line" x1="532" y1="205" x2="552" y2="205" stroke-width="3" marker-end="url(#cl-arrowhead)"/>
+
+<rect class="cl-accent" x="558" y="120" width="150" height="170" rx="10" stroke-width="2"/>
+<text class="cl-ink" x="633" y="150" font-size="15" font-weight="750" text-anchor="middle">4. Accepted</text>
+<text class="cl-muted" x="633" y="176" font-size="12" text-anchor="middle">a named person</text>
+<text class="cl-muted" x="633" y="198" font-size="12" text-anchor="middle">owns the next step</text>
+<text class="cl-muted" x="633" y="228" font-size="12" text-anchor="middle">responsibility is</text>
+<text class="cl-muted" x="633" y="248" font-size="12" text-anchor="middle">explicit</text>
+
+<line class="cl-line" x1="710" y1="205" x2="730" y2="205" stroke-width="3" marker-end="url(#cl-arrowhead)"/>
+
+<rect class="cl-accent" x="736" y="120" width="108" height="170" rx="10" stroke-width="2"/>
+<text class="cl-ink" x="790" y="150" font-size="15" font-weight="750" text-anchor="middle">5. Done</text>
+<text class="cl-muted" x="790" y="176" font-size="12" text-anchor="middle">appointment,</text>
+<text class="cl-muted" x="790" y="198" font-size="12" text-anchor="middle">treatment or</text>
+<text class="cl-muted" x="790" y="220" font-size="12" text-anchor="middle">reconciliation</text>
+<text class="cl-muted" x="790" y="248" font-size="12" text-anchor="middle">completed</text>
+
+<line class="cl-line" x1="846" y1="205" x2="866" y2="205" stroke-width="3" marker-end="url(#cl-arrowhead)"/>
+
+<rect class="cl-warn" x="872" y="120" width="108" height="170" rx="10" stroke-width="2"/>
+<text class="cl-ink" x="926" y="150" font-size="15" font-weight="750" text-anchor="middle">6. Informed</text>
+<text class="cl-muted" x="926" y="176" font-size="12" text-anchor="middle">person knows</text>
+<text class="cl-muted" x="926" y="198" font-size="12" text-anchor="middle">what happened</text>
+<text class="cl-muted" x="926" y="220" font-size="12" text-anchor="middle">and next step</text>
+<text class="cl-muted" x="926" y="248" font-size="12" text-anchor="middle">contact route</text>
+
+<rect class="cl-card" x="24" y="320" width="940" height="86" rx="12" stroke-width="2"/>
+<text class="cl-ink" x="500" y="352" font-size="16" font-weight="700" text-anchor="middle">Successful API delivery establishes only step 1.</text>
+<text class="cl-muted" x="500" y="376" font-size="14" text-anchor="middle">Each later step needs an owner, a timestamp, a visible status and an escalation route.</text>
+<text class="cl-muted" x="500" y="396" font-size="14" text-anchor="middle">A patient-visible status must not require the person to interpret a raw result.</text>
+
+<rect class="cl-warn" x="24" y="426" width="940" height="104" rx="12" stroke-width="2"/>
+<text class="cl-ink" x="500" y="456" font-size="15" font-weight="650" text-anchor="middle">Foreseeable failures</text>
+<text class="cl-ink" x="500" y="480" font-size="13" text-anchor="middle">message delivered but never read · result visible but unreviewed · referral accepted by nobody</text>
+<text class="cl-ink" x="500" y="502" font-size="13" text-anchor="middle">appointment cancelled without notice · corrected result not propagated · patient left to chase</text>
+<text class="cl-muted" x="500" y="522" font-size="13" text-anchor="middle">Escalation and a named human fallback are part of the workflow, not an exception.</text>
+
+<text class="cl-muted" x="500" y="570" font-size="13" text-anchor="middle">Applies to referrals, laboratory and imaging results, medication reconciliation, discharge follow-up and care-plan reviews.</text>
+</g>
+</svg>

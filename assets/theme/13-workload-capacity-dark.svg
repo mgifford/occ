@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 660" width="1000" height="660" role="img" aria-labelledby="wc-title" aria-describedby="wc-desc" lang="en" xml:lang="en">
+<title id="wc-title">Healthcare workload has to fit a person's capacity</title>
+<desc id="wc-desc">On the left, healthcare work: appointments and travel, forms and repeated intake, accounts and passwords, calls and chasing, reconciling information, costs and connectivity. On the right, personal capacity: health and energy, time and caring duties, money, support, skills and language, device and connection. Infrastructure should remove unnecessary work rather than move it to patients and caregivers.</desc>
+<style>
+  .wc-bg{fill:#f7f8f4}.wc-card{fill:#ffffff;stroke:#8eb8a9}.wc-ink{fill:#142f39}.wc-muted{fill:#435e68}
+  .wc-load{fill:#fff0ce;stroke:#c9a53d}.wc-cap{fill:#d6ed9a;stroke:#7d9c3f}.wc-line{stroke:#006c63}
+  @media all{
+    .wc-bg{fill:#0f171a}.wc-card{fill:#182327;stroke:#4f6b70}.wc-ink{fill:#e8f0ed}
+    .wc-muted{fill:#b6c7c2}.wc-load{fill:#3a2f18;stroke:#b99a48}.wc-cap{fill:#2f4a1f;stroke:#9ab86a}.wc-line{stroke:#6fd0c1}
+  }
+  @media (forced-colors: active){
+    .wc-bg,.wc-card,.wc-load,.wc-cap{fill:Canvas;stroke:CanvasText}.wc-ink,.wc-muted{fill:CanvasText}.wc-line{stroke:CanvasText}
+  }
+</style>
+<rect class="wc-bg" x="1" y="1" width="998" height="658" rx="24" stroke="#c6d5d2" stroke-width="2"/>
+<g font-family="system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif">
+<text class="wc-ink" x="40" y="46" font-size="27" font-weight="750">Healthcare work has to fit a person's capacity</text>
+<text class="wc-muted" x="40" y="76" font-size="15">Adding apps and forms can add work. Good infrastructure removes unnecessary work instead of moving it.</text>
+
+<text class="wc-ink" x="245" y="112" font-size="18" font-weight="750" text-anchor="middle">Work the system creates</text>
+<rect class="wc-load" x="40" y="128" width="410" height="54" rx="9" stroke-width="2"/><text class="wc-ink" x="60" y="161" font-size="14">Appointments, travel and waiting</text>
+<rect class="wc-load" x="40" y="192" width="410" height="54" rx="9" stroke-width="2"/><text class="wc-ink" x="60" y="225" font-size="14">Forms and repeated intake</text>
+<rect class="wc-load" x="40" y="256" width="410" height="54" rx="9" stroke-width="2"/><text class="wc-ink" x="60" y="289" font-size="14">Accounts, passwords and recovery</text>
+<rect class="wc-load" x="40" y="320" width="410" height="54" rx="9" stroke-width="2"/><text class="wc-ink" x="60" y="353" font-size="14">Calls, chasing and confirming referrals</text>
+<rect class="wc-load" x="40" y="384" width="410" height="54" rx="9" stroke-width="2"/><text class="wc-ink" x="60" y="417" font-size="14">Reconciling conflicting information</text>
+<rect class="wc-load" x="40" y="448" width="410" height="54" rx="9" stroke-width="2"/><text class="wc-ink" x="60" y="481" font-size="14">Costs, connectivity and devices</text>
+
+<line class="wc-line" x1="500" y1="120" x2="500" y2="520" stroke-width="2" stroke-dasharray="6 6"/>
+
+<text class="wc-ink" x="755" y="112" font-size="18" font-weight="750" text-anchor="middle">What the person has available</text>
+<rect class="wc-cap" x="550" y="128" width="410" height="54" rx="9" stroke-width="2"/><text class="wc-ink" x="570" y="161" font-size="14">Health, energy and fluctuating capacity</text>
+<rect class="wc-cap" x="550" y="192" width="410" height="54" rx="9" stroke-width="2"/><text class="wc-ink" x="570" y="225" font-size="14">Time and caring responsibilities</text>
+<rect class="wc-cap" x="550" y="256" width="410" height="54" rx="9" stroke-width="2"/><text class="wc-ink" x="570" y="289" font-size="14">Money for transport, devices and data</text>
+<rect class="wc-cap" x="550" y="320" width="410" height="54" rx="9" stroke-width="2"/><text class="wc-ink" x="570" y="353" font-size="14">Support from family, friends or workers</text>
+<rect class="wc-cap" x="550" y="384" width="410" height="54" rx="9" stroke-width="2"/><text class="wc-ink" x="570" y="417" font-size="14">Skills, language and confidence</text>
+<rect class="wc-cap" x="550" y="448" width="410" height="54" rx="9" stroke-width="2"/><text class="wc-ink" x="570" y="481" font-size="14">A device, connection and electricity</text>
+
+<rect class="wc-card" x="40" y="528" width="920" height="96" rx="12" stroke-width="2"/>
+<text class="wc-ink" x="500" y="560" font-size="16" font-weight="700" text-anchor="middle">If workload exceeds capacity, care is missed — and the burden falls unevenly.</text>
+<text class="wc-muted" x="500" y="584" font-size="14" text-anchor="middle">Measure time, steps, accounts, cost and anxiety before and after a change.</text>
+<text class="wc-muted" x="500" y="606" font-size="14" text-anchor="middle">An institution saving time is not an improvement if patients or caregivers do more.</text>
+</g>
+</svg>

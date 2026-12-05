@@ -1,0 +1,84 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 815" width="1000" height="815" role="img" aria-labelledby="07-federated-care-title" aria-describedby="07-federated-care-desc" lang="en" xml:lang="en">
+<title id="07-federated-care-title">Share care without surrendering authority</title>
+<desc id="07-federated-care-desc">A person receives care from independently governed primary care, regional hospital and community health organizations. A coordinated, authorized clinical view uses shared standards, trust and exchange. Each organization may operate its own openEHR repository, local applications and governance rules. Authorized exchange does not imply that every participant can access all data, that data must be centralized, or that Indigenous community authority is delegated by another government. Patient access depends on applicable legal and governance arrangements.</desc>
+<defs><marker id="07-federated-care-arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0 L10 5 L0 10 Z" fill="#006c63"/></marker><marker id="07-federated-care-muted" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0 L10 5 L0 10 Z" fill="#435e68"/></marker><marker id="07-federated-care-arr-start" viewBox="0 0 10 10" refX="1" refY="5" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto"><path d="M10 0 L0 5 L10 10 Z" fill="#006c63"/></marker><marker id="07-federated-care-muted-start" viewBox="0 0 10 10" refX="1" refY="5" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto"><path d="M10 0 L0 5 L10 10 Z" fill="#435e68"/></marker></defs>
+<g font-family="system-ui, -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" shape-rendering="geometricPrecision">
+<rect x="1" y="1" width="998" height="813" rx="24" fill="#f7f8f4" stroke="#c6d5d2" stroke-width="2"/>
+<text x="36" y="39" font-size="15" font-weight="800" fill="#00534e" text-anchor="start"><tspan x="36" dy="0">07  /  FEDERATION AND SOVEREIGNTY</tspan></text>
+<text x="36" y="79" font-size="32" font-weight="750" fill="#142f39" text-anchor="start"><tspan x="36" dy="0">Share care without surrendering authority</tspan></text>
+<text x="36" y="111" font-size="19" font-weight="400" fill="#435e68" text-anchor="start"><tspan x="36" dy="0">Common standards connect independent health services; governance remains local.</tspan></text>
+<rect x="255" y="137" width="490" height="76" rx="15" fill="#ffffff" stroke="#c6d5d2" stroke-width="2"/>
+<g transform="translate(274 150) scale(1.0)" fill="none" stroke="#006c63" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+<circle cx="24" cy="12" r="7"/><path d="M10 40v-7c0-7 6-12 14-12s14 5 14 12v7M17 40v-6m14 6v-6"/></g>
+<text x="340" y="165" font-size="25" font-weight="750" fill="#142f39" text-anchor="start"><tspan x="340" dy="0">Person receiving care</tspan></text>
+<text x="340" y="190" font-size="18" font-weight="450" fill="#435e68" text-anchor="start"><tspan x="340" dy="0">Participates in care and decisions</tspan></text>
+<path d="M500 213 L500 239" fill="none" stroke="#006c63" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#07-federated-care-arr)" marker-start="url(#07-federated-care-arr-start)"/>
+<rect x="109" y="249" width="782" height="80" rx="15" fill="#dceee7" stroke="#006c63" stroke-width="2"/>
+<g transform="translate(128 266) scale(0.9375)" fill="none" stroke="#006c63" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+<path d="M24 5 40 11v11c0 10-7 17-16 21C15 39 8 32 8 22V11zM16 24l6 6 11-12"/></g>
+<text x="190" y="279" font-size="25" font-weight="750" fill="#142f39" text-anchor="start"><tspan x="190" dy="0">Authorized longitudinal clinical view</tspan></text>
+<text x="190" y="306" font-size="18" font-weight="450" fill="#435e68" text-anchor="start"><tspan x="190" dy="0">Shared trust, patient matching, purpose and audit</tspan></text>
+<path d="M500 329 L500 352" fill="none" stroke="#006c63" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M181 352 L819 352" fill="none" stroke="#006c63" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M181 352 L181 376" fill="none" stroke="#006c63" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#07-federated-care-arr)"/>
+<path d="M500 352 L500 376" fill="none" stroke="#006c63" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#07-federated-care-arr)"/>
+<path d="M819 352 L819 376" fill="none" stroke="#006c63" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#07-federated-care-arr)"/>
+<rect x="36" y="386" width="290" height="321" rx="14" fill="#ffffff" stroke="#006c63" stroke-width="2" stroke-dasharray="8 5"/>
+<g transform="translate(53 403) scale(0.7916666666666666)" fill="none" stroke="#006c63" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+<circle cx="17" cy="12" r="6"/><circle cx="34" cy="16" r="5"/><path d="M5 39v-6c0-8 5-12 12-12s12 4 12 12v6m1-14c9-1 14 4 14 11v3"/></g>
+<text x="102" y="430" font-size="21" font-weight="750" fill="#142f39" text-anchor="start"><tspan x="102" dy="0">Primary care</tspan></text>
+<text x="53" y="465" font-size="18" font-weight="600" fill="#435e68" text-anchor="start"><tspan x="53" dy="0">Organizational</tspan><tspan x="53" dy="22">governance</tspan></text>
+<rect x="53" y="516" width="256" height="56" rx="8" fill="#e4eef6" stroke="#c6d5d2" stroke-width="2"/>
+<text x="181" y="550" font-size="18" font-weight="700" fill="#1d5272" text-anchor="middle"><tspan x="181" dy="0">Primary care tools</tspan></text>
+<path d="M181 572 L181 591" fill="none" stroke="#006c63" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#07-federated-care-arr)" marker-start="url(#07-federated-care-arr-start)"/>
+<rect x="53" y="601" width="256" height="66" rx="8" fill="#112f3b" stroke="#112f3b" stroke-width="2"/>
+<g transform="translate(65 616) scale(0.7916666666666666)" fill="none" stroke="#d6ed9a" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+<ellipse cx="24" cy="9" rx="18" ry="6"/><path d="M6 9v28c0 8 36 8 36 0V9M6 19c0 8 36 8 36 0M6 28c0 8 36 8 36 0"/></g>
+<text x="117" y="629" font-size="22" font-weight="750" fill="#ffffff" text-anchor="start"><tspan x="117" dy="0">openEHR</tspan></text>
+<text x="117" y="651" font-size="16" font-weight="500" fill="#ffffff" text-anchor="start"><tspan x="117" dy="0">Local record store</tspan></text>
+<text x="181" y="690" font-size="17" font-weight="600" fill="#00534e" text-anchor="middle"><tspan x="181" dy="0">Local access rules</tspan></text>
+<rect x="355" y="386" width="290" height="321" rx="14" fill="#ffffff" stroke="#006c63" stroke-width="2" stroke-dasharray="8 5"/>
+<g transform="translate(372 403) scale(0.7916666666666666)" fill="none" stroke="#006c63" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+<rect x="9" y="8" width="30" height="35" rx="3"/><path d="M24 13v12m-6-6h12M17 43V32h14v11"/></g>
+<text x="421" y="430" font-size="21" font-weight="750" fill="#142f39" text-anchor="start"><tspan x="421" dy="0">Regional hospital</tspan></text>
+<text x="372" y="465" font-size="18" font-weight="600" fill="#435e68" text-anchor="start"><tspan x="372" dy="0">Regional or hospital</tspan><tspan x="372" dy="22">governance</tspan></text>
+<rect x="372" y="516" width="256" height="56" rx="8" fill="#e4eef6" stroke="#c6d5d2" stroke-width="2"/>
+<text x="500" y="550" font-size="18" font-weight="700" fill="#1d5272" text-anchor="middle"><tspan x="500" dy="0">Specialist tools</tspan></text>
+<path d="M500 572 L500 591" fill="none" stroke="#006c63" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#07-federated-care-arr)" marker-start="url(#07-federated-care-arr-start)"/>
+<rect x="372" y="601" width="256" height="66" rx="8" fill="#112f3b" stroke="#112f3b" stroke-width="2"/>
+<g transform="translate(384 616) scale(0.7916666666666666)" fill="none" stroke="#d6ed9a" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+<ellipse cx="24" cy="9" rx="18" ry="6"/><path d="M6 9v28c0 8 36 8 36 0V9M6 19c0 8 36 8 36 0M6 28c0 8 36 8 36 0"/></g>
+<text x="436" y="629" font-size="22" font-weight="750" fill="#ffffff" text-anchor="start"><tspan x="436" dy="0">openEHR</tspan></text>
+<text x="436" y="651" font-size="16" font-weight="500" fill="#ffffff" text-anchor="start"><tspan x="436" dy="0">Local record store</tspan></text>
+<text x="500" y="690" font-size="17" font-weight="600" fill="#00534e" text-anchor="middle"><tspan x="500" dy="0">Local access rules</tspan></text>
+<rect x="674" y="386" width="290" height="321" rx="14" fill="#ffffff" stroke="#006c63" stroke-width="2" stroke-dasharray="8 5"/>
+<g transform="translate(691 403) scale(0.7916666666666666)" fill="none" stroke="#006c63" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+<path d="M5 22 24 6l19 16M10 20v22h28V20M20 42V29h8v13"/><path d="M24 18v7m-3.5-3.5h7"/></g>
+<text x="740" y="430" font-size="21" font-weight="750" fill="#142f39" text-anchor="start"><tspan x="740" dy="0">Community service</tspan></text>
+<text x="691" y="465" font-size="18" font-weight="600" fill="#435e68" text-anchor="start"><tspan x="691" dy="0">Community-defined</tspan><tspan x="691" dy="22">authority</tspan></text>
+<rect x="691" y="516" width="256" height="56" rx="8" fill="#e4eef6" stroke="#c6d5d2" stroke-width="2"/>
+<text x="819" y="550" font-size="18" font-weight="700" fill="#1d5272" text-anchor="middle"><tspan x="819" dy="0">Community care tools</tspan></text>
+<path d="M819 572 L819 591" fill="none" stroke="#006c63" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#07-federated-care-arr)" marker-start="url(#07-federated-care-arr-start)"/>
+<rect x="691" y="601" width="256" height="66" rx="8" fill="#112f3b" stroke="#112f3b" stroke-width="2"/>
+<g transform="translate(703 616) scale(0.7916666666666666)" fill="none" stroke="#d6ed9a" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+<ellipse cx="24" cy="9" rx="18" ry="6"/><path d="M6 9v28c0 8 36 8 36 0V9M6 19c0 8 36 8 36 0M6 28c0 8 36 8 36 0"/></g>
+<text x="755" y="629" font-size="22" font-weight="750" fill="#ffffff" text-anchor="start"><tspan x="755" dy="0">openEHR</tspan></text>
+<text x="755" y="651" font-size="16" font-weight="500" fill="#ffffff" text-anchor="start"><tspan x="755" dy="0">Local record store</tspan></text>
+<text x="819" y="690" font-size="17" font-weight="600" fill="#00534e" text-anchor="middle"><tspan x="819" dy="0">Local access rules</tspan></text>
+<text x="500" y="741" font-size="19" font-weight="650" fill="#00534e" text-anchor="middle"><tspan x="500" dy="0">Shared interfaces and terminology  •  Separate custody where appropriate</tspan></text>
+<path d="M36 769 L964 769" fill="none" stroke="#c6d5d2" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="36" y="794" font-size="13" font-weight="750" fill="#00534e" text-anchor="start"><tspan x="36" dy="0">OCC  /  DISCUSSION DRAFT</tspan></text>
+<text x="964" y="794" font-size="13" font-weight="500" fill="#435e68" text-anchor="end"><tspan x="964" dy="0">Conceptual federation; all exchange is subject to authorization.</tspan></text>
+</g>
+<style>
+  /* OCC theme: self-theming SVG for dark and forced-colors modes. */
+  
+  @media (forced-colors: active) {
+    [fill="#f7f8f4"], rect[fill="#ffffff"], [fill="#d6ed9a"], [fill="#fff0ce"],
+    [fill="#dceee7"], [fill="#e4eef6"], [fill="#112f3b"] { fill: Canvas; stroke: CanvasText; }
+    [fill="#142f39"], [fill="#435e68"], [fill="#00534e"], [fill="#1d5272"],
+    [fill="#006c63"], text[fill="#ffffff"], tspan[fill="#ffffff"] { fill: CanvasText; }
+    [stroke="#006c63"], [stroke="#c6d5d2"], [stroke="#8eb8a9"], [stroke="#7d9c3f"], [stroke="#c9a53d"] { stroke: CanvasText; }
+  }
+</style>
+</svg>

@@ -1,0 +1,69 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 780" width="1000" height="780" role="img" aria-labelledby="eco-title" aria-describedby="eco-desc" lang="en" xml:lang="en">
+<title id="eco-title">The person at the centre of care relationships</title>
+<desc id="eco-desc">A person and their goals sit above four care relationships: community care, primary care, specialist care and family or caregivers. Each contributes to an authorised shared clinical view. A note states that every organisation keeps its own record and authority, and that no central database is required.</desc>
+<defs><marker id="eco-arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#006c63"/></marker></defs>
+<rect x="1" y="1" width="998" height="778" rx="24" fill="#f7f8f4" stroke="#c6d5d2" stroke-width="2"/>
+<g font-family="system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif">
+<text x="40" y="52" font-size="28" font-weight="750" fill="#112f3b">The person in the ecosystem</text>
+<text x="40" y="84" font-size="16" fill="#435e68">Care relationships, authorised sharing and local authority. No central database is required.</text>
+
+<rect x="370" y="108" width="260" height="96" rx="14" fill="#d6ed9a" stroke="#7d9c3f" stroke-width="2"/>
+<text x="500" y="142" font-size="21" font-weight="750" fill="#142f39" text-anchor="middle">Person and goals</text>
+<text x="500" y="168" font-size="14" fill="#142f39" text-anchor="middle">needs · preferences · consent</text>
+<text x="500" y="188" font-size="14" fill="#142f39" text-anchor="middle">access and correction rights</text>
+
+<line x1="500" y1="204" x2="155" y2="262" stroke="#006c63" stroke-width="3" marker-end="url(#eco-arrow)"/>
+<line x1="500" y1="204" x2="385" y2="262" stroke="#006c63" stroke-width="3" marker-end="url(#eco-arrow)"/>
+<line x1="500" y1="204" x2="615" y2="262" stroke="#006c63" stroke-width="3" marker-end="url(#eco-arrow)"/>
+<line x1="500" y1="204" x2="845" y2="262" stroke="#006c63" stroke-width="3" marker-end="url(#eco-arrow)"/>
+
+<rect x="55" y="266" width="200" height="104" rx="12" fill="#ffffff" stroke="#8eb8a9" stroke-width="2"/>
+<text x="155" y="298" font-size="17" font-weight="700" fill="#142f39" text-anchor="middle">Community care</text>
+<text x="155" y="322" font-size="13" fill="#435e68" text-anchor="middle">local language and workflows</text>
+<text x="155" y="342" font-size="13" fill="#435e68" text-anchor="middle">offline and assisted care</text>
+
+<rect x="285" y="266" width="200" height="104" rx="12" fill="#ffffff" stroke="#8eb8a9" stroke-width="2"/>
+<text x="385" y="298" font-size="17" font-weight="700" fill="#142f39" text-anchor="middle">Primary care</text>
+<text x="385" y="322" font-size="13" fill="#435e68" text-anchor="middle">continuing relationship</text>
+<text x="385" y="342" font-size="13" fill="#435e68" text-anchor="middle">referrals and follow-up</text>
+
+<rect x="515" y="266" width="200" height="104" rx="12" fill="#ffffff" stroke="#8eb8a9" stroke-width="2"/>
+<text x="615" y="298" font-size="17" font-weight="700" fill="#142f39" text-anchor="middle">Specialist care</text>
+<text x="615" y="322" font-size="13" fill="#435e68" text-anchor="middle">different applications</text>
+<text x="615" y="342" font-size="13" fill="#435e68" text-anchor="middle">shared clinical meaning</text>
+
+<rect x="745" y="266" width="200" height="104" rx="12" fill="#ffffff" stroke="#8eb8a9" stroke-width="2"/>
+<text x="845" y="298" font-size="17" font-weight="700" fill="#142f39" text-anchor="middle">Family and caregivers</text>
+<text x="845" y="322" font-size="13" fill="#435e68" text-anchor="middle">consent and proxy access</text>
+<text x="845" y="342" font-size="13" fill="#435e68" text-anchor="middle">support with daily care</text>
+
+<line x1="155" y1="370" x2="250" y2="444" stroke="#006c63" stroke-width="3" marker-end="url(#eco-arrow)"/>
+<line x1="385" y1="370" x2="420" y2="444" stroke="#006c63" stroke-width="3" marker-end="url(#eco-arrow)"/>
+<line x1="615" y1="370" x2="590" y2="444" stroke="#006c63" stroke-width="3" marker-end="url(#eco-arrow)"/>
+<line x1="845" y1="370" x2="760" y2="444" stroke="#006c63" stroke-width="3" marker-end="url(#eco-arrow)"/>
+
+<rect x="100" y="448" width="800" height="92" rx="14" fill="#112f3b" stroke="#112f3b" stroke-width="2"/>
+<text x="500" y="484" font-size="20" font-weight="750" fill="#ffffff" text-anchor="middle">Authorised shared clinical view</text>
+<text x="500" y="510" font-size="14" fill="#d7e3df" text-anchor="middle">Only what the person permits, for a stated purpose and period</text>
+<text x="500" y="530" font-size="14" fill="#d7e3df" text-anchor="middle">not a central database, not universal access</text>
+
+<rect x="100" y="570" width="800" height="74" rx="12" fill="#ffffff" stroke="#c6d5d2" stroke-width="2"/>
+<text x="500" y="600" font-size="16" font-weight="650" fill="#142f39" text-anchor="middle">Each organisation keeps its own record and governance authority.</text>
+<text x="500" y="624" font-size="14" fill="#435e68" text-anchor="middle">Information is shared through contracts and consent, not pooled by default.</text>
+
+<rect x="40" y="672" width="920" height="66" rx="12" fill="#fff0ce" stroke="#c9a53d" stroke-width="2"/>
+<text x="500" y="702" font-size="15" font-weight="650" fill="#142f39" text-anchor="middle">The person can see who accessed their information and ask for a correction.</text>
+<text x="500" y="724" font-size="14" fill="#142f39" text-anchor="middle">Assisted and offline channels remain available.</text>
+</g>
+<style>
+  /* OCC theme: self-theming SVG for dark and forced-colors modes. */
+  
+  @media (forced-colors: active) {
+    [fill="#f7f8f4"], rect[fill="#ffffff"], [fill="#d6ed9a"], [fill="#fff0ce"],
+    [fill="#dceee7"], [fill="#e4eef6"], [fill="#112f3b"] { fill: Canvas; stroke: CanvasText; }
+    [fill="#142f39"], [fill="#435e68"], [fill="#00534e"], [fill="#1d5272"],
+    [fill="#006c63"], text[fill="#ffffff"], tspan[fill="#ffffff"] { fill: CanvasText; }
+    [stroke="#006c63"], [stroke="#c6d5d2"], [stroke="#8eb8a9"], [stroke="#7d9c3f"], [stroke="#c9a53d"] { stroke: CanvasText; }
+  }
+</style>
+</svg>

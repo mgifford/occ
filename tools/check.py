@@ -61,6 +61,8 @@ for f in svg_assets:
     assert '<title' in text and '<desc' in text, f'{f.name}: missing title or desc'
     assert 'prefers-color-scheme' in text, f'{f.name}: missing dark theme'
     assert 'forced-colors' in text, f'{f.name}: missing forced-colors theme'
+    assert (ROOT/'assets'/'theme'/f'{f.stem}-light.svg').exists(), f'{f.name}: missing light variant'
+    assert (ROOT/'assets'/'theme'/f'{f.stem}-dark.svg').exists(), f'{f.name}: missing dark variant'
 
 from validate_catalogue import validate
 assert validate()

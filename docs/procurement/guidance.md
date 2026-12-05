@@ -69,6 +69,22 @@ Do not accept a catalogue listing, a logo or a self-assessment as a substitute f
 - A single supplier owns the clinical model, the repository and the integration layer.
 - The buyer cannot run an independent test because no fixtures or environment are provided.
 
+## Open contracting
+
+The [Open Contracting Partnership resources](https://www.open-contracting.org/resources/) are a useful
+reference for transparency, disclosure and contract monitoring. Relevant practices include:
+
+- publish contract information across the lifecycle — planning, tender, award, contract, implementation
+  and completion — rather than only the award notice;
+- use the Open Contracting Data Standard (OCDS) where open, comparable contract data is required;
+- disclose ownership, conflicts and subcontracting arrangements where law and policy permit;
+- monitor delivery against the contract, not only the bid;
+- publish red flags, variations and performance evidence so oversight is possible.
+
+OCC does not implement OCDS, does not claim compliance with any open-contracting standard, and is not
+endorsed by the Open Contracting Partnership. Treat the resources as guidance to adapt to local law and
+procurement practice. The OCC requirement and evidence tables above remain the technical core.
+
 ## References
 
 - `adoption.html` and `assurance.html` on the OCC site
@@ -76,3 +92,4 @@ Do not accept a catalogue listing, a logo or a self-assessment as a substitute f
 - `docs/data-format.md` (evidence tiers)
 - `docs/profiles/` (identity, consent, registries, mediation)
 - `docs/exchange/alternatives.md`
+- [Open Contracting Partnership resources](https://www.open-contracting.org/resources/) (external guidance)

@@ -123,8 +123,10 @@ def illus_img(name, eager=False):
     meta = ILLUSTRATION_META[name]
     w, h = _svg_dims(name)
     load = '' if eager else ' loading="lazy" decoding="async"'
+    stem = name[:-4]
     return (f'<img src="assets/illustrations/{name}" alt="{e(meta["alt"],quote=True)}" '
-            f'width="{w}" height="{h}"{load}>')
+            f'width="{w}" height="{h}"{load} data-theme-default="assets/illustrations/{name}" '
+            f'data-theme-light="assets/theme/{stem}-light.svg" data-theme-dark="assets/theme/{stem}-dark.svg">')
 def illus(name, eager=False):
     """Commissioned SVG figure; alt, caption and text equivalent come from data/illustrations.json."""
     meta = ILLUSTRATION_META[name]
@@ -150,16 +152,24 @@ def diagram(name, alt, caption, description):
     head = path.read_text()[:512]
     m = re.search(r'viewBox="0 0 (\d+) (\d+)"', head)
     w, h = m.group(1), m.group(2)
-    return (f'<figure class="occ-illustration"><img src="assets/diagrams/{name}" alt="{e(alt, quote=True)}" width="{w}" height="{h}">'
+    stem = name[:-4]
+    return (f'<figure class="occ-illustration"><img src="assets/diagrams/{name}" alt="{e(alt, quote=True)}" width="{w}" height="{h}" data-theme-default="assets/diagrams/{name}" data-theme-light="assets/theme/{stem}-light.svg" data-theme-dark="assets/theme/{stem}-dark.svg">'
             f'<figcaption>{e(caption)} <a href="assets/diagrams/{name}">Open the full-size diagram (SVG)</a></figcaption>'
             f'<details><summary>Text description of this diagram</summary><p>{e(description)}</p></details></figure>')
 
 def callout(body,warning=False): return f'<div class="callout{" warning" if warning else ""}">{body}</div>'
 def head(title,desc,label): return f'<div class="pagehead"><div class="wrap"><p class="crumb"><a href="index.html">Home</a> / {e(label)}</p><p class="eyebrow">Open Care Commons / {e(label)}</p><h1>{e(title)}</h1><p class="lede">{desc}</p></div></div>'
+THEME_BOOT = """<script>(function(){try{var m=localStorage.getItem('occ-theme')||'system';var d=m==='dark'||(m==='system'&&window.matchMedia('(prefers-color-scheme: dark)').matches);var r=document.documentElement;r.setAttribute('data-theme-mode',m);r.setAttribute('data-theme',d?'dark':'light');}catch(e){}})();</script>"""
+THEME_SELECTOR = """<div id="theme-selector" role="group" aria-label="Colour theme" hidden>
+<button type="button" class="theme-mode-btn" data-theme-value="system" aria-pressed="false">System</button>
+<button type="button" class="theme-mode-btn" data-theme-value="light" aria-pressed="false">Light</button>
+<button type="button" class="theme-mode-btn" data-theme-value="dark" aria-pressed="false">Dark</button>
+</div>"""
+
 def page(file,title,desc,body,js=False):
     nav=''.join(f'<a href="{f}"'+(' aria-current="page"' if f==file else '')+f'>{t}</a>' for t,f in NAV)
     footer=f'''<footer class="footer"><div class="wrap"><div class="grid"><div><h2>Open Care Commons</h2><p>Independent draft concept for person-centred, interoperable digital public infrastructure for health. Shared knowledge. Local authority. Continuing choice.</p><p>{link(ISSUES,'Discuss on GitHub')}</p></div><div><h3>Explore</h3><ul><li><a href="building-blocks.html">Capability catalogue</a></li><li><a href="gaps.html">Open questions and gaps</a></li><li><a href="adoption.html">Government implementation</a></li><li><a href="community.html#sources">Research and references</a></li></ul></div><div><h3>Independent proposal</h3><p>An independent proposal. References to standards, software and organizations do not imply affiliation, endorsement or conformance.</p><p><a href="data/catalogue.json">Catalogue JSON</a> · <a href="data/gaps.json">Gap register JSON</a></p><p class="small">Code <a href="https://www.gnu.org/licenses/agpl-3.0.html">AGPL-3.0</a> · Content <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a></p></div></div><p class="bottom">Draft v0.3 · 4 December 2026 · Candidate examples are not procurement recommendations or clinical advice.</p></div></footer>'''
-    html=f'''<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="{e(desc,quote=True)}"><meta name="theme-color" content="#112f3b"><title>{e(title)} | Open Care Commons</title><link rel="icon" href="assets/mark.svg" type="image/svg+xml"><link rel="license" href="https://creativecommons.org/licenses/by-sa/4.0/"><link rel="stylesheet" href="assets/site.css">{ '<script src="assets/site.js" defer></script>' if js else ''}</head><body><a class="skip" href="#main-content">Skip to main content</a><div class="draftbar" role="region" aria-label="Draft notice"><div class="wrap"><span>DISCUSSION DRAFT · Not a product or certification</span>{link(ISSUES,'Feedback via GitHub issues')}</div></div><header class="masthead"><div class="wrap"><a class="brand" href="index.html"><img src="assets/mark.svg" width="40" height="40" alt=""><span>Open Care Commons<small>Care first. Choice always.</small></span></a><nav class="nav" aria-label="Main navigation">{nav}</nav></div></header><main id="main-content" tabindex="-1">{body}</main>{footer}</body></html>'''
+    html=f'''<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="{e(desc,quote=True)}"><meta name="theme-color" content="#112f3b"><title>{e(title)} | Open Care Commons</title><link rel="icon" href="assets/mark.svg" type="image/svg+xml"><link rel="license" href="https://creativecommons.org/licenses/by-sa/4.0/">{THEME_BOOT}<link rel="stylesheet" href="assets/site.css"><script src="assets/theme.js" defer></script>{ '<script src="assets/site.js" defer></script>' if js else ''}</head><body><a class="skip" href="#main-content">Skip to main content</a><div class="draftbar" role="region" aria-label="Draft notice"><div class="wrap"><span>DISCUSSION DRAFT · Not a product or certification</span>{link(ISSUES,'Feedback via GitHub issues')}</div></div><header class="masthead"><div class="wrap"><a class="brand" href="index.html"><img src="assets/mark.svg" width="40" height="40" alt=""><span>Open Care Commons<small>Care first. Choice always.</small></span></a><nav class="nav" aria-label="Main navigation">{nav}</nav>{THEME_SELECTOR}</div></header><main id="main-content" tabindex="-1">{body}</main>{footer}</body></html>'''
     (ROOT/file).write_text(html+'\n')
 
 # Practical adoption entry points. These are illustrative, not evaluated deployments.
