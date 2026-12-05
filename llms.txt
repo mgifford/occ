@@ -1,5 +1,8 @@
 # Open Care Commons
 
+Canonical: https://mgifford.github.io/occ/
+Sitemap: https://mgifford.github.io/occ/sitemap.xml
+
 > Independent discussion draft, not a clinical product or endorsed standard. A proposed interoperable ecosystem preserving healthcare institutions' continuing freedom of choice. The required clinical information foundation is openEHR. GovStack specifications are referenced upstream; OCC requirements and mappings are proposals, not GovStack or WHO endorsements. Replace implementations, not the clinical architecture. HL7 FHIR and SNOMED CT are complementary standards; verify terminology content licensing. OCC is not a new standard. Start with one service or component, coexist with existing systems, and expand after validation.
 
 - [Patient journeys](journeys.html): Practical care scenarios with building blocks, standards, failure modes and evidence status.

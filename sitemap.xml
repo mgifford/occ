@@ -1,14 +1,14 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://mgifford.github.io/occ/</loc><lastmod>2026-12-04</lastmod></url>
-  <url><loc>https://mgifford.github.io/occ/adoption.html</loc><lastmod>2026-12-04</lastmod></url>
-  <url><loc>https://mgifford.github.io/occ/architecture.html</loc><lastmod>2026-12-04</lastmod></url>
-  <url><loc>https://mgifford.github.io/occ/assurance.html</loc><lastmod>2026-12-04</lastmod></url>
-  <url><loc>https://mgifford.github.io/occ/building-blocks.html</loc><lastmod>2026-12-04</lastmod></url>
-  <url><loc>https://mgifford.github.io/occ/community.html</loc><lastmod>2026-12-04</lastmod></url>
-  <url><loc>https://mgifford.github.io/occ/compare.html</loc><lastmod>2026-12-04</lastmod></url>
-  <url><loc>https://mgifford.github.io/occ/gaps.html</loc><lastmod>2026-12-04</lastmod></url>
-  <url><loc>https://mgifford.github.io/occ/software.html</loc><lastmod>2026-12-04</lastmod></url>
-  <url><loc>https://mgifford.github.io/occ/journeys.html</loc><lastmod>2026-12-04</lastmod></url>
-  <url><loc>https://mgifford.github.io/occ/sandbox.html</loc><lastmod>2026-12-04</lastmod></url>
+  <url><loc>https://mgifford.github.io/occ/adoption.html</loc></url>
+  <url><loc>https://mgifford.github.io/occ/architecture.html</loc></url>
+  <url><loc>https://mgifford.github.io/occ/assurance.html</loc></url>
+  <url><loc>https://mgifford.github.io/occ/building-blocks.html</loc></url>
+  <url><loc>https://mgifford.github.io/occ/community.html</loc></url>
+  <url><loc>https://mgifford.github.io/occ/compare.html</loc></url>
+  <url><loc>https://mgifford.github.io/occ/gaps.html</loc></url>
+  <url><loc>https://mgifford.github.io/occ/</loc></url>
+  <url><loc>https://mgifford.github.io/occ/journeys.html</loc></url>
+  <url><loc>https://mgifford.github.io/occ/sandbox.html</loc></url>
+  <url><loc>https://mgifford.github.io/occ/software.html</loc></url>
 </urlset>

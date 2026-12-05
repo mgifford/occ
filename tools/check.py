@@ -46,6 +46,19 @@ used={Path(img['src']).name for parser in pages.values() for img in parser.image
 assert art==used, (sorted(art-used), sorted(used-art))
 meta={i['file'] for i in json.loads((ROOT/'data/illustrations.json').read_text())}
 assert meta==art, (sorted(meta-art), sorted(art-meta))
+import json as _json
+for _name in pages:
+    if Path(_name).name == '404.html':
+        continue
+    _text = (ROOT/_name).read_text()
+    assert 'rel="canonical"' in _text, f'{_name}: missing canonical'
+    _blocks = re.findall(r'<script type="application/ld\+json">(.*?)</script>', _text, re.S)
+    assert _blocks, f'{_name}: missing JSON-LD'
+    for _block in _blocks:
+        _data = _json.loads(_block)
+        assert _data.get('@context') == 'https://schema.org', f'{_name}: bad JSON-LD context'
+        assert _data.get('url'), f'{_name}: JSON-LD missing url'
+
 locs={x or 'index.html' for x in re.findall(r'<loc>https://mgifford[.]github[.]io/occ/([^<]*)</loc>', (ROOT/'sitemap.xml').read_text())}
 expected={p.name for p in pages if p.name!='404.html'}
 assert locs==expected, (sorted(expected-locs), sorted(locs-expected))
