@@ -4,9 +4,9 @@ The brief covers several phases. This roadmap keeps work reviewable: each item i
 
 ## Status
 
-**Delivered:** normalized blocks, software, WHO mappings and schemas; validator; generated catalogue; patient journeys; evidence model; assurance and procurement guidance; governance; change plan; diagrams and 24 themed SVGs; licence backlog; dark-mode and multilingual ADRs; dark mode; terminology T1/T2 specification; patient Stage 1, research registry and procurement criteria; clinically led design position, handover test design; SEO/AEO fundamentals; health and DPG snapshots (45 of 47).
+**Delivered:** normalized blocks, software, WHO mappings and schemas; validator; generated catalogue; patient journeys; evidence model; assurance and procurement guidance; governance; change plan; diagrams and 24 themed SVGs; licence backlog; dark-mode and multilingual ADRs; dark mode; terminology T1/T2 specification; patient Stage 1, research registry and procurement criteria; clinically led design position, handover test design; SEO/AEO fundamentals; health and DPG snapshots (45 of 47); read-only MCP Worker, live endpoint and discovery files; nutrition badges and linked DPG chips; weekly internal/external link checker.
 
-**In review:** PR #47 (read-only OCC MCP Worker). No remote MCP deployment yet.
+**In review:** none. All merged work is on `main`; automated confidence-gate evidence is recorded below.
 
 **Known blockers:** DHIS2 execution (Docker Desktop cannot start); GovStack versions/maturity have no machine-readable manifest; eight software licences remain parked; manual accessibility and patient participation need people.
 
@@ -16,13 +16,18 @@ The phases are a map, not a queue. This is the recommended order when capacity i
 
 | Order | Work | Why now | Depends on |
 | --- | --- | --- | --- |
-| 0 | Review and merge PR #47; deploy/test the MCP Worker | Only open change; needs a real MCP client and Cloudflare account | Owner review |
-| 1 | Confidence gate: clinical, visual/AT, MCP security, patient reading, SEO policy | Existing claims now exceed verified evidence; see `docs/reviews/confidence-gate.md` | People |
-| 2 | Terminology T2 clinical review, then T3 execution | T2 specification/fixtures complete; needs terminologist and service | Reviewer + service |
-| 3 | X-6 completion: Search Console, snippet sampling, crawler policy | Metadata implemented; external validation remains | Owner account |
-| 4 | Platform: multilingual implementation, remaining PE-4 illustrations | After content/review freeze | Content freeze |
+| 0 | Confidence gate: automated checks, then clinical/terminology/patient sign-off | All feature and evidence claims are now public; automated checks are done, human review is not | People |
+| 1 | Terminology T2 clinical review, then T3 execution | T2 specification/fixtures complete; needs terminologist and service | Reviewer + service |
+| 2 | X-6 completion: Search Console, snippet sampling, crawler policy | Metadata implemented; external validation remains | Owner account |
+| 3 | PE-7 illustrated journeys: pilot, review, then the remaining 13 | Assets and plan ready; pilot must pass content/theme/accessibility review first | Confidence gate |
+| 4 | Platform: US English pass, multilingual implementation, remaining PE-4 illustrations | After content/review freeze | Content freeze |
 | 5 | Evidence tests: DHIS2, PROM/correction | Blocked on Docker/licensing | Environment |
 | 6 | Upstream collaboration and remaining licences | Long external cycles | Approval |
+
+**Automated confidence gate (2026-12-05):** 11 pages × light/dark axe clean; 320px reflow pass; forced-colors,
+print, theme persistence and keyboard checks pass; SEO metadata and live MCP probes pass; weekly links clean
+after the DPG/OpenCR repair. One forced-colors specificity defect was fixed. Manual clinical, terminology,
+patient, screen-reader, Search Console and crawler-policy review remain. See `docs/reviews/confidence-gate.md`.
 
 ### Do not start yet
 
@@ -63,9 +68,10 @@ Phases are numbered for stable references, but the work is organised around the 
 | 9 Clinical leadership | Position, requirements, gap, handover design | Clinician review and tests |
 | X Diagrams | 9 of 10 produced; 6 covered by existing art | Human visual review later |
 | X Licences/registry | 5 resolved, 8 parked with evidence | Manual registry checks |
-| X Manual AT | Not started | Needs a person and assistive technology |
-| X SEO/AEO | Canonicals, JSON-LD and sitemap done | Search Console, snippets and crawler policy |
-| X Health/DPG snapshot | 45 of 47 checked; 11 DPGs | Refresh workflow; two genuine gaps |
+| X Manual AT | Automated axe/theme/reflow/keyboard gate passed; manual AT not started | Needs a person and assistive technology |
+| X SEO/AEO | Automated canonical/JSON-LD/sitemap pass; Search Console not verified | Snippets and crawler policy |
+| X Link check | Weekly internal/external workflow live; 0 broken after URL repair | Fix regressions when the weekly issue opens |
+| X Health/DPG snapshot | 45 of 47 checked; 11 DPGs; registry URLs repaired | Refresh workflow; two genuine gaps |
 
 
 ## Phase 1 — architectural foundation
@@ -214,3 +220,4 @@ has been completed.
 **X-6 progress (2026-12-05):** canonical URLs, Open Graph/Twitter metadata, WebSite/WebPage JSON-LD and a generated sitemap added; page ledes already answer-first. Search Console verification, snippet/citation sampling and an explicit AI-crawler policy remain.
 | X-7 | Open contracting alignment | P5-1 | Review Open Contracting Partnership resources; map disclosure, lifecycle and monitoring practices into procurement guidance; cite the source; no compliance or endorsement claim |
 | X-8 | US English spelling standard | X-6 | Style guide; public/docs converted; automated check for common UK variants with exceptions; code keys, URLs and quoted titles unchanged |
+| X-9 | Weekly internal and external link check | X-6 | Scheduled workflow, markdown/JSON report, one issue for broken links, clean-run closure, documented categories |
