@@ -94,7 +94,8 @@ def build_documents():
         docs.append(doc('software', s['id'], s['name'], {
             'summary': s.get('summary'), 'limitations': s.get('review', {}).get('limitations'),
             'licensing': s.get('licensing'), 'standards': s.get('standards'), 'kind': s.get('kind'),
-            'repositories': s.get('repositories'), 'sources': s.get('sources'), 'status': (s.get('review') or {}).get('status'),
+            'repositories': s.get('repositories'), 'sources': s.get('sources'),
+            'external_registries': s.get('external_registries'), 'status': (s.get('review') or {}).get('status'),
         }, status=(s.get('review') or {}).get('status')))
     return docs
 

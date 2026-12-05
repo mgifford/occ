@@ -2,27 +2,148 @@
   "schema_version": "1.0",
   "notes": "A small regression set, not a benchmark. Expected records are examples, not the only acceptable answers. Prohibited records are clearly unrelated, not merely lower-ranked.",
   "cases": [
-    {"id":"repeat-history", "query":"Why do patients have to repeat their medical history?", "expect_any":["research:patient-information-continuity","journeys:a-patient-shares-their-history-at-check-in"], "max_rank":5},
-    {"id":"referral-failure", "query":"Why do referrals fail despite successful information exchange?", "expect_any":["journeys:managing-a-referral","research:closed-loop-clinical-care","research:interoperability-outcomes"], "max_rank":5},
-    {"id":"caregiver-access", "query":"How can caregivers access health records without sharing credentials?", "expect_any":["research:caregiver-delegation","gaps:G17"], "max_rank":3},
-    {"id":"offline", "query":"What happens when patients cannot connect to the internet?", "expect_any":["journeys:care-with-limited-connectivity","journeys:care-without-connectivity","research:digital-health-inclusion"], "max_rank":5},
-    {"id":"openehr-replacement", "query":"Can openEHR repositories be replaced without losing clinical meaning?", "expect_any":["gaps:G02","requirements:OCC-LHR-R001"], "max_rank":3},
-    {"id":"snomed-licensing", "query":"How does SNOMED CT licensing affect open source implementations?", "expect_any":["blocks:terminology","requirements:OCC-TERMINOLOGY-R001"], "max_rank":3},
-    {"id":"single-vendor", "query":"What evidence challenges the assumption that independent systems are better than single-vendor systems?", "expect_any":["research:interoperability-outcomes"], "max_rank":1},
-    {"id":"burden", "query":"How can digital health systems increase patient burden?", "expect_any":["research:treatment-burden"], "max_rank":1},
-    {"id":"accessibility-safety", "query":"What is the relationship between accessibility and clinical safety?", "expect_any":["research:digital-health-inclusion","research:closed-loop-clinical-care"], "max_rank":5},
-    {"id":"unvalidated", "query":"Which OCC proposals have not yet been validated?", "expect_any":["research:catalonia-openehr-implementation","requirements:OCC-PATIENT-R003"], "max_rank":8}
+    {
+      "id": "repeat-history",
+      "query": "Why do patients have to repeat their medical history?",
+      "expect_any": [
+        "research:patient-information-continuity",
+        "journeys:a-patient-shares-their-history-at-check-in"
+      ],
+      "max_rank": 5
+    },
+    {
+      "id": "referral-failure",
+      "query": "Why do referrals fail despite successful information exchange?",
+      "expect_any": [
+        "journeys:managing-a-referral",
+        "research:closed-loop-clinical-care",
+        "research:interoperability-outcomes"
+      ],
+      "max_rank": 5
+    },
+    {
+      "id": "caregiver-access",
+      "query": "How can caregivers access health records without sharing credentials?",
+      "expect_any": [
+        "research:caregiver-delegation",
+        "gaps:G17"
+      ],
+      "max_rank": 3
+    },
+    {
+      "id": "offline",
+      "query": "What happens when patients cannot connect to the internet?",
+      "expect_any": [
+        "journeys:care-with-limited-connectivity",
+        "journeys:care-without-connectivity",
+        "research:digital-health-inclusion"
+      ],
+      "max_rank": 5
+    },
+    {
+      "id": "openehr-replacement",
+      "query": "Can openEHR repositories be replaced without losing clinical meaning?",
+      "expect_any": [
+        "gaps:G02",
+        "requirements:OCC-LHR-R001"
+      ],
+      "max_rank": 3
+    },
+    {
+      "id": "snomed-licensing",
+      "query": "How does SNOMED CT licensing affect open source implementations?",
+      "expect_any": [
+        "blocks:terminology",
+        "requirements:OCC-TERMINOLOGY-R001"
+      ],
+      "max_rank": 3
+    },
+    {
+      "id": "single-vendor",
+      "query": "What evidence challenges the assumption that independent systems are better than single-vendor systems?",
+      "expect_any": [
+        "research:interoperability-outcomes"
+      ],
+      "max_rank": 1
+    },
+    {
+      "id": "burden",
+      "query": "How can digital health systems increase patient burden?",
+      "expect_any": [
+        "research:treatment-burden"
+      ],
+      "max_rank": 1
+    },
+    {
+      "id": "accessibility-safety",
+      "query": "What is the relationship between accessibility and clinical safety?",
+      "expect_any": [
+        "research:digital-health-inclusion",
+        "research:closed-loop-clinical-care"
+      ],
+      "max_rank": 5
+    },
+    {
+      "id": "unvalidated",
+      "query": "Which OCC proposals have not yet been validated?",
+      "expect_any": [
+        "research:catalonia-openehr-implementation",
+        "requirements:OCC-PATIENT-R003"
+      ],
+      "max_rank": 8
+    },
+    {
+      "id": "govstack-compliance",
+      "query": "GovStack compliance evaluation Diia.engine",
+      "expect_any": [
+        "software:diia-engine"
+      ],
+      "max_rank": 3
+    }
   ],
   "baseline_queries": [
-    {"query":"patient", "kind":"research", "min_results":6},
-    {"query":"experience", "kind":"research", "min_results":1},
-    {"query":"caregiver", "kind":"research", "min_results":2},
-    {"query":"burden", "kind":"research", "min_results":1},
-    {"query":"patient experience", "kind":"research", "min_results":1},
-    {"query":"patient-experience", "kind":"research", "min_results":1}
+    {
+      "query": "patient",
+      "kind": "research",
+      "min_results": 6
+    },
+    {
+      "query": "experience",
+      "kind": "research",
+      "min_results": 1
+    },
+    {
+      "query": "caregiver",
+      "kind": "research",
+      "min_results": 2
+    },
+    {
+      "query": "burden",
+      "kind": "research",
+      "min_results": 1
+    },
+    {
+      "query": "patient experience",
+      "kind": "research",
+      "min_results": 1
+    },
+    {
+      "query": "patient-experience",
+      "kind": "research",
+      "min_results": 1
+    }
   ],
-  "negative": ["quantum blockchain", "unrelated martian geology"],
+  "negative": [
+    "quantum blockchain",
+    "unrelated martian geology"
+  ],
   "prohibited": [
-    {"query":"caregiver", "not_top":["research:patient-record-correction","research:catalonia-openehr-implementation"]}
+    {
+      "query": "caregiver",
+      "not_top": [
+        "research:patient-record-correction",
+        "research:catalonia-openehr-implementation"
+      ]
+    }
   ]
 }

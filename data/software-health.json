@@ -381,7 +381,8 @@
       "metrics": {},
       "score": null,
       "band": "unknown",
-      "reason": "no-public-repository"
+      "reason": "no-consolidated-repository",
+      "note": "No single official engine distribution was identified; documentation, architecture and component repositories exist under diia-engine."
     },
     {
       "software_id": "ehrbase",
