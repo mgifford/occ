@@ -4,7 +4,7 @@ Status: 2026-12-04. A point-in-time match, not a certification.
 
 ## What was checked
 
-The DPG Alliance publishes a registry at <https://digitalpublicgoods.net/registry> and documents a
+The DPG Alliance publishes a registry at <https://www.digitalpublicgoods.net/registry> and documents a
 public API at `https://api.digitalpublicgoods.net/dpgs/`. From this environment the API host timed out.
 The registry’s source of truth is public: `DPGAlliance/dpg-api` publishes the same generated JSON,
 which is what `tools/dpg_snapshot.py` reads:

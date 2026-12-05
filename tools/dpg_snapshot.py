@@ -60,7 +60,7 @@ def main():
             items.append({
                 'software_id': s['id'], 'status': 'registered', 'matched_by': how,
                 'dpg_id': match['id'], 'dpg_name': match['name'],
-                'dpg_url': f"https://digitalpublicgoods.net/registry/{match['id']}.html",
+                'dpg_url': f"https://www.digitalpublicgoods.net/r/{match['id']}",
                 'website': match.get('website'), 'repositories': match.get('repositories', []),
             })
         else:
@@ -74,7 +74,7 @@ def main():
         'checked_at': checked,
         'registry_count': len(registry),
         'source': SOURCE,
-        'registry_url': 'https://digitalpublicgoods.net/registry',
+        'registry_url': 'https://www.digitalpublicgoods.net/registry',
         'note': 'Matched by repository URL, website host or exact name. Not found does not prove non-registration; verify manually.',
         'items': items,
     }

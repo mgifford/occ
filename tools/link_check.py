@@ -23,7 +23,7 @@ def external_links():
 
 def request(url, method):
     """Use curl for TLS/HTTP compatibility; return status and final URL."""
-    cmd = ['curl', '-sS', '-L', '--max-time', '20', '--connect-timeout', '10',
+    cmd = ['curl', '-sS', '-L', '--http1.1', '--max-time', '20', '--connect-timeout', '10',
            '--max-redirs', '5', '-A', UA, '-H',
            'Accept: text/html,application/xhtml+xml,*/*;q=0.8',
            '-o', '/dev/null', '-w', '%{http_code}\t%{url_effective}']
