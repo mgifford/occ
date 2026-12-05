@@ -16,6 +16,17 @@ Status: source review, 2026-12-05. This is third-party evidence, not an OCC asse
 The page is a GovStack candidate fit-gap evaluation. It is not an OCC test, a clinical assessment or
 evidence that the current software version is compliant.
 
+## Not the Diia app
+
+`diia-open-source` is the **Diia mobile/backend application**, not the Platform of Registries. Its
+public repositories are predominantly **EUPL-1.2** (46 of 49 at the 2026-12-05 check; three repositories
+had no detected licence). Its README describes the repositories as snapshots of particular versions, not
+a complete as-is internal codebase.
+
+`diia-engine` is the separate **Platform of Registries / Diia.engine** organisation. The checked sample
+of its repositories is predominantly **Apache-2.0**, with some BSD-2-Clause components and repositories
+without a detected licence. Do not apply the app's EUPL-1.2 licence to the engine, or vice versa.
+
 ## What the fit-gap pages record
 
 | Area | Recorded finding |
@@ -58,3 +69,5 @@ status.
 - [GovStack software catalogue](https://govstack.global/software/)
 - [Diia.engine documentation](https://diia-engine.github.io/diia-engine-documentation/)
 - [Architecture repository](https://github.com/diia-engine/edp-ddm-architecture)
+- [Diia app source (EUPL-1.2, separate)](https://github.com/diia-open-source)
+- [Diia.engine organisation (Apache-2.0 components)](https://github.com/diia-engine)
