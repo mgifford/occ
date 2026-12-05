@@ -79,7 +79,7 @@ JSON:
 - [Patient demonstrations](docs/adoption/patient-demonstrations.md): PROM and correction plan; not started.
 - [Patient charter](docs/adoption/patient-charter.md): First-person design objectives and their limits.
 - [Patient burden](docs/adoption/patient-burden.md): Method for measuring time, effort, cost and anxiety.
-- [AI ecosystem fit](docs/research/ai-ecosystem-fit.md): OHS, AI Commons, Isaree and Indigenous AI Commons; role, limits and red lines.
+- [AI ecosystem fit](docs/research/ai-ecosystem-fit.md): OHS, AI Commons, Calibrate, Isaree and Indigenous AI Commons; role, limits and red lines.
 - [Clinically led design](docs/research/clinically-led-design.md): Why recording meaning determines safe reuse, and what a national public-health strategy needs.
 - [Patient experience evidence](docs/research/patient-experience.md): Sourced findings with context and limits.
 - [Change plan template](docs/adoption/change-plan-template.md): Readiness, stakeholders, transition, fallback and adoption metrics for one pathway.

@@ -20,7 +20,7 @@ The phases are a map, not a queue. This is the recommended order when capacity i
 | 1 | Terminology T2 clinical review, then T3 execution | T2 specification/fixtures complete; needs terminologist and service | Reviewer + service |
 | 2 | Assessment starter pack (3–5 proposed records) | Proves schema, validator and rendering without inventing results | P2-2 |
 | 3 | X-6 completion: Search Console, snippet sampling, crawler policy | Metadata implemented; external validation remains | Owner account |
-| 4 | Evaluate OHS, AI Commons and Isaree as optional application/AI layers | FHIR-native tooling can accelerate the edge, but only with the openEHR record authoritative; Isaree needs evidence | P4-1 |
+| 4 | Evaluate OHS, AI Commons, Calibrate and Isaree as optional application/AI layers | FHIR-native tooling can accelerate the edge, but only with the openEHR record authoritative; Isaree needs evidence | P4-1 |
 | 5 | PE-7 illustrated journeys: pilot, review, then the remaining 13 | Assets and plan ready; pilot must pass content/theme/accessibility review first | Confidence gate |
 | 6 | Platform: nutrition-label review, US English pass, multilingual implementation | After content/review freeze | Content freeze |
 | 7 | Evidence tests: DHIS2, PROM/correction | Blocked on Docker/licensing | Environment |
@@ -126,7 +126,7 @@ untrusted-source boundary. Review and installation remain operator decisions.
 | P4-1 | Healthcare profiles for identity, consent, registries and information mediation | P1-1, P2-1 | Profile notes identify upstream requirement IDs, added healthcare constraints and security/privacy implications |
 | P4-2 | Assess additional exchange models (X-Road and alternatives) against real requirements | P4-1 | Written comparison tied to requirements, not catalogue popularity; no mandatory dependency |
 | P4-3 | Patient-controlled QR / SMART Health Link sharing | P2-1, P4-1 | Research note, share-token and no-smartphone requirements, journey and mapping assessment |
-| P4-4 | Evaluate OHS/AI Commons/Isaree as optional application and AI layers | P4-1, P4-3 | Synthetic OHS Player→FHIR façade→openEHR test with no parallel record; licence/security review; AI Commons eval/MCP assessment; Isaree watchlist until code/licence; Indigenous governance input |
+| P4-4 | Evaluate OHS/AI Commons/Calibrate/Isaree as optional application and AI layers | P4-1, P4-3 | Synthetic OHS Player→FHIR façade→openEHR test with no parallel record; licence/security review; AI Commons/Calibrate evaluation; Isaree watchlist until code/licence; Indigenous governance input |
 | P4-5 | Record third-party GovStack compliance evidence | P4-1 | `external_registries` metadata with assessor, date, spec version, blocks, result, limits and URL; never folded into OCC score or clinical claims |
 
 **P4-1 progress (2026-12-04):** healthcare profile notes drafted for GovStack identity, consent, registries
@@ -153,7 +153,7 @@ No mapper, SHL implementation or fixture has been validated.
 
 **P4-5 progress (2026-12-05):** GovStack candidate fit-gap for Diia.engine (2023-04-18, EPAM, spec 0.9) recorded for Digital Registries, Registration and Workflow, with result/limits and separate display. The complete engine distribution and current compliance remain unverified.
 
-**P4-4 progress (2026-12-05):** source review published in `docs/research/ai-ecosystem-fit.md`. OHS is
+**P4-4 progress (2026-12-05):** Calibrate added as a candidate AI-evaluation layer: structured evals, LLM-judge alignment and CI regression checks, with CC BY-SA 4.0 licence caveat and no clinical-validation claim. **P4-4 progress (2026-12-05):** source review published in `docs/research/ai-ecosystem-fit.md`. OHS is
 FHIR-native application/edge infrastructure, not an openEHR record; OHS AI Commons is an optional
 evaluation/tool layer, not a clinical authority; Isaree is docs-stage with no licence file and no FHIR/
 openEHR implementation; Indigenous AI Commons is a governance resource, not a software dependency.

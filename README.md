@@ -81,7 +81,7 @@ It runs axe-core on every page in closed and expanded states, checks reflow at 3
 - `docs/research/terminology-licensing.md`: verified licensing evidence, GPS limits and a rights checklist.
 - `docs/software/govstack-compliance.md`: GovStack's Diia.engine candidate fit-gap, limits and how OCC records it separately.
 - `docs/knowledge-search.md`: Shared lexical search, controlled vocabulary, typed relationships and static API endpoints.
-- `docs/research/ai-ecosystem-fit.md`: OHS, AI Commons, Isaree and Indigenous AI Commons fit, limits and red lines.
+- `docs/research/ai-ecosystem-fit.md`: OHS, AI Commons, Calibrate, Isaree and Indigenous AI Commons fit, limits and red lines.
 - `docs/research/`: research notes, including CMS “Kill the Clipboard”, QR/SMART Health Link sharing, the patient-experience evidence base and clinically led design. `data/research.json`: canonical research records with method, limits and review status.- `docs/adr/`: architecture decision records. `docs/upstream/`: technical proposals, provenance, corpus map and questions for upstream communities. `docs/roadmap.md`: phased plan with dependencies and acceptance evidence.
 - `404.html`, `sitemap.xml` and `robots.txt`: GitHub Pages error page and discovery files. The 404 page uses absolute production URLs because it is served from arbitrary paths.
 - `tools/health_snapshot.py`: manual GitHub metadata snapshot for the software health labels; the site build never calls GitHub.

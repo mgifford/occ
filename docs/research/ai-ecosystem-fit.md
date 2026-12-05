@@ -1,4 +1,4 @@
-# Application and AI ecosystem fit: OHS, AI Commons, Isaree and Indigenous AI Commons
+# Application and AI ecosystem fit: OHS, AI Commons, Calibrate, Isaree and Indigenous AI Commons
 
 Status: source review, 2026-12-05. No integration has been tested and no partnership is claimed.
 
@@ -33,6 +33,28 @@ The name is overloaded. Confirm the relationship before treating these as one pr
 **Fit:** OHS AI Commons is relevant as an **optional evaluation and tool-access layer**: evals for
 synthetic clinical tasks and MCP connectors for standards-based health data. `ai-commons.org` is relevant
 to provenance and licensing questions, not to clinical decision-making. Neither is a clinical authority.
+
+## Calibrate
+
+[Calibrate](https://calibrate.artpark.ai/) is an AI-agent evaluation platform from ARTPARK at IISc,
+funded by the Government of Karnataka. It targets non-profits and domain experts, with structured test
+cases, LLM judges, human-label alignment, text/voice agents, simulations and CI regression checks.
+
+The public repositories are [calibrate](https://github.com/ARTPARK-SAHAI-ORG/calibrate),
+[calibrate-frontend](https://github.com/ARTPARK-SAHAI-ORG/calibrate-frontend) and
+[calibrate-backend](https://github.com/ARTPARK-SAHAI-ORG/calibrate-backend), all detected as
+**CC BY-SA 4.0**. `calibrate-github-action` has no detected licence. CC BY-SA is a content licence, not
+an OSI-approved software licence; do not describe the codebase as open source until the maintainers
+clarify the intended software licence.
+
+**Fit:** optional **AI evaluation and regression** layer for OCC AI experiments. It could test answer
+quality, multilingual behaviour, refusal/abstention, tool-call traces and regressions against a fixed
+set of synthetic scenarios. It is not a clinical validation instrument, and LLM judges must be aligned
+with clinicians and domain experts. Use synthetic data only; no patient records.
+
+Calibrate could evaluate an OCC agent or MCP-backed workflow, but it cannot establish clinical safety,
+regulatory compliance, accessibility or that a model is fit for care. Evaluation results need the same
+source, version, limitation and human-review metadata as any other OCC evidence.
 
 ## Isaree
 
@@ -74,7 +96,7 @@ Patient / community-worker app   Optional clinician AI workspace
                           |
                  DHIS2 aggregate reporting
 
-Optional AI evaluation and tool access: OHS AI Commons evals / Health MCPs
+Optional AI evaluation and tool access: OHS AI Commons evals / Health MCPs / Calibrate
 Governance: Indigenous AI Commons, community authority and data sovereignty
 ```
 
@@ -86,6 +108,7 @@ Governance: Indigenous AI Commons, community authority and data sovereignty
 | OHS FHIR Gateway | Access boundary | Policy-based access to a FHIR store | No detected SPDX licence; test policy, audit and failure modes |
 | OHS FHIR Data Pipes | Analytics | FHIR-to-analytics pipelines | Aggregate definitions and DHIS2 mapping still need clinical governance |
 | OHS AI Commons | Optional AI assurance | Evals, benchmarks, Health MCP experiments | Proposed MCP work; evals are not clinical validation; no patient data without governance |
+| Calibrate | Optional AI evaluation | Structured evals, LLM-judge alignment, voice/simulation and CI regression checks | CC BY-SA 4.0 repositories (not an OSI software licence); no clinical validation; synthetic data only |
 | Isaree | Optional AI workspace | On-device scribe/agent experiments | Docs-stage, no licence file, no FHIR/openEHR implementation; not clinical use |
 | Indigenous AI Commons | Governance/engagement | Data sovereignty, consent and community review resources | Invitation and community authority required; not a software dependency |
 
@@ -97,12 +120,12 @@ Governance: Indigenous AI Commons, community authority and data sovereignty
   deletion/exit path. “On-device” reduces transfer risk; it does not remove governance.
 - AI output is a draft or suggestion with provenance; a clinician remains accountable. Evals and benchmarks
   are not clinical validation.
-- No claim of OHS, WHO, AI Commons, Isaree or Indigenous AI Commons partnership, endorsement or conformance.
+- No claim of OHS, WHO, AI Commons, Calibrate, Isaree or Indigenous AI Commons partnership, endorsement or conformance.
 - Do not contact Indigenous communities or use their resources without invitation and agreed benefit-sharing.
 
 ## Evaluation task
 
 **P4-4:** evaluate OHS Player/SDK plus FHIR façade against a synthetic patient, with the openEHR record
-authoritative; separately assess OHS AI Commons evals/Health MCPs on a synthetic task; keep Isaree on a
-watchlist until code, licence, security and clinical evidence exist. Record licence, security, accessibility,
+authoritative; separately assess OHS AI Commons evals/Health MCPs and Calibrate on a synthetic task;
+keep Isaree on a watchlist until code, licence, security and clinical evidence exist. Record licence, security, accessibility,
 data-flow, failure and exit findings. No production or patient data.
