@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0",
-  "checked_at": "2026-12-04",
+  "checked_at": "2026-12-05",
   "registry_count": 165,
   "source": "https://raw.githubusercontent.com/DPGAlliance/dpg-api/main/docs/dpgs/index.json",
   "registry_url": "https://digitalpublicgoods.net/registry",
@@ -49,7 +49,7 @@
     {
       "software_id": "community-health-toolkit",
       "status": "registered",
-      "matched_by": "website",
+      "matched_by": "repository",
       "dpg_id": "community-health-toolkit",
       "dpg_name": "Community Health Toolkit",
       "dpg_url": "https://digitalpublicgoods.net/registry/community-health-toolkit.html",
@@ -74,7 +74,7 @@
     {
       "software_id": "dhis2",
       "status": "registered",
-      "matched_by": "website",
+      "matched_by": "repository",
       "dpg_id": "dhis2",
       "dpg_name": "DHIS2",
       "dpg_url": "https://digitalpublicgoods.net/registry/dhis2.html",
@@ -269,7 +269,7 @@
     {
       "software_id": "openlmis",
       "status": "registered",
-      "matched_by": "website",
+      "matched_by": "repository",
       "dpg_id": "openlmis",
       "dpg_name": "OpenLMIS",
       "dpg_url": "https://digitalpublicgoods.net/registry/openlmis.html",

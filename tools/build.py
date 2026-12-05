@@ -11,6 +11,16 @@ SOFTWARE = json.loads((ROOT/'data/software.json').read_text())
 WHO_COMPONENTS = json.loads((ROOT/'data/who-dpi-h.json').read_text())
 BLOCKS_BY_ID = {b['id']: b for b in BLOCKS}
 SOFTWARE_BY_ID = {s['id']: s for s in SOFTWARE}
+ROLE_BY_KIND = {
+    'clinical-data-repository': 'infrastructure', 'fhir-server': 'infrastructure',
+    'terminology-service': 'infrastructure', 'identity-provider': 'infrastructure',
+    'authorization-engine': 'infrastructure', 'workflow-engine': 'infrastructure',
+    'registry': 'infrastructure', 'infrastructure': 'infrastructure', 'server': 'infrastructure',
+    'application': 'application',
+    'library': 'tooling', 'adapter': 'tooling', 'tooling': 'tooling',
+    'ai-runtime': 'tooling', 'analysis-tool': 'tooling',
+    'clinical-modelling-asset': 'specification', 'specification-resource': 'specification',
+}
 WHO_BY_ID = {w['id']: w for w in WHO_COMPONENTS}
 REQUIREMENTS = json.loads((ROOT/'data/requirements.json').read_text())['items']
 ASSESSMENTS = json.loads((ROOT/'data/assessments.json').read_text())['items']
@@ -542,15 +552,19 @@ def software_card(s):
             bits.append(f"last commit {e(str(m['last_commit'])[:10])}")
         health_html = '<p class="health-line">' + ' · '.join(bits) + '</p>'
     else:
-        health_html = '<p class="health-line small">Nutrition label: not checked</p>'
+        reason = health.get('reason') if health else None
+        label = ('specification resource; no repository expected' if reason == 'specification-resource'
+                 else 'no public repository identified' if reason == 'no-public-repository'
+                 else 'metadata unavailable')
+        health_html = f'<p class="health-line small">Nutrition label: {label}.</p>'
     if dpg.get('status') == 'registered':
         dpg_html = f'<p class="health-line small"><a href="{dpg["dpg_url"]}">Registered DPG</a> · checked {e(DPG["checked_at"])}</p>'
     elif dpg.get('status') == 'not-found':
         dpg_html = f'<p class="health-line small">Not found in the DPG registry · checked {e(DPG["checked_at"])}</p>'
     else:
         dpg_html = '<p class="health-line small">DPG status: unknown</p>'
-    return (f'<article class="card block-card software-card" id="{s["id"]}" data-licence="{lic["classification"]}" data-kind="{s["kind"]}">'
-            f'<p class="statusline"><span class="tag neutral">{e(s["kind"])}</span>'
+    return (f'<article class="card block-card software-card" id="{s["id"]}" data-licence="{lic["classification"]}" data-kind="{s["kind"]}" data-role="{ROLE_BY_KIND.get(s["kind"],"other")}" data-dpg="{DPG_BY_ID.get(s["id"],{}).get("status","unknown")}">'
+            f'<p class="statusline"><span class="tag neutral">{e(s["kind"])}</span><span class="tag neutral">{e(ROLE_BY_KIND.get(s["kind"], "other"))}</span>'
             f'<span class="tag gap">{e(lic["classification"])}</span>' + ('<span class="tag dpg">DPG</span>' if DPG_BY_ID.get(s['id'],{}).get('status')=='registered' else '') + '</p>'
             f'<h3 class="card-title">{e(s["name"])}</h3><p>{e(s["summary"])}</p>'
             f'<p class="small">Licence: {e(spdx)} · Review: {e(s["review"]["status"])}</p>'
@@ -572,13 +586,23 @@ software_filters = (
     ''.join(f'<option value="{l}">{l}</option>' for l in licences) + '</select></div>'
     '<div class="field"><label for="kind-filter">Software type</label><select id="kind-filter">'
     '<option value="">All types</option>' +
-    ''.join(f'<option value="{k}">{k}</option>' for k in kinds) + '</select></div></div>'
+    ''.join(f'<option value="{k}">{k}</option>' for k in kinds) + '</select></div>'
+    '<div class="field"><label for="role-filter">Capability role</label><select id="role-filter">'
+    '<option value="">All roles</option><option value="infrastructure">Infrastructure</option>'
+    '<option value="application">Application</option><option value="tooling">Tooling</option>'
+    '<option value="specification">Specification</option></select></div>'
+    '<div class="field"><label for="dpg-filter">Digital Public Good</label><select id="dpg-filter">'
+    '<option value="">All DPG statuses</option><option value="registered">Registered</option>'
+    '<option value="not-found">Not found</option><option value="unknown">Unknown</option></select></div></div>'
     f'<p class="small" id="software-count" role="status">{len(SOFTWARE)} software records. '
     'Only records marked open-source are treated as verified open source.</p>')
+health_checked = sum(1 for h in HEALTH if h['score'] is not None)
 health_sorted = sorted(HEALTH, key=lambda h: (h['score'] is None, -(h['score'] or 0)))
 def health_cell(h):
     if h['score'] is None:
-        return '<span class="health-score unknown">Not checked</span>'
+        label = {'specification-resource': 'Specification',
+                 'no-public-repository': 'No public repo'}.get(h.get('reason'), 'Not checked')
+        return f'<span class="health-score unknown">{label}</span>'
     return f'<span class="health-score {e(h["band"])}">{h["score"]}/100</span>'
 health_rows = ''.join(
     '<tr id="health-' + h['software_id'] + '"><th scope="row">' + link('#' + h['software_id'], SOFTWARE_BY_ID[h['software_id']]['name']) + '</th>'
@@ -597,7 +621,7 @@ page('software.html', 'Software catalogue',
      head('Software is separate from the capability',
           'A building block defines a responsibility; software implements it. One project may support several blocks, and one block may have competing implementations. Licensing, evidence and limitations are recorded per project.',
           'Software') +
-     section('Open-source nutrition labels','<p class="section-intro">A nutrition-label scan of maintenance and governance signals, plus whether the project is a registered Digital Public Good. The score is a heuristic, not a ranking; DPG status is separate third-party vetting and is not folded into the score.</p>'
+     section('Open-source nutrition labels',f'<p class="section-intro">A nutrition-label scan of maintenance and governance signals, plus whether the project is a registered Digital Public Good. {health_checked} of {len(HEALTH)} records checked; the rest have no public repository or are specification resources. The score is a heuristic, not a ranking; DPG status is separate third-party vetting and is not folded into the score.</p>'
 +'<div class="tablewrap" tabindex="0" role="region" aria-label="Open-source health snapshot"><table><caption>Health snapshot generated ' + e(next((h['checked_at'] for h in HEALTH if h.get('checked_at')), 'unknown')) + '. Checked projects are sorted by snapshot score.</caption><thead><tr><th scope="col">Project</th><th scope="col">Snapshot</th><th scope="col">Contributors</th><th scope="col">Last commit</th><th scope="col">Licence</th><th scope="col">Code of conduct</th><th scope="col">Docs</th><th scope="col">DPG</th><th scope="col">Site</th></tr></thead><tbody>'
 + health_rows + '</tbody></table></div>'
 +'<p class="small">Score = licence 20 + code of conduct 10 + contributors 20 + recent commit 20 + docs 15 + homepage 10 + not archived 5. Missing facts score zero and are shown as “—”, not as absence. '+link('docs/software/health-snapshot.md','Method and limits')+' · '+link('data/software-health.json','Download snapshot (JSON)')+'</p>','Scan the signals, then read the record. A high score does not establish clinical suitability, security or community health; a low score may reflect missing metadata rather than a failing project.',cls='tinted')+section('Open software catalogue',
