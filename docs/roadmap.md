@@ -209,4 +209,6 @@ has been completed.
 | X-4 | Open-source health snapshot | — | Scripted GitHub snapshot, canonical JSON, scannable table and per-project labels; method and limits published; monthly PR-based refresh workflow |
 | X-5 | DPG registry status | — | Scripted match against the public DPG registry, canonical JSON, card/table status, monthly PR-based refresh; method and limits |
 | X-6 | Search and answer-engine discoverability (SEO/AEO) | X-1, P6-1 | Valid metadata, canonicals and JSON-LD; sitemap/robots/llms current; answer-first summaries with citations and limits; no cloaking, tracking or invented FAQs |
+
+**X-6 progress (2026-12-05):** canonical URLs, Open Graph/Twitter metadata, WebSite/WebPage JSON-LD and a generated sitemap added; page ledes already answer-first. Search Console verification, snippet/citation sampling and an explicit AI-crawler policy remain.
 | X-7 | Open contracting alignment | P5-1 | Review Open Contracting Partnership resources; map disclosure, lifecycle and monitoring practices into procurement guidance; cite the source; no compliance or endorsement claim |

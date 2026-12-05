@@ -1,12 +1,21 @@
 # Search and answer-engine discoverability (SEO/AEO)
 
-Status: planned, 2026-12-05. Not implemented.
+Status: partially implemented, 2026-12-05.
 
 ## Goal
 
 Make OCC easy to find and cite accurately by search engines and answer engines, without misleading
 snippets, cloaking or keyword stuffing. AEO here means **Answer Engine Optimization**: clear,
 structured, source-backed answers that an AI assistant can quote with a URL.
+
+## Implemented
+
+- Canonical URLs and Open Graph/Twitter metadata on every page.
+- WebSite/WebPage/CollectionPage JSON-LD with name, description, URL and language.
+- Sitemap generated from all indexable root pages; robots.txt points to it.
+- JSON-LD, canonical and sitemap consistency checked in `tools/check.py`.
+
+Search Console verification, snippet/citation sampling and crawler policy remain.
 
 ## Scope
 
