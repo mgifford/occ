@@ -183,7 +183,7 @@
     },
     {
       "id": "G14",
-      "name": "Unresolved licensing evidence parked for eight records",
+      "name": "Unresolved licensing evidence parked for seven records",
       "priority": "Implementation prerequisite",
       "blocks": [
         "lhr",
@@ -194,7 +194,6 @@
         "products"
       ],
       "software_ids": [
-        "diia-engine",
         "fhir-bridge",
         "igrant-io",
         "lhc-forms",

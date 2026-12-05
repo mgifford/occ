@@ -151,7 +151,7 @@ review checklist, disagreement, versioning, conflicts). Issue-ready upstream pro
 check-in journey and an openEHR to IPS v2.0.1 mapping assessment with a loss taxonomy and test plan.
 No mapper, SHL implementation or fixture has been validated.
 
-**P4-5 progress (2026-12-05):** GovStack candidate fit-gap for Diia.engine (2023-04-18, EPAM, spec 0.9) recorded for Digital Registries, Registration and Workflow, with result/limits and separate display. The complete engine distribution and current compliance remain unverified.
+**P4-5 progress (2026-12-05):** GovStack candidate fit-gap for Diia.engine (2023-04-18, EPAM, spec 0.9) recorded for Digital Registries, Registration and Workflow. Interoperable Europe, OECD OPSI and OGP listings are recorded separately. Diia.engine is scoped as open source/Apache-2.0 for its public components; the complete distribution and dependency licences, current compliance and clinical/OCC assessment remain unverified. The separate Diia app is EUPL-1.2.
 
 **P4-4 progress (2026-12-05):** Calibrate added as a candidate AI-evaluation layer: structured evals, LLM-judge alignment and CI regression checks, with CC BY-SA 4.0 licence caveat and no clinical-validation claim. **P4-4 progress (2026-12-05):** source review published in `docs/research/ai-ecosystem-fit.md`. OHS is
 FHIR-native application/edge infrastructure, not an openEHR record; OHS AI Commons is an optional

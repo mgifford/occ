@@ -1,6 +1,6 @@
 # Licence evidence backlog
 
-Status: 2026-12-04. Eight software records remain `unknown`. This file records what was checked and
+Status: 2026-12-05. Seven software records remain `unknown`. This file records what was checked and
 what would resolve each one, so unknown is a dated, reviewable state rather than an omission.
 
 ## Method
@@ -14,7 +14,6 @@ what would resolve each one, so unknown is a dated, reviewable state rather than
 
 | Record | Checked | Finding | Next action |
 | --- | --- | --- | --- |
-| `diia-engine` | GitHub org, documentation, architecture and component repositories; GovStack candidate fit-gap | Engine sample is mostly Apache-2.0; no EUPL detected. The separate `diia-open-source` app is EUPL-1.2. No consolidated engine distribution or complete dependency-licence set was verified | Confirm the official distribution, bundled components and third-party licences with the maintainers |
 | `fhir-bridge` | Repository metadata and licence files | Archived; no licence file detected | Treat as unmaintained; do not rely on it for a new integration |
 | `igrant-io` | Site and repository search | No authoritative repository or licence identified | Ask iGrant.io for the applicable edition and licence |
 | `lhc-forms` | `LICENSE.md` | Custom NLM/LOINC terms, not an OSI licence; LOINC content conditions apply | Legal review of the terms before redistribution or hosted use |
@@ -22,6 +21,12 @@ what would resolve each one, so unknown is a dated, reviewable state rather than
 | `opencr` | Site returned 403 to automated requests; repository search | No authoritative repository identified | Ask the OpenCR maintainers for the canonical source and licence |
 | `prozorro-sale` | Repository search | Only third-party forks found, no official repository | Obtain the official source from Prozorro.Sale |
 | `sovereign-cloud-stack` | GitHub repository and docs | The linked repository contains standards documents (CC-BY-SA); deployable components have separate licences | Evaluate the specific SCS components to be deployed, not the ecosystem as a whole |
+
+## Resolved after review
+
+| Record | Date | Evidence | Remaining limit |
+| --- | --- | --- | --- |
+| `diia-engine` | 2026-12-05 | Interoperable Europe describes Diia.Engine as open source; public engine/component repositories are predominantly Apache-2.0 | Complete distribution and all dependency licences still need confirmation; the separate Diia app is EUPL-1.2 |
 
 ## What this means
 

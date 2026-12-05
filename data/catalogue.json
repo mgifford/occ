@@ -3261,13 +3261,14 @@
       "homepage": "https://diia-engine.github.io/diia-engine-documentation/",
       "repositories": [],
       "licensing": {
-        "classification": "unknown",
-        "spdx_expression": null,
-        "licence_url": null,
-        "applies_to": null,
-        "verified_at": null,
+        "classification": "open-source",
+        "spdx_expression": "Apache-2.0",
+        "licence_url": "https://github.com/diia-engine/diia-engine-documentation",
+        "applies_to": "public diia-engine component and documentation repositories",
+        "verified_at": "2026-12-05",
         "limitations": [
-          "Licence not verified from an upstream licence file at snapshot."
+          "Some diia-engine repositories have no detected licence; the complete distribution and third-party dependency licences were not verified.",
+          "The separate Diia app (diia-open-source) is EUPL-1.2 and is not part of this classification."
         ]
       },
       "governance": {
@@ -3332,10 +3333,51 @@
           ],
           "result": "Candidate fit-gap. Many registry, registration and workflow functions are recorded as implemented; several are partial or could be implemented. No OCC, clinical, accessibility or current-version assessment.",
           "limitations": [
-            "Assessment is candidate status against GovStack BB spec 0.9, dated 2023-04-18.",
+            "Candidate status against GovStack BB spec 0.9, dated 2023-04-18.",
             "Reviewed by EPAM, not independently by OCC.",
             "Not evidence of clinical safety or openEHR conformance.",
             "Current GovStack compliance and current software version were not re-verified."
+          ],
+          "checked_at": "2026-12-05"
+        },
+        {
+          "registry": "Interoperable Europe",
+          "type": "open-source solution listing",
+          "status": "listed",
+          "assessor": "European Commission / Interoperable Europe",
+          "url": "https://interoperable-europe.ec.europa.eu/collection/egovernment/solution/diiaengine-open-source-low-code-platform",
+          "result": "Describes Diia.Engine as an open-source low-code platform owned by Ukraine’s Ministry of Digital Transformation; reports a GovStack fit-gap above 70% and a completed solution status.",
+          "limitations": [
+            "Listing and self-description, not an OCC assessment.",
+            "Page is marked archived/completed and does not pin a software version.",
+            "The >70% GovStack fit-gap claim is not independently reproduced here."
+          ],
+          "checked_at": "2026-12-05"
+        },
+        {
+          "registry": "OECD OPSI",
+          "type": "public-sector innovation case study",
+          "status": "listed",
+          "assessor": "OECD Observatory of Public Sector Innovation",
+          "url": "https://oecd-opsi.org/innovations/diia-engine/",
+          "result": "Case study reports 20 ministries/agencies, more than 50 registers and over 100 public services, with cost/time and service-continuity claims.",
+          "limitations": [
+            "Case study and self-reported impacts, not an independent technical or clinical evaluation.",
+            "Figures were not re-verified by OCC."
+          ],
+          "checked_at": "2026-12-05"
+        },
+        {
+          "registry": "Open Government Partnership",
+          "type": "open government challenge entry",
+          "status": "listed",
+          "assessor": "Open Government Partnership",
+          "url": "https://www.opengovpartnership.org/the-open-gov-challenge/ukraine-institutionalize-the-diia-engine-platform-for-digital-public-ser/",
+          "result": "Challenge entry describes Diia.Engine as fully open-source and auditable, with every component published, and proposes institutionalising it plus an international replication toolkit. Treat the reform targets and impact figures as commitments, not verified outcomes.",
+          "limitations": [
+            "Policy commitment and self-description, not an independent technical or clinical evaluation.",
+            "Reform targets and savings are projections; no independent verification.",
+            "The source page was Cloudflare-protected; content was read through a text reader on 2026-12-05."
           ],
           "checked_at": "2026-12-05"
         }
@@ -3366,19 +3408,34 @@
         {
           "url": "https://govstack.global/software/",
           "role": "GovStack software listing"
+        },
+        {
+          "url": "https://interoperable-europe.ec.europa.eu/collection/egovernment/solution/diiaengine-open-source-low-code-platform",
+          "role": "European Commission solution listing"
+        },
+        {
+          "url": "https://oecd-opsi.org/innovations/diia-engine/",
+          "role": "OECD OPSI case study"
+        },
+        {
+          "url": "https://www.opengovpartnership.org/the-open-gov-challenge/ukraine-institutionalize-the-diia-engine-platform-for-digital-public-ser/",
+          "role": "OGP challenge entry"
+        },
+        {
+          "url": "https://eufordigital.eu/ukraines-diia-state-app-is-now-available-worldwide-as-open-source-code/",
+          "role": "Diia app article (separate EUPL project)"
         }
       ],
       "review": {
         "status": "pending",
         "reviewed_at": "2026-12-04",
         "limitations": [
-          "The Diia app (diia-open-source, EUPL-1.2) is a separate codebase and licence from the Diia.engine platform assessed here.",
-          "Licence not verified for a complete official engine distribution; component repositories are mostly Apache-2.0.",
+          "Complete diia-engine distribution and third-party dependency licences remain unverified; some repositories have no detected licence.",
           "OCC conformance has not been evaluated.",
-          "No consolidated official engine repository was identified; documentation and architecture repositories exist.",
           "GovStack candidate fit-gap is third-party evidence, not OCC independent verification.",
-          "Parked with dated evidence in docs/software/licence-backlog.md (2026-12-04).",
-          "Diia.engine component repositories are mostly Apache-2.0; no EUPL licence was detected in the checked engine sample."
+          "OECD/OGP/EU listings are contextual, not implementation or clinical evidence.",
+          "The Diia app (diia-open-source, EUPL-1.2) is a separate codebase and licence.",
+          "The EU for Digital article on the separate Diia app could not be read through repeated automated requests (Cloudflare 403); it is retained as a source pointer, not used for factual claims."
         ]
       }
     },
