@@ -59,7 +59,7 @@ Phases are numbered for stable references, but the work is organised around the 
 | 5 Ecosystem and procurement | Procurement, governance, change plan, upstream drafts | Upstream submission and patient procurement |
 | 6 Inclusive presentation | Dark mode and SVG phase 2 merged; i18n ADR | Multilingual implementation after content freeze |
 | 7 Terminology | T1 and T2 spec/fixtures complete | Clinical review and T3 execution |
-| 8 Patient experience | Stage 1, research, criteria, five illustrations, handover tests | Human review; PROM/correction blocked |
+| 8 Patient experience | Stage 1, research, criteria, five illustrations, handover tests | Human review; illustrated journeys planned; PROM/correction blocked |
 | 9 Clinical leadership | Position, requirements, gap, handover design | Clinician review and tests |
 | X Diagrams | 9 of 10 produced; 6 covered by existing art | Human visual review later |
 | X Licences/registry | 5 resolved, 8 parked with evidence | Manual registry checks |
@@ -187,6 +187,7 @@ has been completed.
 | PE-4 | Illustrations A–D and a synthetic static prototype | PE-2, PE-3 | Accessible SVG with text equivalents; prototype uses synthetic data, shows uncertainty and failure states, and is usable without JavaScript |
 | PE-5 | Participation, patient-oriented evaluation and procurement criteria | PE-1, PE-3 | Patients and caregivers review before design freeze; burden and experience measures have a baseline; procurement asks for representative journeys |
 | PE-6 | Patient-reported outcome and correction demonstrations | PE-1, PE-3, P3-2 | Validated instrument and licence; synthetic data; self-report, assisted and offline channels; correction lifecycle with unresolved disagreement |
+| PE-7 | Illustrated patient journeys: index and 14 detail pages | PE-2, PE-4 | 42 SVGs + manifest; one pilot then 13 pages; theme/alt/text equivalents; sitemap/canonical; nested-page tests; content reconciled |
 
 **PE progress (2026-12-05):** evidence note, audit, charter and burden worksheet; patient-first homepage; four freedoms; research registry and evidence section; four structured journeys; eleven patient requirements and seven gaps; procurement criteria; five reference configurations; five illustrations. Manual accessibility, visual and patient-review plan added. Remaining illustrations deferred; the next gate is executing the manual review.
 
