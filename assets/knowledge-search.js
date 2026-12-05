@@ -240,6 +240,11 @@ export function createSearchEngine(bundle) {
     if (!groups) return null;
     const limit = Math.max(1, Math.min(Number(options.limit) || 8, 50));
     const byId = new Map();
+    const byDoc = new Map(docs.map(d => [d.id, d]));
+    const hasTerm = (doc, term) => {
+      if (!doc) return false;
+      return Object.values(doc._fields).some(f => f.text.includes(term) || f.tokens.includes(term));
+    };
     for (const group of groups) {
       const terms = [...group.phrases, ...group.positives];
       if (!terms.length) continue;
@@ -249,7 +254,8 @@ export function createSearchEngine(bundle) {
         const matched = new Set(r.explanation.matched_terms || []);
         const phraseOk = group.phrases.every(p => r.explanation.phrase_match && r.explanation.matched_fields.length > 0);
         const positiveOk = group.positives.every(t => matched.has(t));
-        const negative = group.negatives.some(t => matched.has(t));
+        const doc = byDoc.get(r.record_id);
+        const negative = group.negatives.some(t => hasTerm(doc, t));
         if (phraseOk && positiveOk && !negative) {
           const copy = { ...r, explanation: { ...r.explanation, boolean: {
             groups: groups.length, operator: groups.length > 1 ? 'OR' : 'AND' } } };

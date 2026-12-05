@@ -30,6 +30,10 @@ for (const c of evalSet.boolean_cases || []) {
     continue;
   }
   if (c.min_results && results.length < c.min_results) failures.push(`${c.query}: expected >=${c.min_results}, got ${results.length}`);
+  if (c.forbid_any) {
+    const ids = results.map(r => r.record_id);
+    for (const id of c.forbid_any) if (ids.includes(id)) failures.push(`${c.query}: forbidden ${id} returned`);
+  }
   if (c.expect_any) {
     const ids = results.map(r => r.record_id);
     if (!c.expect_any.some(id => ids.includes(id))) failures.push(`${c.query}: none of ${c.expect_any.join(', ')} in ${ids.join(', ')}`);
