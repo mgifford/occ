@@ -1,6 +1,6 @@
 # Decisions awaiting review
 
-Status: 2026-12-04. These items need the maintainer's review or approval. Work that does not depend on
+Status: 2026-12-05. These items need the maintainer's review or approval. Work that does not depend on
 them continues; nothing here is silently assumed approved.
 
 ## How to review
@@ -28,6 +28,27 @@ contact, publication of restricted content or a claim of conformance.
 | RV-15 | Decide AI-crawler training policy and Search Console verification | Explicit allow/disallow decision | SEO/AEO incomplete |
 | RV-16 | Patient/caregiver reading and manual AT | Record comprehension, burden and AT findings | No patient-facing confidence |
 | RV-17 | Review the illustrated-journey pilot before generating 13 more | Check pilot content, theme, alt/text, mobile and evidence status | Remaining pages stay unbuilt |
+
+**Already resolved or partially addressed:** RV-01–RV-04 were merged; RV-11 is deployed and live; RV-12 is
+public/no-auth in practice but has no formal security approval; RV-13 has an automated pass but no human
+visual review. Do not keep asking for decisions that have already been made.
+
+## More decisions worth recording
+
+| ID | Decision | Recommendation | If delayed |
+| --- | --- | --- | --- |
+| RV-18 | Expand the nutrition score to include `ACCESSIBILITY.md`, a documented security process, stars, forks and downloads | Add as source-dated signals; publish weights; keep DPG separate; do not imply clinical quality | Score remains a maintenance/governance heuristic |
+| RV-19 | Approve a 3–5 record assessment starter pack | Use synthetic or explicitly proposed records; mark `proposed-not-tested`; validate schema and rendering | Assessment collection stays empty |
+| RV-20 | Decide where OCC is discoverable at the domain root | Keep OCC under `/occ/`; the root card belongs to the separate OLN repository | Agents at the root see only OLN |
+| RV-21 | Approve a public reviewer-recruitment call | Publish bounded asks for clinical, terminology, accessibility and security reviewers | External review remains ad hoc |
+
+## What a useful review contains
+
+- The exact page, paragraph or fixture reviewed.
+- Whether the claim is supported, overstated or unclear.
+- Any missing population, denominator, date, licence or limitation.
+- The task impact for the person affected, not only a WCAG or style citation.
+- A clear disposition: accept, change, defer or reject.
 
 ## Standing constraints
 
