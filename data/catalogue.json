@@ -29,7 +29,7 @@
     "who_components": 12,
     "software": 47,
     "assessments": 0,
-    "requirements": 39,
+    "requirements": 41,
     "research": 10
   },
   "blocks": [
@@ -2117,6 +2117,34 @@
       },
       "why_occ_specific": "FHIR ConceptMap defines a representation, not the review, approval and licensing evidence a clinical service needs.",
       "verification": "Mapping fixtures including ambiguous, one-to-many and non-equivalent cases, with reviewer and approval recorded."
+    },
+    {
+      "id": "OCC-CLINICAL-R001",
+      "block_id": "lhr",
+      "type": "normative",
+      "status": "proposed",
+      "statement": "Clinical data elements, forms, terminology bindings and handover fields shall be designed and reviewed with clinicians and patients, and shall represent information that is meaningful and actionable at the point of recording.",
+      "rationale": "Data that is unusable or untrue at recording is unsafe at receipt and weakens public-health reporting.",
+      "source": {
+        "kind": "occ",
+        "reference": "docs/research/clinically-led-design.md"
+      },
+      "why_occ_specific": "Clinical meaning and reporting reuse are not covered by generic interoperability requirements.",
+      "verification": "Clinical design review plus a handover simulation: receiving clinicians can identify medicines, results, allergies, unknowns and next actions."
+    },
+    {
+      "id": "OCC-CLINICAL-R002",
+      "block_id": "population",
+      "type": "normative",
+      "status": "proposed",
+      "statement": "Public-health indicators shall be derived from clinically defined data with documented denominators, missingness and feedback to the clinicians who recorded it; parallel reporting forms shall be avoided where the clinical record can supply the data.",
+      "rationale": "Reporting-first design duplicates work, distorts clinical recording and hides missing data.",
+      "source": {
+        "kind": "occ",
+        "reference": "docs/research/clinically-led-design.md"
+      },
+      "why_occ_specific": "Clinical meaning and reporting reuse are not covered by generic interoperability requirements.",
+      "verification": "Indicator reconciliation to clinical records, duplicate-entry baseline and a published missingness report."
     }
   ],
   "research": [

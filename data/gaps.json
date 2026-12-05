@@ -295,6 +295,19 @@
       "why": "A corrected record may remain stale in downstream summaries and outstanding clinical actions can be lost during replacement.",
       "deliverable": "Correction propagation rules, accountable owners and reconciliation of outstanding actions across systems.",
       "proof": "Corrected result reaches recipients; an outstanding referral survives component replacement."
+    },
+    {
+      "id": "G22",
+      "name": "Clinically led design and national public-health alignment",
+      "priority": "First demonstrator",
+      "blocks": [
+        "lhr",
+        "population",
+        "mapping"
+      ],
+      "why": "Clinicians often record data designed for reporting, then work around it; public-health indicators are hard to trace to clinical definitions.",
+      "deliverable": "Clinical design method, clinically defined minimum data set, handover tests, national governance model and indicator reconciliation.",
+      "proof": "Handover simulation and data-quality audit; indicator traceable to a clinical definition; duplicate entry measured before and after."
     }
   ]
 }
