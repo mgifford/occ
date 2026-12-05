@@ -20,10 +20,11 @@ The phases are a map, not a queue. This is the recommended order when capacity i
 | 1 | Terminology T2 clinical review, then T3 execution | T2 specification/fixtures complete; needs terminologist and service | Reviewer + service |
 | 2 | Assessment starter pack (3–5 proposed records) | Proves schema, validator and rendering without inventing results | P2-2 |
 | 3 | X-6 completion: Search Console, snippet sampling, crawler policy | Metadata implemented; external validation remains | Owner account |
-| 4 | PE-7 illustrated journeys: pilot, review, then the remaining 13 | Assets and plan ready; pilot must pass content/theme/accessibility review first | Confidence gate |
-| 5 | Platform: nutrition-label review, US English pass, multilingual implementation | After content/review freeze | Content freeze |
-| 6 | Evidence tests: DHIS2, PROM/correction | Blocked on Docker/licensing | Environment |
-| 7 | Upstream collaboration and remaining licences | Long external cycles | Approval |
+| 4 | Evaluate OHS, AI Commons and Isaree as optional application/AI layers | FHIR-native tooling can accelerate the edge, but only with the openEHR record authoritative; Isaree needs evidence | P4-1 |
+| 5 | PE-7 illustrated journeys: pilot, review, then the remaining 13 | Assets and plan ready; pilot must pass content/theme/accessibility review first | Confidence gate |
+| 6 | Platform: nutrition-label review, US English pass, multilingual implementation | After content/review freeze | Content freeze |
+| 7 | Evidence tests: DHIS2, PROM/correction | Blocked on Docker/licensing | Environment |
+| 8 | Upstream collaboration and remaining licences | Long external cycles | Approval |
 
 ### Do not start yet
 
@@ -56,7 +57,7 @@ Phases are numbered for stable references, but the work is organised around the 
 | 1 Foundation | Complete: ADRs, classification, journeys, layers, provenance | GovStack version manifest (blocked upstream) |
 | 2 Specs, evidence, knowledge | Complete: requirements, evidence tiers, corpus, skills | Assessment starter pack; extend as tests are executed |
 | 3 Demonstration | EHRbase executed; DHIS2 not executed | DHIS2 needs working Docker |
-| 4 Reusable infrastructure | Profiles, exchange, QR/SHL, IPS mapping done | No implementation tested |
+| 4 Reusable infrastructure | Profiles, exchange, QR/SHL, IPS mapping done; OHS/AI fit reviewed | P4-4 synthetic integration test; no implementation tested |
 | 5 Ecosystem and procurement | Procurement, governance, change plan, upstream drafts | Upstream submission and patient procurement |
 | 6 Inclusive presentation | Dark mode and SVG phase 2 merged; i18n ADR | Multilingual implementation after content freeze |
 | 7 Terminology | T1 and T2 spec/fixtures complete | Clinical review and T3 execution |
@@ -122,6 +123,7 @@ untrusted-source boundary. Review and installation remain operator decisions.
 | P4-1 | Healthcare profiles for identity, consent, registries and information mediation | P1-1, P2-1 | Profile notes identify upstream requirement IDs, added healthcare constraints and security/privacy implications |
 | P4-2 | Assess additional exchange models (X-Road and alternatives) against real requirements | P4-1 | Written comparison tied to requirements, not catalogue popularity; no mandatory dependency |
 | P4-3 | Patient-controlled QR / SMART Health Link sharing | P2-1, P4-1 | Research note, share-token and no-smartphone requirements, journey and mapping assessment |
+| P4-4 | Evaluate OHS/AI Commons/Isaree as optional application and AI layers | P4-1, P4-3 | Synthetic OHS Player→FHIR façade→openEHR test with no parallel record; licence/security review; AI Commons eval/MCP assessment; Isaree watchlist until code/licence; Indigenous governance input |
 
 **P4-1 progress (2026-12-04):** healthcare profile notes drafted for GovStack identity, consent, registries
 and information mediation, linked from the block records and mapped to OCC requirements. No profile has
@@ -144,6 +146,12 @@ review checklist, disagreement, versioning, conflicts). Issue-ready upstream pro
 **P4-3 progress (2026-12-04):** CMS “Kill the Clipboard” research, two patient-share requirements, a
 check-in journey and an openEHR to IPS v2.0.1 mapping assessment with a loss taxonomy and test plan.
 No mapper, SHL implementation or fixture has been validated.
+
+**P4-4 progress (2026-12-05):** source review published in `docs/research/ai-ecosystem-fit.md`. OHS is
+FHIR-native application/edge infrastructure, not an openEHR record; OHS AI Commons is an optional
+evaluation/tool layer, not a clinical authority; Isaree is docs-stage with no licence file and no FHIR/
+openEHR implementation; Indigenous AI Commons is a governance resource, not a software dependency.
+No integration, contact or partnership has occurred.
 
 **P5-3 progress (2026-12-04):** transition readiness and change-plan template published, with an
 illustrative Pathway A shape, readiness dimensions, stakeholders, metrics and gates. No real plan
