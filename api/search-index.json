@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0",
-  "snapshot": "2026-12-05",
+  "snapshot": "2026-12-06",
   "documents": [
     {
       "id": "blocks:workflow",
@@ -3751,7 +3751,7 @@
   "vocabulary": {
     "schema_version": "1.0",
     "status": "draft",
-    "updated": "2026-12-05",
+    "updated": "2026-12-06",
     "notes": "Search expansion only. Related concepts are not equivalent. openEHR, FHIR and SNOMED CT have different roles and must never be treated as interchangeable.",
     "concepts": [
       {
@@ -4022,6 +4022,8 @@
       "FHIR": "Fast Healthcare Interoperability Resources",
       "HL7": "Health Level Seven",
       "DPG": "digital public good",
+      "OHS": "Open Health Stack",
+      "AIC": "AI Commons",
       "MCP": "Model Context Protocol",
       "WCAG": "Web Content Accessibility Guidelines",
       "OCAP": "ownership control access possession",

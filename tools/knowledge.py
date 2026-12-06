@@ -117,6 +117,7 @@ def add_edge(edges, by_id, source, target, kind, basis='explicit', field=None):
         'gap.candidate_software': 'software.candidate_for_gap',
         'software.has_limitation': 'limitation.of_software',
         'software.has_dpg': 'dpg.of_software',
+        'software.has_ohs': 'ohs.of_software',
     }.get(kind)
     if reverse:
         edges.append({'from': target, 'to': source, 'type': reverse, 'basis': basis,
@@ -166,6 +167,9 @@ def build_relationships(docs):
     # Virtual limitation/DPG nodes.
     health = {h['software_id']: h for h in load('software-health.json')['items']}
     dpg = {d['software_id']: d for d in load('dpg-status.json')['items']}
+    ohs_status = load('ohs-status.json')
+    ohs = {o['software_id']: o for o in ohs_status['items'] if o.get('status') == 'ohs'}
+    ohs_pillars = {p['id']: p['name'] for p in ohs_status['pillars']}
     for s in load('software.json'):
         sid = f"software:{s['id']}"
         for i, limit in enumerate((s.get('review') or {}).get('limitations') or []):
@@ -179,6 +183,15 @@ def build_relationships(docs):
                           'title': f"Registered DPG: {s['name']}", 'url': dpg[s['id']]['dpg_url'],
                           'fields': {'text': 'registered Digital Public Good'}}
             add_edge(edges, by_id, sid, nid, 'software.has_dpg')
+        if s['id'] in ohs:
+            o = ohs[s['id']]
+            nid = f"ohs:{s['id']}"
+            pillars = ', '.join(ohs_pillars.get(p, p) for p in o.get('pillars', []))
+            label = 'Open Health Stack Foundation software' + (' in the AI Commons pillar' if 'AIC' in o['flags'] else '')
+            by_id[nid] = {'id': nid, 'collection': 'ohs', 'key': s['id'],
+                          'title': f"Open Health Stack: {s['name']}", 'url': o['ohs_url'],
+                          'fields': {'text': label + (f' ({pillars})' if pillars else ''), 'flags': o['flags']}}
+            add_edge(edges, by_id, sid, nid, 'software.has_ohs')
         if health.get(s['id']):
             d = by_id[sid]
             d['health'] = {k: health[s['id']].get(k) for k in ('score', 'band', 'checked_at', 'reason')}
@@ -212,7 +225,8 @@ def build_knowledge():
         'source_commit': git_commit(),
         'generated_from': ['data/blocks.json', 'data/journeys.json', 'data/research.json',
                            'data/requirements.json', 'data/gaps.json', 'data/software.json',
-                           'data/software-health.json', 'data/dpg-status.json', 'data/vocabulary.json'],
+                           'data/software-health.json', 'data/dpg-status.json', 'data/ohs-status.json',
+                           'data/vocabulary.json'],
         'counts': counts,
         'relationships': len(edges),
         'review_status': review,

@@ -21,6 +21,10 @@ access-control gateway, and analytics plumbing. It cannot replace the openEHR re
 would talk to a FHIR façade backed by the openEHR repository; the repository remains authoritative and
 there is no second clinical record or dual write.
 
+The software page flags records from the foundation **OHS**, and records in its AI Commons pillar
+**AIC**; a monthly scan of the foundation's projects page and GitHub organisation keeps the flags
+current. See [Open Health Stack Foundation status](../software/ohs-status.md).
+
 ## AI Commons — two different things
 
 The name is overloaded. Confirm the relationship before treating these as one programme:

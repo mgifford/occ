@@ -12,7 +12,7 @@ It exposes the published OCC JSON as tools and resources. No writes, accounts, p
   `get_health`, `list_dpg`.
 - Resources: `occ://catalogue`, `occ://software`, `occ://requirements`, `occ://gaps`, `occ://research`,
   `occ://journeys`, `occ://relationships`, `occ://manifest`, `occ://software-health`,
-  `occ://dpg-status`, `occ://summary`.
+  `occ://dpg-status`, `occ://ohs-status`, `occ://summary`.
 - API: `/api/search`, `/api/related`, `/api/summary`, `/api/knowledge` on the Worker; static
   `/api/*.json` on GitHub Pages.
 - Data is fetched from `https://mgifford.github.io/occ/data/` and cached for five minutes.

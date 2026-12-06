@@ -42,7 +42,7 @@ const TOOLS = [
     annotations: READ_ONLY,
     inputSchema: { type: 'object', properties: { id: { type: 'string' } }, required: ['id'] } },
   { name: 'get_software', title: 'Get software record',
-    description: 'Get one software record by id, with licence, repositories, limitations, standards, DPG status and health status.',
+    description: 'Get one software record by id, with licence, repositories, limitations, standards, DPG status, Open Health Stack status (OHS, AIC) and health status.',
     annotations: READ_ONLY,
     inputSchema: { type: 'object', properties: { id: { type: 'string' } }, required: ['id'] } },
   { name: 'get_journey', title: 'Get patient or care journey',
@@ -103,6 +103,7 @@ const RESOURCES = {
   'occ://relationships': { path: 'api/related.json', name: 'Knowledge relationships', description: 'Typed graph nodes and edges, explicit and inferred.', url: BASE + 'api/related.json' },
   'occ://manifest': { path: 'api/summary.json', name: 'Knowledge manifest', description: 'Snapshot, counts, review status and known limitations.', url: BASE + 'api/summary.json' },
   'occ://software-health': { path: 'data/software-health.json', name: 'Health snapshot', description: 'GitHub health signals for software records.', url: BASE + 'data/software-health.json' },
+  'occ://ohs-status': { path: 'data/ohs-status.json', name: 'Open Health Stack status', description: 'Software from the Open Health Stack Foundation (OHS) and its AI Commons pillar (AIC), with the foundation tools not in the catalogue.', url: BASE + 'data/ohs-status.json' },
   'occ://dpg-status': { path: 'data/dpg-status.json', name: 'DPG registry status', description: 'Third-party Digital Public Good match status.', url: BASE + 'data/dpg-status.json' },
   'occ://summary': { path: null, name: 'OCC summary', description: 'Counts and foundation summary.', url: BASE + 'api/summary.json' },
 };
@@ -168,10 +169,12 @@ async function call(name, args = {}) {
     const c = await load('catalogue.json');
     const item = (c.software || []).find(x => x.id === args.id);
     if (!item) throw new Error('unknown software id');
-    const [health, dpg, graph] = await Promise.all([load('software-health.json'), load('dpg-status.json'), knowledge()]);
+    const [health, dpg, ohs, graph] = await Promise.all([load('software-health.json'), load('dpg-status.json'),
+      load('ohs-status.json').catch(() => ({ items: [] })), knowledge()]);
     return { software: item,
       health: (health.items || []).find(x => x.software_id === item.id) || null,
       dpg: (dpg.items || []).find(x => x.software_id === item.id) || null,
+      ohs: (ohs.items || []).find(x => x.software_id === item.id) || null,
       related: relatedGraph(graph, `software:${item.id}`, { depth: 1, limit: 20 }) };
   }
   if (name === 'get_journey') {

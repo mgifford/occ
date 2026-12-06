@@ -29,6 +29,9 @@ HEALTH = json.loads((ROOT/'data/software-health.json').read_text())['items']
 HEALTH_BY_ID = {h['software_id']: h for h in HEALTH}
 DPG = json.loads((ROOT/'data/dpg-status.json').read_text())
 DPG_BY_ID = {d['software_id']: d for d in DPG['items']}
+OHS = json.loads((ROOT/'data/ohs-status.json').read_text())
+OHS_BY_ID = {o['software_id']: o for o in OHS['items']}
+OHS_PILLARS = {p['id']: p['name'] for p in OHS['pillars']}
 RESEARCH = json.loads((ROOT/'data/research.json').read_text())['items']
 RESEARCH_BY_ID = {r['id']: r for r in RESEARCH}
 REQUIREMENTS_BY_BLOCK = {}
@@ -528,13 +531,29 @@ def software_card(s):
     else:
         dpg_html = '<p class="health-line small">DPG status: unknown</p>'
         dpg_tag = ''
-    return (f'<article class="card block-card software-card" id="{s["id"]}" data-licence="{lic["classification"]}" data-kind="{s["kind"]}" data-role="{ROLE_BY_KIND.get(s["kind"],"other")}" data-dpg="{DPG_BY_ID.get(s["id"],{}).get("status","unknown")}">'
+    # Open Health Stack Foundation software (OHS), and its AI Commons pillar (AIC): affiliation,
+    # not vetting, so neither is part of the health score.
+    ohs = OHS_BY_ID.get(s['id'], {})
+    ohs_flags = ohs.get('flags', []) if ohs.get('status') == 'ohs' else []
+    ohs_html = ohs_tag = ''
+    if ohs_flags:
+        pillars = ', '.join(OHS_PILLARS.get(p, p) for p in ohs.get('pillars', []))
+        ohs_html = (
+            f'<p class="health-line small"><a href="{e(ohs["ohs_url"], quote=True)}">Open Health Stack</a>'
+            + (f' · {e(pillars)}' if pillars else '') + f' · checked {e(OHS["checked_at"])}</p>')
+        ohs_tag = (
+            f'<a class="tag ohs" href="{e(ohs["ohs_url"], quote=True)}" target="_blank" rel="noopener" '
+            'aria-label="OHS: Open Health Stack Foundation software; opens the foundation\'s project list in a new tab">OHS</a>')
+        if 'AIC' in ohs_flags:
+            ohs_tag += ('<span class="tag aic"><abbr title="OHS AI Commons">AIC</abbr>'
+                        '<span class="sr-only"> (AI Commons, the foundation\'s AI pillar)</span></span>')
+    return (f'<article class="card block-card software-card" id="{s["id"]}" data-licence="{lic["classification"]}" data-kind="{s["kind"]}" data-role="{ROLE_BY_KIND.get(s["kind"],"other")}" data-dpg="{DPG_BY_ID.get(s["id"],{}).get("status","unknown")}" data-ohs="{" ".join(f.lower() for f in ohs_flags) or "none"}">'
             f'<p class="statusline">{filter_tag(s["kind"], "kind", "software type")}'
             f'{filter_tag(ROLE_BY_KIND.get(s["kind"], "other"), "role", "capability role")}'
-            f'{filter_tag(lic["classification"], "licence", "licence classification", "gap")}' + dpg_tag + '</p>'
+            f'{filter_tag(lic["classification"], "licence", "licence classification", "gap")}' + dpg_tag + ohs_tag + '</p>'
             f'<h3 class="card-title">{e(s["name"])}</h3><p>{e(s["summary"])}</p>'
             f'<p class="small">Licence: {e(spdx)} · Review: {e(s["review"]["status"])}</p>'
-            + health_html + dpg_html +
+            + health_html + dpg_html + ohs_html +
             f'<div class="details"><h4>Building blocks supported</h4><ul class="candidates">{impl}</ul>'
             f'{std_html}{repos_html}{ext_html}'
             f'<h4>Limitations</h4><ul class="candidates">{limits}</ul>'
@@ -560,7 +579,10 @@ software_filters = (
     '<option value="specification">Specification</option></select></div>'
     '<div class="field"><label for="dpg-filter">Digital Public Good</label><select id="dpg-filter">'
     '<option value="">All DPG statuses</option><option value="registered">Registered</option>'
-    '<option value="not-found">Not found</option><option value="unknown">Unknown</option></select></div></div>'
+    '<option value="not-found">Not found</option><option value="unknown">Unknown</option></select></div>'
+    '<div class="field"><label for="ohs-filter">Open Health Stack</label><select id="ohs-filter">'
+    '<option value="">All records</option><option value="ohs">OHS: foundation software</option>'
+    '<option value="aic">AIC: AI Commons</option><option value="none">Not OHS</option></select></div></div>'
     f'<p class="small" id="software-count" role="status">{len(SOFTWARE)} software records. '
     'Only records marked open-source are treated as verified open source.</p>')
 health_checked = sum(1 for h in HEALTH if h['score'] is not None)

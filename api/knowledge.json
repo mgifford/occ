@@ -1,8 +1,8 @@
 {
   "manifest": {
     "schema_version": "1.0",
-    "snapshot": "2026-12-05",
-    "source_commit": "fa3bb73",
+    "snapshot": "2026-12-06",
+    "source_commit": "f057119",
     "generated_from": [
       "data/blocks.json",
       "data/journeys.json",
@@ -12,6 +12,7 @@
       "data/software.json",
       "data/software-health.json",
       "data/dpg-status.json",
+      "data/ohs-status.json",
       "data/vocabulary.json"
     ],
     "counts": {
@@ -22,7 +23,7 @@
       "gaps": 22,
       "software": 47
     },
-    "relationships": 976,
+    "relationships": 980,
     "review_status": {
       "proposed": 7,
       "reviewed": 3
@@ -6116,6 +6117,32 @@
       }
     },
     {
+      "id": "ohs:ohs-fhir-foundations",
+      "collection": "ohs",
+      "key": "ohs-fhir-foundations",
+      "title": "Open Health Stack: OHS FHIR foundations",
+      "url": "https://ohs.foundation/projects#core",
+      "fields": {
+        "text": "Open Health Stack Foundation software (FHIR Foundations)",
+        "flags": [
+          "OHS"
+        ]
+      }
+    },
+    {
+      "id": "ohs:ohs-player",
+      "collection": "ohs",
+      "key": "ohs-player",
+      "title": "Open Health Stack: OHS Player",
+      "url": "https://ohs.foundation/projects#toolkit",
+      "fields": {
+        "text": "Open Health Stack Foundation software (OHS Player)",
+        "flags": [
+          "OHS"
+        ]
+      }
+    },
+    {
       "id": "requirements:OCC-AI-R001",
       "key": "OCC-AI-R001",
       "collection": "requirements",
@@ -12010,6 +12037,18 @@
       "basis": "explicit"
     },
     {
+      "from": "ohs:ohs-fhir-foundations",
+      "to": "software:ohs-fhir-foundations",
+      "type": "ohs.of_software",
+      "basis": "explicit"
+    },
+    {
+      "from": "ohs:ohs-player",
+      "to": "software:ohs-player",
+      "type": "ohs.of_software",
+      "basis": "explicit"
+    },
+    {
       "from": "requirements:OCC-AI-R001",
       "to": "blocks:ai",
       "type": "requirement.for_block",
@@ -14049,6 +14088,12 @@
     },
     {
       "from": "software:ohs-fhir-foundations",
+      "to": "ohs:ohs-fhir-foundations",
+      "type": "software.has_ohs",
+      "basis": "explicit"
+    },
+    {
+      "from": "software:ohs-fhir-foundations",
       "to": "blocks:offline",
       "type": "software.implements_block",
       "basis": "explicit"
@@ -14112,6 +14157,12 @@
       "from": "software:ohs-player",
       "to": "limitation:ohs-player:2",
       "type": "software.has_limitation",
+      "basis": "explicit"
+    },
+    {
+      "from": "software:ohs-player",
+      "to": "ohs:ohs-player",
+      "type": "software.has_ohs",
       "basis": "explicit"
     },
     {
@@ -14697,7 +14748,7 @@
   "vocabulary": {
     "schema_version": "1.0",
     "status": "draft",
-    "updated": "2026-12-05",
+    "updated": "2026-12-06",
     "notes": "Search expansion only. Related concepts are not equivalent. openEHR, FHIR and SNOMED CT have different roles and must never be treated as interchangeable.",
     "concepts": [
       {
@@ -14968,6 +15019,8 @@
       "FHIR": "Fast Healthcare Interoperability Resources",
       "HL7": "Health Level Seven",
       "DPG": "digital public good",
+      "OHS": "Open Health Stack",
+      "AIC": "AI Commons",
       "MCP": "Model Context Protocol",
       "WCAG": "Web Content Accessibility Guidelines",
       "OCAP": "ownership control access possession",
