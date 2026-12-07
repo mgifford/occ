@@ -113,6 +113,6 @@ The next real constraints are human and external:
 - Search Console and crawler-policy verification;
 - DHIS2 execution;
 - seven parked software licences;
-- the remaining 23 capability records.
+- the remaining 19 capability records.
 
 The build phase is substantially complete. The next phase is evidence, review and accountable claims.

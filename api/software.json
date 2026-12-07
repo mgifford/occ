@@ -1567,7 +1567,37 @@
         "limitations": [
           "OCC conformance has not been evaluated."
         ]
-      }
+      },
+      "capabilities": [
+        {
+          "id": "ogc-web-services",
+          "label": "OGC web services",
+          "description": "Publishes vector and raster layers through OGC Web Feature, Web Map, Web Coverage and Web Map Tile services.",
+          "sources": [
+            "https://docs.geoserver.org/latest/en/user/introduction/overview/"
+          ],
+          "evidence_status": "upstream-documented"
+        },
+        {
+          "id": "ogc-api-features",
+          "label": "OGC API - Features",
+          "description": "Publishes feature collections through OGC API - Features with an OpenAPI service description.",
+          "sources": [
+            "https://docs-archive.geoserver.org/2.25.x/en/user/community/ogc-api/features/index.html",
+            "https://docs.geoserver.org/latest/en/user/configuration/ogc-api-services/"
+          ],
+          "evidence_status": "upstream-documented"
+        },
+        {
+          "id": "layer-styling",
+          "label": "Layer styling",
+          "description": "Defines layer symbology with SLD and supports CSS, YSLD and MBStyle styling extensions.",
+          "sources": [
+            "https://docs.geoserver.org/latest/en/user/styling/"
+          ],
+          "evidence_status": "upstream-documented"
+        }
+      ]
     },
     {
       "schema_version": "1.0",
@@ -2300,7 +2330,46 @@
         "limitations": [
           "OCC conformance has not been evaluated."
         ]
-      }
+      },
+      "capabilities": [
+        {
+          "id": "openai-compatible-api",
+          "label": "OpenAI-compatible API",
+          "description": "Exposes chat and related routes in OpenAI, Anthropic and Open Responses formats so existing clients can use a different base URL.",
+          "sources": [
+            "https://localai.io/docs/start/overview/",
+            "https://localai.io/docs/start/quickstart/"
+          ],
+          "evidence_status": "upstream-documented"
+        },
+        {
+          "id": "local-model-execution",
+          "label": "Local model execution",
+          "description": "Runs text, image, speech, video and embedding models on a CPU or on NVIDIA, AMD, Intel and Vulkan-capable GPUs.",
+          "sources": [
+            "https://localai.io/docs/start/overview/"
+          ],
+          "evidence_status": "upstream-documented"
+        },
+        {
+          "id": "agents-and-mcp-tools",
+          "label": "Agents and MCP tools",
+          "description": "Saved agents can use tools over MCP, add-ons and local files, with a web interface for chats, files and model management.",
+          "sources": [
+            "https://localai.io/docs/start/overview/"
+          ],
+          "evidence_status": "upstream-documented"
+        },
+        {
+          "id": "distributed-workers",
+          "label": "Distributed workers",
+          "description": "Supports worker nodes and P2P federation, with P2P model sharding for llama.cpp models.",
+          "sources": [
+            "https://localai.io/docs/start/overview/"
+          ],
+          "evidence_status": "upstream-documented"
+        }
+      ]
     },
     {
       "schema_version": "1.0",
@@ -2940,7 +3009,7 @@
         {
           "block_id": "terminology",
           "role": "candidate-implementation",
-          "coverage": "documented",
+          "coverage": "documented-implementation",
           "software_version": "2.3.282",
           "specification_version": null,
           "evidence_ids": []
@@ -2948,7 +3017,7 @@
         {
           "block_id": "mapping",
           "role": "candidate-implementation",
-          "coverage": "documented",
+          "coverage": "documented-implementation",
           "software_version": "2.3.282",
           "specification_version": null,
           "evidence_ids": []
@@ -3793,7 +3862,45 @@
         "limitations": [
           "OCC conformance has not been evaluated."
         ]
-      }
+      },
+      "capabilities": [
+        {
+          "id": "vector-and-raster-viewing",
+          "label": "Vector and raster data viewing",
+          "description": "Displays vector, raster, mesh and online OGC layers in 2D or 3D without converting them to a common format.",
+          "sources": [
+            "https://docs.qgis.org/3.44/en/docs/about/features.html"
+          ],
+          "evidence_status": "upstream-documented"
+        },
+        {
+          "id": "spatial-analysis",
+          "label": "Spatial analysis and geoprocessing",
+          "description": "Runs vector and raster analysis, sampling, geometry and database tools, including GRASS and third-party Processing algorithms.",
+          "sources": [
+            "https://docs.qgis.org/3.44/en/docs/about/features.html"
+          ],
+          "evidence_status": "upstream-documented"
+        },
+        {
+          "id": "map-layouts",
+          "label": "Map layouts and atlas composition",
+          "description": "Creates print layouts and reports with atlas composition, scale bars, north arrows, labels and symbology.",
+          "sources": [
+            "https://docs.qgis.org/3.44/en/docs/about/features.html"
+          ],
+          "evidence_status": "upstream-documented"
+        },
+        {
+          "id": "data-editing",
+          "label": "Data editing and format support",
+          "description": "Digitises and edits vector data, georeferences rasters, imports GPS data and manages spatial database tables.",
+          "sources": [
+            "https://docs.qgis.org/3.44/en/docs/about/features.html"
+          ],
+          "evidence_status": "upstream-documented"
+        }
+      ]
     },
     {
       "schema_version": "1.0",
@@ -3861,7 +3968,7 @@
         {
           "block_id": "terminology",
           "role": "candidate-implementation",
-          "coverage": "documented",
+          "coverage": "documented-implementation",
           "software_version": "11.0.0",
           "specification_version": null,
           "evidence_ids": []
@@ -4119,7 +4226,45 @@
         "limitations": [
           "OCC conformance has not been evaluated."
         ]
-      }
+      },
+      "capabilities": [
+        {
+          "id": "openai-compatible-server",
+          "label": "OpenAI-compatible server",
+          "description": "Serves OpenAI Completions, Chat, Responses, Embeddings and related APIs over HTTP.",
+          "sources": [
+            "https://docs.vllm.ai/en/v0.17.1/serving/openai_compatible_server/"
+          ],
+          "evidence_status": "upstream-documented"
+        },
+        {
+          "id": "offline-inference",
+          "label": "Offline inference",
+          "description": "Runs batched offline inference through the Python LLM API.",
+          "sources": [
+            "https://docs.vllm.ai/en/v0.17.1/serving/offline_inference/"
+          ],
+          "evidence_status": "upstream-documented"
+        },
+        {
+          "id": "quantized-models",
+          "label": "Quantized model support",
+          "description": "Supports quantized inference formats including GPTQ, AWQ, FP8 and INT4.",
+          "sources": [
+            "https://docs.vllm.ai/en/v0.17.1/features/quantization/"
+          ],
+          "evidence_status": "upstream-documented"
+        },
+        {
+          "id": "parallel-serving",
+          "label": "Parallel serving",
+          "description": "Supports tensor, data and expert parallelism for multi-GPU and multi-node serving.",
+          "sources": [
+            "https://docs.vllm.ai/en/v0.17.1/serving/parallelism_scaling/"
+          ],
+          "evidence_status": "upstream-documented"
+        }
+      ]
     },
     {
       "schema_version": "1.0",

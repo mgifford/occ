@@ -55,10 +55,12 @@ quality and sortable-table work.
 | Theme control | Verified manually: explicit light/dark, persisted preference, SVG swap and `aria-pressed` correct; not in the automated suite |
 | Search | 18 regression cases, including capability and Boolean queries |
 | MCP | Local and deployed: 14 tools, 12 resources including `occ://ohs-status`, `ohs` field on `get_software`, and `data_fingerprint` in `/health` |
+| JSON Schemas | 136 records across 8 published schemas validate in CI |
+| Live deployment | Worker fingerprint matches the live API; 14 tools, 12 resources, `occ://ohs-status` and the OHS field |
 | Health snapshot | 44 of 47 scored; 47 records with coverage/provenance; 11 registered DPGs |
 | Glossary | 58 entries; first-use AQL architecture guard passes |
 | Assessments | 5 proposed tests, all not tested; acceptance criteria required |
-| SEO/metadata | 28 canonical pages; sitemap 28; robots, `llms.txt` and MCP card present. `llms.txt` previously linked a 404 `/openapi.json`; fixed to `/api/openapi.json` |
+| SEO/metadata | 28 canonical pages; sitemap 28; robots, `llms.txt` and MCP card present. `llms.txt` previously linked a 404 `/openapi.json`; fixed to `/api/openapi.json`. Crawler policy: allow all, including AI crawlers |
 | Weekly links | Workflow remains live; not rerun as part of this wrap-up |
 
 **Findings fixed during this cycle:** duplicate Community Health landmarks, glossary-link contrast in dark

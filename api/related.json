@@ -4014,6 +4014,7 @@
         "kind": "server",
         "repositories": "https://github.com/geoserver/geoserver primary-source",
         "sources": "https://github.com/geoserver/geoserver candidate-source",
+        "capabilities": "ogc-web-services OGC web services Publishes vector and raster layers through OGC Web Feature, Web Map, Web Coverage and Web Map Tile services. https://docs.geoserver.org/latest/en/user/introduction/overview/ upstream-documented ogc-api-features OGC API - Features Publishes feature collections through OGC API - Features with an OpenAPI service description. https://docs-archive.geoserver.org/2.25.x/en/user/community/ogc-api/features/index.html https://docs.geoserver.org/latest/en/user/configuration/ogc-api-services/ upstream-documented layer-styling Layer styling Defines layer symbology with SLD and supports CSS, YSLD and MBStyle styling extensions. https://docs.geoserver.org/latest/en/user/styling/ upstream-documented",
         "status": "pending",
         "id": "geoserver",
         "record_id": "software:geoserver"
@@ -4244,6 +4245,7 @@
         "kind": "ai-runtime",
         "repositories": "https://github.com/mudler/LocalAI primary-source",
         "sources": "https://localai.io/ candidate-source https://github.com/mudler/LocalAI upstream-repository",
+        "capabilities": "openai-compatible-api OpenAI-compatible API Exposes chat and related routes in OpenAI, Anthropic and Open Responses formats so existing clients can use a different base URL. https://localai.io/docs/start/overview/ https://localai.io/docs/start/quickstart/ upstream-documented local-model-execution Local model execution Runs text, image, speech, video and embedding models on a CPU or on NVIDIA, AMD, Intel and Vulkan-capable GPUs. https://localai.io/docs/start/overview/ upstream-documented agents-and-mcp-tools Agents and MCP tools Saved agents can use tools over MCP, add-ons and local files, with a web interface for chats, files and model management. https://localai.io/docs/start/overview/ upstream-documented distributed-workers Distributed workers Supports worker nodes and P2P federation, with P2P model sharding for llama.cpp models. https://localai.io/docs/start/overview/ upstream-documented",
         "status": "pending",
         "id": "localai",
         "record_id": "software:localai"
@@ -4657,6 +4659,7 @@
         "kind": "tooling",
         "repositories": "https://github.com/qgis/QGIS primary-source",
         "sources": "https://github.com/qgis/QGIS candidate-source",
+        "capabilities": "vector-and-raster-viewing Vector and raster data viewing Displays vector, raster, mesh and online OGC layers in 2D or 3D without converting them to a common format. https://docs.qgis.org/3.44/en/docs/about/features.html upstream-documented spatial-analysis Spatial analysis and geoprocessing Runs vector and raster analysis, sampling, geometry and database tools, including GRASS and third-party Processing algorithms. https://docs.qgis.org/3.44/en/docs/about/features.html upstream-documented map-layouts Map layouts and atlas composition Creates print layouts and reports with atlas composition, scale bars, north arrows, labels and symbology. https://docs.qgis.org/3.44/en/docs/about/features.html upstream-documented data-editing Data editing and format support Digitises and edits vector data, georeferences rasters, imports GPS data and manages spatial database tables. https://docs.qgis.org/3.44/en/docs/about/features.html upstream-documented",
         "status": "pending",
         "id": "qgis",
         "record_id": "software:qgis"
@@ -4759,6 +4762,7 @@
         "kind": "ai-runtime",
         "repositories": "https://github.com/vllm-project/vllm primary-source",
         "sources": "https://github.com/vllm-project/vllm candidate-source",
+        "capabilities": "openai-compatible-server OpenAI-compatible server Serves OpenAI Completions, Chat, Responses, Embeddings and related APIs over HTTP. https://docs.vllm.ai/en/v0.17.1/serving/openai_compatible_server/ upstream-documented offline-inference Offline inference Runs batched offline inference through the Python LLM API. https://docs.vllm.ai/en/v0.17.1/serving/offline_inference/ upstream-documented quantized-models Quantized model support Supports quantized inference formats including GPTQ, AWQ, FP8 and INT4. https://docs.vllm.ai/en/v0.17.1/features/quantization/ upstream-documented parallel-serving Parallel serving Supports tensor, data and expert parallelism for multi-GPU and multi-node serving. https://docs.vllm.ai/en/v0.17.1/serving/parallelism_scaling/ upstream-documented",
         "status": "pending",
         "id": "vllm",
         "record_id": "software:vllm"

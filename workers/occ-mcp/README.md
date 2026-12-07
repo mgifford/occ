@@ -35,8 +35,23 @@ npx wrangler login
 npx wrangler deploy
 ```
 
-After deploying, check `/health` for the current `data_fingerprint` and confirm `resources/list` includes
-`occ://ohs-status`. A 14-tool reply alone does not prove the Worker is current.
+After deploying, run `python3 tools/check_live.py` from the repository root. It compares the deployed
+`/health` `data_fingerprint` with the live `api/summary.json`, checks `resources/list` for
+`occ://ohs-status`, verifies 14 tools and confirms the `ohs` field on `get_software`. A 14-tool reply
+alone does not prove the Worker is current.
+
+### Deploy from GitHub Actions
+
+`.github/workflows/deploy-worker.yml` deploys on changes under `workers/occ-mcp/src/` (or the shared
+search module) and can also be run manually. It needs two repository secrets under
+**Settings → Secrets and variables → Actions**:
+
+- `CLOUDFLARE_API_TOKEN` — a token with **Workers Scripts: Edit** for this account.
+- `CLOUDFLARE_ACCOUNT_ID` — the Cloudflare account ID.
+
+The job fails without them; that is deliberate, so a Worker change cannot silently skip deployment.
+The weekly **Live deployment check** workflow runs `tools/check_live.py` and fails if the Worker drifts
+from the static API.
 
 Wrangler prints the URL, normally:
 

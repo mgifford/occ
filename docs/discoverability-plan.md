@@ -1,6 +1,6 @@
 # Search and answer-engine discoverability (SEO/AEO)
 
-Status: partially implemented, 2026-12-05.
+Status: partially implemented, updated 2026-12-07. Crawler policy decided; Search Console verification remains owner-supplied.
 
 ## Goal
 
@@ -12,10 +12,13 @@ structured, source-backed answers that an AI assistant can quote with a URL.
 
 - Canonical URLs and Open Graph/Twitter metadata on every page.
 - WebSite/WebPage/CollectionPage JSON-LD with name, description, URL and language.
-- Sitemap generated from all indexable root pages; robots.txt points to it.
+- Sitemap generated from all indexable pages, including the 14 illustrated journeys; robots.txt points to it.
 - JSON-LD, canonical and sitemap consistency checked in `tools/check.py`.
+- Crawler policy (2026-12-07): allow all crawlers, including AI and answer-engine crawlers. The
+  wildcard and the explicit AI-crawler groups in `robots.txt` say so. This is a crawling preference,
+  not access control, and it does not imply endorsement or accuracy.
 
-Search Console verification, snippet/citation sampling and crawler policy remain.
+Search Console/Bing verification and snippet/citation sampling remain owner-supplied work.
 
 ## Scope
 
@@ -53,4 +56,30 @@ Search Console verification, snippet/citation sampling and crawler policy remain
   not change during markup work.
 - Search Console or other webmaster accounts are owner-supplied; do not add verification files or
   analytics without approval.
+
+## Google Search Console and sitemap submission
+
+Google Search Console is Google's free owner tool for checking how Google indexes and shows the site.
+It is not required for crawling, but it is the only way to see Google's own index status, sitemap
+processing, query impressions and manual actions.
+
+1. Sign in at https://search.google.com/search-console/ with the account that should own the property.
+2. Add a **URL-prefix** property for `https://mgifford.github.io/occ/`. A domain property is not
+   available for a `github.io` project site unless you control DNS for the parent domain.
+3. Verify ownership with the HTML file or meta-tag method. Commit the verification file or tag to the
+   repository root; do not add analytics or tracking.
+4. Submit `https://mgifford.github.io/occ/sitemap.xml` under **Sitemaps**.
+5. Use **URL Inspection** to request indexing for the homepage, software catalogue, glossary and one
+   illustrated journey.
+6. Record the verification date, sitemap status, any manual actions and a sample of queries/snippets.
+   Do not treat impression counts as evidence of quality or clinical validity.
+
+Bing Webmaster Tools (https://www.bing.com/webmasters) accepts the same sitemap and is worth adding for
+coverage. Neither service controls answer-engine citations.
+
+### Snippet sampling
+
+Sample at least ten pages and record: title, description, canonical URL, whether the snippet matches
+the visible lede, and any unsupported claim in the snippet. Fix misleading descriptions at the source;
+never add hidden text or invented FAQ markup to influence a snippet.
 - Answer-engine behaviour is not controllable or guaranteed; record observations, not promises.

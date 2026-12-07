@@ -1,0 +1,68 @@
+#!/usr/bin/env python3
+"""Validate canonical records against the published JSON Schemas.
+
+This is a development and CI check. It needs the `jsonschema` package; the site
+generator itself remains standard-library only.
+
+  python3 -m pip install jsonschema
+  python3 tools/validate_schemas.py
+"""
+import json
+import sys
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+try:
+    import jsonschema
+except ImportError:
+    print('jsonschema is not installed; skipping schema validation.')
+    print('Install it with: python3 -m pip install jsonschema')
+    sys.exit(0)
+
+# (schema, data, mode). mode=items validates each item; mode=document validates the whole file.
+TARGETS = [
+    ('schemas/block.schema.json', 'data/blocks.json', 'items'),
+    ('schemas/software.schema.json', 'data/software.json', 'items'),
+    ('schemas/assessment.schema.json', 'data/assessments.json', 'items'),
+    ('schemas/requirement.schema.json', 'data/requirements.json', 'items'),
+    ('schemas/research.schema.json', 'data/research.json', 'items'),
+    ('schemas/dpg-status.schema.json', 'data/dpg-status.json', 'document'),
+    ('schemas/ohs-status.schema.json', 'data/ohs-status.json', 'document'),
+    ('schemas/software-health.schema.json', 'data/software-health.json', 'document'),
+]
+
+
+def load(path):
+    return json.loads((ROOT / path).read_text())
+
+
+def main():
+    errors = []
+    checked = 0
+    for schema_path, data_path, mode in TARGETS:
+        schema = load(schema_path)
+        data = load(data_path)
+        validator = jsonschema.Draft202012Validator(schema)
+        if mode == 'document':
+            subjects = [data]
+        elif isinstance(data, list):
+            subjects = data
+        else:
+            subjects = data.get('items', [])
+        for index, item in enumerate(subjects):
+            checked += 1
+            label = data_path if mode == 'document' else f'{data_path}[{index}]'
+            for error in sorted(validator.iter_errors(item), key=lambda e: list(e.path)):
+                location = '/'.join(str(part) for part in error.path) or '(root)'
+                errors.append(f'{label} {location}: {error.message}')
+    if errors:
+        print(f'Schema validation FAILED with {len(errors)} error(s):')
+        for error in errors:
+            print(' -', error)
+        return 1
+    print(f'Schema validation passed: {checked} records across {len(TARGETS)} schemas.')
+    return 0
+
+
+if __name__ == '__main__':
+    sys.exit(main())
