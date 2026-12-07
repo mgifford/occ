@@ -517,12 +517,12 @@ def health_metric_count(value):
     exact = f'{value:,}'
     return f'<abbr title="{exact}">{e(display)}</abbr>' if display != exact else exact
 
-def render_community_health(software_id, health):
+def render_community_health(software_id, health, software_name):
     heading_id = f'community-health-{software_id}'
     def row(label, value_html):
         return (f'<div class="community-health-row"><dt>{e(label)}</dt>'
                 f'<dd>{value_html}</dd></div>')
-    opening = (f'<section class="community-health" aria-labelledby="{e(heading_id, quote=True)}">'
+    opening = (f'<section class="community-health" aria-label="Community Health for {e(software_name, quote=True)}">'
                f'<h4 id="{e(heading_id, quote=True)}" class="community-health-title">Community Health</h4>')
     if not health or health.get('score') is None:
         reason = (health or {}).get('reason')
@@ -621,7 +621,7 @@ def software_card(s):
             f'{std_html}{repos_html}{ext_html}'
             f'<h4>Limitations</h4><ul class="candidates">{limits}</ul>{dpg_html}{ohs_html}'
             f'<h4>Homepage</h4><p class="small">{link(s["homepage"], s["homepage"])}</p></div>'
-            + render_community_health(s['id'], health) + '</div></article>')
+            + render_community_health(s['id'], health, s['name']) + '</div></article>')
 
 software_cards = [software_card(s) for s in SOFTWARE]
 kinds = [k for k in KIND_ORDER if any(s['kind'] == k for s in SOFTWARE)]
