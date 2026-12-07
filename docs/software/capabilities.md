@@ -50,10 +50,14 @@ listed and link-checked.
 The first batch covers Apache Fineract, Keycloak, EHRbase, HAPI FHIR, Open Concept Lab, DHIS2, Open
 Policy Agent and Apache Kafka. The second covers Snowstorm, Medplum, X-Road, MOSIP, OpenCR, openIMIS,
 OpenLMIS and iHRIS, extending coverage across terminology, FHIR applications, exchange, identity,
-client registry, health financing, supply chain and workforce.
+client registry, health financing, supply chain and workforce. The third covers Archie, CaboLabs
+EHRServer, FerroEHR, openFHIR, OHS Player, OHS FHIR foundations, iGrant.io and the Community Health
+Toolkit, extending coverage across openEHR tooling, openEHR/FHIR transformation, OHS reference
+components, consent credentials and community health workflows.
 
-Sixteen of 47 records now have capabilities. The remaining 31 show “Capabilities have not yet been
-documented by OCC” and can be added incrementally without changing the schema or card structure.
+Twenty-four of 47 records now have capabilities, with 102 claims in total. The remaining 23 show
+“Capabilities have not yet been documented by OCC” and can be added incrementally without changing
+the schema or card structure.
 
 ## Display and discovery
 

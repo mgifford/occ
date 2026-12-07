@@ -2870,7 +2870,45 @@
         "limitations": [
           "OCC conformance has not been evaluated."
         ]
-      }
+      },
+      "capabilities": [
+        {
+          "id": "adl-parser",
+          "label": "ADL 2 parsing and archetype object model",
+          "description": "Parses ADL 2 archetypes into an Archetype Object Model implementation.",
+          "sources": [
+            "https://github.com/openEHR/archie"
+          ],
+          "evidence_status": "upstream-documented"
+        },
+        {
+          "id": "archetype-validation",
+          "label": "Archetype validation and operational templates",
+          "description": "Validates and flattens archetypes, creates operational templates and computes diffs.",
+          "sources": [
+            "https://github.com/openEHR/archie"
+          ],
+          "evidence_status": "upstream-documented"
+        },
+        {
+          "id": "reference-model",
+          "label": "openEHR Reference Model implementation",
+          "description": "Provides Reference Model 1.1.0 classes for creating and validating clinical objects.",
+          "sources": [
+            "https://github.com/openEHR/archie"
+          ],
+          "evidence_status": "upstream-documented"
+        },
+        {
+          "id": "openehr-serialization",
+          "label": "JSON, XML and ADL serialization",
+          "description": "Serializes and deserializes openEHR objects in JSON, XML and ADL formats.",
+          "sources": [
+            "https://github.com/openEHR/archie"
+          ],
+          "evidence_status": "upstream-documented"
+        }
+      ]
     },
     {
       "schema_version": "1.0",
@@ -3064,7 +3102,54 @@
         "limitations": [
           "OCC conformance has not been evaluated."
         ]
-      }
+      },
+      "capabilities": [
+        {
+          "id": "openehr-clinical-repository",
+          "label": "openEHR clinical data repository",
+          "description": "Stores openEHR clinical documents in a versioned repository.",
+          "sources": [
+            "https://github.com/ppazos/cabolabs-ehrserver"
+          ],
+          "evidence_status": "upstream-documented"
+        },
+        {
+          "id": "rest-api",
+          "label": "REST API",
+          "description": "Provides REST services for integrating clinical applications with repository data.",
+          "sources": [
+            "https://github.com/ppazos/cabolabs-ehrserver"
+          ],
+          "evidence_status": "upstream-documented"
+        },
+        {
+          "id": "versioning-audit",
+          "label": "Versioned documents and audit access",
+          "description": "Keeps versioned clinical documents and records audit access for traceability.",
+          "sources": [
+            "https://github.com/ppazos/cabolabs-ehrserver"
+          ],
+          "evidence_status": "upstream-documented"
+        },
+        {
+          "id": "query-builder",
+          "label": "Query builder",
+          "description": "Builds openEHR queries through a web console without programming.",
+          "sources": [
+            "https://github.com/ppazos/cabolabs-ehrserver"
+          ],
+          "evidence_status": "upstream-documented"
+        },
+        {
+          "id": "snomed-query",
+          "label": "SNOMED CT expression queries",
+          "description": "Processes SNOMED CT expressions inside openEHR queries.",
+          "sources": [
+            "https://github.com/ppazos/cabolabs-ehrserver"
+          ],
+          "evidence_status": "upstream-documented"
+        }
+      ]
     },
     {
       "schema_version": "1.0",
@@ -3127,7 +3212,54 @@
         "limitations": [
           "OCC conformance has not been evaluated."
         ]
-      }
+      },
+      "capabilities": [
+        {
+          "id": "offline-first-pwa",
+          "label": "Offline-first progressive web app",
+          "description": "Supports offline-first community health workflows.",
+          "sources": [
+            "https://docs.communityhealthtoolkit.org/"
+          ],
+          "evidence_status": "upstream-documented"
+        },
+        {
+          "id": "configurable-forms",
+          "label": "Configurable forms",
+          "description": "Provides configurable forms for community and facility workflows.",
+          "sources": [
+            "https://docs.communityhealthtoolkit.org/building/forms/"
+          ],
+          "evidence_status": "upstream-documented"
+        },
+        {
+          "id": "tasks-targets",
+          "label": "Tasks and targets",
+          "description": "Defines tasks and targets for community health worker follow-up.",
+          "sources": [
+            "https://docs.communityhealthtoolkit.org/building/tasks/"
+          ],
+          "evidence_status": "upstream-documented"
+        },
+        {
+          "id": "contact-management",
+          "label": "Contact and user management",
+          "description": "Manages people, places and community health worker users.",
+          "sources": [
+            "https://docs.communityhealthtoolkit.org/building/contact-management/"
+          ],
+          "evidence_status": "upstream-documented"
+        },
+        {
+          "id": "messaging-gateways",
+          "label": "SMS and messaging gateways",
+          "description": "Connects workflows to SMS and messaging gateways.",
+          "sources": [
+            "https://docs.communityhealthtoolkit.org/building/messaging/"
+          ],
+          "evidence_status": "upstream-documented"
+        }
+      ]
     },
     {
       "schema_version": "1.0",
@@ -3733,7 +3865,54 @@
           "BSL 1.1 restricts some production use; do not describe it as unrestricted open source.",
           "OCC conformance has not been evaluated."
         ]
-      }
+      },
+      "capabilities": [
+        {
+          "id": "openehr-cdr",
+          "label": "openEHR clinical data repository",
+          "description": "Stores openEHR records in a PostgreSQL-native clinical data repository.",
+          "sources": [
+            "https://github.com/FerroHEALTH/FerroEHR"
+          ],
+          "evidence_status": "upstream-documented"
+        },
+        {
+          "id": "aql-querying",
+          "label": "AQL querying",
+          "description": "Executes AQL queries, including stored and cohort queries.",
+          "sources": [
+            "https://github.com/FerroHEALTH/FerroEHR"
+          ],
+          "evidence_status": "upstream-documented"
+        },
+        {
+          "id": "template-validation",
+          "label": "Template and validation support",
+          "description": "Validates ADL 1.4 and ADL 2.4 templates on every write.",
+          "sources": [
+            "https://github.com/FerroHEALTH/FerroEHR"
+          ],
+          "evidence_status": "upstream-documented"
+        },
+        {
+          "id": "version-history",
+          "label": "Full version history",
+          "description": "Keeps every commit with point-in-time reads and logical delete.",
+          "sources": [
+            "https://github.com/FerroHEALTH/FerroEHR"
+          ],
+          "evidence_status": "upstream-documented"
+        },
+        {
+          "id": "ehr-extract",
+          "label": "EHR Extract import and export",
+          "description": "Exports and imports whole records between systems using EHR Extract.",
+          "sources": [
+            "https://github.com/FerroHEALTH/FerroEHR"
+          ],
+          "evidence_status": "upstream-documented"
+        }
+      ]
     },
     {
       "schema_version": "1.0",
@@ -4233,7 +4412,54 @@
           "No authoritative repository was identified on 2026-12-04.",
           "Parked with dated evidence in docs/software/licence-backlog.md (2026-12-04)."
         ]
-      }
+      },
+      "capabilities": [
+        {
+          "id": "credential-issuance",
+          "label": "Verifiable credential issuance",
+          "description": "Issues EUDI Wallet and business wallet credentials through OpenID4VCI.",
+          "sources": [
+            "https://docs.igrant.io/"
+          ],
+          "evidence_status": "upstream-documented"
+        },
+        {
+          "id": "wallet-storage",
+          "label": "Wallet credential storage",
+          "description": "Receives and stores credentials in individual and organisational wallet units.",
+          "sources": [
+            "https://docs.igrant.io/"
+          ],
+          "evidence_status": "upstream-documented"
+        },
+        {
+          "id": "credential-verification",
+          "label": "Credential presentation and verification",
+          "description": "Verifies credential presentations through OpenID4VP.",
+          "sources": [
+            "https://docs.igrant.io/"
+          ],
+          "evidence_status": "upstream-documented"
+        },
+        {
+          "id": "consent-data-agreements",
+          "label": "Consent and data agreements",
+          "description": "Anchors data exchange in digitally signed consent and data agreements.",
+          "sources": [
+            "https://igrant.io/"
+          ],
+          "evidence_status": "upstream-documented"
+        },
+        {
+          "id": "selective-disclosure",
+          "label": "Selective disclosure",
+          "description": "Supports selective disclosure of verifiable credential attributes.",
+          "sources": [
+            "https://docs.igrant.io/"
+          ],
+          "evidence_status": "upstream-documented"
+        }
+      ]
     },
     {
       "schema_version": "1.0",
@@ -4922,7 +5148,7 @@
           "label": "Foundational identity registration",
           "description": "Registers residents for a foundational digital identity with demographic and biometric enrollment.",
           "sources": [
-            "https://docs.mosip.io/1.2.0/id-lifecycle-management"
+            "https://docs.mosip.io/1.2.0/id-lifecycle-management/identity-issuance/registration-client.md"
           ],
           "evidence_status": "upstream-documented"
         },
@@ -4931,7 +5157,7 @@
           "label": "Identity verification and authentication",
           "description": "Provides identity verification and authentication services.",
           "sources": [
-            "https://docs.mosip.io/"
+            "https://docs.mosip.io/1.2.0/id-lifecycle-management/identity-verification/id-authentication-services.md"
           ],
           "evidence_status": "upstream-documented"
         },
@@ -4940,7 +5166,7 @@
           "label": "Identity lifecycle management",
           "description": "Supports issuance, update and management of digital identities.",
           "sources": [
-            "https://docs.mosip.io/1.2.0/id-lifecycle-management"
+            "https://docs.mosip.io/1.2.0/id-lifecycle-management.md"
           ],
           "evidence_status": "upstream-documented"
         },
@@ -4949,7 +5175,7 @@
           "label": "API-based identity integration",
           "description": "Exposes identity services through APIs for government and partner systems.",
           "sources": [
-            "https://docs.mosip.io/"
+            "https://docs.mosip.io/1.2.0/id-lifecycle-management/support-systems/partner-management-services.md"
           ],
           "evidence_status": "upstream-documented"
         }
@@ -5077,7 +5303,45 @@
           "OCC conformance has not been evaluated.",
           "Parked with dated evidence in docs/software/licence-backlog.md (2026-12-04)."
         ]
-      }
+      },
+      "capabilities": [
+        {
+          "id": "kotlin-fhir-model",
+          "label": "Kotlin FHIR data model",
+          "description": "Provides FHIR data models as Kotlin classes with JSON serialization.",
+          "sources": [
+            "https://docs.ohs.foundation/fhir-foundations/"
+          ],
+          "evidence_status": "upstream-documented"
+        },
+        {
+          "id": "fhirpath",
+          "label": "FHIRPath evaluation",
+          "description": "Evaluates FHIRPath expressions against FHIR model objects.",
+          "sources": [
+            "https://docs.ohs.foundation/fhir-foundations/"
+          ],
+          "evidence_status": "upstream-documented"
+        },
+        {
+          "id": "fhir-engine",
+          "label": "On-device FHIR storage and sync",
+          "description": "Stores, searches and synchronizes FHIR data on device.",
+          "sources": [
+            "https://docs.ohs.foundation/fhir-foundations/"
+          ],
+          "evidence_status": "upstream-documented"
+        },
+        {
+          "id": "sdc-forms",
+          "label": "Structured Data Capture forms",
+          "description": "Renders, validates and extracts FHIR Structured Data Capture questionnaires.",
+          "sources": [
+            "https://docs.ohs.foundation/fhir-foundations/"
+          ],
+          "evidence_status": "upstream-documented"
+        }
+      ]
     },
     {
       "schema_version": "1.0",
@@ -5158,7 +5422,54 @@
           "The Apache-2.0 expression was recorded for ohs-player. GitHub detects Apache-2.0 for the three reference apps (client app, web portal, backend); their licence files were not read.",
           "OCC conformance has not been evaluated."
         ]
-      }
+      },
+      "capabilities": [
+        {
+          "id": "configuration-driven-client",
+          "label": "Configuration-driven client application",
+          "description": "Renders dynamic screens from declarative FHIR configuration.",
+          "sources": [
+            "https://docs.ohs.foundation/ohs-player/architecture/"
+          ],
+          "evidence_status": "upstream-documented"
+        },
+        {
+          "id": "configuration-ig",
+          "label": "Configuration implementation guide",
+          "description": "Defines screen layouts and views through a standard FHIR implementation guide.",
+          "sources": [
+            "https://docs.ohs.foundation/ohs-player/architecture/"
+          ],
+          "evidence_status": "upstream-documented"
+        },
+        {
+          "id": "info-gateway",
+          "label": "Gateway access control",
+          "description": "Routes client requests through an information gateway with role-based access rules.",
+          "sources": [
+            "https://docs.ohs.foundation/ohs-player/architecture/"
+          ],
+          "evidence_status": "upstream-documented"
+        },
+        {
+          "id": "fhir-client-sdk",
+          "label": "FHIR client SDK integration",
+          "description": "Consumes Kotlin Multiplatform FHIR SDK components for data, validation and offline use.",
+          "sources": [
+            "https://docs.ohs.foundation/ohs-player/architecture/"
+          ],
+          "evidence_status": "upstream-documented"
+        },
+        {
+          "id": "analytics-pipeline",
+          "label": "FHIR analytics pipeline",
+          "description": "Provides SQL-on-FHIR extraction pipelines and Superset dashboards.",
+          "sources": [
+            "https://docs.ohs.foundation/ohs-player/architecture/"
+          ],
+          "evidence_status": "upstream-documented"
+        }
+      ]
     },
     {
       "schema_version": "1.0",
@@ -5666,7 +5977,45 @@
           "Licence not verified from an upstream licence file at snapshot.",
           "OCC conformance has not been evaluated."
         ]
-      }
+      },
+      "capabilities": [
+        {
+          "id": "bidirectional-mapping",
+          "label": "Bidirectional openEHR and FHIR mapping",
+          "description": "Translates between openEHR compositions and HL7 FHIR resources in both directions.",
+          "sources": [
+            "https://github.com/openFHIR/openfhir"
+          ],
+          "evidence_status": "upstream-documented"
+        },
+        {
+          "id": "fhirconnect-engine",
+          "label": "FHIRConnect specification engine",
+          "description": "Implements FHIRConnect mappings between openEHR and FHIR.",
+          "sources": [
+            "https://github.com/openFHIR/openfhir"
+          ],
+          "evidence_status": "upstream-documented"
+        },
+        {
+          "id": "fhir-version-support",
+          "label": "FHIR version support",
+          "description": "Supports FHIR STU3, R4, R4B and R5 resources.",
+          "sources": [
+            "https://github.com/openFHIR/openfhir"
+          ],
+          "evidence_status": "upstream-documented"
+        },
+        {
+          "id": "stateless-transformation",
+          "label": "Stateless transformation",
+          "description": "Transforms clinical data without storing it in the engine.",
+          "sources": [
+            "https://github.com/openFHIR/openfhir"
+          ],
+          "evidence_status": "upstream-documented"
+        }
+      ]
     },
     {
       "schema_version": "1.0",
@@ -6473,7 +6822,7 @@
           "label": "Audit log events",
           "description": "Records audit log events for exchange and management actions.",
           "sources": [
-            "https://docs.x-road.global/"
+            "https://docs.x-road.global/Architecture/spec-al_x-road_audit_log_events.html"
           ],
           "evidence_status": "upstream-documented"
         }

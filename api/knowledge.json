@@ -2,7 +2,7 @@
   "manifest": {
     "schema_version": "1.0",
     "snapshot": "2026-12-07",
-    "source_commit": "a4cb0c5",
+    "source_commit": "42b8cb6",
     "generated_from": [
       "data/blocks.json",
       "data/journeys.json",
@@ -2662,6 +2662,7 @@
         "kind": "library",
         "repositories": "https://github.com/openEHR/archie primary-source",
         "sources": "https://github.com/openEHR/archie candidate-source",
+        "capabilities": "adl-parser ADL 2 parsing and archetype object model Parses ADL 2 archetypes into an Archetype Object Model implementation. https://github.com/openEHR/archie upstream-documented archetype-validation Archetype validation and operational templates Validates and flattens archetypes, creates operational templates and computes diffs. https://github.com/openEHR/archie upstream-documented reference-model openEHR Reference Model implementation Provides Reference Model 1.1.0 classes for creating and validating clinical objects. https://github.com/openEHR/archie upstream-documented openehr-serialization JSON, XML and ADL serialization Serializes and deserializes openEHR objects in JSON, XML and ADL formats. https://github.com/openEHR/archie upstream-documented",
         "status": "pending",
         "id": "archie",
         "record_id": "software:archie"
@@ -2738,6 +2739,7 @@
         "kind": "clinical-data-repository",
         "repositories": "https://github.com/ppazos/cabolabs-ehrserver primary-source",
         "sources": "https://github.com/ppazos/cabolabs-ehrserver candidate-source",
+        "capabilities": "openehr-clinical-repository openEHR clinical data repository Stores openEHR clinical documents in a versioned repository. https://github.com/ppazos/cabolabs-ehrserver upstream-documented rest-api REST API Provides REST services for integrating clinical applications with repository data. https://github.com/ppazos/cabolabs-ehrserver upstream-documented versioning-audit Versioned documents and audit access Keeps versioned clinical documents and records audit access for traceability. https://github.com/ppazos/cabolabs-ehrserver upstream-documented query-builder Query builder Builds openEHR queries through a web console without programming. https://github.com/ppazos/cabolabs-ehrserver upstream-documented snomed-query SNOMED CT expression queries Processes SNOMED CT expressions inside openEHR queries. https://github.com/ppazos/cabolabs-ehrserver upstream-documented",
         "status": "pending",
         "id": "cabolabs-ehrserver",
         "record_id": "software:cabolabs-ehrserver"
@@ -2763,6 +2765,7 @@
         "kind": "application",
         "repositories": "https://github.com/medic/cht-core primary-source",
         "sources": "https://communityhealthtoolkit.org/ candidate-source https://github.com/medic/cht-core upstream-repository",
+        "capabilities": "offline-first-pwa Offline-first progressive web app Supports offline-first community health workflows. https://docs.communityhealthtoolkit.org/ upstream-documented configurable-forms Configurable forms Provides configurable forms for community and facility workflows. https://docs.communityhealthtoolkit.org/building/forms/ upstream-documented tasks-targets Tasks and targets Defines tasks and targets for community health worker follow-up. https://docs.communityhealthtoolkit.org/building/tasks/ upstream-documented contact-management Contact and user management Manages people, places and community health worker users. https://docs.communityhealthtoolkit.org/building/contact-management/ upstream-documented messaging-gateways SMS and messaging gateways Connects workflows to SMS and messaging gateways. https://docs.communityhealthtoolkit.org/building/messaging/ upstream-documented",
         "status": "pending",
         "id": "community-health-toolkit",
         "record_id": "software:community-health-toolkit"
@@ -2918,6 +2921,7 @@
         "kind": "application",
         "repositories": "https://github.com/FerroHEALTH/FerroEHR primary-source",
         "sources": "https://ferroehr.eu/ candidate-source https://github.com/FerroHEALTH/FerroEHR upstream-repository",
+        "capabilities": "openehr-cdr openEHR clinical data repository Stores openEHR records in a PostgreSQL-native clinical data repository. https://github.com/FerroHEALTH/FerroEHR upstream-documented aql-querying AQL querying Executes AQL queries, including stored and cohort queries. https://github.com/FerroHEALTH/FerroEHR upstream-documented template-validation Template and validation support Validates ADL 1.4 and ADL 2.4 templates on every write. https://github.com/FerroHEALTH/FerroEHR upstream-documented version-history Full version history Keeps every commit with point-in-time reads and logical delete. https://github.com/FerroHEALTH/FerroEHR upstream-documented ehr-extract EHR Extract import and export Exports and imports whole records between systems using EHR Extract. https://github.com/FerroHEALTH/FerroEHR upstream-documented",
         "status": "pending",
         "id": "ferroehr",
         "record_id": "software:ferroehr"
@@ -3097,6 +3101,7 @@
         "kind": "application",
         "repositories": "https://github.com/L3-iGrant/platform-deployment primary-source",
         "sources": "https://igrant.io/ candidate-source https://github.com/L3-iGrant/platform-deployment upstream-repository",
+        "capabilities": "credential-issuance Verifiable credential issuance Issues EUDI Wallet and business wallet credentials through OpenID4VCI. https://docs.igrant.io/ upstream-documented wallet-storage Wallet credential storage Receives and stores credentials in individual and organisational wallet units. https://docs.igrant.io/ upstream-documented credential-verification Credential presentation and verification Verifies credential presentations through OpenID4VP. https://docs.igrant.io/ upstream-documented consent-data-agreements Consent and data agreements Anchors data exchange in digitally signed consent and data agreements. https://igrant.io/ upstream-documented selective-disclosure Selective disclosure Supports selective disclosure of verifiable credential attributes. https://docs.igrant.io/ upstream-documented",
         "status": "pending",
         "id": "igrant-io",
         "record_id": "software:igrant-io"
@@ -3326,7 +3331,7 @@
         "kind": "identity-provider",
         "repositories": "https://github.com/mosip/mosip primary-source",
         "sources": "https://github.com/mosip/mosip candidate-source",
-        "capabilities": "foundational-id-registration Foundational identity registration Registers residents for a foundational digital identity with demographic and biometric enrollment. https://docs.mosip.io/1.2.0/id-lifecycle-management upstream-documented identity-authentication Identity verification and authentication Provides identity verification and authentication services. https://docs.mosip.io/ upstream-documented identity-lifecycle-management Identity lifecycle management Supports issuance, update and management of digital identities. https://docs.mosip.io/1.2.0/id-lifecycle-management upstream-documented identity-apis API-based identity integration Exposes identity services through APIs for government and partner systems. https://docs.mosip.io/ upstream-documented",
+        "capabilities": "foundational-id-registration Foundational identity registration Registers residents for a foundational digital identity with demographic and biometric enrollment. https://docs.mosip.io/1.2.0/id-lifecycle-management/identity-issuance/registration-client.md upstream-documented identity-authentication Identity verification and authentication Provides identity verification and authentication services. https://docs.mosip.io/1.2.0/id-lifecycle-management/identity-verification/id-authentication-services.md upstream-documented identity-lifecycle-management Identity lifecycle management Supports issuance, update and management of digital identities. https://docs.mosip.io/1.2.0/id-lifecycle-management.md upstream-documented identity-apis API-based identity integration Exposes identity services through APIs for government and partner systems. https://docs.mosip.io/1.2.0/id-lifecycle-management/support-systems/partner-management-services.md upstream-documented",
         "status": "pending",
         "id": "mosip",
         "record_id": "software:mosip"
@@ -3376,6 +3381,7 @@
         "licensing": "unknown     Licence not verified from an upstream licence file at snapshot.",
         "kind": "specification-resource",
         "sources": "https://docs.ohs.foundation/fhir-foundations/ candidate-source",
+        "capabilities": "kotlin-fhir-model Kotlin FHIR data model Provides FHIR data models as Kotlin classes with JSON serialization. https://docs.ohs.foundation/fhir-foundations/ upstream-documented fhirpath FHIRPath evaluation Evaluates FHIRPath expressions against FHIR model objects. https://docs.ohs.foundation/fhir-foundations/ upstream-documented fhir-engine On-device FHIR storage and sync Stores, searches and synchronizes FHIR data on device. https://docs.ohs.foundation/fhir-foundations/ upstream-documented sdc-forms Structured Data Capture forms Renders, validates and extracts FHIR Structured Data Capture questionnaires. https://docs.ohs.foundation/fhir-foundations/ upstream-documented",
         "status": "pending",
         "id": "ohs-fhir-foundations",
         "record_id": "software:ohs-fhir-foundations"
@@ -3401,6 +3407,7 @@
         "kind": "application",
         "repositories": "https://github.com/ohs-foundation/ohs-player primary-source https://github.com/ohs-foundation/player-reference reference-client-app https://github.com/ohs-foundation/ohs-player-reference-web-portal reference-web-portal https://github.com/ohs-foundation/ohs-player-reference-backend reference-backend",
         "sources": "https://docs.ohs.foundation/ohs-player/architecture/ candidate-source https://github.com/ohs-foundation/ohs-player upstream-repository https://ohs.foundation/projects#toolkit foundation-project-list",
+        "capabilities": "configuration-driven-client Configuration-driven client application Renders dynamic screens from declarative FHIR configuration. https://docs.ohs.foundation/ohs-player/architecture/ upstream-documented configuration-ig Configuration implementation guide Defines screen layouts and views through a standard FHIR implementation guide. https://docs.ohs.foundation/ohs-player/architecture/ upstream-documented info-gateway Gateway access control Routes client requests through an information gateway with role-based access rules. https://docs.ohs.foundation/ohs-player/architecture/ upstream-documented fhir-client-sdk FHIR client SDK integration Consumes Kotlin Multiplatform FHIR SDK components for data, validation and offline use. https://docs.ohs.foundation/ohs-player/architecture/ upstream-documented analytics-pipeline FHIR analytics pipeline Provides SQL-on-FHIR extraction pipelines and Superset dashboards. https://docs.ohs.foundation/ohs-player/architecture/ upstream-documented",
         "status": "pending",
         "id": "ohs-player",
         "record_id": "software:ohs-player"
@@ -3532,6 +3539,7 @@
         "kind": "adapter",
         "repositories": "https://github.com/openFHIR/openfhir primary-source",
         "sources": "https://open-fhir.com/ candidate-source https://github.com/openFHIR/openfhir upstream-repository",
+        "capabilities": "bidirectional-mapping Bidirectional openEHR and FHIR mapping Translates between openEHR compositions and HL7 FHIR resources in both directions. https://github.com/openFHIR/openfhir upstream-documented fhirconnect-engine FHIRConnect specification engine Implements FHIRConnect mappings between openEHR and FHIR. https://github.com/openFHIR/openfhir upstream-documented fhir-version-support FHIR version support Supports FHIR STU3, R4, R4B and R5 resources. https://github.com/openFHIR/openfhir upstream-documented stateless-transformation Stateless transformation Transforms clinical data without storing it in the engine. https://github.com/openFHIR/openfhir upstream-documented",
         "status": "pending",
         "id": "openfhir",
         "record_id": "software:openfhir"
@@ -3786,7 +3794,7 @@
         "kind": "infrastructure",
         "repositories": "https://github.com/nordic-institute/X-Road primary-source",
         "sources": "https://github.com/nordic-institute/X-Road candidate-source",
-        "capabilities": "secure-data-exchange Secure organisation-to-organisation data exchange Exchanges data directly between service consumers and providers through security servers. https://x-road.global/data-exchange upstream-documented service-discovery Service registration and discovery Publishes and discovers services through X-Road central services. https://x-road.global/architecture upstream-documented access-authentication Authentication of organisations and access points Authenticates organisations and technical access points under the ecosystem trust model. https://x-road.global/security upstream-documented audit-logging Audit log events Records audit log events for exchange and management actions. https://docs.x-road.global/ upstream-documented",
+        "capabilities": "secure-data-exchange Secure organisation-to-organisation data exchange Exchanges data directly between service consumers and providers through security servers. https://x-road.global/data-exchange upstream-documented service-discovery Service registration and discovery Publishes and discovers services through X-Road central services. https://x-road.global/architecture upstream-documented access-authentication Authentication of organisations and access points Authenticates organisations and technical access points under the ecosystem trust model. https://x-road.global/security upstream-documented audit-logging Audit log events Records audit log events for exchange and management actions. https://docs.x-road.global/Architecture/spec-al_x-road_audit_log_events.html upstream-documented",
         "status": "pending",
         "id": "x-road",
         "record_id": "software:x-road"
@@ -7451,6 +7459,7 @@
         "kind": "library",
         "repositories": "https://github.com/openEHR/archie primary-source",
         "sources": "https://github.com/openEHR/archie candidate-source",
+        "capabilities": "adl-parser ADL 2 parsing and archetype object model Parses ADL 2 archetypes into an Archetype Object Model implementation. https://github.com/openEHR/archie upstream-documented archetype-validation Archetype validation and operational templates Validates and flattens archetypes, creates operational templates and computes diffs. https://github.com/openEHR/archie upstream-documented reference-model openEHR Reference Model implementation Provides Reference Model 1.1.0 classes for creating and validating clinical objects. https://github.com/openEHR/archie upstream-documented openehr-serialization JSON, XML and ADL serialization Serializes and deserializes openEHR objects in JSON, XML and ADL formats. https://github.com/openEHR/archie upstream-documented",
         "status": "pending",
         "id": "archie",
         "record_id": "software:archie"
@@ -7527,6 +7536,7 @@
         "kind": "clinical-data-repository",
         "repositories": "https://github.com/ppazos/cabolabs-ehrserver primary-source",
         "sources": "https://github.com/ppazos/cabolabs-ehrserver candidate-source",
+        "capabilities": "openehr-clinical-repository openEHR clinical data repository Stores openEHR clinical documents in a versioned repository. https://github.com/ppazos/cabolabs-ehrserver upstream-documented rest-api REST API Provides REST services for integrating clinical applications with repository data. https://github.com/ppazos/cabolabs-ehrserver upstream-documented versioning-audit Versioned documents and audit access Keeps versioned clinical documents and records audit access for traceability. https://github.com/ppazos/cabolabs-ehrserver upstream-documented query-builder Query builder Builds openEHR queries through a web console without programming. https://github.com/ppazos/cabolabs-ehrserver upstream-documented snomed-query SNOMED CT expression queries Processes SNOMED CT expressions inside openEHR queries. https://github.com/ppazos/cabolabs-ehrserver upstream-documented",
         "status": "pending",
         "id": "cabolabs-ehrserver",
         "record_id": "software:cabolabs-ehrserver"
@@ -7552,6 +7562,7 @@
         "kind": "application",
         "repositories": "https://github.com/medic/cht-core primary-source",
         "sources": "https://communityhealthtoolkit.org/ candidate-source https://github.com/medic/cht-core upstream-repository",
+        "capabilities": "offline-first-pwa Offline-first progressive web app Supports offline-first community health workflows. https://docs.communityhealthtoolkit.org/ upstream-documented configurable-forms Configurable forms Provides configurable forms for community and facility workflows. https://docs.communityhealthtoolkit.org/building/forms/ upstream-documented tasks-targets Tasks and targets Defines tasks and targets for community health worker follow-up. https://docs.communityhealthtoolkit.org/building/tasks/ upstream-documented contact-management Contact and user management Manages people, places and community health worker users. https://docs.communityhealthtoolkit.org/building/contact-management/ upstream-documented messaging-gateways SMS and messaging gateways Connects workflows to SMS and messaging gateways. https://docs.communityhealthtoolkit.org/building/messaging/ upstream-documented",
         "status": "pending",
         "id": "community-health-toolkit",
         "record_id": "software:community-health-toolkit"
@@ -7707,6 +7718,7 @@
         "kind": "application",
         "repositories": "https://github.com/FerroHEALTH/FerroEHR primary-source",
         "sources": "https://ferroehr.eu/ candidate-source https://github.com/FerroHEALTH/FerroEHR upstream-repository",
+        "capabilities": "openehr-cdr openEHR clinical data repository Stores openEHR records in a PostgreSQL-native clinical data repository. https://github.com/FerroHEALTH/FerroEHR upstream-documented aql-querying AQL querying Executes AQL queries, including stored and cohort queries. https://github.com/FerroHEALTH/FerroEHR upstream-documented template-validation Template and validation support Validates ADL 1.4 and ADL 2.4 templates on every write. https://github.com/FerroHEALTH/FerroEHR upstream-documented version-history Full version history Keeps every commit with point-in-time reads and logical delete. https://github.com/FerroHEALTH/FerroEHR upstream-documented ehr-extract EHR Extract import and export Exports and imports whole records between systems using EHR Extract. https://github.com/FerroHEALTH/FerroEHR upstream-documented",
         "status": "pending",
         "id": "ferroehr",
         "record_id": "software:ferroehr"
@@ -7886,6 +7898,7 @@
         "kind": "application",
         "repositories": "https://github.com/L3-iGrant/platform-deployment primary-source",
         "sources": "https://igrant.io/ candidate-source https://github.com/L3-iGrant/platform-deployment upstream-repository",
+        "capabilities": "credential-issuance Verifiable credential issuance Issues EUDI Wallet and business wallet credentials through OpenID4VCI. https://docs.igrant.io/ upstream-documented wallet-storage Wallet credential storage Receives and stores credentials in individual and organisational wallet units. https://docs.igrant.io/ upstream-documented credential-verification Credential presentation and verification Verifies credential presentations through OpenID4VP. https://docs.igrant.io/ upstream-documented consent-data-agreements Consent and data agreements Anchors data exchange in digitally signed consent and data agreements. https://igrant.io/ upstream-documented selective-disclosure Selective disclosure Supports selective disclosure of verifiable credential attributes. https://docs.igrant.io/ upstream-documented",
         "status": "pending",
         "id": "igrant-io",
         "record_id": "software:igrant-io"
@@ -8115,7 +8128,7 @@
         "kind": "identity-provider",
         "repositories": "https://github.com/mosip/mosip primary-source",
         "sources": "https://github.com/mosip/mosip candidate-source",
-        "capabilities": "foundational-id-registration Foundational identity registration Registers residents for a foundational digital identity with demographic and biometric enrollment. https://docs.mosip.io/1.2.0/id-lifecycle-management upstream-documented identity-authentication Identity verification and authentication Provides identity verification and authentication services. https://docs.mosip.io/ upstream-documented identity-lifecycle-management Identity lifecycle management Supports issuance, update and management of digital identities. https://docs.mosip.io/1.2.0/id-lifecycle-management upstream-documented identity-apis API-based identity integration Exposes identity services through APIs for government and partner systems. https://docs.mosip.io/ upstream-documented",
+        "capabilities": "foundational-id-registration Foundational identity registration Registers residents for a foundational digital identity with demographic and biometric enrollment. https://docs.mosip.io/1.2.0/id-lifecycle-management/identity-issuance/registration-client.md upstream-documented identity-authentication Identity verification and authentication Provides identity verification and authentication services. https://docs.mosip.io/1.2.0/id-lifecycle-management/identity-verification/id-authentication-services.md upstream-documented identity-lifecycle-management Identity lifecycle management Supports issuance, update and management of digital identities. https://docs.mosip.io/1.2.0/id-lifecycle-management.md upstream-documented identity-apis API-based identity integration Exposes identity services through APIs for government and partner systems. https://docs.mosip.io/1.2.0/id-lifecycle-management/support-systems/partner-management-services.md upstream-documented",
         "status": "pending",
         "id": "mosip",
         "record_id": "software:mosip"
@@ -8165,6 +8178,7 @@
         "licensing": "unknown     Licence not verified from an upstream licence file at snapshot.",
         "kind": "specification-resource",
         "sources": "https://docs.ohs.foundation/fhir-foundations/ candidate-source",
+        "capabilities": "kotlin-fhir-model Kotlin FHIR data model Provides FHIR data models as Kotlin classes with JSON serialization. https://docs.ohs.foundation/fhir-foundations/ upstream-documented fhirpath FHIRPath evaluation Evaluates FHIRPath expressions against FHIR model objects. https://docs.ohs.foundation/fhir-foundations/ upstream-documented fhir-engine On-device FHIR storage and sync Stores, searches and synchronizes FHIR data on device. https://docs.ohs.foundation/fhir-foundations/ upstream-documented sdc-forms Structured Data Capture forms Renders, validates and extracts FHIR Structured Data Capture questionnaires. https://docs.ohs.foundation/fhir-foundations/ upstream-documented",
         "status": "pending",
         "id": "ohs-fhir-foundations",
         "record_id": "software:ohs-fhir-foundations"
@@ -8190,6 +8204,7 @@
         "kind": "application",
         "repositories": "https://github.com/ohs-foundation/ohs-player primary-source https://github.com/ohs-foundation/player-reference reference-client-app https://github.com/ohs-foundation/ohs-player-reference-web-portal reference-web-portal https://github.com/ohs-foundation/ohs-player-reference-backend reference-backend",
         "sources": "https://docs.ohs.foundation/ohs-player/architecture/ candidate-source https://github.com/ohs-foundation/ohs-player upstream-repository https://ohs.foundation/projects#toolkit foundation-project-list",
+        "capabilities": "configuration-driven-client Configuration-driven client application Renders dynamic screens from declarative FHIR configuration. https://docs.ohs.foundation/ohs-player/architecture/ upstream-documented configuration-ig Configuration implementation guide Defines screen layouts and views through a standard FHIR implementation guide. https://docs.ohs.foundation/ohs-player/architecture/ upstream-documented info-gateway Gateway access control Routes client requests through an information gateway with role-based access rules. https://docs.ohs.foundation/ohs-player/architecture/ upstream-documented fhir-client-sdk FHIR client SDK integration Consumes Kotlin Multiplatform FHIR SDK components for data, validation and offline use. https://docs.ohs.foundation/ohs-player/architecture/ upstream-documented analytics-pipeline FHIR analytics pipeline Provides SQL-on-FHIR extraction pipelines and Superset dashboards. https://docs.ohs.foundation/ohs-player/architecture/ upstream-documented",
         "status": "pending",
         "id": "ohs-player",
         "record_id": "software:ohs-player"
@@ -8321,6 +8336,7 @@
         "kind": "adapter",
         "repositories": "https://github.com/openFHIR/openfhir primary-source",
         "sources": "https://open-fhir.com/ candidate-source https://github.com/openFHIR/openfhir upstream-repository",
+        "capabilities": "bidirectional-mapping Bidirectional openEHR and FHIR mapping Translates between openEHR compositions and HL7 FHIR resources in both directions. https://github.com/openFHIR/openfhir upstream-documented fhirconnect-engine FHIRConnect specification engine Implements FHIRConnect mappings between openEHR and FHIR. https://github.com/openFHIR/openfhir upstream-documented fhir-version-support FHIR version support Supports FHIR STU3, R4, R4B and R5 resources. https://github.com/openFHIR/openfhir upstream-documented stateless-transformation Stateless transformation Transforms clinical data without storing it in the engine. https://github.com/openFHIR/openfhir upstream-documented",
         "status": "pending",
         "id": "openfhir",
         "record_id": "software:openfhir"
@@ -8575,7 +8591,7 @@
         "kind": "infrastructure",
         "repositories": "https://github.com/nordic-institute/X-Road primary-source",
         "sources": "https://github.com/nordic-institute/X-Road candidate-source",
-        "capabilities": "secure-data-exchange Secure organisation-to-organisation data exchange Exchanges data directly between service consumers and providers through security servers. https://x-road.global/data-exchange upstream-documented service-discovery Service registration and discovery Publishes and discovers services through X-Road central services. https://x-road.global/architecture upstream-documented access-authentication Authentication of organisations and access points Authenticates organisations and technical access points under the ecosystem trust model. https://x-road.global/security upstream-documented audit-logging Audit log events Records audit log events for exchange and management actions. https://docs.x-road.global/ upstream-documented",
+        "capabilities": "secure-data-exchange Secure organisation-to-organisation data exchange Exchanges data directly between service consumers and providers through security servers. https://x-road.global/data-exchange upstream-documented service-discovery Service registration and discovery Publishes and discovers services through X-Road central services. https://x-road.global/architecture upstream-documented access-authentication Authentication of organisations and access points Authenticates organisations and technical access points under the ecosystem trust model. https://x-road.global/security upstream-documented audit-logging Audit log events Records audit log events for exchange and management actions. https://docs.x-road.global/Architecture/spec-al_x-road_audit_log_events.html upstream-documented",
         "status": "pending",
         "id": "x-road",
         "record_id": "software:x-road"

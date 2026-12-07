@@ -135,6 +135,33 @@
         "software:openlmis"
       ],
       "max_rank": 3
+    },
+    {
+      "id": "capability-verifiable-credentials",
+      "query": "verifiable credentials",
+      "kind": "software",
+      "expect_any": [
+        "software:igrant-io"
+      ],
+      "max_rank": 3
+    },
+    {
+      "id": "capability-offline-community-health",
+      "query": "offline community health",
+      "kind": "software",
+      "expect_any": [
+        "software:community-health-toolkit"
+      ],
+      "max_rank": 3
+    },
+    {
+      "id": "capability-fhirconnect-mapping",
+      "query": "FHIRConnect mapping",
+      "kind": "software",
+      "expect_any": [
+        "software:openfhir"
+      ],
+      "max_rank": 3
     }
   ],
   "baseline_queries": [
