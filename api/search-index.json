@@ -4056,6 +4056,7 @@
     }
   },
   "counts": {
+    "assessments": 5,
     "blocks": 30,
     "journeys": 14,
     "research": 10,

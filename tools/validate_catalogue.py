@@ -10,6 +10,7 @@ BLOCK_CLASSIFICATION = {'direct-reuse', 'healthcare-profile', 'extension', 'heal
 REQ_TYPES = {'normative', 'informative'}
 REQ_STATUS = {'proposed', 'accepted', 'superseded', 'withdrawn'}
 EVIDENCE_TYPES = {'documented-capability', 'maintainer-claim', 'community-report', 'automated-test', 'manual-assessment', 'independent-verification', 'production-deployment', 'unknown', 'failed'}
+ASSESSMENT_RESULTS = {'pass', 'fail', 'partial', 'not-tested', 'not-applicable', 'inconclusive'}
 REQ_ID = re.compile(r'^OCC-[A-Z0-9-]+-R[0-9]{3}$')
 BLOCK_ORIGINS = {'govstack', 'who', 'openEHR', 'HL7', 'SNOMED CT', 'occ'}
 LICENCE_CLASSES = {'open-source', 'open-core', 'source-available', 'proprietary', 'unknown'}
@@ -138,7 +139,11 @@ def validate():
                 and not r.get('why_occ_specific')):
             errors.append(f'requirement {r["id"]}: OCC normative requirement needs why_occ_specific')
 
+    assessment_ids = set()
     for a in assessments.get('items', []):
+        if not ID.match(a.get('id', '')) or a.get('id') in assessment_ids:
+            errors.append(f'assessment id invalid or duplicate: {a.get("id")!r}')
+        assessment_ids.add(a.get('id'))
         if a.get('software_id') not in sw_ids: errors.append(f'assessment {a.get("id")}: software missing')
         if a.get('block_id') not in block_ids: errors.append(f'assessment {a.get("id")}: block missing')
         if a.get('evidence_type') not in EVIDENCE_TYPES:
@@ -148,6 +153,12 @@ def validate():
         if a.get('evidence_type') == 'independent-verification':
             for field in ('assessor', 'assessment_date', 'test_method'):
                 if not a.get(field): errors.append(f'assessment {a.get("id")}: independent evidence needs {field}')
+        if a.get('result') not in ASSESSMENT_RESULTS:
+            errors.append(f'assessment {a.get("id")}: bad result')
+        if a.get('assessment_type') == 'proposed-test' and a.get('result') != 'not-tested':
+            errors.append(f'assessment {a.get("id")}: proposed test must be not-tested')
+        if not URL.match((a.get('specification') or {}).get('url', '')):
+            errors.append(f'assessment {a.get("id")}: bad specification url')
         if a.get('result') == 'failed' and not a.get('limitations'):
             errors.append(f'assessment {a.get("id")}: failed result needs limitations')
 
@@ -244,7 +255,7 @@ def validate():
         print(f'Catalogue validation FAILED with {len(errors)} error(s):')
         for e in errors: print(' -', e)
         return False
-    print(f'Catalogue valid: {len(blocks)} blocks (14 GovStack), {len(who)} WHO components, {len(software)} software records, 0 assessments.')
+    print(f'Catalogue valid: {len(blocks)} blocks (14 GovStack), {len(who)} WHO components, {len(software)} software records, {len(assessments.get("items", []))} assessments.')
     return True
 
 if __name__ == '__main__':

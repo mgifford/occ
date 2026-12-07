@@ -4,7 +4,7 @@ The brief covers several phases. This roadmap keeps work reviewable: each item i
 
 ## Status
 
-**Delivered:** normalized blocks, software, WHO mappings and schemas; validator; generated catalogue; patient journeys and all 14 illustrated journey pages with previous/next navigation; evidence model; assurance and procurement guidance; governance; change plan; diagrams and 24 themed SVGs; licence backlog; dark-mode and multilingual ADRs; dark mode; terminology T1/T2 specification; patient Stage 1, research registry and procurement criteria; clinically led design position, handover test design; SEO/AEO fundamentals; health and DPG snapshots (45 of 47); read-only MCP Worker, live endpoint and discovery files; reusable Community Health card component; 24 of 47 software records with source-backed capabilities; sortable health snapshot table with accessible headers; weekly internal/external link checker.
+**Delivered:** normalized blocks, software, WHO mappings and schemas; validator; generated catalogue; patient journeys and all 14 illustrated journey pages with previous/next navigation; evidence model; assurance and procurement guidance; governance; change plan; diagrams and 24 themed SVGs; licence backlog; dark-mode and multilingual ADRs; dark mode; terminology T1/T2 specification; patient Stage 1, research registry and procurement criteria; clinically led design position, handover test design; SEO/AEO fundamentals; health and DPG snapshots (45 of 47); read-only MCP Worker, live endpoint and discovery files; reusable Community Health card component; 24 of 47 software records with source-backed capabilities; sortable health snapshot table with accessible headers; five-record assessment starter pack marked proposed and not tested; weekly internal/external link checker.
 
 **In review:** none. All merged work is on `main`; automated confidence-gate evidence is recorded below.
 
@@ -18,7 +18,7 @@ The phases are a map, not a queue. This is the recommended order when capacity i
 | --- | --- | --- | --- |
 | 0 | Confidence gate: automated checks done; recruit external reviewers | All feature/evidence claims are public; automated evidence is complete but human sign-off is not | People |
 | 1 | Terminology T2 clinical review, then T3 execution | T2 specification/fixtures complete; needs terminologist and service | Reviewer + service |
-| 2 | Assessment starter pack (3–5 proposed records) | Proves schema, validator and rendering without inventing results | P2-2 |
+| 2 | Assessment starter pack: review the five proposed tests, then execute | Proves schema, validator and rendering without inventing results; execution needs environments and people | P2-2 |
 | 3 | X-6 completion: Search Console, snippet sampling, crawler policy | Metadata implemented; external validation remains | Owner account |
 | 4 | Evaluate OHS, AI Commons, Calibrate and Isaree as optional application/AI layers | FHIR-native tooling can accelerate the edge, but only with the openEHR record authoritative; Isaree needs evidence | P4-1 |
 | 5 | PE-7 illustrated journeys: review the completed 14-page set | All pages are built; clinical, patient and accessibility review must precede any validated-use claim | Confidence gate |
@@ -55,7 +55,7 @@ Phases are numbered for stable references, but the work is organised around the 
 | Phase | State | Next |
 | --- | --- | --- |
 | 1 Foundation | Complete: ADRs, classification, journeys, layers, provenance | GovStack version manifest (blocked upstream) |
-| 2 Specs, evidence, knowledge | Complete: requirements, evidence tiers, corpus, skills | Assessment starter pack; extend as tests are executed |
+| 2 Specs, evidence, knowledge | Complete: requirements, evidence tiers, corpus, skills, five proposed assessments | Review and execute proposed tests |
 | 3 Demonstration | EHRbase executed; DHIS2 not executed | DHIS2 needs working Docker |
 | 4 Reusable infrastructure | Profiles, exchange, QR/SHL, IPS mapping done; OHS/AI fit reviewed | P4-4 synthetic integration test; no implementation tested |
 | 5 Ecosystem and procurement | Procurement, governance, change plan, upstream drafts | Upstream submission and patient procurement |
@@ -100,7 +100,7 @@ Direct-reuse GovStack blocks intentionally carry no OCC-specific requirement; up
 | P2-6 | Shared knowledge search, relationships, API and MCP discovery | P2-1 | One deterministic index; lexical search with explanations; typed graph; static API and Worker routes; regression tests; no invented records |
 
 **P2-2 progress (2026-12-04):** evidence tiers, requirement-linked assessment schema, validator guards
-and an assurance-page explanation are in place. The assessment collection remains intentionally empty.
+and an assurance-page explanation are in place. The collection contains five proposed, not-tested records; no assessment result exists.
 
 **P2-3 progress (2026-12-04):** GovStack MCP connectivity and tool inventory verified; its search cites
 real specification sections, while `askQuestion` timed out and no version manifest exists. OLN MCP manifest
@@ -109,6 +109,8 @@ and sample records verified. Corpus map published at `docs/upstream/corpus-map.m
 **P2-4 progress (2026-12-04):** five OCC skills (architecture, GovStack alignment, software evaluation,
 conformance evidence, adoption planning) separated from upstream knowledge, with a manifest and
 untrusted-source boundary. Review and installation remain operator decisions.
+
+**P2-5 progress (2026-12-07):** Five schema-valid proposed test records cover EHRbase/openEHR, Snowstorm/FHIR terminology, HAPI FHIR exchange, OpenCR registry matching and X-Road information mediation. All are `proposed-test`, `not-tested`, have no assessor or result and render on the assurance page. No assessment has been executed.
 
 ## Phase 3 — demonstration and conformance
 
