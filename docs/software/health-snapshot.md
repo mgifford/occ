@@ -21,6 +21,30 @@ The design follows the spirit of CHAOSS community health metrics — activity, c
 signals — without claiming CHAOSS conformance. It is deliberately small and reproducible from GitHub
 metadata.
 
+## Coverage, provenance and assessment state
+
+The panel now carries a machine-readable `quality` block alongside the score. It records:
+
+- how many of 13 Community Health signals were measured;
+- which signals were not measured;
+- the source, retrieval date, method and confidence for the repository facts;
+- a separate accessibility assessment state: `not-assessed`, `self-declared`,
+  `third-party-audited` or `tested`, with no implied conformance when no assessment exists.
+
+Nine repository signals are currently read: contributors, last commit, stars, forks, code of conduct,
+security file, accessibility file, documentation and release downloads. Four signals are not measured:
+release cadence, issue closure, issue response time and accessibility assessment. They are shown as not
+measured rather than converted to zero.
+
+This follows the useful parts of the DPI Ecosystem Atlas approach: separate activity, community,
+sustainability, governance, documentation and accessibility; show evidence coverage; and keep provenance
+visible. OCC does not adopt the Atlas composite scores or weights. The existing OCC score remains
+unchanged and still includes repository file presence as a weak signal, not an accessibility audit.
+
+An `ACCESSIBILITY.md` file is recorded as an **accessibility file**, not as an accessibility assessment.
+A missing file does not demonstrate inaccessibility, and a present file does not demonstrate WCAG
+conformance.
+
 ## External assessments
 
 GovStack compliance evaluations are recorded in `external_registries`, separately from the health

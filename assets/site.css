@@ -393,6 +393,9 @@ html { scroll-padding-block-start: 1.5rem; }
 .health-table th[aria-sort="descending"] .sort-indicator { opacity: 1; }
 @media (forced-colors: active) { .health-table .sort-button { color: ButtonText; } .health-table .sort-button:focus-visible { outline-color: Highlight; } }
 
+.community-health-coverage { margin-block: .55rem 0; font-size: .78rem; line-height: 1.4; }
+.community-health-source { margin-block: -.3rem .35rem; color: var(--muted); font-size: .74rem; line-height: 1.4; }
+
 /* Glossary and first-use definitions. */
 .glossary-nav { display: flex; flex-wrap: wrap; gap: .25rem; margin-block-end: 1.25rem; }
 .glossary-nav a { display: inline-flex; align-items: center; justify-content: center; min-inline-size: 2.75rem; min-block-size: 2.75rem; padding: .25rem; border: 1px solid var(--line); border-radius: 6px; font-weight: 750; text-decoration: none; }

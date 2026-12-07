@@ -237,7 +237,7 @@ has been completed.
 | X-10 | Community Health component and evidence-backed capabilities | X-4 | Reusable all-card panel; optional capability schema; source-dated signals; search/API/MCP integration; scores and DPG kept separate |
 | X-11 | Recruit external reviewers | — | Public bounded review asks; at least three reviewers across clinical, terminology, accessibility or security; record consent and what changed |
 
-**X-4 progress (2026-12-07):** The snapshot table is sorted by score without JavaScript and supports accessible sorting by Project, Snapshot, Contributors, Last commit, Licence, Code of conduct, Docs and DPG. Missing values remain last. Health scores and the DPG snapshot are unchanged.
+**X-4 progress (2026-12-07):** The snapshot table is sorted by score without JavaScript and supports accessible sorting by Project, Snapshot, Contributors, Last commit, Licence, Code of conduct, Docs and DPG. Missing values remain last. Community Health panels now record evidence coverage, source and retrieval provenance, and a separate accessibility assessment state. Nine of 13 signals are measured; release cadence, issue closure, response time and accessibility assessment are explicitly not measured. Scores and the DPG snapshot are unchanged.
 
 **X-6 progress (2026-12-05):** canonical URLs, Open Graph/Twitter metadata, WebSite/WebPage JSON-LD and a generated sitemap added; page ledes already answer-first. Search Console verification, snippet/citation sampling and an explicit AI-crawler policy remain.
 

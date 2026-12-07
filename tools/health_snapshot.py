@@ -156,6 +156,64 @@ def apply_score(entry):
     entry.pop('reason', None)
     return entry
 
+HEALTH_SIGNAL_TOTAL = 13
+HEALTH_UNMEASURED = {
+    'releases_12m': 'release cadence',
+    'issue_closure_rate': 'issue closure',
+    'median_response_hours': 'issue response time',
+    'accessibility_assessment': 'accessibility assessment',
+}
+
+def quality(entry):
+    """Add coverage, provenance and assessment state without changing the score."""
+    m = entry.get('metrics') or {}
+    measured_fields = [
+        'contributors', 'last_commit', 'stars', 'forks', 'code_of_conduct',
+        'has_security', 'has_accessibility', 'has_docs', 'release_downloads',
+        'releases_12m', 'issue_closure_rate', 'median_response_hours',
+    ]
+    measured = sum(1 for key in measured_fields if m.get(key) is not None)
+    unmeasured = [key for key in HEALTH_UNMEASURED if unmeasured_signal(entry, key)]
+    if entry.get('repo') is None:
+        state = 'not-applicable'
+    elif measured == 0:
+        state = 'not-assessed'
+    elif measured < HEALTH_SIGNAL_TOTAL:
+        state = 'partial'
+    else:
+        state = 'measured'
+    return {
+        'coverage': {
+            'measured': measured,
+            'total': HEALTH_SIGNAL_TOTAL,
+            'state': state,
+            'unmeasured': unmeasured,
+        },
+        'provenance': {
+            'source': 'GitHub REST API' if entry.get('repo') else 'No public repository',
+            'retrieved_at': entry.get('checked_at'),
+            'method': 'Repository metadata, not an audit or a measure of clinical suitability.',
+            'confidence': 'medium' if measured >= 6 else 'low',
+        },
+        'accessibility': {
+            'assessment_status': 'not-assessed',
+            'wcag_target': None,
+            'evidence_url': None,
+            'assessed_at': None,
+            'note': 'A repository ACCESSIBILITY.md file is not evidence of WCAG conformance.',
+        },
+    }
+
+def unmeasured_signal(entry, key):
+    """True when a signal was not measured. Zero is a valid measured value."""
+    m = entry.get('metrics') or {}
+    return {
+        'releases_12m': 'releases_12m' not in m,
+        'issue_closure_rate': 'issue_closure_rate' not in m,
+        'median_response_hours': 'median_response_hours' not in m,
+        'accessibility_assessment': (entry.get('quality') or {}).get('accessibility', {}).get('assessment_status') in (None, 'not-assessed', 'unknown'),
+    }.get(key, True)
+
 def band(s):
     if s is None: return 'unknown'
     if s >= 75: return 'strong'
@@ -196,6 +254,7 @@ def collect(s, checked):
                 fallback = s['licensing'].get('spdx_expression')
                 m['license'] = fallback if fallback and fallback != 'NOASSERTION' else None
             entry['metrics'] = m
+            entry['quality'] = quality(entry)
             apply_score(entry)
         else:
             entry['error'] = 'repository metadata unavailable'
@@ -204,18 +263,22 @@ def collect(s, checked):
                            else 'no-public-repository')
     elif entry.get('score') is None and not entry.get('reason'):
         entry['reason'] = 'metadata-unavailable'
+    if 'quality' not in entry:
+        entry['quality'] = quality(entry)
     return entry
 
 METHOD = ('Community signals read from GitHub: contributors, last commit, ACCESSIBILITY.md, SECURITY.md, '
           'code of conduct, docs, stars, forks and downloads of files attached to the latest GitHub releases. '
           'Score 0-100 from those signals only; licence and homepage are recorded but not scored, and archived '
           'repositories are not scored. A heuristic from easily read facts: not a measure of how lively, '
-          'welcoming or well run a community is, and not quality or security certification.')
+          'welcoming or well run a community is, and not quality or security certification. '
+          'Coverage, source and accessibility assessment state are recorded separately; missing signals are not zero.')
 
 def rescore():
     path = ROOT / 'data/software-health.json'
     data = json.loads(path.read_text())
     for entry in data.get('items', []):
+        entry['quality'] = quality(entry)
         apply_score(entry)
     data['method'] = METHOD
     data['signals'] = SIGNALS
