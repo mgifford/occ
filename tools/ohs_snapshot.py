@@ -266,7 +266,8 @@ def main(argv=None):
     aic = [i for i in flagged if 'AIC' in i['flags']]
     print(f"Flagged {len(flagged)} of {len(out['items'])} software records OHS ({len(aic)} AIC) from "
           f"{len(tools)} tools and {len(repos)} repositories; {len(out['not_in_catalogue'])} foundation "
-          'repositories with code are not in the catalogue.')
+          + ('repository with code is' if len(out['not_in_catalogue']) == 1 else 'repositories with code are')
+          + ' not in the catalogue.')
     return 0
 
 

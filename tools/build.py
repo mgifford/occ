@@ -483,7 +483,8 @@ def software_card(s):
     std = ''.join(f'<li>{link(x["url"], x["name"])}</li>' for x in s['standards'])
     limits = ''.join(f'<li>{e(x)}</li>' for x in s['review']['limitations'])
     std_html = f'<h4>Standards</h4><ul class="candidates">{std}</ul>' if std else ''
-    repos_html = f'<h4>Source repository</h4><ul class="candidates">{repos}</ul>' if repos else ''
+    repos_html = (f'<h4>Source {"repositories" if len(s["repositories"]) > 1 else "repository"}</h4>'
+                  f'<ul class="candidates">{repos}</ul>') if repos else ''
     external = ''
     for x in s.get('external_registries') or []:
         bits = [e(x.get('registry', 'External assessment'))]
@@ -540,13 +541,15 @@ def software_card(s):
         pillars = ', '.join(OHS_PILLARS.get(p, p) for p in ohs.get('pillars', []))
         ohs_html = (
             f'<p class="health-line small"><a href="{e(ohs["ohs_url"], quote=True)}">Open Health Stack</a>'
-            + (f' · {e(pillars)}' if pillars else '') + f' · checked {e(OHS["checked_at"])}</p>')
+            + (f' · {e(pillars)}' if pillars else '')
+            + (' · experimental: AI work changes quickly' if 'AIC' in ohs_flags else '')
+            + f' · checked {e(OHS["checked_at"])}</p>')
         ohs_tag = (
             f'<a class="tag ohs" href="{e(ohs["ohs_url"], quote=True)}" target="_blank" rel="noopener" '
             'aria-label="OHS: Open Health Stack Foundation software; opens the foundation\'s project list in a new tab">OHS</a>')
         if 'AIC' in ohs_flags:
             ohs_tag += ('<span class="tag aic"><abbr title="OHS AI Commons">AIC</abbr>'
-                        '<span class="sr-only"> (AI Commons, the foundation\'s AI pillar)</span></span>')
+                        '<span class="sr-only"> (AI Commons, the foundation\'s experimental AI pillar)</span></span>')
     return (f'<article class="card block-card software-card" id="{s["id"]}" data-licence="{lic["classification"]}" data-kind="{s["kind"]}" data-role="{ROLE_BY_KIND.get(s["kind"],"other")}" data-dpg="{DPG_BY_ID.get(s["id"],{}).get("status","unknown")}" data-ohs="{" ".join(f.lower() for f in ohs_flags) or "none"}">'
             f'<p class="statusline">{filter_tag(s["kind"], "kind", "software type")}'
             f'{filter_tag(ROLE_BY_KIND.get(s["kind"], "other"), "role", "capability role")}'

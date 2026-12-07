@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0",
-  "checked_at": "2026-12-06",
+  "checked_at": "2026-12-07",
   "source": "https://ohs.foundation/projects",
   "github_org": "https://github.com/ohs-foundation",
   "note": "Matched by repository URL (moved repositories followed) or an ohs.foundation website. OHS is affiliation with the foundation, not an assessment; AIC marks its AI Commons pillar. Not found does not prove the project has no OHS components.",
@@ -211,7 +211,10 @@
       ],
       "ohs_url": "https://ohs.foundation/projects#toolkit",
       "repositories": [
-        "ohs-foundation/ohs-player"
+        "ohs-foundation/ohs-player",
+        "ohs-foundation/ohs-player-reference-backend",
+        "ohs-foundation/ohs-player-reference-web-portal",
+        "ohs-foundation/player-reference"
       ]
     },
     {
@@ -393,7 +396,9 @@
       "repositories": [
         "ohs-foundation/player-reference"
       ],
-      "in_catalogue": []
+      "in_catalogue": [
+        "ohs-player"
+      ]
     },
     {
       "name": "Reference Web Portal",
@@ -404,7 +409,9 @@
       "repositories": [
         "ohs-foundation/ohs-player-reference-web-portal"
       ],
-      "in_catalogue": []
+      "in_catalogue": [
+        "ohs-player"
+      ]
     },
     {
       "name": "Reference Backend",
@@ -415,7 +422,9 @@
       "repositories": [
         "ohs-foundation/ohs-player-reference-backend"
       ],
-      "in_catalogue": []
+      "in_catalogue": [
+        "ohs-player"
+      ]
     },
     {
       "name": "Verifiable AI · WHO",
@@ -942,9 +951,6 @@
     }
   ],
   "not_in_catalogue": [
-    "ohs-foundation/ohs-labs",
-    "ohs-foundation/ohs-player-reference-backend",
-    "ohs-foundation/ohs-player-reference-web-portal",
-    "ohs-foundation/player-reference"
+    "ohs-foundation/ohs-labs"
   ]
 }

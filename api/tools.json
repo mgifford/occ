@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0",
-  "snapshot": "2026-12-06",
+  "snapshot": "2026-12-07",
   "mcp_endpoint": "https://occ-mcp.mike-gifford.workers.dev/mcp",
   "server_card": "https://mgifford.github.io/occ/.well-known/mcp.json",
   "server": {

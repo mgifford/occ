@@ -1,8 +1,8 @@
 {
   "manifest": {
     "schema_version": "1.0",
-    "snapshot": "2026-12-06",
-    "source_commit": "f057119",
+    "snapshot": "2026-12-07",
+    "source_commit": "09a13f0",
     "generated_from": [
       "data/blocks.json",
       "data/journeys.json",
@@ -23,7 +23,7 @@
       "gaps": 22,
       "software": 47
     },
-    "relationships": 980,
+    "relationships": 982,
     "review_status": {
       "proposed": 7,
       "reviewed": 3
@@ -3387,11 +3387,11 @@
       "url": "software.html#ohs-player",
       "fields": {
         "summary": "FHIR-oriented reference toolkit with offline capabilities; mappings and configuration work needed.",
-        "limitations": "Licence not verified from an upstream licence file at snapshot. OCC conformance has not been evaluated.",
+        "limitations": "Licence not verified from an upstream licence file at snapshot. The Apache-2.0 expression was recorded for ohs-player. GitHub detects Apache-2.0 for the three reference apps (client app, web portal, backend); their licence files were not read. OCC conformance has not been evaluated.",
         "licensing": "open-source Apache-2.0 https://github.com/ohs-foundation/ohs-player upstream project 2026-12-04 ",
         "kind": "application",
-        "repositories": "https://github.com/ohs-foundation/ohs-player primary-source",
-        "sources": "https://docs.ohs.foundation/ohs-player/architecture/ candidate-source https://github.com/ohs-foundation/ohs-player upstream-repository",
+        "repositories": "https://github.com/ohs-foundation/ohs-player primary-source https://github.com/ohs-foundation/player-reference reference-client-app https://github.com/ohs-foundation/ohs-player-reference-web-portal reference-web-portal https://github.com/ohs-foundation/ohs-player-reference-backend reference-backend",
+        "sources": "https://docs.ohs.foundation/ohs-player/architecture/ candidate-source https://github.com/ohs-foundation/ohs-player upstream-repository https://ohs.foundation/projects#toolkit foundation-project-list",
         "status": "pending",
         "id": "ohs-player",
         "record_id": "software:ohs-player"
@@ -5820,6 +5820,16 @@
       "id": "limitation:ohs-player:2",
       "collection": "limitations",
       "key": "2",
+      "title": "The Apache-2.0 expression was recorded for ohs-player. GitHub detects Apache-2.0 for the three reference apps (client app, web portal, backend); their licence files were not read.",
+      "url": "software.html#ohs-player",
+      "fields": {
+        "text": "The Apache-2.0 expression was recorded for ohs-player. GitHub detects Apache-2.0 for the three reference apps (client app, web portal, backend); their licence files were not read."
+      }
+    },
+    {
+      "id": "limitation:ohs-player:3",
+      "collection": "limitations",
+      "key": "3",
       "title": "OCC conformance has not been evaluated.",
       "url": "software.html#ohs-player",
       "fields": {
@@ -8150,11 +8160,11 @@
       "url": "software.html#ohs-player",
       "fields": {
         "summary": "FHIR-oriented reference toolkit with offline capabilities; mappings and configuration work needed.",
-        "limitations": "Licence not verified from an upstream licence file at snapshot. OCC conformance has not been evaluated.",
+        "limitations": "Licence not verified from an upstream licence file at snapshot. The Apache-2.0 expression was recorded for ohs-player. GitHub detects Apache-2.0 for the three reference apps (client app, web portal, backend); their licence files were not read. OCC conformance has not been evaluated.",
         "licensing": "open-source Apache-2.0 https://github.com/ohs-foundation/ohs-player upstream project 2026-12-04 ",
         "kind": "application",
-        "repositories": "https://github.com/ohs-foundation/ohs-player primary-source",
-        "sources": "https://docs.ohs.foundation/ohs-player/architecture/ candidate-source https://github.com/ohs-foundation/ohs-player upstream-repository",
+        "repositories": "https://github.com/ohs-foundation/ohs-player primary-source https://github.com/ohs-foundation/player-reference reference-client-app https://github.com/ohs-foundation/ohs-player-reference-web-portal reference-web-portal https://github.com/ohs-foundation/ohs-player-reference-backend reference-backend",
+        "sources": "https://docs.ohs.foundation/ohs-player/architecture/ candidate-source https://github.com/ohs-foundation/ohs-player upstream-repository https://ohs.foundation/projects#toolkit foundation-project-list",
         "status": "pending",
         "id": "ohs-player",
         "record_id": "software:ohs-player"
@@ -11863,6 +11873,12 @@
       "basis": "explicit"
     },
     {
+      "from": "limitation:ohs-player:3",
+      "to": "software:ohs-player",
+      "type": "limitation.of_software",
+      "basis": "explicit"
+    },
+    {
       "from": "limitation:open-concept-lab:1",
       "to": "software:open-concept-lab",
       "type": "limitation.of_software",
@@ -14156,6 +14172,12 @@
     {
       "from": "software:ohs-player",
       "to": "limitation:ohs-player:2",
+      "type": "software.has_limitation",
+      "basis": "explicit"
+    },
+    {
+      "from": "software:ohs-player",
+      "to": "limitation:ohs-player:3",
       "type": "software.has_limitation",
       "basis": "explicit"
     },
