@@ -2637,7 +2637,12 @@
         "No OCC test has been executed and no conformance claim is made."
       ],
       "source_report_url": null,
-      "assessor_independence": "unknown"
+      "assessor_independence": "unknown",
+      "acceptance_criteria": [
+        "The stored composition can be read back with the same content.",
+        "Version and provenance are present and retrievable.",
+        "A correction creates a new version while the prior version remains retrievable."
+      ]
     },
     {
       "id": "starter-snowstorm-terminology",
@@ -2665,7 +2670,12 @@
         "No OCC test has been executed and no conformance claim is made."
       ],
       "source_report_url": null,
-      "assessor_independence": "unknown"
+      "assessor_independence": "unknown",
+      "acceptance_criteria": [
+        "The response retains code system, edition or version and display term.",
+        "An unknown concept returns an explicit not-found response, not an invented code.",
+        "The observed result is recorded with the exact SNOMED CT edition used."
+      ]
     },
     {
       "id": "starter-hapi-fhir-exchange",
@@ -2693,7 +2703,12 @@
         "No OCC test has been executed and no conformance claim is made."
       ],
       "source_report_url": null,
-      "assessor_independence": "unknown"
+      "assessor_independence": "unknown",
+      "acceptance_criteria": [
+        "The synthetic bundle is accepted only when it validates against the declared profile.",
+        "Validation failures identify the resource and path.",
+        "Mapping limitations and rejected resources are recorded with the test result."
+      ]
     },
     {
       "id": "starter-opencr-registry",
@@ -2721,7 +2736,12 @@
         "No OCC test has been executed and no conformance claim is made."
       ],
       "source_report_url": null,
-      "assessor_independence": "unknown"
+      "assessor_independence": "unknown",
+      "acceptance_criteria": [
+        "Duplicate and conflicting synthetic clients produce distinguishable outcomes.",
+        "Unresolved matches, merges and corrections are auditable.",
+        "A merge can be reversed or corrected without losing the prior identifier history."
+      ]
     },
     {
       "id": "starter-x-road-mediator",
@@ -2749,7 +2769,12 @@
         "No OCC test has been executed and no conformance claim is made."
       ],
       "source_report_url": null,
-      "assessor_independence": "unknown"
+      "assessor_independence": "unknown",
+      "acceptance_criteria": [
+        "An authorised synthetic exchange succeeds and preserves provenance.",
+        "An out-of-purpose request is rejected with an auditable reason.",
+        "No clinical payload or credential is exposed in the audit record."
+      ]
     }
   ],
   "software": [

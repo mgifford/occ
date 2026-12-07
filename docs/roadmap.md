@@ -4,7 +4,7 @@ The brief covers several phases. This roadmap keeps work reviewable: each item i
 
 ## Status
 
-**Delivered:** normalized blocks, software, WHO mappings and schemas; validator; generated catalogue; patient journeys and all 14 illustrated journey pages with previous/next navigation; evidence model; assurance and procurement guidance; governance; change plan; diagrams and 24 themed SVGs; licence backlog; dark-mode and multilingual ADRs; dark mode; terminology T1/T2 specification; patient Stage 1, research registry and procurement criteria; clinically led design position, handover test design; SEO/AEO fundamentals; health and DPG snapshots (45 of 47); read-only MCP Worker, live endpoint and discovery files; reusable Community Health card component; 24 of 47 software records with source-backed capabilities; sortable health snapshot table with accessible headers; five-record assessment starter pack marked proposed and not tested; glossary page and first-use acronym definitions; weekly internal/external link checker.
+**Delivered:** normalized blocks, software, WHO mappings and schemas; validator; generated catalogue; patient journeys and all 14 illustrated journey pages with previous/next navigation; evidence model; assurance and procurement guidance; governance; change plan; diagrams and 24 themed SVGs; licence backlog; dark-mode and multilingual ADRs; dark mode; terminology T1/T2 specification; patient Stage 1, research registry and procurement criteria; clinically led design position, handover test design; SEO/AEO fundamentals; health and DPG snapshots (44 of 47 scored; 47 with coverage and provenance metadata); read-only MCP Worker, live endpoint and discovery files; reusable Community Health card component; 24 of 47 software records with source-backed capabilities; sortable health snapshot table with accessible headers; five-record assessment starter pack marked proposed and not tested; glossary page and first-use acronym definitions; weekly internal/external link checker.
 
 **In review:** none. All merged work is on `main`; automated confidence-gate evidence is recorded below.
 
@@ -69,7 +69,7 @@ Phases are numbered for stable references, but the work is organised around the 
 | X Review | Automated gate done; external reviewers not recruited | Recruit 3 reviewers (X-11) |
 | X SEO/AEO | Automated canonical/JSON-LD/sitemap pass; Search Console not verified | Snippets and crawler policy |
 | X Link check | Weekly internal/external workflow live; 0 broken after URL repair | Fix regressions when the weekly issue opens |
-| X Health/DPG snapshot | 45 of 47 checked; 11 DPGs; expanded signals implemented | Review weights/label; two genuine gaps |
+| X Health/DPG snapshot | 44 of 47 scored; 47 with coverage/provenance metadata; 11 DPGs | Review weights/label; accessibility assessment and responsiveness not measured |
 
 ## Phase 1 — architectural foundation
 
@@ -110,7 +110,7 @@ and sample records verified. Corpus map published at `docs/upstream/corpus-map.m
 conformance evidence, adoption planning) separated from upstream knowledge, with a manifest and
 untrusted-source boundary. Review and installation remain operator decisions.
 
-**P2-5 progress (2026-12-07):** Five schema-valid proposed test records cover EHRbase/openEHR, Snowstorm/FHIR terminology, HAPI FHIR exchange, OpenCR registry matching and X-Road information mediation. All are `proposed-test`, `not-tested`, have no assessor or result and render on the assurance page. No assessment has been executed.
+**P2-5 progress (2026-12-07):** Five schema-valid proposed test records cover EHRbase/openEHR, Snowstorm/FHIR terminology, HAPI FHIR exchange, OpenCR registry matching and X-Road information mediation. Each now has explicit acceptance evidence and limitations; all remain `proposed-test` and `not-tested`, with no assessor or result. Review findings and execution gaps are recorded in `docs/reviews/assessment-starter-review.md`. No assessment has been executed.
 
 ## Phase 3 — demonstration and conformance
 

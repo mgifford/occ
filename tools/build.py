@@ -924,6 +924,8 @@ def assessment_card(a):
             f'<p><strong>Specification:</strong> {link(a["specification"]["url"], a["specification"]["name"])} '
             f'{e(a["specification"].get("version") or "version not pinned")}</p>'
             f'<p><strong>Proposed method:</strong> {e(a["test_method"])}</p>'
+            f'<h4>Acceptance evidence</h4><ul class="candidates">' +
+            ''.join(f'<li>{e(x)}</li>' for x in a.get('acceptance_criteria', [])) + '</ul>'
             f'<p class="small">No result. No assessor, environment or acceptance date is assigned.</p>'
             f'<h4>Limitations</h4><ul class="candidates">' +
             ''.join(f'<li>{e(x)}</li>' for x in a.get('limitations', [])) + '</ul>'
@@ -934,7 +936,7 @@ assessment_section = section('Assessment starter pack',
     (grid(assessment_cards, 'two') if ASSESSMENTS else '<p>No proposed assessments are recorded.</p>'),
     f'{len(ASSESSMENTS)} proposed tests make the evidence schema reviewable before anyone claims a result. They are schema-valid, '
     'marked not tested and name the missing environment, fixture and assessor. They test the schema and validator, '
-    'not the products, and are not pass results or procurement recommendations.', cls='white')
+    'not the products, and are not pass results or procurement recommendations. ' + link('docs/reviews/assessment-starter-review.md', 'Read the assessment starter review') + '.', cls='white')
 
 evidence_rows = ''.join(
     f'<tr><th scope="row">{e(t)}</th><td>{e(what)}</td><td>{e(fields)}</td></tr>'

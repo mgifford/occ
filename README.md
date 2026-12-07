@@ -71,6 +71,7 @@ It runs axe-core on every page in closed and expanded states, checks reflow at 3
 - `docs/assurance/handover-test-design.md`: synthetic handover and data-quality test design.
 - `docs/discoverability-plan.md`: planned SEO/AEO scope, non-goals and acceptance evidence.
 - `docs/style-guide.md`: US English spelling standard and exceptions.
+- `docs/reviews/assessment-starter-review.md`: readiness, gaps and acceptance evidence for the five proposed tests.
 - `docs/reviews/awaiting-review.md`: decisions needing maintainer review or approval, with recommendations.
 - `docs/reviews/confidence-gate.md`: the manual clinical, accessibility, security, SEO and patient review gate.
 - `docs/plans/patient-journey-illustrations.md`: illustrated journey pilot and remaining rollout.
