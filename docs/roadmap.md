@@ -4,7 +4,7 @@ The brief covers several phases. This roadmap keeps work reviewable: each item i
 
 ## Status
 
-**Delivered:** normalized blocks, software, WHO mappings and schemas; validator; generated catalogue; patient journeys and all 14 illustrated journey pages with previous/next navigation; evidence model; assurance and procurement guidance; governance; change plan; diagrams and 24 themed SVGs; licence backlog; dark-mode and multilingual ADRs; dark mode; terminology T1/T2 specification; patient Stage 1, research registry and procurement criteria; clinically led design position, handover test design; SEO/AEO fundamentals; health and DPG snapshots (44 of 47 scored; 47 with coverage and provenance metadata); read-only MCP Worker, live endpoint and discovery files; reusable Community Health card component; 24 of 47 software records with source-backed capabilities; sortable health snapshot table with accessible headers; five-record assessment starter pack marked proposed and not tested; glossary page and first-use acronym definitions; weekly internal/external link checker.
+**Delivered:** normalized blocks, software, WHO mappings and schemas; validator; generated catalogue; patient journeys and all 14 illustrated journey pages with previous/next navigation; evidence model; assurance and procurement guidance; governance; change plan; diagrams and 24 themed SVGs; licence backlog; dark-mode and multilingual ADRs; dark mode; terminology T1/T2 specification; patient Stage 1, research registry and procurement criteria; clinically led design position, handover test design; SEO/AEO fundamentals; health and DPG snapshots (44 of 47 scored; 47 with coverage and provenance metadata); read-only MCP Worker, live endpoint and discovery files; reusable Community Health card component; 28 of 47 software records with source-backed capabilities; sortable health snapshot table with accessible headers; five-record assessment starter pack marked proposed and not tested; glossary page and first-use acronym definitions; weekly internal/external link checker.
 
 **In review:** none. PR #83 merged the review fixes; all merged work is on `main`; automated confidence-gate evidence is recorded below.
 
@@ -19,7 +19,7 @@ The phases are a map, not a queue. This is the recommended order when capacity i
 | 0 | Confidence gate: automated checks done; recruit external reviewers | All feature/evidence claims are public; automated evidence is complete but human sign-off is not | People |
 | 1 | Terminology T2 clinical review, then T3 execution | T2 specification/fixtures complete; needs terminologist and service | Reviewer + service |
 | 2 | Assessment starter pack: review the five proposed tests, then execute | Proves schema, validator and rendering without inventing results; execution needs environments and people | P2-2 |
-| 3 | X-6 completion: Search Console, snippet sampling, crawler policy | Metadata implemented; external validation remains | Owner account |
+| 3 | X-6 completion: Search Console and snippet sampling | Metadata and allow-all crawler policy implemented; external validation remains | Owner account |
 | 4 | Evaluate OHS, AI Commons, Calibrate and Isaree as optional application/AI layers | FHIR-native tooling can accelerate the edge, but only with the openEHR record authoritative; Isaree needs evidence | P4-1 |
 | 5 | PE-7 illustrated journeys: review the completed 14-page set | All pages are built; clinical, patient and accessibility review must precede any validated-use claim | Confidence gate |
 | 6 | Platform: Community Health/capability review, US English pass, multilingual implementation | After content/review freeze | Content freeze |
@@ -67,7 +67,7 @@ Phases are numbered for stable references, but the work is organised around the 
 | X Licences/registry | 5 resolved, 7 parked with evidence | Manual registry checks |
 | X Manual AT | Automated axe/theme/reflow/keyboard gate passed; manual AT not started | Needs a person and assistive technology |
 | X Review | Automated gate done; external reviewers not recruited | Recruit 3 reviewers (X-11) |
-| X SEO/AEO | Automated canonical/JSON-LD/sitemap pass; Search Console not verified | Snippets and crawler policy |
+| X SEO/AEO | Automated canonical/JSON-LD/sitemap pass; allow-all crawler policy; Search Console not verified | Snippets and Search Console |
 | X Link check | Weekly internal/external workflow live; 0 broken after URL repair | Fix regressions when the weekly issue opens |
 | X Health/DPG snapshot | 44 of 47 scored; 47 with coverage/provenance metadata; 11 DPGs | Review weights/label; accessibility assessment and responsiveness not measured |
 
@@ -239,6 +239,6 @@ has been completed.
 
 **X-4 progress (2026-12-07):** The snapshot table is sorted by score without JavaScript and supports accessible sorting by Project, Snapshot, Contributors, Last commit, Licence, Code of conduct, Docs and DPG. Missing values remain last. Community Health panels now record evidence coverage, source and retrieval provenance, and a separate accessibility assessment state. Nine of 13 signals are measured for 18 records and 8 of 13 for 27; two records have no applicable repository. Release cadence, issue closure, response time and accessibility assessment are not measured, and an unreadable code of conduct is named as not measured too. Scores and the DPG snapshot are unchanged.
 
-**X-6 progress (2026-12-05):** canonical URLs, Open Graph/Twitter metadata, WebSite/WebPage JSON-LD and a generated sitemap added; page ledes already answer-first. Search Console verification, snippet/citation sampling and an explicit AI-crawler policy remain.
+**X-6 progress (2026-12-05):** canonical URLs, Open Graph/Twitter metadata, WebSite/WebPage JSON-LD and a generated sitemap added; page ledes already answer-first. Search Console verification and snippet/citation sampling remain; the crawler policy now explicitly allows all crawlers, including AI crawlers.
 
-**X-10 progress (2026-12-07):** All 47 cards use one reusable Community Health panel; scores and methodology are unchanged. `capabilities` is now an optional, source-backed schema field, with 24 representative projects researched and the remaining 23 showing an explicit fallback. Capabilities are indexed for search and exposed in the static software API and MCP. Remaining: research the other records, validate score weights and complete manual visual review.
+**X-10 progress (2026-12-07):** All 47 cards use one reusable Community Health panel; scores and methodology are unchanged. `capabilities` is now an optional, source-backed schema field, with 28 representative projects researched and the remaining 19 showing an explicit fallback. Capabilities are indexed for search and exposed in the static software API and MCP. Remaining: research the other records, validate score weights and complete manual visual review.

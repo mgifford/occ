@@ -1,4 +1,52 @@
+# Crawler policy (2026-12-07): OCC publishes public educational material.
+# All crawlers, including AI and answer-engine crawlers, may crawl and index it.
+# robots.txt is a crawling preference, not access control; no patient data is published.
+
 User-agent: *
+Allow: /
+
+# Explicit allow groups for major AI/assistant crawlers. The wildcard above already
+# permits them; these lines make the decision visible and reviewable.
+User-agent: GPTBot
+Allow: /
+
+User-agent: OAI-SearchBot
+Allow: /
+
+User-agent: ChatGPT-User
+Allow: /
+
+User-agent: ClaudeBot
+Allow: /
+
+User-agent: Claude-Web
+Allow: /
+
+User-agent: anthropic-ai
+Allow: /
+
+User-agent: Google-Extended
+Allow: /
+
+User-agent: CCBot
+Allow: /
+
+User-agent: PerplexityBot
+Allow: /
+
+User-agent: Applebot
+Allow: /
+
+User-agent: Applebot-Extended
+Allow: /
+
+User-agent: Amazonbot
+Allow: /
+
+User-agent: meta-externalagent
+Allow: /
+
+User-agent: cohere-ai
 Allow: /
 
 Sitemap: https://mgifford.github.io/occ/sitemap.xml

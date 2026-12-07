@@ -30,6 +30,14 @@ python3 tools/check.py
 python3 -m http.server 8000
 ```
 
+Schema validation is a separate development/CI check because it needs the `jsonschema` package; the
+generator itself stays standard-library only:
+
+```zsh
+python3 -m pip install jsonschema
+python3 tools/validate_schemas.py
+```
+
 Visit `http://localhost:8000/`. Stop the server with Ctrl-C. Python 3.10+ is recommended. The generator uses only the standard library. Edit the data and/or source generator, then regenerate and commit all affected files. CI runs the build and fails if any generated HTML, API file or `data/catalogue.json` is stale.
 
 The browser accessibility suite is development-only and is not needed to host the site:
@@ -93,8 +101,8 @@ It runs axe-core on every page in closed and expanded states, checks reflow at 3
 - `docs/research/`: research notes, including CMS “Kill the Clipboard”, QR/SMART Health Link sharing, the patient-experience evidence base and clinically led design. `data/research.json`: canonical research records with method, limits and review status. `docs/adr/`: architecture decision records. `docs/upstream/`: technical proposals, provenance, corpus map and questions for upstream communities. `docs/roadmap.md`: phased plan with dependencies and acceptance evidence.
 - `404.html`, `sitemap.xml` and `robots.txt`: GitHub Pages error page and discovery files. The 404 page uses absolute production URLs because it is served from arbitrary paths.
 - `tools/health_snapshot.py`: manual GitHub metadata snapshot for the software health labels; the site build never calls GitHub.
-- `workers/occ-mcp/`: read-only Cloudflare Worker MCP server over the public JSON, with a Node smoke test.
-- `tools/build.py`: site generator. `tools/check.py` verifies local links, headings, image alternatives, illustration and sitemap coverage. `tools/validate_catalogue.py` checks identifiers, references, licensing evidence and GovStack/WHO coverage; `tools/migrate_catalogue.py` is the reproducible one-time migration. `tools/monitor_sources.py` is an optional manual source check (availability and change markers); it never runs during the build. `assets/`: CSS, brand mark and progressive enhancement.
+- `workers/occ-mcp/`: read-only Cloudflare Worker MCP server over the public JSON, with a Node smoke test and a CI deployment workflow (`.github/workflows/deploy-worker.yml`).
+- `tools/build.py`: site generator. `tools/check.py` verifies local links, headings, image alternatives, illustration and sitemap coverage. `tools/validate_catalogue.py` checks identifiers, references, licensing evidence and GovStack/WHO coverage; `tools/validate_schemas.py` validates records against `schemas/*.json`; `tools/check_live.py` compares the deployed Worker with the live API; `tools/migrate_catalogue.py` is the reproducible one-time migration. `tools/monitor_sources.py` is an optional manual source check (availability and change markers); it never runs during the build. `assets/`: CSS, brand mark and progressive enhancement.
 
 ## Evidence policy
 

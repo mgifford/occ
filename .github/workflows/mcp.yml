@@ -23,6 +23,13 @@ jobs:
             echo "::error::Generated files are stale. Run python3 tools/build.py and commit the result."
             exit 1
           fi
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Validate published JSON Schemas
+        run: |
+          python3 -m pip install --disable-pip-version-check jsonschema
+          python3 tools/validate_schemas.py
       - name: Test the read-only OCC MCP Worker
         run: node workers/occ-mcp/test.mjs
       - name: Test shared knowledge search

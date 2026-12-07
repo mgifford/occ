@@ -40,7 +40,7 @@ Required: `schema_version`, `id`, `name`, `kind`, `summary`, `homepage`, `licens
 
 - `kind` distinguishes a deployable implementation from a library, adapter, tooling, content or specification resource. A FHIR SDK is not a FHIR server.
 - `licensing.classification`: `open-source`, `open-core`, `source-available`, `proprietary`, `unknown`. `open-source` requires a verified `spdx_expression` and `verified_at`.
-- `implementations[]` records the block mapping: `block_id`, `role`, `coverage`, versions and `evidence_ids`. Coverage and assessment provenance are separate.
+- `implementations[]` records the block mapping: `block_id`, `role`, `coverage`, versions and `evidence_ids`. Coverage and assessment provenance are separate. Allowed coverage values are `candidate`, `documented-partial`, `documented-implementation`, `externally-assessed`, `independently-tested`, `not-applicable` and `unknown`; the schema is authoritative.
 - `review.status`: `pending`, `reviewed`, `rejected`. Every record carries its limitations.
 
 ## Requirements
@@ -97,4 +97,4 @@ Treat the report as a prompt for human review, not as evidence of conformance or
 
 ## Validation
 
-`tools/validate_catalogue.py` checks identifier uniqueness, references, enums, licensing evidence, GovStack (14) and WHO (12) coverage, software-to-block consistency and export freshness. `tools/check.py` runs it alongside the site checks.
+`tools/validate_catalogue.py` checks identifier uniqueness, references, enums, licensing evidence, GovStack (14) and WHO (12) coverage, software-to-block consistency and export freshness. `tools/check.py` runs it alongside the site checks. `tools/validate_schemas.py` validates the records against `schemas/*.json`; CI runs it after installing the `jsonschema` package.

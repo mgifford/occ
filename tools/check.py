@@ -66,7 +66,10 @@ for _name in pages:
 locs={x or 'index.html' for x in re.findall(r'<loc>https://mgifford[.]github[.]io/occ/([^<]*)</loc>', (ROOT/'sitemap.xml').read_text())}
 expected={p.relative_to(ROOT).as_posix() for p in pages if p.name!='404.html'}
 assert locs==expected, (sorted(expected-locs), sorted(locs-expected))
-assert (ROOT/'robots.txt').exists()
+_robots = (ROOT/'robots.txt').read_text()
+assert 'User-agent: *' in _robots and 'Allow: /' in _robots, 'robots.txt must allow all crawlers'
+assert 'Disallow:' not in _robots, 'crawler policy is allow-all; remove Disallow rules or update the policy and this check'
+assert 'Sitemap: https://mgifford.github.io/occ/sitemap.xml' in _robots, 'robots.txt must point to the sitemap'
 skills=json.loads((ROOT/'skills/manifest.json').read_text())['skills']
 skill_ids={s['id'] for s in skills}
 assert len(skill_ids)==len(skills), 'duplicate skill id'

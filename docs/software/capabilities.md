@@ -53,9 +53,10 @@ OpenLMIS and iHRIS, extending coverage across terminology, FHIR applications, ex
 client registry, health financing, supply chain and workforce. The third covers Archie, CaboLabs
 EHRServer, FerroEHR, openFHIR, OHS Player, OHS FHIR foundations, iGrant.io and the Community Health
 Toolkit, extending coverage across openEHR tooling, openEHR/FHIR transformation, OHS reference
-components, consent credentials and community health workflows.
+components, consent credentials and community health workflows. The fourth covers QGIS, GeoServer,
+LocalAI and vLLM, adding GIS, geospatial publishing and local model-serving capabilities.
 
-Twenty-four of 47 records now have capabilities, with 102 claims in total. The remaining 23 show
+Twenty-eight of 47 records now have capabilities, with 117 claims in total. The remaining 19 show
 “Capabilities have not yet been documented by OCC” and can be added incrementally without changing
 the schema or card structure.
 
