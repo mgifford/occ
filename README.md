@@ -77,7 +77,7 @@ It runs axe-core on every page in closed and expanded states, checks reflow at 3
 - `GOVERNANCE.md`: roles, decision paths, review checklist, disagreement and deprecation.
 - `docs/procurement/`: procurement and implementation guidance, including patient-experience criteria and open-contracting references, tied to requirements and evidence tiers. `docs/adoption/reference-configurations.md`: five proposed configurations.
 - `docs/diagrams/`: diagram plan and accessibility rules. `assets/diagrams/`: published SVG diagrams.
-- `docs/software/`: licence evidence backlog, the open-source health-snapshot method and DPG registry status.
+- `docs/software/`: licence evidence backlog, the open-source health-snapshot method, DPG registry status and Open Health Stack (OHS/AIC) status.
 - `docs/research/terminology-licensing.md`: verified licensing evidence, GPS limits and a rights checklist.
 - `docs/software/govstack-compliance.md`: GovStack's Diia.engine candidate fit-gap, limits and how OCC records it separately.
 - `docs/anchor-links.md`: Stable heading fragments, permalink behaviour and reduced-motion handling.

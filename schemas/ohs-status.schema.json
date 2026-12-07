@@ -1,0 +1,74 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "OCC Open Health Stack Foundation snapshot (OHS, AIC)",
+  "type": "object",
+  "required": ["schema_version", "checked_at", "source", "github_org", "pillars", "items",
+               "foundation_tools", "repositories", "not_in_catalogue"],
+  "properties": {
+    "schema_version": {"type": "string"},
+    "checked_at": {"type": "string", "format": "date"},
+    "source": {"type": "string", "format": "uri"},
+    "github_org": {"type": "string", "format": "uri"},
+    "note": {"type": "string"},
+    "pillars": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "name", "flags"],
+        "properties": {
+          "id": {"type": "string"},
+          "name": {"type": "string"},
+          "flags": {"type": "array", "items": {"enum": ["OHS", "AIC"]}}
+        }
+      }
+    },
+    "items": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["software_id", "status"],
+        "properties": {
+          "software_id": {"type": "string"},
+          "status": {"enum": ["ohs", "not-found"]},
+          "matched_by": {"enum": ["repository", "website", null]},
+          "flags": {"type": "array", "items": {"enum": ["OHS", "AIC"]}},
+          "pillars": {"type": "array", "items": {"type": "string"}},
+          "ohs_url": {"type": "string", "format": "uri"},
+          "repositories": {"type": "array", "items": {"type": "string"}}
+        }
+      }
+    },
+    "foundation_tools": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["name", "pillar", "url", "repositories", "in_catalogue"],
+        "properties": {
+          "name": {"type": "string"},
+          "kind": {"type": ["string", "null"]},
+          "status": {"type": ["string", "null"]},
+          "pillar": {"type": "string"},
+          "url": {"type": "string", "format": "uri"},
+          "repositories": {"type": "array", "items": {"type": "string"}},
+          "in_catalogue": {"type": "array", "items": {"type": "string"}}
+        }
+      }
+    },
+    "repositories": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["repository", "url", "topics", "pillars", "flags"],
+        "properties": {
+          "repository": {"type": "string"},
+          "url": {"type": "string", "format": "uri"},
+          "topics": {"type": "array", "items": {"type": "string"}},
+          "archived": {"type": "boolean"},
+          "pillars": {"type": "array", "items": {"type": "string"}},
+          "flags": {"type": "array", "items": {"enum": ["OHS", "AIC"]}}
+        }
+      }
+    },
+    "not_in_catalogue": {"type": "array", "items": {"type": "string"}}
+  }
+}

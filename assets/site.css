@@ -224,6 +224,17 @@
 /* Manual dark theme overrides the OS preference. */
 :root[data-theme="dark"] .tag.dpg{ background:#2f4a1f; border-color:#9ab86a; color:#e8f0ed; }
 
+/* Open Health Stack Foundation software (OHS) and its AI Commons pillar (AIC). */
+.tag.ohs { background:#dbe9fb; border-color:#4b78b4; color:#142f39; font-weight:750; }
+.tag.aic { background:#f1e4fb; border-color:#8a5bb0; color:#142f39; font-weight:750; }
+.tag.aic abbr { text-decoration: underline dotted; cursor: help; }
+@media (prefers-color-scheme: dark) {
+:root:not([data-theme="light"]) .tag.ohs{ background:#1d3350; border-color:#86abdc; color:#e8f0ed; }
+:root:not([data-theme="light"]) .tag.aic{ background:#3a2450; border-color:#b894d9; color:#f1e8f7; }
+}
+:root[data-theme="dark"] .tag.ohs{ background:#1d3350; border-color:#86abdc; color:#e8f0ed; }
+:root[data-theme="dark"] .tag.aic{ background:#3a2450; border-color:#b894d9; color:#f1e8f7; }
+
 
 /* Three-state theme selector: system, light, dark. */
 #theme-selector{display:inline-flex;gap:2px;border:1px solid var(--line);border-radius:8px;padding:2px;background:var(--white)}
@@ -258,9 +269,9 @@ pre code,code{overflow-wrap:anywhere}
   text-align: center;
   z-index: 1;
 }
-a.tag.dpg { text-decoration: none; }
-a.tag.dpg:hover { text-decoration: underline; }
-a.tag.dpg:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
+a.tag.dpg, a.tag.ohs { text-decoration: none; }
+a.tag.dpg:hover, a.tag.ohs:hover { text-decoration: underline; }
+a.tag.dpg:focus-visible, a.tag.ohs:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
 
 @media (max-width: 560px) {
   .software-card { padding-bottom: 6.25rem; }

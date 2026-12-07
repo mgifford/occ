@@ -4739,6 +4739,18 @@
         {
           "url": "https://github.com/ohs-foundation/ohs-player",
           "role": "primary-source"
+        },
+        {
+          "url": "https://github.com/ohs-foundation/player-reference",
+          "role": "reference-client-app"
+        },
+        {
+          "url": "https://github.com/ohs-foundation/ohs-player-reference-web-portal",
+          "role": "reference-web-portal"
+        },
+        {
+          "url": "https://github.com/ohs-foundation/ohs-player-reference-backend",
+          "role": "reference-backend"
         }
       ],
       "licensing": {
@@ -4781,6 +4793,10 @@
         {
           "url": "https://github.com/ohs-foundation/ohs-player",
           "role": "upstream-repository"
+        },
+        {
+          "url": "https://ohs.foundation/projects#toolkit",
+          "role": "foundation-project-list"
         }
       ],
       "review": {
@@ -4788,6 +4804,7 @@
         "reviewed_at": "2026-12-04",
         "limitations": [
           "Licence not verified from an upstream licence file at snapshot.",
+          "The Apache-2.0 expression was recorded for ohs-player. GitHub detects Apache-2.0 for the three reference apps (client app, web portal, backend); their licence files were not read.",
           "OCC conformance has not been evaluated."
         ]
       }
