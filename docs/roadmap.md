@@ -4,7 +4,7 @@ The brief covers several phases. This roadmap keeps work reviewable: each item i
 
 ## Status
 
-**Delivered:** normalized blocks, software, WHO mappings and schemas; validator; generated catalogue; patient journeys; evidence model; assurance and procurement guidance; governance; change plan; diagrams and 24 themed SVGs; licence backlog; dark-mode and multilingual ADRs; dark mode; terminology T1/T2 specification; patient Stage 1, research registry and procurement criteria; clinically led design position, handover test design; SEO/AEO fundamentals; health and DPG snapshots (45 of 47); read-only MCP Worker, live endpoint and discovery files; nutrition badges and linked DPG chips; weekly internal/external link checker.
+**Delivered:** normalized blocks, software, WHO mappings and schemas; validator; generated catalogue; patient journeys; evidence model; assurance and procurement guidance; governance; change plan; diagrams and 24 themed SVGs; licence backlog; dark-mode and multilingual ADRs; dark mode; terminology T1/T2 specification; patient Stage 1, research registry and procurement criteria; clinically led design position, handover test design; SEO/AEO fundamentals; health and DPG snapshots (45 of 47); read-only MCP Worker, live endpoint and discovery files; Community Health card component and linked DPG chips; weekly internal/external link checker.
 
 **In review:** none. All merged work is on `main`; automated confidence-gate evidence is recorded below.
 
@@ -22,7 +22,7 @@ The phases are a map, not a queue. This is the recommended order when capacity i
 | 3 | X-6 completion: Search Console, snippet sampling, crawler policy | Metadata implemented; external validation remains | Owner account |
 | 4 | Evaluate OHS, AI Commons, Calibrate and Isaree as optional application/AI layers | FHIR-native tooling can accelerate the edge, but only with the openEHR record authoritative; Isaree needs evidence | P4-1 |
 | 5 | PE-7 illustrated journeys: pilot, review, then the remaining 13 | Assets and plan ready; pilot must pass content/theme/accessibility review first | Confidence gate |
-| 6 | Platform: nutrition-label review, US English pass, multilingual implementation | After content/review freeze | Content freeze |
+| 6 | Platform: Community Health/capability review, US English pass, multilingual implementation | After content/review freeze | Content freeze |
 | 7 | Evidence tests: DHIS2, PROM/correction | Blocked on Docker/licensing | Environment |
 | 8 | Upstream collaboration and remaining licences | Long external cycles | Approval |
 
@@ -235,7 +235,7 @@ has been completed.
 | X-7 | Open contracting alignment | P5-1 | Review Open Contracting Partnership resources; map disclosure, lifecycle and monitoring practices into procurement guidance; cite the source; no compliance or endorsement claim |
 | X-8 | US English spelling standard | X-6 | Style guide; public/docs converted; automated check for common UK variants with exceptions; code keys, URLs and quoted titles unchanged |
 | X-9 | Weekly internal and external link check | X-6 | Scheduled workflow, markdown/JSON report, one issue for broken links, clean-run closure, documented categories |
-| X-10 | Expand nutrition-label signals | X-4 | Add source-dated `ACCESSIBILITY.md`, security process/policy, stars, forks and downloads; publish weights; keep DPG and clinical quality separate |
+| X-10 | Community Health component and evidence-backed capabilities | X-4 | Reusable all-card panel; optional capability schema; source-dated signals; search/API/MCP integration; scores and DPG kept separate |
 
-**X-10 progress (2026-12-05):** GitHub snapshot now records star/fork counts, `ACCESSIBILITY.md`, `SECURITY.md` and release-asset downloads; the score is reweighted and the card label is score-first. Human review of the weights and the full vertical/tabular label remains.
+**X-10 progress (2026-12-05):** All 47 cards use one reusable Community Health panel; scores and methodology are unchanged. `capabilities` is now an optional, source-backed schema field, with 8 representative projects researched and the remaining 39 showing an explicit fallback. Capabilities are indexed for search and exposed in the static software API and MCP. Remaining: research the other records, validate score weights and complete manual visual review.
 | X-11 | Recruit external reviewers | — | Public bounded review asks; at least three reviewers across clinical, terminology, accessibility or security; record consent and what changed |

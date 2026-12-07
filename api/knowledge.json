@@ -2,7 +2,7 @@
   "manifest": {
     "schema_version": "1.0",
     "snapshot": "2026-12-07",
-    "source_commit": "09a13f0",
+    "source_commit": "8e75f59",
     "generated_from": [
       "data/blocks.json",
       "data/journeys.json",
@@ -2609,6 +2609,7 @@
         "kind": "application",
         "repositories": "https://github.com/apache/fineract primary-source",
         "sources": "https://github.com/apache/fineract candidate-source",
+        "capabilities": "core-banking Core banking Manages banking accounts, transactions and financial operations. https://fineract.apache.org/ upstream-documented loan-management Loan management Supports loan products, loan accounts and repayment schedules. https://fineract.apache.org/ upstream-documented savings-management Savings account management Supports savings products and related account operations. https://fineract.apache.org/ upstream-documented financial-services-api API-based financial services Exposes financial operations through programmable REST interfaces. https://fineract.apache.org/ upstream-documented",
         "status": "pending",
         "id": "apache-fineract",
         "record_id": "software:apache-fineract"
@@ -2634,6 +2635,7 @@
         "kind": "infrastructure",
         "repositories": "https://github.com/apache/kafka primary-source",
         "sources": "https://github.com/apache/kafka candidate-source",
+        "capabilities": "publish-subscribe Publish-subscribe messaging Publishes and subscribes to records organized into topics. https://kafka.apache.org/documentation/ upstream-documented durable-log Durable event log Persists ordered event records with configurable retention. https://kafka.apache.org/documentation/ upstream-documented stream-processing Stream processing Processes continuous event streams with Kafka Streams. https://kafka.apache.org/documentation/streams/ upstream-documented connectors Connector integration Moves data between Kafka and external systems with Kafka Connect. https://kafka.apache.org/documentation/#connect upstream-documented",
         "status": "pending",
         "id": "apache-kafka",
         "record_id": "software:apache-kafka"
@@ -2837,6 +2839,7 @@
         "kind": "application",
         "repositories": "https://github.com/dhis2/dhis2-core primary-source",
         "sources": "https://dhis2.org/ candidate-source https://github.com/mgifford/occ/blob/feat/normalized-catalogue/docs/reference-implementations/dhis2.md occ-reference-note https://github.com/dhis2/dhis2-core upstream-repository",
+        "capabilities": "aggregate-data-entry Aggregate data entry Captures routine aggregate data values by period and organisation unit. https://docs.dhis2.org/ upstream-documented indicator-management Indicator management Defines calculated indicators and data elements for reporting. https://docs.dhis2.org/ upstream-documented dashboards Dashboards and visualisation Presents routine data through dashboards, charts and maps. https://docs.dhis2.org/ upstream-documented tracker-data Case-based tracker data Tracks individual records through configured stages and workflows. https://docs.dhis2.org/ upstream-documented",
         "status": "pending",
         "id": "dhis2",
         "record_id": "software:dhis2"
@@ -2889,6 +2892,7 @@
         "kind": "clinical-data-repository",
         "repositories": "https://github.com/ehrbase/ehrbase primary-source",
         "sources": "https://github.com/ehrbase/ehrbase candidate-source https://github.com/mgifford/occ/blob/feat/normalized-catalogue/docs/reference-implementations/ehrbase.md occ-reference-note https://github.com/mgifford/occ/tree/feat/normalized-catalogue/demo/ehrbase-dhis2 reproducible-demonstrator",
+        "capabilities": "openehr-persistence openEHR persistence Stores and retrieves versioned openEHR compositions and demographic data. https://docs.ehrbase.org/ upstream-documented template-management openEHR template management Manages operational templates derived from archetypes. https://docs.ehrbase.org/ upstream-documented aql-querying AQL querying Executes Archetype Query Language queries against stored compositions. https://docs.ehrbase.org/ upstream-documented openehr-rest-api openEHR REST API Exposes openEHR repository operations through HTTP APIs. https://docs.ehrbase.org/ upstream-documented",
         "status": "reviewed",
         "id": "ehrbase",
         "record_id": "software:ehrbase"
@@ -3067,6 +3071,7 @@
         "kind": "fhir-server",
         "repositories": "https://github.com/hapifhir/hapi-fhir primary-source",
         "sources": "https://hapifhir.io/ candidate-source https://github.com/hapifhir/hapi-fhir upstream-repository",
+        "capabilities": "fhir-resource-persistence FHIR resource persistence Stores and retrieves FHIR resources in a configured server. https://hapifhir.io/hapi-fhir/docs/ upstream-documented fhir-validation FHIR validation Validates resources against FHIR structures and profiles. https://hapifhir.io/hapi-fhir/docs/validation/validation_support.html upstream-documented fhir-rest-api FHIR REST API Provides FHIR RESTful create, read, update, search and operation endpoints. https://hapifhir.io/hapi-fhir/docs/server_plain/rest_operations.html upstream-documented fhir-search FHIR search Supports configurable FHIR search parameters and result handling. https://hapifhir.io/hapi-fhir/docs/server_plain/rest_operations.html upstream-documented",
         "status": "pending",
         "id": "hapi-fhir",
         "record_id": "software:hapi-fhir"
@@ -3167,6 +3172,7 @@
         "kind": "identity-provider",
         "repositories": "https://github.com/keycloak/keycloak primary-source",
         "sources": "https://www.keycloak.org/ candidate-source https://github.com/keycloak/keycloak upstream-repository",
+        "capabilities": "single-sign-on Single sign-on Provides browser-based single sign-on across applications. https://www.keycloak.org/docs/latest/server_admin/ upstream-documented identity-federation Identity federation Federates users from LDAP, Active Directory and external identity providers. https://www.keycloak.org/docs/latest/server_admin/ upstream-documented identity-brokering Identity brokering Brokers authentication through external SAML and OpenID Connect providers. https://www.keycloak.org/docs/latest/server_admin/ upstream-documented authorization-services Authorization services Provides policy-based resource and scope authorization. https://www.keycloak.org/docs/latest/authorization_services/ upstream-documented",
         "status": "pending",
         "id": "keycloak",
         "record_id": "software:keycloak"
@@ -3418,6 +3424,7 @@
         "kind": "terminology-service",
         "repositories": "https://github.com/OpenConceptLab/oclapi2 primary-source https://github.com/OpenConceptLab/oclweb2 term-browser https://github.com/OpenConceptLab/oclweb3 term-browser-unreleased https://github.com/OpenConceptLab/oclmap ai-mapping-tool https://github.com/OpenConceptLab/oclfhir fhir-service",
         "sources": "https://openconceptlab.org/tools/terminology-service candidate-source https://github.com/OpenConceptLab/oclapi2 upstream-repository",
+        "capabilities": "concept-dictionary Concept dictionary management Creates and maintains multilingual concept dictionaries and collections. https://docs.openconceptlab.org/ upstream-documented concept-mappings Concept mapping Creates and reviews mappings between concepts and code systems. https://docs.openconceptlab.org/ upstream-documented terminology-distribution Terminology distribution Exports and distributes terminology collections for consuming systems. https://docs.openconceptlab.org/ upstream-documented fhir-terminology-api FHIR terminology API Exposes documented FHIR terminology operations; the service is marked beta. https://docs.openconceptlab.org/ upstream-documented",
         "status": "reviewed",
         "id": "open-concept-lab",
         "record_id": "software:open-concept-lab"
@@ -3443,6 +3450,7 @@
         "kind": "authorization-engine",
         "repositories": "https://github.com/open-policy-agent/opa primary-source",
         "sources": "https://www.openpolicyagent.org/ candidate-source https://github.com/open-policy-agent/opa upstream-repository",
+        "capabilities": "policy-evaluation Policy evaluation Evaluates policies written in the Rego policy language. https://www.openpolicyagent.org/docs/latest/policy-language/ upstream-documented authorization-decisions Authorization decisions Exposes policy decisions through a documented decision API. https://www.openpolicyagent.org/docs/latest/rest-api/ upstream-documented policy-distribution Policy distribution Loads and distributes policy bundles to enforcement points. https://www.openpolicyagent.org/docs/latest/management-bundles/ upstream-documented external-data External data integration Incorporates external data into policy decisions. https://www.openpolicyagent.org/docs/latest/external-data/ upstream-documented",
         "status": "pending",
         "id": "open-policy-agent",
         "record_id": "software:open-policy-agent"
@@ -7382,6 +7390,7 @@
         "kind": "application",
         "repositories": "https://github.com/apache/fineract primary-source",
         "sources": "https://github.com/apache/fineract candidate-source",
+        "capabilities": "core-banking Core banking Manages banking accounts, transactions and financial operations. https://fineract.apache.org/ upstream-documented loan-management Loan management Supports loan products, loan accounts and repayment schedules. https://fineract.apache.org/ upstream-documented savings-management Savings account management Supports savings products and related account operations. https://fineract.apache.org/ upstream-documented financial-services-api API-based financial services Exposes financial operations through programmable REST interfaces. https://fineract.apache.org/ upstream-documented",
         "status": "pending",
         "id": "apache-fineract",
         "record_id": "software:apache-fineract"
@@ -7407,6 +7416,7 @@
         "kind": "infrastructure",
         "repositories": "https://github.com/apache/kafka primary-source",
         "sources": "https://github.com/apache/kafka candidate-source",
+        "capabilities": "publish-subscribe Publish-subscribe messaging Publishes and subscribes to records organized into topics. https://kafka.apache.org/documentation/ upstream-documented durable-log Durable event log Persists ordered event records with configurable retention. https://kafka.apache.org/documentation/ upstream-documented stream-processing Stream processing Processes continuous event streams with Kafka Streams. https://kafka.apache.org/documentation/streams/ upstream-documented connectors Connector integration Moves data between Kafka and external systems with Kafka Connect. https://kafka.apache.org/documentation/#connect upstream-documented",
         "status": "pending",
         "id": "apache-kafka",
         "record_id": "software:apache-kafka"
@@ -7610,6 +7620,7 @@
         "kind": "application",
         "repositories": "https://github.com/dhis2/dhis2-core primary-source",
         "sources": "https://dhis2.org/ candidate-source https://github.com/mgifford/occ/blob/feat/normalized-catalogue/docs/reference-implementations/dhis2.md occ-reference-note https://github.com/dhis2/dhis2-core upstream-repository",
+        "capabilities": "aggregate-data-entry Aggregate data entry Captures routine aggregate data values by period and organisation unit. https://docs.dhis2.org/ upstream-documented indicator-management Indicator management Defines calculated indicators and data elements for reporting. https://docs.dhis2.org/ upstream-documented dashboards Dashboards and visualisation Presents routine data through dashboards, charts and maps. https://docs.dhis2.org/ upstream-documented tracker-data Case-based tracker data Tracks individual records through configured stages and workflows. https://docs.dhis2.org/ upstream-documented",
         "status": "pending",
         "id": "dhis2",
         "record_id": "software:dhis2"
@@ -7662,6 +7673,7 @@
         "kind": "clinical-data-repository",
         "repositories": "https://github.com/ehrbase/ehrbase primary-source",
         "sources": "https://github.com/ehrbase/ehrbase candidate-source https://github.com/mgifford/occ/blob/feat/normalized-catalogue/docs/reference-implementations/ehrbase.md occ-reference-note https://github.com/mgifford/occ/tree/feat/normalized-catalogue/demo/ehrbase-dhis2 reproducible-demonstrator",
+        "capabilities": "openehr-persistence openEHR persistence Stores and retrieves versioned openEHR compositions and demographic data. https://docs.ehrbase.org/ upstream-documented template-management openEHR template management Manages operational templates derived from archetypes. https://docs.ehrbase.org/ upstream-documented aql-querying AQL querying Executes Archetype Query Language queries against stored compositions. https://docs.ehrbase.org/ upstream-documented openehr-rest-api openEHR REST API Exposes openEHR repository operations through HTTP APIs. https://docs.ehrbase.org/ upstream-documented",
         "status": "reviewed",
         "id": "ehrbase",
         "record_id": "software:ehrbase"
@@ -7840,6 +7852,7 @@
         "kind": "fhir-server",
         "repositories": "https://github.com/hapifhir/hapi-fhir primary-source",
         "sources": "https://hapifhir.io/ candidate-source https://github.com/hapifhir/hapi-fhir upstream-repository",
+        "capabilities": "fhir-resource-persistence FHIR resource persistence Stores and retrieves FHIR resources in a configured server. https://hapifhir.io/hapi-fhir/docs/ upstream-documented fhir-validation FHIR validation Validates resources against FHIR structures and profiles. https://hapifhir.io/hapi-fhir/docs/validation/validation_support.html upstream-documented fhir-rest-api FHIR REST API Provides FHIR RESTful create, read, update, search and operation endpoints. https://hapifhir.io/hapi-fhir/docs/server_plain/rest_operations.html upstream-documented fhir-search FHIR search Supports configurable FHIR search parameters and result handling. https://hapifhir.io/hapi-fhir/docs/server_plain/rest_operations.html upstream-documented",
         "status": "pending",
         "id": "hapi-fhir",
         "record_id": "software:hapi-fhir"
@@ -7940,6 +7953,7 @@
         "kind": "identity-provider",
         "repositories": "https://github.com/keycloak/keycloak primary-source",
         "sources": "https://www.keycloak.org/ candidate-source https://github.com/keycloak/keycloak upstream-repository",
+        "capabilities": "single-sign-on Single sign-on Provides browser-based single sign-on across applications. https://www.keycloak.org/docs/latest/server_admin/ upstream-documented identity-federation Identity federation Federates users from LDAP, Active Directory and external identity providers. https://www.keycloak.org/docs/latest/server_admin/ upstream-documented identity-brokering Identity brokering Brokers authentication through external SAML and OpenID Connect providers. https://www.keycloak.org/docs/latest/server_admin/ upstream-documented authorization-services Authorization services Provides policy-based resource and scope authorization. https://www.keycloak.org/docs/latest/authorization_services/ upstream-documented",
         "status": "pending",
         "id": "keycloak",
         "record_id": "software:keycloak"
@@ -8191,6 +8205,7 @@
         "kind": "terminology-service",
         "repositories": "https://github.com/OpenConceptLab/oclapi2 primary-source https://github.com/OpenConceptLab/oclweb2 term-browser https://github.com/OpenConceptLab/oclweb3 term-browser-unreleased https://github.com/OpenConceptLab/oclmap ai-mapping-tool https://github.com/OpenConceptLab/oclfhir fhir-service",
         "sources": "https://openconceptlab.org/tools/terminology-service candidate-source https://github.com/OpenConceptLab/oclapi2 upstream-repository",
+        "capabilities": "concept-dictionary Concept dictionary management Creates and maintains multilingual concept dictionaries and collections. https://docs.openconceptlab.org/ upstream-documented concept-mappings Concept mapping Creates and reviews mappings between concepts and code systems. https://docs.openconceptlab.org/ upstream-documented terminology-distribution Terminology distribution Exports and distributes terminology collections for consuming systems. https://docs.openconceptlab.org/ upstream-documented fhir-terminology-api FHIR terminology API Exposes documented FHIR terminology operations; the service is marked beta. https://docs.openconceptlab.org/ upstream-documented",
         "status": "reviewed",
         "id": "open-concept-lab",
         "record_id": "software:open-concept-lab"
@@ -8216,6 +8231,7 @@
         "kind": "authorization-engine",
         "repositories": "https://github.com/open-policy-agent/opa primary-source",
         "sources": "https://www.openpolicyagent.org/ candidate-source https://github.com/open-policy-agent/opa upstream-repository",
+        "capabilities": "policy-evaluation Policy evaluation Evaluates policies written in the Rego policy language. https://www.openpolicyagent.org/docs/latest/policy-language/ upstream-documented authorization-decisions Authorization decisions Exposes policy decisions through a documented decision API. https://www.openpolicyagent.org/docs/latest/rest-api/ upstream-documented policy-distribution Policy distribution Loads and distributes policy bundles to enforcement points. https://www.openpolicyagent.org/docs/latest/management-bundles/ upstream-documented external-data External data integration Incorporates external data into policy decisions. https://www.openpolicyagent.org/docs/latest/external-data/ upstream-documented",
         "status": "pending",
         "id": "open-policy-agent",
         "record_id": "software:open-policy-agent"

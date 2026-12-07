@@ -56,7 +56,45 @@
       "limitations": [
         "OCC conformance has not been evaluated."
       ]
-    }
+    },
+    "capabilities": [
+      {
+        "id": "core-banking",
+        "label": "Core banking",
+        "description": "Manages banking accounts, transactions and financial operations.",
+        "sources": [
+          "https://fineract.apache.org/"
+        ],
+        "evidence_status": "upstream-documented"
+      },
+      {
+        "id": "loan-management",
+        "label": "Loan management",
+        "description": "Supports loan products, loan accounts and repayment schedules.",
+        "sources": [
+          "https://fineract.apache.org/"
+        ],
+        "evidence_status": "upstream-documented"
+      },
+      {
+        "id": "savings-management",
+        "label": "Savings account management",
+        "description": "Supports savings products and related account operations.",
+        "sources": [
+          "https://fineract.apache.org/"
+        ],
+        "evidence_status": "upstream-documented"
+      },
+      {
+        "id": "financial-services-api",
+        "label": "API-based financial services",
+        "description": "Exposes financial operations through programmable REST interfaces.",
+        "sources": [
+          "https://fineract.apache.org/"
+        ],
+        "evidence_status": "upstream-documented"
+      }
+    ]
   },
   {
     "schema_version": "1.0",
@@ -115,7 +153,45 @@
       "limitations": [
         "OCC conformance has not been evaluated."
       ]
-    }
+    },
+    "capabilities": [
+      {
+        "id": "publish-subscribe",
+        "label": "Publish-subscribe messaging",
+        "description": "Publishes and subscribes to records organized into topics.",
+        "sources": [
+          "https://kafka.apache.org/documentation/"
+        ],
+        "evidence_status": "upstream-documented"
+      },
+      {
+        "id": "durable-log",
+        "label": "Durable event log",
+        "description": "Persists ordered event records with configurable retention.",
+        "sources": [
+          "https://kafka.apache.org/documentation/"
+        ],
+        "evidence_status": "upstream-documented"
+      },
+      {
+        "id": "stream-processing",
+        "label": "Stream processing",
+        "description": "Processes continuous event streams with Kafka Streams.",
+        "sources": [
+          "https://kafka.apache.org/documentation/streams/"
+        ],
+        "evidence_status": "upstream-documented"
+      },
+      {
+        "id": "connectors",
+        "label": "Connector integration",
+        "description": "Moves data between Kafka and external systems with Kafka Connect.",
+        "sources": [
+          "https://kafka.apache.org/documentation/#connect"
+        ],
+        "evidence_status": "upstream-documented"
+      }
+    ]
   },
   {
     "schema_version": "1.0",
@@ -637,7 +713,45 @@
         "Selected as the initial aggregate reporting reference; not executed in the OCC environment."
       ]
     },
-    "reference_implementation": true
+    "reference_implementation": true,
+    "capabilities": [
+      {
+        "id": "aggregate-data-entry",
+        "label": "Aggregate data entry",
+        "description": "Captures routine aggregate data values by period and organisation unit.",
+        "sources": [
+          "https://docs.dhis2.org/"
+        ],
+        "evidence_status": "upstream-documented"
+      },
+      {
+        "id": "indicator-management",
+        "label": "Indicator management",
+        "description": "Defines calculated indicators and data elements for reporting.",
+        "sources": [
+          "https://docs.dhis2.org/"
+        ],
+        "evidence_status": "upstream-documented"
+      },
+      {
+        "id": "dashboards",
+        "label": "Dashboards and visualisation",
+        "description": "Presents routine data through dashboards, charts and maps.",
+        "sources": [
+          "https://docs.dhis2.org/"
+        ],
+        "evidence_status": "upstream-documented"
+      },
+      {
+        "id": "tracker-data",
+        "label": "Case-based tracker data",
+        "description": "Tracks individual records through configured stages and workflows.",
+        "sources": [
+          "https://docs.dhis2.org/"
+        ],
+        "evidence_status": "upstream-documented"
+      }
+    ]
   },
   {
     "schema_version": "1.0",
@@ -900,7 +1014,45 @@
         "Live smoke test executed 2026-12-04 on EHRbase 2.39.0; no formal conformance assessment."
       ]
     },
-    "reference_implementation": true
+    "reference_implementation": true,
+    "capabilities": [
+      {
+        "id": "openehr-persistence",
+        "label": "openEHR persistence",
+        "description": "Stores and retrieves versioned openEHR compositions and demographic data.",
+        "sources": [
+          "https://docs.ehrbase.org/"
+        ],
+        "evidence_status": "upstream-documented"
+      },
+      {
+        "id": "template-management",
+        "label": "openEHR template management",
+        "description": "Manages operational templates derived from archetypes.",
+        "sources": [
+          "https://docs.ehrbase.org/"
+        ],
+        "evidence_status": "upstream-documented"
+      },
+      {
+        "id": "aql-querying",
+        "label": "AQL querying",
+        "description": "Executes Archetype Query Language queries against stored compositions.",
+        "sources": [
+          "https://docs.ehrbase.org/"
+        ],
+        "evidence_status": "upstream-documented"
+      },
+      {
+        "id": "openehr-rest-api",
+        "label": "openEHR REST API",
+        "description": "Exposes openEHR repository operations through HTTP APIs.",
+        "sources": [
+          "https://docs.ehrbase.org/"
+        ],
+        "evidence_status": "upstream-documented"
+      }
+    ]
   },
   {
     "schema_version": "1.0",
@@ -1362,7 +1514,45 @@
       "limitations": [
         "OCC conformance has not been evaluated."
       ]
-    }
+    },
+    "capabilities": [
+      {
+        "id": "fhir-resource-persistence",
+        "label": "FHIR resource persistence",
+        "description": "Stores and retrieves FHIR resources in a configured server.",
+        "sources": [
+          "https://hapifhir.io/hapi-fhir/docs/"
+        ],
+        "evidence_status": "upstream-documented"
+      },
+      {
+        "id": "fhir-validation",
+        "label": "FHIR validation",
+        "description": "Validates resources against FHIR structures and profiles.",
+        "sources": [
+          "https://hapifhir.io/hapi-fhir/docs/validation/validation_support.html"
+        ],
+        "evidence_status": "upstream-documented"
+      },
+      {
+        "id": "fhir-rest-api",
+        "label": "FHIR REST API",
+        "description": "Provides FHIR RESTful create, read, update, search and operation endpoints.",
+        "sources": [
+          "https://hapifhir.io/hapi-fhir/docs/server_plain/rest_operations.html"
+        ],
+        "evidence_status": "upstream-documented"
+      },
+      {
+        "id": "fhir-search",
+        "label": "FHIR search",
+        "description": "Supports configurable FHIR search parameters and result handling.",
+        "sources": [
+          "https://hapifhir.io/hapi-fhir/docs/server_plain/rest_operations.html"
+        ],
+        "evidence_status": "upstream-documented"
+      }
+    ]
   },
   {
     "schema_version": "1.0",
@@ -1619,7 +1809,45 @@
       "limitations": [
         "OCC conformance has not been evaluated."
       ]
-    }
+    },
+    "capabilities": [
+      {
+        "id": "single-sign-on",
+        "label": "Single sign-on",
+        "description": "Provides browser-based single sign-on across applications.",
+        "sources": [
+          "https://www.keycloak.org/docs/latest/server_admin/"
+        ],
+        "evidence_status": "upstream-documented"
+      },
+      {
+        "id": "identity-federation",
+        "label": "Identity federation",
+        "description": "Federates users from LDAP, Active Directory and external identity providers.",
+        "sources": [
+          "https://www.keycloak.org/docs/latest/server_admin/"
+        ],
+        "evidence_status": "upstream-documented"
+      },
+      {
+        "id": "identity-brokering",
+        "label": "Identity brokering",
+        "description": "Brokers authentication through external SAML and OpenID Connect providers.",
+        "sources": [
+          "https://www.keycloak.org/docs/latest/server_admin/"
+        ],
+        "evidence_status": "upstream-documented"
+      },
+      {
+        "id": "authorization-services",
+        "label": "Authorization services",
+        "description": "Provides policy-based resource and scope authorization.",
+        "sources": [
+          "https://www.keycloak.org/docs/latest/authorization_services/"
+        ],
+        "evidence_status": "upstream-documented"
+      }
+    ]
   },
   {
     "schema_version": "1.0",
@@ -2320,7 +2548,45 @@
         "FHIR service is beta; no OCC conformance test or integration with EHRbase has been executed.",
         "Operational requirements and integration with OpenHIE, OpenMRS and DHIS2 are not evaluated here."
       ]
-    }
+    },
+    "capabilities": [
+      {
+        "id": "concept-dictionary",
+        "label": "Concept dictionary management",
+        "description": "Creates and maintains multilingual concept dictionaries and collections.",
+        "sources": [
+          "https://docs.openconceptlab.org/"
+        ],
+        "evidence_status": "upstream-documented"
+      },
+      {
+        "id": "concept-mappings",
+        "label": "Concept mapping",
+        "description": "Creates and reviews mappings between concepts and code systems.",
+        "sources": [
+          "https://docs.openconceptlab.org/"
+        ],
+        "evidence_status": "upstream-documented"
+      },
+      {
+        "id": "terminology-distribution",
+        "label": "Terminology distribution",
+        "description": "Exports and distributes terminology collections for consuming systems.",
+        "sources": [
+          "https://docs.openconceptlab.org/"
+        ],
+        "evidence_status": "upstream-documented"
+      },
+      {
+        "id": "fhir-terminology-api",
+        "label": "FHIR terminology API",
+        "description": "Exposes documented FHIR terminology operations; the service is marked beta.",
+        "sources": [
+          "https://docs.openconceptlab.org/"
+        ],
+        "evidence_status": "upstream-documented"
+      }
+    ]
   },
   {
     "schema_version": "1.0",
@@ -2383,7 +2649,45 @@
       "limitations": [
         "OCC conformance has not been evaluated."
       ]
-    }
+    },
+    "capabilities": [
+      {
+        "id": "policy-evaluation",
+        "label": "Policy evaluation",
+        "description": "Evaluates policies written in the Rego policy language.",
+        "sources": [
+          "https://www.openpolicyagent.org/docs/latest/policy-language/"
+        ],
+        "evidence_status": "upstream-documented"
+      },
+      {
+        "id": "authorization-decisions",
+        "label": "Authorization decisions",
+        "description": "Exposes policy decisions through a documented decision API.",
+        "sources": [
+          "https://www.openpolicyagent.org/docs/latest/rest-api/"
+        ],
+        "evidence_status": "upstream-documented"
+      },
+      {
+        "id": "policy-distribution",
+        "label": "Policy distribution",
+        "description": "Loads and distributes policy bundles to enforcement points.",
+        "sources": [
+          "https://www.openpolicyagent.org/docs/latest/management-bundles/"
+        ],
+        "evidence_status": "upstream-documented"
+      },
+      {
+        "id": "external-data",
+        "label": "External data integration",
+        "description": "Incorporates external data into policy decisions.",
+        "sources": [
+          "https://www.openpolicyagent.org/docs/latest/external-data/"
+        ],
+        "evidence_status": "upstream-documented"
+      }
+    ]
   },
   {
     "schema_version": "1.0",

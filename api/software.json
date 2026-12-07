@@ -1,0 +1,3560 @@
+{
+  "schema_version": "1.0",
+  "snapshot": "2026-12-07",
+  "items": [
+    {
+      "schema_version": "1.0",
+      "id": "apache-fineract",
+      "name": "Apache Fineract",
+      "kind": "application",
+      "summary": "Core banking and payments platform.",
+      "homepage": "https://github.com/apache/fineract",
+      "repositories": [
+        {
+          "url": "https://github.com/apache/fineract",
+          "role": "primary-source"
+        }
+      ],
+      "licensing": {
+        "classification": "open-source",
+        "spdx_expression": "Apache-2.0",
+        "licence_url": "https://github.com/apache/fineract",
+        "applies_to": "upstream project",
+        "verified_at": "2026-12-04",
+        "limitations": []
+      },
+      "governance": {
+        "maintaining_organizations": [],
+        "governance_url": null,
+        "contribution_url": null,
+        "security_policy_url": null
+      },
+      "standards": [],
+      "implementations": [
+        {
+          "block_id": "govstack-payments",
+          "role": "candidate-implementation",
+          "coverage": "unknown",
+          "software_version": null,
+          "specification_version": null,
+          "evidence_ids": []
+        }
+      ],
+      "external_registries": [],
+      "deployment": {
+        "documentation_url": null,
+        "container_images": [],
+        "deployment_methods": [],
+        "dependencies": []
+      },
+      "sources": [
+        {
+          "url": "https://github.com/apache/fineract",
+          "role": "candidate-source"
+        }
+      ],
+      "review": {
+        "status": "pending",
+        "reviewed_at": "2026-12-04",
+        "limitations": [
+          "OCC conformance has not been evaluated."
+        ]
+      },
+      "capabilities": [
+        {
+          "id": "core-banking",
+          "label": "Core banking",
+          "description": "Manages banking accounts, transactions and financial operations.",
+          "sources": [
+            "https://fineract.apache.org/"
+          ],
+          "evidence_status": "upstream-documented"
+        },
+        {
+          "id": "loan-management",
+          "label": "Loan management",
+          "description": "Supports loan products, loan accounts and repayment schedules.",
+          "sources": [
+            "https://fineract.apache.org/"
+          ],
+          "evidence_status": "upstream-documented"
+        },
+        {
+          "id": "savings-management",
+          "label": "Savings account management",
+          "description": "Supports savings products and related account operations.",
+          "sources": [
+            "https://fineract.apache.org/"
+          ],
+          "evidence_status": "upstream-documented"
+        },
+        {
+          "id": "financial-services-api",
+          "label": "API-based financial services",
+          "description": "Exposes financial operations through programmable REST interfaces.",
+          "sources": [
+            "https://fineract.apache.org/"
+          ],
+          "evidence_status": "upstream-documented"
+        }
+      ]
+    },
+    {
+      "schema_version": "1.0",
+      "id": "apache-kafka",
+      "name": "Apache Kafka",
+      "kind": "infrastructure",
+      "summary": "Event streaming substrate, not an information mediator.",
+      "homepage": "https://github.com/apache/kafka",
+      "repositories": [
+        {
+          "url": "https://github.com/apache/kafka",
+          "role": "primary-source"
+        }
+      ],
+      "licensing": {
+        "classification": "open-source",
+        "spdx_expression": "Apache-2.0",
+        "licence_url": "https://github.com/apache/kafka",
+        "applies_to": "upstream project",
+        "verified_at": "2026-12-04",
+        "limitations": []
+      },
+      "governance": {
+        "maintaining_organizations": [],
+        "governance_url": null,
+        "contribution_url": null,
+        "security_policy_url": null
+      },
+      "standards": [],
+      "implementations": [
+        {
+          "block_id": "govstack-information-mediator",
+          "role": "candidate-implementation",
+          "coverage": "unknown",
+          "software_version": null,
+          "specification_version": null,
+          "evidence_ids": []
+        }
+      ],
+      "external_registries": [],
+      "deployment": {
+        "documentation_url": null,
+        "container_images": [],
+        "deployment_methods": [],
+        "dependencies": []
+      },
+      "sources": [
+        {
+          "url": "https://github.com/apache/kafka",
+          "role": "candidate-source"
+        }
+      ],
+      "review": {
+        "status": "pending",
+        "reviewed_at": "2026-12-04",
+        "limitations": [
+          "OCC conformance has not been evaluated."
+        ]
+      },
+      "capabilities": [
+        {
+          "id": "publish-subscribe",
+          "label": "Publish-subscribe messaging",
+          "description": "Publishes and subscribes to records organized into topics.",
+          "sources": [
+            "https://kafka.apache.org/documentation/"
+          ],
+          "evidence_status": "upstream-documented"
+        },
+        {
+          "id": "durable-log",
+          "label": "Durable event log",
+          "description": "Persists ordered event records with configurable retention.",
+          "sources": [
+            "https://kafka.apache.org/documentation/"
+          ],
+          "evidence_status": "upstream-documented"
+        },
+        {
+          "id": "stream-processing",
+          "label": "Stream processing",
+          "description": "Processes continuous event streams with Kafka Streams.",
+          "sources": [
+            "https://kafka.apache.org/documentation/streams/"
+          ],
+          "evidence_status": "upstream-documented"
+        },
+        {
+          "id": "connectors",
+          "label": "Connector integration",
+          "description": "Moves data between Kafka and external systems with Kafka Connect.",
+          "sources": [
+            "https://kafka.apache.org/documentation/#connect"
+          ],
+          "evidence_status": "upstream-documented"
+        }
+      ]
+    },
+    {
+      "schema_version": "1.0",
+      "id": "archie",
+      "name": "Archie",
+      "kind": "library",
+      "summary": "Model parsing and validation library, not a complete repository.",
+      "homepage": "https://github.com/openEHR/archie",
+      "repositories": [
+        {
+          "url": "https://github.com/openEHR/archie",
+          "role": "primary-source"
+        }
+      ],
+      "licensing": {
+        "classification": "open-source",
+        "spdx_expression": "Apache-2.0",
+        "licence_url": "https://github.com/openEHR/archie",
+        "applies_to": "upstream project",
+        "verified_at": "2026-12-04",
+        "limitations": []
+      },
+      "governance": {
+        "maintaining_organizations": [],
+        "governance_url": null,
+        "contribution_url": null,
+        "security_policy_url": null
+      },
+      "standards": [
+        {
+          "name": "openEHR",
+          "url": "https://specifications.openehr.org/",
+          "version": null,
+          "support_status": "documented"
+        }
+      ],
+      "implementations": [
+        {
+          "block_id": "models",
+          "role": "candidate-implementation",
+          "coverage": "unknown",
+          "software_version": null,
+          "specification_version": null,
+          "evidence_ids": []
+        }
+      ],
+      "external_registries": [],
+      "deployment": {
+        "documentation_url": null,
+        "container_images": [],
+        "deployment_methods": [],
+        "dependencies": []
+      },
+      "sources": [
+        {
+          "url": "https://github.com/openEHR/archie",
+          "role": "candidate-source"
+        }
+      ],
+      "review": {
+        "status": "pending",
+        "reviewed_at": "2026-12-04",
+        "limitations": [
+          "OCC conformance has not been evaluated."
+        ]
+      }
+    },
+    {
+      "schema_version": "1.0",
+      "id": "authentik",
+      "name": "Authentik",
+      "kind": "identity-provider",
+      "summary": "Identity provider candidate; confirm edition and feature scope.",
+      "homepage": "https://goauthentik.io/",
+      "repositories": [
+        {
+          "url": "https://github.com/goauthentik/authentik",
+          "role": "primary-source"
+        }
+      ],
+      "licensing": {
+        "classification": "open-core",
+        "spdx_expression": "NOASSERTION",
+        "licence_url": "https://github.com/goauthentik/authentik",
+        "applies_to": "upstream project",
+        "verified_at": "2026-12-04",
+        "limitations": [
+          "Not an unrestricted open-source offering; check edition-specific terms."
+        ]
+      },
+      "governance": {
+        "maintaining_organizations": [],
+        "governance_url": null,
+        "contribution_url": null,
+        "security_policy_url": null
+      },
+      "standards": [],
+      "implementations": [
+        {
+          "block_id": "identity",
+          "role": "candidate-implementation",
+          "coverage": "unknown",
+          "software_version": null,
+          "specification_version": null,
+          "evidence_ids": []
+        }
+      ],
+      "external_registries": [],
+      "deployment": {
+        "documentation_url": null,
+        "container_images": [],
+        "deployment_methods": [],
+        "dependencies": []
+      },
+      "sources": [
+        {
+          "url": "https://goauthentik.io/",
+          "role": "candidate-source"
+        },
+        {
+          "url": "https://github.com/goauthentik/authentik",
+          "role": "upstream-repository"
+        }
+      ],
+      "review": {
+        "status": "pending",
+        "reviewed_at": "2026-12-04",
+        "limitations": [
+          "Not an unrestricted open-source offering; check edition-specific terms.",
+          "OCC conformance has not been evaluated."
+        ]
+      }
+    },
+    {
+      "schema_version": "1.0",
+      "id": "baserow",
+      "name": "Baserow",
+      "kind": "application",
+      "summary": "Generic registry-style database; health models must be added.",
+      "homepage": "https://github.com/baserow/baserow",
+      "repositories": [
+        {
+          "url": "https://github.com/baserow/baserow",
+          "role": "primary-source"
+        }
+      ],
+      "licensing": {
+        "classification": "open-core",
+        "spdx_expression": "NOASSERTION",
+        "licence_url": "https://github.com/baserow/baserow",
+        "applies_to": "upstream project",
+        "verified_at": "2026-12-04",
+        "limitations": [
+          "Not an unrestricted open-source offering; check edition-specific terms."
+        ]
+      },
+      "governance": {
+        "maintaining_organizations": [],
+        "governance_url": null,
+        "contribution_url": null,
+        "security_policy_url": null
+      },
+      "standards": [],
+      "implementations": [
+        {
+          "block_id": "govstack-registries",
+          "role": "candidate-implementation",
+          "coverage": "unknown",
+          "software_version": null,
+          "specification_version": null,
+          "evidence_ids": []
+        }
+      ],
+      "external_registries": [],
+      "deployment": {
+        "documentation_url": null,
+        "container_images": [],
+        "deployment_methods": [],
+        "dependencies": []
+      },
+      "sources": [
+        {
+          "url": "https://github.com/baserow/baserow",
+          "role": "candidate-source"
+        }
+      ],
+      "review": {
+        "status": "pending",
+        "reviewed_at": "2026-12-04",
+        "limitations": [
+          "Not an unrestricted open-source offering; check edition-specific terms.",
+          "OCC conformance has not been evaluated."
+        ]
+      }
+    },
+    {
+      "schema_version": "1.0",
+      "id": "cabolabs-ehrserver",
+      "name": "CaboLabs EHRServer",
+      "kind": "clinical-data-repository",
+      "summary": "Independent openEHR repository candidate; confirm API and export coverage.",
+      "homepage": "https://github.com/ppazos/cabolabs-ehrserver",
+      "repositories": [
+        {
+          "url": "https://github.com/ppazos/cabolabs-ehrserver",
+          "role": "primary-source"
+        }
+      ],
+      "licensing": {
+        "classification": "open-source",
+        "spdx_expression": "Apache-2.0",
+        "licence_url": "https://github.com/ppazos/cabolabs-ehrserver",
+        "applies_to": "upstream project",
+        "verified_at": "2026-12-04",
+        "limitations": []
+      },
+      "governance": {
+        "maintaining_organizations": [],
+        "governance_url": null,
+        "contribution_url": null,
+        "security_policy_url": null
+      },
+      "standards": [
+        {
+          "name": "openEHR",
+          "url": "https://specifications.openehr.org/",
+          "version": null,
+          "support_status": "documented"
+        }
+      ],
+      "implementations": [
+        {
+          "block_id": "lhr",
+          "role": "candidate-implementation",
+          "coverage": "unknown",
+          "software_version": null,
+          "specification_version": null,
+          "evidence_ids": []
+        }
+      ],
+      "external_registries": [],
+      "deployment": {
+        "documentation_url": null,
+        "container_images": [],
+        "deployment_methods": [],
+        "dependencies": []
+      },
+      "sources": [
+        {
+          "url": "https://github.com/ppazos/cabolabs-ehrserver",
+          "role": "candidate-source"
+        }
+      ],
+      "review": {
+        "status": "pending",
+        "reviewed_at": "2026-12-04",
+        "limitations": [
+          "OCC conformance has not been evaluated."
+        ]
+      }
+    },
+    {
+      "schema_version": "1.0",
+      "id": "community-health-toolkit",
+      "name": "Community Health Toolkit",
+      "kind": "application",
+      "summary": "Community health software with offline-first approach; not a drop-in equivalent.",
+      "homepage": "https://communityhealthtoolkit.org/",
+      "repositories": [
+        {
+          "url": "https://github.com/medic/cht-core",
+          "role": "primary-source"
+        }
+      ],
+      "licensing": {
+        "classification": "open-source",
+        "spdx_expression": "AGPL-3.0",
+        "licence_url": "https://github.com/medic/cht-core",
+        "applies_to": "upstream project",
+        "verified_at": "2026-12-04",
+        "limitations": []
+      },
+      "governance": {
+        "maintaining_organizations": [],
+        "governance_url": null,
+        "contribution_url": null,
+        "security_policy_url": null
+      },
+      "standards": [],
+      "implementations": [
+        {
+          "block_id": "offline",
+          "role": "candidate-implementation",
+          "coverage": "unknown",
+          "software_version": null,
+          "specification_version": null,
+          "evidence_ids": []
+        }
+      ],
+      "external_registries": [],
+      "deployment": {
+        "documentation_url": null,
+        "container_images": [],
+        "deployment_methods": [],
+        "dependencies": []
+      },
+      "sources": [
+        {
+          "url": "https://communityhealthtoolkit.org/",
+          "role": "candidate-source"
+        },
+        {
+          "url": "https://github.com/medic/cht-core",
+          "role": "upstream-repository"
+        }
+      ],
+      "review": {
+        "status": "pending",
+        "reviewed_at": "2026-12-04",
+        "limitations": [
+          "OCC conformance has not been evaluated."
+        ]
+      }
+    },
+    {
+      "schema_version": "1.0",
+      "id": "cql-engine",
+      "name": "CQL engine",
+      "kind": "library",
+      "summary": "Computable knowledge tooling.",
+      "homepage": "https://github.com/cqframework/clinical_quality_language",
+      "repositories": [
+        {
+          "url": "https://github.com/cqframework/clinical_quality_language",
+          "role": "primary-source"
+        }
+      ],
+      "licensing": {
+        "classification": "open-source",
+        "spdx_expression": "Apache-2.0",
+        "licence_url": "https://github.com/cqframework/clinical_quality_language",
+        "applies_to": "upstream project",
+        "verified_at": "2026-12-04",
+        "limitations": []
+      },
+      "governance": {
+        "maintaining_organizations": [],
+        "governance_url": null,
+        "contribution_url": null,
+        "security_policy_url": null
+      },
+      "standards": [
+        {
+          "name": "HL7 CQL",
+          "url": "https://cql.hl7.org/",
+          "version": null,
+          "support_status": "documented"
+        }
+      ],
+      "implementations": [
+        {
+          "block_id": "workflow",
+          "role": "candidate-implementation",
+          "coverage": "unknown",
+          "software_version": null,
+          "specification_version": null,
+          "evidence_ids": []
+        }
+      ],
+      "external_registries": [],
+      "deployment": {
+        "documentation_url": null,
+        "container_images": [],
+        "deployment_methods": [],
+        "dependencies": []
+      },
+      "sources": [
+        {
+          "url": "https://github.com/cqframework/clinical_quality_language",
+          "role": "candidate-source"
+        }
+      ],
+      "review": {
+        "status": "pending",
+        "reviewed_at": "2026-12-04",
+        "limitations": [
+          "OCC conformance has not been evaluated."
+        ]
+      }
+    },
+    {
+      "schema_version": "1.0",
+      "id": "datashield",
+      "name": "DataSHIELD",
+      "kind": "analysis-tool",
+      "summary": "Federated statistical analysis; complementary.",
+      "homepage": "https://datashield.org/",
+      "repositories": [
+        {
+          "url": "https://github.com/datashield/dsBase",
+          "role": "primary-source"
+        }
+      ],
+      "licensing": {
+        "classification": "open-source",
+        "spdx_expression": "GPL-3.0",
+        "licence_url": "https://github.com/datashield/dsBase",
+        "applies_to": "upstream project",
+        "verified_at": "2026-12-04",
+        "limitations": []
+      },
+      "governance": {
+        "maintaining_organizations": [],
+        "governance_url": null,
+        "contribution_url": null,
+        "security_policy_url": null
+      },
+      "standards": [],
+      "implementations": [
+        {
+          "block_id": "population",
+          "role": "candidate-implementation",
+          "coverage": "unknown",
+          "software_version": null,
+          "specification_version": null,
+          "evidence_ids": []
+        }
+      ],
+      "external_registries": [],
+      "deployment": {
+        "documentation_url": null,
+        "container_images": [],
+        "deployment_methods": [],
+        "dependencies": []
+      },
+      "sources": [
+        {
+          "url": "https://datashield.org/",
+          "role": "candidate-source"
+        },
+        {
+          "url": "https://github.com/datashield/dsBase",
+          "role": "upstream-repository"
+        }
+      ],
+      "review": {
+        "status": "pending",
+        "reviewed_at": "2026-12-04",
+        "limitations": [
+          "Licence not verified from an upstream licence file at snapshot.",
+          "OCC conformance has not been evaluated."
+        ]
+      }
+    },
+    {
+      "schema_version": "1.0",
+      "id": "dhis2",
+      "name": "DHIS2",
+      "kind": "application",
+      "summary": "Health information management and reporting.",
+      "homepage": "https://dhis2.org/",
+      "repositories": [
+        {
+          "url": "https://github.com/dhis2/dhis2-core",
+          "role": "primary-source"
+        }
+      ],
+      "licensing": {
+        "classification": "open-source",
+        "spdx_expression": "BSD-3-Clause",
+        "licence_url": "https://github.com/dhis2/dhis2-core",
+        "applies_to": "upstream project",
+        "verified_at": "2026-12-04",
+        "limitations": []
+      },
+      "governance": {
+        "maintaining_organizations": [],
+        "governance_url": null,
+        "contribution_url": null,
+        "security_policy_url": null
+      },
+      "standards": [],
+      "implementations": [
+        {
+          "block_id": "population",
+          "role": "reference-implementation",
+          "coverage": "documented-implementation",
+          "software_version": null,
+          "specification_version": null,
+          "evidence_ids": []
+        }
+      ],
+      "external_registries": [],
+      "deployment": {
+        "documentation_url": null,
+        "container_images": [],
+        "deployment_methods": [],
+        "dependencies": []
+      },
+      "sources": [
+        {
+          "url": "https://dhis2.org/",
+          "role": "candidate-source"
+        },
+        {
+          "url": "https://github.com/mgifford/occ/blob/feat/normalized-catalogue/docs/reference-implementations/dhis2.md",
+          "role": "occ-reference-note"
+        },
+        {
+          "url": "https://github.com/dhis2/dhis2-core",
+          "role": "upstream-repository"
+        }
+      ],
+      "review": {
+        "status": "pending",
+        "reviewed_at": "2026-12-04",
+        "limitations": [
+          "OCC conformance has not been evaluated.",
+          "Selected as the initial aggregate reporting reference; not executed in the OCC environment."
+        ]
+      },
+      "reference_implementation": true,
+      "capabilities": [
+        {
+          "id": "aggregate-data-entry",
+          "label": "Aggregate data entry",
+          "description": "Captures routine aggregate data values by period and organisation unit.",
+          "sources": [
+            "https://docs.dhis2.org/"
+          ],
+          "evidence_status": "upstream-documented"
+        },
+        {
+          "id": "indicator-management",
+          "label": "Indicator management",
+          "description": "Defines calculated indicators and data elements for reporting.",
+          "sources": [
+            "https://docs.dhis2.org/"
+          ],
+          "evidence_status": "upstream-documented"
+        },
+        {
+          "id": "dashboards",
+          "label": "Dashboards and visualisation",
+          "description": "Presents routine data through dashboards, charts and maps.",
+          "sources": [
+            "https://docs.dhis2.org/"
+          ],
+          "evidence_status": "upstream-documented"
+        },
+        {
+          "id": "tracker-data",
+          "label": "Case-based tracker data",
+          "description": "Tracks individual records through configured stages and workflows.",
+          "sources": [
+            "https://docs.dhis2.org/"
+          ],
+          "evidence_status": "upstream-documented"
+        }
+      ]
+    },
+    {
+      "schema_version": "1.0",
+      "id": "diia-engine",
+      "name": "Diia.engine",
+      "kind": "application",
+      "summary": "Government registries, registration and workflow platform (not the Diia mobile app); GovStack candidate fit-gap assessment (2023) is third-party, not an OCC evaluation.",
+      "homepage": "https://diia-engine.github.io/diia-engine-documentation/",
+      "repositories": [],
+      "licensing": {
+        "classification": "open-source",
+        "spdx_expression": "Apache-2.0",
+        "licence_url": "https://github.com/diia-engine/diia-engine-documentation",
+        "applies_to": "public diia-engine component and documentation repositories",
+        "verified_at": "2026-12-05",
+        "limitations": [
+          "Some diia-engine repositories have no detected licence; the complete distribution and third-party dependency licences were not verified.",
+          "The separate Diia app (diia-open-source) is EUPL-1.2 and is not part of this classification."
+        ]
+      },
+      "governance": {
+        "maintaining_organizations": [],
+        "governance_url": null,
+        "contribution_url": null,
+        "security_policy_url": null
+      },
+      "standards": [
+        {
+          "name": "GovStack Building Block specifications",
+          "url": "https://govstack.global/software/",
+          "version": "0.9",
+          "support_status": "candidate fit-gap; not current or clinically assessed"
+        }
+      ],
+      "implementations": [
+        {
+          "block_id": "govstack-registries",
+          "role": "candidate-implementation",
+          "coverage": "documented-partial",
+          "software_version": null,
+          "specification_version": "0.9",
+          "evidence_ids": [
+            "govstack-fga-2023"
+          ]
+        },
+        {
+          "block_id": "govstack-registration",
+          "role": "candidate-implementation",
+          "coverage": "documented-partial",
+          "software_version": null,
+          "specification_version": "0.9",
+          "evidence_ids": [
+            "govstack-fga-2023"
+          ]
+        },
+        {
+          "block_id": "govstack-workflow",
+          "role": "candidate-implementation",
+          "coverage": "documented-partial",
+          "software_version": null,
+          "specification_version": "0.9",
+          "evidence_ids": [
+            "govstack-fga-2023"
+          ]
+        }
+      ],
+      "external_registries": [
+        {
+          "registry": "GovStack",
+          "type": "compliance evaluation / fit-gap",
+          "status": "candidate",
+          "assessed_at": "2023-04-18",
+          "assessor": "EPAM",
+          "specification_version": "0.9",
+          "url": "https://govstack-global.atlassian.net/wiki/spaces/GH/pages/235536385/Compliance+Evaluation+Platform+of+Registries+Diia.engine",
+          "blocks": [
+            "govstack-registries",
+            "govstack-registration",
+            "govstack-workflow"
+          ],
+          "result": "Candidate fit-gap. Many registry, registration and workflow functions are recorded as implemented; several are partial or could be implemented. No OCC, clinical, accessibility or current-version assessment.",
+          "limitations": [
+            "Candidate status against GovStack BB spec 0.9, dated 2023-04-18.",
+            "Reviewed by EPAM, not independently by OCC.",
+            "Not evidence of clinical safety or openEHR conformance.",
+            "Current GovStack compliance and current software version were not re-verified."
+          ],
+          "checked_at": "2026-12-05"
+        },
+        {
+          "registry": "Interoperable Europe",
+          "type": "open-source solution listing",
+          "status": "listed",
+          "assessor": "European Commission / Interoperable Europe",
+          "url": "https://interoperable-europe.ec.europa.eu/collection/egovernment/solution/diiaengine-open-source-low-code-platform",
+          "result": "Describes Diia.Engine as an open-source low-code platform owned by Ukraine’s Ministry of Digital Transformation; reports a GovStack fit-gap above 70% and a completed solution status.",
+          "limitations": [
+            "Listing and self-description, not an OCC assessment.",
+            "Page is marked archived/completed and does not pin a software version.",
+            "The >70% GovStack fit-gap claim is not independently reproduced here."
+          ],
+          "checked_at": "2026-12-05"
+        },
+        {
+          "registry": "OECD OPSI",
+          "type": "public-sector innovation case study",
+          "status": "listed",
+          "assessor": "OECD Observatory of Public Sector Innovation",
+          "url": "https://oecd-opsi.org/innovations/diia-engine/",
+          "result": "Case study reports 20 ministries/agencies, more than 50 registers and over 100 public services, with cost/time and service-continuity claims.",
+          "limitations": [
+            "Case study and self-reported impacts, not an independent technical or clinical evaluation.",
+            "Figures were not re-verified by OCC."
+          ],
+          "checked_at": "2026-12-05"
+        },
+        {
+          "registry": "Open Government Partnership",
+          "type": "open government challenge entry",
+          "status": "listed",
+          "assessor": "Open Government Partnership",
+          "url": "https://www.opengovpartnership.org/the-open-gov-challenge/ukraine-institutionalize-the-diia-engine-platform-for-digital-public-ser/",
+          "result": "Challenge entry describes Diia.Engine as fully open-source and auditable, with every component published, and proposes institutionalising it plus an international replication toolkit. Treat the reform targets and impact figures as commitments, not verified outcomes.",
+          "limitations": [
+            "Policy commitment and self-description, not an independent technical or clinical evaluation.",
+            "Reform targets and savings are projections; no independent verification.",
+            "The source page was Cloudflare-protected; content was read through a text reader on 2026-12-05."
+          ],
+          "checked_at": "2026-12-05"
+        }
+      ],
+      "deployment": {
+        "documentation_url": null,
+        "container_images": [],
+        "deployment_methods": [],
+        "dependencies": []
+      },
+      "sources": [
+        {
+          "url": "https://diia-engine.github.io/diia-engine-documentation/",
+          "role": "official documentation"
+        },
+        {
+          "url": "https://github.com/diia-engine/edp-ddm-architecture",
+          "role": "architecture repository"
+        },
+        {
+          "url": "https://github.com/diia-open-source",
+          "role": "related Diia app source, not the engine"
+        },
+        {
+          "url": "https://govstack-global.atlassian.net/wiki/spaces/GH/pages/235536385/Compliance+Evaluation+Platform+of+Registries+Diia.engine",
+          "role": "third-party compliance evaluation"
+        },
+        {
+          "url": "https://govstack.global/software/",
+          "role": "GovStack software listing"
+        },
+        {
+          "url": "https://interoperable-europe.ec.europa.eu/collection/egovernment/solution/diiaengine-open-source-low-code-platform",
+          "role": "European Commission solution listing"
+        },
+        {
+          "url": "https://oecd-opsi.org/innovations/diia-engine/",
+          "role": "OECD OPSI case study"
+        },
+        {
+          "url": "https://www.opengovpartnership.org/the-open-gov-challenge/ukraine-institutionalize-the-diia-engine-platform-for-digital-public-ser/",
+          "role": "OGP challenge entry"
+        },
+        {
+          "url": "https://eufordigital.eu/ukraines-diia-state-app-is-now-available-worldwide-as-open-source-code/",
+          "role": "Diia app article (separate EUPL project)"
+        }
+      ],
+      "review": {
+        "status": "pending",
+        "reviewed_at": "2026-12-04",
+        "limitations": [
+          "Complete diia-engine distribution and third-party dependency licences remain unverified; some repositories have no detected licence.",
+          "OCC conformance has not been evaluated.",
+          "GovStack candidate fit-gap is third-party evidence, not OCC independent verification.",
+          "OECD/OGP/EU listings are contextual, not implementation or clinical evidence.",
+          "The Diia app (diia-open-source, EUPL-1.2) is a separate codebase and licence.",
+          "The EU for Digital article (dated 11/04/24) describes the separate Diia app as open source on GitHub; it does not name a licence or assess Diia.Engine."
+        ]
+      }
+    },
+    {
+      "schema_version": "1.0",
+      "id": "ehrbase",
+      "name": "EHRbase",
+      "kind": "clinical-data-repository",
+      "summary": "Open-source openEHR repository; documented REST and AQL support.",
+      "homepage": "https://github.com/ehrbase/ehrbase",
+      "repositories": [
+        {
+          "url": "https://github.com/ehrbase/ehrbase",
+          "role": "primary-source"
+        }
+      ],
+      "licensing": {
+        "classification": "open-source",
+        "spdx_expression": "Apache-2.0",
+        "licence_url": "https://github.com/ehrbase/ehrbase",
+        "applies_to": "upstream project",
+        "verified_at": "2026-12-04",
+        "limitations": []
+      },
+      "governance": {
+        "maintaining_organizations": [],
+        "governance_url": null,
+        "contribution_url": null,
+        "security_policy_url": null
+      },
+      "standards": [
+        {
+          "name": "openEHR",
+          "url": "https://specifications.openehr.org/",
+          "version": null,
+          "support_status": "documented"
+        }
+      ],
+      "implementations": [
+        {
+          "block_id": "lhr",
+          "role": "reference-implementation",
+          "coverage": "documented-implementation",
+          "software_version": null,
+          "specification_version": null,
+          "evidence_ids": []
+        }
+      ],
+      "external_registries": [],
+      "deployment": {
+        "documentation_url": null,
+        "container_images": [],
+        "deployment_methods": [],
+        "dependencies": []
+      },
+      "sources": [
+        {
+          "url": "https://github.com/ehrbase/ehrbase",
+          "role": "candidate-source"
+        },
+        {
+          "url": "https://github.com/mgifford/occ/blob/feat/normalized-catalogue/docs/reference-implementations/ehrbase.md",
+          "role": "occ-reference-note"
+        },
+        {
+          "url": "https://github.com/mgifford/occ/tree/feat/normalized-catalogue/demo/ehrbase-dhis2",
+          "role": "reproducible-demonstrator"
+        }
+      ],
+      "review": {
+        "status": "reviewed",
+        "reviewed_at": "2026-12-04",
+        "limitations": [
+          "OCC conformance has not been evaluated.",
+          "Live smoke test executed 2026-12-04 on EHRbase 2.39.0; no formal conformance assessment."
+        ]
+      },
+      "reference_implementation": true,
+      "capabilities": [
+        {
+          "id": "openehr-persistence",
+          "label": "openEHR persistence",
+          "description": "Stores and retrieves versioned openEHR compositions and demographic data.",
+          "sources": [
+            "https://docs.ehrbase.org/"
+          ],
+          "evidence_status": "upstream-documented"
+        },
+        {
+          "id": "template-management",
+          "label": "openEHR template management",
+          "description": "Manages operational templates derived from archetypes.",
+          "sources": [
+            "https://docs.ehrbase.org/"
+          ],
+          "evidence_status": "upstream-documented"
+        },
+        {
+          "id": "aql-querying",
+          "label": "AQL querying",
+          "description": "Executes Archetype Query Language queries against stored compositions.",
+          "sources": [
+            "https://docs.ehrbase.org/"
+          ],
+          "evidence_status": "upstream-documented"
+        },
+        {
+          "id": "openehr-rest-api",
+          "label": "openEHR REST API",
+          "description": "Exposes openEHR repository operations through HTTP APIs.",
+          "sources": [
+            "https://docs.ehrbase.org/"
+          ],
+          "evidence_status": "upstream-documented"
+        }
+      ]
+    },
+    {
+      "schema_version": "1.0",
+      "id": "ferroehr",
+      "name": "FerroEHR",
+      "kind": "application",
+      "summary": "Source-available, BSL 1.1 with production restrictions; NOT an unrestricted open-source alternative.",
+      "homepage": "https://ferroehr.eu/",
+      "repositories": [
+        {
+          "url": "https://github.com/FerroHEALTH/FerroEHR",
+          "role": "primary-source"
+        }
+      ],
+      "licensing": {
+        "classification": "source-available",
+        "spdx_expression": "BUSL-1.1",
+        "licence_url": "https://ferroehr.eu/",
+        "applies_to": "upstream project",
+        "verified_at": "2026-12-04",
+        "limitations": [
+          "Not an unrestricted open-source offering; check edition-specific terms.",
+          "BSL 1.1 restricts some production use; do not describe it as unrestricted open source."
+        ]
+      },
+      "governance": {
+        "maintaining_organizations": [],
+        "governance_url": null,
+        "contribution_url": null,
+        "security_policy_url": null
+      },
+      "standards": [],
+      "implementations": [
+        {
+          "block_id": "lhr",
+          "role": "candidate-implementation",
+          "coverage": "unknown",
+          "software_version": null,
+          "specification_version": null,
+          "evidence_ids": []
+        }
+      ],
+      "external_registries": [],
+      "deployment": {
+        "documentation_url": null,
+        "container_images": [],
+        "deployment_methods": [],
+        "dependencies": []
+      },
+      "sources": [
+        {
+          "url": "https://ferroehr.eu/",
+          "role": "candidate-source"
+        },
+        {
+          "url": "https://github.com/FerroHEALTH/FerroEHR",
+          "role": "upstream-repository"
+        }
+      ],
+      "review": {
+        "status": "pending",
+        "reviewed_at": "2026-12-04",
+        "limitations": [
+          "Not an unrestricted open-source offering; check edition-specific terms.",
+          "BSL 1.1 restricts some production use; do not describe it as unrestricted open source.",
+          "OCC conformance has not been evaluated."
+        ]
+      }
+    },
+    {
+      "schema_version": "1.0",
+      "id": "fhir-bridge",
+      "name": "FHIR Bridge",
+      "kind": "adapter",
+      "summary": "Alternative integration approach; do not assume it executes FHIRconnect mappings.",
+      "homepage": "https://github.com/ehrbase/fhir-bridge",
+      "repositories": [
+        {
+          "url": "https://github.com/ehrbase/fhir-bridge",
+          "role": "primary-source"
+        }
+      ],
+      "licensing": {
+        "classification": "unknown",
+        "spdx_expression": null,
+        "licence_url": null,
+        "applies_to": null,
+        "verified_at": null,
+        "limitations": [
+          "Licence not verified from an upstream licence file at snapshot."
+        ]
+      },
+      "governance": {
+        "maintaining_organizations": [],
+        "governance_url": null,
+        "contribution_url": null,
+        "security_policy_url": null
+      },
+      "standards": [
+        {
+          "name": "HL7 FHIR",
+          "url": "https://hl7.org/fhir/",
+          "version": null,
+          "support_status": "documented"
+        },
+        {
+          "name": "openEHR",
+          "url": "https://specifications.openehr.org/",
+          "version": null,
+          "support_status": "documented"
+        }
+      ],
+      "implementations": [
+        {
+          "block_id": "mapping",
+          "role": "candidate-implementation",
+          "coverage": "unknown",
+          "software_version": null,
+          "specification_version": null,
+          "evidence_ids": []
+        }
+      ],
+      "external_registries": [],
+      "deployment": {
+        "documentation_url": null,
+        "container_images": [],
+        "deployment_methods": [],
+        "dependencies": []
+      },
+      "sources": [
+        {
+          "url": "https://github.com/ehrbase/fhir-bridge",
+          "role": "candidate-source"
+        }
+      ],
+      "review": {
+        "status": "pending",
+        "reviewed_at": "2026-12-04",
+        "limitations": [
+          "Licence not verified from an upstream licence file at snapshot.",
+          "OCC conformance has not been evaluated.",
+          "Upstream repository is archived and no licence file was detected on 2026-12-04.",
+          "Parked with dated evidence in docs/software/licence-backlog.md (2026-12-04)."
+        ]
+      }
+    },
+    {
+      "schema_version": "1.0",
+      "id": "fhir-ig-publisher",
+      "name": "FHIR IG Publisher",
+      "kind": "tooling",
+      "summary": "Builds FHIR implementation guides; complementary rather than equivalent.",
+      "homepage": "https://github.com/HL7/fhir-ig-publisher",
+      "repositories": [
+        {
+          "url": "https://github.com/HL7/fhir-ig-publisher",
+          "role": "primary-source"
+        }
+      ],
+      "licensing": {
+        "classification": "open-source",
+        "spdx_expression": "Apache-2.0",
+        "licence_url": "https://github.com/HL7/fhir-ig-publisher",
+        "applies_to": "upstream project",
+        "verified_at": "2026-12-04",
+        "limitations": []
+      },
+      "governance": {
+        "maintaining_organizations": [],
+        "governance_url": null,
+        "contribution_url": null,
+        "security_policy_url": null
+      },
+      "standards": [
+        {
+          "name": "HL7 FHIR",
+          "url": "https://hl7.org/fhir/",
+          "version": null,
+          "support_status": "documented"
+        }
+      ],
+      "implementations": [
+        {
+          "block_id": "models",
+          "role": "candidate-implementation",
+          "coverage": "unknown",
+          "software_version": null,
+          "specification_version": null,
+          "evidence_ids": []
+        }
+      ],
+      "external_registries": [],
+      "deployment": {
+        "documentation_url": null,
+        "container_images": [],
+        "deployment_methods": [],
+        "dependencies": []
+      },
+      "sources": [
+        {
+          "url": "https://github.com/HL7/fhir-ig-publisher",
+          "role": "candidate-source"
+        }
+      ],
+      "review": {
+        "status": "pending",
+        "reviewed_at": "2026-12-04",
+        "limitations": [
+          "OCC conformance has not been evaluated."
+        ]
+      }
+    },
+    {
+      "schema_version": "1.0",
+      "id": "flowable",
+      "name": "Flowable",
+      "kind": "workflow-engine",
+      "summary": "General workflow engine; not a complete clinical decision support system.",
+      "homepage": "https://www.flowable.com/open-source",
+      "repositories": [
+        {
+          "url": "https://github.com/flowable/flowable-engine",
+          "role": "primary-source"
+        }
+      ],
+      "licensing": {
+        "classification": "open-source",
+        "spdx_expression": "Apache-2.0",
+        "licence_url": "https://github.com/flowable/flowable-engine",
+        "applies_to": "upstream project",
+        "verified_at": "2026-12-04",
+        "limitations": []
+      },
+      "governance": {
+        "maintaining_organizations": [],
+        "governance_url": null,
+        "contribution_url": null,
+        "security_policy_url": null
+      },
+      "standards": [],
+      "implementations": [
+        {
+          "block_id": "workflow",
+          "role": "candidate-implementation",
+          "coverage": "unknown",
+          "software_version": null,
+          "specification_version": null,
+          "evidence_ids": []
+        }
+      ],
+      "external_registries": [],
+      "deployment": {
+        "documentation_url": null,
+        "container_images": [],
+        "deployment_methods": [],
+        "dependencies": []
+      },
+      "sources": [
+        {
+          "url": "https://www.flowable.com/open-source",
+          "role": "candidate-source"
+        },
+        {
+          "url": "https://github.com/flowable/flowable-engine",
+          "role": "upstream-repository"
+        }
+      ],
+      "review": {
+        "status": "pending",
+        "reviewed_at": "2026-12-04",
+        "limitations": [
+          "OCC conformance has not been evaluated."
+        ]
+      }
+    },
+    {
+      "schema_version": "1.0",
+      "id": "geoserver",
+      "name": "GeoServer",
+      "kind": "server",
+      "summary": "Geospatial server, not a health facility registry.",
+      "homepage": "https://github.com/geoserver/geoserver",
+      "repositories": [
+        {
+          "url": "https://github.com/geoserver/geoserver",
+          "role": "primary-source"
+        }
+      ],
+      "licensing": {
+        "classification": "open-source",
+        "spdx_expression": "GPL-2.0",
+        "licence_url": "https://github.com/geoserver/geoserver",
+        "applies_to": "upstream project",
+        "verified_at": "2026-12-04",
+        "limitations": []
+      },
+      "governance": {
+        "maintaining_organizations": [],
+        "governance_url": null,
+        "contribution_url": null,
+        "security_policy_url": null
+      },
+      "standards": [],
+      "implementations": [
+        {
+          "block_id": "govstack-gis",
+          "role": "candidate-implementation",
+          "coverage": "unknown",
+          "software_version": null,
+          "specification_version": null,
+          "evidence_ids": []
+        }
+      ],
+      "external_registries": [],
+      "deployment": {
+        "documentation_url": null,
+        "container_images": [],
+        "deployment_methods": [],
+        "dependencies": []
+      },
+      "sources": [
+        {
+          "url": "https://github.com/geoserver/geoserver",
+          "role": "candidate-source"
+        }
+      ],
+      "review": {
+        "status": "pending",
+        "reviewed_at": "2026-12-04",
+        "limitations": [
+          "OCC conformance has not been evaluated."
+        ]
+      }
+    },
+    {
+      "schema_version": "1.0",
+      "id": "gofr",
+      "name": "GOFR",
+      "kind": "registry",
+      "summary": "Facility registry candidate; assess current maintenance.",
+      "homepage": "https://github.com/intrahealth/gofr",
+      "repositories": [
+        {
+          "url": "https://github.com/intrahealth/gofr",
+          "role": "primary-source"
+        }
+      ],
+      "licensing": {
+        "classification": "open-source",
+        "spdx_expression": "Apache-2.0",
+        "licence_url": "https://github.com/intrahealth/gofr",
+        "applies_to": "upstream project",
+        "verified_at": "2026-12-04",
+        "limitations": []
+      },
+      "governance": {
+        "maintaining_organizations": [],
+        "governance_url": null,
+        "contribution_url": null,
+        "security_policy_url": null
+      },
+      "standards": [],
+      "implementations": [
+        {
+          "block_id": "facility",
+          "role": "candidate-implementation",
+          "coverage": "unknown",
+          "software_version": null,
+          "specification_version": null,
+          "evidence_ids": []
+        }
+      ],
+      "external_registries": [],
+      "deployment": {
+        "documentation_url": null,
+        "container_images": [],
+        "deployment_methods": [],
+        "dependencies": []
+      },
+      "sources": [
+        {
+          "url": "https://github.com/intrahealth/gofr",
+          "role": "candidate-source"
+        }
+      ],
+      "review": {
+        "status": "pending",
+        "reviewed_at": "2026-12-04",
+        "limitations": [
+          "OCC conformance has not been evaluated."
+        ]
+      }
+    },
+    {
+      "schema_version": "1.0",
+      "id": "hapi-fhir",
+      "name": "HAPI FHIR",
+      "kind": "fhir-server",
+      "summary": "Open-source Java FHIR server and libraries.",
+      "homepage": "https://hapifhir.io/",
+      "repositories": [
+        {
+          "url": "https://github.com/hapifhir/hapi-fhir",
+          "role": "primary-source"
+        }
+      ],
+      "licensing": {
+        "classification": "open-source",
+        "spdx_expression": "Apache-2.0",
+        "licence_url": "https://github.com/hapifhir/hapi-fhir",
+        "applies_to": "upstream project",
+        "verified_at": "2026-12-04",
+        "limitations": []
+      },
+      "governance": {
+        "maintaining_organizations": [],
+        "governance_url": null,
+        "contribution_url": null,
+        "security_policy_url": null
+      },
+      "standards": [
+        {
+          "name": "HL7 FHIR",
+          "url": "https://hl7.org/fhir/",
+          "version": null,
+          "support_status": "documented"
+        }
+      ],
+      "implementations": [
+        {
+          "block_id": "exchange",
+          "role": "candidate-implementation",
+          "coverage": "unknown",
+          "software_version": null,
+          "specification_version": null,
+          "evidence_ids": []
+        }
+      ],
+      "external_registries": [],
+      "deployment": {
+        "documentation_url": null,
+        "container_images": [],
+        "deployment_methods": [],
+        "dependencies": []
+      },
+      "sources": [
+        {
+          "url": "https://hapifhir.io/",
+          "role": "candidate-source"
+        },
+        {
+          "url": "https://github.com/hapifhir/hapi-fhir",
+          "role": "upstream-repository"
+        }
+      ],
+      "review": {
+        "status": "pending",
+        "reviewed_at": "2026-12-04",
+        "limitations": [
+          "OCC conformance has not been evaluated."
+        ]
+      },
+      "capabilities": [
+        {
+          "id": "fhir-resource-persistence",
+          "label": "FHIR resource persistence",
+          "description": "Stores and retrieves FHIR resources in a configured server.",
+          "sources": [
+            "https://hapifhir.io/hapi-fhir/docs/"
+          ],
+          "evidence_status": "upstream-documented"
+        },
+        {
+          "id": "fhir-validation",
+          "label": "FHIR validation",
+          "description": "Validates resources against FHIR structures and profiles.",
+          "sources": [
+            "https://hapifhir.io/hapi-fhir/docs/validation/validation_support.html"
+          ],
+          "evidence_status": "upstream-documented"
+        },
+        {
+          "id": "fhir-rest-api",
+          "label": "FHIR REST API",
+          "description": "Provides FHIR RESTful create, read, update, search and operation endpoints.",
+          "sources": [
+            "https://hapifhir.io/hapi-fhir/docs/server_plain/rest_operations.html"
+          ],
+          "evidence_status": "upstream-documented"
+        },
+        {
+          "id": "fhir-search",
+          "label": "FHIR search",
+          "description": "Supports configurable FHIR search parameters and result handling.",
+          "sources": [
+            "https://hapifhir.io/hapi-fhir/docs/server_plain/rest_operations.html"
+          ],
+          "evidence_status": "upstream-documented"
+        }
+      ]
+    },
+    {
+      "schema_version": "1.0",
+      "id": "igrant-io",
+      "name": "iGrant.io",
+      "kind": "application",
+      "summary": "Consent and data-exchange tooling; assessed release not identified.",
+      "homepage": "https://igrant.io/",
+      "repositories": [
+        {
+          "url": "https://github.com/L3-iGrant/platform-deployment",
+          "role": "primary-source"
+        }
+      ],
+      "licensing": {
+        "classification": "unknown",
+        "spdx_expression": null,
+        "licence_url": null,
+        "applies_to": null,
+        "verified_at": null,
+        "limitations": [
+          "Licence not verified from an upstream licence file at snapshot."
+        ]
+      },
+      "governance": {
+        "maintaining_organizations": [],
+        "governance_url": null,
+        "contribution_url": null,
+        "security_policy_url": null
+      },
+      "standards": [],
+      "implementations": [
+        {
+          "block_id": "govstack-consent",
+          "role": "candidate-implementation",
+          "coverage": "unknown",
+          "software_version": null,
+          "specification_version": null,
+          "evidence_ids": []
+        }
+      ],
+      "external_registries": [],
+      "deployment": {
+        "documentation_url": null,
+        "container_images": [],
+        "deployment_methods": [],
+        "dependencies": []
+      },
+      "sources": [
+        {
+          "url": "https://igrant.io/",
+          "role": "candidate-source"
+        },
+        {
+          "url": "https://github.com/L3-iGrant/platform-deployment",
+          "role": "upstream-repository"
+        }
+      ],
+      "review": {
+        "status": "pending",
+        "reviewed_at": "2026-12-04",
+        "limitations": [
+          "Licence not verified from an upstream licence file at snapshot.",
+          "OCC conformance has not been evaluated.",
+          "No authoritative repository was identified on 2026-12-04.",
+          "Parked with dated evidence in docs/software/licence-backlog.md (2026-12-04)."
+        ]
+      }
+    },
+    {
+      "schema_version": "1.0",
+      "id": "ihris",
+      "name": "iHRIS",
+      "kind": "application",
+      "summary": "Health workforce software; complementary not equivalent.",
+      "homepage": "https://globalcommunities.org/ihris/",
+      "repositories": [
+        {
+          "url": "https://github.com/iHRIS/iHRIS",
+          "role": "primary-source"
+        }
+      ],
+      "licensing": {
+        "classification": "open-source",
+        "spdx_expression": "LGPL-3.0",
+        "licence_url": "https://github.com/iHRIS/iHRIS",
+        "applies_to": "upstream project",
+        "verified_at": "2026-12-04",
+        "limitations": []
+      },
+      "governance": {
+        "maintaining_organizations": [],
+        "governance_url": null,
+        "contribution_url": null,
+        "security_policy_url": null
+      },
+      "standards": [],
+      "implementations": [
+        {
+          "block_id": "facility",
+          "role": "candidate-implementation",
+          "coverage": "unknown",
+          "software_version": null,
+          "specification_version": null,
+          "evidence_ids": []
+        }
+      ],
+      "external_registries": [],
+      "deployment": {
+        "documentation_url": null,
+        "container_images": [],
+        "deployment_methods": [],
+        "dependencies": []
+      },
+      "sources": [
+        {
+          "url": "https://globalcommunities.org/ihris/",
+          "role": "candidate-source"
+        },
+        {
+          "url": "https://github.com/iHRIS/iHRIS",
+          "role": "upstream-repository"
+        }
+      ],
+      "review": {
+        "status": "pending",
+        "reviewed_at": "2026-12-04",
+        "limitations": [
+          "Licence not verified from an upstream licence file at snapshot.",
+          "OCC conformance has not been evaluated."
+        ]
+      }
+    },
+    {
+      "schema_version": "1.0",
+      "id": "joget",
+      "name": "Joget",
+      "kind": "application",
+      "summary": "Low-code workflow platform; community edition licensing needs review.",
+      "homepage": "https://github.com/jogetworkflow/jw-community",
+      "repositories": [
+        {
+          "url": "https://github.com/jogetworkflow/jw-community",
+          "role": "primary-source"
+        }
+      ],
+      "licensing": {
+        "classification": "open-core",
+        "spdx_expression": null,
+        "licence_url": "https://github.com/jogetworkflow/jw-community",
+        "applies_to": null,
+        "verified_at": null,
+        "limitations": [
+          "Not an unrestricted open-source offering; check edition-specific terms."
+        ]
+      },
+      "governance": {
+        "maintaining_organizations": [],
+        "governance_url": null,
+        "contribution_url": null,
+        "security_policy_url": null
+      },
+      "standards": [],
+      "implementations": [
+        {
+          "block_id": "govstack-workflow",
+          "role": "candidate-implementation",
+          "coverage": "unknown",
+          "software_version": null,
+          "specification_version": null,
+          "evidence_ids": []
+        }
+      ],
+      "external_registries": [],
+      "deployment": {
+        "documentation_url": null,
+        "container_images": [],
+        "deployment_methods": [],
+        "dependencies": []
+      },
+      "sources": [
+        {
+          "url": "https://github.com/jogetworkflow/jw-community",
+          "role": "candidate-source"
+        }
+      ],
+      "review": {
+        "status": "pending",
+        "reviewed_at": "2026-12-04",
+        "limitations": [
+          "Not an unrestricted open-source offering; check edition-specific terms.",
+          "OCC conformance has not been evaluated."
+        ]
+      }
+    },
+    {
+      "schema_version": "1.0",
+      "id": "keycloak",
+      "name": "Keycloak",
+      "kind": "identity-provider",
+      "summary": "Open-source OIDC identity provider.",
+      "homepage": "https://www.keycloak.org/",
+      "repositories": [
+        {
+          "url": "https://github.com/keycloak/keycloak",
+          "role": "primary-source"
+        }
+      ],
+      "licensing": {
+        "classification": "open-source",
+        "spdx_expression": "Apache-2.0",
+        "licence_url": "https://github.com/keycloak/keycloak",
+        "applies_to": "upstream project",
+        "verified_at": "2026-12-04",
+        "limitations": []
+      },
+      "governance": {
+        "maintaining_organizations": [],
+        "governance_url": null,
+        "contribution_url": null,
+        "security_policy_url": null
+      },
+      "standards": [],
+      "implementations": [
+        {
+          "block_id": "identity",
+          "role": "candidate-implementation",
+          "coverage": "unknown",
+          "software_version": null,
+          "specification_version": null,
+          "evidence_ids": []
+        }
+      ],
+      "external_registries": [],
+      "deployment": {
+        "documentation_url": null,
+        "container_images": [],
+        "deployment_methods": [],
+        "dependencies": []
+      },
+      "sources": [
+        {
+          "url": "https://www.keycloak.org/",
+          "role": "candidate-source"
+        },
+        {
+          "url": "https://github.com/keycloak/keycloak",
+          "role": "upstream-repository"
+        }
+      ],
+      "review": {
+        "status": "pending",
+        "reviewed_at": "2026-12-04",
+        "limitations": [
+          "OCC conformance has not been evaluated."
+        ]
+      },
+      "capabilities": [
+        {
+          "id": "single-sign-on",
+          "label": "Single sign-on",
+          "description": "Provides browser-based single sign-on across applications.",
+          "sources": [
+            "https://www.keycloak.org/docs/latest/server_admin/"
+          ],
+          "evidence_status": "upstream-documented"
+        },
+        {
+          "id": "identity-federation",
+          "label": "Identity federation",
+          "description": "Federates users from LDAP, Active Directory and external identity providers.",
+          "sources": [
+            "https://www.keycloak.org/docs/latest/server_admin/"
+          ],
+          "evidence_status": "upstream-documented"
+        },
+        {
+          "id": "identity-brokering",
+          "label": "Identity brokering",
+          "description": "Brokers authentication through external SAML and OpenID Connect providers.",
+          "sources": [
+            "https://www.keycloak.org/docs/latest/server_admin/"
+          ],
+          "evidence_status": "upstream-documented"
+        },
+        {
+          "id": "authorization-services",
+          "label": "Authorization services",
+          "description": "Provides policy-based resource and scope authorization.",
+          "sources": [
+            "https://www.keycloak.org/docs/latest/authorization_services/"
+          ],
+          "evidence_status": "upstream-documented"
+        }
+      ]
+    },
+    {
+      "schema_version": "1.0",
+      "id": "lhc-forms",
+      "name": "LHC Forms",
+      "kind": "library",
+      "summary": "FHIR questionnaire rendering; narrower capability.",
+      "homepage": "https://github.com/lhncbc/lforms",
+      "repositories": [
+        {
+          "url": "https://github.com/lhncbc/lforms",
+          "role": "primary-source"
+        }
+      ],
+      "licensing": {
+        "classification": "unknown",
+        "spdx_expression": null,
+        "licence_url": "https://github.com/lhncbc/lforms/blob/main/LICENSE.md",
+        "applies_to": null,
+        "verified_at": null,
+        "limitations": [
+          "Licence not verified from an upstream licence file at snapshot."
+        ]
+      },
+      "governance": {
+        "maintaining_organizations": [],
+        "governance_url": null,
+        "contribution_url": null,
+        "security_policy_url": null
+      },
+      "standards": [],
+      "implementations": [
+        {
+          "block_id": "workspace",
+          "role": "candidate-implementation",
+          "coverage": "unknown",
+          "software_version": null,
+          "specification_version": null,
+          "evidence_ids": []
+        }
+      ],
+      "external_registries": [],
+      "deployment": {
+        "documentation_url": null,
+        "container_images": [],
+        "deployment_methods": [],
+        "dependencies": []
+      },
+      "sources": [
+        {
+          "url": "https://github.com/lhncbc/lforms",
+          "role": "candidate-source"
+        }
+      ],
+      "review": {
+        "status": "pending",
+        "reviewed_at": "2026-12-04",
+        "limitations": [
+          "Licence not verified from an upstream licence file at snapshot.",
+          "OCC conformance has not been evaluated.",
+          "Custom NLM/LOINC terms, not an OSI licence; review before redistribution.",
+          "Parked with dated evidence in docs/software/licence-backlog.md (2026-12-04)."
+        ]
+      }
+    },
+    {
+      "schema_version": "1.0",
+      "id": "llama-cpp",
+      "name": "llama.cpp",
+      "kind": "ai-runtime",
+      "summary": "Local inference runtime with compatible HTTP endpoints.",
+      "homepage": "https://github.com/ggml-org/llama.cpp",
+      "repositories": [
+        {
+          "url": "https://github.com/ggml-org/llama.cpp",
+          "role": "primary-source"
+        }
+      ],
+      "licensing": {
+        "classification": "open-source",
+        "spdx_expression": "MIT",
+        "licence_url": "https://github.com/ggml-org/llama.cpp",
+        "applies_to": "upstream project",
+        "verified_at": "2026-12-04",
+        "limitations": []
+      },
+      "governance": {
+        "maintaining_organizations": [],
+        "governance_url": null,
+        "contribution_url": null,
+        "security_policy_url": null
+      },
+      "standards": [],
+      "implementations": [
+        {
+          "block_id": "ai",
+          "role": "candidate-implementation",
+          "coverage": "unknown",
+          "software_version": null,
+          "specification_version": null,
+          "evidence_ids": []
+        }
+      ],
+      "external_registries": [],
+      "deployment": {
+        "documentation_url": null,
+        "container_images": [],
+        "deployment_methods": [],
+        "dependencies": []
+      },
+      "sources": [
+        {
+          "url": "https://github.com/ggml-org/llama.cpp",
+          "role": "candidate-source"
+        }
+      ],
+      "review": {
+        "status": "pending",
+        "reviewed_at": "2026-12-04",
+        "limitations": [
+          "OCC conformance has not been evaluated."
+        ]
+      }
+    },
+    {
+      "schema_version": "1.0",
+      "id": "localai",
+      "name": "LocalAI",
+      "kind": "ai-runtime",
+      "summary": "Local inference gateway with multiple backends.",
+      "homepage": "https://localai.io/",
+      "repositories": [
+        {
+          "url": "https://github.com/mudler/LocalAI",
+          "role": "primary-source"
+        }
+      ],
+      "licensing": {
+        "classification": "open-source",
+        "spdx_expression": "MIT",
+        "licence_url": "https://github.com/mudler/LocalAI",
+        "applies_to": "upstream project",
+        "verified_at": "2026-12-04",
+        "limitations": []
+      },
+      "governance": {
+        "maintaining_organizations": [],
+        "governance_url": null,
+        "contribution_url": null,
+        "security_policy_url": null
+      },
+      "standards": [],
+      "implementations": [
+        {
+          "block_id": "ai",
+          "role": "candidate-implementation",
+          "coverage": "unknown",
+          "software_version": null,
+          "specification_version": null,
+          "evidence_ids": []
+        }
+      ],
+      "external_registries": [],
+      "deployment": {
+        "documentation_url": null,
+        "container_images": [],
+        "deployment_methods": [],
+        "dependencies": []
+      },
+      "sources": [
+        {
+          "url": "https://localai.io/",
+          "role": "candidate-source"
+        },
+        {
+          "url": "https://github.com/mudler/LocalAI",
+          "role": "upstream-repository"
+        }
+      ],
+      "review": {
+        "status": "pending",
+        "reviewed_at": "2026-12-04",
+        "limitations": [
+          "OCC conformance has not been evaluated."
+        ]
+      }
+    },
+    {
+      "schema_version": "1.0",
+      "id": "medblocks-ui",
+      "name": "Medblocks UI",
+      "kind": "application",
+      "summary": "Clinical Web Components; not a complete configurable clinical workspace.",
+      "homepage": "https://github.com/medblocks/medblocks-ui",
+      "repositories": [
+        {
+          "url": "https://github.com/medblocks/medblocks-ui",
+          "role": "primary-source"
+        }
+      ],
+      "licensing": {
+        "classification": "open-source",
+        "spdx_expression": "Apache-2.0",
+        "licence_url": "https://github.com/medblocks/medblocks-ui",
+        "applies_to": "upstream project",
+        "verified_at": "2026-12-04",
+        "limitations": []
+      },
+      "governance": {
+        "maintaining_organizations": [],
+        "governance_url": null,
+        "contribution_url": null,
+        "security_policy_url": null
+      },
+      "standards": [],
+      "implementations": [
+        {
+          "block_id": "workspace",
+          "role": "candidate-implementation",
+          "coverage": "unknown",
+          "software_version": null,
+          "specification_version": null,
+          "evidence_ids": []
+        }
+      ],
+      "external_registries": [],
+      "deployment": {
+        "documentation_url": null,
+        "container_images": [],
+        "deployment_methods": [],
+        "dependencies": []
+      },
+      "sources": [
+        {
+          "url": "https://github.com/medblocks/medblocks-ui",
+          "role": "candidate-source"
+        }
+      ],
+      "review": {
+        "status": "pending",
+        "reviewed_at": "2026-12-04",
+        "limitations": [
+          "OCC conformance has not been evaluated."
+        ]
+      }
+    },
+    {
+      "schema_version": "1.0",
+      "id": "medplum",
+      "name": "Medplum",
+      "kind": "application",
+      "summary": "FHIR application platform/server candidate; assess self-hosted features and profile coverage.",
+      "homepage": "https://github.com/medplum/medplum",
+      "repositories": [
+        {
+          "url": "https://github.com/medplum/medplum",
+          "role": "primary-source"
+        }
+      ],
+      "licensing": {
+        "classification": "open-source",
+        "spdx_expression": "Apache-2.0",
+        "licence_url": "https://github.com/medplum/medplum",
+        "applies_to": "upstream project",
+        "verified_at": "2026-12-04",
+        "limitations": []
+      },
+      "governance": {
+        "maintaining_organizations": [],
+        "governance_url": null,
+        "contribution_url": null,
+        "security_policy_url": null
+      },
+      "standards": [
+        {
+          "name": "HL7 FHIR",
+          "url": "https://hl7.org/fhir/",
+          "version": null,
+          "support_status": "documented"
+        }
+      ],
+      "implementations": [
+        {
+          "block_id": "exchange",
+          "role": "candidate-implementation",
+          "coverage": "unknown",
+          "software_version": null,
+          "specification_version": null,
+          "evidence_ids": []
+        }
+      ],
+      "external_registries": [],
+      "deployment": {
+        "documentation_url": null,
+        "container_images": [],
+        "deployment_methods": [],
+        "dependencies": []
+      },
+      "sources": [
+        {
+          "url": "https://github.com/medplum/medplum",
+          "role": "candidate-source"
+        }
+      ],
+      "review": {
+        "status": "pending",
+        "reviewed_at": "2026-12-04",
+        "limitations": [
+          "OCC conformance has not been evaluated."
+        ]
+      }
+    },
+    {
+      "schema_version": "1.0",
+      "id": "mosip",
+      "name": "MOSIP",
+      "kind": "identity-provider",
+      "summary": "Statistical and reference identity platform; not a clinical client registry.",
+      "homepage": "https://github.com/mosip/mosip",
+      "repositories": [
+        {
+          "url": "https://github.com/mosip/mosip",
+          "role": "primary-source"
+        }
+      ],
+      "licensing": {
+        "classification": "open-source",
+        "spdx_expression": "MPL-2.0",
+        "licence_url": "https://github.com/mosip/mosip",
+        "applies_to": "upstream project",
+        "verified_at": "2026-12-04",
+        "limitations": []
+      },
+      "governance": {
+        "maintaining_organizations": [],
+        "governance_url": null,
+        "contribution_url": null,
+        "security_policy_url": null
+      },
+      "standards": [],
+      "implementations": [
+        {
+          "block_id": "govstack-identity",
+          "role": "candidate-implementation",
+          "coverage": "unknown",
+          "software_version": null,
+          "specification_version": null,
+          "evidence_ids": []
+        }
+      ],
+      "external_registries": [],
+      "deployment": {
+        "documentation_url": null,
+        "container_images": [],
+        "deployment_methods": [],
+        "dependencies": []
+      },
+      "sources": [
+        {
+          "url": "https://github.com/mosip/mosip",
+          "role": "candidate-source"
+        }
+      ],
+      "review": {
+        "status": "pending",
+        "reviewed_at": "2026-12-04",
+        "limitations": [
+          "OCC conformance has not been evaluated."
+        ]
+      }
+    },
+    {
+      "schema_version": "1.0",
+      "id": "msupply",
+      "name": "mSupply",
+      "kind": "application",
+      "summary": "Supply chain ecosystem; review licence and module scope.",
+      "homepage": "https://msupply.foundation/",
+      "repositories": [
+        {
+          "url": "https://github.com/msupply-foundation/open-msupply",
+          "role": "primary-source"
+        }
+      ],
+      "licensing": {
+        "classification": "source-available",
+        "spdx_expression": null,
+        "licence_url": "https://github.com/msupply-foundation/open-msupply",
+        "applies_to": null,
+        "verified_at": null,
+        "limitations": [
+          "Not an unrestricted open-source offering; check edition-specific terms."
+        ]
+      },
+      "governance": {
+        "maintaining_organizations": [],
+        "governance_url": null,
+        "contribution_url": null,
+        "security_policy_url": null
+      },
+      "standards": [],
+      "implementations": [
+        {
+          "block_id": "products",
+          "role": "candidate-implementation",
+          "coverage": "unknown",
+          "software_version": null,
+          "specification_version": null,
+          "evidence_ids": []
+        }
+      ],
+      "external_registries": [],
+      "deployment": {
+        "documentation_url": null,
+        "container_images": [],
+        "deployment_methods": [],
+        "dependencies": []
+      },
+      "sources": [
+        {
+          "url": "https://msupply.foundation/",
+          "role": "candidate-source"
+        },
+        {
+          "url": "https://github.com/msupply-foundation/open-msupply",
+          "role": "upstream-repository"
+        }
+      ],
+      "review": {
+        "status": "pending",
+        "reviewed_at": "2026-12-04",
+        "limitations": [
+          "Not an unrestricted open-source offering; check edition-specific terms.",
+          "OCC conformance has not been evaluated."
+        ]
+      }
+    },
+    {
+      "schema_version": "1.0",
+      "id": "ohs-fhir-foundations",
+      "name": "OHS FHIR foundations",
+      "kind": "specification-resource",
+      "summary": "Offline-capable FHIR tooling.",
+      "homepage": "https://docs.ohs.foundation/fhir-foundations/",
+      "repositories": [],
+      "licensing": {
+        "classification": "unknown",
+        "spdx_expression": null,
+        "licence_url": null,
+        "applies_to": null,
+        "verified_at": null,
+        "limitations": [
+          "Licence not verified from an upstream licence file at snapshot."
+        ]
+      },
+      "governance": {
+        "maintaining_organizations": [],
+        "governance_url": null,
+        "contribution_url": null,
+        "security_policy_url": null
+      },
+      "standards": [],
+      "implementations": [
+        {
+          "block_id": "offline",
+          "role": "candidate-implementation",
+          "coverage": "unknown",
+          "software_version": null,
+          "specification_version": null,
+          "evidence_ids": []
+        }
+      ],
+      "external_registries": [],
+      "deployment": {
+        "documentation_url": null,
+        "container_images": [],
+        "deployment_methods": [],
+        "dependencies": []
+      },
+      "sources": [
+        {
+          "url": "https://docs.ohs.foundation/fhir-foundations/",
+          "role": "candidate-source"
+        }
+      ],
+      "review": {
+        "status": "pending",
+        "reviewed_at": "2026-12-04",
+        "limitations": [
+          "Licence not verified from an upstream licence file at snapshot.",
+          "OCC conformance has not been evaluated.",
+          "Parked with dated evidence in docs/software/licence-backlog.md (2026-12-04)."
+        ]
+      }
+    },
+    {
+      "schema_version": "1.0",
+      "id": "ohs-player",
+      "name": "OHS Player",
+      "kind": "application",
+      "summary": "FHIR-oriented reference toolkit with offline capabilities; mappings and configuration work needed.",
+      "homepage": "https://docs.ohs.foundation/ohs-player/architecture/",
+      "repositories": [
+        {
+          "url": "https://github.com/ohs-foundation/ohs-player",
+          "role": "primary-source"
+        },
+        {
+          "url": "https://github.com/ohs-foundation/player-reference",
+          "role": "reference-client-app"
+        },
+        {
+          "url": "https://github.com/ohs-foundation/ohs-player-reference-web-portal",
+          "role": "reference-web-portal"
+        },
+        {
+          "url": "https://github.com/ohs-foundation/ohs-player-reference-backend",
+          "role": "reference-backend"
+        }
+      ],
+      "licensing": {
+        "classification": "open-source",
+        "spdx_expression": "Apache-2.0",
+        "licence_url": "https://github.com/ohs-foundation/ohs-player",
+        "applies_to": "upstream project",
+        "verified_at": "2026-12-04",
+        "limitations": []
+      },
+      "governance": {
+        "maintaining_organizations": [],
+        "governance_url": null,
+        "contribution_url": null,
+        "security_policy_url": null
+      },
+      "standards": [],
+      "implementations": [
+        {
+          "block_id": "workspace",
+          "role": "candidate-implementation",
+          "coverage": "unknown",
+          "software_version": null,
+          "specification_version": null,
+          "evidence_ids": []
+        }
+      ],
+      "external_registries": [],
+      "deployment": {
+        "documentation_url": null,
+        "container_images": [],
+        "deployment_methods": [],
+        "dependencies": []
+      },
+      "sources": [
+        {
+          "url": "https://docs.ohs.foundation/ohs-player/architecture/",
+          "role": "candidate-source"
+        },
+        {
+          "url": "https://github.com/ohs-foundation/ohs-player",
+          "role": "upstream-repository"
+        },
+        {
+          "url": "https://ohs.foundation/projects#toolkit",
+          "role": "foundation-project-list"
+        }
+      ],
+      "review": {
+        "status": "pending",
+        "reviewed_at": "2026-12-04",
+        "limitations": [
+          "Licence not verified from an upstream licence file at snapshot.",
+          "The Apache-2.0 expression was recorded for ohs-player. GitHub detects Apache-2.0 for the three reference apps (client app, web portal, backend); their licence files were not read.",
+          "OCC conformance has not been evaluated."
+        ]
+      }
+    },
+    {
+      "schema_version": "1.0",
+      "id": "open-concept-lab",
+      "name": "Open Concept Lab",
+      "kind": "terminology-service",
+      "summary": "Collaborative terminology management, mapping and a beta FHIR terminology service; code MPL-2.0 with the OCL Healthcare Disclaimer.",
+      "homepage": "https://openconceptlab.org/tools/terminology-service",
+      "repositories": [
+        {
+          "url": "https://github.com/OpenConceptLab/oclapi2",
+          "role": "primary-source"
+        },
+        {
+          "url": "https://github.com/OpenConceptLab/oclweb2",
+          "role": "term-browser"
+        },
+        {
+          "url": "https://github.com/OpenConceptLab/oclweb3",
+          "role": "term-browser-unreleased"
+        },
+        {
+          "url": "https://github.com/OpenConceptLab/oclmap",
+          "role": "ai-mapping-tool"
+        },
+        {
+          "url": "https://github.com/OpenConceptLab/oclfhir",
+          "role": "fhir-service"
+        }
+      ],
+      "licensing": {
+        "classification": "open-source",
+        "spdx_expression": "MPL-2.0",
+        "licence_url": "https://raw.githubusercontent.com/OpenConceptLab/oclapi2/master/LICENSE.md",
+        "applies_to": "upstream project",
+        "verified_at": "2026-12-04",
+        "limitations": [
+          "MPL-2.0 applies to code, with the OCL Healthcare Disclaimer; documentation is CC BY 4.0.",
+          "Imported content keeps its own licence; OCL does not grant SNOMED CT or other content rights.",
+          "The hosted FHIR service is documented as beta; OCC has not tested it."
+        ]
+      },
+      "governance": {
+        "maintaining_organizations": [
+          "Open Concept Lab"
+        ],
+        "governance_url": null,
+        "contribution_url": "https://github.com/OpenConceptLab/ocl_issues",
+        "security_policy_url": null
+      },
+      "standards": [
+        {
+          "name": "HL7 FHIR",
+          "url": "https://docs.openconceptlab.org/en/latest/oclfhir/overview.html",
+          "version": null,
+          "support_status": "beta"
+        },
+        {
+          "name": "SNOMED CT",
+          "url": "https://www.snomed.org/",
+          "version": null,
+          "support_status": "documented"
+        },
+        {
+          "name": "LOINC",
+          "url": "https://loinc.org/",
+          "version": null,
+          "support_status": "documented"
+        },
+        {
+          "name": "CIEL",
+          "url": "https://cielterminology.org/",
+          "version": null,
+          "support_status": "documented"
+        }
+      ],
+      "implementations": [
+        {
+          "block_id": "terminology",
+          "role": "candidate-implementation",
+          "coverage": "documented",
+          "software_version": "2.3.282",
+          "specification_version": null,
+          "evidence_ids": []
+        },
+        {
+          "block_id": "mapping",
+          "role": "candidate-implementation",
+          "coverage": "documented",
+          "software_version": "2.3.282",
+          "specification_version": null,
+          "evidence_ids": []
+        }
+      ],
+      "external_registries": [],
+      "deployment": {
+        "documentation_url": "https://docs.openconceptlab.org/en/latest/ocl/hosting-options.html",
+        "container_images": [
+          "https://hub.docker.com/u/openconceptlab"
+        ],
+        "deployment_methods": [
+          "hosted service",
+          "managed deployment",
+          "self-hosted"
+        ],
+        "dependencies": []
+      },
+      "sources": [
+        {
+          "url": "https://openconceptlab.org/tools/terminology-service",
+          "role": "candidate-source"
+        },
+        {
+          "url": "https://github.com/OpenConceptLab/oclapi2",
+          "role": "upstream-repository"
+        }
+      ],
+      "review": {
+        "status": "reviewed",
+        "reviewed_at": "2026-12-04",
+        "limitations": [
+          "Licence verified from the MPL-2.0 LICENSE.md including the OCL Healthcare Disclaimer.",
+          "FHIR service is beta; no OCC conformance test or integration with EHRbase has been executed.",
+          "Operational requirements and integration with OpenHIE, OpenMRS and DHIS2 are not evaluated here."
+        ]
+      },
+      "capabilities": [
+        {
+          "id": "concept-dictionary",
+          "label": "Concept dictionary management",
+          "description": "Creates and maintains multilingual concept dictionaries and collections.",
+          "sources": [
+            "https://docs.openconceptlab.org/"
+          ],
+          "evidence_status": "upstream-documented"
+        },
+        {
+          "id": "concept-mappings",
+          "label": "Concept mapping",
+          "description": "Creates and reviews mappings between concepts and code systems.",
+          "sources": [
+            "https://docs.openconceptlab.org/"
+          ],
+          "evidence_status": "upstream-documented"
+        },
+        {
+          "id": "terminology-distribution",
+          "label": "Terminology distribution",
+          "description": "Exports and distributes terminology collections for consuming systems.",
+          "sources": [
+            "https://docs.openconceptlab.org/"
+          ],
+          "evidence_status": "upstream-documented"
+        },
+        {
+          "id": "fhir-terminology-api",
+          "label": "FHIR terminology API",
+          "description": "Exposes documented FHIR terminology operations; the service is marked beta.",
+          "sources": [
+            "https://docs.openconceptlab.org/"
+          ],
+          "evidence_status": "upstream-documented"
+        }
+      ]
+    },
+    {
+      "schema_version": "1.0",
+      "id": "open-policy-agent",
+      "name": "Open Policy Agent",
+      "kind": "authorization-engine",
+      "summary": "Policy engine, complementary to identity providers.",
+      "homepage": "https://www.openpolicyagent.org/",
+      "repositories": [
+        {
+          "url": "https://github.com/open-policy-agent/opa",
+          "role": "primary-source"
+        }
+      ],
+      "licensing": {
+        "classification": "open-source",
+        "spdx_expression": "Apache-2.0",
+        "licence_url": "https://github.com/open-policy-agent/opa",
+        "applies_to": "upstream project",
+        "verified_at": "2026-12-04",
+        "limitations": []
+      },
+      "governance": {
+        "maintaining_organizations": [],
+        "governance_url": null,
+        "contribution_url": null,
+        "security_policy_url": null
+      },
+      "standards": [],
+      "implementations": [
+        {
+          "block_id": "identity",
+          "role": "candidate-implementation",
+          "coverage": "unknown",
+          "software_version": null,
+          "specification_version": null,
+          "evidence_ids": []
+        }
+      ],
+      "external_registries": [],
+      "deployment": {
+        "documentation_url": null,
+        "container_images": [],
+        "deployment_methods": [],
+        "dependencies": []
+      },
+      "sources": [
+        {
+          "url": "https://www.openpolicyagent.org/",
+          "role": "candidate-source"
+        },
+        {
+          "url": "https://github.com/open-policy-agent/opa",
+          "role": "upstream-repository"
+        }
+      ],
+      "review": {
+        "status": "pending",
+        "reviewed_at": "2026-12-04",
+        "limitations": [
+          "OCC conformance has not been evaluated."
+        ]
+      },
+      "capabilities": [
+        {
+          "id": "policy-evaluation",
+          "label": "Policy evaluation",
+          "description": "Evaluates policies written in the Rego policy language.",
+          "sources": [
+            "https://www.openpolicyagent.org/docs/latest/policy-language/"
+          ],
+          "evidence_status": "upstream-documented"
+        },
+        {
+          "id": "authorization-decisions",
+          "label": "Authorization decisions",
+          "description": "Exposes policy decisions through a documented decision API.",
+          "sources": [
+            "https://www.openpolicyagent.org/docs/latest/rest-api/"
+          ],
+          "evidence_status": "upstream-documented"
+        },
+        {
+          "id": "policy-distribution",
+          "label": "Policy distribution",
+          "description": "Loads and distributes policy bundles to enforcement points.",
+          "sources": [
+            "https://www.openpolicyagent.org/docs/latest/management-bundles/"
+          ],
+          "evidence_status": "upstream-documented"
+        },
+        {
+          "id": "external-data",
+          "label": "External data integration",
+          "description": "Incorporates external data into policy decisions.",
+          "sources": [
+            "https://www.openpolicyagent.org/docs/latest/external-data/"
+          ],
+          "evidence_status": "upstream-documented"
+        }
+      ]
+    },
+    {
+      "schema_version": "1.0",
+      "id": "opencr",
+      "name": "OpenCR",
+      "kind": "registry",
+      "summary": "Candidate for client registry and matching; verify current deployment maturity.",
+      "homepage": "https://www.openclientregistry.org/",
+      "repositories": [
+        {
+          "url": "https://github.com/intrahealth/client-registry",
+          "role": "primary-source"
+        }
+      ],
+      "licensing": {
+        "classification": "unknown",
+        "spdx_expression": null,
+        "licence_url": null,
+        "applies_to": null,
+        "verified_at": null,
+        "limitations": [
+          "Licence not verified from an upstream licence file at snapshot."
+        ]
+      },
+      "governance": {
+        "maintaining_organizations": [],
+        "governance_url": null,
+        "contribution_url": null,
+        "security_policy_url": null
+      },
+      "standards": [],
+      "implementations": [
+        {
+          "block_id": "registry",
+          "role": "candidate-implementation",
+          "coverage": "unknown",
+          "software_version": null,
+          "specification_version": null,
+          "evidence_ids": []
+        }
+      ],
+      "external_registries": [],
+      "deployment": {
+        "documentation_url": null,
+        "container_images": [],
+        "deployment_methods": [],
+        "dependencies": []
+      },
+      "sources": [
+        {
+          "url": "https://www.openclientregistry.org/",
+          "role": "candidate-source"
+        },
+        {
+          "url": "https://github.com/intrahealth/client-registry",
+          "role": "upstream-repository"
+        }
+      ],
+      "review": {
+        "status": "pending",
+        "reviewed_at": "2026-12-04",
+        "limitations": [
+          "Licence not verified from an upstream licence file at snapshot.",
+          "OCC conformance has not been evaluated.",
+          "No authoritative repository was identified on 2026-12-04.",
+          "Parked with dated evidence in docs/software/licence-backlog.md (2026-12-04)."
+        ]
+      }
+    },
+    {
+      "schema_version": "1.0",
+      "id": "openehr-ckm-mirror",
+      "name": "openEHR CKM mirror",
+      "kind": "clinical-modelling-asset",
+      "summary": "Reusable model assets; CKM service software itself is not open source.",
+      "homepage": "https://github.com/openEHR/CKM-mirror",
+      "repositories": [
+        {
+          "url": "https://github.com/openEHR/CKM-mirror",
+          "role": "primary-source"
+        }
+      ],
+      "licensing": {
+        "classification": "open-source",
+        "spdx_expression": "CC-BY-SA-3.0",
+        "licence_url": "https://github.com/openEHR/CKM-mirror",
+        "applies_to": "upstream project",
+        "verified_at": "2026-12-04",
+        "limitations": []
+      },
+      "governance": {
+        "maintaining_organizations": [],
+        "governance_url": null,
+        "contribution_url": null,
+        "security_policy_url": null
+      },
+      "standards": [
+        {
+          "name": "openEHR",
+          "url": "https://specifications.openehr.org/",
+          "version": null,
+          "support_status": "documented"
+        }
+      ],
+      "implementations": [
+        {
+          "block_id": "models",
+          "role": "candidate-implementation",
+          "coverage": "unknown",
+          "software_version": null,
+          "specification_version": null,
+          "evidence_ids": []
+        }
+      ],
+      "external_registries": [],
+      "deployment": {
+        "documentation_url": null,
+        "container_images": [],
+        "deployment_methods": [],
+        "dependencies": []
+      },
+      "sources": [
+        {
+          "url": "https://github.com/openEHR/CKM-mirror",
+          "role": "candidate-source"
+        }
+      ],
+      "review": {
+        "status": "pending",
+        "reviewed_at": "2026-12-04",
+        "limitations": [
+          "OCC conformance has not been evaluated."
+        ]
+      }
+    },
+    {
+      "schema_version": "1.0",
+      "id": "openfhir",
+      "name": "openFHIR",
+      "kind": "adapter",
+      "summary": "FHIRconnect transformation engine.",
+      "homepage": "https://open-fhir.com/",
+      "repositories": [
+        {
+          "url": "https://github.com/openFHIR/openfhir",
+          "role": "primary-source"
+        }
+      ],
+      "licensing": {
+        "classification": "open-source",
+        "spdx_expression": "Apache-2.0",
+        "licence_url": "https://github.com/openFHIR/openfhir",
+        "applies_to": "upstream project",
+        "verified_at": "2026-12-04",
+        "limitations": []
+      },
+      "governance": {
+        "maintaining_organizations": [],
+        "governance_url": null,
+        "contribution_url": null,
+        "security_policy_url": null
+      },
+      "standards": [
+        {
+          "name": "HL7 FHIR",
+          "url": "https://hl7.org/fhir/",
+          "version": null,
+          "support_status": "documented"
+        }
+      ],
+      "implementations": [
+        {
+          "block_id": "mapping",
+          "role": "candidate-implementation",
+          "coverage": "unknown",
+          "software_version": null,
+          "specification_version": null,
+          "evidence_ids": []
+        }
+      ],
+      "external_registries": [],
+      "deployment": {
+        "documentation_url": null,
+        "container_images": [],
+        "deployment_methods": [],
+        "dependencies": []
+      },
+      "sources": [
+        {
+          "url": "https://open-fhir.com/",
+          "role": "candidate-source"
+        },
+        {
+          "url": "https://github.com/openFHIR/openfhir",
+          "role": "upstream-repository"
+        }
+      ],
+      "review": {
+        "status": "pending",
+        "reviewed_at": "2026-12-04",
+        "limitations": [
+          "Licence not verified from an upstream licence file at snapshot.",
+          "OCC conformance has not been evaluated."
+        ]
+      }
+    },
+    {
+      "schema_version": "1.0",
+      "id": "openimis",
+      "name": "openIMIS",
+      "kind": "application",
+      "summary": "Health financing and social protection software candidate.",
+      "homepage": "https://openimis.org/",
+      "repositories": [
+        {
+          "url": "https://github.com/openimis/openimis-be_py",
+          "role": "primary-source"
+        }
+      ],
+      "licensing": {
+        "classification": "open-source",
+        "spdx_expression": "AGPL-3.0",
+        "licence_url": "https://github.com/openimis/openimis-be_py",
+        "applies_to": "upstream project",
+        "verified_at": "2026-12-04",
+        "limitations": []
+      },
+      "governance": {
+        "maintaining_organizations": [],
+        "governance_url": null,
+        "contribution_url": null,
+        "security_policy_url": null
+      },
+      "standards": [],
+      "implementations": [
+        {
+          "block_id": "benefits",
+          "role": "candidate-implementation",
+          "coverage": "unknown",
+          "software_version": null,
+          "specification_version": null,
+          "evidence_ids": []
+        }
+      ],
+      "external_registries": [],
+      "deployment": {
+        "documentation_url": null,
+        "container_images": [],
+        "deployment_methods": [],
+        "dependencies": []
+      },
+      "sources": [
+        {
+          "url": "https://openimis.org/",
+          "role": "candidate-source"
+        },
+        {
+          "url": "https://github.com/openimis/openimis-be_py",
+          "role": "upstream-repository"
+        }
+      ],
+      "review": {
+        "status": "pending",
+        "reviewed_at": "2026-12-04",
+        "limitations": [
+          "OCC conformance has not been evaluated."
+        ]
+      }
+    },
+    {
+      "schema_version": "1.0",
+      "id": "openlmis",
+      "name": "OpenLMIS",
+      "kind": "application",
+      "summary": "Supply chain information system.",
+      "homepage": "https://openlmis.org/",
+      "repositories": [
+        {
+          "url": "https://github.com/OpenLMIS/openlmis-ref-distro",
+          "role": "primary-source"
+        }
+      ],
+      "licensing": {
+        "classification": "open-source",
+        "spdx_expression": "AGPL-3.0",
+        "licence_url": "https://github.com/OpenLMIS/openlmis-ref-distro",
+        "applies_to": "upstream project",
+        "verified_at": "2026-12-04",
+        "limitations": []
+      },
+      "governance": {
+        "maintaining_organizations": [],
+        "governance_url": null,
+        "contribution_url": null,
+        "security_policy_url": null
+      },
+      "standards": [],
+      "implementations": [
+        {
+          "block_id": "products",
+          "role": "candidate-implementation",
+          "coverage": "unknown",
+          "software_version": null,
+          "specification_version": null,
+          "evidence_ids": []
+        }
+      ],
+      "external_registries": [],
+      "deployment": {
+        "documentation_url": null,
+        "container_images": [],
+        "deployment_methods": [],
+        "dependencies": []
+      },
+      "sources": [
+        {
+          "url": "https://openlmis.org/",
+          "role": "candidate-source"
+        },
+        {
+          "url": "https://github.com/OpenLMIS/openlmis-ref-distro",
+          "role": "upstream-repository"
+        }
+      ],
+      "review": {
+        "status": "pending",
+        "reviewed_at": "2026-12-04",
+        "limitations": [
+          "OCC conformance has not been evaluated."
+        ]
+      }
+    },
+    {
+      "schema_version": "1.0",
+      "id": "openspp",
+      "name": "OpenSPP",
+      "kind": "application",
+      "summary": "Social protection registries; not a health client registry.",
+      "homepage": "https://github.com/OpenSPP/openspp-modules",
+      "repositories": [
+        {
+          "url": "https://github.com/OpenSPP/openspp-modules",
+          "role": "primary-source"
+        }
+      ],
+      "licensing": {
+        "classification": "open-source",
+        "spdx_expression": "LGPL-3.0",
+        "licence_url": "https://github.com/OpenSPP/openspp-modules",
+        "applies_to": "upstream project",
+        "verified_at": "2026-12-04",
+        "limitations": []
+      },
+      "governance": {
+        "maintaining_organizations": [],
+        "governance_url": null,
+        "contribution_url": null,
+        "security_policy_url": null
+      },
+      "standards": [],
+      "implementations": [
+        {
+          "block_id": "govstack-registries",
+          "role": "candidate-implementation",
+          "coverage": "unknown",
+          "software_version": null,
+          "specification_version": null,
+          "evidence_ids": []
+        }
+      ],
+      "external_registries": [],
+      "deployment": {
+        "documentation_url": null,
+        "container_images": [],
+        "deployment_methods": [],
+        "dependencies": []
+      },
+      "sources": [
+        {
+          "url": "https://github.com/OpenSPP/openspp-modules",
+          "role": "candidate-source"
+        }
+      ],
+      "review": {
+        "status": "pending",
+        "reviewed_at": "2026-12-04",
+        "limitations": [
+          "OCC conformance has not been evaluated."
+        ]
+      }
+    },
+    {
+      "schema_version": "1.0",
+      "id": "prozorro-sale",
+      "name": "Prozorro.Sale",
+      "kind": "application",
+      "summary": "Electronic auction marketplace; deployment evidence not reviewed.",
+      "homepage": "https://prozorro.sale/",
+      "repositories": [
+        {
+          "url": "https://github.com/prozorro-sale/openprocurement.api",
+          "role": "primary-source"
+        }
+      ],
+      "licensing": {
+        "classification": "unknown",
+        "spdx_expression": null,
+        "licence_url": null,
+        "applies_to": null,
+        "verified_at": null,
+        "limitations": [
+          "Licence not verified from an upstream licence file at snapshot."
+        ]
+      },
+      "governance": {
+        "maintaining_organizations": [],
+        "governance_url": null,
+        "contribution_url": null,
+        "security_policy_url": null
+      },
+      "standards": [],
+      "implementations": [
+        {
+          "block_id": "govstack-emarketplace",
+          "role": "candidate-implementation",
+          "coverage": "unknown",
+          "software_version": null,
+          "specification_version": null,
+          "evidence_ids": []
+        }
+      ],
+      "external_registries": [],
+      "deployment": {
+        "documentation_url": null,
+        "container_images": [],
+        "deployment_methods": [],
+        "dependencies": []
+      },
+      "sources": [
+        {
+          "url": "https://prozorro.sale/",
+          "role": "candidate-source"
+        },
+        {
+          "url": "https://github.com/prozorro-sale/openprocurement.api",
+          "role": "upstream-repository"
+        }
+      ],
+      "review": {
+        "status": "pending",
+        "reviewed_at": "2026-12-04",
+        "limitations": [
+          "Licence not verified from an upstream licence file at snapshot.",
+          "OCC conformance has not been evaluated.",
+          "No authoritative repository was identified on 2026-12-04.",
+          "Parked with dated evidence in docs/software/licence-backlog.md (2026-12-04)."
+        ]
+      }
+    },
+    {
+      "schema_version": "1.0",
+      "id": "qgis",
+      "name": "QGIS",
+      "kind": "tooling",
+      "summary": "Desktop GIS tooling for analysis and map production.",
+      "homepage": "https://github.com/qgis/QGIS",
+      "repositories": [
+        {
+          "url": "https://github.com/qgis/QGIS",
+          "role": "primary-source"
+        }
+      ],
+      "licensing": {
+        "classification": "open-source",
+        "spdx_expression": "GPL-2.0",
+        "licence_url": "https://github.com/qgis/QGIS",
+        "applies_to": "upstream project",
+        "verified_at": "2026-12-04",
+        "limitations": []
+      },
+      "governance": {
+        "maintaining_organizations": [],
+        "governance_url": null,
+        "contribution_url": null,
+        "security_policy_url": null
+      },
+      "standards": [],
+      "implementations": [
+        {
+          "block_id": "govstack-gis",
+          "role": "candidate-implementation",
+          "coverage": "unknown",
+          "software_version": null,
+          "specification_version": null,
+          "evidence_ids": []
+        }
+      ],
+      "external_registries": [],
+      "deployment": {
+        "documentation_url": null,
+        "container_images": [],
+        "deployment_methods": [],
+        "dependencies": []
+      },
+      "sources": [
+        {
+          "url": "https://github.com/qgis/QGIS",
+          "role": "candidate-source"
+        }
+      ],
+      "review": {
+        "status": "pending",
+        "reviewed_at": "2026-12-04",
+        "limitations": [
+          "OCC conformance has not been evaluated."
+        ]
+      }
+    },
+    {
+      "schema_version": "1.0",
+      "id": "snowstorm",
+      "name": "Snowstorm",
+      "kind": "terminology-service",
+      "summary": "Apache-2.0 SNOMED CT terminology server with a read-only FHIR API and a specialist authoring API; content licensing is separate.",
+      "homepage": "https://github.com/IHTSDO/snowstorm",
+      "repositories": [
+        {
+          "url": "https://github.com/IHTSDO/snowstorm",
+          "role": "primary-source"
+        },
+        {
+          "url": "https://github.com/IHTSDO/snowstorm-mcp-server",
+          "role": "mcp-server"
+        }
+      ],
+      "licensing": {
+        "classification": "open-source",
+        "spdx_expression": "Apache-2.0",
+        "licence_url": "https://raw.githubusercontent.com/IHTSDO/snowstorm/master/LICENSE.md",
+        "applies_to": "upstream project",
+        "verified_at": "2026-12-04",
+        "limitations": [
+          "Apache-2.0 covers the software, not SNOMED CT content or national editions.",
+          "SNOMED International does not provide commercial support; community support only."
+        ]
+      },
+      "governance": {
+        "maintaining_organizations": [
+          "SNOMED International"
+        ],
+        "governance_url": null,
+        "contribution_url": "https://github.com/IHTSDO/snowstorm",
+        "security_policy_url": null
+      },
+      "standards": [
+        {
+          "name": "HL7 FHIR",
+          "url": "https://github.com/IHTSDO/snowstorm",
+          "version": null,
+          "support_status": "documented"
+        },
+        {
+          "name": "SNOMED CT",
+          "url": "https://www.snomed.org/",
+          "version": null,
+          "support_status": "documented"
+        },
+        {
+          "name": "LOINC",
+          "url": "https://loinc.org/",
+          "version": null,
+          "support_status": "documented"
+        },
+        {
+          "name": "ICD-10",
+          "url": "https://www.who.int/standards/classifications",
+          "version": null,
+          "support_status": "documented"
+        }
+      ],
+      "implementations": [
+        {
+          "block_id": "terminology",
+          "role": "candidate-implementation",
+          "coverage": "documented",
+          "software_version": "11.0.0",
+          "specification_version": null,
+          "evidence_ids": []
+        }
+      ],
+      "external_registries": [],
+      "deployment": {
+        "documentation_url": "https://github.com/IHTSDO/snowstorm/blob/master/docs/using-docker.md",
+        "container_images": [
+          "https://hub.docker.com/r/snomedinternational/snowstorm"
+        ],
+        "deployment_methods": [
+          "Docker",
+          "self-hosted"
+        ],
+        "dependencies": [
+          "Elasticsearch"
+        ]
+      },
+      "sources": [
+        {
+          "url": "https://github.com/IHTSDO/snowstorm",
+          "role": "candidate-source"
+        }
+      ],
+      "review": {
+        "status": "reviewed",
+        "reviewed_at": "2026-12-04",
+        "limitations": [
+          "Licence verified from Apache-2.0 LICENSE.md.",
+          "FHIR API is read-only; authoring uses the specialist SNOMED CT API.",
+          "No OCC test, load test or EHRbase integration has been executed; content licensing is not included."
+        ]
+      }
+    },
+    {
+      "schema_version": "1.0",
+      "id": "sormas",
+      "name": "SORMAS",
+      "kind": "application",
+      "summary": "Surveillance and outbreak management; different scope.",
+      "homepage": "https://sormas.org/",
+      "repositories": [
+        {
+          "url": "https://github.com/SORMAS-Foundation/SORMAS-Project",
+          "role": "primary-source"
+        }
+      ],
+      "licensing": {
+        "classification": "open-source",
+        "spdx_expression": "GPL-3.0",
+        "licence_url": "https://github.com/SORMAS-Foundation/SORMAS-Project",
+        "applies_to": "upstream project",
+        "verified_at": "2026-12-04",
+        "limitations": []
+      },
+      "governance": {
+        "maintaining_organizations": [],
+        "governance_url": null,
+        "contribution_url": null,
+        "security_policy_url": null
+      },
+      "standards": [],
+      "implementations": [
+        {
+          "block_id": "population",
+          "role": "candidate-implementation",
+          "coverage": "unknown",
+          "software_version": null,
+          "specification_version": null,
+          "evidence_ids": []
+        }
+      ],
+      "external_registries": [],
+      "deployment": {
+        "documentation_url": null,
+        "container_images": [],
+        "deployment_methods": [],
+        "dependencies": []
+      },
+      "sources": [
+        {
+          "url": "https://sormas.org/",
+          "role": "candidate-source"
+        },
+        {
+          "url": "https://github.com/SORMAS-Foundation/SORMAS-Project",
+          "role": "upstream-repository"
+        }
+      ],
+      "review": {
+        "status": "pending",
+        "reviewed_at": "2026-12-04",
+        "limitations": [
+          "OCC conformance has not been evaluated."
+        ]
+      }
+    },
+    {
+      "schema_version": "1.0",
+      "id": "sovereign-cloud-stack",
+      "name": "Sovereign Cloud Stack",
+      "kind": "infrastructure",
+      "summary": "Cloud infrastructure ecosystem rather than a single deployable block.",
+      "homepage": "https://github.com/SovereignCloudStack/standards",
+      "repositories": [
+        {
+          "url": "https://github.com/SovereignCloudStack/standards",
+          "role": "primary-source"
+        }
+      ],
+      "licensing": {
+        "classification": "unknown",
+        "spdx_expression": null,
+        "licence_url": null,
+        "applies_to": null,
+        "verified_at": null,
+        "limitations": [
+          "Licence not verified from an upstream licence file at snapshot."
+        ]
+      },
+      "governance": {
+        "maintaining_organizations": [],
+        "governance_url": null,
+        "contribution_url": null,
+        "security_policy_url": null
+      },
+      "standards": [],
+      "implementations": [
+        {
+          "block_id": "govstack-cloud-infrastructure",
+          "role": "candidate-implementation",
+          "coverage": "unknown",
+          "software_version": null,
+          "specification_version": null,
+          "evidence_ids": []
+        }
+      ],
+      "external_registries": [],
+      "deployment": {
+        "documentation_url": null,
+        "container_images": [],
+        "deployment_methods": [],
+        "dependencies": []
+      },
+      "sources": [
+        {
+          "url": "https://github.com/SovereignCloudStack/standards",
+          "role": "candidate-source"
+        }
+      ],
+      "review": {
+        "status": "pending",
+        "reviewed_at": "2026-12-04",
+        "limitations": [
+          "Licence not verified from an upstream licence file at snapshot.",
+          "OCC conformance has not been evaluated.",
+          "The linked repository contains standards documents, not the deployable platform.",
+          "Parked with dated evidence in docs/software/licence-backlog.md (2026-12-04)."
+        ]
+      }
+    },
+    {
+      "schema_version": "1.0",
+      "id": "vllm",
+      "name": "vLLM",
+      "kind": "ai-runtime",
+      "summary": "Server inference option; hardware requirements differ.",
+      "homepage": "https://github.com/vllm-project/vllm",
+      "repositories": [
+        {
+          "url": "https://github.com/vllm-project/vllm",
+          "role": "primary-source"
+        }
+      ],
+      "licensing": {
+        "classification": "open-source",
+        "spdx_expression": "Apache-2.0",
+        "licence_url": "https://github.com/vllm-project/vllm",
+        "applies_to": "upstream project",
+        "verified_at": "2026-12-04",
+        "limitations": []
+      },
+      "governance": {
+        "maintaining_organizations": [],
+        "governance_url": null,
+        "contribution_url": null,
+        "security_policy_url": null
+      },
+      "standards": [],
+      "implementations": [
+        {
+          "block_id": "ai",
+          "role": "candidate-implementation",
+          "coverage": "unknown",
+          "software_version": null,
+          "specification_version": null,
+          "evidence_ids": []
+        }
+      ],
+      "external_registries": [],
+      "deployment": {
+        "documentation_url": null,
+        "container_images": [],
+        "deployment_methods": [],
+        "dependencies": []
+      },
+      "sources": [
+        {
+          "url": "https://github.com/vllm-project/vllm",
+          "role": "candidate-source"
+        }
+      ],
+      "review": {
+        "status": "pending",
+        "reviewed_at": "2026-12-04",
+        "limitations": [
+          "OCC conformance has not been evaluated."
+        ]
+      }
+    },
+    {
+      "schema_version": "1.0",
+      "id": "x-road",
+      "name": "X-Road",
+      "kind": "infrastructure",
+      "summary": "Governed exchange layer; does not provide clinical semantics.",
+      "homepage": "https://github.com/nordic-institute/X-Road",
+      "repositories": [
+        {
+          "url": "https://github.com/nordic-institute/X-Road",
+          "role": "primary-source"
+        }
+      ],
+      "licensing": {
+        "classification": "open-source",
+        "spdx_expression": "MIT",
+        "licence_url": "https://github.com/nordic-institute/X-Road",
+        "applies_to": "upstream project",
+        "verified_at": "2026-12-04",
+        "limitations": []
+      },
+      "governance": {
+        "maintaining_organizations": [],
+        "governance_url": null,
+        "contribution_url": null,
+        "security_policy_url": null
+      },
+      "standards": [],
+      "implementations": [
+        {
+          "block_id": "govstack-information-mediator",
+          "role": "candidate-implementation",
+          "coverage": "unknown",
+          "software_version": null,
+          "specification_version": null,
+          "evidence_ids": []
+        }
+      ],
+      "external_registries": [],
+      "deployment": {
+        "documentation_url": null,
+        "container_images": [],
+        "deployment_methods": [],
+        "dependencies": []
+      },
+      "sources": [
+        {
+          "url": "https://github.com/nordic-institute/X-Road",
+          "role": "candidate-source"
+        }
+      ],
+      "review": {
+        "status": "pending",
+        "reviewed_at": "2026-12-04",
+        "limitations": [
+          "OCC conformance has not been evaluated."
+        ]
+      }
+    }
+  ]
+}

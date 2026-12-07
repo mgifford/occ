@@ -49,6 +49,11 @@ const journey = await rpc({ jsonrpc: '2.0', id: 4, method: 'tools/call', params:
 if (!journey.json.result.structuredContent?.id) throw new Error('get_journey failed');
 const related = await rpc({ jsonrpc: '2.0', id: 5, method: 'tools/call', params: { name: 'get_related', arguments: { id: 'research:caregiver-delegation', depth: 1, limit: 10 } } }, session);
 if (!related.json.result.structuredContent?.nodes?.length) throw new Error('get_related failed');
+const software = await rpc({ jsonrpc: '2.0', id: 7, method: 'tools/call', params: { name: 'get_software', arguments: { id: 'apache-fineract' } } }, session);
+if (!software.json.result.structuredContent?.software?.capabilities?.length) throw new Error('get_software capabilities missing');
+const capabilitySearch = await rpc({ jsonrpc: '2.0', id: 8, method: 'tools/call', params: { name: 'search', arguments: { query: 'policy-based authorization', kind: 'software', limit: 3 } } }, session);
+const capabilityHits = JSON.parse(capabilitySearch.json.result.content[0].text);
+if (!capabilityHits.some(x => x.record_id === 'software:open-policy-agent')) throw new Error('capability search failed');
 const read = await rpc({ jsonrpc: '2.0', id: 6, method: 'resources/read', params: { uri: 'occ://summary' } }, session);
 if (!read.json.result.contents[0].text.includes('Open Care Commons')) throw new Error('resource read failed');
 const api = await worker.fetch(new Request('https://example.com/api/search?q=patient%20experience&limit=3'), {}, {});

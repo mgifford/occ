@@ -18,7 +18,7 @@ const FIELD_WEIGHTS = {
   matters: 1.8, person: 1.6, barriers: 1.6, current: 1.4, future: 1.4, fallback: 1.4, safety: 1.4,
   evaluation: 1.4, access: 1.4, failure: 1.4, information: 1.2, people: 1.2, standards: 1.2,
   deliverable: 1.5, proof: 1.5, verification: 1.5, why_occ_specific: 1.5, contract: 1.5,
-  quantitative: 1.5, occ_relevance: 1.8, geography: 1.2, authors: 1, organization: 1,
+  quantitative: 1.5, occ_relevance: 1.8, geography: 1.2, authors: 1, organization: 1, capabilities: 2.5, external_registries: 1.3,
   id: 1.5, block_id: 1.5, priority: 1, status: 1, review_status: 1,
 };
 const NOISE = new Set(['the','a','an','and','or','of','to','in','on','for','with','by','is','are','be','from','as','at','that','this','it','its','can','how','why','what','when','which','who','do','does','not','no','into','about','across','after','before','between','than','then','their','they','we','you','your','our']);
