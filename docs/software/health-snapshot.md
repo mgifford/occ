@@ -4,7 +4,10 @@ Status: 2026-12-05. A scannable heuristic, not a certification or ranking.
 
 ## What it is
 
-A Community Health label, inspired by a food nutrition label, for each software record with a public GitHub repository: contributors, last
+A Community Health label, inspired by a food nutrition label, for each software record with a public GitHub repository:
+
+The generated table is sorted by snapshot score without JavaScript. Each sortable column has a
+header button with `aria-sort`, and missing values sort last regardless of direction. contributors, last
 commit, licence, code of conduct, `ACCESSIBILITY.md`, `SECURITY.md`, documentation, homepage, stars,
 forks, release-asset downloads and archived status. It answers “what should
 I look at next?” before reading the full record.

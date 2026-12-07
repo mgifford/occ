@@ -134,7 +134,12 @@ for (const name of PAGES) {
     const caps = await page.locator('#apache-fineract .capability-list').count();
     const oldBadges = await page.locator('.nutrition-badge').count();
     const heading = await page.getByRole('heading', { name: 'Community Health', exact: true }).first().isVisible();
-    catalogue = { cards, health, caps, oldBadges, heading, ok: cards === health && cards > 0 && caps === 1 && oldBadges === 0 && heading };
+    await page.locator('#health-table th[data-sort-key="name"] button').click();
+    const nameSort = await page.locator('#health-table th[data-sort-key="name"]').getAttribute('aria-sort');
+    const firstProject = await page.locator('#health-table tbody tr').first().getAttribute('data-name');
+    const sortStatus = await page.locator('#health-sort-status').textContent();
+    const sorting = { nameSort, firstProject, sortStatus, ok: nameSort === 'ascending' && firstProject === 'apache fineract' && sortStatus.includes('A to Z') };
+    catalogue = { cards, health, caps, oldBadges, heading, sorting, ok: cards === health && cards > 0 && caps === 1 && oldBadges === 0 && heading && sorting.ok };
   }
   entry.keyboard = { skipTarget, skipWorked, focusIssues, disclosure, catalogue };
 
