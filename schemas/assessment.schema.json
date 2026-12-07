@@ -2,7 +2,7 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://mgifford.github.io/occ/schemas/assessment.schema.json",
   "title": "OCC conformance evidence record",
-  "description": "Versioned evidence about a software release against a block and specification. OCC has not executed any assessment yet; the collection is empty.",
+  "description": "Versioned evidence about a software release against a block and specification. The starter records are proposed tests with result not-tested; OCC has not executed any assessment.",
   "type": "object",
   "required": [
     "id",
