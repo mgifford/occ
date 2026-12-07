@@ -4,7 +4,7 @@ The brief covers several phases. This roadmap keeps work reviewable: each item i
 
 ## Status
 
-**Delivered:** normalized blocks, software, WHO mappings and schemas; validator; generated catalogue; patient journeys; evidence model; assurance and procurement guidance; governance; change plan; diagrams and 24 themed SVGs; licence backlog; dark-mode and multilingual ADRs; dark mode; terminology T1/T2 specification; patient Stage 1, research registry and procurement criteria; clinically led design position, handover test design; SEO/AEO fundamentals; health and DPG snapshots (45 of 47); read-only MCP Worker, live endpoint and discovery files; Community Health card component and linked DPG chips; weekly internal/external link checker.
+**Delivered:** normalized blocks, software, WHO mappings and schemas; validator; generated catalogue; patient journeys and all 14 illustrated journey pages with previous/next navigation; evidence model; assurance and procurement guidance; governance; change plan; diagrams and 24 themed SVGs; licence backlog; dark-mode and multilingual ADRs; dark mode; terminology T1/T2 specification; patient Stage 1, research registry and procurement criteria; clinically led design position, handover test design; SEO/AEO fundamentals; health and DPG snapshots (45 of 47); read-only MCP Worker, live endpoint and discovery files; reusable Community Health card component; 24 of 47 software records with source-backed capabilities; sortable health snapshot table with accessible headers; five-record assessment starter pack marked proposed and not tested; weekly internal/external link checker.
 
 **In review:** none. All merged work is on `main`; automated confidence-gate evidence is recorded below.
 
@@ -18,17 +18,17 @@ The phases are a map, not a queue. This is the recommended order when capacity i
 | --- | --- | --- | --- |
 | 0 | Confidence gate: automated checks done; recruit external reviewers | All feature/evidence claims are public; automated evidence is complete but human sign-off is not | People |
 | 1 | Terminology T2 clinical review, then T3 execution | T2 specification/fixtures complete; needs terminologist and service | Reviewer + service |
-| 2 | Assessment starter pack (3–5 proposed records) | Proves schema, validator and rendering without inventing results | P2-2 |
+| 2 | Assessment starter pack: review the five proposed tests, then execute | Proves schema, validator and rendering without inventing results; execution needs environments and people | P2-2 |
 | 3 | X-6 completion: Search Console, snippet sampling, crawler policy | Metadata implemented; external validation remains | Owner account |
 | 4 | Evaluate OHS, AI Commons, Calibrate and Isaree as optional application/AI layers | FHIR-native tooling can accelerate the edge, but only with the openEHR record authoritative; Isaree needs evidence | P4-1 |
-| 5 | PE-7 illustrated journeys: pilot, review, then the remaining 13 | Assets and plan ready; pilot must pass content/theme/accessibility review first | Confidence gate |
+| 5 | PE-7 illustrated journeys: review the completed 14-page set | All pages are built; clinical, patient and accessibility review must precede any validated-use claim | Confidence gate |
 | 6 | Platform: Community Health/capability review, US English pass, multilingual implementation | After content/review freeze | Content freeze |
 | 7 | Evidence tests: DHIS2, PROM/correction | Blocked on Docker/licensing | Environment |
 | 8 | Upstream collaboration and remaining licences | Long external cycles | Approval |
 
 ### Do not start yet
 
-- A full twelve-journey build-out before the charter and four journeys are reviewed.
+- Treating the 14 illustrated pages as validated case studies before clinical, patient and accessibility review.
 - A production patient portal or any clinical backend on GitHub Pages.
 - A terminology server before the content licence and synthetic fixtures are settled.
 - Multilingual string extraction before the homepage and journeys stop changing.
@@ -55,7 +55,7 @@ Phases are numbered for stable references, but the work is organised around the 
 | Phase | State | Next |
 | --- | --- | --- |
 | 1 Foundation | Complete: ADRs, classification, journeys, layers, provenance | GovStack version manifest (blocked upstream) |
-| 2 Specs, evidence, knowledge | Complete: requirements, evidence tiers, corpus, skills | Assessment starter pack; extend as tests are executed |
+| 2 Specs, evidence, knowledge | Complete: requirements, evidence tiers, corpus, skills, five proposed assessments | Review and execute proposed tests |
 | 3 Demonstration | EHRbase executed; DHIS2 not executed | DHIS2 needs working Docker |
 | 4 Reusable infrastructure | Profiles, exchange, QR/SHL, IPS mapping done; OHS/AI fit reviewed | P4-4 synthetic integration test; no implementation tested |
 | 5 Ecosystem and procurement | Procurement, governance, change plan, upstream drafts | Upstream submission and patient procurement |
@@ -70,7 +70,6 @@ Phases are numbered for stable references, but the work is organised around the 
 | X SEO/AEO | Automated canonical/JSON-LD/sitemap pass; Search Console not verified | Snippets and crawler policy |
 | X Link check | Weekly internal/external workflow live; 0 broken after URL repair | Fix regressions when the weekly issue opens |
 | X Health/DPG snapshot | 45 of 47 checked; 11 DPGs; expanded signals implemented | Review weights/label; two genuine gaps |
-
 
 ## Phase 1 — architectural foundation
 
@@ -101,7 +100,7 @@ Direct-reuse GovStack blocks intentionally carry no OCC-specific requirement; up
 | P2-6 | Shared knowledge search, relationships, API and MCP discovery | P2-1 | One deterministic index; lexical search with explanations; typed graph; static API and Worker routes; regression tests; no invented records |
 
 **P2-2 progress (2026-12-04):** evidence tiers, requirement-linked assessment schema, validator guards
-and an assurance-page explanation are in place. The assessment collection remains intentionally empty.
+and an assurance-page explanation are in place. The collection contains five proposed, not-tested records; no assessment result exists.
 
 **P2-3 progress (2026-12-04):** GovStack MCP connectivity and tool inventory verified; its search cites
 real specification sections, while `askQuestion` timed out and no version manifest exists. OLN MCP manifest
@@ -110,6 +109,8 @@ and sample records verified. Corpus map published at `docs/upstream/corpus-map.m
 **P2-4 progress (2026-12-04):** five OCC skills (architecture, GovStack alignment, software evaluation,
 conformance evidence, adoption planning) separated from upstream knowledge, with a manifest and
 untrusted-source boundary. Review and installation remain operator decisions.
+
+**P2-5 progress (2026-12-07):** Five schema-valid proposed test records cover EHRbase/openEHR, Snowstorm/FHIR terminology, HAPI FHIR exchange, OpenCR registry matching and X-Road information mediation. All are `proposed-test`, `not-tested`, have no assessor or result and render on the assurance page. No assessment has been executed.
 
 ## Phase 3 — demonstration and conformance
 
@@ -205,11 +206,11 @@ has been completed.
 | PE-4 | Illustrations A–D and a synthetic static prototype | PE-2, PE-3 | Accessible SVG with text equivalents; prototype uses synthetic data, shows uncertainty and failure states, and is usable without JavaScript |
 | PE-5 | Participation, patient-oriented evaluation and procurement criteria | PE-1, PE-3 | Patients and caregivers review before design freeze; burden and experience measures have a baseline; procurement asks for representative journeys |
 | PE-6 | Patient-reported outcome and correction demonstrations | PE-1, PE-3, P3-2 | Validated instrument and licence; synthetic data; self-report, assisted and offline channels; correction lifecycle with unresolved disagreement |
-| PE-7 | Illustrated patient journeys: index and 14 detail pages | PE-2, PE-4 | 42 SVGs + manifest; one pilot then 13 pages; theme/alt/text equivalents; sitemap/canonical; nested-page tests; content reconciled |
+| PE-7 | Illustrated patient journeys: index and 14 detail pages | PE-2, PE-4 | 42 SVGs + manifest; all 14 pages built with previous/next navigation; theme/alt/text equivalents; sitemap/canonical; nested-page tests; content reconciled |
 
-**PE-7 progress (2026-12-05):** 14 system-theme SVGs, 28 explicit light/dark variants and the manifest are imported; all 14 illustrated pages are built with previous/next navigation and linked from the full journey text. Clinical, patient and accessibility review remains before treating them as validated.
+**PE-7 progress (2026-12-07):** 14 system-theme SVGs, 28 explicit light/dark variants and the manifest are imported; all 14 illustrated pages are built with previous/next navigation and linked from the full journey text. Clinical, patient and accessibility review remains before treating them as validated.
 
-**PE progress (2026-12-05):** evidence note, audit, charter and burden worksheet; patient-first homepage; four freedoms; research registry and evidence section; four structured journeys; eleven patient requirements and seven gaps; procurement criteria; five reference configurations; five illustrations. Manual accessibility, visual and patient-review plan added. Remaining illustrations deferred; the next gate is executing the manual review.
+**PE progress (2026-12-07):** evidence note, audit, charter and burden worksheet; patient-first homepage; four freedoms; research registry and evidence section; four structured journeys; eleven patient requirements and seven gaps; procurement criteria; five reference configurations; five reference illustrations and all 14 journey illustrations. Manual accessibility, visual and patient-review plan added; the next gate is executing the manual review.
 
 ## Phase 9 — clinical leadership and national strategy
 
@@ -227,15 +228,17 @@ has been completed.
 | X-1 | Refresh the ten diagrams as accessible SVG with text equivalents | P1-3 | Diagrams distinguish standards, software, capabilities and flows; no colour-only meaning |
 | X-2 | Resolve the eight remaining licences and verify registry listings | — | Each record is open-source with SPDX evidence, or explicitly parked with a dated note |
 | X-3 | Manual assistive-technology and accessibility testing | P1-3 | Keyboard and screen-reader results for journeys, planner and disclosures; automated scans are not sufficient |
-| X-4 | Open-source health snapshot | — | Scripted GitHub snapshot, canonical JSON, scannable table and per-project labels; method and limits published; monthly PR-based refresh workflow |
+| X-4 | Open-source health snapshot | — | Scripted GitHub snapshot, canonical JSON, sortable table with accessible headers and per-project labels; method and limits published; monthly PR-based refresh workflow |
 | X-5 | DPG registry status | — | Scripted match against the public DPG registry, canonical JSON, card/table status, monthly PR-based refresh; method and limits |
 | X-6 | Search and answer-engine discoverability (SEO/AEO) | X-1, P6-1 | Valid metadata, canonicals and JSON-LD; sitemap/robots/llms current; answer-first summaries with citations and limits; no cloaking, tracking or invented FAQs |
-
-**X-6 progress (2026-12-05):** canonical URLs, Open Graph/Twitter metadata, WebSite/WebPage JSON-LD and a generated sitemap added; page ledes already answer-first. Search Console verification, snippet/citation sampling and an explicit AI-crawler policy remain.
 | X-7 | Open contracting alignment | P5-1 | Review Open Contracting Partnership resources; map disclosure, lifecycle and monitoring practices into procurement guidance; cite the source; no compliance or endorsement claim |
 | X-8 | US English spelling standard | X-6 | Style guide; public/docs converted; automated check for common UK variants with exceptions; code keys, URLs and quoted titles unchanged |
 | X-9 | Weekly internal and external link check | X-6 | Scheduled workflow, markdown/JSON report, one issue for broken links, clean-run closure, documented categories |
 | X-10 | Community Health component and evidence-backed capabilities | X-4 | Reusable all-card panel; optional capability schema; source-dated signals; search/API/MCP integration; scores and DPG kept separate |
-
-**X-10 progress (2026-12-05):** All 47 cards use one reusable Community Health panel; scores and methodology are unchanged. `capabilities` is now an optional, source-backed schema field, with 24 representative projects researched and the remaining 23 showing an explicit fallback. Capabilities are indexed for search and exposed in the static software API and MCP. Remaining: research the other records, validate score weights and complete manual visual review.
 | X-11 | Recruit external reviewers | — | Public bounded review asks; at least three reviewers across clinical, terminology, accessibility or security; record consent and what changed |
+
+**X-4 progress (2026-12-07):** The snapshot table is sorted by score without JavaScript and supports accessible sorting by Project, Snapshot, Contributors, Last commit, Licence, Code of conduct, Docs and DPG. Missing values remain last. Health scores and the DPG snapshot are unchanged.
+
+**X-6 progress (2026-12-05):** canonical URLs, Open Graph/Twitter metadata, WebSite/WebPage JSON-LD and a generated sitemap added; page ledes already answer-first. Search Console verification, snippet/citation sampling and an explicit AI-crawler policy remain.
+
+**X-10 progress (2026-12-07):** All 47 cards use one reusable Community Health panel; scores and methodology are unchanged. `capabilities` is now an optional, source-backed schema field, with 24 representative projects researched and the remaining 23 showing an explicit fallback. Capabilities are indexed for search and exposed in the static software API and MCP. Remaining: research the other records, validate score weights and complete manual visual review.
