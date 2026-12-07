@@ -550,6 +550,34 @@ HEALTH_FOOTER = ('<div class="community-health-footer"><p>Built from a few facts
                  'It cannot tell you whether a lively community stands behind the project.</p>'
                  '<p><a href="software.html#health-method">How this is scored</a></p></div>')
 
+HEALTH_UNMEASURED_LABELS = {
+    'releases_12m': 'release cadence',
+    'issue_closure_rate': 'issue closure',
+    'median_response_hours': 'issue response time',
+    'accessibility_assessment': 'accessibility assessment',
+}
+HEALTH_ACCESSIBILITY_LABELS = {
+    'not-assessed': 'Not assessed',
+    'self-declared': 'Self-declared',
+    'third-party-audited': 'Third-party audited',
+    'tested': 'Tested',
+}
+
+def health_coverage(health):
+    q = (health or {}).get('quality') or {}
+    coverage = q.get('coverage') or {}
+    measured = coverage.get('measured')
+    total = coverage.get('total')
+    if measured is None or total is None:
+        return ''
+    unmeasured = [HEALTH_UNMEASURED_LABELS.get(x, x) for x in coverage.get('unmeasured', [])]
+    suffix = (' Not measured: ' + ', '.join(unmeasured) + '.') if unmeasured else ''
+    return f'<p class="community-health-coverage">Evidence coverage: {e(str(measured))} of {e(str(total))} signals measured.{e(suffix)}</p>'
+
+def health_accessibility(health):
+    status = ((health or {}).get('quality') or {}).get('accessibility', {}).get('assessment_status', 'not-assessed')
+    return e(HEALTH_ACCESSIBILITY_LABELS.get(status, 'Not assessed'))
+
 def render_community_health(software_id, health):
     # A heading, not a named region: one landmark per card crowded the page's landmark list.
     heading_id = f'community-health-{software_id}'
@@ -578,15 +606,23 @@ def render_community_health(software_id, health):
         row('Last commit', reltime(m['last_commit']) if m.get('last_commit') else 'Unknown'),
         row('Stars', health_metric_count(m.get('stars'))),
         row('Forks', health_metric_count(m.get('forks'))),
-        row('ACCESSIBILITY.md', health_file_status(m.get('has_accessibility'))),
+        row('Accessibility file', health_file_status(m.get('has_accessibility'))),
+        row('Accessibility assessment', health_accessibility(health)),
         row('SECURITY.md', health_file_status(m.get('has_security'))),
         row('Code of conduct', health_file_status(bool(m.get('code_of_conduct')) if m.get('code_of_conduct') is not None else None)),
         row('Documentation', health_docs_status(m.get('has_docs'))),
         row('GitHub release downloads', health_downloads_status(m)),
         row('Checked', f'<time datetime="{e(checked, quote=True)}">{e(checked)}</time>' if checked else 'Unknown'),
     ]
-    return (opening + summary + '<dl class="community-health-metrics">' + ''.join(rows) + '</dl>'
-            + HEALTH_FOOTER + '</div>')
+    quality = health.get('quality') or {}
+    source = (quality.get('provenance') or {}).get('source', 'GitHub repository metadata')
+    source = 'GitHub repository metadata' if source == 'GitHub REST API' else source
+    retrieved = (quality.get('provenance') or {}).get('retrieved_at') or checked
+    source_html = (f'<p class="community-health-source">Source: {e(source)}; retrieved {e(retrieved or "unknown")}. '
+                   'Repository signals, not an audit. An accessibility file is not a conformance assessment.</p>')
+    return (opening + summary + health_coverage(health)
+            + '<dl class="community-health-metrics">' + ''.join(rows) + '</dl>'
+            + source_html + HEALTH_FOOTER + '</div>')
 
 def licence_text(spdx):
     # SPDX's NOASSERTION means no single licence could be stated for the project.

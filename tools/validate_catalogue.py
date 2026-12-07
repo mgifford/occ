@@ -180,6 +180,17 @@ def validate():
         score = h.get('score')
         if score is not None and not (0 <= score <= 100):
             errors.append(f'health {sid}: score out of range')
+        q = h.get('quality')
+        if q:
+            coverage = q.get('coverage') or {}
+            measured, total = coverage.get('measured'), coverage.get('total')
+            if not isinstance(measured, int) or not isinstance(total, int) or not (0 <= measured <= total):
+                errors.append(f'health {sid}: bad coverage')
+            if not q.get('provenance', {}).get('source'):
+                errors.append(f'health {sid}: coverage without provenance')
+            status = (q.get('accessibility') or {}).get('assessment_status')
+            if status not in {'not-assessed','self-declared','third-party-audited','tested'}:
+                errors.append(f'health {sid}: bad accessibility assessment status')
         if score is not None and h.get('score_parts') and sum(h['score_parts'].values()) != score:
             errors.append(f'health {sid}: score is not the sum of its parts')
         if (h.get('metrics') or {}).get('archived') and score is not None:

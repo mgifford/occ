@@ -49,6 +49,14 @@ clinical suitability, accessibility or security. DPG recognition is not included
 - Capabilities are included in website text search, `api/software.json`, the knowledge API and MCP
   software/search results.
 
+## Community Health evidence quality
+
+The panel now distinguishes repository facts from assessments. It shows evidence coverage, names
+unmeasured signals, records the GitHub source and retrieval date, and gives accessibility a separate
+assessment state. Missing values are never treated as zero. The score and methodology are unchanged;
+the new metadata makes their limits visible rather than pretending the score is a complete community
+assessment.
+
 ## Current capability coverage
 
 Researched first batch: Apache Fineract, Keycloak, EHRbase, HAPI FHIR, Open Concept Lab, DHIS2, Open
