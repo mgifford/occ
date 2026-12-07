@@ -1,0 +1,118 @@
+# Lessons learned: December 2026 cycle
+
+Status: retrospective, 2026-12-07. This records project lessons, not validated findings about OCC.
+
+## What worked
+
+### Separate the information types
+
+The software catalogue improved when four questions became separate:
+
+- What can the software do?
+- Where might it fit in OCC?
+- What repository signals are visible?
+- What has been assessed?
+
+Keeping capabilities, building-block mappings, Community Health and assurance separate prevented a
+strong repository score from looking like clinical, security or accessibility approval.
+
+### Make absence visible
+
+The DPI Ecosystem Atlas comparison showed why `0` is a poor default for missing information. OCC now
+shows coverage, names unmeasured signals and uses `Not assessed` for accessibility assessment. Missing
+evidence must not look like a measured failure.
+
+### Use one reusable component
+
+Building the Community Health panel once and rendering it for every software record was more reliable
+than styling individual cards. It made consistency, responsive behaviour, provenance and accessibility
+checks possible in one place.
+
+### Generate the static site and test the output
+
+The dependency-free build continued to pay off. The build, catalogue validator, search regressions,
+MCP smoke test, axe checks and reflow checks caught real defects:
+
+- duplicate Community Health landmarks;
+- low-contrast glossary links on dark diagrams;
+- missing keyboard focus on scrollable tables;
+- stale health counts and missing assessment acceptance criteria.
+
+### Treat accessibility as part of the work
+
+The anchor links, H3 permalinks, table sorting, skip link, focus states, no-JavaScript behaviour,
+forced-colours treatment and glossary definitions improved usability for everyone, not only disabled
+people. Automated checks were useful, but the contrast and landmark defects still required interpreting
+the rendered page.
+
+### Record review limits
+
+The assessment starter pack now states what has not been done: no environment, fixture, assessor,
+date or result. That is more trustworthy than an empty “passed” claim.
+
+## What caused friction
+
+### Long-lived branches
+
+Many branches remained after their PRs merged. Several features were branched from other open features,
+so merging one PR made the next one conflict. This cost time and produced a large local branch list.
+
+### Generated files in merge conflicts
+
+HTML, API and catalogue files conflict whenever source data or the generator changes. Resolve the
+source, rebuild, then regenerate. Do not hand-merge generated output unless the source cannot be rebuilt.
+
+### Roadmap drift
+
+The roadmap said “45 of 47” after the scoring change had reduced the number to 44. It also lagged behind
+the glossary and Community Health work. Counts and progress statements need a check whenever the
+underlying snapshot changes.
+
+### Mixing a visual refactor with data research
+
+The catalogue redesign and capability research were both valuable, but combining them in one review
+made the diff large. Keep data model, visual component and research batches separate when possible.
+
+### Automatic definitions need context
+
+First-use acronym expansion improves comprehension, but automatic text replacement needs exclusions for
+links, code, tags, SVG and existing expansions. The glossary is the authority; the page treatment is a
+convenience.
+
+## Practices to keep
+
+1. Start from a short-lived branch created from current `main`.
+2. Rebase or merge `main` before the final push.
+3. Keep evidence, capability, community health and assurance claims separate.
+4. Never convert missing data to zero.
+5. Publish source, date, method and coverage for every scored profile.
+6. Add an acceptance criterion before adding a test.
+7. Run the smallest meaningful check and record what was not tested.
+8. Rebuild generated HTML and API artifacts after every source merge.
+9. Update roadmap counts from the generated data, not memory.
+10. Delete merged local branches and prune worktrees regularly.
+11. Keep accessibility defects and manual review gaps visible.
+12. Prefer static HTML, native controls and no new runtime dependency.
+
+## Cleanup status
+
+- Local merged branches were deleted and remote-tracking branches pruned.
+- No extra Git worktrees remain.
+- Five pre-existing unmerged local branches were retained for review:
+  `feat/glossary-first-use`, `feat/patient-assurance`, `feat/seo-aeo-task`, `feat/software-health` and
+  `feat/terminology`. Some may be obsolete and should be reviewed individually.
+- Remote branches were not mass-deleted. Review merged remote branches before removing them.
+
+## Open work
+
+The next real constraints are human and external:
+
+- manual screen-reader and assistive-technology review;
+- clinical and terminology review;
+- assessor and environment assignment for the five proposed tests;
+- Search Console and crawler-policy verification;
+- DHIS2 execution;
+- eight parked software licences;
+- the remaining 23 capability records.
+
+The build phase is substantially complete. The next phase is evidence, review and accountable claims.
