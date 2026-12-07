@@ -382,3 +382,13 @@ html { scroll-padding-block-start: 1.5rem; }
 .software-section-icon { flex: none; inline-size: 1.15em; block-size: 1.15em; }
 .tablewrap:focus-visible { outline: 3px solid var(--focus); outline-offset: 3px; }
 #theme-selector:not([hidden]) { display: flex; flex-wrap: wrap; gap: .2rem; max-width: 100%; }
+
+/* Sortable health table headers. */
+.health-table th[data-sort-key] { padding: 0; }
+.health-table .sort-button { display: flex; align-items: center; justify-content: space-between; gap: .35rem; width: 100%; min-height: 44px; padding: .5rem .4rem; border: 0; background: transparent; color: inherit; font: inherit; font-weight: 700; text-align: left; cursor: pointer; }
+.health-table .sort-button:hover { text-decoration: underline; }
+.health-table .sort-button:focus-visible { outline: 3px solid var(--focus); outline-offset: -3px; }
+.health-table .sort-indicator { flex: none; font-size: .9em; opacity: .55; }
+.health-table th[aria-sort="ascending"] .sort-indicator,
+.health-table th[aria-sort="descending"] .sort-indicator { opacity: 1; }
+@media (forced-colors: active) { .health-table .sort-button { color: ButtonText; } .health-table .sort-button:focus-visible { outline-color: Highlight; } }

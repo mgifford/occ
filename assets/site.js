@@ -150,6 +150,65 @@ if (softwareFilters) {
 }
 
 
+// Progressive enhancement: sort the health table by its column headers.
+const healthTable = document.querySelector('#health-table');
+if (healthTable) {
+  const tbody = healthTable.tBodies[0];
+  const rows = Array.from(tbody.rows);
+  const headers = Array.from(healthTable.tHead.rows[0].cells).filter(th => th.dataset.sortKey);
+  const status = document.querySelector('#health-sort-status');
+  const sortLabels = {name: 'Project', score: 'Snapshot', contributors: 'Contributors', 'last-commit': 'Last commit', licence: 'Licence', conduct: 'Code of conduct', docs: 'Docs', dpg: 'DPG'};
+  const sortTypes = Object.fromEntries(headers.map(th => [th.dataset.sortKey, th.dataset.sortType]));
+  function setIndicators(activeKey, direction) {
+    for (const th of headers) {
+      const active = th.dataset.sortKey === activeKey;
+      th.setAttribute('aria-sort', active ? direction : 'none');
+      const indicator = th.querySelector('.sort-indicator');
+      if (indicator) indicator.textContent = active ? (direction === 'ascending' ? '↑' : '↓') : '↕';
+    }
+  }
+  function compareRows(a, b, key, type) {
+    const av = a.dataset[key] || '';
+    const bv = b.dataset[key] || '';
+    let result;
+    if (type === 'number') result = Number(av) - Number(bv);
+    else if (type === 'date') result = av.localeCompare(bv);
+    else result = av.localeCompare(bv, undefined, {numeric: true, sensitivity: 'base'});
+    return result || a.dataset.name.localeCompare(b.dataset.name);
+  }
+  function sortTable(key, direction) {
+    const type = sortTypes[key];
+    const sorted = [...rows].sort((a, b) => {
+      const aMissing = !a.dataset[key];
+      const bMissing = !b.dataset[key];
+      if (aMissing !== bMissing) return aMissing ? 1 : -1;
+      if (aMissing) return a.dataset.name.localeCompare(b.dataset.name);
+      const result = compareRows(a, b, key, type);
+      return direction === 'ascending' ? result : -result;
+    });
+    const frag = document.createDocumentFragment();
+    for (const row of sorted) frag.append(row);
+    tbody.append(frag);
+    setIndicators(key, direction);
+    if (status) {
+      let order;
+      if (type === 'number') order = direction === 'ascending' ? 'lowest first' : 'highest first';
+      else if (type === 'date') order = direction === 'ascending' ? 'oldest first' : 'newest first';
+      else order = direction === 'ascending' ? 'A to Z' : 'Z to A';
+      status.textContent = `Sorted by ${sortLabels[key] || key}, ${order}.`;
+    }
+  }
+  for (const th of headers) {
+    const button = th.querySelector('button');
+    button.addEventListener('click', () => {
+      const current = th.getAttribute('aria-sort');
+      const defaultDirection = th.dataset.sortType === 'number' || th.dataset.sortType === 'date' ? 'descending' : 'ascending';
+      const direction = current === 'none' ? defaultDirection : current === 'ascending' ? 'descending' : 'ascending';
+      sortTable(th.dataset.sortKey, direction);
+    });
+  }
+}
+
 // Progressive enhancement: show commit age, with the exact date kept in datetime/title.
 function relativeDateText(raw) {
   if (!raw) return '';

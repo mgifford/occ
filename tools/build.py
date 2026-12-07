@@ -735,17 +735,56 @@ health_method = (
     'evidence of low use. Downloads are not installs. '
     + link('https://github.com/mgifford/occ/blob/main/docs/software/health-snapshot.md', 'Full method and limits')
     + ' · ' + link('data/software-health.json', 'Download snapshot (JSON)') + '</p>')
-health_rows = ''.join(
-    '<tr id="health-' + h['software_id'] + '"><th scope="row">' + link('#' + h['software_id'], SOFTWARE_BY_ID[h['software_id']]['name']) + '</th>'
-    + '<td>' + health_cell(h) + '</td>'
-    + '<td>' + (str(h['metrics'].get('contributors')) if h['metrics'].get('contributors') is not None else '—') + '</td>'
-    + '<td>' + (reltime(h['metrics']['last_commit']) if h['metrics'].get('last_commit') else '—') + '</td>'
-    + '<td>' + (e(h['metrics'].get('license')) if h['metrics'].get('license') else '—') + '</td>'
-    + '<td>' + (link(h['metrics']['code_of_conduct'], 'Yes') if h['metrics'].get('code_of_conduct') else '—') + '</td>'
-    + '<td>' + (('Yes' if h['metrics'].get('has_docs') else '—')) + '</td>'
-    + '<td>' + (link(DPG_BY_ID[h['software_id']]['dpg_url'], 'Yes') if DPG_BY_ID.get(h['software_id'],{}).get('status')=='registered' else ('—' if DPG_BY_ID.get(h['software_id'],{}).get('status')=='not-found' else 'Unknown')) + '</td>'
-    + '<td>' + (link(h['metrics']['homepage'], 'Visit') if h['metrics'].get('homepage') else '—') + '</td></tr>'
-    for h in health_sorted)
+def health_row(h):
+    sw = SOFTWARE_BY_ID[h['software_id']]
+    dpg_status = DPG_BY_ID.get(h['software_id'], {}).get('status', 'unknown')
+    return (
+        f'<tr id="health-{e(h["software_id"])}" data-name="{e(sw["name"].lower())}" '
+        f'data-score="{h["score"] if h["score"] is not None else ""}" '
+        f'data-contributors="{h["metrics"].get("contributors", "") if h["metrics"].get("contributors") is not None else ""}" '
+        f'data-last-commit="{e(h["metrics"].get("last_commit") or "")}" '
+        f'data-licence="{e(h["metrics"].get("license") or "")}" '
+        f'data-conduct="{"yes" if h["metrics"].get("code_of_conduct") else "no"}" '
+        f'data-docs="{"yes" if h["metrics"].get("has_docs") else "no"}" '
+        f'data-dpg="{e(dpg_status)}">'
+        f'<th scope="row">{link("#" + h["software_id"], sw["name"])}</th>'
+        f'<td>{health_cell(h)}</td>'
+        f'<td>{h["metrics"].get("contributors") if h["metrics"].get("contributors") is not None else "—"}</td>'
+        f'<td>{reltime(h["metrics"]["last_commit"]) if h["metrics"].get("last_commit") else "—"}</td>'
+        f'<td>{e(h["metrics"].get("license")) if h["metrics"].get("license") else "—"}</td>'
+        f'<td>{link(h["metrics"]["code_of_conduct"], "Yes") if h["metrics"].get("code_of_conduct") else "—"}</td>'
+        f'<td>{"Yes" if h["metrics"].get("has_docs") else "—"}</td>'
+        f'<td>{link(DPG_BY_ID[h["software_id"]]["dpg_url"], "Yes") if dpg_status == "registered" else ("—" if dpg_status == "not-found" else "Unknown")}</td>'
+        f'<td>{link(h["metrics"]["homepage"], "Visit") if h["metrics"].get("homepage") else "—"}</td></tr>')
+
+health_rows = ''.join(health_row(h) for h in health_sorted)
+health_headers = (
+    '<th scope="col" data-sort-key="name" data-sort-type="text" aria-sort="none">'
+    '<button type="button" class="sort-button" data-sort-key="name">Project'
+    '<span class="sort-indicator" aria-hidden="true">↕</span></button></th>'
+    '<th scope="col" data-sort-key="score" data-sort-type="number" aria-sort="descending">'
+    '<button type="button" class="sort-button" data-sort-key="score">Snapshot'
+    '<span class="sort-indicator" aria-hidden="true">↓</span></button></th>'
+    '<th scope="col" data-sort-key="contributors" data-sort-type="number" aria-sort="none">'
+    '<button type="button" class="sort-button" data-sort-key="contributors">Contributors'
+    '<span class="sort-indicator" aria-hidden="true">↕</span></button></th>'
+    '<th scope="col" data-sort-key="last-commit" data-sort-type="date" aria-sort="none">'
+    '<button type="button" class="sort-button" data-sort-key="last-commit">Last commit'
+    '<span class="sort-indicator" aria-hidden="true">↕</span></button></th>'
+    '<th scope="col" data-sort-key="licence" data-sort-type="text" aria-sort="none">'
+    '<button type="button" class="sort-button" data-sort-key="licence">Licence'
+    '<span class="sort-indicator" aria-hidden="true">↕</span></button></th>'
+    '<th scope="col" data-sort-key="conduct" data-sort-type="text" aria-sort="none">'
+    '<button type="button" class="sort-button" data-sort-key="conduct">Code of conduct'
+    '<span class="sort-indicator" aria-hidden="true">↕</span></button></th>'
+    '<th scope="col" data-sort-key="docs" data-sort-type="text" aria-sort="none">'
+    '<button type="button" class="sort-button" data-sort-key="docs">Docs'
+    '<span class="sort-indicator" aria-hidden="true">↕</span></button></th>'
+    '<th scope="col" data-sort-key="dpg" data-sort-type="text" aria-sort="none">'
+    '<button type="button" class="sort-button" data-sort-key="dpg">DPG'
+    '<span class="sort-indicator" aria-hidden="true">↕</span></button></th>'
+    '<th scope="col">Site</th>'
+)
 
 page('software.html', 'Software catalogue',
      'Discover open source and candidate implementations for shared, healthcare-specific and OCC building blocks.',
@@ -753,8 +792,9 @@ page('software.html', 'Software catalogue',
           'A building block defines a responsibility; software implements it. One project may support several blocks, and one block may have competing implementations. Licensing, evidence and limitations are recorded per project.',
           'Software') +
      section('Community Health labels',f'<p>{health_checked} of {len(HEALTH)} records scored. Not scored: {", ".join(health_unscored)}. DPG status is separate third-party vetting and is not part of the score.</p>'
-+'<div class="tablewrap" tabindex="0" role="region" aria-label="Open-source health snapshot"><table class="health-table"><caption>Health snapshot generated ' + e(next((h['checked_at'] for h in HEALTH if h.get('checked_at')), 'unknown')) + '. Checked projects are sorted by snapshot score. <span class="table-note">On small screens, contributor, commit, licence, conduct, docs and site columns are hidden; full data is in the JSON.</span></caption><thead><tr><th scope="col">Project</th><th scope="col">Snapshot</th><th scope="col">Contributors</th><th scope="col">Last commit</th><th scope="col">Licence</th><th scope="col">Code of conduct</th><th scope="col">Docs</th><th scope="col">DPG</th><th scope="col">Site</th></tr></thead><tbody>'
-+ health_rows + '</tbody></table></div>'
++'<div class="tablewrap" tabindex="0" role="region" aria-label="Open-source health snapshot"><table class="health-table" id="health-table"><caption>Health snapshot generated ' + e(next((h['checked_at'] for h in HEALTH if h.get('checked_at')), 'unknown')) + '. Checked projects are sorted by snapshot score. Use the column buttons to change the sort order. <span class="table-note">On small screens, contributor, commit, licence, conduct, docs and site columns are hidden; full data is in the JSON.</span></caption><thead><tr>'
++ health_headers + '</tr></thead><tbody>'
++ health_rows + '</tbody></table></div><p id="health-sort-status" class="sr-only" role="status" aria-live="polite"></p>'
 + health_method,'Each record has a Community Health panel: a few community facts that are quick to read from GitHub, such as how many people contribute, how recently, and which community files exist. They are clues, not a verdict. Whether a lively community stands behind a project, with people answering questions, reviewing changes and deciding in the open, takes reading its own channels. A low score can mean missing metadata rather than a struggling project, and no score speaks to clinical suitability or security.',cls='tinted')+section('Open software catalogue',
              callout('<p><strong>Not an endorsement or assessment.</strong> Records combine upstream sources with an OCC review note. An open-source licence does not establish clinical suitability, GovStack compliance or DPG recognition. Unknown values mean the fact was not verified, not that it is absent.</p>', True) +
              software_filters + grid(software_cards, 'software-catalogue-grid') + archived_html +

@@ -14,6 +14,9 @@ These are facts that are quick to read from GitHub. They are clues, not a verdic
 community stands behind a project, with people answering questions, reviewing changes and deciding in the
 open, takes reading the project's own channels.
 
+The summary table on the software page is sorted by score without JavaScript. Each sortable column
+has a header button with `aria-sort`, and missing values sort last whichever the direction.
+
 The design follows the spirit of CHAOSS community health metrics — activity, community and governance
 signals — without claiming CHAOSS conformance. It is deliberately small and reproducible from GitHub
 metadata.
