@@ -124,6 +124,8 @@ if (softwareFilters) {
       card.hidden = !matches;
       if (matches) visible += 1;
     }
+    const archived = document.querySelector('#archived-software');
+    if (archived) archived.hidden = !archived.querySelector('.software-card:not([hidden])');
     softwareCount.textContent = `${visible} of ${softwareCards.length} software records shown.` +
       (visible === 0 ? ' Change your search or filters to see results.' : ' Only records marked open-source are treated as verified open source.');
   }
