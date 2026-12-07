@@ -3086,6 +3086,7 @@
         "kind": "application",
         "repositories": "https://github.com/iHRIS/iHRIS primary-source",
         "sources": "https://globalcommunities.org/ihris/ candidate-source https://github.com/iHRIS/iHRIS upstream-repository",
+        "capabilities": "workforce-records Health workforce records Maintains records for health workers, including people and their details. https://ihris.github.io/ihris-documentation/user/people/ upstream-documented position-management Position management Manages established positions and their assignments. https://ihris.github.io/ihris-documentation/user/positions/ upstream-documented location-management Location management Maintains facility and geographic location records. https://ihris.github.io/ihris-documentation/user/locations/ upstream-documented workforce-reporting Workforce reporting Provides dashboards and reports for health workforce data. https://ihris.github.io/ihris-documentation/user/reports/ upstream-documented",
         "status": "pending",
         "id": "ihris",
         "record_id": "software:ihris"
@@ -3263,6 +3264,7 @@
         "kind": "application",
         "repositories": "https://github.com/medplum/medplum primary-source",
         "sources": "https://github.com/medplum/medplum candidate-source",
+        "capabilities": "fhir-datastore FHIR datastore Stores and exposes FHIR resources through a hosted datastore. https://www.medplum.com/docs/fhir-datastore upstream-documented oauth-authentication OAuth2 authentication Provides OAuth2 and OpenID Connect authentication endpoints. https://www.medplum.com/docs/auth upstream-documented access-control Access control policies Supports access policies for users and applications. https://www.medplum.com/docs/access-control upstream-documented serverless-bots Server-side automation Runs server-side bots triggered by FHIR events, cron jobs or webhooks. https://www.medplum.com/docs/bots upstream-documented react-components React application components Provides React components for building clinical applications. https://www.medplum.com/docs/react upstream-documented",
         "status": "pending",
         "id": "medplum",
         "record_id": "software:medplum"
@@ -3288,6 +3290,7 @@
         "kind": "identity-provider",
         "repositories": "https://github.com/mosip/mosip primary-source",
         "sources": "https://github.com/mosip/mosip candidate-source",
+        "capabilities": "foundational-id-registration Foundational identity registration Registers residents for a foundational digital identity with demographic and biometric enrollment. https://docs.mosip.io/1.2.0/id-lifecycle-management upstream-documented identity-authentication Identity verification and authentication Provides identity verification and authentication services. https://docs.mosip.io/ upstream-documented identity-lifecycle-management Identity lifecycle management Supports issuance, update and management of digital identities. https://docs.mosip.io/1.2.0/id-lifecycle-management upstream-documented identity-apis API-based identity integration Exposes identity services through APIs for government and partner systems. https://docs.mosip.io/ upstream-documented",
         "status": "pending",
         "id": "mosip",
         "record_id": "software:mosip"
@@ -3440,6 +3443,7 @@
         "kind": "registry",
         "repositories": "https://github.com/intrahealth/client-registry primary-source",
         "sources": "https://www.openclientregistry.org/ candidate-source https://github.com/intrahealth/client-registry upstream-repository",
+        "capabilities": "unique-identifier-management Unique patient identifier management Assigns and looks up unique patient identifiers. https://github.com/intrahealth/client-registry upstream-documented fhir-message-ingestion FHIR message ingestion Accepts messages from point-of-service systems using FHIR. https://github.com/intrahealth/client-registry upstream-documented patient-matching Configurable patient matching Applies configurable decision rules to patient matching. https://intrahealth.github.io/client-registry/ upstream-documented deduplication-support Patient deduplication support Links records so duplicate patients can be identified across systems. https://github.com/intrahealth/client-registry upstream-documented",
         "status": "pending",
         "id": "opencr",
         "record_id": "software:opencr"
@@ -3517,6 +3521,7 @@
         "kind": "application",
         "repositories": "https://github.com/openimis/openimis-be_py primary-source",
         "sources": "https://openimis.org/ candidate-source https://github.com/openimis/openimis-be_py upstream-repository",
+        "capabilities": "health-insurance-administration Health insurance administration Manages health insurance schemes, membership and beneficiary enrollment. https://openimis.org/health-insurance upstream-documented claims-processing Claims processing Supports submission, review and processing of insurance claims. https://openimis.org/health-insurance upstream-documented cash-transfer-management Cash transfer management Manages cash transfer and social protection programmes. https://openimis.org/cash-transfers upstream-documented employment-injury-insurance Employment injury insurance Supports employment injury insurance programmes and benefits. https://openimis.org/employment-injury-insurance upstream-documented",
         "status": "pending",
         "id": "openimis",
         "record_id": "software:openimis"
@@ -3542,6 +3547,7 @@
         "kind": "application",
         "repositories": "https://github.com/OpenLMIS/openlmis-ref-distro primary-source",
         "sources": "https://openlmis.org/ candidate-source https://github.com/OpenLMIS/openlmis-ref-distro upstream-repository",
+        "capabilities": "requisition-management Requisition and ordering Supports facility requisitions, approvals and order generation. https://openlmis.org/product/features/ upstream-documented stock-management Stock management Tracks stock levels and commodity movements across the supply chain. https://openlmis.org/product/features/ upstream-documented order-fulfillment Order fulfillment Supports order review, packing and fulfillment by warehouses. https://openlmis.org/product/features/ upstream-documented supply-chain-apis Supply-chain API interoperability Exchanges data with HMIS, ERP and mobile data-collection systems through APIs. https://openlmis.org/product/interoperability/ upstream-documented",
         "status": "pending",
         "id": "openlmis",
         "record_id": "software:openlmis"
@@ -3643,6 +3649,7 @@
         "kind": "terminology-service",
         "repositories": "https://github.com/IHTSDO/snowstorm primary-source https://github.com/IHTSDO/snowstorm-mcp-server mcp-server",
         "sources": "https://github.com/IHTSDO/snowstorm candidate-source",
+        "capabilities": "snomed-terminology-hosting SNOMED CT terminology hosting Hosts SNOMED CT editions and extensions for terminology queries. https://github.com/IHTSDO/snowstorm upstream-documented fhir-terminology-api FHIR terminology API Provides a read-only HL7 FHIR terminology interface. https://github.com/IHTSDO/snowstorm/blob/master/docs/using-the-fhir-api.md upstream-documented snomed-authoring SNOMED CT authoring and extension management Supports authoring SNOMED CT editions and extensions through the specialist API. https://github.com/IHTSDO/snowstorm upstream-documented multilingual-terminology-search Multilingual terminology search Searches and retrieves SNOMED CT content across supported languages. https://github.com/IHTSDO/snowstorm upstream-documented",
         "status": "reviewed",
         "id": "snowstorm",
         "record_id": "software:snowstorm"
@@ -3743,6 +3750,7 @@
         "kind": "infrastructure",
         "repositories": "https://github.com/nordic-institute/X-Road primary-source",
         "sources": "https://github.com/nordic-institute/X-Road candidate-source",
+        "capabilities": "secure-data-exchange Secure organisation-to-organisation data exchange Exchanges data directly between service consumers and providers through security servers. https://x-road.global/data-exchange upstream-documented service-discovery Service registration and discovery Publishes and discovers services through X-Road central services. https://x-road.global/architecture upstream-documented access-authentication Authentication of organisations and access points Authenticates organisations and technical access points under the ecosystem trust model. https://x-road.global/security upstream-documented audit-logging Audit log events Records audit log events for exchange and management actions. https://docs.x-road.global/ upstream-documented",
         "status": "pending",
         "id": "x-road",
         "record_id": "software:x-road"

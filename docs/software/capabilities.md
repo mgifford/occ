@@ -48,8 +48,12 @@ listed and link-checked.
 ## Current coverage
 
 The first batch covers Apache Fineract, Keycloak, EHRbase, HAPI FHIR, Open Concept Lab, DHIS2, Open
-Policy Agent and Apache Kafka. The remaining records show “Capabilities have not yet been documented
-by OCC” and can be added incrementally without changing the schema or card structure.
+Policy Agent and Apache Kafka. The second covers Snowstorm, Medplum, X-Road, MOSIP, OpenCR, openIMIS,
+OpenLMIS and iHRIS, extending coverage across terminology, FHIR applications, exchange, identity,
+client registry, health financing, supply chain and workforce.
+
+Sixteen of 47 records now have capabilities. The remaining 31 show “Capabilities have not yet been
+documented by OCC” and can be added incrementally without changing the schema or card structure.
 
 ## Display and discovery
 

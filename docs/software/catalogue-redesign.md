@@ -52,5 +52,6 @@ clinical suitability, accessibility or security. DPG recognition is not included
 ## Current capability coverage
 
 Researched first batch: Apache Fineract, Keycloak, EHRbase, HAPI FHIR, Open Concept Lab, DHIS2, Open
-Policy Agent and Apache Kafka. The other records explicitly say capabilities have not yet been
-documented. No generic capability claims were added merely to make the cards look consistent.
+Policy Agent and Apache Kafka. Second batch: Snowstorm, Medplum, X-Road, MOSIP, OpenCR, openIMIS,
+OpenLMIS and iHRIS. Sixteen records now have capabilities; 31 explicitly say capabilities have not
+yet been documented. No generic capability claims were added merely to make the cards look consistent.
