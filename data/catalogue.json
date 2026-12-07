@@ -28,7 +28,7 @@
     "govstack_blocks": 14,
     "who_components": 12,
     "software": 47,
-    "assessments": 0,
+    "assessments": 5,
     "requirements": 41,
     "research": 10
   },
@@ -2610,7 +2610,148 @@
       "verified_at": "2026-12-04"
     }
   ],
-  "assessments": [],
+  "assessments": [
+    {
+      "id": "starter-ehrbase-lhr",
+      "software_id": "ehrbase",
+      "software_version": null,
+      "block_id": "lhr",
+      "specification": {
+        "name": "openEHR Reference Model",
+        "version": "1.1.0",
+        "url": "https://specifications.openehr.org/releases/RM/latest/"
+      },
+      "evidence_type": "unknown",
+      "assessment_type": "proposed-test",
+      "assessor": null,
+      "assessment_date": null,
+      "requirements": [],
+      "requirement_ids": [
+        "OCC-LHR-R001"
+      ],
+      "test_method": "Store a synthetic openEHR composition, read it back, and verify version, provenance and audit information in a clean environment.",
+      "result": "not-tested",
+      "artifacts": [],
+      "limitations": [
+        "No environment, synthetic fixture, assessor or acceptance date has been agreed.",
+        "No OCC test has been executed and no conformance claim is made."
+      ],
+      "source_report_url": null,
+      "assessor_independence": "unknown"
+    },
+    {
+      "id": "starter-snowstorm-terminology",
+      "software_id": "snowstorm",
+      "software_version": null,
+      "block_id": "terminology",
+      "specification": {
+        "name": "HL7 FHIR terminology service",
+        "version": "R4",
+        "url": "https://hl7.org/fhir/R4/terminology-service.html"
+      },
+      "evidence_type": "unknown",
+      "assessment_type": "proposed-test",
+      "assessor": null,
+      "assessment_date": null,
+      "requirements": [],
+      "requirement_ids": [
+        "OCC-TERMINOLOGY-R002"
+      ],
+      "test_method": "Resolve a synthetic SNOMED CT concept through the FHIR terminology interface and verify the code system, edition or version and display are retained.",
+      "result": "not-tested",
+      "artifacts": [],
+      "limitations": [
+        "Requires a licensed SNOMED CT edition and an agreed synthetic fixture.",
+        "No OCC test has been executed and no conformance claim is made."
+      ],
+      "source_report_url": null,
+      "assessor_independence": "unknown"
+    },
+    {
+      "id": "starter-hapi-fhir-exchange",
+      "software_id": "hapi-fhir",
+      "software_version": null,
+      "block_id": "exchange",
+      "specification": {
+        "name": "HL7 FHIR",
+        "version": "R4",
+        "url": "https://hl7.org/fhir/R4/"
+      },
+      "evidence_type": "unknown",
+      "assessment_type": "proposed-test",
+      "assessor": null,
+      "assessment_date": null,
+      "requirements": [],
+      "requirement_ids": [
+        "OCC-EXCHANGE-R001"
+      ],
+      "test_method": "Exchange a synthetic FHIR bundle against a declared profile and record validation results, mapping limitations and any rejected resources.",
+      "result": "not-tested",
+      "artifacts": [],
+      "limitations": [
+        "No versioned profile, synthetic bundle or receiving organisation has been agreed.",
+        "No OCC test has been executed and no conformance claim is made."
+      ],
+      "source_report_url": null,
+      "assessor_independence": "unknown"
+    },
+    {
+      "id": "starter-opencr-registry",
+      "software_id": "opencr",
+      "software_version": null,
+      "block_id": "registry",
+      "specification": {
+        "name": "OpenCR client registry documentation",
+        "version": null,
+        "url": "https://intrahealth.github.io/client-registry/"
+      },
+      "evidence_type": "unknown",
+      "assessment_type": "proposed-test",
+      "assessor": null,
+      "assessment_date": null,
+      "requirements": [],
+      "requirement_ids": [
+        "OCC-REGISTRY-R001"
+      ],
+      "test_method": "Submit synthetic duplicate and conflicting clients, then verify unresolved matches, merges and corrections are auditable and reversible.",
+      "result": "not-tested",
+      "artifacts": [],
+      "limitations": [
+        "No synthetic client set, matching thresholds or assessor has been agreed.",
+        "No OCC test has been executed and no conformance claim is made."
+      ],
+      "source_report_url": null,
+      "assessor_independence": "unknown"
+    },
+    {
+      "id": "starter-x-road-mediator",
+      "software_id": "x-road",
+      "software_version": null,
+      "block_id": "govstack-information-mediator",
+      "specification": {
+        "name": "GovStack Information Mediator",
+        "version": null,
+        "url": "https://specs.govstack.global/information-mediator"
+      },
+      "evidence_type": "unknown",
+      "assessment_type": "proposed-test",
+      "assessor": null,
+      "assessment_date": null,
+      "requirements": [],
+      "requirement_ids": [
+        "OCC-GOVSTACK-INFORMATION-MEDIATOR-R001"
+      ],
+      "test_method": "Send a synthetic authorized clinical exchange through the mediator, then attempt an out-of-purpose request and verify rejection, provenance and audit records.",
+      "result": "not-tested",
+      "artifacts": [],
+      "limitations": [
+        "No mediator deployment, member organisations or synthetic clinical payload has been agreed.",
+        "No OCC test has been executed and no conformance claim is made."
+      ],
+      "source_report_url": null,
+      "assessor_independence": "unknown"
+    }
+  ],
   "software": [
     {
       "schema_version": "1.0",

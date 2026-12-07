@@ -212,7 +212,7 @@ def build_knowledge():
     vocabulary = load('vocabulary.json')
     docs = build_documents()
     nodes, edges, missing = build_relationships(docs)
-    counts = {}
+    counts = {'assessments': len(load('assessments.json').get('items', []))}
     for d in docs:
         counts[d['collection']] = counts.get(d['collection'], 0) + 1
     review = {}
@@ -226,7 +226,7 @@ def build_knowledge():
         'generated_from': ['data/blocks.json', 'data/journeys.json', 'data/research.json',
                            'data/requirements.json', 'data/gaps.json', 'data/software.json',
                            'data/software-health.json', 'data/dpg-status.json', 'data/ohs-status.json',
-                           'data/vocabulary.json'],
+                           'data/assessments.json', 'data/vocabulary.json'],
         'counts': counts,
         'relationships': len(edges),
         'review_status': review,

@@ -2,7 +2,7 @@
   "manifest": {
     "schema_version": "1.0",
     "snapshot": "2026-12-07",
-    "source_commit": "27cd31f",
+    "source_commit": "1fbc9de",
     "generated_from": [
       "data/blocks.json",
       "data/journeys.json",
@@ -13,9 +13,11 @@
       "data/software-health.json",
       "data/dpg-status.json",
       "data/ohs-status.json",
+      "data/assessments.json",
       "data/vocabulary.json"
     ],
     "counts": {
+      "assessments": 5,
       "blocks": 30,
       "journeys": 14,
       "research": 10,
