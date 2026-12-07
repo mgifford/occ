@@ -222,6 +222,17 @@
 /* Manual dark theme overrides the OS preference. */
 :root[data-theme="dark"] .tag.dpg{ background:#2f4a1f; border-color:#9ab86a; color:#e8f0ed; }
 
+/* Open Health Stack Foundation software (OHS) and its AI Commons pillar (AIC). */
+.tag.ohs { background:#dbe9fb; border-color:#4b78b4; color:#142f39; font-weight:750; }
+.tag.aic { background:#f1e4fb; border-color:#8a5bb0; color:#142f39; font-weight:750; }
+.tag.aic abbr { text-decoration: underline dotted; cursor: help; }
+@media (prefers-color-scheme: dark) {
+:root:not([data-theme="light"]) .tag.ohs{ background:#1d3350; border-color:#86abdc; color:#e8f0ed; }
+:root:not([data-theme="light"]) .tag.aic{ background:#3a2450; border-color:#b894d9; color:#f1e8f7; }
+}
+:root[data-theme="dark"] .tag.ohs{ background:#1d3350; border-color:#86abdc; color:#e8f0ed; }
+:root[data-theme="dark"] .tag.aic{ background:#3a2450; border-color:#b894d9; color:#f1e8f7; }
+
 
 /* Three-state theme selector: system, light, dark. */
 #theme-selector{display:inline-flex;gap:2px;border:1px solid var(--line);border-radius:8px;padding:2px;background:var(--white)}
@@ -242,9 +253,18 @@
 pre{max-width:100%;white-space:pre-wrap;overflow-wrap:anywhere}
 pre code,code{overflow-wrap:anywhere}
 
-a.tag.dpg { text-decoration: none; }
-a.tag.dpg:hover { text-decoration: underline; }
-a.tag.dpg:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
+a.tag.dpg, a.tag.ohs { text-decoration: none; }
+a.tag.dpg:hover, a.tag.ohs:hover { text-decoration: underline; }
+a.tag.dpg:focus-visible, a.tag.ohs:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
+
+/* Open Health Stack Foundation software (OHS) and its AI Commons pillar (AIC). */
+.tag.ohs { background: #dbe9fb; border-color: #4b78b4; color: #142f39; font-weight: 750; }
+.tag.aic { background: #f1e4fb; border-color: #8a5bb0; color: #142f39; font-weight: 750; }
+.tag.aic abbr { text-decoration: underline dotted; cursor: help; }
+:root:not([data-theme="light"]) .tag.ohs { background: #1d3350; border-color: #86abdc; color: #e8f0ed; }
+:root:not([data-theme="light"]) .tag.aic { background: #3a2450; border-color: #b894d9; color: #f1e8f7; }
+:root[data-theme="dark"] .tag.ohs { background: #1d3350; border-color: #86abdc; color: #e8f0ed; }
+:root[data-theme="dark"] .tag.aic { background: #3a2450; border-color: #b894d9; color: #f1e8f7; }
 
 /* Software catalogue card and reusable Community Health component. */
 .software-catalogue-grid { grid-template-columns: 1fr; }
@@ -264,7 +284,7 @@ a.tag.dpg:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; 
 .software-card .software-details { min-inline-size: 0; margin: 0; padding: 0; border: 0; }
 .software-details a { overflow-wrap: anywhere; }
 .software-details h4:not(:first-child) { margin-block-start: 1rem; }
-.software-dpg { margin-block: .5rem .75rem; font-size: .9rem; }
+.software-dpg, .software-ohs { margin-block: .5rem .75rem; font-size: .9rem; }
 .community-health { box-sizing: border-box; inline-size: 100%; max-inline-size: 23rem; min-inline-size: 0; justify-self: end; align-self: end; color: var(--ink); background: var(--white); border: 2px solid currentColor; border-radius: .5rem; padding: .75rem; font-size: .875rem; line-height: 1.45; }
 .software-card .community-health-title { margin: 0; padding-block-end: .45rem; color: inherit; font-size: 1.2rem; font-weight: 850; letter-spacing: -.025em; line-height: 1.2; text-transform: none; border-block-end: .45rem solid currentColor; }
 .community-health-score { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: .35rem; padding-block: .6rem; border-block-end: .3rem solid currentColor; }

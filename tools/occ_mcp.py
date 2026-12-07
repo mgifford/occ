@@ -23,6 +23,7 @@ GAPS = load('gaps.json').get('items', [])
 RESEARCH = load('research.json').get('items', [])
 HEALTH = load('software-health.json').get('items', [])
 DPG = load('dpg-status.json').get('items', [])
+OHS = load('ohs-status.json').get('items', [])
 
 TOOLS = [
     {'name': 'search', 'description': 'Search OCC blocks, software, requirements, gaps and research. Use for discovery; then call a get_* tool for detail.',
@@ -33,7 +34,7 @@ TOOLS = [
          'required': ['query']}},
     {'name': 'get_block', 'description': 'Get one OCC building block by id, including purpose, contract, requirements and software.',
      'inputSchema': {'type': 'object', 'properties': {'id': {'type': 'string'}}, 'required': ['id']}},
-    {'name': 'get_software', 'description': 'Get one software record by id, including licence, repositories, standards, limitations and DPG/health status.',
+    {'name': 'get_software', 'description': 'Get one software record by id, including licence, repositories, standards, limitations and DPG, Open Health Stack (OHS/AIC) and health status.',
      'inputSchema': {'type': 'object', 'properties': {'id': {'type': 'string'}}, 'required': ['id']}},
     {'name': 'list_requirements', 'description': 'List normative/informative requirements, optionally filtered by block id. Use when checking what OCC requires.',
      'inputSchema': {'type': 'object', 'properties': {'block_id': {'type': 'string'}}}},
@@ -55,6 +56,7 @@ RESOURCES = {
     'occ://research': ('research.json', 'Patient-experience research', 'application/json'),
     'occ://software-health': ('software-health.json', 'Health snapshot', 'application/json'),
     'occ://dpg-status': ('dpg-status.json', 'DPG registry status', 'application/json'),
+    'occ://ohs-status': ('ohs-status.json', 'Open Health Stack Foundation status (OHS, AIC)', 'application/json'),
     'occ://summary': (None, 'OCC summary', 'application/json'),
 }
 
@@ -103,7 +105,8 @@ def call(name, args):
         item = find(SOFTWARE, args.get('id'))
         if not item: raise ValueError('unknown software id')
         return {'software': item, 'health': find(HEALTH, item['id']) and next((h for h in HEALTH if h['software_id'] == item['id']), None),
-                'dpg': next((d for d in DPG if d['software_id'] == item['id']), None)}
+                'dpg': next((d for d in DPG if d['software_id'] == item['id']), None),
+                'ohs': next((o for o in OHS if o['software_id'] == item['id']), None)}
     if name == 'list_requirements':
         return [r for r in REQUIREMENTS if not args.get('block_id') or r.get('block_id') == args['block_id']]
     if name == 'list_gaps':

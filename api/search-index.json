@@ -3357,11 +3357,11 @@
       "url": "software.html#ohs-player",
       "fields": {
         "summary": "FHIR-oriented reference toolkit with offline capabilities; mappings and configuration work needed.",
-        "limitations": "Licence not verified from an upstream licence file at snapshot. OCC conformance has not been evaluated.",
+        "limitations": "Licence not verified from an upstream licence file at snapshot. The Apache-2.0 expression was recorded for ohs-player. GitHub detects Apache-2.0 for the three reference apps (client app, web portal, backend); their licence files were not read. OCC conformance has not been evaluated.",
         "licensing": "open-source Apache-2.0 https://github.com/ohs-foundation/ohs-player upstream project 2026-12-04 ",
         "kind": "application",
-        "repositories": "https://github.com/ohs-foundation/ohs-player primary-source",
-        "sources": "https://docs.ohs.foundation/ohs-player/architecture/ candidate-source https://github.com/ohs-foundation/ohs-player upstream-repository",
+        "repositories": "https://github.com/ohs-foundation/ohs-player primary-source https://github.com/ohs-foundation/player-reference reference-client-app https://github.com/ohs-foundation/ohs-player-reference-web-portal reference-web-portal https://github.com/ohs-foundation/ohs-player-reference-backend reference-backend",
+        "sources": "https://docs.ohs.foundation/ohs-player/architecture/ candidate-source https://github.com/ohs-foundation/ohs-player upstream-repository https://ohs.foundation/projects#toolkit foundation-project-list",
         "status": "pending",
         "id": "ohs-player",
         "record_id": "software:ohs-player"
@@ -3759,7 +3759,7 @@
   "vocabulary": {
     "schema_version": "1.0",
     "status": "draft",
-    "updated": "2026-12-05",
+    "updated": "2026-12-06",
     "notes": "Search expansion only. Related concepts are not equivalent. openEHR, FHIR and SNOMED CT have different roles and must never be treated as interchangeable.",
     "concepts": [
       {
@@ -4030,6 +4030,8 @@
       "FHIR": "Fast Healthcare Interoperability Resources",
       "HL7": "Health Level Seven",
       "DPG": "digital public good",
+      "OHS": "Open Health Stack",
+      "AIC": "AI Commons",
       "MCP": "Model Context Protocol",
       "WCAG": "Web Content Accessibility Guidelines",
       "OCAP": "ownership control access possession",

@@ -1,0 +1,956 @@
+{
+  "schema_version": "1.0",
+  "checked_at": "2026-12-07",
+  "source": "https://ohs.foundation/projects",
+  "github_org": "https://github.com/ohs-foundation",
+  "note": "Matched by repository URL (moved repositories followed) or an ohs.foundation website. OHS is affiliation with the foundation, not an assessment; AIC marks its AI Commons pillar. Not found does not prove the project has no OHS components.",
+  "pillars": [
+    {
+      "id": "fhir-foundations",
+      "name": "FHIR Foundations",
+      "flags": [
+        "OHS"
+      ]
+    },
+    {
+      "id": "ohs-player",
+      "name": "OHS Player",
+      "flags": [
+        "OHS"
+      ]
+    },
+    {
+      "id": "ai-commons",
+      "name": "AI Commons",
+      "flags": [
+        "OHS",
+        "AIC"
+      ]
+    },
+    {
+      "id": "labs",
+      "name": "OHS Labs",
+      "flags": [
+        "OHS"
+      ]
+    }
+  ],
+  "items": [
+    {
+      "software_id": "apache-fineract",
+      "status": "not-found",
+      "matched_by": null
+    },
+    {
+      "software_id": "apache-kafka",
+      "status": "not-found",
+      "matched_by": null
+    },
+    {
+      "software_id": "archie",
+      "status": "not-found",
+      "matched_by": null
+    },
+    {
+      "software_id": "authentik",
+      "status": "not-found",
+      "matched_by": null
+    },
+    {
+      "software_id": "baserow",
+      "status": "not-found",
+      "matched_by": null
+    },
+    {
+      "software_id": "cabolabs-ehrserver",
+      "status": "not-found",
+      "matched_by": null
+    },
+    {
+      "software_id": "community-health-toolkit",
+      "status": "not-found",
+      "matched_by": null
+    },
+    {
+      "software_id": "cql-engine",
+      "status": "not-found",
+      "matched_by": null
+    },
+    {
+      "software_id": "datashield",
+      "status": "not-found",
+      "matched_by": null
+    },
+    {
+      "software_id": "dhis2",
+      "status": "not-found",
+      "matched_by": null
+    },
+    {
+      "software_id": "diia-engine",
+      "status": "not-found",
+      "matched_by": null
+    },
+    {
+      "software_id": "ehrbase",
+      "status": "not-found",
+      "matched_by": null
+    },
+    {
+      "software_id": "ferroehr",
+      "status": "not-found",
+      "matched_by": null
+    },
+    {
+      "software_id": "fhir-bridge",
+      "status": "not-found",
+      "matched_by": null
+    },
+    {
+      "software_id": "fhir-ig-publisher",
+      "status": "not-found",
+      "matched_by": null
+    },
+    {
+      "software_id": "flowable",
+      "status": "not-found",
+      "matched_by": null
+    },
+    {
+      "software_id": "geoserver",
+      "status": "not-found",
+      "matched_by": null
+    },
+    {
+      "software_id": "gofr",
+      "status": "not-found",
+      "matched_by": null
+    },
+    {
+      "software_id": "hapi-fhir",
+      "status": "not-found",
+      "matched_by": null
+    },
+    {
+      "software_id": "igrant-io",
+      "status": "not-found",
+      "matched_by": null
+    },
+    {
+      "software_id": "ihris",
+      "status": "not-found",
+      "matched_by": null
+    },
+    {
+      "software_id": "joget",
+      "status": "not-found",
+      "matched_by": null
+    },
+    {
+      "software_id": "keycloak",
+      "status": "not-found",
+      "matched_by": null
+    },
+    {
+      "software_id": "lhc-forms",
+      "status": "not-found",
+      "matched_by": null
+    },
+    {
+      "software_id": "llama-cpp",
+      "status": "not-found",
+      "matched_by": null
+    },
+    {
+      "software_id": "localai",
+      "status": "not-found",
+      "matched_by": null
+    },
+    {
+      "software_id": "medblocks-ui",
+      "status": "not-found",
+      "matched_by": null
+    },
+    {
+      "software_id": "medplum",
+      "status": "not-found",
+      "matched_by": null
+    },
+    {
+      "software_id": "mosip",
+      "status": "not-found",
+      "matched_by": null
+    },
+    {
+      "software_id": "msupply",
+      "status": "not-found",
+      "matched_by": null
+    },
+    {
+      "software_id": "ohs-fhir-foundations",
+      "status": "ohs",
+      "matched_by": "website",
+      "flags": [
+        "OHS"
+      ],
+      "pillars": [
+        "fhir-foundations"
+      ],
+      "ohs_url": "https://ohs.foundation/projects#core",
+      "repositories": []
+    },
+    {
+      "software_id": "ohs-player",
+      "status": "ohs",
+      "matched_by": "repository",
+      "flags": [
+        "OHS"
+      ],
+      "pillars": [
+        "ohs-player"
+      ],
+      "ohs_url": "https://ohs.foundation/projects#toolkit",
+      "repositories": [
+        "ohs-foundation/ohs-player",
+        "ohs-foundation/ohs-player-reference-backend",
+        "ohs-foundation/ohs-player-reference-web-portal",
+        "ohs-foundation/player-reference"
+      ]
+    },
+    {
+      "software_id": "open-concept-lab",
+      "status": "not-found",
+      "matched_by": null
+    },
+    {
+      "software_id": "open-policy-agent",
+      "status": "not-found",
+      "matched_by": null
+    },
+    {
+      "software_id": "opencr",
+      "status": "not-found",
+      "matched_by": null
+    },
+    {
+      "software_id": "openehr-ckm-mirror",
+      "status": "not-found",
+      "matched_by": null
+    },
+    {
+      "software_id": "openfhir",
+      "status": "not-found",
+      "matched_by": null
+    },
+    {
+      "software_id": "openimis",
+      "status": "not-found",
+      "matched_by": null
+    },
+    {
+      "software_id": "openlmis",
+      "status": "not-found",
+      "matched_by": null
+    },
+    {
+      "software_id": "openspp",
+      "status": "not-found",
+      "matched_by": null
+    },
+    {
+      "software_id": "prozorro-sale",
+      "status": "not-found",
+      "matched_by": null
+    },
+    {
+      "software_id": "qgis",
+      "status": "not-found",
+      "matched_by": null
+    },
+    {
+      "software_id": "snowstorm",
+      "status": "not-found",
+      "matched_by": null
+    },
+    {
+      "software_id": "sormas",
+      "status": "not-found",
+      "matched_by": null
+    },
+    {
+      "software_id": "sovereign-cloud-stack",
+      "status": "not-found",
+      "matched_by": null
+    },
+    {
+      "software_id": "vllm",
+      "status": "not-found",
+      "matched_by": null
+    },
+    {
+      "software_id": "x-road",
+      "status": "not-found",
+      "matched_by": null
+    }
+  ],
+  "foundation_tools": [
+    {
+      "name": "kotlin-fhir",
+      "kind": "Core Library",
+      "status": "Active",
+      "pillar": "fhir-foundations",
+      "url": "https://ohs.foundation/projects#core",
+      "repositories": [
+        "ohs-foundation/kotlin-fhir"
+      ],
+      "in_catalogue": [
+        "ohs-fhir-foundations"
+      ]
+    },
+    {
+      "name": "kotlin-fhirpath",
+      "kind": "Core Library",
+      "status": "Active",
+      "pillar": "fhir-foundations",
+      "url": "https://ohs.foundation/projects#core",
+      "repositories": [
+        "ohs-foundation/kotlin-fhirpath"
+      ],
+      "in_catalogue": [
+        "ohs-fhir-foundations"
+      ]
+    },
+    {
+      "name": "Kotlin Multiplatform FHIR SDK",
+      "kind": "SDK",
+      "status": "Active",
+      "pillar": "fhir-foundations",
+      "url": "https://ohs.foundation/projects#core",
+      "repositories": [
+        "ohs-foundation/kotlin-fhir-data-capture",
+        "ohs-foundation/kotlin-fhir-engine",
+        "ohs-foundation/kotlin-fhir-workflow"
+      ],
+      "in_catalogue": [
+        "ohs-fhir-foundations"
+      ]
+    },
+    {
+      "name": "Android FHIR SDK",
+      "kind": "SDK",
+      "status": "Maintenance",
+      "pillar": "fhir-foundations",
+      "url": "https://ohs.foundation/projects#core",
+      "repositories": [
+        "ohs-foundation/android-fhir"
+      ],
+      "in_catalogue": [
+        "ohs-fhir-foundations"
+      ]
+    },
+    {
+      "name": "FHIR Info Gateway",
+      "kind": "Gateway",
+      "status": "Active",
+      "pillar": "fhir-foundations",
+      "url": "https://ohs.foundation/projects#core",
+      "repositories": [
+        "ohs-foundation/fhir-gateway"
+      ],
+      "in_catalogue": [
+        "ohs-fhir-foundations"
+      ]
+    },
+    {
+      "name": "FHIR Analytics",
+      "kind": "Analytics",
+      "status": "Active",
+      "pillar": "fhir-foundations",
+      "url": "https://ohs.foundation/projects#core",
+      "repositories": [
+        "ohs-foundation/fhir-data-pipes"
+      ],
+      "in_catalogue": [
+        "ohs-fhir-foundations"
+      ]
+    },
+    {
+      "name": "OHS Player",
+      "kind": "Runtime",
+      "status": "Active",
+      "pillar": "ohs-player",
+      "url": "https://ohs.foundation/projects#toolkit",
+      "repositories": [
+        "ohs-foundation/ohs-player"
+      ],
+      "in_catalogue": [
+        "ohs-player"
+      ]
+    },
+    {
+      "name": "Reference Client App",
+      "kind": "Mobile",
+      "status": "Active",
+      "pillar": "ohs-player",
+      "url": "https://ohs.foundation/projects#toolkit",
+      "repositories": [
+        "ohs-foundation/player-reference"
+      ],
+      "in_catalogue": [
+        "ohs-player"
+      ]
+    },
+    {
+      "name": "Reference Web Portal",
+      "kind": "Web",
+      "status": "Active",
+      "pillar": "ohs-player",
+      "url": "https://ohs.foundation/projects#toolkit",
+      "repositories": [
+        "ohs-foundation/ohs-player-reference-web-portal"
+      ],
+      "in_catalogue": [
+        "ohs-player"
+      ]
+    },
+    {
+      "name": "Reference Backend",
+      "kind": "Backend",
+      "status": "Active",
+      "pillar": "ohs-player",
+      "url": "https://ohs.foundation/projects#toolkit",
+      "repositories": [
+        "ohs-foundation/ohs-player-reference-backend"
+      ],
+      "in_catalogue": [
+        "ohs-player"
+      ]
+    },
+    {
+      "name": "Verifiable AI · WHO",
+      "kind": "WHO",
+      "status": "Active",
+      "pillar": "ai-commons",
+      "url": "https://ohs.foundation/projects#ai",
+      "repositories": [],
+      "in_catalogue": []
+    },
+    {
+      "name": "Evals & Benchmarks",
+      "kind": "Evals",
+      "status": "Active",
+      "pillar": "ai-commons",
+      "url": "https://ohs.foundation/projects#ai",
+      "repositories": [],
+      "in_catalogue": []
+    },
+    {
+      "name": "Health MCPs",
+      "kind": "MCP",
+      "status": "Proposed",
+      "pillar": "ai-commons",
+      "url": "https://ohs.foundation/projects#ai",
+      "repositories": [],
+      "in_catalogue": []
+    }
+  ],
+  "repositories": [
+    {
+      "repository": "ohs-foundation/android-fhir",
+      "url": "https://github.com/ohs-foundation/android-fhir",
+      "topics": [
+        "android",
+        "android-fhir-sdk",
+        "clinical-decision-support",
+        "digital-health",
+        "digital-public-goods",
+        "fhir",
+        "fhir-client",
+        "global-health",
+        "healthcare",
+        "hl7-fhir",
+        "interoperability",
+        "kotlin",
+        "kotlin-android",
+        "kotlin-library",
+        "offline-first",
+        "ohs",
+        "ohs-fhir-foundations",
+        "open-health-stack",
+        "sdk",
+        "structured-data-capture"
+      ],
+      "archived": false,
+      "pillars": [
+        "fhir-foundations"
+      ],
+      "flags": [
+        "OHS"
+      ]
+    },
+    {
+      "repository": "ohs-foundation/fhir-app-examples",
+      "url": "https://github.com/ohs-foundation/fhir-app-examples",
+      "topics": [
+        "digital-health",
+        "examples",
+        "fhir",
+        "global-health",
+        "healthcare",
+        "hl7-fhir",
+        "interoperability",
+        "ohs",
+        "ohs-player",
+        "open-health-stack",
+        "reference-implementation",
+        "sample-code"
+      ],
+      "archived": false,
+      "pillars": [
+        "ohs-player"
+      ],
+      "flags": [
+        "OHS"
+      ]
+    },
+    {
+      "repository": "ohs-foundation/fhir-data-pipes",
+      "url": "https://github.com/ohs-foundation/fhir-data-pipes",
+      "topics": [
+        "analytics",
+        "apache-beam",
+        "data-pipeline",
+        "digital-health",
+        "etl",
+        "fhir-store",
+        "global-health",
+        "hl7-fhir",
+        "interoperability",
+        "java",
+        "ohs",
+        "ohs-fhir-foundations",
+        "open-health-stack",
+        "parquet",
+        "sql-on-fhir",
+        "sql-on-fhir-v2"
+      ],
+      "archived": false,
+      "pillars": [
+        "fhir-foundations"
+      ],
+      "flags": [
+        "OHS"
+      ]
+    },
+    {
+      "repository": "ohs-foundation/fhir-gateway",
+      "url": "https://github.com/ohs-foundation/fhir-gateway",
+      "topics": [
+        "access-control",
+        "digital-health",
+        "fhir",
+        "global-health",
+        "healthcare",
+        "hl7-fhir",
+        "interoperability",
+        "java",
+        "ohs",
+        "ohs-fhir-foundations",
+        "open-health-stack",
+        "privacy",
+        "reverse-proxy",
+        "security"
+      ],
+      "archived": false,
+      "pillars": [
+        "fhir-foundations"
+      ],
+      "flags": [
+        "OHS"
+      ]
+    },
+    {
+      "repository": "ohs-foundation/fhir-pipes-rs",
+      "url": "https://github.com/ohs-foundation/fhir-pipes-rs",
+      "topics": [
+        "analytics",
+        "duckdb",
+        "fhir",
+        "ohs-labs",
+        "rust"
+      ],
+      "archived": false,
+      "pillars": [
+        "labs"
+      ],
+      "flags": [
+        "OHS"
+      ]
+    },
+    {
+      "repository": "ohs-foundation/kotlin-fhir",
+      "url": "https://github.com/ohs-foundation/kotlin-fhir",
+      "topics": [
+        "data-model",
+        "digital-health",
+        "healthcare",
+        "hl7-fhir",
+        "interoperability",
+        "kmp-fhir-sdk",
+        "kotlin",
+        "kotlin-multiplatform",
+        "ohs",
+        "ohs-fhir-foundations"
+      ],
+      "archived": false,
+      "pillars": [
+        "fhir-foundations"
+      ],
+      "flags": [
+        "OHS"
+      ]
+    },
+    {
+      "repository": "ohs-foundation/kotlin-fhir-data-capture",
+      "url": "https://github.com/ohs-foundation/kotlin-fhir-data-capture",
+      "topics": [
+        "digital-health",
+        "fhir",
+        "forms",
+        "global-health",
+        "healthcare",
+        "hl7-fhir",
+        "interoperability",
+        "kmp-fhir-sdk",
+        "kotlin",
+        "kotlin-multiplatform",
+        "ohs-fhir-foundations",
+        "open-health-stack",
+        "structured-data-capture"
+      ],
+      "archived": false,
+      "pillars": [
+        "fhir-foundations"
+      ],
+      "flags": [
+        "OHS"
+      ]
+    },
+    {
+      "repository": "ohs-foundation/kotlin-fhir-engine",
+      "url": "https://github.com/ohs-foundation/kotlin-fhir-engine",
+      "topics": [
+        "database",
+        "digital-health",
+        "fhir",
+        "global-health",
+        "healthcare",
+        "interoperability",
+        "kmp-fhir-sdk",
+        "kotlin",
+        "kotlin-multiplatform",
+        "offline-first",
+        "ohs",
+        "ohs-fhir-foundations",
+        "open-health-stack",
+        "sync"
+      ],
+      "archived": false,
+      "pillars": [
+        "fhir-foundations"
+      ],
+      "flags": [
+        "OHS"
+      ]
+    },
+    {
+      "repository": "ohs-foundation/kotlin-fhir-knowledge",
+      "url": "https://github.com/ohs-foundation/kotlin-fhir-knowledge",
+      "topics": [],
+      "archived": false,
+      "pillars": [],
+      "flags": [
+        "OHS"
+      ]
+    },
+    {
+      "repository": "ohs-foundation/kotlin-fhir-workflow",
+      "url": "https://github.com/ohs-foundation/kotlin-fhir-workflow",
+      "topics": [
+        "digital-health",
+        "fhir",
+        "kmp-fhir-sdk",
+        "kotlin-multiplatform",
+        "ohs",
+        "ohs-fhir-foundations",
+        "open-health-stack",
+        "workflow"
+      ],
+      "archived": false,
+      "pillars": [
+        "fhir-foundations"
+      ],
+      "flags": [
+        "OHS"
+      ]
+    },
+    {
+      "repository": "ohs-foundation/kotlin-fhirpath",
+      "url": "https://github.com/ohs-foundation/kotlin-fhirpath",
+      "topics": [
+        "digital-health",
+        "fhir",
+        "fhirpath",
+        "global-health",
+        "healthcare",
+        "hl7-fhir",
+        "interoperability",
+        "kotlin",
+        "kotlin-multiplatform",
+        "ohs",
+        "ohs-fhir-foundations",
+        "open-health-stack"
+      ],
+      "archived": false,
+      "pillars": [
+        "fhir-foundations"
+      ],
+      "flags": [
+        "OHS"
+      ]
+    },
+    {
+      "repository": "ohs-foundation/kotlin-fhirpath-server",
+      "url": "https://github.com/ohs-foundation/kotlin-fhirpath-server",
+      "topics": [],
+      "archived": false,
+      "pillars": [],
+      "flags": [
+        "OHS"
+      ]
+    },
+    {
+      "repository": "ohs-foundation/labs-ohs-agent",
+      "url": "https://github.com/ohs-foundation/labs-ohs-agent",
+      "topics": [
+        "agent-skills",
+        "ai-agents",
+        "benchmark",
+        "claude-code",
+        "coding-agents",
+        "digital-health",
+        "fhir",
+        "gemini",
+        "hl7",
+        "interoperability",
+        "kotlin",
+        "llm-evaluation",
+        "open-health-stack"
+      ],
+      "archived": false,
+      "pillars": [],
+      "flags": [
+        "OHS"
+      ]
+    },
+    {
+      "repository": "ohs-foundation/ohs-docs",
+      "url": "https://github.com/ohs-foundation/ohs-docs",
+      "topics": [
+        "docs",
+        "fhir",
+        "labs",
+        "ohs",
+        "ohs-player"
+      ],
+      "archived": false,
+      "pillars": [
+        "ohs-player"
+      ],
+      "flags": [
+        "OHS"
+      ]
+    },
+    {
+      "repository": "ohs-foundation/ohs-labs",
+      "url": "https://github.com/ohs-foundation/ohs-labs",
+      "topics": [
+        "ai-commons"
+      ],
+      "archived": false,
+      "pillars": [
+        "ai-commons"
+      ],
+      "flags": [
+        "OHS",
+        "AIC"
+      ]
+    },
+    {
+      "repository": "ohs-foundation/ohs-player",
+      "url": "https://github.com/ohs-foundation/ohs-player",
+      "topics": [
+        "digital-health",
+        "digital-public-goods",
+        "fhir",
+        "global-health",
+        "healthcare",
+        "hl7-fhir",
+        "interoperability",
+        "kotlin-multiplatform",
+        "ohs",
+        "ohs-player",
+        "open-health-stack",
+        "reference-implementation"
+      ],
+      "archived": false,
+      "pillars": [
+        "ohs-player"
+      ],
+      "flags": [
+        "OHS"
+      ]
+    },
+    {
+      "repository": "ohs-foundation/ohs-player-reference-backend",
+      "url": "https://github.com/ohs-foundation/ohs-player-reference-backend",
+      "topics": [],
+      "archived": false,
+      "pillars": [
+        "ohs-player"
+      ],
+      "flags": [
+        "OHS"
+      ]
+    },
+    {
+      "repository": "ohs-foundation/ohs-player-reference-infrastructure",
+      "url": "https://github.com/ohs-foundation/ohs-player-reference-infrastructure",
+      "topics": [
+        "containers",
+        "deployment",
+        "digital-health",
+        "docker",
+        "fhir",
+        "global-health",
+        "healthcare",
+        "infrastructure",
+        "ohs",
+        "ohs-player",
+        "open-health-stack"
+      ],
+      "archived": false,
+      "pillars": [
+        "ohs-player"
+      ],
+      "flags": [
+        "OHS"
+      ]
+    },
+    {
+      "repository": "ohs-foundation/ohs-player-reference-web-portal",
+      "url": "https://github.com/ohs-foundation/ohs-player-reference-web-portal",
+      "topics": [
+        "digital-health",
+        "fhir",
+        "global-health",
+        "healthcare",
+        "hl7-fhir",
+        "interoperability",
+        "ohs",
+        "ohs-player",
+        "open-health-stack",
+        "reference-implementation",
+        "web-portal"
+      ],
+      "archived": false,
+      "pillars": [
+        "ohs-player"
+      ],
+      "flags": [
+        "OHS"
+      ]
+    },
+    {
+      "repository": "ohs-foundation/player-client",
+      "url": "https://github.com/ohs-foundation/player-client",
+      "topics": [],
+      "archived": false,
+      "pillars": [],
+      "flags": [
+        "OHS"
+      ]
+    },
+    {
+      "repository": "ohs-foundation/player-reference",
+      "url": "https://github.com/ohs-foundation/player-reference",
+      "topics": [
+        "android",
+        "digital-health",
+        "fhir",
+        "global-health",
+        "healthcare",
+        "hl7-fhir",
+        "interoperability",
+        "ios",
+        "kotlin",
+        "kotlin-multiplatform",
+        "mobile",
+        "ohs",
+        "ohs-player",
+        "open-health-stack",
+        "reference-implementation"
+      ],
+      "archived": false,
+      "pillars": [
+        "ohs-player"
+      ],
+      "flags": [
+        "OHS"
+      ]
+    },
+    {
+      "repository": "ohs-foundation/player-reference-examples",
+      "url": "https://github.com/ohs-foundation/player-reference-examples",
+      "topics": [],
+      "archived": false,
+      "pillars": [],
+      "flags": [
+        "OHS"
+      ]
+    },
+    {
+      "repository": "ohs-foundation/player-reference-ig",
+      "url": "https://github.com/ohs-foundation/player-reference-ig",
+      "topics": [],
+      "archived": false,
+      "pillars": [],
+      "flags": [
+        "OHS"
+      ]
+    },
+    {
+      "repository": "ohs-foundation/smart-trust-demo-impl",
+      "url": "https://github.com/ohs-foundation/smart-trust-demo-impl",
+      "topics": [],
+      "archived": false,
+      "pillars": [],
+      "flags": [
+        "OHS"
+      ]
+    },
+    {
+      "repository": "ohs-foundation/technical-docs",
+      "url": "https://github.com/ohs-foundation/technical-docs",
+      "topics": [],
+      "archived": false,
+      "pillars": [],
+      "flags": [
+        "OHS"
+      ]
+    }
+  ],
+  "not_in_catalogue": [
+    "ohs-foundation/ohs-labs"
+  ]
+}

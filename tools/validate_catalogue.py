@@ -182,6 +182,30 @@ def validate():
         if d.get('status') == 'registered' and not d.get('dpg_url'):
             errors.append(f'dpg {sid}: registered without url')
 
+    # Open Health Stack Foundation flags (tools/ohs_snapshot.py): OHS, and AIC for its AI Commons pillar.
+    ohs = load('ohs-status.json')
+    ohs_pillars = {p.get('id') for p in ohs.get('pillars', [])}
+    ohs_ids = set()
+    for o in ohs.get('items', []):
+        sid = o.get('software_id')
+        if sid not in sw_ids: errors.append(f'ohs: software missing {sid}')
+        if sid in ohs_ids: errors.append(f'ohs: duplicate {sid}')
+        ohs_ids.add(sid)
+        flags = o.get('flags', [])
+        if o.get('status') not in {'ohs', 'not-found'}:
+            errors.append(f'ohs {sid}: status invalid')
+        if any(f not in {'OHS', 'AIC'} for f in flags):
+            errors.append(f'ohs {sid}: unknown flag in {flags}')
+        if o.get('status') == 'ohs':
+            if 'OHS' not in flags: errors.append(f'ohs {sid}: status ohs without the OHS flag')
+            if not URL.match(o.get('ohs_url') or ''): errors.append(f'ohs {sid}: ohs without url')
+        elif flags:
+            errors.append(f'ohs {sid}: flags on a record that is not OHS')
+        if 'AIC' in flags and 'ai-commons' not in o.get('pillars', []):
+            errors.append(f'ohs {sid}: AIC without the ai-commons pillar')
+        for pillar in o.get('pillars', []):
+            if pillar not in ohs_pillars: errors.append(f'ohs {sid}: unknown pillar {pillar}')
+
     research = load('research.json').get('items', [])
     research_ids = set()
     gap_ids = {g['id'] for g in gaps.get('items', [])}
