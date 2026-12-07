@@ -1,16 +1,21 @@
 # Open-source health snapshot
 
-Status: 2026-12-05. A scannable heuristic, not a certification or ranking.
+Status: snapshot 2026-12-05; scoring revised 2026-12-07. A scannable heuristic, not a certification or ranking.
 
 ## What it is
 
-A Community Health label, inspired by a food nutrition label, for each software record with a public GitHub repository:
+A Community Health label, inspired by a food nutrition label, for each software record with a public
+GitHub repository. It pulls out the community side of a record: contributors, last commit, stars, forks,
+`ACCESSIBILITY.md`, `SECURITY.md`, code of conduct, documentation and GitHub release downloads. Licence
+and homepage are part of the record itself, so the label neither shows nor scores them. It answers “what
+should I look at next?” before reading the full record.
 
-The generated table is sorted by snapshot score without JavaScript. Each sortable column has a
-header button with `aria-sort`, and missing values sort last regardless of direction. contributors, last
-commit, licence, code of conduct, `ACCESSIBILITY.md`, `SECURITY.md`, documentation, homepage, stars,
-forks, release-asset downloads and archived status. It answers “what should
-I look at next?” before reading the full record.
+These are facts that are quick to read from GitHub. They are clues, not a verdict: whether a lively
+community stands behind a project, with people answering questions, reviewing changes and deciding in the
+open, takes reading the project's own channels.
+
+The summary table on the software page is sorted by score without JavaScript. Each sortable column
+has a header button with `aria-sort`, and missing values sort last whichever the direction.
 
 The design follows the spirit of CHAOSS community health metrics — activity, community and governance
 signals — without claiming CHAOSS conformance. It is deliberately small and reproducible from GitHub
@@ -31,42 +36,76 @@ implying clinical or security approval. See `docs/software/dpg-status.md`.
 
 ## Score
 
+The score adds up the signals the label shows, out of 100. The points are the earlier weights with
+licence (15), homepage (4) and “not archived” (3) taken out, scaled to 100 and rounded to the nearest 5.
+`tools/health_snapshot.py` holds them in `SIGNALS` and writes them into `data/software-health.json`;
+the software page builds its method table from that file.
+
 | Signal | Points | Rule |
 | --- | --- | --- |
-| Licence | 15 | A detected SPDX licence, or the catalogue’s verified fallback |
+| Contributors | 20 | 10+ = 20, 3–9 = 12, 1–2 = 5 |
+| Last commit | 20 | ≤90 days = 20, ≤365 = 12, older = 4, counted from the day the snapshot was taken |
+| `ACCESSIBILITY.md` | 15 | Present at the repository root or in `.github/` |
+| `SECURITY.md` | 15 | Present at the repository root or in `.github/` |
+| Documentation | 10 | `docs/` or `documentation/` directory at the root, or a documentation URL in the record |
 | Code of conduct | 5 | GitHub community profile reports one |
-| `ACCESSIBILITY.md` | 10 | Present at the repository root or in `.github/` |
-| `SECURITY.md` | 10 | Present at the repository root or in `.github/` |
-| Contributors | 15 | 10+ = 15, 3–9 = 9, 1–2 = 4 |
-| Last commit | 15 | ≤90 days = 15, ≤365 = 9, older = 3 |
-| Documentation | 8 | `docs/` or `documentation/` directory, or a recorded docs URL |
-| Homepage | 4 | Repository or catalogue homepage present |
 | Stars | 5 | 500+ = 5, 50–499 = 3, 5–49 = 1 |
 | Forks | 5 | 100+ = 5, 10–99 = 3, 1–9 = 1 |
-| Not archived | 3 | Repository is active |
-| Release downloads | 5 | 1,000+ assets = 5, 100–999 = 3, 1–99 = 1 |
+| GitHub release downloads | 5 | Files attached to the 10 latest releases: 1,000+ = 5, 100–999 = 3, 1–99 = 1 |
 
-Bands: 75–100 **strong**, 50–74 **moderate**, 25–49 **limited**, below 25 **weak**, missing metadata
+Bands: 75–100 **strong**, 50–74 **moderate**, 25–49 **limited**, below 25 **weak**, not scored
 **unknown**.
+
+To change the points, edit `SIGNALS` and `score_parts()` together, then run
+`python3 tools/health_snapshot.py --rescore`: it recomputes every score from the stored facts without
+calling GitHub.
+
+## Archived repositories
+
+An archived GitHub repository is read-only: it accepts no commits, issues or pull requests. Its record is
+not scored. The software page lists it under “Archived upstream”, after the main catalogue, with an
+“archived” tag, and its label says why it has no score. The record stays visible until a reviewer decides
+whether to remove it, in line with the contribution guide's rule against silent removal.
+
+## Records without a single repository
+
+A record that groups several tools, each in its own repository, is not scored: no single repository
+speaks for it. The OHS FHIR foundations record groups six Open Health Stack tools kept in eight
+repositories (`data/ohs-status.json`, `foundation_tools`); its label says so.
+
+## How values are worded
+
+- **Unknown**: the fact could not be read. It scores zero.
+- **Not found**: the file was looked for where the rule says and is not there.
+- **No docs folder or link**: no `docs/` or `documentation/` folder at the root and no documentation URL in
+  the record. The project may still publish documentation elsewhere; adding its URL to the record fixes
+  this.
+- **None counted** (GitHub release downloads): no downloads of files attached to the latest GitHub
+  releases. Projects that publish through package registries, app stores, mirrors or their own website show
+  none, so this is not evidence of low use. From the next snapshot, **No release files** means the latest
+  releases have no attached files at all.
+- Counts are written out in full (2,702, not 2.7k), so no number hides in a tooltip.
 
 ## What it does not measure
 
 - Code quality, security, clinical suitability, conformance or community inclusiveness.
 - Bus factor, maintainer concentration, responsiveness or funding.
 - Whether documentation is accurate or accessible.
-- Projects without a GitHub repository; 2 of 47 records are unchecked and shown as “No public repo” or “Specification”.
+- Projects without a single GitHub repository. On 2026-12-07, 3 of 47 records are not scored: one archived,
+  one with no consolidated repository and one that groups several repositories.
 - Data completeness: a missing code of conduct or docs link lowers the score even when the project may
   have them elsewhere.
 
-Release downloads count GitHub release assets only; they are not package installs or real-world use.
+GitHub release downloads count files attached to the latest GitHub releases only; they are not package
+installs or real-world use.
 A high score is not an endorsement. A low score is not proof of abandonment; it may be missing metadata.
 
 ## Method
 
 `tools/health_snapshot.py` reads `data/software.json`, selects the first GitHub repository for each
 record, and queries the GitHub API for repository metadata, contributors (including anonymous), the
-latest commit, the community profile, root/`.github` file names and release assets. It writes
-`data/software-health.json`.
+latest commit, the community profile, root/`.github` file names and the files attached to the 10 latest
+releases (their download total and how many there are). It writes `data/software-health.json`.
 The site build reads that file only; **no network call happens during the build**.
 
 Refresh manually and commit the result. A token is optional: without one GitHub allows 60 requests/hour,
@@ -75,6 +114,7 @@ cleanly when the limit is reached and keeps previous results.
 
 ```zsh
 python3 tools/health_snapshot.py --limit 12 --resume   # repeat until complete
+python3 tools/health_snapshot.py --rescore             # recompute scores only, no network
 GITHUB_TOKEN=... python3 tools/health_snapshot.py      # or one authenticated run
 python3 tools/build.py
 python3 tools/validate_catalogue.py
@@ -86,8 +126,8 @@ Record the snapshot date on the software page. Do not present an old snapshot as
 ## CHAOSS alignment
 
 CHAOSS defines metrics across activity, community, diversity, evolution, risk and value. This snapshot
-uses a small subset — contributors and commit recency — and adds licence, code of conduct and
-documentation because they affect adoption and governance. It does not implement CHAOSS metrics
+uses a small subset — contributors and commit recency — and adds code of conduct, documentation,
+`ACCESSIBILITY.md` and `SECURITY.md` because they affect adoption and governance. It does not implement CHAOSS metrics
 formally; a future version should adopt the relevant metric definitions and document deviations.
 
 ## Scheduled refresh

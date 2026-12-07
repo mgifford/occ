@@ -62,11 +62,12 @@ def root_names(repo):
     return [x.get('name') for x in data if x.get('name')]
 
 def community(repo):
+    """The code of conduct's URL or name; False when GitHub reports none; None when unreadable."""
     data, _ = get(f'{API}/repos/{repo}/community/profile')
     if not isinstance(data, dict):
         return None
     coc = (data.get('files') or {}).get('code_of_conduct') or {}
-    return coc.get('html_url') or coc.get('name')
+    return coc.get('html_url') or coc.get('name') or False
 
 def project_files(repo):
     names = set(n.lower() for n in root_names(repo))
@@ -75,41 +76,85 @@ def project_files(repo):
         names.update(n.lower() for n in (x.get('name') for x in dot) if n)
     return names
 
-def release_downloads(repo):
-    data, _ = get(f'{API}/repos/{repo}/releases?per_page=10')
-    if not isinstance(data, list):
-        return None
-    return sum(int(a.get('download_count') or 0) for r in data for a in (r.get('assets') or []))
+RELEASES_READ = 10
 
-def score_parts(m):
+def release_downloads(repo):
+    """Downloads of, and number of, files attached to the latest GitHub releases."""
+    data, _ = get(f'{API}/repos/{repo}/releases?per_page={RELEASES_READ}')
+    if not isinstance(data, list):
+        return None, None
+    assets = [a for r in data for a in (r.get('assets') or [])]
+    return sum(int(a.get('download_count') or 0) for a in assets), len(assets)
+
+# The score covers community signals only: the ones the Community Health panel shows. Licence and
+# homepage are shown in the record itself and are not scored; an archived repository is not scored.
+# Points are the earlier weights scaled to 100 and rounded to the nearest 5.
+SIGNALS = [
+    {'key': 'contributors', 'label': 'Contributors', 'points': 20,
+     'rule': '10 or more = 20, 3–9 = 12, 1–2 = 5'},
+    {'key': 'recency', 'label': 'Last commit', 'points': 20,
+     'rule': 'Within 90 days = 20, within a year = 12, older = 4'},
+    {'key': 'accessibility', 'label': 'ACCESSIBILITY.md', 'points': 15,
+     'rule': 'At the repository root or in .github/'},
+    {'key': 'security', 'label': 'SECURITY.md', 'points': 15,
+     'rule': 'At the repository root or in .github/'},
+    {'key': 'docs', 'label': 'Documentation', 'points': 10,
+     'rule': 'A docs/ or documentation/ folder at the repository root, or a documentation link in the OCC record'},
+    {'key': 'code_of_conduct', 'label': 'Code of conduct', 'points': 5,
+     'rule': 'Reported by GitHub’s community profile'},
+    {'key': 'stars', 'label': 'Stars', 'points': 5, 'rule': '500 or more = 5, 50–499 = 3, 5–49 = 1'},
+    {'key': 'forks', 'label': 'Forks', 'points': 5, 'rule': '100 or more = 5, 10–99 = 3, 1–9 = 1'},
+    {'key': 'downloads', 'label': 'GitHub release downloads', 'points': 5,
+     'rule': f'Files attached to the {RELEASES_READ} latest GitHub releases: 1,000 or more = 5, 100–999 = 3, 1–99 = 1'},
+]
+assert sum(signal['points'] for signal in SIGNALS) == 100
+
+def score_parts(m, as_of=None):
+    """Points per signal. Commit age is counted from `as_of`, the day the facts were read."""
+    as_of = as_of or datetime.now(timezone.utc)
     parts = {}
-    parts['licence'] = 15 if m.get('license') else 0
-    parts['code_of_conduct'] = 5 if m.get('code_of_conduct') else 0
-    parts['accessibility'] = 10 if m.get('has_accessibility') else 0
-    parts['security'] = 10 if m.get('has_security') else 0
     c = m.get('contributors')
-    parts['contributors'] = (15 if c >= 10 else 9 if c >= 3 else 4 if c >= 1 else 0) if c is not None else 0
+    parts['contributors'] = (20 if c >= 10 else 12 if c >= 3 else 5 if c >= 1 else 0) if c is not None else 0
     parts['recency'] = 0
     d = m.get('last_commit')
     if d:
         try:
-            days = (datetime.now(timezone.utc) - datetime.fromisoformat(d.replace('Z', '+00:00'))).days
-            parts['recency'] = 15 if days <= 90 else 9 if days <= 365 else 3
+            days = (as_of - datetime.fromisoformat(d.replace('Z', '+00:00'))).days
+            parts['recency'] = 20 if days <= 90 else 12 if days <= 365 else 4
         except ValueError:
             pass
-    parts['docs'] = 8 if m.get('has_docs') else 0
-    parts['homepage'] = 4 if m.get('homepage') else 0
+    parts['accessibility'] = 15 if m.get('has_accessibility') else 0
+    parts['security'] = 15 if m.get('has_security') else 0
+    parts['docs'] = 10 if m.get('has_docs') else 0
+    parts['code_of_conduct'] = 5 if m.get('code_of_conduct') else 0
     stars = m.get('stars') or 0
     parts['stars'] = 5 if stars >= 500 else 3 if stars >= 50 else 1 if stars >= 5 else 0
     forks = m.get('forks') or 0
     parts['forks'] = 5 if forks >= 100 else 3 if forks >= 10 else 1 if forks >= 1 else 0
-    parts['archived'] = 3 if m.get('archived') is False else 0
     downloads = m.get('release_downloads') or 0
     parts['downloads'] = 5 if downloads >= 1000 else 3 if downloads >= 100 else 1 if downloads >= 1 else 0
     return parts
 
-def score(m):
-    return sum(score_parts(m).values())
+def checked_day(checked):
+    return datetime.strptime(checked, '%Y-%m-%d').replace(tzinfo=timezone.utc)
+
+def apply_score(entry):
+    """Score an entry from its metrics. An archived repository is read-only, so it is not scored."""
+    m = entry.get('metrics') or {}
+    if not m:
+        return entry
+    if m.get('archived'):
+        entry['score'] = None
+        entry['band'] = 'unknown'
+        entry.pop('score_parts', None)
+        entry['reason'] = 'archived'
+        return entry
+    parts = score_parts(m, checked_day(entry['checked_at']))
+    entry['score'] = sum(parts.values())
+    entry['score_parts'] = parts
+    entry['band'] = band(entry['score'])
+    entry.pop('reason', None)
+    return entry
 
 def band(s):
     if s is None: return 'unknown'
@@ -138,35 +183,59 @@ def collect(s, checked):
                 'has_security': 'security.md' in files,
                 'stars': meta.get('stargazers_count'),
                 'forks': meta.get('forks_count'),
-                'release_downloads': release_downloads(repo),
+                'release_downloads': None,
+                'release_assets': None,
                 'has_docs': has_docs,
                 'docs_url': docs_url,
                 'homepage': meta.get('homepage') or s.get('homepage'),
                 'archived': meta.get('archived'),
                 'default_branch': meta.get('default_branch'),
             }
+            m['release_downloads'], m['release_assets'] = release_downloads(repo)
             if not m['license'] or m['license'] == 'NOASSERTION':
                 fallback = s['licensing'].get('spdx_expression')
                 m['license'] = fallback if fallback and fallback != 'NOASSERTION' else None
             entry['metrics'] = m
-            entry['score'] = score(m)
-            entry['score_parts'] = score_parts(m)
-            entry['band'] = band(entry['score'])
+            apply_score(entry)
         else:
             entry['error'] = 'repository metadata unavailable'
     if not repo:
         entry['reason'] = ('specification-resource' if s.get('kind') == 'specification-resource'
                            else 'no-public-repository')
-    elif entry.get('score') is None:
+    elif entry.get('score') is None and not entry.get('reason'):
         entry['reason'] = 'metadata-unavailable'
     return entry
+
+METHOD = ('Community signals read from GitHub: contributors, last commit, ACCESSIBILITY.md, SECURITY.md, '
+          'code of conduct, docs, stars, forks and downloads of files attached to the latest GitHub releases. '
+          'Score 0-100 from those signals only; licence and homepage are recorded but not scored, and archived '
+          'repositories are not scored. A heuristic from easily read facts: not a measure of how lively, '
+          'welcoming or well run a community is, and not quality or security certification.')
+
+def rescore():
+    path = ROOT / 'data/software-health.json'
+    data = json.loads(path.read_text())
+    for entry in data.get('items', []):
+        apply_score(entry)
+    data['method'] = METHOD
+    data['signals'] = SIGNALS
+    order = ['schema_version', 'generated_at', 'complete', 'method', 'signals', 'items']
+    data = {**{k: data[k] for k in order if k in data}, **data}
+    path.write_text(json.dumps(data, indent=2, ensure_ascii=False) + '\n')
+    scored = sum(1 for i in data['items'] if i.get('score') is not None)
+    print(f'Rescored {scored} of {len(data["items"])} records from stored metrics.')
 
 def main():
     ap = argparse.ArgumentParser(description='GitHub health snapshot, resumable and parallel.')
     ap.add_argument('--limit', type=int, default=0, help='process at most N unchecked records this run')
     ap.add_argument('--resume', action='store_true', help='keep previously checked records')
     ap.add_argument('--workers', type=int, default=6, help='parallel repository requests')
+    ap.add_argument('--rescore', action='store_true',
+                    help='recompute scores from the stored metrics, without calling GitHub')
     args = ap.parse_args()
+    if args.rescore:
+        rescore()
+        return
     software = json.loads((ROOT / 'data/software.json').read_text())
     checked = datetime.now(timezone.utc).strftime('%Y-%m-%d')
     previous = {}
@@ -197,7 +266,8 @@ def main():
         'schema_version': '1.0',
         'generated_at': checked,
         'complete': complete,
-        'method': 'GitHub metadata snapshot: licence, code of conduct, ACCESSIBILITY.md, SECURITY.md, contributors, last commit, docs, homepage, stars, forks, release asset downloads, archived. Heuristic score 0-100; release downloads are GitHub assets only, not package installs; not quality or security certification.',
+        'method': METHOD,
+        'signals': SIGNALS,
         'items': items,
     }
     (ROOT / 'data/software-health.json').write_text(json.dumps(out, indent=2, ensure_ascii=False) + '\n')

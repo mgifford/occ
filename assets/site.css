@@ -290,6 +290,9 @@ a.tag.dpg:focus-visible, a.tag.ohs:focus-visible { outline: 3px solid var(--focu
 .community-health-score { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: .35rem; padding-block: .6rem; border-block-end: .3rem solid currentColor; }
 .community-health-score strong { font-size: 2rem; line-height: 1; font-weight: 850; letter-spacing: -.035em; font-variant-numeric: tabular-nums; }
 .community-health-score strong span { font-size: .75em; }
+.community-health-score-value { display: flex; align-items: baseline; gap: .45rem; margin: 0; }
+.community-health-score-label { font-weight: 750; }
+.software-archived { margin-block-start: 2.5rem; }
 .community-health-band { font-weight: 750; text-transform: lowercase; overflow-wrap: anywhere; }
 .community-health-band.strong { color: #365b0f; }
 .community-health-band.moderate { color: #755100; }
@@ -300,6 +303,7 @@ a.tag.dpg:focus-visible, a.tag.ohs:focus-visible { outline: 3px solid var(--focu
 .community-health-row { display: grid; grid-template-columns: minmax(0,1fr) auto; align-items: baseline; gap: .5rem; padding-block: .35rem; border-block-end: 1px solid currentColor; }
 .community-health-row dt { margin: 0; font-weight: 650; overflow-wrap: anywhere; }
 .community-health-row dd { margin: 0; text-align: end; font-variant-numeric: tabular-nums; }
+.community-health-row dd time { font-variant-numeric: normal; }
 .community-health-row:last-child { border-block-end: 0; }
 .community-health-footer { border-block-start: .3rem solid currentColor; padding-block-start: .5rem; font-size: .8rem; }
 .community-health-footer p { margin-block: 0 .35rem; }
