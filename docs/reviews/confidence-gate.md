@@ -40,29 +40,33 @@ Until external reviewers join, record the gate as **aspirational**. Do not claim
 | Governance/procurement | Patient criteria, open-contracting references, change plan | Named owner; legal/community review where required | Institution |
 | Data freshness | Health/DPG snapshots, terminology editions, software versions | Checked date; stale data labelled | Maintainer |
 
-## Automated gate — 2026-12-05
+## Automated gate — 2026-12-07
 
-Run locally against the built site on `127.0.0.1:8199`, plus the live MCP endpoint and the weekly link-check workflow.
+Run against the generated site and the repository checks after the glossary, assessment, Community Health
+quality and sortable-table work.
 
 | Check | Result |
 | --- | --- |
-| `tools/build.py` / `tools/check.py` | Pass: 12 pages, local targets, fragments and duplicate IDs |
-| axe WCAG 2.2 A/AA, 11 pages × light/dark | 0 violations |
-| axe at 320px on `software.html` | 0 violations |
-| 320px document reflow | 320/320 on all 11 pages |
-| Forced-colors and print | No horizontal overflow on `software.html` |
+| `tools/build.py` / `tools/check.py` | Pass: 29 generated HTML files, 28 indexable pages, local targets, fragments and duplicate IDs |
+| axe WCAG 2.2 A/AA and best-practice, 28 indexable pages | 0 violations |
+| 320px reflow, 28 indexable pages | 0 failures |
+| Keyboard, skip link, focus and disclosure checks | Passed in the accessibility workflow |
+| Forced-colours and print | Community Health and glossary checked |
 | Theme control | Explicit light/dark applied; preference persisted; `aria-pressed` correct |
-| Keyboard | Skip link first; DPG link gets a 3px focus outline; opens in a new tab |
-| SEO/metadata | 11 unique titles/descriptions; canonical + JSON-LD URLs match; sitemap 11; robots/llms/MCP card present |
-| MCP | 8 tools, 8 resources, health OK, GET `/mcp` 405, CORS present |
-| Weekly links | 219 checked, 211 OK, 8 blocked, 0 broken |
+| Search | 18 regression cases, including capability and Boolean queries |
+| MCP | 14 tools; smoke test passes |
+| Health snapshot | 44 of 47 scored; 47 records with coverage/provenance; 11 registered DPGs |
+| Glossary | 58 entries; first-use AQL architecture guard passes |
+| Assessments | 5 proposed tests, all not tested; acceptance criteria required |
+| SEO/metadata | 28 canonical pages; sitemap 28; robots, `llms.txt` and MCP card present |
+| Weekly links | Workflow remains live; not rerun as part of this wrap-up |
 
-**Finding fixed:** `.nutrition-badge` did not override `.health-score.strong` in forced-colors mode because of
-selector specificity. The rule now uses `.health-score.nutrition-badge`; computed colours are Canvas/CanvasText.
+**Findings fixed during this cycle:** duplicate Community Health landmarks, glossary-link contrast in dark
+and tinted contexts, missing responsive table sorting, stale roadmap health counts and missing acceptance
+evidence on proposed assessments.
 
-**Scanner limits:** axe reports footer contrast failures under Chrome's forced-colors emulation even though
-the rendered footer uses system colours; actual forced-colors rendering was checked visually. Manual screen
-reader, real OS high-contrast, browser zoom and print review remain.
+**Not verified:** manual screen-reader testing, real OS high-contrast review, clinical review, terminology
+execution, Search Console, DHIS2 execution and patient/caregiver review. These remain open.
 
 ## Rules
 

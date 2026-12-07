@@ -72,6 +72,7 @@ JSON:
 - [DPG registry status](docs/software/dpg-status.md): Which catalogue projects matched the public DPG registry, and the limits of the match.
 - [Software catalogue redesign](docs/software/catalogue-redesign.md): Reusable Community Health and capability components with before/after evidence.
 - [Assessment starter review](docs/reviews/assessment-starter-review.md): Readiness, gaps and acceptance evidence for five proposed tests.
+- [Lessons learned](docs/reviews/lessons-learned.md): December 2026 retrospective and cleanup status.
 - [Software capabilities](docs/software/capabilities.md): Evidence-backed functions, separate from building-block fit and Community Health.
 - [Software API](https://mgifford.github.io/occ/api/software.json): Full software records, including capabilities.
 - [GovStack compliance evidence](docs/software/govstack-compliance.md): Diia.engine candidate fit-gap, limits and external-assessment metadata.
