@@ -16,61 +16,240 @@
   "paths": {
     "/api/summary.json": {
       "get": {
-        "summary": "Collection counts and knowledge manifest"
+        "summary": "Collection counts and knowledge manifest",
+        "responses": {
+          "200": {
+            "description": "JSON document",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          }
+        }
       }
     },
     "/api/journeys.json": {
       "get": {
-        "summary": "Design-scenario journeys"
+        "summary": "Design-scenario journeys",
+        "responses": {
+          "200": {
+            "description": "JSON document",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          }
+        }
       }
     },
     "/api/research.json": {
       "get": {
-        "summary": "Patient-experience research records with limits"
+        "summary": "Patient-experience research records with limits",
+        "responses": {
+          "200": {
+            "description": "JSON document",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          }
+        }
       }
     },
     "/api/requirements.json": {
       "get": {
-        "summary": "OCC requirements"
+        "summary": "OCC requirements",
+        "responses": {
+          "200": {
+            "description": "JSON document",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          }
+        }
       }
     },
     "/api/gaps.json": {
       "get": {
-        "summary": "Gap register"
+        "summary": "Gap register",
+        "responses": {
+          "200": {
+            "description": "JSON document",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          }
+        }
       }
     },
     "/api/related.json": {
       "get": {
-        "summary": "Knowledge graph nodes and typed edges"
+        "summary": "Knowledge graph nodes and typed edges",
+        "responses": {
+          "200": {
+            "description": "JSON document",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          }
+        }
       }
     },
     "/api/software.json": {
       "get": {
-        "summary": "Software records and evidence-backed capabilities"
+        "summary": "Software records and evidence-backed capabilities",
+        "responses": {
+          "200": {
+            "description": "JSON document",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          }
+        }
       }
     },
     "/api/search-index.json": {
       "get": {
-        "summary": "Documents and vocabulary for client-side lexical search"
+        "summary": "Documents and vocabulary for client-side lexical search",
+        "responses": {
+          "200": {
+            "description": "JSON document",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          }
+        }
       }
     },
     "/api/tools.json": {
       "get": {
-        "summary": "MCP endpoint and canonical tool descriptions"
+        "summary": "MCP endpoint and canonical tool descriptions",
+        "responses": {
+          "200": {
+            "description": "JSON document",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/knowledge.json": {
+      "get": {
+        "summary": "Complete knowledge documents, graph and vocabulary bundle",
+        "responses": {
+          "200": {
+            "description": "JSON document",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/data/software-health.json": {
+      "get": {
+        "summary": "Community Health snapshot with coverage and provenance",
+        "responses": {
+          "200": {
+            "description": "JSON document",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/data/dpg-status.json": {
+      "get": {
+        "summary": "Digital Public Good registry match status",
+        "responses": {
+          "200": {
+            "description": "JSON document",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/data/ohs-status.json": {
+      "get": {
+        "summary": "Open Health Stack Foundation status and flags",
+        "responses": {
+          "200": {
+            "description": "JSON document",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          }
+        }
       }
     },
     "/api/search": {
       "get": {
-        "summary": "Dynamic search served by the Worker; q, kind, limit parameters"
-      }
-    }
-  },
-  "components": {
-    "securitySchemes": {
-      "none": {
-        "type": "apiKey",
-        "in": "header",
-        "name": "X-Public-Read-Only"
+        "summary": "Dynamic search served by the Worker; q, kind and limit parameters",
+        "responses": {
+          "200": {
+            "description": "JSON document",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          }
+        }
       }
     }
   }

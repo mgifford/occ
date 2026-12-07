@@ -60,4 +60,4 @@ jobs:
             --base main \
             --head "$branch" \
             --title "Refresh software health, DPG and Open Health Stack snapshots" \
-            --body "Automated monthly refresh of GitHub health metrics, DPG registry matches and Open Health Stack Foundation flags (OHS, AIC). Foundation tools that are not in the catalogue are listed under not_in_catalogue in data/ohs-status.json; add one only through the usual record review. Build, catalogue validation and link/accessibility checks passed in this job. Review the changed scores and statuses before merging. This is not a quality or certification claim."
+            --body "Automated monthly refresh of GitHub health metrics, DPG registry matches and Open Health Stack Foundation flags (OHS, AIC). Foundation tools that are not in the catalogue are listed under not_in_catalogue in data/ohs-status.json; add one only through the usual record review. Build, catalogue validation and internal link checks passed in this job; the browser accessibility suite was not run. Review the changed scores and statuses before merging. This is not a quality or certification claim."

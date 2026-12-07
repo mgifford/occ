@@ -17,7 +17,8 @@ class Check(HTMLParser):
             if key in attrs: self.links.append(attrs[key])
         if tag=='label' and 'for' in attrs: self.links.append('#'+attrs['for'])
 pages={}
-for p in sorted(ROOT.rglob('*.html')):
+GENERATED = sorted(ROOT.glob('*.html')) + sorted((ROOT/'journeys').glob('*.html'))
+for p in GENERATED:
     parser=Check(); parser.feed(p.read_text()); pages[p]=parser
     assert parser.count.get('h1')==1, p
     assert parser.count.get('main')==1, p
@@ -41,8 +42,9 @@ ids={b['id'] for b in cat['blocks']}
 assert len(ids)==len(cat['blocks'])
 assert all(set(g['blocks'])<=ids for g in gaps['items'])
 art={f.name for f in (ROOT/'assets/illustrations').glob('*.svg')}
-used={Path(img['src']).name for parser in pages.values() for img in parser.images
-      if img.get('src','').startswith('assets/illustrations/')}
+used_list=[Path(img['src']).name for parser in pages.values() for img in parser.images
+      if img.get('src','').startswith('assets/illustrations/')]
+used=set(used_list)
 assert art==used, (sorted(art-used), sorted(used-art))
 meta={i['file'] for i in json.loads((ROOT/'data/illustrations.json').read_text())}
 assert meta==art, (sorted(meta-art), sorted(art-meta))
@@ -126,4 +128,4 @@ for name in ('search-index.json', 'summary.json', 'journeys.json', 'research.jso
     assert (ROOT/'api'/name).exists(), name
 assert len(json.loads((ROOT/'api/search-index.json').read_text())['documents']) == len(docs)
 
-print(f'{len(pages)} pages checked; {len(ids)} unique capabilities; {len(gaps["items"])} linked gaps; {len(art)} illustrations used once each; {len(svg_assets)} SVG assets themed. All local targets resolve.')
+print(f'{len(pages)} pages checked; {len(ids)} unique capabilities; {len(gaps["items"])} linked gaps; {len(art)} illustrations in {len(used_list)} placements; {len(svg_assets)} SVG assets themed. All local targets resolve.')

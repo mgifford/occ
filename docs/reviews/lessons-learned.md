@@ -20,7 +20,7 @@ strong repository score from looking like clinical, security or accessibility ap
 
 The DPI Ecosystem Atlas comparison showed why `0` is a poor default for missing information. OCC now
 shows coverage, names unmeasured signals and uses `Not assessed` for accessibility assessment. Missing
-evidence must not look like a measured failure.
+evidence must be named, and any scoring rule for an unknown must be stated.
 
 ### Use one reusable component
 
@@ -84,7 +84,7 @@ convenience.
 1. Start from a short-lived branch created from current `main`.
 2. Rebase or merge `main` before the final push.
 3. Keep evidence, capability, community health and assurance claims separate.
-4. Never convert missing data to zero.
+4. Never present missing data as a measured zero. Exclude the four unread signals, label an unreadable repository fact `Unknown`, and publish the rule when an unknown still contributes zero to a score.
 5. Publish source, date, method and coverage for every scored profile.
 6. Add an acceptance criterion before adding a test.
 7. Run the smallest meaningful check and record what was not tested.
@@ -98,9 +98,9 @@ convenience.
 
 - Local merged branches were deleted and remote-tracking branches pruned.
 - No extra Git worktrees remain.
-- Five pre-existing unmerged local branches were retained for review:
-  `feat/glossary-first-use`, `feat/patient-assurance`, `feat/seo-aeo-task`, `feat/software-health` and
-  `feat/terminology`. Some may be obsolete and should be reviewed individually.
+- Four pre-existing unmerged local branches were retained for review:
+  `feat/glossary-first-use`, `feat/patient-assurance`, `feat/software-health` and `feat/terminology`.
+  `feat/seo-aeo-task` was merged but not deleted; remove it after a final check.
 - Remote branches were not mass-deleted. Review merged remote branches before removing them.
 
 ## Open work
@@ -112,7 +112,7 @@ The next real constraints are human and external:
 - assessor and environment assignment for the five proposed tests;
 - Search Console and crawler-policy verification;
 - DHIS2 execution;
-- eight parked software licences;
+- seven parked software licences;
 - the remaining 23 capability records.
 
 The build phase is substantially complete. The next phase is evidence, review and accountable claims.

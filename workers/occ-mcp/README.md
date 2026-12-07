@@ -35,6 +35,9 @@ npx wrangler login
 npx wrangler deploy
 ```
 
+After deploying, check `/health` for the current `data_fingerprint` and confirm `resources/list` includes
+`occ://ohs-status`. A 14-tool reply alone does not prove the Worker is current.
+
 Wrangler prints the URL, normally:
 
 - `https://occ-mcp.<your-subdomain>.workers.dev/mcp`

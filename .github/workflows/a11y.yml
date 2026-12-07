@@ -15,6 +15,14 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
+      - name: Build and verify generated files
+        run: |
+          python3 tools/build.py
+          if ! git diff --exit-code -- '*.html' 'journeys/*.html' 'api' 'data/catalogue.json'; then
+            echo "::error::Generated files are stale. Run python3 tools/build.py and commit the result."
+            exit 1
+          fi
+
       - uses: actions/setup-node@v4
         with:
           node-version: '22'

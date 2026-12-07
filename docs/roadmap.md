@@ -6,9 +6,9 @@ The brief covers several phases. This roadmap keeps work reviewable: each item i
 
 **Delivered:** normalized blocks, software, WHO mappings and schemas; validator; generated catalogue; patient journeys and all 14 illustrated journey pages with previous/next navigation; evidence model; assurance and procurement guidance; governance; change plan; diagrams and 24 themed SVGs; licence backlog; dark-mode and multilingual ADRs; dark mode; terminology T1/T2 specification; patient Stage 1, research registry and procurement criteria; clinically led design position, handover test design; SEO/AEO fundamentals; health and DPG snapshots (44 of 47 scored; 47 with coverage and provenance metadata); read-only MCP Worker, live endpoint and discovery files; reusable Community Health card component; 24 of 47 software records with source-backed capabilities; sortable health snapshot table with accessible headers; five-record assessment starter pack marked proposed and not tested; glossary page and first-use acronym definitions; weekly internal/external link checker.
 
-**In review:** none. All merged work is on `main`; automated confidence-gate evidence is recorded below.
+**In review:** `fix/review-actions` (review fixes; not yet pushed or merged). All previously merged work is on `main`; automated confidence-gate evidence is recorded below.
 
-**Known blockers:** DHIS2 execution (Docker Desktop cannot start); GovStack versions/maturity have no machine-readable manifest; eight software licences remain parked; manual accessibility and patient participation need people.
+**Known blockers:** DHIS2 execution (Docker Desktop cannot start); GovStack versions/maturity have no machine-readable manifest; seven software licences remain parked; manual accessibility and patient participation need people.
 
 ## Priority order
 
@@ -63,8 +63,8 @@ Phases are numbered for stable references, but the work is organised around the 
 | 7 Terminology | T1 and T2 spec/fixtures complete | Clinical review and T3 execution |
 | 8 Patient experience | Stage 1, research, criteria, five illustrations, handover tests; all 14 illustrated journeys built | Review illustrated set; PROM/correction blocked |
 | 9 Clinical leadership | Position, requirements, gap, handover design | Clinician review and tests |
-| X Diagrams | 9 of 10 produced; 6 covered by existing art | Human visual review later |
-| X Licences/registry | 5 resolved, 8 parked with evidence | Manual registry checks |
+| X Diagrams | 10 planned: 9 produced, 1 covered by an illustration; 6 additional produced | Human visual review later |
+| X Licences/registry | 5 resolved, 7 parked with evidence | Manual registry checks |
 | X Manual AT | Automated axe/theme/reflow/keyboard gate passed; manual AT not started | Needs a person and assistive technology |
 | X Review | Automated gate done; external reviewers not recruited | Recruit 3 reviewers (X-11) |
 | X SEO/AEO | Automated canonical/JSON-LD/sitemap pass; Search Console not verified | Snippets and crawler policy |
@@ -82,7 +82,7 @@ Phases are numbered for stable references, but the work is organised around the 
 decision; no machine-readable version or maturity manifest exists upstream. See
 `docs/upstream/govstack-provenance.md`. Gap G13 remains open.
 
-**P2-6 progress (2026-12-05):** 164 documents across journeys, research, blocks, requirements, gaps and software; controlled vocabulary; 966 typed explicit/inferred edges; static `/api` endpoints; MCP search and relationship tools; regression tests. Lexical only, not a clinical inference system.
+**P2-6 progress (2026-12-05):** 164 documents across journeys, research, blocks, requirements, gaps and software; controlled vocabulary; 982 typed explicit/inferred edges; static `/api` endpoints; MCP search and relationship tools; regression tests. Lexical only, not a clinical inference system.
 
 **P2-1 progress (2026-12-04):** requirement identifiers and the 20-section block template are in place,
 with 23 requirements covering all 15 healthcare/OCC blocks and six healthcare-relevant GovStack profiles.
@@ -226,7 +226,7 @@ has been completed.
 | ID | Task | Depends on | Acceptance evidence |
 | --- | --- | --- | --- |
 | X-1 | Refresh the ten diagrams as accessible SVG with text equivalents | P1-3 | Diagrams distinguish standards, software, capabilities and flows; no colour-only meaning |
-| X-2 | Resolve the eight remaining licences and verify registry listings | — | Each record is open-source with SPDX evidence, or explicitly parked with a dated note |
+| X-2 | Resolve the seven remaining licences and verify registry listings | — | Each record is open-source with SPDX evidence, or explicitly parked with a dated note |
 | X-3 | Manual assistive-technology and accessibility testing | P1-3 | Keyboard and screen-reader results for journeys, planner and disclosures; automated scans are not sufficient |
 | X-4 | Open-source health snapshot | — | Scripted GitHub snapshot, canonical JSON, sortable table with accessible headers and per-project labels; method and limits published; monthly PR-based refresh workflow |
 | X-5 | DPG registry status | — | Scripted match against the public DPG registry, canonical JSON, card/table status, monthly PR-based refresh; method and limits |
@@ -237,7 +237,7 @@ has been completed.
 | X-10 | Community Health component and evidence-backed capabilities | X-4 | Reusable all-card panel; optional capability schema; source-dated signals; search/API/MCP integration; scores and DPG kept separate |
 | X-11 | Recruit external reviewers | — | Public bounded review asks; at least three reviewers across clinical, terminology, accessibility or security; record consent and what changed |
 
-**X-4 progress (2026-12-07):** The snapshot table is sorted by score without JavaScript and supports accessible sorting by Project, Snapshot, Contributors, Last commit, Licence, Code of conduct, Docs and DPG. Missing values remain last. Community Health panels now record evidence coverage, source and retrieval provenance, and a separate accessibility assessment state. Nine of 13 signals are measured; release cadence, issue closure, response time and accessibility assessment are explicitly not measured. Scores and the DPG snapshot are unchanged.
+**X-4 progress (2026-12-07):** The snapshot table is sorted by score without JavaScript and supports accessible sorting by Project, Snapshot, Contributors, Last commit, Licence, Code of conduct, Docs and DPG. Missing values remain last. Community Health panels now record evidence coverage, source and retrieval provenance, and a separate accessibility assessment state. Nine of 13 signals are measured for 18 records and 8 of 13 for 27; two records have no applicable repository. Release cadence, issue closure, response time and accessibility assessment are not measured, and an unreadable code of conduct is named as not measured too. Scores and the DPG snapshot are unchanged.
 
 **X-6 progress (2026-12-05):** canonical URLs, Open Graph/Twitter metadata, WebSite/WebPage JSON-LD and a generated sitemap added; page ledes already answer-first. Search Console verification, snippet/citation sampling and an explicit AI-crawler policy remain.
 

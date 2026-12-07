@@ -28,7 +28,7 @@ const init = await rpc({ jsonrpc: '2.0', id: 1, method: 'initialize', params: { 
 if (!init.json.result?.serverInfo?.name) throw new Error('initialize failed');
 const session = init.res.headers.get('Mcp-Session-Id');
 const tools = await rpc({ jsonrpc: '2.0', id: 2, method: 'tools/list' }, session);
-if (tools.json.result.tools.length < 12) throw new Error('tools/list failed');
+if (tools.json.result.tools.length !== 14) throw new Error('tools/list must return exactly 14 tools');
 if (!tools.json.result.tools.every(t => t.annotations?.readOnlyHint === true && t.title)) throw new Error('tool annotations/titles missing');
 const card = JSON.parse(fs.readFileSync(path.join(ROOT, '.well-known/mcp.json'), 'utf8'));
 
@@ -51,6 +51,10 @@ const related = await rpc({ jsonrpc: '2.0', id: 5, method: 'tools/call', params:
 if (!related.json.result.structuredContent?.nodes?.length) throw new Error('get_related failed');
 const software = await rpc({ jsonrpc: '2.0', id: 7, method: 'tools/call', params: { name: 'get_software', arguments: { id: 'apache-fineract' } } }, session);
 if (!software.json.result.structuredContent?.software?.capabilities?.length) throw new Error('get_software capabilities missing');
+const ohsSoftware = await rpc({ jsonrpc: '2.0', id: 10, method: 'tools/call', params: { name: 'get_software', arguments: { id: 'ohs-player' } } }, session);
+if (!ohsSoftware.json.result.structuredContent?.ohs) throw new Error('get_software OHS status missing');
+const resources = await rpc({ jsonrpc: '2.0', id: 11, method: 'resources/list' }, session);
+if (!resources.json.result.resources.some(r => r.uri === 'occ://ohs-status')) throw new Error('occ://ohs-status resource missing');
 const capabilitySearch = await rpc({ jsonrpc: '2.0', id: 8, method: 'tools/call', params: { name: 'search', arguments: { query: 'policy-based authorization', kind: 'software', limit: 3 } } }, session);
 const capabilityHits = JSON.parse(capabilitySearch.json.result.content[0].text);
 if (!capabilityHits.some(x => x.record_id === 'software:open-policy-agent')) throw new Error('capability search failed');
@@ -76,4 +80,16 @@ if (!(sseRes.headers.get('Content-Type') || '').includes('text/event-stream')) t
 const sseText = await sseRes.text();
 if (!sseText.includes('event: message') || !sseText.includes('occ-knowledge')) throw new Error('SSE payload failed');
 
-console.log(`MCP smoke test passed: ${tools.json.result.tools.length} tools, ${hits.length} search hits, related ${related.json.result.structuredContent.nodes.length} nodes, API search ${apiJson.results.length}.`);
+const batchRes = await worker.fetch(new Request('https://example.com/mcp', {
+  method: 'POST',
+  headers: { 'Content-Type': 'application/json', Accept: 'application/json, text/event-stream' },
+  body: JSON.stringify([
+    { jsonrpc: '2.0', id: 20, method: 'initialize', params: { protocolVersion: '2025-06-18', capabilities: {}, clientInfo: { name: 'batch-test', version: '1' } } },
+    { jsonrpc: '2.0', id: 21, method: 'tools/list' },
+  ]),
+}), {}, {});
+if ((batchRes.headers.get('Content-Type') || '').includes('text/event-stream')) throw new Error('batch must return JSON');
+const batchJson = await batchRes.json();
+if (!Array.isArray(batchJson) || batchJson.length !== 2 || !batchJson[1].result?.tools?.length) throw new Error('batch response invalid');
+
+console.log(`MCP smoke test passed: ${tools.json.result.tools.length} tools, ${hits.length} search hits, related ${related.json.result.structuredContent.nodes.length} nodes, API search ${apiJson.results.length}, batch ${batchJson.length} replies.`);

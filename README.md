@@ -30,7 +30,7 @@ python3 tools/check.py
 python3 -m http.server 8000
 ```
 
-Visit `http://localhost:8000/`. Stop the server with Ctrl-C. Python 3.10+ is recommended. The generator uses only the standard library. Edit the data and/or source generator, then regenerate and commit all affected files.
+Visit `http://localhost:8000/`. Stop the server with Ctrl-C. Python 3.10+ is recommended. The generator uses only the standard library. Edit the data and/or source generator, then regenerate and commit all affected files. CI runs the build and fails if any generated HTML, API file or `data/catalogue.json` is stale.
 
 The browser accessibility suite is development-only and is not needed to host the site:
 
@@ -90,7 +90,7 @@ It runs axe-core on every page in closed and expanded states, checks reflow at 3
 - `docs/anchor-links.md`: Stable heading fragments, permalink behaviour and reduced-motion handling.
 - `docs/knowledge-search.md`: Shared lexical search, controlled vocabulary, typed relationships and static API endpoints.
 - `docs/research/ai-ecosystem-fit.md`: OHS, AI Commons, Calibrate, Isaree and Indigenous AI Commons fit, limits and red lines.
-- `docs/research/`: research notes, including CMS “Kill the Clipboard”, QR/SMART Health Link sharing, the patient-experience evidence base and clinically led design. `data/research.json`: canonical research records with method, limits and review status.- `docs/adr/`: architecture decision records. `docs/upstream/`: technical proposals, provenance, corpus map and questions for upstream communities. `docs/roadmap.md`: phased plan with dependencies and acceptance evidence.
+- `docs/research/`: research notes, including CMS “Kill the Clipboard”, QR/SMART Health Link sharing, the patient-experience evidence base and clinically led design. `data/research.json`: canonical research records with method, limits and review status. `docs/adr/`: architecture decision records. `docs/upstream/`: technical proposals, provenance, corpus map and questions for upstream communities. `docs/roadmap.md`: phased plan with dependencies and acceptance evidence.
 - `404.html`, `sitemap.xml` and `robots.txt`: GitHub Pages error page and discovery files. The 404 page uses absolute production URLs because it is served from arbitrary paths.
 - `tools/health_snapshot.py`: manual GitHub metadata snapshot for the software health labels; the site build never calls GitHub.
 - `workers/occ-mcp/`: read-only Cloudflare Worker MCP server over the public JSON, with a Node smoke test.
@@ -102,7 +102,7 @@ Every claimed candidate swap is unvalidated. A source-available repository may h
 
 ## Inclusion and sustainability
 
-The site uses semantic HTML, native controls, a skip link, visible keyboard focus, responsive layouts, forced-colors support and readable static fallbacks. It uses system fonts and no tracking or remote assets. Every deploy runs `tools/check.py` (internal links, headings, alt text, illustration and sitemap coverage). Automated axe-core scans run through a DOM harness, not a rendered browser, so they cannot confirm contrast, target size, focus order or keyboard behaviour. The initial content is English; rendered-browser testing, keyboard and assistive-technology review, and a WCAG 2.2 AA conformance evaluation remain outstanding. Do not claim accessibility certification based on automated tests.
+The site uses semantic HTML, native controls, a skip link, visible keyboard focus, responsive layouts, forced-colors support and readable static fallbacks. It uses system fonts and no tracking or remote assets. Every deploy runs `tools/check.py` (internal links, headings, alt text, illustration and sitemap coverage). Automated axe-core scans run in Chromium through Playwright on every page in closed, expanded and dark states, with 320px reflow, skip-link, focus and disclosure checks. They still cannot confirm screen-reader behaviour, real high-contrast settings, target size or a WCAG 2.2 AA conformance evaluation; manual assistive-technology review remains outstanding. Do not claim accessibility certification based on automated tests.
 
 ## Feedback and licensing
 

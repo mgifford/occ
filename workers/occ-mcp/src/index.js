@@ -308,7 +308,9 @@ export default {
       const manifest = await summary().catch(() => null);
       return new Response(JSON.stringify({ status: 'ok', service: SERVER, protocol: PROTOCOL,
         knowledge: manifest?.manifest ? { snapshot: manifest.manifest.snapshot,
-          source_commit: manifest.manifest.source_commit, counts: manifest.manifest.counts } : null }), {
+          data_fingerprint: manifest.manifest.data_fingerprint,
+          source_commit: manifest.manifest.source_commit || null,
+          counts: manifest.manifest.counts } : null }), {
         headers: { ...CORS, 'Content-Type': 'application/json' },
       });
     }
@@ -343,11 +345,13 @@ export default {
     if (Array.isArray(body)) {
       const replies = [];
       for (const item of body) {
-        const res = await handleRpc({ ...item, __accept: request.headers.get('Accept') || '' }, session);
+        // Force JSON for batch members: the session-level Accept header may include
+        // text/event-stream, and SSE batches cannot be parsed as a JSON array.
+        const res = await handleRpc({ ...item, __accept: 'application/json' }, session);
         if (res.status !== 202) replies.push(await res.json());
       }
       if (!replies.length) return new Response(null, { status: 202, headers: { ...CORS, 'Mcp-Session-Id': session } });
-      return respond(replies, session, request.headers.get('Accept') || '');
+      return respond(replies, session, 'application/json');
     }
     return handleRpc({ ...body, __accept: request.headers.get('Accept') || '' }, session);
   },

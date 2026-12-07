@@ -141,7 +141,7 @@ Static (GitHub Pages):
 - `/api/search-index.json`
 - `/api/knowledge.json`
 - `/api/tools.json`
-- `/openapi.json`
+- `/api/openapi.json`
 
 Dynamic (Cloudflare Worker):
 
@@ -156,7 +156,7 @@ file can answer arbitrary queries.
 
 ## Evidence limits
 
-- Lexical search does not understand negation or clinical inference.
+- Lexical search does not infer negation from natural language; only the explicit `-term` syntax excludes matches. It does not perform clinical inference.
 - `verified_at` records a source/metadata check, not independent verification of every claim. `review_status` is the human review state; `published` is the publication date. OCC does not have a separate claim-level verification date, so the limits and counterevidence fields remain authoritative.
 - Review status, findings, limitations and counterevidence remain separate fields.
 - The system does not convert associations into causal claims or infer equivalence between openEHR,

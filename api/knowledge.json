@@ -2,7 +2,7 @@
   "manifest": {
     "schema_version": "1.0",
     "snapshot": "2026-12-07",
-    "source_commit": "9e13fd4",
+    "data_fingerprint": "63a8ff43aeac",
     "generated_from": [
       "data/blocks.json",
       "data/journeys.json",
@@ -641,7 +641,7 @@
       "key": "a-community-health-clinic-visit",
       "collection": "journeys",
       "title": "A community health clinic visit",
-      "url": "journeys.html#a-community-health-clinic-visit",
+      "url": "journeys/community-clinic.html",
       "fields": {
         "scenario": "A community health worker records a structured observation for a person with limited connectivity.",
         "people": "Patient, community health worker, supervising clinician.",
@@ -666,7 +666,7 @@
       "key": "a-patient-accesses-their-own-information",
       "collection": "journeys",
       "title": "A patient accesses their own information",
-      "url": "journeys.html#a-patient-accesses-their-own-information",
+      "url": "journeys/personal-record-access.html",
       "fields": {
         "scenario": "A person views recent observations and care plans from a phone or an assisted service desk.",
         "people": "Patient, caregiver acting with consent, service-desk staff.",
@@ -691,7 +691,7 @@
       "key": "a-referral-to-another-provider",
       "collection": "journeys",
       "title": "A referral to another provider",
-      "url": "journeys.html#a-referral-to-another-provider",
+      "url": "journeys/referral-transfer.html",
       "fields": {
         "scenario": "A clinician refers a patient to a specialist service in another organisation.",
         "people": "Referring clinician, specialist, patient, administrative staff.",
@@ -716,7 +716,7 @@
       "key": "a-laboratory-result-becomes-available",
       "collection": "journeys",
       "title": "A laboratory result becomes available",
-      "url": "journeys.html#a-laboratory-result-becomes-available",
+      "url": "journeys/laboratory-result.html",
       "fields": {
         "scenario": "A laboratory result is filed into the clinical record and flagged to the responsible clinician.",
         "people": "Laboratory scientist, clinician, patient.",
@@ -741,7 +741,7 @@
       "key": "a-public-health-indicator-is-reported",
       "collection": "journeys",
       "title": "A public health indicator is reported",
-      "url": "journeys.html#a-public-health-indicator-is-reported",
+      "url": "journeys/public-health-reporting.html",
       "fields": {
         "scenario": "Aggregate postpartum contacts are derived from clinical records and submitted to DHIS2.",
         "people": "Clinical team, public health analyst, data protection officer.",
@@ -765,7 +765,7 @@
       "key": "access-history-and-a-correction-request",
       "collection": "journeys",
       "title": "Access history and a correction request",
-      "url": "journeys.html#access-history-and-a-correction-request",
+      "url": "journeys/access-history-correction.html",
       "fields": {
         "scenario": "A patient asks who accessed their information and requests a correction.",
         "people": "Patient, privacy officer, clinician, records team.",
@@ -789,7 +789,7 @@
       "key": "care-with-limited-connectivity",
       "collection": "journeys",
       "title": "Care with limited connectivity",
-      "url": "journeys.html#care-with-limited-connectivity",
+      "url": "journeys/clinic-connectivity.html",
       "fields": {
         "scenario": "A rural clinic loses connectivity for a day while continuing to provide care.",
         "people": "Clinical team, patients, regional support.",
@@ -814,7 +814,7 @@
       "key": "an-existing-system-exchanges-information",
       "collection": "journeys",
       "title": "An existing system exchanges information",
-      "url": "journeys.html#an-existing-system-exchanges-information",
+      "url": "journeys/existing-system-exchange.html",
       "fields": {
         "scenario": "A hospital system already using FHIR exchanges a discharge summary with an OCC service.",
         "people": "Hospital clinician, receiving care team, integration engineer.",
@@ -838,7 +838,7 @@
       "key": "a-patient-shares-their-history-at-check-in",
       "collection": "journeys",
       "title": "A patient shares their history at check-in",
-      "url": "journeys.html#a-patient-shares-their-history-at-check-in",
+      "url": "journeys/history-at-checkin.html",
       "fields": {
         "scenario": "A patient presents a QR code or SMART Health Link so their summary arrives without re-entering it on a clipboard.",
         "people": "Patient, caregiver, reception staff, clinician, privacy officer.",
@@ -863,7 +863,7 @@
       "key": "living-with-chronic-conditions",
       "collection": "journeys",
       "title": "Living with several long-term conditions",
-      "url": "journeys.html#living-with-chronic-conditions",
+      "url": "journeys/multiple-conditions.html",
       "fields": {
         "scenario": "A retired teacher lives alone with diabetes, heart failure and arthritis. Primary care, a hospital clinic, a laboratory and a pharmacy each hold part of the picture.",
         "person": "A retired teacher who wants to stay independent and avoid another hospital admission.",
@@ -901,7 +901,7 @@
       "key": "managing-a-referral",
       "collection": "journeys",
       "title": "Waiting to hear about a referral",
-      "url": "journeys.html#managing-a-referral",
+      "url": "journeys/waiting-for-referral.html",
       "fields": {
         "scenario": "A parent is referred from a community clinic to a paediatric specialist. Weeks pass without confirmation.",
         "person": "A parent coordinating care for a child while working and managing other family responsibilities.",
@@ -937,7 +937,7 @@
       "key": "receiving-results",
       "collection": "journeys",
       "title": "Receiving a test result",
-      "url": "journeys.html#receiving-results",
+      "url": "journeys/receiving-test-result.html",
       "fields": {
         "scenario": "A patient sees a laboratory result in a portal before anyone has explained it.",
         "person": "A patient with a new symptom who is anxious about what the result means.",
@@ -973,7 +973,7 @@
       "key": "care-without-connectivity",
       "collection": "journeys",
       "title": "Care where the connection drops",
-      "url": "journeys.html#care-without-connectivity",
+      "url": "journeys/connection-drops.html",
       "fields": {
         "scenario": "A community health worker visits a remote household with a shared tablet, intermittent power and no signal.",
         "person": "A community health worker supporting a family that relies on paper and local services.",
@@ -1009,7 +1009,7 @@
       "key": "the-same-clinical-meaning-across-institutions",
       "collection": "journeys",
       "title": "The same clinical meaning across institutions",
-      "url": "journeys.html#the-same-clinical-meaning-across-institutions",
+      "url": "journeys/clinical-meaning.html",
       "fields": {
         "scenario": "A patient moves between a community clinic, a regional hospital and a specialist service in another language area. Each system records and reads the same clinical concepts.",
         "people": "Patient, community health worker, clinician, laboratory, specialist, terminator and health information manager.",
@@ -4874,7 +4874,7 @@
       "key": "a-community-health-clinic-visit",
       "collection": "journeys",
       "title": "A community health clinic visit",
-      "url": "journeys.html#a-community-health-clinic-visit",
+      "url": "journeys/community-clinic.html",
       "fields": {
         "scenario": "A community health worker records a structured observation for a person with limited connectivity.",
         "people": "Patient, community health worker, supervising clinician.",
@@ -4899,7 +4899,7 @@
       "key": "a-laboratory-result-becomes-available",
       "collection": "journeys",
       "title": "A laboratory result becomes available",
-      "url": "journeys.html#a-laboratory-result-becomes-available",
+      "url": "journeys/laboratory-result.html",
       "fields": {
         "scenario": "A laboratory result is filed into the clinical record and flagged to the responsible clinician.",
         "people": "Laboratory scientist, clinician, patient.",
@@ -4924,7 +4924,7 @@
       "key": "a-patient-accesses-their-own-information",
       "collection": "journeys",
       "title": "A patient accesses their own information",
-      "url": "journeys.html#a-patient-accesses-their-own-information",
+      "url": "journeys/personal-record-access.html",
       "fields": {
         "scenario": "A person views recent observations and care plans from a phone or an assisted service desk.",
         "people": "Patient, caregiver acting with consent, service-desk staff.",
@@ -4949,7 +4949,7 @@
       "key": "a-patient-shares-their-history-at-check-in",
       "collection": "journeys",
       "title": "A patient shares their history at check-in",
-      "url": "journeys.html#a-patient-shares-their-history-at-check-in",
+      "url": "journeys/history-at-checkin.html",
       "fields": {
         "scenario": "A patient presents a QR code or SMART Health Link so their summary arrives without re-entering it on a clipboard.",
         "people": "Patient, caregiver, reception staff, clinician, privacy officer.",
@@ -4974,7 +4974,7 @@
       "key": "a-public-health-indicator-is-reported",
       "collection": "journeys",
       "title": "A public health indicator is reported",
-      "url": "journeys.html#a-public-health-indicator-is-reported",
+      "url": "journeys/public-health-reporting.html",
       "fields": {
         "scenario": "Aggregate postpartum contacts are derived from clinical records and submitted to DHIS2.",
         "people": "Clinical team, public health analyst, data protection officer.",
@@ -4998,7 +4998,7 @@
       "key": "a-referral-to-another-provider",
       "collection": "journeys",
       "title": "A referral to another provider",
-      "url": "journeys.html#a-referral-to-another-provider",
+      "url": "journeys/referral-transfer.html",
       "fields": {
         "scenario": "A clinician refers a patient to a specialist service in another organisation.",
         "people": "Referring clinician, specialist, patient, administrative staff.",
@@ -5023,7 +5023,7 @@
       "key": "access-history-and-a-correction-request",
       "collection": "journeys",
       "title": "Access history and a correction request",
-      "url": "journeys.html#access-history-and-a-correction-request",
+      "url": "journeys/access-history-correction.html",
       "fields": {
         "scenario": "A patient asks who accessed their information and requests a correction.",
         "people": "Patient, privacy officer, clinician, records team.",
@@ -5047,7 +5047,7 @@
       "key": "an-existing-system-exchanges-information",
       "collection": "journeys",
       "title": "An existing system exchanges information",
-      "url": "journeys.html#an-existing-system-exchanges-information",
+      "url": "journeys/existing-system-exchange.html",
       "fields": {
         "scenario": "A hospital system already using FHIR exchanges a discharge summary with an OCC service.",
         "people": "Hospital clinician, receiving care team, integration engineer.",
@@ -5071,7 +5071,7 @@
       "key": "care-with-limited-connectivity",
       "collection": "journeys",
       "title": "Care with limited connectivity",
-      "url": "journeys.html#care-with-limited-connectivity",
+      "url": "journeys/clinic-connectivity.html",
       "fields": {
         "scenario": "A rural clinic loses connectivity for a day while continuing to provide care.",
         "people": "Clinical team, patients, regional support.",
@@ -5096,7 +5096,7 @@
       "key": "care-without-connectivity",
       "collection": "journeys",
       "title": "Care where the connection drops",
-      "url": "journeys.html#care-without-connectivity",
+      "url": "journeys/connection-drops.html",
       "fields": {
         "scenario": "A community health worker visits a remote household with a shared tablet, intermittent power and no signal.",
         "person": "A community health worker supporting a family that relies on paper and local services.",
@@ -5132,7 +5132,7 @@
       "key": "living-with-chronic-conditions",
       "collection": "journeys",
       "title": "Living with several long-term conditions",
-      "url": "journeys.html#living-with-chronic-conditions",
+      "url": "journeys/multiple-conditions.html",
       "fields": {
         "scenario": "A retired teacher lives alone with diabetes, heart failure and arthritis. Primary care, a hospital clinic, a laboratory and a pharmacy each hold part of the picture.",
         "person": "A retired teacher who wants to stay independent and avoid another hospital admission.",
@@ -5170,7 +5170,7 @@
       "key": "managing-a-referral",
       "collection": "journeys",
       "title": "Waiting to hear about a referral",
-      "url": "journeys.html#managing-a-referral",
+      "url": "journeys/waiting-for-referral.html",
       "fields": {
         "scenario": "A parent is referred from a community clinic to a paediatric specialist. Weeks pass without confirmation.",
         "person": "A parent coordinating care for a child while working and managing other family responsibilities.",
@@ -5206,7 +5206,7 @@
       "key": "receiving-results",
       "collection": "journeys",
       "title": "Receiving a test result",
-      "url": "journeys.html#receiving-results",
+      "url": "journeys/receiving-test-result.html",
       "fields": {
         "scenario": "A patient sees a laboratory result in a portal before anyone has explained it.",
         "person": "A patient with a new symptom who is anxious about what the result means.",
@@ -5242,7 +5242,7 @@
       "key": "the-same-clinical-meaning-across-institutions",
       "collection": "journeys",
       "title": "The same clinical meaning across institutions",
-      "url": "journeys.html#the-same-clinical-meaning-across-institutions",
+      "url": "journeys/clinical-meaning.html",
       "fields": {
         "scenario": "A patient moves between a community clinic, a regional hospital and a specialist service in another language area. Each system records and reads the same clinical concepts.",
         "people": "Patient, community health worker, clinician, laboratory, specialist, terminator and health information manager.",

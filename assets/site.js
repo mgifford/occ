@@ -226,6 +226,7 @@ function relativeDateText(raw) {
   return raw;
 }
 document.querySelectorAll('time[data-relative-date]').forEach(el => {
-  const text = relativeDateText(el.getAttribute('datetime'));
-  if (text) el.textContent = text;
+  const raw = el.getAttribute('datetime');
+  const text = relativeDateText(raw);
+  if (text && text !== raw) el.textContent = `${raw} (${text})`;
 });
