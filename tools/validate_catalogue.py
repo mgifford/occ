@@ -158,6 +158,8 @@ def validate():
             errors.append(f'assessment {a.get("id")}: bad result')
         if a.get('assessment_type') == 'proposed-test' and a.get('result') != 'not-tested':
             errors.append(f'assessment {a.get("id")}: proposed test must be not-tested')
+        if a.get('assessment_type') == 'proposed-test' and not a.get('acceptance_criteria'):
+            errors.append(f'assessment {a.get("id")}: proposed test needs acceptance criteria')
         if not URL.match((a.get('specification') or {}).get('url', '')):
             errors.append(f'assessment {a.get("id")}: bad specification url')
         if a.get('result') == 'failed' and not a.get('limitations'):
