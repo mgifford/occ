@@ -6,7 +6,7 @@ The brief covers several phases. This roadmap keeps work reviewable: each item i
 
 **Delivered:** normalized blocks, software, WHO mappings and schemas; validator; generated catalogue; patient journeys and all 14 illustrated journey pages with previous/next navigation; evidence model; assurance and procurement guidance; governance; change plan; diagrams and 24 themed SVGs; licence backlog; dark-mode and multilingual ADRs; dark mode; terminology T1/T2 specification; patient Stage 1, research registry and procurement criteria; clinically led design position, handover test design; SEO/AEO fundamentals; health and DPG snapshots (44 of 47 scored; 47 with coverage and provenance metadata); read-only MCP Worker, live endpoint and discovery files; reusable Community Health card component; 24 of 47 software records with source-backed capabilities; sortable health snapshot table with accessible headers; five-record assessment starter pack marked proposed and not tested; glossary page and first-use acronym definitions; weekly internal/external link checker.
 
-**In review:** `fix/review-actions` (review fixes; not yet pushed or merged). All previously merged work is on `main`; automated confidence-gate evidence is recorded below.
+**In review:** none. PR #83 merged the review fixes; all merged work is on `main`; automated confidence-gate evidence is recorded below.
 
 **Known blockers:** DHIS2 execution (Docker Desktop cannot start); GovStack versions/maturity have no machine-readable manifest; seven software licences remain parked; manual accessibility and patient participation need people.
 
