@@ -15,7 +15,8 @@ BROKEN = {404, 410}
 
 def external_links():
     links = {}
-    for page in sorted(ROOT.glob('*.html')):
+    pages = sorted(ROOT.glob('*.html')) + sorted((ROOT / 'journeys').glob('*.html'))
+    for page in pages:
         text = page.read_text(encoding='utf-8')
         for url in re.findall(r'(?:href|src)="(https?://[^"]+)"', text):
             links.setdefault(html.unescape(url), set()).add(page.name)

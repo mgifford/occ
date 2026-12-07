@@ -1,5 +1,8 @@
 #!/usr/bin/env python3
-"""Read-only OCC MCP server over the published JSON. No writes, no network.
+"""Legacy local stdio MCP server over the published JSON. No writes, no network.
+
+The maintained server is workers/occ-mcp (Streamable HTTP, version 0.2.0); this
+file is kept for offline local use and is not the deployed implementation.
 
 Run: python3 tools/occ_mcp.py
 Inspector: npx -y @modelcontextprotocol/inspector python3 tools/occ_mcp.py

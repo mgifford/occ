@@ -4,7 +4,7 @@
 Deterministic, standard-library only. The MCP Worker and browser search read
 the generated JSON; no network call is made here.
 """
-import json, re, subprocess
+import json, re, hashlib
 from datetime import date
 from pathlib import Path
 
@@ -12,6 +12,10 @@ ROOT = Path(__file__).resolve().parents[1]
 DATA = ROOT / 'data'
 API = ROOT / 'api'
 SCHEMA = '1.0'
+DATE_KEYS = ('checked_at', 'generated_at', 'updated', 'reviewed')
+DATE_RE = re.compile(r'^\d{4}-\d{2}-\d{2}$')
+# Titles in data/journeys.json map to the illustrated page ids in data/journey-illustrations.json.
+JOURNEY_PAGES = {x['title']: x['id'] for x in json.loads((DATA / 'journey-illustrations.json').read_text())['items']}
 
 def load(name):
     return json.loads((DATA / name).read_text())
@@ -64,13 +68,16 @@ def build_documents():
             'status': b.get('status'),
         }, status=b.get('status')))
     for j in journeys:
-        docs.append(doc('journeys', j['id'], j['title'], {
+        d = doc('journeys', j['id'], j['title'], {
             'scenario': j.get('scenario'), 'person': j.get('person'), 'matters': j.get('matters'),
             'barriers': j.get('barriers'), 'current': j.get('current'), 'future': j.get('future'),
             'fallback': j.get('fallback'), 'safety': j.get('safety'), 'evaluation': j.get('evaluation'),
             'people': j.get('people'), 'information': j.get('information'), 'standards': j.get('standards'),
             'access': j.get('access'), 'failure': j.get('failure'), 'status': j.get('status'),
-        }, blocks=j.get('blocks', []), research=j.get('research', [])))
+        }, blocks=j.get('blocks', []), research=j.get('research', []))
+        if j['title'] in JOURNEY_PAGES:
+            d['url'] = 'journeys/' + JOURNEY_PAGES[j['title']] + '.html'
+        docs.append(d)
     for r in research:
         docs.append(doc('research', r['id'], r['title'], {
             'findings': r.get('findings'), 'limitations': r.get('limitations'),
@@ -201,11 +208,37 @@ def build_relationships(docs):
     nodes = sorted(by_id.values(), key=lambda n: n['id'])
     return nodes, edges, sorted(missing)
 
-def git_commit():
-    try:
-        return subprocess.check_output(['git', 'rev-parse', '--short', 'HEAD'], cwd=ROOT, text=True).strip()
-    except Exception:
-        return 'unknown'
+def data_fingerprint():
+    """Stable fingerprint of the canonical data, independent of the commit that builds it.
+
+    A commit hash cannot be embedded in files that the same commit must contain without
+    becoming self-referential or changing on every docs-only commit. The fingerprint
+    changes only when data changes, which is the property the API needs.
+    """
+    digest = hashlib.sha256()
+    for path in sorted(DATA.glob('*.json')):
+        if path.name == 'catalogue.json':  # generated from the other files
+            continue
+        digest.update(path.name.encode('utf-8'))
+        digest.update(b'\0')
+        digest.update(path.read_bytes())
+    return digest.hexdigest()[:12]
+
+def snapshot_date():
+    """Latest dated source snapshot, so a rebuild on a new day is byte-identical."""
+    dates = []
+    for path in sorted(DATA.glob('*.json')):
+        try:
+            data = json.loads(path.read_text())
+        except (OSError, ValueError):
+            continue
+        if not isinstance(data, dict):
+            continue
+        for key in DATE_KEYS:
+            value = data.get(key)
+            if isinstance(value, str) and DATE_RE.match(value):
+                dates.append(value)
+    return max(dates) if dates else date.today().isoformat()
 
 def build_knowledge():
     API.mkdir(exist_ok=True)
@@ -221,8 +254,8 @@ def build_knowledge():
             review[d.get('review_status') or 'unknown'] = review.get(d.get('review_status') or 'unknown', 0) + 1
     manifest = {
         'schema_version': SCHEMA,
-        'snapshot': date.today().isoformat(),
-        'source_commit': git_commit(),
+        'snapshot': snapshot_date(),
+        'data_fingerprint': data_fingerprint(),
         'generated_from': ['data/blocks.json', 'data/journeys.json', 'data/research.json',
                            'data/requirements.json', 'data/gaps.json', 'data/software.json',
                            'data/software-health.json', 'data/dpg-status.json', 'data/ohs-status.json',
@@ -271,24 +304,39 @@ def build_knowledge():
             indent=2, ensure_ascii=False) + '\n')
     except FileNotFoundError:
         pass
+    def operation(summary):
+        return {'get': {
+            'summary': summary,
+            'responses': {
+                '200': {
+                    'description': 'JSON document',
+                    'content': {'application/json': {'schema': {'type': 'object'}}},
+                }
+            },
+        }}
+
+    endpoints = [
+        ('/api/summary.json', 'Collection counts and knowledge manifest'),
+        ('/api/journeys.json', 'Design-scenario journeys'),
+        ('/api/research.json', 'Patient-experience research records with limits'),
+        ('/api/requirements.json', 'OCC requirements'),
+        ('/api/gaps.json', 'Gap register'),
+        ('/api/related.json', 'Knowledge graph nodes and typed edges'),
+        ('/api/software.json', 'Software records and evidence-backed capabilities'),
+        ('/api/search-index.json', 'Documents and vocabulary for client-side lexical search'),
+        ('/api/tools.json', 'MCP endpoint and canonical tool descriptions'),
+        ('/api/knowledge.json', 'Complete knowledge documents, graph and vocabulary bundle'),
+        ('/data/software-health.json', 'Community Health snapshot with coverage and provenance'),
+        ('/data/dpg-status.json', 'Digital Public Good registry match status'),
+        ('/data/ohs-status.json', 'Open Health Stack Foundation status and flags'),
+        ('/api/search', 'Dynamic search served by the Worker; q, kind and limit parameters'),
+    ]
     (API / 'openapi.json').write_text(json.dumps({
         'openapi': '3.1.0',
         'info': {'title': 'OCC knowledge API', 'version': SCHEMA,
                  'description': 'Static, read-only knowledge endpoints. The dynamic search endpoint is served by the OCC MCP Worker.'},
         'servers': [{'url': 'https://mgifford.github.io/occ'}, {'url': 'https://occ-mcp.mike-gifford.workers.dev'}],
-        'paths': {
-            '/api/summary.json': {'get': {'summary': 'Collection counts and knowledge manifest'}},
-            '/api/journeys.json': {'get': {'summary': 'Design-scenario journeys'}},
-            '/api/research.json': {'get': {'summary': 'Patient-experience research records with limits'}},
-            '/api/requirements.json': {'get': {'summary': 'OCC requirements'}},
-            '/api/gaps.json': {'get': {'summary': 'Gap register'}},
-            '/api/related.json': {'get': {'summary': 'Knowledge graph nodes and typed edges'}},
-            '/api/software.json': {'get': {'summary': 'Software records and evidence-backed capabilities'}},
-            '/api/search-index.json': {'get': {'summary': 'Documents and vocabulary for client-side lexical search'}},
-            '/api/tools.json': {'get': {'summary': 'MCP endpoint and canonical tool descriptions'}},
-            '/api/search': {'get': {'summary': 'Dynamic search served by the Worker; q, kind, limit parameters'}},
-        },
-        'components': {'securitySchemes': {'none': {'type': 'apiKey', 'in': 'header', 'name': 'X-Public-Read-Only'}}},
+        'paths': {path: operation(summary) for path, summary in endpoints},
     }, indent=2, ensure_ascii=False) + '\n')
     print(f'Knowledge: {len(docs)} documents, {len(edges)} relationships, {len(missing)} orphaned references.')
     return manifest

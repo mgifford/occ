@@ -157,23 +157,28 @@ def apply_score(entry):
     return entry
 
 HEALTH_SIGNAL_TOTAL = 13
-HEALTH_UNMEASURED = {
-    'releases_12m': 'release cadence',
-    'issue_closure_rate': 'issue closure',
-    'median_response_hours': 'issue response time',
-    'accessibility_assessment': 'accessibility assessment',
-}
+# Every counted signal, in panel order. The first nine are read from GitHub; the last four
+# are named explicitly because no public source is read for them yet.
+COVERAGE_SIGNALS = [
+    ('contributors', 'contributors'),
+    ('last_commit', 'last commit'),
+    ('stars', 'stars'),
+    ('forks', 'forks'),
+    ('code_of_conduct', 'code of conduct'),
+    ('has_security', 'security file'),
+    ('has_accessibility', 'accessibility file'),
+    ('has_docs', 'documentation'),
+    ('release_downloads', 'release downloads'),
+    ('releases_12m', 'release cadence'),
+    ('issue_closure_rate', 'issue closure'),
+    ('median_response_hours', 'issue response time'),
+    ('accessibility_assessment', 'accessibility assessment'),
+]
 
 def quality(entry):
     """Add coverage, provenance and assessment state without changing the score."""
-    m = entry.get('metrics') or {}
-    measured_fields = [
-        'contributors', 'last_commit', 'stars', 'forks', 'code_of_conduct',
-        'has_security', 'has_accessibility', 'has_docs', 'release_downloads',
-        'releases_12m', 'issue_closure_rate', 'median_response_hours',
-    ]
-    measured = sum(1 for key in measured_fields if m.get(key) is not None)
-    unmeasured = [key for key in HEALTH_UNMEASURED if unmeasured_signal(entry, key)]
+    unmeasured = [key for key, _ in COVERAGE_SIGNALS if unmeasured_signal(entry, key)]
+    measured = HEALTH_SIGNAL_TOTAL - len(unmeasured)
     if entry.get('repo') is None:
         state = 'not-applicable'
     elif measured == 0:
@@ -182,6 +187,7 @@ def quality(entry):
         state = 'partial'
     else:
         state = 'measured'
+    existing = ((entry.get('quality') or {}).get('accessibility') or {})
     return {
         'coverage': {
             'measured': measured,
@@ -196,23 +202,20 @@ def quality(entry):
             'confidence': 'medium' if measured >= 6 else 'low',
         },
         'accessibility': {
-            'assessment_status': 'not-assessed',
-            'wcag_target': None,
-            'evidence_url': None,
-            'assessed_at': None,
+            'assessment_status': existing.get('assessment_status') or 'not-assessed',
+            'wcag_target': existing.get('wcag_target'),
+            'evidence_url': existing.get('evidence_url'),
+            'assessed_at': existing.get('assessed_at'),
             'note': 'A repository ACCESSIBILITY.md file is not evidence of WCAG conformance.',
         },
     }
 
 def unmeasured_signal(entry, key):
-    """True when a signal was not measured. Zero is a valid measured value."""
-    m = entry.get('metrics') or {}
-    return {
-        'releases_12m': 'releases_12m' not in m,
-        'issue_closure_rate': 'issue_closure_rate' not in m,
-        'median_response_hours': 'median_response_hours' not in m,
-        'accessibility_assessment': (entry.get('quality') or {}).get('accessibility', {}).get('assessment_status') in (None, 'not-assessed', 'unknown'),
-    }.get(key, True)
+    """True when a signal was not measured. Zero and False are valid measured values."""
+    if key == 'accessibility_assessment':
+        status = ((entry.get('quality') or {}).get('accessibility') or {}).get('assessment_status')
+        return status in (None, 'not-assessed', 'unknown')
+    return (entry.get('metrics') or {}).get(key) is None
 
 def band(s):
     if s is None: return 'unknown'
@@ -272,7 +275,8 @@ METHOD = ('Community signals read from GitHub: contributors, last commit, ACCESS
           'Score 0-100 from those signals only; licence and homepage are recorded but not scored, and archived '
           'repositories are not scored. A heuristic from easily read facts: not a measure of how lively, '
           'welcoming or well run a community is, and not quality or security certification. '
-          'Coverage, source and accessibility assessment state are recorded separately; missing signals are not zero.')
+          'Coverage, source and accessibility assessment state are recorded separately. The four signals not read '
+          'are not scored; an unknown repository fact is shown as unknown and scores zero.')
 
 def rescore():
     path = ROOT / 'data/software-health.json'
@@ -295,17 +299,26 @@ def main():
     ap.add_argument('--workers', type=int, default=6, help='parallel repository requests')
     ap.add_argument('--rescore', action='store_true',
                     help='recompute scores from the stored metrics, without calling GitHub')
+    ap.add_argument('--allow-partial', action='store_true',
+                    help='write a snapshot even when repositories could not be read or scores would fall')
     args = ap.parse_args()
     if args.rescore:
         rescore()
-        return
+        return 0
+    if args.limit and not args.resume:
+        print('--limit requires --resume; otherwise a paced run would replace the full snapshot with a subset.',
+              file=sys.stderr)
+        return 2
     software = json.loads((ROOT / 'data/software.json').read_text())
     checked = datetime.now(timezone.utc).strftime('%Y-%m-%d')
     previous = {}
-    if args.resume and (ROOT / 'data/software-health.json').exists():
+    previous_scored = 0
+    if (ROOT / 'data/software-health.json').exists():
         for h in json.loads((ROOT / 'data/software-health.json').read_text()).get('items', []):
             if h.get('score') is not None:
-                previous[h['software_id']] = h
+                previous_scored += 1
+                if args.resume:
+                    previous[h['software_id']] = h
     pending = [s for s in software if s['id'] not in previous]
     if args.limit:
         pending = pending[:args.limit]
@@ -324,6 +337,19 @@ def main():
             print(f"checked {s['id']}: {entry.get('score')}", file=sys.stderr)
     order = {s['id']: i for i, s in enumerate(software)}
     items.sort(key=lambda i: order[i['software_id']])
+    checked_n = sum(1 for i in items if i.get('score') is not None)
+    unreadable = [i['software_id'] for i in items
+                  if i.get('repo') and i.get('score') is None and i.get('reason') != 'archived']
+    if not args.allow_partial and unreadable:
+        print(f'Refusing to write: {len(unreadable)} repositories could not be read '
+              f'({", ".join(unreadable[:5])}{"…" if len(unreadable) > 5 else ""}). '
+              'Fix access or rerun with --resume; use --allow-partial only for a deliberate partial snapshot.',
+              file=sys.stderr)
+        return 2
+    if not args.allow_partial and checked_n < previous_scored:
+        print(f'Refusing to write: scores would fall from {previous_scored} to {checked_n}. '
+              'Use --allow-partial if that drop is intended and reviewed.', file=sys.stderr)
+        return 2
     complete = len(items) == len(software)
     out = {
         'schema_version': '1.0',
@@ -334,10 +360,11 @@ def main():
         'items': items,
     }
     (ROOT / 'data/software-health.json').write_text(json.dumps(out, indent=2, ensure_ascii=False) + '\n')
-    checked_n = sum(1 for i in items if i['score'] is not None)
     print(f'Wrote {len(items)} of {len(software)} records; {checked_n} checked; complete={complete}.')
     if RATE_LIMITED:
-        print('GitHub rate limit reached. Results are partial; rerun with --resume later, or set GITHUB_TOKEN.')
+        print('GitHub rate limit reached. Results are partial; rerun with --resume later, or set GITHUB_TOKEN.',
+              file=sys.stderr)
+    return 0
 
 if __name__ == '__main__':
-    main()
+    sys.exit(main())

@@ -94,7 +94,7 @@ def render_glossary(data):
         letter = entry['term'][0].upper()
         groups.setdefault(letter, []).append(entry)
     nav = ' '.join(f'<a href="#letter-{letter}">{letter}</a>' for letter in sorted(groups))
-    out = [f'<p class="glossary-nav" aria-label="Glossary letters">{nav}</p>']
+    out = [f'<nav class="glossary-nav" aria-label="Glossary letters">{nav}</nav>']
     for letter in sorted(groups):
         out.append(f'<section class="glossary-letter" aria-labelledby="letter-{letter}"><h2 id="letter-{letter}">{letter}</h2><div class="glossary-entries">')
         for entry in groups[letter]:

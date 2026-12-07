@@ -34,7 +34,8 @@ The panel now carries a machine-readable `quality` block alongside the score. It
 Nine repository signals are currently read: contributors, last commit, stars, forks, code of conduct,
 security file, accessibility file, documentation and release downloads. Four signals are not measured:
 release cadence, issue closure, issue response time and accessibility assessment. They are shown as not
-measured rather than converted to zero.
+measured rather than converted to zero. When a repository fact cannot be read (for example the community
+profile is unavailable), it is named as not measured in the coverage list and shown as `Unknown`.
 
 This follows the useful parts of the DPI Ecosystem Atlas approach: separate activity, community,
 sustainability, governance, documentation and accessibility; show evidence coverage; and keep provenance
@@ -133,8 +134,10 @@ releases (their download total and how many there are). It writes `data/software
 The site build reads that file only; **no network call happens during the build**.
 
 Refresh manually and commit the result. A token is optional: without one GitHub allows 60 requests/hour,
-which covers roughly 12 records. Use `--limit` and `--resume` to pace across sessions; the script stops
-cleanly when the limit is reached and keeps previous results.
+which covers roughly 12 records. Use `--limit` only together with `--resume` to pace across sessions; the script stops
+cleanly when the limit is reached and keeps previous results. The script refuses to overwrite the
+snapshot when a repository cannot be read or when the number of scores would fall; `--allow-partial` is
+only for a deliberate, reviewed partial snapshot.
 
 ```zsh
 python3 tools/health_snapshot.py --limit 12 --resume   # repeat until complete

@@ -5,7 +5,7 @@ The registry API host may be unavailable; its source of truth is the public
 DPGAlliance repository, which generates https://api.digitalpublicgoods.net.
 Run manually; the site build never calls the network.
 """
-import json, re, urllib.request
+import json, re, sys, urllib.request
 from datetime import datetime, timezone
 from pathlib import Path
 from urllib.parse import urlparse
@@ -27,8 +27,12 @@ def key(s):
 
 def main():
     req = urllib.request.Request(SOURCE, headers={'User-Agent': 'occ-dpg-snapshot'})
-    with urllib.request.urlopen(req, timeout=45) as r:
-        registry = json.load(r)
+    try:
+        with urllib.request.urlopen(req, timeout=45) as r:
+            registry = json.load(r)
+    except Exception as exc:  # network, HTTP or JSON failure: keep the last good snapshot
+        print(f'DPG snapshot not refreshed ({exc}); keeping data/dpg-status.json.', file=sys.stderr)
+        return 0
     software = json.loads((ROOT / 'data/software.json').read_text())
     by_repo, by_host, by_name = {}, {}, {}
     for d in registry:
@@ -80,6 +84,7 @@ def main():
     }
     (ROOT / 'data/dpg-status.json').write_text(json.dumps(out, indent=2, ensure_ascii=False) + '\n')
     print(f"Matched {sum(1 for i in items if i['status']=='registered')} of {len(items)} software records against {len(registry)} DPGs.")
+    return 0
 
 if __name__ == '__main__':
-    main()
+    sys.exit(main())

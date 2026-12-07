@@ -15,7 +15,7 @@ Server card: https://mgifford.github.io/occ/.well-known/mcp.json
 Tools: search, get_block, get_software, get_journey, list_journeys, get_gap, get_requirement,
 get_related, get_evidence, list_requirements, list_gaps, get_research, get_health, list_dpg.
 Resources: occ://catalogue, occ://software, occ://requirements, occ://gaps, occ://research,
-occ://journeys, occ://relationships, occ://manifest, occ://software-health, occ://dpg-status, occ://summary.
+occ://journeys, occ://relationships, occ://manifest, occ://software-health, occ://dpg-status, occ://ohs-status, occ://summary.
 
 Static knowledge API:
 - https://mgifford.github.io/occ/api/summary.json
@@ -28,7 +28,7 @@ Static knowledge API:
 - https://mgifford.github.io/occ/api/search-index.json
 - https://mgifford.github.io/occ/api/knowledge.json
 - https://mgifford.github.io/occ/api/tools.json
-- https://mgifford.github.io/occ/openapi.json
+- https://mgifford.github.io/occ/api/openapi.json
 
 Dynamic search and relationships (Worker):
 - https://occ-mcp.mike-gifford.workers.dev/api/search?q=patient+experience
@@ -42,6 +42,7 @@ Datasets:
 - https://mgifford.github.io/occ/data/research.json
 - https://mgifford.github.io/occ/data/software-health.json
 - https://mgifford.github.io/occ/data/dpg-status.json
+- https://mgifford.github.io/occ/data/ohs-status.json
 
 Client:
     claude mcp add --transport http occ https://occ-mcp.mike-gifford.workers.dev/mcp
@@ -82,9 +83,9 @@ JSON:
 - [Heading anchors](docs/anchor-links.md): Stable section fragments and accessible permalinks.
 - [Knowledge search, relationships and API](docs/knowledge-search.md): Shared lexical search, controlled vocabulary, typed graph and static API.
 - [OCC MCP server](workers/occ-mcp/README.md): Read-only Cloudflare Worker (Streamable HTTP) over the public JSON; deploy and Inspector instructions.
-- [Health snapshot](docs/software/health-snapshot.md): Contributors, last commit, licence, code of conduct and docs, with the scoring method and limits.
-- [Licence backlog](docs/software/licence-backlog.md): Dated evidence for the eight records still unknown.
-- [Diagram plan](docs/diagrams/plan.md): Ten accessible diagrams; one produced.
+- [Health snapshot](docs/software/health-snapshot.md): Contributors, last commit, code of conduct and docs, with coverage, provenance, scoring method and limits; licence is recorded in the software record, not scored.
+- [Licence backlog](docs/software/licence-backlog.md): Dated evidence for the seven records still unknown.
+- [Diagram plan](docs/diagrams/plan.md): Fifteen accessible SVG diagrams: nine planned, one plan item covered by an illustration, and six additional.
 - [Kill the Clipboard research](docs/research/kill-the-clipboard.md): CMS QR/SMART Health Link sharing, hazards and OCC requirements.
 - [Research records](data/research.json): Canonical patient-experience evidence with methods, limits and OCC relevance.
 - [Patient demonstrations](docs/adoption/patient-demonstrations.md): PROM and correction plan; not started.

@@ -51,19 +51,20 @@ quality and sortable-table work.
 | axe WCAG 2.2 A/AA and best-practice, 28 indexable pages | 0 violations |
 | 320px reflow, 28 indexable pages | 0 failures |
 | Keyboard, skip link, focus and disclosure checks | Passed in the accessibility workflow |
-| Forced-colours and print | Community Health and glossary checked |
-| Theme control | Explicit light/dark applied; preference persisted; `aria-pressed` correct |
+| Forced-colours and print | Manual spot check only; the browser suite does not emulate these modes |
+| Theme control | Verified manually: explicit light/dark, persisted preference, SVG swap and `aria-pressed` correct; not in the automated suite |
 | Search | 18 regression cases, including capability and Boolean queries |
-| MCP | 14 tools; smoke test passes |
+| MCP | Local source: 14 tools and smoke test pass. Deployed Worker is older: no `occ://ohs-status`, no `ohs` field; redeploy and verify |
 | Health snapshot | 44 of 47 scored; 47 records with coverage/provenance; 11 registered DPGs |
 | Glossary | 58 entries; first-use AQL architecture guard passes |
 | Assessments | 5 proposed tests, all not tested; acceptance criteria required |
-| SEO/metadata | 28 canonical pages; sitemap 28; robots, `llms.txt` and MCP card present |
+| SEO/metadata | 28 canonical pages; sitemap 28; robots, `llms.txt` and MCP card present. `llms.txt` previously linked a 404 `/openapi.json`; fixed to `/api/openapi.json` |
 | Weekly links | Workflow remains live; not rerun as part of this wrap-up |
 
 **Findings fixed during this cycle:** duplicate Community Health landmarks, glossary-link contrast in dark
-and tinted contexts, missing responsive table sorting, stale roadmap health counts and missing acceptance
-evidence on proposed assessments.
+and tinted contexts, missing responsive table sorting, stale roadmap health counts, missing acceptance
+evidence on proposed assessments, stale generated artifacts (now gated), an incomplete coverage list,
+a broken `openapi.json` link and a Worker batch/SSE defect.
 
 **Not verified:** manual screen-reader testing, real OS high-contrast review, clinical review, terminology
 execution, Search Console, DHIS2 execution and patient/caregiver review. These remain open.

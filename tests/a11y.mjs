@@ -11,7 +11,12 @@ const axeSource = fs.readFileSync(require.resolve('axe-core/axe.min.js'), 'utf8'
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const OUT = path.join(ROOT, 'tests/results');
 const BASE = process.env.BASE_URL || 'http://127.0.0.1:8137';
-const PAGES = ['index', 'adoption', 'architecture', 'assurance', 'building-blocks', 'community', 'compare', 'gaps', 'journeys', 'requirements', 'search', 'software', 'sandbox', 'glossary', 'journeys/community-clinic', 'journeys/personal-record-access', 'journeys/referral-transfer', 'journeys/laboratory-result', 'journeys/public-health-reporting', 'journeys/access-history-correction', 'journeys/clinic-connectivity', 'journeys/existing-system-exchange', 'journeys/history-at-checkin', 'journeys/multiple-conditions', 'journeys/waiting-for-referral', 'journeys/receiving-test-result', 'journeys/connection-drops', 'journeys/clinical-meaning'];
+const PAGES = [...fs.readFileSync(path.join(ROOT, 'sitemap.xml'), 'utf8')
+  .matchAll(/<loc>https:\/\/mgifford\.github\.io\/occ\/([^<]*)<\/loc>/g)]
+  .map(m => {
+    const page = m[1].replace(/\.html$/, '');
+    return page === '' ? 'index' : page;
+  });
 const TAGS = ['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa', 'best-practice'];
 const pageUrl = name => `${BASE}/${name === 'index' ? '' : `${name}.html`}`;
 
@@ -148,7 +153,7 @@ for (const name of PAGES) {
   const vDark = entry.dark.violations.length;
   const reflowBad = entry.reflow.overflow > 1;
   const keyboardBad = !skipTarget || !skipWorked || focusIssues.length > 0 || (disclosure && (!disclosure.opened || !disclosure.closed || !disclosure.focus.visible)) || (catalogue && !catalogue.ok);
-  if (vClosed || vExpanded || vDark || reflowBad || keyboardBad) failures += 1;
+  if (vClosed || vExpanded || vDark || reflowBad || keyboardBad || entry.errors.length) failures += 1;
 
   report.pages[name] = entry;
   console.log(

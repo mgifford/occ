@@ -255,7 +255,7 @@ def page(file,title,desc,body,js=False):
           f'<meta property="og:description" content="{e(desc, quote=True)}">'
           f'<meta property="og:url" content="{e(canonical, quote=True)}">'
           '<meta property="og:image" content="https://mgifford.github.io/occ/brand/social.png"><meta property="og:image:type" content="image/png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="Open Care Commons. Better connected care. Built around people’s needs."><meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="https://mgifford.github.io/occ/brand/social.png"><meta name="twitter:image:alt" content="Open Care Commons. Better connected care. Built around people’s needs.">')
-    nav=''.join(f'<a href="{base}{f}"'+(' aria-current="page"' if f==file else '')+f'>{t}</a>' for t,f in NAV)
+    nav=''.join(f'<a href="{base}{f}"'+(' aria-current="page"' if f==file else ' aria-current="true"' if f=='journeys.html' and file.startswith('journeys/') else '')+f'>{t}</a>' for t,f in NAV)
     footer=f'''<footer class="footer"><div class="wrap"><div class="grid"><div><h2>Open Care Commons</h2><p>Independent draft concept for person-centred, interoperable digital public infrastructure for health. Shared knowledge. Local authority. Continuing choice.</p><p>{link(ISSUES,'Discuss on GitHub')}</p></div><div><h3>Explore</h3><ul><li><a href="{base}building-blocks.html">Capability catalogue</a></li><li><a href="{base}search.html">Search knowledge</a></li><li><a href="{base}gaps.html">Open questions and gaps</a></li><li><a href="{base}requirements.html">Requirements register</a></li><li><a href="{base}adoption.html">Government implementation</a></li><li><a href="{base}community.html#sources">Research and references</a></li><li><a href="{base}glossary.html">Glossary and acronyms</a></li></ul></div><div><h3>Independent proposal</h3><p>An independent proposal. References to standards, software and organizations do not imply affiliation, endorsement or conformance.</p><p><a href="{base}data/catalogue.json">Catalogue JSON</a> · <a href="{base}data/gaps.json">Gap register JSON</a></p><p class="small">Code <a href="https://www.gnu.org/licenses/agpl-3.0.html">AGPL-3.0</a> · Content <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a></p></div></div><p class="bottom">Draft v0.3 · 4 December 2026 · Candidate examples are not procurement recommendations or clinical advice.</p></div></footer>'''
     html=f'''<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="{e(desc,quote=True)}"><meta name="theme-color" content="#112f3b"><link rel="canonical" href="{e(canonical, quote=True)}">{og}<title>{e(full_title)}</title>{ld}<link rel="icon" href="https://mgifford.github.io/occ/brand/favicon.ico" sizes="any"><link rel="icon" href="https://mgifford.github.io/occ/brand/favicon-96.png" type="image/png" sizes="96x96"><link rel="icon" href="https://mgifford.github.io/occ/brand/favicon.svg" type="image/svg+xml" sizes="any"><link rel="apple-touch-icon" href="https://mgifford.github.io/occ/brand/apple-touch-icon.png" sizes="180x180"><link rel="license" href="https://creativecommons.org/licenses/by-sa/4.0/">{THEME_BOOT}<link rel="stylesheet" href="{base}assets/site.css"><script src="{base}assets/theme.js" defer></script>{ f'<script src="{base}assets/site.js" defer></script>' if js else ''}</head><body><a class="skip" href="#main-content">Skip to main content</a><div class="draftbar" role="region" aria-label="Draft notice"><div class="wrap"><span>DISCUSSION DRAFT · Not a product or certification</span>{link(ISSUES,'Feedback via GitHub issues')}</div></div><header class="masthead"><div class="wrap"><a class="brand" href="{base}index.html"><img src="{base}assets/mark.svg" width="40" height="40" alt=""><span>Open Care Commons<small>Care first. Choice always.</small></span></a><nav class="nav" aria-label="Main navigation">{nav}</nav>{THEME_SELECTOR}</div></header><main id="main-content" tabindex="-1">{body}</main>{footer}</body></html>'''
     (ROOT/file).parent.mkdir(parents=True, exist_ok=True)
@@ -554,6 +554,15 @@ HEALTH_FOOTER = ('<div class="community-health-footer"><p>Built from a few facts
                  '<p><a href="software.html#health-method">How this is scored</a></p></div>')
 
 HEALTH_UNMEASURED_LABELS = {
+    'contributors': 'contributors',
+    'last_commit': 'last commit',
+    'stars': 'stars',
+    'forks': 'forks',
+    'code_of_conduct': 'code of conduct',
+    'has_security': 'security file',
+    'has_accessibility': 'accessibility file',
+    'has_docs': 'documentation',
+    'release_downloads': 'release downloads',
     'releases_12m': 'release cadence',
     'issue_closure_rate': 'issue closure',
     'median_response_hours': 'issue response time',
@@ -1123,7 +1132,10 @@ page('glossary.html', 'Glossary and acronyms',
              cls='tinted'))
 
 # Generated sitemap: every indexable HTML page, including nested journey pages.
-_sitemap_files = sorted(p.relative_to(ROOT).as_posix() for p in ROOT.rglob('*.html') if p.name != '404.html')
+_sitemap_files = sorted(
+    p.relative_to(ROOT).as_posix()
+    for p in list(ROOT.glob('*.html')) + list((ROOT / 'journeys').glob('*.html'))
+    if p.name != '404.html')
 _sitemap_urls = ''.join(
     f'  <url><loc>{SITE if name == "index.html" else SITE + name}</loc></url>\n'
     for name in _sitemap_files)

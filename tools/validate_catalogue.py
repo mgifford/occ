@@ -202,6 +202,8 @@ def validate():
             measured, total = coverage.get('measured'), coverage.get('total')
             if not isinstance(measured, int) or not isinstance(total, int) or not (0 <= measured <= total):
                 errors.append(f'health {sid}: bad coverage')
+            elif measured + len(coverage.get('unmeasured') or []) != total:
+                errors.append(f'health {sid}: measured plus unmeasured does not equal total')
             if not q.get('provenance', {}).get('source'):
                 errors.append(f'health {sid}: coverage without provenance')
             status = (q.get('accessibility') or {}).get('assessment_status')
