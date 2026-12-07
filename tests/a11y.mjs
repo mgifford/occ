@@ -127,13 +127,22 @@ for (const name of PAGES) {
     const f = await focusCheck(page);
     disclosure = { opened, closed, focus: f };
   }
-  entry.keyboard = { skipTarget, skipWorked, focusIssues, disclosure };
+  let catalogue = null;
+  if (name === 'software') {
+    const cards = await page.locator('.software-card').count();
+    const health = await page.locator('.software-card .community-health').count();
+    const caps = await page.locator('#apache-fineract .capability-list').count();
+    const oldBadges = await page.locator('.nutrition-badge').count();
+    const heading = await page.getByRole('heading', { name: 'Community Health', exact: true }).first().isVisible();
+    catalogue = { cards, health, caps, oldBadges, heading, ok: cards === health && cards > 0 && caps === 1 && oldBadges === 0 && heading };
+  }
+  entry.keyboard = { skipTarget, skipWorked, focusIssues, disclosure, catalogue };
 
   const vClosed = entry.closed.violations.length;
   const vExpanded = entry.expanded.violations.length;
   const vDark = entry.dark.violations.length;
   const reflowBad = entry.reflow.overflow > 1;
-  const keyboardBad = !skipTarget || !skipWorked || focusIssues.length > 0 || (disclosure && (!disclosure.opened || !disclosure.closed || !disclosure.focus.visible));
+  const keyboardBad = !skipTarget || !skipWorked || focusIssues.length > 0 || (disclosure && (!disclosure.opened || !disclosure.closed || !disclosure.focus.visible)) || (catalogue && !catalogue.ok);
   if (vClosed || vExpanded || vDark || reflowBad || keyboardBad) failures += 1;
 
   report.pages[name] = entry;
@@ -141,6 +150,7 @@ for (const name of PAGES) {
     `${name.padEnd(16)} axe ${vClosed}/${vExpanded}/dark ${vDark} violations · reflow ${reflowBad ? 'FAIL' : 'ok'} · ` +
     `skip ${skipTarget && skipWorked ? 'ok' : 'FAIL'} · focus ${focusIssues.length ? `${focusIssues.length} FAIL` : 'ok'}` +
     (disclosure ? ` · disclosure ${disclosure.opened && disclosure.closed ? 'ok' : 'FAIL'}` : '') +
+    (catalogue ? ` · catalogue ${catalogue.ok ? `${catalogue.health}/${catalogue.cards} health panels` : 'FAIL'}` : '') +
     (entry.errors.length ? ` · ${entry.errors.length} resource error(s)` : '')
   );
   for (const v of [...entry.closed.violations, ...entry.expanded.violations, ...entry.dark.violations]) {

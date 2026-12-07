@@ -97,7 +97,7 @@ def build_documents():
             'summary': s.get('summary'), 'limitations': s.get('review', {}).get('limitations'),
             'licensing': s.get('licensing'), 'standards': s.get('standards'), 'kind': s.get('kind'),
             'repositories': s.get('repositories'), 'sources': s.get('sources'),
-            'external_registries': s.get('external_registries'), 'status': (s.get('review') or {}).get('status'),
+            'external_registries': s.get('external_registries'), 'capabilities': s.get('capabilities'), 'status': (s.get('review') or {}).get('status'),
         }, status=(s.get('review') or {}).get('status')))
     return docs
 
@@ -241,6 +241,9 @@ def build_knowledge():
                                              'collection': collection,
                                              'items': [d for d in docs if d['collection'] == collection]},
                                             indent=2, ensure_ascii=False) + '\n')
+    (API / 'software.json').write_text(json.dumps({
+        'schema_version': SCHEMA, 'snapshot': manifest['snapshot'],
+        'items': json.loads((DATA / 'software.json').read_text())}, indent=2, ensure_ascii=False) + '\n')
     (API / 'related.json').write_text(json.dumps({'schema_version': SCHEMA, 'snapshot': manifest['snapshot'],
                                                   'nodes': nodes, 'edges': edges}, indent=2, ensure_ascii=False) + '\n')
     try:
@@ -266,6 +269,7 @@ def build_knowledge():
             '/api/requirements.json': {'get': {'summary': 'OCC requirements'}},
             '/api/gaps.json': {'get': {'summary': 'Gap register'}},
             '/api/related.json': {'get': {'summary': 'Knowledge graph nodes and typed edges'}},
+            '/api/software.json': {'get': {'summary': 'Software records and evidence-backed capabilities'}},
             '/api/search-index.json': {'get': {'summary': 'Documents and vocabulary for client-side lexical search'}},
             '/api/tools.json': {'get': {'summary': 'MCP endpoint and canonical tool descriptions'}},
             '/api/search': {'get': {'summary': 'Dynamic search served by the Worker; q, kind, limit parameters'}},

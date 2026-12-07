@@ -78,6 +78,17 @@ def validate():
         if not URL.match(s.get('homepage', '')): errors.append(f'{s["id"]}: bad homepage')
         if s.get('review', {}).get('status') not in REVIEW_STATUS: errors.append(f'{s["id"]}: bad review status')
         if not s.get('implementations'): errors.append(f'{s["id"]}: no block mapping')
+        capability_ids = set()
+        for cap in s.get('capabilities', []):
+            cid = cap.get('id')
+            if not cid or cid in capability_ids: errors.append(f'{s["id"]}: duplicate or missing capability id')
+            capability_ids.add(cid)
+            if not cap.get('label') or not cap.get('description'):
+                errors.append(f'{s["id"]}: capability {cid} missing label or description')
+            if cap.get('evidence_status') not in {'upstream-documented','occ-observed','occ-tested','unverified'}:
+                errors.append(f'{s["id"]}: capability {cid} bad evidence status')
+            if not cap.get('sources') or not all(URL.match(u) for u in cap['sources']):
+                errors.append(f'{s["id"]}: capability {cid} bad sources')
         for x in s.get('external_registries', []):
             if x.get('status') not in {'candidate', 'assessed', 'listed', 'unknown'}:
                 errors.append(f'{s["id"]}: bad external registry status {x.get("status")!r}')

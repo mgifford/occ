@@ -97,21 +97,6 @@ def fmt_count(value):
         return f'{value / 1000:.1f}k'
     return str(value)
 
-def signal_line(health):
-    m = health.get('metrics', {})
-    bits = []
-    if m.get('stars') is not None:
-        bits.append(f"{fmt_count(m['stars'])} stars")
-    if m.get('forks') is not None:
-        bits.append(f"{fmt_count(m['forks'])} forks")
-    if m.get('has_accessibility') is not None:
-        bits.append(f"ACCESSIBILITY.md {'yes' if m['has_accessibility'] else 'no'}")
-    if m.get('has_security') is not None:
-        bits.append(f"SECURITY.md {'yes' if m['has_security'] else 'no'}")
-    if m.get('release_downloads'):
-        bits.append(f"release downloads {fmt_count(m['release_downloads'])}")
-    return ' · '.join(bits)
-
 def filter_tag(text, field, label, cls='neutral'):
     return (f'<button type="button" class="tag {cls} filter-tag" '
             f'data-filter-field="{e(field,quote=True)}" data-filter-value="{e(text,quote=True)}" '
@@ -470,6 +455,106 @@ KIND_ORDER = ['clinical-data-repository', 'fhir-server', 'terminology-service', 
               'authorization-engine', 'application', 'server', 'library', 'adapter', 'tooling',
               'workflow-engine', 'ai-runtime', 'registry', 'analysis-tool', 'infrastructure',
               'clinical-modelling-asset', 'specification-resource']
+def software_icon(name):
+    if name == 'capabilities':
+        paths = '<path d="M12 3 3 8l9 5 9-5-9-5Z"/><path d="M3 8v8l9 5 9-5V8"/><path d="M12 13v8"/>'
+    else:
+        paths = '<rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/>'
+    return (f'<svg class="software-section-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" '
+            f'stroke="currentColor" stroke-width="1.8" aria-hidden="true" focusable="false">{paths}</svg>')
+
+def capability_status_label(status):
+    return {
+        'upstream-documented': 'Upstream documented',
+        'occ-observed': 'OCC observed',
+        'occ-tested': 'OCC tested',
+        'unverified': 'Unverified',
+    }.get(status, 'Unverified')
+
+def software_capabilities_html(software):
+    capabilities = software.get('capabilities') or []
+    heading = '<h4 class="software-section-heading">' + software_icon('capabilities') + 'Capabilities</h4>'
+    if not capabilities:
+        return ('<div class="software-capabilities">' + heading +
+                '<p class="small">Capabilities have not yet been documented by OCC. Building-block mappings below '
+                'describe possible fit, not concrete functions.</p></div>')
+    items = []
+    evidence = []
+    for cap in capabilities:
+        label = cap.get('label')
+        if not label:
+            continue
+        status = cap.get('evidence_status', 'unverified')
+        qualifier = ' <small>(unverified)</small>' if status == 'unverified' else ''
+        items.append(f'<li>{e(label)}{qualifier}</li>')
+        sources = ' · '.join(link(u, u) for u in cap.get('sources', []))
+        evidence.append(
+            f'<li><strong>{e(label)}</strong> <small>{e(capability_status_label(status))}</small>'
+            f'<p>{e(cap.get("description", ""))}</p>'
+            f'<p class="small">{sources}</p></li>')
+    if not items:
+        return ('<div class="software-capabilities">' + heading +
+                '<p class="small">Capabilities have not yet been documented by OCC.</p></div>')
+    return ('<div class="software-capabilities">' + heading +
+            '<ul class="capability-list">' + ''.join(items) + '</ul>' +
+            '<details class="capability-evidence"><summary>Capability evidence and sources</summary>'
+            '<ul class="candidates">' + ''.join(evidence) + '</ul></details></div>')
+
+def health_file_status(value):
+    if value is True:
+        return 'Present'
+    if value is False:
+        return 'Not found'
+    return 'Unknown'
+
+def health_metric_count(value):
+    if value is None:
+        return 'Unknown'
+    display = fmt_count(value)
+    exact = f'{value:,}'
+    return f'<abbr title="{exact}">{e(display)}</abbr>' if display != exact else exact
+
+def render_community_health(software_id, health):
+    heading_id = f'community-health-{software_id}'
+    def row(label, value_html):
+        return (f'<div class="community-health-row"><dt>{e(label)}</dt>'
+                f'<dd>{value_html}</dd></div>')
+    opening = (f'<section class="community-health" aria-labelledby="{e(heading_id, quote=True)}">'
+               f'<h4 id="{e(heading_id, quote=True)}" class="community-health-title">Community Health</h4>')
+    if not health or health.get('score') is None:
+        reason = (health or {}).get('reason')
+        messages = {
+            'specification-resource': 'Not applicable: specification resource.',
+            'no-consolidated-repository': 'Not assessed: no consolidated repository identified.',
+            'no-public-repository': 'Not assessed: no public repository identified.',
+            'metadata-unavailable': 'Not assessed: repository metadata unavailable.',
+        }
+        explanation = messages.get(reason, 'Not assessed: no health snapshot available.')
+        return (opening + f'<p class="community-health-unavailable">{e(explanation)}</p>'
+                '<div class="community-health-footer"><p>Indicative score, not a certification.</p>'
+                f'<p><a href="software.html#health-{e(software_id, quote=True)}">Method and evidence</a></p></div></section>')
+    m = health.get('metrics', {})
+    band = health.get('band', 'unknown')
+    band_class = str(band).lower().replace(' ', '-')
+    rows = [
+        row('Contributors', health_metric_count(m.get('contributors'))),
+        row('Last commit', reltime(m['last_commit']) if m.get('last_commit') else 'Unknown'),
+        row('Stars', health_metric_count(m.get('stars'))),
+        row('Forks', health_metric_count(m.get('forks'))),
+        row('ACCESSIBILITY.md', health_file_status(m.get('has_accessibility'))),
+        row('SECURITY.md', health_file_status(m.get('has_security'))),
+        row('Code of conduct', health_file_status(bool(m.get('code_of_conduct')) if m.get('code_of_conduct') is not None else None)),
+        row('Documentation', health_file_status(m.get('has_docs'))),
+        row('Release downloads', health_metric_count(m.get('release_downloads'))),
+        row('Checked', e(health.get('checked_at') or 'Unknown')),
+    ]
+    return (opening +
+            f'<div class="community-health-score"><strong>{e(str(health["score"]))}<span>/100</span></strong>'
+            f'<span class="community-health-band {e(band_class)}">{e(band)}</span></div>'
+            '<dl class="community-health-metrics">' + ''.join(rows) + '</dl>'
+            '<div class="community-health-footer"><p>Indicative score, not a certification.</p>'
+            f'<p><a href="software.html#health-{e(software_id, quote=True)}">Method and evidence</a></p></div></section>')
+
 def software_card(s):
     lic = s['licensing']
     spdx = lic['spdx_expression'] or 'licence not verified'
@@ -491,55 +576,30 @@ def software_card(s):
     ext_html = f'<h4>External assessment (third-party, not OCC)</h4><ul class="candidates">{external}</ul>' if external else ''
     health = HEALTH_BY_ID.get(s['id'])
     dpg = DPG_BY_ID.get(s['id'], {})
-    badge_html = ''
-    if health and health['score'] is not None:
-        m = health['metrics']
-        bits = [f'<a href="software.html#health-{s["id"]}">Nutrition label: {health["score"]}/100 · {e(health["band"])}</a>']
-        if m.get('contributors') is not None:
-            bits.append(f"{m['contributors']} contributors")
-        if m.get('last_commit'):
-            bits.append(f"last commit {reltime(m['last_commit'])}")
-        health_html = '<p class="health-line">' + ' · '.join(bits) + '</p>'
-        signals = signal_line(health)
-        if signals:
-            health_html += f'<p class="health-signals small">{signals}</p>'
-        band_class = str(health['band']).lower().replace(' ', '-')
-        badge_html = (
-            f'<span class="health-score nutrition-badge {e(band_class)}" aria-hidden="true">'
-            f'<strong>{e(str(health["score"]))}/100</strong>'
-            f'<span>{e(health["band"])}</span></span>')
-    else:
-        reason = health.get('reason') if health else None
-        label = ('specification resource; no repository expected' if reason == 'specification-resource'
-                 else 'no consolidated engine repository identified' if reason == 'no-consolidated-repository'
-                 else 'no public repository identified' if reason == 'no-public-repository'
-                 else 'metadata unavailable')
-        health_html = f'<p class="health-line small">Nutrition label: {label}.</p>'
     if dpg.get('status') == 'registered':
-        dpg_html = (
-            f'<p class="health-line small"><a href="{dpg["dpg_url"]}">Registered DPG</a>'
-            f' · checked {e(DPG["checked_at"])}</p>')
-        dpg_tag = (
-            f'<a class="tag dpg" href="{e(dpg["dpg_url"])}" target="_blank" rel="noopener" '
-            'aria-label="DPG: registered Digital Public Good; opens the registry entry in a new tab">DPG</a>')
+        dpg_html = (f'<p class="software-dpg"><a href="{dpg["dpg_url"]}">Registered DPG</a>'
+                    f' · checked {e(DPG["checked_at"])}</p>')
+        dpg_tag = (f'<a class="tag dpg" href="{e(dpg["dpg_url"])}" target="_blank" rel="noopener" '
+                   'aria-label="DPG: registered Digital Public Good; opens the registry entry in a new tab">DPG</a>')
     elif dpg.get('status') == 'not-found':
         dpg_html = ''
         dpg_tag = ''
     else:
-        dpg_html = '<p class="health-line small">DPG status: unknown</p>'
+        dpg_html = '<p class="software-dpg small">DPG status: unknown</p>'
         dpg_tag = ''
     return (f'<article class="card block-card software-card" id="{s["id"]}" data-licence="{lic["classification"]}" data-kind="{s["kind"]}" data-role="{ROLE_BY_KIND.get(s["kind"],"other")}" data-dpg="{DPG_BY_ID.get(s["id"],{}).get("status","unknown")}">'
-            f'<p class="statusline">{filter_tag(s["kind"], "kind", "software type")}'
+            f'<div class="software-card-header"><p class="statusline">{filter_tag(s["kind"], "kind", "software type")}'
             f'{filter_tag(ROLE_BY_KIND.get(s["kind"], "other"), "role", "capability role")}'
             f'{filter_tag(lic["classification"], "licence", "licence classification", "gap")}' + dpg_tag + '</p>'
-            f'<h3 class="card-title">{e(s["name"])}</h3><p>{e(s["summary"])}</p>'
-            f'<p class="small">Licence: {e(spdx)} · Review: {e(s["review"]["status"])}</p>'
-            + health_html + dpg_html +
-            f'<div class="details"><h4>Building blocks supported</h4><ul class="candidates">{impl}</ul>'
+            f'<h3 class="card-title">{e(s["name"])}</h3><p class="software-summary">{e(s["summary"])}</p>'
+            f'<p class="software-metadata"><strong>Licence:</strong> {e(spdx)} · <strong>Review:</strong> {e(s["review"]["status"])}</p></div>'
+            + software_capabilities_html(s) +
+            f'<div class="software-card-body"><div class="software-details details">'
+            f'<h4 class="software-section-heading">{software_icon("blocks")}Building blocks supported</h4><ul class="candidates">{impl}</ul>'
             f'{std_html}{repos_html}{ext_html}'
-            f'<h4>Limitations</h4><ul class="candidates">{limits}</ul>'
+            f'<h4>Limitations</h4><ul class="candidates">{limits}</ul>{dpg_html}'
             f'<h4>Homepage</h4><p class="small">{link(s["homepage"], s["homepage"])}</p></div>'
-            + badge_html + '</article>')
+            + render_community_health(s['id'], health) + '</div></article>')
 
 software_cards = [software_card(s) for s in SOFTWARE]
 kinds = [k for k in KIND_ORDER if any(s['kind'] == k for s in SOFTWARE)]
@@ -588,12 +648,12 @@ page('software.html', 'Software catalogue',
      head('Software is separate from the capability',
           'A building block defines a responsibility; software implements it. One project may support several blocks, and one block may have competing implementations. Licensing, evidence and limitations are recorded per project.',
           'Software') +
-     section('Open-source nutrition labels',f'<p class="section-intro">A nutrition-label scan of maintenance and governance signals, plus whether the project is a registered Digital Public Good. {health_checked} of {len(HEALTH)} records checked; the rest have no public repository or are specification resources. The score is a heuristic, not a ranking; DPG status is separate third-party vetting and is not folded into the score.</p>'
+     section('Community Health labels',f'<p class="section-intro">A compact Community Health panel of maintenance and governance signals, plus whether the project is a registered Digital Public Good. {health_checked} of {len(HEALTH)} records checked; the rest have no public repository or are specification resources. The score is a heuristic, not a ranking; DPG status is separate third-party vetting and is not folded into the score.</p>'
 +'<div class="tablewrap" tabindex="0" role="region" aria-label="Open-source health snapshot"><table class="health-table"><caption>Health snapshot generated ' + e(next((h['checked_at'] for h in HEALTH if h.get('checked_at')), 'unknown')) + '. Checked projects are sorted by snapshot score. <span class="table-note">On small screens, contributor, commit, licence, conduct, docs and site columns are hidden; full data is in the JSON.</span></caption><thead><tr><th scope="col">Project</th><th scope="col">Snapshot</th><th scope="col">Contributors</th><th scope="col">Last commit</th><th scope="col">Licence</th><th scope="col">Code of conduct</th><th scope="col">Docs</th><th scope="col">DPG</th><th scope="col">Site</th></tr></thead><tbody>'
 + health_rows + '</tbody></table></div>'
-+'<p class="small">Score = licence 15 + code of conduct 5 + ACCESSIBILITY.md 10 + SECURITY.md 10 + contributors 15 + recent commit 15 + docs 8 + homepage 4 + stars 5 + forks 5 + not archived 3 + release downloads 5. Release downloads count GitHub release assets only, not package installs. Missing facts score zero and are shown as “—”, not as absence. '+link('docs/software/health-snapshot.md','Method and limits')+' · '+link('data/software-health.json','Download snapshot (JSON)')+'</p>','Scan the signals, then read the record. A high score does not establish clinical suitability, security or community health; a low score may reflect missing metadata rather than a failing project.',cls='tinted')+section('Open software catalogue',
++'<p class="small">Community Health score = licence 15 + code of conduct 5 + ACCESSIBILITY.md 10 + SECURITY.md 10 + contributors 15 + recent commit 15 + docs 8 + homepage 4 + stars 5 + forks 5 + not archived 3 + release downloads 5. Release downloads count GitHub release assets only, not package installs. Missing facts score zero and are shown as “—”, not as absence. '+link('docs/software/health-snapshot.md','Method and limits')+' · '+link('data/software-health.json','Download snapshot (JSON)')+'</p>','Scan the signals, then read the record. A high score does not establish clinical suitability, security or community health; a low score may reflect missing metadata rather than a failing project.',cls='tinted')+section('Open software catalogue',
              callout('<p><strong>Not an endorsement or assessment.</strong> Records combine upstream sources with an OCC review note. An open-source licence does not establish clinical suitability, GovStack compliance or DPG recognition. Unknown values mean the fact was not verified, not that it is absent.</p>', True) +
-             software_filters + grid(software_cards, 'two') +
+             software_filters + grid(software_cards, 'software-catalogue-grid') +
              '<p class="small">' + link('data/software.json', 'Download software records (JSON)') + ' · ' +
              link('data/catalogue.json', 'Consolidated catalogue (JSON)') + '</p>',
              'Filtering is a progressive enhancement; every record is present in the static page. Each project has a stable anchor so building block records can link to it directly.') +

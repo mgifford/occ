@@ -44,6 +44,11 @@
         "summary": "Knowledge graph nodes and typed edges"
       }
     },
+    "/api/software.json": {
+      "get": {
+        "summary": "Software records and evidence-backed capabilities"
+      }
+    },
     "/api/search-index.json": {
       "get": {
         "summary": "Documents and vocabulary for client-side lexical search"

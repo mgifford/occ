@@ -99,6 +99,24 @@
         "software:diia-engine"
       ],
       "max_rank": 3
+    },
+    {
+      "id": "capability-policy",
+      "query": "policy-based authorization",
+      "expect_any": [
+        "software:open-policy-agent"
+      ],
+      "max_rank": 3,
+      "kind": "software"
+    },
+    {
+      "id": "capability-terminology",
+      "query": "terminology mappings",
+      "expect_any": [
+        "software:open-concept-lab"
+      ],
+      "max_rank": 3,
+      "kind": "software"
     }
   ],
   "baseline_queries": [

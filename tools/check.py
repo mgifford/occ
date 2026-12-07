@@ -116,7 +116,7 @@ for d in docs:
     if parts.fragment and target in pages:
         assert unquote(parts.fragment) in pages[target].ids, (d['id'], d['url'])
 for name in ('search-index.json', 'summary.json', 'journeys.json', 'research.json',
-             'requirements.json', 'gaps.json', 'related.json', 'openapi.json', 'tools.json'):
+             'requirements.json', 'gaps.json', 'software.json', 'related.json', 'openapi.json', 'tools.json'):
     assert (ROOT/'api'/name).exists(), name
 assert len(json.loads((ROOT/'api/search-index.json').read_text())['documents']) == len(docs)
 

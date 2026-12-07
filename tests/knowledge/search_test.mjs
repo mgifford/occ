@@ -13,7 +13,7 @@ for (const q of evalSet.baseline_queries) {
   if (results.length < q.min_results) failures.push(`${q.query}: expected >=${q.min_results}, got ${results.length}`);
 }
 for (const c of evalSet.cases) {
-  const results = engine.search(c.query, { limit: 10 });
+  const results = engine.search(c.query, { kind: c.kind, limit: 10 });
   const ids = results.map(r => r.record_id);
   if (!c.expect_any.some(id => ids.includes(id))) failures.push(`${c.id}: none of ${c.expect_any.join(', ')} in ${ids.join(', ')}`);
   const rank = Math.min(...c.expect_any.map(id => ids.indexOf(id)).filter(i => i >= 0));
