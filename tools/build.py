@@ -26,7 +26,8 @@ ROLE_BY_KIND = {
 WHO_BY_ID = {w['id']: w for w in WHO_COMPONENTS}
 REQUIREMENTS = json.loads((ROOT/'data/requirements.json').read_text())['items']
 ASSESSMENTS = json.loads((ROOT/'data/assessments.json').read_text())['items']
-HEALTH = json.loads((ROOT/'data/software-health.json').read_text())['items']
+HEALTH_DOC = json.loads((ROOT/'data/software-health.json').read_text())
+HEALTH = HEALTH_DOC['items']
 HEALTH_BY_ID = {h['software_id']: h for h in HEALTH}
 DPG = json.loads((ROOT/'data/dpg-status.json').read_text())
 DPG_BY_ID = {d['software_id']: d for d in DPG['items']}
@@ -34,6 +35,14 @@ OHS = json.loads((ROOT/'data/ohs-status.json').read_text())
 OHS_BY_ID = {o['software_id']: o for o in OHS['items']}
 OHS_PILLARS = {p['id']: p['name'] for p in OHS['pillars']}
 GLOSSARY = json.loads((ROOT/'data/glossary.json').read_text())
+# Records that group several foundation tools, each in its own repository: {software_id: (tools, repositories)}.
+OHS_GROUPED = {}
+for _tool in OHS.get('foundation_tools', []):
+    for _sid in _tool.get('in_catalogue', []):
+        _tools, _repos = OHS_GROUPED.setdefault(_sid, (set(), set()))
+        _tools.add(_tool['name'])
+        _repos.update(_tool.get('repositories', []))
+OHS_GROUPED = {k: (len(t), len(r)) for k, (t, r) in OHS_GROUPED.items() if len(t) > 1}
 RESEARCH = json.loads((ROOT/'data/research.json').read_text())['items']
 RESEARCH_BY_ID = {r['id']: r for r in RESEARCH}
 REQUIREMENTS_BY_BLOCK = {}
@@ -92,15 +101,6 @@ def link(url, text): return f'<a href="{e(url,quote=True)}">{e(text)}</a>'
 def reltime(value):
     raw = str(value)[:10]
     return f'<time datetime="{e(raw,quote=True)}" title="{e(raw,quote=True)}" data-relative-date>{e(raw)}</time>'
-
-def fmt_count(value):
-    if value is None:
-        return '—'
-    if value >= 1000000:
-        return f'{value / 1000000:.1f}m'
-    if value >= 1000:
-        return f'{value / 1000:.1f}k'
-    return str(value)
 
 def filter_tag(text, field, label, cls='neutral'):
     return (f'<button type="button" class="tag {cls} filter-tag" '
@@ -514,34 +514,68 @@ def health_file_status(value):
     return 'Unknown'
 
 def health_metric_count(value):
-    if value is None:
-        return 'Unknown'
-    display = fmt_count(value)
-    exact = f'{value:,}'
-    return f'<abbr title="{exact}">{e(display)}</abbr>' if display != exact else exact
+    # Written out in full: an abbreviation such as 2.7k hid the exact number in a tooltip.
+    return 'Unknown' if value is None else f'{value:,}'
 
-def render_community_health(software_id, health, software_name):
+def health_docs_status(value):
+    if value is True:
+        return 'Present'
+    if value is False:
+        return 'No docs folder or link'
+    return 'Unknown'
+
+def health_downloads_status(m):
+    downloads = m.get('release_downloads')
+    if downloads is None:
+        return 'Unknown'
+    if downloads > 0:
+        return f'{downloads:,}'
+    if m.get('release_assets') == 0:
+        return 'No release files'
+    return 'None counted'
+
+HEALTH_UNSCORED = {
+    'specification-resource': 'Not scored: a specification resource, not a code repository.',
+    'no-consolidated-repository': 'Not scored: no consolidated repository identified.',
+    'no-public-repository': 'Not scored: no public repository identified.',
+    'metadata-unavailable': 'Not scored: repository metadata unavailable.',
+    'archived': 'Not scored: archived on GitHub. The repository is read-only and accepts no changes.',
+}
+
+def health_unscored_text(software_id, health):
+    if software_id in OHS_GROUPED and (health or {}).get('reason') != 'archived':
+        tools, repos = OHS_GROUPED[software_id]
+        return (f'Not scored: this record groups {tools} Open Health Stack tools kept in {repos} separate '
+                'repositories, so no single repository speaks for it.')
+    return HEALTH_UNSCORED.get((health or {}).get('reason'), 'Not scored: no health snapshot available.')
+
+HEALTH_FOOTER = ('<div class="community-health-footer"><p>Built from a few facts that are easy to read on GitHub. '
+                 'It cannot tell you whether a lively community stands behind the project.</p>'
+                 '<p><a href="software.html#health-method">How this is scored</a></p></div>')
+
+def render_community_health(software_id, health):
+    # A heading, not a named region: one landmark per card crowded the page's landmark list.
     heading_id = f'community-health-{software_id}'
     def row(label, value_html):
         return (f'<div class="community-health-row"><dt>{e(label)}</dt>'
                 f'<dd>{value_html}</dd></div>')
-    opening = (f'<section class="community-health" aria-label="Community Health for {e(software_name, quote=True)}">'
+    opening = ('<div class="community-health">'
                f'<h4 id="{e(heading_id, quote=True)}" class="community-health-title">Community Health</h4>')
-    if not health or health.get('score') is None:
-        reason = (health or {}).get('reason')
-        messages = {
-            'specification-resource': 'Not applicable: specification resource.',
-            'no-consolidated-repository': 'Not assessed: no consolidated repository identified.',
-            'no-public-repository': 'Not assessed: no public repository identified.',
-            'metadata-unavailable': 'Not assessed: repository metadata unavailable.',
-        }
-        explanation = messages.get(reason, 'Not assessed: no health snapshot available.')
-        return (opening + f'<p class="community-health-unavailable">{e(explanation)}</p>'
-                '<div class="community-health-footer"><p>Indicative score, not a certification.</p>'
-                f'<p><a href="software.html#health-{e(software_id, quote=True)}">Method and evidence</a></p></div></section>')
-    m = health.get('metrics', {})
-    band = health.get('band', 'unknown')
-    band_class = str(band).lower().replace(' ', '-')
+    m = (health or {}).get('metrics') or {}
+    if not health or (health.get('score') is None and not m):
+        return (opening + f'<p class="community-health-unavailable">{e(health_unscored_text(software_id, health))}</p>'
+                + HEALTH_FOOTER + '</div>')
+    if health.get('score') is None:
+        summary = f'<p class="community-health-unavailable">{e(health_unscored_text(software_id, health))}</p>'
+    else:
+        band = health.get('band', 'unknown')
+        band_class = str(band).lower().replace(' ', '-')
+        summary = (f'<div class="community-health-score"><p class="community-health-score-value">'
+                   f'<span class="community-health-score-label">Score</span> '
+                   f'<strong>{e(str(health["score"]))}<span aria-hidden="true">/100</span>'
+                   '<span class="sr-only"> out of 100</span></strong></p>'
+                   f'<span class="community-health-band {e(band_class)}">{e(band)}</span></div>')
+    checked = health.get('checked_at')
     rows = [
         row('Contributors', health_metric_count(m.get('contributors'))),
         row('Last commit', reltime(m['last_commit']) if m.get('last_commit') else 'Unknown'),
@@ -550,20 +584,22 @@ def render_community_health(software_id, health, software_name):
         row('ACCESSIBILITY.md', health_file_status(m.get('has_accessibility'))),
         row('SECURITY.md', health_file_status(m.get('has_security'))),
         row('Code of conduct', health_file_status(bool(m.get('code_of_conduct')) if m.get('code_of_conduct') is not None else None)),
-        row('Documentation', health_file_status(m.get('has_docs'))),
-        row('Release downloads', health_metric_count(m.get('release_downloads'))),
-        row('Checked', e(health.get('checked_at') or 'Unknown')),
+        row('Documentation', health_docs_status(m.get('has_docs'))),
+        row('GitHub release downloads', health_downloads_status(m)),
+        row('Checked', f'<time datetime="{e(checked, quote=True)}">{e(checked)}</time>' if checked else 'Unknown'),
     ]
-    return (opening +
-            f'<div class="community-health-score"><strong>{e(str(health["score"]))}<span>/100</span></strong>'
-            f'<span class="community-health-band {e(band_class)}">{e(band)}</span></div>'
-            '<dl class="community-health-metrics">' + ''.join(rows) + '</dl>'
-            '<div class="community-health-footer"><p>Indicative score, not a certification.</p>'
-            f'<p><a href="software.html#health-{e(software_id, quote=True)}">Method and evidence</a></p></div></section>')
+    return (opening + summary + '<dl class="community-health-metrics">' + ''.join(rows) + '</dl>'
+            + HEALTH_FOOTER + '</div>')
+
+def licence_text(spdx):
+    # SPDX's NOASSERTION means no single licence could be stated for the project.
+    if spdx == 'NOASSERTION':
+        return 'No single licence identified'
+    return spdx or 'licence not verified'
 
 def software_card(s):
     lic = s['licensing']
-    spdx = lic['spdx_expression'] or 'licence not verified'
+    spdx = licence_text(lic['spdx_expression'])
     impl = ''.join(
         f'<li>{link("building-blocks.html#" + i["block_id"], BLOCKS_BY_ID[i["block_id"]]["name"])} '
         f'<small>{e(i["role"])}, coverage {e(i["coverage"])}</small></li>' for i in s['implementations'])
@@ -612,10 +648,12 @@ def software_card(s):
         if 'AIC' in ohs_flags:
             ohs_tag += ('<span class="tag aic"><abbr title="OHS AI Commons">AIC</abbr>'
                         '<span class="sr-only"> (AI Commons, the foundation\'s experimental AI pillar)</span></span>')
+    archived_tag = ('<span class="tag gap">archived</span>'
+                    if (health or {}).get('reason') == 'archived' else '')
     return (f'<article class="card block-card software-card" id="{s["id"]}" data-licence="{lic["classification"]}" data-kind="{s["kind"]}" data-role="{ROLE_BY_KIND.get(s["kind"],"other")}" data-dpg="{DPG_BY_ID.get(s["id"],{}).get("status","unknown")}" data-ohs="{" ".join(f.lower() for f in ohs_flags) or "none"}">'
             f'<div class="software-card-header"><p class="statusline">{filter_tag(s["kind"], "kind", "software type")}'
             f'{filter_tag(ROLE_BY_KIND.get(s["kind"], "other"), "role", "capability role")}'
-            f'{filter_tag(lic["classification"], "licence", "licence classification", "gap")}' + dpg_tag + ohs_tag + '</p>'
+            f'{filter_tag(lic["classification"], "licence", "licence classification", "gap")}' + dpg_tag + ohs_tag + archived_tag + '</p>'
             f'<h3 class="card-title">{e(s["name"])}</h3><p class="software-summary">{e(s["summary"])}</p>'
             f'<p class="software-metadata"><strong>Licence:</strong> {e(spdx)} · <strong>Review:</strong> {e(s["review"]["status"])}</p></div>'
             + software_capabilities_html(s) +
@@ -624,9 +662,18 @@ def software_card(s):
             f'{std_html}{repos_html}{ext_html}'
             f'<h4>Limitations</h4><ul class="candidates">{limits}</ul>{dpg_html}{ohs_html}'
             f'<h4>Homepage</h4><p class="small">{link(s["homepage"], s["homepage"])}</p></div>'
-            + render_community_health(s['id'], health, s['name']) + '</div></article>')
+            + render_community_health(s['id'], health) + '</div></article>')
 
-software_cards = [software_card(s) for s in SOFTWARE]
+def is_archived(s):
+    return HEALTH_BY_ID.get(s['id'], {}).get('reason') == 'archived'
+# Archived repositories are read-only upstream: listed apart from the main catalogue, not removed.
+software_cards = [software_card(s) for s in SOFTWARE if not is_archived(s)]
+archived_cards = [software_card(s) for s in SOFTWARE if is_archived(s)]
+archived_html = ('<div class="software-archived" id="archived-software">'
+                 '<h3>Archived upstream</h3>'
+                 '<p>These repositories are archived on GitHub: read-only, so they take no fixes or security '
+                 'updates there. They stay listed for reference until a reviewer decides whether to remove them.</p>'
+                 + grid(archived_cards, 'software-catalogue-grid') + '</div>') if archived_cards else ''
 kinds = [k for k in KIND_ORDER if any(s['kind'] == k for s in SOFTWARE)]
 licences = [l for l in LICENCE_ORDER if any(s['licensing']['classification'] == l for s in SOFTWARE)]
 software_filters = (
@@ -655,10 +702,42 @@ health_checked = sum(1 for h in HEALTH if h['score'] is not None)
 health_sorted = sorted(HEALTH, key=lambda h: (h['score'] is None, -(h['score'] or 0)))
 def health_cell(h):
     if h['score'] is None:
-        label = {'specification-resource': 'Specification',
-                 'no-public-repository': 'No public repo'}.get(h.get('reason'), 'Not checked')
+        if h['software_id'] in OHS_GROUPED and h.get('reason') != 'archived':
+            label = 'Several repos'
+        else:
+            label = {'specification-resource': 'Specification', 'archived': 'Archived',
+                     'no-consolidated-repository': 'No single repo',
+                     'no-public-repository': 'No public repo'}.get(h.get('reason'), 'Not checked')
         return f'<span class="health-score unknown">{label}</span>'
     return f'<span class="health-score {e(h["band"])}">{h["score"]}/100</span>'
+def unscored_note(h):
+    name = SOFTWARE_BY_ID[h['software_id']]['name']
+    if h['software_id'] in OHS_GROUPED and h.get('reason') != 'archived':
+        tools, repos = OHS_GROUPED[h['software_id']]
+        return f'{e(name)} ({tools} tools in {repos} repositories)'
+    why = {'archived': 'archived', 'specification-resource': 'a specification',
+           'no-consolidated-repository': 'no consolidated repository',
+           'no-public-repository': 'no public repository'}.get(h.get('reason'), 'not checked')
+    return f'{e(name)} ({why})'
+health_unscored = [unscored_note(h) for h in HEALTH if h['score'] is None]
+health_signal_rows = ''.join(
+    f'<tr><th scope="row">{e(x["label"])}</th><td>{x["points"]}</td><td>{e(x["rule"])}</td></tr>'
+    for x in HEALTH_DOC['signals'])
+health_method = (
+    '<h3 id="health-method">How the score works</h3>'
+    '<p>The score adds up the community signals in each panel, out of 100. Licence and homepage are part of '
+    'each record, not of the panel, so they are not scored. An archived repository is not scored.</p>'
+    '<div class="tablewrap" tabindex="0" role="region" aria-label="Community Health points">'
+    '<table class="health-signals"><caption>Points per signal</caption><thead><tr><th scope="col">Signal</th>'
+    '<th scope="col">Points</th><th scope="col">How the points are given</th></tr></thead><tbody>'
+    + health_signal_rows + '</tbody></table></div>'
+    '<p class="small">Bands: 75 or more strong, 50–74 moderate, 25–49 limited, below 25 weak. '
+    'Facts that could not be read show as “Unknown” and score zero. '
+    'GitHub release downloads count only files attached to the latest GitHub releases. Projects that publish '
+    'through package registries, app stores, mirrors or their own website show none, so “None counted” is not '
+    'evidence of low use. Downloads are not installs. '
+    + link('https://github.com/mgifford/occ/blob/main/docs/software/health-snapshot.md', 'Full method and limits')
+    + ' · ' + link('data/software-health.json', 'Download snapshot (JSON)') + '</p>')
 def health_row(h):
     sw = SOFTWARE_BY_ID[h['software_id']]
     dpg_status = DPG_BY_ID.get(h['software_id'], {}).get('status', 'unknown')
@@ -715,13 +794,13 @@ page('software.html', 'Software catalogue',
      head('Software is separate from the capability',
           'A building block defines a responsibility; software implements it. One project may support several blocks, and one block may have competing implementations. Licensing, evidence and limitations are recorded per project.',
           'Software') +
-     section('Community Health labels',f'<p class="section-intro">A compact Community Health panel of maintenance and governance signals, plus whether the project is a registered Digital Public Good. {health_checked} of {len(HEALTH)} records checked; the rest have no public repository or are specification resources. The score is a heuristic, not a ranking; DPG status is separate third-party vetting and is not folded into the score.</p>'
+     section('Community Health labels',f'<p>{health_checked} of {len(HEALTH)} records scored. Not scored: {", ".join(health_unscored)}. DPG status is separate third-party vetting and is not part of the score.</p>'
 +'<div class="tablewrap" tabindex="0" role="region" aria-label="Open-source health snapshot"><table class="health-table" id="health-table"><caption>Health snapshot generated ' + e(next((h['checked_at'] for h in HEALTH if h.get('checked_at')), 'unknown')) + '. Checked projects are sorted by snapshot score. Use the column buttons to change the sort order. <span class="table-note">On small screens, contributor, commit, licence, conduct, docs and site columns are hidden; full data is in the JSON.</span></caption><thead><tr>'
 + health_headers + '</tr></thead><tbody>'
 + health_rows + '</tbody></table></div><p id="health-sort-status" class="sr-only" role="status" aria-live="polite"></p>'
-+'<p class="small">Community Health score = licence 15 + code of conduct 5 + ACCESSIBILITY.md 10 + SECURITY.md 10 + contributors 15 + recent commit 15 + docs 8 + homepage 4 + stars 5 + forks 5 + not archived 3 + release downloads 5. Release downloads count GitHub release assets only, not package installs. Missing facts score zero and are shown as “—”, not as absence. '+link('docs/software/health-snapshot.md','Method and limits')+' · '+link('data/software-health.json','Download snapshot (JSON)')+'</p>','Scan the signals, then read the record. A high score does not establish clinical suitability, security or community health; a low score may reflect missing metadata rather than a failing project.',cls='tinted')+section('Open software catalogue',
++ health_method,'Each record has a Community Health panel: a few community facts that are quick to read from GitHub, such as how many people contribute, how recently, and which community files exist. They are clues, not a verdict. Whether a lively community stands behind a project, with people answering questions, reviewing changes and deciding in the open, takes reading its own channels. A low score can mean missing metadata rather than a struggling project, and no score speaks to clinical suitability or security.',cls='tinted')+section('Open software catalogue',
              callout('<p><strong>Not an endorsement or assessment.</strong> Records combine upstream sources with an OCC review note. An open-source licence does not establish clinical suitability, GovStack compliance or DPG recognition. Unknown values mean the fact was not verified, not that it is absent.</p>', True) +
-             software_filters + grid(software_cards, 'software-catalogue-grid') +
+             software_filters + grid(software_cards, 'software-catalogue-grid') + archived_html +
              '<p class="small">' + link('data/software.json', 'Download software records (JSON)') + ' · ' +
              link('data/catalogue.json', 'Consolidated catalogue (JSON)') + '</p>',
              'Filtering is a progressive enhancement; every record is present in the static page. Each project has a stable anchor so building block records can link to it directly.') +

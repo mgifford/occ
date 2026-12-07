@@ -194,6 +194,13 @@ def validate():
         score = h.get('score')
         if score is not None and not (0 <= score <= 100):
             errors.append(f'health {sid}: score out of range')
+        if score is not None and h.get('score_parts') and sum(h['score_parts'].values()) != score:
+            errors.append(f'health {sid}: score is not the sum of its parts')
+        if (h.get('metrics') or {}).get('archived') and score is not None:
+            errors.append(f'health {sid}: an archived repository must not be scored')
+    signals = load('software-health.json').get('signals') or []
+    if signals and sum(x.get('points', 0) for x in signals) != 100:
+        errors.append('health: signal points must add up to 100')
 
     dpg = load('dpg-status.json')
     dpg_ids = set()

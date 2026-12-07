@@ -3606,8 +3606,8 @@
       },
       "status": "pending",
       "health": {
-        "score": 77,
-        "band": "strong",
+        "score": 70,
+        "band": "moderate",
         "checked_at": "2026-12-05",
         "reason": null
       }
@@ -3632,7 +3632,7 @@
       },
       "status": "pending",
       "health": {
-        "score": 85,
+        "score": 80,
         "band": "strong",
         "checked_at": "2026-12-05",
         "reason": null
@@ -3659,7 +3659,7 @@
       },
       "status": "pending",
       "health": {
-        "score": 66,
+        "score": 56,
         "band": "moderate",
         "checked_at": "2026-12-05",
         "reason": null
@@ -3684,8 +3684,8 @@
       },
       "status": "pending",
       "health": {
-        "score": 67,
-        "band": "moderate",
+        "score": 75,
+        "band": "strong",
         "checked_at": "2026-12-05",
         "reason": null
       }
@@ -3709,8 +3709,8 @@
       },
       "status": "pending",
       "health": {
-        "score": 65,
-        "band": "moderate",
+        "score": 75,
+        "band": "strong",
         "checked_at": "2026-12-05",
         "reason": null
       }
@@ -3736,8 +3736,8 @@
       },
       "status": "pending",
       "health": {
-        "score": 50,
-        "band": "moderate",
+        "score": 34,
+        "band": "limited",
         "checked_at": "2026-12-05",
         "reason": null
       }
@@ -3762,8 +3762,8 @@
       },
       "status": "pending",
       "health": {
-        "score": 77,
-        "band": "strong",
+        "score": 70,
+        "band": "moderate",
         "checked_at": "2026-12-05",
         "reason": null
       }
@@ -3788,7 +3788,7 @@
       },
       "status": "pending",
       "health": {
-        "score": 73,
+        "score": 63,
         "band": "moderate",
         "checked_at": "2026-12-05",
         "reason": null
@@ -3813,8 +3813,8 @@
       },
       "status": "pending",
       "health": {
-        "score": 58,
-        "band": "moderate",
+        "score": 46,
+        "band": "limited",
         "checked_at": "2026-12-05",
         "reason": null
       }
@@ -3839,8 +3839,8 @@
       },
       "status": "pending",
       "health": {
-        "score": 75,
-        "band": "strong",
+        "score": 68,
+        "band": "moderate",
         "checked_at": "2026-12-05",
         "reason": null
       }
@@ -3892,8 +3892,8 @@
       },
       "status": "reviewed",
       "health": {
-        "score": 75,
-        "band": "strong",
+        "score": 68,
+        "band": "moderate",
         "checked_at": "2026-12-05",
         "reason": null
       }
@@ -3918,8 +3918,8 @@
       },
       "status": "pending",
       "health": {
-        "score": 76,
-        "band": "strong",
+        "score": 69,
+        "band": "moderate",
         "checked_at": "2026-12-05",
         "reason": null
       }
@@ -3944,10 +3944,10 @@
       },
       "status": "pending",
       "health": {
-        "score": 26,
-        "band": "limited",
+        "score": null,
+        "band": "unknown",
         "checked_at": "2026-12-05",
-        "reason": null
+        "reason": "archived"
       }
     },
     {
@@ -3970,7 +3970,7 @@
       },
       "status": "pending",
       "health": {
-        "score": 83,
+        "score": 81,
         "band": "strong",
         "checked_at": "2026-12-05",
         "reason": null
@@ -3995,8 +3995,8 @@
       },
       "status": "pending",
       "health": {
-        "score": 75,
-        "band": "strong",
+        "score": 65,
+        "band": "moderate",
         "checked_at": "2026-12-05",
         "reason": null
       }
@@ -4020,8 +4020,8 @@
       },
       "status": "pending",
       "health": {
-        "score": 77,
-        "band": "strong",
+        "score": 70,
+        "band": "moderate",
         "checked_at": "2026-12-05",
         "reason": null
       }
@@ -4045,7 +4045,7 @@
       },
       "status": "pending",
       "health": {
-        "score": 46,
+        "score": 30,
         "band": "limited",
         "checked_at": "2026-12-05",
         "reason": null
@@ -4072,7 +4072,7 @@
       },
       "status": "pending",
       "health": {
-        "score": 67,
+        "score": 55,
         "band": "moderate",
         "checked_at": "2026-12-05",
         "reason": null
@@ -4098,7 +4098,7 @@
       },
       "status": "pending",
       "health": {
-        "score": 49,
+        "score": 35,
         "band": "limited",
         "checked_at": "2026-12-05",
         "reason": null
@@ -4124,8 +4124,8 @@
       },
       "status": "pending",
       "health": {
-        "score": 56,
-        "band": "moderate",
+        "score": 44,
+        "band": "limited",
         "checked_at": "2026-12-05",
         "reason": null
       }
@@ -4149,8 +4149,8 @@
       },
       "status": "pending",
       "health": {
-        "score": 47,
-        "band": "limited",
+        "score": 50,
+        "band": "moderate",
         "checked_at": "2026-12-05",
         "reason": null
       }
@@ -4175,7 +4175,7 @@
       },
       "status": "pending",
       "health": {
-        "score": 90,
+        "score": 85,
         "band": "strong",
         "checked_at": "2026-12-05",
         "reason": null
@@ -4200,7 +4200,7 @@
       },
       "status": "pending",
       "health": {
-        "score": 53,
+        "score": 61,
         "band": "moderate",
         "checked_at": "2026-12-05",
         "reason": null
@@ -4225,7 +4225,7 @@
       },
       "status": "pending",
       "health": {
-        "score": 85,
+        "score": 80,
         "band": "strong",
         "checked_at": "2026-12-05",
         "reason": null
@@ -4250,7 +4250,7 @@
       },
       "status": "pending",
       "health": {
-        "score": 85,
+        "score": 80,
         "band": "strong",
         "checked_at": "2026-12-05",
         "reason": null
@@ -4275,7 +4275,7 @@
       },
       "status": "pending",
       "health": {
-        "score": 48,
+        "score": 32,
         "band": "limited",
         "checked_at": "2026-12-05",
         "reason": null
@@ -4302,8 +4302,8 @@
       },
       "status": "pending",
       "health": {
-        "score": 75,
-        "band": "strong",
+        "score": 68,
+        "band": "moderate",
         "checked_at": "2026-12-05",
         "reason": null
       }
@@ -4328,8 +4328,8 @@
       },
       "status": "pending",
       "health": {
-        "score": 52,
-        "band": "moderate",
+        "score": 38,
+        "band": "limited",
         "checked_at": "2026-12-05",
         "reason": null
       }
@@ -4353,7 +4353,7 @@
       },
       "status": "pending",
       "health": {
-        "score": 62,
+        "score": 72,
         "band": "moderate",
         "checked_at": "2026-12-05",
         "reason": null
@@ -4404,7 +4404,7 @@
       },
       "status": "pending",
       "health": {
-        "score": 46,
+        "score": 30,
         "band": "limited",
         "checked_at": "2026-12-05",
         "reason": null
@@ -4431,7 +4431,7 @@
       },
       "status": "reviewed",
       "health": {
-        "score": 74,
+        "score": 69,
         "band": "moderate",
         "checked_at": "2026-12-05",
         "reason": null
@@ -4457,7 +4457,7 @@
       },
       "status": "pending",
       "health": {
-        "score": 90,
+        "score": 85,
         "band": "strong",
         "checked_at": "2026-12-05",
         "reason": null
@@ -4483,8 +4483,8 @@
       },
       "status": "pending",
       "health": {
-        "score": 52,
-        "band": "moderate",
+        "score": 38,
+        "band": "limited",
         "checked_at": "2026-12-05",
         "reason": null
       }
@@ -4509,8 +4509,8 @@
       },
       "status": "pending",
       "health": {
-        "score": 58,
-        "band": "moderate",
+        "score": 46,
+        "band": "limited",
         "checked_at": "2026-12-05",
         "reason": null
       }
@@ -4536,7 +4536,7 @@
       },
       "status": "pending",
       "health": {
-        "score": 67,
+        "score": 60,
         "band": "moderate",
         "checked_at": "2026-12-05",
         "reason": null
@@ -4562,8 +4562,8 @@
       },
       "status": "pending",
       "health": {
-        "score": 56,
-        "band": "moderate",
+        "score": 44,
+        "band": "limited",
         "checked_at": "2026-12-05",
         "reason": null
       }
@@ -4588,7 +4588,7 @@
       },
       "status": "pending",
       "health": {
-        "score": 66,
+        "score": 56,
         "band": "moderate",
         "checked_at": "2026-12-05",
         "reason": null
@@ -4613,7 +4613,7 @@
       },
       "status": "pending",
       "health": {
-        "score": 65,
+        "score": 56,
         "band": "moderate",
         "checked_at": "2026-12-05",
         "reason": null
@@ -4638,7 +4638,7 @@
       },
       "status": "pending",
       "health": {
-        "score": 49,
+        "score": 35,
         "band": "limited",
         "checked_at": "2026-12-05",
         "reason": null
@@ -4663,7 +4663,7 @@
       },
       "status": "pending",
       "health": {
-        "score": 72,
+        "score": 60,
         "band": "moderate",
         "checked_at": "2026-12-05",
         "reason": null
@@ -4690,7 +4690,7 @@
       },
       "status": "reviewed",
       "health": {
-        "score": 83,
+        "score": 78,
         "band": "strong",
         "checked_at": "2026-12-05",
         "reason": null
@@ -4715,8 +4715,8 @@
       },
       "status": "pending",
       "health": {
-        "score": 76,
-        "band": "strong",
+        "score": 66,
+        "band": "moderate",
         "checked_at": "2026-12-05",
         "reason": null
       }
@@ -4740,8 +4740,8 @@
       },
       "status": "pending",
       "health": {
-        "score": 61,
-        "band": "moderate",
+        "score": 49,
+        "band": "limited",
         "checked_at": "2026-12-05",
         "reason": null
       }
@@ -4765,7 +4765,7 @@
       },
       "status": "pending",
       "health": {
-        "score": 90,
+        "score": 85,
         "band": "strong",
         "checked_at": "2026-12-05",
         "reason": null
@@ -4791,8 +4791,8 @@
       },
       "status": "pending",
       "health": {
-        "score": 77,
-        "band": "strong",
+        "score": 70,
+        "band": "moderate",
         "checked_at": "2026-12-05",
         "reason": null
       }
