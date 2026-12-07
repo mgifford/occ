@@ -4,7 +4,7 @@ The brief covers several phases. This roadmap keeps work reviewable: each item i
 
 ## Status
 
-**Delivered:** normalized blocks, software, WHO mappings and schemas; validator; generated catalogue; patient journeys; evidence model; assurance and procurement guidance; governance; change plan; diagrams and 24 themed SVGs; licence backlog; dark-mode and multilingual ADRs; dark mode; terminology T1/T2 specification; patient Stage 1, research registry and procurement criteria; clinically led design position, handover test design; SEO/AEO fundamentals; health and DPG snapshots (45 of 47); read-only MCP Worker, live endpoint and discovery files; Community Health card component and linked DPG chips; weekly internal/external link checker.
+**Delivered:** normalized blocks, software, WHO mappings and schemas; validator; generated catalogue; patient journeys; evidence model; assurance and procurement guidance; governance; change plan; diagrams and 24 themed SVGs; licence backlog; dark-mode and multilingual ADRs; dark mode; terminology T1/T2 specification; patient Stage 1, research registry and procurement criteria; clinically led design position, handover test design; SEO/AEO fundamentals; health and DPG snapshots (45 of 47); read-only MCP Worker, live endpoint and discovery files; Community Health card component and linked DPG chips; glossary page and first-use acronym definitions; weekly internal/external link checker.
 
 **In review:** none. All merged work is on `main`; automated confidence-gate evidence is recorded below.
 

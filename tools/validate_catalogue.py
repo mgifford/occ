@@ -28,6 +28,7 @@ def validate():
     errors = []
     blocks = load('blocks.json'); software = load('software.json')
     who = load('who-dpi-h.json'); assessments = load('assessments.json'); gaps = load('gaps.json')
+    glossary = load('glossary.json')
     requirements = load('requirements.json')['items']
 
     def check_id(kind, item):
@@ -150,6 +151,19 @@ def validate():
                 if not a.get(field): errors.append(f'assessment {a.get("id")}: independent evidence needs {field}')
         if a.get('result') == 'failed' and not a.get('limitations'):
             errors.append(f'assessment {a.get("id")}: failed result needs limitations')
+
+    seen_terms = set(); glossary_ids = set()
+    for entry in glossary.get('entries', []):
+        if not ID.match(entry.get('id', '')) or entry['id'] in glossary_ids:
+            errors.append(f'glossary id invalid or duplicate: {entry.get("id")!r}')
+        glossary_ids.add(entry.get('id'))
+        if not entry.get('term') or entry['term'] in seen_terms:
+            errors.append(f'glossary term invalid or duplicate: {entry.get("term")!r}')
+        seen_terms.add(entry.get('term'))
+        if not entry.get('expansion') or not entry.get('definition'):
+            errors.append(f'glossary {entry.get("id")}: missing expansion or definition')
+        if not entry.get('senses'):
+            errors.append(f'glossary {entry.get("id")}: missing senses')
 
     for g in gaps.get('items', []):
         for b in g.get('blocks', []):

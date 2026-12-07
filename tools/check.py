@@ -96,6 +96,12 @@ for _art in _journey_art:
         assert '<script' not in _xml and '<image' not in _xml, f'{_f}: script or raster image'
         assert 'http://' not in _xml.replace('http://www.w3.org/2000/svg','') and 'https://' not in _xml, f'{_f}: external resource'
 
+# Glossary requirement: the architecture page must define AQL at first visible use.
+_arch = (ROOT/'architecture.html').read_text()
+_gloss = (ROOT/'glossary.html').read_text()
+assert 'Archetype Query Language (' in _arch and 'glossary.html#aql' in _arch, 'AQL first-use definition missing'
+assert 'id="aql"' in _gloss, 'AQL glossary anchor missing'
+
 from validate_catalogue import validate
 from check_handover_fixtures import validate as validate_handover
 assert validate()
