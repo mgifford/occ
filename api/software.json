@@ -1687,7 +1687,45 @@
           "Licence not verified from an upstream licence file at snapshot.",
           "OCC conformance has not been evaluated."
         ]
-      }
+      },
+      "capabilities": [
+        {
+          "id": "workforce-records",
+          "label": "Health workforce records",
+          "description": "Maintains records for health workers, including people and their details.",
+          "sources": [
+            "https://ihris.github.io/ihris-documentation/user/people/"
+          ],
+          "evidence_status": "upstream-documented"
+        },
+        {
+          "id": "position-management",
+          "label": "Position management",
+          "description": "Manages established positions and their assignments.",
+          "sources": [
+            "https://ihris.github.io/ihris-documentation/user/positions/"
+          ],
+          "evidence_status": "upstream-documented"
+        },
+        {
+          "id": "location-management",
+          "label": "Location management",
+          "description": "Maintains facility and geographic location records.",
+          "sources": [
+            "https://ihris.github.io/ihris-documentation/user/locations/"
+          ],
+          "evidence_status": "upstream-documented"
+        },
+        {
+          "id": "workforce-reporting",
+          "label": "Workforce reporting",
+          "description": "Provides dashboards and reports for health workforce data.",
+          "sources": [
+            "https://ihris.github.io/ihris-documentation/user/reports/"
+          ],
+          "evidence_status": "upstream-documented"
+        }
+      ]
     },
     {
       "schema_version": "1.0",
@@ -2161,7 +2199,54 @@
         "limitations": [
           "OCC conformance has not been evaluated."
         ]
-      }
+      },
+      "capabilities": [
+        {
+          "id": "fhir-datastore",
+          "label": "FHIR datastore",
+          "description": "Stores and exposes FHIR resources through a hosted datastore.",
+          "sources": [
+            "https://www.medplum.com/docs/fhir-datastore"
+          ],
+          "evidence_status": "upstream-documented"
+        },
+        {
+          "id": "oauth-authentication",
+          "label": "OAuth2 authentication",
+          "description": "Provides OAuth2 and OpenID Connect authentication endpoints.",
+          "sources": [
+            "https://www.medplum.com/docs/auth"
+          ],
+          "evidence_status": "upstream-documented"
+        },
+        {
+          "id": "access-control",
+          "label": "Access control policies",
+          "description": "Supports access policies for users and applications.",
+          "sources": [
+            "https://www.medplum.com/docs/access-control"
+          ],
+          "evidence_status": "upstream-documented"
+        },
+        {
+          "id": "serverless-bots",
+          "label": "Server-side automation",
+          "description": "Runs server-side bots triggered by FHIR events, cron jobs or webhooks.",
+          "sources": [
+            "https://www.medplum.com/docs/bots"
+          ],
+          "evidence_status": "upstream-documented"
+        },
+        {
+          "id": "react-components",
+          "label": "React application components",
+          "description": "Provides React components for building clinical applications.",
+          "sources": [
+            "https://www.medplum.com/docs/react"
+          ],
+          "evidence_status": "upstream-documented"
+        }
+      ]
     },
     {
       "schema_version": "1.0",
@@ -2220,7 +2305,45 @@
         "limitations": [
           "OCC conformance has not been evaluated."
         ]
-      }
+      },
+      "capabilities": [
+        {
+          "id": "foundational-id-registration",
+          "label": "Foundational identity registration",
+          "description": "Registers residents for a foundational digital identity with demographic and biometric enrollment.",
+          "sources": [
+            "https://docs.mosip.io/1.2.0/id-lifecycle-management"
+          ],
+          "evidence_status": "upstream-documented"
+        },
+        {
+          "id": "identity-authentication",
+          "label": "Identity verification and authentication",
+          "description": "Provides identity verification and authentication services.",
+          "sources": [
+            "https://docs.mosip.io/"
+          ],
+          "evidence_status": "upstream-documented"
+        },
+        {
+          "id": "identity-lifecycle-management",
+          "label": "Identity lifecycle management",
+          "description": "Supports issuance, update and management of digital identities.",
+          "sources": [
+            "https://docs.mosip.io/1.2.0/id-lifecycle-management"
+          ],
+          "evidence_status": "upstream-documented"
+        },
+        {
+          "id": "identity-apis",
+          "label": "API-based identity integration",
+          "description": "Exposes identity services through APIs for government and partner systems.",
+          "sources": [
+            "https://docs.mosip.io/"
+          ],
+          "evidence_status": "upstream-documented"
+        }
+      ]
     },
     {
       "schema_version": "1.0",
@@ -2758,7 +2881,45 @@
           "No authoritative repository was identified on 2026-12-04.",
           "Parked with dated evidence in docs/software/licence-backlog.md (2026-12-04)."
         ]
-      }
+      },
+      "capabilities": [
+        {
+          "id": "unique-identifier-management",
+          "label": "Unique patient identifier management",
+          "description": "Assigns and looks up unique patient identifiers.",
+          "sources": [
+            "https://github.com/intrahealth/client-registry"
+          ],
+          "evidence_status": "upstream-documented"
+        },
+        {
+          "id": "fhir-message-ingestion",
+          "label": "FHIR message ingestion",
+          "description": "Accepts messages from point-of-service systems using FHIR.",
+          "sources": [
+            "https://github.com/intrahealth/client-registry"
+          ],
+          "evidence_status": "upstream-documented"
+        },
+        {
+          "id": "patient-matching",
+          "label": "Configurable patient matching",
+          "description": "Applies configurable decision rules to patient matching.",
+          "sources": [
+            "https://intrahealth.github.io/client-registry/"
+          ],
+          "evidence_status": "upstream-documented"
+        },
+        {
+          "id": "deduplication-support",
+          "label": "Patient deduplication support",
+          "description": "Links records so duplicate patients can be identified across systems.",
+          "sources": [
+            "https://github.com/intrahealth/client-registry"
+          ],
+          "evidence_status": "upstream-documented"
+        }
+      ]
     },
     {
       "schema_version": "1.0",
@@ -2958,7 +3119,45 @@
         "limitations": [
           "OCC conformance has not been evaluated."
         ]
-      }
+      },
+      "capabilities": [
+        {
+          "id": "health-insurance-administration",
+          "label": "Health insurance administration",
+          "description": "Manages health insurance schemes, membership and beneficiary enrollment.",
+          "sources": [
+            "https://openimis.org/health-insurance"
+          ],
+          "evidence_status": "upstream-documented"
+        },
+        {
+          "id": "claims-processing",
+          "label": "Claims processing",
+          "description": "Supports submission, review and processing of insurance claims.",
+          "sources": [
+            "https://openimis.org/health-insurance"
+          ],
+          "evidence_status": "upstream-documented"
+        },
+        {
+          "id": "cash-transfer-management",
+          "label": "Cash transfer management",
+          "description": "Manages cash transfer and social protection programmes.",
+          "sources": [
+            "https://openimis.org/cash-transfers"
+          ],
+          "evidence_status": "upstream-documented"
+        },
+        {
+          "id": "employment-injury-insurance",
+          "label": "Employment injury insurance",
+          "description": "Supports employment injury insurance programmes and benefits.",
+          "sources": [
+            "https://openimis.org/employment-injury-insurance"
+          ],
+          "evidence_status": "upstream-documented"
+        }
+      ]
     },
     {
       "schema_version": "1.0",
@@ -3021,7 +3220,45 @@
         "limitations": [
           "OCC conformance has not been evaluated."
         ]
-      }
+      },
+      "capabilities": [
+        {
+          "id": "requisition-management",
+          "label": "Requisition and ordering",
+          "description": "Supports facility requisitions, approvals and order generation.",
+          "sources": [
+            "https://openlmis.org/product/features/"
+          ],
+          "evidence_status": "upstream-documented"
+        },
+        {
+          "id": "stock-management",
+          "label": "Stock management",
+          "description": "Tracks stock levels and commodity movements across the supply chain.",
+          "sources": [
+            "https://openlmis.org/product/features/"
+          ],
+          "evidence_status": "upstream-documented"
+        },
+        {
+          "id": "order-fulfillment",
+          "label": "Order fulfillment",
+          "description": "Supports order review, packing and fulfillment by warehouses.",
+          "sources": [
+            "https://openlmis.org/product/features/"
+          ],
+          "evidence_status": "upstream-documented"
+        },
+        {
+          "id": "supply-chain-apis",
+          "label": "Supply-chain API interoperability",
+          "description": "Exchanges data with HMIS, ERP and mobile data-collection systems through APIs.",
+          "sources": [
+            "https://openlmis.org/product/interoperability/"
+          ],
+          "evidence_status": "upstream-documented"
+        }
+      ]
     },
     {
       "schema_version": "1.0",
@@ -3309,7 +3546,45 @@
           "FHIR API is read-only; authoring uses the specialist SNOMED CT API.",
           "No OCC test, load test or EHRbase integration has been executed; content licensing is not included."
         ]
-      }
+      },
+      "capabilities": [
+        {
+          "id": "snomed-terminology-hosting",
+          "label": "SNOMED CT terminology hosting",
+          "description": "Hosts SNOMED CT editions and extensions for terminology queries.",
+          "sources": [
+            "https://github.com/IHTSDO/snowstorm"
+          ],
+          "evidence_status": "upstream-documented"
+        },
+        {
+          "id": "fhir-terminology-api",
+          "label": "FHIR terminology API",
+          "description": "Provides a read-only HL7 FHIR terminology interface.",
+          "sources": [
+            "https://github.com/IHTSDO/snowstorm/blob/master/docs/using-the-fhir-api.md"
+          ],
+          "evidence_status": "upstream-documented"
+        },
+        {
+          "id": "snomed-authoring",
+          "label": "SNOMED CT authoring and extension management",
+          "description": "Supports authoring SNOMED CT editions and extensions through the specialist API.",
+          "sources": [
+            "https://github.com/IHTSDO/snowstorm"
+          ],
+          "evidence_status": "upstream-documented"
+        },
+        {
+          "id": "multilingual-terminology-search",
+          "label": "Multilingual terminology search",
+          "description": "Searches and retrieves SNOMED CT content across supported languages.",
+          "sources": [
+            "https://github.com/IHTSDO/snowstorm"
+          ],
+          "evidence_status": "upstream-documented"
+        }
+      ]
     },
     {
       "schema_version": "1.0",
@@ -3554,7 +3829,45 @@
         "limitations": [
           "OCC conformance has not been evaluated."
         ]
-      }
+      },
+      "capabilities": [
+        {
+          "id": "secure-data-exchange",
+          "label": "Secure organisation-to-organisation data exchange",
+          "description": "Exchanges data directly between service consumers and providers through security servers.",
+          "sources": [
+            "https://x-road.global/data-exchange"
+          ],
+          "evidence_status": "upstream-documented"
+        },
+        {
+          "id": "service-discovery",
+          "label": "Service registration and discovery",
+          "description": "Publishes and discovers services through X-Road central services.",
+          "sources": [
+            "https://x-road.global/architecture"
+          ],
+          "evidence_status": "upstream-documented"
+        },
+        {
+          "id": "access-authentication",
+          "label": "Authentication of organisations and access points",
+          "description": "Authenticates organisations and technical access points under the ecosystem trust model.",
+          "sources": [
+            "https://x-road.global/security"
+          ],
+          "evidence_status": "upstream-documented"
+        },
+        {
+          "id": "audit-logging",
+          "label": "Audit log events",
+          "description": "Records audit log events for exchange and management actions.",
+          "sources": [
+            "https://docs.x-road.global/"
+          ],
+          "evidence_status": "upstream-documented"
+        }
+      ]
     }
   ]
 }

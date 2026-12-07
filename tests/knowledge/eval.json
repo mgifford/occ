@@ -117,6 +117,24 @@
       ],
       "max_rank": 3,
       "kind": "software"
+    },
+    {
+      "id": "capability-patient-matching",
+      "query": "patient matching",
+      "kind": "software",
+      "expect_any": [
+        "software:opencr"
+      ],
+      "max_rank": 3
+    },
+    {
+      "id": "capability-stock-management",
+      "query": "stock management",
+      "kind": "software",
+      "expect_any": [
+        "software:openlmis"
+      ],
+      "max_rank": 3
     }
   ],
   "baseline_queries": [
