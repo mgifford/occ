@@ -54,7 +54,7 @@ quality and sortable-table work.
 | Forced-colours and print | Manual spot check only; the browser suite does not emulate these modes |
 | Theme control | Verified manually: explicit light/dark, persisted preference, SVG swap and `aria-pressed` correct; not in the automated suite |
 | Search | 18 regression cases, including capability and Boolean queries |
-| MCP | Local source: 14 tools and smoke test pass. Deployed Worker is older: no `occ://ohs-status`, no `ohs` field; redeploy and verify |
+| MCP | Local and deployed: 14 tools, 12 resources including `occ://ohs-status`, `ohs` field on `get_software`, and `data_fingerprint` in `/health` |
 | Health snapshot | 44 of 47 scored; 47 records with coverage/provenance; 11 registered DPGs |
 | Glossary | 58 entries; first-use AQL architecture guard passes |
 | Assessments | 5 proposed tests, all not tested; acceptance criteria required |
