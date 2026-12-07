@@ -74,6 +74,8 @@ JSON:
 - [Software capabilities](docs/software/capabilities.md): Evidence-backed functions, separate from building-block fit and Community Health.
 - [Software API](https://mgifford.github.io/occ/api/software.json): Full software records, including capabilities.
 - [GovStack compliance evidence](docs/software/govstack-compliance.md): Diia.engine candidate fit-gap, limits and external-assessment metadata.
+- [Glossary and acronyms](glossary.html): First-use definitions and alternative senses for terms used across OCC.
+- [Glossary method](docs/glossary.md): How first-use expansions, skips and alternative senses work.
 - [Heading anchors](docs/anchor-links.md): Stable section fragments and accessible permalinks.
 - [Knowledge search, relationships and API](docs/knowledge-search.md): Shared lexical search, controlled vocabulary, typed graph and static API.
 - [OCC MCP server](workers/occ-mcp/README.md): Read-only Cloudflare Worker (Streamable HTTP) over the public JSON; deploy and Inspector instructions.

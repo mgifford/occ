@@ -11,7 +11,7 @@ const axeSource = fs.readFileSync(require.resolve('axe-core/axe.min.js'), 'utf8'
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const OUT = path.join(ROOT, 'tests/results');
 const BASE = process.env.BASE_URL || 'http://127.0.0.1:8137';
-const PAGES = ['index', 'adoption', 'architecture', 'assurance', 'building-blocks', 'community', 'compare', 'gaps', 'journeys', 'requirements', 'search', 'software', 'sandbox', 'journeys/community-clinic', 'journeys/personal-record-access', 'journeys/referral-transfer', 'journeys/laboratory-result', 'journeys/public-health-reporting', 'journeys/access-history-correction', 'journeys/clinic-connectivity', 'journeys/existing-system-exchange', 'journeys/history-at-checkin', 'journeys/multiple-conditions', 'journeys/waiting-for-referral', 'journeys/receiving-test-result', 'journeys/connection-drops', 'journeys/clinical-meaning'];
+const PAGES = ['index', 'adoption', 'architecture', 'assurance', 'building-blocks', 'community', 'compare', 'gaps', 'journeys', 'requirements', 'search', 'software', 'sandbox', 'glossary', 'journeys/community-clinic', 'journeys/personal-record-access', 'journeys/referral-transfer', 'journeys/laboratory-result', 'journeys/public-health-reporting', 'journeys/access-history-correction', 'journeys/clinic-connectivity', 'journeys/existing-system-exchange', 'journeys/history-at-checkin', 'journeys/multiple-conditions', 'journeys/waiting-for-referral', 'journeys/receiving-test-result', 'journeys/connection-drops', 'journeys/clinical-meaning'];
 const TAGS = ['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa', 'best-practice'];
 const pageUrl = name => `${BASE}/${name === 'index' ? '' : `${name}.html`}`;
 
