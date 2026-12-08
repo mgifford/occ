@@ -1,0 +1,111 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://mgifford.github.io/occ/schemas/software-technical.schema.json",
+  "title": "OCC software Technical Profile",
+  "description": "Bounded language and manifest observations. Not a runtime, security, conformance or clinical assessment.",
+  "type": "object",
+  "required": ["schema_version", "snapshot", "items"],
+  "properties": {
+    "schema_version": {"type": "string"},
+    "snapshot": {"type": ["string", "null"]},
+    "generated_from": {"type": "array", "items": {"type": "string"}},
+    "note": {"type": "string"},
+    "items": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["software_id", "schema_version", "repositories", "technologies", "deployment", "coverage"],
+        "properties": {
+          "software_id": {"type": "string"},
+          "schema_version": {"type": "string"},
+          "checked_at": {"type": ["string", "null"]},
+          "repositories": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": ["repository_id", "role", "primary", "languages", "technologies", "manifests", "coverage"],
+              "properties": {
+                "repository_id": {"type": "string"},
+                "role": {"type": "string"},
+                "primary": {"type": "boolean"},
+                "revision": {"type": ["string", "null"]},
+                "languages": {
+                  "type": "object",
+                  "required": ["state"],
+                  "properties": {
+                    "state": {"type": "string"},
+                    "bytes": {"type": ["object", "null"]},
+                    "total": {"type": ["integer", "null"]},
+                    "source": {"type": ["string", "null"]},
+                    "observed_at": {"type": ["string", "null"]}
+                  }
+                },
+                "technologies": {"type": "array"},
+                "manifests": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "required": ["path", "state"],
+                    "properties": {
+                      "path": {"type": "string"},
+                      "state": {"type": "string"}
+                    }
+                  }
+                },
+                "deployment": {"type": "array", "items": {"type": "string"}},
+                "coverage": {"type": "object", "required": ["state"], "properties": {"state": {"type": "string"}}}
+              }
+            }
+          },
+          "technologies": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": ["id", "label", "category", "technical_role", "scope", "evidence", "evidence_status"],
+              "properties": {
+                "id": {"type": "string"},
+                "label": {"type": "string"},
+                "category": {"type": "string"},
+                "technical_role": {"type": "string"},
+                "version": {"type": ["string", "null"]},
+                "bytes": {"type": "integer"},
+                "percent": {"type": "number"},
+                "scope": {
+                  "type": "object",
+                  "required": ["software_id", "repository_id"],
+                  "properties": {
+                    "software_id": {"type": "string"},
+                    "repository_id": {"type": "string"}
+                  }
+                },
+                "evidence": {
+                  "type": "object",
+                  "required": ["source", "method", "state"],
+                  "properties": {
+                    "source": {"type": "string"},
+                    "method": {"type": "string"},
+                    "state": {"type": "string"},
+                    "observed_at": {"type": ["string", "null"]}
+                  }
+                },
+                "evidence_status": {"type": "string"}
+              }
+            }
+          },
+          "deployment": {
+            "type": "object",
+            "required": ["state"],
+            "properties": {
+              "state": {"type": "string"},
+              "methods": {"type": "array", "items": {"type": "string"}}
+            }
+          },
+          "health_standards": {"type": "array"},
+          "external_services": {"type": "array"},
+          "coverage": {"type": "object", "required": ["state"], "properties": {"state": {"type": "string"}}},
+          "limitations": {"type": "array", "items": {"type": "string"}}
+        }
+      }
+    }
+  }
+}

@@ -101,6 +101,8 @@ build_knowledge()
 REPOSITORY_INVENTORY = json.loads((ROOT/'data/software-repositories.json').read_text())
 REPOSITORY_BY_SOFTWARE = {x['software_id']: x for x in REPOSITORY_INVENTORY['software']}
 REPOSITORY_BY_ID = {x['id']: x for x in REPOSITORY_INVENTORY['repositories']}
+TECHNICAL = json.loads((ROOT/'data/software-technical.json').read_text())
+TECHNICAL_BY_ID = {x['software_id']: x for x in TECHNICAL['items']}
 
 def link(url, text): return f'<a href="{e(url,quote=True)}">{e(text)}</a>'
 def reltime(value):
@@ -663,6 +665,38 @@ def licence_text(spdx):
         return 'No single licence identified'
     return spdx or 'licence not verified'
 
+def technical_profile_html(s):
+    profile = TECHNICAL_BY_ID.get(s['id']) or {}
+    if (profile.get('coverage') or {}).get('state') == 'not-measured':
+        return ''
+    technologies = profile.get('technologies') or []
+    languages = [t for t in technologies if t['category'] == 'language']
+    delivery = [t for t in technologies if t['category'] in ('build', 'deployment', 'package-ecosystem')]
+    other = [t for t in technologies if t['category'] not in ('language', 'build', 'deployment', 'package-ecosystem')]
+    def names(items):
+        return ', '.join(
+            f"{e(t['label'])}" + (f" {e(str(t.get('percent')))}%" if t.get('percent') is not None else '')
+            for t in items
+        ) or 'Not detected'
+    rows = ''.join(
+        f'<tr><th scope="row">{e(t["label"])}</th><td>{e(t["category"])}</td>'
+        f'<td>{e(t["evidence"]["method"])}</td>'
+        f'<td>{link(t["evidence"]["source"], t["evidence"]["source"])}</td></tr>'
+        for t in technologies)
+    evidence = (f'<div class="tablewrap" tabindex="0" role="region" aria-label="Technical evidence for {e(s["name"])}">'
+                '<table><caption>Technical assertions and provenance</caption>'
+                '<thead><tr><th scope="col">Technology</th><th scope="col">Category</th>'
+                '<th scope="col">Detection</th><th scope="col">Source</th></tr></thead>'
+                f'<tbody>{rows}</tbody></table></div>') if rows else ''
+    return (f'<details class="technical-profile"><summary>Technical profile</summary>'
+            f'<p><strong>Languages:</strong> {names(languages)}</p>'
+            f'<p><strong>Build and deployment:</strong> {names(delivery)}</p>'
+            f'<p><strong>Frameworks and integrations:</strong> {names(other)}</p>'
+            f'<p class="small">Bounded manifest and language scan; not a runtime, security, conformance or '
+            f'clinical assessment. Coverage: {e(profile["coverage"]["state"])}. '
+            f'<a href="data/software-technical.json">Technical profile JSON</a>.</p>'
+            + evidence + '</details>')
+
 REPOSITORY_ROLE_LABELS = {
     'core': 'Core source',
     'frontend': 'Frontend',
@@ -783,15 +817,21 @@ def software_card(s):
             ohs_tag += ('<span class="tag aic"><abbr title="OHS AI Commons">AIC</abbr>'
                         '<span class="sr-only"> (AI Commons, the foundation\'s experimental AI pillar)</span></span>')
     inventory_html = repository_inventory_html(s)
+    tech_profile = TECHNICAL_BY_ID.get(s['id']) or {}
+    tech_items = tech_profile.get('technologies') or []
+    language_ids = sorted({item['id'] for item in tech_items if item.get('category') == 'language'})
+    technology_ids = sorted({item['id'] for item in tech_items if item.get('category') != 'language'})
+    language_attr = e(' '.join(language_ids), quote=True)
+    technology_attr = e(' '.join(technology_ids), quote=True)
     archived_tag = ('<span class="tag gap">archived</span>'
                     if (health or {}).get('reason') == 'archived' else '')
-    return (f'<article class="card block-card software-card" id="{s["id"]}" data-licence="{lic["classification"]}" data-kind="{s["kind"]}" data-role="{ROLE_BY_KIND.get(s["kind"],"other")}" data-dpg="{DPG_BY_ID.get(s["id"],{}).get("status","unknown")}" data-ohs="{" ".join(f.lower() for f in ohs_flags) or "none"}">'
+    return (f'<article class="card block-card software-card" id="{s["id"]}" data-licence="{lic["classification"]}" data-kind="{s["kind"]}" data-role="{ROLE_BY_KIND.get(s["kind"],"other")}" data-dpg="{DPG_BY_ID.get(s["id"],{}).get("status","unknown")}" data-ohs="{" ".join(f.lower() for f in ohs_flags) or "none"}" data-languages="{language_attr}" data-technologies="{technology_attr}">'
             f'<div class="software-card-header"><p class="statusline">{filter_tag(s["kind"], "kind", "software type")}'
             f'{filter_tag(ROLE_BY_KIND.get(s["kind"], "other"), "role", "capability role")}'
             f'{filter_tag(lic["classification"], "licence", "licence classification", "gap")}' + dpg_tag + ohs_tag + archived_tag + '</p>'
             f'<h3 class="card-title">{e(s["name"])}</h3><p class="software-summary">{e(s["summary"])}</p>'
             f'<p class="software-metadata"><strong>Licence:</strong> {e(spdx)} · <strong>Review:</strong> {e(s["review"]["status"])}</p></div>'
-            + software_capabilities_html(s) +
+            + software_capabilities_html(s) + technical_profile_html(s) +
             f'<div class="software-card-body"><div class="software-details details">'
             f'<h4 class="software-section-heading">{software_icon("blocks")}Building blocks supported</h4><ul class="candidates">{impl}</ul>'
             f'{std_html}{inventory_html or repos_html}{ext_html}'
@@ -811,6 +851,16 @@ archived_html = ('<div class="software-archived" id="archived-software">'
                  + grid(archived_cards, 'software-catalogue-grid') + '</div>') if archived_cards else ''
 kinds = [k for k in KIND_ORDER if any(s['kind'] == k for s in SOFTWARE)]
 licences = [l for l in LICENCE_ORDER if any(s['licensing']['classification'] == l for s in SOFTWARE)]
+_language_options = {}
+_technology_options = {}
+for _profile in TECHNICAL['items']:
+    for _tech in _profile.get('technologies') or []:
+        if _tech['category'] == 'language':
+            _language_options[_tech['id']] = _tech['label']
+        else:
+            _technology_options[_tech['id']] = f"{_tech['label']} ({_tech['category']})"
+language_options = sorted(_language_options.items(), key=lambda item: item[1].lower())
+technology_options = sorted(_technology_options.items(), key=lambda item: item[1].lower())
 software_filters = (
     '<div class="filters" id="software-filters" hidden><div class="field">'
     '<label for="search-software">Search software, standards or blocks</label>'
@@ -830,7 +880,15 @@ software_filters = (
     '<option value="not-found">Not found</option><option value="unknown">Unknown</option></select></div>'
     '<div class="field"><label for="ohs-filter">Open Health Stack</label><select id="ohs-filter">'
     '<option value="">All records</option><option value="ohs">OHS: foundation software</option>'
-    '<option value="aic">AIC: AI Commons</option><option value="none">Not OHS</option></select></div></div>'
+    '<option value="aic">AIC: AI Commons</option><option value="none">Not OHS</option></select></div>'
+    '<div class="field"><label for="language-filter">Programming language</label><select id="language-filter">'
+    '<option value="">All languages</option>' +
+    ''.join(f'<option value="{e(value, quote=True)}">{e(label)}</option>' for value, label in language_options) +
+    '</select></div>'
+    '<div class="field"><label for="technology-filter">Technology</label><select id="technology-filter">'
+    '<option value="">All technologies</option>' +
+    ''.join(f'<option value="{e(value, quote=True)}">{e(label)}</option>' for value, label in technology_options) +
+    '</select></div></div>'
     f'<p class="small" id="software-count" role="status">{len(SOFTWARE)} software records. '
     'Only records marked open-source are treated as verified open source.</p>')
 health_checked = sum(1 for h in HEALTH if h['score'] is not None)

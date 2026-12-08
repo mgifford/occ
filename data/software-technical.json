@@ -1,0 +1,2504 @@
+{
+  "schema_version": "1.0",
+  "snapshot": "2026-12-08",
+  "generated_from": [
+    "data/software.json",
+    "data/software-repositories.json",
+    "GitHub API"
+  ],
+  "note": "Bounded technical signals only. Not a runtime, security, conformance or clinical assessment.",
+  "items": [
+    {
+      "software_id": "apache-fineract",
+      "schema_version": "1.0",
+      "checked_at": null,
+      "repositories": [
+        {
+          "repository_id": "github:apache/fineract",
+          "role": "core",
+          "primary": true,
+          "revision": null,
+          "languages": {
+            "state": "not-measured",
+            "bytes": null,
+            "total": null
+          },
+          "technologies": [],
+          "manifests": [],
+          "deployment": [],
+          "coverage": {
+            "state": "not-measured"
+          }
+        }
+      ],
+      "technologies": [],
+      "deployment": {
+        "state": "not-measured"
+      },
+      "health_standards": [],
+      "external_services": [],
+      "coverage": {
+        "state": "not-measured"
+      },
+      "limitations": [
+        "Language percentages are GitHub byte estimates, not build or runtime dependency evidence.",
+        "Manifests are a bounded set; absence is not proof that a technology is unused.",
+        "Dependencies are detected from manifests, not executed or resolved.",
+        "This is not a security, conformance or clinical assessment."
+      ]
+    },
+    {
+      "software_id": "apache-kafka",
+      "schema_version": "1.0",
+      "checked_at": "2026-12-08",
+      "repositories": [
+        {
+          "repository_id": "github:apache/kafka",
+          "role": "runtime",
+          "primary": true,
+          "revision": null,
+          "languages": {
+            "state": "measured",
+            "bytes": {
+              "Java": 75372659,
+              "Scala": 6251837,
+              "Python": 1546615,
+              "Shell": 147004,
+              "Batchfile": 40169,
+              "Dockerfile": 24266,
+              "HTML": 3739
+            },
+            "total": 83386289,
+            "source": "https://api.github.com/repos/apache/kafka/languages",
+            "observed_at": "2026-12-08T13:01:43+00:00"
+          },
+          "technologies": [
+            {
+              "id": "gradle",
+              "label": "Gradle",
+              "category": "build",
+              "technical_role": "build",
+              "version": null,
+              "scope": {
+                "software_id": "apache-kafka",
+                "repository_id": "github:apache/kafka"
+              },
+              "evidence": {
+                "source": "https://api.github.com/repos/apache/kafka/contents/build.gradle",
+                "method": "manifest:build.gradle",
+                "state": "measured",
+                "observed_at": "2026-12-08"
+              },
+              "evidence_status": "observed-manifest"
+            },
+            {
+              "id": "kafka-client",
+              "label": "Kafka client",
+              "category": "integration",
+              "technical_role": "runtime",
+              "version": null,
+              "scope": {
+                "software_id": "apache-kafka",
+                "repository_id": "github:apache/kafka"
+              },
+              "evidence": {
+                "source": "https://github.com/apache/kafka",
+                "method": "manifest dependency: kafka-clients",
+                "state": "measured",
+                "observed_at": "2026-12-08"
+              },
+              "evidence_status": "observed-manifest"
+            },
+            {
+              "id": "kafka-streams",
+              "label": "Kafka Streams",
+              "category": "integration",
+              "technical_role": "runtime",
+              "version": null,
+              "scope": {
+                "software_id": "apache-kafka",
+                "repository_id": "github:apache/kafka"
+              },
+              "evidence": {
+                "source": "https://github.com/apache/kafka",
+                "method": "manifest dependency: kafka-streams",
+                "state": "measured",
+                "observed_at": "2026-12-08"
+              },
+              "evidence_status": "observed-manifest"
+            },
+            {
+              "id": "java",
+              "label": "Java",
+              "category": "language",
+              "technical_role": "runtime",
+              "version": null,
+              "scope": {
+                "software_id": "apache-kafka",
+                "repository_id": "github:apache/kafka"
+              },
+              "evidence": {
+                "source": "https://api.github.com/repos/apache/kafka/languages",
+                "method": "GET /languages",
+                "state": "measured",
+                "observed_at": "2026-12-08"
+              },
+              "evidence_status": "observed",
+              "bytes": 75372659,
+              "percent": 90.4
+            },
+            {
+              "id": "python",
+              "label": "Python",
+              "category": "language",
+              "technical_role": "runtime",
+              "version": null,
+              "scope": {
+                "software_id": "apache-kafka",
+                "repository_id": "github:apache/kafka"
+              },
+              "evidence": {
+                "source": "https://api.github.com/repos/apache/kafka/languages",
+                "method": "GET /languages",
+                "state": "measured",
+                "observed_at": "2026-12-08"
+              },
+              "evidence_status": "observed",
+              "bytes": 1546615,
+              "percent": 1.9
+            },
+            {
+              "id": "scala",
+              "label": "Scala",
+              "category": "language",
+              "technical_role": "runtime",
+              "version": null,
+              "scope": {
+                "software_id": "apache-kafka",
+                "repository_id": "github:apache/kafka"
+              },
+              "evidence": {
+                "source": "https://api.github.com/repos/apache/kafka/languages",
+                "method": "GET /languages",
+                "state": "measured",
+                "observed_at": "2026-12-08"
+              },
+              "evidence_status": "observed",
+              "bytes": 6251837,
+              "percent": 7.5
+            }
+          ],
+          "manifests": [
+            {
+              "path": "package.json",
+              "state": "not-found"
+            },
+            {
+              "path": "composer.json",
+              "state": "not-found"
+            },
+            {
+              "path": "pyproject.toml",
+              "state": "not-found"
+            },
+            {
+              "path": "requirements.txt",
+              "state": "not-found"
+            },
+            {
+              "path": "pom.xml",
+              "state": "not-found"
+            },
+            {
+              "path": "build.gradle",
+              "state": "measured"
+            },
+            {
+              "path": "build.gradle.kts",
+              "state": "rate-limited"
+            },
+            {
+              "path": "gradle.properties",
+              "state": "rate-limited"
+            },
+            {
+              "path": "go.mod",
+              "state": "rate-limited"
+            },
+            {
+              "path": "Cargo.toml",
+              "state": "rate-limited"
+            },
+            {
+              "path": "Gemfile",
+              "state": "rate-limited"
+            },
+            {
+              "path": "pubspec.yaml",
+              "state": "rate-limited"
+            },
+            {
+              "path": "Dockerfile",
+              "state": "rate-limited"
+            },
+            {
+              "path": "docker-compose.yml",
+              "state": "rate-limited"
+            },
+            {
+              "path": "compose.yaml",
+              "state": "rate-limited"
+            },
+            {
+              "path": "Chart.yaml",
+              "state": "rate-limited"
+            }
+          ],
+          "deployment": [],
+          "coverage": {
+            "state": "partial"
+          }
+        }
+      ],
+      "technologies": [
+        {
+          "id": "gradle",
+          "label": "Gradle",
+          "category": "build",
+          "technical_role": "build",
+          "version": null,
+          "scope": {
+            "software_id": "apache-kafka",
+            "repository_id": "github:apache/kafka"
+          },
+          "evidence": {
+            "source": "https://api.github.com/repos/apache/kafka/contents/build.gradle",
+            "method": "manifest:build.gradle",
+            "state": "measured",
+            "observed_at": "2026-12-08"
+          },
+          "evidence_status": "observed-manifest"
+        },
+        {
+          "id": "kafka-client",
+          "label": "Kafka client",
+          "category": "integration",
+          "technical_role": "runtime",
+          "version": null,
+          "scope": {
+            "software_id": "apache-kafka",
+            "repository_id": "github:apache/kafka"
+          },
+          "evidence": {
+            "source": "https://github.com/apache/kafka",
+            "method": "manifest dependency: kafka-clients",
+            "state": "measured",
+            "observed_at": "2026-12-08"
+          },
+          "evidence_status": "observed-manifest"
+        },
+        {
+          "id": "kafka-streams",
+          "label": "Kafka Streams",
+          "category": "integration",
+          "technical_role": "runtime",
+          "version": null,
+          "scope": {
+            "software_id": "apache-kafka",
+            "repository_id": "github:apache/kafka"
+          },
+          "evidence": {
+            "source": "https://github.com/apache/kafka",
+            "method": "manifest dependency: kafka-streams",
+            "state": "measured",
+            "observed_at": "2026-12-08"
+          },
+          "evidence_status": "observed-manifest"
+        },
+        {
+          "id": "java",
+          "label": "Java",
+          "category": "language",
+          "technical_role": "runtime",
+          "version": null,
+          "scope": {
+            "software_id": "apache-kafka",
+            "repository_id": "github:apache/kafka"
+          },
+          "evidence": {
+            "source": "https://api.github.com/repos/apache/kafka/languages",
+            "method": "GET /languages",
+            "state": "measured",
+            "observed_at": "2026-12-08"
+          },
+          "evidence_status": "observed",
+          "bytes": 75372659,
+          "percent": 90.4
+        },
+        {
+          "id": "python",
+          "label": "Python",
+          "category": "language",
+          "technical_role": "runtime",
+          "version": null,
+          "scope": {
+            "software_id": "apache-kafka",
+            "repository_id": "github:apache/kafka"
+          },
+          "evidence": {
+            "source": "https://api.github.com/repos/apache/kafka/languages",
+            "method": "GET /languages",
+            "state": "measured",
+            "observed_at": "2026-12-08"
+          },
+          "evidence_status": "observed",
+          "bytes": 1546615,
+          "percent": 1.9
+        },
+        {
+          "id": "scala",
+          "label": "Scala",
+          "category": "language",
+          "technical_role": "runtime",
+          "version": null,
+          "scope": {
+            "software_id": "apache-kafka",
+            "repository_id": "github:apache/kafka"
+          },
+          "evidence": {
+            "source": "https://api.github.com/repos/apache/kafka/languages",
+            "method": "GET /languages",
+            "state": "measured",
+            "observed_at": "2026-12-08"
+          },
+          "evidence_status": "observed",
+          "bytes": 6251837,
+          "percent": 7.5
+        }
+      ],
+      "deployment": {
+        "state": "not-measured",
+        "methods": []
+      },
+      "health_standards": [],
+      "external_services": [],
+      "coverage": {
+        "state": "partial",
+        "languages": "measured",
+        "manifests": "partial",
+        "technologies": 6
+      },
+      "limitations": [
+        "Language percentages are GitHub byte estimates, not build or runtime dependency evidence.",
+        "Manifests are a bounded set; absence is not proof that a technology is unused.",
+        "Dependencies are detected from manifests, not executed or resolved.",
+        "This is not a security, conformance or clinical assessment."
+      ]
+    },
+    {
+      "software_id": "archie",
+      "schema_version": "1.0",
+      "checked_at": null,
+      "repositories": [
+        {
+          "repository_id": "github:openehr/archie",
+          "role": "core",
+          "primary": true,
+          "revision": null,
+          "languages": {
+            "state": "not-measured",
+            "bytes": null,
+            "total": null
+          },
+          "technologies": [],
+          "manifests": [],
+          "deployment": [],
+          "coverage": {
+            "state": "not-measured"
+          }
+        }
+      ],
+      "technologies": [],
+      "deployment": {
+        "state": "not-measured"
+      },
+      "health_standards": [
+        {
+          "id": "openehr",
+          "label": "openEHR",
+          "url": "https://specifications.openehr.org/"
+        }
+      ],
+      "external_services": [],
+      "coverage": {
+        "state": "not-measured"
+      },
+      "limitations": [
+        "Language percentages are GitHub byte estimates, not build or runtime dependency evidence.",
+        "Manifests are a bounded set; absence is not proof that a technology is unused.",
+        "Dependencies are detected from manifests, not executed or resolved.",
+        "This is not a security, conformance or clinical assessment."
+      ]
+    },
+    {
+      "software_id": "authentik",
+      "schema_version": "1.0",
+      "checked_at": null,
+      "repositories": [
+        {
+          "repository_id": "github:goauthentik/authentik",
+          "role": "core",
+          "primary": true,
+          "revision": null,
+          "languages": {
+            "state": "not-measured",
+            "bytes": null,
+            "total": null
+          },
+          "technologies": [],
+          "manifests": [],
+          "deployment": [],
+          "coverage": {
+            "state": "not-measured"
+          }
+        }
+      ],
+      "technologies": [],
+      "deployment": {
+        "state": "not-measured"
+      },
+      "health_standards": [],
+      "external_services": [],
+      "coverage": {
+        "state": "not-measured"
+      },
+      "limitations": [
+        "Language percentages are GitHub byte estimates, not build or runtime dependency evidence.",
+        "Manifests are a bounded set; absence is not proof that a technology is unused.",
+        "Dependencies are detected from manifests, not executed or resolved.",
+        "This is not a security, conformance or clinical assessment."
+      ]
+    },
+    {
+      "software_id": "baserow",
+      "schema_version": "1.0",
+      "checked_at": null,
+      "repositories": [
+        {
+          "repository_id": "github:baserow/baserow",
+          "role": "core",
+          "primary": true,
+          "revision": null,
+          "languages": {
+            "state": "not-measured",
+            "bytes": null,
+            "total": null
+          },
+          "technologies": [],
+          "manifests": [],
+          "deployment": [],
+          "coverage": {
+            "state": "not-measured"
+          }
+        }
+      ],
+      "technologies": [],
+      "deployment": {
+        "state": "not-measured"
+      },
+      "health_standards": [],
+      "external_services": [],
+      "coverage": {
+        "state": "not-measured"
+      },
+      "limitations": [
+        "Language percentages are GitHub byte estimates, not build or runtime dependency evidence.",
+        "Manifests are a bounded set; absence is not proof that a technology is unused.",
+        "Dependencies are detected from manifests, not executed or resolved.",
+        "This is not a security, conformance or clinical assessment."
+      ]
+    },
+    {
+      "software_id": "cabolabs-ehrserver",
+      "schema_version": "1.0",
+      "checked_at": null,
+      "repositories": [
+        {
+          "repository_id": "github:ppazos/cabolabs-ehrserver",
+          "role": "core",
+          "primary": true,
+          "revision": null,
+          "languages": {
+            "state": "not-measured",
+            "bytes": null,
+            "total": null
+          },
+          "technologies": [],
+          "manifests": [],
+          "deployment": [],
+          "coverage": {
+            "state": "not-measured"
+          }
+        }
+      ],
+      "technologies": [],
+      "deployment": {
+        "state": "not-measured"
+      },
+      "health_standards": [
+        {
+          "id": "openehr",
+          "label": "openEHR",
+          "url": "https://specifications.openehr.org/"
+        }
+      ],
+      "external_services": [],
+      "coverage": {
+        "state": "not-measured"
+      },
+      "limitations": [
+        "Language percentages are GitHub byte estimates, not build or runtime dependency evidence.",
+        "Manifests are a bounded set; absence is not proof that a technology is unused.",
+        "Dependencies are detected from manifests, not executed or resolved.",
+        "This is not a security, conformance or clinical assessment."
+      ]
+    },
+    {
+      "software_id": "community-health-toolkit",
+      "schema_version": "1.0",
+      "checked_at": null,
+      "repositories": [
+        {
+          "repository_id": "github:medic/cht-core",
+          "role": "core",
+          "primary": true,
+          "revision": null,
+          "languages": {
+            "state": "not-measured",
+            "bytes": null,
+            "total": null
+          },
+          "technologies": [],
+          "manifests": [],
+          "deployment": [],
+          "coverage": {
+            "state": "not-measured"
+          }
+        }
+      ],
+      "technologies": [],
+      "deployment": {
+        "state": "not-measured"
+      },
+      "health_standards": [],
+      "external_services": [],
+      "coverage": {
+        "state": "not-measured"
+      },
+      "limitations": [
+        "Language percentages are GitHub byte estimates, not build or runtime dependency evidence.",
+        "Manifests are a bounded set; absence is not proof that a technology is unused.",
+        "Dependencies are detected from manifests, not executed or resolved.",
+        "This is not a security, conformance or clinical assessment."
+      ]
+    },
+    {
+      "software_id": "cql-engine",
+      "schema_version": "1.0",
+      "checked_at": null,
+      "repositories": [
+        {
+          "repository_id": "github:cqframework/clinical_quality_language",
+          "role": "core",
+          "primary": true,
+          "revision": null,
+          "languages": {
+            "state": "not-measured",
+            "bytes": null,
+            "total": null
+          },
+          "technologies": [],
+          "manifests": [],
+          "deployment": [],
+          "coverage": {
+            "state": "not-measured"
+          }
+        }
+      ],
+      "technologies": [],
+      "deployment": {
+        "state": "not-measured"
+      },
+      "health_standards": [
+        {
+          "id": "hl7-cql",
+          "label": "HL7 CQL",
+          "url": "https://cql.hl7.org/"
+        }
+      ],
+      "external_services": [],
+      "coverage": {
+        "state": "not-measured"
+      },
+      "limitations": [
+        "Language percentages are GitHub byte estimates, not build or runtime dependency evidence.",
+        "Manifests are a bounded set; absence is not proof that a technology is unused.",
+        "Dependencies are detected from manifests, not executed or resolved.",
+        "This is not a security, conformance or clinical assessment."
+      ]
+    },
+    {
+      "software_id": "datashield",
+      "schema_version": "1.0",
+      "checked_at": null,
+      "repositories": [
+        {
+          "repository_id": "github:datashield/dsbase",
+          "role": "core",
+          "primary": true,
+          "revision": null,
+          "languages": {
+            "state": "not-measured",
+            "bytes": null,
+            "total": null
+          },
+          "technologies": [],
+          "manifests": [],
+          "deployment": [],
+          "coverage": {
+            "state": "not-measured"
+          }
+        }
+      ],
+      "technologies": [],
+      "deployment": {
+        "state": "not-measured"
+      },
+      "health_standards": [],
+      "external_services": [],
+      "coverage": {
+        "state": "not-measured"
+      },
+      "limitations": [
+        "Language percentages are GitHub byte estimates, not build or runtime dependency evidence.",
+        "Manifests are a bounded set; absence is not proof that a technology is unused.",
+        "Dependencies are detected from manifests, not executed or resolved.",
+        "This is not a security, conformance or clinical assessment."
+      ]
+    },
+    {
+      "software_id": "dhis2",
+      "schema_version": "1.0",
+      "checked_at": null,
+      "repositories": [
+        {
+          "repository_id": "github:dhis2/dhis2-core",
+          "role": "core",
+          "primary": true,
+          "revision": null,
+          "languages": {
+            "state": "not-measured",
+            "bytes": null,
+            "total": null
+          },
+          "technologies": [],
+          "manifests": [],
+          "deployment": [],
+          "coverage": {
+            "state": "not-measured"
+          }
+        }
+      ],
+      "technologies": [],
+      "deployment": {
+        "state": "not-measured"
+      },
+      "health_standards": [],
+      "external_services": [],
+      "coverage": {
+        "state": "not-measured"
+      },
+      "limitations": [
+        "Language percentages are GitHub byte estimates, not build or runtime dependency evidence.",
+        "Manifests are a bounded set; absence is not proof that a technology is unused.",
+        "Dependencies are detected from manifests, not executed or resolved.",
+        "This is not a security, conformance or clinical assessment."
+      ]
+    },
+    {
+      "software_id": "diia-engine",
+      "schema_version": "1.0",
+      "checked_at": null,
+      "repositories": [],
+      "technologies": [],
+      "deployment": {
+        "state": "not-measured"
+      },
+      "health_standards": [
+        {
+          "id": "govstack-building-block-specifications",
+          "label": "GovStack Building Block specifications",
+          "url": "https://govstack.global/software/"
+        }
+      ],
+      "external_services": [],
+      "coverage": {
+        "state": "not-measured"
+      },
+      "limitations": [
+        "Language percentages are GitHub byte estimates, not build or runtime dependency evidence.",
+        "Manifests are a bounded set; absence is not proof that a technology is unused.",
+        "Dependencies are detected from manifests, not executed or resolved.",
+        "This is not a security, conformance or clinical assessment."
+      ]
+    },
+    {
+      "software_id": "ehrbase",
+      "schema_version": "1.0",
+      "checked_at": null,
+      "repositories": [
+        {
+          "repository_id": "github:ehrbase/ehrbase",
+          "role": "core",
+          "primary": true,
+          "revision": null,
+          "languages": {
+            "state": "not-measured",
+            "bytes": null,
+            "total": null
+          },
+          "technologies": [],
+          "manifests": [],
+          "deployment": [],
+          "coverage": {
+            "state": "not-measured"
+          }
+        }
+      ],
+      "technologies": [],
+      "deployment": {
+        "state": "not-measured"
+      },
+      "health_standards": [
+        {
+          "id": "openehr",
+          "label": "openEHR",
+          "url": "https://specifications.openehr.org/"
+        }
+      ],
+      "external_services": [],
+      "coverage": {
+        "state": "not-measured"
+      },
+      "limitations": [
+        "Language percentages are GitHub byte estimates, not build or runtime dependency evidence.",
+        "Manifests are a bounded set; absence is not proof that a technology is unused.",
+        "Dependencies are detected from manifests, not executed or resolved.",
+        "This is not a security, conformance or clinical assessment."
+      ]
+    },
+    {
+      "software_id": "ferroehr",
+      "schema_version": "1.0",
+      "checked_at": null,
+      "repositories": [
+        {
+          "repository_id": "github:ferrohealth/ferroehr",
+          "role": "core",
+          "primary": true,
+          "revision": null,
+          "languages": {
+            "state": "not-measured",
+            "bytes": null,
+            "total": null
+          },
+          "technologies": [],
+          "manifests": [],
+          "deployment": [],
+          "coverage": {
+            "state": "not-measured"
+          }
+        }
+      ],
+      "technologies": [],
+      "deployment": {
+        "state": "not-measured"
+      },
+      "health_standards": [],
+      "external_services": [],
+      "coverage": {
+        "state": "not-measured"
+      },
+      "limitations": [
+        "Language percentages are GitHub byte estimates, not build or runtime dependency evidence.",
+        "Manifests are a bounded set; absence is not proof that a technology is unused.",
+        "Dependencies are detected from manifests, not executed or resolved.",
+        "This is not a security, conformance or clinical assessment."
+      ]
+    },
+    {
+      "software_id": "fhir-bridge",
+      "schema_version": "1.0",
+      "checked_at": null,
+      "repositories": [
+        {
+          "repository_id": "github:ehrbase/fhir-bridge",
+          "role": "core",
+          "primary": true,
+          "revision": null,
+          "languages": {
+            "state": "not-measured",
+            "bytes": null,
+            "total": null
+          },
+          "technologies": [],
+          "manifests": [],
+          "deployment": [],
+          "coverage": {
+            "state": "not-measured"
+          }
+        }
+      ],
+      "technologies": [],
+      "deployment": {
+        "state": "not-measured"
+      },
+      "health_standards": [
+        {
+          "id": "hl7-fhir",
+          "label": "HL7 FHIR",
+          "url": "https://hl7.org/fhir/"
+        },
+        {
+          "id": "openehr",
+          "label": "openEHR",
+          "url": "https://specifications.openehr.org/"
+        }
+      ],
+      "external_services": [],
+      "coverage": {
+        "state": "not-measured"
+      },
+      "limitations": [
+        "Language percentages are GitHub byte estimates, not build or runtime dependency evidence.",
+        "Manifests are a bounded set; absence is not proof that a technology is unused.",
+        "Dependencies are detected from manifests, not executed or resolved.",
+        "This is not a security, conformance or clinical assessment."
+      ]
+    },
+    {
+      "software_id": "fhir-ig-publisher",
+      "schema_version": "1.0",
+      "checked_at": null,
+      "repositories": [
+        {
+          "repository_id": "github:hl7/fhir-ig-publisher",
+          "role": "core",
+          "primary": true,
+          "revision": null,
+          "languages": {
+            "state": "not-measured",
+            "bytes": null,
+            "total": null
+          },
+          "technologies": [],
+          "manifests": [],
+          "deployment": [],
+          "coverage": {
+            "state": "not-measured"
+          }
+        }
+      ],
+      "technologies": [],
+      "deployment": {
+        "state": "not-measured"
+      },
+      "health_standards": [
+        {
+          "id": "hl7-fhir",
+          "label": "HL7 FHIR",
+          "url": "https://hl7.org/fhir/"
+        }
+      ],
+      "external_services": [],
+      "coverage": {
+        "state": "not-measured"
+      },
+      "limitations": [
+        "Language percentages are GitHub byte estimates, not build or runtime dependency evidence.",
+        "Manifests are a bounded set; absence is not proof that a technology is unused.",
+        "Dependencies are detected from manifests, not executed or resolved.",
+        "This is not a security, conformance or clinical assessment."
+      ]
+    },
+    {
+      "software_id": "flowable",
+      "schema_version": "1.0",
+      "checked_at": null,
+      "repositories": [
+        {
+          "repository_id": "github:flowable/flowable-engine",
+          "role": "core",
+          "primary": true,
+          "revision": null,
+          "languages": {
+            "state": "not-measured",
+            "bytes": null,
+            "total": null
+          },
+          "technologies": [],
+          "manifests": [],
+          "deployment": [],
+          "coverage": {
+            "state": "not-measured"
+          }
+        }
+      ],
+      "technologies": [],
+      "deployment": {
+        "state": "not-measured"
+      },
+      "health_standards": [],
+      "external_services": [],
+      "coverage": {
+        "state": "not-measured"
+      },
+      "limitations": [
+        "Language percentages are GitHub byte estimates, not build or runtime dependency evidence.",
+        "Manifests are a bounded set; absence is not proof that a technology is unused.",
+        "Dependencies are detected from manifests, not executed or resolved.",
+        "This is not a security, conformance or clinical assessment."
+      ]
+    },
+    {
+      "software_id": "geoserver",
+      "schema_version": "1.0",
+      "checked_at": null,
+      "repositories": [
+        {
+          "repository_id": "github:geoserver/geoserver",
+          "role": "core",
+          "primary": true,
+          "revision": null,
+          "languages": {
+            "state": "not-measured",
+            "bytes": null,
+            "total": null
+          },
+          "technologies": [],
+          "manifests": [],
+          "deployment": [],
+          "coverage": {
+            "state": "not-measured"
+          }
+        }
+      ],
+      "technologies": [],
+      "deployment": {
+        "state": "not-measured"
+      },
+      "health_standards": [],
+      "external_services": [],
+      "coverage": {
+        "state": "not-measured"
+      },
+      "limitations": [
+        "Language percentages are GitHub byte estimates, not build or runtime dependency evidence.",
+        "Manifests are a bounded set; absence is not proof that a technology is unused.",
+        "Dependencies are detected from manifests, not executed or resolved.",
+        "This is not a security, conformance or clinical assessment."
+      ]
+    },
+    {
+      "software_id": "gofr",
+      "schema_version": "1.0",
+      "checked_at": null,
+      "repositories": [
+        {
+          "repository_id": "github:intrahealth/gofr",
+          "role": "core",
+          "primary": true,
+          "revision": null,
+          "languages": {
+            "state": "not-measured",
+            "bytes": null,
+            "total": null
+          },
+          "technologies": [],
+          "manifests": [],
+          "deployment": [],
+          "coverage": {
+            "state": "not-measured"
+          }
+        }
+      ],
+      "technologies": [],
+      "deployment": {
+        "state": "not-measured"
+      },
+      "health_standards": [],
+      "external_services": [],
+      "coverage": {
+        "state": "not-measured"
+      },
+      "limitations": [
+        "Language percentages are GitHub byte estimates, not build or runtime dependency evidence.",
+        "Manifests are a bounded set; absence is not proof that a technology is unused.",
+        "Dependencies are detected from manifests, not executed or resolved.",
+        "This is not a security, conformance or clinical assessment."
+      ]
+    },
+    {
+      "software_id": "hapi-fhir",
+      "schema_version": "1.0",
+      "checked_at": null,
+      "repositories": [
+        {
+          "repository_id": "github:hapifhir/hapi-fhir",
+          "role": "core",
+          "primary": true,
+          "revision": null,
+          "languages": {
+            "state": "not-measured",
+            "bytes": null,
+            "total": null
+          },
+          "technologies": [],
+          "manifests": [],
+          "deployment": [],
+          "coverage": {
+            "state": "not-measured"
+          }
+        }
+      ],
+      "technologies": [],
+      "deployment": {
+        "state": "not-measured"
+      },
+      "health_standards": [
+        {
+          "id": "hl7-fhir",
+          "label": "HL7 FHIR",
+          "url": "https://hl7.org/fhir/"
+        }
+      ],
+      "external_services": [],
+      "coverage": {
+        "state": "not-measured"
+      },
+      "limitations": [
+        "Language percentages are GitHub byte estimates, not build or runtime dependency evidence.",
+        "Manifests are a bounded set; absence is not proof that a technology is unused.",
+        "Dependencies are detected from manifests, not executed or resolved.",
+        "This is not a security, conformance or clinical assessment."
+      ]
+    },
+    {
+      "software_id": "igrant-io",
+      "schema_version": "1.0",
+      "checked_at": null,
+      "repositories": [
+        {
+          "repository_id": "github:l3-igrant/platform-deployment",
+          "role": "core",
+          "primary": true,
+          "revision": null,
+          "languages": {
+            "state": "not-measured",
+            "bytes": null,
+            "total": null
+          },
+          "technologies": [],
+          "manifests": [],
+          "deployment": [],
+          "coverage": {
+            "state": "not-measured"
+          }
+        }
+      ],
+      "technologies": [],
+      "deployment": {
+        "state": "not-measured"
+      },
+      "health_standards": [],
+      "external_services": [],
+      "coverage": {
+        "state": "not-measured"
+      },
+      "limitations": [
+        "Language percentages are GitHub byte estimates, not build or runtime dependency evidence.",
+        "Manifests are a bounded set; absence is not proof that a technology is unused.",
+        "Dependencies are detected from manifests, not executed or resolved.",
+        "This is not a security, conformance or clinical assessment."
+      ]
+    },
+    {
+      "software_id": "ihris",
+      "schema_version": "1.0",
+      "checked_at": null,
+      "repositories": [
+        {
+          "repository_id": "github:ihris/ihris",
+          "role": "core",
+          "primary": true,
+          "revision": null,
+          "languages": {
+            "state": "not-measured",
+            "bytes": null,
+            "total": null
+          },
+          "technologies": [],
+          "manifests": [],
+          "deployment": [],
+          "coverage": {
+            "state": "not-measured"
+          }
+        }
+      ],
+      "technologies": [],
+      "deployment": {
+        "state": "not-measured"
+      },
+      "health_standards": [],
+      "external_services": [],
+      "coverage": {
+        "state": "not-measured"
+      },
+      "limitations": [
+        "Language percentages are GitHub byte estimates, not build or runtime dependency evidence.",
+        "Manifests are a bounded set; absence is not proof that a technology is unused.",
+        "Dependencies are detected from manifests, not executed or resolved.",
+        "This is not a security, conformance or clinical assessment."
+      ]
+    },
+    {
+      "software_id": "joget",
+      "schema_version": "1.0",
+      "checked_at": null,
+      "repositories": [
+        {
+          "repository_id": "github:jogetworkflow/jw-community",
+          "role": "core",
+          "primary": true,
+          "revision": null,
+          "languages": {
+            "state": "not-measured",
+            "bytes": null,
+            "total": null
+          },
+          "technologies": [],
+          "manifests": [],
+          "deployment": [],
+          "coverage": {
+            "state": "not-measured"
+          }
+        }
+      ],
+      "technologies": [],
+      "deployment": {
+        "state": "not-measured"
+      },
+      "health_standards": [],
+      "external_services": [],
+      "coverage": {
+        "state": "not-measured"
+      },
+      "limitations": [
+        "Language percentages are GitHub byte estimates, not build or runtime dependency evidence.",
+        "Manifests are a bounded set; absence is not proof that a technology is unused.",
+        "Dependencies are detected from manifests, not executed or resolved.",
+        "This is not a security, conformance or clinical assessment."
+      ]
+    },
+    {
+      "software_id": "keycloak",
+      "schema_version": "1.0",
+      "checked_at": null,
+      "repositories": [
+        {
+          "repository_id": "github:keycloak/keycloak",
+          "role": "core",
+          "primary": true,
+          "revision": null,
+          "languages": {
+            "state": "not-measured",
+            "bytes": null,
+            "total": null
+          },
+          "technologies": [],
+          "manifests": [],
+          "deployment": [],
+          "coverage": {
+            "state": "not-measured"
+          }
+        }
+      ],
+      "technologies": [],
+      "deployment": {
+        "state": "not-measured"
+      },
+      "health_standards": [],
+      "external_services": [],
+      "coverage": {
+        "state": "not-measured"
+      },
+      "limitations": [
+        "Language percentages are GitHub byte estimates, not build or runtime dependency evidence.",
+        "Manifests are a bounded set; absence is not proof that a technology is unused.",
+        "Dependencies are detected from manifests, not executed or resolved.",
+        "This is not a security, conformance or clinical assessment."
+      ]
+    },
+    {
+      "software_id": "lhc-forms",
+      "schema_version": "1.0",
+      "checked_at": null,
+      "repositories": [
+        {
+          "repository_id": "github:lhncbc/lforms",
+          "role": "core",
+          "primary": true,
+          "revision": null,
+          "languages": {
+            "state": "not-measured",
+            "bytes": null,
+            "total": null
+          },
+          "technologies": [],
+          "manifests": [],
+          "deployment": [],
+          "coverage": {
+            "state": "not-measured"
+          }
+        }
+      ],
+      "technologies": [],
+      "deployment": {
+        "state": "not-measured"
+      },
+      "health_standards": [],
+      "external_services": [],
+      "coverage": {
+        "state": "not-measured"
+      },
+      "limitations": [
+        "Language percentages are GitHub byte estimates, not build or runtime dependency evidence.",
+        "Manifests are a bounded set; absence is not proof that a technology is unused.",
+        "Dependencies are detected from manifests, not executed or resolved.",
+        "This is not a security, conformance or clinical assessment."
+      ]
+    },
+    {
+      "software_id": "llama-cpp",
+      "schema_version": "1.0",
+      "checked_at": null,
+      "repositories": [
+        {
+          "repository_id": "github:ggml-org/llama.cpp",
+          "role": "core",
+          "primary": true,
+          "revision": null,
+          "languages": {
+            "state": "not-measured",
+            "bytes": null,
+            "total": null
+          },
+          "technologies": [],
+          "manifests": [],
+          "deployment": [],
+          "coverage": {
+            "state": "not-measured"
+          }
+        }
+      ],
+      "technologies": [],
+      "deployment": {
+        "state": "not-measured"
+      },
+      "health_standards": [],
+      "external_services": [],
+      "coverage": {
+        "state": "not-measured"
+      },
+      "limitations": [
+        "Language percentages are GitHub byte estimates, not build or runtime dependency evidence.",
+        "Manifests are a bounded set; absence is not proof that a technology is unused.",
+        "Dependencies are detected from manifests, not executed or resolved.",
+        "This is not a security, conformance or clinical assessment."
+      ]
+    },
+    {
+      "software_id": "localai",
+      "schema_version": "1.0",
+      "checked_at": null,
+      "repositories": [
+        {
+          "repository_id": "github:mudler/localai",
+          "role": "core",
+          "primary": true,
+          "revision": null,
+          "languages": {
+            "state": "not-measured",
+            "bytes": null,
+            "total": null
+          },
+          "technologies": [],
+          "manifests": [],
+          "deployment": [],
+          "coverage": {
+            "state": "not-measured"
+          }
+        }
+      ],
+      "technologies": [],
+      "deployment": {
+        "state": "not-measured"
+      },
+      "health_standards": [],
+      "external_services": [],
+      "coverage": {
+        "state": "not-measured"
+      },
+      "limitations": [
+        "Language percentages are GitHub byte estimates, not build or runtime dependency evidence.",
+        "Manifests are a bounded set; absence is not proof that a technology is unused.",
+        "Dependencies are detected from manifests, not executed or resolved.",
+        "This is not a security, conformance or clinical assessment."
+      ]
+    },
+    {
+      "software_id": "medblocks-ui",
+      "schema_version": "1.0",
+      "checked_at": null,
+      "repositories": [
+        {
+          "repository_id": "github:medblocks/medblocks-ui",
+          "role": "core",
+          "primary": true,
+          "revision": null,
+          "languages": {
+            "state": "not-measured",
+            "bytes": null,
+            "total": null
+          },
+          "technologies": [],
+          "manifests": [],
+          "deployment": [],
+          "coverage": {
+            "state": "not-measured"
+          }
+        }
+      ],
+      "technologies": [],
+      "deployment": {
+        "state": "not-measured"
+      },
+      "health_standards": [],
+      "external_services": [],
+      "coverage": {
+        "state": "not-measured"
+      },
+      "limitations": [
+        "Language percentages are GitHub byte estimates, not build or runtime dependency evidence.",
+        "Manifests are a bounded set; absence is not proof that a technology is unused.",
+        "Dependencies are detected from manifests, not executed or resolved.",
+        "This is not a security, conformance or clinical assessment."
+      ]
+    },
+    {
+      "software_id": "medplum",
+      "schema_version": "1.0",
+      "checked_at": null,
+      "repositories": [
+        {
+          "repository_id": "github:medplum/medplum",
+          "role": "core",
+          "primary": true,
+          "revision": null,
+          "languages": {
+            "state": "not-measured",
+            "bytes": null,
+            "total": null
+          },
+          "technologies": [],
+          "manifests": [],
+          "deployment": [],
+          "coverage": {
+            "state": "not-measured"
+          }
+        }
+      ],
+      "technologies": [],
+      "deployment": {
+        "state": "not-measured"
+      },
+      "health_standards": [
+        {
+          "id": "hl7-fhir",
+          "label": "HL7 FHIR",
+          "url": "https://hl7.org/fhir/"
+        }
+      ],
+      "external_services": [],
+      "coverage": {
+        "state": "not-measured"
+      },
+      "limitations": [
+        "Language percentages are GitHub byte estimates, not build or runtime dependency evidence.",
+        "Manifests are a bounded set; absence is not proof that a technology is unused.",
+        "Dependencies are detected from manifests, not executed or resolved.",
+        "This is not a security, conformance or clinical assessment."
+      ]
+    },
+    {
+      "software_id": "mosip",
+      "schema_version": "1.0",
+      "checked_at": null,
+      "repositories": [
+        {
+          "repository_id": "github:mosip/mosip",
+          "role": "core",
+          "primary": true,
+          "revision": null,
+          "languages": {
+            "state": "not-measured",
+            "bytes": null,
+            "total": null
+          },
+          "technologies": [],
+          "manifests": [],
+          "deployment": [],
+          "coverage": {
+            "state": "not-measured"
+          }
+        }
+      ],
+      "technologies": [],
+      "deployment": {
+        "state": "not-measured"
+      },
+      "health_standards": [],
+      "external_services": [],
+      "coverage": {
+        "state": "not-measured"
+      },
+      "limitations": [
+        "Language percentages are GitHub byte estimates, not build or runtime dependency evidence.",
+        "Manifests are a bounded set; absence is not proof that a technology is unused.",
+        "Dependencies are detected from manifests, not executed or resolved.",
+        "This is not a security, conformance or clinical assessment."
+      ]
+    },
+    {
+      "software_id": "msupply",
+      "schema_version": "1.0",
+      "checked_at": null,
+      "repositories": [
+        {
+          "repository_id": "github:msupply-foundation/open-msupply",
+          "role": "core",
+          "primary": true,
+          "revision": null,
+          "languages": {
+            "state": "not-measured",
+            "bytes": null,
+            "total": null
+          },
+          "technologies": [],
+          "manifests": [],
+          "deployment": [],
+          "coverage": {
+            "state": "not-measured"
+          }
+        }
+      ],
+      "technologies": [],
+      "deployment": {
+        "state": "not-measured"
+      },
+      "health_standards": [],
+      "external_services": [],
+      "coverage": {
+        "state": "not-measured"
+      },
+      "limitations": [
+        "Language percentages are GitHub byte estimates, not build or runtime dependency evidence.",
+        "Manifests are a bounded set; absence is not proof that a technology is unused.",
+        "Dependencies are detected from manifests, not executed or resolved.",
+        "This is not a security, conformance or clinical assessment."
+      ]
+    },
+    {
+      "software_id": "ohs-fhir-foundations",
+      "schema_version": "1.0",
+      "checked_at": null,
+      "repositories": [
+        {
+          "repository_id": "github:ohs-foundation/kotlin-fhir",
+          "role": "component",
+          "primary": false,
+          "revision": null,
+          "languages": {
+            "state": "not-measured",
+            "bytes": null,
+            "total": null
+          },
+          "technologies": [],
+          "manifests": [],
+          "deployment": [],
+          "coverage": {
+            "state": "not-measured"
+          }
+        },
+        {
+          "repository_id": "github:ohs-foundation/kotlin-fhirpath",
+          "role": "component",
+          "primary": false,
+          "revision": null,
+          "languages": {
+            "state": "not-measured",
+            "bytes": null,
+            "total": null
+          },
+          "technologies": [],
+          "manifests": [],
+          "deployment": [],
+          "coverage": {
+            "state": "not-measured"
+          }
+        },
+        {
+          "repository_id": "github:ohs-foundation/kotlin-fhir-data-capture",
+          "role": "component",
+          "primary": false,
+          "revision": null,
+          "languages": {
+            "state": "not-measured",
+            "bytes": null,
+            "total": null
+          },
+          "technologies": [],
+          "manifests": [],
+          "deployment": [],
+          "coverage": {
+            "state": "not-measured"
+          }
+        },
+        {
+          "repository_id": "github:ohs-foundation/kotlin-fhir-engine",
+          "role": "component",
+          "primary": false,
+          "revision": null,
+          "languages": {
+            "state": "not-measured",
+            "bytes": null,
+            "total": null
+          },
+          "technologies": [],
+          "manifests": [],
+          "deployment": [],
+          "coverage": {
+            "state": "not-measured"
+          }
+        },
+        {
+          "repository_id": "github:ohs-foundation/kotlin-fhir-workflow",
+          "role": "component",
+          "primary": false,
+          "revision": null,
+          "languages": {
+            "state": "not-measured",
+            "bytes": null,
+            "total": null
+          },
+          "technologies": [],
+          "manifests": [],
+          "deployment": [],
+          "coverage": {
+            "state": "not-measured"
+          }
+        },
+        {
+          "repository_id": "github:ohs-foundation/android-fhir",
+          "role": "component",
+          "primary": false,
+          "revision": null,
+          "languages": {
+            "state": "not-measured",
+            "bytes": null,
+            "total": null
+          },
+          "technologies": [],
+          "manifests": [],
+          "deployment": [],
+          "coverage": {
+            "state": "not-measured"
+          }
+        },
+        {
+          "repository_id": "github:ohs-foundation/fhir-gateway",
+          "role": "component",
+          "primary": false,
+          "revision": null,
+          "languages": {
+            "state": "not-measured",
+            "bytes": null,
+            "total": null
+          },
+          "technologies": [],
+          "manifests": [],
+          "deployment": [],
+          "coverage": {
+            "state": "not-measured"
+          }
+        },
+        {
+          "repository_id": "github:ohs-foundation/fhir-data-pipes",
+          "role": "component",
+          "primary": false,
+          "revision": null,
+          "languages": {
+            "state": "not-measured",
+            "bytes": null,
+            "total": null
+          },
+          "technologies": [],
+          "manifests": [],
+          "deployment": [],
+          "coverage": {
+            "state": "not-measured"
+          }
+        }
+      ],
+      "technologies": [],
+      "deployment": {
+        "state": "not-measured"
+      },
+      "health_standards": [],
+      "external_services": [],
+      "coverage": {
+        "state": "not-measured"
+      },
+      "limitations": [
+        "Language percentages are GitHub byte estimates, not build or runtime dependency evidence.",
+        "Manifests are a bounded set; absence is not proof that a technology is unused.",
+        "Dependencies are detected from manifests, not executed or resolved.",
+        "This is not a security, conformance or clinical assessment."
+      ]
+    },
+    {
+      "software_id": "ohs-player",
+      "schema_version": "1.0",
+      "checked_at": null,
+      "repositories": [
+        {
+          "repository_id": "github:ohs-foundation/ohs-player",
+          "role": "core",
+          "primary": true,
+          "revision": null,
+          "languages": {
+            "state": "not-measured",
+            "bytes": null,
+            "total": null
+          },
+          "technologies": [],
+          "manifests": [],
+          "deployment": [],
+          "coverage": {
+            "state": "not-measured"
+          }
+        },
+        {
+          "repository_id": "github:ohs-foundation/player-reference",
+          "role": "frontend",
+          "primary": false,
+          "revision": null,
+          "languages": {
+            "state": "not-measured",
+            "bytes": null,
+            "total": null
+          },
+          "technologies": [],
+          "manifests": [],
+          "deployment": [],
+          "coverage": {
+            "state": "not-measured"
+          }
+        },
+        {
+          "repository_id": "github:ohs-foundation/ohs-player-reference-web-portal",
+          "role": "frontend",
+          "primary": false,
+          "revision": null,
+          "languages": {
+            "state": "not-measured",
+            "bytes": null,
+            "total": null
+          },
+          "technologies": [],
+          "manifests": [],
+          "deployment": [],
+          "coverage": {
+            "state": "not-measured"
+          }
+        },
+        {
+          "repository_id": "github:ohs-foundation/ohs-player-reference-backend",
+          "role": "backend",
+          "primary": false,
+          "revision": null,
+          "languages": {
+            "state": "not-measured",
+            "bytes": null,
+            "total": null
+          },
+          "technologies": [],
+          "manifests": [],
+          "deployment": [],
+          "coverage": {
+            "state": "not-measured"
+          }
+        }
+      ],
+      "technologies": [],
+      "deployment": {
+        "state": "not-measured"
+      },
+      "health_standards": [],
+      "external_services": [],
+      "coverage": {
+        "state": "not-measured"
+      },
+      "limitations": [
+        "Language percentages are GitHub byte estimates, not build or runtime dependency evidence.",
+        "Manifests are a bounded set; absence is not proof that a technology is unused.",
+        "Dependencies are detected from manifests, not executed or resolved.",
+        "This is not a security, conformance or clinical assessment."
+      ]
+    },
+    {
+      "software_id": "open-concept-lab",
+      "schema_version": "1.0",
+      "checked_at": null,
+      "repositories": [
+        {
+          "repository_id": "github:openconceptlab/oclapi2",
+          "role": "core",
+          "primary": true,
+          "revision": null,
+          "languages": {
+            "state": "not-measured",
+            "bytes": null,
+            "total": null
+          },
+          "technologies": [],
+          "manifests": [],
+          "deployment": [],
+          "coverage": {
+            "state": "not-measured"
+          }
+        },
+        {
+          "repository_id": "github:openconceptlab/oclweb2",
+          "role": "frontend",
+          "primary": false,
+          "revision": null,
+          "languages": {
+            "state": "not-measured",
+            "bytes": null,
+            "total": null
+          },
+          "technologies": [],
+          "manifests": [],
+          "deployment": [],
+          "coverage": {
+            "state": "not-measured"
+          }
+        },
+        {
+          "repository_id": "github:openconceptlab/oclweb3",
+          "role": "frontend",
+          "primary": false,
+          "revision": null,
+          "languages": {
+            "state": "not-measured",
+            "bytes": null,
+            "total": null
+          },
+          "technologies": [],
+          "manifests": [],
+          "deployment": [],
+          "coverage": {
+            "state": "not-measured"
+          }
+        },
+        {
+          "repository_id": "github:openconceptlab/oclmap",
+          "role": "auxiliary",
+          "primary": false,
+          "revision": null,
+          "languages": {
+            "state": "not-measured",
+            "bytes": null,
+            "total": null
+          },
+          "technologies": [],
+          "manifests": [],
+          "deployment": [],
+          "coverage": {
+            "state": "not-measured"
+          }
+        },
+        {
+          "repository_id": "github:openconceptlab/oclfhir",
+          "role": "integration",
+          "primary": false,
+          "revision": null,
+          "languages": {
+            "state": "not-measured",
+            "bytes": null,
+            "total": null
+          },
+          "technologies": [],
+          "manifests": [],
+          "deployment": [],
+          "coverage": {
+            "state": "not-measured"
+          }
+        }
+      ],
+      "technologies": [],
+      "deployment": {
+        "state": "not-measured"
+      },
+      "health_standards": [
+        {
+          "id": "hl7-fhir",
+          "label": "HL7 FHIR",
+          "url": "https://docs.openconceptlab.org/en/latest/oclfhir/overview.html"
+        },
+        {
+          "id": "snomed-ct",
+          "label": "SNOMED CT",
+          "url": "https://www.snomed.org/"
+        },
+        {
+          "id": "loinc",
+          "label": "LOINC",
+          "url": "https://loinc.org/"
+        },
+        {
+          "id": "ciel",
+          "label": "CIEL",
+          "url": "https://cielterminology.org/"
+        }
+      ],
+      "external_services": [],
+      "coverage": {
+        "state": "not-measured"
+      },
+      "limitations": [
+        "Language percentages are GitHub byte estimates, not build or runtime dependency evidence.",
+        "Manifests are a bounded set; absence is not proof that a technology is unused.",
+        "Dependencies are detected from manifests, not executed or resolved.",
+        "This is not a security, conformance or clinical assessment."
+      ]
+    },
+    {
+      "software_id": "open-policy-agent",
+      "schema_version": "1.0",
+      "checked_at": null,
+      "repositories": [
+        {
+          "repository_id": "github:open-policy-agent/opa",
+          "role": "core",
+          "primary": true,
+          "revision": null,
+          "languages": {
+            "state": "not-measured",
+            "bytes": null,
+            "total": null
+          },
+          "technologies": [],
+          "manifests": [],
+          "deployment": [],
+          "coverage": {
+            "state": "not-measured"
+          }
+        }
+      ],
+      "technologies": [],
+      "deployment": {
+        "state": "not-measured"
+      },
+      "health_standards": [],
+      "external_services": [],
+      "coverage": {
+        "state": "not-measured"
+      },
+      "limitations": [
+        "Language percentages are GitHub byte estimates, not build or runtime dependency evidence.",
+        "Manifests are a bounded set; absence is not proof that a technology is unused.",
+        "Dependencies are detected from manifests, not executed or resolved.",
+        "This is not a security, conformance or clinical assessment."
+      ]
+    },
+    {
+      "software_id": "opencr",
+      "schema_version": "1.0",
+      "checked_at": null,
+      "repositories": [
+        {
+          "repository_id": "github:intrahealth/client-registry",
+          "role": "core",
+          "primary": true,
+          "revision": null,
+          "languages": {
+            "state": "not-measured",
+            "bytes": null,
+            "total": null
+          },
+          "technologies": [],
+          "manifests": [],
+          "deployment": [],
+          "coverage": {
+            "state": "not-measured"
+          }
+        }
+      ],
+      "technologies": [],
+      "deployment": {
+        "state": "not-measured"
+      },
+      "health_standards": [],
+      "external_services": [],
+      "coverage": {
+        "state": "not-measured"
+      },
+      "limitations": [
+        "Language percentages are GitHub byte estimates, not build or runtime dependency evidence.",
+        "Manifests are a bounded set; absence is not proof that a technology is unused.",
+        "Dependencies are detected from manifests, not executed or resolved.",
+        "This is not a security, conformance or clinical assessment."
+      ]
+    },
+    {
+      "software_id": "openehr-ckm-mirror",
+      "schema_version": "1.0",
+      "checked_at": null,
+      "repositories": [
+        {
+          "repository_id": "github:openehr/ckm-mirror",
+          "role": "core",
+          "primary": true,
+          "revision": null,
+          "languages": {
+            "state": "not-measured",
+            "bytes": null,
+            "total": null
+          },
+          "technologies": [],
+          "manifests": [],
+          "deployment": [],
+          "coverage": {
+            "state": "not-measured"
+          }
+        }
+      ],
+      "technologies": [],
+      "deployment": {
+        "state": "not-measured"
+      },
+      "health_standards": [
+        {
+          "id": "openehr",
+          "label": "openEHR",
+          "url": "https://specifications.openehr.org/"
+        }
+      ],
+      "external_services": [],
+      "coverage": {
+        "state": "not-measured"
+      },
+      "limitations": [
+        "Language percentages are GitHub byte estimates, not build or runtime dependency evidence.",
+        "Manifests are a bounded set; absence is not proof that a technology is unused.",
+        "Dependencies are detected from manifests, not executed or resolved.",
+        "This is not a security, conformance or clinical assessment."
+      ]
+    },
+    {
+      "software_id": "openfhir",
+      "schema_version": "1.0",
+      "checked_at": null,
+      "repositories": [
+        {
+          "repository_id": "github:openfhir/openfhir",
+          "role": "core",
+          "primary": true,
+          "revision": null,
+          "languages": {
+            "state": "not-measured",
+            "bytes": null,
+            "total": null
+          },
+          "technologies": [],
+          "manifests": [],
+          "deployment": [],
+          "coverage": {
+            "state": "not-measured"
+          }
+        }
+      ],
+      "technologies": [],
+      "deployment": {
+        "state": "not-measured"
+      },
+      "health_standards": [
+        {
+          "id": "hl7-fhir",
+          "label": "HL7 FHIR",
+          "url": "https://hl7.org/fhir/"
+        }
+      ],
+      "external_services": [],
+      "coverage": {
+        "state": "not-measured"
+      },
+      "limitations": [
+        "Language percentages are GitHub byte estimates, not build or runtime dependency evidence.",
+        "Manifests are a bounded set; absence is not proof that a technology is unused.",
+        "Dependencies are detected from manifests, not executed or resolved.",
+        "This is not a security, conformance or clinical assessment."
+      ]
+    },
+    {
+      "software_id": "openimis",
+      "schema_version": "1.0",
+      "checked_at": null,
+      "repositories": [
+        {
+          "repository_id": "github:openimis/openimis-be_py",
+          "role": "core",
+          "primary": true,
+          "revision": null,
+          "languages": {
+            "state": "not-measured",
+            "bytes": null,
+            "total": null
+          },
+          "technologies": [],
+          "manifests": [],
+          "deployment": [],
+          "coverage": {
+            "state": "not-measured"
+          }
+        }
+      ],
+      "technologies": [],
+      "deployment": {
+        "state": "not-measured"
+      },
+      "health_standards": [],
+      "external_services": [],
+      "coverage": {
+        "state": "not-measured"
+      },
+      "limitations": [
+        "Language percentages are GitHub byte estimates, not build or runtime dependency evidence.",
+        "Manifests are a bounded set; absence is not proof that a technology is unused.",
+        "Dependencies are detected from manifests, not executed or resolved.",
+        "This is not a security, conformance or clinical assessment."
+      ]
+    },
+    {
+      "software_id": "openlmis",
+      "schema_version": "1.0",
+      "checked_at": null,
+      "repositories": [
+        {
+          "repository_id": "github:openlmis/openlmis-ref-distro",
+          "role": "core",
+          "primary": true,
+          "revision": null,
+          "languages": {
+            "state": "not-measured",
+            "bytes": null,
+            "total": null
+          },
+          "technologies": [],
+          "manifests": [],
+          "deployment": [],
+          "coverage": {
+            "state": "not-measured"
+          }
+        }
+      ],
+      "technologies": [],
+      "deployment": {
+        "state": "not-measured"
+      },
+      "health_standards": [],
+      "external_services": [],
+      "coverage": {
+        "state": "not-measured"
+      },
+      "limitations": [
+        "Language percentages are GitHub byte estimates, not build or runtime dependency evidence.",
+        "Manifests are a bounded set; absence is not proof that a technology is unused.",
+        "Dependencies are detected from manifests, not executed or resolved.",
+        "This is not a security, conformance or clinical assessment."
+      ]
+    },
+    {
+      "software_id": "openspp",
+      "schema_version": "1.0",
+      "checked_at": null,
+      "repositories": [
+        {
+          "repository_id": "github:openspp/openspp-modules",
+          "role": "core",
+          "primary": true,
+          "revision": null,
+          "languages": {
+            "state": "not-measured",
+            "bytes": null,
+            "total": null
+          },
+          "technologies": [],
+          "manifests": [],
+          "deployment": [],
+          "coverage": {
+            "state": "not-measured"
+          }
+        }
+      ],
+      "technologies": [],
+      "deployment": {
+        "state": "not-measured"
+      },
+      "health_standards": [],
+      "external_services": [],
+      "coverage": {
+        "state": "not-measured"
+      },
+      "limitations": [
+        "Language percentages are GitHub byte estimates, not build or runtime dependency evidence.",
+        "Manifests are a bounded set; absence is not proof that a technology is unused.",
+        "Dependencies are detected from manifests, not executed or resolved.",
+        "This is not a security, conformance or clinical assessment."
+      ]
+    },
+    {
+      "software_id": "prozorro-sale",
+      "schema_version": "1.0",
+      "checked_at": null,
+      "repositories": [
+        {
+          "repository_id": "github:prozorro-sale/openprocurement.api",
+          "role": "core",
+          "primary": true,
+          "revision": null,
+          "languages": {
+            "state": "not-measured",
+            "bytes": null,
+            "total": null
+          },
+          "technologies": [],
+          "manifests": [],
+          "deployment": [],
+          "coverage": {
+            "state": "not-measured"
+          }
+        }
+      ],
+      "technologies": [],
+      "deployment": {
+        "state": "not-measured"
+      },
+      "health_standards": [],
+      "external_services": [],
+      "coverage": {
+        "state": "not-measured"
+      },
+      "limitations": [
+        "Language percentages are GitHub byte estimates, not build or runtime dependency evidence.",
+        "Manifests are a bounded set; absence is not proof that a technology is unused.",
+        "Dependencies are detected from manifests, not executed or resolved.",
+        "This is not a security, conformance or clinical assessment."
+      ]
+    },
+    {
+      "software_id": "qgis",
+      "schema_version": "1.0",
+      "checked_at": null,
+      "repositories": [
+        {
+          "repository_id": "github:qgis/qgis",
+          "role": "core",
+          "primary": true,
+          "revision": null,
+          "languages": {
+            "state": "not-measured",
+            "bytes": null,
+            "total": null
+          },
+          "technologies": [],
+          "manifests": [],
+          "deployment": [],
+          "coverage": {
+            "state": "not-measured"
+          }
+        }
+      ],
+      "technologies": [],
+      "deployment": {
+        "state": "not-measured"
+      },
+      "health_standards": [],
+      "external_services": [],
+      "coverage": {
+        "state": "not-measured"
+      },
+      "limitations": [
+        "Language percentages are GitHub byte estimates, not build or runtime dependency evidence.",
+        "Manifests are a bounded set; absence is not proof that a technology is unused.",
+        "Dependencies are detected from manifests, not executed or resolved.",
+        "This is not a security, conformance or clinical assessment."
+      ]
+    },
+    {
+      "software_id": "snowstorm",
+      "schema_version": "1.0",
+      "checked_at": null,
+      "repositories": [
+        {
+          "repository_id": "github:ihtsdo/snowstorm",
+          "role": "core",
+          "primary": true,
+          "revision": null,
+          "languages": {
+            "state": "not-measured",
+            "bytes": null,
+            "total": null
+          },
+          "technologies": [],
+          "manifests": [],
+          "deployment": [],
+          "coverage": {
+            "state": "not-measured"
+          }
+        },
+        {
+          "repository_id": "github:ihtsdo/snowstorm-mcp-server",
+          "role": "auxiliary",
+          "primary": false,
+          "revision": null,
+          "languages": {
+            "state": "not-measured",
+            "bytes": null,
+            "total": null
+          },
+          "technologies": [],
+          "manifests": [],
+          "deployment": [],
+          "coverage": {
+            "state": "not-measured"
+          }
+        }
+      ],
+      "technologies": [],
+      "deployment": {
+        "state": "not-measured"
+      },
+      "health_standards": [
+        {
+          "id": "hl7-fhir",
+          "label": "HL7 FHIR",
+          "url": "https://github.com/IHTSDO/snowstorm"
+        },
+        {
+          "id": "snomed-ct",
+          "label": "SNOMED CT",
+          "url": "https://www.snomed.org/"
+        },
+        {
+          "id": "loinc",
+          "label": "LOINC",
+          "url": "https://loinc.org/"
+        },
+        {
+          "id": "icd-10",
+          "label": "ICD-10",
+          "url": "https://www.who.int/standards/classifications"
+        }
+      ],
+      "external_services": [],
+      "coverage": {
+        "state": "not-measured"
+      },
+      "limitations": [
+        "Language percentages are GitHub byte estimates, not build or runtime dependency evidence.",
+        "Manifests are a bounded set; absence is not proof that a technology is unused.",
+        "Dependencies are detected from manifests, not executed or resolved.",
+        "This is not a security, conformance or clinical assessment."
+      ]
+    },
+    {
+      "software_id": "sormas",
+      "schema_version": "1.0",
+      "checked_at": null,
+      "repositories": [
+        {
+          "repository_id": "github:sormas-foundation/sormas-project",
+          "role": "core",
+          "primary": true,
+          "revision": null,
+          "languages": {
+            "state": "not-measured",
+            "bytes": null,
+            "total": null
+          },
+          "technologies": [],
+          "manifests": [],
+          "deployment": [],
+          "coverage": {
+            "state": "not-measured"
+          }
+        }
+      ],
+      "technologies": [],
+      "deployment": {
+        "state": "not-measured"
+      },
+      "health_standards": [],
+      "external_services": [],
+      "coverage": {
+        "state": "not-measured"
+      },
+      "limitations": [
+        "Language percentages are GitHub byte estimates, not build or runtime dependency evidence.",
+        "Manifests are a bounded set; absence is not proof that a technology is unused.",
+        "Dependencies are detected from manifests, not executed or resolved.",
+        "This is not a security, conformance or clinical assessment."
+      ]
+    },
+    {
+      "software_id": "sovereign-cloud-stack",
+      "schema_version": "1.0",
+      "checked_at": null,
+      "repositories": [
+        {
+          "repository_id": "github:sovereigncloudstack/standards",
+          "role": "core",
+          "primary": true,
+          "revision": null,
+          "languages": {
+            "state": "not-measured",
+            "bytes": null,
+            "total": null
+          },
+          "technologies": [],
+          "manifests": [],
+          "deployment": [],
+          "coverage": {
+            "state": "not-measured"
+          }
+        }
+      ],
+      "technologies": [],
+      "deployment": {
+        "state": "not-measured"
+      },
+      "health_standards": [],
+      "external_services": [],
+      "coverage": {
+        "state": "not-measured"
+      },
+      "limitations": [
+        "Language percentages are GitHub byte estimates, not build or runtime dependency evidence.",
+        "Manifests are a bounded set; absence is not proof that a technology is unused.",
+        "Dependencies are detected from manifests, not executed or resolved.",
+        "This is not a security, conformance or clinical assessment."
+      ]
+    },
+    {
+      "software_id": "vllm",
+      "schema_version": "1.0",
+      "checked_at": null,
+      "repositories": [
+        {
+          "repository_id": "github:vllm-project/vllm",
+          "role": "core",
+          "primary": true,
+          "revision": null,
+          "languages": {
+            "state": "not-measured",
+            "bytes": null,
+            "total": null
+          },
+          "technologies": [],
+          "manifests": [],
+          "deployment": [],
+          "coverage": {
+            "state": "not-measured"
+          }
+        }
+      ],
+      "technologies": [],
+      "deployment": {
+        "state": "not-measured"
+      },
+      "health_standards": [],
+      "external_services": [],
+      "coverage": {
+        "state": "not-measured"
+      },
+      "limitations": [
+        "Language percentages are GitHub byte estimates, not build or runtime dependency evidence.",
+        "Manifests are a bounded set; absence is not proof that a technology is unused.",
+        "Dependencies are detected from manifests, not executed or resolved.",
+        "This is not a security, conformance or clinical assessment."
+      ]
+    },
+    {
+      "software_id": "x-road",
+      "schema_version": "1.0",
+      "checked_at": null,
+      "repositories": [
+        {
+          "repository_id": "github:nordic-institute/x-road",
+          "role": "core",
+          "primary": true,
+          "revision": null,
+          "languages": {
+            "state": "not-measured",
+            "bytes": null,
+            "total": null
+          },
+          "technologies": [],
+          "manifests": [],
+          "deployment": [],
+          "coverage": {
+            "state": "not-measured"
+          }
+        }
+      ],
+      "technologies": [],
+      "deployment": {
+        "state": "not-measured"
+      },
+      "health_standards": [],
+      "external_services": [],
+      "coverage": {
+        "state": "not-measured"
+      },
+      "limitations": [
+        "Language percentages are GitHub byte estimates, not build or runtime dependency evidence.",
+        "Manifests are a bounded set; absence is not proof that a technology is unused.",
+        "Dependencies are detected from manifests, not executed or resolved.",
+        "This is not a security, conformance or clinical assessment."
+      ]
+    }
+  ]
+}

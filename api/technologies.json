@@ -1,0 +1,73 @@
+{
+  "schema_version": "1.0",
+  "snapshot": "2026-12-08",
+  "note": "Technology identifiers detected in measured Technical Profiles; absence is not proof of non-use.",
+  "technologies": [
+    {
+      "id": "gradle",
+      "label": "Gradle",
+      "category": "build",
+      "roles": [
+        "build"
+      ],
+      "software_ids": [
+        "apache-kafka"
+      ]
+    },
+    {
+      "id": "kafka-client",
+      "label": "Kafka client",
+      "category": "integration",
+      "roles": [
+        "runtime"
+      ],
+      "software_ids": [
+        "apache-kafka"
+      ]
+    },
+    {
+      "id": "kafka-streams",
+      "label": "Kafka Streams",
+      "category": "integration",
+      "roles": [
+        "runtime"
+      ],
+      "software_ids": [
+        "apache-kafka"
+      ]
+    },
+    {
+      "id": "java",
+      "label": "Java",
+      "category": "language",
+      "roles": [
+        "runtime"
+      ],
+      "software_ids": [
+        "apache-kafka"
+      ]
+    },
+    {
+      "id": "python",
+      "label": "Python",
+      "category": "language",
+      "roles": [
+        "runtime"
+      ],
+      "software_ids": [
+        "apache-kafka"
+      ]
+    },
+    {
+      "id": "scala",
+      "label": "Scala",
+      "category": "language",
+      "roles": [
+        "runtime"
+      ],
+      "software_ids": [
+        "apache-kafka"
+      ]
+    }
+  ]
+}

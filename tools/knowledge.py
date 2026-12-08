@@ -294,6 +294,26 @@ def build_knowledge():
     (API / 'software.json').write_text(json.dumps({
         'schema_version': SCHEMA, 'snapshot': manifest['snapshot'],
         'items': json.loads((DATA / 'software.json').read_text())}, indent=2, ensure_ascii=False) + '\n')
+    technical_path = DATA / 'software-technical.json'
+    if technical_path.exists():
+        technical = json.loads(technical_path.read_text())
+        (API / 'software-technical.json').write_text(json.dumps(technical, indent=2, ensure_ascii=False) + '\n')
+        aggregate = {}
+        for item in technical.get('items', []):
+            for tech in item.get('technologies') or []:
+                record = aggregate.setdefault(tech['id'], {
+                    'id': tech['id'], 'label': tech['label'], 'category': tech['category'],
+                    'roles': set(), 'software_ids': set()})
+                record['roles'].add(tech.get('technical_role'))
+                record['software_ids'].add(item['software_id'])
+        technologies = [
+            {**record, 'roles': sorted(record['roles']), 'software_ids': sorted(record['software_ids'])}
+            for record in sorted(aggregate.values(), key=lambda x: (x['category'], x['id']))
+        ]
+        (API / 'technologies.json').write_text(json.dumps({
+            'schema_version': SCHEMA, 'snapshot': manifest['snapshot'],
+            'note': 'Technology identifiers detected in measured Technical Profiles; absence is not proof of non-use.',
+            'technologies': technologies}, indent=2, ensure_ascii=False) + '\n')
     (API / 'related.json').write_text(json.dumps({'schema_version': SCHEMA, 'snapshot': manifest['snapshot'],
                                                   'nodes': nodes, 'edges': edges}, indent=2, ensure_ascii=False) + '\n')
     try:
@@ -326,6 +346,8 @@ def build_knowledge():
         ('/api/gaps.json', 'Gap register'),
         ('/api/related.json', 'Knowledge graph nodes and typed edges'),
         ('/api/software.json', 'Software records and evidence-backed capabilities'),
+        ('/api/software-technical.json', 'Bounded Technical Profile observations'),
+        ('/api/technologies.json', 'Detected technology identifiers and software membership'),
         ('/api/search-index.json', 'Documents and vocabulary for client-side lexical search'),
         ('/api/tools.json', 'MCP endpoint and canonical tool descriptions'),
         ('/api/knowledge.json', 'Complete knowledge documents, graph and vocabulary bundle'),

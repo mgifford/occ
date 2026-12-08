@@ -109,6 +109,8 @@ if (softwareFilters) {
   const roleFilter = document.querySelector('#role-filter');
   const dpgFilter = document.querySelector('#dpg-filter');
   const ohsFilter = document.querySelector('#ohs-filter');
+  const languageFilter = document.querySelector('#language-filter');
+  const technologyFilter = document.querySelector('#technology-filter');
   const softwareCards = Array.from(document.querySelectorAll('.software-card'));
   const softwareCount = document.querySelector('#software-count');
   function filterSoftware() {
@@ -120,31 +122,58 @@ if (softwareFilters) {
         (!roleFilter.value || card.dataset.role === roleFilter.value) &&
         (!dpgFilter.value || card.dataset.dpg === dpgFilter.value) &&
         (!ohsFilter || !ohsFilter.value || (card.dataset.ohs || 'none').split(' ').includes(ohsFilter.value)) &&
+        (!languageFilter || !languageFilter.value || (card.dataset.languages || '').split(' ').includes(languageFilter.value)) &&
+        (!technologyFilter || !technologyFilter.value || (card.dataset.technologies || '').split(' ').includes(technologyFilter.value)) &&
         (!term || card.textContent.toLocaleLowerCase().includes(term));
       card.hidden = !matches;
       if (matches) visible += 1;
     }
     const archived = document.querySelector('#archived-software');
     if (archived) archived.hidden = !archived.querySelector('.software-card:not([hidden])');
+    const technical = (languageFilter && languageFilter.value) || (technologyFilter && technologyFilter.value);
     softwareCount.textContent = `${visible} of ${softwareCards.length} software records shown.` +
-      (visible === 0 ? ' Change your search or filters to see results.' : ' Only records marked open-source are treated as verified open source.');
+      (visible === 0 ? ' Change your search or filters to see results.' :
+        ' Only records marked open-source are treated as verified open source.') +
+      (technical ? ' Technical filters match only records with a measured profile.' : '');
+  }
+  const filterSelects = {
+    licence: licenceFilter, kind: kindFilter, role: roleFilter, dpg: dpgFilter, ohs: ohsFilter,
+    language: languageFilter, technology: technologyFilter,
+  };
+  const paramNames = {licence: 'licence', kind: 'kind', role: 'role', dpg: 'dpg', ohs: 'ohs',
+    language: 'language', technology: 'technology'};
+  function syncUrl() {
+    const url = new URL(window.location.href);
+    for (const [key, select] of Object.entries(filterSelects)) {
+      if (!select) continue;
+      if (select.value) url.searchParams.set(paramNames[key], select.value);
+      else url.searchParams.delete(paramNames[key]);
+    }
+    history.replaceState(null, '', url);
+  }
+  function changed() {
+    filterSoftware();
+    syncUrl();
   }
   softwareQuery.addEventListener('input', filterSoftware);
-  licenceFilter.addEventListener('change', filterSoftware);
-  kindFilter.addEventListener('change', filterSoftware);
-  roleFilter.addEventListener('change', filterSoftware);
-  dpgFilter.addEventListener('change', filterSoftware);
-  if (ohsFilter) ohsFilter.addEventListener('change', filterSoftware);
-  const filterSelects = {kind: kindFilter, role: roleFilter, licence: licenceFilter, dpg: dpgFilter, ohs: ohsFilter};
+  for (const select of Object.values(filterSelects)) {
+    if (select) select.addEventListener('change', changed);
+  }
   document.querySelectorAll('.filter-tag').forEach(button => {
     button.disabled = false;
     button.addEventListener('click', () => {
       const select = filterSelects[button.dataset.filterField];
       if (!select) return;
       select.value = button.dataset.filterValue;
-      filterSoftware();
+      changed();
     });
   });
+  const params = new URLSearchParams(window.location.search);
+  for (const [key, select] of Object.entries(filterSelects)) {
+    if (!select) continue;
+    const value = params.get(paramNames[key]);
+    if (value && Array.from(select.options).some(option => option.value === value)) select.value = value;
+  }
   softwareFilters.hidden = false;
   filterSoftware();
 }
