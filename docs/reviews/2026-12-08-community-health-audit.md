@@ -135,6 +135,20 @@ release cap, issue/response metrics and the revised methodology remain.
 - Add targeted refresh flags, diagnostics, conditional requests, backoff and atomic writes.
 - Keep the legacy score unchanged; publish the evidence alongside it.
 
+### Stage 3 delivered (2026-12-08)
+
+- `tools/repository_inventory.py` builds `data/software-repositories.json` with canonical repository ids,
+  documented roles, duplicate membership and OHS component membership.
+- The inventory covers 47 software records, 61 repositories and 10 OHS components without averaging
+  repository-level activity into a project score.
+- `software.html` now renders a “Repositories and components” disclosure for multi-repository and
+  grouped records. OHS groups list each component and its repositories; single-repository records keep
+  the compact source link.
+- Repository and component assessment is explicitly `not-measured`; this is not an accessibility
+  assessment, conformance claim or Community Health score.
+- `tests/evidence/test_repository_inventory.py` checks identity uniqueness, reference resolution,
+  grouped OHS components and multi-repository roles.
+
 ### Stage 3 — multi-repository and grouped records
 
 - Inspect every repository with a documented role.

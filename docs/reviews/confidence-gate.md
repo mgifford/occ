@@ -55,8 +55,8 @@ quality and sortable-table work.
 | Theme control | Verified manually: explicit light/dark, persisted preference, SVG swap and `aria-pressed` correct; not in the automated suite |
 | Search | 18 regression cases, including capability and Boolean queries |
 | MCP | Local and deployed: 14 tools, 12 resources including `occ://ohs-status`, `ohs` field on `get_software`, and `data_fingerprint` in `/health` |
-| JSON Schemas | 136 records across 8 published schemas validate in CI |
-| Evidence primitives | 22 fixture-driven tests: Kafka, HTTP 202/403/404/429/500, retries, identity, verified zero/False and retention |
+| JSON Schemas | 137 documents across 9 published schemas validate in CI |
+| Evidence primitives | 26 fixture-driven tests: Kafka, HTTP 202/403/404/429/500, retries, identity, verified zero/False and retention |
 | Live deployment | Worker fingerprint matches the live API; 14 tools, 12 resources, `occ://ohs-status` and the OHS field |
 | Health snapshot | 44 of 47 scored; 47 records with coverage/provenance; 11 registered DPGs |
 | Glossary | 58 entries; first-use AQL architecture guard passes |

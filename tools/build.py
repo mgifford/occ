@@ -6,6 +6,7 @@ from html import escape as e, unescape as unescape_html
 from glossary import define_first_use, render_glossary
 import re
 from knowledge import build_knowledge
+from repository_inventory import build as build_repository_inventory
 
 ROOT = Path(__file__).resolve().parents[1]
 BLOCKS = json.loads((ROOT/'data/blocks.json').read_text())
@@ -95,7 +96,11 @@ FOUNDATION = {
     'who_components': WHO_COMPONENTS,
 }, indent=2, ensure_ascii=False) + '\n')
 
+build_repository_inventory()
 build_knowledge()
+REPOSITORY_INVENTORY = json.loads((ROOT/'data/software-repositories.json').read_text())
+REPOSITORY_BY_SOFTWARE = {x['software_id']: x for x in REPOSITORY_INVENTORY['software']}
+REPOSITORY_BY_ID = {x['id']: x for x in REPOSITORY_INVENTORY['repositories']}
 
 def link(url, text): return f'<a href="{e(url,quote=True)}">{e(text)}</a>'
 def reltime(value):
@@ -658,6 +663,74 @@ def licence_text(spdx):
         return 'No single licence identified'
     return spdx or 'licence not verified'
 
+REPOSITORY_ROLE_LABELS = {
+    'core': 'Core source',
+    'frontend': 'Frontend',
+    'backend': 'Backend',
+    'sdk': 'SDK',
+    'library': 'Library',
+    'integration': 'Integration',
+    'runtime': 'Runtime',
+    'tooling': 'Tooling',
+    'documentation': 'Documentation',
+    'specification': 'Specification',
+    'auxiliary': 'Auxiliary tooling',
+    'unknown': 'Role unknown',
+}
+
+
+def repository_assessment_label(value):
+    return {
+        'not-measured': 'Not assessed',
+        'upstream-documented': 'Upstream documented',
+        'independently-reviewed': 'Independently reviewed',
+        'tested': 'Tested',
+        'not-applicable': 'Not applicable',
+    }.get(value, 'Not assessed')
+
+
+def repository_inventory_html(s):
+    entry = REPOSITORY_BY_SOFTWARE.get(s['id']) or {}
+    repos = entry.get('repositories') or []
+    components = entry.get('components') or []
+    if len(repos) <= 1 and not components:
+        return ''
+    rows = []
+    if components:
+        for component in components:
+            links = ' · '.join(
+                link(REPOSITORY_BY_ID[repo_id]['url'],
+                     REPOSITORY_BY_ID[repo_id]['url'].replace('https://github.com/', 'github.com/'))
+                for repo_id in component.get('repositories', []) if repo_id in REPOSITORY_BY_ID
+            ) or '—'
+            rows.append(
+                f'<tr><th scope="row">{e(component["name"])}<br>'
+                f'<small>{e(component.get("kind") or "component")}</small></th>'
+                f'<td>{links}</td><td>{repository_assessment_label(component.get("assessment_state"))}</td></tr>')
+        summary = f'Repositories and components ({len(components)})'
+        note = ('No single Community Health score is calculated for this group. '
+                'Component evidence and the Community Health label are separate.')
+    else:
+        for repo in repos:
+            record = REPOSITORY_BY_ID.get(repo['repository_id'], {})
+            label = REPOSITORY_ROLE_LABELS.get(repo.get('role'), 'Role unknown')
+            marker = ' · primary' if repo.get('primary') else ''
+            link_html = link(record.get('url', repo['repository_id']),
+                             record.get('url', repo['repository_id']).replace('https://github.com/', 'github.com/'))
+            rows.append(f'<tr><th scope="row">{e(label)}{e(marker)}</th><td>{link_html}</td>'
+                        f'<td>{repository_assessment_label(record.get("assessment_state"))}</td></tr>')
+        summary = f'Repositories ({len(repos)})'
+        note = ('Community Health uses the primary source repository only. '
+                'Repository-level implementation evidence is not yet assessed here.')
+    return (f'<details class="repository-inventory"><summary>{e(summary)}</summary>'
+            f'<p class="small">{e(note)}</p>'
+            f'<div class="tablewrap" tabindex="0" role="region" '
+            f'aria-label="Repositories and components for {e(s["name"])}">'
+            f'<table><caption>{e(s["name"])}: repositories and components</caption>'
+            '<thead><tr><th scope="col">Role or component</th><th scope="col">Repository</th>'
+            '<th scope="col">Assessment</th></tr></thead><tbody>'
+            + ''.join(rows) + '</tbody></table></div></details>')
+
 def software_card(s):
     lic = s['licensing']
     spdx = licence_text(lic['spdx_expression'])
@@ -709,6 +782,7 @@ def software_card(s):
         if 'AIC' in ohs_flags:
             ohs_tag += ('<span class="tag aic"><abbr title="OHS AI Commons">AIC</abbr>'
                         '<span class="sr-only"> (AI Commons, the foundation\'s experimental AI pillar)</span></span>')
+    inventory_html = repository_inventory_html(s)
     archived_tag = ('<span class="tag gap">archived</span>'
                     if (health or {}).get('reason') == 'archived' else '')
     return (f'<article class="card block-card software-card" id="{s["id"]}" data-licence="{lic["classification"]}" data-kind="{s["kind"]}" data-role="{ROLE_BY_KIND.get(s["kind"],"other")}" data-dpg="{DPG_BY_ID.get(s["id"],{}).get("status","unknown")}" data-ohs="{" ".join(f.lower() for f in ohs_flags) or "none"}">'
@@ -720,7 +794,7 @@ def software_card(s):
             + software_capabilities_html(s) +
             f'<div class="software-card-body"><div class="software-details details">'
             f'<h4 class="software-section-heading">{software_icon("blocks")}Building blocks supported</h4><ul class="candidates">{impl}</ul>'
-            f'{std_html}{repos_html}{ext_html}'
+            f'{std_html}{inventory_html or repos_html}{ext_html}'
             f'<h4>Limitations</h4><ul class="candidates">{limits}</ul>{dpg_html}{ohs_html}'
             f'<h4>Homepage</h4><p class="small">{link(s["homepage"], s["homepage"])}</p></div>'
             + render_community_health(s['id'], health) + '</div></article>')

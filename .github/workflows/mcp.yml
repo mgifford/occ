@@ -19,7 +19,7 @@ jobs:
       - name: Build and verify generated files
         run: |
           python3 tools/build.py
-          if ! git diff --exit-code -- '*.html' 'journeys/*.html' 'api' 'data/catalogue.json'; then
+          if ! git diff --exit-code -- '*.html' 'journeys/*.html' 'api' 'data/catalogue.json' 'data/software-repositories.json'; then
             echo "::error::Generated files are stale. Run python3 tools/build.py and commit the result."
             exit 1
           fi

@@ -15,7 +15,7 @@ The catalogue is a set of canonical JSON records plus generated views. It is des
 | `data/catalogue.json` | **Generated** consolidated export. Do not edit. |
 | `data/legacy/catalogue-0.3.0.json` | Frozen input used by `tools/migrate_catalogue.py`. |
 
-Schemas: [`schemas/block.schema.json`](../schemas/block.schema.json), [`schemas/software.schema.json`](../schemas/software.schema.json), [`schemas/assessment.schema.json`](../schemas/assessment.schema.json).
+Schemas: [`schemas/block.schema.json`](../schemas/block.schema.json), [`schemas/software.schema.json`](../schemas/software.schema.json), [`schemas/assessment.schema.json`](../schemas/assessment.schema.json), [`schemas/software-repositories.schema.json`](../schemas/software-repositories.schema.json).
 
 ## Identifiers
 

@@ -412,3 +412,9 @@ html { scroll-padding-block-start: 1.5rem; }
 .glossary-senses ul { margin: 0; }
 @media (max-width: 420px) { .glossary-senses { grid-template-columns: 1fr; } }
 .glossary-term { color: inherit; text-decoration: underline; text-underline-offset: .18em; }
+
+.repository-inventory { margin-block: .9rem 0; border: 1px solid var(--line); border-radius: 10px; padding: .6rem .85rem; background: var(--white); }
+.repository-inventory summary { cursor: pointer; font-weight: 700; min-height: 44px; display: flex; align-items: center; }
+.repository-inventory .tablewrap { margin-top: .6rem; }
+.repository-inventory table { font-size: .88rem; }
+.repository-inventory th, .repository-inventory td { padding: .45rem .55rem; }

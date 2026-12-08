@@ -1,0 +1,81 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://mgifford.github.io/occ/schemas/software-repositories.schema.json",
+  "title": "OCC software repository inventory",
+  "description": "Canonical repository identities, documented roles, duplicate membership and OHS component membership. Assessment state is separate from Community Health.",
+  "type": "object",
+  "required": ["schema_version", "counts", "repositories", "software"],
+  "properties": {
+    "schema_version": {"type": "string"},
+    "snapshot": {"type": ["string", "null"]},
+    "generated_from": {"type": "array", "items": {"type": "string"}},
+    "note": {"type": "string"},
+    "counts": {
+      "type": "object",
+      "required": ["software", "repositories", "components", "unresolved"],
+      "properties": {
+        "software": {"type": "integer", "minimum": 0},
+        "repositories": {"type": "integer", "minimum": 0},
+        "components": {"type": "integer", "minimum": 0},
+        "unresolved": {"type": "integer", "minimum": 0}
+      }
+    },
+    "repositories": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "url", "state", "software_ids", "roles", "assessment_state"],
+        "properties": {
+          "id": {"type": "string"},
+          "url": {"type": "string"},
+          "state": {"enum": ["github", "invalid-url", "unsupported-forge"]},
+          "software_ids": {"type": "array", "items": {"type": "string"}},
+          "roles": {"type": "array", "items": {"type": "string"}},
+          "components": {"type": "array", "items": {"type": "string"}},
+          "assessment_state": {
+            "enum": ["not-measured", "upstream-documented", "independently-reviewed", "tested", "not-applicable"]
+          },
+          "community_health": {"type": "string"}
+        }
+      }
+    },
+    "software": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["software_id", "repositories", "components"],
+        "properties": {
+          "software_id": {"type": "string"},
+          "repositories": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": ["repository_id", "role", "primary"],
+              "properties": {
+                "repository_id": {"type": "string"},
+                "role": {"type": "string"},
+                "raw_role": {"type": ["string", "null"]},
+                "primary": {"type": "boolean"}
+              }
+            }
+          },
+          "components": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": ["name", "kind", "repositories", "assessment_state"],
+              "properties": {
+                "name": {"type": "string"},
+                "kind": {"type": ["string", "null"]},
+                "pillar": {"type": ["string", "null"]},
+                "status": {"type": ["string", "null"]},
+                "repositories": {"type": "array", "items": {"type": "string"}},
+                "assessment_state": {"type": "string"}
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}
