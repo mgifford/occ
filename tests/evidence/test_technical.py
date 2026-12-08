@@ -39,8 +39,8 @@ class TechnicalDataTests(unittest.TestCase):
     def test_unmeasured_records_are_explicit(self):
         measured = [item for item in self.data['items'] if item['coverage']['state'] != 'not-measured']
         unmeasured = [item for item in self.data['items'] if item['coverage']['state'] == 'not-measured']
-        self.assertEqual(len(measured), 10)
-        self.assertEqual(len(unmeasured), 37)
+        self.assertEqual(len(measured), 43)
+        self.assertEqual(len(unmeasured), 4)
         for item in unmeasured:
             self.assertEqual(item['technologies'], [])
 
