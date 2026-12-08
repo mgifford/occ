@@ -151,6 +151,10 @@ a 12-month window. It fetches the first page of comments for each issue and repo
 The sample is not a complete issue history. A response is not a resolution. Apache Kafka declares
 Apache Jira as authoritative, so its GitHub issue sample is not used.
 
+For pull requests the collector samples recently updated PRs in the same window and records the
+proportion with a human review, median first-review time, merge proportion and review-collection
+errors. Author self-reviews and bot reviews are excluded. A merged PR is not a quality verdict.
+
 ## Method
 
 `tools/health_snapshot.py` reads `data/software.json`, parses each repository URL with the shared

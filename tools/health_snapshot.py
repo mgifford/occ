@@ -245,6 +245,8 @@ def collect(s, checked, previous=None):
         else:
             since = (date.fromisoformat(checked) - timedelta(days=365)).isoformat()
             actual['issues'] = CLIENT.issues_sample(identity, since, sample=10)
+        since = (date.fromisoformat(checked) - timedelta(days=365)).isoformat()
+        actual['pull_requests'] = CLIENT.pull_sample(identity, since, sample=10)
         for observation_value_item in actual.values():
             observation_value_item['repository_id'] = identity['id']
         channel = s.get('release_channel') or {}
@@ -288,6 +290,9 @@ def collect(s, checked, previous=None):
                 'active_contributors_12m': (observation_value(observations, 'contributor_stats') or {}).get('contributors_with_commits'),
                 'top_contributor_share': (observation_value(observations, 'contributor_stats') or {}).get('top_contributor_share'),
                 'contributor_concentration_hhi': (observation_value(observations, 'contributor_stats') or {}).get('concentration_hhi'),
+                'pr_review_proportion': (observation_value(observations, 'pull_requests') or {}).get('reviewed_proportion'),
+                'median_review_hours': (observation_value(observations, 'pull_requests') or {}).get('median_first_review_hours'),
+                'pr_merge_proportion': (observation_value(observations, 'pull_requests') or {}).get('merged_proportion'),
                 'has_docs': has_docs,
                 'docs_url': docs_url,
                 'homepage': s.get('homepage') or meta.get('homepage'),
