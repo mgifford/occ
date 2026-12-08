@@ -638,11 +638,19 @@ def render_community_health(software_id, health):
     checked = health.get('checked_at')
     observations = health.get('observations') or {}
     commits = (observations.get('commits_12m') or {}).get('value') or {}
+    issue_sample = (observations.get('issues') or {}).get('value') or {}
+    issue_closure = m.get('issue_closure_rate')
+    issue_response = m.get('median_response_hours')
+    issue_proportion = m.get('issue_response_proportion')
     rows = [
         row('Contributors (lifetime)', health_metric_count(m.get('contributors'))),
         row('Last commit', reltime(m['last_commit']) if m.get('last_commit') else 'Unknown'),
         row('Commits (12 months)', health_metric_count(commits.get('commits_12m'))) if commits.get('commits_12m') is not None else '',
         row('Active weeks (12 months)', health_metric_count(commits.get('active_weeks'))) if commits.get('active_weeks') is not None else '',
+        row('Issue closure (sample)', f'{round(issue_closure * 100)}%') if issue_closure is not None else '',
+        row('Median first response', f'{issue_response:g} hours') if issue_response is not None else '',
+        row('Issue response proportion', f'{round(issue_proportion * 100)}%') if issue_proportion is not None else '',
+        row('Issue sample', f'{issue_sample.get("sampled")} issues, {issue_sample.get("unanswered")} unanswered') if issue_sample.get('sampled') else '',
         row('Stars', health_metric_count(m.get('stars'))),
         row('Forks', health_metric_count(m.get('forks'))),
         row('Accessibility file', health_file_status(m.get('has_accessibility'))),

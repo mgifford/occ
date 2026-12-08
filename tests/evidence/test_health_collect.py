@@ -56,6 +56,12 @@ class FakeClient:
     def participation(self, identity):
         return obs({'commits_12m': 12, 'active_weeks': 4, 'weeks': 52}, key='participation')
 
+    def issues_sample(self, identity, since, sample=10):
+        return obs({'sampled': 10, 'responded': 7, 'unanswered': 3, 'response_proportion': 0.7,
+                    'median_first_response_hours': 12.5, 'closed': 5, 'closure_proportion': 0.5,
+                    'bots_excluded': 2, 'comment_errors': 0, 'capped': False,
+                    'window_start': since}, key='issues')
+
     def root_and_github_files(self, identity):
         root = self.root if isinstance(self.root, dict) else obs(self.root, key='root')
         dot = self.dot if isinstance(self.dot, dict) else obs(self.dot, key='dot')
@@ -69,6 +75,21 @@ class HealthCollectTests(unittest.TestCase):
 
     def tearDown(self):
         health_snapshot.CLIENT = self.original
+
+    def test_issue_sampling_metrics_without_external_tracker(self):
+        software = copy.deepcopy(KAFKA)
+        software.pop('issue_tracker', None)
+        entry = health_snapshot.collect(software, '2026-12-08')
+        self.assertEqual(entry['metrics']['issue_closure_rate'], 0.5)
+        self.assertEqual(entry['metrics']['median_response_hours'], 12.5)
+        self.assertEqual(entry['metrics']['issue_response_proportion'], 0.7)
+        self.assertEqual(entry['observations']['issues']['state'], 'measured')
+
+    def test_external_tracker_is_not_measured(self):
+        entry = health_snapshot.collect(KAFKA, '2026-12-08')
+        self.assertIsNone(entry['metrics']['issue_closure_rate'])
+        self.assertEqual(entry['observations']['issue_tracker']['state'], 'not-measured')
+        self.assertNotIn('issues', entry['observations'])
 
     def test_retry_and_stale_filters(self):
         self.assertTrue(health_snapshot.needs_retry({'score': None, 'reason': 'metadata-unavailable'}))

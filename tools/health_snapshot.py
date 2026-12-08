@@ -241,6 +241,9 @@ def collect(s, checked, previous=None):
                 'not-measured', tracker['url'], 'authoritative external tracker',
                 attempted_at=checked, error_code='external-tracker',
                 repository_id=identity['id']).to_dict()
+        else:
+            since = (date.fromisoformat(checked) - timedelta(days=365)).isoformat()
+            actual['issues'] = CLIENT.issues_sample(identity, since, sample=10)
         for observation_value_item in actual.values():
             observation_value_item['repository_id'] = identity['id']
         channel = s.get('release_channel') or {}
@@ -278,6 +281,9 @@ def collect(s, checked, previous=None):
                 'release_downloads': release.get('downloads'),
                 'release_assets': release.get('assets'),
                 'releases_12m': None if channel.get('url') else release.get('count_12m'),
+                'issue_closure_rate': (observation_value(observations, 'issues') or {}).get('closure_proportion'),
+                'median_response_hours': (observation_value(observations, 'issues') or {}).get('median_first_response_hours'),
+                'issue_response_proportion': (observation_value(observations, 'issues') or {}).get('response_proportion'),
                 'has_docs': has_docs,
                 'docs_url': docs_url,
                 'homepage': s.get('homepage') or meta.get('homepage'),

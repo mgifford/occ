@@ -59,7 +59,9 @@ failed attempt is not a zero.
 - External issue trackers can be declared on a software record. Kafka declares Apache Jira; its issue
   responsiveness is `not-measured`, not zero.
 - The public score is still v1. The v2 measures are evidence, not a ranking.
-- Issue/PR response sampling and contributor concentration are not yet computed.
+- GitHub issue first-response and closure sampling is implemented for records whose authoritative
+  tracker is GitHub Issues; external trackers are `not measured`. PR review sampling and contributor
+  concentration are not yet computed.
 
 ## Acceptance before publishing a v2 score
 
