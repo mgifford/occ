@@ -999,29 +999,373 @@
     {
       "software_id": "ehrbase",
       "schema_version": "1.0",
-      "checked_at": null,
+      "checked_at": "2026-12-08",
       "repositories": [
         {
           "repository_id": "github:ehrbase/ehrbase",
-          "role": "core",
+          "role": "runtime",
           "primary": true,
           "revision": null,
           "languages": {
-            "state": "not-measured",
-            "bytes": null,
-            "total": null
+            "state": "measured",
+            "bytes": {
+              "Java": 2320843,
+              "PLpgSQL": 24934,
+              "HTML": 1068,
+              "Shell": 581,
+              "Dockerfile": 494
+            },
+            "total": 2347920,
+            "source": "https://api.github.com/repos/ehrbase/ehrbase/languages",
+            "observed_at": "2026-12-08T15:59:55+00:00"
           },
-          "technologies": [],
-          "manifests": [],
-          "deployment": [],
+          "technologies": [
+            {
+              "id": "maven",
+              "label": "Maven",
+              "category": "build",
+              "technical_role": "build",
+              "version": null,
+              "scope": {
+                "software_id": "ehrbase",
+                "repository_id": "github:ehrbase/ehrbase"
+              },
+              "evidence": {
+                "source": "https://api.github.com/repos/ehrbase/ehrbase/contents/pom.xml",
+                "method": "manifest:pom.xml",
+                "state": "measured",
+                "observed_at": "2026-12-08"
+              },
+              "evidence_status": "observed-manifest"
+            },
+            {
+              "id": "docker",
+              "label": "Docker",
+              "category": "deployment",
+              "technical_role": "deployment",
+              "version": null,
+              "scope": {
+                "software_id": "ehrbase",
+                "repository_id": "github:ehrbase/ehrbase"
+              },
+              "evidence": {
+                "source": "https://api.github.com/repos/ehrbase/ehrbase/contents/Dockerfile",
+                "method": "manifest:Dockerfile",
+                "state": "measured",
+                "observed_at": "2026-12-08"
+              },
+              "evidence_status": "observed-manifest"
+            },
+            {
+              "id": "docker-compose",
+              "label": "Docker Compose",
+              "category": "deployment",
+              "technical_role": "deployment",
+              "version": null,
+              "scope": {
+                "software_id": "ehrbase",
+                "repository_id": "github:ehrbase/ehrbase"
+              },
+              "evidence": {
+                "source": "https://api.github.com/repos/ehrbase/ehrbase/contents/docker-compose.yml",
+                "method": "manifest:docker-compose.yml",
+                "state": "measured",
+                "observed_at": "2026-12-08"
+              },
+              "evidence_status": "observed-manifest"
+            },
+            {
+              "id": "github-actions",
+              "label": "GitHub Actions",
+              "category": "deployment",
+              "technical_role": "deployment",
+              "version": null,
+              "scope": {
+                "software_id": "ehrbase",
+                "repository_id": "github:ehrbase/ehrbase"
+              },
+              "evidence": {
+                "source": "https://api.github.com/repos/ehrbase/ehrbase/contents/.github/workflows",
+                "method": "contents:.github/workflows",
+                "state": "measured",
+                "observed_at": "2026-12-08"
+              },
+              "evidence_status": "observed-manifest"
+            },
+            {
+              "id": "spring-boot",
+              "label": "Spring Boot",
+              "category": "framework",
+              "technical_role": "runtime",
+              "version": null,
+              "scope": {
+                "software_id": "ehrbase",
+                "repository_id": "github:ehrbase/ehrbase"
+              },
+              "evidence": {
+                "source": "https://github.com/ehrbase/ehrbase",
+                "method": "manifest dependency: spring-boot",
+                "state": "measured",
+                "observed_at": "2026-12-08"
+              },
+              "evidence_status": "observed-manifest"
+            },
+            {
+              "id": "java",
+              "label": "Java",
+              "category": "language",
+              "technical_role": "runtime",
+              "version": null,
+              "scope": {
+                "software_id": "ehrbase",
+                "repository_id": "github:ehrbase/ehrbase"
+              },
+              "evidence": {
+                "source": "https://api.github.com/repos/ehrbase/ehrbase/languages",
+                "method": "GET /languages",
+                "state": "measured",
+                "observed_at": "2026-12-08"
+              },
+              "evidence_status": "observed",
+              "bytes": 2320843,
+              "percent": 98.8
+            },
+            {
+              "id": "plpgsql",
+              "label": "PLpgSQL",
+              "category": "language",
+              "technical_role": "runtime",
+              "version": null,
+              "scope": {
+                "software_id": "ehrbase",
+                "repository_id": "github:ehrbase/ehrbase"
+              },
+              "evidence": {
+                "source": "https://api.github.com/repos/ehrbase/ehrbase/languages",
+                "method": "GET /languages",
+                "state": "measured",
+                "observed_at": "2026-12-08"
+              },
+              "evidence_status": "observed",
+              "bytes": 24934,
+              "percent": 1.1
+            }
+          ],
+          "manifests": [
+            {
+              "path": "package.json",
+              "state": "not-found"
+            },
+            {
+              "path": "composer.json",
+              "state": "not-found"
+            },
+            {
+              "path": "pyproject.toml",
+              "state": "not-found"
+            },
+            {
+              "path": "requirements.txt",
+              "state": "not-found"
+            },
+            {
+              "path": "pom.xml",
+              "state": "measured"
+            },
+            {
+              "path": "build.gradle",
+              "state": "not-found"
+            },
+            {
+              "path": "build.gradle.kts",
+              "state": "not-found"
+            },
+            {
+              "path": "gradle.properties",
+              "state": "not-found"
+            },
+            {
+              "path": "go.mod",
+              "state": "not-found"
+            },
+            {
+              "path": "Cargo.toml",
+              "state": "not-found"
+            },
+            {
+              "path": "Gemfile",
+              "state": "not-found"
+            },
+            {
+              "path": "pubspec.yaml",
+              "state": "not-found"
+            },
+            {
+              "path": "Dockerfile",
+              "state": "measured"
+            },
+            {
+              "path": "docker-compose.yml",
+              "state": "measured"
+            },
+            {
+              "path": "compose.yaml",
+              "state": "not-found"
+            },
+            {
+              "path": "Chart.yaml",
+              "state": "not-found"
+            }
+          ],
+          "deployment": [
+            "docker",
+            "docker-compose",
+            "github-actions"
+          ],
           "coverage": {
-            "state": "not-measured"
+            "state": "partial"
           }
         }
       ],
-      "technologies": [],
+      "technologies": [
+        {
+          "id": "maven",
+          "label": "Maven",
+          "category": "build",
+          "technical_role": "build",
+          "version": null,
+          "scope": {
+            "software_id": "ehrbase",
+            "repository_id": "github:ehrbase/ehrbase"
+          },
+          "evidence": {
+            "source": "https://api.github.com/repos/ehrbase/ehrbase/contents/pom.xml",
+            "method": "manifest:pom.xml",
+            "state": "measured",
+            "observed_at": "2026-12-08"
+          },
+          "evidence_status": "observed-manifest"
+        },
+        {
+          "id": "docker",
+          "label": "Docker",
+          "category": "deployment",
+          "technical_role": "deployment",
+          "version": null,
+          "scope": {
+            "software_id": "ehrbase",
+            "repository_id": "github:ehrbase/ehrbase"
+          },
+          "evidence": {
+            "source": "https://api.github.com/repos/ehrbase/ehrbase/contents/Dockerfile",
+            "method": "manifest:Dockerfile",
+            "state": "measured",
+            "observed_at": "2026-12-08"
+          },
+          "evidence_status": "observed-manifest"
+        },
+        {
+          "id": "docker-compose",
+          "label": "Docker Compose",
+          "category": "deployment",
+          "technical_role": "deployment",
+          "version": null,
+          "scope": {
+            "software_id": "ehrbase",
+            "repository_id": "github:ehrbase/ehrbase"
+          },
+          "evidence": {
+            "source": "https://api.github.com/repos/ehrbase/ehrbase/contents/docker-compose.yml",
+            "method": "manifest:docker-compose.yml",
+            "state": "measured",
+            "observed_at": "2026-12-08"
+          },
+          "evidence_status": "observed-manifest"
+        },
+        {
+          "id": "github-actions",
+          "label": "GitHub Actions",
+          "category": "deployment",
+          "technical_role": "deployment",
+          "version": null,
+          "scope": {
+            "software_id": "ehrbase",
+            "repository_id": "github:ehrbase/ehrbase"
+          },
+          "evidence": {
+            "source": "https://api.github.com/repos/ehrbase/ehrbase/contents/.github/workflows",
+            "method": "contents:.github/workflows",
+            "state": "measured",
+            "observed_at": "2026-12-08"
+          },
+          "evidence_status": "observed-manifest"
+        },
+        {
+          "id": "spring-boot",
+          "label": "Spring Boot",
+          "category": "framework",
+          "technical_role": "runtime",
+          "version": null,
+          "scope": {
+            "software_id": "ehrbase",
+            "repository_id": "github:ehrbase/ehrbase"
+          },
+          "evidence": {
+            "source": "https://github.com/ehrbase/ehrbase",
+            "method": "manifest dependency: spring-boot",
+            "state": "measured",
+            "observed_at": "2026-12-08"
+          },
+          "evidence_status": "observed-manifest"
+        },
+        {
+          "id": "java",
+          "label": "Java",
+          "category": "language",
+          "technical_role": "runtime",
+          "version": null,
+          "scope": {
+            "software_id": "ehrbase",
+            "repository_id": "github:ehrbase/ehrbase"
+          },
+          "evidence": {
+            "source": "https://api.github.com/repos/ehrbase/ehrbase/languages",
+            "method": "GET /languages",
+            "state": "measured",
+            "observed_at": "2026-12-08"
+          },
+          "evidence_status": "observed",
+          "bytes": 2320843,
+          "percent": 98.8
+        },
+        {
+          "id": "plpgsql",
+          "label": "PLpgSQL",
+          "category": "language",
+          "technical_role": "runtime",
+          "version": null,
+          "scope": {
+            "software_id": "ehrbase",
+            "repository_id": "github:ehrbase/ehrbase"
+          },
+          "evidence": {
+            "source": "https://api.github.com/repos/ehrbase/ehrbase/languages",
+            "method": "GET /languages",
+            "state": "measured",
+            "observed_at": "2026-12-08"
+          },
+          "evidence_status": "observed",
+          "bytes": 24934,
+          "percent": 1.1
+        }
+      ],
       "deployment": {
-        "state": "not-measured"
+        "state": "measured",
+        "methods": [
+          "docker",
+          "docker-compose",
+          "github-actions"
+        ]
       },
       "health_standards": [
         {
@@ -1032,7 +1376,10 @@
       ],
       "external_services": [],
       "coverage": {
-        "state": "not-measured"
+        "state": "partial",
+        "languages": "measured",
+        "manifests": "partial",
+        "technologies": 7
       },
       "limitations": [
         "Language percentages are GitHub byte estimates, not build or runtime dependency evidence.",
@@ -2238,29 +2585,460 @@
     {
       "software_id": "medplum",
       "schema_version": "1.0",
-      "checked_at": null,
+      "checked_at": "2026-12-08",
       "repositories": [
         {
           "repository_id": "github:medplum/medplum",
-          "role": "core",
+          "role": "development",
           "primary": true,
           "revision": null,
           "languages": {
-            "state": "not-measured",
-            "bytes": null,
-            "total": null
+            "state": "measured",
+            "bytes": {
+              "TypeScript": 22665565,
+              "HTML": 335454,
+              "CSS": 295049,
+              "JavaScript": 166861,
+              "Shell": 68116,
+              "HCL": 54759,
+              "MDX": 27499,
+              "NSIS": 16839,
+              "Dockerfile": 6361,
+              "Python": 4218,
+              "Go Template": 4022,
+              "PLpgSQL": 673
+            },
+            "total": 23645416,
+            "source": "https://api.github.com/repos/medplum/medplum/languages",
+            "observed_at": "2026-12-08T16:03:51+00:00"
           },
-          "technologies": [],
-          "manifests": [],
-          "deployment": [],
+          "technologies": [
+            {
+              "id": "docker",
+              "label": "Docker",
+              "category": "deployment",
+              "technical_role": "deployment",
+              "version": null,
+              "scope": {
+                "software_id": "medplum",
+                "repository_id": "github:medplum/medplum"
+              },
+              "evidence": {
+                "source": "https://api.github.com/repos/medplum/medplum/contents/Dockerfile",
+                "method": "manifest:Dockerfile",
+                "state": "measured",
+                "observed_at": "2026-12-08"
+              },
+              "evidence_status": "observed-manifest"
+            },
+            {
+              "id": "docker-compose",
+              "label": "Docker Compose",
+              "category": "deployment",
+              "technical_role": "deployment",
+              "version": null,
+              "scope": {
+                "software_id": "medplum",
+                "repository_id": "github:medplum/medplum"
+              },
+              "evidence": {
+                "source": "https://api.github.com/repos/medplum/medplum/contents/docker-compose.yml",
+                "method": "manifest:docker-compose.yml",
+                "state": "measured",
+                "observed_at": "2026-12-08"
+              },
+              "evidence_status": "observed-manifest"
+            },
+            {
+              "id": "github-actions",
+              "label": "GitHub Actions",
+              "category": "deployment",
+              "technical_role": "deployment",
+              "version": null,
+              "scope": {
+                "software_id": "medplum",
+                "repository_id": "github:medplum/medplum"
+              },
+              "evidence": {
+                "source": "https://api.github.com/repos/medplum/medplum/contents/.github/workflows",
+                "method": "contents:.github/workflows",
+                "state": "measured",
+                "observed_at": "2026-12-08"
+              },
+              "evidence_status": "observed-manifest"
+            },
+            {
+              "id": "css",
+              "label": "CSS",
+              "category": "language",
+              "technical_role": "runtime",
+              "version": null,
+              "scope": {
+                "software_id": "medplum",
+                "repository_id": "github:medplum/medplum"
+              },
+              "evidence": {
+                "source": "https://api.github.com/repos/medplum/medplum/languages",
+                "method": "GET /languages",
+                "state": "measured",
+                "observed_at": "2026-12-08"
+              },
+              "evidence_status": "observed",
+              "bytes": 295049,
+              "percent": 1.2
+            },
+            {
+              "id": "html",
+              "label": "HTML",
+              "category": "language",
+              "technical_role": "runtime",
+              "version": null,
+              "scope": {
+                "software_id": "medplum",
+                "repository_id": "github:medplum/medplum"
+              },
+              "evidence": {
+                "source": "https://api.github.com/repos/medplum/medplum/languages",
+                "method": "GET /languages",
+                "state": "measured",
+                "observed_at": "2026-12-08"
+              },
+              "evidence_status": "observed",
+              "bytes": 335454,
+              "percent": 1.4
+            },
+            {
+              "id": "javascript",
+              "label": "JavaScript",
+              "category": "language",
+              "technical_role": "runtime",
+              "version": null,
+              "scope": {
+                "software_id": "medplum",
+                "repository_id": "github:medplum/medplum"
+              },
+              "evidence": {
+                "source": "https://api.github.com/repos/medplum/medplum/languages",
+                "method": "GET /languages",
+                "state": "measured",
+                "observed_at": "2026-12-08"
+              },
+              "evidence_status": "observed",
+              "bytes": 166861,
+              "percent": 0.7
+            },
+            {
+              "id": "typescript",
+              "label": "TypeScript",
+              "category": "language",
+              "technical_role": "development",
+              "version": null,
+              "scope": {
+                "software_id": "medplum",
+                "repository_id": "github:medplum/medplum"
+              },
+              "evidence": {
+                "source": "https://github.com/medplum/medplum",
+                "method": "manifest dependency: typescript",
+                "state": "measured",
+                "observed_at": "2026-12-08"
+              },
+              "evidence_status": "observed-manifest"
+            },
+            {
+              "id": "typescript",
+              "label": "TypeScript",
+              "category": "language",
+              "technical_role": "runtime",
+              "version": null,
+              "scope": {
+                "software_id": "medplum",
+                "repository_id": "github:medplum/medplum"
+              },
+              "evidence": {
+                "source": "https://api.github.com/repos/medplum/medplum/languages",
+                "method": "GET /languages",
+                "state": "measured",
+                "observed_at": "2026-12-08"
+              },
+              "evidence_status": "observed",
+              "bytes": 22665565,
+              "percent": 95.9
+            },
+            {
+              "id": "npm",
+              "label": "npm",
+              "category": "package-ecosystem",
+              "technical_role": "package-management",
+              "version": null,
+              "scope": {
+                "software_id": "medplum",
+                "repository_id": "github:medplum/medplum"
+              },
+              "evidence": {
+                "source": "https://api.github.com/repos/medplum/medplum/contents/package.json",
+                "method": "manifest:package.json",
+                "state": "measured",
+                "observed_at": "2026-12-08"
+              },
+              "evidence_status": "observed-manifest"
+            }
+          ],
+          "manifests": [
+            {
+              "path": "package.json",
+              "state": "measured"
+            },
+            {
+              "path": "composer.json",
+              "state": "not-found"
+            },
+            {
+              "path": "pyproject.toml",
+              "state": "not-found"
+            },
+            {
+              "path": "requirements.txt",
+              "state": "not-found"
+            },
+            {
+              "path": "pom.xml",
+              "state": "not-found"
+            },
+            {
+              "path": "build.gradle",
+              "state": "not-found"
+            },
+            {
+              "path": "build.gradle.kts",
+              "state": "not-found"
+            },
+            {
+              "path": "gradle.properties",
+              "state": "not-found"
+            },
+            {
+              "path": "go.mod",
+              "state": "not-found"
+            },
+            {
+              "path": "Cargo.toml",
+              "state": "not-found"
+            },
+            {
+              "path": "Gemfile",
+              "state": "not-found"
+            },
+            {
+              "path": "pubspec.yaml",
+              "state": "not-found"
+            },
+            {
+              "path": "Dockerfile",
+              "state": "measured"
+            },
+            {
+              "path": "docker-compose.yml",
+              "state": "measured"
+            },
+            {
+              "path": "compose.yaml",
+              "state": "not-found"
+            },
+            {
+              "path": "Chart.yaml",
+              "state": "not-found"
+            }
+          ],
+          "deployment": [
+            "docker",
+            "docker-compose",
+            "github-actions"
+          ],
           "coverage": {
-            "state": "not-measured"
+            "state": "partial"
           }
         }
       ],
-      "technologies": [],
+      "technologies": [
+        {
+          "id": "docker",
+          "label": "Docker",
+          "category": "deployment",
+          "technical_role": "deployment",
+          "version": null,
+          "scope": {
+            "software_id": "medplum",
+            "repository_id": "github:medplum/medplum"
+          },
+          "evidence": {
+            "source": "https://api.github.com/repos/medplum/medplum/contents/Dockerfile",
+            "method": "manifest:Dockerfile",
+            "state": "measured",
+            "observed_at": "2026-12-08"
+          },
+          "evidence_status": "observed-manifest"
+        },
+        {
+          "id": "docker-compose",
+          "label": "Docker Compose",
+          "category": "deployment",
+          "technical_role": "deployment",
+          "version": null,
+          "scope": {
+            "software_id": "medplum",
+            "repository_id": "github:medplum/medplum"
+          },
+          "evidence": {
+            "source": "https://api.github.com/repos/medplum/medplum/contents/docker-compose.yml",
+            "method": "manifest:docker-compose.yml",
+            "state": "measured",
+            "observed_at": "2026-12-08"
+          },
+          "evidence_status": "observed-manifest"
+        },
+        {
+          "id": "github-actions",
+          "label": "GitHub Actions",
+          "category": "deployment",
+          "technical_role": "deployment",
+          "version": null,
+          "scope": {
+            "software_id": "medplum",
+            "repository_id": "github:medplum/medplum"
+          },
+          "evidence": {
+            "source": "https://api.github.com/repos/medplum/medplum/contents/.github/workflows",
+            "method": "contents:.github/workflows",
+            "state": "measured",
+            "observed_at": "2026-12-08"
+          },
+          "evidence_status": "observed-manifest"
+        },
+        {
+          "id": "css",
+          "label": "CSS",
+          "category": "language",
+          "technical_role": "runtime",
+          "version": null,
+          "scope": {
+            "software_id": "medplum",
+            "repository_id": "github:medplum/medplum"
+          },
+          "evidence": {
+            "source": "https://api.github.com/repos/medplum/medplum/languages",
+            "method": "GET /languages",
+            "state": "measured",
+            "observed_at": "2026-12-08"
+          },
+          "evidence_status": "observed",
+          "bytes": 295049,
+          "percent": 1.2
+        },
+        {
+          "id": "html",
+          "label": "HTML",
+          "category": "language",
+          "technical_role": "runtime",
+          "version": null,
+          "scope": {
+            "software_id": "medplum",
+            "repository_id": "github:medplum/medplum"
+          },
+          "evidence": {
+            "source": "https://api.github.com/repos/medplum/medplum/languages",
+            "method": "GET /languages",
+            "state": "measured",
+            "observed_at": "2026-12-08"
+          },
+          "evidence_status": "observed",
+          "bytes": 335454,
+          "percent": 1.4
+        },
+        {
+          "id": "javascript",
+          "label": "JavaScript",
+          "category": "language",
+          "technical_role": "runtime",
+          "version": null,
+          "scope": {
+            "software_id": "medplum",
+            "repository_id": "github:medplum/medplum"
+          },
+          "evidence": {
+            "source": "https://api.github.com/repos/medplum/medplum/languages",
+            "method": "GET /languages",
+            "state": "measured",
+            "observed_at": "2026-12-08"
+          },
+          "evidence_status": "observed",
+          "bytes": 166861,
+          "percent": 0.7
+        },
+        {
+          "id": "typescript",
+          "label": "TypeScript",
+          "category": "language",
+          "technical_role": "development",
+          "version": null,
+          "scope": {
+            "software_id": "medplum",
+            "repository_id": "github:medplum/medplum"
+          },
+          "evidence": {
+            "source": "https://github.com/medplum/medplum",
+            "method": "manifest dependency: typescript",
+            "state": "measured",
+            "observed_at": "2026-12-08"
+          },
+          "evidence_status": "observed-manifest"
+        },
+        {
+          "id": "typescript",
+          "label": "TypeScript",
+          "category": "language",
+          "technical_role": "runtime",
+          "version": null,
+          "scope": {
+            "software_id": "medplum",
+            "repository_id": "github:medplum/medplum"
+          },
+          "evidence": {
+            "source": "https://api.github.com/repos/medplum/medplum/languages",
+            "method": "GET /languages",
+            "state": "measured",
+            "observed_at": "2026-12-08"
+          },
+          "evidence_status": "observed",
+          "bytes": 22665565,
+          "percent": 95.9
+        },
+        {
+          "id": "npm",
+          "label": "npm",
+          "category": "package-ecosystem",
+          "technical_role": "package-management",
+          "version": null,
+          "scope": {
+            "software_id": "medplum",
+            "repository_id": "github:medplum/medplum"
+          },
+          "evidence": {
+            "source": "https://api.github.com/repos/medplum/medplum/contents/package.json",
+            "method": "manifest:package.json",
+            "state": "measured",
+            "observed_at": "2026-12-08"
+          },
+          "evidence_status": "observed-manifest"
+        }
+      ],
       "deployment": {
-        "state": "not-measured"
+        "state": "measured",
+        "methods": [
+          "docker",
+          "docker-compose",
+          "github-actions"
+        ]
       },
       "health_standards": [
         {
@@ -2271,7 +3049,10 @@
       ],
       "external_services": [],
       "coverage": {
-        "state": "not-measured"
+        "state": "partial",
+        "languages": "measured",
+        "manifests": "partial",
+        "technologies": 9
       },
       "limitations": [
         "Language percentages are GitHub byte estimates, not build or runtime dependency evidence.",
@@ -2283,7 +3064,7 @@
     {
       "software_id": "mosip",
       "schema_version": "1.0",
-      "checked_at": null,
+      "checked_at": "2026-12-08",
       "repositories": [
         {
           "repository_id": "github:mosip/mosip",
@@ -2291,26 +3072,97 @@
           "primary": true,
           "revision": null,
           "languages": {
-            "state": "not-measured",
-            "bytes": null,
-            "total": null
+            "state": "measured",
+            "bytes": {},
+            "total": 0,
+            "source": "https://api.github.com/repos/mosip/mosip/languages",
+            "observed_at": "2026-12-08T16:04:00+00:00"
           },
           "technologies": [],
-          "manifests": [],
+          "manifests": [
+            {
+              "path": "package.json",
+              "state": "not-found"
+            },
+            {
+              "path": "composer.json",
+              "state": "not-found"
+            },
+            {
+              "path": "pyproject.toml",
+              "state": "not-found"
+            },
+            {
+              "path": "requirements.txt",
+              "state": "not-found"
+            },
+            {
+              "path": "pom.xml",
+              "state": "not-found"
+            },
+            {
+              "path": "build.gradle",
+              "state": "not-found"
+            },
+            {
+              "path": "build.gradle.kts",
+              "state": "not-found"
+            },
+            {
+              "path": "gradle.properties",
+              "state": "not-found"
+            },
+            {
+              "path": "go.mod",
+              "state": "not-found"
+            },
+            {
+              "path": "Cargo.toml",
+              "state": "not-found"
+            },
+            {
+              "path": "Gemfile",
+              "state": "not-found"
+            },
+            {
+              "path": "pubspec.yaml",
+              "state": "not-found"
+            },
+            {
+              "path": "Dockerfile",
+              "state": "not-found"
+            },
+            {
+              "path": "docker-compose.yml",
+              "state": "not-found"
+            },
+            {
+              "path": "compose.yaml",
+              "state": "not-found"
+            },
+            {
+              "path": "Chart.yaml",
+              "state": "not-found"
+            }
+          ],
           "deployment": [],
           "coverage": {
-            "state": "not-measured"
+            "state": "partial"
           }
         }
       ],
       "technologies": [],
       "deployment": {
-        "state": "not-measured"
+        "state": "not-measured",
+        "methods": []
       },
       "health_standards": [],
       "external_services": [],
       "coverage": {
-        "state": "not-measured"
+        "state": "not-measured",
+        "languages": "not-measured",
+        "manifests": "not-measured",
+        "technologies": 0
       },
       "limitations": [
         "Language percentages are GitHub byte estimates, not build or runtime dependency evidence.",
@@ -3262,34 +4114,497 @@
     {
       "software_id": "openimis",
       "schema_version": "1.0",
-      "checked_at": null,
+      "checked_at": "2026-12-08",
       "repositories": [
         {
           "repository_id": "github:openimis/openimis-be_py",
-          "role": "core",
+          "role": "test",
           "primary": true,
           "revision": null,
           "languages": {
-            "state": "not-measured",
-            "bytes": null,
-            "total": null
+            "state": "measured",
+            "bytes": {
+              "Python": 186427,
+              "Shell": 11834,
+              "PLpgSQL": 5345,
+              "Dockerfile": 2419,
+              "Gherkin": 394
+            },
+            "total": 206419,
+            "source": "https://api.github.com/repos/openimis/openimis-be_py/languages",
+            "observed_at": "2026-12-08T16:00:14+00:00"
           },
-          "technologies": [],
-          "manifests": [],
-          "deployment": [],
+          "technologies": [
+            {
+              "id": "docker",
+              "label": "Docker",
+              "category": "deployment",
+              "technical_role": "deployment",
+              "version": null,
+              "scope": {
+                "software_id": "openimis",
+                "repository_id": "github:openimis/openimis-be_py"
+              },
+              "evidence": {
+                "source": "https://api.github.com/repos/openimis/openimis-be_py/contents/Dockerfile",
+                "method": "manifest:Dockerfile",
+                "state": "measured",
+                "observed_at": "2026-12-08"
+              },
+              "evidence_status": "observed-manifest"
+            },
+            {
+              "id": "docker-compose",
+              "label": "Docker Compose",
+              "category": "deployment",
+              "technical_role": "deployment",
+              "version": null,
+              "scope": {
+                "software_id": "openimis",
+                "repository_id": "github:openimis/openimis-be_py"
+              },
+              "evidence": {
+                "source": "https://api.github.com/repos/openimis/openimis-be_py/contents/docker-compose.yml",
+                "method": "manifest:docker-compose.yml",
+                "state": "measured",
+                "observed_at": "2026-12-08"
+              },
+              "evidence_status": "observed-manifest"
+            },
+            {
+              "id": "github-actions",
+              "label": "GitHub Actions",
+              "category": "deployment",
+              "technical_role": "deployment",
+              "version": null,
+              "scope": {
+                "software_id": "openimis",
+                "repository_id": "github:openimis/openimis-be_py"
+              },
+              "evidence": {
+                "source": "https://api.github.com/repos/openimis/openimis-be_py/contents/.github/workflows",
+                "method": "contents:.github/workflows",
+                "state": "measured",
+                "observed_at": "2026-12-08"
+              },
+              "evidence_status": "observed-manifest"
+            },
+            {
+              "id": "django",
+              "label": "Django",
+              "category": "framework",
+              "technical_role": "runtime",
+              "version": null,
+              "scope": {
+                "software_id": "openimis",
+                "repository_id": "github:openimis/openimis-be_py"
+              },
+              "evidence": {
+                "source": "https://github.com/openimis/openimis-be_py",
+                "method": "manifest dependency: django",
+                "state": "measured",
+                "observed_at": "2026-12-08"
+              },
+              "evidence_status": "observed-manifest"
+            },
+            {
+              "id": "dockerfile",
+              "label": "Dockerfile",
+              "category": "language",
+              "technical_role": "runtime",
+              "version": null,
+              "scope": {
+                "software_id": "openimis",
+                "repository_id": "github:openimis/openimis-be_py"
+              },
+              "evidence": {
+                "source": "https://api.github.com/repos/openimis/openimis-be_py/languages",
+                "method": "GET /languages",
+                "state": "measured",
+                "observed_at": "2026-12-08"
+              },
+              "evidence_status": "observed",
+              "bytes": 2419,
+              "percent": 1.2
+            },
+            {
+              "id": "plpgsql",
+              "label": "PLpgSQL",
+              "category": "language",
+              "technical_role": "runtime",
+              "version": null,
+              "scope": {
+                "software_id": "openimis",
+                "repository_id": "github:openimis/openimis-be_py"
+              },
+              "evidence": {
+                "source": "https://api.github.com/repos/openimis/openimis-be_py/languages",
+                "method": "GET /languages",
+                "state": "measured",
+                "observed_at": "2026-12-08"
+              },
+              "evidence_status": "observed",
+              "bytes": 5345,
+              "percent": 2.6
+            },
+            {
+              "id": "python",
+              "label": "Python",
+              "category": "language",
+              "technical_role": "runtime",
+              "version": null,
+              "scope": {
+                "software_id": "openimis",
+                "repository_id": "github:openimis/openimis-be_py"
+              },
+              "evidence": {
+                "source": "https://api.github.com/repos/openimis/openimis-be_py/languages",
+                "method": "GET /languages",
+                "state": "measured",
+                "observed_at": "2026-12-08"
+              },
+              "evidence_status": "observed",
+              "bytes": 186427,
+              "percent": 90.3
+            },
+            {
+              "id": "shell",
+              "label": "Shell",
+              "category": "language",
+              "technical_role": "runtime",
+              "version": null,
+              "scope": {
+                "software_id": "openimis",
+                "repository_id": "github:openimis/openimis-be_py"
+              },
+              "evidence": {
+                "source": "https://api.github.com/repos/openimis/openimis-be_py/languages",
+                "method": "GET /languages",
+                "state": "measured",
+                "observed_at": "2026-12-08"
+              },
+              "evidence_status": "observed",
+              "bytes": 11834,
+              "percent": 5.7
+            },
+            {
+              "id": "pypi",
+              "label": "Python package",
+              "category": "package-ecosystem",
+              "technical_role": "package-management",
+              "version": null,
+              "scope": {
+                "software_id": "openimis",
+                "repository_id": "github:openimis/openimis-be_py"
+              },
+              "evidence": {
+                "source": "https://api.github.com/repos/openimis/openimis-be_py/contents/requirements.txt",
+                "method": "manifest:requirements.txt",
+                "state": "measured",
+                "observed_at": "2026-12-08"
+              },
+              "evidence_status": "observed-manifest"
+            },
+            {
+              "id": "pytest",
+              "label": "pytest",
+              "category": "testing",
+              "technical_role": "test",
+              "version": null,
+              "scope": {
+                "software_id": "openimis",
+                "repository_id": "github:openimis/openimis-be_py"
+              },
+              "evidence": {
+                "source": "https://github.com/openimis/openimis-be_py",
+                "method": "manifest dependency: pytest",
+                "state": "measured",
+                "observed_at": "2026-12-08"
+              },
+              "evidence_status": "observed-manifest"
+            }
+          ],
+          "manifests": [
+            {
+              "path": "package.json",
+              "state": "not-found"
+            },
+            {
+              "path": "composer.json",
+              "state": "not-found"
+            },
+            {
+              "path": "pyproject.toml",
+              "state": "not-found"
+            },
+            {
+              "path": "requirements.txt",
+              "state": "measured"
+            },
+            {
+              "path": "pom.xml",
+              "state": "not-found"
+            },
+            {
+              "path": "build.gradle",
+              "state": "not-found"
+            },
+            {
+              "path": "build.gradle.kts",
+              "state": "not-found"
+            },
+            {
+              "path": "gradle.properties",
+              "state": "not-found"
+            },
+            {
+              "path": "go.mod",
+              "state": "not-found"
+            },
+            {
+              "path": "Cargo.toml",
+              "state": "not-found"
+            },
+            {
+              "path": "Gemfile",
+              "state": "not-found"
+            },
+            {
+              "path": "pubspec.yaml",
+              "state": "not-found"
+            },
+            {
+              "path": "Dockerfile",
+              "state": "measured"
+            },
+            {
+              "path": "docker-compose.yml",
+              "state": "measured"
+            },
+            {
+              "path": "compose.yaml",
+              "state": "not-found"
+            },
+            {
+              "path": "Chart.yaml",
+              "state": "not-found"
+            }
+          ],
+          "deployment": [
+            "docker",
+            "docker-compose",
+            "github-actions"
+          ],
           "coverage": {
-            "state": "not-measured"
+            "state": "partial"
           }
         }
       ],
-      "technologies": [],
+      "technologies": [
+        {
+          "id": "docker",
+          "label": "Docker",
+          "category": "deployment",
+          "technical_role": "deployment",
+          "version": null,
+          "scope": {
+            "software_id": "openimis",
+            "repository_id": "github:openimis/openimis-be_py"
+          },
+          "evidence": {
+            "source": "https://api.github.com/repos/openimis/openimis-be_py/contents/Dockerfile",
+            "method": "manifest:Dockerfile",
+            "state": "measured",
+            "observed_at": "2026-12-08"
+          },
+          "evidence_status": "observed-manifest"
+        },
+        {
+          "id": "docker-compose",
+          "label": "Docker Compose",
+          "category": "deployment",
+          "technical_role": "deployment",
+          "version": null,
+          "scope": {
+            "software_id": "openimis",
+            "repository_id": "github:openimis/openimis-be_py"
+          },
+          "evidence": {
+            "source": "https://api.github.com/repos/openimis/openimis-be_py/contents/docker-compose.yml",
+            "method": "manifest:docker-compose.yml",
+            "state": "measured",
+            "observed_at": "2026-12-08"
+          },
+          "evidence_status": "observed-manifest"
+        },
+        {
+          "id": "github-actions",
+          "label": "GitHub Actions",
+          "category": "deployment",
+          "technical_role": "deployment",
+          "version": null,
+          "scope": {
+            "software_id": "openimis",
+            "repository_id": "github:openimis/openimis-be_py"
+          },
+          "evidence": {
+            "source": "https://api.github.com/repos/openimis/openimis-be_py/contents/.github/workflows",
+            "method": "contents:.github/workflows",
+            "state": "measured",
+            "observed_at": "2026-12-08"
+          },
+          "evidence_status": "observed-manifest"
+        },
+        {
+          "id": "django",
+          "label": "Django",
+          "category": "framework",
+          "technical_role": "runtime",
+          "version": null,
+          "scope": {
+            "software_id": "openimis",
+            "repository_id": "github:openimis/openimis-be_py"
+          },
+          "evidence": {
+            "source": "https://github.com/openimis/openimis-be_py",
+            "method": "manifest dependency: django",
+            "state": "measured",
+            "observed_at": "2026-12-08"
+          },
+          "evidence_status": "observed-manifest"
+        },
+        {
+          "id": "dockerfile",
+          "label": "Dockerfile",
+          "category": "language",
+          "technical_role": "runtime",
+          "version": null,
+          "scope": {
+            "software_id": "openimis",
+            "repository_id": "github:openimis/openimis-be_py"
+          },
+          "evidence": {
+            "source": "https://api.github.com/repos/openimis/openimis-be_py/languages",
+            "method": "GET /languages",
+            "state": "measured",
+            "observed_at": "2026-12-08"
+          },
+          "evidence_status": "observed",
+          "bytes": 2419,
+          "percent": 1.2
+        },
+        {
+          "id": "plpgsql",
+          "label": "PLpgSQL",
+          "category": "language",
+          "technical_role": "runtime",
+          "version": null,
+          "scope": {
+            "software_id": "openimis",
+            "repository_id": "github:openimis/openimis-be_py"
+          },
+          "evidence": {
+            "source": "https://api.github.com/repos/openimis/openimis-be_py/languages",
+            "method": "GET /languages",
+            "state": "measured",
+            "observed_at": "2026-12-08"
+          },
+          "evidence_status": "observed",
+          "bytes": 5345,
+          "percent": 2.6
+        },
+        {
+          "id": "python",
+          "label": "Python",
+          "category": "language",
+          "technical_role": "runtime",
+          "version": null,
+          "scope": {
+            "software_id": "openimis",
+            "repository_id": "github:openimis/openimis-be_py"
+          },
+          "evidence": {
+            "source": "https://api.github.com/repos/openimis/openimis-be_py/languages",
+            "method": "GET /languages",
+            "state": "measured",
+            "observed_at": "2026-12-08"
+          },
+          "evidence_status": "observed",
+          "bytes": 186427,
+          "percent": 90.3
+        },
+        {
+          "id": "shell",
+          "label": "Shell",
+          "category": "language",
+          "technical_role": "runtime",
+          "version": null,
+          "scope": {
+            "software_id": "openimis",
+            "repository_id": "github:openimis/openimis-be_py"
+          },
+          "evidence": {
+            "source": "https://api.github.com/repos/openimis/openimis-be_py/languages",
+            "method": "GET /languages",
+            "state": "measured",
+            "observed_at": "2026-12-08"
+          },
+          "evidence_status": "observed",
+          "bytes": 11834,
+          "percent": 5.7
+        },
+        {
+          "id": "pypi",
+          "label": "Python package",
+          "category": "package-ecosystem",
+          "technical_role": "package-management",
+          "version": null,
+          "scope": {
+            "software_id": "openimis",
+            "repository_id": "github:openimis/openimis-be_py"
+          },
+          "evidence": {
+            "source": "https://api.github.com/repos/openimis/openimis-be_py/contents/requirements.txt",
+            "method": "manifest:requirements.txt",
+            "state": "measured",
+            "observed_at": "2026-12-08"
+          },
+          "evidence_status": "observed-manifest"
+        },
+        {
+          "id": "pytest",
+          "label": "pytest",
+          "category": "testing",
+          "technical_role": "test",
+          "version": null,
+          "scope": {
+            "software_id": "openimis",
+            "repository_id": "github:openimis/openimis-be_py"
+          },
+          "evidence": {
+            "source": "https://github.com/openimis/openimis-be_py",
+            "method": "manifest dependency: pytest",
+            "state": "measured",
+            "observed_at": "2026-12-08"
+          },
+          "evidence_status": "observed-manifest"
+        }
+      ],
       "deployment": {
-        "state": "not-measured"
+        "state": "measured",
+        "methods": [
+          "docker",
+          "docker-compose",
+          "github-actions"
+        ]
       },
       "health_standards": [],
       "external_services": [],
       "coverage": {
-        "state": "not-measured"
+        "state": "partial",
+        "languages": "measured",
+        "manifests": "partial",
+        "technologies": 10
       },
       "limitations": [
         "Language percentages are GitHub byte estimates, not build or runtime dependency evidence.",
@@ -3301,34 +4616,353 @@
     {
       "software_id": "openlmis",
       "schema_version": "1.0",
-      "checked_at": null,
+      "checked_at": "2026-12-08",
       "repositories": [
         {
           "repository_id": "github:openlmis/openlmis-ref-distro",
-          "role": "core",
+          "role": "deployment",
           "primary": true,
           "revision": null,
           "languages": {
-            "state": "not-measured",
-            "bytes": null,
-            "total": null
+            "state": "measured",
+            "bytes": {
+              "PLpgSQL": 619244,
+              "Python": 119203,
+              "Shell": 52129,
+              "JavaScript": 23886,
+              "Dockerfile": 6309
+            },
+            "total": 820771,
+            "source": "https://api.github.com/repos/OpenLMIS/openlmis-ref-distro/languages",
+            "observed_at": "2026-12-08T16:00:26+00:00"
           },
-          "technologies": [],
-          "manifests": [],
-          "deployment": [],
+          "technologies": [
+            {
+              "id": "docker-compose",
+              "label": "Docker Compose",
+              "category": "deployment",
+              "technical_role": "deployment",
+              "version": null,
+              "scope": {
+                "software_id": "openlmis",
+                "repository_id": "github:openlmis/openlmis-ref-distro"
+              },
+              "evidence": {
+                "source": "https://api.github.com/repos/OpenLMIS/openlmis-ref-distro/contents/docker-compose.yml",
+                "method": "manifest:docker-compose.yml",
+                "state": "measured",
+                "observed_at": "2026-12-08"
+              },
+              "evidence_status": "observed-manifest"
+            },
+            {
+              "id": "dockerfile",
+              "label": "Dockerfile",
+              "category": "language",
+              "technical_role": "runtime",
+              "version": null,
+              "scope": {
+                "software_id": "openlmis",
+                "repository_id": "github:openlmis/openlmis-ref-distro"
+              },
+              "evidence": {
+                "source": "https://api.github.com/repos/OpenLMIS/openlmis-ref-distro/languages",
+                "method": "GET /languages",
+                "state": "measured",
+                "observed_at": "2026-12-08"
+              },
+              "evidence_status": "observed",
+              "bytes": 6309,
+              "percent": 0.8
+            },
+            {
+              "id": "javascript",
+              "label": "JavaScript",
+              "category": "language",
+              "technical_role": "runtime",
+              "version": null,
+              "scope": {
+                "software_id": "openlmis",
+                "repository_id": "github:openlmis/openlmis-ref-distro"
+              },
+              "evidence": {
+                "source": "https://api.github.com/repos/OpenLMIS/openlmis-ref-distro/languages",
+                "method": "GET /languages",
+                "state": "measured",
+                "observed_at": "2026-12-08"
+              },
+              "evidence_status": "observed",
+              "bytes": 23886,
+              "percent": 2.9
+            },
+            {
+              "id": "plpgsql",
+              "label": "PLpgSQL",
+              "category": "language",
+              "technical_role": "runtime",
+              "version": null,
+              "scope": {
+                "software_id": "openlmis",
+                "repository_id": "github:openlmis/openlmis-ref-distro"
+              },
+              "evidence": {
+                "source": "https://api.github.com/repos/OpenLMIS/openlmis-ref-distro/languages",
+                "method": "GET /languages",
+                "state": "measured",
+                "observed_at": "2026-12-08"
+              },
+              "evidence_status": "observed",
+              "bytes": 619244,
+              "percent": 75.4
+            },
+            {
+              "id": "python",
+              "label": "Python",
+              "category": "language",
+              "technical_role": "runtime",
+              "version": null,
+              "scope": {
+                "software_id": "openlmis",
+                "repository_id": "github:openlmis/openlmis-ref-distro"
+              },
+              "evidence": {
+                "source": "https://api.github.com/repos/OpenLMIS/openlmis-ref-distro/languages",
+                "method": "GET /languages",
+                "state": "measured",
+                "observed_at": "2026-12-08"
+              },
+              "evidence_status": "observed",
+              "bytes": 119203,
+              "percent": 14.5
+            },
+            {
+              "id": "shell",
+              "label": "Shell",
+              "category": "language",
+              "technical_role": "runtime",
+              "version": null,
+              "scope": {
+                "software_id": "openlmis",
+                "repository_id": "github:openlmis/openlmis-ref-distro"
+              },
+              "evidence": {
+                "source": "https://api.github.com/repos/OpenLMIS/openlmis-ref-distro/languages",
+                "method": "GET /languages",
+                "state": "measured",
+                "observed_at": "2026-12-08"
+              },
+              "evidence_status": "observed",
+              "bytes": 52129,
+              "percent": 6.4
+            }
+          ],
+          "manifests": [
+            {
+              "path": "package.json",
+              "state": "not-found"
+            },
+            {
+              "path": "composer.json",
+              "state": "not-found"
+            },
+            {
+              "path": "pyproject.toml",
+              "state": "not-found"
+            },
+            {
+              "path": "requirements.txt",
+              "state": "not-found"
+            },
+            {
+              "path": "pom.xml",
+              "state": "not-found"
+            },
+            {
+              "path": "build.gradle",
+              "state": "not-found"
+            },
+            {
+              "path": "build.gradle.kts",
+              "state": "not-found"
+            },
+            {
+              "path": "gradle.properties",
+              "state": "not-found"
+            },
+            {
+              "path": "go.mod",
+              "state": "not-found"
+            },
+            {
+              "path": "Cargo.toml",
+              "state": "not-found"
+            },
+            {
+              "path": "Gemfile",
+              "state": "not-found"
+            },
+            {
+              "path": "pubspec.yaml",
+              "state": "not-found"
+            },
+            {
+              "path": "Dockerfile",
+              "state": "not-found"
+            },
+            {
+              "path": "docker-compose.yml",
+              "state": "measured"
+            },
+            {
+              "path": "compose.yaml",
+              "state": "not-found"
+            },
+            {
+              "path": "Chart.yaml",
+              "state": "not-found"
+            }
+          ],
+          "deployment": [
+            "docker-compose"
+          ],
           "coverage": {
-            "state": "not-measured"
+            "state": "partial"
           }
         }
       ],
-      "technologies": [],
+      "technologies": [
+        {
+          "id": "docker-compose",
+          "label": "Docker Compose",
+          "category": "deployment",
+          "technical_role": "deployment",
+          "version": null,
+          "scope": {
+            "software_id": "openlmis",
+            "repository_id": "github:openlmis/openlmis-ref-distro"
+          },
+          "evidence": {
+            "source": "https://api.github.com/repos/OpenLMIS/openlmis-ref-distro/contents/docker-compose.yml",
+            "method": "manifest:docker-compose.yml",
+            "state": "measured",
+            "observed_at": "2026-12-08"
+          },
+          "evidence_status": "observed-manifest"
+        },
+        {
+          "id": "dockerfile",
+          "label": "Dockerfile",
+          "category": "language",
+          "technical_role": "runtime",
+          "version": null,
+          "scope": {
+            "software_id": "openlmis",
+            "repository_id": "github:openlmis/openlmis-ref-distro"
+          },
+          "evidence": {
+            "source": "https://api.github.com/repos/OpenLMIS/openlmis-ref-distro/languages",
+            "method": "GET /languages",
+            "state": "measured",
+            "observed_at": "2026-12-08"
+          },
+          "evidence_status": "observed",
+          "bytes": 6309,
+          "percent": 0.8
+        },
+        {
+          "id": "javascript",
+          "label": "JavaScript",
+          "category": "language",
+          "technical_role": "runtime",
+          "version": null,
+          "scope": {
+            "software_id": "openlmis",
+            "repository_id": "github:openlmis/openlmis-ref-distro"
+          },
+          "evidence": {
+            "source": "https://api.github.com/repos/OpenLMIS/openlmis-ref-distro/languages",
+            "method": "GET /languages",
+            "state": "measured",
+            "observed_at": "2026-12-08"
+          },
+          "evidence_status": "observed",
+          "bytes": 23886,
+          "percent": 2.9
+        },
+        {
+          "id": "plpgsql",
+          "label": "PLpgSQL",
+          "category": "language",
+          "technical_role": "runtime",
+          "version": null,
+          "scope": {
+            "software_id": "openlmis",
+            "repository_id": "github:openlmis/openlmis-ref-distro"
+          },
+          "evidence": {
+            "source": "https://api.github.com/repos/OpenLMIS/openlmis-ref-distro/languages",
+            "method": "GET /languages",
+            "state": "measured",
+            "observed_at": "2026-12-08"
+          },
+          "evidence_status": "observed",
+          "bytes": 619244,
+          "percent": 75.4
+        },
+        {
+          "id": "python",
+          "label": "Python",
+          "category": "language",
+          "technical_role": "runtime",
+          "version": null,
+          "scope": {
+            "software_id": "openlmis",
+            "repository_id": "github:openlmis/openlmis-ref-distro"
+          },
+          "evidence": {
+            "source": "https://api.github.com/repos/OpenLMIS/openlmis-ref-distro/languages",
+            "method": "GET /languages",
+            "state": "measured",
+            "observed_at": "2026-12-08"
+          },
+          "evidence_status": "observed",
+          "bytes": 119203,
+          "percent": 14.5
+        },
+        {
+          "id": "shell",
+          "label": "Shell",
+          "category": "language",
+          "technical_role": "runtime",
+          "version": null,
+          "scope": {
+            "software_id": "openlmis",
+            "repository_id": "github:openlmis/openlmis-ref-distro"
+          },
+          "evidence": {
+            "source": "https://api.github.com/repos/OpenLMIS/openlmis-ref-distro/languages",
+            "method": "GET /languages",
+            "state": "measured",
+            "observed_at": "2026-12-08"
+          },
+          "evidence_status": "observed",
+          "bytes": 52129,
+          "percent": 6.4
+        }
+      ],
       "deployment": {
-        "state": "not-measured"
+        "state": "measured",
+        "methods": [
+          "docker-compose"
+        ]
       },
       "health_standards": [],
       "external_services": [],
       "coverage": {
-        "state": "not-measured"
+        "state": "partial",
+        "languages": "measured",
+        "manifests": "partial",
+        "technologies": 6
       },
       "limitations": [
         "Language percentages are GitHub byte estimates, not build or runtime dependency evidence.",

@@ -379,9 +379,13 @@ def main():
                 ],
                 'external_services': [],
                 'coverage': {
-                    'state': 'partial',
-                    'languages': 'measured' if any(r['languages']['state'] == MEASURED for r in repos) else 'not-measured',
-                    'manifests': 'partial',
+                    'state': 'not-measured' if not technologies and not any(
+                        r['languages'].get('total') for r in repos) else 'partial',
+                    'languages': 'measured' if any(
+                        r['languages'].get('total') for r in repos) else 'not-measured',
+                    'manifests': 'partial' if any(
+                        any((m or {}).get('state') in ('measured', 'partial') for m in (r.get('manifests') or []))
+                        for r in repos) else 'not-measured',
                     'technologies': len(technologies),
                 },
                 'limitations': [
