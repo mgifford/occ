@@ -29,6 +29,16 @@ npx wrangler dev       # http://localhost:8787/mcp
 
 Requires a Cloudflare account and Workers enabled.
 
+There are two supported ways to deploy. They are independent:
+
+1. **Local OAuth (default, no API token).** `wrangler login` opens a browser, stores the credential
+   locally, and `wrangler deploy` uses it. This is the simplest option and is what the maintainer has
+   used.
+2. **GitHub Actions (optional, needs repository secrets).** The workflow cannot read a local OAuth
+   credential, so it needs a Cloudflare API token and account ID as secrets.
+
+Local:
+
 ```sh
 cd workers/occ-mcp
 npx wrangler login
@@ -49,9 +59,10 @@ search module) and can also be run manually. It needs two repository secrets und
 - `CLOUDFLARE_API_TOKEN` — a token with **Workers Scripts: Edit** for this account.
 - `CLOUDFLARE_ACCOUNT_ID` — the Cloudflare account ID.
 
-The job fails without them; that is deliberate, so a Worker change cannot silently skip deployment.
-The weekly **Live deployment check** workflow runs `tools/check_live.py` and fails if the Worker drifts
-from the static API.
+If either secret is absent, the workflow skips the deploy with a notice rather than failing. That is
+deliberate: a local OAuth deployment does not need a token, and this workflow is optional. The weekly
+**Live deployment check** workflow runs `tools/check_live.py` and fails if the Worker drifts from the
+static API.
 
 Wrangler prints the URL, normally:
 
