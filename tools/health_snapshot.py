@@ -223,7 +223,7 @@ def collect(s, checked, previous=None):
             'releases': CLIENT.releases(identity, as_of=checked),
             'commits_12m': CLIENT.commits_since(identity, (date.fromisoformat(checked) - timedelta(days=365)).isoformat()),
             'participation': CLIENT.participation(identity),
-            'contributor_stats': CLIENT.contributor_stats(identity),
+            'contributor_stats': CLIENT.contributor_stats(identity, as_of=checked),
         }
         participation = actual['participation']
         if observation_value(actual, 'participation') is not None:

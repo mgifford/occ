@@ -182,8 +182,9 @@ shared Atlas methodology agreement.
 
 - Contributor statistics record contributors with commits, total commits, top-contributor share and a
   concentration index.
-- GitHub 202 "computing" responses are stored as `pending`, not zero; HAPI FHIR and Kafka are currently
-  pending rather than misreported.
+- GitHub 202 "computing" responses are stored as `pending`, not zero. HAPI FHIR now reports 59
+  contributors, a 22.8% top-contributor share and 0.087 concentration; Kafka reports 151 contributors,
+  5.2% and 0.021.
 - Activity and concentration evidence remain outside the legacy score.
 
 Remaining: PR review/acceptance sampling, published v2 thresholds and scoring.

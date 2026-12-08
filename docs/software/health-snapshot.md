@@ -136,7 +136,8 @@ A high score is not an endorsement. A low score is not proof of abandonment; it 
 GitHub's `/stats/contributors` endpoint provides contributor commit totals and weekly activity. The
 collector records contributors with commits, total commits, top-contributor share and a concentration
 index. A 202 response is `pending`, not zero, and may remain pending until GitHub finishes computing the
-statistics. Lifetime reported contributors remain a separate measure.
+statistics. The 12-month window now filters the contributor weeks, so all-time totals are not presented
+as current activity. Lifetime reported contributors remain a separate measure.
 
 ## Issue and response sampling
 

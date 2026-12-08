@@ -1,9 +1,10 @@
 """GitHub API adapter that returns explicit observations."""
 import re
-from datetime import date, timedelta
+import time
+from datetime import date, datetime, time, timedelta
 
 from .http import ConditionalCache, request_json
-from .observations import NOT_FOUND, PARTIAL, observation
+from .observations import NOT_FOUND, PARTIAL, PENDING, observation
 
 
 def observation_dict(*args, **kwargs):
@@ -26,6 +27,16 @@ class GitHubClient:
         if self.token:
             headers['Authorization'] = 'Bearer ' + self.token
         return headers
+
+    def _request_until_ready(self, url, attempts=3):
+        result = None
+        for attempt in range(attempts):
+            result = self._request(None, url)
+            if result.state != PENDING:
+                return result
+            if attempt + 1 < attempts:
+                (self.sleep or time.sleep)(2)
+        return result
 
     def _request(self, path, url=None):
         kwargs = {'headers': self._headers(), 'cache': self.cache}
@@ -330,15 +341,22 @@ class GitHubClient:
                            error_code=error_code)
 
 
-    def contributor_stats(self, identity):
+    def contributor_stats(self, identity, as_of=None):
         url = f"{API}/repos/{identity['full_name']}/stats/contributors"
-        result = self._request(None, url)
+        result = self._request_until_ready(url)
         value = None
         if result.state in ('measured', 'cached') and isinstance(result.data, list):
+            try:
+                cutoff = date.fromisoformat(str(as_of or date.today())[:10]).toordinal() - 365
+                cutoff = date.fromordinal(cutoff)
+            except ValueError:
+                cutoff = date.today() - timedelta(days=365)
+            cutoff_epoch = int(datetime.combine(cutoff, time.min).timestamp())
             totals = []
             for contributor in result.data:
                 weeks = contributor.get('weeks') or []
-                commits = sum(int(week.get('c') or 0) for week in weeks)
+                commits = sum(int(week.get('c') or 0) for week in weeks
+                              if isinstance(week.get('w'), (int, float)) and week['w'] >= cutoff_epoch)
                 if commits:
                     totals.append(commits)
             total = sum(totals)
@@ -347,7 +365,8 @@ class GitHubClient:
                 'total_commits': total,
                 'top_contributor_share': round(max(totals) / total, 3) if total else None,
                 'concentration_hhi': round(sum((count / total) ** 2 for count in totals), 3) if total else None,
-                'weeks': max((len(c.get('weeks') or []) for c in result.data), default=None),
+                'weeks': 52,
+                'window_start': cutoff.isoformat(),
             }
         return observation_dict(value, result.state, url, 'GET stats/contributors',
                            observed_at=result.attempted_at if value is not None else None,
@@ -356,7 +375,7 @@ class GitHubClient:
 
     def participation(self, identity):
         url = f"{API}/repos/{identity['full_name']}/stats/participation"
-        result = self._request(None, url)
+        result = self._request_until_ready(url)
         value = None
         if result.state in ('measured', 'cached') and isinstance(result.data, dict):
             weeks = result.data.get('all')

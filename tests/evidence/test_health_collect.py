@@ -56,7 +56,7 @@ class FakeClient:
     def participation(self, identity):
         return obs({'commits_12m': 12, 'active_weeks': 4, 'weeks': 52}, key='participation')
 
-    def contributor_stats(self, identity):
+    def contributor_stats(self, identity, as_of=None):
         return obs({'contributors_with_commits': 2, 'total_commits': 20,
                     'top_contributor_share': 0.6, 'concentration_hhi': 0.52, 'weeks': 52}, key='contributors_stats')
 
