@@ -13,6 +13,7 @@ DATA = ROOT / 'data'
 API = ROOT / 'api'
 SCHEMA = '1.0'
 DATE_KEYS = ('checked_at', 'generated_at', 'updated', 'reviewed')
+GENERATED_DATA = {'catalogue.json', 'software-health-diagnostics.json'}
 DATE_RE = re.compile(r'^\d{4}-\d{2}-\d{2}$')
 # Titles in data/journeys.json map to the illustrated page ids in data/journey-illustrations.json.
 JOURNEY_PAGES = {x['title']: x['id'] for x in json.loads((DATA / 'journey-illustrations.json').read_text())['items']}
@@ -217,7 +218,7 @@ def data_fingerprint():
     """
     digest = hashlib.sha256()
     for path in sorted(DATA.glob('*.json')):
-        if path.name == 'catalogue.json':  # generated from the other files
+        if path.name in GENERATED_DATA:  # generated or run-specific, not canonical
             continue
         digest.update(path.name.encode('utf-8'))
         digest.update(b'\0')
@@ -228,6 +229,8 @@ def snapshot_date():
     """Latest dated source snapshot, so a rebuild on a new day is byte-identical."""
     dates = []
     for path in sorted(DATA.glob('*.json')):
+        if path.name in GENERATED_DATA:
+            continue
         try:
             data = json.loads(path.read_text())
         except (OSError, ValueError):

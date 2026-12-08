@@ -10,6 +10,9 @@ from concurrent.futures import ThreadPoolExecutor, as_completed
 from datetime import datetime, timezone
 from pathlib import Path
 
+from evidence.aggregation import merge_health_item
+from evidence.repositories import repository_source
+
 ROOT = Path(__file__).resolve().parents[1]
 TOKEN = os.environ.get('GITHUB_TOKEN')
 API = 'https://api.github.com'
@@ -32,11 +35,13 @@ def get(url):
         return None, {}
 
 def repo_from(software):
-    for r in software.get('repositories', []):
-        m = re.search(r'github\.com/([^/]+)/([^/#?]+)', r['url'])
-        if m:
-            return (m.group(1) + '/' + m.group(2)).removesuffix('.git')
-    return None
+    """Return (full_name_or_None, source_state, identity).
+
+    The state distinguishes an unsupported forge or invalid URL from a record
+    that genuinely has no public source repository.
+    """
+    identity, state = repository_source(software)
+    return (identity['full_name'] if identity else None), state, identity
 
 def contributors_count(repo):
     data, hdrs = get(f'{API}/repos/{repo}/contributors?per_page=1&anon=1')
@@ -224,10 +229,11 @@ def band(s):
     if s >= 25: return 'limited'
     return 'weak'
 
-def collect(s, checked):
-    repo = repo_from(s)
+def collect(s, checked, previous=None):
+    repo, source_state, identity = repo_from(s)
     entry = {'software_id': s['id'], 'repo': repo, 'checked_at': checked,
-             'metrics': {}, 'score': None, 'band': 'unknown'}
+             'metrics': {}, 'score': None, 'band': 'unknown',
+             'repository_id': identity['id'] if identity else None}
     if repo:
         meta, _ = get(f'{API}/repos/{repo}')
         if isinstance(meta, dict):
@@ -262,12 +268,21 @@ def collect(s, checked):
         else:
             entry['error'] = 'repository metadata unavailable'
     if not repo:
-        entry['reason'] = ('specification-resource' if s.get('kind') == 'specification-resource'
-                           else 'no-public-repository')
+        entry['reason'] = {
+            'unsupported-forge': 'unsupported-forge',
+            'invalid-url': 'invalid-url',
+            'specification-resource': 'specification-resource',
+        }.get(source_state, 'no-public-repository')
     elif entry.get('score') is None and not entry.get('reason'):
         entry['reason'] = 'metadata-unavailable'
     if 'quality' not in entry:
         entry['quality'] = quality(entry)
+    # A temporary collection failure must not erase a previous successful item.
+    previous_id = (previous or {}).get('repository_id')
+    if not previous_id and (previous or {}).get('repo'):
+        previous_id = 'github:' + previous['repo'].lower()
+    if previous and identity and previous_id == identity['id']:
+        entry = merge_health_item(previous, entry, as_of=checked)
     return entry
 
 METHOD = ('Community signals read from GitHub: contributors, last commit, ACCESSIBILITY.md, SECURITY.md, '
@@ -277,6 +292,11 @@ METHOD = ('Community signals read from GitHub: contributors, last commit, ACCESS
           'welcoming or well run a community is, and not quality or security certification. '
           'Coverage, source and accessibility assessment state are recorded separately. The four signals not read '
           'are not scored; an unknown repository fact is shown as unknown and scores zero.')
+
+def write_json_atomic(path, data):
+    tmp = path.with_name(path.name + '.tmp')
+    tmp.write_text(json.dumps(data, indent=2, ensure_ascii=False) + '\n')
+    os.replace(tmp, path)
 
 def rescore():
     path = ROOT / 'data/software-health.json'
@@ -288,7 +308,7 @@ def rescore():
     data['signals'] = SIGNALS
     order = ['schema_version', 'generated_at', 'complete', 'method', 'signals', 'items']
     data = {**{k: data[k] for k in order if k in data}, **data}
-    path.write_text(json.dumps(data, indent=2, ensure_ascii=False) + '\n')
+    write_json_atomic(path, data)
     scored = sum(1 for i in data['items'] if i.get('score') is not None)
     print(f'Rescored {scored} of {len(data["items"])} records from stored metrics.')
 
@@ -301,6 +321,8 @@ def main():
                     help='recompute scores from the stored metrics, without calling GitHub')
     ap.add_argument('--allow-partial', action='store_true',
                     help='write a snapshot even when repositories could not be read or scores would fall')
+    ap.add_argument('--software', action='append', default=[], metavar='ID',
+                    help='refresh only these software ids (repeatable or comma-separated); keeps all other records')
     args = ap.parse_args()
     if args.rescore:
         rescore()
@@ -311,26 +333,45 @@ def main():
         return 2
     software = json.loads((ROOT / 'data/software.json').read_text())
     checked = datetime.now(timezone.utc).strftime('%Y-%m-%d')
-    previous = {}
+    previous_all = {}
     previous_scored = 0
     if (ROOT / 'data/software-health.json').exists():
         for h in json.loads((ROOT / 'data/software-health.json').read_text()).get('items', []):
+            previous_all[h['software_id']] = h
             if h.get('score') is not None:
                 previous_scored += 1
-                if args.resume:
-                    previous[h['software_id']] = h
-    pending = [s for s in software if s['id'] not in previous]
+    selected = {value for arg in args.software for value in arg.split(',') if value}
+    known_ids = {s['id'] for s in software}
+    unknown = sorted(selected - known_ids)
+    if unknown:
+        print(f'Unknown software id(s): {", ".join(unknown)}', file=sys.stderr)
+        return 2
+    if selected:
+        missing_previous = sorted(selected - set(previous_all))
+        if missing_previous:
+            print(f'--software requires an existing full snapshot; missing: {", ".join(missing_previous)}',
+                  file=sys.stderr)
+            return 2
+        pending = [s for s in software if s['id'] in selected]
+        items = [previous_all[s['id']] for s in software if s['id'] not in selected]
+    else:
+        previous = {key: value for key, value in previous_all.items() if args.resume}
+        pending = [s for s in software if s['id'] not in previous]
+        items = [previous[s['id']] for s in software if s['id'] in previous]
     if args.limit:
         pending = pending[:args.limit]
-    items = [previous[s['id']] for s in software if s['id'] in previous]
+    attempted = [s['id'] for s in pending]
     with ThreadPoolExecutor(max_workers=args.workers) as pool:
-        futures = {pool.submit(collect, s, checked): s for s in pending}
+        futures = {pool.submit(collect, s, checked, previous_all.get(s['id'])): s for s in pending}
         for future in as_completed(futures):
             s = futures[future]
             try:
                 entry = future.result()
             except Exception as exc:
-                entry = {'software_id': s['id'], 'repo': repo_from(s), 'checked_at': checked,
+                repo, _, identity = repo_from(s)
+                entry = {'software_id': s['id'], 'repo': repo,
+                         'repository_id': identity['id'] if identity else None,
+                         'checked_at': checked,
                          'metrics': {}, 'score': None, 'band': 'unknown',
                          'reason': 'metadata-unavailable', 'error': type(exc).__name__}
             items.append(entry)
@@ -359,7 +400,27 @@ def main():
         'signals': SIGNALS,
         'items': items,
     }
-    (ROOT / 'data/software-health.json').write_text(json.dumps(out, indent=2, ensure_ascii=False) + '\n')
+    write_json_atomic(ROOT / 'data/software-health.json', out)
+    by_id = {item['software_id']: item for item in items}
+    attempted_entries = [by_id[sid] for sid in attempted if sid in by_id]
+    retained = [item['software_id'] for item in attempted_entries
+                if item.get('score') is not None and item.get('last_attempt')]
+    failed = [item['software_id'] for item in attempted_entries if item.get('score') is None]
+    succeeded = [item['software_id'] for item in attempted_entries
+                 if item.get('score') is not None and not item.get('last_attempt')]
+    diagnostics = {
+        'generated_at': checked,
+        'software_filter': sorted(selected) if selected else None,
+        'planned': len(software),
+        'attempted': attempted,
+        'succeeded': succeeded,
+        'retained_after_failure': retained,
+        'failed': failed,
+        'rate_limited': RATE_LIMITED,
+        'workers': args.workers,
+        'complete': len(items) == len(software),
+    }
+    write_json_atomic(ROOT / 'data/software-health-diagnostics.json', diagnostics)
     print(f'Wrote {len(items)} of {len(software)} records; {checked_n} checked; complete={complete}.')
     if RATE_LIMITED:
         print('GitHub rate limit reached. Results are partial; rerun with --resume later, or set GITHUB_TOKEN.',

@@ -1,0 +1,113 @@
+"""GitHub API adapter that returns explicit observations."""
+import re
+
+from .http import ConditionalCache, request_json
+from .observations import NOT_FOUND, observation
+
+
+def observation_dict(*args, **kwargs):
+    return observation(*args, **kwargs).to_dict()
+
+API = 'https://api.github.com'
+LINK_LAST = re.compile(r'[?&]page=(\d+)>;\s*rel="last"')
+
+
+class GitHubClient:
+    def __init__(self, token=None, cache=None, opener=None, sleep=None, jitter=None):
+        self.token = token
+        self.cache = cache if cache is not None else ConditionalCache()
+        self.opener = opener
+        self.sleep = sleep
+        self.jitter = jitter
+
+    def _headers(self):
+        headers = {'Accept': 'application/vnd.github+json', 'X-GitHub-Api-Version': '2022-11-28'}
+        if self.token:
+            headers['Authorization'] = 'Bearer ' + self.token
+        return headers
+
+    def _request(self, path, url=None):
+        kwargs = {'headers': self._headers(), 'cache': self.cache}
+        if self.opener is not None:
+            kwargs['opener'] = self.opener
+        if self.sleep is not None:
+            kwargs['sleep'] = self.sleep
+        if self.jitter is not None:
+            kwargs['jitter'] = self.jitter
+        return request_json(url or API + path, **kwargs)
+
+    def repository(self, identity):
+        return self._request(f"/repos/{identity['full_name']}").as_observation(
+            f"GET /repos/{identity['full_name']}").to_dict()
+
+    def contributors(self, identity):
+        url = f"{API}/repos/{identity['full_name']}/contributors?per_page=1&anon=1"
+        result = self._request(None, url)
+        value = None
+        if result.state in ('measured', 'cached') and isinstance(result.data, list):
+            link = result.headers.get('Link') or result.headers.get('link') or ''
+            match = LINK_LAST.search(link)
+            value = int(match.group(1)) if match else len(result.data)
+        return observation_dict(value, result.state, url, 'GET contributors?per_page=1&anon=1',
+                           observed_at=result.attempted_at if value is not None else None,
+                           attempted_at=result.attempted_at, http_status=result.status,
+                           error_code=result.error_code)
+
+    def latest_commit(self, identity):
+        url = f"{API}/repos/{identity['full_name']}/commits?per_page=1"
+        result = self._request(None, url)
+        value = None
+        if result.state in ('measured', 'cached') and isinstance(result.data, list) and result.data:
+            value = ((result.data[0].get('commit') or {}).get('committer') or {}).get('date')
+        return observation_dict(value, result.state, url, 'GET commits?per_page=1',
+                           observed_at=result.attempted_at if value else None,
+                           attempted_at=result.attempted_at, http_status=result.status,
+                           error_code=result.error_code)
+
+    def contents(self, identity, path=''):
+        suffix = f'/{path.strip("/")}' if path else ''
+        url = f"{API}/repos/{identity['full_name']}/contents{suffix}"
+        result = self._request(None, url)
+        value = None
+        if result.state in ('measured', 'cached') and isinstance(result.data, list):
+            value = sorted(item.get('name') for item in result.data if item.get('name'))
+        return observation_dict(value, result.state, url, f'GET contents/{path}'.rstrip('/'),
+                           observed_at=result.attempted_at if value is not None else None,
+                           attempted_at=result.attempted_at, http_status=result.status,
+                           error_code=result.error_code)
+
+    def releases(self, identity, count=10):
+        url = f"{API}/repos/{identity['full_name']}/releases?per_page={count}"
+        result = self._request(None, url)
+        value = None
+        if result.state in ('measured', 'cached') and isinstance(result.data, list):
+            assets = [asset for release in result.data for asset in (release.get('assets') or [])]
+            value = {
+                'downloads': sum(int(asset.get('download_count') or 0) for asset in assets),
+                'assets': len(assets),
+                'releases': len(result.data),
+            }
+        return observation_dict(value, result.state, url, f'GET releases?per_page={count}',
+                           observed_at=result.attempted_at if value is not None else None,
+                           attempted_at=result.attempted_at, http_status=result.status,
+                           error_code=result.error_code)
+
+    def languages(self, identity):
+        url = f"{API}/repos/{identity['full_name']}/languages"
+        result = self._request(None, url)
+        value = None
+        if result.state in ('measured', 'cached') and isinstance(result.data, dict):
+            total = sum(int(v) for v in result.data.values() if isinstance(v, int))
+            value = {'bytes': result.data, 'total': total}
+        return observation_dict(value, result.state, url, 'GET languages',
+                           observed_at=result.attempted_at if value is not None else None,
+                           attempted_at=result.attempted_at, http_status=result.status,
+                           error_code=result.error_code)
+
+    def root_and_github_files(self, identity):
+        """Return root and .github list observations. A missing .github is a verified absence."""
+        root = self.contents(identity)
+        dot = self.contents(identity, '.github')
+        if dot['state'] == NOT_FOUND:
+            dot = {**dot, 'value': []}
+        return root, dot

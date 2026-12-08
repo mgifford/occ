@@ -1,0 +1,18 @@
+{
+  "generated_at": "2026-12-08",
+  "software_filter": [
+    "apache-kafka"
+  ],
+  "planned": 47,
+  "attempted": [
+    "apache-kafka"
+  ],
+  "succeeded": [
+    "apache-kafka"
+  ],
+  "retained_after_failure": [],
+  "failed": [],
+  "rate_limited": false,
+  "workers": 6,
+  "complete": true
+}

@@ -1,0 +1,9 @@
+{
+  "full_name": "apache/kafka",
+  "default_branch": "trunk",
+  "archived": false,
+  "stargazers_count": 34411,
+  "forks_count": 16793,
+  "homepage": "https://kafka.apache.org/",
+  "license": {"spdx_id": "Apache-2.0"}
+}

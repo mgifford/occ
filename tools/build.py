@@ -137,8 +137,18 @@ def add_h3_permalinks(body):
             used.add(hid)
             attrs += f' id="{e(hid, quote=True)}"'
         label = plain if len(plain) <= 100 else plain[:97].rstrip() + '…'
+        # A card title sits inside an <article id="...">. Keep the generated
+        # heading id as a legacy target, but point the permalink at the article's
+        # stable record id so new links do not acquire a "-2" suffix.
+        target = hid
+        if re.search(r'class="[^"]*\bcard-title\b', attrs):
+            article = None
+            for article_match in re.finditer(r'<article\b[^>]*\bid="([^"]+)"', body[:match.start()]):
+                article = article_match.group(1)
+            if article:
+                target = article
         return (f'<div class="heading-row heading-row-h3"><h3{attrs}>{inner}</h3>'
-                f'<a class="heading-permalink heading-permalink-h3" href="#{e(hid, quote=True)}">'
+                f'<a class="heading-permalink heading-permalink-h3" href="#{e(target, quote=True)}">'
                 f'<span aria-hidden="true">#</span><span class="sr-only">Permalink to {e(label)}</span></a></div>')
     return re.sub(r'<h3([^>]*)>(.*?)</h3>', repl, body, flags=re.S)
 
@@ -539,6 +549,10 @@ HEALTH_UNSCORED = {
     'no-consolidated-repository': 'Not scored: no consolidated repository identified.',
     'no-public-repository': 'Not scored: no public repository identified.',
     'metadata-unavailable': 'Not scored: repository metadata unavailable.',
+    'unsupported-forge': 'Not scored: the public repository is on a forge OCC does not inspect yet.',
+    'invalid-url': 'Not scored: no valid public repository URL could be parsed.',
+    'rate-limited': 'Not scored: the collection was rate-limited; retry later.',
+    'timeout': 'Not scored: the collection timed out; retry later.',
     'archived': 'Not scored: archived on GitHub. The repository is read-only and accepts no changes.',
 }
 

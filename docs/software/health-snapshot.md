@@ -1,6 +1,6 @@
 # Open-source health snapshot
 
-Status: snapshot 2026-12-05; scoring revised 2026-12-07. A scannable heuristic, not a certification or ranking.
+Status: snapshot 2026-12-05; Kafka targeted refresh 2026-12-08; scoring revised 2026-12-07. A scannable heuristic, not a certification or ranking.
 
 ## What it is
 
@@ -127,11 +127,19 @@ A high score is not an endorsement. A low score is not proof of abandonment; it 
 
 ## Method
 
-`tools/health_snapshot.py` reads `data/software.json`, selects the first GitHub repository for each
-record, and queries the GitHub API for repository metadata, contributors (including anonymous), the
-latest commit, the community profile, root/`.github` file names and the files attached to the 10 latest
-releases (their download total and how many there are). It writes `data/software-health.json`.
+`tools/health_snapshot.py` reads `data/software.json`, parses each repository URL with the shared
+identity parser and uses the first supported GitHub repository. It records the canonical
+`repository_id`; an unsupported forge or invalid URL is recorded as such, not as “no public source”.
+Multi-repository aggregation is a later stage. The collector queries the GitHub API for repository
+metadata, contributors (including anonymous), the latest commit, the community profile, root/`.github`
+file names and the files attached to the 10 latest releases (their download total and how many there
+are). It writes `data/software-health.json` and `data/software-health-diagnostics.json`.
 The site build reads that file only; **no network call happens during the build**.
+
+A previous scored record is retained when a metadata refresh fails, with the failure in `last_attempt`
+and a freshness value. The script writes both files atomically and refuses to overwrite the snapshot
+when a repository cannot be read or when the number of scores would fall; `--allow-partial` is only for
+a deliberate, reviewed partial snapshot.
 
 Refresh manually and commit the result. A token is optional: without one GitHub allows 60 requests/hour,
 which covers roughly 12 records. Use `--limit` only together with `--resume` to pace across sessions; the script stops
@@ -141,11 +149,15 @@ only for a deliberate, reviewed partial snapshot.
 
 ```zsh
 python3 tools/health_snapshot.py --limit 12 --resume   # repeat until complete
+python3 tools/health_snapshot.py --software apache-kafka  # targeted refresh; keeps other records
 python3 tools/health_snapshot.py --rescore             # recompute scores only, no network
 GITHUB_TOKEN=... python3 tools/health_snapshot.py      # or one authenticated run
 python3 tools/build.py
 python3 tools/validate_catalogue.py
 python3 tools/check.py
+python3 -m pip install jsonschema   # CI installs this; optional locally
+python3 tools/validate_schemas.py
+python3 -m unittest discover -s tests/evidence -p 'test_*.py'
 ```
 
 Record the snapshot date on the software page. Do not present an old snapshot as current.

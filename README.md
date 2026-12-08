@@ -36,6 +36,7 @@ generator itself stays standard-library only:
 ```zsh
 python3 -m pip install jsonschema
 python3 tools/validate_schemas.py
+python3 -m unittest discover -s tests/evidence -p 'test_*.py'
 ```
 
 Visit `http://localhost:8000/`. Stop the server with Ctrl-C. Python 3.10+ is recommended. The generator uses only the standard library. Edit the data and/or source generator, then regenerate and commit all affected files. CI runs the build and fails if any generated HTML, API file or `data/catalogue.json` is stale.
@@ -81,6 +82,7 @@ It runs axe-core on every page in closed and expanded states, checks reflow at 3
 - `docs/style-guide.md`: US English spelling standard and exceptions.
 - `docs/reviews/assessment-starter-review.md`: readiness, gaps and acceptance evidence for the five proposed tests.
 - `docs/reviews/lessons-learned.md`: December 2026 retrospective, process lessons and cleanup status.
+- `docs/reviews/2026-12-08-community-health-audit.md`: Community Health and Technical Profile audit, evidence defects and staged plan.
 - `docs/handover/2026-12-07.md`: current handover, open work and exact next actions.
 - `docs/reviews/awaiting-review.md`: decisions needing maintainer review or approval, with recommendations.
 - `docs/reviews/confidence-gate.md`: the manual clinical, accessibility, security, SEO and patient review gate.

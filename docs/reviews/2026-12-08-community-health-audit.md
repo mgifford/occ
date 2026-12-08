@@ -1,0 +1,166 @@
+# Community Health and Technical Profile audit
+
+Status: audit complete; evidence-integrity work is stage 1. 2026-12-08.
+
+## Scope
+
+This audit covers the current Community Health collector, software catalogue generator, knowledge graph,
+MCP services, schemas, browser tests and snapshot workflow. Apache Kafka is the first regression fixture
+because it exposes several failure modes at once: a large Apache project, an external release channel, an
+external issue tracker, multiple repositories and a high public profile.
+
+The audit does not change scores. The legacy score is kept under an explicit methodology version while
+the evidence layer is repaired.
+
+## Current implementation
+
+- `tools/health_snapshot.py` reads GitHub repository metadata, contributors, the latest commit, the
+  community profile, root and `.github` files, and the latest ten GitHub releases. It writes
+  `data/software-health.json`.
+- `tools/build.py` renders the Community Health panel and the health table from that file.
+- `tools/validate_catalogue.py` checks score arithmetic, coverage arithmetic and accessibility state.
+- `tools/validate_schemas.py` validates the published records against `schemas/*.json`.
+- `tools/check_live.py` checks that the deployed Worker matches the static API.
+- `tools/knowledge.py` indexes software into the knowledge bundle; `workers/occ-mcp` and
+  `tools/occ_mcp.py` expose it read-only.
+- `.github/workflows/snapshot.yml` refreshes health, DPG and OHS data monthly and opens a review PR.
+
+## Confirmed defects and evidence risks
+
+### Repository identity
+
+`repo_from()` uses a regular expression over the first repository URL. It does not validate scheme,
+credentials, ports, owner/name syntax, query strings, fragments, subpaths or renamed repositories. A
+non-GitHub repository is treated as if there were no public source repository, which is a false negative.
+A record with several repositories is reduced to the first one without any role, fork or mirror analysis.
+
+### Failure handling
+
+`get()` returns `(None, headers)` for every exception and HTTP error. Callers cannot distinguish a 404
+from a 403, a 429, a timeout, a 202 pending computation or a transport failure.
+
+`root_names()` returns `[]` when the contents API fails. `project_files()` therefore reports that
+`ACCESSIBILITY.md` and `SECURITY.md` are absent when the repository was not inspected at all. That
+converts a collection failure into a measured negative. The same pattern affects documentation detection.
+
+### Scoring and coverage
+
+Unknown repository facts currently score zero in `score_parts()`. The four explicitly unmeasured signals
+are excluded, but an unreadable code of conduct or failed release query still lowers the score. A verified
+zero and a verified `False` are valid measurements; an unknown is not.
+
+Release downloads count assets on the latest ten GitHub releases only. Apache Kafka distributes through
+Apache mirrors and its download page, so a GitHub download count of zero is not adoption evidence for
+Kafka. Stars and forks are adoption context, not maintenance evidence.
+
+Release cadence, issue closure, first response time, contributor concentration and contributor absence
+are not measured at all. The panel names them as unmeasured, which is better than inventing zero, but the
+catalogue cannot yet answer the questions the project asks about responsiveness and resilience.
+
+### Refresh and retention
+
+The monthly workflow runs the collector without `--resume`. The collector refuses to write when scores
+would fall, but a successful refresh of one record can still replace a previous successful observation
+with a newer failure before the write guard sees it. There is no per-observation history, freshness state
+or last-attempt record.
+
+### Multi-repository and grouped records
+
+Only the first repository is inspected. OHS Foundation records that group several tools are explicitly
+unscored, but there is no repository-level evidence or component table. Specification resources and
+terminology datasets use the same collector as executable software.
+
+### Technical profile
+
+Languages, manifests, SBOMs, deployment descriptors and technical dependencies are not collected.
+There is no `data/software-technical.json`, no technology identifiers and no filters by language or
+framework.
+
+### Anchors
+
+The software card article has `id="apache-kafka"`, while the generated heading permalink is
+`#apache-kafka-2` because the heading slug collides with the article ID. Inbound links use the article
+ID. The suffix is an artefact of `add_h3_permalinks()` and should not be a public canonical anchor.
+
+### Apache Kafka specifics
+
+- The canonical source is `https://github.com/apache/kafka`.
+- Kafka's project governance, downloads and release process are documented at `kafka.apache.org`.
+- Kafka's issue tracker and contribution workflow are Apache-run; GitHub Issues is not the only source.
+- Kafka is an event-streaming substrate. It does not implement openEHR, FHIR profiles, consent,
+  clinical terminology or clinical semantics.
+- Using Kafka for healthcare events requires additional authorization, encryption, retention, schema
+  governance, replay handling and audit controls.
+- A complete Kafka assessment needs release evidence from Apache channels, not only GitHub releases.
+
+## Stage plan
+
+### Stage 1 — audit and evidence foundation
+
+- Add reusable repository identity parsing, observation states and merge rules.
+- Add fixture-driven tests, including Apache Kafka and the HTTP states that currently collapse.
+- Fix the generated heading-anchor suffix without changing article IDs.
+- Record the audit and the legacy methodology boundary.
+
+### Stage 1 delivered (2026-12-08)
+
+- `tools/evidence/` now provides repository identity parsing, the observation
+  model, HTTP state classification, a GitHub adapter, merge rules and a small
+  conditional cache.
+- `tests/evidence/` has 17 fixture-driven tests, including Apache Kafka, a
+  failed root read, a verified missing `.github`, HTTP 202/403/404/429/500,
+  retries, conditional cache, verified zero/False, identity invalidation and
+  retention of a previous measurement through a failed refresh.
+- `health_snapshot.py` now uses the shared parser, records `repository_id`,
+  distinguishes unsupported/invalid source URLs, preserves a previous scored
+  item when a metadata refresh fails, writes atomically, writes
+  `data/software-health-diagnostics.json`, and supports
+  `--software apache-kafka` targeted refreshes.
+- Card-title heading permalinks now point at the stable `<article>` id. The
+  generated `-2` heading id is retained as a legacy target, so existing links
+  continue to resolve without becoming the canonical anchor.
+
+The collector still uses the legacy HTTP helper internally for the per-metric
+calls. Replacing those calls with the evidence client is Stage 2; the tests and
+merge rules are ready for it.
+
+### Stage 2 — health collector reliability
+
+- Replace the collector's ad hoc `get()` with the evidence client.
+- Distinguish measured, cached, stale, partial, rate-limited, timeout, pending, not-found,
+  permission-denied, unsupported, invalid-url, not-applicable, not-measured and collection-error.
+- Preserve previous valid observations through temporary failures.
+- Add targeted refresh flags, diagnostics, conditional requests, backoff and atomic writes.
+- Keep the legacy score unchanged; publish the evidence alongside it.
+
+### Stage 3 — multi-repository and grouped records
+
+- Inspect every repository with a documented role.
+- Aggregate repository-level observations without inventing contributor identities.
+- Present OHS groups and specification resources with component-level coverage.
+
+### Stage 4 — revised Community Health
+
+- Add the grouped measures, response sampling and CHAOSS-aligned revised methodology.
+- Keep DPG/OHS and accessibility assessment outside the score.
+- Publish methodology identifiers and evidence thresholds.
+
+### Stage 5 — Technical Profile
+
+- Add `data/software-technical.json` and its schema.
+- Collect languages, manifests, deployment descriptors and SBOMs with deterministic rules.
+- Add technology filters, detail views and knowledge relationships.
+
+### Stage 6 — API, MCP, shared Atlas evidence and fixtures
+
+- Add the technical and collection-status APIs and MCP tools.
+- Align observation and technology identifiers with the DPI Ecosystem Atlas.
+- Add the remaining fixtures and CI checks.
+
+## Rules for the work
+
+- Do not silently change the legacy score.
+- Do not turn a failed collection into a measured negative.
+- Do not treat a repository file or technology dependency as conformance.
+- Do not treat Apache Kafka as a complete information mediator or clinical record.
+- Do not claim tests passed unless they were executed.

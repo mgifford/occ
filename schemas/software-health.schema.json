@@ -179,6 +179,25 @@
                 }
               }
             }
+          },
+          "repository_id": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "Canonical forge repository identity, e.g. github:apache/kafka."
+          },
+          "freshness": {
+            "enum": [
+              "current",
+              "stale",
+              "unknown"
+            ],
+            "description": "Age of the retained observation, separate from the latest attempt."
+          },
+          "last_attempt": {
+            "type": "object",
+            "description": "Latest failed collection attempt, with checked_at, reason and error."
           }
         }
       }

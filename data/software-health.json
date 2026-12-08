@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0",
-  "generated_at": "2026-12-05",
+  "generated_at": "2026-12-08",
   "complete": true,
   "method": "Community signals read from GitHub: contributors, last commit, ACCESSIBILITY.md, SECURITY.md, code of conduct, docs, stars, forks and downloads of files attached to the latest GitHub releases. Score 0-100 from those signals only; licence and homepage are recorded but not scored, and archived repositories are not scored. A heuristic from easily read facts: not a measure of how lively, welcoming or well run a community is, and not quality or security certification. Coverage, source and accessibility assessment state are recorded separately. The four signals not read are not scored; an unknown repository fact is shown as unknown and scores zero.",
   "signals": [
@@ -123,17 +123,18 @@
     {
       "software_id": "apache-kafka",
       "repo": "apache/kafka",
-      "checked_at": "2026-12-05",
+      "checked_at": "2026-12-08",
       "metrics": {
-        "contributors": 1829,
-        "last_commit": "2026-12-04T23:56:46Z",
+        "contributors": 1830,
+        "last_commit": "2026-12-08T09:28:56Z",
         "license": "Apache-2.0",
         "code_of_conduct": "https://github.com/apache/.github/blob/main/.github/CODE_OF_CONDUCT.md",
         "has_accessibility": false,
         "has_security": true,
-        "stars": 34411,
-        "forks": 16793,
+        "stars": 34463,
+        "forks": 16804,
         "release_downloads": 0,
+        "release_assets": 0,
         "has_docs": true,
         "docs_url": null,
         "homepage": "https://kafka.apache.org/",
@@ -142,17 +143,7 @@
       },
       "score": 80,
       "band": "strong",
-      "score_parts": {
-        "contributors": 20,
-        "recency": 20,
-        "accessibility": 0,
-        "security": 15,
-        "docs": 10,
-        "code_of_conduct": 5,
-        "stars": 5,
-        "forks": 5,
-        "downloads": 0
-      },
+      "repository_id": "github:apache/kafka",
       "quality": {
         "coverage": {
           "measured": 9,
@@ -167,7 +158,7 @@
         },
         "provenance": {
           "source": "GitHub REST API",
-          "retrieved_at": "2026-12-05",
+          "retrieved_at": "2026-12-08",
           "method": "Repository metadata, not an audit or a measure of clinical suitability.",
           "confidence": "medium"
         },
@@ -178,6 +169,17 @@
           "assessed_at": null,
           "note": "A repository ACCESSIBILITY.md file is not evidence of WCAG conformance."
         }
+      },
+      "score_parts": {
+        "contributors": 20,
+        "recency": 20,
+        "accessibility": 0,
+        "security": 15,
+        "docs": 10,
+        "code_of_conduct": 5,
+        "stars": 5,
+        "forks": 5,
+        "downloads": 0
       }
     },
     {
