@@ -702,6 +702,7 @@ def technical_profile_html(s):
     technologies = profile.get('technologies') or []
     primary_ids = {r['repository_id'] for r in (profile.get('repositories') or []) if r.get('primary')}
     languages = [t for t in technologies if t['category'] == 'language'
+                 and t['technical_role'] == 'runtime'
                  and (not primary_ids or t['scope'].get('repository_id') in primary_ids)]
     delivery = [t for t in technologies if t['category'] in ('build', 'deployment', 'package-ecosystem')]
     other = [t for t in technologies if t['category'] not in ('language', 'build', 'deployment', 'package-ecosystem')]

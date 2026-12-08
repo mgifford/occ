@@ -1,7 +1,7 @@
 # Technical Profile
 
-Status: first measured batch, 2026-12-08. Six of 47 software records have a measured or partial profile;
-the other 41 are explicitly `not-measured`.
+Status: first measured batch, 2026-12-08. Ten of 47 software records have a measured or partial profile;
+the other 37 are explicitly `not-measured`.
 
 ## What it is
 
@@ -63,8 +63,8 @@ python3 tools/build.py
 ## Current limits
 
 - GitHub languages are byte estimates, not runtime or deployment evidence.
-- Six records have collected profiles (Apache Kafka, DHIS2, HAPI FHIR, Keycloak, OpenCR, Snowstorm); the
-  other 41 are `not-measured`.
+- Ten records have collected profiles (Apache Kafka, DHIS2, EHRbase, HAPI FHIR, Keycloak, Medplum, OpenCR,
+  openIMIS, OpenLMIS, Snowstorm); the other 37 are `not-measured`.
 - GitHub's unauthenticated rate limit can leave individual manifest observations `rate-limited`; the
   observation is retained, not converted to absence.
 - Manifest absence is not proof of absence of a technology.
