@@ -93,6 +93,7 @@ JSON:
 - [OCC MCP server](workers/occ-mcp/README.md): Read-only Cloudflare Worker (Streamable HTTP) over the public JSON; deploy and Inspector instructions.
 - [Evidence fixture matrix](docs/reviews/fixture-matrix.md): HTTP, pagination, retention, sampling, Atlas and published-contract test coverage.
 - [Atlas evidence exchange](docs/software/evidence-exchange.md): Import schema, canonical identity and conservative merge rules for shared repository observations.
+- [Community Health v2 dry-run scoring](docs/software/community-health-v2-scoring.md): Proposed weights, normalization and evidence gate; no v2 score is published.
 - [Community Health methodology v2 draft](docs/software/community-health-methodology-v2.md): Draft measures, evidence states and publication thresholds; no v2 score is published.
 - [Technical profile](docs/software/technical-profile.md): Bounded language, manifest and deployment observations with provenance, filters and limits.
 - [Health snapshot](docs/software/health-snapshot.md): Contributors, last commit, code of conduct and docs, with coverage, provenance, scoring method and limits; licence is recorded in the software record, not scored.

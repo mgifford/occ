@@ -46,6 +46,8 @@ Run:
 - Worker card advertises 19 tools; technical tools are present in the legacy server.
 - OpenAPI lists technical and collection-status endpoints.
 - The v2 preview contains no composite score and is explicitly `preview-not-scored`.
+- The v2 dry-run calculator covers full evidence, sparse evidence, measured zero, renormalization,
+hour thresholds and adoption exclusion.
 - Schemas parse as JSON objects.
 
 ## Kafka regression fixture
