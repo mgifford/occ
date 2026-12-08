@@ -4,6 +4,31 @@
   "note": "Technology identifiers detected in measured Technical Profiles; absence is not proof of non-use.",
   "technologies": [
     {
+      "id": "cargo",
+      "label": "Cargo",
+      "category": "build",
+      "roles": [
+        "build"
+      ],
+      "software_ids": [
+        "authentik",
+        "ferroehr"
+      ]
+    },
+    {
+      "id": "go-modules",
+      "label": "Go modules",
+      "category": "build",
+      "roles": [
+        "build"
+      ],
+      "software_ids": [
+        "authentik",
+        "localai",
+        "open-policy-agent"
+      ]
+    },
+    {
       "id": "gradle",
       "label": "Gradle",
       "category": "build",
@@ -11,7 +36,12 @@
         "build"
       ],
       "software_ids": [
-        "apache-kafka"
+        "apache-fineract",
+        "apache-kafka",
+        "archie",
+        "cabolabs-ehrserver",
+        "cql-engine",
+        "ohs-player"
       ]
     },
     {
@@ -23,8 +53,14 @@
       ],
       "software_ids": [
         "ehrbase",
+        "fhir-bridge",
+        "fhir-ig-publisher",
+        "flowable",
         "hapi-fhir",
         "keycloak",
+        "ohs-player",
+        "open-concept-lab",
+        "openfhir",
         "snowstorm"
       ]
     },
@@ -36,6 +72,7 @@
         "runtime"
       ],
       "software_ids": [
+        "fhir-bridge",
         "hapi-fhir",
         "keycloak"
       ]
@@ -48,8 +85,15 @@
         "deployment"
       ],
       "software_ids": [
+        "cabolabs-ehrserver",
         "ehrbase",
+        "fhir-ig-publisher",
+        "localai",
         "medplum",
+        "msupply",
+        "open-concept-lab",
+        "open-policy-agent",
+        "openfhir",
         "openimis",
         "snowstorm"
       ]
@@ -62,10 +106,17 @@
         "deployment"
       ],
       "software_ids": [
+        "apache-fineract",
+        "baserow",
         "dhis2",
         "ehrbase",
+        "ferroehr",
+        "ihris",
         "medplum",
+        "ohs-player",
+        "open-concept-lab",
         "opencr",
+        "openfhir",
         "openimis",
         "openlmis",
         "snowstorm"
@@ -79,14 +130,65 @@
         "deployment"
       ],
       "software_ids": [
+        "apache-fineract",
+        "apache-kafka",
+        "authentik",
+        "baserow",
+        "cabolabs-ehrserver",
+        "community-health-toolkit",
+        "cql-engine",
+        "datashield",
         "dhis2",
         "ehrbase",
+        "ferroehr",
+        "fhir-ig-publisher",
+        "flowable",
+        "geoserver",
+        "gofr",
         "hapi-fhir",
+        "igrant-io",
+        "ihris",
         "keycloak",
+        "llama-cpp",
+        "localai",
+        "medblocks-ui",
         "medplum",
+        "msupply",
+        "ohs-player",
+        "open-concept-lab",
+        "open-policy-agent",
         "opencr",
+        "openfhir",
         "openimis",
-        "snowstorm"
+        "openspp",
+        "qgis",
+        "snowstorm",
+        "sormas",
+        "sovereign-cloud-stack",
+        "vllm",
+        "x-road"
+      ]
+    },
+    {
+      "id": "helm",
+      "label": "Helm",
+      "category": "deployment",
+      "roles": [
+        "deployment"
+      ],
+      "software_ids": [
+        "igrant-io"
+      ]
+    },
+    {
+      "id": "angular",
+      "label": "Angular",
+      "category": "framework",
+      "roles": [
+        "runtime"
+      ],
+      "software_ids": [
+        "lhc-forms"
       ]
     },
     {
@@ -97,7 +199,42 @@
         "runtime"
       ],
       "software_ids": [
+        "authentik",
+        "open-concept-lab",
         "openimis"
+      ]
+    },
+    {
+      "id": "express",
+      "label": "Express",
+      "category": "framework",
+      "roles": [
+        "runtime"
+      ],
+      "software_ids": [
+        "community-health-toolkit"
+      ]
+    },
+    {
+      "id": "fastapi",
+      "label": "FastAPI",
+      "category": "framework",
+      "roles": [
+        "runtime"
+      ],
+      "software_ids": [
+        "openspp"
+      ]
+    },
+    {
+      "id": "react",
+      "label": "React",
+      "category": "framework",
+      "roles": [
+        "runtime"
+      ],
+      "software_ids": [
+        "open-concept-lab"
       ]
     },
     {
@@ -108,8 +245,15 @@
         "runtime"
       ],
       "software_ids": [
+        "apache-fineract",
+        "cabolabs-ehrserver",
         "ehrbase",
+        "fhir-bridge",
+        "flowable",
         "hapi-fhir",
+        "ohs-player",
+        "open-concept-lab",
+        "openfhir",
         "snowstorm"
       ]
     },
@@ -121,7 +265,9 @@
         "runtime"
       ],
       "software_ids": [
+        "fhir-bridge",
         "hapi-fhir",
+        "openfhir",
         "snowstorm"
       ]
     },
@@ -148,6 +294,56 @@
       ]
     },
     {
+      "id": "antlr",
+      "label": "ANTLR",
+      "category": "language",
+      "roles": [
+        "runtime"
+      ],
+      "software_ids": [
+        "archie"
+      ]
+    },
+    {
+      "id": "c",
+      "label": "C#",
+      "category": "language",
+      "roles": [
+        "runtime"
+      ],
+      "software_ids": [
+        "cql-engine",
+        "llama-cpp",
+        "localai",
+        "open-policy-agent",
+        "qgis",
+        "vllm"
+      ]
+    },
+    {
+      "id": "cmake",
+      "label": "CMake",
+      "category": "language",
+      "roles": [
+        "runtime"
+      ],
+      "software_ids": [
+        "llama-cpp",
+        "qgis"
+      ]
+    },
+    {
+      "id": "cql",
+      "label": "CQL",
+      "category": "language",
+      "roles": [
+        "runtime"
+      ],
+      "software_ids": [
+        "cql-engine"
+      ]
+    },
+    {
       "id": "css",
       "label": "CSS",
       "category": "language",
@@ -155,7 +351,28 @@
         "runtime"
       ],
       "software_ids": [
-        "medplum"
+        "authentik",
+        "cabolabs-ehrserver",
+        "geoserver",
+        "gofr",
+        "joget",
+        "lhc-forms",
+        "localai",
+        "medplum",
+        "msupply",
+        "ohs-player"
+      ]
+    },
+    {
+      "id": "cuda",
+      "label": "Cuda",
+      "category": "language",
+      "roles": [
+        "runtime"
+      ],
+      "software_ids": [
+        "llama-cpp",
+        "vllm"
       ]
     },
     {
@@ -168,7 +385,8 @@
       "software_ids": [
         "openimis",
         "openlmis",
-        "snowstorm"
+        "snowstorm",
+        "sovereign-cloud-stack"
       ]
     },
     {
@@ -179,7 +397,59 @@
         "runtime"
       ],
       "software_ids": [
-        "opencr"
+        "apache-fineract",
+        "opencr",
+        "sormas"
+      ]
+    },
+    {
+      "id": "glsl",
+      "label": "GLSL",
+      "category": "language",
+      "roles": [
+        "runtime"
+      ],
+      "software_ids": [
+        "gofr",
+        "ihris",
+        "llama-cpp"
+      ]
+    },
+    {
+      "id": "go",
+      "label": "Go",
+      "category": "language",
+      "roles": [
+        "runtime"
+      ],
+      "software_ids": [
+        "authentik",
+        "igrant-io",
+        "localai",
+        "open-policy-agent",
+        "sovereign-cloud-stack"
+      ]
+    },
+    {
+      "id": "go-template",
+      "label": "Go Template",
+      "category": "language",
+      "roles": [
+        "runtime"
+      ],
+      "software_ids": [
+        "igrant-io"
+      ]
+    },
+    {
+      "id": "groovy",
+      "label": "Groovy",
+      "category": "language",
+      "roles": [
+        "runtime"
+      ],
+      "software_ids": [
+        "cabolabs-ehrserver"
       ]
     },
     {
@@ -190,8 +460,21 @@
         "runtime"
       ],
       "software_ids": [
+        "apache-fineract",
+        "baserow",
+        "community-health-toolkit",
+        "cql-engine",
+        "fhir-bridge",
+        "geoserver",
+        "ihris",
+        "lhc-forms",
+        "llama-cpp",
         "medplum",
+        "msupply",
+        "open-concept-lab",
         "opencr",
+        "openfhir",
+        "openspp",
         "snowstorm"
       ]
     },
@@ -203,12 +486,25 @@
         "runtime"
       ],
       "software_ids": [
+        "apache-fineract",
         "apache-kafka",
+        "archie",
+        "cabolabs-ehrserver",
         "dhis2",
         "ehrbase",
+        "fhir-bridge",
+        "fhir-ig-publisher",
+        "flowable",
+        "geoserver",
         "hapi-fhir",
+        "joget",
         "keycloak",
-        "snowstorm"
+        "ohs-player",
+        "open-concept-lab",
+        "openfhir",
+        "snowstorm",
+        "sormas",
+        "x-road"
       ]
     },
     {
@@ -219,11 +515,112 @@
         "runtime"
       ],
       "software_ids": [
+        "archie",
+        "authentik",
+        "baserow",
+        "cabolabs-ehrserver",
+        "community-health-toolkit",
         "dhis2",
+        "fhir-ig-publisher",
+        "flowable",
+        "geoserver",
+        "gofr",
+        "ihris",
+        "joget",
+        "lhc-forms",
+        "localai",
+        "medblocks-ui",
         "medplum",
+        "msupply",
+        "ohs-player",
+        "open-concept-lab",
         "opencr",
         "openlmis",
-        "snowstorm"
+        "openspp",
+        "snowstorm",
+        "sormas"
+      ]
+    },
+    {
+      "id": "jinja",
+      "label": "Jinja",
+      "category": "language",
+      "roles": [
+        "runtime"
+      ],
+      "software_ids": [
+        "llama-cpp",
+        "sovereign-cloud-stack"
+      ]
+    },
+    {
+      "id": "kotlin",
+      "label": "Kotlin",
+      "category": "language",
+      "roles": [
+        "runtime"
+      ],
+      "software_ids": [
+        "cql-engine",
+        "localai",
+        "ohs-player"
+      ]
+    },
+    {
+      "id": "less",
+      "label": "Less",
+      "category": "language",
+      "roles": [
+        "runtime"
+      ],
+      "software_ids": [
+        "community-health-toolkit"
+      ]
+    },
+    {
+      "id": "makefile",
+      "label": "Makefile",
+      "category": "language",
+      "roles": [
+        "runtime"
+      ],
+      "software_ids": [
+        "igrant-io",
+        "localai",
+        "sovereign-cloud-stack"
+      ]
+    },
+    {
+      "id": "mdx",
+      "label": "MDX",
+      "category": "language",
+      "roles": [
+        "runtime"
+      ],
+      "software_ids": [
+        "medblocks-ui"
+      ]
+    },
+    {
+      "id": "metal",
+      "label": "Metal",
+      "category": "language",
+      "roles": [
+        "runtime"
+      ],
+      "software_ids": [
+        "llama-cpp"
+      ]
+    },
+    {
+      "id": "open-policy-agent",
+      "label": "Open Policy Agent",
+      "category": "language",
+      "roles": [
+        "runtime"
+      ],
+      "software_ids": [
+        "open-policy-agent"
       ]
     },
     {
@@ -235,6 +632,7 @@
       ],
       "software_ids": [
         "ehrbase",
+        "msupply",
         "openimis",
         "openlmis"
       ]
@@ -248,9 +646,58 @@
       ],
       "software_ids": [
         "apache-kafka",
+        "authentik",
+        "baserow",
+        "igrant-io",
+        "llama-cpp",
+        "localai",
+        "ohs-player",
+        "open-concept-lab",
         "openimis",
         "openlmis",
-        "snowstorm"
+        "openspp",
+        "prozorro-sale",
+        "qgis",
+        "snowstorm",
+        "sovereign-cloud-stack",
+        "vllm",
+        "x-road"
+      ]
+    },
+    {
+      "id": "r",
+      "label": "R",
+      "category": "language",
+      "roles": [
+        "runtime"
+      ],
+      "software_ids": [
+        "datashield"
+      ]
+    },
+    {
+      "id": "robotframework",
+      "label": "RobotFramework",
+      "category": "language",
+      "roles": [
+        "runtime"
+      ],
+      "software_ids": [
+        "fhir-bridge"
+      ]
+    },
+    {
+      "id": "rust",
+      "label": "Rust",
+      "category": "language",
+      "roles": [
+        "runtime"
+      ],
+      "software_ids": [
+        "authentik",
+        "ferroehr",
+        "msupply",
+        "vllm"
       ]
     },
     {
@@ -265,6 +712,29 @@
       ]
     },
     {
+      "id": "scheme",
+      "label": "Scheme",
+      "category": "language",
+      "roles": [
+        "runtime"
+      ],
+      "software_ids": [
+        "geoserver"
+      ]
+    },
+    {
+      "id": "scss",
+      "label": "SCSS",
+      "category": "language",
+      "roles": [
+        "runtime"
+      ],
+      "software_ids": [
+        "baserow",
+        "open-concept-lab"
+      ]
+    },
+    {
       "id": "shell",
       "label": "Shell",
       "category": "language",
@@ -272,9 +742,28 @@
         "runtime"
       ],
       "software_ids": [
+        "community-health-toolkit",
+        "igrant-io",
+        "llama-cpp",
+        "localai",
+        "open-concept-lab",
+        "openfhir",
         "openimis",
         "openlmis",
-        "snowstorm"
+        "snowstorm",
+        "vllm",
+        "x-road"
+      ]
+    },
+    {
+      "id": "svelte",
+      "label": "Svelte",
+      "category": "language",
+      "roles": [
+        "runtime"
+      ],
+      "software_ids": [
+        "llama-cpp"
       ]
     },
     {
@@ -286,8 +775,19 @@
         "runtime"
       ],
       "software_ids": [
+        "authentik",
+        "baserow",
+        "community-health-toolkit",
+        "cql-engine",
         "keycloak",
-        "medplum"
+        "lhc-forms",
+        "llama-cpp",
+        "localai",
+        "medblocks-ui",
+        "medplum",
+        "msupply",
+        "ohs-player",
+        "x-road"
       ]
     },
     {
@@ -298,7 +798,34 @@
         "runtime"
       ],
       "software_ids": [
-        "opencr"
+        "baserow",
+        "gofr",
+        "ihris",
+        "opencr",
+        "x-road"
+      ]
+    },
+    {
+      "id": "wgsl",
+      "label": "WGSL",
+      "category": "language",
+      "roles": [
+        "runtime"
+      ],
+      "software_ids": [
+        "llama-cpp"
+      ]
+    },
+    {
+      "id": "xslt",
+      "label": "XSLT",
+      "category": "language",
+      "roles": [
+        "runtime"
+      ],
+      "software_ids": [
+        "cabolabs-ehrserver",
+        "community-health-toolkit"
       ]
     },
     {
@@ -309,7 +836,15 @@
         "package-management"
       ],
       "software_ids": [
-        "medplum"
+        "authentik",
+        "community-health-toolkit",
+        "lhc-forms",
+        "medblocks-ui",
+        "medplum",
+        "msupply",
+        "ohs-player",
+        "open-concept-lab",
+        "sovereign-cloud-stack"
       ]
     },
     {
@@ -320,9 +855,17 @@
         "package-management"
       ],
       "software_ids": [
+        "authentik",
+        "geoserver",
+        "llama-cpp",
+        "open-concept-lab",
         "opencr",
         "openimis",
-        "snowstorm"
+        "openspp",
+        "prozorro-sale",
+        "qgis",
+        "snowstorm",
+        "vllm"
       ]
     },
     {
@@ -333,8 +876,12 @@
         "test"
       ],
       "software_ids": [
+        "authentik",
+        "llama-cpp",
         "openimis",
-        "snowstorm"
+        "prozorro-sale",
+        "snowstorm",
+        "vllm"
       ]
     }
   ]
