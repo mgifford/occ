@@ -168,6 +168,16 @@ release cap, issue/response metrics and the revised methodology remain.
 Remaining: issue/PR response sampling, contributor concentration/absence, evidence thresholds and the
 shared Atlas methodology agreement.
 
+### Stage 4b delivered (2026-12-08)
+
+- GitHub issue sampling records sample size, unanswered/comment-error counts, response proportion,
+  human first-response median and closure proportion.
+- Author comments and bot accounts are excluded; external trackers remain `not-measured`.
+- HAPI FHIR demonstrates the sample: four recent issues, 50% closure, 25% response proportion and a
+  6.53-hour median first human response, with 714 commits and 51 active weeks over 12 months.
+- Activity and response values are displayed but are not part of the legacy score.
+- No v2 score is published.
+
 ### Stage 4 — revised Community Health
 
 - Add the grouped measures, response sampling and CHAOSS-aligned revised methodology.

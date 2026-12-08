@@ -34,8 +34,9 @@ The panel now carries a machine-readable `quality` block alongside the score. It
 Nine repository signals are currently read: contributors, last commit, stars, forks, code of conduct,
 security file, accessibility file, documentation and release downloads. Release cadence is read from
 GitHub releases only where GitHub is the documented release channel; an external channel is named
-`not-measured`, not zero. Issue closure, issue response time and accessibility assessment remain
-unmeasured. When a repository fact cannot be read (for example the community profile is unavailable),
+`not-measured`, not zero. Issue closure and human first-response time are sampled for records whose
+authoritative tracker is GitHub Issues; external trackers are named not-measured. Accessibility
+assessment remains unmeasured. When a repository fact cannot be read (for example the community profile is unavailable),
 it is named as not measured in the coverage list and shown as `Unknown`.
 
 This follows the useful parts of the DPI Ecosystem Atlas approach: separate activity, community,
@@ -129,6 +130,19 @@ Commits over the previous twelve months and active weeks come from GitHub partic
 when available, with a capped commit sample as a fallback labelled `partial`. Lifetime contributors are
 shown separately. These activity measures are displayed but are not part of the legacy score.
 A high score is not an endorsement. A low score is not proof of abandonment; it may be missing metadata.
+
+## Issue and response sampling
+
+For records without an external tracker, the collector samples up to ten recently updated issues over
+a 12-month window. It fetches the first page of comments for each issue and reports:
+
+- sampled issues, unanswered issues and comment-collection errors;
+- human first-response time (median hours), excluding the issue author's own comments and bot accounts;
+- response proportion and lifetime closure within the sample;
+- whether the sample or comment page was capped.
+
+The sample is not a complete issue history. A response is not a resolution. Apache Kafka declares
+Apache Jira as authoritative, so its GitHub issue sample is not used.
 
 ## Method
 

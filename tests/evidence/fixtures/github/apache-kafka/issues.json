@@ -1,0 +1,4 @@
+[
+  {"number": 101, "state": "closed", "created_at": "2026-01-01T00:00:00Z", "user": {"login": "alice", "type": "User"}},
+  {"number": 102, "state": "open", "created_at": "2026-01-02T00:00:00Z", "user": {"login": "bob", "type": "User"}}
+]

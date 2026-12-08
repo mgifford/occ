@@ -72,6 +72,9 @@ class RouteOpener:
 
 def kafka_opener():
     return RouteOpener({
+        '/issues/101/comments': FakeResponse(200, fixture('comments-101.json')),
+        '/issues/102/comments': FakeResponse(200, fixture('comments-102.json')),
+        '/issues': FakeResponse(200, fixture('issues.json')),
         '/contributors': FakeResponse(200, fixture('contributors.json'),
                                       {'Link': '<https://api.github.com/x?page=3>; rel="last"'}),
         '/commits': FakeResponse(200, fixture('commits.json')),
@@ -235,6 +238,13 @@ class KafkaFixtureTests(unittest.TestCase):
         participation = self.client.participation(self.identity)
         self.assertEqual(participation['value']['commits_12m'], 8)
         self.assertEqual(participation['value']['active_weeks'], 2)
+        issues = self.client.issues_sample(self.identity, '2025-12-08', sample=10)
+        self.assertEqual(issues['value']['sampled'], 2)
+        self.assertEqual(issues['value']['responded'], 1)
+        self.assertEqual(issues['value']['unanswered'], 1)
+        self.assertEqual(issues['value']['median_first_response_hours'], 5)
+        self.assertEqual(issues['value']['response_proportion'], 0.5)
+        self.assertEqual(issues['value']['bots_excluded'], 2)
 
     def test_contributors_and_languages(self):
         contributors = self.client.contributors(self.identity)

@@ -2,7 +2,7 @@
   "manifest": {
     "schema_version": "1.0",
     "snapshot": "2026-12-08",
-    "data_fingerprint": "3d64d8d2634d",
+    "data_fingerprint": "b4da62b53de0",
     "generated_from": [
       "data/blocks.json",
       "data/journeys.json",
@@ -3087,7 +3087,7 @@
       "health": {
         "score": 55,
         "band": "moderate",
-        "checked_at": "2026-12-05",
+        "checked_at": "2026-12-08",
         "reason": null
       }
     },
@@ -7888,7 +7888,7 @@
       "health": {
         "score": 55,
         "band": "moderate",
-        "checked_at": "2026-12-05",
+        "checked_at": "2026-12-08",
         "reason": null
       }
     },

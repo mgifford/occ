@@ -162,6 +162,96 @@ class GitHubClient:
                            error_code=result.error_code)
 
 
+
+    def issues_sample(self, identity, since, sample=10):
+        """Sample recent issues and compute human first-response/closure measures.
+
+        The sample is updated-descending within the window. PRs are excluded, the
+        issue author's own comments are excluded, and bot accounts are excluded.
+        """
+        issues_url = (f"{API}/repos/{identity['full_name']}/issues?"
+                      f"state=all&sort=updated&direction=desc&since={since}T00:00:00Z&per_page={max(sample * 2, 20)}")
+        result = self._request(None, issues_url)
+        value = None
+        if result.state in ('measured', 'cached') and isinstance(result.data, list):
+            issues = [issue for issue in result.data if not issue.get('pull_request')][:sample]
+            capped = len([issue for issue in result.data if not issue.get('pull_request')]) >= sample
+            response_hours = []
+            responded = 0
+            closed = 0
+            unanswered = 0
+            bots = 0
+            comment_errors = 0
+            comments_capped = False
+            for issue in issues:
+                if issue.get('state') == 'closed':
+                    closed += 1
+                number = issue.get('number')
+                if not number:
+                    continue
+                comments_url = f"{API}/repos/{identity['full_name']}/issues/{number}/comments?per_page=100"
+                comments = self._request(None, comments_url)
+                if comments.state not in ('measured', 'cached') or not isinstance(comments.data, list):
+                    unanswered += 1
+                    comment_errors += 1
+                    continue
+                if len(comments.data) >= 100:
+                    comments_capped = True
+                author = ((issue.get('user') or {}).get('login') or '').lower()
+                first = None
+                for comment in comments.data:
+                    user = comment.get('user') or {}
+                    login = (user.get('login') or '').lower()
+                    if login == author:
+                        continue
+                    if user.get('type') == 'Bot' or login.endswith('[bot]') or login in {
+                            'dependabot', 'renovate', 'github-actions', 'codecov', 'sonarcloud'}:
+                        bots += 1
+                        continue
+                    first = comment.get('created_at')
+                    break
+                if first and issue.get('created_at'):
+                    try:
+                        from datetime import datetime, timezone
+                        start = datetime.fromisoformat(issue['created_at'].replace('Z', '+00:00'))
+                        end = datetime.fromisoformat(first.replace('Z', '+00:00'))
+                        response_hours.append(max(0, (end - start).total_seconds() / 3600))
+                        responded += 1
+                    except ValueError:
+                        pass
+                if not first:
+                    unanswered += 1
+            response_hours.sort()
+            median = None
+            if response_hours:
+                middle = len(response_hours) // 2
+                median = round(response_hours[middle], 2) if len(response_hours) % 2 else round(
+                    (response_hours[middle - 1] + response_hours[middle]) / 2, 2)
+            value = {
+                'sampled': len(issues),
+                'candidate_issues': len([issue for issue in result.data if not issue.get('pull_request')]),
+                'capped': capped,
+                'responded': responded,
+                'unanswered': unanswered,
+                'response_proportion': round(responded / len(issues), 3) if issues else None,
+                'median_first_response_hours': median,
+                'closed': closed,
+                'closure_proportion': round(closed / len(issues), 3) if issues else None,
+                'bots_excluded': bots,
+                'comment_errors': comment_errors,
+                'comments_capped': comments_capped,
+                'window_start': since,
+            }
+        state = result.state
+        error_code = result.error_code
+        if value is not None and comment_errors:
+            state = 'partial'
+            error_code = 'comment-collection-error'
+        return observation_dict(value, state, issues_url, 'GET issues + comments',
+                           observed_at=result.attempted_at if value is not None else None,
+                           attempted_at=result.attempted_at, http_status=result.status,
+                           error_code=error_code)
+
     def participation(self, identity):
         url = f"{API}/repos/{identity['full_name']}/stats/participation"
         result = self._request(None, url)
