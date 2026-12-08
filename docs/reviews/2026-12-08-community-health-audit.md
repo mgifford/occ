@@ -206,8 +206,8 @@ Remaining: PR review/acceptance sampling, published v2 thresholds and scoring.
 
 ### Stage 5 delivered (2026-12-08, first batch)
 
-- `data/software-technical.json` and its schema now exist; all 47 records are present, 46 explicitly
-  `not-measured` and Apache Kafka measured/partial.
+- `data/software-technical.json` and its schema now exist; all 47 records are present, 41 explicitly
+  `not-measured` and six measured/partial (Kafka, DHIS2, HAPI FHIR, Keycloak, OpenCR, Snowstorm).
 - GitHub language bytes and percentages, a bounded manifest list, build/deployment signals and documented
   standards are recorded with provenance.
 - `api/software-technical.json` and `api/technologies.json` expose the data.

@@ -1,7 +1,7 @@
 # Technical Profile
 
-Status: first measured batch, 2026-12-08. One of 47 software records has a measured or partial profile;
-the rest are explicitly `not-measured`.
+Status: first measured batch, 2026-12-08. Six of 47 software records have a measured or partial profile;
+the other 41 are explicitly `not-measured`.
 
 ## What it is
 
@@ -44,6 +44,12 @@ The collector never executes upstream software, installs dependencies, resolves 
 whole repository. Bounded, tested rules map known dependency names to technology ids. Unknown names are
 left out rather than guessed.
 
+## Scheduled refresh
+
+`.github/workflows/snapshot.yml` runs the technical collector monthly with the workflow `GITHUB_TOKEN` and
+opens a review PR. The monthly run is a full bounded refresh; `--software` remains the targeted path when
+a repository revision or manifest changes between runs.
+
 ## Commands
 
 ```zsh
@@ -57,7 +63,8 @@ python3 tools/build.py
 ## Current limits
 
 - GitHub languages are byte estimates, not runtime or deployment evidence.
-- Only one record (Apache Kafka) has a collected profile; the others are `not-measured`.
+- Six records have collected profiles (Apache Kafka, DHIS2, HAPI FHIR, Keycloak, OpenCR, Snowstorm); the
+  other 41 are `not-measured`.
 - GitHub's unauthenticated rate limit can leave individual manifest observations `rate-limited`; the
   observation is retained, not converted to absence.
 - Manifest absence is not proof of absence of a technology.
@@ -68,8 +75,8 @@ python3 tools/build.py
 ## Apache Kafka
 
 The current profile records Java, Scala and Python language bytes, Gradle as the build tool, and Kafka
-client and Kafka Streams dependencies from `build.gradle`. Coverage is `partial`; the manifest scan was
-rate-limited for several paths.
+client and Kafka Streams dependencies from `build.gradle`. Coverage is `partial`; some manifest paths were
+rate-limited.
 
 Kafka is an event-streaming substrate. This profile does not demonstrate openEHR, FHIR, consent,
 clinical terminology or clinical semantics.

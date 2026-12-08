@@ -34,8 +34,8 @@
     "software_technical": {
       "snapshot": "2026-12-08",
       "items": 47,
-      "measured_or_partial": 1,
-      "not_measured": 46
+      "measured_or_partial": 6,
+      "not_measured": 41
     },
     "software_repositories": {
       "snapshot": "2026-12-08",

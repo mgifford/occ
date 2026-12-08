@@ -364,7 +364,7 @@ def main():
             technologies = {}
             for repo in repos:
                 for item in repo['technologies']:
-                    technologies[(item['id'], item['technical_role'])] = item
+                    technologies[(item['id'], item['technical_role'], item['scope']['repository_id'])] = item
             deployment = sorted({t['id'] for t in technologies.values() if t['category'] == 'deployment'})
             by_id[record['id']] = {
                 'software_id': record['id'],

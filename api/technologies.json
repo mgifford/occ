@@ -15,6 +15,94 @@
       ]
     },
     {
+      "id": "maven",
+      "label": "Maven",
+      "category": "build",
+      "roles": [
+        "build"
+      ],
+      "software_ids": [
+        "hapi-fhir",
+        "keycloak",
+        "snowstorm"
+      ]
+    },
+    {
+      "id": "postgresql-client",
+      "label": "PostgreSQL client",
+      "category": "database",
+      "roles": [
+        "runtime"
+      ],
+      "software_ids": [
+        "hapi-fhir",
+        "keycloak"
+      ]
+    },
+    {
+      "id": "docker",
+      "label": "Docker",
+      "category": "deployment",
+      "roles": [
+        "deployment"
+      ],
+      "software_ids": [
+        "snowstorm"
+      ]
+    },
+    {
+      "id": "docker-compose",
+      "label": "Docker Compose",
+      "category": "deployment",
+      "roles": [
+        "deployment"
+      ],
+      "software_ids": [
+        "dhis2",
+        "opencr",
+        "snowstorm"
+      ]
+    },
+    {
+      "id": "github-actions",
+      "label": "GitHub Actions",
+      "category": "deployment",
+      "roles": [
+        "deployment"
+      ],
+      "software_ids": [
+        "dhis2",
+        "hapi-fhir",
+        "keycloak",
+        "opencr",
+        "snowstorm"
+      ]
+    },
+    {
+      "id": "spring-boot",
+      "label": "Spring Boot",
+      "category": "framework",
+      "roles": [
+        "runtime"
+      ],
+      "software_ids": [
+        "hapi-fhir",
+        "snowstorm"
+      ]
+    },
+    {
+      "id": "hapi-fhir",
+      "label": "HAPI FHIR",
+      "category": "integration",
+      "roles": [
+        "runtime"
+      ],
+      "software_ids": [
+        "hapi-fhir",
+        "snowstorm"
+      ]
+    },
+    {
       "id": "kafka-client",
       "label": "Kafka client",
       "category": "integration",
@@ -37,6 +125,40 @@
       ]
     },
     {
+      "id": "dockerfile",
+      "label": "Dockerfile",
+      "category": "language",
+      "roles": [
+        "runtime"
+      ],
+      "software_ids": [
+        "snowstorm"
+      ]
+    },
+    {
+      "id": "gherkin",
+      "label": "Gherkin",
+      "category": "language",
+      "roles": [
+        "runtime"
+      ],
+      "software_ids": [
+        "opencr"
+      ]
+    },
+    {
+      "id": "html",
+      "label": "HTML",
+      "category": "language",
+      "roles": [
+        "runtime"
+      ],
+      "software_ids": [
+        "opencr",
+        "snowstorm"
+      ]
+    },
+    {
       "id": "java",
       "label": "Java",
       "category": "language",
@@ -44,7 +166,24 @@
         "runtime"
       ],
       "software_ids": [
-        "apache-kafka"
+        "apache-kafka",
+        "dhis2",
+        "hapi-fhir",
+        "keycloak",
+        "snowstorm"
+      ]
+    },
+    {
+      "id": "javascript",
+      "label": "JavaScript",
+      "category": "language",
+      "roles": [
+        "runtime"
+      ],
+      "software_ids": [
+        "dhis2",
+        "opencr",
+        "snowstorm"
       ]
     },
     {
@@ -55,7 +194,8 @@
         "runtime"
       ],
       "software_ids": [
-        "apache-kafka"
+        "apache-kafka",
+        "snowstorm"
       ]
     },
     {
@@ -67,6 +207,62 @@
       ],
       "software_ids": [
         "apache-kafka"
+      ]
+    },
+    {
+      "id": "shell",
+      "label": "Shell",
+      "category": "language",
+      "roles": [
+        "runtime"
+      ],
+      "software_ids": [
+        "snowstorm"
+      ]
+    },
+    {
+      "id": "typescript",
+      "label": "TypeScript",
+      "category": "language",
+      "roles": [
+        "runtime"
+      ],
+      "software_ids": [
+        "keycloak"
+      ]
+    },
+    {
+      "id": "vue",
+      "label": "Vue",
+      "category": "language",
+      "roles": [
+        "runtime"
+      ],
+      "software_ids": [
+        "opencr"
+      ]
+    },
+    {
+      "id": "pypi",
+      "label": "Python package",
+      "category": "package-ecosystem",
+      "roles": [
+        "package-management"
+      ],
+      "software_ids": [
+        "opencr",
+        "snowstorm"
+      ]
+    },
+    {
+      "id": "pytest",
+      "label": "pytest",
+      "category": "testing",
+      "roles": [
+        "test"
+      ],
+      "software_ids": [
+        "snowstorm"
       ]
     }
   ]

@@ -58,7 +58,7 @@ quality and sortable-table work.
 | JSON Schemas | 138 documents across 10 published schemas validate in CI |
 | Evidence primitives | 35 fixture-driven tests: Kafka, HTTP 202/403/404/429/500, retries, identity, verified zero/False and retention |
 | Live deployment | Worker fingerprint matches the live API; version 0.3.0, 19 tools, 15 resources, technical and collection-status resources, OHS field |
-| Technical Profile | Apache Kafka measured/partial; 46 records explicitly not-measured; language and technology filters |
+| Technical Profile | Six records measured/partial; 41 explicitly not-measured; language and technology filters |
 | Health snapshot | 44 of 47 scored; 47 records with coverage/provenance; release cadence and capped commit activity are observations; external channels/trackers are not zero; 11 registered DPGs |
 | Glossary | 58 entries; first-use AQL architecture guard passes |
 | Assessments | 5 proposed tests, all not tested; acceptance criteria required |
