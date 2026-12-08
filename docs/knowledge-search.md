@@ -140,6 +140,7 @@ Static (GitHub Pages):
 - `/api/software-technical.json`
 - `/api/technologies.json`
 - `/api/collection-status.json`
+- `/api/community-health-v2-preview.json`
 - `/api/related.json`
 - `/api/search-index.json`
 - `/api/knowledge.json`

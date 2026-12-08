@@ -49,6 +49,11 @@ score.
 Validity, freshness and latest-attempt status are separate fields. A stale value is still evidence; a
 failed attempt is not a zero.
 
+## Preview endpoint
+
+`api/community-health-v2-preview.json` publishes the v2 evidence dimensions per software record with
+`status: preview-not-scored`. It deliberately contains no composite score or ranking.
+
 ## Current implementation status
 
 - The health collector already stores per-metric observations and retains measured values through
