@@ -817,7 +817,7 @@ def health_row(h):
         f'<td>{link(h["metrics"]["code_of_conduct"], "Yes") if h["metrics"].get("code_of_conduct") else "—"}</td>'
         f'<td>{"Yes" if h["metrics"].get("has_docs") else "—"}</td>'
         f'<td>{link(DPG_BY_ID[h["software_id"]]["dpg_url"], "Yes") if dpg_status == "registered" else ("—" if dpg_status == "not-found" else "Unknown")}</td>'
-        f'<td>{link(h["metrics"]["homepage"], "Visit") if h["metrics"].get("homepage") else "—"}</td></tr>')
+        f'<td>{link((SOFTWARE_BY_ID.get(h["software_id"], {}).get("homepage") or h["metrics"].get("homepage")), "Visit") if (SOFTWARE_BY_ID.get(h["software_id"], {}).get("homepage") or h["metrics"].get("homepage")) else "—"}</td></tr>')
 
 health_rows = ''.join(health_row(h) for h in health_sorted)
 health_headers = (
