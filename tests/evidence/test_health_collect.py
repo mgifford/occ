@@ -47,8 +47,11 @@ class FakeClient:
     def community_profile(self, identity):
         return obs('https://github.com/apache/.github/blob/main/CODE_OF_CONDUCT.md', key='coc')
 
-    def releases(self, identity):
-        return obs({'downloads': 0, 'assets': 0, 'releases': 1}, key='releases')
+    def releases(self, identity, as_of=None):
+        return obs({'downloads': 0, 'assets': 0, 'releases': 1, 'count_12m': 0}, key='releases')
+
+    def commits_since(self, identity, since, cap=100):
+        return obs({'sampled_commits': 1, 'capped': False, 'active_weeks_sampled': 1, 'latest': '2026-12-08'}, key='commits')
 
     def root_and_github_files(self, identity):
         root = self.root if isinstance(self.root, dict) else obs(self.root, key='root')

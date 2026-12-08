@@ -113,9 +113,9 @@ def merge_observation(previous, incoming, as_of=None,
     if (previous.get('repository_id') and incoming.get('repository_id')
             and previous['repository_id'] != incoming['repository_id']):
         return incoming
-    if incoming.get('state') in (MEASURED, CACHED):
+    if incoming.get('state') in (MEASURED, CACHED, PARTIAL) and incoming.get('value') is not None:
         return incoming
-    if previous.get('state') not in (MEASURED, CACHED) or previous.get('observed_at') is None:
+    if previous.get('state') not in (MEASURED, CACHED, PARTIAL) or previous.get('observed_at') is None:
         return incoming
     merged = dict(previous)
     merged['freshness'] = freshness_for(previous.get('observed_at'), as_of, stale_after_days)

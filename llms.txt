@@ -90,6 +90,7 @@ JSON:
 - [Heading anchors](docs/anchor-links.md): Stable section fragments and accessible permalinks.
 - [Knowledge search, relationships and API](docs/knowledge-search.md): Shared lexical search, controlled vocabulary, typed graph and static API.
 - [OCC MCP server](workers/occ-mcp/README.md): Read-only Cloudflare Worker (Streamable HTTP) over the public JSON; deploy and Inspector instructions.
+- [Community Health methodology v2 draft](docs/software/community-health-methodology-v2.md): Draft measures, evidence states and publication thresholds; no v2 score is published.
 - [Technical profile](docs/software/technical-profile.md): Bounded language, manifest and deployment observations with provenance, filters and limits.
 - [Health snapshot](docs/software/health-snapshot.md): Contributors, last commit, code of conduct and docs, with coverage, provenance, scoring method and limits; licence is recorded in the software record, not scored.
 - [Licence backlog](docs/software/licence-backlog.md): Dated evidence for the seven records still unknown.

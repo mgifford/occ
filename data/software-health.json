@@ -135,6 +135,7 @@
         "forks": 16804,
         "release_downloads": 0,
         "release_assets": 0,
+        "releases_12m": null,
         "has_docs": true,
         "docs_url": null,
         "homepage": "https://github.com/apache/kafka",
@@ -145,22 +146,45 @@
       "band": "strong",
       "repository_id": "github:apache/kafka",
       "observations": {
+        "commits_12m": {
+          "value": null,
+          "state": "rate-limited",
+          "observed_at": null,
+          "attempted_at": "2026-12-08T13:26:36+00:00",
+          "source_url": "https://api.github.com/repos/apache/kafka/commits?since=2025-12-08T00:00:00Z&per_page=100",
+          "method": "GET commits?since=2025-12-08&per_page=100",
+          "http_status": 403,
+          "error_code": "rate-limited",
+          "repository_id": "github:apache/kafka"
+        },
         "community_profile": {
           "value": "https://github.com/apache/.github/blob/main/.github/CODE_OF_CONDUCT.md",
           "state": "measured",
-          "observed_at": "2026-12-08T12:44:18+00:00",
-          "attempted_at": "2026-12-08T12:44:18+00:00",
+          "observed_at": "2026-12-08T13:26:13+00:00",
+          "attempted_at": "2026-12-08T13:26:13+00:00",
           "source_url": "https://api.github.com/repos/apache/kafka/community/profile",
           "method": "GET community/profile",
           "http_status": 200,
           "error_code": null,
-          "repository_id": "github:apache/kafka"
+          "repository_id": "github:apache/kafka",
+          "freshness": "current",
+          "last_attempt": {
+            "value": null,
+            "state": "rate-limited",
+            "observed_at": null,
+            "attempted_at": "2026-12-08T13:26:28+00:00",
+            "source_url": "https://api.github.com/repos/apache/kafka/community/profile",
+            "method": "GET community/profile",
+            "http_status": 403,
+            "error_code": "rate-limited",
+            "repository_id": "github:apache/kafka"
+          }
         },
         "contributors": {
           "value": 1830,
           "state": "measured",
-          "observed_at": "2026-12-08T12:44:17+00:00",
-          "attempted_at": "2026-12-08T12:44:17+00:00",
+          "observed_at": "2026-12-08T13:26:24+00:00",
+          "attempted_at": "2026-12-08T13:26:24+00:00",
           "source_url": "https://api.github.com/repos/apache/kafka/contributors?per_page=1&anon=1",
           "method": "GET contributors?per_page=1&anon=1",
           "http_status": 200,
@@ -177,39 +201,93 @@
             "workflows"
           ],
           "state": "measured",
-          "observed_at": "2026-12-08T12:44:19+00:00",
-          "attempted_at": "2026-12-08T12:44:19+00:00",
+          "observed_at": "2026-12-08T13:26:15+00:00",
+          "attempted_at": "2026-12-08T13:26:15+00:00",
           "source_url": "https://api.github.com/repos/apache/kafka/contents/.github",
           "method": "GET contents/.github",
           "http_status": 200,
           "error_code": null,
+          "repository_id": "github:apache/kafka",
+          "freshness": "current",
+          "last_attempt": {
+            "value": null,
+            "state": "rate-limited",
+            "observed_at": null,
+            "attempted_at": "2026-12-08T13:26:44+00:00",
+            "source_url": "https://api.github.com/repos/apache/kafka/contents/.github",
+            "method": "GET contents/.github",
+            "http_status": 403,
+            "error_code": "rate-limited",
+            "repository_id": "github:apache/kafka"
+          }
+        },
+        "issue_tracker": {
+          "value": {
+            "name": "Apache Jira",
+            "type": "external"
+          },
+          "state": "not-measured",
+          "observed_at": null,
+          "attempted_at": "2026-12-08",
+          "source_url": "https://issues.apache.org/jira/projects/KAFKA",
+          "method": "authoritative external tracker",
+          "http_status": null,
+          "error_code": "external-tracker",
           "repository_id": "github:apache/kafka"
         },
         "last_commit": {
           "value": "2026-12-08T09:28:56Z",
           "state": "measured",
-          "observed_at": "2026-12-08T12:44:17+00:00",
-          "attempted_at": "2026-12-08T12:44:17+00:00",
+          "observed_at": "2026-12-08T13:26:24+00:00",
+          "attempted_at": "2026-12-08T13:26:24+00:00",
           "source_url": "https://api.github.com/repos/apache/kafka/commits?per_page=1",
           "method": "GET commits?per_page=1",
           "http_status": 200,
           "error_code": null,
           "repository_id": "github:apache/kafka"
         },
+        "release_channel": {
+          "value": {
+            "name": "Apache Kafka downloads",
+            "type": "external"
+          },
+          "state": "not-measured",
+          "observed_at": null,
+          "attempted_at": "2026-12-08",
+          "source_url": "https://kafka.apache.org/downloads",
+          "method": "external release channel",
+          "http_status": null,
+          "error_code": "external-release-channel",
+          "repository_id": "github:apache/kafka"
+        },
         "releases": {
           "value": {
             "downloads": 0,
             "assets": 0,
-            "releases": 0
+            "releases": 0,
+            "count_12m": 0,
+            "latest_published": null
           },
           "state": "measured",
-          "observed_at": "2026-12-08T12:44:19+00:00",
-          "attempted_at": "2026-12-08T12:44:19+00:00",
+          "observed_at": "2026-12-08T13:26:13+00:00",
+          "attempted_at": "2026-12-08T13:26:13+00:00",
           "source_url": "https://api.github.com/repos/apache/kafka/releases?per_page=10",
           "method": "GET releases?per_page=10",
           "http_status": 200,
           "error_code": null,
-          "repository_id": "github:apache/kafka"
+          "repository_id": "github:apache/kafka",
+          "freshness": "current",
+          "last_attempt": {
+            "value": null,
+            "state": "rate-limited",
+            "observed_at": null,
+            "attempted_at": "2026-12-08T13:26:32+00:00",
+            "source_url": "https://api.github.com/repos/apache/kafka/releases?per_page=10",
+            "method": "GET releases?per_page=10",
+            "http_status": 403,
+            "error_code": "rate-limited",
+            "repository_id": "github:apache/kafka"
+          }
         },
         "repository": {
           "value": {
@@ -281,7 +359,7 @@
             "deployments_url": "https://api.github.com/repos/apache/kafka/deployments",
             "created_at": "2011-08-15T18:06:16Z",
             "updated_at": "2026-12-08T11:28:00Z",
-            "pushed_at": "2026-12-08T09:28:57Z",
+            "pushed_at": "2026-12-08T13:01:21Z",
             "git_url": "git://github.com/apache/kafka.git",
             "ssh_url": "git@github.com:apache/kafka.git",
             "clone_url": "https://github.com/apache/kafka.git",
@@ -301,7 +379,7 @@
             "mirror_url": null,
             "archived": false,
             "disabled": false,
-            "open_issues_count": 742,
+            "open_issues_count": 743,
             "license": {
               "key": "apache-2.0",
               "name": "Apache License 2.0",
@@ -322,7 +400,7 @@
             ],
             "visibility": "public",
             "forks": 16804,
-            "open_issues": 742,
+            "open_issues": 743,
             "watchers": 34463,
             "default_branch": "trunk",
             "temp_clone_token": null,
@@ -352,8 +430,8 @@
             "subscribers_count": 1068
           },
           "state": "measured",
-          "observed_at": "2026-12-08T12:44:16+00:00",
-          "attempted_at": "2026-12-08T12:44:16+00:00",
+          "observed_at": "2026-12-08T13:26:24+00:00",
+          "attempted_at": "2026-12-08T13:26:24+00:00",
           "source_url": "https://api.github.com/repos/apache/kafka",
           "method": "GET /repos/apache/kafka",
           "http_status": 200,
@@ -417,13 +495,25 @@
             "wrapper.gradle"
           ],
           "state": "measured",
-          "observed_at": "2026-12-08T12:44:19+00:00",
-          "attempted_at": "2026-12-08T12:44:19+00:00",
+          "observed_at": "2026-12-08T13:26:14+00:00",
+          "attempted_at": "2026-12-08T13:26:14+00:00",
           "source_url": "https://api.github.com/repos/apache/kafka/contents",
           "method": "GET contents",
           "http_status": 200,
           "error_code": null,
-          "repository_id": "github:apache/kafka"
+          "repository_id": "github:apache/kafka",
+          "freshness": "current",
+          "last_attempt": {
+            "value": null,
+            "state": "rate-limited",
+            "observed_at": null,
+            "attempted_at": "2026-12-08T13:26:40+00:00",
+            "source_url": "https://api.github.com/repos/apache/kafka/contents",
+            "method": "GET contents",
+            "http_status": 403,
+            "error_code": "rate-limited",
+            "repository_id": "github:apache/kafka"
+          }
         }
       },
       "quality": {
