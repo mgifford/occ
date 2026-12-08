@@ -14,7 +14,7 @@
   ],
   "retained_after_failure": [],
   "failed": [],
-  "rate_limited": true,
+  "rate_limited": false,
   "workers": 6,
   "complete": true
 }

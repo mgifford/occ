@@ -8,7 +8,7 @@
       "items": 47,
       "scored": 44,
       "retained_after_failure": 0,
-      "retained_metrics": 4,
+      "retained_metrics": 0,
       "failed": 3,
       "last_run": {
         "generated_at": "2026-12-08",
@@ -26,7 +26,7 @@
         ],
         "retained_after_failure": [],
         "failed": [],
-        "rate_limited": true,
+        "rate_limited": false,
         "workers": 6,
         "complete": true
       }

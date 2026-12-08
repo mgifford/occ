@@ -222,7 +222,15 @@ def collect(s, checked, previous=None):
             'community_profile': CLIENT.community_profile(identity),
             'releases': CLIENT.releases(identity, as_of=checked),
             'commits_12m': CLIENT.commits_since(identity, (date.fromisoformat(checked) - timedelta(days=365)).isoformat()),
+            'participation': CLIENT.participation(identity),
         }
+        participation = actual['participation']
+        if observation_value(actual, 'participation') is not None:
+            p = actual['participation']
+            actual['commits_12m'] = observation(
+                p['value'], 'measured', p['source_url'], 'GET stats/participation',
+                observed_at=p['observed_at'], attempted_at=p['attempted_at'],
+                http_status=p.get('http_status'), repository_id=identity['id']).to_dict()
         root, dot = CLIENT.root_and_github_files(identity)
         actual['root_contents'] = root
         actual['github_contents'] = dot

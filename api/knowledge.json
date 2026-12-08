@@ -2,7 +2,7 @@
   "manifest": {
     "schema_version": "1.0",
     "snapshot": "2026-12-08",
-    "data_fingerprint": "f8267e60ef91",
+    "data_fingerprint": "3d64d8d2634d",
     "generated_from": [
       "data/blocks.json",
       "data/journeys.json",

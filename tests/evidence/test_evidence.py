@@ -77,6 +77,7 @@ def kafka_opener():
         '/commits': FakeResponse(200, fixture('commits.json')),
         '/releases': FakeResponse(200, fixture('releases.json')),
         '/languages': FakeResponse(200, fixture('languages.json')),
+        '/stats/participation': FakeResponse(200, fixture('participation.json')),
         '/contents/.github': FakeResponse(404, {'message': 'not found'}),
         '/contents': FakeResponse(200, fixture('contents-root.json')),
         '/repos/apache/kafka': FakeResponse(200, fixture('repository.json')),
@@ -231,6 +232,9 @@ class KafkaFixtureTests(unittest.TestCase):
         self.assertEqual(commits['value']['sampled_commits'], 1)
         self.assertFalse(commits['value']['capped'])
         self.assertEqual(commits['value']['active_weeks_sampled'], 1)
+        participation = self.client.participation(self.identity)
+        self.assertEqual(participation['value']['commits_12m'], 8)
+        self.assertEqual(participation['value']['active_weeks'], 2)
 
     def test_contributors_and_languages(self):
         contributors = self.client.contributors(self.identity)
