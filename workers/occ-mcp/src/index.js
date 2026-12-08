@@ -8,7 +8,7 @@ const PROTOCOL = '2025-06-18';
 const BASE = 'https://mgifford.github.io/occ/';
 const DATA = BASE + 'data/';
 const API = BASE + 'api/';
-const SERVER = { name: 'occ-knowledge', version: '0.2.0' };
+const SERVER = { name: 'occ-knowledge', version: '0.3.0' };
 const CORS = {
   'Access-Control-Allow-Origin': '*',
   'Access-Control-Allow-Methods': 'GET, POST, OPTIONS',
@@ -92,6 +92,29 @@ const TOOLS = [
     description: 'List Digital Public Good registry matches, optionally filtered by status. Not found does not prove non-registration.',
     annotations: READ_ONLY,
     inputSchema: { type: 'object', properties: { status: { type: 'string', enum: ['registered', 'not-found', 'unknown'] } } } },
+  { name: 'get_technical_profile', title: 'Get Technical Profile',
+    description: 'Get bounded language, manifest, build and deployment observations for one software record. Not a runtime, security or conformance assessment.',
+    annotations: READ_ONLY,
+    inputSchema: { type: 'object', properties: { software_id: { type: 'string' } }, required: ['software_id'] } },
+  { name: 'list_technologies', title: 'List detected technologies',
+    description: 'List technology identifiers detected in measured Technical Profiles, optionally filtered by category.',
+    annotations: READ_ONLY,
+    inputSchema: { type: 'object', properties: { category: { type: 'string' } } } },
+  { name: 'find_software_by_technology', title: 'Find software by technology',
+    description: 'Find software records whose measured Technical Profile includes a technology id. Absence is not proof of non-use.',
+    annotations: READ_ONLY,
+    inputSchema: { type: 'object', properties: {
+      technology: { type: 'string' },
+      category: { type: 'string' } }, required: ['technology'] } },
+  { name: 'compare_software', title: 'Compare software',
+    description: 'Compare two to five software records across licence, health, DPG/OHS status, capabilities and Technical Profile coverage. Does not rank clinical suitability.',
+    annotations: READ_ONLY,
+    inputSchema: { type: 'object', properties: {
+      ids: { type: 'array', items: { type: 'string' }, minItems: 2, maxItems: 5 } }, required: ['ids'] } },
+  { name: 'get_collection_status', title: 'Get collection status',
+    description: 'Get coverage, snapshot dates and last collection attempt for the health, technical and repository datasets.',
+    annotations: READ_ONLY,
+    inputSchema: { type: 'object', properties: {} } },
 ];
 const RESOURCES = {
   'occ://catalogue': { path: 'data/catalogue.json', name: 'OCC catalogue', description: 'Blocks, software, requirements and foundation metadata.', url: BASE + 'data/catalogue.json' },
@@ -105,6 +128,9 @@ const RESOURCES = {
   'occ://software-health': { path: 'data/software-health.json', name: 'Health snapshot', description: 'GitHub health signals for software records.', url: BASE + 'data/software-health.json' },
   'occ://ohs-status': { path: 'data/ohs-status.json', name: 'Open Health Stack status', description: 'Software from the Open Health Stack Foundation (OHS) and its AI Commons pillar (AIC), with the foundation tools not in the catalogue.', url: BASE + 'data/ohs-status.json' },
   'occ://dpg-status': { path: 'data/dpg-status.json', name: 'DPG registry status', description: 'Third-party Digital Public Good match status.', url: BASE + 'data/dpg-status.json' },
+  'occ://software-technical': { path: 'data/software-technical.json', name: 'Technical Profiles', description: 'Bounded language, manifest, build and deployment observations with provenance.', url: BASE + 'data/software-technical.json' },
+  'occ://technologies': { path: 'api/technologies.json', name: 'Technology index', description: 'Detected technology identifiers and the software records that use them.', url: BASE + 'api/technologies.json' },
+  'occ://collection-status': { path: 'api/collection-status.json', name: 'Collection status', description: 'Coverage, snapshot dates and last collection attempt for health, technical and repository datasets.', url: BASE + 'api/collection-status.json' },
   'occ://summary': { path: null, name: 'OCC summary', description: 'Counts and foundation summary.', url: BASE + 'api/summary.json' },
 };
 
@@ -232,6 +258,58 @@ async function call(name, args = {}) {
   if (name === 'list_dpg') {
     const d = await load('dpg-status.json');
     return (d.items || []).filter(x => !args.status || x.status === args.status);
+  }
+  if (name === 'get_technical_profile') {
+    const technical = await load('software-technical.json');
+    const item = (technical.items || []).find(x => x.software_id === args.software_id);
+    if (!item) throw new Error('unknown software id');
+    return item;
+  }
+  if (name === 'list_technologies') {
+    const index = await loadPath('api/technologies.json');
+    return { technologies: (index.technologies || []).filter(x => !args.category || x.category === args.category) };
+  }
+  if (name === 'find_software_by_technology') {
+    const technology = String(args.technology || '').trim();
+    if (!technology) throw new Error('technology is required');
+    const [technical, catalogue] = await Promise.all([load('software-technical.json'), load('catalogue.json')]);
+    const names = new Map((catalogue.software || []).map(x => [x.id, x.name]));
+    const results = (technical.items || []).filter(item => (item.technologies || [])
+      .some(t => t.id === technology && (!args.category || t.category === args.category)))
+      .map(item => ({ software_id: item.software_id, name: names.get(item.software_id) || item.software_id,
+        coverage: item.coverage?.state, matching: (item.technologies || [])
+          .filter(t => t.id === technology && (!args.category || t.category === args.category))
+          .map(t => ({ category: t.category, technical_role: t.technical_role, evidence: t.evidence })) }));
+    return { technology, category: args.category || null, results,
+      note: 'Only measured Technical Profiles are searchable; absence is not proof of non-use.' };
+  }
+  if (name === 'compare_software') {
+    const ids = Array.isArray(args.ids) ? [...new Set(args.ids)] : [];
+    if (ids.length < 2 || ids.length > 5) throw new Error('ids must contain 2 to 5 software ids');
+    const [catalogue, health, technical, dpg, ohs] = await Promise.all([
+      load('catalogue.json'), load('software-health.json'), load('software-technical.json'),
+      load('dpg-status.json'), load('ohs-status.json').catch(() => ({ items: [] }))]);
+    const records = ids.map(id => {
+      const software = (catalogue.software || []).find(x => x.id === id);
+      if (!software) throw new Error(`unknown software id: ${id}`);
+      const h = (health.items || []).find(x => x.software_id === id) || null;
+      const profile = (technical.items || []).find(x => x.software_id === id) || null;
+      return {
+        software_id: id, name: software.name, licence: software.licensing?.classification,
+        health: h ? { score: h.score, band: h.band, coverage: h.quality?.coverage,
+          freshness: h.freshness, last_attempt: h.last_attempt } : null,
+        dpg: (dpg.items || []).find(x => x.software_id === id) || null,
+        ohs: (ohs.items || []).find(x => x.software_id === id) || null,
+        capabilities: software.capabilities || [],
+        technical: profile ? { coverage: profile.coverage,
+          languages: (profile.technologies || []).filter(t => t.category === 'language'),
+          technologies: (profile.technologies || []).filter(t => t.category !== 'language') } : null,
+      };
+    });
+    return { ids, records, note: 'Comparison only; not a ranking of clinical suitability, security or conformance.' };
+  }
+  if (name === 'get_collection_status') {
+    return loadPath('api/collection-status.json');
   }
   throw new Error(`unknown tool ${name}`);
 }

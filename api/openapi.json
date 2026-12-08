@@ -167,6 +167,23 @@
         }
       }
     },
+    "/api/collection-status.json": {
+      "get": {
+        "summary": "Coverage and collection state for the health, technical and repository datasets",
+        "responses": {
+          "200": {
+            "description": "JSON document",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/api/search-index.json": {
       "get": {
         "summary": "Documents and vocabulary for client-side lexical search",

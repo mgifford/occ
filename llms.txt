@@ -13,9 +13,11 @@ Health: https://occ-mcp.mike-gifford.workers.dev/health
 Server card: https://mgifford.github.io/occ/.well-known/mcp.json
 
 Tools: search, get_block, get_software, get_journey, list_journeys, get_gap, get_requirement,
-get_related, get_evidence, list_requirements, list_gaps, get_research, get_health, list_dpg.
+get_related, get_evidence, list_requirements, list_gaps, get_research, get_health, list_dpg,
+get_technical_profile, list_technologies, find_software_by_technology, compare_software, get_collection_status.
 Resources: occ://catalogue, occ://software, occ://requirements, occ://gaps, occ://research,
-occ://journeys, occ://relationships, occ://manifest, occ://software-health, occ://dpg-status, occ://ohs-status, occ://summary.
+occ://journeys, occ://relationships, occ://manifest, occ://software-health, occ://dpg-status, occ://ohs-status,
+occ://software-technical, occ://technologies, occ://collection-status, occ://summary.
 
 Static knowledge API:
 - https://mgifford.github.io/occ/api/summary.json
@@ -23,6 +25,7 @@ Static knowledge API:
 - https://mgifford.github.io/occ/api/software.json
 - https://mgifford.github.io/occ/api/software-technical.json
 - https://mgifford.github.io/occ/api/technologies.json
+- https://mgifford.github.io/occ/api/collection-status.json
 - https://mgifford.github.io/occ/api/research.json
 - https://mgifford.github.io/occ/api/requirements.json
 - https://mgifford.github.io/occ/api/gaps.json
