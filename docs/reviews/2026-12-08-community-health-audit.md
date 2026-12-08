@@ -237,6 +237,8 @@ Remaining: PR review/acceptance sampling, published v2 thresholds and scoring.
   `tools/evidence/atlas.py`: canonical forge identity, structural validation, no overwrite of newer or
   measured local evidence, provenance on accepted values, and diagnostics for rejected observations.
 - Nine Atlas import tests cover valid, stale, failed, identity-changed and absent/failed-local cases.
+- The published-contract suite checks Technical Profile reconciliation, catalogue/technology membership,
+  observation states, 19-tool MCP parity and OpenAPI endpoint coverage.
 
 Remaining: a real Atlas export and a review report comparing shared observations.
 

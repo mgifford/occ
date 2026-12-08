@@ -85,6 +85,7 @@ It runs axe-core on every page in closed and expanded states, checks reflow at 3
 - `docs/reviews/2026-12-08-community-health-audit.md`: Community Health and Technical Profile audit, evidence defects and staged plan.
 - `docs/handover/2026-12-07.md`: current handover, open work and exact next actions.
 - `docs/reviews/awaiting-review.md`: decisions needing maintainer review or approval, with recommendations.
+- `docs/reviews/fixture-matrix.md`: Evidence test matrix and the Kafka regression coverage.
 - `docs/reviews/confidence-gate.md`: the manual clinical, accessibility, security, SEO and patient review gate.
 - `docs/plans/patient-journey-illustrations.md`: illustrated journey pilot and remaining rollout.
 - `GOVERNANCE.md`: roles, decision paths, review checklist, disagreement and deprecation.
