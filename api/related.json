@@ -4066,7 +4066,7 @@
         "kind": "fhir-server",
         "repositories": "https://github.com/hapifhir/hapi-fhir primary-source",
         "sources": "https://hapifhir.io/ candidate-source https://github.com/hapifhir/hapi-fhir upstream-repository",
-        "capabilities": "fhir-resource-persistence FHIR resource persistence Stores and retrieves FHIR resources in a configured server. https://hapifhir.io/hapi-fhir/docs/v/8.6.0/ upstream-documented fhir-validation FHIR validation Validates resources against FHIR structures and profiles. https://hapifhir.io/hapi-fhir/docs/v/8.6.0/validation/validation_support.html upstream-documented fhir-rest-api FHIR REST API Provides FHIR RESTful create, read, update, search and operation endpoints. https://hapifhir.io/hapi-fhir/docs/v/8.6.0/server_plain/rest_operations.html upstream-documented fhir-search FHIR search Supports configurable FHIR search parameters and result handling. https://hapifhir.io/hapi-fhir/docs/v/8.6.0/server_plain/rest_operations.html upstream-documented",
+        "capabilities": "fhir-resource-persistence FHIR resource persistence Stores and retrieves FHIR resources in a configured server. https://hapifhir.io/hapi-fhir/docs/ upstream-documented fhir-validation FHIR validation Validates resources against FHIR structures and profiles. https://hapifhir.io/hapi-fhir/docs/ upstream-documented fhir-rest-api FHIR REST API Provides FHIR RESTful create, read, update, search and operation endpoints. https://hapifhir.io/hapi-fhir/docs/ upstream-documented fhir-search FHIR search Supports configurable FHIR search parameters and result handling. https://hapifhir.io/hapi-fhir/docs/ upstream-documented",
         "status": "pending",
         "id": "hapi-fhir",
         "record_id": "software:hapi-fhir"
