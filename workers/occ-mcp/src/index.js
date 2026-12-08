@@ -16,14 +16,16 @@ const CORS = {
   'Access-Control-Expose-Headers': 'Mcp-Session-Id',
 };
 
+const CACHE_TTL_MS = 5 * 60 * 1000;
 const cache = new Map();
 async function load(name) {
   const key = DATA + name;
-  if (cache.has(key)) return cache.get(key);
+  const hit = cache.get(key);
+  if (hit && hit.expires > Date.now()) return hit.value;
   const res = await fetch(key, { cf: { cacheTtl: 300, cacheEverything: true } });
   if (!res.ok) throw new Error(`data unavailable: ${name}`);
   const json = await res.json();
-  cache.set(key, json);
+  cache.set(key, { value: json, expires: Date.now() + CACHE_TTL_MS });
   return json;
 }
 
@@ -134,27 +136,30 @@ const RESOURCES = {
   'occ://summary': { path: null, name: 'OCC summary', description: 'Counts and foundation summary.', url: BASE + 'api/summary.json' },
 };
 
-let knowledgeCache = null;
 let engineCache = null;
 
 async function loadPath(path) {
   const key = BASE + path;
-  if (cache.has(key)) return cache.get(key);
+  const hit = cache.get(key);
+  if (hit && hit.expires > Date.now()) return hit.value;
   const res = await fetch(key, { cf: { cacheTtl: 300, cacheEverything: true } });
   if (!res.ok) throw new Error(`data unavailable: ${path}`);
   const json = await res.json();
-  cache.set(key, json);
+  cache.set(key, { value: json, expires: Date.now() + CACHE_TTL_MS });
   return json;
 }
 
 async function knowledge() {
-  if (!knowledgeCache) knowledgeCache = await loadPath('api/knowledge.json');
-  return knowledgeCache;
+  return loadPath('api/knowledge.json');
 }
 
 async function engine() {
-  if (!engineCache) engineCache = createSearchEngine(await knowledge());
-  return engineCache;
+  const bundle = await knowledge();
+  const fingerprint = bundle.manifest?.data_fingerprint || null;
+  if (!engineCache || engineCache.fingerprint !== fingerprint) {
+    engineCache = { fingerprint, engine: createSearchEngine(bundle) };
+  }
+  return engineCache.engine;
 }
 
 function apiResponse(value, status = 200) {
