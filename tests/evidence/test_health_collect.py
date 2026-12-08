@@ -60,6 +60,12 @@ class FakeClient:
         return obs({'contributors_with_commits': 2, 'total_commits': 20,
                     'top_contributor_share': 0.6, 'concentration_hhi': 0.52, 'weeks': 52}, key='contributors_stats')
 
+    def pull_sample(self, identity, since, sample=10):
+        return obs({'sampled': 5, 'reviewed': 3, 'reviewed_proportion': 0.6,
+                    'median_first_review_hours': 20, 'merged': 2, 'merged_proportion': 0.4,
+                    'review_errors': 0, 'bots_excluded': 1, 'capped': False,
+                    'window_start': since}, key='pulls')
+
     def issues_sample(self, identity, since, sample=10):
         return obs({'sampled': 10, 'responded': 7, 'unanswered': 3, 'response_proportion': 0.7,
                     'median_first_response_hours': 12.5, 'closed': 5, 'closure_proportion': 0.5,
@@ -88,6 +94,9 @@ class HealthCollectTests(unittest.TestCase):
         self.assertEqual(entry['metrics']['median_response_hours'], 12.5)
         self.assertEqual(entry['metrics']['issue_response_proportion'], 0.7)
         self.assertEqual(entry['observations']['issues']['state'], 'measured')
+        self.assertEqual(entry['metrics']['pr_review_proportion'], 0.6)
+        self.assertEqual(entry['metrics']['median_review_hours'], 20)
+        self.assertEqual(entry['metrics']['pr_merge_proportion'], 0.4)
 
     def test_external_tracker_is_not_measured(self):
         entry = health_snapshot.collect(KAFKA, '2026-12-08')

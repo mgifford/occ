@@ -163,6 +163,83 @@ class GitHubClient:
 
 
 
+
+    def pull_sample(self, identity, since, sample=10):
+        """Sample recent PRs and measure human review and merge evidence."""
+        pulls_url = (f"{API}/repos/{identity['full_name']}/pulls?"
+                     f"state=all&sort=updated&direction=desc&per_page={max(sample * 2, 20)}")
+        result = self._request(None, pulls_url)
+        value = None
+        if result.state in ('measured', 'cached') and isinstance(result.data, list):
+            candidates = [pull for pull in result.data if str(pull.get('updated_at') or '')[:10] >= since]
+            pulls = candidates[:sample]
+            reviewed = 0
+            merged = 0
+            review_hours = []
+            errors = 0
+            bots = 0
+            for pull in pulls:
+                if pull.get('merged_at'):
+                    merged += 1
+                number = pull.get('number')
+                if not number:
+                    continue
+                reviews_url = f"{API}/repos/{identity['full_name']}/pulls/{number}/reviews?per_page=100"
+                reviews = self._request(None, reviews_url)
+                if reviews.state not in ('measured', 'cached') or not isinstance(reviews.data, list):
+                    errors += 1
+                    continue
+                author = ((pull.get('user') or {}).get('login') or '').lower()
+                first = None
+                for review in reviews.data:
+                    user = review.get('user') or {}
+                    login = (user.get('login') or '').lower()
+                    if login == author:
+                        continue
+                    if user.get('type') == 'Bot' or login.endswith('[bot]') or login in {
+                            'dependabot', 'renovate', 'github-actions', 'codecov', 'sonarcloud'}:
+                        bots += 1
+                        continue
+                    first = review.get('submitted_at')
+                    break
+                if first and pull.get('created_at'):
+                    try:
+                        from datetime import datetime
+                        start = datetime.fromisoformat(pull['created_at'].replace('Z', '+00:00'))
+                        end = datetime.fromisoformat(first.replace('Z', '+00:00'))
+                        review_hours.append(max(0, (end - start).total_seconds() / 3600))
+                        reviewed += 1
+                    except ValueError:
+                        pass
+            review_hours.sort()
+            median = None
+            if review_hours:
+                middle = len(review_hours) // 2
+                median = round(review_hours[middle], 2) if len(review_hours) % 2 else round(
+                    (review_hours[middle - 1] + review_hours[middle]) / 2, 2)
+            value = {
+                'sampled': len(pulls),
+                'candidate_pulls': len(candidates),
+                'capped': len(candidates) >= sample,
+                'reviewed': reviewed,
+                'reviewed_proportion': round(reviewed / len(pulls), 3) if pulls else None,
+                'median_first_review_hours': median,
+                'merged': merged,
+                'merged_proportion': round(merged / len(pulls), 3) if pulls else None,
+                'review_errors': errors,
+                'bots_excluded': bots,
+                'window_start': since,
+            }
+        state = result.state
+        error_code = result.error_code
+        if value is not None and value['review_errors']:
+            state = 'partial'
+            error_code = 'review-collection-error'
+        return observation_dict(value, state, pulls_url, 'GET pulls + reviews',
+                           observed_at=result.attempted_at if value is not None else None,
+                           attempted_at=result.attempted_at, http_status=result.status,
+                           error_code=error_code)
+
     def issues_sample(self, identity, since, sample=10):
         """Sample recent issues and compute human first-response/closure measures.
 

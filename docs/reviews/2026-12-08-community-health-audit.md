@@ -188,6 +188,16 @@ shared Atlas methodology agreement.
 
 Remaining: PR review/acceptance sampling, published v2 thresholds and scoring.
 
+### Stage 4d delivered (2026-12-08)
+
+- PR sampling records reviewed proportion, median first human review time, merge proportion and
+  review-collection errors.
+- Author and bot reviews are excluded; sample caps are labelled.
+- HAPI FHIR: 60% reviewed, 53.27-hour median first review, 40% merged in the sample.
+- Apache Kafka: 90% reviewed, 28.71-hour median first review, 20% merged in the sample.
+- Contributor concentration statistics remain `pending` for both repositories; pending is not zero.
+- No v2 score is published.
+
 ### Stage 4 — revised Community Health
 
 - Add the grouped measures, response sampling and CHAOSS-aligned revised methodology.

@@ -72,6 +72,9 @@ class RouteOpener:
 
 def kafka_opener():
     return RouteOpener({
+        '/pulls/201/reviews': FakeResponse(200, fixture('reviews-201.json')),
+        '/pulls/202/reviews': FakeResponse(200, fixture('reviews-202.json')),
+        '/pulls': FakeResponse(200, fixture('pulls.json')),
         '/issues/101/comments': FakeResponse(200, fixture('comments-101.json')),
         '/issues/102/comments': FakeResponse(200, fixture('comments-102.json')),
         '/issues': FakeResponse(200, fixture('issues.json')),
@@ -243,6 +246,11 @@ class KafkaFixtureTests(unittest.TestCase):
         self.assertEqual(contributors['value']['contributors_with_commits'], 2)
         self.assertEqual(contributors['value']['total_commits'], 20)
         self.assertEqual(contributors['value']['top_contributor_share'], 0.6)
+        pulls = self.client.pull_sample(self.identity, '2025-12-08', sample=10)
+        self.assertEqual(pulls['value']['sampled'], 2)
+        self.assertEqual(pulls['value']['reviewed'], 1)
+        self.assertEqual(pulls['value']['reviewed_proportion'], 0.5)
+        self.assertEqual(pulls['value']['median_first_review_hours'], 2)
         issues = self.client.issues_sample(self.identity, '2025-12-08', sample=10)
         self.assertEqual(issues['value']['sampled'], 2)
         self.assertEqual(issues['value']['responded'], 1)

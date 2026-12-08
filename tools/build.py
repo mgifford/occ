@@ -642,6 +642,10 @@ def render_community_health(software_id, health):
     issue_closure = m.get('issue_closure_rate')
     issue_response = m.get('median_response_hours')
     issue_proportion = m.get('issue_response_proportion')
+    pull_sample = (observations.get('pull_requests') or {}).get('value') or {}
+    review_proportion = m.get('pr_review_proportion')
+    review_hours = m.get('median_review_hours')
+    merge_proportion = m.get('pr_merge_proportion')
     rows = [
         row('Contributors (lifetime)', health_metric_count(m.get('contributors'))),
         row('Active contributors (12 months)', health_metric_count(m.get('active_contributors_12m'))) if m.get('active_contributors_12m') is not None else '',
@@ -653,6 +657,10 @@ def render_community_health(software_id, health):
         row('Median first response', f'{issue_response:g} hours') if issue_response is not None else '',
         row('Issue response proportion', f'{round(issue_proportion * 100)}%') if issue_proportion is not None else '',
         row('Issue sample', f'{issue_sample.get("sampled")} issues, {issue_sample.get("unanswered")} unanswered') if issue_sample.get('sampled') else '',
+        row('PR review (sample)', f'{round(review_proportion * 100)}%') if review_proportion is not None else '',
+        row('Median first review', f'{review_hours:g} hours') if review_hours is not None else '',
+        row('PR merge (sample)', f'{round(merge_proportion * 100)}%') if merge_proportion is not None else '',
+        row('PR sample', f'{pull_sample.get("sampled")} pulls, {pull_sample.get("review_errors")} review errors') if pull_sample.get('sampled') else '',
         row('Stars', health_metric_count(m.get('stars'))),
         row('Forks', health_metric_count(m.get('forks'))),
         row('Accessibility file', health_file_status(m.get('has_accessibility'))),

@@ -62,7 +62,7 @@ failed attempt is not a zero.
 - GitHub issue first-response and closure sampling is implemented for records whose authoritative
   tracker is GitHub Issues; external trackers are `not measured`.
 - Contributor concentration uses GitHub contributor statistics; a 202 pending computation is recorded
-  as `pending`, not zero. PR review sampling remains uncomputed.
+  as `pending`, not zero. PR review and merge sampling is implemented for GitHub-tracked records; author and bot reviews are excluded.
 
 ## Acceptance before publishing a v2 score
 
