@@ -13,16 +13,16 @@
       "last_run": {
         "generated_at": "2026-12-08",
         "software_filter": [
-          "hapi-fhir"
+          "apache-kafka"
         ],
         "retry_failed": false,
         "refresh_stale": false,
         "planned": 47,
         "attempted": [
-          "hapi-fhir"
+          "apache-kafka"
         ],
         "succeeded": [
-          "hapi-fhir"
+          "apache-kafka"
         ],
         "retained_after_failure": [],
         "failed": [],

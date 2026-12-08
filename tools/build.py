@@ -644,6 +644,8 @@ def render_community_health(software_id, health):
     issue_proportion = m.get('issue_response_proportion')
     rows = [
         row('Contributors (lifetime)', health_metric_count(m.get('contributors'))),
+        row('Active contributors (12 months)', health_metric_count(m.get('active_contributors_12m'))) if m.get('active_contributors_12m') is not None else '',
+        row('Top contributor share', f'{round(m.get("top_contributor_share") * 100)}%') if m.get('top_contributor_share') is not None else '',
         row('Last commit', reltime(m['last_commit']) if m.get('last_commit') else 'Unknown'),
         row('Commits (12 months)', health_metric_count(commits.get('commits_12m'))) if commits.get('commits_12m') is not None else '',
         row('Active weeks (12 months)', health_metric_count(commits.get('active_weeks'))) if commits.get('active_weeks') is not None else '',

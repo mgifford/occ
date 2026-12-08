@@ -1,0 +1,4 @@
+[
+  {"author": {"login": "alice"}, "weeks": [{"w": 1, "c": 8}, {"w": 2, "c": 4}]},
+  {"author": {"login": "bob"}, "weeks": [{"w": 1, "c": 4}, {"w": 2, "c": 4}]}
+]

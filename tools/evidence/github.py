@@ -252,6 +252,31 @@ class GitHubClient:
                            attempted_at=result.attempted_at, http_status=result.status,
                            error_code=error_code)
 
+
+    def contributor_stats(self, identity):
+        url = f"{API}/repos/{identity['full_name']}/stats/contributors"
+        result = self._request(None, url)
+        value = None
+        if result.state in ('measured', 'cached') and isinstance(result.data, list):
+            totals = []
+            for contributor in result.data:
+                weeks = contributor.get('weeks') or []
+                commits = sum(int(week.get('c') or 0) for week in weeks)
+                if commits:
+                    totals.append(commits)
+            total = sum(totals)
+            value = {
+                'contributors_with_commits': len(totals),
+                'total_commits': total,
+                'top_contributor_share': round(max(totals) / total, 3) if total else None,
+                'concentration_hhi': round(sum((count / total) ** 2 for count in totals), 3) if total else None,
+                'weeks': max((len(c.get('weeks') or []) for c in result.data), default=None),
+            }
+        return observation_dict(value, result.state, url, 'GET stats/contributors',
+                           observed_at=result.attempted_at if value is not None else None,
+                           attempted_at=result.attempted_at, http_status=result.status,
+                           error_code=result.error_code)
+
     def participation(self, identity):
         url = f"{API}/repos/{identity['full_name']}/stats/participation"
         result = self._request(None, url)
