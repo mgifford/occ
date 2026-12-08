@@ -232,7 +232,12 @@ Remaining: PR review/acceptance sampling, published v2 thresholds and scoring.
 - The legacy local Python MCP server exposes the same technical, technology and collection-status tools.
 - Worker tests and the live drift check now require 19 tools and 15 resources.
 
-Remaining: shared Atlas import/merge policy and the broader fixture suite.
+- Atlas evidence exchange is defined in `docs/software/evidence-exchange.md` and enforced by
+  `tools/evidence/atlas.py`: canonical forge identity, structural validation, no overwrite of newer or
+  measured local evidence, provenance on accepted values, and diagnostics for rejected observations.
+- Nine Atlas import tests cover valid, stale, failed, identity-changed and absent/failed-local cases.
+
+Remaining: a real Atlas export and a review report comparing shared observations.
 
 ### Stage 6 — API, MCP, shared Atlas evidence and fixtures
 
