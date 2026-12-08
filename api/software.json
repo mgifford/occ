@@ -1733,7 +1733,7 @@
           "label": "FHIR resource persistence",
           "description": "Stores and retrieves FHIR resources in a configured server.",
           "sources": [
-            "https://hapifhir.io/hapi-fhir/docs/"
+            "https://hapifhir.io/hapi-fhir/docs/v/8.6.0/"
           ],
           "evidence_status": "upstream-documented"
         },
@@ -1742,7 +1742,7 @@
           "label": "FHIR validation",
           "description": "Validates resources against FHIR structures and profiles.",
           "sources": [
-            "https://hapifhir.io/hapi-fhir/docs/validation/validation_support.html"
+            "https://hapifhir.io/hapi-fhir/docs/v/8.6.0/validation/validation_support.html"
           ],
           "evidence_status": "upstream-documented"
         },
@@ -1751,7 +1751,7 @@
           "label": "FHIR REST API",
           "description": "Provides FHIR RESTful create, read, update, search and operation endpoints.",
           "sources": [
-            "https://hapifhir.io/hapi-fhir/docs/server_plain/rest_operations.html"
+            "https://hapifhir.io/hapi-fhir/docs/v/8.6.0/server_plain/rest_operations.html"
           ],
           "evidence_status": "upstream-documented"
         },
@@ -1760,7 +1760,7 @@
           "label": "FHIR search",
           "description": "Supports configurable FHIR search parameters and result handling.",
           "sources": [
-            "https://hapifhir.io/hapi-fhir/docs/server_plain/rest_operations.html"
+            "https://hapifhir.io/hapi-fhir/docs/v/8.6.0/server_plain/rest_operations.html"
           ],
           "evidence_status": "upstream-documented"
         }
