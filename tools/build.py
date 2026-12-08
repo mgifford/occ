@@ -552,6 +552,8 @@ HEALTH_UNSCORED = {
     'unsupported-forge': 'Not scored: the public repository is on a forge OCC does not inspect yet.',
     'invalid-url': 'Not scored: no valid public repository URL could be parsed.',
     'rate-limited': 'Not scored: the collection was rate-limited; retry later.',
+    'repository-not-found': 'Not scored: the repository was not found at its canonical URL.',
+    'metadata-pending': 'Not scored: GitHub is still computing repository metadata; retry later.',
     'timeout': 'Not scored: the collection timed out; retry later.',
     'archived': 'Not scored: archived on GitHub. The repository is read-only and accepts no changes.',
 }

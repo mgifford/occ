@@ -133,13 +133,17 @@ identity parser and uses the first supported GitHub repository. It records the c
 Multi-repository aggregation is a later stage. The collector queries the GitHub API for repository
 metadata, contributors (including anonymous), the latest commit, the community profile, root/`.github`
 file names and the files attached to the 10 latest releases (their download total and how many there
-are). It writes `data/software-health.json` and `data/software-health-diagnostics.json`.
+are). Requests go through the shared evidence client: each metric is a named observation with its
+state, observation date, latest attempt, source URL and HTTP status. A failed metric keeps its previous
+measured value and records the failure in `last_attempt`; it is not converted to a measured negative.
+The collector writes `data/software-health.json` and `data/software-health-diagnostics.json`.
 The site build reads that file only; **no network call happens during the build**.
 
 A previous scored record is retained when a metadata refresh fails, with the failure in `last_attempt`
-and a freshness value. The script writes both files atomically and refuses to overwrite the snapshot
-when a repository cannot be read or when the number of scores would fall; `--allow-partial` is only for
-a deliberate, reviewed partial snapshot.
+and a freshness value. Per-metric observations follow the same rule, so a failed contributors or release
+request does not erase the previous count. The script writes both files atomically and refuses to
+overwrite the snapshot when a repository cannot be read or when the number of scores would fall;
+`--allow-partial` is only for a deliberate, reviewed partial snapshot.
 
 Refresh manually and commit the result. A token is optional: without one GitHub allows 60 requests/hour,
 which covers roughly 12 records. Use `--limit` only together with `--resume` to pace across sessions; the script stops
@@ -150,6 +154,8 @@ only for a deliberate, reviewed partial snapshot.
 ```zsh
 python3 tools/health_snapshot.py --limit 12 --resume   # repeat until complete
 python3 tools/health_snapshot.py --software apache-kafka  # targeted refresh; keeps other records
+python3 tools/health_snapshot.py --retry-failed          # only transient failures
+python3 tools/health_snapshot.py --refresh-stale         # records older than 45 days
 python3 tools/health_snapshot.py --rescore             # recompute scores only, no network
 GITHUB_TOKEN=... python3 tools/health_snapshot.py      # or one authenticated run
 python3 tools/build.py

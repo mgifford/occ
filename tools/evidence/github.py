@@ -104,6 +104,19 @@ class GitHubClient:
                            attempted_at=result.attempted_at, http_status=result.status,
                            error_code=result.error_code)
 
+
+    def community_profile(self, identity):
+        url = f"{API}/repos/{identity['full_name']}/community/profile"
+        result = self._request(None, url)
+        value = None
+        if result.state in ('measured', 'cached') and isinstance(result.data, dict):
+            coc = (result.data.get('files') or {}).get('code_of_conduct') or {}
+            value = coc.get('html_url') or coc.get('name') or False
+        return observation_dict(value, result.state, url, 'GET community/profile',
+                           observed_at=result.attempted_at if value is not None else None,
+                           attempted_at=result.attempted_at, http_status=result.status,
+                           error_code=result.error_code)
+
     def root_and_github_files(self, identity):
         """Return root and .github list observations. A missing .github is a verified absence."""
         root = self.contents(identity)

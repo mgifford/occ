@@ -198,6 +198,14 @@
           "last_attempt": {
             "type": "object",
             "description": "Latest failed collection attempt, with checked_at, reason and error."
+          },
+          "observations": {
+            "type": "object",
+            "description": "Named repository observations with state, observed_at, last_attempt and provenance."
+          },
+          "retained_legacy_metrics": {
+            "type": "boolean",
+            "description": "True when an item without observation history was retained after a failed refresh."
           }
         }
       }
