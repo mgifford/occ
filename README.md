@@ -121,7 +121,7 @@ Feedback is welcomed through [GitHub issues](https://github.com/mgifford/occ/iss
 
 Copyright © 2026 Mike Gifford. The repository is dual-licensed by content type:
 
-- **Code** — `tools/`, `assets/site.js` and workflow files: [GNU Affero General Public License v3.0 only](https://www.gnu.org/licenses/agpl-3.0.html) (SPDX: `AGPL-3.0-only`). Full text in [`LICENSE`](LICENSE).
+- **Code** — `tools/`, `assets/site.js` and workflow files: [GNU Affero General Public License v3.0 only](https://spdx.org/licenses/AGPL-3.0-only.html) (SPDX: `AGPL-3.0-only`). Full text in [`LICENSE`](LICENSE).
 - **Content** — page text, generated HTML, JSON data and the SVG artwork: [Creative Commons Attribution-ShareAlike 4.0 International](https://creativecommons.org/licenses/by-sa/4.0/) (CC BY-SA 4.0). Full text in [`LICENSE-CONTENT`](LICENSE-CONTENT).
 
 Reuse of the content must credit "Open Care Commons, Mike Gifford", link to the licence, and indicate any changes. Adapted content must be shared under the same licence. The AGPL applies to the scripts, not to the prose or diagrams.
