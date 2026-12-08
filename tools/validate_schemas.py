@@ -29,6 +29,7 @@ TARGETS = [
     ('schemas/dpg-status.schema.json', 'data/dpg-status.json', 'document'),
     ('schemas/ohs-status.schema.json', 'data/ohs-status.json', 'document'),
     ('schemas/software-health.schema.json', 'data/software-health.json', 'document'),
+    ('schemas/software-repositories.schema.json', 'data/software-repositories.json', 'document'),
 ]
 
 

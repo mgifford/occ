@@ -1,0 +1,1601 @@
+{
+  "schema_version": "1.0",
+  "snapshot": "2026-12-08",
+  "generated_from": [
+    "data/software.json",
+    "data/ohs-status.json",
+    "data/software-health.json"
+  ],
+  "note": "Repository identity, roles and component membership only. Not a repository score or conformance claim.",
+  "counts": {
+    "software": 47,
+    "repositories": 61,
+    "components": 10,
+    "unresolved": 0
+  },
+  "repositories": [
+    {
+      "id": "github:apache/fineract",
+      "url": "https://github.com/apache/fineract",
+      "state": "github",
+      "software_ids": [
+        "apache-fineract"
+      ],
+      "roles": [
+        "core"
+      ],
+      "components": [],
+      "assessment_state": "not-measured",
+      "community_health": "separate"
+    },
+    {
+      "id": "github:apache/kafka",
+      "url": "https://github.com/apache/kafka",
+      "state": "github",
+      "software_ids": [
+        "apache-kafka"
+      ],
+      "roles": [
+        "core"
+      ],
+      "components": [],
+      "assessment_state": "not-measured",
+      "community_health": "separate"
+    },
+    {
+      "id": "github:baserow/baserow",
+      "url": "https://github.com/baserow/baserow",
+      "state": "github",
+      "software_ids": [
+        "baserow"
+      ],
+      "roles": [
+        "core"
+      ],
+      "components": [],
+      "assessment_state": "not-measured",
+      "community_health": "separate"
+    },
+    {
+      "id": "github:cqframework/clinical_quality_language",
+      "url": "https://github.com/cqframework/clinical_quality_language",
+      "state": "github",
+      "software_ids": [
+        "cql-engine"
+      ],
+      "roles": [
+        "core"
+      ],
+      "components": [],
+      "assessment_state": "not-measured",
+      "community_health": "separate"
+    },
+    {
+      "id": "github:datashield/dsbase",
+      "url": "https://github.com/datashield/dsBase",
+      "state": "github",
+      "software_ids": [
+        "datashield"
+      ],
+      "roles": [
+        "core"
+      ],
+      "components": [],
+      "assessment_state": "not-measured",
+      "community_health": "separate"
+    },
+    {
+      "id": "github:dhis2/dhis2-core",
+      "url": "https://github.com/dhis2/dhis2-core",
+      "state": "github",
+      "software_ids": [
+        "dhis2"
+      ],
+      "roles": [
+        "core"
+      ],
+      "components": [],
+      "assessment_state": "not-measured",
+      "community_health": "separate"
+    },
+    {
+      "id": "github:ehrbase/ehrbase",
+      "url": "https://github.com/ehrbase/ehrbase",
+      "state": "github",
+      "software_ids": [
+        "ehrbase"
+      ],
+      "roles": [
+        "core"
+      ],
+      "components": [],
+      "assessment_state": "not-measured",
+      "community_health": "separate"
+    },
+    {
+      "id": "github:ehrbase/fhir-bridge",
+      "url": "https://github.com/ehrbase/fhir-bridge",
+      "state": "github",
+      "software_ids": [
+        "fhir-bridge"
+      ],
+      "roles": [
+        "core"
+      ],
+      "components": [],
+      "assessment_state": "not-measured",
+      "community_health": "separate"
+    },
+    {
+      "id": "github:ferrohealth/ferroehr",
+      "url": "https://github.com/FerroHEALTH/FerroEHR",
+      "state": "github",
+      "software_ids": [
+        "ferroehr"
+      ],
+      "roles": [
+        "core"
+      ],
+      "components": [],
+      "assessment_state": "not-measured",
+      "community_health": "separate"
+    },
+    {
+      "id": "github:flowable/flowable-engine",
+      "url": "https://github.com/flowable/flowable-engine",
+      "state": "github",
+      "software_ids": [
+        "flowable"
+      ],
+      "roles": [
+        "core"
+      ],
+      "components": [],
+      "assessment_state": "not-measured",
+      "community_health": "separate"
+    },
+    {
+      "id": "github:geoserver/geoserver",
+      "url": "https://github.com/geoserver/geoserver",
+      "state": "github",
+      "software_ids": [
+        "geoserver"
+      ],
+      "roles": [
+        "core"
+      ],
+      "components": [],
+      "assessment_state": "not-measured",
+      "community_health": "separate"
+    },
+    {
+      "id": "github:ggml-org/llama.cpp",
+      "url": "https://github.com/ggml-org/llama.cpp",
+      "state": "github",
+      "software_ids": [
+        "llama-cpp"
+      ],
+      "roles": [
+        "core"
+      ],
+      "components": [],
+      "assessment_state": "not-measured",
+      "community_health": "separate"
+    },
+    {
+      "id": "github:goauthentik/authentik",
+      "url": "https://github.com/goauthentik/authentik",
+      "state": "github",
+      "software_ids": [
+        "authentik"
+      ],
+      "roles": [
+        "core"
+      ],
+      "components": [],
+      "assessment_state": "not-measured",
+      "community_health": "separate"
+    },
+    {
+      "id": "github:hapifhir/hapi-fhir",
+      "url": "https://github.com/hapifhir/hapi-fhir",
+      "state": "github",
+      "software_ids": [
+        "hapi-fhir"
+      ],
+      "roles": [
+        "core"
+      ],
+      "components": [],
+      "assessment_state": "not-measured",
+      "community_health": "separate"
+    },
+    {
+      "id": "github:hl7/fhir-ig-publisher",
+      "url": "https://github.com/HL7/fhir-ig-publisher",
+      "state": "github",
+      "software_ids": [
+        "fhir-ig-publisher"
+      ],
+      "roles": [
+        "core"
+      ],
+      "components": [],
+      "assessment_state": "not-measured",
+      "community_health": "separate"
+    },
+    {
+      "id": "github:ihris/ihris",
+      "url": "https://github.com/iHRIS/iHRIS",
+      "state": "github",
+      "software_ids": [
+        "ihris"
+      ],
+      "roles": [
+        "core"
+      ],
+      "components": [],
+      "assessment_state": "not-measured",
+      "community_health": "separate"
+    },
+    {
+      "id": "github:ihtsdo/snowstorm",
+      "url": "https://github.com/IHTSDO/snowstorm",
+      "state": "github",
+      "software_ids": [
+        "snowstorm"
+      ],
+      "roles": [
+        "core"
+      ],
+      "components": [],
+      "assessment_state": "not-measured",
+      "community_health": "separate"
+    },
+    {
+      "id": "github:ihtsdo/snowstorm-mcp-server",
+      "url": "https://github.com/IHTSDO/snowstorm-mcp-server",
+      "state": "github",
+      "software_ids": [
+        "snowstorm"
+      ],
+      "roles": [
+        "auxiliary"
+      ],
+      "components": [],
+      "assessment_state": "not-measured",
+      "community_health": "separate"
+    },
+    {
+      "id": "github:intrahealth/client-registry",
+      "url": "https://github.com/intrahealth/client-registry",
+      "state": "github",
+      "software_ids": [
+        "opencr"
+      ],
+      "roles": [
+        "core"
+      ],
+      "components": [],
+      "assessment_state": "not-measured",
+      "community_health": "separate"
+    },
+    {
+      "id": "github:intrahealth/gofr",
+      "url": "https://github.com/intrahealth/gofr",
+      "state": "github",
+      "software_ids": [
+        "gofr"
+      ],
+      "roles": [
+        "core"
+      ],
+      "components": [],
+      "assessment_state": "not-measured",
+      "community_health": "separate"
+    },
+    {
+      "id": "github:jogetworkflow/jw-community",
+      "url": "https://github.com/jogetworkflow/jw-community",
+      "state": "github",
+      "software_ids": [
+        "joget"
+      ],
+      "roles": [
+        "core"
+      ],
+      "components": [],
+      "assessment_state": "not-measured",
+      "community_health": "separate"
+    },
+    {
+      "id": "github:keycloak/keycloak",
+      "url": "https://github.com/keycloak/keycloak",
+      "state": "github",
+      "software_ids": [
+        "keycloak"
+      ],
+      "roles": [
+        "core"
+      ],
+      "components": [],
+      "assessment_state": "not-measured",
+      "community_health": "separate"
+    },
+    {
+      "id": "github:l3-igrant/platform-deployment",
+      "url": "https://github.com/L3-iGrant/platform-deployment",
+      "state": "github",
+      "software_ids": [
+        "igrant-io"
+      ],
+      "roles": [
+        "core"
+      ],
+      "components": [],
+      "assessment_state": "not-measured",
+      "community_health": "separate"
+    },
+    {
+      "id": "github:lhncbc/lforms",
+      "url": "https://github.com/lhncbc/lforms",
+      "state": "github",
+      "software_ids": [
+        "lhc-forms"
+      ],
+      "roles": [
+        "core"
+      ],
+      "components": [],
+      "assessment_state": "not-measured",
+      "community_health": "separate"
+    },
+    {
+      "id": "github:medblocks/medblocks-ui",
+      "url": "https://github.com/medblocks/medblocks-ui",
+      "state": "github",
+      "software_ids": [
+        "medblocks-ui"
+      ],
+      "roles": [
+        "core"
+      ],
+      "components": [],
+      "assessment_state": "not-measured",
+      "community_health": "separate"
+    },
+    {
+      "id": "github:medic/cht-core",
+      "url": "https://github.com/medic/cht-core",
+      "state": "github",
+      "software_ids": [
+        "community-health-toolkit"
+      ],
+      "roles": [
+        "core"
+      ],
+      "components": [],
+      "assessment_state": "not-measured",
+      "community_health": "separate"
+    },
+    {
+      "id": "github:medplum/medplum",
+      "url": "https://github.com/medplum/medplum",
+      "state": "github",
+      "software_ids": [
+        "medplum"
+      ],
+      "roles": [
+        "core"
+      ],
+      "components": [],
+      "assessment_state": "not-measured",
+      "community_health": "separate"
+    },
+    {
+      "id": "github:mosip/mosip",
+      "url": "https://github.com/mosip/mosip",
+      "state": "github",
+      "software_ids": [
+        "mosip"
+      ],
+      "roles": [
+        "core"
+      ],
+      "components": [],
+      "assessment_state": "not-measured",
+      "community_health": "separate"
+    },
+    {
+      "id": "github:msupply-foundation/open-msupply",
+      "url": "https://github.com/msupply-foundation/open-msupply",
+      "state": "github",
+      "software_ids": [
+        "msupply"
+      ],
+      "roles": [
+        "core"
+      ],
+      "components": [],
+      "assessment_state": "not-measured",
+      "community_health": "separate"
+    },
+    {
+      "id": "github:mudler/localai",
+      "url": "https://github.com/mudler/LocalAI",
+      "state": "github",
+      "software_ids": [
+        "localai"
+      ],
+      "roles": [
+        "core"
+      ],
+      "components": [],
+      "assessment_state": "not-measured",
+      "community_health": "separate"
+    },
+    {
+      "id": "github:nordic-institute/x-road",
+      "url": "https://github.com/nordic-institute/X-Road",
+      "state": "github",
+      "software_ids": [
+        "x-road"
+      ],
+      "roles": [
+        "core"
+      ],
+      "components": [],
+      "assessment_state": "not-measured",
+      "community_health": "separate"
+    },
+    {
+      "id": "github:ohs-foundation/android-fhir",
+      "url": "https://github.com/ohs-foundation/android-fhir",
+      "state": "github",
+      "software_ids": [
+        "ohs-fhir-foundations"
+      ],
+      "roles": [
+        "sdk"
+      ],
+      "components": [
+        "Android FHIR SDK"
+      ],
+      "assessment_state": "not-measured",
+      "community_health": "separate"
+    },
+    {
+      "id": "github:ohs-foundation/fhir-data-pipes",
+      "url": "https://github.com/ohs-foundation/fhir-data-pipes",
+      "state": "github",
+      "software_ids": [
+        "ohs-fhir-foundations"
+      ],
+      "roles": [
+        "tooling"
+      ],
+      "components": [
+        "FHIR Analytics"
+      ],
+      "assessment_state": "not-measured",
+      "community_health": "separate"
+    },
+    {
+      "id": "github:ohs-foundation/fhir-gateway",
+      "url": "https://github.com/ohs-foundation/fhir-gateway",
+      "state": "github",
+      "software_ids": [
+        "ohs-fhir-foundations"
+      ],
+      "roles": [
+        "integration"
+      ],
+      "components": [
+        "FHIR Info Gateway"
+      ],
+      "assessment_state": "not-measured",
+      "community_health": "separate"
+    },
+    {
+      "id": "github:ohs-foundation/kotlin-fhir",
+      "url": "https://github.com/ohs-foundation/kotlin-fhir",
+      "state": "github",
+      "software_ids": [
+        "ohs-fhir-foundations"
+      ],
+      "roles": [
+        "library"
+      ],
+      "components": [
+        "kotlin-fhir"
+      ],
+      "assessment_state": "not-measured",
+      "community_health": "separate"
+    },
+    {
+      "id": "github:ohs-foundation/kotlin-fhir-data-capture",
+      "url": "https://github.com/ohs-foundation/kotlin-fhir-data-capture",
+      "state": "github",
+      "software_ids": [
+        "ohs-fhir-foundations"
+      ],
+      "roles": [
+        "sdk"
+      ],
+      "components": [
+        "Kotlin Multiplatform FHIR SDK"
+      ],
+      "assessment_state": "not-measured",
+      "community_health": "separate"
+    },
+    {
+      "id": "github:ohs-foundation/kotlin-fhir-engine",
+      "url": "https://github.com/ohs-foundation/kotlin-fhir-engine",
+      "state": "github",
+      "software_ids": [
+        "ohs-fhir-foundations"
+      ],
+      "roles": [
+        "sdk"
+      ],
+      "components": [
+        "Kotlin Multiplatform FHIR SDK"
+      ],
+      "assessment_state": "not-measured",
+      "community_health": "separate"
+    },
+    {
+      "id": "github:ohs-foundation/kotlin-fhir-workflow",
+      "url": "https://github.com/ohs-foundation/kotlin-fhir-workflow",
+      "state": "github",
+      "software_ids": [
+        "ohs-fhir-foundations"
+      ],
+      "roles": [
+        "sdk"
+      ],
+      "components": [
+        "Kotlin Multiplatform FHIR SDK"
+      ],
+      "assessment_state": "not-measured",
+      "community_health": "separate"
+    },
+    {
+      "id": "github:ohs-foundation/kotlin-fhirpath",
+      "url": "https://github.com/ohs-foundation/kotlin-fhirpath",
+      "state": "github",
+      "software_ids": [
+        "ohs-fhir-foundations"
+      ],
+      "roles": [
+        "library"
+      ],
+      "components": [
+        "kotlin-fhirpath"
+      ],
+      "assessment_state": "not-measured",
+      "community_health": "separate"
+    },
+    {
+      "id": "github:ohs-foundation/ohs-player",
+      "url": "https://github.com/ohs-foundation/ohs-player",
+      "state": "github",
+      "software_ids": [
+        "ohs-player"
+      ],
+      "roles": [
+        "core",
+        "runtime"
+      ],
+      "components": [
+        "OHS Player"
+      ],
+      "assessment_state": "not-measured",
+      "community_health": "separate"
+    },
+    {
+      "id": "github:ohs-foundation/ohs-player-reference-backend",
+      "url": "https://github.com/ohs-foundation/ohs-player-reference-backend",
+      "state": "github",
+      "software_ids": [
+        "ohs-player"
+      ],
+      "roles": [
+        "backend"
+      ],
+      "components": [
+        "Reference Backend"
+      ],
+      "assessment_state": "not-measured",
+      "community_health": "separate"
+    },
+    {
+      "id": "github:ohs-foundation/ohs-player-reference-web-portal",
+      "url": "https://github.com/ohs-foundation/ohs-player-reference-web-portal",
+      "state": "github",
+      "software_ids": [
+        "ohs-player"
+      ],
+      "roles": [
+        "frontend"
+      ],
+      "components": [
+        "Reference Web Portal"
+      ],
+      "assessment_state": "not-measured",
+      "community_health": "separate"
+    },
+    {
+      "id": "github:ohs-foundation/player-reference",
+      "url": "https://github.com/ohs-foundation/player-reference",
+      "state": "github",
+      "software_ids": [
+        "ohs-player"
+      ],
+      "roles": [
+        "frontend"
+      ],
+      "components": [
+        "Reference Client App"
+      ],
+      "assessment_state": "not-measured",
+      "community_health": "separate"
+    },
+    {
+      "id": "github:open-policy-agent/opa",
+      "url": "https://github.com/open-policy-agent/opa",
+      "state": "github",
+      "software_ids": [
+        "open-policy-agent"
+      ],
+      "roles": [
+        "core"
+      ],
+      "components": [],
+      "assessment_state": "not-measured",
+      "community_health": "separate"
+    },
+    {
+      "id": "github:openconceptlab/oclapi2",
+      "url": "https://github.com/OpenConceptLab/oclapi2",
+      "state": "github",
+      "software_ids": [
+        "open-concept-lab"
+      ],
+      "roles": [
+        "core"
+      ],
+      "components": [],
+      "assessment_state": "not-measured",
+      "community_health": "separate"
+    },
+    {
+      "id": "github:openconceptlab/oclfhir",
+      "url": "https://github.com/OpenConceptLab/oclfhir",
+      "state": "github",
+      "software_ids": [
+        "open-concept-lab"
+      ],
+      "roles": [
+        "integration"
+      ],
+      "components": [],
+      "assessment_state": "not-measured",
+      "community_health": "separate"
+    },
+    {
+      "id": "github:openconceptlab/oclmap",
+      "url": "https://github.com/OpenConceptLab/oclmap",
+      "state": "github",
+      "software_ids": [
+        "open-concept-lab"
+      ],
+      "roles": [
+        "auxiliary"
+      ],
+      "components": [],
+      "assessment_state": "not-measured",
+      "community_health": "separate"
+    },
+    {
+      "id": "github:openconceptlab/oclweb2",
+      "url": "https://github.com/OpenConceptLab/oclweb2",
+      "state": "github",
+      "software_ids": [
+        "open-concept-lab"
+      ],
+      "roles": [
+        "frontend"
+      ],
+      "components": [],
+      "assessment_state": "not-measured",
+      "community_health": "separate"
+    },
+    {
+      "id": "github:openconceptlab/oclweb3",
+      "url": "https://github.com/OpenConceptLab/oclweb3",
+      "state": "github",
+      "software_ids": [
+        "open-concept-lab"
+      ],
+      "roles": [
+        "frontend"
+      ],
+      "components": [],
+      "assessment_state": "not-measured",
+      "community_health": "separate"
+    },
+    {
+      "id": "github:openehr/archie",
+      "url": "https://github.com/openEHR/archie",
+      "state": "github",
+      "software_ids": [
+        "archie"
+      ],
+      "roles": [
+        "core"
+      ],
+      "components": [],
+      "assessment_state": "not-measured",
+      "community_health": "separate"
+    },
+    {
+      "id": "github:openehr/ckm-mirror",
+      "url": "https://github.com/openEHR/CKM-mirror",
+      "state": "github",
+      "software_ids": [
+        "openehr-ckm-mirror"
+      ],
+      "roles": [
+        "core"
+      ],
+      "components": [],
+      "assessment_state": "not-measured",
+      "community_health": "separate"
+    },
+    {
+      "id": "github:openfhir/openfhir",
+      "url": "https://github.com/openFHIR/openfhir",
+      "state": "github",
+      "software_ids": [
+        "openfhir"
+      ],
+      "roles": [
+        "core"
+      ],
+      "components": [],
+      "assessment_state": "not-measured",
+      "community_health": "separate"
+    },
+    {
+      "id": "github:openimis/openimis-be_py",
+      "url": "https://github.com/openimis/openimis-be_py",
+      "state": "github",
+      "software_ids": [
+        "openimis"
+      ],
+      "roles": [
+        "core"
+      ],
+      "components": [],
+      "assessment_state": "not-measured",
+      "community_health": "separate"
+    },
+    {
+      "id": "github:openlmis/openlmis-ref-distro",
+      "url": "https://github.com/OpenLMIS/openlmis-ref-distro",
+      "state": "github",
+      "software_ids": [
+        "openlmis"
+      ],
+      "roles": [
+        "core"
+      ],
+      "components": [],
+      "assessment_state": "not-measured",
+      "community_health": "separate"
+    },
+    {
+      "id": "github:openspp/openspp-modules",
+      "url": "https://github.com/OpenSPP/openspp-modules",
+      "state": "github",
+      "software_ids": [
+        "openspp"
+      ],
+      "roles": [
+        "core"
+      ],
+      "components": [],
+      "assessment_state": "not-measured",
+      "community_health": "separate"
+    },
+    {
+      "id": "github:ppazos/cabolabs-ehrserver",
+      "url": "https://github.com/ppazos/cabolabs-ehrserver",
+      "state": "github",
+      "software_ids": [
+        "cabolabs-ehrserver"
+      ],
+      "roles": [
+        "core"
+      ],
+      "components": [],
+      "assessment_state": "not-measured",
+      "community_health": "separate"
+    },
+    {
+      "id": "github:prozorro-sale/openprocurement.api",
+      "url": "https://github.com/prozorro-sale/openprocurement.api",
+      "state": "github",
+      "software_ids": [
+        "prozorro-sale"
+      ],
+      "roles": [
+        "core"
+      ],
+      "components": [],
+      "assessment_state": "not-measured",
+      "community_health": "separate"
+    },
+    {
+      "id": "github:qgis/qgis",
+      "url": "https://github.com/qgis/QGIS",
+      "state": "github",
+      "software_ids": [
+        "qgis"
+      ],
+      "roles": [
+        "core"
+      ],
+      "components": [],
+      "assessment_state": "not-measured",
+      "community_health": "separate"
+    },
+    {
+      "id": "github:sormas-foundation/sormas-project",
+      "url": "https://github.com/SORMAS-Foundation/SORMAS-Project",
+      "state": "github",
+      "software_ids": [
+        "sormas"
+      ],
+      "roles": [
+        "core"
+      ],
+      "components": [],
+      "assessment_state": "not-measured",
+      "community_health": "separate"
+    },
+    {
+      "id": "github:sovereigncloudstack/standards",
+      "url": "https://github.com/SovereignCloudStack/standards",
+      "state": "github",
+      "software_ids": [
+        "sovereign-cloud-stack"
+      ],
+      "roles": [
+        "core"
+      ],
+      "components": [],
+      "assessment_state": "not-measured",
+      "community_health": "separate"
+    },
+    {
+      "id": "github:vllm-project/vllm",
+      "url": "https://github.com/vllm-project/vllm",
+      "state": "github",
+      "software_ids": [
+        "vllm"
+      ],
+      "roles": [
+        "core"
+      ],
+      "components": [],
+      "assessment_state": "not-measured",
+      "community_health": "separate"
+    }
+  ],
+  "software": [
+    {
+      "software_id": "apache-fineract",
+      "repositories": [
+        {
+          "repository_id": "github:apache/fineract",
+          "role": "core",
+          "raw_role": "primary-source",
+          "primary": true
+        }
+      ],
+      "components": []
+    },
+    {
+      "software_id": "apache-kafka",
+      "repositories": [
+        {
+          "repository_id": "github:apache/kafka",
+          "role": "core",
+          "raw_role": "primary-source",
+          "primary": true
+        }
+      ],
+      "components": []
+    },
+    {
+      "software_id": "archie",
+      "repositories": [
+        {
+          "repository_id": "github:openehr/archie",
+          "role": "core",
+          "raw_role": "primary-source",
+          "primary": true
+        }
+      ],
+      "components": []
+    },
+    {
+      "software_id": "authentik",
+      "repositories": [
+        {
+          "repository_id": "github:goauthentik/authentik",
+          "role": "core",
+          "raw_role": "primary-source",
+          "primary": true
+        }
+      ],
+      "components": []
+    },
+    {
+      "software_id": "baserow",
+      "repositories": [
+        {
+          "repository_id": "github:baserow/baserow",
+          "role": "core",
+          "raw_role": "primary-source",
+          "primary": true
+        }
+      ],
+      "components": []
+    },
+    {
+      "software_id": "cabolabs-ehrserver",
+      "repositories": [
+        {
+          "repository_id": "github:ppazos/cabolabs-ehrserver",
+          "role": "core",
+          "raw_role": "primary-source",
+          "primary": true
+        }
+      ],
+      "components": []
+    },
+    {
+      "software_id": "community-health-toolkit",
+      "repositories": [
+        {
+          "repository_id": "github:medic/cht-core",
+          "role": "core",
+          "raw_role": "primary-source",
+          "primary": true
+        }
+      ],
+      "components": []
+    },
+    {
+      "software_id": "cql-engine",
+      "repositories": [
+        {
+          "repository_id": "github:cqframework/clinical_quality_language",
+          "role": "core",
+          "raw_role": "primary-source",
+          "primary": true
+        }
+      ],
+      "components": []
+    },
+    {
+      "software_id": "datashield",
+      "repositories": [
+        {
+          "repository_id": "github:datashield/dsbase",
+          "role": "core",
+          "raw_role": "primary-source",
+          "primary": true
+        }
+      ],
+      "components": []
+    },
+    {
+      "software_id": "dhis2",
+      "repositories": [
+        {
+          "repository_id": "github:dhis2/dhis2-core",
+          "role": "core",
+          "raw_role": "primary-source",
+          "primary": true
+        }
+      ],
+      "components": []
+    },
+    {
+      "software_id": "diia-engine",
+      "repositories": [],
+      "components": []
+    },
+    {
+      "software_id": "ehrbase",
+      "repositories": [
+        {
+          "repository_id": "github:ehrbase/ehrbase",
+          "role": "core",
+          "raw_role": "primary-source",
+          "primary": true
+        }
+      ],
+      "components": []
+    },
+    {
+      "software_id": "ferroehr",
+      "repositories": [
+        {
+          "repository_id": "github:ferrohealth/ferroehr",
+          "role": "core",
+          "raw_role": "primary-source",
+          "primary": true
+        }
+      ],
+      "components": []
+    },
+    {
+      "software_id": "fhir-bridge",
+      "repositories": [
+        {
+          "repository_id": "github:ehrbase/fhir-bridge",
+          "role": "core",
+          "raw_role": "primary-source",
+          "primary": true
+        }
+      ],
+      "components": []
+    },
+    {
+      "software_id": "fhir-ig-publisher",
+      "repositories": [
+        {
+          "repository_id": "github:hl7/fhir-ig-publisher",
+          "role": "core",
+          "raw_role": "primary-source",
+          "primary": true
+        }
+      ],
+      "components": []
+    },
+    {
+      "software_id": "flowable",
+      "repositories": [
+        {
+          "repository_id": "github:flowable/flowable-engine",
+          "role": "core",
+          "raw_role": "primary-source",
+          "primary": true
+        }
+      ],
+      "components": []
+    },
+    {
+      "software_id": "geoserver",
+      "repositories": [
+        {
+          "repository_id": "github:geoserver/geoserver",
+          "role": "core",
+          "raw_role": "primary-source",
+          "primary": true
+        }
+      ],
+      "components": []
+    },
+    {
+      "software_id": "gofr",
+      "repositories": [
+        {
+          "repository_id": "github:intrahealth/gofr",
+          "role": "core",
+          "raw_role": "primary-source",
+          "primary": true
+        }
+      ],
+      "components": []
+    },
+    {
+      "software_id": "hapi-fhir",
+      "repositories": [
+        {
+          "repository_id": "github:hapifhir/hapi-fhir",
+          "role": "core",
+          "raw_role": "primary-source",
+          "primary": true
+        }
+      ],
+      "components": []
+    },
+    {
+      "software_id": "igrant-io",
+      "repositories": [
+        {
+          "repository_id": "github:l3-igrant/platform-deployment",
+          "role": "core",
+          "raw_role": "primary-source",
+          "primary": true
+        }
+      ],
+      "components": []
+    },
+    {
+      "software_id": "ihris",
+      "repositories": [
+        {
+          "repository_id": "github:ihris/ihris",
+          "role": "core",
+          "raw_role": "primary-source",
+          "primary": true
+        }
+      ],
+      "components": []
+    },
+    {
+      "software_id": "joget",
+      "repositories": [
+        {
+          "repository_id": "github:jogetworkflow/jw-community",
+          "role": "core",
+          "raw_role": "primary-source",
+          "primary": true
+        }
+      ],
+      "components": []
+    },
+    {
+      "software_id": "keycloak",
+      "repositories": [
+        {
+          "repository_id": "github:keycloak/keycloak",
+          "role": "core",
+          "raw_role": "primary-source",
+          "primary": true
+        }
+      ],
+      "components": []
+    },
+    {
+      "software_id": "lhc-forms",
+      "repositories": [
+        {
+          "repository_id": "github:lhncbc/lforms",
+          "role": "core",
+          "raw_role": "primary-source",
+          "primary": true
+        }
+      ],
+      "components": []
+    },
+    {
+      "software_id": "llama-cpp",
+      "repositories": [
+        {
+          "repository_id": "github:ggml-org/llama.cpp",
+          "role": "core",
+          "raw_role": "primary-source",
+          "primary": true
+        }
+      ],
+      "components": []
+    },
+    {
+      "software_id": "localai",
+      "repositories": [
+        {
+          "repository_id": "github:mudler/localai",
+          "role": "core",
+          "raw_role": "primary-source",
+          "primary": true
+        }
+      ],
+      "components": []
+    },
+    {
+      "software_id": "medblocks-ui",
+      "repositories": [
+        {
+          "repository_id": "github:medblocks/medblocks-ui",
+          "role": "core",
+          "raw_role": "primary-source",
+          "primary": true
+        }
+      ],
+      "components": []
+    },
+    {
+      "software_id": "medplum",
+      "repositories": [
+        {
+          "repository_id": "github:medplum/medplum",
+          "role": "core",
+          "raw_role": "primary-source",
+          "primary": true
+        }
+      ],
+      "components": []
+    },
+    {
+      "software_id": "mosip",
+      "repositories": [
+        {
+          "repository_id": "github:mosip/mosip",
+          "role": "core",
+          "raw_role": "primary-source",
+          "primary": true
+        }
+      ],
+      "components": []
+    },
+    {
+      "software_id": "msupply",
+      "repositories": [
+        {
+          "repository_id": "github:msupply-foundation/open-msupply",
+          "role": "core",
+          "raw_role": "primary-source",
+          "primary": true
+        }
+      ],
+      "components": []
+    },
+    {
+      "software_id": "ohs-fhir-foundations",
+      "repositories": [],
+      "components": [
+        {
+          "name": "kotlin-fhir",
+          "kind": "Core Library",
+          "pillar": "fhir-foundations",
+          "status": "Active",
+          "repositories": [
+            "github:ohs-foundation/kotlin-fhir"
+          ],
+          "assessment_state": "not-measured"
+        },
+        {
+          "name": "kotlin-fhirpath",
+          "kind": "Core Library",
+          "pillar": "fhir-foundations",
+          "status": "Active",
+          "repositories": [
+            "github:ohs-foundation/kotlin-fhirpath"
+          ],
+          "assessment_state": "not-measured"
+        },
+        {
+          "name": "Kotlin Multiplatform FHIR SDK",
+          "kind": "SDK",
+          "pillar": "fhir-foundations",
+          "status": "Active",
+          "repositories": [
+            "github:ohs-foundation/kotlin-fhir-data-capture",
+            "github:ohs-foundation/kotlin-fhir-engine",
+            "github:ohs-foundation/kotlin-fhir-workflow"
+          ],
+          "assessment_state": "not-measured"
+        },
+        {
+          "name": "Android FHIR SDK",
+          "kind": "SDK",
+          "pillar": "fhir-foundations",
+          "status": "Maintenance",
+          "repositories": [
+            "github:ohs-foundation/android-fhir"
+          ],
+          "assessment_state": "not-measured"
+        },
+        {
+          "name": "FHIR Info Gateway",
+          "kind": "Gateway",
+          "pillar": "fhir-foundations",
+          "status": "Active",
+          "repositories": [
+            "github:ohs-foundation/fhir-gateway"
+          ],
+          "assessment_state": "not-measured"
+        },
+        {
+          "name": "FHIR Analytics",
+          "kind": "Analytics",
+          "pillar": "fhir-foundations",
+          "status": "Active",
+          "repositories": [
+            "github:ohs-foundation/fhir-data-pipes"
+          ],
+          "assessment_state": "not-measured"
+        }
+      ]
+    },
+    {
+      "software_id": "ohs-player",
+      "repositories": [
+        {
+          "repository_id": "github:ohs-foundation/ohs-player",
+          "role": "core",
+          "raw_role": "primary-source",
+          "primary": true
+        },
+        {
+          "repository_id": "github:ohs-foundation/player-reference",
+          "role": "frontend",
+          "raw_role": "reference-client-app",
+          "primary": false
+        },
+        {
+          "repository_id": "github:ohs-foundation/ohs-player-reference-web-portal",
+          "role": "frontend",
+          "raw_role": "reference-web-portal",
+          "primary": false
+        },
+        {
+          "repository_id": "github:ohs-foundation/ohs-player-reference-backend",
+          "role": "backend",
+          "raw_role": "reference-backend",
+          "primary": false
+        }
+      ],
+      "components": [
+        {
+          "name": "OHS Player",
+          "kind": "Runtime",
+          "pillar": "ohs-player",
+          "status": "Active",
+          "repositories": [
+            "github:ohs-foundation/ohs-player"
+          ],
+          "assessment_state": "not-measured"
+        },
+        {
+          "name": "Reference Client App",
+          "kind": "Mobile",
+          "pillar": "ohs-player",
+          "status": "Active",
+          "repositories": [
+            "github:ohs-foundation/player-reference"
+          ],
+          "assessment_state": "not-measured"
+        },
+        {
+          "name": "Reference Web Portal",
+          "kind": "Web",
+          "pillar": "ohs-player",
+          "status": "Active",
+          "repositories": [
+            "github:ohs-foundation/ohs-player-reference-web-portal"
+          ],
+          "assessment_state": "not-measured"
+        },
+        {
+          "name": "Reference Backend",
+          "kind": "Backend",
+          "pillar": "ohs-player",
+          "status": "Active",
+          "repositories": [
+            "github:ohs-foundation/ohs-player-reference-backend"
+          ],
+          "assessment_state": "not-measured"
+        }
+      ]
+    },
+    {
+      "software_id": "open-concept-lab",
+      "repositories": [
+        {
+          "repository_id": "github:openconceptlab/oclapi2",
+          "role": "core",
+          "raw_role": "primary-source",
+          "primary": true
+        },
+        {
+          "repository_id": "github:openconceptlab/oclweb2",
+          "role": "frontend",
+          "raw_role": "term-browser",
+          "primary": false
+        },
+        {
+          "repository_id": "github:openconceptlab/oclweb3",
+          "role": "frontend",
+          "raw_role": "term-browser-unreleased",
+          "primary": false
+        },
+        {
+          "repository_id": "github:openconceptlab/oclmap",
+          "role": "auxiliary",
+          "raw_role": "ai-mapping-tool",
+          "primary": false
+        },
+        {
+          "repository_id": "github:openconceptlab/oclfhir",
+          "role": "integration",
+          "raw_role": "fhir-service",
+          "primary": false
+        }
+      ],
+      "components": []
+    },
+    {
+      "software_id": "open-policy-agent",
+      "repositories": [
+        {
+          "repository_id": "github:open-policy-agent/opa",
+          "role": "core",
+          "raw_role": "primary-source",
+          "primary": true
+        }
+      ],
+      "components": []
+    },
+    {
+      "software_id": "opencr",
+      "repositories": [
+        {
+          "repository_id": "github:intrahealth/client-registry",
+          "role": "core",
+          "raw_role": "primary-source",
+          "primary": true
+        }
+      ],
+      "components": []
+    },
+    {
+      "software_id": "openehr-ckm-mirror",
+      "repositories": [
+        {
+          "repository_id": "github:openehr/ckm-mirror",
+          "role": "core",
+          "raw_role": "primary-source",
+          "primary": true
+        }
+      ],
+      "components": []
+    },
+    {
+      "software_id": "openfhir",
+      "repositories": [
+        {
+          "repository_id": "github:openfhir/openfhir",
+          "role": "core",
+          "raw_role": "primary-source",
+          "primary": true
+        }
+      ],
+      "components": []
+    },
+    {
+      "software_id": "openimis",
+      "repositories": [
+        {
+          "repository_id": "github:openimis/openimis-be_py",
+          "role": "core",
+          "raw_role": "primary-source",
+          "primary": true
+        }
+      ],
+      "components": []
+    },
+    {
+      "software_id": "openlmis",
+      "repositories": [
+        {
+          "repository_id": "github:openlmis/openlmis-ref-distro",
+          "role": "core",
+          "raw_role": "primary-source",
+          "primary": true
+        }
+      ],
+      "components": []
+    },
+    {
+      "software_id": "openspp",
+      "repositories": [
+        {
+          "repository_id": "github:openspp/openspp-modules",
+          "role": "core",
+          "raw_role": "primary-source",
+          "primary": true
+        }
+      ],
+      "components": []
+    },
+    {
+      "software_id": "prozorro-sale",
+      "repositories": [
+        {
+          "repository_id": "github:prozorro-sale/openprocurement.api",
+          "role": "core",
+          "raw_role": "primary-source",
+          "primary": true
+        }
+      ],
+      "components": []
+    },
+    {
+      "software_id": "qgis",
+      "repositories": [
+        {
+          "repository_id": "github:qgis/qgis",
+          "role": "core",
+          "raw_role": "primary-source",
+          "primary": true
+        }
+      ],
+      "components": []
+    },
+    {
+      "software_id": "snowstorm",
+      "repositories": [
+        {
+          "repository_id": "github:ihtsdo/snowstorm",
+          "role": "core",
+          "raw_role": "primary-source",
+          "primary": true
+        },
+        {
+          "repository_id": "github:ihtsdo/snowstorm-mcp-server",
+          "role": "auxiliary",
+          "raw_role": "mcp-server",
+          "primary": false
+        }
+      ],
+      "components": []
+    },
+    {
+      "software_id": "sormas",
+      "repositories": [
+        {
+          "repository_id": "github:sormas-foundation/sormas-project",
+          "role": "core",
+          "raw_role": "primary-source",
+          "primary": true
+        }
+      ],
+      "components": []
+    },
+    {
+      "software_id": "sovereign-cloud-stack",
+      "repositories": [
+        {
+          "repository_id": "github:sovereigncloudstack/standards",
+          "role": "core",
+          "raw_role": "primary-source",
+          "primary": true
+        }
+      ],
+      "components": []
+    },
+    {
+      "software_id": "vllm",
+      "repositories": [
+        {
+          "repository_id": "github:vllm-project/vllm",
+          "role": "core",
+          "raw_role": "primary-source",
+          "primary": true
+        }
+      ],
+      "components": []
+    },
+    {
+      "software_id": "x-road",
+      "repositories": [
+        {
+          "repository_id": "github:nordic-institute/x-road",
+          "role": "core",
+          "raw_role": "primary-source",
+          "primary": true
+        }
+      ],
+      "components": []
+    }
+  ]
+}
