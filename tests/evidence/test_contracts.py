@@ -1,0 +1,80 @@
+import json
+import unittest
+from pathlib import Path
+
+from tools.evidence.observations import STATES
+
+ROOT = Path(__file__).resolve().parents[2]
+DATA = ROOT / 'data'
+API = ROOT / 'api'
+
+
+def load(path):
+    return json.loads(path.read_text(encoding='utf-8'))
+
+
+class PublishedContractTests(unittest.TestCase):
+    def test_technical_collection_reconciles(self):
+        technical = load(DATA / 'software-technical.json')
+        status = load(API / 'collection-status.json')
+        items = technical['items']
+        measured = [x for x in items if x['coverage']['state'] != 'not-measured']
+        self.assertEqual(len(items), 47)
+        self.assertEqual(len(measured), 43)
+        self.assertEqual(status['datasets']['software_technical']['items'], 47)
+        self.assertEqual(status['datasets']['software_technical']['measured_or_partial'], 43)
+        self.assertEqual(status['datasets']['software_technical']['not_measured'], 4)
+
+    def test_every_technical_software_id_is_in_the_catalogue(self):
+        catalogue = load(DATA / 'catalogue.json')
+        ids = {x['id'] for x in catalogue['software']}
+        for item in load(DATA / 'software-technical.json')['items']:
+            self.assertIn(item['software_id'], ids)
+
+    def test_technologies_index_resolves_to_catalogue_records(self):
+        catalogue = load(DATA / 'catalogue.json')
+        ids = {x['id'] for x in catalogue['software']}
+        index = load(API / 'technologies.json')
+        self.assertTrue(index['technologies'])
+        for technology in index['technologies']:
+            self.assertTrue(technology['software_ids'])
+            self.assertTrue(set(technology['software_ids']).issubset(ids))
+
+    def test_health_observation_states_are_known(self):
+        for item in load(DATA / 'software-health.json')['items']:
+            for metric, observation in (item.get('observations') or {}).items():
+                self.assertIn(observation.get('state'), STATES, f'{item["software_id"]} {metric}')
+
+    def test_worker_card_matches_advertised_tool_set(self):
+        card = load(ROOT / '.well-known' / 'mcp.json')
+        names = {tool['name'] for tool in card['tools']}
+        self.assertEqual(len(names), 19)
+        for name in ('get_technical_profile', 'list_technologies',
+                     'find_software_by_technology', 'compare_software',
+                     'get_collection_status'):
+            self.assertIn(name, names)
+
+    def test_legacy_server_exposes_technical_tools(self):
+        source = (ROOT / 'tools' / 'occ_mcp.py').read_text(encoding='utf-8')
+        for name in ('get_technical_profile', 'list_technologies',
+                     'find_software_by_technology', 'compare_software',
+                     'get_collection_status'):
+            self.assertIn(f"'{name}'", source)
+
+    def test_openapi_lists_technical_and_collection_endpoints(self):
+        paths = load(API / 'openapi.json')['paths']
+        for path in ('/api/software-technical.json', '/api/technologies.json',
+                     '/api/collection-status.json'):
+            self.assertIn(path, paths)
+
+    def test_schema_files_are_objects(self):
+        for path in (ROOT / 'schemas').glob('*.json'):
+            self.assertIsInstance(load(path), dict, path.name)
+
+    def test_collection_status_does_not_claim_a_quality_assessment(self):
+        status = load(API / 'collection-status.json')
+        self.assertIn('Not a quality, security or conformance assessment', status['note'])
+
+
+if __name__ == '__main__':
+    unittest.main()
