@@ -26,6 +26,7 @@ Static knowledge API:
 - https://mgifford.github.io/occ/api/software-technical.json
 - https://mgifford.github.io/occ/api/technologies.json
 - https://mgifford.github.io/occ/api/collection-status.json
+- https://mgifford.github.io/occ/api/community-health-v2-preview.json
 - https://mgifford.github.io/occ/api/research.json
 - https://mgifford.github.io/occ/api/requirements.json
 - https://mgifford.github.io/occ/api/gaps.json

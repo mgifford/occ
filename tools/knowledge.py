@@ -350,6 +350,61 @@ def build_knowledge():
             },
         },
     }, indent=2, ensure_ascii=False) + '\n')
+
+    software_by_id = {x['id']: x for x in load('catalogue.json').get('software', [])}
+    technical_items = {x['software_id']: x for x in technical.get('items', [])}
+    preview_items = []
+    for item in health_items:
+        obs = item.get('observations') or {}
+        metrics = item.get('metrics') or {}
+        tech = technical_items.get(item['software_id'], {})
+        preview_items.append({
+            'software_id': item['software_id'],
+            'name': (software_by_id.get(item['software_id']) or {}).get('name'),
+            'dimensions': {
+                'activity': {
+                    'commits_12m': metrics.get('commits_12m'),
+                    'active_weeks_12m': (obs.get('commits_12m') or {}).get('value', {}).get('active_weeks')
+                    if isinstance((obs.get('commits_12m') or {}).get('value'), dict) else None,
+                    'last_commit': metrics.get('last_commit'),
+                },
+                'contributors': {
+                    'lifetime_reported': metrics.get('contributors'),
+                    'active_12m': metrics.get('active_contributors_12m'),
+                    'top_contributor_share': metrics.get('top_contributor_share'),
+                    'concentration_hhi': metrics.get('contributor_concentration_hhi'),
+                },
+                'responsiveness': {
+                    'issue_closure': metrics.get('issue_closure_rate'),
+                    'median_issue_response_hours': metrics.get('median_response_hours'),
+                    'issue_response_proportion': metrics.get('issue_response_proportion'),
+                    'pr_review_proportion': metrics.get('pr_review_proportion'),
+                    'median_pr_review_hours': metrics.get('median_review_hours'),
+                    'pr_merge_proportion': metrics.get('pr_merge_proportion'),
+                },
+                'governance': {
+                    'code_of_conduct': metrics.get('code_of_conduct'),
+                    'security': metrics.get('has_security'),
+                    'documentation': metrics.get('has_docs'),
+                    'accessibility_file': metrics.get('has_accessibility'),
+                },
+                'adoption_context': {
+                    'stars': metrics.get('stars'),
+                    'forks': metrics.get('forks'),
+                    'github_release_downloads': metrics.get('release_downloads'),
+                },
+            },
+            'technical_coverage': (tech.get('coverage') or {}).get('state'),
+            'coverage': item.get('quality', {}).get('coverage'),
+        })
+    (API / 'community-health-v2-preview.json').write_text(json.dumps({
+        'schema_version': SCHEMA,
+        'snapshot': manifest['snapshot'],
+        'methodology_version': '2.0-draft',
+        'status': 'preview-not-scored',
+        'note': 'Evidence dimensions only. No v2 composite score or ranking is published; legacy scores are unchanged.',
+        'items': preview_items,
+    }, indent=2, ensure_ascii=False) + '\n')
     (API / 'related.json').write_text(json.dumps({'schema_version': SCHEMA, 'snapshot': manifest['snapshot'],
                                                   'nodes': nodes, 'edges': edges}, indent=2, ensure_ascii=False) + '\n')
     try:
@@ -385,6 +440,7 @@ def build_knowledge():
         ('/api/software-technical.json', 'Bounded Technical Profile observations'),
         ('/api/technologies.json', 'Detected technology identifiers and software membership'),
         ('/api/collection-status.json', 'Coverage and collection state for the health, technical and repository datasets'),
+        ('/api/community-health-v2-preview.json', 'V2 evidence dimensions; no composite score is published'),
         ('/api/search-index.json', 'Documents and vocabulary for client-side lexical search'),
         ('/api/tools.json', 'MCP endpoint and canonical tool descriptions'),
         ('/api/knowledge.json', 'Complete knowledge documents, graph and vocabulary bundle'),

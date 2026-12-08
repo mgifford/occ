@@ -71,6 +71,15 @@ class PublishedContractTests(unittest.TestCase):
         for path in (ROOT / 'schemas').glob('*.json'):
             self.assertIsInstance(load(path), dict, path.name)
 
+    def test_v2_preview_has_no_composite_score(self):
+        preview = load(API / 'community-health-v2-preview.json')
+        self.assertEqual(preview['status'], 'preview-not-scored')
+        self.assertEqual(preview['methodology_version'], '2.0-draft')
+        self.assertEqual(len(preview['items']), 47)
+        for item in preview['items']:
+            self.assertNotIn('score', item)
+            self.assertIn('dimensions', item)
+
     def test_collection_status_does_not_claim_a_quality_assessment(self):
         status = load(API / 'collection-status.json')
         self.assertIn('Not a quality, security or conformance assessment', status['note'])
