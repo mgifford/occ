@@ -60,8 +60,9 @@ failed attempt is not a zero.
   responsiveness is `not-measured`, not zero.
 - The public score is still v1. The v2 measures are evidence, not a ranking.
 - GitHub issue first-response and closure sampling is implemented for records whose authoritative
-  tracker is GitHub Issues; external trackers are `not measured`. PR review sampling and contributor
-  concentration are not yet computed.
+  tracker is GitHub Issues; external trackers are `not measured`.
+- Contributor concentration uses GitHub contributor statistics; a 202 pending computation is recorded
+  as `pending`, not zero. PR review sampling remains uncomputed.
 
 ## Acceptance before publishing a v2 score
 

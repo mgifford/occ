@@ -178,6 +178,16 @@ shared Atlas methodology agreement.
 - Activity and response values are displayed but are not part of the legacy score.
 - No v2 score is published.
 
+### Stage 4c delivered (2026-12-08)
+
+- Contributor statistics record contributors with commits, total commits, top-contributor share and a
+  concentration index.
+- GitHub 202 "computing" responses are stored as `pending`, not zero; HAPI FHIR and Kafka are currently
+  pending rather than misreported.
+- Activity and concentration evidence remain outside the legacy score.
+
+Remaining: PR review/acceptance sampling, published v2 thresholds and scoring.
+
 ### Stage 4 — revised Community Health
 
 - Add the grouped measures, response sampling and CHAOSS-aligned revised methodology.

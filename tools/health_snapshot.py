@@ -223,6 +223,7 @@ def collect(s, checked, previous=None):
             'releases': CLIENT.releases(identity, as_of=checked),
             'commits_12m': CLIENT.commits_since(identity, (date.fromisoformat(checked) - timedelta(days=365)).isoformat()),
             'participation': CLIENT.participation(identity),
+            'contributor_stats': CLIENT.contributor_stats(identity),
         }
         participation = actual['participation']
         if observation_value(actual, 'participation') is not None:
@@ -284,6 +285,9 @@ def collect(s, checked, previous=None):
                 'issue_closure_rate': (observation_value(observations, 'issues') or {}).get('closure_proportion'),
                 'median_response_hours': (observation_value(observations, 'issues') or {}).get('median_first_response_hours'),
                 'issue_response_proportion': (observation_value(observations, 'issues') or {}).get('response_proportion'),
+                'active_contributors_12m': (observation_value(observations, 'contributor_stats') or {}).get('contributors_with_commits'),
+                'top_contributor_share': (observation_value(observations, 'contributor_stats') or {}).get('top_contributor_share'),
+                'contributor_concentration_hhi': (observation_value(observations, 'contributor_stats') or {}).get('concentration_hhi'),
                 'has_docs': has_docs,
                 'docs_url': docs_url,
                 'homepage': s.get('homepage') or meta.get('homepage'),

@@ -56,6 +56,10 @@ class FakeClient:
     def participation(self, identity):
         return obs({'commits_12m': 12, 'active_weeks': 4, 'weeks': 52}, key='participation')
 
+    def contributor_stats(self, identity):
+        return obs({'contributors_with_commits': 2, 'total_commits': 20,
+                    'top_contributor_share': 0.6, 'concentration_hhi': 0.52, 'weeks': 52}, key='contributors_stats')
+
     def issues_sample(self, identity, since, sample=10):
         return obs({'sampled': 10, 'responded': 7, 'unanswered': 3, 'response_proportion': 0.7,
                     'median_first_response_hours': 12.5, 'closed': 5, 'closure_proportion': 0.5,

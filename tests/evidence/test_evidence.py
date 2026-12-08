@@ -75,12 +75,13 @@ def kafka_opener():
         '/issues/101/comments': FakeResponse(200, fixture('comments-101.json')),
         '/issues/102/comments': FakeResponse(200, fixture('comments-102.json')),
         '/issues': FakeResponse(200, fixture('issues.json')),
+        '/stats/participation': FakeResponse(200, fixture('participation.json')),
+        '/stats/contributors': FakeResponse(200, fixture('contributors-stats.json')),
         '/contributors': FakeResponse(200, fixture('contributors.json'),
                                       {'Link': '<https://api.github.com/x?page=3>; rel="last"'}),
         '/commits': FakeResponse(200, fixture('commits.json')),
         '/releases': FakeResponse(200, fixture('releases.json')),
         '/languages': FakeResponse(200, fixture('languages.json')),
-        '/stats/participation': FakeResponse(200, fixture('participation.json')),
         '/contents/.github': FakeResponse(404, {'message': 'not found'}),
         '/contents': FakeResponse(200, fixture('contents-root.json')),
         '/repos/apache/kafka': FakeResponse(200, fixture('repository.json')),
@@ -238,6 +239,10 @@ class KafkaFixtureTests(unittest.TestCase):
         participation = self.client.participation(self.identity)
         self.assertEqual(participation['value']['commits_12m'], 8)
         self.assertEqual(participation['value']['active_weeks'], 2)
+        contributors = self.client.contributor_stats(self.identity)
+        self.assertEqual(contributors['value']['contributors_with_commits'], 2)
+        self.assertEqual(contributors['value']['total_commits'], 20)
+        self.assertEqual(contributors['value']['top_contributor_share'], 0.6)
         issues = self.client.issues_sample(self.identity, '2025-12-08', sample=10)
         self.assertEqual(issues['value']['sampled'], 2)
         self.assertEqual(issues['value']['responded'], 1)
