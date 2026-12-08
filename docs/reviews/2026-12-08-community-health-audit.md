@@ -161,6 +161,17 @@ release cap, issue/response metrics and the revised methodology remain.
 - Keep DPG/OHS and accessibility assessment outside the score.
 - Publish methodology identifiers and evidence thresholds.
 
+### Stage 5 delivered (2026-12-08, first batch)
+
+- `data/software-technical.json` and its schema now exist; all 47 records are present, 46 explicitly
+  `not-measured` and Apache Kafka measured/partial.
+- GitHub language bytes and percentages, a bounded manifest list, build/deployment signals and documented
+  standards are recorded with provenance.
+- `api/software-technical.json` and `api/technologies.json` expose the data.
+- The software card has a Technical Profile disclosure with an evidence table.
+- The catalogue filters by programming language and detected technology, with shareable URL parameters.
+- Detection rules are tested; no upstream software is executed or dependency-resolved.
+
 ### Stage 5 — Technical Profile
 
 - Add `data/software-technical.json` and its schema.

@@ -21,6 +21,8 @@ Static knowledge API:
 - https://mgifford.github.io/occ/api/summary.json
 - https://mgifford.github.io/occ/api/journeys.json
 - https://mgifford.github.io/occ/api/software.json
+- https://mgifford.github.io/occ/api/software-technical.json
+- https://mgifford.github.io/occ/api/technologies.json
 - https://mgifford.github.io/occ/api/research.json
 - https://mgifford.github.io/occ/api/requirements.json
 - https://mgifford.github.io/occ/api/gaps.json
@@ -43,6 +45,8 @@ Datasets:
 - https://mgifford.github.io/occ/data/software-health.json
 - https://mgifford.github.io/occ/data/dpg-status.json
 - https://mgifford.github.io/occ/data/ohs-status.json
+- https://mgifford.github.io/occ/data/software-technical.json
+- https://mgifford.github.io/occ/data/software-repositories.json
 
 Client:
     claude mcp add --transport http occ https://occ-mcp.mike-gifford.workers.dev/mcp
@@ -83,6 +87,7 @@ JSON:
 - [Heading anchors](docs/anchor-links.md): Stable section fragments and accessible permalinks.
 - [Knowledge search, relationships and API](docs/knowledge-search.md): Shared lexical search, controlled vocabulary, typed graph and static API.
 - [OCC MCP server](workers/occ-mcp/README.md): Read-only Cloudflare Worker (Streamable HTTP) over the public JSON; deploy and Inspector instructions.
+- [Technical profile](docs/software/technical-profile.md): Bounded language, manifest and deployment observations with provenance, filters and limits.
 - [Health snapshot](docs/software/health-snapshot.md): Contributors, last commit, code of conduct and docs, with coverage, provenance, scoring method and limits; licence is recorded in the software record, not scored.
 - [Licence backlog](docs/software/licence-backlog.md): Dated evidence for the seven records still unknown.
 - [Diagram plan](docs/diagrams/plan.md): Fifteen accessible SVG diagrams: nine planned, one plan item covered by an illustration, and six additional.

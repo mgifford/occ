@@ -137,6 +137,8 @@ Static (GitHub Pages):
 - `/api/requirements.json`
 - `/api/gaps.json`
 - `/api/software.json`
+- `/api/software-technical.json`
+- `/api/technologies.json`
 - `/api/related.json`
 - `/api/search-index.json`
 - `/api/knowledge.json`

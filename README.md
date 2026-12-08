@@ -66,7 +66,7 @@ It runs axe-core on every page in closed and expanded states, checks reflow at 3
 - `adoption.html`: three adoption pathways, staged coexistence with existing systems, government preparation, modular procurement and continuing supplier stewardship.
 - `gaps.html`: prioritized, provisional research and investment gaps.
 - `community.html`: GitHub issue feedback, provenance and references.
-- `data/blocks.json`, `data/software.json`, `data/who-dpi-h.json` and `data/assessments.json`: canonical records. `data/software-health-diagnostics.json` records the last health collection attempt, including retained-after-failure and failed ids. `data/software-repositories.json` inventories every documented repository, its roles, duplicate membership and OHS component membership. `data/catalogue.json` is a generated consolidated export; `data/legacy/catalogue-0.3.0.json` is the frozen migration input.
+- `data/blocks.json`, `data/software.json`, `data/who-dpi-h.json` and `data/assessments.json`: canonical records. `data/software-health-diagnostics.json` records the last health collection attempt, including retained-after-failure and failed ids. `data/software-repositories.json` inventories every documented repository, its roles, duplicate membership and OHS component membership. `data/software-technical.json` records bounded language, manifest, build and deployment observations. `data/catalogue.json` is a generated consolidated export; `data/legacy/catalogue-0.3.0.json` is the frozen migration input.
 - `schemas/`: JSON Schemas for block, software and assessment records. `docs/data-format.md` documents the vocabularies and evidence rules; `CONTRIBUTING.md` explains submissions.
 - `assets/illustrations/`: nine SVG diagrams. Their alt text, captions and text equivalents live in `data/illustrations.json`, which `tools/build.py` reads; edit the JSON rather than the generated HTML. Where a concept existed earlier as a CSS flow diagram, that simpler version is kept in a disclosure beneath the illustration.
 - `compare.html`: side-by-side comparison of three illustrations and their simplified flow diagrams. Linked from those disclosures; not part of the main navigation.
@@ -90,7 +90,7 @@ It runs axe-core on every page in closed and expanded states, checks reflow at 3
 - `GOVERNANCE.md`: roles, decision paths, review checklist, disagreement and deprecation.
 - `docs/procurement/`: procurement and implementation guidance, including patient-experience criteria and open-contracting references, tied to requirements and evidence tiers. `docs/adoption/reference-configurations.md`: five proposed configurations.
 - `docs/diagrams/`: diagram plan and accessibility rules. `assets/diagrams/`: published SVG diagrams.
-- `docs/software/`: licence evidence backlog, the open-source health-snapshot method, DPG registry status and Open Health Stack (OHS/AIC) status.
+- `docs/software/`: licence evidence backlog, the open-source health-snapshot method, the bounded Technical Profile method, DPG registry status and Open Health Stack (OHS/AIC) status.
 - `docs/research/terminology-licensing.md`: verified licensing evidence, GPS limits and a rights checklist.
 - `docs/software/catalogue-redesign.md`: Before/after evidence and component structure for the software catalogue.
 - `docs/software/capabilities.md`: Capability evidence model, research rules and current coverage.

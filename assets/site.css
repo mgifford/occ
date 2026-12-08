@@ -418,3 +418,9 @@ html { scroll-padding-block-start: 1.5rem; }
 .repository-inventory .tablewrap { margin-top: .6rem; }
 .repository-inventory table { font-size: .88rem; }
 .repository-inventory th, .repository-inventory td { padding: .45rem .55rem; }
+
+.technical-profile { margin-block: .8rem 0; border: 1px solid var(--line); border-radius: 12px; padding: .6rem .95rem; background: var(--white); }
+.technical-profile summary { cursor: pointer; font-weight: 700; min-height: 44px; display: flex; align-items: center; }
+.technical-profile .tablewrap { margin-top: .7rem; }
+.technical-profile table { font-size: .86rem; }
+.technical-profile th, .technical-profile td { padding: .45rem .55rem; }

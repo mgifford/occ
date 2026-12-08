@@ -117,6 +117,22 @@ class GitHubClient:
                            attempted_at=result.attempted_at, http_status=result.status,
                            error_code=result.error_code)
 
+
+    def file_text(self, identity, path):
+        url = f"{API}/repos/{identity['full_name']}/contents/{path.strip('/')}"
+        result = self._request(None, url)
+        value = None
+        if result.state in ('measured', 'cached') and isinstance(result.data, dict):
+            import base64
+            try:
+                value = base64.b64decode(result.data.get('content') or '').decode('utf-8')
+            except (ValueError, UnicodeDecodeError):
+                value = None
+        return observation_dict(value, result.state, url, f'GET contents/{path}',
+                           observed_at=result.attempted_at if value is not None else None,
+                           attempted_at=result.attempted_at, http_status=result.status,
+                           error_code=result.error_code)
+
     def root_and_github_files(self, identity):
         """Return root and .github list observations. A missing .github is a verified absence."""
         root = self.contents(identity)

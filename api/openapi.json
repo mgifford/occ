@@ -133,6 +133,40 @@
         }
       }
     },
+    "/api/software-technical.json": {
+      "get": {
+        "summary": "Bounded Technical Profile observations",
+        "responses": {
+          "200": {
+            "description": "JSON document",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/technologies.json": {
+      "get": {
+        "summary": "Detected technology identifiers and software membership",
+        "responses": {
+          "200": {
+            "description": "JSON document",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/api/search-index.json": {
       "get": {
         "summary": "Documents and vocabulary for client-side lexical search",
