@@ -5,7 +5,7 @@
   "server_card": "https://mgifford.github.io/occ/.well-known/mcp.json",
   "server": {
     "name": "occ-knowledge",
-    "version": "0.2.0"
+    "version": "0.3.0"
   },
   "tools": [
     {
@@ -63,6 +63,26 @@
     {
       "name": "list_dpg",
       "description": "List Digital Public Good registry matches, optionally filtered by status."
+    },
+    {
+      "name": "get_technical_profile",
+      "description": "Get bounded language, manifest, build and deployment observations for one software record; not a runtime or conformance assessment."
+    },
+    {
+      "name": "list_technologies",
+      "description": "List technology identifiers detected in measured Technical Profiles."
+    },
+    {
+      "name": "find_software_by_technology",
+      "description": "Find software records whose measured Technical Profile includes a technology id."
+    },
+    {
+      "name": "compare_software",
+      "description": "Compare two to five software records across licence, health, DPG/OHS status, capabilities and Technical Profile coverage."
+    },
+    {
+      "name": "get_collection_status",
+      "description": "Get coverage, snapshot dates and last collection attempt for the health, technical and repository datasets."
     }
   ],
   "note": "Read-only public knowledge. Tool descriptions are duplicated from the canonical server card by build."

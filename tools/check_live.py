@@ -70,11 +70,13 @@ def check(base, worker):
 
     tools, _ = rpc(worker, session, {'jsonrpc': '2.0', 'id': 2, 'method': 'tools/list'})
     tool_list = (tools.get('result') or {}).get('tools') or []
-    expect(len(tool_list) == 14, f'expected 14 tools, got {len(tool_list)}')
+    expect(len(tool_list) == 19, f'expected 19 tools, got {len(tool_list)}')
 
     resources, _ = rpc(worker, session, {'jsonrpc': '2.0', 'id': 3, 'method': 'resources/list'})
     uris = [r.get('uri') for r in (resources.get('result') or {}).get('resources') or []]
-    expect('occ://ohs-status' in uris, 'occ://ohs-status resource is missing')
+    for uri in ('occ://ohs-status', 'occ://software-technical', 'occ://technologies', 'occ://collection-status'):
+        expect(uri in uris, f'{uri} resource is missing')
+    expect(len(uris) == 15, f'expected 15 resources, got {len(uris)}')
 
     software, _ = rpc(worker, session, {
         'jsonrpc': '2.0', 'id': 4, 'method': 'tools/call',

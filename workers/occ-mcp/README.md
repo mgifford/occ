@@ -9,10 +9,12 @@ It exposes the published OCC JSON as tools and resources. No writes, accounts, p
 - `GET /health` — `{ "status": "ok", ... }`.
 - Tools: `search`, `get_block`, `get_software`, `get_journey`, `list_journeys`, `get_gap`,
   `get_requirement`, `get_related`, `get_evidence`, `list_requirements`, `list_gaps`, `get_research`,
-  `get_health`, `list_dpg`.
+  `get_health`, `list_dpg`, `get_technical_profile`, `list_technologies`,
+  `find_software_by_technology`, `compare_software`, `get_collection_status`.
 - Resources: `occ://catalogue`, `occ://software`, `occ://requirements`, `occ://gaps`, `occ://research`,
   `occ://journeys`, `occ://relationships`, `occ://manifest`, `occ://software-health`,
-  `occ://dpg-status`, `occ://ohs-status`, `occ://summary`.
+  `occ://dpg-status`, `occ://ohs-status`, `occ://software-technical`, `occ://technologies`,
+  `occ://collection-status`, `occ://summary`.
 - API: `/api/search`, `/api/related`, `/api/summary`, `/api/knowledge` on the Worker; static
   `/api/*.json` on GitHub Pages.
 - Data is fetched from `https://mgifford.github.io/occ/data/` and cached for five minutes.
@@ -47,7 +49,8 @@ npx wrangler deploy
 
 After deploying, run `python3 tools/check_live.py` from the repository root. It compares the deployed
 `/health` `data_fingerprint` with the live `api/summary.json`, checks `resources/list` for
-`occ://ohs-status`, verifies 14 tools and confirms the `ohs` field on `get_software`. A 14-tool reply
+`occ://ohs-status`, `occ://software-technical`, `occ://technologies` and `occ://collection-status`,
+verifies 19 tools and 15 resources, and confirms the `ohs` field on `get_software`. A tool-count reply
 alone does not prove the Worker is current.
 
 ### Deploy from GitHub Actions

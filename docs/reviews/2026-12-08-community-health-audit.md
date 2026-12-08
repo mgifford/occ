@@ -178,6 +178,19 @@ release cap, issue/response metrics and the revised methodology remain.
 - Collect languages, manifests, deployment descriptors and SBOMs with deterministic rules.
 - Add technology filters, detail views and knowledge relationships.
 
+### Stage 6 partial (2026-12-08)
+
+- The Worker is version 0.3.0 with 19 tools and 15 resources.
+- New tools: `get_technical_profile`, `list_technologies`, `find_software_by_technology`,
+  `compare_software`, `get_collection_status`.
+- New resources: `occ://software-technical`, `occ://technologies`, `occ://collection-status`.
+- `api/collection-status.json` reports coverage and the last collection attempt for health, technical and
+  repository datasets.
+- The legacy local Python MCP server exposes the same technical, technology and collection-status tools.
+- Worker tests and the live drift check now require 19 tools and 15 resources.
+
+Remaining: shared Atlas import/merge policy and the broader fixture suite.
+
 ### Stage 6 — API, MCP, shared Atlas evidence and fixtures
 
 - Add the technical and collection-status APIs and MCP tools.

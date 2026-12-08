@@ -27,6 +27,9 @@ RESEARCH = load('research.json').get('items', [])
 HEALTH = load('software-health.json').get('items', [])
 DPG = load('dpg-status.json').get('items', [])
 OHS = load('ohs-status.json').get('items', [])
+TECHNICAL = load('software-technical.json').get('items', [])
+TECHNOLOGIES = json.loads((ROOT / 'api' / 'technologies.json').read_text()).get('technologies', [])
+COLLECTION = json.loads((ROOT / 'api' / 'collection-status.json').read_text())
 
 TOOLS = [
     {'name': 'search', 'description': 'Search OCC blocks, software, requirements, gaps and research. Use for discovery; then call a get_* tool for detail.',
@@ -49,6 +52,16 @@ TOOLS = [
      'inputSchema': {'type': 'object', 'properties': {'software_id': {'type': 'string'}}}},
     {'name': 'list_dpg', 'description': 'List DPG registry matches, optionally filtered by status. Not found does not prove non-registration.',
      'inputSchema': {'type': 'object', 'properties': {'status': {'type': 'string', 'enum': ['registered', 'not-found', 'unknown']}}}},
+    {'name': 'get_technical_profile', 'description': 'Get bounded language, manifest, build and deployment observations for one software record. Not a runtime or conformance assessment.',
+     'inputSchema': {'type': 'object', 'properties': {'software_id': {'type': 'string'}}, 'required': ['software_id']}},
+    {'name': 'list_technologies', 'description': 'List technology identifiers detected in measured Technical Profiles, optionally filtered by category.',
+     'inputSchema': {'type': 'object', 'properties': {'category': {'type': 'string'}}}},
+    {'name': 'find_software_by_technology', 'description': 'Find software records whose measured Technical Profile includes a technology id.',
+     'inputSchema': {'type': 'object', 'properties': {'technology': {'type': 'string'}}, 'required': ['technology']}},
+    {'name': 'compare_software', 'description': 'Compare two to five software records across licence, health, DPG/OHS status, capabilities and Technical Profile coverage.',
+     'inputSchema': {'type': 'object', 'properties': {'ids': {'type': 'array', 'items': {'type': 'string'}, 'minItems': 2, 'maxItems': 5}}, 'required': ['ids']}},
+    {'name': 'get_collection_status', 'description': 'Get coverage, snapshot dates and last collection attempt for the health, technical and repository datasets.',
+     'inputSchema': {'type': 'object', 'properties': {}}},
 ]
 
 RESOURCES = {
@@ -60,6 +73,9 @@ RESOURCES = {
     'occ://software-health': ('software-health.json', 'Health snapshot', 'application/json'),
     'occ://dpg-status': ('dpg-status.json', 'DPG registry status', 'application/json'),
     'occ://ohs-status': ('ohs-status.json', 'Open Health Stack Foundation status (OHS, AIC)', 'application/json'),
+    'occ://software-technical': ('software-technical.json', 'Technical Profiles', 'application/json'),
+    'occ://technologies': ('../api/technologies.json', 'Technology index', 'application/json'),
+    'occ://collection-status': ('../api/collection-status.json', 'Collection status', 'application/json'),
     'occ://summary': (None, 'OCC summary', 'application/json'),
 }
 
@@ -123,6 +139,33 @@ def call(name, args):
     if name == 'list_dpg':
         status = args.get('status')
         return [d for d in DPG if not status or d.get('status') == status]
+    if name == 'get_technical_profile':
+        return next((x for x in TECHNICAL if x['software_id'] == args.get('software_id')), None)
+    if name == 'list_technologies':
+        return {'technologies': [x for x in TECHNOLOGIES if not args.get('category') or x.get('category') == args['category']]}
+    if name == 'find_software_by_technology':
+        technology = str(args.get('technology', '')).strip()
+        if not technology: raise ValueError('technology is required')
+        results = [{'software_id': x['software_id'],
+                    'matching': [t for t in x.get('technologies', []) if t.get('id') == technology]}
+                   for x in TECHNICAL
+                   if any(t.get('id') == technology for t in x.get('technologies', []))]
+        return {'technology': technology, 'results': results}
+    if name == 'compare_software':
+        ids = list(dict.fromkeys(args.get('ids') or []))
+        if not 2 <= len(ids) <= 5: raise ValueError('ids must contain 2 to 5 software ids')
+        records = []
+        for ident in ids:
+            software = find(SOFTWARE, ident)
+            if not software: raise ValueError(f'unknown software id: {ident}')
+            records.append({'software_id': ident, 'name': software.get('name'),
+                            'health': next((h for h in HEALTH if h['software_id'] == ident), None),
+                            'technical': next((x for x in TECHNICAL if x['software_id'] == ident), None),
+                            'dpg': next((d for d in DPG if d['software_id'] == ident), None),
+                            'ohs': next((o for o in OHS if o['software_id'] == ident), None)})
+        return {'ids': ids, 'records': records}
+    if name == 'get_collection_status':
+        return COLLECTION
     raise ValueError(f'unknown tool {name}')
 
 def resource_text(uri):

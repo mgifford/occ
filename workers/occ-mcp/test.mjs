@@ -28,7 +28,7 @@ const init = await rpc({ jsonrpc: '2.0', id: 1, method: 'initialize', params: { 
 if (!init.json.result?.serverInfo?.name) throw new Error('initialize failed');
 const session = init.res.headers.get('Mcp-Session-Id');
 const tools = await rpc({ jsonrpc: '2.0', id: 2, method: 'tools/list' }, session);
-if (tools.json.result.tools.length !== 14) throw new Error('tools/list must return exactly 14 tools');
+if (tools.json.result.tools.length !== 19) throw new Error('tools/list must return exactly 19 tools');
 if (!tools.json.result.tools.every(t => t.annotations?.readOnlyHint === true && t.title)) throw new Error('tool annotations/titles missing');
 const card = JSON.parse(fs.readFileSync(path.join(ROOT, '.well-known/mcp.json'), 'utf8'));
 
@@ -54,7 +54,17 @@ if (!software.json.result.structuredContent?.software?.capabilities?.length) thr
 const ohsSoftware = await rpc({ jsonrpc: '2.0', id: 10, method: 'tools/call', params: { name: 'get_software', arguments: { id: 'ohs-player' } } }, session);
 if (!ohsSoftware.json.result.structuredContent?.ohs) throw new Error('get_software OHS status missing');
 const resources = await rpc({ jsonrpc: '2.0', id: 11, method: 'resources/list' }, session);
-if (!resources.json.result.resources.some(r => r.uri === 'occ://ohs-status')) throw new Error('occ://ohs-status resource missing');
+for (const uri of ['occ://ohs-status', 'occ://software-technical', 'occ://technologies', 'occ://collection-status']) {
+  if (!resources.json.result.resources.some(r => r.uri === uri)) throw new Error(`${uri} resource missing`);
+}
+const technical = await rpc({ jsonrpc: '2.0', id: 12, method: 'tools/call', params: { name: 'get_technical_profile', arguments: { software_id: 'apache-kafka' } } }, session);
+if (!technical.json.result.structuredContent?.technologies?.some(t => t.id === 'java')) throw new Error('technical profile missing Java');
+const found = await rpc({ jsonrpc: '2.0', id: 13, method: 'tools/call', params: { name: 'find_software_by_technology', arguments: { technology: 'java' } } }, session);
+if (!found.json.result.structuredContent?.results?.some(r => r.software_id === 'apache-kafka')) throw new Error('technology lookup missed Kafka');
+const compared = await rpc({ jsonrpc: '2.0', id: 14, method: 'tools/call', params: { name: 'compare_software', arguments: { ids: ['apache-kafka', 'hapi-fhir'] } } }, session);
+if (compared.json.result.structuredContent?.records?.length !== 2) throw new Error('compare_software failed');
+const collection = await rpc({ jsonrpc: '2.0', id: 15, method: 'tools/call', params: { name: 'get_collection_status', arguments: {} } }, session);
+if (!collection.json.result.structuredContent?.datasets) throw new Error('collection status missing');
 const capabilitySearch = await rpc({ jsonrpc: '2.0', id: 8, method: 'tools/call', params: { name: 'search', arguments: { query: 'policy-based authorization', kind: 'software', limit: 3 } } }, session);
 const capabilityHits = JSON.parse(capabilitySearch.json.result.content[0].text);
 if (!capabilityHits.some(x => x.record_id === 'software:open-policy-agent')) throw new Error('capability search failed');
@@ -92,4 +102,4 @@ if ((batchRes.headers.get('Content-Type') || '').includes('text/event-stream')) 
 const batchJson = await batchRes.json();
 if (!Array.isArray(batchJson) || batchJson.length !== 2 || !batchJson[1].result?.tools?.length) throw new Error('batch response invalid');
 
-console.log(`MCP smoke test passed: ${tools.json.result.tools.length} tools, ${hits.length} search hits, related ${related.json.result.structuredContent.nodes.length} nodes, API search ${apiJson.results.length}, batch ${batchJson.length} replies.`);
+console.log(`MCP smoke test passed: ${tools.json.result.tools.length} tools, technical ${technical.json.result.structuredContent.technologies.length} assertions, ${hits.length} search hits, related ${related.json.result.structuredContent.nodes.length} nodes, API search ${apiJson.results.length}, batch ${batchJson.length} replies.`);

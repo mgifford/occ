@@ -314,6 +314,40 @@ def build_knowledge():
             'schema_version': SCHEMA, 'snapshot': manifest['snapshot'],
             'note': 'Technology identifiers detected in measured Technical Profiles; absence is not proof of non-use.',
             'technologies': technologies}, indent=2, ensure_ascii=False) + '\n')
+    health = load('software-health.json')
+    health_items = health.get('items', [])
+    technical_path = DATA / 'software-technical.json'
+    technical = json.loads(technical_path.read_text()) if technical_path.exists() else {'items': []}
+    inventory = load('software-repositories.json')
+    diagnostics_path = DATA / 'software-health-diagnostics.json'
+    diagnostics = json.loads(diagnostics_path.read_text()) if diagnostics_path.exists() else None
+    (API / 'collection-status.json').write_text(json.dumps({
+        'schema_version': SCHEMA,
+        'snapshot': manifest['snapshot'],
+        'note': 'Collection state and coverage only. Not a quality, security or conformance assessment.',
+        'datasets': {
+            'software_health': {
+                'snapshot': health.get('generated_at'),
+                'items': len(health_items),
+                'scored': sum(1 for x in health_items if x.get('score') is not None),
+                'retained_after_failure': sum(1 for x in health_items if x.get('last_attempt') and x.get('score') is not None),
+                'failed': sum(1 for x in health_items if x.get('score') is None),
+                'last_run': diagnostics,
+            },
+            'software_technical': {
+                'snapshot': technical.get('snapshot'),
+                'items': len(technical.get('items', [])),
+                'measured_or_partial': sum(1 for x in technical.get('items', []) if (x.get('coverage') or {}).get('state') != 'not-measured'),
+                'not_measured': sum(1 for x in technical.get('items', []) if (x.get('coverage') or {}).get('state') == 'not-measured'),
+            },
+            'software_repositories': {
+                'snapshot': inventory.get('snapshot'),
+                'software': inventory.get('counts', {}).get('software'),
+                'repositories': inventory.get('counts', {}).get('repositories'),
+                'components': inventory.get('counts', {}).get('components'),
+            },
+        },
+    }, indent=2, ensure_ascii=False) + '\n')
     (API / 'related.json').write_text(json.dumps({'schema_version': SCHEMA, 'snapshot': manifest['snapshot'],
                                                   'nodes': nodes, 'edges': edges}, indent=2, ensure_ascii=False) + '\n')
     try:
@@ -348,6 +382,7 @@ def build_knowledge():
         ('/api/software.json', 'Software records and evidence-backed capabilities'),
         ('/api/software-technical.json', 'Bounded Technical Profile observations'),
         ('/api/technologies.json', 'Detected technology identifiers and software membership'),
+        ('/api/collection-status.json', 'Coverage and collection state for the health, technical and repository datasets'),
         ('/api/search-index.json', 'Documents and vocabulary for client-side lexical search'),
         ('/api/tools.json', 'MCP endpoint and canonical tool descriptions'),
         ('/api/knowledge.json', 'Complete knowledge documents, graph and vocabulary bundle'),

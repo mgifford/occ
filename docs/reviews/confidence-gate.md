@@ -54,10 +54,10 @@ quality and sortable-table work.
 | Forced-colours and print | Manual spot check only; the browser suite does not emulate these modes |
 | Theme control | Verified manually: explicit light/dark, persisted preference, SVG swap and `aria-pressed` correct; not in the automated suite |
 | Search | 18 regression cases, including capability and Boolean queries |
-| MCP | Local and deployed: 14 tools, 12 resources including `occ://ohs-status`, `ohs` field on `get_software`, and `data_fingerprint` in `/health` |
+| MCP | Local and deployed: version 0.3.0, 19 tools, 15 resources including `occ://ohs-status`, technical and collection-status resources, the `ohs` field on `get_software`, and `data_fingerprint` in `/health` |
 | JSON Schemas | 138 documents across 10 published schemas validate in CI |
 | Evidence primitives | 32 fixture-driven tests: Kafka, HTTP 202/403/404/429/500, retries, identity, verified zero/False and retention |
-| Live deployment | Worker fingerprint matches the live API; 14 tools, 12 resources, `occ://ohs-status` and the OHS field |
+| Live deployment | Worker fingerprint matches the live API; version 0.3.0, 19 tools, 15 resources, technical and collection-status resources, OHS field |
 | Technical Profile | Apache Kafka measured/partial; 46 records explicitly not-measured; language and technology filters |
 | Health snapshot | 44 of 47 scored; 47 records with coverage/provenance; 11 registered DPGs |
 | Glossary | 58 entries; first-use AQL architecture guard passes |
