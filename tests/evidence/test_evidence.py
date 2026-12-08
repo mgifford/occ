@@ -242,7 +242,7 @@ class KafkaFixtureTests(unittest.TestCase):
         participation = self.client.participation(self.identity)
         self.assertEqual(participation['value']['commits_12m'], 8)
         self.assertEqual(participation['value']['active_weeks'], 2)
-        contributors = self.client.contributor_stats(self.identity)
+        contributors = self.client.contributor_stats(self.identity, as_of='2026-12-08')
         self.assertEqual(contributors['value']['contributors_with_commits'], 2)
         self.assertEqual(contributors['value']['total_commits'], 20)
         self.assertEqual(contributors['value']['top_contributor_share'], 0.6)

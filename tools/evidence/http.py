@@ -14,7 +14,7 @@ from .observations import (
     PERMISSION_DENIED, RATE_LIMITED, TIMEOUT,
 )
 
-USER_AGENT = 'occ-evidence-collector/1.0 (+https://mgifford.github.io/occ/)'
+USER_AGENT = 'occ-evidence/1.0'
 DEFAULT_TIMEOUT = 25
 DEFAULT_RETRIES = 2
 
