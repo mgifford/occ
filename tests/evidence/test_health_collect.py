@@ -53,6 +53,9 @@ class FakeClient:
     def commits_since(self, identity, since, cap=100):
         return obs({'sampled_commits': 1, 'capped': False, 'active_weeks_sampled': 1, 'latest': '2026-12-08'}, key='commits')
 
+    def participation(self, identity):
+        return obs({'commits_12m': 12, 'active_weeks': 4, 'weeks': 52}, key='participation')
+
     def root_and_github_files(self, identity):
         root = self.root if isinstance(self.root, dict) else obs(self.root, key='root')
         dot = self.dot if isinstance(self.dot, dict) else obs(self.dot, key='dot')

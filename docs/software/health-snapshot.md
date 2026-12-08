@@ -125,8 +125,9 @@ repositories (`data/ohs-status.json`, `foundation_tools`); its label says so.
 GitHub release downloads count files attached to the latest GitHub releases only; they are not package
 installs or real-world use. Where a record declares an authoritative external release channel (for
 example Apache Kafka's Apache mirrors), GitHub release cadence is recorded as not-measured, not zero.
-Commits over the previous twelve months are sampled with an explicit cap and labelled partial when the
-cap is reached; the sample is not used as a score.
+Commits over the previous twelve months and active weeks come from GitHub participation statistics
+when available, with a capped commit sample as a fallback labelled `partial`. Lifetime contributors are
+shown separately. These activity measures are displayed but are not part of the legacy score.
 A high score is not an endorsement. A low score is not proof of abandonment; it may be missing metadata.
 
 ## Method

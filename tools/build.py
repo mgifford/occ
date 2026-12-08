@@ -636,9 +636,13 @@ def render_community_health(software_id, health):
                    '<span class="sr-only"> out of 100</span></strong></p>'
                    f'<span class="community-health-band {e(band_class)}">{e(band)}</span></div>')
     checked = health.get('checked_at')
+    observations = health.get('observations') or {}
+    commits = (observations.get('commits_12m') or {}).get('value') or {}
     rows = [
-        row('Contributors', health_metric_count(m.get('contributors'))),
+        row('Contributors (lifetime)', health_metric_count(m.get('contributors'))),
         row('Last commit', reltime(m['last_commit']) if m.get('last_commit') else 'Unknown'),
+        row('Commits (12 months)', health_metric_count(commits.get('commits_12m'))) if commits.get('commits_12m') is not None else '',
+        row('Active weeks (12 months)', health_metric_count(commits.get('active_weeks'))) if commits.get('active_weeks') is not None else '',
         row('Stars', health_metric_count(m.get('stars'))),
         row('Forks', health_metric_count(m.get('forks'))),
         row('Accessibility file', health_file_status(m.get('has_accessibility'))),

@@ -161,6 +161,22 @@ class GitHubClient:
                            attempted_at=result.attempted_at, http_status=result.status,
                            error_code=result.error_code)
 
+
+    def participation(self, identity):
+        url = f"{API}/repos/{identity['full_name']}/stats/participation"
+        result = self._request(None, url)
+        value = None
+        if result.state in ('measured', 'cached') and isinstance(result.data, dict):
+            weeks = result.data.get('all')
+            if isinstance(weeks, list):
+                value = {'commits_12m': sum(int(x) for x in weeks if isinstance(x, int)),
+                         'active_weeks': sum(1 for x in weeks if isinstance(x, int) and x > 0),
+                         'weeks': len(weeks)}
+        return observation_dict(value, result.state, url, 'GET stats/participation',
+                           observed_at=result.attempted_at if value is not None else None,
+                           attempted_at=result.attempted_at, http_status=result.status,
+                           error_code=result.error_code)
+
     def root_and_github_files(self, identity):
         """Return root and .github list observations. A missing .github is a verified absence."""
         root = self.contents(identity)
