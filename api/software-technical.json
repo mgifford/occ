@@ -689,34 +689,278 @@
     {
       "software_id": "dhis2",
       "schema_version": "1.0",
-      "checked_at": null,
+      "checked_at": "2026-12-08",
       "repositories": [
         {
           "repository_id": "github:dhis2/dhis2-core",
-          "role": "core",
+          "role": "deployment",
           "primary": true,
           "revision": null,
           "languages": {
-            "state": "not-measured",
-            "bytes": null,
-            "total": null
+            "state": "measured",
+            "bytes": {
+              "Java": 51862272,
+              "JavaScript": 733499,
+              "CSS": 169636,
+              "PLpgSQL": 152141,
+              "Shell": 111646,
+              "HTML": 61048,
+              "Groovy": 32424,
+              "Python": 13409,
+              "XSLT": 6968,
+              "SCSS": 4229,
+              "Dockerfile": 1042,
+              "Ruby": 1011
+            },
+            "total": 53149325,
+            "source": "https://api.github.com/repos/dhis2/dhis2-core/languages",
+            "observed_at": "2026-12-08T14:11:00+00:00"
           },
-          "technologies": [],
-          "manifests": [],
-          "deployment": [],
+          "technologies": [
+            {
+              "id": "docker-compose",
+              "label": "Docker Compose",
+              "category": "deployment",
+              "technical_role": "deployment",
+              "version": null,
+              "scope": {
+                "software_id": "dhis2",
+                "repository_id": "github:dhis2/dhis2-core"
+              },
+              "evidence": {
+                "source": "https://api.github.com/repos/dhis2/dhis2-core/contents/docker-compose.yml",
+                "method": "manifest:docker-compose.yml",
+                "state": "measured",
+                "observed_at": "2026-12-08"
+              },
+              "evidence_status": "observed-manifest"
+            },
+            {
+              "id": "github-actions",
+              "label": "GitHub Actions",
+              "category": "deployment",
+              "technical_role": "deployment",
+              "version": null,
+              "scope": {
+                "software_id": "dhis2",
+                "repository_id": "github:dhis2/dhis2-core"
+              },
+              "evidence": {
+                "source": "https://api.github.com/repos/dhis2/dhis2-core/contents/.github/workflows",
+                "method": "contents:.github/workflows",
+                "state": "measured",
+                "observed_at": "2026-12-08"
+              },
+              "evidence_status": "observed-manifest"
+            },
+            {
+              "id": "java",
+              "label": "Java",
+              "category": "language",
+              "technical_role": "runtime",
+              "version": null,
+              "scope": {
+                "software_id": "dhis2",
+                "repository_id": "github:dhis2/dhis2-core"
+              },
+              "evidence": {
+                "source": "https://api.github.com/repos/dhis2/dhis2-core/languages",
+                "method": "GET /languages",
+                "state": "measured",
+                "observed_at": "2026-12-08"
+              },
+              "evidence_status": "observed",
+              "bytes": 51862272,
+              "percent": 97.6
+            },
+            {
+              "id": "javascript",
+              "label": "JavaScript",
+              "category": "language",
+              "technical_role": "runtime",
+              "version": null,
+              "scope": {
+                "software_id": "dhis2",
+                "repository_id": "github:dhis2/dhis2-core"
+              },
+              "evidence": {
+                "source": "https://api.github.com/repos/dhis2/dhis2-core/languages",
+                "method": "GET /languages",
+                "state": "measured",
+                "observed_at": "2026-12-08"
+              },
+              "evidence_status": "observed",
+              "bytes": 733499,
+              "percent": 1.4
+            }
+          ],
+          "manifests": [
+            {
+              "path": "package.json",
+              "state": "not-found"
+            },
+            {
+              "path": "composer.json",
+              "state": "not-found"
+            },
+            {
+              "path": "pyproject.toml",
+              "state": "not-found"
+            },
+            {
+              "path": "requirements.txt",
+              "state": "not-found"
+            },
+            {
+              "path": "pom.xml",
+              "state": "not-found"
+            },
+            {
+              "path": "build.gradle",
+              "state": "not-found"
+            },
+            {
+              "path": "build.gradle.kts",
+              "state": "not-found"
+            },
+            {
+              "path": "gradle.properties",
+              "state": "not-found"
+            },
+            {
+              "path": "go.mod",
+              "state": "not-found"
+            },
+            {
+              "path": "Cargo.toml",
+              "state": "not-found"
+            },
+            {
+              "path": "Gemfile",
+              "state": "not-found"
+            },
+            {
+              "path": "pubspec.yaml",
+              "state": "not-found"
+            },
+            {
+              "path": "Dockerfile",
+              "state": "not-found"
+            },
+            {
+              "path": "docker-compose.yml",
+              "state": "measured"
+            },
+            {
+              "path": "compose.yaml",
+              "state": "not-found"
+            },
+            {
+              "path": "Chart.yaml",
+              "state": "not-found"
+            }
+          ],
+          "deployment": [
+            "docker-compose",
+            "github-actions"
+          ],
           "coverage": {
-            "state": "not-measured"
+            "state": "partial"
           }
         }
       ],
-      "technologies": [],
+      "technologies": [
+        {
+          "id": "docker-compose",
+          "label": "Docker Compose",
+          "category": "deployment",
+          "technical_role": "deployment",
+          "version": null,
+          "scope": {
+            "software_id": "dhis2",
+            "repository_id": "github:dhis2/dhis2-core"
+          },
+          "evidence": {
+            "source": "https://api.github.com/repos/dhis2/dhis2-core/contents/docker-compose.yml",
+            "method": "manifest:docker-compose.yml",
+            "state": "measured",
+            "observed_at": "2026-12-08"
+          },
+          "evidence_status": "observed-manifest"
+        },
+        {
+          "id": "github-actions",
+          "label": "GitHub Actions",
+          "category": "deployment",
+          "technical_role": "deployment",
+          "version": null,
+          "scope": {
+            "software_id": "dhis2",
+            "repository_id": "github:dhis2/dhis2-core"
+          },
+          "evidence": {
+            "source": "https://api.github.com/repos/dhis2/dhis2-core/contents/.github/workflows",
+            "method": "contents:.github/workflows",
+            "state": "measured",
+            "observed_at": "2026-12-08"
+          },
+          "evidence_status": "observed-manifest"
+        },
+        {
+          "id": "java",
+          "label": "Java",
+          "category": "language",
+          "technical_role": "runtime",
+          "version": null,
+          "scope": {
+            "software_id": "dhis2",
+            "repository_id": "github:dhis2/dhis2-core"
+          },
+          "evidence": {
+            "source": "https://api.github.com/repos/dhis2/dhis2-core/languages",
+            "method": "GET /languages",
+            "state": "measured",
+            "observed_at": "2026-12-08"
+          },
+          "evidence_status": "observed",
+          "bytes": 51862272,
+          "percent": 97.6
+        },
+        {
+          "id": "javascript",
+          "label": "JavaScript",
+          "category": "language",
+          "technical_role": "runtime",
+          "version": null,
+          "scope": {
+            "software_id": "dhis2",
+            "repository_id": "github:dhis2/dhis2-core"
+          },
+          "evidence": {
+            "source": "https://api.github.com/repos/dhis2/dhis2-core/languages",
+            "method": "GET /languages",
+            "state": "measured",
+            "observed_at": "2026-12-08"
+          },
+          "evidence_status": "observed",
+          "bytes": 733499,
+          "percent": 1.4
+        }
+      ],
       "deployment": {
-        "state": "not-measured"
+        "state": "measured",
+        "methods": [
+          "docker-compose",
+          "github-actions"
+        ]
       },
       "health_standards": [],
       "external_services": [],
       "coverage": {
-        "state": "not-measured"
+        "state": "partial",
+        "languages": "measured",
+        "manifests": "partial",
+        "technologies": 4
       },
       "limitations": [
         "Language percentages are GitHub byte estimates, not build or runtime dependency evidence.",
@@ -1051,29 +1295,332 @@
     {
       "software_id": "hapi-fhir",
       "schema_version": "1.0",
-      "checked_at": null,
+      "checked_at": "2026-12-08",
       "repositories": [
         {
           "repository_id": "github:hapifhir/hapi-fhir",
-          "role": "core",
+          "role": "runtime",
           "primary": true,
           "revision": null,
           "languages": {
-            "state": "not-measured",
-            "bytes": null,
-            "total": null
+            "state": "measured",
+            "bytes": {
+              "Java": 41753526,
+              "HTML": 178332,
+              "Shell": 51404,
+              "JavaScript": 31312,
+              "CSS": 11084,
+              "Kotlin": 3872,
+              "Batchfile": 3861,
+              "TypeScript": 376
+            },
+            "total": 42033767,
+            "source": "https://api.github.com/repos/hapifhir/hapi-fhir/languages",
+            "observed_at": "2026-12-08T14:11:07+00:00"
           },
-          "technologies": [],
-          "manifests": [],
-          "deployment": [],
+          "technologies": [
+            {
+              "id": "maven",
+              "label": "Maven",
+              "category": "build",
+              "technical_role": "build",
+              "version": null,
+              "scope": {
+                "software_id": "hapi-fhir",
+                "repository_id": "github:hapifhir/hapi-fhir"
+              },
+              "evidence": {
+                "source": "https://api.github.com/repos/hapifhir/hapi-fhir/contents/pom.xml",
+                "method": "manifest:pom.xml",
+                "state": "measured",
+                "observed_at": "2026-12-08"
+              },
+              "evidence_status": "observed-manifest"
+            },
+            {
+              "id": "postgresql-client",
+              "label": "PostgreSQL client",
+              "category": "database",
+              "technical_role": "runtime",
+              "version": null,
+              "scope": {
+                "software_id": "hapi-fhir",
+                "repository_id": "github:hapifhir/hapi-fhir"
+              },
+              "evidence": {
+                "source": "https://github.com/hapifhir/hapi-fhir",
+                "method": "manifest dependency: postgresql",
+                "state": "measured",
+                "observed_at": "2026-12-08"
+              },
+              "evidence_status": "observed-manifest"
+            },
+            {
+              "id": "github-actions",
+              "label": "GitHub Actions",
+              "category": "deployment",
+              "technical_role": "deployment",
+              "version": null,
+              "scope": {
+                "software_id": "hapi-fhir",
+                "repository_id": "github:hapifhir/hapi-fhir"
+              },
+              "evidence": {
+                "source": "https://api.github.com/repos/hapifhir/hapi-fhir/contents/.github/workflows",
+                "method": "contents:.github/workflows",
+                "state": "measured",
+                "observed_at": "2026-12-08"
+              },
+              "evidence_status": "observed-manifest"
+            },
+            {
+              "id": "spring-boot",
+              "label": "Spring Boot",
+              "category": "framework",
+              "technical_role": "runtime",
+              "version": null,
+              "scope": {
+                "software_id": "hapi-fhir",
+                "repository_id": "github:hapifhir/hapi-fhir"
+              },
+              "evidence": {
+                "source": "https://github.com/hapifhir/hapi-fhir",
+                "method": "manifest dependency: spring-boot",
+                "state": "measured",
+                "observed_at": "2026-12-08"
+              },
+              "evidence_status": "observed-manifest"
+            },
+            {
+              "id": "hapi-fhir",
+              "label": "HAPI FHIR",
+              "category": "integration",
+              "technical_role": "runtime",
+              "version": null,
+              "scope": {
+                "software_id": "hapi-fhir",
+                "repository_id": "github:hapifhir/hapi-fhir"
+              },
+              "evidence": {
+                "source": "https://github.com/hapifhir/hapi-fhir",
+                "method": "manifest dependency: hapi-fhir",
+                "state": "measured",
+                "observed_at": "2026-12-08"
+              },
+              "evidence_status": "observed-manifest"
+            },
+            {
+              "id": "java",
+              "label": "Java",
+              "category": "language",
+              "technical_role": "runtime",
+              "version": null,
+              "scope": {
+                "software_id": "hapi-fhir",
+                "repository_id": "github:hapifhir/hapi-fhir"
+              },
+              "evidence": {
+                "source": "https://api.github.com/repos/hapifhir/hapi-fhir/languages",
+                "method": "GET /languages",
+                "state": "measured",
+                "observed_at": "2026-12-08"
+              },
+              "evidence_status": "observed",
+              "bytes": 41753526,
+              "percent": 99.3
+            }
+          ],
+          "manifests": [
+            {
+              "path": "package.json",
+              "state": "not-found"
+            },
+            {
+              "path": "composer.json",
+              "state": "not-found"
+            },
+            {
+              "path": "pyproject.toml",
+              "state": "not-found"
+            },
+            {
+              "path": "requirements.txt",
+              "state": "not-found"
+            },
+            {
+              "path": "pom.xml",
+              "state": "measured"
+            },
+            {
+              "path": "build.gradle",
+              "state": "not-found"
+            },
+            {
+              "path": "build.gradle.kts",
+              "state": "not-found"
+            },
+            {
+              "path": "gradle.properties",
+              "state": "not-found"
+            },
+            {
+              "path": "go.mod",
+              "state": "not-found"
+            },
+            {
+              "path": "Cargo.toml",
+              "state": "not-found"
+            },
+            {
+              "path": "Gemfile",
+              "state": "not-found"
+            },
+            {
+              "path": "pubspec.yaml",
+              "state": "not-found"
+            },
+            {
+              "path": "Dockerfile",
+              "state": "not-found"
+            },
+            {
+              "path": "docker-compose.yml",
+              "state": "not-found"
+            },
+            {
+              "path": "compose.yaml",
+              "state": "not-found"
+            },
+            {
+              "path": "Chart.yaml",
+              "state": "not-found"
+            }
+          ],
+          "deployment": [
+            "github-actions"
+          ],
           "coverage": {
-            "state": "not-measured"
+            "state": "partial"
           }
         }
       ],
-      "technologies": [],
+      "technologies": [
+        {
+          "id": "maven",
+          "label": "Maven",
+          "category": "build",
+          "technical_role": "build",
+          "version": null,
+          "scope": {
+            "software_id": "hapi-fhir",
+            "repository_id": "github:hapifhir/hapi-fhir"
+          },
+          "evidence": {
+            "source": "https://api.github.com/repos/hapifhir/hapi-fhir/contents/pom.xml",
+            "method": "manifest:pom.xml",
+            "state": "measured",
+            "observed_at": "2026-12-08"
+          },
+          "evidence_status": "observed-manifest"
+        },
+        {
+          "id": "postgresql-client",
+          "label": "PostgreSQL client",
+          "category": "database",
+          "technical_role": "runtime",
+          "version": null,
+          "scope": {
+            "software_id": "hapi-fhir",
+            "repository_id": "github:hapifhir/hapi-fhir"
+          },
+          "evidence": {
+            "source": "https://github.com/hapifhir/hapi-fhir",
+            "method": "manifest dependency: postgresql",
+            "state": "measured",
+            "observed_at": "2026-12-08"
+          },
+          "evidence_status": "observed-manifest"
+        },
+        {
+          "id": "github-actions",
+          "label": "GitHub Actions",
+          "category": "deployment",
+          "technical_role": "deployment",
+          "version": null,
+          "scope": {
+            "software_id": "hapi-fhir",
+            "repository_id": "github:hapifhir/hapi-fhir"
+          },
+          "evidence": {
+            "source": "https://api.github.com/repos/hapifhir/hapi-fhir/contents/.github/workflows",
+            "method": "contents:.github/workflows",
+            "state": "measured",
+            "observed_at": "2026-12-08"
+          },
+          "evidence_status": "observed-manifest"
+        },
+        {
+          "id": "spring-boot",
+          "label": "Spring Boot",
+          "category": "framework",
+          "technical_role": "runtime",
+          "version": null,
+          "scope": {
+            "software_id": "hapi-fhir",
+            "repository_id": "github:hapifhir/hapi-fhir"
+          },
+          "evidence": {
+            "source": "https://github.com/hapifhir/hapi-fhir",
+            "method": "manifest dependency: spring-boot",
+            "state": "measured",
+            "observed_at": "2026-12-08"
+          },
+          "evidence_status": "observed-manifest"
+        },
+        {
+          "id": "hapi-fhir",
+          "label": "HAPI FHIR",
+          "category": "integration",
+          "technical_role": "runtime",
+          "version": null,
+          "scope": {
+            "software_id": "hapi-fhir",
+            "repository_id": "github:hapifhir/hapi-fhir"
+          },
+          "evidence": {
+            "source": "https://github.com/hapifhir/hapi-fhir",
+            "method": "manifest dependency: hapi-fhir",
+            "state": "measured",
+            "observed_at": "2026-12-08"
+          },
+          "evidence_status": "observed-manifest"
+        },
+        {
+          "id": "java",
+          "label": "Java",
+          "category": "language",
+          "technical_role": "runtime",
+          "version": null,
+          "scope": {
+            "software_id": "hapi-fhir",
+            "repository_id": "github:hapifhir/hapi-fhir"
+          },
+          "evidence": {
+            "source": "https://api.github.com/repos/hapifhir/hapi-fhir/languages",
+            "method": "GET /languages",
+            "state": "measured",
+            "observed_at": "2026-12-08"
+          },
+          "evidence_status": "observed",
+          "bytes": 41753526,
+          "percent": 99.3
+        }
+      ],
       "deployment": {
-        "state": "not-measured"
+        "state": "measured",
+        "methods": [
+          "github-actions"
+        ]
       },
       "health_standards": [
         {
@@ -1084,7 +1631,10 @@
       ],
       "external_services": [],
       "coverage": {
-        "state": "not-measured"
+        "state": "partial",
+        "languages": "measured",
+        "manifests": "partial",
+        "technologies": 6
       },
       "limitations": [
         "Language percentages are GitHub byte estimates, not build or runtime dependency evidence.",
@@ -1213,34 +1763,314 @@
     {
       "software_id": "keycloak",
       "schema_version": "1.0",
-      "checked_at": null,
+      "checked_at": "2026-12-08",
       "repositories": [
         {
           "repository_id": "github:keycloak/keycloak",
-          "role": "core",
+          "role": "runtime",
           "primary": true,
           "revision": null,
           "languages": {
-            "state": "not-measured",
-            "bytes": null,
-            "total": null
+            "state": "measured",
+            "bytes": {
+              "Java": 54459020,
+              "TypeScript": 4138429,
+              "FreeMarker": 200044,
+              "JavaScript": 90425,
+              "Shell": 55672,
+              "CSS": 33042,
+              "XSLT": 26616,
+              "mupad": 8620,
+              "Dockerfile": 5427,
+              "Mustache": 5212,
+              "ANTLR": 4245,
+              "HTML": 4090,
+              "Batchfile": 2651,
+              "Open Policy Agent": 2071
+            },
+            "total": 59035564,
+            "source": "https://api.github.com/repos/keycloak/keycloak/languages",
+            "observed_at": "2026-12-08T14:11:15+00:00"
           },
-          "technologies": [],
-          "manifests": [],
-          "deployment": [],
+          "technologies": [
+            {
+              "id": "maven",
+              "label": "Maven",
+              "category": "build",
+              "technical_role": "build",
+              "version": null,
+              "scope": {
+                "software_id": "keycloak",
+                "repository_id": "github:keycloak/keycloak"
+              },
+              "evidence": {
+                "source": "https://api.github.com/repos/keycloak/keycloak/contents/pom.xml",
+                "method": "manifest:pom.xml",
+                "state": "measured",
+                "observed_at": "2026-12-08"
+              },
+              "evidence_status": "observed-manifest"
+            },
+            {
+              "id": "postgresql-client",
+              "label": "PostgreSQL client",
+              "category": "database",
+              "technical_role": "runtime",
+              "version": null,
+              "scope": {
+                "software_id": "keycloak",
+                "repository_id": "github:keycloak/keycloak"
+              },
+              "evidence": {
+                "source": "https://github.com/keycloak/keycloak",
+                "method": "manifest dependency: postgresql",
+                "state": "measured",
+                "observed_at": "2026-12-08"
+              },
+              "evidence_status": "observed-manifest"
+            },
+            {
+              "id": "github-actions",
+              "label": "GitHub Actions",
+              "category": "deployment",
+              "technical_role": "deployment",
+              "version": null,
+              "scope": {
+                "software_id": "keycloak",
+                "repository_id": "github:keycloak/keycloak"
+              },
+              "evidence": {
+                "source": "https://api.github.com/repos/keycloak/keycloak/contents/.github/workflows",
+                "method": "contents:.github/workflows",
+                "state": "measured",
+                "observed_at": "2026-12-08"
+              },
+              "evidence_status": "observed-manifest"
+            },
+            {
+              "id": "java",
+              "label": "Java",
+              "category": "language",
+              "technical_role": "runtime",
+              "version": null,
+              "scope": {
+                "software_id": "keycloak",
+                "repository_id": "github:keycloak/keycloak"
+              },
+              "evidence": {
+                "source": "https://api.github.com/repos/keycloak/keycloak/languages",
+                "method": "GET /languages",
+                "state": "measured",
+                "observed_at": "2026-12-08"
+              },
+              "evidence_status": "observed",
+              "bytes": 54459020,
+              "percent": 92.2
+            },
+            {
+              "id": "typescript",
+              "label": "TypeScript",
+              "category": "language",
+              "technical_role": "runtime",
+              "version": null,
+              "scope": {
+                "software_id": "keycloak",
+                "repository_id": "github:keycloak/keycloak"
+              },
+              "evidence": {
+                "source": "https://api.github.com/repos/keycloak/keycloak/languages",
+                "method": "GET /languages",
+                "state": "measured",
+                "observed_at": "2026-12-08"
+              },
+              "evidence_status": "observed",
+              "bytes": 4138429,
+              "percent": 7.0
+            }
+          ],
+          "manifests": [
+            {
+              "path": "package.json",
+              "state": "not-found"
+            },
+            {
+              "path": "composer.json",
+              "state": "not-found"
+            },
+            {
+              "path": "pyproject.toml",
+              "state": "not-found"
+            },
+            {
+              "path": "requirements.txt",
+              "state": "not-found"
+            },
+            {
+              "path": "pom.xml",
+              "state": "measured"
+            },
+            {
+              "path": "build.gradle",
+              "state": "not-found"
+            },
+            {
+              "path": "build.gradle.kts",
+              "state": "not-found"
+            },
+            {
+              "path": "gradle.properties",
+              "state": "not-found"
+            },
+            {
+              "path": "go.mod",
+              "state": "not-found"
+            },
+            {
+              "path": "Cargo.toml",
+              "state": "not-found"
+            },
+            {
+              "path": "Gemfile",
+              "state": "not-found"
+            },
+            {
+              "path": "pubspec.yaml",
+              "state": "not-found"
+            },
+            {
+              "path": "Dockerfile",
+              "state": "not-found"
+            },
+            {
+              "path": "docker-compose.yml",
+              "state": "not-found"
+            },
+            {
+              "path": "compose.yaml",
+              "state": "not-found"
+            },
+            {
+              "path": "Chart.yaml",
+              "state": "not-found"
+            }
+          ],
+          "deployment": [
+            "github-actions"
+          ],
           "coverage": {
-            "state": "not-measured"
+            "state": "partial"
           }
         }
       ],
-      "technologies": [],
+      "technologies": [
+        {
+          "id": "maven",
+          "label": "Maven",
+          "category": "build",
+          "technical_role": "build",
+          "version": null,
+          "scope": {
+            "software_id": "keycloak",
+            "repository_id": "github:keycloak/keycloak"
+          },
+          "evidence": {
+            "source": "https://api.github.com/repos/keycloak/keycloak/contents/pom.xml",
+            "method": "manifest:pom.xml",
+            "state": "measured",
+            "observed_at": "2026-12-08"
+          },
+          "evidence_status": "observed-manifest"
+        },
+        {
+          "id": "postgresql-client",
+          "label": "PostgreSQL client",
+          "category": "database",
+          "technical_role": "runtime",
+          "version": null,
+          "scope": {
+            "software_id": "keycloak",
+            "repository_id": "github:keycloak/keycloak"
+          },
+          "evidence": {
+            "source": "https://github.com/keycloak/keycloak",
+            "method": "manifest dependency: postgresql",
+            "state": "measured",
+            "observed_at": "2026-12-08"
+          },
+          "evidence_status": "observed-manifest"
+        },
+        {
+          "id": "github-actions",
+          "label": "GitHub Actions",
+          "category": "deployment",
+          "technical_role": "deployment",
+          "version": null,
+          "scope": {
+            "software_id": "keycloak",
+            "repository_id": "github:keycloak/keycloak"
+          },
+          "evidence": {
+            "source": "https://api.github.com/repos/keycloak/keycloak/contents/.github/workflows",
+            "method": "contents:.github/workflows",
+            "state": "measured",
+            "observed_at": "2026-12-08"
+          },
+          "evidence_status": "observed-manifest"
+        },
+        {
+          "id": "java",
+          "label": "Java",
+          "category": "language",
+          "technical_role": "runtime",
+          "version": null,
+          "scope": {
+            "software_id": "keycloak",
+            "repository_id": "github:keycloak/keycloak"
+          },
+          "evidence": {
+            "source": "https://api.github.com/repos/keycloak/keycloak/languages",
+            "method": "GET /languages",
+            "state": "measured",
+            "observed_at": "2026-12-08"
+          },
+          "evidence_status": "observed",
+          "bytes": 54459020,
+          "percent": 92.2
+        },
+        {
+          "id": "typescript",
+          "label": "TypeScript",
+          "category": "language",
+          "technical_role": "runtime",
+          "version": null,
+          "scope": {
+            "software_id": "keycloak",
+            "repository_id": "github:keycloak/keycloak"
+          },
+          "evidence": {
+            "source": "https://api.github.com/repos/keycloak/keycloak/languages",
+            "method": "GET /languages",
+            "state": "measured",
+            "observed_at": "2026-12-08"
+          },
+          "evidence_status": "observed",
+          "bytes": 4138429,
+          "percent": 7.0
+        }
+      ],
       "deployment": {
-        "state": "not-measured"
+        "state": "measured",
+        "methods": [
+          "github-actions"
+        ]
       },
       "health_standards": [],
       "external_services": [],
       "coverage": {
-        "state": "not-measured"
+        "state": "partial",
+        "languages": "measured",
+        "manifests": "partial",
+        "technologies": 5
       },
       "limitations": [
         "Language percentages are GitHub byte estimates, not build or runtime dependency evidence.",
@@ -1946,34 +2776,391 @@
     {
       "software_id": "opencr",
       "schema_version": "1.0",
-      "checked_at": null,
+      "checked_at": "2026-12-08",
       "repositories": [
         {
           "repository_id": "github:intrahealth/client-registry",
-          "role": "core",
+          "role": "deployment",
           "primary": true,
           "revision": null,
           "languages": {
-            "state": "not-measured",
-            "bytes": null,
-            "total": null
+            "state": "measured",
+            "bytes": {
+              "HTML": 486364,
+              "JavaScript": 413747,
+              "Vue": 104202,
+              "Gherkin": 10810,
+              "Shell": 4402,
+              "CSS": 3714,
+              "Dockerfile": 1750,
+              "Jinja": 1111,
+              "SCSS": 442
+            },
+            "total": 1026542,
+            "source": "https://api.github.com/repos/intrahealth/client-registry/languages",
+            "observed_at": "2026-12-08T14:11:22+00:00"
           },
-          "technologies": [],
-          "manifests": [],
-          "deployment": [],
+          "technologies": [
+            {
+              "id": "docker-compose",
+              "label": "Docker Compose",
+              "category": "deployment",
+              "technical_role": "deployment",
+              "version": null,
+              "scope": {
+                "software_id": "opencr",
+                "repository_id": "github:intrahealth/client-registry"
+              },
+              "evidence": {
+                "source": "https://api.github.com/repos/intrahealth/client-registry/contents/docker-compose.yml",
+                "method": "manifest:docker-compose.yml",
+                "state": "measured",
+                "observed_at": "2026-12-08"
+              },
+              "evidence_status": "observed-manifest"
+            },
+            {
+              "id": "github-actions",
+              "label": "GitHub Actions",
+              "category": "deployment",
+              "technical_role": "deployment",
+              "version": null,
+              "scope": {
+                "software_id": "opencr",
+                "repository_id": "github:intrahealth/client-registry"
+              },
+              "evidence": {
+                "source": "https://api.github.com/repos/intrahealth/client-registry/contents/.github/workflows",
+                "method": "contents:.github/workflows",
+                "state": "measured",
+                "observed_at": "2026-12-08"
+              },
+              "evidence_status": "observed-manifest"
+            },
+            {
+              "id": "gherkin",
+              "label": "Gherkin",
+              "category": "language",
+              "technical_role": "runtime",
+              "version": null,
+              "scope": {
+                "software_id": "opencr",
+                "repository_id": "github:intrahealth/client-registry"
+              },
+              "evidence": {
+                "source": "https://api.github.com/repos/intrahealth/client-registry/languages",
+                "method": "GET /languages",
+                "state": "measured",
+                "observed_at": "2026-12-08"
+              },
+              "evidence_status": "observed",
+              "bytes": 10810,
+              "percent": 1.1
+            },
+            {
+              "id": "html",
+              "label": "HTML",
+              "category": "language",
+              "technical_role": "runtime",
+              "version": null,
+              "scope": {
+                "software_id": "opencr",
+                "repository_id": "github:intrahealth/client-registry"
+              },
+              "evidence": {
+                "source": "https://api.github.com/repos/intrahealth/client-registry/languages",
+                "method": "GET /languages",
+                "state": "measured",
+                "observed_at": "2026-12-08"
+              },
+              "evidence_status": "observed",
+              "bytes": 486364,
+              "percent": 47.4
+            },
+            {
+              "id": "javascript",
+              "label": "JavaScript",
+              "category": "language",
+              "technical_role": "runtime",
+              "version": null,
+              "scope": {
+                "software_id": "opencr",
+                "repository_id": "github:intrahealth/client-registry"
+              },
+              "evidence": {
+                "source": "https://api.github.com/repos/intrahealth/client-registry/languages",
+                "method": "GET /languages",
+                "state": "measured",
+                "observed_at": "2026-12-08"
+              },
+              "evidence_status": "observed",
+              "bytes": 413747,
+              "percent": 40.3
+            },
+            {
+              "id": "vue",
+              "label": "Vue",
+              "category": "language",
+              "technical_role": "runtime",
+              "version": null,
+              "scope": {
+                "software_id": "opencr",
+                "repository_id": "github:intrahealth/client-registry"
+              },
+              "evidence": {
+                "source": "https://api.github.com/repos/intrahealth/client-registry/languages",
+                "method": "GET /languages",
+                "state": "measured",
+                "observed_at": "2026-12-08"
+              },
+              "evidence_status": "observed",
+              "bytes": 104202,
+              "percent": 10.2
+            },
+            {
+              "id": "pypi",
+              "label": "Python package",
+              "category": "package-ecosystem",
+              "technical_role": "package-management",
+              "version": null,
+              "scope": {
+                "software_id": "opencr",
+                "repository_id": "github:intrahealth/client-registry"
+              },
+              "evidence": {
+                "source": "https://api.github.com/repos/intrahealth/client-registry/contents/requirements.txt",
+                "method": "manifest:requirements.txt",
+                "state": "measured",
+                "observed_at": "2026-12-08"
+              },
+              "evidence_status": "observed-manifest"
+            }
+          ],
+          "manifests": [
+            {
+              "path": "package.json",
+              "state": "not-found"
+            },
+            {
+              "path": "composer.json",
+              "state": "not-found"
+            },
+            {
+              "path": "pyproject.toml",
+              "state": "not-found"
+            },
+            {
+              "path": "requirements.txt",
+              "state": "measured"
+            },
+            {
+              "path": "pom.xml",
+              "state": "not-found"
+            },
+            {
+              "path": "build.gradle",
+              "state": "not-found"
+            },
+            {
+              "path": "build.gradle.kts",
+              "state": "not-found"
+            },
+            {
+              "path": "gradle.properties",
+              "state": "not-found"
+            },
+            {
+              "path": "go.mod",
+              "state": "not-found"
+            },
+            {
+              "path": "Cargo.toml",
+              "state": "not-found"
+            },
+            {
+              "path": "Gemfile",
+              "state": "not-found"
+            },
+            {
+              "path": "pubspec.yaml",
+              "state": "not-found"
+            },
+            {
+              "path": "Dockerfile",
+              "state": "not-found"
+            },
+            {
+              "path": "docker-compose.yml",
+              "state": "measured"
+            },
+            {
+              "path": "compose.yaml",
+              "state": "not-found"
+            },
+            {
+              "path": "Chart.yaml",
+              "state": "not-found"
+            }
+          ],
+          "deployment": [
+            "docker-compose",
+            "github-actions"
+          ],
           "coverage": {
-            "state": "not-measured"
+            "state": "partial"
           }
         }
       ],
-      "technologies": [],
+      "technologies": [
+        {
+          "id": "docker-compose",
+          "label": "Docker Compose",
+          "category": "deployment",
+          "technical_role": "deployment",
+          "version": null,
+          "scope": {
+            "software_id": "opencr",
+            "repository_id": "github:intrahealth/client-registry"
+          },
+          "evidence": {
+            "source": "https://api.github.com/repos/intrahealth/client-registry/contents/docker-compose.yml",
+            "method": "manifest:docker-compose.yml",
+            "state": "measured",
+            "observed_at": "2026-12-08"
+          },
+          "evidence_status": "observed-manifest"
+        },
+        {
+          "id": "github-actions",
+          "label": "GitHub Actions",
+          "category": "deployment",
+          "technical_role": "deployment",
+          "version": null,
+          "scope": {
+            "software_id": "opencr",
+            "repository_id": "github:intrahealth/client-registry"
+          },
+          "evidence": {
+            "source": "https://api.github.com/repos/intrahealth/client-registry/contents/.github/workflows",
+            "method": "contents:.github/workflows",
+            "state": "measured",
+            "observed_at": "2026-12-08"
+          },
+          "evidence_status": "observed-manifest"
+        },
+        {
+          "id": "gherkin",
+          "label": "Gherkin",
+          "category": "language",
+          "technical_role": "runtime",
+          "version": null,
+          "scope": {
+            "software_id": "opencr",
+            "repository_id": "github:intrahealth/client-registry"
+          },
+          "evidence": {
+            "source": "https://api.github.com/repos/intrahealth/client-registry/languages",
+            "method": "GET /languages",
+            "state": "measured",
+            "observed_at": "2026-12-08"
+          },
+          "evidence_status": "observed",
+          "bytes": 10810,
+          "percent": 1.1
+        },
+        {
+          "id": "html",
+          "label": "HTML",
+          "category": "language",
+          "technical_role": "runtime",
+          "version": null,
+          "scope": {
+            "software_id": "opencr",
+            "repository_id": "github:intrahealth/client-registry"
+          },
+          "evidence": {
+            "source": "https://api.github.com/repos/intrahealth/client-registry/languages",
+            "method": "GET /languages",
+            "state": "measured",
+            "observed_at": "2026-12-08"
+          },
+          "evidence_status": "observed",
+          "bytes": 486364,
+          "percent": 47.4
+        },
+        {
+          "id": "javascript",
+          "label": "JavaScript",
+          "category": "language",
+          "technical_role": "runtime",
+          "version": null,
+          "scope": {
+            "software_id": "opencr",
+            "repository_id": "github:intrahealth/client-registry"
+          },
+          "evidence": {
+            "source": "https://api.github.com/repos/intrahealth/client-registry/languages",
+            "method": "GET /languages",
+            "state": "measured",
+            "observed_at": "2026-12-08"
+          },
+          "evidence_status": "observed",
+          "bytes": 413747,
+          "percent": 40.3
+        },
+        {
+          "id": "vue",
+          "label": "Vue",
+          "category": "language",
+          "technical_role": "runtime",
+          "version": null,
+          "scope": {
+            "software_id": "opencr",
+            "repository_id": "github:intrahealth/client-registry"
+          },
+          "evidence": {
+            "source": "https://api.github.com/repos/intrahealth/client-registry/languages",
+            "method": "GET /languages",
+            "state": "measured",
+            "observed_at": "2026-12-08"
+          },
+          "evidence_status": "observed",
+          "bytes": 104202,
+          "percent": 10.2
+        },
+        {
+          "id": "pypi",
+          "label": "Python package",
+          "category": "package-ecosystem",
+          "technical_role": "package-management",
+          "version": null,
+          "scope": {
+            "software_id": "opencr",
+            "repository_id": "github:intrahealth/client-registry"
+          },
+          "evidence": {
+            "source": "https://api.github.com/repos/intrahealth/client-registry/contents/requirements.txt",
+            "method": "manifest:requirements.txt",
+            "state": "measured",
+            "observed_at": "2026-12-08"
+          },
+          "evidence_status": "observed-manifest"
+        }
+      ],
       "deployment": {
-        "state": "not-measured"
+        "state": "measured",
+        "methods": [
+          "docker-compose",
+          "github-actions"
+        ]
       },
       "health_standards": [],
       "external_services": [],
       "coverage": {
-        "state": "not-measured"
+        "state": "partial",
+        "languages": "measured",
+        "manifests": "partial",
+        "technologies": 7
       },
       "limitations": [
         "Language percentages are GitHub byte estimates, not build or runtime dependency evidence.",
@@ -2270,46 +3457,811 @@
     {
       "software_id": "snowstorm",
       "schema_version": "1.0",
-      "checked_at": null,
+      "checked_at": "2026-12-08",
       "repositories": [
         {
           "repository_id": "github:ihtsdo/snowstorm",
-          "role": "core",
+          "role": "runtime",
           "primary": true,
           "revision": null,
           "languages": {
-            "state": "not-measured",
-            "bytes": null,
-            "total": null
+            "state": "measured",
+            "bytes": {
+              "Java": 4765578,
+              "HTML": 73639,
+              "JavaScript": 45757,
+              "CSS": 1616,
+              "Shell": 937,
+              "Python": 560,
+              "Dockerfile": 309
+            },
+            "total": 4888396,
+            "source": "https://api.github.com/repos/IHTSDO/snowstorm/languages",
+            "observed_at": "2026-12-08T14:11:59+00:00"
           },
-          "technologies": [],
-          "manifests": [],
-          "deployment": [],
+          "technologies": [
+            {
+              "id": "maven",
+              "label": "Maven",
+              "category": "build",
+              "technical_role": "build",
+              "version": null,
+              "scope": {
+                "software_id": "snowstorm",
+                "repository_id": "github:ihtsdo/snowstorm"
+              },
+              "evidence": {
+                "source": "https://api.github.com/repos/IHTSDO/snowstorm/contents/pom.xml",
+                "method": "manifest:pom.xml",
+                "state": "measured",
+                "observed_at": "2026-12-08"
+              },
+              "evidence_status": "observed-manifest"
+            },
+            {
+              "id": "docker",
+              "label": "Docker",
+              "category": "deployment",
+              "technical_role": "deployment",
+              "version": null,
+              "scope": {
+                "software_id": "snowstorm",
+                "repository_id": "github:ihtsdo/snowstorm"
+              },
+              "evidence": {
+                "source": "https://api.github.com/repos/IHTSDO/snowstorm/contents/Dockerfile",
+                "method": "manifest:Dockerfile",
+                "state": "measured",
+                "observed_at": "2026-12-08"
+              },
+              "evidence_status": "observed-manifest"
+            },
+            {
+              "id": "docker-compose",
+              "label": "Docker Compose",
+              "category": "deployment",
+              "technical_role": "deployment",
+              "version": null,
+              "scope": {
+                "software_id": "snowstorm",
+                "repository_id": "github:ihtsdo/snowstorm"
+              },
+              "evidence": {
+                "source": "https://api.github.com/repos/IHTSDO/snowstorm/contents/docker-compose.yml",
+                "method": "manifest:docker-compose.yml",
+                "state": "measured",
+                "observed_at": "2026-12-08"
+              },
+              "evidence_status": "observed-manifest"
+            },
+            {
+              "id": "spring-boot",
+              "label": "Spring Boot",
+              "category": "framework",
+              "technical_role": "runtime",
+              "version": null,
+              "scope": {
+                "software_id": "snowstorm",
+                "repository_id": "github:ihtsdo/snowstorm"
+              },
+              "evidence": {
+                "source": "https://github.com/IHTSDO/snowstorm",
+                "method": "manifest dependency: spring-boot",
+                "state": "measured",
+                "observed_at": "2026-12-08"
+              },
+              "evidence_status": "observed-manifest"
+            },
+            {
+              "id": "hapi-fhir",
+              "label": "HAPI FHIR",
+              "category": "integration",
+              "technical_role": "runtime",
+              "version": null,
+              "scope": {
+                "software_id": "snowstorm",
+                "repository_id": "github:ihtsdo/snowstorm"
+              },
+              "evidence": {
+                "source": "https://github.com/IHTSDO/snowstorm",
+                "method": "manifest dependency: hapi-fhir",
+                "state": "measured",
+                "observed_at": "2026-12-08"
+              },
+              "evidence_status": "observed-manifest"
+            },
+            {
+              "id": "html",
+              "label": "HTML",
+              "category": "language",
+              "technical_role": "runtime",
+              "version": null,
+              "scope": {
+                "software_id": "snowstorm",
+                "repository_id": "github:ihtsdo/snowstorm"
+              },
+              "evidence": {
+                "source": "https://api.github.com/repos/IHTSDO/snowstorm/languages",
+                "method": "GET /languages",
+                "state": "measured",
+                "observed_at": "2026-12-08"
+              },
+              "evidence_status": "observed",
+              "bytes": 73639,
+              "percent": 1.5
+            },
+            {
+              "id": "java",
+              "label": "Java",
+              "category": "language",
+              "technical_role": "runtime",
+              "version": null,
+              "scope": {
+                "software_id": "snowstorm",
+                "repository_id": "github:ihtsdo/snowstorm"
+              },
+              "evidence": {
+                "source": "https://api.github.com/repos/IHTSDO/snowstorm/languages",
+                "method": "GET /languages",
+                "state": "measured",
+                "observed_at": "2026-12-08"
+              },
+              "evidence_status": "observed",
+              "bytes": 4765578,
+              "percent": 97.5
+            },
+            {
+              "id": "javascript",
+              "label": "JavaScript",
+              "category": "language",
+              "technical_role": "runtime",
+              "version": null,
+              "scope": {
+                "software_id": "snowstorm",
+                "repository_id": "github:ihtsdo/snowstorm"
+              },
+              "evidence": {
+                "source": "https://api.github.com/repos/IHTSDO/snowstorm/languages",
+                "method": "GET /languages",
+                "state": "measured",
+                "observed_at": "2026-12-08"
+              },
+              "evidence_status": "observed",
+              "bytes": 45757,
+              "percent": 0.9
+            }
+          ],
+          "manifests": [
+            {
+              "path": "package.json",
+              "state": "not-found"
+            },
+            {
+              "path": "composer.json",
+              "state": "not-found"
+            },
+            {
+              "path": "pyproject.toml",
+              "state": "not-found"
+            },
+            {
+              "path": "requirements.txt",
+              "state": "not-found"
+            },
+            {
+              "path": "pom.xml",
+              "state": "measured"
+            },
+            {
+              "path": "build.gradle",
+              "state": "not-found"
+            },
+            {
+              "path": "build.gradle.kts",
+              "state": "not-found"
+            },
+            {
+              "path": "gradle.properties",
+              "state": "not-found"
+            },
+            {
+              "path": "go.mod",
+              "state": "not-found"
+            },
+            {
+              "path": "Cargo.toml",
+              "state": "not-found"
+            },
+            {
+              "path": "Gemfile",
+              "state": "not-found"
+            },
+            {
+              "path": "pubspec.yaml",
+              "state": "not-found"
+            },
+            {
+              "path": "Dockerfile",
+              "state": "measured"
+            },
+            {
+              "path": "docker-compose.yml",
+              "state": "measured"
+            },
+            {
+              "path": "compose.yaml",
+              "state": "not-found"
+            },
+            {
+              "path": "Chart.yaml",
+              "state": "not-found"
+            }
+          ],
+          "deployment": [
+            "docker",
+            "docker-compose"
+          ],
           "coverage": {
-            "state": "not-measured"
+            "state": "partial"
           }
         },
         {
           "repository_id": "github:ihtsdo/snowstorm-mcp-server",
-          "role": "auxiliary",
+          "role": "test",
           "primary": false,
           "revision": null,
           "languages": {
-            "state": "not-measured",
-            "bytes": null,
-            "total": null
+            "state": "measured",
+            "bytes": {
+              "Python": 365179,
+              "HTML": 17277,
+              "Shell": 15361,
+              "Dockerfile": 2304
+            },
+            "total": 400121,
+            "source": "https://api.github.com/repos/IHTSDO/snowstorm-mcp-server/languages",
+            "observed_at": "2026-12-08T14:12:05+00:00"
           },
-          "technologies": [],
-          "manifests": [],
-          "deployment": [],
+          "technologies": [
+            {
+              "id": "docker",
+              "label": "Docker",
+              "category": "deployment",
+              "technical_role": "deployment",
+              "version": null,
+              "scope": {
+                "software_id": "snowstorm",
+                "repository_id": "github:ihtsdo/snowstorm-mcp-server"
+              },
+              "evidence": {
+                "source": "https://api.github.com/repos/IHTSDO/snowstorm-mcp-server/contents/Dockerfile",
+                "method": "manifest:Dockerfile",
+                "state": "measured",
+                "observed_at": "2026-12-08"
+              },
+              "evidence_status": "observed-manifest"
+            },
+            {
+              "id": "github-actions",
+              "label": "GitHub Actions",
+              "category": "deployment",
+              "technical_role": "deployment",
+              "version": null,
+              "scope": {
+                "software_id": "snowstorm",
+                "repository_id": "github:ihtsdo/snowstorm-mcp-server"
+              },
+              "evidence": {
+                "source": "https://api.github.com/repos/IHTSDO/snowstorm-mcp-server/contents/.github/workflows",
+                "method": "contents:.github/workflows",
+                "state": "measured",
+                "observed_at": "2026-12-08"
+              },
+              "evidence_status": "observed-manifest"
+            },
+            {
+              "id": "dockerfile",
+              "label": "Dockerfile",
+              "category": "language",
+              "technical_role": "runtime",
+              "version": null,
+              "scope": {
+                "software_id": "snowstorm",
+                "repository_id": "github:ihtsdo/snowstorm-mcp-server"
+              },
+              "evidence": {
+                "source": "https://api.github.com/repos/IHTSDO/snowstorm-mcp-server/languages",
+                "method": "GET /languages",
+                "state": "measured",
+                "observed_at": "2026-12-08"
+              },
+              "evidence_status": "observed",
+              "bytes": 2304,
+              "percent": 0.6
+            },
+            {
+              "id": "html",
+              "label": "HTML",
+              "category": "language",
+              "technical_role": "runtime",
+              "version": null,
+              "scope": {
+                "software_id": "snowstorm",
+                "repository_id": "github:ihtsdo/snowstorm-mcp-server"
+              },
+              "evidence": {
+                "source": "https://api.github.com/repos/IHTSDO/snowstorm-mcp-server/languages",
+                "method": "GET /languages",
+                "state": "measured",
+                "observed_at": "2026-12-08"
+              },
+              "evidence_status": "observed",
+              "bytes": 17277,
+              "percent": 4.3
+            },
+            {
+              "id": "python",
+              "label": "Python",
+              "category": "language",
+              "technical_role": "runtime",
+              "version": null,
+              "scope": {
+                "software_id": "snowstorm",
+                "repository_id": "github:ihtsdo/snowstorm-mcp-server"
+              },
+              "evidence": {
+                "source": "https://api.github.com/repos/IHTSDO/snowstorm-mcp-server/languages",
+                "method": "GET /languages",
+                "state": "measured",
+                "observed_at": "2026-12-08"
+              },
+              "evidence_status": "observed",
+              "bytes": 365179,
+              "percent": 91.3
+            },
+            {
+              "id": "shell",
+              "label": "Shell",
+              "category": "language",
+              "technical_role": "runtime",
+              "version": null,
+              "scope": {
+                "software_id": "snowstorm",
+                "repository_id": "github:ihtsdo/snowstorm-mcp-server"
+              },
+              "evidence": {
+                "source": "https://api.github.com/repos/IHTSDO/snowstorm-mcp-server/languages",
+                "method": "GET /languages",
+                "state": "measured",
+                "observed_at": "2026-12-08"
+              },
+              "evidence_status": "observed",
+              "bytes": 15361,
+              "percent": 3.8
+            },
+            {
+              "id": "pypi",
+              "label": "Python package",
+              "category": "package-ecosystem",
+              "technical_role": "package-management",
+              "version": null,
+              "scope": {
+                "software_id": "snowstorm",
+                "repository_id": "github:ihtsdo/snowstorm-mcp-server"
+              },
+              "evidence": {
+                "source": "https://api.github.com/repos/IHTSDO/snowstorm-mcp-server/contents/pyproject.toml",
+                "method": "manifest:pyproject.toml",
+                "state": "measured",
+                "observed_at": "2026-12-08"
+              },
+              "evidence_status": "observed-manifest"
+            },
+            {
+              "id": "pytest",
+              "label": "pytest",
+              "category": "testing",
+              "technical_role": "test",
+              "version": null,
+              "scope": {
+                "software_id": "snowstorm",
+                "repository_id": "github:ihtsdo/snowstorm-mcp-server"
+              },
+              "evidence": {
+                "source": "https://github.com/IHTSDO/snowstorm-mcp-server",
+                "method": "manifest dependency: pytest",
+                "state": "measured",
+                "observed_at": "2026-12-08"
+              },
+              "evidence_status": "observed-manifest"
+            }
+          ],
+          "manifests": [
+            {
+              "path": "package.json",
+              "state": "not-found"
+            },
+            {
+              "path": "composer.json",
+              "state": "not-found"
+            },
+            {
+              "path": "pyproject.toml",
+              "state": "measured"
+            },
+            {
+              "path": "requirements.txt",
+              "state": "not-found"
+            },
+            {
+              "path": "pom.xml",
+              "state": "not-found"
+            },
+            {
+              "path": "build.gradle",
+              "state": "not-found"
+            },
+            {
+              "path": "build.gradle.kts",
+              "state": "not-found"
+            },
+            {
+              "path": "gradle.properties",
+              "state": "not-found"
+            },
+            {
+              "path": "go.mod",
+              "state": "not-found"
+            },
+            {
+              "path": "Cargo.toml",
+              "state": "not-found"
+            },
+            {
+              "path": "Gemfile",
+              "state": "not-found"
+            },
+            {
+              "path": "pubspec.yaml",
+              "state": "not-found"
+            },
+            {
+              "path": "Dockerfile",
+              "state": "measured"
+            },
+            {
+              "path": "docker-compose.yml",
+              "state": "not-found"
+            },
+            {
+              "path": "compose.yaml",
+              "state": "not-found"
+            },
+            {
+              "path": "Chart.yaml",
+              "state": "not-found"
+            }
+          ],
+          "deployment": [
+            "docker",
+            "github-actions"
+          ],
           "coverage": {
-            "state": "not-measured"
+            "state": "partial"
           }
         }
       ],
-      "technologies": [],
+      "technologies": [
+        {
+          "id": "maven",
+          "label": "Maven",
+          "category": "build",
+          "technical_role": "build",
+          "version": null,
+          "scope": {
+            "software_id": "snowstorm",
+            "repository_id": "github:ihtsdo/snowstorm"
+          },
+          "evidence": {
+            "source": "https://api.github.com/repos/IHTSDO/snowstorm/contents/pom.xml",
+            "method": "manifest:pom.xml",
+            "state": "measured",
+            "observed_at": "2026-12-08"
+          },
+          "evidence_status": "observed-manifest"
+        },
+        {
+          "id": "docker",
+          "label": "Docker",
+          "category": "deployment",
+          "technical_role": "deployment",
+          "version": null,
+          "scope": {
+            "software_id": "snowstorm",
+            "repository_id": "github:ihtsdo/snowstorm"
+          },
+          "evidence": {
+            "source": "https://api.github.com/repos/IHTSDO/snowstorm/contents/Dockerfile",
+            "method": "manifest:Dockerfile",
+            "state": "measured",
+            "observed_at": "2026-12-08"
+          },
+          "evidence_status": "observed-manifest"
+        },
+        {
+          "id": "docker",
+          "label": "Docker",
+          "category": "deployment",
+          "technical_role": "deployment",
+          "version": null,
+          "scope": {
+            "software_id": "snowstorm",
+            "repository_id": "github:ihtsdo/snowstorm-mcp-server"
+          },
+          "evidence": {
+            "source": "https://api.github.com/repos/IHTSDO/snowstorm-mcp-server/contents/Dockerfile",
+            "method": "manifest:Dockerfile",
+            "state": "measured",
+            "observed_at": "2026-12-08"
+          },
+          "evidence_status": "observed-manifest"
+        },
+        {
+          "id": "docker-compose",
+          "label": "Docker Compose",
+          "category": "deployment",
+          "technical_role": "deployment",
+          "version": null,
+          "scope": {
+            "software_id": "snowstorm",
+            "repository_id": "github:ihtsdo/snowstorm"
+          },
+          "evidence": {
+            "source": "https://api.github.com/repos/IHTSDO/snowstorm/contents/docker-compose.yml",
+            "method": "manifest:docker-compose.yml",
+            "state": "measured",
+            "observed_at": "2026-12-08"
+          },
+          "evidence_status": "observed-manifest"
+        },
+        {
+          "id": "github-actions",
+          "label": "GitHub Actions",
+          "category": "deployment",
+          "technical_role": "deployment",
+          "version": null,
+          "scope": {
+            "software_id": "snowstorm",
+            "repository_id": "github:ihtsdo/snowstorm-mcp-server"
+          },
+          "evidence": {
+            "source": "https://api.github.com/repos/IHTSDO/snowstorm-mcp-server/contents/.github/workflows",
+            "method": "contents:.github/workflows",
+            "state": "measured",
+            "observed_at": "2026-12-08"
+          },
+          "evidence_status": "observed-manifest"
+        },
+        {
+          "id": "spring-boot",
+          "label": "Spring Boot",
+          "category": "framework",
+          "technical_role": "runtime",
+          "version": null,
+          "scope": {
+            "software_id": "snowstorm",
+            "repository_id": "github:ihtsdo/snowstorm"
+          },
+          "evidence": {
+            "source": "https://github.com/IHTSDO/snowstorm",
+            "method": "manifest dependency: spring-boot",
+            "state": "measured",
+            "observed_at": "2026-12-08"
+          },
+          "evidence_status": "observed-manifest"
+        },
+        {
+          "id": "hapi-fhir",
+          "label": "HAPI FHIR",
+          "category": "integration",
+          "technical_role": "runtime",
+          "version": null,
+          "scope": {
+            "software_id": "snowstorm",
+            "repository_id": "github:ihtsdo/snowstorm"
+          },
+          "evidence": {
+            "source": "https://github.com/IHTSDO/snowstorm",
+            "method": "manifest dependency: hapi-fhir",
+            "state": "measured",
+            "observed_at": "2026-12-08"
+          },
+          "evidence_status": "observed-manifest"
+        },
+        {
+          "id": "dockerfile",
+          "label": "Dockerfile",
+          "category": "language",
+          "technical_role": "runtime",
+          "version": null,
+          "scope": {
+            "software_id": "snowstorm",
+            "repository_id": "github:ihtsdo/snowstorm-mcp-server"
+          },
+          "evidence": {
+            "source": "https://api.github.com/repos/IHTSDO/snowstorm-mcp-server/languages",
+            "method": "GET /languages",
+            "state": "measured",
+            "observed_at": "2026-12-08"
+          },
+          "evidence_status": "observed",
+          "bytes": 2304,
+          "percent": 0.6
+        },
+        {
+          "id": "html",
+          "label": "HTML",
+          "category": "language",
+          "technical_role": "runtime",
+          "version": null,
+          "scope": {
+            "software_id": "snowstorm",
+            "repository_id": "github:ihtsdo/snowstorm"
+          },
+          "evidence": {
+            "source": "https://api.github.com/repos/IHTSDO/snowstorm/languages",
+            "method": "GET /languages",
+            "state": "measured",
+            "observed_at": "2026-12-08"
+          },
+          "evidence_status": "observed",
+          "bytes": 73639,
+          "percent": 1.5
+        },
+        {
+          "id": "html",
+          "label": "HTML",
+          "category": "language",
+          "technical_role": "runtime",
+          "version": null,
+          "scope": {
+            "software_id": "snowstorm",
+            "repository_id": "github:ihtsdo/snowstorm-mcp-server"
+          },
+          "evidence": {
+            "source": "https://api.github.com/repos/IHTSDO/snowstorm-mcp-server/languages",
+            "method": "GET /languages",
+            "state": "measured",
+            "observed_at": "2026-12-08"
+          },
+          "evidence_status": "observed",
+          "bytes": 17277,
+          "percent": 4.3
+        },
+        {
+          "id": "java",
+          "label": "Java",
+          "category": "language",
+          "technical_role": "runtime",
+          "version": null,
+          "scope": {
+            "software_id": "snowstorm",
+            "repository_id": "github:ihtsdo/snowstorm"
+          },
+          "evidence": {
+            "source": "https://api.github.com/repos/IHTSDO/snowstorm/languages",
+            "method": "GET /languages",
+            "state": "measured",
+            "observed_at": "2026-12-08"
+          },
+          "evidence_status": "observed",
+          "bytes": 4765578,
+          "percent": 97.5
+        },
+        {
+          "id": "javascript",
+          "label": "JavaScript",
+          "category": "language",
+          "technical_role": "runtime",
+          "version": null,
+          "scope": {
+            "software_id": "snowstorm",
+            "repository_id": "github:ihtsdo/snowstorm"
+          },
+          "evidence": {
+            "source": "https://api.github.com/repos/IHTSDO/snowstorm/languages",
+            "method": "GET /languages",
+            "state": "measured",
+            "observed_at": "2026-12-08"
+          },
+          "evidence_status": "observed",
+          "bytes": 45757,
+          "percent": 0.9
+        },
+        {
+          "id": "python",
+          "label": "Python",
+          "category": "language",
+          "technical_role": "runtime",
+          "version": null,
+          "scope": {
+            "software_id": "snowstorm",
+            "repository_id": "github:ihtsdo/snowstorm-mcp-server"
+          },
+          "evidence": {
+            "source": "https://api.github.com/repos/IHTSDO/snowstorm-mcp-server/languages",
+            "method": "GET /languages",
+            "state": "measured",
+            "observed_at": "2026-12-08"
+          },
+          "evidence_status": "observed",
+          "bytes": 365179,
+          "percent": 91.3
+        },
+        {
+          "id": "shell",
+          "label": "Shell",
+          "category": "language",
+          "technical_role": "runtime",
+          "version": null,
+          "scope": {
+            "software_id": "snowstorm",
+            "repository_id": "github:ihtsdo/snowstorm-mcp-server"
+          },
+          "evidence": {
+            "source": "https://api.github.com/repos/IHTSDO/snowstorm-mcp-server/languages",
+            "method": "GET /languages",
+            "state": "measured",
+            "observed_at": "2026-12-08"
+          },
+          "evidence_status": "observed",
+          "bytes": 15361,
+          "percent": 3.8
+        },
+        {
+          "id": "pypi",
+          "label": "Python package",
+          "category": "package-ecosystem",
+          "technical_role": "package-management",
+          "version": null,
+          "scope": {
+            "software_id": "snowstorm",
+            "repository_id": "github:ihtsdo/snowstorm-mcp-server"
+          },
+          "evidence": {
+            "source": "https://api.github.com/repos/IHTSDO/snowstorm-mcp-server/contents/pyproject.toml",
+            "method": "manifest:pyproject.toml",
+            "state": "measured",
+            "observed_at": "2026-12-08"
+          },
+          "evidence_status": "observed-manifest"
+        },
+        {
+          "id": "pytest",
+          "label": "pytest",
+          "category": "testing",
+          "technical_role": "test",
+          "version": null,
+          "scope": {
+            "software_id": "snowstorm",
+            "repository_id": "github:ihtsdo/snowstorm-mcp-server"
+          },
+          "evidence": {
+            "source": "https://github.com/IHTSDO/snowstorm-mcp-server",
+            "method": "manifest dependency: pytest",
+            "state": "measured",
+            "observed_at": "2026-12-08"
+          },
+          "evidence_status": "observed-manifest"
+        }
+      ],
       "deployment": {
-        "state": "not-measured"
+        "state": "measured",
+        "methods": [
+          "docker",
+          "docker-compose",
+          "github-actions"
+        ]
       },
       "health_standards": [
         {
@@ -2335,7 +4287,10 @@
       ],
       "external_services": [],
       "coverage": {
-        "state": "not-measured"
+        "state": "partial",
+        "languages": "measured",
+        "manifests": "partial",
+        "technologies": 16
       },
       "limitations": [
         "Language percentages are GitHub byte estimates, not build or runtime dependency evidence.",

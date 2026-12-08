@@ -700,14 +700,21 @@ def technical_profile_html(s):
     if (profile.get('coverage') or {}).get('state') == 'not-measured':
         return ''
     technologies = profile.get('technologies') or []
-    languages = [t for t in technologies if t['category'] == 'language']
+    primary_ids = {r['repository_id'] for r in (profile.get('repositories') or []) if r.get('primary')}
+    languages = [t for t in technologies if t['category'] == 'language'
+                 and (not primary_ids or t['scope'].get('repository_id') in primary_ids)]
     delivery = [t for t in technologies if t['category'] in ('build', 'deployment', 'package-ecosystem')]
     other = [t for t in technologies if t['category'] not in ('language', 'build', 'deployment', 'package-ecosystem')]
     def names(items):
-        return ', '.join(
-            f"{e(t['label'])}" + (f" {e(str(t.get('percent')))}%" if t.get('percent') is not None else '')
-            for t in items
-        ) or 'Not detected'
+        seen = set()
+        parts = []
+        for item in items:
+            if item['id'] in seen:
+                continue
+            seen.add(item['id'])
+            parts.append(f"{e(item['label'])}" +
+                         (f" {e(str(item.get('percent')))}%" if item.get('percent') is not None else ''))
+        return ', '.join(parts) or 'Not detected'
     rows = ''.join(
         f'<tr><th scope="row">{e(t["label"])}</th><td>{e(t["category"])}</td>'
         f'<td>{e(t["evidence"]["method"])}</td>'
