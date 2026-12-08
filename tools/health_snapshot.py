@@ -5,34 +5,20 @@ Run manually (network required) and commit the generated JSON. The site build
 never calls GitHub. Metrics are a transparent heuristic, not a quality,
 security or sustainability rating.
 """
-import argparse, json, os, re, sys, time, urllib.error, urllib.request
+import argparse, json, os, sys
 from concurrent.futures import ThreadPoolExecutor, as_completed
-from datetime import datetime, timezone
+from datetime import date, datetime, timezone
 from pathlib import Path
 
-from evidence.aggregation import merge_health_item
+from evidence.aggregation import collection_reason, merge_health_item
+from evidence.github import GitHubClient
+from evidence.observations import file_presence, merge_observations
 from evidence.repositories import repository_source
 
 ROOT = Path(__file__).resolve().parents[1]
 TOKEN = os.environ.get('GITHUB_TOKEN')
-API = 'https://api.github.com'
-HEADERS = {'Accept': 'application/vnd.github+json', 'User-Agent': 'occ-health-snapshot'}
 RATE_LIMITED = False
-if TOKEN:
-    HEADERS['Authorization'] = 'Bearer ' + TOKEN
-
-def get(url):
-    req = urllib.request.Request(url, headers=HEADERS)
-    try:
-        with urllib.request.urlopen(req, timeout=30) as r:
-            return json.load(r), r.headers
-    except urllib.error.HTTPError as e:
-        global RATE_LIMITED
-        if e.code in (403, 429) and (e.headers.get('X-RateLimit-Remaining') == '0'):
-            RATE_LIMITED = True
-        return None, e.headers
-    except Exception:
-        return None, {}
+CLIENT = GitHubClient(token=TOKEN)
 
 def repo_from(software):
     """Return (full_name_or_None, source_state, identity).
@@ -43,53 +29,41 @@ def repo_from(software):
     identity, state = repository_source(software)
     return (identity['full_name'] if identity else None), state, identity
 
-def contributors_count(repo):
-    data, hdrs = get(f'{API}/repos/{repo}/contributors?per_page=1&anon=1')
-    if data is None:
-        return None
-    link = hdrs.get('Link') if hdrs else None
-    if link:
-        m = re.search(r'[?&]page=(\d+)>; rel="last"', link)
-        if m:
-            return int(m.group(1))
-    return len(data)
-
-def last_commit(repo):
-    data, _ = get(f'{API}/repos/{repo}/commits?per_page=1')
-    if not data:
-        return None
-    return (data[0].get('commit', {}).get('committer', {}) or {}).get('date')
-
-def root_names(repo):
-    data, _ = get(f'{API}/repos/{repo}/contents')
-    if not isinstance(data, list):
-        return []
-    return [x.get('name') for x in data if x.get('name')]
-
-def community(repo):
-    """The code of conduct's URL or name; False when GitHub reports none; None when unreadable."""
-    data, _ = get(f'{API}/repos/{repo}/community/profile')
-    if not isinstance(data, dict):
-        return None
-    coc = (data.get('files') or {}).get('code_of_conduct') or {}
-    return coc.get('html_url') or coc.get('name') or False
-
-def project_files(repo):
-    names = set(n.lower() for n in root_names(repo))
-    dot, _ = get(f'{API}/repos/{repo}/contents/.github')
-    if isinstance(dot, list):
-        names.update(n.lower() for n in (x.get('name') for x in dot) if n)
-    return names
 
 RELEASES_READ = 10
+STALE_AFTER_DAYS = 45
 
-def release_downloads(repo):
-    """Downloads of, and number of, files attached to the latest GitHub releases."""
-    data, _ = get(f'{API}/repos/{repo}/releases?per_page={RELEASES_READ}')
-    if not isinstance(data, list):
-        return None, None
-    assets = [a for r in data for a in (r.get('assets') or [])]
-    return sum(int(a.get('download_count') or 0) for a in assets), len(assets)
+
+RETRYABLE_REASONS = {
+    'metadata-unavailable', 'rate-limited', 'timeout', 'collection-error',
+    'metadata-pending', 'repository-not-found',
+}
+
+
+PERMANENT_REASONS = {
+    'archived', 'no-public-repository', 'specification-resource',
+    'no-consolidated-repository', 'unsupported-forge', 'invalid-url',
+}
+
+
+def needs_retry(item):
+    last = item.get('last_attempt') or {}
+    if last.get('reason') in PERMANENT_REASONS:
+        return False
+    if last:
+        return True
+    if item.get('score') is not None:
+        return False
+    return item.get('reason') in RETRYABLE_REASONS
+
+
+def is_stale(item):
+    checked = item.get('checked_at')
+    try:
+        age = (date.today() - date.fromisoformat(str(checked)[:10])).days
+    except (TypeError, ValueError):
+        return True
+    return item.get('freshness') == 'stale' or age > STALE_AFTER_DAYS
 
 # The score covers community signals only: the ones the Community Health panel shows. Licence and
 # homepage are shown in the record itself and are not scored; an archived repository is not scored.
@@ -229,36 +203,63 @@ def band(s):
     if s >= 25: return 'limited'
     return 'weak'
 
+def observation_value(observations, key):
+    obs = (observations or {}).get(key) or {}
+    return obs.get('value') if obs.get('state') in ('measured', 'cached') else None
+
+
 def collect(s, checked, previous=None):
+    global RATE_LIMITED
     repo, source_state, identity = repo_from(s)
     entry = {'software_id': s['id'], 'repo': repo, 'checked_at': checked,
              'metrics': {}, 'score': None, 'band': 'unknown',
              'repository_id': identity['id'] if identity else None}
-    if repo:
-        meta, _ = get(f'{API}/repos/{repo}')
+    if identity:
+        actual = {
+            'repository': CLIENT.repository(identity),
+            'contributors': CLIENT.contributors(identity),
+            'last_commit': CLIENT.latest_commit(identity),
+            'community_profile': CLIENT.community_profile(identity),
+            'releases': CLIENT.releases(identity),
+        }
+        root, dot = CLIENT.root_and_github_files(identity)
+        actual['root_contents'] = root
+        actual['github_contents'] = dot
+        for observation_value_item in actual.values():
+            observation_value_item['repository_id'] = identity['id']
+        observations = merge_observations((previous or {}).get('observations') or {}, actual, as_of=checked)
+        entry['observations'] = observations
+        if any((obs or {}).get('state') == 'rate-limited' for obs in observations.values()):
+            RATE_LIMITED = True
+        meta = observation_value(observations, 'repository')
         if isinstance(meta, dict):
-            names = root_names(repo)
+            root_obs = observations.get('root_contents') or {}
+            dot_obs = observations.get('github_contents') or {}
             docs_url = (s.get('deployment') or {}).get('documentation_url')
-            has_docs = any(n.lower() in ('docs', 'documentation') for n in names) or bool(docs_url)
-            files = project_files(repo)
+            if docs_url:
+                has_docs = True
+            elif root_obs.get('state') in ('measured', 'cached'):
+                has_docs = any(str(name).lower() in ('docs', 'documentation') for name in (root_obs.get('value') or []))
+            else:
+                has_docs = None
+            release = observation_value(observations, 'releases') or {}
             m = {
-                'contributors': contributors_count(repo),
-                'last_commit': last_commit(repo),
+                'contributors': observation_value(observations, 'contributors'),
+                'last_commit': observation_value(observations, 'last_commit'),
                 'license': ((meta.get('license') or {}).get('spdx_id') or None),
-                'code_of_conduct': community(repo),
-                'has_accessibility': 'accessibility.md' in files,
-                'has_security': 'security.md' in files,
+                'code_of_conduct': observation_value(observations, 'community_profile'),
+                'has_accessibility': file_presence([root_obs, dot_obs], ['accessibility.md']),
+                'has_security': file_presence([root_obs, dot_obs], ['security.md']),
                 'stars': meta.get('stargazers_count'),
                 'forks': meta.get('forks_count'),
-                'release_downloads': None,
-                'release_assets': None,
+                'release_downloads': release.get('downloads'),
+                'release_assets': release.get('assets'),
                 'has_docs': has_docs,
                 'docs_url': docs_url,
-                'homepage': meta.get('homepage') or s.get('homepage'),
+                'homepage': s.get('homepage') or meta.get('homepage'),
                 'archived': meta.get('archived'),
                 'default_branch': meta.get('default_branch'),
             }
-            m['release_downloads'], m['release_assets'] = release_downloads(repo)
             if not m['license'] or m['license'] == 'NOASSERTION':
                 fallback = s['licensing'].get('spdx_expression')
                 m['license'] = fallback if fallback and fallback != 'NOASSERTION' else None
@@ -267,14 +268,13 @@ def collect(s, checked, previous=None):
             apply_score(entry)
         else:
             entry['error'] = 'repository metadata unavailable'
-    if not repo:
+            entry['reason'] = collection_reason((observations.get('repository') or {}).get('state', 'collection-error'))
+    else:
         entry['reason'] = {
             'unsupported-forge': 'unsupported-forge',
             'invalid-url': 'invalid-url',
             'specification-resource': 'specification-resource',
         }.get(source_state, 'no-public-repository')
-    elif entry.get('score') is None and not entry.get('reason'):
-        entry['reason'] = 'metadata-unavailable'
     if 'quality' not in entry:
         entry['quality'] = quality(entry)
     # A temporary collection failure must not erase a previous successful item.
@@ -282,8 +282,14 @@ def collect(s, checked, previous=None):
     if not previous_id and (previous or {}).get('repo'):
         previous_id = 'github:' + previous['repo'].lower()
     if previous and identity and previous_id == identity['id']:
-        entry = merge_health_item(previous, entry, as_of=checked)
+        if not previous.get('observations') and any(
+                (obs or {}).get('state') not in ('measured', 'cached') for obs in entry['observations'].values()):
+            entry = merge_health_item(previous, entry, as_of=checked)
+            entry['retained_legacy_metrics'] = True
+        else:
+            entry = merge_health_item(previous, entry, as_of=checked)
     return entry
+
 
 METHOD = ('Community signals read from GitHub: contributors, last commit, ACCESSIBILITY.md, SECURITY.md, '
           'code of conduct, docs, stars, forks and downloads of files attached to the latest GitHub releases. '
@@ -323,14 +329,14 @@ def main():
                     help='write a snapshot even when repositories could not be read or scores would fall')
     ap.add_argument('--software', action='append', default=[], metavar='ID',
                     help='refresh only these software ids (repeatable or comma-separated); keeps all other records')
+    ap.add_argument('--retry-failed', action='store_true',
+                    help='refresh records with no score or a last failed attempt')
+    ap.add_argument('--refresh-stale', action='store_true',
+                    help=f'refresh records older than {STALE_AFTER_DAYS} days or marked stale')
     args = ap.parse_args()
     if args.rescore:
         rescore()
         return 0
-    if args.limit and not args.resume:
-        print('--limit requires --resume; otherwise a paced run would replace the full snapshot with a subset.',
-              file=sys.stderr)
-        return 2
     software = json.loads((ROOT / 'data/software.json').read_text())
     checked = datetime.now(timezone.utc).strftime('%Y-%m-%d')
     previous_all = {}
@@ -340,16 +346,32 @@ def main():
             previous_all[h['software_id']] = h
             if h.get('score') is not None:
                 previous_scored += 1
+    selection_requested = bool(args.software or args.retry_failed or args.refresh_stale)
     selected = {value for arg in args.software for value in arg.split(',') if value}
+    filters = []
+    if args.retry_failed:
+        filters.append({key for key, value in previous_all.items() if needs_retry(value)})
+    if args.refresh_stale:
+        filters.append({key for key, value in previous_all.items() if is_stale(value)})
+    if filters:
+        extra = set.intersection(*filters) if len(filters) > 1 else filters[0]
+        selected = selected & extra if selected else extra
+    if args.limit and not (args.resume or selection_requested):
+        print('--limit requires --resume, --software, --retry-failed or --refresh-stale.',
+              file=sys.stderr)
+        return 2
     known_ids = {s['id'] for s in software}
     unknown = sorted(selected - known_ids)
     if unknown:
         print(f'Unknown software id(s): {", ".join(unknown)}', file=sys.stderr)
         return 2
-    if selected:
+    if selection_requested:
+        if not selected:
+            print('No records matched the requested selection.', file=sys.stderr)
+            return 0
         missing_previous = sorted(selected - set(previous_all))
         if missing_previous:
-            print(f'--software requires an existing full snapshot; missing: {", ".join(missing_previous)}',
+            print(f'Targeted refresh requires an existing full snapshot; missing: {", ".join(missing_previous)}',
                   file=sys.stderr)
             return 2
         pending = [s for s in software if s['id'] in selected]
@@ -410,7 +432,9 @@ def main():
                  if item.get('score') is not None and not item.get('last_attempt')]
     diagnostics = {
         'generated_at': checked,
-        'software_filter': sorted(selected) if selected else None,
+        'software_filter': sorted(selected) if selection_requested else None,
+        'retry_failed': args.retry_failed,
+        'refresh_stale': args.refresh_stale,
         'planned': len(software),
         'attempted': attempted,
         'succeeded': succeeded,

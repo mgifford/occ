@@ -3867,8 +3867,8 @@
       "health": {
         "score": null,
         "band": "unknown",
-        "checked_at": "2026-12-05",
-        "reason": "no-consolidated-repository"
+        "checked_at": "2026-12-08",
+        "reason": "no-public-repository"
       }
     },
     {
@@ -4382,8 +4382,8 @@
       "health": {
         "score": null,
         "band": "unknown",
-        "checked_at": "2026-12-05",
-        "reason": "specification-resource"
+        "checked_at": "2026-12-08",
+        "reason": "no-public-repository"
       }
     },
     {

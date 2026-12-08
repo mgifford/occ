@@ -139,6 +139,34 @@ def is_measured(obs):
     return bool(obs) and obs.get('state') in (MEASURED, CACHED)
 
 
+def file_presence(observations, names):
+    """True/False/None for a file across root and .github observations.
+
+    Returns False only when every supplied observation is either measured (and
+    the file is absent) or a verified 404. Any failed or unread observation
+    makes the result unknown.
+    """
+    wanted = {name.lower() for name in names}
+    absent = False
+    unknown = False
+    for obs in observations:
+        if not obs:
+            unknown = True
+            continue
+        if obs.get('state') in (MEASURED, CACHED):
+            values = obs.get('value') or []
+            if any(str(value).lower() in wanted for value in values):
+                return True
+            absent = True
+        elif obs.get('state') == NOT_FOUND:
+            absent = True
+        else:
+            unknown = True
+    if unknown:
+        return None
+    return False if absent else None
+
+
 def presence(obs):
     """True/False/None for a file or directory observation.
 

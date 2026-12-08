@@ -7,6 +7,7 @@ FAILURE_REASONS = {
     'permission-denied': 'permission-denied',
     'collection-error': 'collection-error',
     'pending': 'metadata-pending',
+    'not-found': 'repository-not-found',
     'unsupported': 'unsupported-forge',
     'invalid-url': 'invalid-url',
 }

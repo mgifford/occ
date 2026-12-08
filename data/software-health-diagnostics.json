@@ -3,6 +3,8 @@
   "software_filter": [
     "apache-kafka"
   ],
+  "retry_failed": false,
+  "refresh_stale": false,
   "planned": 47,
   "attempted": [
     "apache-kafka"

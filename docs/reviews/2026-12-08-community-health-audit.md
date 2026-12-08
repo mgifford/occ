@@ -107,7 +107,7 @@ ID. The suffix is an artefact of `add_h3_permalinks()` and should not be a publi
 - `tools/evidence/` now provides repository identity parsing, the observation
   model, HTTP state classification, a GitHub adapter, merge rules and a small
   conditional cache.
-- `tests/evidence/` has 17 fixture-driven tests, including Apache Kafka, a
+- `tests/evidence/` has 22 fixture-driven tests, including Apache Kafka, a
   failed root read, a verified missing `.github`, HTTP 202/403/404/429/500,
   retries, conditional cache, verified zero/False, identity invalidation and
   retention of a previous measurement through a failed refresh.
@@ -120,9 +120,11 @@ ID. The suffix is an artefact of `add_h3_permalinks()` and should not be a publi
   generated `-2` heading id is retained as a legacy target, so existing links
   continue to resolve without becoming the canonical anchor.
 
-The collector still uses the legacy HTTP helper internally for the per-metric
-calls. Replacing those calls with the evidence client is Stage 2; the tests and
-merge rules are ready for it.
+Stage 2 has started: the collector now uses the evidence client for repository
+metadata, contributors, latest commit, community profile, contents and releases.
+Each metric has a named observation with state, observed_at and last_attempt; a
+failed metric keeps its previous measured value. Pagination beyond the explicit
+release cap, issue/response metrics and the revised methodology remain.
 
 ### Stage 2 — health collector reliability
 

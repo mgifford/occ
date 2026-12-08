@@ -200,6 +200,7 @@ class HttpTests(unittest.TestCase):
         self.assertEqual(first.data, {'v': 1})
         self.assertEqual(second.state, 'cached')
         self.assertEqual(second.data, {'v': 1})
+        self.assertIsNotNone(second.as_observation('GET cache').observed_at)
 
 
 class KafkaFixtureTests(unittest.TestCase):

@@ -37,7 +37,7 @@ class HttpResult:
         from .observations import observation
         return observation(
             self.data, self.state, self.url, method,
-            observed_at=self.attempted_at if self.state == MEASURED else None,
+            observed_at=self.attempted_at if self.state in (MEASURED, CACHED) else None,
             attempted_at=self.attempted_at,
             http_status=self.status,
             error_code=self.error_code,
