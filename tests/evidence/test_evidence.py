@@ -144,6 +144,14 @@ class ObservationTests(unittest.TestCase):
         self.assertEqual(merged['last_attempt']['state'], RATE_LIMITED)
         self.assertIn(merged['freshness'], {'current', 'stale'})
 
+    def test_partial_observation_is_retained_on_failure(self):
+        previous = {'value': {'sampled_commits': 100, 'capped': True},
+                    'state': 'partial', 'observed_at': '2026-12-08',
+                    'repository_id': 'github:apache/kafka'}
+        merged = merge_observation(previous, {'state': RATE_LIMITED})
+        self.assertEqual(merged['state'], 'partial')
+        self.assertEqual(merged['value']['sampled_commits'], 100)
+
     def test_identity_change_invalidates_previous(self):
         previous = {'value': 42, 'state': MEASURED, 'observed_at': '2026-12-01T00:00:00Z',
                     'repository_id': 'github:old/name'}
@@ -214,10 +222,15 @@ class KafkaFixtureTests(unittest.TestCase):
         repository = self.client.repository(self.identity)
         self.assertEqual(repository['state'], MEASURED)
         self.assertEqual(repository['value']['default_branch'], 'trunk')
-        releases = self.client.releases(self.identity)
+        releases = self.client.releases(self.identity, as_of='2026-12-08')
         self.assertEqual(releases['state'], MEASURED)
         self.assertEqual(releases['value']['downloads'], 0)
         self.assertEqual(releases['value']['assets'], 0)
+        self.assertEqual(releases['value']['count_12m'], 1)
+        commits = self.client.commits_since(self.identity, '2025-12-08')
+        self.assertEqual(commits['value']['sampled_commits'], 1)
+        self.assertFalse(commits['value']['capped'])
+        self.assertEqual(commits['value']['active_weeks_sampled'], 1)
 
     def test_contributors_and_languages(self):
         contributors = self.client.contributors(self.identity)

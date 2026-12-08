@@ -649,6 +649,14 @@ def render_community_health(software_id, health):
         row('GitHub release downloads', health_downloads_status(m)),
         row('Checked', f'<time datetime="{e(checked, quote=True)}">{e(checked)}</time>' if checked else 'Unknown'),
     ]
+    tracker = (SOFTWARE_BY_ID.get(software_id) or {}).get('issue_tracker')
+    if tracker and tracker.get('url'):
+        rows.insert(-1, row('Issue tracker', link(tracker['url'], tracker.get('name') or 'External tracker')
+                            + ' <small>(not measured)</small>'))
+    channel = (SOFTWARE_BY_ID.get(software_id) or {}).get('release_channel')
+    if channel and channel.get('url'):
+        rows.insert(-1, row('Release channel', link(channel['url'], channel.get('name') or 'External channel')
+                            + ' <small>(not measured)</small>'))
     quality = health.get('quality') or {}
     source = (quality.get('provenance') or {}).get('source', 'GitHub repository metadata')
     source = 'GitHub repository metadata' if source == 'GitHub REST API' else source

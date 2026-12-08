@@ -1,8 +1,9 @@
 """GitHub API adapter that returns explicit observations."""
 import re
+from datetime import date, timedelta
 
 from .http import ConditionalCache, request_json
-from .observations import NOT_FOUND, observation
+from .observations import NOT_FOUND, PARTIAL, observation
 
 
 def observation_dict(*args, **kwargs):
@@ -76,21 +77,48 @@ class GitHubClient:
                            attempted_at=result.attempted_at, http_status=result.status,
                            error_code=result.error_code)
 
-    def releases(self, identity, count=10):
+    def releases(self, identity, count=10, as_of=None):
         url = f"{API}/repos/{identity['full_name']}/releases?per_page={count}"
         result = self._request(None, url)
         value = None
         if result.state in ('measured', 'cached') and isinstance(result.data, list):
             assets = [asset for release in result.data for asset in (release.get('assets') or [])]
+            published = [release.get('published_at') for release in result.data if release.get('published_at')]
+            try:
+                cutoff = date.fromisoformat(str(as_of or date.today())[:10]) - timedelta(days=365)
+            except ValueError:
+                cutoff = date.today() - timedelta(days=365)
             value = {
                 'downloads': sum(int(asset.get('download_count') or 0) for asset in assets),
                 'assets': len(assets),
                 'releases': len(result.data),
+                'count_12m': sum(1 for item in published if item[:10] >= cutoff.isoformat()),
+                'latest_published': max(published, default=None),
             }
         return observation_dict(value, result.state, url, f'GET releases?per_page={count}',
                            observed_at=result.attempted_at if value is not None else None,
                            attempted_at=result.attempted_at, http_status=result.status,
                            error_code=result.error_code)
+
+    def commits_since(self, identity, since, cap=100):
+        url = f"{API}/repos/{identity['full_name']}/commits?since={since}T00:00:00Z&per_page={cap}"
+        result = self._request(None, url)
+        value = None
+        if result.state in ('measured', 'cached') and isinstance(result.data, list):
+            dates = [((item.get('commit') or {}).get('committer') or {}).get('date') for item in result.data]
+            dates = [item[:10] for item in dates if item]
+            weeks = sorted({date.fromisoformat(item).isocalendar()[:2] for item in dates})
+            value = {
+                'sampled_commits': len(dates),
+                'capped': len(result.data) >= cap,
+                'active_weeks_sampled': len(weeks),
+                'latest': max(dates, default=None),
+            }
+        return observation_dict(value, PARTIAL if value is not None and value['capped'] else result.state,
+                           url, f'GET commits?since={since}&per_page={cap}',
+                           observed_at=result.attempted_at if value is not None else None,
+                           attempted_at=result.attempted_at, http_status=result.status,
+                           error_code='collection-cap' if value is not None and value['capped'] else result.error_code)
 
     def languages(self, identity):
         url = f"{API}/repos/{identity['full_name']}/languages"

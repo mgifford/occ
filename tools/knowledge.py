@@ -331,6 +331,8 @@ def build_knowledge():
                 'items': len(health_items),
                 'scored': sum(1 for x in health_items if x.get('score') is not None),
                 'retained_after_failure': sum(1 for x in health_items if x.get('last_attempt') and x.get('score') is not None),
+                'retained_metrics': sum(1 for x in health_items for obs in (x.get('observations') or {}).values()
+                                        if isinstance(obs, dict) and obs.get('last_attempt')),
                 'failed': sum(1 for x in health_items if x.get('score') is None),
                 'last_run': diagnostics,
             },

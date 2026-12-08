@@ -7,12 +7,12 @@ security or sustainability rating.
 """
 import argparse, json, os, sys
 from concurrent.futures import ThreadPoolExecutor, as_completed
-from datetime import date, datetime, timezone
+from datetime import date, datetime, timedelta, timezone
 from pathlib import Path
 
 from evidence.aggregation import collection_reason, merge_health_item
 from evidence.github import GitHubClient
-from evidence.observations import file_presence, merge_observations
+from evidence.observations import file_presence, merge_observations, observation
 from evidence.repositories import repository_source
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -220,13 +220,28 @@ def collect(s, checked, previous=None):
             'contributors': CLIENT.contributors(identity),
             'last_commit': CLIENT.latest_commit(identity),
             'community_profile': CLIENT.community_profile(identity),
-            'releases': CLIENT.releases(identity),
+            'releases': CLIENT.releases(identity, as_of=checked),
+            'commits_12m': CLIENT.commits_since(identity, (date.fromisoformat(checked) - timedelta(days=365)).isoformat()),
         }
         root, dot = CLIENT.root_and_github_files(identity)
         actual['root_contents'] = root
         actual['github_contents'] = dot
+        tracker = s.get('issue_tracker') or {}
+        if tracker.get('url'):
+            actual['issue_tracker'] = observation(
+                {'name': tracker.get('name'), 'type': tracker.get('type', 'external')},
+                'not-measured', tracker['url'], 'authoritative external tracker',
+                attempted_at=checked, error_code='external-tracker',
+                repository_id=identity['id']).to_dict()
         for observation_value_item in actual.values():
             observation_value_item['repository_id'] = identity['id']
+        channel = s.get('release_channel') or {}
+        if channel.get('url'):
+            actual['release_channel'] = observation(
+                {'name': channel.get('name'), 'type': channel.get('type', 'external')},
+                'not-measured', channel['url'], 'external release channel',
+                attempted_at=checked, error_code='external-release-channel',
+                repository_id=identity['id']).to_dict()
         observations = merge_observations((previous or {}).get('observations') or {}, actual, as_of=checked)
         entry['observations'] = observations
         if any((obs or {}).get('state') == 'rate-limited' for obs in observations.values()):
@@ -254,6 +269,7 @@ def collect(s, checked, previous=None):
                 'forks': meta.get('forks_count'),
                 'release_downloads': release.get('downloads'),
                 'release_assets': release.get('assets'),
+                'releases_12m': None if channel.get('url') else release.get('count_12m'),
                 'has_docs': has_docs,
                 'docs_url': docs_url,
                 'homepage': s.get('homepage') or meta.get('homepage'),

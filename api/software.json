@@ -194,7 +194,19 @@
           ],
           "evidence_status": "upstream-documented"
         }
-      ]
+      ],
+      "issue_tracker": {
+        "type": "external",
+        "name": "Apache Jira",
+        "url": "https://issues.apache.org/jira/projects/KAFKA",
+        "note": "Apache Jira is the authoritative Kafka issue tracker; GitHub Issues is not the primary workflow."
+      },
+      "release_channel": {
+        "type": "external",
+        "name": "Apache Kafka downloads",
+        "url": "https://kafka.apache.org/downloads",
+        "note": "Apache mirrors are the primary distribution; GitHub release assets are not the release channel."
+      }
     },
     {
       "schema_version": "1.0",

@@ -155,6 +155,19 @@ release cap, issue/response metrics and the revised methodology remain.
 - Aggregate repository-level observations without inventing contributor identities.
 - Present OHS groups and specification resources with component-level coverage.
 
+### Stage 4a delivered (2026-12-08)
+
+- Release observations now include a 12-month release count and latest publication date.
+- A capped 12-month commit sample records sampled commits, sampled active weeks and a `partial` state.
+- External release channels and external issue trackers are explicit observations; Kafka records Apache
+  mirrors and Apache Jira as external, not as zero.
+- The draft methodology is documented in `docs/software/community-health-methodology-v2.md`; no v2 score
+  is published.
+- The legacy score is unchanged.
+
+Remaining: issue/PR response sampling, contributor concentration/absence, evidence thresholds and the
+shared Atlas methodology agreement.
+
 ### Stage 4 — revised Community Health
 
 - Add the grouped measures, response sampling and CHAOSS-aligned revised methodology.

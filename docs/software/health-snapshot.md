@@ -32,10 +32,11 @@ The panel now carries a machine-readable `quality` block alongside the score. It
   `third-party-audited` or `tested`, with no implied conformance when no assessment exists.
 
 Nine repository signals are currently read: contributors, last commit, stars, forks, code of conduct,
-security file, accessibility file, documentation and release downloads. Four signals are not measured:
-release cadence, issue closure, issue response time and accessibility assessment. They are shown as not
-measured rather than converted to zero. When a repository fact cannot be read (for example the community
-profile is unavailable), it is named as not measured in the coverage list and shown as `Unknown`.
+security file, accessibility file, documentation and release downloads. Release cadence is read from
+GitHub releases only where GitHub is the documented release channel; an external channel is named
+`not-measured`, not zero. Issue closure, issue response time and accessibility assessment remain
+unmeasured. When a repository fact cannot be read (for example the community profile is unavailable),
+it is named as not measured in the coverage list and shown as `Unknown`.
 
 This follows the useful parts of the DPI Ecosystem Atlas approach: separate activity, community,
 sustainability, governance, documentation and accessibility; show evidence coverage; and keep provenance
@@ -122,7 +123,10 @@ repositories (`data/ohs-status.json`, `foundation_tools`); its label says so.
   have them elsewhere.
 
 GitHub release downloads count files attached to the latest GitHub releases only; they are not package
-installs or real-world use.
+installs or real-world use. Where a record declares an authoritative external release channel (for
+example Apache Kafka's Apache mirrors), GitHub release cadence is recorded as not-measured, not zero.
+Commits over the previous twelve months are sampled with an explicit cap and labelled partial when the
+cap is reached; the sample is not used as a score.
 A high score is not an endorsement. A low score is not proof of abandonment; it may be missing metadata.
 
 ## Method
