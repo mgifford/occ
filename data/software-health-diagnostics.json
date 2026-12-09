@@ -1,20 +1,32 @@
 {
   "generated_at": "2026-12-09",
   "software_filter": [
-    "medblocks-ui"
+    "dhis2",
+    "ehrbase",
+    "medplum",
+    "openimis",
+    "openlmis"
   ],
   "retry_failed": false,
   "refresh_stale": false,
   "planned": 47,
   "attempted": [
-    "medblocks-ui"
+    "dhis2",
+    "ehrbase",
+    "medplum",
+    "openimis",
+    "openlmis"
   ],
   "succeeded": [
-    "medblocks-ui"
+    "dhis2",
+    "ehrbase",
+    "medplum",
+    "openimis",
+    "openlmis"
   ],
   "retained_after_failure": [],
   "failed": [],
   "rate_limited": false,
-  "workers": 1,
+  "workers": 2,
   "complete": true
 }

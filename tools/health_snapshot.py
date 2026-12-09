@@ -361,7 +361,7 @@ def main():
     ap = argparse.ArgumentParser(description='GitHub health snapshot, resumable and parallel.')
     ap.add_argument('--limit', type=int, default=0, help='process at most N unchecked records this run')
     ap.add_argument('--resume', action='store_true', help='keep previously checked records')
-    ap.add_argument('--workers', type=int, default=6, help='parallel repository requests')
+    ap.add_argument('--workers', type=int, default=2, help='parallel repository requests (default 2)')
     ap.add_argument('--rescore', action='store_true',
                     help='recompute scores from the stored metrics, without calling GitHub')
     ap.add_argument('--allow-partial', action='store_true',
@@ -442,6 +442,29 @@ def main():
     checked_n = sum(1 for i in items if i.get('score') is not None)
     unreadable = [i['software_id'] for i in items
                   if i.get('repo') and i.get('score') is None and i.get('reason') != 'archived']
+    if unreadable and not args.allow_partial:
+        print(f'Retrying {len(unreadable)} unreadable repositories serially: '
+              f'{", ".join(unreadable[:5])}{"…" if len(unreadable) > 5 else ""}', file=sys.stderr)
+        by_id = {s['id']: s for s in software}
+        retried = {}
+        for sid in unreadable:
+            record = by_id.get(sid)
+            if not record:
+                continue
+            try:
+                retried[sid] = collect(record, checked, previous_all.get(sid))
+            except Exception as exc:
+                repo, _, identity = repo_from(record)
+                retried[sid] = {'software_id': sid, 'repo': repo,
+                                'repository_id': identity['id'] if identity else None,
+                                'checked_at': checked, 'metrics': {}, 'score': None,
+                                'band': 'unknown', 'reason': 'metadata-unavailable',
+                                'error': type(exc).__name__}
+            print(f"retried {sid}: {retried[sid].get('score')}", file=sys.stderr)
+        items = [retried.get(i['software_id'], i) for i in items]
+        checked_n = sum(1 for i in items if i.get('score') is not None)
+        unreadable = [i['software_id'] for i in items
+                      if i.get('repo') and i.get('score') is None and i.get('reason') != 'archived']
     if not args.allow_partial and unreadable:
         print(f'Refusing to write: {len(unreadable)} repositories could not be read '
               f'({", ".join(unreadable[:5])}{"…" if len(unreadable) > 5 else ""}). '

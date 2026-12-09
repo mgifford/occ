@@ -1329,12 +1329,12 @@
           "concentration_hhi": 0.075
         },
         "responsiveness": {
-          "issue_closure": 0.5,
+          "issue_closure": 1.0,
           "median_issue_response_hours": null,
           "issue_response_proportion": 0.0,
-          "pr_review_proportion": 0.3,
-          "median_pr_review_hours": 0.63,
-          "pr_merge_proportion": 0.2
+          "pr_review_proportion": 0.6,
+          "median_pr_review_hours": 4.05,
+          "pr_merge_proportion": 0.1
         },
         "governance": {
           "code_of_conduct": false,
