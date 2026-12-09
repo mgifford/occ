@@ -11,22 +11,22 @@
       "dimensions": {
         "activity": {
           "commits_12m": null,
-          "active_weeks_12m": null,
-          "last_commit": "2026-12-04T19:16:35Z"
+          "active_weeks_12m": 52,
+          "last_commit": "2026-12-08T18:41:15Z"
         },
         "contributors": {
-          "lifetime_reported": 466,
-          "active_12m": null,
-          "top_contributor_share": null,
-          "concentration_hhi": null
+          "lifetime_reported": 472,
+          "active_12m": 174,
+          "top_contributor_share": 0.387,
+          "concentration_hhi": 0.16
         },
         "responsiveness": {
           "issue_closure": null,
           "median_issue_response_hours": null,
           "issue_response_proportion": null,
-          "pr_review_proportion": null,
-          "median_pr_review_hours": null,
-          "pr_merge_proportion": null
+          "pr_review_proportion": 0.2,
+          "median_pr_review_hours": 48.13,
+          "pr_merge_proportion": 0.1
         },
         "governance": {
           "code_of_conduct": "https://github.com/apache/fineract/blob/develop/CODE_OF_CONDUCT.md",
@@ -35,18 +35,17 @@
           "accessibility_file": false
         },
         "adoption_context": {
-          "stars": 2702,
-          "forks": 3052,
+          "stars": 2715,
+          "forks": 3070,
           "github_release_downloads": 0
         }
       },
       "technical_coverage": "partial",
       "coverage": {
-        "measured": 9,
+        "measured": 10,
         "total": 13,
         "state": "partial",
         "unmeasured": [
-          "releases_12m",
           "issue_closure_rate",
           "median_response_hours",
           "accessibility_assessment"
@@ -107,22 +106,22 @@
       "dimensions": {
         "activity": {
           "commits_12m": null,
-          "active_weeks_12m": null,
+          "active_weeks_12m": 33,
           "last_commit": "2026-11-27T13:38:53Z"
         },
         "contributors": {
           "lifetime_reported": 33,
-          "active_12m": null,
-          "top_contributor_share": null,
-          "concentration_hhi": null
+          "active_12m": 13,
+          "top_contributor_share": 0.386,
+          "concentration_hhi": 0.217
         },
         "responsiveness": {
-          "issue_closure": null,
-          "median_issue_response_hours": null,
-          "issue_response_proportion": null,
-          "pr_review_proportion": null,
-          "median_pr_review_hours": null,
-          "pr_merge_proportion": null
+          "issue_closure": 0.4,
+          "median_issue_response_hours": 12289.98,
+          "issue_response_proportion": 0.2,
+          "pr_review_proportion": 0.6,
+          "median_pr_review_hours": 50.91,
+          "pr_merge_proportion": 0.6
         },
         "governance": {
           "code_of_conduct": null,
@@ -131,21 +130,18 @@
           "accessibility_file": false
         },
         "adoption_context": {
-          "stars": 69,
+          "stars": 70,
           "forks": 31,
           "github_release_downloads": 0
         }
       },
       "technical_coverage": "partial",
       "coverage": {
-        "measured": 8,
+        "measured": 11,
         "total": 13,
         "state": "partial",
         "unmeasured": [
           "code_of_conduct",
-          "releases_12m",
-          "issue_closure_rate",
-          "median_response_hours",
           "accessibility_assessment"
         ]
       }
@@ -156,22 +152,22 @@
       "dimensions": {
         "activity": {
           "commits_12m": null,
-          "active_weeks_12m": null,
-          "last_commit": "2026-12-04T18:32:30Z"
+          "active_weeks_12m": 52,
+          "last_commit": "2026-12-09T00:42:00Z"
         },
         "contributors": {
-          "lifetime_reported": 662,
-          "active_12m": null,
-          "top_contributor_share": null,
-          "concentration_hhi": null
+          "lifetime_reported": 668,
+          "active_12m": 159,
+          "top_contributor_share": 0.342,
+          "concentration_hhi": 0.16
         },
         "responsiveness": {
-          "issue_closure": null,
+          "issue_closure": 0.75,
           "median_issue_response_hours": null,
-          "issue_response_proportion": null,
-          "pr_review_proportion": null,
-          "median_pr_review_hours": null,
-          "pr_merge_proportion": null
+          "issue_response_proportion": 0.0,
+          "pr_review_proportion": 0.8,
+          "median_pr_review_hours": 0.87,
+          "pr_merge_proportion": 0.7
         },
         "governance": {
           "code_of_conduct": "https://github.com/goauthentik/authentik/blob/main/CODE_OF_CONDUCT.md",
@@ -180,19 +176,17 @@
           "accessibility_file": false
         },
         "adoption_context": {
-          "stars": 26567,
-          "forks": 2163,
-          "github_release_downloads": 9389
+          "stars": 26605,
+          "forks": 2168,
+          "github_release_downloads": 9659
         }
       },
       "technical_coverage": "partial",
       "coverage": {
-        "measured": 9,
+        "measured": 11,
         "total": 13,
         "state": "partial",
         "unmeasured": [
-          "releases_12m",
-          "issue_closure_rate",
           "median_response_hours",
           "accessibility_assessment"
         ]
@@ -204,43 +198,41 @@
       "dimensions": {
         "activity": {
           "commits_12m": null,
-          "active_weeks_12m": null,
-          "last_commit": "2026-12-04T14:38:00Z"
+          "active_weeks_12m": 52,
+          "last_commit": "2026-12-08T16:13:19Z"
         },
         "contributors": {
           "lifetime_reported": 80,
-          "active_12m": null,
-          "top_contributor_share": null,
-          "concentration_hhi": null
+          "active_12m": 17,
+          "top_contributor_share": 0.168,
+          "concentration_hhi": 0.108
         },
         "responsiveness": {
           "issue_closure": null,
           "median_issue_response_hours": null,
           "issue_response_proportion": null,
-          "pr_review_proportion": null,
-          "median_pr_review_hours": null,
-          "pr_merge_proportion": null
+          "pr_review_proportion": 0.4,
+          "median_pr_review_hours": 0.8,
+          "pr_merge_proportion": 0.3
         },
         "governance": {
-          "code_of_conduct": null,
+          "code_of_conduct": false,
           "security": true,
           "documentation": true,
           "accessibility_file": false
         },
         "adoption_context": {
-          "stars": 6439,
-          "forks": 801,
+          "stars": 6461,
+          "forks": 804,
           "github_release_downloads": 0
         }
       },
       "technical_coverage": "partial",
       "coverage": {
-        "measured": 8,
+        "measured": 10,
         "total": 13,
         "state": "partial",
         "unmeasured": [
-          "code_of_conduct",
-          "releases_12m",
           "issue_closure_rate",
           "median_response_hours",
           "accessibility_assessment"

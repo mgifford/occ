@@ -49,7 +49,7 @@ weighted sum of dimension coverage.
 Bands describe maintenance evidence only. They are not clinical suitability, security, conformance or
 procurement advice.
 
-A review of the first refreshed batch is in `docs/reviews/2026-12-08-v2-dry-run.md`. Eleven records are provisional; the other 36 are insufficient-evidence.
+A review of the first refreshed batch is in `docs/reviews/2026-12-08-v2-dry-run.md`. Fifteen records are provisional; the other 32 are insufficient-evidence.
 
 ## What would make this publishable
 
