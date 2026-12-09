@@ -4,7 +4,7 @@ The brief covers several phases. This roadmap keeps work reviewable: each item i
 
 ## Status
 
-**Delivered:** normalized blocks, software, WHO mappings and schemas; validator; generated catalogue; patient journeys and all 14 illustrated journey pages with previous/next navigation; evidence model; assurance and procurement guidance; governance; change plan; diagrams and 24 themed SVGs; licence backlog; dark-mode and multilingual ADRs; dark mode; terminology T1/T2 specification; patient Stage 1, research registry and procurement criteria; clinically led design position, handover test design; SEO/AEO fundamentals; health and DPG snapshots (44 of 47 scored; 47 with coverage and provenance metadata); read-only MCP Worker, live endpoint and discovery files; reusable Community Health card component; 28 of 47 software records with source-backed capabilities; sortable health snapshot table with accessible headers; five-record assessment starter pack marked proposed and not tested; glossary page and first-use acronym definitions; weekly internal/external link checker.
+**Delivered:** normalized blocks, software, WHO mappings and schemas; validator; generated catalogue; patient journeys and all 14 illustrated journey pages with previous/next navigation; evidence model; assurance and procurement guidance; governance; change plan; diagrams and 24 themed SVGs; licence backlog; dark-mode and multilingual ADRs; dark mode; terminology T1/T2 specification; patient Stage 1, research registry and procurement criteria; clinically led design position, handover test design; SEO/AEO fundamentals; health and DPG snapshots (44 of 47 scored; 47 with coverage and provenance metadata); bounded Technical Profiles (43 of 47 measured/partial); read-only MCP Worker (19 tools, 15 resources), live endpoint and discovery files; reusable Community Health card component; 28 of 47 software records with source-backed capabilities; sortable health snapshot table with accessible headers; five-record assessment starter pack marked proposed and not tested; glossary page and first-use acronym definitions; weekly internal/external link checker; 61 evidence tests; v2 dry-run review (15 provisional, 32 insufficient-evidence; no published v2 score).
 
 **In review:** none. PR #83 merged the review fixes; all merged work is on `main`; automated confidence-gate evidence is recorded below.
 
@@ -17,14 +17,15 @@ The phases are a map, not a queue. This is the recommended order when capacity i
 | Order | Work | Why now | Depends on |
 | --- | --- | --- | --- |
 | 0 | Confidence gate: automated checks done; recruit external reviewers | All feature/evidence claims are public; automated evidence is complete but human sign-off is not | People |
-| 1 | Terminology T2 clinical review, then T3 execution | T2 specification/fixtures complete; needs terminologist and service | Reviewer + service |
-| 2 | Assessment starter pack: review the five proposed tests, then execute | Proves schema, validator and rendering without inventing results; execution needs environments and people | P2-2 |
-| 3 | X-6 completion: Search Console and snippet sampling | Metadata and allow-all crawler policy implemented; external validation remains | Owner account |
-| 4 | Evaluate OHS, AI Commons, Calibrate and Isaree as optional application/AI layers | FHIR-native tooling can accelerate the edge, but only with the openEHR record authoritative; Isaree needs evidence | P4-1 |
-| 5 | PE-7 illustrated journeys: review the completed 14-page set | All pages are built; clinical, patient and accessibility review must precede any validated-use claim | Confidence gate |
-| 6 | Platform: Community Health/capability review, US English pass, multilingual implementation | After content/review freeze | Content freeze |
-| 7 | Evidence tests: DHIS2, PROM/correction | Blocked on Docker/licensing | Environment |
-| 8 | Upstream collaboration and remaining licences | Long external cycles | Approval |
+| 1 | V2 method agreement and evidence batches | The dry run has 15 provisional records; weights, gate, governance and external-tracker treatment need agreement before publication | Reviewers + Atlas |
+| 2 | Terminology T2 clinical review, then T3 execution | T2 specification/fixtures complete; needs terminologist and service | Reviewer + service |
+| 3 | Assessment starter pack: review the five proposed tests, then execute | Proves schema, validator and rendering without inventing results; execution needs environments and people | P2-2 |
+| 4 | X-6 completion: Search Console and snippet sampling | Metadata and allow-all crawler policy implemented; external validation remains | Owner account |
+| 5 | Evaluate OHS, AI Commons, Calibrate and Isaree as optional application/AI layers | FHIR-native tooling can accelerate the edge, but only with the openEHR record authoritative; Isaree needs evidence | P4-1 |
+| 6 | PE-7 illustrated journeys: review the completed 14-page set | All pages are built; clinical, patient and accessibility review must precede any validated-use claim | Confidence gate |
+| 7 | Platform: Community Health/capability review, US English pass, multilingual implementation | After content/review freeze | Content freeze |
+| 8 | Evidence tests: DHIS2, PROM/correction | Blocked on Docker/licensing | Environment |
+| 9 | Upstream collaboration and remaining licences | Long external cycles | Approval |
 
 ### Do not start yet
 
@@ -69,7 +70,9 @@ Phases are numbered for stable references, but the work is organised around the 
 | X Review | Automated gate done; external reviewers not recruited | Recruit 3 reviewers (X-11) |
 | X SEO/AEO | Automated canonical/JSON-LD/sitemap pass; allow-all crawler policy; Search Console not verified | Snippets and Search Console |
 | X Link check | Weekly internal/external workflow live; 0 broken after URL repair | Fix regressions when the weekly issue opens |
-| X Health/DPG snapshot | 44 of 47 scored; 47 with coverage/provenance metadata; 11 DPGs | Review weights/label; accessibility assessment and responsiveness not measured |
+| X Health/DPG snapshot | 44 of 47 scored; 47 with coverage/provenance metadata; 11 DPGs; 61 evidence tests | V2 method review; 32 records need more evidence; accessibility assessment not measured |
+| X Technical Profile | 43 of 47 measured/partial; 4 not-measured; language/technology filters and API/MCP tools | Resolve or retire the four unmeasured records; SBOMs remain |
+| X V2 dry run | 15 provisional, 32 insufficient-evidence; no published score | Agree weights, 60% gate and external-tracker policy |
 
 ## Phase 1 — architectural foundation
 
@@ -237,12 +240,12 @@ has been completed.
 | X-10 | Community Health component and evidence-backed capabilities | X-4 | Reusable all-card panel; optional capability schema; source-dated signals; search/API/MCP integration; scores and DPG kept separate |
 | X-11 | Recruit external reviewers | — | Public bounded review asks; at least three reviewers across clinical, terminology, accessibility or security; record consent and what changed |
 
-**X-4 progress (2026-12-08):** Evidence audit and Stage 1 foundation are complete: shared repository identity parsing, observation states and merge rules, a GitHub adapter with explicit 202/403/404/429/500 handling, Kafka fixtures, 26 evidence tests, targeted `--software`/`--retry-failed`/`--refresh-stale` refreshes, diagnostics and atomic writes. The collector now uses the evidence client for repository, contributors, commit, community, contents and release observations; failed metrics retain prior values. The repository/component inventory now records multi-repository roles and OHS component membership without averaging them into a score. Release cadence and capped commit activity are now observations; external release channels and issue trackers are explicit. GitHub issue closure/first-response and PR review/merge sampling are implemented; contributor concentration is measured for HAPI FHIR and Kafka; a published v2 score remains. The public score is unchanged.
+**X-4 progress (2026-12-09):** Evidence audit and foundation are complete: shared repository identity parsing, observation states and merge rules, a GitHub adapter with explicit 202/403/404/429/500 handling, Kafka fixtures, diagnostics, atomic writes, per-metric retention and 61 evidence tests. The collector uses the evidence client for repository, contributors, commit, community, contents, release, participation, contributor-statistic, issue and PR observations. The repository/component inventory records multi-repository roles and OHS component membership without averaging them into a score. External release channels and issue trackers are explicit; Apache Jira and Apache mirrors are not substituted with GitHub equivalents. Parallel collection defaults to two workers and retries an unreadable repository serially before refusing a partial snapshot. A v2 dry run is implemented with proposed weights and a 60% evidence gate; 15 records are provisional, 32 insufficient-evidence. No v2 score is published and the public score is unchanged.
 
 **X-4 progress (2026-12-07):** The snapshot table is sorted by score without JavaScript and supports accessible sorting by Project, Snapshot, Contributors, Last commit, Licence, Code of conduct, Docs and DPG. Missing values remain last. Community Health panels now record evidence coverage, source and retrieval provenance, and a separate accessibility assessment state. Nine of 13 signals are measured for 18 records and 8 of 13 for 27; two records have no applicable repository. Release cadence, issue closure, response time and accessibility assessment are not measured, and an unreadable code of conduct is named as not measured too. Scores and the DPG snapshot are unchanged.
 
 **X-6 progress (2026-12-05):** canonical URLs, Open Graph/Twitter metadata, WebSite/WebPage JSON-LD and a generated sitemap added; page ledes already answer-first. Search Console verification and snippet/citation sampling remain; the crawler policy now explicitly allows all crawlers, including AI crawlers.
 
-**X-10 progress (2026-12-07):** All 47 cards use one reusable Community Health panel; scores and methodology are unchanged. `capabilities` is now an optional, source-backed schema field, with 28 representative projects researched and the remaining 19 showing an explicit fallback. Capabilities are indexed for search and exposed in the static software API and MCP. Remaining: research the other records, validate score weights and complete manual visual review.
+**X-10 progress (2026-12-09):** All 47 cards use one reusable Community Health panel; scores and methodology are unchanged. `capabilities` is an optional, source-backed schema field, with 28 representative projects researched and the remaining 19 showing an explicit fallback. Technical Profiles, language/technology filters, collection status and 19-tool/15-resource MCP parity are added. Remaining: research the other capabilities, agree the v2 method and complete manual visual/AT review.
 
 **Technical Profile progress (2026-12-08):** `data/software-technical.json` and its schema exist. Forty-three records are measured/partial; four are explicitly not-measured where the documented repository has no language or manifest evidence. The software catalogue filters by language and technology with URL parameters, and the card shows a provenance table. Runtime dependency resolution, SBOMs and vulnerability data remain. The Worker is version 0.3.0 with 19 tools and 15 resources, including technical-profile, technology-search, comparison and collection-status operations.
