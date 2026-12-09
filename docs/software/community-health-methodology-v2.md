@@ -49,6 +49,11 @@ score.
 Validity, freshness and latest-attempt status are separate fields. A stale value is still evidence; a
 failed attempt is not a zero.
 
+## Dry-run calculator
+
+The proposed weights, normalization and 60% evidence gate are implemented in `tools/health_v2.py` and
+documented in `docs/software/community-health-v2-scoring.md`. Nothing is published automatically.
+
 ## Preview endpoint
 
 `api/community-health-v2-preview.json` publishes the v2 evidence dimensions per software record with

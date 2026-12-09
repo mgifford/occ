@@ -56,7 +56,7 @@ quality and sortable-table work.
 | Search | 18 regression cases, including capability and Boolean queries |
 | MCP | Local and deployed: version 0.3.0, 19 tools, 15 resources including `occ://ohs-status`, technical and collection-status resources, the `ohs` field on `get_software`, and `data_fingerprint` in `/health` |
 | JSON Schemas | 138 documents across 10 published schemas validate in CI |
-| Evidence primitives | 54 fixture-driven tests: Kafka, HTTP 202/403/404/429/500, retries, identity, verified zero/False and retention |
+| Evidence primitives | 61 fixture-driven tests: Kafka, HTTP 202/403/404/429/500, retries, identity, verified zero/False and retention |
 | Live deployment | Worker fingerprint matches the live API; version 0.3.0, 19 tools, 15 resources, technical and collection-status resources, OHS field |
 | Technical Profile | 43 records measured/partial; four explicitly not-measured; language and technology filters |
 | Health snapshot | 44 of 47 scored; 47 records with coverage/provenance; release cadence and capped commit activity are observations; external channels/trackers are not zero; 11 registered DPGs |
