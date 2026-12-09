@@ -1,28 +1,28 @@
 {
   "schema_version": "1.0",
-  "snapshot": "2026-12-08",
+  "snapshot": "2026-12-09",
   "note": "Collection state and coverage only. Not a quality, security or conformance assessment.",
   "datasets": {
     "software_health": {
-      "snapshot": "2026-12-08",
+      "snapshot": "2026-12-09",
       "items": 47,
       "scored": 44,
       "retained_after_failure": 0,
       "retained_metrics": 0,
       "failed": 3,
       "last_run": {
-        "generated_at": "2026-12-08",
+        "generated_at": "2026-12-09",
         "software_filter": [
-          "apache-kafka"
+          "openlmis"
         ],
         "retry_failed": false,
         "refresh_stale": false,
         "planned": 47,
         "attempted": [
-          "apache-kafka"
+          "openlmis"
         ],
         "succeeded": [
-          "apache-kafka"
+          "openlmis"
         ],
         "retained_after_failure": [],
         "failed": [],
@@ -38,7 +38,7 @@
       "not_measured": 4
     },
     "software_repositories": {
-      "snapshot": "2026-12-08",
+      "snapshot": "2026-12-09",
       "software": 47,
       "repositories": 61,
       "components": 10

@@ -1,8 +1,8 @@
 {
   "manifest": {
     "schema_version": "1.0",
-    "snapshot": "2026-12-08",
-    "data_fingerprint": "c00e3ccd2494",
+    "snapshot": "2026-12-09",
+    "data_fingerprint": "a794a96fb13c",
     "generated_from": [
       "data/blocks.json",
       "data/journeys.json",
@@ -2853,7 +2853,7 @@
       "health": {
         "score": 68,
         "band": "moderate",
-        "checked_at": "2026-12-05",
+        "checked_at": "2026-12-09",
         "reason": null
       }
     },
@@ -2906,7 +2906,7 @@
       "health": {
         "score": 68,
         "band": "moderate",
-        "checked_at": "2026-12-05",
+        "checked_at": "2026-12-09",
         "reason": null
       }
     },
@@ -3318,7 +3318,7 @@
       "health": {
         "score": 68,
         "band": "moderate",
-        "checked_at": "2026-12-05",
+        "checked_at": "2026-12-09",
         "reason": null
       }
     },
@@ -3578,7 +3578,7 @@
       "health": {
         "score": 44,
         "band": "limited",
-        "checked_at": "2026-12-05",
+        "checked_at": "2026-12-09",
         "reason": null
       }
     },
@@ -3604,7 +3604,7 @@
       "health": {
         "score": 56,
         "band": "moderate",
-        "checked_at": "2026-12-05",
+        "checked_at": "2026-12-09",
         "reason": null
       }
     },
@@ -7654,7 +7654,7 @@
       "health": {
         "score": 68,
         "band": "moderate",
-        "checked_at": "2026-12-05",
+        "checked_at": "2026-12-09",
         "reason": null
       }
     },
@@ -7707,7 +7707,7 @@
       "health": {
         "score": 68,
         "band": "moderate",
-        "checked_at": "2026-12-05",
+        "checked_at": "2026-12-09",
         "reason": null
       }
     },
@@ -8119,7 +8119,7 @@
       "health": {
         "score": 68,
         "band": "moderate",
-        "checked_at": "2026-12-05",
+        "checked_at": "2026-12-09",
         "reason": null
       }
     },
@@ -8379,7 +8379,7 @@
       "health": {
         "score": 44,
         "band": "limited",
-        "checked_at": "2026-12-05",
+        "checked_at": "2026-12-09",
         "reason": null
       }
     },
@@ -8405,7 +8405,7 @@
       "health": {
         "score": 56,
         "band": "moderate",
-        "checked_at": "2026-12-05",
+        "checked_at": "2026-12-09",
         "reason": null
       }
     },

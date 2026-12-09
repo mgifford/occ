@@ -49,6 +49,8 @@ weighted sum of dimension coverage.
 Bands describe maintenance evidence only. They are not clinical suitability, security, conformance or
 procurement advice.
 
+A review of the first refreshed batch is in `docs/reviews/2026-12-08-v2-dry-run.md`. Seven records are provisional; the other 40 are insufficient-evidence.
+
 ## What would make this publishable
 
 1. Review of the weights and thresholds by the Atlas/CHAOSS discussion.

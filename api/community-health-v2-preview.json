@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0",
-  "snapshot": "2026-12-08",
+  "snapshot": "2026-12-09",
   "methodology_version": "2.0-draft",
   "status": "preview-not-scored",
   "note": "Evidence dimensions only. No v2 composite score or ranking is published; legacy scores are unchanged.",
@@ -447,22 +447,22 @@
       "dimensions": {
         "activity": {
           "commits_12m": null,
-          "active_weeks_12m": null,
-          "last_commit": "2026-12-04T12:55:31Z"
+          "active_weeks_12m": 52,
+          "last_commit": "2026-12-08T13:47:20Z"
         },
         "contributors": {
           "lifetime_reported": 112,
-          "active_12m": null,
-          "top_contributor_share": null,
-          "concentration_hhi": null
+          "active_12m": 33,
+          "top_contributor_share": 0.227,
+          "concentration_hhi": 0.101
         },
         "responsiveness": {
           "issue_closure": null,
           "median_issue_response_hours": null,
           "issue_response_proportion": null,
-          "pr_review_proportion": null,
-          "median_pr_review_hours": null,
-          "pr_merge_proportion": null
+          "pr_review_proportion": 0.4,
+          "median_pr_review_hours": 20.19,
+          "pr_merge_proportion": 0.3
         },
         "governance": {
           "code_of_conduct": "https://github.com/dhis2/.github/blob/master/CODE_OF_CONDUCT.md",
@@ -472,17 +472,16 @@
         },
         "adoption_context": {
           "stars": 362,
-          "forks": 411,
+          "forks": 412,
           "github_release_downloads": 0
         }
       },
       "technical_coverage": "partial",
       "coverage": {
-        "measured": 9,
+        "measured": 10,
         "total": 13,
         "state": "partial",
         "unmeasured": [
-          "releases_12m",
           "issue_closure_rate",
           "median_response_hours",
           "accessibility_assessment"
@@ -552,22 +551,22 @@
       "dimensions": {
         "activity": {
           "commits_12m": null,
-          "active_weeks_12m": null,
-          "last_commit": "2026-12-03T11:50:58Z"
+          "active_weeks_12m": 51,
+          "last_commit": "2026-12-08T12:18:37Z"
         },
         "contributors": {
           "lifetime_reported": 48,
-          "active_12m": null,
-          "top_contributor_share": null,
-          "concentration_hhi": null
+          "active_12m": 10,
+          "top_contributor_share": 0.413,
+          "concentration_hhi": 0.295
         },
         "responsiveness": {
-          "issue_closure": null,
-          "median_issue_response_hours": null,
-          "issue_response_proportion": null,
-          "pr_review_proportion": null,
-          "median_pr_review_hours": null,
-          "pr_merge_proportion": null
+          "issue_closure": 0.4,
+          "median_issue_response_hours": 149.41,
+          "issue_response_proportion": 0.4,
+          "pr_review_proportion": 0.6,
+          "median_pr_review_hours": 49.74,
+          "pr_merge_proportion": 0.6
         },
         "governance": {
           "code_of_conduct": "https://github.com/ehrbase/ehrbase/blob/develop/CODE_OF_CONDUCT.md",
@@ -583,13 +582,10 @@
       },
       "technical_coverage": "partial",
       "coverage": {
-        "measured": 9,
+        "measured": 12,
         "total": 13,
         "state": "partial",
         "unmeasured": [
-          "releases_12m",
-          "issue_closure_rate",
-          "median_response_hours",
           "accessibility_assessment"
         ]
       }
@@ -1328,44 +1324,41 @@
       "dimensions": {
         "activity": {
           "commits_12m": null,
-          "active_weeks_12m": null,
-          "last_commit": "2026-12-05T05:02:04Z"
+          "active_weeks_12m": 52,
+          "last_commit": "2026-12-08T23:28:24Z"
         },
         "contributors": {
           "lifetime_reported": 207,
-          "active_12m": null,
-          "top_contributor_share": null,
-          "concentration_hhi": null
+          "active_12m": 53,
+          "top_contributor_share": 0.147,
+          "concentration_hhi": 0.075
         },
         "responsiveness": {
-          "issue_closure": null,
+          "issue_closure": 0.5,
           "median_issue_response_hours": null,
-          "issue_response_proportion": null,
-          "pr_review_proportion": null,
-          "median_pr_review_hours": null,
-          "pr_merge_proportion": null
+          "issue_response_proportion": 0.0,
+          "pr_review_proportion": 0.3,
+          "median_pr_review_hours": 0.63,
+          "pr_merge_proportion": 0.2
         },
         "governance": {
-          "code_of_conduct": null,
+          "code_of_conduct": false,
           "security": true,
           "documentation": false,
           "accessibility_file": false
         },
         "adoption_context": {
-          "stars": 2842,
-          "forks": 1044,
-          "github_release_downloads": 654
+          "stars": 2849,
+          "forks": 1049,
+          "github_release_downloads": 663
         }
       },
       "technical_coverage": "partial",
       "coverage": {
-        "measured": 8,
+        "measured": 11,
         "total": 13,
         "state": "partial",
         "unmeasured": [
-          "code_of_conduct",
-          "releases_12m",
-          "issue_closure_rate",
           "median_response_hours",
           "accessibility_assessment"
         ]
@@ -1824,25 +1817,25 @@
       "dimensions": {
         "activity": {
           "commits_12m": null,
-          "active_weeks_12m": null,
+          "active_weeks_12m": 29,
           "last_commit": "2026-12-03T14:42:32Z"
         },
         "contributors": {
           "lifetime_reported": 32,
-          "active_12m": null,
-          "top_contributor_share": null,
-          "concentration_hhi": null
+          "active_12m": 13,
+          "top_contributor_share": 0.471,
+          "concentration_hhi": 0.295
         },
         "responsiveness": {
           "issue_closure": null,
           "median_issue_response_hours": null,
           "issue_response_proportion": null,
-          "pr_review_proportion": null,
-          "median_pr_review_hours": null,
-          "pr_merge_proportion": null
+          "pr_review_proportion": 0.4,
+          "median_pr_review_hours": 267.6,
+          "pr_merge_proportion": 0.8
         },
         "governance": {
-          "code_of_conduct": null,
+          "code_of_conduct": false,
           "security": false,
           "documentation": false,
           "accessibility_file": false
@@ -1855,12 +1848,10 @@
       },
       "technical_coverage": "partial",
       "coverage": {
-        "measured": 8,
+        "measured": 10,
         "total": 13,
         "state": "partial",
         "unmeasured": [
-          "code_of_conduct",
-          "releases_12m",
           "issue_closure_rate",
           "median_response_hours",
           "accessibility_assessment"
@@ -1873,25 +1864,25 @@
       "dimensions": {
         "activity": {
           "commits_12m": null,
-          "active_weeks_12m": null,
+          "active_weeks_12m": 12,
           "last_commit": "2026-10-16T14:44:45Z"
         },
         "contributors": {
           "lifetime_reported": 70,
-          "active_12m": null,
-          "top_contributor_share": null,
-          "concentration_hhi": null
+          "active_12m": 4,
+          "top_contributor_share": 0.526,
+          "concentration_hhi": 0.391
         },
         "responsiveness": {
           "issue_closure": null,
           "median_issue_response_hours": null,
           "issue_response_proportion": null,
-          "pr_review_proportion": null,
-          "median_pr_review_hours": null,
-          "pr_merge_proportion": null
+          "pr_review_proportion": 0.333,
+          "median_pr_review_hours": 18.18,
+          "pr_merge_proportion": 0.556
         },
         "governance": {
-          "code_of_conduct": null,
+          "code_of_conduct": false,
           "security": false,
           "documentation": true,
           "accessibility_file": false
@@ -1904,12 +1895,10 @@
       },
       "technical_coverage": "partial",
       "coverage": {
-        "measured": 8,
+        "measured": 10,
         "total": 13,
         "state": "partial",
         "unmeasured": [
-          "code_of_conduct",
-          "releases_12m",
           "issue_closure_rate",
           "median_response_hours",
           "accessibility_assessment"
