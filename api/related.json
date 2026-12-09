@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0",
-  "snapshot": "2026-12-08",
+  "snapshot": "2026-12-09",
   "nodes": [
     {
       "id": "blocks:ai",
@@ -3841,7 +3841,7 @@
       "health": {
         "score": 68,
         "band": "moderate",
-        "checked_at": "2026-12-05",
+        "checked_at": "2026-12-09",
         "reason": null
       }
     },
@@ -3894,7 +3894,7 @@
       "health": {
         "score": 68,
         "band": "moderate",
-        "checked_at": "2026-12-05",
+        "checked_at": "2026-12-09",
         "reason": null
       }
     },
@@ -4306,7 +4306,7 @@
       "health": {
         "score": 68,
         "band": "moderate",
-        "checked_at": "2026-12-05",
+        "checked_at": "2026-12-09",
         "reason": null
       }
     },
@@ -4566,7 +4566,7 @@
       "health": {
         "score": 44,
         "band": "limited",
-        "checked_at": "2026-12-05",
+        "checked_at": "2026-12-09",
         "reason": null
       }
     },
@@ -4592,7 +4592,7 @@
       "health": {
         "score": 56,
         "band": "moderate",
-        "checked_at": "2026-12-05",
+        "checked_at": "2026-12-09",
         "reason": null
       }
     },

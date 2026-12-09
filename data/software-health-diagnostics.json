@@ -1,16 +1,16 @@
 {
-  "generated_at": "2026-12-08",
+  "generated_at": "2026-12-09",
   "software_filter": [
-    "apache-kafka"
+    "openlmis"
   ],
   "retry_failed": false,
   "refresh_stale": false,
   "planned": 47,
   "attempted": [
-    "apache-kafka"
+    "openlmis"
   ],
   "succeeded": [
-    "apache-kafka"
+    "openlmis"
   ],
   "retained_after_failure": [],
   "failed": [],
