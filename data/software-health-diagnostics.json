@@ -1,30 +1,31 @@
 {
   "generated_at": "2026-12-09",
   "software_filter": [
-    "dhis2",
-    "ehrbase",
-    "medplum",
-    "openimis",
-    "openlmis"
+    "apache-fineract",
+    "archie",
+    "authentik",
+    "baserow",
+    "cabolabs-ehrserver"
   ],
   "retry_failed": false,
   "refresh_stale": false,
   "planned": 47,
   "attempted": [
-    "dhis2",
-    "ehrbase",
-    "medplum",
-    "openimis",
-    "openlmis"
+    "apache-fineract",
+    "archie",
+    "authentik",
+    "baserow",
+    "cabolabs-ehrserver"
   ],
   "succeeded": [
-    "dhis2",
-    "ehrbase",
-    "medplum",
-    "openimis",
-    "openlmis"
+    "apache-fineract",
+    "archie",
+    "authentik",
+    "baserow"
   ],
-  "retained_after_failure": [],
+  "retained_after_failure": [
+    "cabolabs-ehrserver"
+  ],
   "failed": [],
   "rate_limited": false,
   "workers": 2,

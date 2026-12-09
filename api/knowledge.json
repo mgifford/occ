@@ -2,7 +2,7 @@
   "manifest": {
     "schema_version": "1.0",
     "snapshot": "2026-12-09",
-    "data_fingerprint": "dc5d6bdf6eed",
+    "data_fingerprint": "b421ef612366",
     "generated_from": [
       "data/blocks.json",
       "data/journeys.json",
@@ -2620,7 +2620,7 @@
       "health": {
         "score": 70,
         "band": "moderate",
-        "checked_at": "2026-12-05",
+        "checked_at": "2026-12-09",
         "reason": null
       }
     },
@@ -2673,7 +2673,7 @@
       "health": {
         "score": 56,
         "band": "moderate",
-        "checked_at": "2026-12-05",
+        "checked_at": "2026-12-09",
         "reason": null
       }
     },
@@ -2698,7 +2698,7 @@
       "health": {
         "score": 75,
         "band": "strong",
-        "checked_at": "2026-12-05",
+        "checked_at": "2026-12-09",
         "reason": null
       }
     },
@@ -2723,7 +2723,7 @@
       "health": {
         "score": 75,
         "band": "strong",
-        "checked_at": "2026-12-05",
+        "checked_at": "2026-12-09",
         "reason": null
       }
     },
@@ -7421,7 +7421,7 @@
       "health": {
         "score": 70,
         "band": "moderate",
-        "checked_at": "2026-12-05",
+        "checked_at": "2026-12-09",
         "reason": null
       }
     },
@@ -7474,7 +7474,7 @@
       "health": {
         "score": 56,
         "band": "moderate",
-        "checked_at": "2026-12-05",
+        "checked_at": "2026-12-09",
         "reason": null
       }
     },
@@ -7499,7 +7499,7 @@
       "health": {
         "score": 75,
         "band": "strong",
-        "checked_at": "2026-12-05",
+        "checked_at": "2026-12-09",
         "reason": null
       }
     },
@@ -7524,7 +7524,7 @@
       "health": {
         "score": 75,
         "band": "strong",
-        "checked_at": "2026-12-05",
+        "checked_at": "2026-12-09",
         "reason": null
       }
     },

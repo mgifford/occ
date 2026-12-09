@@ -3608,7 +3608,7 @@
       "health": {
         "score": 70,
         "band": "moderate",
-        "checked_at": "2026-12-05",
+        "checked_at": "2026-12-09",
         "reason": null
       }
     },
@@ -3661,7 +3661,7 @@
       "health": {
         "score": 56,
         "band": "moderate",
-        "checked_at": "2026-12-05",
+        "checked_at": "2026-12-09",
         "reason": null
       }
     },
@@ -3686,7 +3686,7 @@
       "health": {
         "score": 75,
         "band": "strong",
-        "checked_at": "2026-12-05",
+        "checked_at": "2026-12-09",
         "reason": null
       }
     },
@@ -3711,7 +3711,7 @@
       "health": {
         "score": 75,
         "band": "strong",
-        "checked_at": "2026-12-05",
+        "checked_at": "2026-12-09",
         "reason": null
       }
     },
