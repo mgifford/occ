@@ -180,7 +180,9 @@ Refresh manually and commit the result. A token is optional: without one GitHub 
 which covers roughly 12 records. Use `--limit` only together with `--resume` to pace across sessions; the script stops
 cleanly when the limit is reached and keeps previous results. The script refuses to overwrite the
 snapshot when a repository cannot be read or when the number of scores would fall; `--allow-partial` is
-only for a deliberate, reviewed partial snapshot.
+only for a deliberate, reviewed partial snapshot. Parallel collection defaults to two workers; any
+repository still unreadable after the first pass is retried serially once before the snapshot is refused.
+Use `--workers 1` for a large batch where secondary rate limits are likely.
 
 ```zsh
 python3 tools/health_snapshot.py --limit 12 --resume   # repeat until complete
