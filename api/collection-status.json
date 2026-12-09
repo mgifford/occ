@@ -13,21 +13,21 @@
       "last_run": {
         "generated_at": "2026-12-09",
         "software_filter": [
-          "openlmis"
+          "medblocks-ui"
         ],
         "retry_failed": false,
         "refresh_stale": false,
         "planned": 47,
         "attempted": [
-          "openlmis"
+          "medblocks-ui"
         ],
         "succeeded": [
-          "openlmis"
+          "medblocks-ui"
         ],
         "retained_after_failure": [],
         "failed": [],
         "rate_limited": false,
-        "workers": 6,
+        "workers": 1,
         "complete": true
       }
     },
