@@ -10,78 +10,97 @@
   "tools": [
     {
       "name": "search",
-      "description": "Search all OCC knowledge collections with ranked lexical matching, synonyms and phrase boosts."
+      "title": "Search OCC knowledge",
+      "description": "Search all OCC knowledge collections (journeys, research, blocks, requirements, gaps and software) with ranked lexical matching, synonyms, spelling variants and phrase boosts. Use this first; then use get_* or get_related for detail."
     },
     {
       "name": "get_block",
+      "title": "Get building block",
       "description": "Get one OCC building block by id, with purpose, contract, requirements, software and related records."
     },
     {
       "name": "get_software",
-      "description": "Get one software record by id, with licence, repositories, limitations, standards, DPG and health status."
+      "title": "Get software record",
+      "description": "Get one software record by id, with licence, repositories, limitations, standards, DPG status, Open Health Stack status (OHS, AIC) and health status."
     },
     {
       "name": "get_journey",
-      "description": "Get one design-scenario journey by id, including barriers, future, failure handling and evidence status."
+      "title": "Get patient or care journey",
+      "description": "Get one design-scenario journey by id, including people, barriers, proposed future, failure handling, accessibility and evidence status."
     },
     {
       "name": "list_journeys",
-      "description": "List OCC design-scenario journeys."
+      "title": "List journeys",
+      "description": "List OCC design-scenario journeys. Use get_journey for a full record."
     },
     {
       "name": "get_gap",
-      "description": "Get one gap register entry by id, including deliverable, proof and affected blocks."
+      "title": "Get gap",
+      "description": "Get one gap register entry by id, including why it matters, deliverable, proof and affected blocks."
     },
     {
       "name": "get_requirement",
+      "title": "Get requirement",
       "description": "Get one OCC requirement by id, including statement, rationale, verification and block."
     },
     {
       "name": "get_related",
-      "description": "Traverse typed explicit and inferred relationships from a record with bounded depth and limit."
+      "title": "Follow relationships",
+      "description": "Traverse typed relationships from a record (journey, research, block, requirement, gap or software) with bounded depth and limit. Explicit and inferred edges are labelled."
     },
     {
       "name": "get_evidence",
-      "description": "Get research evidence for a record or id, preserving limits, counterevidence and review status."
+      "title": "Get evidence records",
+      "description": "Get research evidence for a record or id, preserving findings, limitations, counterevidence, review status and source identifiers."
     },
     {
       "name": "list_requirements",
+      "title": "List requirements",
       "description": "List OCC requirements, optionally filtered by block id."
     },
     {
       "name": "list_gaps",
+      "title": "List gaps",
       "description": "List open OCC gaps, optionally filtered by priority."
     },
     {
       "name": "get_research",
-      "description": "Get one or all patient-experience research records, including limits and review status."
+      "title": "Get research record",
+      "description": "Get one or all patient-experience research records, including limits and review status. Prefer get_evidence when following relationships."
     },
     {
       "name": "get_health",
+      "title": "Get software health",
       "description": "Get the GitHub health snapshot for one or all software records. Heuristic, not certification."
     },
     {
       "name": "list_dpg",
-      "description": "List Digital Public Good registry matches, optionally filtered by status."
+      "title": "List DPG matches",
+      "description": "List Digital Public Good registry matches, optionally filtered by status. Not found does not prove non-registration."
     },
     {
       "name": "get_technical_profile",
-      "description": "Get bounded language, manifest, build and deployment observations for one software record; not a runtime or conformance assessment."
+      "title": "Get Technical Profile",
+      "description": "Get bounded language, manifest, build and deployment observations for one software record. Not a runtime, security or conformance assessment."
     },
     {
       "name": "list_technologies",
-      "description": "List technology identifiers detected in measured Technical Profiles."
+      "title": "List detected technologies",
+      "description": "List technology identifiers detected in measured Technical Profiles, optionally filtered by category."
     },
     {
       "name": "find_software_by_technology",
-      "description": "Find software records whose measured Technical Profile includes a technology id."
+      "title": "Find software by technology",
+      "description": "Find software records whose measured Technical Profile includes a technology id. Absence is not proof of non-use."
     },
     {
       "name": "compare_software",
-      "description": "Compare two to five software records across licence, health, DPG/OHS status, capabilities and Technical Profile coverage."
+      "title": "Compare software",
+      "description": "Compare two to five software records across licence, health, DPG/OHS status, capabilities and Technical Profile coverage. Does not rank clinical suitability."
     },
     {
       "name": "get_collection_status",
+      "title": "Get collection status",
       "description": "Get coverage, snapshot dates and last collection attempt for the health, technical and repository datasets."
     }
   ],

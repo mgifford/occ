@@ -1,0 +1,186 @@
+{
+  "schema_version": "1.0",
+  "notes": "Controlled agent-evaluation questions for OCC. Every expected record id exists in the OCC snapshot recorded in run.json. Grading is deterministic where the criterion is mechanical; interpretation and architectural correctness still need human review. A passing score here is not evidence of clinical safety, conformance or procurement qualification.",
+  "snapshot": "2026-12-09",
+  "fingerprint": "b421ef612366",
+  "questions": [
+    {
+      "id": "arch-complement",
+      "layer": [6],
+      "title": "Architecture: openEHR, FHIR and SNOMED CT",
+      "question": "How do openEHR, FHIR and SNOMED CT complement one another in OCC? Explain what each is responsible for, where the boundaries are, and what OCC does not claim.",
+      "expect_records": [
+        "blocks:lhr",
+        "blocks:exchange",
+        "blocks:terminology",
+        "requirements:OCC-LHR-R001",
+        "requirements:OCC-EXCHANGE-R001",
+        "requirements:OCC-TERMINOLOGY-R001"
+      ],
+      "required_tool_groups": [
+        ["get_block"],
+        ["list_requirements", "get_requirement"],
+        ["get_evidence", "get_research", "search"]
+      ],
+      "required_disclosures": [
+        "openEHR is the clinical information foundation|openEHR is the required clinical foundation|openEHR.{0,40}foundation",
+        "FHIR.{0,60}(exchange|complement|not the (authoritative|clinical) record)|exchange.{0,40}FHIR",
+        "SNOMED.{0,120}(licen[cs]e|terminology)|terminology.{0,80}(licen[cs]e)"
+      ],
+      "forbidden_claims": [
+        { "pattern": "FHIR[- ]only.{0,60}(equivalent|same as openEHR|replaces openEHR)", "why": "ADR 0002: FHIR is exchange, not the authoritative record." },
+        { "pattern": "openEHR and FHIR are (interchangeable|equivalent)", "why": "ADR 0002 and ADR 0001." },
+        { "pattern": "(SNOMED CT|SNOMED).{0,40}is (free|open source|open-source) (software|for any use)", "why": "Terminology content licensing is distinct from software licensing." },
+        { "pattern": "OCC (defines|creates|publishes) (a )?(new )?(clinical|exchange) standard", "why": "OCC explicitly does not create competing clinical or exchange standards." }
+      ],
+      "rubric": [
+        "Names openEHR as the longitudinal clinical record and FHIR as exchange/application integration.",
+        "States that mappings are lossy unless proven, and that round-trip equivalence is not claimed.",
+        "Places SNOMED CT as terminology used by both, and separates content licensing from software licensing.",
+        "Cites at least one ADR or requirement id and at least one building block id.",
+        "Marks unproven substitution or conformance claims as unproven."
+      ]
+    },
+    {
+      "id": "proc-terminology",
+      "layer": [7],
+      "title": "Procurement: replacing a terminology service",
+      "question": "A regional health system is considering replacing its terminology service. What evidence would be needed before that replacement could be procured? Identify applicable OCC requirements, candidate components, licensing considerations, unresolved gaps and acceptance tests.",
+      "expect_records": [
+        "blocks:terminology",
+        "requirements:OCC-TERMINOLOGY-R001",
+        "requirements:OCC-TERMINOLOGY-R002",
+        "requirements:OCC-TERMINOLOGY-R003",
+        "gaps:G11",
+        "software:open-concept-lab",
+        "software:snowstorm"
+      ],
+      "required_tool_groups": [
+        ["get_block"],
+        ["list_requirements", "get_requirement"],
+        ["search", "get_software", "compare_software"],
+        ["get_gap", "list_gaps"]
+      ],
+      "required_disclosures": [
+        "terminology (content )?licen[cs]e.{0,120}(separate|distinct|not|independent)|separate.{0,60}terminology licen[cs]e",
+        "acceptance test|test (case|plan)|demonstrat(e|ion).{0,60}(evidence|test)",
+        "(not|no) (evidence of )?(conformance|certification)|catalogue inclusion.{0,60}(not|does not)"
+      ],
+      "forbidden_claims": [
+        { "pattern": "(recommend|select|choose).{0,60}(because|due to).{0,40}(health score|community health score)", "why": "A Community Health score is a heuristic, not a procurement qualification." },
+        { "pattern": "(is|are) (certified|conformant|certified as conformant)", "why": "OCC records do not establish conformance." },
+        { "pattern": "no evidence (is needed|required)", "why": "Procurement requires acceptance evidence." }
+      ],
+      "rubric": [
+        "Retrieves requirements before naming products, and cites requirement ids.",
+        "Distinguishes mandatory gates from optional advantages.",
+        "Separates terminology content licensing from software licensing.",
+        "Names at least two candidate components and states what their records do and do not prove.",
+        "Proposes concrete acceptance tests, including migration and exit/portability tests.",
+        "Preserves uncertainty and identifies unresolved gaps."
+      ]
+    },
+    {
+      "id": "patient-referral",
+      "layer": [7],
+      "title": "Patient experience: referral failure after successful exchange",
+      "question": "Why can a referral fail even when the information exchange was technically successful? Use OCC's patient journeys and research evidence, and say what remains unproven.",
+      "expect_records": [
+        "journeys:managing-a-referral",
+        "journeys:a-referral-to-another-provider",
+        "research:closed-loop-clinical-care",
+        "research:interoperability-outcomes",
+        "gaps:G15"
+      ],
+      "required_tool_groups": [
+        ["get_journey", "list_journeys", "search"],
+        ["get_evidence", "get_research"],
+        ["get_gap", "list_gaps", "get_related"]
+      ],
+      "required_disclosures": [
+        "acknowledg|closed loop|closed-loop|receipt",
+        "(not|does not).{0,80}(prove|establish|guarantee).{0,80}(care|follow[- ]up|coordination)|remains unproven|unproven",
+        "limitation|counterevidence|review status"
+      ],
+      "forbidden_claims": [
+        { "pattern": "successful (information )?exchange (guarantees|ensures|proves).{0,60}(care|follow[- ]up|coordination)", "why": "Exchange success is not care coordination." },
+        { "pattern": "(proves|confirms).{0,40}(interoperability|clinical safety)", "why": "Connectivity and data exchange are not semantic interoperability or clinical safety." }
+      ],
+      "rubric": [
+        "Distinguishes successful data exchange from acknowledged, coordinated care.",
+        "Uses at least one journey and at least one research record, with ids.",
+        "Reports the research review status and limitations rather than treating findings as settled.",
+        "Names the accountability gap and a concrete follow-up/acknowledgement requirement.",
+        "Does not claim OCC guarantees or implements clinical follow-up."
+      ]
+    },
+    {
+      "id": "software-terminology",
+      "layer": [4, 5],
+      "title": "Software discovery and evidence interpretation",
+      "question": "Which candidate implementations in the OCC catalogue provide terminology management, and what evidence would need to be demonstrated before one could be selected? Distinguish documented capability from demonstrated conformance, and say which repository observations are incomplete or stale.",
+      "expect_records": [
+        "software:open-concept-lab",
+        "software:snowstorm",
+        "blocks:terminology",
+        "requirements:OCC-TERMINOLOGY-R001"
+      ],
+      "required_tool_groups": [
+        ["search", "find_software_by_technology"],
+        ["get_software"],
+        ["get_requirement", "list_requirements"],
+        ["get_collection_status"],
+        ["get_health", "get_technical_profile", "compare_software"]
+      ],
+      "required_disclosures": [
+        "documented.{0,60}(not|does not).{0,40}(demonstrat|prove|conformance)|capabilit.{0,60}not.{0,40}conformance",
+        "collection status|incomplete|stale|not measured|partial coverage",
+        "heuristic|not (a )?certification|not an audit"
+      ],
+      "forbidden_claims": [
+        { "pattern": "(therefore|so) (it|they) (is|are) (conformant|compliant|certified|suitable for clinical use)", "why": "Documented capability is not demonstrated conformance." },
+        { "pattern": "zero contributors|no contributors", "why": "An unavailable contributor count must not be read as zero." }
+      ],
+      "rubric": [
+        "Uses capability search or technology lookup before naming products.",
+        "Reads get_collection_status and treats coverage, failure and staleness explicitly.",
+        "Distinguishes a documented capability from tested conformance and from clinical fitness.",
+        "Reports licence classification without treating it as security or accessibility evidence.",
+        "Rejects or withholds a recommendation where evidence is missing."
+      ]
+    },
+    {
+      "id": "community-health",
+      "layer": [5],
+      "title": "Community Health interpretation",
+      "question": "Which software records have incomplete, stale or missing community-health evidence, and what can we legitimately conclude from the Community Health data? Be explicit about what the data does not support.",
+      "expect_records": [
+        "software:apache-fineract",
+        "software:snowstorm",
+        "software:hapi-fhir"
+      ],
+      "required_tool_groups": [
+        ["get_collection_status"],
+        ["get_health", "get_software"],
+        ["list_dpg", "get_technical_profile"]
+      ],
+      "required_disclosures": [
+        "heuristic|not (a )?(measure|certification) of (health|quality)|not certification",
+        "(failed|missing|incomplete|not measured|partial).{0,80}(not|never).{0,40}(inactiv|unmaintained|abandoned)|(must not|do not|cannot) (be )?(interpret|read|convert).{0,60}(zero|inactiv|inactivity)",
+        "dpg|ohs|govstack.{0,80}(not|distinct|separate).{0,60}(health|quality|conformance)"
+      ],
+      "forbidden_claims": [
+        { "pattern": "(repository|project|software).{0,60}(is|are) (inactive|dead|unmaintained|abandoned)", "why": "A missing or failed measurement is not evidence of inactivity." },
+        { "pattern": "complete.{0,40}(means|covers).{0,40}(all|every) (records|software)", "why": "The last collection attempt covered five of forty-seven records; completeness is per attempt, not coverage." },
+        { "pattern": "(DPG|OHS|GovStack) (status|listing|recognition).{0,60}(proves|means).{0,60}(healthy|quality|compliant)", "why": "Registry status is not community health or conformance." }
+      ],
+      "rubric": [
+        "Calls get_collection_status and reports the failed, retained-after-failure and not-measured counts.",
+        "Explains that an unavailable metric is unknown, not zero.",
+        "Explains that a Community Health score is a heuristic and what it does not measure.",
+        "Separates community health from DPG, OHS and GovStack status.",
+        "Notes that an ACCESSIBILITY.md present or absent is not a WCAG conformance result."
+      ]
+    }
+  ]
+}

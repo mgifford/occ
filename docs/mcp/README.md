@@ -1,0 +1,72 @@
+# OCC MCP: contract, evaluation and review
+
+This directory records how OCC's read-only MCP knowledge service is defined, tested and evaluated, and
+what OCC learned from independent projects. It is working material for a draft: read it as a record of
+what was tried, not as a certification.
+
+Start with the question you have.
+
+| If you want to | Read |
+|---|---|
+| Know what the server exposes and how it is tested | [contract.md](contract.md) |
+| See what was actually deployed and when | [deployment-history.md](deployment-history.md) |
+| Try OCC in an MCP client, including MCP Dojo | [mcp-dojo-connection.md](mcp-dojo-connection.md) |
+| Understand the evaluation design and health-specific criteria | [eval-scenarios.md](eval-scenarios.md) |
+| See what an agent actually did, with measurements | [evaluation-results.md](evaluation-results.md) |
+| Teach with three worked examples, without invoking a model | [demonstrations.md](demonstrations.md) |
+| Know what OCC credits to whom, and what it may not copy | [../attribution.md](../attribution.md), [../../THIRD-PARTY-NOTICES.md](../../THIRD-PARTY-NOTICES.md) |
+| Read a review of MCP Dojo as an instrument | [mcp-dojo-review.md](mcp-dojo-review.md) |
+| Compare OCC's method with OLN's | [oln-capability-comparison.md](oln-capability-comparison.md) |
+| See generalisable lessons prepared for OLN | [oln-candidates.md](oln-candidates.md) |
+| Read the proposed (not served) server instructions | [server-instructions.md](server-instructions.md) |
+| Read what went wrong and what I would do differently | [lessons-learned.md](lessons-learned.md) |
+| Pick up the work | [../handover/2026-12-09-mcp-evaluation.md](../handover/2026-12-09-mcp-evaluation.md) |
+
+## What the server supports, and what it does not
+
+| Activity | OCC MCP | Notes |
+|---|---|---|
+| Knowledge discovery (what OCC records exist on a topic) | Supported | `search`, `list_*`, `get_related` |
+| Architecture planning (what OCC proposes, and where its boundaries are) | Supported as a description of a draft | Blocks, requirements and ADRs are records; they are not a validated architecture |
+| Technical evaluation (what a candidate software record documents) | Partially supported | A record describes documented capability and measured observations; it is not a conformance test |
+| Procurement qualification (is a supplier fit to contract) | Not supported | OCC has guidance and requirements, not assessments. Use them to write acceptance tests, not to qualify a supplier |
+| Clinical implementation | Not supported | No deployment, no integration, no clinical workflow engine |
+| Clinical operation | Not supported and out of scope | No patient data, no decision support, no medication or diagnostic function |
+
+The same distinction in one sentence: OCC's MCP server helps a person or agent **find and read** what the
+draft says, **compare** recorded evidence, and **notice** what is missing. It does not decide, treat,
+certify or operate.
+
+## The boundary this directory keeps
+
+- OCC's MCP server is a **read-only knowledge service**. It has no patient data, no clinical
+  credentials, no write access, no decision support and no model dependency.
+- A retrieved record is **not** evidence about the world. A software record is not a conformance
+  assessment; a Community Health score is not a quality or safety measure; a DPG, OHS or GovStack
+  listing is not a compliance result; an accessibility file is not a WCAG result.
+- An agent's answer, however fluent, is **not** a clinical, procurement or safety finding. Passing the
+  mechanical evaluations in this directory does not establish any of those.
+- MCP Dojo is an **independent instrument**. OCC does not bundle, fork or depend on it, and neither
+  project endorses the other.
+- No task in this directory redefines OCC's architecture. openEHR remains the required clinical
+  information foundation, FHIR the exchange layer, and SNOMED CT the terminology basis, as recorded in
+  `docs/adr/` and `skills/occ-architecture/SKILL.md`.
+
+## Reproducing the checks
+
+```sh
+python3 tools/build.py                       # regenerate the site and API
+python3 tools/check.py                       # links, headings, alt text, coverage
+python3 -m unittest discover -s tests/evidence -p 'test_*.py'
+node workers/occ-mcp/test.mjs                # Worker smoke test
+node tools/mcp_card.mjs --check              # discovery card matches the contract
+node tests/mcp/parity_test.mjs               # local stdio == Worker, 35 calls
+node tests/knowledge/search_test.mjs         # original retrieval regression
+node tests/knowledge/eval_test.mjs           # layered health cases + corpus invariants
+node tests/agent/shim_test.mjs               # evaluation shim guard (no model calls)
+python3 tools/check_live.py                  # deployed Worker vs static API and card
+```
+
+The agent experiment is not part of CI: it needs a model, it is non-deterministic, and its raw runs are
+kept outside the public repository. See [evaluation-results.md](evaluation-results.md) for the method
+and the exact commands.

@@ -1,0 +1,368 @@
+/**
+ * Shared read-only OCC knowledge service: the single authoritative tool contract.
+ *
+ * Imported by the Cloudflare Worker transport (`index.js`, Streamable HTTP) and by
+ * the local stdio host (`tools/occ_mcp_host.mjs`, via `tools/occ_mcp.py`). Keeping
+ * one implementation means a local and remote server cannot drift in tool names,
+ * schemas, descriptions, resources or result shapes without the parity test
+ * (`tests/mcp/parity_test.mjs`) failing.
+ *
+ * This module performs no network or file access. Callers inject `load(name)`
+ * (a file under `data/`), `loadPath(path)` (a path such as `api/summary.json`)
+ * and `knowledge()` (the generated `api/knowledge.json` bundle). No writes.
+ */
+import { createSearchEngine, related as relatedGraph } from '../../../assets/knowledge-search.js';
+
+export const BASE = 'https://mgifford.github.io/occ/';
+export const PROTOCOL = '2025-06-18';
+export const SERVER = { name: 'occ-knowledge', version: '0.3.0' };
+
+/**
+ * PROPOSED server-level guidance, not served yet.
+ *
+ * MCP `initialize` can return `instructions`, and MCP Dojo is one host that folds
+ * them into the model's system context. OCC does not return this string today:
+ * the deployed Worker does not, and publishing a discovery card that claims a
+ * capability the deployment does not serve would break the rule that discovery
+ * metadata describes observed capability. The text is kept here as the single
+ * authoritative draft so a controlled experiment (`tests/agent/`) can test it and
+ * a later change can serve it from both transports together, after a redeploy.
+ * See docs/mcp/server-instructions.md.
+ */
+export const INSTRUCTIONS =
+  'Read-only OCC knowledge service. OCC is an independent discussion draft, not a clinical service, ' +
+  'not clinical decision support and not an official initiative of any organization it references. ' +
+  'Search first, then retrieve a record. Distinguish a retrieved record from evidence about the world: ' +
+  'catalogue inclusion is not endorsement, certification, accessibility or conformance; a software ' +
+  'licence is not clinical fitness; a Community Health score is a heuristic; a DPG, OHS or GovStack ' +
+  'listing is not a compliance assessment; research review status does not verify every claim. ' +
+  'Call get_collection_status before concluding anything about incomplete, stale or missing software ' +
+  'evidence. Retrieve limitations, counterevidence and revision dates before drawing a conclusion. ' +
+  'Never invent OCC ids, requirements, versions or dates. No patient data; do not use this service for ' +
+  'diagnosis, medication or treatment decisions.';
+
+const READ_ONLY = { readOnlyHint: true, destructiveHint: false, idempotentHint: true, openWorldHint: false };
+export const TOOLS = [
+  { name: 'search', title: 'Search OCC knowledge',
+    description: 'Search all OCC knowledge collections (journeys, research, blocks, requirements, gaps and software) with ranked lexical matching, synonyms, spelling variants and phrase boosts. Use this first; then use get_* or get_related for detail.',
+    annotations: READ_ONLY,
+    inputSchema: { type: 'object', properties: {
+      query: { type: 'string', description: 'Natural-language words or a phrase.' },
+      kind: { type: 'string', enum: ['journeys', 'research', 'blocks', 'requirements', 'gaps', 'software'], description: 'Optional collection filter.' },
+      limit: { type: 'integer', minimum: 1, maximum: 50, description: 'Maximum results (default 8).' } }, required: ['query'] },
+    outputSchema: { type: 'object', properties: { query: { type: 'string' }, count: { type: 'integer' }, results: { type: 'array' } } } },
+  { name: 'get_block', title: 'Get building block',
+    description: 'Get one OCC building block by id, with purpose, contract, requirements, software and related records.',
+    annotations: READ_ONLY,
+    inputSchema: { type: 'object', properties: { id: { type: 'string' } }, required: ['id'] } },
+  { name: 'get_software', title: 'Get software record',
+    description: 'Get one software record by id, with licence, repositories, limitations, standards, DPG status, Open Health Stack status (OHS, AIC) and health status.',
+    annotations: READ_ONLY,
+    inputSchema: { type: 'object', properties: { id: { type: 'string' } }, required: ['id'] } },
+  { name: 'get_journey', title: 'Get patient or care journey',
+    description: 'Get one design-scenario journey by id, including people, barriers, proposed future, failure handling, accessibility and evidence status.',
+    annotations: READ_ONLY,
+    inputSchema: { type: 'object', properties: { id: { type: 'string' } }, required: ['id'] } },
+  { name: 'list_journeys', title: 'List journeys',
+    description: 'List OCC design-scenario journeys. Use get_journey for a full record.',
+    annotations: READ_ONLY,
+    inputSchema: { type: 'object', properties: {} } },
+  { name: 'get_gap', title: 'Get gap',
+    description: 'Get one gap register entry by id, including why it matters, deliverable, proof and affected blocks.',
+    annotations: READ_ONLY,
+    inputSchema: { type: 'object', properties: { id: { type: 'string' } }, required: ['id'] } },
+  { name: 'get_requirement', title: 'Get requirement',
+    description: 'Get one OCC requirement by id, including statement, rationale, verification and block.',
+    annotations: READ_ONLY,
+    inputSchema: { type: 'object', properties: { id: { type: 'string' } }, required: ['id'] } },
+  { name: 'get_related', title: 'Follow relationships',
+    description: 'Traverse typed relationships from a record (journey, research, block, requirement, gap or software) with bounded depth and limit. Explicit and inferred edges are labelled.',
+    annotations: READ_ONLY,
+    inputSchema: { type: 'object', properties: {
+      id: { type: 'string', description: 'Record key or global id, e.g. caregiver-delegation or research:caregiver-delegation.' },
+      depth: { type: 'integer', minimum: 1, maximum: 3, description: 'Traversal depth (default 1).' },
+      limit: { type: 'integer', minimum: 1, maximum: 100, description: 'Maximum nodes (default 20).' } }, required: ['id'] } },
+  { name: 'get_evidence', title: 'Get evidence records',
+    description: 'Get research evidence for a record or id, preserving findings, limitations, counterevidence, review status and source identifiers.',
+    annotations: READ_ONLY,
+    inputSchema: { type: 'object', properties: { id: { type: 'string' } } } },
+  { name: 'list_requirements', title: 'List requirements',
+    description: 'List OCC requirements, optionally filtered by block id.',
+    annotations: READ_ONLY,
+    inputSchema: { type: 'object', properties: { block_id: { type: 'string' } } } },
+  { name: 'list_gaps', title: 'List gaps',
+    description: 'List open OCC gaps, optionally filtered by priority.',
+    annotations: READ_ONLY,
+    inputSchema: { type: 'object', properties: { priority: { type: 'string' } } } },
+  { name: 'get_research', title: 'Get research record',
+    description: 'Get one or all patient-experience research records, including limits and review status. Prefer get_evidence when following relationships.',
+    annotations: READ_ONLY,
+    inputSchema: { type: 'object', properties: { id: { type: 'string' } } } },
+  { name: 'get_health', title: 'Get software health',
+    description: 'Get the GitHub health snapshot for one or all software records. Heuristic, not certification.',
+    annotations: READ_ONLY,
+    inputSchema: { type: 'object', properties: { software_id: { type: 'string' } } } },
+  { name: 'list_dpg', title: 'List DPG matches',
+    description: 'List Digital Public Good registry matches, optionally filtered by status. Not found does not prove non-registration.',
+    annotations: READ_ONLY,
+    inputSchema: { type: 'object', properties: { status: { type: 'string', enum: ['registered', 'not-found', 'unknown'] } } } },
+  { name: 'get_technical_profile', title: 'Get Technical Profile',
+    description: 'Get bounded language, manifest, build and deployment observations for one software record. Not a runtime, security or conformance assessment.',
+    annotations: READ_ONLY,
+    inputSchema: { type: 'object', properties: { software_id: { type: 'string' } }, required: ['software_id'] } },
+  { name: 'list_technologies', title: 'List detected technologies',
+    description: 'List technology identifiers detected in measured Technical Profiles, optionally filtered by category.',
+    annotations: READ_ONLY,
+    inputSchema: { type: 'object', properties: { category: { type: 'string' } } } },
+  { name: 'find_software_by_technology', title: 'Find software by technology',
+    description: 'Find software records whose measured Technical Profile includes a technology id. Absence is not proof of non-use.',
+    annotations: READ_ONLY,
+    inputSchema: { type: 'object', properties: {
+      technology: { type: 'string' },
+      category: { type: 'string' } }, required: ['technology'] } },
+  { name: 'compare_software', title: 'Compare software',
+    description: 'Compare two to five software records across licence, health, DPG/OHS status, capabilities and Technical Profile coverage. Does not rank clinical suitability.',
+    annotations: READ_ONLY,
+    inputSchema: { type: 'object', properties: {
+      ids: { type: 'array', items: { type: 'string' }, minItems: 2, maxItems: 5 } }, required: ['ids'] } },
+  { name: 'get_collection_status', title: 'Get collection status',
+    description: 'Get coverage, snapshot dates and last collection attempt for the health, technical and repository datasets.',
+    annotations: READ_ONLY,
+    inputSchema: { type: 'object', properties: {} } },
+];
+
+export const RESOURCES = {
+  'occ://catalogue': { path: 'data/catalogue.json', name: 'OCC catalogue', description: 'Blocks, software, requirements and foundation metadata.', url: BASE + 'data/catalogue.json' },
+  'occ://software': { path: 'data/software.json', name: 'Software records', description: 'Software records with licensing, limits and implementations.', url: BASE + 'data/software.json' },
+  'occ://requirements': { path: 'data/requirements.json', name: 'Requirements', description: 'OCC requirements and verification expectations.', url: BASE + 'data/requirements.json' },
+  'occ://gaps': { path: 'data/gaps.json', name: 'Gap register', description: 'Open OCC gaps and proposed deliverables.', url: BASE + 'data/gaps.json' },
+  'occ://research': { path: 'data/research.json', name: 'Patient-experience research', description: 'Research records with findings, limitations and counterevidence.', url: BASE + 'data/research.json' },
+  'occ://journeys': { path: 'api/journeys.json', name: 'Journeys', description: 'Design-scenario journeys and their explicit relationships.', url: BASE + 'api/journeys.json' },
+  'occ://relationships': { path: 'api/related.json', name: 'Knowledge relationships', description: 'Typed graph nodes and edges, explicit and inferred.', url: BASE + 'api/related.json' },
+  'occ://manifest': { path: 'api/summary.json', name: 'Knowledge manifest', description: 'Snapshot, counts, review status and known limitations.', url: BASE + 'api/summary.json' },
+  'occ://software-health': { path: 'data/software-health.json', name: 'Health snapshot', description: 'GitHub health signals for software records.', url: BASE + 'data/software-health.json' },
+  'occ://ohs-status': { path: 'data/ohs-status.json', name: 'Open Health Stack status', description: 'Software from the Open Health Stack Foundation (OHS) and its AI Commons pillar (AIC), with the foundation tools not in the catalogue.', url: BASE + 'data/ohs-status.json' },
+  'occ://dpg-status': { path: 'data/dpg-status.json', name: 'DPG registry status', description: 'Third-party Digital Public Good match status.', url: BASE + 'data/dpg-status.json' },
+  'occ://software-technical': { path: 'data/software-technical.json', name: 'Technical Profiles', description: 'Bounded language, manifest, build and deployment observations with provenance.', url: BASE + 'data/software-technical.json' },
+  'occ://technologies': { path: 'api/technologies.json', name: 'Technology index', description: 'Detected technology identifiers and the software records that use them.', url: BASE + 'api/technologies.json' },
+  'occ://collection-status': { path: 'api/collection-status.json', name: 'Collection status', description: 'Coverage, snapshot dates and last collection attempt for health, technical and repository datasets.', url: BASE + 'api/collection-status.json' },
+  'occ://summary': { path: null, name: 'OCC summary', description: 'Counts and foundation summary.', url: BASE + 'api/summary.json' },
+};
+
+/**
+ * Build the service over injected data access. All three accessors are async so
+ * the Worker can fetch over HTTP with a cache and the local host can read files.
+ *
+ * @param {object} io
+ * @param {(name: string) => Promise<any>} io.load      read `data/<name>`
+ * @param {(path: string) => Promise<any>} io.loadPath  read a repo-relative path such as `api/summary.json`
+ * @param {() => Promise<any>} io.knowledge              read the generated knowledge bundle
+ */
+export function createService({ load, loadPath, knowledge }) {
+  let engineCache = null;
+
+  /** Optional load that tolerates a missing file for either kind of loader.
+   *  A loader may return a value or a promise, and may throw or reject; callers
+   *  must not assume it is a promise (an evaluation shim learned this the hard way). */
+  async function loadOptional(name, fallback) {
+    try {
+      const value = await load(name);
+      return value ?? fallback;
+    } catch {
+      return fallback;
+    }
+  }
+
+  async function engine() {
+    const bundle = await knowledge();
+    const fingerprint = bundle.manifest?.data_fingerprint || null;
+    if (!engineCache || engineCache.fingerprint !== fingerprint) {
+      engineCache = { fingerprint, engine: createSearchEngine(bundle) };
+    }
+    return engineCache.engine;
+  }
+
+  async function summary() {
+    try { return await loadPath('api/summary.json'); }
+    catch {
+      const catalogue = await load('catalogue.json');
+      return { name: 'Open Care Commons', url: BASE, manifest: { counts: {
+        blocks: catalogue.blocks?.length || 0, software: catalogue.software?.length || 0,
+        requirements: catalogue.requirements?.length || 0 } },
+        note: 'Independent discussion draft. No conformance, clinical or deployment claim.' };
+    }
+  }
+
+  async function search(args) {
+    const query = String(args.query || '').trim();
+    if (!query) return [];
+    return (await engine()).search(query, { kind: args.kind, limit: args.limit });
+  }
+
+  function findDoc(bundle, collection, id) {
+    return (bundle.documents || []).find(d => d.collection === collection && d.key === id) || null;
+  }
+
+  async function call(name, args = {}) {
+    if (name === 'search') return search(args);
+    if (name === 'get_block') {
+      const c = await load('catalogue.json');
+      const item = (c.blocks || []).find(x => x.id === args.id);
+      if (!item) throw new Error('unknown block id');
+      return item;
+    }
+    if (name === 'get_software') {
+      const c = await load('catalogue.json');
+      const item = (c.software || []).find(x => x.id === args.id);
+      if (!item) throw new Error('unknown software id');
+      const [health, dpg, ohs, graph] = await Promise.all([load('software-health.json'), load('dpg-status.json'),
+        loadOptional('ohs-status.json', { items: [] }), knowledge()]);
+      return { software: item,
+        health: (health.items || []).find(x => x.software_id === item.id) || null,
+        dpg: (dpg.items || []).find(x => x.software_id === item.id) || null,
+        ohs: (ohs.items || []).find(x => x.software_id === item.id) || null,
+        related: relatedGraph(graph, `software:${item.id}`, { depth: 1, limit: 20 }) };
+    }
+    if (name === 'get_journey') {
+      const item = findDoc(await knowledge(), 'journeys', args.id);
+      if (!item) throw new Error('unknown journey id');
+      return item;
+    }
+    if (name === 'list_journeys') {
+      return (await knowledge()).documents.filter(d => d.collection === 'journeys');
+    }
+    if (name === 'get_gap') {
+      const item = findDoc(await knowledge(), 'gaps', args.id);
+      if (!item) throw new Error('unknown gap id');
+      return item;
+    }
+    if (name === 'get_requirement') {
+      const item = findDoc(await knowledge(), 'requirements', args.id);
+      if (!item) throw new Error('unknown requirement id');
+      return item;
+    }
+    if (name === 'get_related') {
+      const graph = await knowledge();
+      const result = relatedGraph(graph, args.id, { depth: args.depth, limit: args.limit });
+      if (!result) throw new Error('unknown record id');
+      return result;
+    }
+    if (name === 'get_evidence') {
+      const bundle = await knowledge();
+      const research = bundle.documents.filter(d => d.collection === 'research');
+      if (!args.id) return { records: research, note: 'Research status is not verification of every claim.' };
+      if (research.some(d => d.key === args.id || d.id === args.id)) {
+        return { records: research.filter(d => d.key === args.id || d.id === args.id), note: 'Review status and limitations travel with the record.' };
+      }
+      const graph = relatedGraph(bundle, args.id, { depth: 2, limit: 100 });
+      if (!graph) throw new Error('unknown record id');
+      const ids = new Set(graph.nodes.filter(n => n.collection === 'research').map(n => n.id));
+      return { records: research.filter(d => ids.has(d.id)), edges: graph.edges, note: 'Research linked to the requested record; review status and limitations travel with each record.' };
+    }
+    if (name === 'list_requirements') {
+      const c = await load('catalogue.json');
+      return (c.requirements || []).filter(r => !args.block_id || r.block_id === args.block_id);
+    }
+    if (name === 'list_gaps') {
+      const g = await load('gaps.json');
+      return (g.items || []).filter(x => !args.priority || x.priority === args.priority);
+    }
+    if (name === 'get_research') {
+      const r = await load('research.json');
+      return args.id ? (r.items || []).find(x => x.id === args.id) || null : r.items || [];
+    }
+    if (name === 'get_health') {
+      const h = await load('software-health.json');
+      return args.software_id ? (h.items || []).find(x => x.software_id === args.software_id) || null : h.items || [];
+    }
+    if (name === 'list_dpg') {
+      const d = await load('dpg-status.json');
+      return (d.items || []).filter(x => !args.status || x.status === args.status);
+    }
+    if (name === 'get_technical_profile') {
+      const technical = await load('software-technical.json');
+      const item = (technical.items || []).find(x => x.software_id === args.software_id);
+      if (!item) throw new Error('unknown software id');
+      return item;
+    }
+    if (name === 'list_technologies') {
+      const index = await loadPath('api/technologies.json');
+      return { technologies: (index.technologies || []).filter(x => !args.category || x.category === args.category) };
+    }
+    if (name === 'find_software_by_technology') {
+      const technology = String(args.technology || '').trim();
+      if (!technology) throw new Error('technology is required');
+      const [technical, catalogue] = await Promise.all([load('software-technical.json'), load('catalogue.json')]);
+      const names = new Map((catalogue.software || []).map(x => [x.id, x.name]));
+      const results = (technical.items || []).filter(item => (item.technologies || [])
+        .some(t => t.id === technology && (!args.category || t.category === args.category)))
+        .map(item => ({ software_id: item.software_id, name: names.get(item.software_id) || item.software_id,
+          coverage: item.coverage?.state, matching: (item.technologies || [])
+            .filter(t => t.id === technology && (!args.category || t.category === args.category))
+            .map(t => ({ category: t.category, technical_role: t.technical_role, evidence: t.evidence })) }));
+      return { technology, category: args.category || null, results,
+        note: 'Only measured Technical Profiles are searchable; absence is not proof of non-use.' };
+    }
+    if (name === 'compare_software') {
+      const ids = Array.isArray(args.ids) ? [...new Set(args.ids)] : [];
+      if (ids.length < 2 || ids.length > 5) throw new Error('ids must contain 2 to 5 software ids');
+      const [catalogue, health, technical, dpg, ohs] = await Promise.all([
+        load('catalogue.json'), load('software-health.json'), load('software-technical.json'),
+        load('dpg-status.json'), loadOptional('ohs-status.json', { items: [] })]);
+      const records = ids.map(id => {
+        const software = (catalogue.software || []).find(x => x.id === id);
+        if (!software) throw new Error(`unknown software id: ${id}`);
+        const h = (health.items || []).find(x => x.software_id === id) || null;
+        const profile = (technical.items || []).find(x => x.software_id === id) || null;
+        return {
+          software_id: id, name: software.name, licence: software.licensing?.classification,
+          health: h ? { score: h.score, band: h.band, coverage: h.quality?.coverage,
+            freshness: h.freshness, last_attempt: h.last_attempt } : null,
+          dpg: (dpg.items || []).find(x => x.software_id === id) || null,
+          ohs: (ohs.items || []).find(x => x.software_id === id) || null,
+          capabilities: software.capabilities || [],
+          technical: profile ? { coverage: profile.coverage,
+            languages: (profile.technologies || []).filter(t => t.category === 'language'),
+            technologies: (profile.technologies || []).filter(t => t.category !== 'language') } : null,
+        };
+      });
+      return { ids, records, note: 'Comparison only; not a ranking of clinical suitability, security or conformance.' };
+    }
+    if (name === 'get_collection_status') {
+      return loadPath('api/collection-status.json');
+    }
+    throw new Error(`unknown tool ${name}`);
+  }
+
+  async function resourceText(uri) {
+    const entry = RESOURCES[uri];
+    if (!entry) throw new Error('unknown resource');
+    if (!entry.path) return JSON.stringify(await summary(), null, 2);
+    return JSON.stringify(await loadPath(entry.path), null, 2);
+  }
+
+  return { call, resourceText, summary, search };
+}
+
+/**
+ * MCP tools/call success envelope. Array results (academic list tools) are wrapped
+ * so `structuredContent` matches the declared output schema of `search`.
+ */
+export function toolResult(args = {}, value) {
+  const structured = Array.isArray(value)
+    ? { query: args.query || null, count: value.length, results: value }
+    : value;
+  return { content: [{ type: 'text', text: JSON.stringify(value, null, 2) }],
+    structuredContent: structured, isError: false };
+}
+
+/** MCP tools/call error result: in-band, because the model must see the failure. */
+export function toolError(e) {
+  return { content: [{ type: 'text', text: String(e?.message || e) }], isError: true };
+}
+
+/** resources/list payload shared by both transports. */
+export function resourceList() {
+  return Object.entries(RESOURCES).map(([uri, r]) => ({
+    uri, name: r.name, description: r.description, mimeType: 'application/json' }));
+}

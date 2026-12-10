@@ -1,0 +1,65 @@
+# Third-party notices
+
+OCC is authored by Mike Gifford and dual-licensed by content type: code under AGPL-3.0-only
+(`LICENSE`) and content under CC BY-SA 4.0 (`LICENSE-CONTENT`). This page records third-party work
+that OCC **references or has learned from**, and separately any work that is **included**. Nothing here
+changes the licence of OCC's own material.
+
+No third-party source code, schema, test suite, fixture or frontend component is included in OCC as a
+result of the MCP evaluation work. The entries below are references and method attributions.
+
+## MCP Dojo — Dan Goodwin
+
+- Project: <https://github.com/dcgoodwin2112/mcp-dojo>; hosted replay: <https://mcpdojo.dev/>
+- Revision examined: `595d0c88f77e027da1ca1b53734164c775d72189` (2026-10-08)
+- Licence: **none declared at that revision.** The snapshot has no `LICENSE`/`COPYING` file,
+  `package.json` is `"private": true` without a licence field, and the GitHub API reported
+  `license: null` on 2026-12-09. Under default copyright no reuse rights are granted.
+- Status in OCC: **not incorporated.** OCC does not bundle, vendor, fork or depend on MCP Dojo at
+  runtime. Reading a public repository and describing its documented behaviour is not inclusion.
+- What OCC credits: the idea of making agent interactions observable, append-only, reviewable and
+  replayable, and of treating tool descriptions as an experiment surface. See
+  [docs/attribution.md](docs/attribution.md) entries A1 and A2.
+- No endorsement: MCP Dojo and Dan Goodwin have not reviewed, approved or endorsed OCC, and OCC does
+  not represent them. Dan and Mike are colleagues at CivicActions; that is not sponsorship.
+- If OCC later includes code, tests, a fixture or a recording, this notice must be updated with the
+  written permission, the licence text, the copyright line and the upstream revision **before** the
+  material is merged.
+
+## Open Learning Network (OLN) — Mike Gifford
+
+- Project: <https://github.com/mgifford/oln>
+- Revision examined: `154393137eed4ae8f96eb2f754f55bef9a4433c7` plus uncommitted work
+- Licence: AGPL-3.0-only (code) and CC BY-SA 4.0 (content), version 0.7.0
+- Status in OCC: **method only, independently implemented.** OCC adapts OLN's attributed-learning
+  practice and its one-contract-two-transports testing pattern; it does not include OLN code, records
+  or schema. See [docs/attribution.md](docs/attribution.md) entry A3.
+- Same author, separate project: OLN and OCC are independently maintained and neither publishes the
+  other's records.
+
+## Research Archive Template — Dan Goodwin (via OLN)
+
+- Project: <https://github.com/dcgoodwin2112/research-archive-template>
+- Revision and licence recorded in OLN's attribution register: `540083ad27bf6714876650100b4e146f596f823e`,
+  MIT
+- Status in OCC: **idea only, transitive.** OCC uses the known-answer evaluation shape that OLN
+  attributes to this project; OCC did not read or copy the repository. See
+  [docs/attribution.md](docs/attribution.md) entry A4.
+
+## Referenced standards, registries and projects
+
+OCC cites specifications and project pages (GovStack, openEHR, HL7 FHIR, SNOMED CT, LOINC, WHO, DHIS2,
+OpenHIE, X-Road, the Digital Public Goods registry, the DPI Ecosystem Atlas and the software projects in
+`data/software.json`). Those citations are references, not inclusions. Licence positions for software
+records are recorded per record in `data/software.json`, with the method and evidence backlog in
+`docs/software/licence-backlog.md`. Terminology content licensing is separate from software licensing;
+see `docs/research/terminology-licensing.md`.
+
+## Repository dependencies
+
+The static site and the Python tooling declare no runtime third-party Python packages; the build uses
+the standard library. The optional Worker's dependencies and their licences are in
+`workers/occ-mcp/package.json`; the evaluation tooling uses Node's standard library only. No dependency
+is bundled into the published site.
+
+If a notice is missing or wrong, open an issue rather than editing another project's repository.

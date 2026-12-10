@@ -54,12 +54,18 @@ class PublishedContractTests(unittest.TestCase):
                      'get_collection_status'):
             self.assertIn(name, names)
 
-    def test_legacy_server_exposes_technical_tools(self):
-        source = (ROOT / 'tools' / 'occ_mcp.py').read_text(encoding='utf-8')
+    def test_local_entrypoint_reuses_the_shared_contract(self):
+        # The local server used to be an independent Python implementation, which drifted
+        # from the deployed Worker (13 tools vs 19). It is now a launcher for one shared
+        # JavaScript service; assert the delegation exists and that the shared contract
+        # still exposes the technical tools, so the drift cannot return silently.
+        entrypoint = (ROOT / 'tools' / 'occ_mcp.py').read_text(encoding='utf-8')
+        self.assertIn("occ_mcp_host.mjs", entrypoint)
+        service = (ROOT / 'workers' / 'occ-mcp' / 'src' / 'service.js').read_text(encoding='utf-8')
         for name in ('get_technical_profile', 'list_technologies',
                      'find_software_by_technology', 'compare_software',
                      'get_collection_status'):
-            self.assertIn(f"'{name}'", source)
+            self.assertIn(f"name: '{name}'", service)
 
     def test_openapi_lists_technical_and_collection_endpoints(self):
         paths = load(API / 'openapi.json')['paths']

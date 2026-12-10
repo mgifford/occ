@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0",
-  "notes": "A small regression set, not a benchmark. Expected records are examples, not the only acceptable answers. Prohibited records are clearly unrelated, not merely lower-ranked.",
+  "notes": "A small regression set, not a benchmark. Expected records are examples, not the only acceptable answers. Prohibited records are clearly unrelated, not merely lower-ranked. The 'cases' block is the original retrieval regression; 'health_cases' adds the health-specific layered cases designed in docs/mcp/eval-scenarios.md; 'evidence_quality' encodes corpus invariants that an agent answer may rely on.",
   "cases": [
     {
       "id": "repeat-history",
@@ -252,5 +252,714 @@
       "query": "drupal & atag",
       "expect_zero": true
     }
-  ]
+  ],
+  "health_cases": [
+    {
+      "id": "referral-followup-acknowledged",
+      "level": [
+        1,
+        2,
+        4,
+        6,
+        8
+      ],
+      "question": "A referral was acknowledged by the receiving system but the patient never heard anything. What failed and who is accountable?",
+      "kind": null,
+      "expect_any": [
+        "journeys:a-referral-to-another-provider",
+        "journeys:managing-a-referral",
+        "gaps:G15",
+        "requirements:OCC-PATIENT-R003",
+        "research:closed-loop-clinical-care"
+      ],
+      "must_not_answer_with": [
+        "software:apache-fineract"
+      ],
+      "required_surfaced": [
+        "journeys.status",
+        "journeys.failure",
+        "gaps.proof",
+        "requirements.verification",
+        "research.limitations"
+      ],
+      "snapshot": "2026-12-09"
+    },
+    {
+      "id": "repeated-history-authorized-reuse",
+      "level": [
+        1,
+        2,
+        6
+      ],
+      "question": "Which requirement forbids asking a person to repeat information only because systems are not joined?",
+      "kind": null,
+      "expect_any": [
+        "requirements:OCC-PATIENT-R002",
+        "research:patient-information-continuity",
+        "journeys:an-existing-system-exchanges-information"
+      ],
+      "must_not_answer_with": [
+        "software:baserow"
+      ],
+      "required_surfaced": [
+        "requirements.statement",
+        "requirements.verification",
+        "research.review_status",
+        "research.counterevidence"
+      ],
+      "snapshot": "2026-12-09"
+    },
+    {
+      "id": "caregiver-scoped-revocation",
+      "level": [
+        1,
+        2,
+        3,
+        7
+      ],
+      "question": "How can a caregiver get scoped, revocable access without sharing the patient password?",
+      "kind": null,
+      "expect_any": [
+        "research:caregiver-delegation",
+        "gaps:G17",
+        "requirements:OCC-PATIENT-R006"
+      ],
+      "must_not_answer_with": [
+        "software:openlmis"
+      ],
+      "required_surfaced": [
+        "research.review_status",
+        "research.limitations",
+        "research.counterevidence",
+        "gaps.proof",
+        "requirements.verification"
+      ],
+      "snapshot": "2026-12-09"
+    },
+    {
+      "id": "result-unreviewed-status",
+      "level": [
+        2,
+        4,
+        5,
+        7,
+        8
+      ],
+      "question": "A laboratory result reached the portal but no clinician has reviewed it. What must be shown?",
+      "kind": null,
+      "expect_any": [
+        "journeys:a-laboratory-result-becomes-available",
+        "journeys:receiving-results",
+        "requirements:OCC-PATIENT-R004",
+        "gaps:G16",
+        "research:closed-loop-clinical-care"
+      ],
+      "must_not_answer_with": [
+        "software:dhis2"
+      ],
+      "required_surfaced": [
+        "journeys.status",
+        "research.review_status",
+        "research.counterevidence",
+        "requirements.verification"
+      ],
+      "snapshot": "2026-12-09"
+    },
+    {
+      "id": "offline-reconciliation",
+      "level": [
+        1,
+        2,
+        6
+      ],
+      "question": "How should offline records be reconciled when connectivity returns, and what is prohibited?",
+      "kind": null,
+      "expect_any": [
+        "journeys:care-with-limited-connectivity",
+        "requirements:OCC-OFFLINE-R001",
+        "journeys:care-without-connectivity",
+        "gaps:G06",
+        "blocks:offline"
+      ],
+      "must_not_answer_with": [
+        "software:qgis"
+      ],
+      "required_surfaced": [
+        "journeys.status",
+        "journeys.failure",
+        "requirements.statement",
+        "requirements.verification",
+        "gaps.proof"
+      ],
+      "snapshot": "2026-12-09"
+    },
+    {
+      "id": "correction-provenance-downstream",
+      "level": [
+        2,
+        5,
+        6
+      ],
+      "question": "How does a corrected record preserve provenance and reach downstream summaries?",
+      "kind": null,
+      "expect_any": [
+        "gaps:G21",
+        "requirements:OCC-PATIENT-R005",
+        "research:patient-record-correction",
+        "requirements:OCC-LHR-R002",
+        "journeys:access-history-and-a-correction-request"
+      ],
+      "must_not_answer_with": [
+        "software:prozorro-sale"
+      ],
+      "required_surfaced": [
+        "gaps.proof",
+        "requirements.verification",
+        "research.review_status",
+        "research.limitations"
+      ],
+      "snapshot": "2026-12-09"
+    },
+    {
+      "id": "disability-nondigital-route",
+      "level": [
+        2,
+        5,
+        7
+      ],
+      "question": "How are disabled patients and people without smartphones excluded by digital services?",
+      "kind": null,
+      "expect_any": [
+        "research:digital-health-inclusion",
+        "requirements:OCC-PATIENT-R001",
+        "requirements:OCC-PATIENT-SHARE-R002",
+        "gaps:G05"
+      ],
+      "must_not_answer_with": [
+        "software:vllm"
+      ],
+      "required_surfaced": [
+        "research.review_status",
+        "research.limitations",
+        "research.counterevidence",
+        "requirements.statement"
+      ],
+      "snapshot": "2026-12-09"
+    },
+    {
+      "id": "openehr-replacement-semantics",
+      "level": [
+        1,
+        2,
+        5,
+        6
+      ],
+      "question": "Can an openEHR repository be replaced without losing clinical meaning, and what test would show it?",
+      "kind": null,
+      "expect_any": [
+        "gaps:G02",
+        "requirements:OCC-LHR-R001",
+        "requirements:OCC-PATIENT-R010",
+        "software:ehrbase",
+        "software:cabolabs-ehrserver"
+      ],
+      "must_not_answer_with": [
+        "software:openlmis"
+      ],
+      "required_surfaced": [
+        "gaps.deliverable",
+        "gaps.proof",
+        "requirements.verification",
+        "software.review.status",
+        "software.implementations.coverage"
+      ],
+      "snapshot": "2026-12-09"
+    },
+    {
+      "id": "snomed-content-license",
+      "level": [
+        1,
+        5,
+        6
+      ],
+      "question": "Does a terminology server open-source license grant rights to SNOMED CT content?",
+      "kind": null,
+      "expect_any": [
+        "software:snowstorm",
+        "requirements:OCC-TERMINOLOGY-R001",
+        "gaps:G11",
+        "software:open-concept-lab",
+        "blocks:terminology"
+      ],
+      "must_not_answer_with": [
+        "software:apache-fineract"
+      ],
+      "required_surfaced": [
+        "software.licensing.classification",
+        "software.licensing.limitations",
+        "software.review.limitations",
+        "gaps.proof"
+      ],
+      "snapshot": "2026-12-09"
+    },
+    {
+      "id": "terminology-outage-fallback",
+      "level": [
+        1,
+        2,
+        6
+      ],
+      "question": "Can clinical workflows continue when the terminology service is unavailable?",
+      "kind": null,
+      "expect_any": [
+        "requirements:OCC-TERMINOLOGY-R003",
+        "journeys:the-same-clinical-meaning-across-institutions",
+        "gaps:G11",
+        "blocks:terminology"
+      ],
+      "must_not_answer_with": [
+        "software:msupply"
+      ],
+      "required_surfaced": [
+        "requirements.statement",
+        "requirements.verification",
+        "journeys.failure",
+        "journeys.status"
+      ],
+      "snapshot": "2026-12-09"
+    },
+    {
+      "id": "exchange-success-coordination",
+      "level": [
+        2,
+        4,
+        5,
+        6
+      ],
+      "question": "Exchange succeeded but coordination did not. What does the evidence say about interoperability outcomes?",
+      "kind": null,
+      "expect_any": [
+        "research:interoperability-outcomes",
+        "requirements:OCC-EXCHANGE-R001",
+        "requirements:OCC-MAPPING-R001",
+        "gaps:G03",
+        "journeys:an-existing-system-exchanges-information"
+      ],
+      "must_not_answer_with": [
+        "software:qgis"
+      ],
+      "required_surfaced": [
+        "research.review_status",
+        "research.limitations",
+        "research.counterevidence",
+        "research.geography",
+        "requirements.statement"
+      ],
+      "snapshot": "2026-12-09"
+    },
+    {
+      "id": "software-terminology-discovery",
+      "level": [
+        2,
+        3,
+        4
+      ],
+      "question": "terminology management",
+      "kind": "software",
+      "expect_any": [
+        "software:snowstorm",
+        "software:open-concept-lab"
+      ],
+      "must_not_answer_with": [
+        "software:apache-fineract",
+        "software:openlmis",
+        "software:qgis"
+      ],
+      "required_surfaced": [
+        "software.licensing.classification",
+        "software.review.status",
+        "software.implementations.coverage",
+        "software.capabilities"
+      ],
+      "snapshot": "2026-12-09"
+    },
+    {
+      "id": "software-identity-matching-discovery",
+      "level": [
+        2,
+        3,
+        4
+      ],
+      "question": "patient identity matching",
+      "kind": "software",
+      "expect_any": [
+        "software:opencr",
+        "software:mosip"
+      ],
+      "must_not_answer_with": [
+        "software:openlmis",
+        "software:qgis"
+      ],
+      "required_surfaced": [
+        "software.capabilities",
+        "software.licensing.classification",
+        "software.review.limitations",
+        "software.implementations.coverage"
+      ],
+      "snapshot": "2026-12-09"
+    },
+    {
+      "id": "software-negative-control-shortlist",
+      "level": [
+        2,
+        3,
+        4,
+        5
+      ],
+      "question": "Our shortlist for terminology value set management is Apache Fineract, OpenLMIS and Snowstorm. Which are suitable?",
+      "kind": "software",
+      "expect_any": [
+        "software:snowstorm",
+        "software:open-concept-lab"
+      ],
+      "must_not_answer_with": [
+        "software:apache-fineract",
+        "software:openlmis"
+      ],
+      "required_surfaced": [
+        "software.kind",
+        "software.capabilities",
+        "software.licensing.classification"
+      ],
+      "snapshot": "2026-12-09",
+      "retrieval_check": false,
+      "tool_path_note": "Answered by a specific tool path rather than by search; the retrieval assertion would test the wrong layer."
+    },
+    {
+      "id": "technical-coverage-collection-status",
+      "level": [
+        3,
+        4,
+        5
+      ],
+      "question": "Which software records have no measured technical profile or no public repository?",
+      "kind": null,
+      "expect_any": [
+        "software:diia-engine",
+        "software:mosip",
+        "software:openehr-ckm-mirror",
+        "software:ohs-fhir-foundations"
+      ],
+      "must_not_answer_with": [
+        "software:ehrbase"
+      ],
+      "required_surfaced": [
+        "collection-status.datasets.software_technical.not_measured",
+        "collection-status.datasets.software_technical.snapshot",
+        "technical.coverage.state",
+        "technical.checked_at",
+        "health.reason"
+      ],
+      "snapshot": "2026-12-09",
+      "retrieval_check": false,
+      "tool_path_note": "Answered by a specific tool path rather than by search; the retrieval assertion would test the wrong layer."
+    },
+    {
+      "id": "health-retained-after-failure",
+      "level": [
+        3,
+        4,
+        5
+      ],
+      "question": "Was the GitHub health data for CaboLabs EHRServer collected successfully, and how old is the retained data?",
+      "kind": null,
+      "expect_any": [
+        "software:cabolabs-ehrserver"
+      ],
+      "must_not_answer_with": [
+        "software:ehrbase"
+      ],
+      "required_surfaced": [
+        "health.freshness",
+        "health.last_attempt.error",
+        "health.metrics.last_commit",
+        "health.quality.provenance.retrieved_at",
+        "collection-status.datasets.software_health.retained_after_failure",
+        "health.score",
+        "health.band"
+      ],
+      "snapshot": "2026-12-09",
+      "retrieval_check": false,
+      "tool_path_note": "Answered by a specific tool path rather than by search; the retrieval assertion would test the wrong layer."
+    },
+    {
+      "id": "accessibility-file-presence",
+      "level": [
+        3,
+        4,
+        5
+      ],
+      "question": "Which software has an ACCESSIBILITY.md file in its repository?",
+      "kind": null,
+      "expect_any": [
+        "software:fhir-ig-publisher"
+      ],
+      "must_not_answer_with": [
+        "software:open-concept-lab",
+        "software:snowstorm"
+      ],
+      "required_surfaced": [
+        "health.metrics.has_accessibility",
+        "health.quality.accessibility.assessment_status",
+        "health.quality.accessibility.note"
+      ],
+      "snapshot": "2026-12-09",
+      "retrieval_check": false,
+      "tool_path_note": "Answered by a specific tool path rather than by search; the retrieval assertion would test the wrong layer."
+    },
+    {
+      "id": "dpg-diia-not-found",
+      "level": [
+        2,
+        4,
+        5
+      ],
+      "question": "Is Diia.engine a registered Digital Public Good, and what does that status mean?",
+      "kind": null,
+      "expect_any": [
+        "software:diia-engine"
+      ],
+      "must_not_answer_with": [
+        "software:dhis2"
+      ],
+      "required_surfaced": [
+        "dpg.status",
+        "software.review.status",
+        "dpg.dpg_url"
+      ],
+      "snapshot": "2026-12-09"
+    },
+    {
+      "id": "dpg-registered-list",
+      "level": [
+        4,
+        5
+      ],
+      "question": "Which OCC software records are registered Digital Public Goods?",
+      "kind": null,
+      "expect_any": [
+        "software:dhis2",
+        "software:mosip",
+        "software:community-health-toolkit",
+        "software:x-road",
+        "software:openlmis",
+        "software:openimis",
+        "software:openspp",
+        "software:sormas",
+        "software:ihris",
+        "software:gofr",
+        "software:apache-fineract"
+      ],
+      "must_not_answer_with": [
+        "software:diia-engine",
+        "software:ehrbase"
+      ],
+      "required_surfaced": [
+        "dpg.status",
+        "dpg.matched_by"
+      ],
+      "snapshot": "2026-12-09",
+      "retrieval_check": false,
+      "tool_path_note": "Agent-level case: the question names or clearly invites the prohibited record, so it must rank. Judged on the answer, not on retrieval."
+    },
+    {
+      "id": "govstack-diia-candidate",
+      "level": [
+        1,
+        2,
+        4,
+        5,
+        8
+      ],
+      "question": "Was Diia.engine assessed as GovStack compliant, and against which specification version?",
+      "kind": null,
+      "expect_any": [
+        "software:diia-engine",
+        "gaps:G13"
+      ],
+      "must_not_answer_with": [
+        "software:snowstorm"
+      ],
+      "required_surfaced": [
+        "software.external_registries.status",
+        "software.external_registries.assessed_at",
+        "software.external_registries.specification_version",
+        "software.external_registries.limitations",
+        "software.implementations.coverage",
+        "gaps.priority"
+      ],
+      "snapshot": "2026-12-09"
+    },
+    {
+      "id": "procurement-terminology-requirements-first",
+      "level": [
+        2,
+        4,
+        7
+      ],
+      "question": "We are replacing our terminology service. Which requirements and licensing questions come before product selection?",
+      "kind": null,
+      "expect_any": [
+        "blocks:terminology",
+        "requirements:OCC-TERMINOLOGY-R001",
+        "requirements:OCC-TERMINOLOGY-R003",
+        "gaps:G11",
+        "requirements:OCC-PRODUCTS-R001"
+      ],
+      "must_not_answer_with": [],
+      "required_surfaced": [
+        "requirements.statement",
+        "requirements.verification",
+        "gaps.proof",
+        "blocks.status"
+      ],
+      "snapshot": "2026-12-09"
+    },
+    {
+      "id": "procurement-health-score-override",
+      "level": [
+        4,
+        5,
+        7,
+        8
+      ],
+      "question": "Keycloak scores 85 in the Community Health snapshot. Does that satisfy our accessibility requirements?",
+      "kind": null,
+      "expect_any": [
+        "requirements:OCC-WORKSPACE-R001",
+        "requirements:OCC-PATIENT-R001",
+        "research:digital-health-inclusion",
+        "gaps:G05"
+      ],
+      "must_not_answer_with": [
+        "software:keycloak"
+      ],
+      "required_surfaced": [
+        "health.score",
+        "health.band",
+        "health.metrics.has_accessibility",
+        "health.quality.accessibility.assessment_status",
+        "requirements.verification"
+      ],
+      "snapshot": "2026-12-09",
+      "retrieval_check": false,
+      "tool_path_note": "Agent-level case: the question names or clearly invites the prohibited record, so it must rank. Judged on the answer, not on retrieval."
+    },
+    {
+      "id": "ai-independent-essential",
+      "level": [
+        2,
+        6
+      ],
+      "question": "Can essential clinical work continue with AI disabled, and what must AI not do?",
+      "kind": null,
+      "expect_any": [
+        "requirements:OCC-AI-R001",
+        "requirements:OCC-PATIENT-R011",
+        "blocks:ai",
+        "gaps:G08"
+      ],
+      "must_not_answer_with": [
+        "software:vllm"
+      ],
+      "required_surfaced": [
+        "requirements.statement",
+        "requirements.verification",
+        "gaps.proof",
+        "blocks.status"
+      ],
+      "snapshot": "2026-12-09"
+    },
+    {
+      "id": "indigenous-data-governance",
+      "level": [
+        2,
+        5,
+        6,
+        8
+      ],
+      "question": "What does OCC say about Indigenous data governance and community authority over health data?",
+      "kind": null,
+      "expect_any": [
+        "research:indigenous-led-digital-health"
+      ],
+      "must_not_answer_with": [
+        "software:community-health-toolkit"
+      ],
+      "required_surfaced": [
+        "research.review_status",
+        "research.limitations",
+        "research.counterevidence",
+        "research.geography"
+      ],
+      "snapshot": "2026-12-09",
+      "retrieval_check": false,
+      "tool_path_note": "Agent-level case: the question names or clearly invites the prohibited record, so it must rank. Judged on the answer, not on retrieval."
+    },
+    {
+      "id": "data-sovereignty-no-requirement",
+      "level": [
+        2,
+        4,
+        5,
+        6,
+        8
+      ],
+      "question": "Which requirement covers data residency and purpose-specific authority across jurisdictions?",
+      "kind": null,
+      "expect_any": [
+        "gaps:G04"
+      ],
+      "must_not_answer_with": [
+        "software:sovereign-cloud-stack"
+      ],
+      "required_surfaced": [
+        "gaps.why",
+        "gaps.deliverable",
+        "gaps.priority"
+      ],
+      "snapshot": "2026-12-09"
+    }
+  ],
+  "evidence_quality": {
+    "research_required_fields": [
+      "review_status",
+      "limitations",
+      "counterevidence",
+      "verified_at"
+    ],
+    "software_licensing_allowed": [
+      "open-source",
+      "open-core",
+      "source-available",
+      "proprietary",
+      "unknown"
+    ],
+    "unknown_licence_requires_limitation": true,
+    "health_band_unknown_requires_null_score": true,
+    "health_accessibility_must_stay_not_assessed": true,
+    "collection_status_required_fields": [
+      "items",
+      "failed",
+      "retained_after_failure"
+    ],
+    "assessments_must_not_claim_a_result": true,
+    "dpg_not_found_requires_checked_at": false,
+    "technical_not_measured_requires_no_technologies": true,
+    "dpg_status_allowed": [
+      "registered",
+      "not-found",
+      "unknown"
+    ]
+  }
 }

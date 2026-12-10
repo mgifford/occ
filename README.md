@@ -105,7 +105,8 @@ It runs axe-core on every page in closed and expanded states, checks reflow at 3
 - `docs/research/`: research notes, including CMS “Kill the Clipboard”, QR/SMART Health Link sharing, the patient-experience evidence base and clinically led design. `data/research.json`: canonical research records with method, limits and review status. `docs/adr/`: architecture decision records. `docs/upstream/`: technical proposals, provenance, corpus map and questions for upstream communities. `docs/roadmap.md`: phased plan with dependencies and acceptance evidence.
 - `404.html`, `sitemap.xml` and `robots.txt`: GitHub Pages error page and discovery files. The 404 page uses absolute production URLs because it is served from arbitrary paths.
 - `tools/health_snapshot.py`: manual GitHub metadata snapshot for the software health labels; the site build never calls GitHub.
-- `workers/occ-mcp/`: read-only Cloudflare Worker MCP server over the public JSON (19 tools, 15 resources), with a Node smoke test and an optional CI deployment workflow (`.github/workflows/deploy-worker.yml`) that skips when Cloudflare secrets are absent; local `npx wrangler login && npx wrangler deploy` needs no API token.
+- `workers/occ-mcp/`: read-only Cloudflare Worker MCP server over the public JSON (19 tools, 15 resources), with a Node smoke test and an optional CI deployment workflow (`.github/workflows/deploy-worker.yml`) that skips when Cloudflare secrets are absent; local `npx wrangler login && npx wrangler deploy` needs no API token. One shared tool contract in `workers/occ-mcp/src/service.js` is used by both the Worker and the local stdio server (`tools/occ_mcp.py`), with a parity test and a generated discovery card.
+- `docs/mcp/`: the MCP contract, deployment history, connection profiles, evaluation design and results, demonstration library, and reviews of MCP Dojo and OLN. `tests/mcp/` holds the local/remote parity test; `tests/agent/` holds the non-CI agent evaluation harness and its guard test.
 - `tools/evidence/`: shared repository identity, observation, HTTP and GitHub collection primitives, with fixture tests in `tests/evidence/`.
 - `tools/build.py`: site generator. `tools/check.py` verifies local links, headings, image alternatives, illustration and sitemap coverage. `tools/validate_catalogue.py` checks identifiers, references, licensing evidence and GovStack/WHO coverage; `tools/repository_inventory.py` builds the repository/component inventory; `tools/validate_schemas.py` validates records against `schemas/*.json`; `tools/check_live.py` compares the deployed Worker with the live API; `tools/migrate_catalogue.py` is the reproducible one-time migration. `tools/monitor_sources.py` is an optional manual source check (availability and change markers); it never runs during the build. `assets/`: CSS, brand mark and progressive enhancement.
 
@@ -116,6 +117,14 @@ Every claimed candidate swap is unvalidated. A source-available repository may h
 ## Inclusion and sustainability
 
 The site uses semantic HTML, native controls, a skip link, visible keyboard focus, responsive layouts, forced-colors support and readable static fallbacks. It uses system fonts and no tracking or remote assets. Every deploy runs `tools/check.py` (internal links, headings, alt text, illustration and sitemap coverage). Automated axe-core scans run in Chromium through Playwright on every page in closed, expanded and dark states, with 320px reflow, skip-link, focus and disclosure checks. They still cannot confirm screen-reader behaviour, real high-contrast settings, target size or a WCAG 2.2 AA conformance evaluation; manual assistive-technology review remains outstanding. Do not claim accessibility certification based on automated tests.
+
+## Attribution and independent projects
+
+Open Care Commons draws inspiration from Dan Goodwin's [MCP Dojo](https://github.com/dcgoodwin2112/mcp-dojo), particularly its approach to making interactions between AI agents and knowledge services observable, reproducible and understandable.
+
+MCP Dojo provides an independent instrument for evaluating how agents discover digital health knowledge, interpret evidence, identify architectural requirements and recognize limitations. OCC describes its documented behaviour; it does not copy or bundle its code, and the two projects remain independently maintained. OCC does not claim that MCP Dojo or Dan Goodwin reviewed or endorsed OCC. Dan and Mike are colleagues at CivicActions developing complementary approaches to AI-assisted research and open source collaboration; that employment is not sponsorship of either project.
+
+OCC also adapts methodology from [OLN](https://github.com/mgifford/oln), including attributed learning and one-contract-two-transports testing. The full register, including licensing status and what was and was not reused, is in `docs/attribution.md` and `THIRD-PARTY-NOTICES.md`.
 
 ## Feedback and licensing
 
