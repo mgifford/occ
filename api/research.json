@@ -455,6 +455,7 @@
       "fields": {
         "findings": "Health services increasingly delegate routine management work to patients and their social networks. Burden of Treatment Theory treats that work as a demand on patient capacity, shaped by social and clinical context.",
         "limitations": "A conceptual model paper, not an empirical study. The abstract does not quantify burden for any population.",
+        "counterevidence": "The model is conceptual: the paper does not report a trial showing that reducing treatment burden improves outcomes.",
         "methodology": "Conceptual model paper",
         "population": "People with long-term conditions and their social networks",
         "geography": "Not applicable; conceptual argument",
@@ -494,6 +495,7 @@
       "fields": {
         "findings": "Patient complexity reflects the balance between the workload of demands and the patient's capacity to address them. Clinical and social factors accumulate and interact over time, so complexity is not a single condition count.",
         "limitations": "A conceptual model developed through a narrative review. The abstract reports no empirical estimate.",
+        "counterevidence": "A narrative synthesis, not an empirical test; the abstract reports no outcome estimate.",
         "methodology": "Narrative literature review constructing a conceptual model",
         "population": "Patients with complex care needs",
         "geography": "Not applicable; conceptual model",

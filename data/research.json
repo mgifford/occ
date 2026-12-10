@@ -660,7 +660,9 @@
         "Do not transfer institutional work to patients.",
         "Provide assisted alternatives."
       ],
-      "counterevidence": [],
+      "counterevidence": [
+        "The model is conceptual: the paper does not report a trial showing that reducing treatment burden improves outcomes."
+      ],
       "journeys": [
         "living-with-chronic-conditions",
         "managing-a-referral"
@@ -715,7 +717,9 @@
         "Do not transfer institutional work to patients.",
         "Provide assisted alternatives."
       ],
-      "counterevidence": [],
+      "counterevidence": [
+        "A narrative synthesis, not an empirical test; the abstract reports no outcome estimate."
+      ],
       "journeys": [
         "living-with-chronic-conditions",
         "managing-a-referral"
