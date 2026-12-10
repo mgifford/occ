@@ -1,42 +1,47 @@
 # Patient experience evidence base
 
-Status: 2026-12-04. A selective, sourced review. OCC has not conducted patient research. Findings are
+Status: 2026-12-10. A selective, sourced review. OCC has not conducted patient research. Findings are
 not representative of every health system; geography, population, method and limitations are recorded.
 
 ## What the evidence suggests
 
 ### Access is not the same as use
 
-US HINTS 2024 (ASTP/ONC): 65% of adults were offered **and** accessed a portal; 59% had records with
-multiple organisations; only 7% used an app to combine portals; proxy access rose from 24% (2020) to
-51% (2024). People with a chronic condition accessed at 67%, and those with a recent cancer diagnosis
-at 76%. Provider encouragement mattered (87% accessed when encouraged vs 57% when not).
-Context: United States, self-reported survey, 2024. It measures access and use, not understanding,
-accuracy or outcomes. ([Source](https://healthit.gov/data/data-briefs/individuals-access-and-use-patient-portals-and-smartphone-health-apps-2024/))
+The OCC record [`patient-portal-fragmentation`](../../assurance.html#research-patient-portal-fragmentation)
+summarises the US HINTS 2024 data brief and holds the reported figures, with the survey's context and
+limits. This note does not restate them: read the record before quoting a number. It measures access and
+use, not understanding, accuracy or outcomes.
+([Source](https://healthit.gov/data/data-briefs/individuals-access-and-use-patient-portals-and-smartphone-health-apps-2024/))
 
 ### People with chronic conditions are the test case
 
 OECD PaRIS collects patient-reported experience and outcomes from people living with chronic
 conditions across countries. The 2026 publications describe building people-centred digital health
 systems and improving care quality through PaRIS. OCC uses this as a design direction, not as a
-numeric claim: the 2026 abstracts were not available in this review, so no result is asserted here.
+numeric claim. The record
+[`patient-information-continuity`](../../assurance.html#research-patient-information-continuity) holds
+the citation; the OECD page returned HTTP 403 when checked on 2026-12-10, so no figure is published and
+the record has no verified date.
 ([Building people-centred digital health systems](https://doi.org/10.1787/a1df0046-en),
 [PaRIS quality of care](https://doi.org/10.1787/2a9d5b13-en))
 
 ### Digital inclusion is a service requirement
 
-NHS England's inclusive digital healthcare framework treats digital inclusion as an operational
-responsibility, not a user failing. ITU-T F.780.2 (2023) addresses accessibility of telehealth
-services. Both point to the same design rule: device, connectivity, skills, language, trust and human
-support must be planned for, and an assisted route must remain.
+The OCC record [`digital-health-inclusion`](../../assurance.html#research-digital-health-inclusion)
+covers the NHS England inclusive digital healthcare framework. The page returned an access challenge
+(HTTP 202) when checked on 2026-12-10, so the record is proposed, unverified, and carries no verified
+date; this note describes it from the earlier reading. ITU-T F.780.2 (2023) addresses accessibility of
+telehealth services. Both point to the same design rule: device, connectivity, skills, language, trust
+and human support must be planned for, and an assisted route must remain.
 ([NHS framework](https://www.england.nhs.uk/long-read/inclusive-digital-healthcare-a-framework-for-nhs-action-on-digital-inclusion/),
 [ITU-T F.780.2](https://www.itu.int/rec/T-REC-F.780.2-202304-I))
 
 ### Test results and communication are safety issues
 
-AHRQ treats test-result communication as part of diagnostic safety: results can be delayed, lost or
-misunderstood, and the patient may not know whether a clinician has reviewed them. A portal entry is
-not evidence that follow-up happened.
+The OCC record [`closed-loop-clinical-care`](../../assurance.html#research-closed-loop-clinical-care)
+covers the AHRQ brief on test-result communication. The page returned an access challenge (HTTP 202) when
+checked on 2026-12-10, so the record is proposed, unverified, and carries no verified date. A portal entry
+is not evidence that follow-up happened.
 ([AHRQ](https://www.ahrq.gov/diagnostic-safety/resources/issue-briefs/dxsafety-test-result-communication4.html))
 
 OpenNotes research examines what happens when patients read clinical notes: benefits for
@@ -45,10 +50,13 @@ alone improves outcomes. ([OpenNotes research](https://www.opennotes.org/researc
 
 ### Caregivers need separate, limited access
 
-A 2023 ethics analysis argues for separate proxy accounts, scope limits and multiple communication
-channels, rather than sharing the patient's credentials; socioeconomic barriers can otherwise widen.
-A 2018 qualitative study of 10 older adults with chronic illness examined perceived benefits and
-privacy risks of proxy access. Both are small or normative sources, not population estimates.
+Two OCC records cover this.
+[`caregiver-delegation`](../../assurance.html#research-caregiver-delegation) is the 2023 ethics analysis
+arguing for separate proxy accounts, scope limits and multiple communication channels rather than
+sharing the patient's credentials.
+[`caregiver-proxy-older-adults`](../../assurance.html#research-caregiver-proxy-older-adults) is the 2018
+qualitative study of older adults' perceptions of proxy access. Both are small or normative sources, not
+population estimates, and neither was read in full.
 ([Ganta et al., J Med Ethics 2023](https://pubmed.ncbi.nlm.nih.gov/35437282/),
 [Latulipe et al., JMIR 2018](https://pubmed.ncbi.nlm.nih.gov/30389654/))
 
@@ -63,9 +71,10 @@ conditions, and does not claim evidence from high-income countries generalises.
 
 - Mostly English-language, high-income-country sources; no direct patient testimony.
 - No systematic search, meta-analysis or GRADE assessment.
-- Several primary pages were not retrievable in this environment (NHS, AHRQ returned challenges);
-  they are cited as frameworks, not for precise statistics.
-- OECD 2026 abstracts were not available; no findings are attributed to them.
+- Several primary pages were not retrievable in this environment: the NHS and AHRQ pages returned access
+  challenges (HTTP 202) and the OECD page returned HTTP 403. Their records are marked `retrieval: blocked`
+  and have no verified date.
+- OECD 2026 abstracts were not available; no result is asserted and no figure is published.
 - OCC has not interviewed patients, caregivers or clinicians.
 
 ## What OCC should test

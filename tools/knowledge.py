@@ -83,10 +83,12 @@ def build_documents():
         docs.append(doc('research', r['id'], r['title'], {
             'findings': r.get('findings'), 'limitations': r.get('limitations'),
             'counterevidence': r.get('counterevidence'), 'methodology': r.get('methodology'),
-            'population': r.get('population'), 'quantitative': r.get('quantitative'),
+            'population': r.get('population'),
+            'quantitative': r.get('quantitative') if r.get('review_status') == 'reviewed' else None,
             'geography': r.get('geography'), 'authors': r.get('authors'), 'organization': r.get('organization'),
             'occ_relevance': r.get('occ_relevance'), 'review_status': r.get('review_status'),
         }, published=r.get('published'), review_status=r.get('review_status'), verified_at=r.get('verified_at'),
+           retrieval=r.get('retrieval'),
            source_url=r.get('url'), journeys=r.get('journeys', []), blocks=r.get('blocks', []),
            requirements=r.get('requirements', []), gaps=r.get('gaps', [])))
     for r in requirements:
@@ -271,7 +273,7 @@ def build_knowledge():
             'Relationships are explicit source fields or clearly labelled inferred links.',
             'Research review status does not mean every claim was independently verified.',
             'The OCC draft is not a validated clinical architecture.',
-            'Some research records synthesise multiple publications but expose only one canonical source URL; claim-level source mapping remains incomplete.',
+            'Each research record cites one source. Findings carried over from the earlier combined records are marked in review_note and stay proposed until the owner reviews them.',
         ],
         'orphaned_references': missing,
     }

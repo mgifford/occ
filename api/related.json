@@ -3170,6 +3170,7 @@
       "published": "2014",
       "review_status": "proposed",
       "verified_at": "2026-12-10",
+      "retrieval": "abstract-only",
       "source_url": "https://doi.org/10.1186/1472-6963-14-281",
       "journeys": [
         "living-with-chronic-conditions",
@@ -3209,6 +3210,7 @@
       "published": "2023",
       "review_status": "proposed",
       "verified_at": "2026-12-10",
+      "retrieval": "abstract-only",
       "source_url": "https://pubmed.ncbi.nlm.nih.gov/35437282/",
       "journeys": [
         "living-with-chronic-conditions",
@@ -3237,7 +3239,6 @@
         "counterevidence": "Some patients want a caregiver to see everything and may find granular controls burdensome.",
         "methodology": "Semistructured interviews with thematic analysis",
         "population": "10 older adult patients with chronic illness",
-        "quantitative": "10 older adult patients; qualitative interviews, not a population estimate.",
         "geography": "Not stated in the abstract",
         "authors": "Latulipe, Quandt, Melius et al.",
         "organization": "Journal of Medical Internet Research",
@@ -3249,6 +3250,7 @@
       "published": "2018",
       "review_status": "proposed",
       "verified_at": "2026-12-10",
+      "retrieval": "abstract-only",
       "source_url": "https://pubmed.ncbi.nlm.nih.gov/30389654/",
       "journeys": [
         "living-with-chronic-conditions",
@@ -3288,6 +3290,7 @@
       "published": "2024",
       "review_status": "proposed",
       "verified_at": "2026-12-10",
+      "retrieval": "read",
       "source_url": "https://www.jmir.org/2024/1/e58933/",
       "journeys": [
         "living-with-chronic-conditions",
@@ -3327,6 +3330,7 @@
       "published": "unknown",
       "review_status": "proposed",
       "verified_at": null,
+      "retrieval": "blocked",
       "source_url": "https://www.ahrq.gov/diagnostic-safety/resources/issue-briefs/dxsafety-test-result-communication4.html",
       "journeys": [
         "receiving-results"
@@ -3365,6 +3369,7 @@
       "published": "2012",
       "review_status": "proposed",
       "verified_at": "2026-12-10",
+      "retrieval": "abstract-only",
       "source_url": "https://doi.org/10.1016/j.jclinepi.2012.05.005",
       "journeys": [
         "living-with-chronic-conditions",
@@ -3404,6 +3409,7 @@
       "published": "unknown",
       "review_status": "proposed",
       "verified_at": null,
+      "retrieval": "blocked",
       "source_url": "https://www.england.nhs.uk/long-read/inclusive-digital-healthcare-a-framework-for-nhs-action-on-digital-inclusion/",
       "journeys": [
         "care-without-connectivity",
@@ -3444,6 +3450,7 @@
       "published": "2025",
       "review_status": "proposed",
       "verified_at": "2026-12-10",
+      "retrieval": "read",
       "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11671847/",
       "journeys": [
         "care-without-connectivity",
@@ -3484,6 +3491,7 @@
       "published": "2025",
       "review_status": "proposed",
       "verified_at": "2026-12-10",
+      "retrieval": "abstract-only",
       "source_url": "https://cowles.yale.edu/sites/default/files/2025-05/moran_jmp.pdf",
       "journeys": [
         "managing-a-referral",
@@ -3523,6 +3531,7 @@
       "published": "2026-03-25",
       "review_status": "proposed",
       "verified_at": null,
+      "retrieval": "blocked",
       "source_url": "https://doi.org/10.1787/a1df0046-en",
       "journeys": [
         "living-with-chronic-conditions",
@@ -3552,7 +3561,6 @@
         "counterevidence": "Portal access is associated with engagement and may support care for people who can use it.",
         "methodology": "National survey (HINTS 7)",
         "population": "Adults nationally; subgroups with chronic conditions and recent cancer diagnoses",
-        "quantitative": "65% were offered and accessed a portal. 59% had multiple portals or online records. 7% used an app to combine records. Proxy access rose from 24% (2020) to 51% (2024).",
         "geography": "United States",
         "authors": "ASTP/ONC",
         "organization": "US Department of Health and Human Services",
@@ -3564,6 +3572,7 @@
       "published": "2024",
       "review_status": "proposed",
       "verified_at": "2026-12-10",
+      "retrieval": "read",
       "source_url": "https://healthit.gov/data/data-briefs/individuals-access-and-use-patient-portals-and-smartphone-health-apps-2024/",
       "journeys": [
         "living-with-chronic-conditions",
@@ -3592,7 +3601,6 @@
         "counterevidence": "Some perceived errors reflect documentation nuance rather than factual error.",
         "methodology": "Patient survey about errors in shared ambulatory notes",
         "population": "Patients who read notes and answered error questions",
-        "quantitative": "About 21% of respondents reported a perceived mistake; about 42% of those considered it serious. These are patient-reported figures and were not independently verified here.",
         "geography": "United States",
         "authors": "Bell et al.",
         "organization": "OpenNotes / JAMA Network Open",
@@ -3604,6 +3612,7 @@
       "published": "2020-06-02",
       "review_status": "proposed",
       "verified_at": "2026-12-10",
+      "retrieval": "abstract-only",
       "source_url": "https://doi.org/10.1001/jamanetworkopen.2020.5867",
       "journeys": [
         "receiving-results",
@@ -3643,6 +3652,7 @@
       "published": "2017",
       "review_status": "proposed",
       "verified_at": "2026-12-10",
+      "retrieval": "abstract-only",
       "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5602768/",
       "journeys": [
         "living-with-chronic-conditions",

@@ -2165,7 +2165,6 @@
         "Patients who report repeating previously supplied medical information also report poorer person-centred care, experienced quality and trust.",
         "The finding is an association, not a causal estimate."
       ],
-      "quantitative": [],
       "limitations": [
         "Observational association.",
         "The person-centred care measure itself includes an item about repeated information.",
@@ -2198,7 +2197,6 @@
       "verified_at": null,
       "doi": "10.1787/a1df0046-en",
       "retrieval": "blocked",
-      "review_note": "The DOI resolves to the OECD publication and Crossref gives 2026-03-25, but the landing page returned HTTP 403 on 2026-12-10, so no abstract or figure could be read. The previously recorded 20 and 15 percentage-point differences were removed: they were unverified and the record itself said they must not be reproduced. Findings are carried over unread.",
       "assisted_by": [
         {
           "tool": "DeepSeek Harness",
@@ -2222,12 +2220,6 @@
         "Most adults were offered and accessed a portal, but many hold records with several organisations.",
         "Few use an application that combines records across portals.",
         "Proxy access more than doubled between 2020 and 2024."
-      ],
-      "quantitative": [
-        "65% were offered and accessed a portal.",
-        "59% had multiple portals or online records.",
-        "7% used an app to combine records.",
-        "Proxy access rose from 24% (2020) to 51% (2024)."
       ],
       "limitations": [
         "Self-reported US survey.",
@@ -2260,7 +2252,6 @@
       "verified_at": "2026-12-10",
       "doi": null,
       "retrieval": "read",
-      "review_note": "Page read on 2026-12-10. The four figures in quantitative were checked against the page: 65% were offered and accessed a portal; 59% had multiple portals or records; 7% used an app to combine records; proxy access rose from 24% to 51%. Returned to proposed: it was reviewed without a reviewed_by under the old schema.",
       "assisted_by": [
         {
           "tool": "DeepSeek Harness",
@@ -2283,9 +2274,6 @@
       "findings": [
         "Some patients who read notes report perceived mistakes, including serious ones.",
         "Patients can identify errors that clinicians and institutions need to review."
-      ],
-      "quantitative": [
-        "About 21% of respondents reported a perceived mistake; about 42% of those considered it serious. These are patient-reported figures and were not independently verified here."
       ],
       "limitations": [
         "Patient-reported perceived errors, not confirmed clinical errors.",
@@ -2318,7 +2306,6 @@
       "doi": "10.1001/jamanetworkopen.2020.5867",
       "pmid": "32515797",
       "retrieval": "abstract-only",
-      "review_note": "PubMed 32515797 and Crossref checked on 2026-12-10; abstract read. The abstract reports 21.1% of 22,889 respondents perceiving a mistake and 42.3% of those calling it serious, which matches the recorded figures. Full text not read.",
       "assisted_by": [
         {
           "tool": "DeepSeek Harness",
@@ -2342,7 +2329,6 @@
         "Results can be delayed, lost or misunderstood even within integrated records.",
         "Availability of a result does not establish that a clinician reviewed it or that follow-up happened."
       ],
-      "quantitative": [],
       "limitations": [
         "Synthesis, not a single controlled study.",
         "Health-system context varies."
@@ -2373,7 +2359,6 @@
       "verified_at": null,
       "doi": null,
       "retrieval": "blocked",
-      "review_note": "ahrq.gov returned an AWS WAF challenge (HTTP 202) on 2026-12-10, so neither the brief nor its date could be read. verified_at cleared; findings carried over unread.",
       "assisted_by": [
         {
           "tool": "DeepSeek Harness",
@@ -2397,7 +2382,6 @@
         "Caregivers need access, but sharing the patient's credentials creates privacy and confidentiality risks.",
         "Separate proxy accounts with scoped permissions are preferable."
       ],
-      "quantitative": [],
       "limitations": [
         "Small qualitative sample and normative analysis.",
         "Findings may not transfer to other legal and family contexts."
@@ -2429,7 +2413,6 @@
       "doi": "10.1136/medethics-2021-107759",
       "pmid": "35437282",
       "retrieval": "abstract-only",
-      "review_note": "Citation checked against PubMed 35437282 and Crossref on 2026-12-10: Ganta, Appel and Genes, J Med Ethics, 2023. Abstract read; full text not read. The record previously combined this paper with Latulipe et al. (2018); the 2018 qualitative study and its interview count move to caregiver-proxy-older-adults. Findings were carried over and not re-checked against the full text.",
       "assisted_by": [
         {
           "tool": "DeepSeek Harness",
@@ -2453,7 +2436,6 @@
         "Digital participation depends on devices, connectivity, affordability, skills, language, trust and human support.",
         "Accessibility applies to the whole service, including authentication, documents and communication."
       ],
-      "quantitative": [],
       "limitations": [
         "Frameworks and standards, not outcome trials.",
         "Country contexts differ."
@@ -2485,7 +2467,6 @@
       "verified_at": null,
       "doi": null,
       "retrieval": "blocked",
-      "review_note": "england.nhs.uk returned an AWS WAF challenge (HTTP 202) on 2026-12-10, so the framework and its date could not be read. The record also named ITU-T and a Nature Digital Medicine review without links; both were dropped rather than guessed. Findings carried over unread.",
       "assisted_by": [
         {
           "tool": "DeepSeek Harness",
@@ -2509,7 +2490,6 @@
         "Healthcare imposes workload on patients and caregivers; capacity varies with health, disability, income and support.",
         "Adding digital tasks can increase burden rather than reduce it."
       ],
-      "quantitative": [],
       "limitations": [
         "Theories are not implementation trials.",
         "Workload measures vary."
@@ -2542,7 +2522,6 @@
       "pmid": "28699060",
       "pmcid": "PMC5602768",
       "retrieval": "abstract-only",
-      "review_note": "Citation checked against PubMed 28699060, PMC5602768 and Crossref on 2026-12-10: the linked article is Spencer-Bonilla, Quiñones and Montori, not May or Shippee. Abstract read; full text not read. May et al. (2014) and Shippee et al. (2012) were separate sources in the combined record and are split into their own records. The two findings were carried over and have not been re-checked against this source.",
       "assisted_by": [
         {
           "tool": "DeepSeek Harness",
@@ -2566,7 +2545,6 @@
         "A regional programme used open information models, phased implementation and institutional coordination to address fragmented systems.",
         "openEHR has been used for electronic patient-reported outcome measures."
       ],
-      "quantitative": [],
       "limitations": [
         "Peer-reviewed retrospective plus limited conference abstracts.",
         "Catalonia does not implement OCC and does not validate OCC's architecture."
@@ -2598,7 +2576,6 @@
       "pmid": "39556831",
       "pmcid": "PMC11612585",
       "retrieval": "read",
-      "review_note": "PMID 39556831 and Crossref checked on 2026-12-10. The JMIR page returned HTTP 202, so the PMC full text (PMC11612585) was read instead. The recorded 789,294 questionnaires, 42 validated questionnaires and 78.5% completion rate were not found in the full text or abstract and were removed rather than republished.",
       "assisted_by": [
         {
           "tool": "DeepSeek Harness",
@@ -2622,7 +2599,6 @@
         "Health information exchange benefits are conditional, inconsistent and sometimes inconclusive.",
         "Hospitals sharing a single EHR vendor may achieve coordination that independent systems find harder."
       ],
-      "quantitative": [],
       "limitations": [
         "Working paper not peer reviewed.",
         "Outcome measures and contexts vary.",
@@ -2654,7 +2630,6 @@
       "verified_at": "2026-12-10",
       "doi": null,
       "retrieval": "abstract-only",
-      "review_note": "The PDF was downloaded and its abstract read on 2026-12-10: Dix, Moran and Nguyen, job market paper, 3 April 2025. The record previously also credited unnamed \"systematic review authors\"; no such source could be identified and it was dropped. The results section was not read.",
       "assisted_by": [
         {
           "tool": "DeepSeek Harness",
@@ -2678,7 +2653,6 @@
         "Cultural relevance, community involvement, autonomy, trust and confidentiality shape whether virtual care works.",
         "Indigenous governance is not authority delegated by a national government."
       ],
-      "quantitative": [],
       "limitations": [
         "Community-specific; do not generalise across Nations.",
         "Governance principles are not a technical specification."
@@ -2712,7 +2686,6 @@
       "pmid": "39686600",
       "pmcid": "PMC11671847",
       "retrieval": "read",
-      "review_note": "Citation checked against PubMed 39686600, PMC11671847 and Crossref on 2026-12-10. The PMC full text was retrieved; the abstract, setting and governance sections were read. The paper names Aboriginal and Torres Strait Islander peoples, Goondir Health Services and the Nukal Murra Alliance; no specific Nation is named in the text reviewed. Findings were carried over and not re-checked line by line.",
       "assisted_by": [
         {
           "tool": "DeepSeek Harness",
@@ -2739,9 +2712,6 @@
         "Patients gave caregivers access by sharing their own portal credentials rather than by setting up an official proxy account.",
         "Patients saw benefits in caregiver access but were uncomfortable about caregivers learning of stigmatised conditions, and about non-spouse caregivers seeing billing information.",
         "Patients were not aware of everything a caregiver could see with their credentials."
-      ],
-      "quantitative": [
-        "10 older adult patients; qualitative interviews, not a population estimate."
       ],
       "limitations": [
         "Small qualitative sample; not generalisable.",
@@ -2772,7 +2742,6 @@
       "retrieval": "abstract-only",
       "review_status": "proposed",
       "verified_at": "2026-12-10",
-      "review_note": "PMID 30389654, PMC6240158 and Crossref checked on 2026-12-10; abstract read; full text not read. Split from caregiver-delegation, which previously mixed this 2018 study with Ganta et al. (2023). Findings drafted from the abstract.",
       "assisted_by": [
         {
           "tool": "DeepSeek Harness",
@@ -2799,7 +2768,6 @@
         "Health services increasingly delegate routine management work to patients and their social networks.",
         "Burden of Treatment Theory treats that work as a demand on patient capacity, shaped by social and clinical context."
       ],
-      "quantitative": [],
       "limitations": [
         "A conceptual model paper, not an empirical study.",
         "The abstract does not quantify burden for any population."
@@ -2827,7 +2795,6 @@
       "retrieval": "abstract-only",
       "review_status": "proposed",
       "verified_at": "2026-12-10",
-      "review_note": "PMID 24969758, PMC4080515 and Crossref checked on 2026-12-10; abstract read; full text not read. Drafted from the abstract as a source previously merged into treatment-burden. The earlier record called it BMC Medicine; it is BMC Health Services Research.",
       "assisted_by": [
         {
           "tool": "DeepSeek Harness",
@@ -2854,7 +2821,6 @@
         "Patient complexity reflects the balance between the workload of demands and the patient's capacity to address them.",
         "Clinical and social factors accumulate and interact over time, so complexity is not a single condition count."
       ],
-      "quantitative": [],
       "limitations": [
         "A conceptual model developed through a narrative review.",
         "The abstract reports no empirical estimate."
@@ -2882,7 +2848,6 @@
       "retrieval": "abstract-only",
       "review_status": "proposed",
       "verified_at": "2026-12-10",
-      "review_note": "PMID 22910536 and Crossref checked on 2026-12-10; abstract read; full text not read. Drafted from the abstract as a source previously merged into treatment-burden. The earlier record placed it in Annals of Family Medicine; it is Journal of Clinical Epidemiology.",
       "assisted_by": [
         {
           "tool": "DeepSeek Harness",

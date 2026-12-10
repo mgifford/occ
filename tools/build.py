@@ -46,6 +46,15 @@ for _tool in OHS.get('foundation_tools', []):
 OHS_GROUPED = {k: (len(t), len(r)) for k, (t, r) in OHS_GROUPED.items() if len(t) > 1}
 RESEARCH = json.loads((ROOT/'data/research.json').read_text())['items']
 RESEARCH_BY_ID = {r['id']: r for r in RESEARCH}
+
+
+def public_research(record):
+    """A record as published: figures only once the owner has reviewed the source."""
+    out = dict(record)
+    if out.get('review_status') != 'reviewed':
+        out.pop('quantitative', None)
+        out.pop('review_note', None)
+    return out
 REQUIREMENTS_BY_BLOCK = {}
 for _r in REQUIREMENTS:
     REQUIREMENTS_BY_BLOCK.setdefault(_r['block_id'], []).append(_r)
@@ -90,7 +99,7 @@ FOUNDATION = {
     },
     'blocks': BLOCKS,
     'requirements': REQUIREMENTS,
-    'research': RESEARCH,
+    'research': [public_research(r) for r in RESEARCH],
     'assessments': ASSESSMENTS,
     'software': SOFTWARE,
     'who_components': WHO_COMPONENTS,
@@ -170,7 +179,8 @@ def section(title, body, intro='', cls='', ident=''):
                          f'<span aria-hidden="true">#</span><span class="sr-only">Permalink to {e(label)}</span></a>')
         heading = f'<div class="heading-row"><h2>{title}</h2>{permalink}</div>'
     return f'<section class="section {cls}" {f"id={e(section_id, quote=True)}" if section_id else ""}><div class="wrap">{heading}{f"<p class=section-intro>{intro}</p>" if intro else ""}{body}</div></section>'
-def research_card(r):
+def research_card(record):
+    r = public_research(record)
     refs = []
     for b in r.get('blocks', []):
         if b in BLOCKS_BY_ID:

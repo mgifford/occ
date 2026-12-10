@@ -49,7 +49,7 @@
       "verified_at": null,
       "doi": "10.1787/a1df0046-en",
       "retrieval": "blocked",
-      "review_note": "The DOI resolves to the OECD publication and Crossref gives 2026-03-25, but the landing page returned HTTP 403 on 2026-12-10, so no abstract or figure could be read. The previously recorded 20 and 15 percentage-point differences were removed: they were unverified and the record itself said they must not be reproduced. Findings are carried over unread.",
+      "review_note": "The DOI resolves to the OECD publication and Crossref gives 2026-03-25, but the landing page returned HTTP 403 on 2026-12-10, so no abstract or figure could be read. The previously recorded percentage-point differences were removed: they were unverified and the record itself said they must not be reproduced. Findings are carried over unread.",
       "assisted_by": [
         {
           "tool": "DeepSeek Harness",
@@ -169,7 +169,7 @@
       "doi": "10.1001/jamanetworkopen.2020.5867",
       "pmid": "32515797",
       "retrieval": "abstract-only",
-      "review_note": "PubMed 32515797 and Crossref checked on 2026-12-10; abstract read. The abstract reports 21.1% of 22,889 respondents perceiving a mistake and 42.3% of those calling it serious, which matches the recorded figures. Full text not read.",
+      "review_note": "PubMed 32515797 and Crossref checked on 2026-12-10; abstract read. The percentages in the abstract match the recorded figures. Full text not read.",
       "assisted_by": [
         {
           "tool": "DeepSeek Harness",
@@ -449,7 +449,7 @@
       "pmid": "39556831",
       "pmcid": "PMC11612585",
       "retrieval": "read",
-      "review_note": "PMID 39556831 and Crossref checked on 2026-12-10. The JMIR page returned HTTP 202, so the PMC full text (PMC11612585) was read instead. The recorded 789,294 questionnaires, 42 validated questionnaires and 78.5% completion rate were not found in the full text or abstract and were removed rather than republished.",
+      "review_note": "PMID 39556831 and Crossref checked on 2026-12-10. The JMIR page returned HTTP 202, so the PMC full text (PMC11612585) was read instead. The recorded questionnaire counts and completion rate were not found in the full text or abstract and were removed rather than republished.",
       "assisted_by": [
         {
           "tool": "DeepSeek Harness",
