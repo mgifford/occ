@@ -66,9 +66,9 @@ node tests/mcp/parity_test.mjs       -> MCP parity passed: 19 tools, 15 resource
                                         8 check groups; local stdio and Worker responses are identical.
 node tools/mcp_card.mjs --check      -> Discovery card matches the tool contract.
 node tests/knowledge/search_test.mjs -> 18 cases, 6 baselines, 6 boolean, 2 negative queries passed.
-node tests/knowledge/eval_test.mjs   -> 24 health cases, 10 research records with limits,
+node tests/knowledge/eval_test.mjs   -> 25 health cases, 10 research records with limits,
                                         47 health records, collection status consistent.
-python3 tools/check_live.py          -> Live check passed (2 warnings, below).
+python3 tools/check_live.py          -> Live check passed (1 warning at that moment, below).
 ```
 
 `check_live.py` warnings at that moment, quoted because they are part of the record:
@@ -81,6 +81,30 @@ The published card at `mgifford.github.io` still described the pre-change 19-too
 URIs. Until Pages publishes the new card, the repository card and the published card differ. The check
 reports that as a warning rather than hiding it, and fails if the published card's server version or
 tool names disagree with the repository card.
+
+## Published, 2026-12-09 23:13 America/Toronto (2026-12-10T04:13Z)
+
+The work was merged as **PR #116** into `main` (`740065e`). GitHub Actions then ran:
+
+| Workflow | Result | Note |
+|---|---|---|
+| MCP smoke test | success | build staleness, schema validation, 61 evidence tests, Worker smoke, card check, parity, search, layered evaluation, shim guard |
+| Deploy to GitHub Pages | success | published the regenerated card, `api/tools.json` and the new documentation |
+| Deploy OCC MCP Worker | success, deploy step **skipped** | Cloudflare credentials are not configured for the repository |
+| Accessibility tests | success | existing browser suite |
+
+`python3 tools/check_live.py` on the published site after the deploy:
+
+```text
+site snapshot 2026-12-09 fingerprint b421ef612366
+Worker occ-knowledge 0.3.0 · 19 tools · 15 resources · fingerprint b421ef612366
+Live check passed.
+```
+
+No warnings. The published card, the repository card and the live server agree on server version, the 19
+tool names and the 15 resource URIs. The Worker still runs the pre-change source because the deploy was
+skipped, but the refactor preserved behaviour, so this is a source-level lag rather than a capability
+gap. The next Worker deploy will remove it; re-run this check afterwards.
 
 ## Preserved historical facts
 

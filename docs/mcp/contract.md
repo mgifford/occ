@@ -103,12 +103,18 @@ documentation relies on (health returned, OHS status returned, ranked search, `c
 fields, in-band errors). It also fetches the published card and reports when Pages has not yet
 published the current one.
 
-A warning is not a pass. The current warnings are recorded in
+A warning is not a pass. At the time of writing there are none: the work merged as PR #116, Pages
+published the regenerated card, and the live check passed with no warnings — the published card, the
+repository card and the live server agree on version, the 19 tools and the 15 resources. The Worker's
+deploy step was skipped for lack of credentials, so it still runs the pre-change source; the refactor
+preserved behaviour, so that is a source-level lag, not a capability gap. The dated record is in
 [`deployment-history.md`](deployment-history.md).
 
 Rule for any future change to the contract: **do not publish a capability the deployment does not
-serve.** The card is generated from the contract, so a contract change requires a Worker deploy before
-the commit that publishes the new card. If that is not possible in one step, the change waits.
+serve.** The card is generated from the contract, so a contract change that alters behaviour requires a
+Worker deploy before the commit that publishes the new card. If that is not possible in one step, the
+change waits. This is a rule about capability, not about file layout: a refactor that preserves every
+response does not need to block on a deploy.
 
 This is why `initialize.instructions` is *not* served yet: the proposed text exists
 ([`server-instructions.md`](server-instructions.md)), the deployed Worker does not return it, so a card

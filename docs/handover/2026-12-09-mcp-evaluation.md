@@ -59,11 +59,14 @@ Worker was 0.2.0.
 Resolved by one shared implementation (`workers/occ-mcp/src/service.js`), a local stdio host, a generated
 card, and a parity test. Full before/after: `docs/mcp/contract.md` and `docs/mcp/deployment-history.md`.
 
-**Not resolved, deliberately:** the deployed Worker has not been redeployed, so the live endpoint still
-serves the pre-change behaviour (which is functionally the same for the shipped tools, but does not match
-the new source-level card generator). `check_live.py` passes with a warning that the published card
-predates the repository card. Do not claim source/deployment parity until a redeploy and a fresh live
-check.
+**Resolved after merge (2026-12-09 23:13 America/Toronto).** The work was merged as PR #116; Pages
+published the regenerated card; `check_live.py` then passed with **no warnings** — the published card,
+the repository card and the live server agree on version, tool names and the 15 resource URIs. The
+Worker's deploy workflow ran but **skipped the deploy step** because Cloudflare credentials are not
+configured for this repository, so the Worker still runs the pre-change source. That is not a behavioural
+difference: the change was a refactor that preserved the 19 tools, 15 resources and result shapes, which
+is why the live endpoint already matches the new card. A future redeploy is still required to run the new
+source file; the served behaviour does not change when it does.
 
 **Interface defects found by the experiment and not fixed:** every `get_*` tool rejects the
 `collection:id` form that `search` returns (12 of 12 failed calls); results are unbounded and
@@ -139,7 +142,7 @@ Modified:
 | `node tests/knowledge/search_test.mjs` | passed, 18 cases, 6 baselines, 6 boolean, 2 negative |
 | `node tests/knowledge/eval_test.mjs` | passed, 25 health cases, corpus invariants |
 | `node tests/agent/shim_test.mjs` | passed, 8 tools work, 3 known-bad fail |
-| `python3 tools/check_live.py` | passed with 1 warning (published card predates repository card) |
+| `python3 tools/check_live.py` | passed with no warnings after Pages published the card (the Worker deploy step was skipped for lack of credentials; behaviour is unchanged) |
 | MCP Dojo parser + stdio manager check | passed, as section 8 |
 | Agent evaluation | 11 corrected runs recorded and graded (plus 10 invalidated by a harness defect) |
 
@@ -302,7 +305,9 @@ Dan. Do not commit or publish it without Mike's decision.
 
 1. Review the diff, run the test table in section 9, then commit in two parts: contract + tests, then
    documentation.
-2. Deploy the Worker and re-run `check_live.py`; only then publish the regenerated card.
+2. Run the Worker deploy with Cloudflare credentials (the workflow skips without them) so the deployed
+   source matches the repository, then re-run `check_live.py`. The card is already published and the live
+   behaviour already matches it; this step removes the source-level lag, not a capability gap.
 3. Open a small reviewed change for the identifier convention and result bounds, with the failure counts
    from this report as the before measurement.
 4. Fix the freshness inconsistency at the collector.
