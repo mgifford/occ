@@ -63,10 +63,12 @@ const notes = [];
 // Cases are pinned to a snapshot. A data refresh must update them deliberately,
 // not leave expectations pointing at a corpus that no longer exists.
 const snapshot = read('api/summary.json').manifest.snapshot;
-for (const testCase of evalSet.health_cases || []) {
-  if (testCase.snapshot && testCase.snapshot !== snapshot) {
-    failures.push(`${testCase.id}: case snapshot ${testCase.snapshot} != corpus snapshot ${snapshot}`);
-  }
+const stalePins = (evalSet.health_cases || []).filter(c => c.snapshot && c.snapshot !== snapshot);
+if (stalePins.length) {
+  const pinned = [...new Set(stalePins.map(c => c.snapshot))].join(', ');
+  failures.push(`${stalePins.length} health cases are pinned to snapshot ${pinned}, but the corpus is ${snapshot}. ` +
+    'After a data refresh, fix every other failure listed here, then re-pin: ' +
+    'docs/mcp/README.md, "After a data refresh".');
 }
 
 function field(record, dotted) {
