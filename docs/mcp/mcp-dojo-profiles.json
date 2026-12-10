@@ -1,0 +1,28 @@
+{
+  "profiles": [
+    {
+      "id": "occ-public",
+      "name": "Open Care Commons - Public",
+      "transport": {
+        "kind": "streamable-http",
+        "url": "https://occ-mcp.mike-gifford.workers.dev/mcp"
+      },
+      "auth": {
+        "type": "none"
+      }
+    },
+    {
+      "id": "occ-local",
+      "name": "Open Care Commons - Local",
+      "transport": {
+        "kind": "stdio",
+        "command": "python3",
+        "args": ["tools/occ_mcp.py"],
+        "cwd": "${OCC_ROOT}"
+      },
+      "auth": {
+        "type": "none"
+      }
+    }
+  ]
+}

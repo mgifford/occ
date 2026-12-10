@@ -1,0 +1,161 @@
+# OCC MCP contract: one implementation, two transports
+
+Status: working note, 2026-12-09. Describes what the server does, what it did at the revision this
+work started from, and what is still unproven. It is not a conformance document.
+
+## 1. Why this exists
+
+OCC had two MCP servers that disagreed:
+
+| | Local, at `bb1d8a4` | Remote, at `bb1d8a4` |
+|---|---|---|
+| Entry point | `tools/occ_mcp.py` | `workers/occ-mcp/src/index.js` |
+| Server version | `0.1.0` | `0.3.0` |
+| Tools | 13 | 19 |
+| Resources | 12 | 15 |
+| Search | substring match on one field bundle, `limit` ≤ 25, no synonyms or phrases | shared ranked lexical engine with stemming, vocabulary concepts, acronyms, phrase boosts, Boolean syntax, `limit` ≤ 50 |
+| `kind` values | `blocks`, `software`, `requirements`, `gaps`, `research` | adds `journeys` |
+| `get_software.health` | always `null` — looked up `HEALTH` by `id`, but health records are keyed by `software_id` | returns the health record |
+| `compare_software` | omitted `licence`, `capabilities` and Technical Profile coverage | returned all three |
+| Unknown Technical Profile | returned `null` with `isError: false` | in-band error |
+| Discovery card | described the remote server only | — |
+
+The published discovery card (`.well-known/mcp.json`) described 19 tools and 15 resources at version
+`0.3.0`, matching the deployment and not the local server. So the documentation was accurate about the
+deployment and silent about a local server that shared the name, version family and `occ://` scheme
+while answering differently. That is the drift this work resolves.
+
+The observations are reproducible from the revision:
+
+```sh
+git show bb1d8a4:.well-known/mcp.json | python3 -m json.tool | head -20
+git show bb1d8a4:tools/occ_mcp.py | grep -c "'name':"
+git show bb1d8a4:workers/occ-mcp/src/index.js | grep -c "name: '"
+```
+
+## 2. The single contract
+
+`workers/occ-mcp/src/service.js` is now the only definition of:
+
+- server identity (`occ-knowledge`, version `0.3.0`) and protocol version (`2025-06-18`);
+- the 19 tools: names, titles, descriptions, read-only annotations, input schemas and the `search`
+  output schema;
+- the 15 `occ://` resources: URI, name, description, and the data path each reads;
+- result envelopes, including `structuredContent` for array results and in-band `isError` for tool
+  failures;
+- the ranked search and relationship logic, via `assets/knowledge-search.js`.
+
+Two transports load it and nothing else:
+
+- `workers/occ-mcp/src/index.js` — Streamable HTTP for Cloudflare Workers, plus `/health`, `/api/search`,
+  `/api/summary`, `/api/knowledge` and `/api/related`. It supplies `load`/`loadPath` over `fetch` with a
+  five-minute cache.
+- `tools/occ_mcp_host.mjs` — stdio for local use, reading the same generated JSON from disk.
+  `tools/occ_mcp.py` is a launcher for it, so the documented command is unchanged.
+
+Consequence: a tool cannot exist in one transport and not the other, and a result shape cannot differ
+between them, without a test failing.
+
+### Why Node is now required locally
+
+The local server used to be an independent Python implementation. Keeping two implementations is what
+produced the 13/19 split, the broken health lookup and the weaker search; the choices were to port the
+missing behaviour into Python (two implementations, two chances to drift) or to share one
+implementation (a runtime requirement). OCC already requires Node for its Worker tests and CI, so the
+second is the smaller and more honest cost. `tools/occ_mcp.py` exits with a clear message if `node` is
+not on `PATH`.
+
+## 3. Derived representations
+
+`.well-known/mcp.json` is generated from the contract:
+
+```sh
+node tools/mcp_card.mjs           # write
+node tools/mcp_card.mjs --check   # fail when stale (CI)
+```
+
+The card now also lists the 15 resources and the protocol version, which the previous hand-written
+card omitted while claiming `resources: true`.
+
+## 4. Tests
+
+`tests/mcp/parity_test.mjs` drives the real local process over stdio and the Worker in-process over the
+same on-disk data, then deep-compares:
+
+- `initialize`, `tools/list`, `resources/list`, all 15 `resources/read`;
+- 35 tool calls including deliberate failures (unknown id, missing argument, wrong arity, unknown
+  tool);
+- semantic guarantees that equality alone would miss: ranked search finds `software:open-policy-agent`
+  for "policy-based authorization"; `get_software` returns the stored health record; `compare_software`
+  reports licence, capabilities and technical coverage; an empty query returns zero results;
+- the card against the served tools and resources;
+- batch equivalence.
+
+It passes: 19 tools, 15 resources, 35 calls, 8 check groups. `workers/occ-mcp/test.mjs` and
+`tests/knowledge/search_test.mjs` still pass unchanged, and CI runs all three plus the card check and
+the layered evaluation set.
+
+## 5. Deployment honesty
+
+`tools/check_live.py` now compares the deployment with the repository card: fingerprint and snapshot
+against the static API, server identity and version, tool names, resource URIs, and behaviour that the
+documentation relies on (health returned, OHS status returned, ranked search, `compare_software`
+fields, in-band errors). It also fetches the published card and reports when Pages has not yet
+published the current one.
+
+A warning is not a pass. The current warnings are recorded in
+[`deployment-history.md`](deployment-history.md).
+
+Rule for any future change to the contract: **do not publish a capability the deployment does not
+serve.** The card is generated from the contract, so a contract change requires a Worker deploy before
+the commit that publishes the new card. If that is not possible in one step, the change waits.
+
+This is why `initialize.instructions` is *not* served yet: the proposed text exists
+([`server-instructions.md`](server-instructions.md)), the deployed Worker does not return it, so a card
+claiming it would describe an unobserved capability. The experiment in
+[`evaluation-results.md`](evaluation-results.md) tests the text before anyone ships it.
+
+## 6. What the contract still does not do
+
+These are observations from the agent runs recorded in
+[`evaluation-results.md`](evaluation-results.md), not preferences:
+
+1. **`get_*` tools accept only the bare key.** `search` returns `record_id` as `collection:id`, but
+   `get_block`, `get_software`, `get_journey`, `get_gap` and `get_requirement` reject that form. In the
+   recorded runs, `get_journey` and `get_software` failed on `journeys:…` and `software:…` arguments
+   and then succeeded with the bare key. The cost was retries and, in one run, a documented limitation
+   in the final answer. An agent should not have to learn two id conventions for one server.
+2. **Unbounded payloads.** `get_health` with no argument returns all 47 records, including raw
+   GitHub observation blobs: 360,650 bytes pretty-printed. `get_technical_profile` for
+   `open-concept-lab` is 55,116 bytes; `get_evidence` for `blocks:terminology` is 38,770 bytes. There is
+   no per-call size bound and no truncation flag, so a client cannot tell a complete answer from a cut
+   one. OLN's server refuses a result above a documented size and reports `truncated`; OCC could apply
+   the same interface without copying its implementation.
+3. **Raw provider payloads are returned to models.** Health records embed the whole GitHub repository
+   object, which is provenance for a collector, not an answer for a reader. The useful fields are the
+   score, band, coverage, freshness and observations. Excluding the raw blobs from tool responses
+   would cut the largest call by roughly 90% without losing evidence, because the data file keeps them.
+4. **Pretty-printed JSON.** Compact serialisation is 66-88% of the pretty size for the measured calls
+   (for example `search` 4,015 vs 5,551 bytes). This is a formatting choice, not a safety feature.
+5. **No argument validation messages.** `get_software {}` returns "unknown software id" rather than
+   naming the missing required argument, which invites a retry loop.
+6. **Error codes are in-band only.** An `isError` result is right for the model, but a client cannot
+   distinguish a bad argument from a server fault by JSON-RPC code. OLN documents `-32602` for bad
+   arguments; OCC uses it only for resource reads.
+
+Items 1-5 are small, testable changes with measured benefit. None is implemented here: each changes
+what the deployed endpoint does, and the evidence for the change is in this note and in the run logs
+rather than in a deployed comparison. They are candidates for a reviewed change with a redeploy, not
+for an unreviewed commit.
+
+## 7. Limits
+
+- The parity test proves the two transports agree on the tested cases with the repository's data. It
+  does not prove that either matches the deployed Worker on the same date; only
+  `python3 tools/check_live.py` does that, and only for the checks it contains.
+- The contract says nothing about clinical correctness. A correct `get_requirement` response is a
+  faithful copy of a draft requirement, not evidence that the requirement is right.
+- The tool set is small by design. A consolidated retrieval tool was **not** added: OCC's
+  `get_related`, `get_evidence` and `compare_software` already cover the recorded retrieval patterns,
+  and the measured problem was payload size rather than missing composition. Section 6 is the evidence
+  for that judgment.
