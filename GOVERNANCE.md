@@ -59,6 +59,17 @@ Roles are not honorary titles. A reviewer who did not review a change is not nam
 - Clinical safety impact is considered where care decisions are involved.
 - The change does not duplicate an upstream specification or an existing OCC record.
 
+### Research sources
+
+1. One record, one source.
+2. Start from the identifier: confirm title, first author, journal and year.
+3. Check findings against the abstract or full text, and figures against the source table and
+   denominator, or leave the figures out.
+4. Record what could not be read (`retrieval: blocked`) without a `verified_at` date.
+5. Leave unknown details empty; do not fill them from memory or a secondary summary.
+6. Say who drafted the record: a person, or the tool, model and role in `assisted_by`.
+7. Set `reviewed` last, with `reviewed_by`, a date and one line on what was checked in `review_note`.
+
 ## Disagreement
 
 - Alternatives belong in the ADR or proposal, including the option not chosen.

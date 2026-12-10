@@ -56,6 +56,28 @@ Coverage rule: every healthcare/OCC block has at least one requirement. GovStack
 referenced rather than restated. A `healthcare-profile` block may add requirements where the generic
 specification is insufficient.
 
+## Research records
+
+One record, one source. A record cites a paper, report or standard, not several; split further sources
+into their own records and ids. Every record carries `retrieval` (`read`, `abstract-only`, `blocked` or
+`not-attempted`), a nullable `verified_at` (the date the source was actually read), `review_note` (what
+was checked) and `assisted_by` (`tool`, `model`, `role`, `at`) when a model drafted or changed it.
+`doi`, `pmid` and `pmcid` are filled only from the source or an identifier lookup. Schema:
+[`schemas/research.schema.json`](../schemas/research.schema.json).
+
+Reviewers follow the same seven steps as [`GOVERNANCE.md`](../GOVERNANCE.md): one source per record;
+start from the identifier; check findings and figures against the source; record a blocked page without
+a verified date; leave unknown details empty; disclose who drafted it; and set `reviewed` last with a
+name, a date and one line on what was checked. Figures are published only for `reviewed` records;
+`tools/build.py` drops them from the HTML and the API for everything else.
+
+`tools/check_citations.py` compares recorded titles, first authors, journals, years and DOIs with
+PubMed/PMC and Crossref. It runs by hand, never during the build, reports mismatches and changes nothing:
+
+```zsh
+python3 tools/check_citations.py
+```
+
 ## Evidence model
 
 Assessments separate what is claimed from what is established. Each record carries an
@@ -97,4 +119,7 @@ Treat the report as a prompt for human review, not as evidence of conformance or
 
 ## Validation
 
-`tools/validate_catalogue.py` checks identifier uniqueness, references, enums, licensing evidence, GovStack (14) and WHO (12) coverage, software-to-block consistency and export freshness. `tools/check.py` runs it alongside the site checks. `tools/validate_schemas.py` validates the records against `schemas/*.json`; CI runs it after installing the `jsonschema` package.
+`tools/validate_catalogue.py` checks identifier uniqueness, references, enums, licensing evidence,
+research provenance (retrieval, blocked pages without a verified date, reviewed records with a reviewer,
+a note and an identifier), GovStack (14) and WHO (12) coverage, software-to-block consistency and export
+freshness. `tools/check.py` runs it alongside the site checks. `tools/validate_schemas.py` validates the records against `schemas/*.json`; CI runs it after installing the `jsonschema` package.
