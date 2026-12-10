@@ -193,10 +193,10 @@
     },
     {
       "id": "caregiver-delegation",
-      "title": "Caregiver proxy access and shared credentials",
+      "title": "Patient portal access for caregivers of adult and geriatric patients",
       "published": "2023",
-      "authors": "Ganta, Appel and Genes; Latulipe et al.",
-      "organization": "Journal of Medical Ethics; JMIR",
+      "authors": "Ganta, Appel and Genes",
+      "organization": "Journal of Medical Ethics",
       "url": "https://pubmed.ncbi.nlm.nih.gov/35437282/",
       "methodology": "Ethical analysis and qualitative interviews",
       "geography": "United States",
@@ -205,9 +205,7 @@
         "Caregivers need access, but sharing the patient's credentials creates privacy and confidentiality risks.",
         "Separate proxy accounts with scoped permissions are preferable."
       ],
-      "quantitative": [
-        "The qualitative study interviewed 10 older adults; it is not a population estimate."
-      ],
+      "quantitative": [],
       "limitations": [
         "Small qualitative sample and normative analysis.",
         "Findings may not transfer to other legal and family contexts."
@@ -234,8 +232,20 @@
       "gaps": [
         "G17"
       ],
-      "review_status": "reviewed",
-      "verified_at": "2026-12-04"
+      "review_status": "proposed",
+      "verified_at": "2026-12-10",
+      "doi": "10.1136/medethics-2021-107759",
+      "pmid": "35437282",
+      "retrieval": "abstract-only",
+      "review_note": "Citation checked against PubMed 35437282 and Crossref on 2026-12-10: Ganta, Appel and Genes, J Med Ethics, 2023. Abstract read; full text not read. The record previously combined this paper with Latulipe et al. (2018); the 2018 qualitative study and its interview count move to caregiver-proxy-older-adults. Findings were carried over and not re-checked against the full text.",
+      "assisted_by": [
+        {
+          "tool": "DeepSeek Harness",
+          "model": "deepseek-flash",
+          "role": "citation check, provenance fields and record correction",
+          "at": "2026-12-10"
+        }
+      ]
     },
     {
       "id": "digital-health-inclusion",
@@ -284,10 +294,10 @@
     },
     {
       "id": "treatment-burden",
-      "title": "Burden of Treatment Theory and the Cumulative Complexity Model",
-      "published": "2014-2017",
-      "authors": "May et al.; Shippee et al.",
-      "organization": "BMC Medicine; Annals of Family Medicine",
+      "title": "Assessing the Burden of Treatment",
+      "published": "2017",
+      "authors": "Spencer-Bonilla, Quiñones and Montori",
+      "organization": "Journal of General Internal Medicine",
       "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5602768/",
       "methodology": "Theory and related empirical reviews",
       "geography": "High-income health systems, with wider applicability",
@@ -323,8 +333,21 @@
       "gaps": [
         "G18"
       ],
-      "review_status": "reviewed",
-      "verified_at": "2026-12-04"
+      "review_status": "proposed",
+      "verified_at": "2026-12-10",
+      "doi": "10.1007/s11606-017-4117-8",
+      "pmid": "28699060",
+      "pmcid": "PMC5602768",
+      "retrieval": "abstract-only",
+      "review_note": "Citation checked against PubMed 28699060, PMC5602768 and Crossref on 2026-12-10: the linked article is Spencer-Bonilla, Quiñones and Montori, not May or Shippee. Abstract read; full text not read. May et al. (2014) and Shippee et al. (2012) were separate sources in the combined record and are split into their own records. The two findings were carried over and have not been re-checked against this source.",
+      "assisted_by": [
+        {
+          "tool": "DeepSeek Harness",
+          "model": "deepseek-flash",
+          "role": "citation check, provenance fields and record correction",
+          "at": "2026-12-10"
+        }
+      ]
     },
     {
       "id": "catalonia-openehr-implementation",
@@ -417,14 +440,14 @@
     },
     {
       "id": "indigenous-led-digital-health",
-      "title": "Indigenous-led virtual health services and data governance",
-      "published": "2024",
-      "authors": "Indigenous-led research team",
-      "organization": "BMC / PMC; GIDA; FNIGC",
+      "title": "Co-creating an Indigenous-led virtual health services model for Indigenous Australians living with chronic disease",
+      "published": "2025",
+      "authors": "Nasir, MacAskill, Leedie et al.",
+      "organization": "Australian Journal of Rural Health",
       "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11671847/",
       "methodology": "Co-creation and qualitative research; governance principles",
-      "geography": "Indigenous communities (context-specific)",
-      "population": "Indigenous patients, communities and health services",
+      "geography": "Queensland, Australia: regional, rural and remote communities served by Goondir Health Services, an Aboriginal Community Controlled Health Organisation",
+      "population": "14 Indigenous virtual health services consumers in Modified Monash Model 3-7 communities; the paper respectfully refers to Aboriginal and Torres Strait Islander peoples as Indigenous",
       "findings": [
         "Cultural relevance, community involvement, autonomy, trust and confidentiality shape whether virtual care works.",
         "Indigenous governance is not authority delegated by a national government."
@@ -458,7 +481,20 @@
         "G05"
       ],
       "review_status": "proposed",
-      "verified_at": "2026-12-04"
+      "verified_at": "2026-12-10",
+      "doi": "10.1111/ajr.13206",
+      "pmid": "39686600",
+      "pmcid": "PMC11671847",
+      "retrieval": "read",
+      "review_note": "Citation checked against PubMed 39686600, PMC11671847 and Crossref on 2026-12-10. The PMC full text was retrieved; the abstract, setting and governance sections were read. The paper names Aboriginal and Torres Strait Islander peoples, Goondir Health Services and the Nukal Murra Alliance; no specific Nation is named in the text reviewed. Findings were carried over and not re-checked line by line.",
+      "assisted_by": [
+        {
+          "tool": "DeepSeek Harness",
+          "model": "deepseek-flash",
+          "role": "citation check, provenance fields and record correction",
+          "at": "2026-12-10"
+        }
+      ]
     }
   ]
 }
