@@ -19,7 +19,7 @@ jobs:
       - name: Build and verify generated files
         run: |
           python3 tools/build.py
-          if ! git diff --exit-code -- '*.html' 'journeys/*.html' 'api' 'data/catalogue.json' 'data/software-repositories.json'; then
+          if ! git diff --exit-code -- '*.html' 'journeys/*.html' 'api' 'data/catalogue.json' 'data/software-repositories.json' '.well-known/mcp.json'; then
             echo "::error::Generated files are stale. Run python3 tools/build.py and commit the result."
             exit 1
           fi
@@ -34,5 +34,13 @@ jobs:
         run: python3 -m unittest discover -s tests/evidence -p 'test_*.py' -v
       - name: Test the read-only OCC MCP Worker
         run: node workers/occ-mcp/test.mjs
+      - name: Check the discovery card matches the tool contract
+        run: node tools/mcp_card.mjs --check
+      - name: Test local and remote MCP parity
+        run: node tests/mcp/parity_test.mjs
       - name: Test shared knowledge search
         run: node tests/knowledge/search_test.mjs
+      - name: Test the knowledge evaluation set
+        run: node tests/knowledge/eval_test.mjs
+      - name: Test the evaluation shim guard (no model calls)
+        run: node tests/agent/shim_test.mjs
