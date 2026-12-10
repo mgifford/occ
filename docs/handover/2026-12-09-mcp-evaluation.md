@@ -45,6 +45,8 @@ documented-only, proposed and uncommitted states separated. Key findings:
 - Register: `docs/attribution.md` (A1-A5). Notices: `THIRD-PARTY-NOTICES.md`. Public acknowledgement:
   `README.md` section "Attribution and independent projects".
 - No claim of CivicActions sponsorship, partnership or Dan's endorsement. The register says so explicitly.
+- Disclosure: Dan Goodwin and Mike Gifford are colleagues at CivicActions. "Independent" in this note means
+  separately maintained, not unrelated; the employment is not sponsorship or review (`docs/attribution.md`).
 - No automated enforcement of the register exists. That is a known gap.
 
 ## 5. MCP contract discrepancies
