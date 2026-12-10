@@ -174,6 +174,8 @@ const CALLS = [
   ['err-unknown-block', 'get_block', { id: 'no-such-block' }],
   ['err-missing-id', 'get_requirement', {}],
   ['err-technical-missing', 'get_technical_profile', { software_id: 'no-such-software' }],
+  ['err-health-unknown', 'get_health', { software_id: 'no-such-software' }],
+  ['err-research-unknown', 'get_research', { id: 'no-such-research' }],
   ['err-compare-too-few', 'compare_software', { ids: ['apache-kafka'] }],
   ['err-compare-unknown', 'compare_software', { ids: ['apache-kafka', 'no-such-software'] }],
   ['err-unknown-method', '__not_a_tool__', {}],
@@ -192,7 +194,10 @@ record('tool calls', async () => {
       assert.equal(result.isError, true, `${name}: expected an in-band error`);
     } else {
       assert.equal(result.isError, false, `${name}: unexpected error ${result.content?.[0]?.text?.slice(0, 200)}`);
-      assert.ok(result.structuredContent, `${name}: missing structuredContent`);
+      // MCP CallToolResult.structuredContent is an object; SDK clients reject null.
+      const structured = result.structuredContent;
+      assert.ok(structured && typeof structured === 'object' && !Array.isArray(structured),
+        `${name}: structuredContent must be an object, got ${JSON.stringify(structured)?.slice(0, 60)}`);
     }
   }
 });

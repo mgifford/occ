@@ -60,7 +60,7 @@ python3 tools/check.py                       # links, headings, alt text, covera
 python3 -m unittest discover -s tests/evidence -p 'test_*.py'
 node workers/occ-mcp/test.mjs                # Worker smoke test
 node tools/mcp_card.mjs --check              # discovery card matches the contract
-node tests/mcp/parity_test.mjs               # local stdio == Worker, 35 calls
+node tests/mcp/parity_test.mjs               # local stdio == Worker, 37 calls
 node tests/knowledge/search_test.mjs         # original retrieval regression
 node tests/knowledge/eval_test.mjs           # layered health cases + corpus invariants
 node tests/agent/shim_test.mjs               # evaluation shim guard (no model calls)

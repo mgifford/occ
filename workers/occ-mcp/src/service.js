@@ -269,11 +269,17 @@ export function createService({ load, loadPath, knowledge }) {
     }
     if (name === 'get_research') {
       const r = await load('research.json');
-      return args.id ? (r.items || []).find(x => x.id === args.id) || null : r.items || [];
+      if (!args.id) return r.items || [];
+      const item = (r.items || []).find(x => x.id === args.id);
+      if (!item) throw new Error('unknown research id');
+      return item;
     }
     if (name === 'get_health') {
       const h = await load('software-health.json');
-      return args.software_id ? (h.items || []).find(x => x.software_id === args.software_id) || null : h.items || [];
+      if (!args.software_id) return h.items || [];
+      const item = (h.items || []).find(x => x.software_id === args.software_id);
+      if (!item) throw new Error('no health record for software id');
+      return item;
     }
     if (name === 'list_dpg') {
       const d = await load('dpg-status.json');

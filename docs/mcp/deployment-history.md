@@ -106,6 +106,31 @@ tool names and the 15 resource URIs. The Worker still runs the pre-change source
 skipped, but the refactor preserved behaviour, so this is a source-level lag rather than a capability
 gap. The next Worker deploy will remove it; re-run this check afterwards.
 
+## Source change not yet deployed: unknown ids, 2026-12-09
+
+`get_health` with an unknown `software_id` and `get_research` with an unknown `id` returned
+`structuredContent: null` with `isError: false`. The MCP `CallToolResult` schema requires
+`structuredContent` to be an object, so SDK-based clients reject the whole response instead of passing
+it to the model. Claude Code reported `expected record, received null` against the live Worker. The
+behaviour predates the refactor: the Worker at `bb1d8a4` had it, and the refactor preserved it.
+
+Fixed in `workers/occ-mcp/src/service.js`: both calls now return an in-band error (`unknown research
+id`, `no health record for software id`), like the other `get_*` tools. The parity test has two new
+error cases (37 calls) and asserts that every successful result's `structuredContent` is an object.
+
+This changes what the endpoint does, and the Worker has not been redeployed, so the live server still
+returns `null` for these two calls. The discovery card does not change, and the server version stays
+0.3.0, so nothing published claims the fix is live. `check_live.py` reports the lag as warnings:
+
+```text
+WARNING: get_health with an unknown id is not an in-band error: the Worker predates the unknown-id fix (redeploy)
+WARNING: get_research with an unknown id is not an in-band error: the Worker predates the unknown-id fix (redeploy)
+Live check passed.
+```
+
+After the redeploy, re-run the check. Both warnings should disappear; then change that `warn` to
+`expect` in `tools/check_live.py` so a regression fails.
+
 ## Preserved historical facts
 
 - The published discovery manifest at `bb1d8a4` declared version 0.3.0 and 19 tools, with no resource
