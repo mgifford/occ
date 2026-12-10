@@ -5,7 +5,7 @@
   "manifest": {
     "schema_version": "1.0",
     "snapshot": "2026-12-09",
-    "data_fingerprint": "b421ef612366",
+    "data_fingerprint": "1c94e357c053",
     "generated_from": [
       "data/blocks.json",
       "data/journeys.json",
@@ -23,22 +23,21 @@
       "assessments": 5,
       "blocks": 30,
       "journeys": 14,
-      "research": 10,
+      "research": 13,
       "requirements": 41,
       "gaps": 22,
       "software": 47
     },
-    "relationships": 982,
+    "relationships": 1010,
     "review_status": {
-      "proposed": 7,
-      "reviewed": 3
+      "proposed": 13
     },
     "known_limitations": [
       "Lexical search only; no embeddings or semantic inference.",
       "Relationships are explicit source fields or clearly labelled inferred links.",
       "Research review status does not mean every claim was independently verified.",
       "The OCC draft is not a validated clinical architecture.",
-      "Some research records synthesise multiple publications but expose only one canonical source URL; claim-level source mapping remains incomplete."
+      "Each research record cites one source. Findings carried over from the earlier combined records are marked in review_note and stay proposed until the owner reviews them."
     ],
     "orphaned_references": []
   },

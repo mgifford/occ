@@ -11,6 +11,8 @@
     "organization": {"type": "string"},
     "url": {"type": "string", "format": "uri"},
     "doi": {"type": ["string", "null"]},
+    "pmid": {"type": ["string", "null"], "pattern": "^[0-9]+$"},
+    "pmcid": {"type": ["string", "null"], "pattern": "^PMC[0-9]+$"},
     "methodology": {"type": "string"},
     "geography": {"type": "string"},
     "population": {"type": "string"},
@@ -24,7 +26,24 @@
     "requirements": {"type": "array", "items": {"type": "string"}},
     "gaps": {"type": "array", "items": {"type": "string"}},
     "review_status": {"enum": ["proposed", "reviewed"]},
-    "verified_at": {"type": "string", "format": "date"}
+    "reviewed_by": {"type": ["string", "null"]},
+    "review_note": {"type": ["string", "null"]},
+    "retrieval": {"enum": ["read", "abstract-only", "blocked", "not-attempted"]},
+    "verified_at": {"type": ["string", "null"], "format": "date"},
+    "assisted_by": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["tool", "model", "role", "at"],
+        "properties": {
+          "tool": {"type": "string", "minLength": 1},
+          "model": {"type": "string", "minLength": 1},
+          "role": {"type": "string", "minLength": 1},
+          "at": {"type": "string", "format": "date"}
+        },
+        "additionalProperties": false
+      }
+    }
   },
   "additionalProperties": false
 }

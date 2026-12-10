@@ -30,7 +30,7 @@
     "software": 47,
     "assessments": 5,
     "requirements": 41,
-    "research": 10
+    "research": 13
   },
   "blocks": [
     {
@@ -2153,7 +2153,7 @@
   "research": [
     {
       "id": "patient-information-continuity",
-      "title": "Building people-centred digital health systems: Lessons from PaRIS",
+      "title": "Building people-centred digital health systems",
       "published": "2026-03-25",
       "authors": "OECD",
       "organization": "OECD",
@@ -2164,9 +2164,6 @@
       "findings": [
         "Patients who report repeating previously supplied medical information also report poorer person-centred care, experienced quality and trust.",
         "The finding is an association, not a causal estimate."
-      ],
-      "quantitative": [
-        "Reported differences of about 20 percentage points in person-centred care and 15 percentage points in quality and trust. These figures were not independently verified in this review and must not be reproduced without checking the source definitions and denominators."
       ],
       "limitations": [
         "Observational association.",
@@ -2197,7 +2194,17 @@
         "G18"
       ],
       "review_status": "proposed",
-      "verified_at": "2026-12-04"
+      "verified_at": null,
+      "doi": "10.1787/a1df0046-en",
+      "retrieval": "blocked",
+      "assisted_by": [
+        {
+          "tool": "DeepSeek Harness",
+          "model": "deepseek-flash",
+          "role": "citation check, record split and provenance",
+          "at": "2026-12-10"
+        }
+      ]
     },
     {
       "id": "patient-portal-fragmentation",
@@ -2213,12 +2220,6 @@
         "Most adults were offered and accessed a portal, but many hold records with several organisations.",
         "Few use an application that combines records across portals.",
         "Proxy access more than doubled between 2020 and 2024."
-      ],
-      "quantitative": [
-        "65% were offered and accessed a portal.",
-        "59% had multiple portals or online records.",
-        "7% used an app to combine records.",
-        "Proxy access rose from 24% (2020) to 51% (2024)."
       ],
       "limitations": [
         "Self-reported US survey.",
@@ -2247,8 +2248,18 @@
       "gaps": [
         "G18"
       ],
-      "review_status": "reviewed",
-      "verified_at": "2026-12-04"
+      "review_status": "proposed",
+      "verified_at": "2026-12-10",
+      "doi": null,
+      "retrieval": "read",
+      "assisted_by": [
+        {
+          "tool": "DeepSeek Harness",
+          "model": "deepseek-flash",
+          "role": "citation check, record split and provenance",
+          "at": "2026-12-10"
+        }
+      ]
     },
     {
       "id": "patient-record-correction",
@@ -2263,9 +2274,6 @@
       "findings": [
         "Some patients who read notes report perceived mistakes, including serious ones.",
         "Patients can identify errors that clinicians and institutions need to review."
-      ],
-      "quantitative": [
-        "About 21% of respondents reported a perceived mistake; about 42% of those considered it serious. These are patient-reported figures and were not independently verified here."
       ],
       "limitations": [
         "Patient-reported perceived errors, not confirmed clinical errors.",
@@ -2294,12 +2302,23 @@
         "G19"
       ],
       "review_status": "proposed",
-      "verified_at": "2026-12-04"
+      "verified_at": "2026-12-10",
+      "doi": "10.1001/jamanetworkopen.2020.5867",
+      "pmid": "32515797",
+      "retrieval": "abstract-only",
+      "assisted_by": [
+        {
+          "tool": "DeepSeek Harness",
+          "model": "deepseek-flash",
+          "role": "citation check, record split and provenance",
+          "at": "2026-12-10"
+        }
+      ]
     },
     {
       "id": "closed-loop-clinical-care",
       "title": "Test result communication and diagnostic safety",
-      "published": "2024",
+      "published": "unknown",
       "authors": "AHRQ",
       "organization": "US Agency for Healthcare Research and Quality",
       "url": "https://www.ahrq.gov/diagnostic-safety/resources/issue-briefs/dxsafety-test-result-communication4.html",
@@ -2310,7 +2329,6 @@
         "Results can be delayed, lost or misunderstood even within integrated records.",
         "Availability of a result does not establish that a clinician reviewed it or that follow-up happened."
       ],
-      "quantitative": [],
       "limitations": [
         "Synthesis, not a single controlled study.",
         "Health-system context varies."
@@ -2338,14 +2356,24 @@
         "G16"
       ],
       "review_status": "proposed",
-      "verified_at": "2026-12-04"
+      "verified_at": null,
+      "doi": null,
+      "retrieval": "blocked",
+      "assisted_by": [
+        {
+          "tool": "DeepSeek Harness",
+          "model": "deepseek-flash",
+          "role": "citation check, record split and provenance",
+          "at": "2026-12-10"
+        }
+      ]
     },
     {
       "id": "caregiver-delegation",
-      "title": "Caregiver proxy access and shared credentials",
+      "title": "Patient portal access for caregivers of adult and geriatric patients: reframing the ethics of digital patient communication",
       "published": "2023",
-      "authors": "Ganta, Appel and Genes; Latulipe et al.",
-      "organization": "Journal of Medical Ethics; JMIR",
+      "authors": "Ganta, Appel and Genes",
+      "organization": "Journal of Medical Ethics",
       "url": "https://pubmed.ncbi.nlm.nih.gov/35437282/",
       "methodology": "Ethical analysis and qualitative interviews",
       "geography": "United States",
@@ -2353,9 +2381,6 @@
       "findings": [
         "Caregivers need access, but sharing the patient's credentials creates privacy and confidentiality risks.",
         "Separate proxy accounts with scoped permissions are preferable."
-      ],
-      "quantitative": [
-        "The qualitative study interviewed 10 older adults; it is not a population estimate."
       ],
       "limitations": [
         "Small qualitative sample and normative analysis.",
@@ -2383,15 +2408,26 @@
       "gaps": [
         "G17"
       ],
-      "review_status": "reviewed",
-      "verified_at": "2026-12-04"
+      "review_status": "proposed",
+      "verified_at": "2026-12-10",
+      "doi": "10.1136/medethics-2021-107759",
+      "pmid": "35437282",
+      "retrieval": "abstract-only",
+      "assisted_by": [
+        {
+          "tool": "DeepSeek Harness",
+          "model": "deepseek-flash",
+          "role": "citation check, provenance fields and record correction",
+          "at": "2026-12-10"
+        }
+      ]
     },
     {
       "id": "digital-health-inclusion",
       "title": "Inclusive digital healthcare and accessible telehealth",
-      "published": "2023-2024",
-      "authors": "NHS England; ITU-T; Nature Digital Medicine",
-      "organization": "NHS England, ITU-T and peer-reviewed research",
+      "published": "unknown",
+      "authors": "NHS England",
+      "organization": "NHS England",
       "url": "https://www.england.nhs.uk/long-read/inclusive-digital-healthcare-a-framework-for-nhs-action-on-digital-inclusion/",
       "methodology": "Policy framework, international standard and review",
       "geography": "United Kingdom and international",
@@ -2400,7 +2436,6 @@
         "Digital participation depends on devices, connectivity, affordability, skills, language, trust and human support.",
         "Accessibility applies to the whole service, including authentication, documents and communication."
       ],
-      "quantitative": [],
       "limitations": [
         "Frameworks and standards, not outcome trials.",
         "Country contexts differ."
@@ -2429,14 +2464,24 @@
         "G18"
       ],
       "review_status": "proposed",
-      "verified_at": "2026-12-04"
+      "verified_at": null,
+      "doi": null,
+      "retrieval": "blocked",
+      "assisted_by": [
+        {
+          "tool": "DeepSeek Harness",
+          "model": "deepseek-flash",
+          "role": "citation check, record split and provenance",
+          "at": "2026-12-10"
+        }
+      ]
     },
     {
       "id": "treatment-burden",
-      "title": "Burden of Treatment Theory and the Cumulative Complexity Model",
-      "published": "2014-2017",
-      "authors": "May et al.; Shippee et al.",
-      "organization": "BMC Medicine; Annals of Family Medicine",
+      "title": "Assessing the Burden of Treatment",
+      "published": "2017",
+      "authors": "Spencer-Bonilla, Quiñones and Montori",
+      "organization": "Journal of General Internal Medicine",
       "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5602768/",
       "methodology": "Theory and related empirical reviews",
       "geography": "High-income health systems, with wider applicability",
@@ -2445,7 +2490,6 @@
         "Healthcare imposes workload on patients and caregivers; capacity varies with health, disability, income and support.",
         "Adding digital tasks can increase burden rather than reduce it."
       ],
-      "quantitative": [],
       "limitations": [
         "Theories are not implementation trials.",
         "Workload measures vary."
@@ -2472,14 +2516,26 @@
       "gaps": [
         "G18"
       ],
-      "review_status": "reviewed",
-      "verified_at": "2026-12-04"
+      "review_status": "proposed",
+      "verified_at": "2026-12-10",
+      "doi": "10.1007/s11606-017-4117-8",
+      "pmid": "28699060",
+      "pmcid": "PMC5602768",
+      "retrieval": "abstract-only",
+      "assisted_by": [
+        {
+          "tool": "DeepSeek Harness",
+          "model": "deepseek-flash",
+          "role": "citation check, provenance fields and record correction",
+          "at": "2026-12-10"
+        }
+      ]
     },
     {
       "id": "catalonia-openehr-implementation",
-      "title": "A 25-Year Retrospective of Health IT Infrastructure Building: Catalonia",
+      "title": "A 25-Year Retrospective of Health IT Infrastructure Building: The Example of the Catalonia Region",
       "published": "2024",
-      "authors": "Catalonia health information programme",
+      "authors": "Piera-Jiménez et al.",
       "organization": "Journal of Medical Internet Research",
       "url": "https://www.jmir.org/2024/1/e58933/",
       "methodology": "Implementation retrospective and conference abstracts",
@@ -2488,9 +2544,6 @@
       "findings": [
         "A regional programme used open information models, phased implementation and institutional coordination to address fragmented systems.",
         "openEHR has been used for electronic patient-reported outcome measures."
-      ],
-      "quantitative": [
-        "Reported 789,294 questionnaires between November 2022 and October 2024, 42 validated questionnaires and a 78.5% completion rate. Definitions and population scope are not verified here."
       ],
       "limitations": [
         "Peer-reviewed retrospective plus limited conference abstracts.",
@@ -2518,26 +2571,38 @@
         "G20"
       ],
       "review_status": "proposed",
-      "verified_at": "2026-12-04"
+      "verified_at": "2026-12-10",
+      "doi": "10.2196/58933",
+      "pmid": "39556831",
+      "pmcid": "PMC11612585",
+      "retrieval": "read",
+      "assisted_by": [
+        {
+          "tool": "DeepSeek Harness",
+          "model": "deepseek-flash",
+          "role": "citation check, record split and provenance",
+          "at": "2026-12-10"
+        }
+      ]
     },
     {
       "id": "interoperability-outcomes",
-      "title": "Interoperability outcomes and the single-vendor counterexample",
-      "published": "2024-2025",
-      "authors": "Systematic review authors; Moran",
-      "organization": "Peer-reviewed reviews; Cowles Foundation working paper",
+      "title": "Costs of Technological Frictions: Evidence from EHR (Non-)Interoperability",
+      "published": "2025",
+      "authors": "Dix, Moran and Nguyen",
+      "organization": "Job market paper (Dix, Moran and Nguyen)",
       "url": "https://cowles.yale.edu/sites/default/files/2025-05/moran_jmp.pdf",
-      "methodology": "Systematic reviews and econometric working paper",
-      "geography": "Mostly United States and high-income systems",
-      "population": "Hospitals, emergency departments and inpatient care",
+      "methodology": "Event study of US hospital pairs that change EHR vendor",
+      "geography": "United States",
+      "population": "Patients transferred or referred between hospitals that change EHR vendor",
       "findings": [
         "Health information exchange benefits are conditional, inconsistent and sometimes inconclusive.",
         "Hospitals sharing a single EHR vendor may achieve coordination that independent systems find harder."
       ],
-      "quantitative": [],
       "limitations": [
         "Working paper not peer reviewed.",
-        "Outcome measures and contexts vary."
+        "Outcome measures and contexts vary.",
+        "One finding came from a systematic review that could not be identified; that source was dropped on 2026-12-10 and the finding is unsourced until the owner reviews it."
       ],
       "occ_relevance": [
         "Measure whether shared information is retrieved and used, not only transported.",
@@ -2562,23 +2627,32 @@
         "G03"
       ],
       "review_status": "proposed",
-      "verified_at": "2026-12-04"
+      "verified_at": "2026-12-10",
+      "doi": null,
+      "retrieval": "abstract-only",
+      "assisted_by": [
+        {
+          "tool": "DeepSeek Harness",
+          "model": "deepseek-flash",
+          "role": "citation check, record split and provenance",
+          "at": "2026-12-10"
+        }
+      ]
     },
     {
       "id": "indigenous-led-digital-health",
-      "title": "Indigenous-led virtual health services and data governance",
-      "published": "2024",
-      "authors": "Indigenous-led research team",
-      "organization": "BMC / PMC; GIDA; FNIGC",
+      "title": "Co-creating an Indigenous-led virtual health services model for Indigenous Australians living with chronic disease",
+      "published": "2025",
+      "authors": "Nasir, MacAskill, Leedie et al.",
+      "organization": "Australian Journal of Rural Health",
       "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11671847/",
       "methodology": "Co-creation and qualitative research; governance principles",
-      "geography": "Indigenous communities (context-specific)",
-      "population": "Indigenous patients, communities and health services",
+      "geography": "Queensland, Australia: regional, rural and remote communities served by Goondir Health Services, an Aboriginal Community Controlled Health Organisation",
+      "population": "14 Indigenous virtual health services consumers in Modified Monash Model 3-7 communities; the paper respectfully refers to Aboriginal and Torres Strait Islander peoples as Indigenous",
       "findings": [
         "Cultural relevance, community involvement, autonomy, trust and confidentiality shape whether virtual care works.",
         "Indigenous governance is not authority delegated by a national government."
       ],
-      "quantitative": [],
       "limitations": [
         "Community-specific; do not generalise across Nations.",
         "Governance principles are not a technical specification."
@@ -2607,7 +2681,185 @@
         "G05"
       ],
       "review_status": "proposed",
-      "verified_at": "2026-12-04"
+      "verified_at": "2026-12-10",
+      "doi": "10.1111/ajr.13206",
+      "pmid": "39686600",
+      "pmcid": "PMC11671847",
+      "retrieval": "read",
+      "assisted_by": [
+        {
+          "tool": "DeepSeek Harness",
+          "model": "deepseek-flash",
+          "role": "citation check, provenance fields and record correction",
+          "at": "2026-12-10"
+        }
+      ]
+    },
+    {
+      "id": "caregiver-proxy-older-adults",
+      "title": "Insights Into Older Adult Patient Concerns Around the Caregiver Proxy Portal Use: Qualitative Interview Study",
+      "published": "2018",
+      "authors": "Latulipe, Quandt, Melius et al.",
+      "organization": "Journal of Medical Internet Research",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/30389654/",
+      "doi": "10.2196/10524",
+      "pmid": "30389654",
+      "pmcid": "PMC6240158",
+      "methodology": "Semistructured interviews with thematic analysis",
+      "geography": "Not stated in the abstract",
+      "population": "10 older adult patients with chronic illness",
+      "findings": [
+        "Patients gave caregivers access by sharing their own portal credentials rather than by setting up an official proxy account.",
+        "Patients saw benefits in caregiver access but were uncomfortable about caregivers learning of stigmatised conditions, and about non-spouse caregivers seeing billing information.",
+        "Patients were not aware of everything a caregiver could see with their credentials."
+      ],
+      "limitations": [
+        "Small qualitative sample; not generalisable.",
+        "Reports perceptions, not measured disclosure."
+      ],
+      "occ_relevance": [
+        "Separate credentials and granular, revocable authority.",
+        "Do not assume all family relationships are safe.",
+        "Support children, adolescents and changing capacity."
+      ],
+      "counterevidence": [
+        "Some patients want a caregiver to see everything and may find granular controls burdensome."
+      ],
+      "journeys": [
+        "living-with-chronic-conditions",
+        "care-without-connectivity"
+      ],
+      "blocks": [
+        "govstack-consent",
+        "identity"
+      ],
+      "requirements": [
+        "OCC-PATIENT-R006"
+      ],
+      "gaps": [
+        "G17"
+      ],
+      "retrieval": "abstract-only",
+      "review_status": "proposed",
+      "verified_at": "2026-12-10",
+      "assisted_by": [
+        {
+          "tool": "DeepSeek Harness",
+          "model": "deepseek-flash",
+          "role": "citation check, record split and provenance",
+          "at": "2026-12-10"
+        }
+      ]
+    },
+    {
+      "id": "burden-of-treatment-theory",
+      "title": "Rethinking the patient: using Burden of Treatment Theory to understand the changing dynamics of illness",
+      "published": "2014",
+      "authors": "May, Eton, Boehmer et al.",
+      "organization": "BMC Health Services Research",
+      "url": "https://doi.org/10.1186/1472-6963-14-281",
+      "doi": "10.1186/1472-6963-14-281",
+      "pmid": "24969758",
+      "pmcid": "PMC4080515",
+      "methodology": "Conceptual model paper",
+      "geography": "Not applicable; conceptual argument",
+      "population": "People with long-term conditions and their social networks",
+      "findings": [
+        "Health services increasingly delegate routine management work to patients and their social networks.",
+        "Burden of Treatment Theory treats that work as a demand on patient capacity, shaped by social and clinical context."
+      ],
+      "limitations": [
+        "A conceptual model paper, not an empirical study.",
+        "The abstract does not quantify burden for any population."
+      ],
+      "occ_relevance": [
+        "Measure burden before and after implementation.",
+        "Do not transfer institutional work to patients.",
+        "Provide assisted alternatives."
+      ],
+      "counterevidence": [
+        "The model is conceptual: the paper does not report a trial showing that reducing treatment burden improves outcomes."
+      ],
+      "journeys": [
+        "living-with-chronic-conditions",
+        "managing-a-referral"
+      ],
+      "blocks": [
+        "workspace",
+        "exchange"
+      ],
+      "requirements": [
+        "OCC-PATIENT-R002"
+      ],
+      "gaps": [
+        "G18"
+      ],
+      "retrieval": "abstract-only",
+      "review_status": "proposed",
+      "verified_at": "2026-12-10",
+      "assisted_by": [
+        {
+          "tool": "DeepSeek Harness",
+          "model": "deepseek-flash",
+          "role": "citation check, record split and provenance",
+          "at": "2026-12-10"
+        }
+      ]
+    },
+    {
+      "id": "cumulative-complexity-model",
+      "title": "Cumulative complexity: a functional, patient-centered model of patient complexity can improve research and practice",
+      "published": "2012",
+      "authors": "Shippee, Shah, May and Mair",
+      "organization": "Journal of Clinical Epidemiology",
+      "url": "https://doi.org/10.1016/j.jclinepi.2012.05.005",
+      "doi": "10.1016/j.jclinepi.2012.05.005",
+      "pmid": "22910536",
+      "pmcid": null,
+      "methodology": "Narrative literature review constructing a conceptual model",
+      "geography": "Not applicable; conceptual model",
+      "population": "Patients with complex care needs",
+      "findings": [
+        "Patient complexity reflects the balance between the workload of demands and the patient's capacity to address them.",
+        "Clinical and social factors accumulate and interact over time, so complexity is not a single condition count."
+      ],
+      "limitations": [
+        "A conceptual model developed through a narrative review.",
+        "The abstract reports no empirical estimate."
+      ],
+      "occ_relevance": [
+        "Measure burden before and after implementation.",
+        "Do not transfer institutional work to patients.",
+        "Provide assisted alternatives."
+      ],
+      "counterevidence": [
+        "A narrative synthesis, not an empirical test; the abstract reports no outcome estimate."
+      ],
+      "journeys": [
+        "living-with-chronic-conditions",
+        "managing-a-referral"
+      ],
+      "blocks": [
+        "workspace",
+        "exchange"
+      ],
+      "requirements": [
+        "OCC-PATIENT-R002"
+      ],
+      "gaps": [
+        "G18"
+      ],
+      "retrieval": "abstract-only",
+      "review_status": "proposed",
+      "verified_at": "2026-12-10",
+      "assisted_by": [
+        {
+          "tool": "DeepSeek Harness",
+          "model": "deepseek-flash",
+          "role": "citation check, record split and provenance",
+          "at": "2026-12-10"
+        }
+      ]
     }
   ],
   "assessments": [
@@ -3521,9 +3773,9 @@
       "licensing": {
         "classification": "open-source",
         "spdx_expression": "GPL-3.0",
-        "licence_url": "https://github.com/datashield/dsBase",
+        "licence_url": "https://github.com/datashield/dsBase/blob/HEAD/LICENSE.md",
         "applies_to": "upstream project",
-        "verified_at": "2026-12-04",
+        "verified_at": "2026-12-10",
         "limitations": []
       },
       "governance": {
@@ -3564,7 +3816,6 @@
         "status": "pending",
         "reviewed_at": "2026-12-04",
         "limitations": [
-          "Licence not verified from an upstream licence file at snapshot.",
           "OCC conformance has not been evaluated."
         ]
       }
@@ -4685,9 +4936,9 @@
       "licensing": {
         "classification": "open-source",
         "spdx_expression": "LGPL-3.0",
-        "licence_url": "https://github.com/iHRIS/iHRIS",
+        "licence_url": "https://github.com/iHRIS/iHRIS/blob/HEAD/LICENSE",
         "applies_to": "upstream project",
-        "verified_at": "2026-12-04",
+        "verified_at": "2026-12-10",
         "limitations": []
       },
       "governance": {
@@ -4728,7 +4979,6 @@
         "status": "pending",
         "reviewed_at": "2026-12-04",
         "limitations": [
-          "Licence not verified from an upstream licence file at snapshot.",
           "OCC conformance has not been evaluated."
         ]
       },
@@ -5618,9 +5868,9 @@
       "licensing": {
         "classification": "open-source",
         "spdx_expression": "Apache-2.0",
-        "licence_url": "https://github.com/ohs-foundation/ohs-player",
+        "licence_url": "https://github.com/ohs-foundation/ohs-player/blob/HEAD/LICENSE",
         "applies_to": "upstream project",
-        "verified_at": "2026-12-04",
+        "verified_at": "2026-12-10",
         "limitations": []
       },
       "governance": {
@@ -5665,7 +5915,6 @@
         "status": "pending",
         "reviewed_at": "2026-12-04",
         "limitations": [
-          "Licence not verified from an upstream licence file at snapshot.",
           "The Apache-2.0 expression was recorded for ohs-player. GitHub detects Apache-2.0 for the three reference apps (client app, web portal, backend); their licence files were not read.",
           "OCC conformance has not been evaluated."
         ]
@@ -6171,9 +6420,9 @@
       "licensing": {
         "classification": "open-source",
         "spdx_expression": "Apache-2.0",
-        "licence_url": "https://github.com/openFHIR/openfhir",
+        "licence_url": "https://github.com/openFHIR/openfhir/blob/HEAD/LICENSE",
         "applies_to": "upstream project",
-        "verified_at": "2026-12-04",
+        "verified_at": "2026-12-10",
         "limitations": []
       },
       "governance": {
@@ -6221,7 +6470,6 @@
         "status": "pending",
         "reviewed_at": "2026-12-04",
         "limitations": [
-          "Licence not verified from an upstream licence file at snapshot.",
           "OCC conformance has not been evaluated."
         ]
       },

@@ -53,8 +53,8 @@ the applicable edition before procurement.
   It does not provide clinical semantics, FHIR profile validation or consent logic. Its operational
   burden is the main risk for a small health programme.
 - **OpenHIE/OpenHIM** is health-oriented: an interoperability layer with routing and mediators
-  ([design overview](http://openhim.org/docs/dev-guide/design-overview/),
-  [OpenHIE interoperability layer](https://wiki.ohie.org/exportword?pageId=9437201)). It can validate
+  ([design overview](https://openhim.org/docs/dev-guide/design-overview/),
+  [OpenHIE interoperability layer](https://wiki.ohie.org/spaces/CP/pages/9437201/Interoperability+Layer+Community)). It can validate
   and transform, but semantic validation is still an implementation responsibility.
 - **API gateways and brokers** solve transport and access control inside an organisation. Neither
   establishes trust between independent organisations, and a broker is not an information mediator.
@@ -85,6 +85,6 @@ the applicable edition before procurement.
 
 - [X-Road central server architecture](https://docs.x-road.global/7.6.5/Architecture/arc-cs_x-road_central_server_architecture.html)
 - [X-Road security server architecture](https://docs.x-road.global/7.3.2/Architecture/arc-ss_x-road_security_server_architecture.html)
-- [OpenHIM design overview](http://openhim.org/docs/dev-guide/design-overview/)
-- [OpenHIE interoperability layer](https://wiki.ohie.org/exportword?pageId=9437201)
+- [OpenHIM design overview](https://openhim.org/docs/dev-guide/design-overview/)
+- [OpenHIE interoperability layer](https://wiki.ohie.org/spaces/CP/pages/9437201/Interoperability+Layer+Community)
 - [X-Road documentation](https://docs.x-road.global)

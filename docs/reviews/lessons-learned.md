@@ -1,6 +1,6 @@
 # Lessons learned: December 2026 cycle
 
-Status: retrospective, 2026-12-07. This records project lessons, not validated findings about OCC.
+Status: retrospective, 2026-12-07; a research-source entry was added 2026-12-10. This records project lessons, not validated findings about OCC.
 
 ## What worked
 
@@ -78,6 +78,24 @@ made the diff large. Keep data model, visual component and research batches sepa
 First-use acronym expansion improves comprehension, but automatic text replacement needs exclusions for
 links, code, tags, SVG and existing expansions. The glossary is the authority; the page treatment is a
 convenience.
+
+### Research sources can look reviewed (2026-12-10)
+
+Five research records merged several papers under one `url`, one `authors` line and one year, so a
+citation could be wrong while the record still read as reviewed. One identifier resolved to a different
+paper than the authors named. An Indigenous record credited an anonymous "team", the wrong year and no
+country. A caregiver record dated a 2018 study to 2023. All ten records shared one `verified_at` date
+although two of the pages had returned bot challenges.
+
+The cause was procedural, not technical. Nothing required one record to mean one source, nothing
+required an identifier, and `verified_at` recorded when a record was edited rather than when a source
+was read. A validator cannot supply a missing read; a plausible citation can survive every automated
+check.
+
+What changed: one source per record; `pmid`, `pmcid`, `retrieval` and a nullable `verified_at` in the
+schema; figures published only for reviewed records; `tools/check_citations.py` for identifier-backed
+checks; and the seven-step research checklist in `GOVERNANCE.md`, `CONTRIBUTING.md` and
+`docs/data-format.md`. A blocked page is recorded as blocked, without a verified date.
 
 ## Practices to keep
 
