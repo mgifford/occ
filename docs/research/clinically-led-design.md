@@ -36,8 +36,8 @@ resulting record is less complete and less trustworthy for the next clinician an
   ([Cureus review, PMC12431931](https://pmc.ncbi.nlm.nih.gov/articles/PMC12431931/))
 - Handover guidance describes the risk directly: if the next clinician does not receive the right
   observations, medicines, results or follow-up actions, care can be missed; safe handover combines
-  preparation, identification, structured communication, active listening and documentation. This is
-  practitioner guidance, not a controlled study.
+  preparation, identification, structured communication, active listening and documentation. This is a
+  training vendor's blog and practitioner guidance, not a controlled study or independent evidence.
   ([Clinical handover overview](https://australiancompliancetraining.com/blogs/news/clinical-handover-communication-risks))
 - The UK Code of Conduct for data-driven health and care technology sets out twelve areas including
   clinical safety, usability and accessibility, data protection, interoperability and open standards, and
@@ -46,11 +46,12 @@ resulting record is less complete and less trustworthy for the next clinician an
   ([GOV.UK code of conduct](https://www.gov.uk/government/publications/code-of-conduct-for-data-driven-health-and-care-technology/initial-code-of-conduct-for-data-driven-health-and-care-technology))
 - Patient-centred design principles — trust, inclusion, control, plain language, standard patterns and
   attention to detail — are useful for the recording experience. They do not transfer clinical
-  accountability to patients or replace clinical safety review.
+  accountability to patients or replace clinical safety review. This is a software vendor's blog, listed
+  as practitioner material, not independent evidence.
   ([Medidata, 10 principles](https://www.medidata.com/en/life-science-resources/medidata-blog/10-principles-of-patient-centered-design/))
 - Clinical evidence expectations depend on intended use and risk. A software function that informs care can
-  be a medical device; "it is only software" is not an evidence strategy. This is practitioner guidance,
-  not regulatory advice.
+  be a medical device; "it is only software" is not an evidence strategy. This is a consultancy's guidance,
+  not independent evidence or regulatory advice.
   ([4BetterDevices, clinical evidence](https://4betterdevices.com/guidances/clinical-evidence-part-i))
 - Secondary explainers on clinical data quality are widely available, but definitions vary. This note uses
   fitness for purpose rather than treating one vendor's score as truth.
