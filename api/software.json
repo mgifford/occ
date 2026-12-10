@@ -745,9 +745,9 @@
       "licensing": {
         "classification": "open-source",
         "spdx_expression": "GPL-3.0",
-        "licence_url": "https://github.com/datashield/dsBase",
+        "licence_url": "https://github.com/datashield/dsBase/blob/HEAD/LICENSE.md",
         "applies_to": "upstream project",
-        "verified_at": "2026-12-04",
+        "verified_at": "2026-12-10",
         "limitations": []
       },
       "governance": {
@@ -788,7 +788,6 @@
         "status": "pending",
         "reviewed_at": "2026-12-04",
         "limitations": [
-          "Licence not verified from an upstream licence file at snapshot.",
           "OCC conformance has not been evaluated."
         ]
       }
@@ -1909,9 +1908,9 @@
       "licensing": {
         "classification": "open-source",
         "spdx_expression": "LGPL-3.0",
-        "licence_url": "https://github.com/iHRIS/iHRIS",
+        "licence_url": "https://github.com/iHRIS/iHRIS/blob/HEAD/LICENSE",
         "applies_to": "upstream project",
-        "verified_at": "2026-12-04",
+        "verified_at": "2026-12-10",
         "limitations": []
       },
       "governance": {
@@ -1952,7 +1951,6 @@
         "status": "pending",
         "reviewed_at": "2026-12-04",
         "limitations": [
-          "Licence not verified from an upstream licence file at snapshot.",
           "OCC conformance has not been evaluated."
         ]
       },
@@ -2842,9 +2840,9 @@
       "licensing": {
         "classification": "open-source",
         "spdx_expression": "Apache-2.0",
-        "licence_url": "https://github.com/ohs-foundation/ohs-player",
+        "licence_url": "https://github.com/ohs-foundation/ohs-player/blob/HEAD/LICENSE",
         "applies_to": "upstream project",
-        "verified_at": "2026-12-04",
+        "verified_at": "2026-12-10",
         "limitations": []
       },
       "governance": {
@@ -2889,7 +2887,6 @@
         "status": "pending",
         "reviewed_at": "2026-12-04",
         "limitations": [
-          "Licence not verified from an upstream licence file at snapshot.",
           "The Apache-2.0 expression was recorded for ohs-player. GitHub detects Apache-2.0 for the three reference apps (client app, web portal, backend); their licence files were not read.",
           "OCC conformance has not been evaluated."
         ]
@@ -3395,9 +3392,9 @@
       "licensing": {
         "classification": "open-source",
         "spdx_expression": "Apache-2.0",
-        "licence_url": "https://github.com/openFHIR/openfhir",
+        "licence_url": "https://github.com/openFHIR/openfhir/blob/HEAD/LICENSE",
         "applies_to": "upstream project",
-        "verified_at": "2026-12-04",
+        "verified_at": "2026-12-10",
         "limitations": []
       },
       "governance": {
@@ -3445,7 +3442,6 @@
         "status": "pending",
         "reviewed_at": "2026-12-04",
         "limitations": [
-          "Licence not verified from an upstream licence file at snapshot.",
           "OCC conformance has not been evaluated."
         ]
       },

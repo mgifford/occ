@@ -1557,16 +1557,6 @@
       "id": "limitation:datashield:1",
       "collection": "limitations",
       "key": "1",
-      "title": "Licence not verified from an upstream licence file at snapshot.",
-      "url": "software.html#datashield",
-      "fields": {
-        "text": "Licence not verified from an upstream licence file at snapshot."
-      }
-    },
-    {
-      "id": "limitation:datashield:2",
-      "collection": "limitations",
-      "key": "2",
       "title": "OCC conformance has not been evaluated.",
       "url": "software.html#datashield",
       "fields": {
@@ -1837,16 +1827,6 @@
       "id": "limitation:ihris:1",
       "collection": "limitations",
       "key": "1",
-      "title": "Licence not verified from an upstream licence file at snapshot.",
-      "url": "software.html#ihris",
-      "fields": {
-        "text": "Licence not verified from an upstream licence file at snapshot."
-      }
-    },
-    {
-      "id": "limitation:ihris:2",
-      "collection": "limitations",
-      "key": "2",
       "title": "OCC conformance has not been evaluated.",
       "url": "software.html#ihris",
       "fields": {
@@ -2027,16 +2007,6 @@
       "id": "limitation:ohs-player:1",
       "collection": "limitations",
       "key": "1",
-      "title": "Licence not verified from an upstream licence file at snapshot.",
-      "url": "software.html#ohs-player",
-      "fields": {
-        "text": "Licence not verified from an upstream licence file at snapshot."
-      }
-    },
-    {
-      "id": "limitation:ohs-player:2",
-      "collection": "limitations",
-      "key": "2",
       "title": "The Apache-2.0 expression was recorded for ohs-player. GitHub detects Apache-2.0 for the three reference apps (client app, web portal, backend); their licence files were not read.",
       "url": "software.html#ohs-player",
       "fields": {
@@ -2044,9 +2014,9 @@
       }
     },
     {
-      "id": "limitation:ohs-player:3",
+      "id": "limitation:ohs-player:2",
       "collection": "limitations",
-      "key": "3",
+      "key": "2",
       "title": "OCC conformance has not been evaluated.",
       "url": "software.html#ohs-player",
       "fields": {
@@ -2147,16 +2117,6 @@
       "id": "limitation:openfhir:1",
       "collection": "limitations",
       "key": "1",
-      "title": "Licence not verified from an upstream licence file at snapshot.",
-      "url": "software.html#openfhir",
-      "fields": {
-        "text": "Licence not verified from an upstream licence file at snapshot."
-      }
-    },
-    {
-      "id": "limitation:openfhir:2",
-      "collection": "limitations",
-      "key": "2",
       "title": "OCC conformance has not been evaluated.",
       "url": "software.html#openfhir",
       "fields": {
@@ -3915,8 +3875,8 @@
       "url": "software.html#datashield",
       "fields": {
         "summary": "Federated statistical analysis; complementary.",
-        "limitations": "Licence not verified from an upstream licence file at snapshot. OCC conformance has not been evaluated.",
-        "licensing": "open-source GPL-3.0 https://github.com/datashield/dsBase upstream project 2026-12-04 ",
+        "limitations": "OCC conformance has not been evaluated.",
+        "licensing": "open-source GPL-3.0 https://github.com/datashield/dsBase/blob/HEAD/LICENSE.md upstream project 2026-12-10 ",
         "kind": "analysis-tool",
         "repositories": "https://github.com/datashield/dsBase primary-source",
         "sources": "https://datashield.org/ candidate-source https://github.com/datashield/dsBase upstream-repository",
@@ -4226,8 +4186,8 @@
       "url": "software.html#ihris",
       "fields": {
         "summary": "Health workforce software; complementary not equivalent.",
-        "limitations": "Licence not verified from an upstream licence file at snapshot. OCC conformance has not been evaluated.",
-        "licensing": "open-source LGPL-3.0 https://github.com/iHRIS/iHRIS upstream project 2026-12-04 ",
+        "limitations": "OCC conformance has not been evaluated.",
+        "licensing": "open-source LGPL-3.0 https://github.com/iHRIS/iHRIS/blob/HEAD/LICENSE upstream project 2026-12-10 ",
         "kind": "application",
         "repositories": "https://github.com/iHRIS/iHRIS primary-source",
         "sources": "https://globalcommunities.org/ihris/ candidate-source https://github.com/iHRIS/iHRIS upstream-repository",
@@ -4507,8 +4467,8 @@
       "url": "software.html#ohs-player",
       "fields": {
         "summary": "FHIR-oriented reference toolkit with offline capabilities; mappings and configuration work needed.",
-        "limitations": "Licence not verified from an upstream licence file at snapshot. The Apache-2.0 expression was recorded for ohs-player. GitHub detects Apache-2.0 for the three reference apps (client app, web portal, backend); their licence files were not read. OCC conformance has not been evaluated.",
-        "licensing": "open-source Apache-2.0 https://github.com/ohs-foundation/ohs-player upstream project 2026-12-04 ",
+        "limitations": "The Apache-2.0 expression was recorded for ohs-player. GitHub detects Apache-2.0 for the three reference apps (client app, web portal, backend); their licence files were not read. OCC conformance has not been evaluated.",
+        "licensing": "open-source Apache-2.0 https://github.com/ohs-foundation/ohs-player/blob/HEAD/LICENSE upstream project 2026-12-10 ",
         "kind": "application",
         "repositories": "https://github.com/ohs-foundation/ohs-player primary-source https://github.com/ohs-foundation/player-reference reference-client-app https://github.com/ohs-foundation/ohs-player-reference-web-portal reference-web-portal https://github.com/ohs-foundation/ohs-player-reference-backend reference-backend",
         "sources": "https://docs.ohs.foundation/ohs-player/architecture/ candidate-source https://github.com/ohs-foundation/ohs-player upstream-repository https://ohs.foundation/projects#toolkit foundation-project-list",
@@ -4638,8 +4598,8 @@
       "url": "software.html#openfhir",
       "fields": {
         "summary": "FHIRconnect transformation engine.",
-        "limitations": "Licence not verified from an upstream licence file at snapshot. OCC conformance has not been evaluated.",
-        "licensing": "open-source Apache-2.0 https://github.com/openFHIR/openfhir upstream project 2026-12-04 ",
+        "limitations": "OCC conformance has not been evaluated.",
+        "licensing": "open-source Apache-2.0 https://github.com/openFHIR/openfhir/blob/HEAD/LICENSE upstream project 2026-12-10 ",
         "standards": "HL7 FHIR https://hl7.org/fhir/  documented",
         "kind": "adapter",
         "repositories": "https://github.com/openFHIR/openfhir primary-source",
@@ -8033,12 +7993,6 @@
       "basis": "explicit"
     },
     {
-      "from": "limitation:datashield:2",
-      "to": "software:datashield",
-      "type": "limitation.of_software",
-      "basis": "explicit"
-    },
-    {
       "from": "limitation:dhis2:1",
       "to": "software:dhis2",
       "type": "limitation.of_software",
@@ -8201,12 +8155,6 @@
       "basis": "explicit"
     },
     {
-      "from": "limitation:ihris:2",
-      "to": "software:ihris",
-      "type": "limitation.of_software",
-      "basis": "explicit"
-    },
-    {
       "from": "limitation:joget:1",
       "to": "software:joget",
       "type": "limitation.of_software",
@@ -8321,12 +8269,6 @@
       "basis": "explicit"
     },
     {
-      "from": "limitation:ohs-player:3",
-      "to": "software:ohs-player",
-      "type": "limitation.of_software",
-      "basis": "explicit"
-    },
-    {
       "from": "limitation:open-concept-lab:1",
       "to": "software:open-concept-lab",
       "type": "limitation.of_software",
@@ -8382,12 +8324,6 @@
     },
     {
       "from": "limitation:openfhir:1",
-      "to": "software:openfhir",
-      "type": "limitation.of_software",
-      "basis": "explicit"
-    },
-    {
-      "from": "limitation:openfhir:2",
       "to": "software:openfhir",
       "type": "limitation.of_software",
       "basis": "explicit"
@@ -9660,12 +9596,6 @@
     },
     {
       "from": "software:datashield",
-      "to": "limitation:datashield:2",
-      "type": "software.has_limitation",
-      "basis": "explicit"
-    },
-    {
-      "from": "software:datashield",
       "to": "blocks:population",
       "type": "software.implements_block",
       "basis": "explicit"
@@ -10266,12 +10196,6 @@
     },
     {
       "from": "software:ihris",
-      "to": "limitation:ihris:2",
-      "type": "software.has_limitation",
-      "basis": "explicit"
-    },
-    {
-      "from": "software:ihris",
       "to": "blocks:facility",
       "type": "software.implements_block",
       "basis": "explicit"
@@ -10751,12 +10675,6 @@
     },
     {
       "from": "software:ohs-player",
-      "to": "limitation:ohs-player:3",
-      "type": "software.has_limitation",
-      "basis": "explicit"
-    },
-    {
-      "from": "software:ohs-player",
       "to": "ohs:ohs-player",
       "type": "software.has_ohs",
       "basis": "explicit"
@@ -11001,12 +10919,6 @@
     {
       "from": "software:openfhir",
       "to": "limitation:openfhir:1",
-      "type": "software.has_limitation",
-      "basis": "explicit"
-    },
-    {
-      "from": "software:openfhir",
-      "to": "limitation:openfhir:2",
       "type": "software.has_limitation",
       "basis": "explicit"
     },
