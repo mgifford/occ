@@ -15,7 +15,7 @@ improvements justified by what was measured.
 
 | Repository | Revision | Note |
 |---|---|---|
-| OCC | `bb1d8a4f83500dc71c8f898d3cdf0198bd002247` | last merged commit; this work is uncommitted working-tree change |
+| OCC | `bb1d8a4f83500dc71c8f898d3cdf0198bd002247` | revision this work started from; the work later merged as PR #116 (`740065e`) |
 | OLN | `154393137eed4ae8f96eb2f754f55bef9a4433c7` | plus uncommitted work; read only, nothing written |
 | MCP Dojo | `595d0c88f77e027da1ca1b53734164c775d72189` | 2026-10-08; read-only snapshot extracted outside the repository from the GitHub codeload archive, not committed |
 | Research Archive Template | `540083ad27bf6714876650100b4e146f596f823e` | via OLN's register, not read first-hand |
@@ -235,7 +235,10 @@ fields.
 
 - One model, one run per cell, one day; no model comparison; grading is mechanical plus an AI reading.
 - Level 8 human/domain-expert review has not happened.
-- The contract change is uncommitted and undeployed; the published card and deployment lag the source.
+- The contract change is merged and the card is published, but the Worker has not been redeployed, so it
+  runs the pre-change source. A later source fix (unknown ids in `get_health` and `get_research`, see
+  `docs/mcp/deployment-history.md`) does change behaviour and is not deployed either; `check_live.py`
+  warns until it is.
 - The local server now needs Node 20+.
 - The parity test covers the cases it contains, not the whole surface.
 - No MCP Dojo app, so no live HTTP inspection and no event-log recording.
@@ -284,7 +287,8 @@ note. Do not open anything upstream without Mike's approval.
 
 ## 21. Decisions requiring human review
 
-1. Whether to commit and redeploy the contract change, and in what order (deploy before the card).
+1. When to redeploy the Worker. The contract change is merged (PR #116) and the card is published; the
+   redeploy needs Cloudflare credentials, because the CI deploy step skips without them.
 2. Whether to fix the `collection:id` argument convention, result bounds, raw-payload exposure and
    argument-error messages; each needs a reviewed change and a redeploy.
 3. Whether to serve `initialize.instructions`; evidence does not support it yet.
@@ -303,11 +307,12 @@ Dan. Do not commit or publish it without Mike's decision.
 
 ## 23. Recommended next actions
 
-1. Review the diff, run the test table in section 9, then commit in two parts: contract + tests, then
-   documentation.
+1. Done: the test table in section 9 passed, the work merged as PR #116 (`740065e`), and Pages published
+   the card.
 2. Run the Worker deploy with Cloudflare credentials (the workflow skips without them) so the deployed
-   source matches the repository, then re-run `check_live.py`. The card is already published and the live
-   behaviour already matches it; this step removes the source-level lag, not a capability gap.
+   source matches the repository, then re-run `check_live.py`. The card is already published and matches
+   the live tools and resources. The deploy also ships the unknown-id fix, so the two `check_live.py`
+   warnings about it should disappear; then change that `warn` to `expect`.
 3. Open a small reviewed change for the identifier convention and result bounds, with the failure counts
    from this report as the before measurement.
 4. Fix the freshness inconsistency at the collector.
