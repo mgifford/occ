@@ -134,6 +134,12 @@ for (const record of data.research) {
   for (const fieldName of quality.research_required_fields || []) {
     if (!hasContent(record[fieldName])) failures.push(`research:${record.id}: missing ${fieldName}`);
   }
+  // verified_at is the date the source was actually read: a blocked source has none.
+  if (record.retrieval === 'blocked') {
+    if (hasContent(record.verified_at)) failures.push(`research:${record.id}: blocked source has verified_at`);
+  } else if (!hasContent(record.verified_at)) {
+    failures.push(`research:${record.id}: missing verified_at`);
+  }
 }
 
 for (const record of data.software) {
