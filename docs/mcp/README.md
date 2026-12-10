@@ -60,12 +60,30 @@ python3 tools/check.py                       # links, headings, alt text, covera
 python3 -m unittest discover -s tests/evidence -p 'test_*.py'
 node workers/occ-mcp/test.mjs                # Worker smoke test
 node tools/mcp_card.mjs --check              # discovery card matches the contract
-node tests/mcp/parity_test.mjs               # local stdio == Worker, 35 calls
+node tests/mcp/parity_test.mjs               # local stdio == Worker, 37 calls
 node tests/knowledge/search_test.mjs         # original retrieval regression
 node tests/knowledge/eval_test.mjs           # layered health cases + corpus invariants
 node tests/agent/shim_test.mjs               # evaluation shim guard (no model calls)
 python3 tools/check_live.py                  # deployed Worker vs static API and card
 ```
+
+### After a data refresh
+
+The 25 health cases in `tests/knowledge/eval.json` are pinned to the corpus snapshot they were written
+against (`2026-12-09`). Any refresh that changes `data/` dates, including the monthly snapshot PR and
+the batch v2 evidence refreshes, moves the snapshot, and `eval_test.mjs` then fails until the cases are
+re-pinned. That is deliberate: it makes someone confirm the expectations still hold. GitHub does not
+start workflows for a pull request opened with `GITHUB_TOKEN`, so the monthly bot PR will not show
+this failure; it would appear on `main` after the merge. Before merging a refresh:
+
+```sh
+python3 tools/build.py
+node tests/knowledge/eval_test.mjs           # fix or update every failure that is not the snapshot pin
+sed -i.bak 's/"snapshot": "2026-12-09"/"snapshot": "YYYY-MM-DD"/' tests/knowledge/eval.json && rm tests/knowledge/eval.json.bak
+node tests/knowledge/eval_test.mjs           # must pass; then update the date in this section
+```
+
+Use the new snapshot from `api/summary.json` (`manifest.snapshot`) for `YYYY-MM-DD`.
 
 The agent experiment is not part of CI: it needs a model, it is non-deterministic, and its raw runs are
 kept outside the public repository. See [evaluation-results.md](evaluation-results.md) for the method

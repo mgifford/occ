@@ -83,15 +83,16 @@ card omitted while claiming `resources: true`.
 same on-disk data, then deep-compares:
 
 - `initialize`, `tools/list`, `resources/list`, all 15 `resources/read`;
-- 35 tool calls including deliberate failures (unknown id, missing argument, wrong arity, unknown
-  tool);
+- 37 tool calls including deliberate failures (unknown id, missing argument, wrong arity, unknown
+  tool), and a check that every successful result's `structuredContent` is an object, as MCP
+  requires;
 - semantic guarantees that equality alone would miss: ranked search finds `software:open-policy-agent`
   for "policy-based authorization"; `get_software` returns the stored health record; `compare_software`
   reports licence, capabilities and technical coverage; an empty query returns zero results;
 - the card against the served tools and resources;
 - batch equivalence.
 
-It passes: 19 tools, 15 resources, 35 calls, 8 check groups. `workers/occ-mcp/test.mjs` and
+It passes: 19 tools, 15 resources, 37 calls, 8 check groups. `workers/occ-mcp/test.mjs` and
 `tests/knowledge/search_test.mjs` still pass unchanged, and CI runs all three plus the card check and
 the layered evaluation set.
 
@@ -109,6 +110,11 @@ repository card and the live server agree on version, the 19 tools and the 15 re
 deploy step was skipped for lack of credentials, so it still runs the pre-change source; the refactor
 preserved behaviour, so that is a source-level lag, not a capability gap. The dated record is in
 [`deployment-history.md`](deployment-history.md).
+
+One later source change does alter behaviour and is not deployed: `get_health` and `get_research` with
+an unknown id now return an in-band error instead of `structuredContent: null`, which MCP SDK clients
+reject. The card is unchanged, so it claims nothing new, and `check_live.py` warns until the Worker is
+redeployed. See the 2026-12-09 "unknown ids" entry in [`deployment-history.md`](deployment-history.md).
 
 Rule for any future change to the contract: **do not publish a capability the deployment does not
 serve.** The card is generated from the contract, so a contract change that alters behaviour requires a
