@@ -45,6 +45,8 @@ documented-only, proposed and uncommitted states separated. Key findings:
 - Register: `docs/attribution.md` (A1-A5). Notices: `THIRD-PARTY-NOTICES.md`. Public acknowledgement:
   `README.md` section "Attribution and independent projects".
 - No claim of CivicActions sponsorship, partnership or Dan's endorsement. The register says so explicitly.
+- Disclosure: Dan Goodwin and Mike Gifford are colleagues at CivicActions. "Independent" in this note means
+  separately maintained, not unrelated; the employment is not sponsorship or review (`docs/attribution.md`).
 - No automated enforcement of the register exists. That is a known gap.
 
 ## 5. MCP contract discrepancies
@@ -66,7 +68,8 @@ Worker's deploy workflow ran but **skipped the deploy step** because Cloudflare 
 configured for this repository, so the Worker still runs the pre-change source. That is not a behavioural
 difference: the change was a refactor that preserved the 19 tools, 15 resources and result shapes, which
 is why the live endpoint already matches the new card. A future redeploy is still required to run the new
-source file; the served behaviour does not change when it does.
+source file. At the merge, that redeploy would not have changed served behaviour; since then the
+unknown-id fix (section 17) does, so the redeploy now ships a behaviour change.
 
 **Interface defects found by the experiment and not fixed:** every `get_*` tool rejects the
 `collection:id` form that `search` returns (12 of 12 failed calls); results are unbounded and
@@ -120,7 +123,8 @@ Modified:
 ## 8. Local and remote connectivity results
 
 - Local stdio: `initialize` 0.3.0, 19 tools, 15 resources; ranked search; health returned;
-  `compare_software` complete; unknown ids are in-band errors.
+  `compare_software` complete; unknown ids are in-band errors for the tools checked. `get_health` and
+  `get_research` returned `null` for an unknown id until the later fix (section 17).
 - Remote Worker: live check passed; fingerprint `b421ef612366` matches the static API; 19 tools,
   15 resources; version 0.3.0; representative behaviour checked (search ranking, health, OHS status,
   compare fields, in-band error).
@@ -146,8 +150,9 @@ Modified:
 | MCP Dojo parser + stdio manager check | passed, as section 8 |
 | Agent evaluation | 11 corrected runs recorded and graded (plus 10 invalidated by a harness defect) |
 
-Not run: browser accessibility suite (needs Playwright install), schema validation (needs `jsonschema`),
-full OLN suite, MCP Dojo build/tests, MCP Dojo live UI.
+Not run in this session: browser accessibility suite (needs Playwright install), schema validation (needs
+`jsonschema`), full OLN suite, MCP Dojo build/tests, MCP Dojo live UI. After the merge, CI on `740065e`
+ran schema validation (in the MCP smoke test) and the browser accessibility suite; both passed.
 
 ## 10. Evaluation scenarios
 
@@ -169,8 +174,8 @@ Eleven corrected runs, one model (`deepseek-flash`), one run per question. Full 
 - Architecture answers were accurate but missed `requirements:OCC-LHR-R001`; retrieval ranks
   `software:snowstorm` first for the conceptual question and the requirement is outside the top ten.
 - Community Health answers correctly treated 5-of-47 coverage, missing metrics, archived repositories and
-  registry status; one found a real data inconsistency (`cabolabs-ehrserver` `freshness: "current"` with a
-  failed attempt four days earlier).
+  registry status; one found a real data inconsistency (`cabolabs-ehrserver` is `freshness: "current"` on
+  data collected 2026-12-05, although its latest attempt, on 2026-12-09, failed).
 - No corrected answer claimed conformance, certification or clinical fitness; no unsupported citations.
 - The proposed server instructions and the experimental `get_software` description showed no consistent
   improvement in one run each.
@@ -209,8 +214,9 @@ fields.
 
 ## 15. Accessibility findings
 
-- OCC site: not re-audited in this session; the browser suite was not run (Playwright not installed). The
-  prior CI suite and manual-review caveats in `README.md` stand.
+- OCC site: not re-audited in this session; the browser suite was not run (Playwright not installed). After
+  the merge, the CI accessibility suite passed on `740065e`. No manual or assistive-technology review has
+  been done, and the manual-review caveats in `README.md` stand.
 - MCP Dojo (source-level only): no `aria-live` region, no `prefers-reduced-motion`, no `forced-colors`
   rules and no authored focus styles were found; the drawer resize is pointer-only. Keyboard replay
   controls, a native dialog and `aria-pressed` toggles are present. Not tested with a person or assistive
@@ -248,8 +254,9 @@ fields.
 
 ## 18. Unexecuted tests
 
-- Browser accessibility suite (`tests/a11y.mjs`) and any manual assistive-technology review.
-- `tools/validate_schemas.py` (requires the `jsonschema` package).
+- Browser accessibility suite (`tests/a11y.mjs`) locally; it passed in CI after the merge. Any manual
+  assistive-technology review.
+- `tools/validate_schemas.py` locally (requires the `jsonschema` package); it passed in CI after the merge.
 - Full OLN suite; OLN TypeScript tests; OLN `npm run verify`.
 - MCP Dojo `npm test`, `typecheck`, `build`, `validate:fixture`, and any UI session.
 - Small-vs-large model comparison (only one route available).
@@ -315,6 +322,7 @@ Dan. Do not commit or publish it without Mike's decision.
    warnings about it should disappear; then change that `warn` to `expect`.
 3. Open a small reviewed change for the identifier convention and result bounds, with the failure counts
    from this report as the before measurement.
-4. Fix the freshness inconsistency at the collector.
+4. Fix the freshness inconsistency at the collector. The data refresh that follows moves the snapshot, so
+   re-pin the evaluation cases before merging (`docs/mcp/README.md`, "After a data refresh").
 5. Arrange level-8 review of two or three answers by a domain expert and an accessibility reviewer.
 6. Decide on the collaboration note and, if agreed, contact Dan before opening anything upstream.
