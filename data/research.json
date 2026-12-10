@@ -4,7 +4,7 @@
   "items": [
     {
       "id": "patient-information-continuity",
-      "title": "Building people-centred digital health systems: Lessons from PaRIS",
+      "title": "Building people-centred digital health systems",
       "published": "2026-03-25",
       "authors": "OECD",
       "organization": "OECD",
@@ -49,7 +49,7 @@
       "verified_at": null,
       "doi": "10.1787/a1df0046-en",
       "retrieval": "blocked",
-      "review_note": "The DOI resolves to the OECD publication and Crossref gives 2026-03-25, but the landing page returned HTTP 403 on 2026-12-10, so no abstract or figure could be read. The previously recorded percentage-point differences were removed: they were unverified and the record itself said they must not be reproduced. Findings are carried over unread.",
+      "review_note": "The DOI resolves to the OECD publication and Crossref gives 2026-03-25, but the landing page returned HTTP 403 on 2026-12-10, so no abstract or figure could be read. The subtitle recorded earlier could not be confirmed and was dropped. The previously recorded percentage-point differences were removed: they were unverified and the record itself said they must not be reproduced. Findings are carried over unread.",
       "assisted_by": [
         {
           "tool": "DeepSeek Harness",
@@ -236,7 +236,7 @@
     },
     {
       "id": "caregiver-delegation",
-      "title": "Patient portal access for caregivers of adult and geriatric patients",
+      "title": "Patient portal access for caregivers of adult and geriatric patients: reframing the ethics of digital patient communication",
       "published": "2023",
       "authors": "Ganta, Appel and Genes",
       "organization": "Journal of Medical Ethics",

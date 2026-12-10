@@ -3191,7 +3191,7 @@
       "id": "research:caregiver-delegation",
       "key": "caregiver-delegation",
       "collection": "research",
-      "title": "Patient portal access for caregivers of adult and geriatric patients",
+      "title": "Patient portal access for caregivers of adult and geriatric patients: reframing the ethics of digital patient communication",
       "url": "assurance.html#research-caregiver-delegation",
       "fields": {
         "findings": "Caregivers need access, but sharing the patient's credentials creates privacy and confidentiality risks. Separate proxy accounts with scoped permissions are preferable.",
@@ -3512,7 +3512,7 @@
       "id": "research:patient-information-continuity",
       "key": "patient-information-continuity",
       "collection": "research",
-      "title": "Building people-centred digital health systems: Lessons from PaRIS",
+      "title": "Building people-centred digital health systems",
       "url": "assurance.html#research-patient-information-continuity",
       "fields": {
         "findings": "Patients who report repeating previously supplied medical information also report poorer person-centred care, experienced quality and trust. The finding is an association, not a causal estimate.",

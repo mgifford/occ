@@ -2153,7 +2153,7 @@
   "research": [
     {
       "id": "patient-information-continuity",
-      "title": "Building people-centred digital health systems: Lessons from PaRIS",
+      "title": "Building people-centred digital health systems",
       "published": "2026-03-25",
       "authors": "OECD",
       "organization": "OECD",
@@ -2370,7 +2370,7 @@
     },
     {
       "id": "caregiver-delegation",
-      "title": "Patient portal access for caregivers of adult and geriatric patients",
+      "title": "Patient portal access for caregivers of adult and geriatric patients: reframing the ethics of digital patient communication",
       "published": "2023",
       "authors": "Ganta, Appel and Genes",
       "organization": "Journal of Medical Ethics",
