@@ -15,6 +15,8 @@ REQ_ID = re.compile(r'^OCC-[A-Z0-9-]+-R[0-9]{3}$')
 BLOCK_ORIGINS = {'govstack', 'who', 'openEHR', 'HL7', 'SNOMED CT', 'occ'}
 LICENCE_CLASSES = {'open-source', 'open-core', 'source-available', 'proprietary', 'unknown'}
 REVIEW_STATUS = {'pending', 'reviewed', 'rejected'}
+RESEARCH_REVIEW = {'proposed', 'reviewed'}
+RETRIEVAL = {'read', 'abstract-only', 'blocked', 'not-attempted'}
 KINDS = {'clinical-data-repository', 'fhir-server', 'terminology-service', 'identity-provider',
          'authorization-engine', 'application', 'server', 'library', 'adapter', 'tooling',
          'workflow-engine', 'ai-runtime', 'registry', 'analysis-tool', 'infrastructure',
@@ -77,6 +79,12 @@ def validate():
             errors.append(f'{s["id"]}: open-source without SPDX expression')
         if lic.get('classification') == 'open-source' and not lic.get('verified_at'):
             errors.append(f'{s["id"]}: open-source without verification date')
+        open_source_notes = [str(x).lower() for x in (lic.get('limitations') or [])]
+        open_source_notes += [str(x).lower() for x in (s.get('review', {}).get('limitations') or [])]
+        if lic.get('classification') == 'open-source' and any(
+                'licence not verified' in note or 'license not verified' in note
+                for note in open_source_notes):
+            errors.append(f'{s["id"]}: open-source licence has an unverified-licence limitation')
         if not URL.match(s.get('homepage', '')): errors.append(f'{s["id"]}: bad homepage')
         if s.get('review', {}).get('status') not in REVIEW_STATUS: errors.append(f'{s["id"]}: bad review status')
         if not s.get('implementations'): errors.append(f'{s["id"]}: no block mapping')
@@ -262,8 +270,30 @@ def validate():
         if r.get('id') in research_ids:
             errors.append(f'duplicate research id: {r["id"]}')
         research_ids.add(r.get('id'))
-        for key in ('title','authors','organization','methodology','geography','review_status','verified_at'):
+        for key in ('title','authors','organization','methodology','geography','review_status'):
             if not r.get(key): errors.append(f'research {r.get("id")}: missing {key}')
+        if r.get('review_status') not in RESEARCH_REVIEW:
+            errors.append(f'research {r["id"]}: bad review_status')
+        retrieval = r.get('retrieval')
+        if retrieval not in RETRIEVAL:
+            errors.append(f'research {r["id"]}: bad or missing retrieval {retrieval!r}')
+        if retrieval == 'blocked' and r.get('verified_at'):
+            errors.append(f'research {r["id"]}: a blocked source cannot have verified_at')
+        if retrieval in ('read', 'abstract-only') and not r.get('verified_at'):
+            errors.append(f'research {r["id"]}: a {retrieval} source needs verified_at')
+        if retrieval == 'not-attempted' and r.get('verified_at'):
+            errors.append(f'research {r["id"]}: not-attempted source cannot have verified_at')
+        if r.get('review_status') == 'reviewed':
+            if not r.get('reviewed_by'):
+                errors.append(f'research {r["id"]}: reviewed without reviewed_by')
+            if not r.get('review_note'):
+                errors.append(f'research {r["id"]}: reviewed without review_note')
+            if not any(r.get(k) for k in ('doi', 'pmid', 'pmcid')):
+                errors.append(f'research {r["id"]}: reviewed without an identifier')
+        if r.get('pmid') and not re.match(r'^[0-9]+$', str(r['pmid'])):
+            errors.append(f'research {r["id"]}: bad pmid')
+        if r.get('pmcid') and not re.match(r'^PMC[0-9]+$', str(r['pmcid'])):
+            errors.append(f'research {r["id"]}: bad pmcid')
         if not URL.match(r.get('url','')):
             errors.append(f'research {r.get("id")}: url invalid')
         for b in r.get('blocks', []):

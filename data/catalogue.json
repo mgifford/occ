@@ -30,7 +30,7 @@
     "software": 47,
     "assessments": 5,
     "requirements": 41,
-    "research": 10
+    "research": 13
   },
   "blocks": [
     {
@@ -2165,9 +2165,7 @@
         "Patients who report repeating previously supplied medical information also report poorer person-centred care, experienced quality and trust.",
         "The finding is an association, not a causal estimate."
       ],
-      "quantitative": [
-        "Reported differences of about 20 percentage points in person-centred care and 15 percentage points in quality and trust. These figures were not independently verified in this review and must not be reproduced without checking the source definitions and denominators."
-      ],
+      "quantitative": [],
       "limitations": [
         "Observational association.",
         "The person-centred care measure itself includes an item about repeated information.",
@@ -2197,7 +2195,18 @@
         "G18"
       ],
       "review_status": "proposed",
-      "verified_at": "2026-12-04"
+      "verified_at": null,
+      "doi": "10.1787/a1df0046-en",
+      "retrieval": "blocked",
+      "review_note": "The DOI resolves to the OECD publication and Crossref gives 2026-03-25, but the landing page returned HTTP 403 on 2026-12-10, so no abstract or figure could be read. The previously recorded 20 and 15 percentage-point differences were removed: they were unverified and the record itself said they must not be reproduced. Findings are carried over unread.",
+      "assisted_by": [
+        {
+          "tool": "DeepSeek Harness",
+          "model": "deepseek-flash",
+          "role": "citation check, record split and provenance",
+          "at": "2026-12-10"
+        }
+      ]
     },
     {
       "id": "patient-portal-fragmentation",
@@ -2247,8 +2256,19 @@
       "gaps": [
         "G18"
       ],
-      "review_status": "reviewed",
-      "verified_at": "2026-12-04"
+      "review_status": "proposed",
+      "verified_at": "2026-12-10",
+      "doi": null,
+      "retrieval": "read",
+      "review_note": "Page read on 2026-12-10. The four figures in quantitative were checked against the page: 65% were offered and accessed a portal; 59% had multiple portals or records; 7% used an app to combine records; proxy access rose from 24% to 51%. Returned to proposed: it was reviewed without a reviewed_by under the old schema.",
+      "assisted_by": [
+        {
+          "tool": "DeepSeek Harness",
+          "model": "deepseek-flash",
+          "role": "citation check, record split and provenance",
+          "at": "2026-12-10"
+        }
+      ]
     },
     {
       "id": "patient-record-correction",
@@ -2294,12 +2314,24 @@
         "G19"
       ],
       "review_status": "proposed",
-      "verified_at": "2026-12-04"
+      "verified_at": "2026-12-10",
+      "doi": "10.1001/jamanetworkopen.2020.5867",
+      "pmid": "32515797",
+      "retrieval": "abstract-only",
+      "review_note": "PubMed 32515797 and Crossref checked on 2026-12-10; abstract read. The abstract reports 21.1% of 22,889 respondents perceiving a mistake and 42.3% of those calling it serious, which matches the recorded figures. Full text not read.",
+      "assisted_by": [
+        {
+          "tool": "DeepSeek Harness",
+          "model": "deepseek-flash",
+          "role": "citation check, record split and provenance",
+          "at": "2026-12-10"
+        }
+      ]
     },
     {
       "id": "closed-loop-clinical-care",
       "title": "Test result communication and diagnostic safety",
-      "published": "2024",
+      "published": "unknown",
       "authors": "AHRQ",
       "organization": "US Agency for Healthcare Research and Quality",
       "url": "https://www.ahrq.gov/diagnostic-safety/resources/issue-briefs/dxsafety-test-result-communication4.html",
@@ -2338,7 +2370,18 @@
         "G16"
       ],
       "review_status": "proposed",
-      "verified_at": "2026-12-04"
+      "verified_at": null,
+      "doi": null,
+      "retrieval": "blocked",
+      "review_note": "ahrq.gov returned an AWS WAF challenge (HTTP 202) on 2026-12-10, so neither the brief nor its date could be read. verified_at cleared; findings carried over unread.",
+      "assisted_by": [
+        {
+          "tool": "DeepSeek Harness",
+          "model": "deepseek-flash",
+          "role": "citation check, record split and provenance",
+          "at": "2026-12-10"
+        }
+      ]
     },
     {
       "id": "caregiver-delegation",
@@ -2399,9 +2442,9 @@
     {
       "id": "digital-health-inclusion",
       "title": "Inclusive digital healthcare and accessible telehealth",
-      "published": "2023-2024",
-      "authors": "NHS England; ITU-T; Nature Digital Medicine",
-      "organization": "NHS England, ITU-T and peer-reviewed research",
+      "published": "unknown",
+      "authors": "NHS England",
+      "organization": "NHS England",
       "url": "https://www.england.nhs.uk/long-read/inclusive-digital-healthcare-a-framework-for-nhs-action-on-digital-inclusion/",
       "methodology": "Policy framework, international standard and review",
       "geography": "United Kingdom and international",
@@ -2439,7 +2482,18 @@
         "G18"
       ],
       "review_status": "proposed",
-      "verified_at": "2026-12-04"
+      "verified_at": null,
+      "doi": null,
+      "retrieval": "blocked",
+      "review_note": "england.nhs.uk returned an AWS WAF challenge (HTTP 202) on 2026-12-10, so the framework and its date could not be read. The record also named ITU-T and a Nature Digital Medicine review without links; both were dropped rather than guessed. Findings carried over unread.",
+      "assisted_by": [
+        {
+          "tool": "DeepSeek Harness",
+          "model": "deepseek-flash",
+          "role": "citation check, record split and provenance",
+          "at": "2026-12-10"
+        }
+      ]
     },
     {
       "id": "treatment-burden",
@@ -2500,9 +2554,9 @@
     },
     {
       "id": "catalonia-openehr-implementation",
-      "title": "A 25-Year Retrospective of Health IT Infrastructure Building: Catalonia",
+      "title": "A 25-Year Retrospective of Health IT Infrastructure Building: The Example of the Catalonia Region",
       "published": "2024",
-      "authors": "Catalonia health information programme",
+      "authors": "Piera-Jiménez et al.",
       "organization": "Journal of Medical Internet Research",
       "url": "https://www.jmir.org/2024/1/e58933/",
       "methodology": "Implementation retrospective and conference abstracts",
@@ -2512,9 +2566,7 @@
         "A regional programme used open information models, phased implementation and institutional coordination to address fragmented systems.",
         "openEHR has been used for electronic patient-reported outcome measures."
       ],
-      "quantitative": [
-        "Reported 789,294 questionnaires between November 2022 and October 2024, 42 validated questionnaires and a 78.5% completion rate. Definitions and population scope are not verified here."
-      ],
+      "quantitative": [],
       "limitations": [
         "Peer-reviewed retrospective plus limited conference abstracts.",
         "Catalonia does not implement OCC and does not validate OCC's architecture."
@@ -2541,18 +2593,31 @@
         "G20"
       ],
       "review_status": "proposed",
-      "verified_at": "2026-12-04"
+      "verified_at": "2026-12-10",
+      "doi": "10.2196/58933",
+      "pmid": "39556831",
+      "pmcid": "PMC11612585",
+      "retrieval": "read",
+      "review_note": "PMID 39556831 and Crossref checked on 2026-12-10. The JMIR page returned HTTP 202, so the PMC full text (PMC11612585) was read instead. The recorded 789,294 questionnaires, 42 validated questionnaires and 78.5% completion rate were not found in the full text or abstract and were removed rather than republished.",
+      "assisted_by": [
+        {
+          "tool": "DeepSeek Harness",
+          "model": "deepseek-flash",
+          "role": "citation check, record split and provenance",
+          "at": "2026-12-10"
+        }
+      ]
     },
     {
       "id": "interoperability-outcomes",
-      "title": "Interoperability outcomes and the single-vendor counterexample",
-      "published": "2024-2025",
-      "authors": "Systematic review authors; Moran",
-      "organization": "Peer-reviewed reviews; Cowles Foundation working paper",
+      "title": "Costs of Technological Frictions: Evidence from EHR (Non-)Interoperability",
+      "published": "2025",
+      "authors": "Dix, Moran and Nguyen",
+      "organization": "Job market paper (Dix, Moran and Nguyen)",
       "url": "https://cowles.yale.edu/sites/default/files/2025-05/moran_jmp.pdf",
-      "methodology": "Systematic reviews and econometric working paper",
-      "geography": "Mostly United States and high-income systems",
-      "population": "Hospitals, emergency departments and inpatient care",
+      "methodology": "Event study of US hospital pairs that change EHR vendor",
+      "geography": "United States",
+      "population": "Patients transferred or referred between hospitals that change EHR vendor",
       "findings": [
         "Health information exchange benefits are conditional, inconsistent and sometimes inconclusive.",
         "Hospitals sharing a single EHR vendor may achieve coordination that independent systems find harder."
@@ -2560,7 +2625,8 @@
       "quantitative": [],
       "limitations": [
         "Working paper not peer reviewed.",
-        "Outcome measures and contexts vary."
+        "Outcome measures and contexts vary.",
+        "One finding came from a systematic review that could not be identified; that source was dropped on 2026-12-10 and the finding is unsourced until the owner reviews it."
       ],
       "occ_relevance": [
         "Measure whether shared information is retrieved and used, not only transported.",
@@ -2585,7 +2651,18 @@
         "G03"
       ],
       "review_status": "proposed",
-      "verified_at": "2026-12-04"
+      "verified_at": "2026-12-10",
+      "doi": null,
+      "retrieval": "abstract-only",
+      "review_note": "The PDF was downloaded and its abstract read on 2026-12-10: Dix, Moran and Nguyen, job market paper, 3 April 2025. The record previously also credited unnamed \"systematic review authors\"; no such source could be identified and it was dropped. The results section was not read.",
+      "assisted_by": [
+        {
+          "tool": "DeepSeek Harness",
+          "model": "deepseek-flash",
+          "role": "citation check, record split and provenance",
+          "at": "2026-12-10"
+        }
+      ]
     },
     {
       "id": "indigenous-led-digital-health",
@@ -2641,6 +2718,176 @@
           "tool": "DeepSeek Harness",
           "model": "deepseek-flash",
           "role": "citation check, provenance fields and record correction",
+          "at": "2026-12-10"
+        }
+      ]
+    },
+    {
+      "id": "caregiver-proxy-older-adults",
+      "title": "Insights Into Older Adult Patient Concerns Around the Caregiver Proxy Portal Use: Qualitative Interview Study",
+      "published": "2018",
+      "authors": "Latulipe, Quandt, Melius et al.",
+      "organization": "Journal of Medical Internet Research",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/30389654/",
+      "doi": "10.2196/10524",
+      "pmid": "30389654",
+      "pmcid": "PMC6240158",
+      "methodology": "Semistructured interviews with thematic analysis",
+      "geography": "Not stated in the abstract",
+      "population": "10 older adult patients with chronic illness",
+      "findings": [
+        "Patients gave caregivers access by sharing their own portal credentials rather than by setting up an official proxy account.",
+        "Patients saw benefits in caregiver access but were uncomfortable about caregivers learning of stigmatised conditions, and about non-spouse caregivers seeing billing information.",
+        "Patients were not aware of everything a caregiver could see with their credentials."
+      ],
+      "quantitative": [
+        "10 older adult patients; qualitative interviews, not a population estimate."
+      ],
+      "limitations": [
+        "Small qualitative sample; not generalisable.",
+        "Reports perceptions, not measured disclosure."
+      ],
+      "occ_relevance": [
+        "Separate credentials and granular, revocable authority.",
+        "Do not assume all family relationships are safe.",
+        "Support children, adolescents and changing capacity."
+      ],
+      "counterevidence": [
+        "Some patients want a caregiver to see everything and may find granular controls burdensome."
+      ],
+      "journeys": [
+        "living-with-chronic-conditions",
+        "care-without-connectivity"
+      ],
+      "blocks": [
+        "govstack-consent",
+        "identity"
+      ],
+      "requirements": [
+        "OCC-PATIENT-R006"
+      ],
+      "gaps": [
+        "G17"
+      ],
+      "retrieval": "abstract-only",
+      "review_status": "proposed",
+      "verified_at": "2026-12-10",
+      "review_note": "PMID 30389654, PMC6240158 and Crossref checked on 2026-12-10; abstract read; full text not read. Split from caregiver-delegation, which previously mixed this 2018 study with Ganta et al. (2023). Findings drafted from the abstract.",
+      "assisted_by": [
+        {
+          "tool": "DeepSeek Harness",
+          "model": "deepseek-flash",
+          "role": "citation check, record split and provenance",
+          "at": "2026-12-10"
+        }
+      ]
+    },
+    {
+      "id": "burden-of-treatment-theory",
+      "title": "Rethinking the patient: using Burden of Treatment Theory to understand the changing dynamics of illness",
+      "published": "2014",
+      "authors": "May, Eton, Boehmer et al.",
+      "organization": "BMC Health Services Research",
+      "url": "https://doi.org/10.1186/1472-6963-14-281",
+      "doi": "10.1186/1472-6963-14-281",
+      "pmid": "24969758",
+      "pmcid": "PMC4080515",
+      "methodology": "Conceptual model paper",
+      "geography": "Not applicable; conceptual argument",
+      "population": "People with long-term conditions and their social networks",
+      "findings": [
+        "Health services increasingly delegate routine management work to patients and their social networks.",
+        "Burden of Treatment Theory treats that work as a demand on patient capacity, shaped by social and clinical context."
+      ],
+      "quantitative": [],
+      "limitations": [
+        "A conceptual model paper, not an empirical study.",
+        "The abstract does not quantify burden for any population."
+      ],
+      "occ_relevance": [
+        "Measure burden before and after implementation.",
+        "Do not transfer institutional work to patients.",
+        "Provide assisted alternatives."
+      ],
+      "counterevidence": [],
+      "journeys": [
+        "living-with-chronic-conditions",
+        "managing-a-referral"
+      ],
+      "blocks": [
+        "workspace",
+        "exchange"
+      ],
+      "requirements": [
+        "OCC-PATIENT-R002"
+      ],
+      "gaps": [
+        "G18"
+      ],
+      "retrieval": "abstract-only",
+      "review_status": "proposed",
+      "verified_at": "2026-12-10",
+      "review_note": "PMID 24969758, PMC4080515 and Crossref checked on 2026-12-10; abstract read; full text not read. Drafted from the abstract as a source previously merged into treatment-burden. The earlier record called it BMC Medicine; it is BMC Health Services Research.",
+      "assisted_by": [
+        {
+          "tool": "DeepSeek Harness",
+          "model": "deepseek-flash",
+          "role": "citation check, record split and provenance",
+          "at": "2026-12-10"
+        }
+      ]
+    },
+    {
+      "id": "cumulative-complexity-model",
+      "title": "Cumulative complexity: a functional, patient-centered model of patient complexity can improve research and practice",
+      "published": "2012",
+      "authors": "Shippee, Shah, May and Mair",
+      "organization": "Journal of Clinical Epidemiology",
+      "url": "https://doi.org/10.1016/j.jclinepi.2012.05.005",
+      "doi": "10.1016/j.jclinepi.2012.05.005",
+      "pmid": "22910536",
+      "pmcid": null,
+      "methodology": "Narrative literature review constructing a conceptual model",
+      "geography": "Not applicable; conceptual model",
+      "population": "Patients with complex care needs",
+      "findings": [
+        "Patient complexity reflects the balance between the workload of demands and the patient's capacity to address them.",
+        "Clinical and social factors accumulate and interact over time, so complexity is not a single condition count."
+      ],
+      "quantitative": [],
+      "limitations": [
+        "A conceptual model developed through a narrative review.",
+        "The abstract reports no empirical estimate."
+      ],
+      "occ_relevance": [
+        "Measure burden before and after implementation.",
+        "Do not transfer institutional work to patients.",
+        "Provide assisted alternatives."
+      ],
+      "counterevidence": [],
+      "journeys": [
+        "living-with-chronic-conditions",
+        "managing-a-referral"
+      ],
+      "blocks": [
+        "workspace",
+        "exchange"
+      ],
+      "requirements": [
+        "OCC-PATIENT-R002"
+      ],
+      "gaps": [
+        "G18"
+      ],
+      "retrieval": "abstract-only",
+      "review_status": "proposed",
+      "verified_at": "2026-12-10",
+      "review_note": "PMID 22910536 and Crossref checked on 2026-12-10; abstract read; full text not read. Drafted from the abstract as a source previously merged into treatment-burden. The earlier record placed it in Annals of Family Medicine; it is Journal of Clinical Epidemiology.",
+      "assisted_by": [
+        {
+          "tool": "DeepSeek Harness",
+          "model": "deepseek-flash",
+          "role": "citation check, record split and provenance",
           "at": "2026-12-10"
         }
       ]
