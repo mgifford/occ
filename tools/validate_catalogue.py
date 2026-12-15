@@ -17,6 +17,19 @@ LICENCE_CLASSES = {'open-source', 'open-core', 'source-available', 'proprietary'
 REVIEW_STATUS = {'pending', 'reviewed', 'rejected'}
 RESEARCH_REVIEW = {'proposed', 'reviewed'}
 RETRIEVAL = {'read', 'abstract-only', 'blocked', 'not-attempted'}
+MATURITY_STAGES = {'not-assessed', 'individual-experimentation', 'organizational-experimentation',
+                   'developing-shared-software', 'established-production-software',
+                   'sustainable-shared-infrastructure'}
+MATURITY_STATUS = {'not-assessed', 'insufficient-evidence', 'provisional', 'reviewed', 'stale'}
+MATURITY_DIMENSION_STATUS = {'not-assessed', 'insufficient-evidence', 'verified-absent', 'provisional',
+                             'reviewed', 'stale'}
+LIFECYCLE_STATES = {'active', 'maintenance-mode', 'dormant', 'discontinued', 'archived', 'superseded', 'unknown'}
+ORG_ROLES = {'originator', 'maintainer', 'governor', 'sponsor', 'funder', 'copyright-holder', 'participant',
+             'distributor'}
+ORG_KINDS = {'company', 'research-centre', 'foundation', 'community', 'government', 'other', 'unknown'}
+SOFTWARE_RELATIONSHIPS = {'candidate-alternative-to', 'integrates-with', 'tested-with', 'depends-on',
+                           'shares-capability-with', 'transforms-to', 'derived-from', 'supersedes', 'complements',
+                           'shares-standard'}
 KINDS = {'clinical-data-repository', 'fhir-server', 'terminology-service', 'identity-provider',
          'authorization-engine', 'application', 'server', 'library', 'adapter', 'tooling',
          'workflow-engine', 'ai-runtime', 'registry', 'analysis-tool', 'infrastructure',
@@ -135,6 +148,57 @@ def validate_research_records(research, block_ids, req_ids, gap_ids):
             if gid not in gap_ids: errors.append(f'research {rid}: gap missing {gid}')
     return errors, warnings
 
+def maturity_errors(s):
+    """Pure checks for the maturity, lifecycle and aliases fields of one software record."""
+    errors = []
+    lic = s.get('licensing', {})
+    maturity = s.get('maturity')
+    if maturity:
+        stage = maturity.get('stage')
+        status = maturity.get('assessment_status')
+        if stage not in MATURITY_STAGES:
+            errors.append(f'{s["id"]}: bad maturity stage {stage!r}')
+        if status not in MATURITY_STATUS:
+            errors.append(f'{s["id"]}: bad maturity assessment_status {status!r}')
+        if not maturity.get('methodology_version'):
+            errors.append(f'{s["id"]}: maturity without methodology_version')
+        if not maturity.get('rationale'):
+            errors.append(f'{s["id"]}: maturity without rationale')
+        if not isinstance(maturity.get('limitations'), list) or not maturity.get('limitations'):
+            errors.append(f'{s["id"]}: maturity without limitations')
+        if not isinstance(maturity.get('advancement_opportunities'), list) or not maturity.get('advancement_opportunities'):
+            errors.append(f'{s["id"]}: maturity without advancement_opportunities')
+        if not isinstance(maturity.get('evidence_ids'), list):
+            errors.append(f'{s["id"]}: maturity evidence_ids must be a list')
+        if status in ('provisional', 'reviewed', 'stale'):
+            if stage == 'not-assessed':
+                errors.append(f'{s["id"]}: a {status} maturity assessment cannot be not-assessed')
+            if not maturity.get('assessed_at'):
+                errors.append(f'{s["id"]}: maturity assessment needs assessed_at')
+            if not maturity.get('evidence_ids'):
+                errors.append(f'{s["id"]}: maturity assessment needs evidence_ids')
+        if maturity.get('assessed_at') and not DATE_ONLY.match(str(maturity.get('assessed_at'))):
+            errors.append(f'{s["id"]}: maturity assessed_at is not an ISO date')
+        if status == 'reviewed' and (s.get('review') or {}).get('status') != 'reviewed':
+            errors.append(f'{s["id"]}: reviewed maturity requires a reviewed record')
+        if stage == 'sustainable-shared-infrastructure' and lic.get('classification') != 'open-source':
+            errors.append(f'{s["id"]}: sustainable-shared-infrastructure requires open-source licensing')
+        for key, dim in (maturity.get('dimensions') or {}).items():
+            if dim.get('status') not in MATURITY_DIMENSION_STATUS:
+                errors.append(f'{s["id"]}: maturity dimension {key} bad status {dim.get("status")!r}')
+    lifecycle = s.get('lifecycle')
+    if lifecycle:
+        if lifecycle.get('status') not in LIFECYCLE_STATES:
+            errors.append(f'{s["id"]}: bad lifecycle status {lifecycle.get("status")!r}')
+        if lifecycle.get('assessed_at') and not DATE_ONLY.match(str(lifecycle.get('assessed_at'))):
+            errors.append(f'{s["id"]}: lifecycle assessed_at is not an ISO date')
+    aliases = s.get('aliases')
+    if aliases is not None:
+        if not isinstance(aliases, list) or not all(isinstance(a, str) and a.strip() for a in aliases):
+            errors.append(f'{s["id"]}: aliases must be non-empty strings')
+    return errors
+
+
 def validate():
     errors = []
     blocks = load('blocks.json'); software = load('software.json')
@@ -174,6 +238,34 @@ def validate():
             if r == b['id']: errors.append(f'{b["id"]}: self reference')
         for w in b.get('who_components', []):
             if w not in who_ids: errors.append(f'{b["id"]}: who component missing {w}')
+
+    organizations = load('organizations.json')
+    org_ids = set()
+    for o in organizations.get('items', []):
+        oid = o.get('id')
+        if not ID.match(oid or '') or oid in org_ids:
+            errors.append(f'organization id invalid or duplicate: {oid!r}')
+        org_ids.add(oid)
+        for key in ('name', 'kind', 'description'):
+            if not o.get(key): errors.append(f'organization {oid}: missing {key}')
+        if o.get('kind') not in ORG_KINDS:
+            errors.append(f'organization {oid}: bad kind {o.get("kind")!r}')
+        for key in ('homepage', 'github_org'):
+            if o.get(key) and not URL.match(o[key]):
+                errors.append(f'organization {oid}: bad {key}')
+        evidence = o.get('evidence') or []
+        if not evidence:
+            errors.append(f'organization {oid}: no evidence')
+        for ev in evidence:
+            if not URL.match(ev.get('url', '')) or not ev.get('observed_at'):
+                errors.append(f'organization {oid}: incomplete evidence')
+            elif not DATE_ONLY.match(str(ev.get('observed_at'))):
+                errors.append(f'organization {oid}: evidence date is not an ISO date')
+        review = o.get('review') or {}
+        if review.get('status') not in {'pending', 'reviewed'}:
+            errors.append(f'organization {oid}: bad review status')
+        if review.get('status') == 'reviewed' and not review.get('reviewed_by'):
+            errors.append(f'organization {oid}: reviewed without reviewed_by')
 
     sw_ids = set()
     for s in software:
@@ -226,6 +318,33 @@ def validate():
             if not migration.get('evidence_date'): errors.append(f'{s["id"]}: migration without evidence_date')
         if lic.get('classification') in ('open-core', 'source-available') and not lic.get('limitations'):
             errors.append(f'{s["id"]}: restricted licence needs a limitation note')
+        errors.extend(maturity_errors(s))
+        seen_orgs = set()
+        for ref in s.get('organizations') or []:
+            oid = ref.get('organization_id')
+            if oid not in org_ids:
+                errors.append(f'{s["id"]}: organization missing {oid}')
+            if oid in seen_orgs:
+                errors.append(f'{s["id"]}: duplicate organization {oid}')
+            seen_orgs.add(oid)
+            roles = ref.get('roles') or []
+            if not roles or any(r not in ORG_ROLES for r in roles):
+                errors.append(f'{s["id"]}: bad organization roles {roles!r}')
+
+    for s in software:
+        for rel in s.get('related_software') or []:
+            target = rel.get('software_id')
+            if target == s['id']:
+                errors.append(f'{s["id"]}: related software self reference')
+            elif target not in sw_ids:
+                errors.append(f'{s["id"]}: related software missing {target}')
+            if rel.get('relationship') not in SOFTWARE_RELATIONSHIPS:
+                errors.append(f'{s["id"]}: bad related_software relationship {rel.get("relationship")!r}')
+            if rel.get('basis') not in {'explicit', 'inferred'}:
+                errors.append(f'{s["id"]}: bad related_software basis {rel.get("basis")!r}')
+    referenced_orgs = {ref.get('organization_id') for s in software for ref in (s.get('organizations') or [])}
+    for oid in sorted(org_ids - referenced_orgs):
+        errors.append(f'organization {oid} is not referenced by any software record')
 
     for b in blocks:
         expected = {s['id'] for s in software if any(i['block_id'] == b['id'] for i in s['implementations'])}

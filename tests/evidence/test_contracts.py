@@ -94,6 +94,56 @@ class PublishedContractTests(unittest.TestCase):
         status = load(API / 'collection-status.json')
         self.assertIn('Not a quality, security or conformance assessment', status['note'])
 
+    def test_organizations_and_software_references_are_consistent(self):
+        software = load(DATA / 'software.json')
+        organizations = load(DATA / 'organizations.json')['items']
+        org_ids = {o['id'] for o in organizations}
+        software_ids = {s['id'] for s in software}
+        referenced = set()
+        for s in software:
+            for ref in s.get('organizations') or []:
+                self.assertIn(ref['organization_id'], org_ids, s['id'])
+                referenced.add(ref['organization_id'])
+            for rel in s.get('related_software') or []:
+                self.assertNotEqual(rel['software_id'], s['id'], s['id'])
+                self.assertIn(rel['software_id'], software_ids, s['id'])
+        self.assertEqual(referenced, org_ids, 'organization records without a software reference')
+
+    def test_every_organization_has_evidence_and_no_automatic_review(self):
+        for o in load(DATA / 'organizations.json')['items']:
+            self.assertTrue(o.get('description'), o['id'])
+            self.assertTrue(o.get('evidence'), o['id'])
+            self.assertIn(o['review']['status'], {'pending', 'reviewed'})
+            if o['review']['status'] == 'reviewed':
+                self.assertTrue(o['review'].get('reviewed_by'), o['id'])
+
+    def test_maturity_is_not_reviewed_without_a_reviewed_record(self):
+        for s in load(DATA / 'software.json'):
+            maturity = s.get('maturity') or {}
+            if maturity.get('assessment_status') == 'reviewed':
+                self.assertEqual(s['review']['status'], 'reviewed', s['id'])
+
+    def test_source_available_software_never_claims_sustainable_shared_infrastructure(self):
+        for s in load(DATA / 'software.json'):
+            if s.get('licensing', {}).get('classification') == 'source-available':
+                self.assertNotEqual((s.get('maturity') or {}).get('stage'), 'sustainable-shared-infrastructure', s['id'])
+
+    def test_organization_and_technology_edges_have_reverse_edges(self):
+        edges = load(API / 'related.json')['edges']
+        keys = {(e['from'], e['type'], e['to']) for e in edges}
+        for kind, reverse in (
+            ('software.originated_by', 'organization.originates'),
+            ('software.maintained_by', 'organization.maintains'),
+            ('software.implements_standard', 'standard.implemented_by'),
+            ('software.uses_language', 'language.used_by_software'),
+            ('software.has_capability', 'capability.used_by_software'),
+            ('pattern.candidate_software', 'software.candidate_for_pattern'),
+        ):
+            matches = [e for e in edges if e['type'] == kind]
+            self.assertTrue(matches, f'no {kind} edges')
+            for edge in matches[:5]:
+                self.assertIn((edge['to'], reverse, edge['from']), keys, f'missing reverse for {kind}')
+
 
 if __name__ == '__main__':
     unittest.main()

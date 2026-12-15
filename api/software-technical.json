@@ -26944,6 +26944,1600 @@
         "Dependencies are detected from manifests, not executed or resolved.",
         "This is not a security, conformance or clinical assessment."
       ]
+    },
+    {
+      "software_id": "openehrtool-v2",
+      "schema_version": "1.0",
+      "checked_at": "2026-12-15",
+      "repositories": [
+        {
+          "repository_id": "github:crs4/openehrtool-v2",
+          "role": "core",
+          "primary": true,
+          "revision": null,
+          "languages": {
+            "state": "measured",
+            "bytes": {
+              "Python": 1043924,
+              "Vue": 712052,
+              "JavaScript": 218610,
+              "CSS": 5534,
+              "HTML": 1356,
+              "Dockerfile": 707
+            },
+            "total": 1982183,
+            "source": "https://api.github.com/repos/crs4/openEHRTool-v2/languages",
+            "observed_at": "2026-12-15T20:04:00+00:00"
+          },
+          "technologies": [
+            {
+              "id": "javascript",
+              "label": "JavaScript",
+              "category": "language",
+              "technical_role": "runtime",
+              "version": null,
+              "scope": {
+                "software_id": "openehrtool-v2",
+                "repository_id": "github:crs4/openehrtool-v2"
+              },
+              "evidence": {
+                "source": "https://api.github.com/repos/crs4/openEHRTool-v2/languages",
+                "method": "GET /languages",
+                "state": "measured",
+                "observed_at": "2026-12-15"
+              },
+              "evidence_status": "observed",
+              "bytes": 218610,
+              "percent": 11.0
+            },
+            {
+              "id": "python",
+              "label": "Python",
+              "category": "language",
+              "technical_role": "runtime",
+              "version": null,
+              "scope": {
+                "software_id": "openehrtool-v2",
+                "repository_id": "github:crs4/openehrtool-v2"
+              },
+              "evidence": {
+                "source": "https://api.github.com/repos/crs4/openEHRTool-v2/languages",
+                "method": "GET /languages",
+                "state": "measured",
+                "observed_at": "2026-12-15"
+              },
+              "evidence_status": "observed",
+              "bytes": 1043924,
+              "percent": 52.7
+            },
+            {
+              "id": "vue",
+              "label": "Vue",
+              "category": "language",
+              "technical_role": "runtime",
+              "version": null,
+              "scope": {
+                "software_id": "openehrtool-v2",
+                "repository_id": "github:crs4/openehrtool-v2"
+              },
+              "evidence": {
+                "source": "https://api.github.com/repos/crs4/openEHRTool-v2/languages",
+                "method": "GET /languages",
+                "state": "measured",
+                "observed_at": "2026-12-15"
+              },
+              "evidence_status": "observed",
+              "bytes": 712052,
+              "percent": 35.9
+            }
+          ],
+          "manifests": [
+            {
+              "path": "package.json",
+              "state": "not-found"
+            },
+            {
+              "path": "composer.json",
+              "state": "not-found"
+            },
+            {
+              "path": "pyproject.toml",
+              "state": "not-found"
+            },
+            {
+              "path": "requirements.txt",
+              "state": "not-found"
+            },
+            {
+              "path": "pom.xml",
+              "state": "not-found"
+            },
+            {
+              "path": "build.gradle",
+              "state": "not-found"
+            },
+            {
+              "path": "build.gradle.kts",
+              "state": "not-found"
+            },
+            {
+              "path": "gradle.properties",
+              "state": "not-found"
+            },
+            {
+              "path": "go.mod",
+              "state": "not-found"
+            },
+            {
+              "path": "Cargo.toml",
+              "state": "not-found"
+            },
+            {
+              "path": "Gemfile",
+              "state": "not-found"
+            },
+            {
+              "path": "pubspec.yaml",
+              "state": "not-found"
+            },
+            {
+              "path": "Dockerfile",
+              "state": "not-found"
+            },
+            {
+              "path": "docker-compose.yml",
+              "state": "not-found"
+            },
+            {
+              "path": "compose.yaml",
+              "state": "not-found"
+            },
+            {
+              "path": "Chart.yaml",
+              "state": "not-found"
+            }
+          ],
+          "deployment": [],
+          "coverage": {
+            "state": "partial"
+          }
+        }
+      ],
+      "technologies": [
+        {
+          "id": "javascript",
+          "label": "JavaScript",
+          "category": "language",
+          "technical_role": "runtime",
+          "version": null,
+          "scope": {
+            "software_id": "openehrtool-v2",
+            "repository_id": "github:crs4/openehrtool-v2"
+          },
+          "evidence": {
+            "source": "https://api.github.com/repos/crs4/openEHRTool-v2/languages",
+            "method": "GET /languages",
+            "state": "measured",
+            "observed_at": "2026-12-15"
+          },
+          "evidence_status": "observed",
+          "bytes": 218610,
+          "percent": 11.0
+        },
+        {
+          "id": "python",
+          "label": "Python",
+          "category": "language",
+          "technical_role": "runtime",
+          "version": null,
+          "scope": {
+            "software_id": "openehrtool-v2",
+            "repository_id": "github:crs4/openehrtool-v2"
+          },
+          "evidence": {
+            "source": "https://api.github.com/repos/crs4/openEHRTool-v2/languages",
+            "method": "GET /languages",
+            "state": "measured",
+            "observed_at": "2026-12-15"
+          },
+          "evidence_status": "observed",
+          "bytes": 1043924,
+          "percent": 52.7
+        },
+        {
+          "id": "vue",
+          "label": "Vue",
+          "category": "language",
+          "technical_role": "runtime",
+          "version": null,
+          "scope": {
+            "software_id": "openehrtool-v2",
+            "repository_id": "github:crs4/openehrtool-v2"
+          },
+          "evidence": {
+            "source": "https://api.github.com/repos/crs4/openEHRTool-v2/languages",
+            "method": "GET /languages",
+            "state": "measured",
+            "observed_at": "2026-12-15"
+          },
+          "evidence_status": "observed",
+          "bytes": 712052,
+          "percent": 35.9
+        }
+      ],
+      "deployment": {
+        "state": "not-measured",
+        "methods": []
+      },
+      "health_standards": [
+        {
+          "id": "openehr-rest-api-its-rest",
+          "label": "openEHR REST API (ITS-REST)",
+          "url": "https://specifications.openehr.org/releases/ITS-REST/latest/"
+        },
+        {
+          "id": "openehr-adl-and-aql",
+          "label": "openEHR ADL and AQL",
+          "url": "https://specifications.openehr.org/"
+        }
+      ],
+      "external_services": [],
+      "coverage": {
+        "state": "partial",
+        "languages": "measured",
+        "manifests": "not-measured",
+        "technologies": 3
+      },
+      "limitations": [
+        "Language percentages are GitHub byte estimates, not build or runtime dependency evidence.",
+        "Manifests are a bounded set; absence is not proof that a technology is unused.",
+        "Dependencies are detected from manifests, not executed or resolved.",
+        "This is not a security, conformance or clinical assessment."
+      ]
+    },
+    {
+      "software_id": "hl7apy",
+      "schema_version": "1.0",
+      "checked_at": "2026-12-15",
+      "repositories": [
+        {
+          "repository_id": "github:crs4/hl7apy",
+          "role": "package-management",
+          "primary": true,
+          "revision": null,
+          "languages": {
+            "state": "measured",
+            "bytes": {
+              "Python": 8824092
+            },
+            "total": 8824092,
+            "source": "https://api.github.com/repos/crs4/hl7apy/languages",
+            "observed_at": "2026-12-15T20:04:11+00:00"
+          },
+          "technologies": [
+            {
+              "id": "github-actions",
+              "label": "GitHub Actions",
+              "category": "deployment",
+              "technical_role": "deployment",
+              "version": null,
+              "scope": {
+                "software_id": "hl7apy",
+                "repository_id": "github:crs4/hl7apy"
+              },
+              "evidence": {
+                "source": "https://api.github.com/repos/crs4/hl7apy/contents/.github/workflows",
+                "method": "contents:.github/workflows",
+                "state": "measured",
+                "observed_at": "2026-12-15"
+              },
+              "evidence_status": "observed-manifest"
+            },
+            {
+              "id": "python",
+              "label": "Python",
+              "category": "language",
+              "technical_role": "runtime",
+              "version": null,
+              "scope": {
+                "software_id": "hl7apy",
+                "repository_id": "github:crs4/hl7apy"
+              },
+              "evidence": {
+                "source": "https://api.github.com/repos/crs4/hl7apy/languages",
+                "method": "GET /languages",
+                "state": "measured",
+                "observed_at": "2026-12-15"
+              },
+              "evidence_status": "observed",
+              "bytes": 8824092,
+              "percent": 100.0
+            },
+            {
+              "id": "pypi",
+              "label": "Python package",
+              "category": "package-ecosystem",
+              "technical_role": "package-management",
+              "version": null,
+              "scope": {
+                "software_id": "hl7apy",
+                "repository_id": "github:crs4/hl7apy"
+              },
+              "evidence": {
+                "source": "https://api.github.com/repos/crs4/hl7apy/contents/pyproject.toml",
+                "method": "manifest:pyproject.toml",
+                "state": "measured",
+                "observed_at": "2026-12-15"
+              },
+              "evidence_status": "observed-manifest"
+            }
+          ],
+          "manifests": [
+            {
+              "path": "package.json",
+              "state": "not-found"
+            },
+            {
+              "path": "composer.json",
+              "state": "not-found"
+            },
+            {
+              "path": "pyproject.toml",
+              "state": "measured"
+            },
+            {
+              "path": "requirements.txt",
+              "state": "not-found"
+            },
+            {
+              "path": "pom.xml",
+              "state": "not-found"
+            },
+            {
+              "path": "build.gradle",
+              "state": "not-found"
+            },
+            {
+              "path": "build.gradle.kts",
+              "state": "not-found"
+            },
+            {
+              "path": "gradle.properties",
+              "state": "not-found"
+            },
+            {
+              "path": "go.mod",
+              "state": "not-found"
+            },
+            {
+              "path": "Cargo.toml",
+              "state": "not-found"
+            },
+            {
+              "path": "Gemfile",
+              "state": "not-found"
+            },
+            {
+              "path": "pubspec.yaml",
+              "state": "not-found"
+            },
+            {
+              "path": "Dockerfile",
+              "state": "not-found"
+            },
+            {
+              "path": "docker-compose.yml",
+              "state": "not-found"
+            },
+            {
+              "path": "compose.yaml",
+              "state": "not-found"
+            },
+            {
+              "path": "Chart.yaml",
+              "state": "not-found"
+            }
+          ],
+          "deployment": [
+            "github-actions"
+          ],
+          "coverage": {
+            "state": "partial"
+          }
+        }
+      ],
+      "technologies": [
+        {
+          "id": "github-actions",
+          "label": "GitHub Actions",
+          "category": "deployment",
+          "technical_role": "deployment",
+          "version": null,
+          "scope": {
+            "software_id": "hl7apy",
+            "repository_id": "github:crs4/hl7apy"
+          },
+          "evidence": {
+            "source": "https://api.github.com/repos/crs4/hl7apy/contents/.github/workflows",
+            "method": "contents:.github/workflows",
+            "state": "measured",
+            "observed_at": "2026-12-15"
+          },
+          "evidence_status": "observed-manifest"
+        },
+        {
+          "id": "python",
+          "label": "Python",
+          "category": "language",
+          "technical_role": "runtime",
+          "version": null,
+          "scope": {
+            "software_id": "hl7apy",
+            "repository_id": "github:crs4/hl7apy"
+          },
+          "evidence": {
+            "source": "https://api.github.com/repos/crs4/hl7apy/languages",
+            "method": "GET /languages",
+            "state": "measured",
+            "observed_at": "2026-12-15"
+          },
+          "evidence_status": "observed",
+          "bytes": 8824092,
+          "percent": 100.0
+        },
+        {
+          "id": "pypi",
+          "label": "Python package",
+          "category": "package-ecosystem",
+          "technical_role": "package-management",
+          "version": null,
+          "scope": {
+            "software_id": "hl7apy",
+            "repository_id": "github:crs4/hl7apy"
+          },
+          "evidence": {
+            "source": "https://api.github.com/repos/crs4/hl7apy/contents/pyproject.toml",
+            "method": "manifest:pyproject.toml",
+            "state": "measured",
+            "observed_at": "2026-12-15"
+          },
+          "evidence_status": "observed-manifest"
+        }
+      ],
+      "deployment": {
+        "state": "measured",
+        "methods": [
+          "github-actions"
+        ]
+      },
+      "health_standards": [
+        {
+          "id": "hl7-version-2-messaging",
+          "label": "HL7 Version 2 messaging",
+          "url": "https://www.hl7.org/"
+        }
+      ],
+      "external_services": [],
+      "coverage": {
+        "state": "partial",
+        "languages": "measured",
+        "manifests": "partial",
+        "technologies": 3
+      },
+      "limitations": [
+        "Language percentages are GitHub byte estimates, not build or runtime dependency evidence.",
+        "Manifests are a bounded set; absence is not proof that a technology is unused.",
+        "Dependencies are detected from manifests, not executed or resolved.",
+        "This is not a security, conformance or clinical assessment."
+      ]
+    },
+    {
+      "software_id": "flatehr",
+      "schema_version": "1.0",
+      "checked_at": "2026-12-15",
+      "repositories": [
+        {
+          "repository_id": "github:crs4/flatehr",
+          "role": "package-management",
+          "primary": true,
+          "revision": null,
+          "languages": {
+            "state": "measured",
+            "bytes": {
+              "Python": 50445,
+              "Shell": 3774,
+              "Makefile": 2222,
+              "Dockerfile": 333
+            },
+            "total": 56774,
+            "source": "https://api.github.com/repos/crs4/flatehr/languages",
+            "observed_at": "2026-12-15T20:04:22+00:00"
+          },
+          "technologies": [
+            {
+              "id": "github-actions",
+              "label": "GitHub Actions",
+              "category": "deployment",
+              "technical_role": "deployment",
+              "version": null,
+              "scope": {
+                "software_id": "flatehr",
+                "repository_id": "github:crs4/flatehr"
+              },
+              "evidence": {
+                "source": "https://api.github.com/repos/crs4/flatehr/contents/.github/workflows",
+                "method": "contents:.github/workflows",
+                "state": "measured",
+                "observed_at": "2026-12-15"
+              },
+              "evidence_status": "observed-manifest"
+            },
+            {
+              "id": "dockerfile",
+              "label": "Dockerfile",
+              "category": "language",
+              "technical_role": "runtime",
+              "version": null,
+              "scope": {
+                "software_id": "flatehr",
+                "repository_id": "github:crs4/flatehr"
+              },
+              "evidence": {
+                "source": "https://api.github.com/repos/crs4/flatehr/languages",
+                "method": "GET /languages",
+                "state": "measured",
+                "observed_at": "2026-12-15"
+              },
+              "evidence_status": "observed",
+              "bytes": 333,
+              "percent": 0.6
+            },
+            {
+              "id": "makefile",
+              "label": "Makefile",
+              "category": "language",
+              "technical_role": "runtime",
+              "version": null,
+              "scope": {
+                "software_id": "flatehr",
+                "repository_id": "github:crs4/flatehr"
+              },
+              "evidence": {
+                "source": "https://api.github.com/repos/crs4/flatehr/languages",
+                "method": "GET /languages",
+                "state": "measured",
+                "observed_at": "2026-12-15"
+              },
+              "evidence_status": "observed",
+              "bytes": 2222,
+              "percent": 3.9
+            },
+            {
+              "id": "python",
+              "label": "Python",
+              "category": "language",
+              "technical_role": "runtime",
+              "version": null,
+              "scope": {
+                "software_id": "flatehr",
+                "repository_id": "github:crs4/flatehr"
+              },
+              "evidence": {
+                "source": "https://api.github.com/repos/crs4/flatehr/languages",
+                "method": "GET /languages",
+                "state": "measured",
+                "observed_at": "2026-12-15"
+              },
+              "evidence_status": "observed",
+              "bytes": 50445,
+              "percent": 88.9
+            },
+            {
+              "id": "shell",
+              "label": "Shell",
+              "category": "language",
+              "technical_role": "runtime",
+              "version": null,
+              "scope": {
+                "software_id": "flatehr",
+                "repository_id": "github:crs4/flatehr"
+              },
+              "evidence": {
+                "source": "https://api.github.com/repos/crs4/flatehr/languages",
+                "method": "GET /languages",
+                "state": "measured",
+                "observed_at": "2026-12-15"
+              },
+              "evidence_status": "observed",
+              "bytes": 3774,
+              "percent": 6.6
+            },
+            {
+              "id": "pypi",
+              "label": "Python package",
+              "category": "package-ecosystem",
+              "technical_role": "package-management",
+              "version": null,
+              "scope": {
+                "software_id": "flatehr",
+                "repository_id": "github:crs4/flatehr"
+              },
+              "evidence": {
+                "source": "https://api.github.com/repos/crs4/flatehr/contents/pyproject.toml",
+                "method": "manifest:pyproject.toml",
+                "state": "measured",
+                "observed_at": "2026-12-15"
+              },
+              "evidence_status": "observed-manifest"
+            }
+          ],
+          "manifests": [
+            {
+              "path": "package.json",
+              "state": "not-found"
+            },
+            {
+              "path": "composer.json",
+              "state": "not-found"
+            },
+            {
+              "path": "pyproject.toml",
+              "state": "measured"
+            },
+            {
+              "path": "requirements.txt",
+              "state": "not-found"
+            },
+            {
+              "path": "pom.xml",
+              "state": "not-found"
+            },
+            {
+              "path": "build.gradle",
+              "state": "not-found"
+            },
+            {
+              "path": "build.gradle.kts",
+              "state": "not-found"
+            },
+            {
+              "path": "gradle.properties",
+              "state": "not-found"
+            },
+            {
+              "path": "go.mod",
+              "state": "not-found"
+            },
+            {
+              "path": "Cargo.toml",
+              "state": "not-found"
+            },
+            {
+              "path": "Gemfile",
+              "state": "not-found"
+            },
+            {
+              "path": "pubspec.yaml",
+              "state": "not-found"
+            },
+            {
+              "path": "Dockerfile",
+              "state": "not-found"
+            },
+            {
+              "path": "docker-compose.yml",
+              "state": "not-found"
+            },
+            {
+              "path": "compose.yaml",
+              "state": "not-found"
+            },
+            {
+              "path": "Chart.yaml",
+              "state": "not-found"
+            }
+          ],
+          "deployment": [
+            "github-actions"
+          ],
+          "coverage": {
+            "state": "partial"
+          }
+        }
+      ],
+      "technologies": [
+        {
+          "id": "github-actions",
+          "label": "GitHub Actions",
+          "category": "deployment",
+          "technical_role": "deployment",
+          "version": null,
+          "scope": {
+            "software_id": "flatehr",
+            "repository_id": "github:crs4/flatehr"
+          },
+          "evidence": {
+            "source": "https://api.github.com/repos/crs4/flatehr/contents/.github/workflows",
+            "method": "contents:.github/workflows",
+            "state": "measured",
+            "observed_at": "2026-12-15"
+          },
+          "evidence_status": "observed-manifest"
+        },
+        {
+          "id": "dockerfile",
+          "label": "Dockerfile",
+          "category": "language",
+          "technical_role": "runtime",
+          "version": null,
+          "scope": {
+            "software_id": "flatehr",
+            "repository_id": "github:crs4/flatehr"
+          },
+          "evidence": {
+            "source": "https://api.github.com/repos/crs4/flatehr/languages",
+            "method": "GET /languages",
+            "state": "measured",
+            "observed_at": "2026-12-15"
+          },
+          "evidence_status": "observed",
+          "bytes": 333,
+          "percent": 0.6
+        },
+        {
+          "id": "makefile",
+          "label": "Makefile",
+          "category": "language",
+          "technical_role": "runtime",
+          "version": null,
+          "scope": {
+            "software_id": "flatehr",
+            "repository_id": "github:crs4/flatehr"
+          },
+          "evidence": {
+            "source": "https://api.github.com/repos/crs4/flatehr/languages",
+            "method": "GET /languages",
+            "state": "measured",
+            "observed_at": "2026-12-15"
+          },
+          "evidence_status": "observed",
+          "bytes": 2222,
+          "percent": 3.9
+        },
+        {
+          "id": "python",
+          "label": "Python",
+          "category": "language",
+          "technical_role": "runtime",
+          "version": null,
+          "scope": {
+            "software_id": "flatehr",
+            "repository_id": "github:crs4/flatehr"
+          },
+          "evidence": {
+            "source": "https://api.github.com/repos/crs4/flatehr/languages",
+            "method": "GET /languages",
+            "state": "measured",
+            "observed_at": "2026-12-15"
+          },
+          "evidence_status": "observed",
+          "bytes": 50445,
+          "percent": 88.9
+        },
+        {
+          "id": "shell",
+          "label": "Shell",
+          "category": "language",
+          "technical_role": "runtime",
+          "version": null,
+          "scope": {
+            "software_id": "flatehr",
+            "repository_id": "github:crs4/flatehr"
+          },
+          "evidence": {
+            "source": "https://api.github.com/repos/crs4/flatehr/languages",
+            "method": "GET /languages",
+            "state": "measured",
+            "observed_at": "2026-12-15"
+          },
+          "evidence_status": "observed",
+          "bytes": 3774,
+          "percent": 6.6
+        },
+        {
+          "id": "pypi",
+          "label": "Python package",
+          "category": "package-ecosystem",
+          "technical_role": "package-management",
+          "version": null,
+          "scope": {
+            "software_id": "flatehr",
+            "repository_id": "github:crs4/flatehr"
+          },
+          "evidence": {
+            "source": "https://api.github.com/repos/crs4/flatehr/contents/pyproject.toml",
+            "method": "manifest:pyproject.toml",
+            "state": "measured",
+            "observed_at": "2026-12-15"
+          },
+          "evidence_status": "observed-manifest"
+        }
+      ],
+      "deployment": {
+        "state": "measured",
+        "methods": [
+          "github-actions"
+        ]
+      },
+      "health_standards": [
+        {
+          "id": "openehr-simplified-data-template-simsdt-flat-format",
+          "label": "openEHR Simplified Data Template (simSDT) flat format",
+          "url": "https://specifications.openehr.org/releases/ITS-REST/latest/simplified_data_template.html"
+        }
+      ],
+      "external_services": [],
+      "coverage": {
+        "state": "partial",
+        "languages": "measured",
+        "manifests": "partial",
+        "technologies": 6
+      },
+      "limitations": [
+        "Language percentages are GitHub byte estimates, not build or runtime dependency evidence.",
+        "Manifests are a bounded set; absence is not proof that a technology is unused.",
+        "Dependencies are detected from manifests, not executed or resolved.",
+        "This is not a security, conformance or clinical assessment."
+      ]
+    },
+    {
+      "software_id": "ferrobridge",
+      "schema_version": "1.0",
+      "checked_at": "2026-12-15",
+      "repositories": [
+        {
+          "repository_id": "github:ferrohealth/ferrobridge",
+          "role": "deployment",
+          "primary": true,
+          "revision": null,
+          "languages": {
+            "state": "measured",
+            "bytes": {
+              "Rust": 18194950,
+              "Shell": 970065,
+              "Fluent": 35217,
+              "HTML": 25751,
+              "CSS": 15400,
+              "Dockerfile": 7282,
+              "PLpgSQL": 1317,
+              "C": 870
+            },
+            "total": 19250852,
+            "source": "https://api.github.com/repos/FerroHEALTH/FerroBRIDGE/languages",
+            "observed_at": "2026-12-15T20:04:34+00:00"
+          },
+          "technologies": [
+            {
+              "id": "cargo",
+              "label": "Cargo",
+              "category": "build",
+              "technical_role": "build",
+              "version": null,
+              "scope": {
+                "software_id": "ferrobridge",
+                "repository_id": "github:ferrohealth/ferrobridge"
+              },
+              "evidence": {
+                "source": "https://api.github.com/repos/FerroHEALTH/FerroBRIDGE/contents/Cargo.toml",
+                "method": "manifest:Cargo.toml",
+                "state": "measured",
+                "observed_at": "2026-12-15"
+              },
+              "evidence_status": "observed-manifest"
+            },
+            {
+              "id": "docker-compose",
+              "label": "Docker Compose",
+              "category": "deployment",
+              "technical_role": "deployment",
+              "version": null,
+              "scope": {
+                "software_id": "ferrobridge",
+                "repository_id": "github:ferrohealth/ferrobridge"
+              },
+              "evidence": {
+                "source": "https://api.github.com/repos/FerroHEALTH/FerroBRIDGE/contents/compose.yaml",
+                "method": "manifest:compose.yaml",
+                "state": "measured",
+                "observed_at": "2026-12-15"
+              },
+              "evidence_status": "observed-manifest"
+            },
+            {
+              "id": "github-actions",
+              "label": "GitHub Actions",
+              "category": "deployment",
+              "technical_role": "deployment",
+              "version": null,
+              "scope": {
+                "software_id": "ferrobridge",
+                "repository_id": "github:ferrohealth/ferrobridge"
+              },
+              "evidence": {
+                "source": "https://api.github.com/repos/FerroHEALTH/FerroBRIDGE/contents/.github/workflows",
+                "method": "contents:.github/workflows",
+                "state": "measured",
+                "observed_at": "2026-12-15"
+              },
+              "evidence_status": "observed-manifest"
+            },
+            {
+              "id": "rust",
+              "label": "Rust",
+              "category": "language",
+              "technical_role": "runtime",
+              "version": null,
+              "scope": {
+                "software_id": "ferrobridge",
+                "repository_id": "github:ferrohealth/ferrobridge"
+              },
+              "evidence": {
+                "source": "https://api.github.com/repos/FerroHEALTH/FerroBRIDGE/languages",
+                "method": "GET /languages",
+                "state": "measured",
+                "observed_at": "2026-12-15"
+              },
+              "evidence_status": "observed",
+              "bytes": 18194950,
+              "percent": 94.5
+            },
+            {
+              "id": "shell",
+              "label": "Shell",
+              "category": "language",
+              "technical_role": "runtime",
+              "version": null,
+              "scope": {
+                "software_id": "ferrobridge",
+                "repository_id": "github:ferrohealth/ferrobridge"
+              },
+              "evidence": {
+                "source": "https://api.github.com/repos/FerroHEALTH/FerroBRIDGE/languages",
+                "method": "GET /languages",
+                "state": "measured",
+                "observed_at": "2026-12-15"
+              },
+              "evidence_status": "observed",
+              "bytes": 970065,
+              "percent": 5.0
+            }
+          ],
+          "manifests": [
+            {
+              "path": "package.json",
+              "state": "not-found"
+            },
+            {
+              "path": "composer.json",
+              "state": "not-found"
+            },
+            {
+              "path": "pyproject.toml",
+              "state": "not-found"
+            },
+            {
+              "path": "requirements.txt",
+              "state": "not-found"
+            },
+            {
+              "path": "pom.xml",
+              "state": "not-found"
+            },
+            {
+              "path": "build.gradle",
+              "state": "not-found"
+            },
+            {
+              "path": "build.gradle.kts",
+              "state": "not-found"
+            },
+            {
+              "path": "gradle.properties",
+              "state": "not-found"
+            },
+            {
+              "path": "go.mod",
+              "state": "not-found"
+            },
+            {
+              "path": "Cargo.toml",
+              "state": "measured"
+            },
+            {
+              "path": "Gemfile",
+              "state": "not-found"
+            },
+            {
+              "path": "pubspec.yaml",
+              "state": "not-found"
+            },
+            {
+              "path": "Dockerfile",
+              "state": "not-found"
+            },
+            {
+              "path": "docker-compose.yml",
+              "state": "not-found"
+            },
+            {
+              "path": "compose.yaml",
+              "state": "measured"
+            },
+            {
+              "path": "Chart.yaml",
+              "state": "not-found"
+            }
+          ],
+          "deployment": [
+            "docker-compose",
+            "github-actions"
+          ],
+          "coverage": {
+            "state": "partial"
+          }
+        }
+      ],
+      "technologies": [
+        {
+          "id": "cargo",
+          "label": "Cargo",
+          "category": "build",
+          "technical_role": "build",
+          "version": null,
+          "scope": {
+            "software_id": "ferrobridge",
+            "repository_id": "github:ferrohealth/ferrobridge"
+          },
+          "evidence": {
+            "source": "https://api.github.com/repos/FerroHEALTH/FerroBRIDGE/contents/Cargo.toml",
+            "method": "manifest:Cargo.toml",
+            "state": "measured",
+            "observed_at": "2026-12-15"
+          },
+          "evidence_status": "observed-manifest"
+        },
+        {
+          "id": "docker-compose",
+          "label": "Docker Compose",
+          "category": "deployment",
+          "technical_role": "deployment",
+          "version": null,
+          "scope": {
+            "software_id": "ferrobridge",
+            "repository_id": "github:ferrohealth/ferrobridge"
+          },
+          "evidence": {
+            "source": "https://api.github.com/repos/FerroHEALTH/FerroBRIDGE/contents/compose.yaml",
+            "method": "manifest:compose.yaml",
+            "state": "measured",
+            "observed_at": "2026-12-15"
+          },
+          "evidence_status": "observed-manifest"
+        },
+        {
+          "id": "github-actions",
+          "label": "GitHub Actions",
+          "category": "deployment",
+          "technical_role": "deployment",
+          "version": null,
+          "scope": {
+            "software_id": "ferrobridge",
+            "repository_id": "github:ferrohealth/ferrobridge"
+          },
+          "evidence": {
+            "source": "https://api.github.com/repos/FerroHEALTH/FerroBRIDGE/contents/.github/workflows",
+            "method": "contents:.github/workflows",
+            "state": "measured",
+            "observed_at": "2026-12-15"
+          },
+          "evidence_status": "observed-manifest"
+        },
+        {
+          "id": "rust",
+          "label": "Rust",
+          "category": "language",
+          "technical_role": "runtime",
+          "version": null,
+          "scope": {
+            "software_id": "ferrobridge",
+            "repository_id": "github:ferrohealth/ferrobridge"
+          },
+          "evidence": {
+            "source": "https://api.github.com/repos/FerroHEALTH/FerroBRIDGE/languages",
+            "method": "GET /languages",
+            "state": "measured",
+            "observed_at": "2026-12-15"
+          },
+          "evidence_status": "observed",
+          "bytes": 18194950,
+          "percent": 94.5
+        },
+        {
+          "id": "shell",
+          "label": "Shell",
+          "category": "language",
+          "technical_role": "runtime",
+          "version": null,
+          "scope": {
+            "software_id": "ferrobridge",
+            "repository_id": "github:ferrohealth/ferrobridge"
+          },
+          "evidence": {
+            "source": "https://api.github.com/repos/FerroHEALTH/FerroBRIDGE/languages",
+            "method": "GET /languages",
+            "state": "measured",
+            "observed_at": "2026-12-15"
+          },
+          "evidence_status": "observed",
+          "bytes": 970065,
+          "percent": 5.0
+        }
+      ],
+      "deployment": {
+        "state": "measured",
+        "methods": [
+          "docker-compose",
+          "github-actions"
+        ]
+      },
+      "health_standards": [
+        {
+          "id": "openehr-its-rest-api",
+          "label": "openEHR ITS-REST API",
+          "url": "https://specifications.openehr.org/releases/ITS-REST/latest/"
+        },
+        {
+          "id": "hl7-fhir-and-fhirconnect",
+          "label": "HL7 FHIR and FHIRconnect",
+          "url": "https://www.hl7.org/fhir/"
+        },
+        {
+          "id": "omop-common-data-model-omocl",
+          "label": "OMOP Common Data Model (OMOCL)",
+          "url": "https://ohdsi.github.io/CommonDataModel/"
+        },
+        {
+          "id": "hl7-version-2-over-mllp",
+          "label": "HL7 Version 2 over MLLP",
+          "url": "https://www.hl7.org/"
+        }
+      ],
+      "external_services": [],
+      "coverage": {
+        "state": "partial",
+        "languages": "measured",
+        "manifests": "partial",
+        "technologies": 5
+      },
+      "limitations": [
+        "Language percentages are GitHub byte estimates, not build or runtime dependency evidence.",
+        "Manifests are a bounded set; absence is not proof that a technology is unused.",
+        "Dependencies are detected from manifests, not executed or resolved.",
+        "This is not a security, conformance or clinical assessment."
+      ]
+    },
+    {
+      "software_id": "ferroterm",
+      "schema_version": "1.0",
+      "checked_at": "2026-12-15",
+      "repositories": [
+        {
+          "repository_id": "github:ferrohealth/ferroterm",
+          "role": "deployment",
+          "primary": true,
+          "revision": null,
+          "languages": {
+            "state": "measured",
+            "bytes": {
+              "Rust": 8167506,
+              "Shell": 727631,
+              "HTML": 96261,
+              "Fluent": 44686,
+              "CSS": 20804,
+              "Dockerfile": 9475,
+              "jq": 7308,
+              "JavaScript": 1262,
+              "ECL": 992,
+              "Prolog": 926
+            },
+            "total": 9076851,
+            "source": "https://api.github.com/repos/FerroHEALTH/FerroTERM/languages",
+            "observed_at": "2026-12-15T20:04:45+00:00"
+          },
+          "technologies": [
+            {
+              "id": "cargo",
+              "label": "Cargo",
+              "category": "build",
+              "technical_role": "build",
+              "version": null,
+              "scope": {
+                "software_id": "ferroterm",
+                "repository_id": "github:ferrohealth/ferroterm"
+              },
+              "evidence": {
+                "source": "https://api.github.com/repos/FerroHEALTH/FerroTERM/contents/Cargo.toml",
+                "method": "manifest:Cargo.toml",
+                "state": "measured",
+                "observed_at": "2026-12-15"
+              },
+              "evidence_status": "observed-manifest"
+            },
+            {
+              "id": "docker-compose",
+              "label": "Docker Compose",
+              "category": "deployment",
+              "technical_role": "deployment",
+              "version": null,
+              "scope": {
+                "software_id": "ferroterm",
+                "repository_id": "github:ferrohealth/ferroterm"
+              },
+              "evidence": {
+                "source": "https://api.github.com/repos/FerroHEALTH/FerroTERM/contents/compose.yaml",
+                "method": "manifest:compose.yaml",
+                "state": "measured",
+                "observed_at": "2026-12-15"
+              },
+              "evidence_status": "observed-manifest"
+            },
+            {
+              "id": "github-actions",
+              "label": "GitHub Actions",
+              "category": "deployment",
+              "technical_role": "deployment",
+              "version": null,
+              "scope": {
+                "software_id": "ferroterm",
+                "repository_id": "github:ferrohealth/ferroterm"
+              },
+              "evidence": {
+                "source": "https://api.github.com/repos/FerroHEALTH/FerroTERM/contents/.github/workflows",
+                "method": "contents:.github/workflows",
+                "state": "measured",
+                "observed_at": "2026-12-15"
+              },
+              "evidence_status": "observed-manifest"
+            },
+            {
+              "id": "fluent",
+              "label": "Fluent",
+              "category": "language",
+              "technical_role": "runtime",
+              "version": null,
+              "scope": {
+                "software_id": "ferroterm",
+                "repository_id": "github:ferrohealth/ferroterm"
+              },
+              "evidence": {
+                "source": "https://api.github.com/repos/FerroHEALTH/FerroTERM/languages",
+                "method": "GET /languages",
+                "state": "measured",
+                "observed_at": "2026-12-15"
+              },
+              "evidence_status": "observed",
+              "bytes": 44686,
+              "percent": 0.5
+            },
+            {
+              "id": "html",
+              "label": "HTML",
+              "category": "language",
+              "technical_role": "runtime",
+              "version": null,
+              "scope": {
+                "software_id": "ferroterm",
+                "repository_id": "github:ferrohealth/ferroterm"
+              },
+              "evidence": {
+                "source": "https://api.github.com/repos/FerroHEALTH/FerroTERM/languages",
+                "method": "GET /languages",
+                "state": "measured",
+                "observed_at": "2026-12-15"
+              },
+              "evidence_status": "observed",
+              "bytes": 96261,
+              "percent": 1.1
+            },
+            {
+              "id": "rust",
+              "label": "Rust",
+              "category": "language",
+              "technical_role": "runtime",
+              "version": null,
+              "scope": {
+                "software_id": "ferroterm",
+                "repository_id": "github:ferrohealth/ferroterm"
+              },
+              "evidence": {
+                "source": "https://api.github.com/repos/FerroHEALTH/FerroTERM/languages",
+                "method": "GET /languages",
+                "state": "measured",
+                "observed_at": "2026-12-15"
+              },
+              "evidence_status": "observed",
+              "bytes": 8167506,
+              "percent": 90.0
+            },
+            {
+              "id": "shell",
+              "label": "Shell",
+              "category": "language",
+              "technical_role": "runtime",
+              "version": null,
+              "scope": {
+                "software_id": "ferroterm",
+                "repository_id": "github:ferrohealth/ferroterm"
+              },
+              "evidence": {
+                "source": "https://api.github.com/repos/FerroHEALTH/FerroTERM/languages",
+                "method": "GET /languages",
+                "state": "measured",
+                "observed_at": "2026-12-15"
+              },
+              "evidence_status": "observed",
+              "bytes": 727631,
+              "percent": 8.0
+            }
+          ],
+          "manifests": [
+            {
+              "path": "package.json",
+              "state": "not-found"
+            },
+            {
+              "path": "composer.json",
+              "state": "not-found"
+            },
+            {
+              "path": "pyproject.toml",
+              "state": "not-found"
+            },
+            {
+              "path": "requirements.txt",
+              "state": "not-found"
+            },
+            {
+              "path": "pom.xml",
+              "state": "not-found"
+            },
+            {
+              "path": "build.gradle",
+              "state": "not-found"
+            },
+            {
+              "path": "build.gradle.kts",
+              "state": "not-found"
+            },
+            {
+              "path": "gradle.properties",
+              "state": "not-found"
+            },
+            {
+              "path": "go.mod",
+              "state": "not-found"
+            },
+            {
+              "path": "Cargo.toml",
+              "state": "measured"
+            },
+            {
+              "path": "Gemfile",
+              "state": "not-found"
+            },
+            {
+              "path": "pubspec.yaml",
+              "state": "not-found"
+            },
+            {
+              "path": "Dockerfile",
+              "state": "not-found"
+            },
+            {
+              "path": "docker-compose.yml",
+              "state": "not-found"
+            },
+            {
+              "path": "compose.yaml",
+              "state": "measured"
+            },
+            {
+              "path": "Chart.yaml",
+              "state": "not-found"
+            }
+          ],
+          "deployment": [
+            "docker-compose",
+            "github-actions"
+          ],
+          "coverage": {
+            "state": "partial"
+          }
+        }
+      ],
+      "technologies": [
+        {
+          "id": "cargo",
+          "label": "Cargo",
+          "category": "build",
+          "technical_role": "build",
+          "version": null,
+          "scope": {
+            "software_id": "ferroterm",
+            "repository_id": "github:ferrohealth/ferroterm"
+          },
+          "evidence": {
+            "source": "https://api.github.com/repos/FerroHEALTH/FerroTERM/contents/Cargo.toml",
+            "method": "manifest:Cargo.toml",
+            "state": "measured",
+            "observed_at": "2026-12-15"
+          },
+          "evidence_status": "observed-manifest"
+        },
+        {
+          "id": "docker-compose",
+          "label": "Docker Compose",
+          "category": "deployment",
+          "technical_role": "deployment",
+          "version": null,
+          "scope": {
+            "software_id": "ferroterm",
+            "repository_id": "github:ferrohealth/ferroterm"
+          },
+          "evidence": {
+            "source": "https://api.github.com/repos/FerroHEALTH/FerroTERM/contents/compose.yaml",
+            "method": "manifest:compose.yaml",
+            "state": "measured",
+            "observed_at": "2026-12-15"
+          },
+          "evidence_status": "observed-manifest"
+        },
+        {
+          "id": "github-actions",
+          "label": "GitHub Actions",
+          "category": "deployment",
+          "technical_role": "deployment",
+          "version": null,
+          "scope": {
+            "software_id": "ferroterm",
+            "repository_id": "github:ferrohealth/ferroterm"
+          },
+          "evidence": {
+            "source": "https://api.github.com/repos/FerroHEALTH/FerroTERM/contents/.github/workflows",
+            "method": "contents:.github/workflows",
+            "state": "measured",
+            "observed_at": "2026-12-15"
+          },
+          "evidence_status": "observed-manifest"
+        },
+        {
+          "id": "fluent",
+          "label": "Fluent",
+          "category": "language",
+          "technical_role": "runtime",
+          "version": null,
+          "scope": {
+            "software_id": "ferroterm",
+            "repository_id": "github:ferrohealth/ferroterm"
+          },
+          "evidence": {
+            "source": "https://api.github.com/repos/FerroHEALTH/FerroTERM/languages",
+            "method": "GET /languages",
+            "state": "measured",
+            "observed_at": "2026-12-15"
+          },
+          "evidence_status": "observed",
+          "bytes": 44686,
+          "percent": 0.5
+        },
+        {
+          "id": "html",
+          "label": "HTML",
+          "category": "language",
+          "technical_role": "runtime",
+          "version": null,
+          "scope": {
+            "software_id": "ferroterm",
+            "repository_id": "github:ferrohealth/ferroterm"
+          },
+          "evidence": {
+            "source": "https://api.github.com/repos/FerroHEALTH/FerroTERM/languages",
+            "method": "GET /languages",
+            "state": "measured",
+            "observed_at": "2026-12-15"
+          },
+          "evidence_status": "observed",
+          "bytes": 96261,
+          "percent": 1.1
+        },
+        {
+          "id": "rust",
+          "label": "Rust",
+          "category": "language",
+          "technical_role": "runtime",
+          "version": null,
+          "scope": {
+            "software_id": "ferroterm",
+            "repository_id": "github:ferrohealth/ferroterm"
+          },
+          "evidence": {
+            "source": "https://api.github.com/repos/FerroHEALTH/FerroTERM/languages",
+            "method": "GET /languages",
+            "state": "measured",
+            "observed_at": "2026-12-15"
+          },
+          "evidence_status": "observed",
+          "bytes": 8167506,
+          "percent": 90.0
+        },
+        {
+          "id": "shell",
+          "label": "Shell",
+          "category": "language",
+          "technical_role": "runtime",
+          "version": null,
+          "scope": {
+            "software_id": "ferroterm",
+            "repository_id": "github:ferrohealth/ferroterm"
+          },
+          "evidence": {
+            "source": "https://api.github.com/repos/FerroHEALTH/FerroTERM/languages",
+            "method": "GET /languages",
+            "state": "measured",
+            "observed_at": "2026-12-15"
+          },
+          "evidence_status": "observed",
+          "bytes": 727631,
+          "percent": 8.0
+        }
+      ],
+      "deployment": {
+        "state": "measured",
+        "methods": [
+          "docker-compose",
+          "github-actions"
+        ]
+      },
+      "health_standards": [
+        {
+          "id": "hl7-fhir-terminology-services",
+          "label": "HL7 FHIR terminology services",
+          "url": "https://hl7.org/fhir/terminology-module.html"
+        },
+        {
+          "id": "snomed-ct",
+          "label": "SNOMED CT",
+          "url": "https://www.snomed.org/"
+        },
+        {
+          "id": "loinc",
+          "label": "LOINC",
+          "url": "https://loinc.org/"
+        }
+      ],
+      "external_services": [],
+      "coverage": {
+        "state": "partial",
+        "languages": "measured",
+        "manifests": "partial",
+        "technologies": 7
+      },
+      "limitations": [
+        "Language percentages are GitHub byte estimates, not build or runtime dependency evidence.",
+        "Manifests are a bounded set; absence is not proof that a technology is unused.",
+        "Dependencies are detected from manifests, not executed or resolved.",
+        "This is not a security, conformance or clinical assessment."
+      ]
     }
   ]
 }

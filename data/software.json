@@ -1202,7 +1202,7 @@
     "id": "ferroehr",
     "name": "FerroEHR",
     "kind": "application",
-    "summary": "Source-available, BSL 1.1 with production restrictions; NOT an unrestricted open-source alternative.",
+    "summary": "Pure-Rust openEHR Clinical Data Repository (ITS-REST 1.1.0, AQL 1.1, PostgreSQL-native); source-available under BUSL 1.1 with MIT/Apache-2.0 openEHR crates, not an unrestricted open-source alternative.",
     "homepage": "https://ferroehr.eu/",
     "repositories": [
       {
@@ -1213,21 +1213,44 @@
     "licensing": {
       "classification": "source-available",
       "spdx_expression": "BUSL-1.1",
-      "licence_url": "https://ferroehr.eu/",
       "applies_to": "upstream project",
-      "verified_at": "2026-12-04",
+      "verified_at": "2026-12-15",
+      "licence_url": "https://github.com/FerroHEALTH/FerroEHR/blob/main/LICENSE",
       "limitations": [
-        "Not an unrestricted open-source offering; check edition-specific terms.",
-        "BSL 1.1 restricts some production use; do not describe it as unrestricted open source."
+        "BUSL 1.1 with Licensor Cadasto B.V.; the Additional Use Grant covers non-commercial production only, commercial and described healthcare production use requires a commercial licence, and each version converts to Apache 2.0 four years after publication (see LICENSE and MAINTAINERS).",
+        "Not an OSI-approved open-source licence; do not describe FerroEHR as unrestricted open source.",
+        "The 11 published openehr-* crates are MIT OR Apache-2.0 (openehr-term adds CC-BY-SA-3.0 for embedded terminology data); component licences differ from the server licence."
       ]
     },
     "governance": {
-      "maintaining_organizations": [],
-      "governance_url": null,
-      "contribution_url": null,
-      "security_policy_url": null
+      "maintaining_organizations": [
+        "FerroHEALTH",
+        "Cadasto B.V."
+      ],
+      "governance_url": "https://github.com/FerroHEALTH/FerroEHR/blob/main/GOVERNANCE.md",
+      "contribution_url": "https://github.com/FerroHEALTH/FerroEHR/blob/main/CONTRIBUTING.md",
+      "security_policy_url": "https://github.com/FerroHEALTH/FerroEHR/blob/main/SECURITY.md"
     },
-    "standards": [],
+    "standards": [
+      {
+        "name": "openEHR ITS-REST API",
+        "url": "https://specifications.openehr.org/releases/ITS-REST/latest/",
+        "version": "1.1.0",
+        "support_status": "documented"
+      },
+      {
+        "name": "openEHR AQL",
+        "url": "https://specifications.openehr.org/releases/QUERY/latest/",
+        "version": "1.1",
+        "support_status": "documented"
+      },
+      {
+        "name": "openEHR Reference Model and ADL",
+        "url": "https://specifications.openehr.org/",
+        "version": null,
+        "support_status": "documented"
+      }
+    ],
     "implementations": [
       {
         "block_id": "lhr",
@@ -1257,11 +1280,16 @@
     ],
     "review": {
       "status": "pending",
-      "reviewed_at": "2026-12-04",
+      "reviewed_at": "2026-12-15",
       "limitations": [
-        "Not an unrestricted open-source offering; check edition-specific terms.",
-        "BSL 1.1 restricts some production use; do not describe it as unrestricted open source.",
-        "OCC conformance has not been evaluated."
+        "OCC conformance has not been evaluated.",
+        "No independent clinical assurance or production readiness is claimed. Not procurement-ready or clinically assured.",
+        "Source-available under BUSL 1.1 (Licensor Cadasto B.V.); production grant is non-commercial and commercial uses need a licence.",
+        "Conformance evidence is a self-tested Veredictum 0.4.1 run (2871 passed, 3 failed, 1 errored, 199 skipped of 3074 rows, with four rows described as a deliberate deviation). Veredictum is a separate repository and licence but shares the same maintainer, is 0.x and is not openEHR SEC approved; no independent reproduction or certification was found.",
+        "One listed human maintainer (bus factor one; MAINTAINERS.md and CODEOWNERS name the same person); AI-assisted development is disclosed in AI_STATEMENT.md. No independent human review was found.",
+        "v6.0.0 is a release candidate; the latest stable release is v5.7.0 (2026-11-11) with rapid breaking changes and no LTS policy observed.",
+        "No independent production deployment, performance record or minimum resource sizing was found; accessibility is unevidenced.",
+        "MHRA/CRA/EHDS conformity is self-assessed, not certified."
       ]
     },
     "capabilities": [
@@ -1309,6 +1337,132 @@
           "https://github.com/FerroHEALTH/FerroEHR"
         ],
         "evidence_status": "upstream-documented"
+      },
+      {
+        "id": "openehr-rest",
+        "label": "openEHR REST API",
+        "description": "Exposes the openEHR REST API (ITS-REST 1.1.0) generated from the official models.",
+        "sources": [
+          "https://github.com/FerroHEALTH/FerroEHR",
+          "https://ferroehr.eu/"
+        ],
+        "evidence_status": "upstream-documented"
+      },
+      {
+        "id": "terminology-validation",
+        "label": "Terminology validation via a FHIR terminology server",
+        "description": "Validates coded values at commit time against a configured FHIR terminology server such as FerroTERM.",
+        "sources": [
+          "https://ferroehr.eu/",
+          "https://ferrohealth.eu/"
+        ],
+        "evidence_status": "upstream-documented"
+      },
+      {
+        "id": "ehds-access-log",
+        "label": "Access logging and audit records",
+        "description": "Records API access as EHDS access records through the shared FerroAUDIT library in a hash-chained store, with subject-scoped access retrieval.",
+        "sources": [
+          "https://ferrohealth.eu/"
+        ],
+        "evidence_status": "upstream-documented"
+      },
+      {
+        "id": "smart-authorization",
+        "label": "SMART App Launch resource-server tokens",
+        "description": "Checks access tokens issued by FerroSMART or another authorization server through the shared ferrohealth-smart library.",
+        "sources": [
+          "https://ferrohealth.eu/"
+        ],
+        "evidence_status": "upstream-documented"
+      }
+    ],
+    "organizations": [
+      {
+        "organization_id": "ferrohealth",
+        "roles": [
+          "originator",
+          "maintainer"
+        ],
+        "evidence_ids": [
+          "https://github.com/FerroHEALTH/FerroEHR"
+        ],
+        "observed_at": "2026-12-15",
+        "note": "Repository owned by the FerroHEALTH GitHub organization; MAINTAINERS.md and CODEOWNERS name one maintainer."
+      },
+      {
+        "organization_id": "cadasto",
+        "roles": [
+          "copyright-holder"
+        ],
+        "evidence_ids": [
+          "https://github.com/FerroHEALTH/FerroEHR/blob/main/LICENSE"
+        ],
+        "observed_at": "2026-12-15",
+        "note": "Named as Licensor in the BUSL 1.1 LICENSE."
+      }
+    ],
+    "aliases": [
+      "FerroEHR"
+    ],
+    "maturity": {
+      "stage": "organizational-experimentation",
+      "assessment_status": "provisional",
+      "assessed_at": "2026-12-15",
+      "methodology_version": "1.0",
+      "rationale": "FerroHEALTH and its licensor Cadasto support a serious, well-documented openEHR repository with 101 releases, governance, security and contribution documents, CI and self-tested conformance. It is classified as organizational-experimentation rather than developing-shared-software because independent participation is not demonstrated: one person is named as sole maintainer and owns the shared crates, no external code contributor or independent reviewer was found, conformance is self-tested by the same maintainer, and AI-assisted code generation is disclosed.",
+      "evidence_ids": [
+        "https://github.com/FerroHEALTH/FerroEHR",
+        "https://ferroehr.eu/",
+        "https://github.com/FerroHEALTH/FerroEHR/blob/main/LICENSE",
+        "https://github.com/FerroHEALTH/FerroEHR/commit/894f24f482261b0566f74a798c734656961880e8"
+      ],
+      "limitations": [
+        "GitHub contributor and membership lists are signals, not proof that no other maintainers exist.",
+        "The four Veredictum failures and the boundary of the self-tested record were not independently reproduced."
+      ],
+      "advancement_opportunities": [
+        "Publish an independent deployment or pilot and a third-party reproduction of the conformance run.",
+        "Add a second maintainer and independent human review; reduce bus factor one.",
+        "Publish performance and minimum resource sizing; run an accessibility audit.",
+        "Clarify licence/version documentation and the component licence boundary.",
+        "Close or upstream the four self-test deviations."
+      ],
+      "advancement_criteria": [
+        "Independent production deployment and independent conformance reproduction.",
+        "A second maintainer or documented independent review authority.",
+        "Documented support, LTS and security response arrangements."
+      ]
+    },
+    "lifecycle": {
+      "status": "active",
+      "assessed_at": "2026-12-15",
+      "evidence_ids": [
+        "https://github.com/FerroHEALTH/FerroEHR/releases",
+        "https://github.com/FerroHEALTH/FerroEHR/commit/894f24f482261b0566f74a798c734656961880e8"
+      ],
+      "limitations": [
+        "Active development with frequent breaking changes; latest stable v5.7.0 (2026-11-11), prerelease v6.0.0-rc10 (2026-12-12)."
+      ]
+    },
+    "related_software": [
+      {
+        "software_id": "ferrobridge",
+        "relationship": "integrates-with",
+        "basis": "explicit",
+        "note": "FerroBRIDGE reads openEHR records over ITS-REST from a CDR such as FerroEHR."
+      },
+      {
+        "software_id": "ferroterm",
+        "relationship": "integrates-with",
+        "basis": "explicit",
+        "note": "FerroEHR validates coded values against a FHIR terminology server, including FerroTERM."
+      },
+      {
+        "software_id": "ehrbase",
+        "relationship": "candidate-alternative-to",
+        "basis": "inferred",
+        "note": "Both implement the openEHR clinical data repository role; OCC has not executed a substitution test."
       }
     ]
   },
@@ -2400,7 +2554,9 @@
       "limitations": []
     },
     "governance": {
-      "maintaining_organizations": [],
+      "maintaining_organizations": [
+        "Medblocks"
+      ],
       "governance_url": null,
       "contribution_url": null,
       "security_policy_url": null
@@ -2462,7 +2618,21 @@
         "https://github.com/medblocks/medblocks-ui",
         "https://www.npmjs.com/package/medblocks-ui"
       ]
-    }
+    },
+    "organizations": [
+      {
+        "organization_id": "medblocks",
+        "roles": [
+          "originator",
+          "maintainer"
+        ],
+        "evidence_ids": [
+          "https://github.com/medblocks/medblocks-ui"
+        ],
+        "observed_at": "2026-12-15",
+        "note": "Repository owned by the Medblocks GitHub organization; individual maintainers are not inferred."
+      }
+    ]
   },
   {
     "schema_version": "1.0",
@@ -4451,7 +4621,7 @@
         "Medblocks"
       ],
       "governance_url": null,
-      "contribution_url": null,
+      "contribution_url": "https://github.com/medblocks/openehr-on-sql/blob/main/CONTRIBUTING.md",
       "security_policy_url": null
     },
     "standards": [
@@ -4500,7 +4670,7 @@
         "The specification is a vendor-maintained proposal under development, not an official openEHR standard.",
         "Relational validation is not a full clinical data repository: versioning, audit, contributions, access control and repository APIs are not provided by design.",
         "Only DuckDB and PostgreSQL validation is tested upstream; other engines depend on Data Contract CLI connectivity.",
-        "Outside the existing Community Health snapshot; no Community Health score is assigned."
+        "A vendor-maintained first draft announced 2026-12-13; openEHR adoption is not verified. Relational export is one-way and skips changed source rows in the ledger; it is not lossless migration of a whole clinical record."
       ]
     },
     "migration": {
@@ -4511,9 +4681,9 @@
       "maintenance": {
         "checked_at": "2026-12-15",
         "archived": false,
-        "last_commit_at": "2026-12-15T13:03:25Z",
+        "last_commit_at": "2026-12-11T06:58:13Z",
         "latest_release": null,
-        "notes": "No tagged release found on 2026-12-15; active development observed. Not an official openEHR specification."
+        "notes": "Default-branch HEAD e8b2ebe (2026-12-11); no tagged release found on 2026-12-15. Repository push on 2026-12-15 was a documentation branch. Not an official openEHR specification."
       },
       "release_stability": "No tagged release found on 2026-12-15; active development observed. Not an official openEHR specification.",
       "standards_maturity": "Implements a Medblocks-maintained projection of openEHR operational templates to ODCS; not an adopted openEHR International standard.",
@@ -4558,6 +4728,76 @@
           "https://github.com/medblocks/openehr-on-sql"
         ],
         "evidence_status": "upstream-documented"
+      }
+    ],
+    "organizations": [
+      {
+        "organization_id": "medblocks",
+        "roles": [
+          "originator",
+          "maintainer"
+        ],
+        "evidence_ids": [
+          "https://github.com/medblocks/openehr-on-sql"
+        ],
+        "observed_at": "2026-12-15",
+        "note": "Repository owned by the Medblocks GitHub organization; individual maintainers are not inferred."
+      }
+    ],
+    "aliases": [
+      "ITS-SQL",
+      "ehrsql",
+      "openEHR on SQL"
+    ],
+    "maturity": {
+      "stage": "organizational-experimentation",
+      "assessment_status": "provisional",
+      "assessed_at": "2026-12-15",
+      "methodology_version": "1.0",
+      "rationale": "Medblocks, a company, supports a defined objective with a published draft specification, reference implementation, browser demo, CI, tests and examples. There are no tagged releases, external contributors, independent implementation or deployment evidence, and the specification is a first draft that has not been adopted by openEHR International.",
+      "evidence_ids": [
+        "https://github.com/medblocks/openehr-on-sql",
+        "https://medblocks.com/openehr-on-sql/",
+        "https://github.com/medblocks/openehr-on-sql/commit/e8b2ebe54057d3ba489d8111f4248ff0312c8f4a"
+      ],
+      "limitations": [
+        "The contributor list is a GitHub signal, not proof of maintenance capacity.",
+        "OpenEHR adoption status of ITS-SQL was not found in the reviewed primary sources; absence of evidence is not evidence of rejection."
+      ],
+      "advancement_opportunities": [
+        "Seek openEHR community or SEC review and clarify governance if it is to become a standard component.",
+        "Publish versioned releases and a versioned specification.",
+        "Obtain an independent implementation, pilot deployment or interoperability test.",
+        "Document changed-record, update, ledger, contract and schema evolution semantics."
+      ],
+      "advancement_criteria": [
+        "Versioned releases and a versioned specification.",
+        "External review or an independent implementation.",
+        "Documented production or pilot deployment evidence."
+      ]
+    },
+    "lifecycle": {
+      "status": "active",
+      "assessed_at": "2026-12-15",
+      "evidence_ids": [
+        "https://github.com/medblocks/openehr-on-sql/commits/main"
+      ],
+      "limitations": [
+        "Observed from the 2026-12-11 default-branch head and repository activity on 2026-12-15."
+      ]
+    },
+    "related_software": [
+      {
+        "software_id": "data-contract-cli",
+        "relationship": "depends-on",
+        "basis": "explicit",
+        "note": "The README installs the Data Contract CLI alongside ehrsql and the implementation pins a CLI version range."
+      },
+      {
+        "software_id": "flatehr",
+        "relationship": "complements",
+        "basis": "inferred",
+        "note": "Both transform source data into openEHR compositions with different mapping approaches. No integration or equivalence was tested."
       }
     ]
   },
@@ -4650,7 +4890,21 @@
         "https://github.com/medblocks/openehr-sync-service",
         "https://github.com/medblocks/openehr-sync-service"
       ]
-    }
+    },
+    "organizations": [
+      {
+        "organization_id": "medblocks",
+        "roles": [
+          "originator",
+          "maintainer"
+        ],
+        "evidence_ids": [
+          "https://github.com/medblocks/openehr-sync-service"
+        ],
+        "observed_at": "2026-12-15",
+        "note": "Repository owned by the Medblocks GitHub organization; individual maintainers are not inferred."
+      }
+    ]
   },
   {
     "schema_version": "1.0",
@@ -4746,7 +5000,21 @@
         "https://github.com/medblocks/fhir-facade-python-yt",
         "https://github.com/medblocks/fhir-facade-python-yt"
       ]
-    }
+    },
+    "organizations": [
+      {
+        "organization_id": "medblocks",
+        "roles": [
+          "originator",
+          "maintainer"
+        ],
+        "evidence_ids": [
+          "https://github.com/medblocks/fhir-facade-python-yt"
+        ],
+        "observed_at": "2026-12-15",
+        "note": "Repository owned by the Medblocks GitHub organization; individual maintainers are not inferred."
+      }
+    ]
   },
   {
     "schema_version": "1.0",
@@ -4837,7 +5105,21 @@
         "https://github.com/medblocks/openehr-ehrbase-vitals-implementation",
         "https://github.com/medblocks/openehr-ehrbase-vitals-implementation"
       ]
-    }
+    },
+    "organizations": [
+      {
+        "organization_id": "medblocks",
+        "roles": [
+          "originator",
+          "maintainer"
+        ],
+        "evidence_ids": [
+          "https://github.com/medblocks/openehr-ehrbase-vitals-implementation"
+        ],
+        "observed_at": "2026-12-15",
+        "note": "Repository owned by the Medblocks GitHub organization; individual maintainers are not inferred."
+      }
+    ]
   },
   {
     "schema_version": "1.0",
@@ -4936,7 +5218,21 @@
         "https://github.com/medblocks/smart-on-fhir-implementation",
         "https://github.com/medblocks/smart-on-fhir-implementation"
       ]
-    }
+    },
+    "organizations": [
+      {
+        "organization_id": "medblocks",
+        "roles": [
+          "originator",
+          "maintainer"
+        ],
+        "evidence_ids": [
+          "https://github.com/medblocks/smart-on-fhir-implementation"
+        ],
+        "observed_at": "2026-12-15",
+        "note": "Repository owned by the Medblocks GitHub organization; individual maintainers are not inferred."
+      }
+    ]
   },
   {
     "schema_version": "1.0",
@@ -5027,7 +5323,21 @@
         "https://github.com/medblocks/Epic-Integration-Course",
         "https://github.com/medblocks/Epic-Integration-Course"
       ]
-    }
+    },
+    "organizations": [
+      {
+        "organization_id": "medblocks",
+        "roles": [
+          "originator",
+          "maintainer"
+        ],
+        "evidence_ids": [
+          "https://github.com/medblocks/Epic-Integration-Course"
+        ],
+        "observed_at": "2026-12-15",
+        "note": "Repository owned by the Medblocks GitHub organization; individual maintainers are not inferred."
+      }
+    ]
   },
   {
     "schema_version": "1.0",
@@ -5118,7 +5428,21 @@
         "https://github.com/medblocks/fhir-benchmarking",
         "https://github.com/medblocks/fhir-benchmarking"
       ]
-    }
+    },
+    "organizations": [
+      {
+        "organization_id": "medblocks",
+        "roles": [
+          "originator",
+          "maintainer"
+        ],
+        "evidence_ids": [
+          "https://github.com/medblocks/fhir-benchmarking"
+        ],
+        "observed_at": "2026-12-15",
+        "note": "Repository owned by the Medblocks GitHub organization; individual maintainers are not inferred."
+      }
+    ]
   },
   {
     "schema_version": "1.0",
@@ -5206,7 +5530,21 @@
         "https://github.com/medblocks/openfhir-custom-mapping-plugin",
         "https://github.com/medblocks/openfhir-custom-mapping-plugin"
       ]
-    }
+    },
+    "organizations": [
+      {
+        "organization_id": "medblocks",
+        "roles": [
+          "originator",
+          "maintainer"
+        ],
+        "evidence_ids": [
+          "https://github.com/medblocks/openfhir-custom-mapping-plugin"
+        ],
+        "observed_at": "2026-12-15",
+        "note": "Repository owned by the Medblocks GitHub organization; individual maintainers are not inferred."
+      }
+    ]
   },
   {
     "schema_version": "1.0",
@@ -5305,7 +5643,21 @@
         "https://github.com/medblocks/ehr_db_to_analytics_dlt_yt",
         "https://github.com/medblocks/ehr_db_to_analytics_dlt_yt"
       ]
-    }
+    },
+    "organizations": [
+      {
+        "organization_id": "medblocks",
+        "roles": [
+          "originator",
+          "maintainer"
+        ],
+        "evidence_ids": [
+          "https://github.com/medblocks/ehr_db_to_analytics_dlt_yt"
+        ],
+        "observed_at": "2026-12-15",
+        "note": "Repository owned by the Medblocks GitHub organization; individual maintainers are not inferred."
+      }
+    ]
   },
   {
     "schema_version": "1.0",
@@ -5393,7 +5745,21 @@
         "https://github.com/medblocks/openehr-bootcamp",
         "https://github.com/medblocks/openehr-bootcamp"
       ]
-    }
+    },
+    "organizations": [
+      {
+        "organization_id": "medblocks",
+        "roles": [
+          "originator",
+          "maintainer"
+        ],
+        "evidence_ids": [
+          "https://github.com/medblocks/openehr-bootcamp"
+        ],
+        "observed_at": "2026-12-15",
+        "note": "Repository owned by the Medblocks GitHub organization; individual maintainers are not inferred."
+      }
+    ]
   },
   {
     "schema_version": "1.0",
@@ -5484,7 +5850,21 @@
         "https://github.com/medblocks/skills",
         "https://github.com/medblocks/skills"
       ]
-    }
+    },
+    "organizations": [
+      {
+        "organization_id": "medblocks",
+        "roles": [
+          "originator",
+          "maintainer"
+        ],
+        "evidence_ids": [
+          "https://github.com/medblocks/skills"
+        ],
+        "observed_at": "2026-12-15",
+        "note": "Repository owned by the Medblocks GitHub organization; individual maintainers are not inferred."
+      }
+    ]
   },
   {
     "schema_version": "1.0",
@@ -6662,5 +7042,1006 @@
         "https://inferno-framework.github.io"
       ]
     }
+  },
+  {
+    "schema_version": "1.0",
+    "id": "openehrtool-v2",
+    "name": "openEHRTool-v2",
+    "kind": "tooling",
+    "summary": "Browser interface for interacting with the openEHR server API; a Vue 3/FastAPI rewrite supporting EHRbase and FerroEHR for administration and testing.",
+    "homepage": "https://github.com/crs4/openEHRTool-v2",
+    "aliases": [
+      "openEHRTool",
+      "openEHR Tool v2"
+    ],
+    "repositories": [
+      {
+        "url": "https://github.com/crs4/openEHRTool-v2",
+        "role": "primary-source"
+      }
+    ],
+    "licensing": {
+      "classification": "open-source",
+      "spdx_expression": "GPL-3.0-only",
+      "licence_url": "https://github.com/crs4/openEHRTool-v2/blob/master/LICENSE",
+      "applies_to": "upstream project",
+      "verified_at": "2026-12-15",
+      "limitations": [
+        "GPL-3.0-only is inferred from the repository LICENSE text; no \"or later\" statement was found.",
+        "Copyleft obligations apply to derivative distributions; confirm compatibility before integrating."
+      ]
+    },
+    "governance": {
+      "maintaining_organizations": [
+        "CRS4"
+      ],
+      "governance_url": null,
+      "contribution_url": null,
+      "security_policy_url": null
+    },
+    "organizations": [
+      {
+        "organization_id": "crs4",
+        "roles": [
+          "originator",
+          "maintainer"
+        ],
+        "evidence_ids": [
+          "https://github.com/crs4/openEHRTool-v2"
+        ],
+        "observed_at": "2026-12-15",
+        "note": "Repository owned by the CRS4 GitHub organization; GitHub lists one contributor."
+      }
+    ],
+    "standards": [
+      {
+        "name": "openEHR REST API (ITS-REST)",
+        "url": "https://specifications.openehr.org/releases/ITS-REST/latest/",
+        "version": null,
+        "support_status": "documented"
+      },
+      {
+        "name": "openEHR ADL and AQL",
+        "url": "https://specifications.openehr.org/",
+        "version": null,
+        "support_status": "documented"
+      }
+    ],
+    "implementations": [
+      {
+        "block_id": "lhr",
+        "role": "openEHR repository administration and testing interface",
+        "coverage": "documented-implementation",
+        "software_version": "commit 388c3aa (2026-12-11)",
+        "specification_version": null,
+        "evidence_ids": [
+          "https://github.com/crs4/openEHRTool-v2"
+        ]
+      }
+    ],
+    "external_registries": [],
+    "deployment": {
+      "documentation_url": null,
+      "container_images": [],
+      "deployment_methods": [
+        "Docker Compose (documented)",
+        "local Vue/FastAPI install (documented)"
+      ],
+      "dependencies": [
+        "Redis (activity log, caching, sessions)",
+        "Python FastAPI backend",
+        "Vue 3 frontend"
+      ]
+    },
+    "sources": [
+      {
+        "url": "https://github.com/crs4/openEHRTool-v2",
+        "role": "primary-source"
+      }
+    ],
+    "capabilities": [
+      {
+        "id": "server-administration",
+        "label": "openEHR server administration interface",
+        "description": "Browser interface that talks to an openEHR server API; the supported platforms EHRbase and FerroEHR are chosen at login.",
+        "sources": [
+          "https://github.com/crs4/openEHRTool-v2"
+        ],
+        "evidence_status": "upstream-documented"
+      },
+      {
+        "id": "template-composition-aql",
+        "label": "Template, composition and AQL operations",
+        "description": "Manages templates and compositions and runs AQL, with ADL 1.4/2 template support and FLAT, STRUCTURED, RAW and XML composition forms documented upstream.",
+        "sources": [
+          "https://github.com/crs4/openEHRTool-v2"
+        ],
+        "evidence_status": "upstream-documented"
+      },
+      {
+        "id": "platform-error-reporting",
+        "label": "Explicit unsupported-operation errors",
+        "description": "Operations FerroEHR does not expose (contribution update, bulk template delete, admin directory delete, XML contributions) return a clear error instead of being silently skipped.",
+        "sources": [
+          "https://github.com/crs4/openEHRTool-v2"
+        ],
+        "evidence_status": "upstream-documented"
+      }
+    ],
+    "review": {
+      "status": "pending",
+      "reviewed_at": "2026-12-15",
+      "limitations": [
+        "OCC conformance has not been evaluated.",
+        "No independent clinical assurance or production readiness is claimed.",
+        "A single contributor is listed on GitHub and no release tags, CI workflow, security policy or governance file were found at the reviewed commit.",
+        "Generated clinical forms were not assessed by OCC; the source review found missing label associations and no ARIA attributes.",
+        "Destructive administration actions were reported without confirmation in the source review; treat credentials and Redis deployment carefully.",
+        "Not a clinical data repository: it is an administration and testing client for openEHR servers."
+      ]
+    },
+    "maturity": {
+      "stage": "organizational-experimentation",
+      "assessment_status": "provisional",
+      "assessed_at": "2026-12-15",
+      "methodology_version": "1.0",
+      "rationale": "CRS4, a research centre, supports a defined objective (a rewritten openEHR administration and testing interface) with repeatable Docker/local installs, extensive documentation, tests, two platform integrations and active 2025-2026 development. No release, external contributor, public roadmap, CI or independent deployment evidence was found, so the project has not reached developing-shared-software.",
+      "evidence_ids": [
+        "https://github.com/crs4/openEHRTool-v2",
+        "https://github.com/crs4/openEHRTool-v2/commit/388c3aa8b1a3ba40f73f4ef7b09f58eae10e961d"
+      ],
+      "limitations": [
+        "Contributor list and commit authorship are GitHub signals, not proof of maintenance capacity.",
+        "No tagged releases, CI workflow or independent deployment evidence was found at the reviewed commit."
+      ],
+      "advancement_opportunities": [
+        "Publish tagged releases and a supported version policy.",
+        "Add CI, a security policy, CONTRIBUTING and CODEOWNERS, and a second maintainer.",
+        "Associate labels with inputs and add accessible error/status announcements.",
+        "Add confirmation or re-authentication for destructive administration actions."
+      ],
+      "advancement_criteria": [
+        "Repeatable tagged releases and a documented support policy.",
+        "Evidence of external contributors or an independent deployment.",
+        "Documented contribution and security processes."
+      ]
+    },
+    "lifecycle": {
+      "status": "active",
+      "assessed_at": "2026-12-15",
+      "evidence_ids": [
+        "https://github.com/crs4/openEHRTool-v2/commits/master"
+      ],
+      "limitations": [
+        "Observed from the 2026-12-11 default-branch commit and 2026-12-14 repository push."
+      ]
+    },
+    "related_software": [
+      {
+        "software_id": "ehrbase",
+        "relationship": "integrates-with",
+        "basis": "explicit",
+        "note": "EHRbase is documented as a supported platform in the README."
+      },
+      {
+        "software_id": "ferroehr",
+        "relationship": "integrates-with",
+        "basis": "explicit",
+        "note": "FerroEHR is documented as a supported platform in the README."
+      }
+    ]
+  },
+  {
+    "schema_version": "1.0",
+    "id": "hl7apy",
+    "name": "hl7apy",
+    "kind": "library",
+    "summary": "MIT-licensed Python library for parsing, creating and validating HL7 Version 2 messages (2.1-2.8.2), with MLLP support and message profiles.",
+    "homepage": "https://github.com/crs4/hl7apy",
+    "repositories": [
+      {
+        "url": "https://github.com/crs4/hl7apy",
+        "role": "primary-source"
+      }
+    ],
+    "licensing": {
+      "classification": "open-source",
+      "spdx_expression": "MIT",
+      "licence_url": "https://github.com/crs4/hl7apy/blob/develop/LICENSE",
+      "applies_to": "upstream project",
+      "verified_at": "2026-12-15",
+      "limitations": [
+        "Not affiliated with HL7 International; the library carries its own MIT licence, not an HL7 licence."
+      ]
+    },
+    "governance": {
+      "maintaining_organizations": [
+        "CRS4"
+      ],
+      "governance_url": null,
+      "contribution_url": null,
+      "security_policy_url": "https://github.com/crs4/hl7apy/blob/develop/SECURITY.md"
+    },
+    "organizations": [
+      {
+        "organization_id": "crs4",
+        "roles": [
+          "originator",
+          "maintainer"
+        ],
+        "evidence_ids": [
+          "https://github.com/crs4/hl7apy"
+        ],
+        "observed_at": "2026-12-15",
+        "note": "Repository owned by the CRS4 GitHub organization; 24 contributors are listed, several outside CRS4."
+      }
+    ],
+    "standards": [
+      {
+        "name": "HL7 Version 2 messaging",
+        "url": "https://www.hl7.org/",
+        "version": "2.1-2.8.2",
+        "support_status": "documented"
+      }
+    ],
+    "implementations": [
+      {
+        "block_id": "exchange",
+        "role": "HL7 v2 message parsing, generation and validation library",
+        "coverage": "documented-implementation",
+        "software_version": "stable v1.3.5 (2024-03-13); v1.4.0-beta.1; develop head 2c04d24 (2026-12-11)",
+        "specification_version": "HL7 v2.1-2.8.2",
+        "evidence_ids": [
+          "https://github.com/crs4/hl7apy"
+        ]
+      }
+    ],
+    "external_registries": [],
+    "deployment": {
+      "documentation_url": "https://crs4.github.io/hl7apy/",
+      "container_images": [],
+      "deployment_methods": [
+        "pip install hl7apy",
+        "source install"
+      ],
+      "dependencies": [
+        "Python 3.9 or later"
+      ]
+    },
+    "sources": [
+      {
+        "url": "https://github.com/crs4/hl7apy",
+        "role": "primary-source"
+      },
+      {
+        "url": "https://crs4.github.io/hl7apy/",
+        "role": "documentation"
+      }
+    ],
+    "capabilities": [
+      {
+        "id": "hl7-v2-parsing",
+        "label": "HL7 v2 message parsing and generation",
+        "description": "Parses, creates and encodes HL7 Version 2 messages for versions 2.1 to 2.8.2 in ER7 format, with MLLP support.",
+        "sources": [
+          "https://github.com/crs4/hl7apy"
+        ],
+        "evidence_status": "upstream-documented"
+      },
+      {
+        "id": "hl7-v2-validation",
+        "label": "HL7 v2 message validation",
+        "description": "Validates message structure and datatypes using bundled HL7 structures; the scope is not a runtime XSD check.",
+        "sources": [
+          "https://github.com/crs4/hl7apy"
+        ],
+        "evidence_status": "upstream-documented"
+      },
+      {
+        "id": "hl7-v2-profiles",
+        "label": "Message profiles and Z-elements",
+        "description": "Supports HL7 message profiles and custom Z-elements, with element access by name, long name or position.",
+        "sources": [
+          "https://github.com/crs4/hl7apy"
+        ],
+        "evidence_status": "upstream-documented"
+      },
+      {
+        "id": "mllp-server",
+        "label": "Simple MLLP server",
+        "description": "Includes a simple MLLP server implementation and encoding-char customization.",
+        "sources": [
+          "https://github.com/crs4/hl7apy"
+        ],
+        "evidence_status": "upstream-documented"
+      }
+    ],
+    "review": {
+      "status": "pending",
+      "reviewed_at": "2026-12-15",
+      "limitations": [
+        "OCC conformance has not been evaluated.",
+        "No independent clinical assurance or production readiness is claimed.",
+        "Validation follows bundled HL7 structures rather than runtime XSD validation; supported-version and structure currency should be checked.",
+        "The library parses and validates HL7 v2 messages; this does not establish semantic interoperability or a production integration engine.",
+        "No documented independent production deployment was verified.",
+        "Not affiliated with HL7 International."
+      ]
+    },
+    "maturity": {
+      "stage": "developing-shared-software",
+      "assessment_status": "provisional",
+      "assessed_at": "2026-12-15",
+      "methodology_version": "1.0",
+      "rationale": "Published releases (v1.3.5 in 2024; v1.4.0-beta.1 in 2026), a security policy, a CI test matrix, 24 listed contributors including several outside CRS4, and sustained development since 2012. No documented production deployments, governance, roadmap or contribution process were found, and maintainership is concentrated, so established-production-software is not evidenced.",
+      "evidence_ids": [
+        "https://github.com/crs4/hl7apy",
+        "https://github.com/crs4/hl7apy/releases",
+        "https://github.com/crs4/hl7apy/commit/2c04d246d8c4624ae07050bb1f053b2cac2ca304"
+      ],
+      "limitations": [
+        "Contributor and commit counts are GitHub signals; outside participation is listed but has not been independently interviewed or verified.",
+        "No documented production deployments were found; stars and forks are not treated as adoption evidence."
+      ],
+      "advancement_opportunities": [
+        "Publish a stable 1.4.0 release and align SECURITY.md with the supported release line.",
+        "Add CONTRIBUTING, CODEOWNERS, a roadmap and a release/support policy.",
+        "Document the validation scope and XSD provenance per HL7 version.",
+        "Triage older pull requests and record a second maintainer."
+      ],
+      "advancement_criteria": [
+        "Documented production deployments and support arrangements.",
+        "Transparent governance, contribution process and release policy.",
+        "Independent maintenance beyond a concentrated core."
+      ]
+    },
+    "lifecycle": {
+      "status": "active",
+      "assessed_at": "2026-12-15",
+      "evidence_ids": [
+        "https://github.com/crs4/hl7apy/commits/develop",
+        "https://github.com/crs4/hl7apy/releases"
+      ],
+      "limitations": [
+        "Slow release cadence; the latest stable release was 2024-03-13 and a beta was published 2026-10-26."
+      ]
+    }
+  },
+  {
+    "schema_version": "1.0",
+    "id": "flatehr",
+    "name": "FLATEHR",
+    "kind": "tooling",
+    "summary": "Low-code Python tool for generating openEHR compositions in flat (simSDT) format from XML or JSON sources using YAML mappings.",
+    "homepage": "https://github.com/crs4/flatehr",
+    "repositories": [
+      {
+        "url": "https://github.com/crs4/flatehr",
+        "role": "primary-source"
+      }
+    ],
+    "licensing": {
+      "classification": "open-source",
+      "spdx_expression": "GPL-3.0-only",
+      "licence_url": "https://github.com/crs4/flatehr/blob/develop/LICENSE",
+      "applies_to": "upstream project",
+      "verified_at": "2026-12-15",
+      "limitations": [
+        "Copyleft obligations apply to derivative distributions; confirm compatibility before integrating."
+      ]
+    },
+    "governance": {
+      "maintaining_organizations": [
+        "CRS4"
+      ],
+      "governance_url": null,
+      "contribution_url": null,
+      "security_policy_url": null
+    },
+    "organizations": [
+      {
+        "organization_id": "crs4",
+        "roles": [
+          "originator",
+          "maintainer"
+        ],
+        "evidence_ids": [
+          "https://github.com/crs4/flatehr"
+        ],
+        "observed_at": "2026-12-15",
+        "note": "Repository owned by the CRS4 GitHub organization; one substantive contributor is listed."
+      }
+    ],
+    "standards": [
+      {
+        "name": "openEHR Simplified Data Template (simSDT) flat format",
+        "url": "https://specifications.openehr.org/releases/ITS-REST/latest/simplified_data_template.html",
+        "version": null,
+        "support_status": "documented"
+      }
+    ],
+    "implementations": [
+      {
+        "block_id": "mapping",
+        "role": "declarative XML/JSON to openEHR composition transformation",
+        "coverage": "documented-implementation",
+        "software_version": "v1.2.0 (2022-11-03); develop head 01112f4 (2025-02-20)",
+        "specification_version": null,
+        "evidence_ids": [
+          "https://github.com/crs4/flatehr"
+        ]
+      }
+    ],
+    "external_registries": [],
+    "deployment": {
+      "documentation_url": null,
+      "container_images": [
+        "Docker image (documented)"
+      ],
+      "deployment_methods": [
+        "Python package",
+        "Docker"
+      ],
+      "dependencies": [
+        "Python 3.8-3.10 (README CI matrix)",
+        "openEHR WebTemplate"
+      ]
+    },
+    "sources": [
+      {
+        "url": "https://github.com/crs4/flatehr",
+        "role": "primary-source"
+      }
+    ],
+    "capabilities": [
+      {
+        "id": "yaml-mapping",
+        "label": "Declarative YAML mappings",
+        "description": "Maps source keys to openEHR flat (simSDT) paths with N:N mappings described in a YAML file.",
+        "sources": [
+          "https://github.com/crs4/flatehr"
+        ],
+        "evidence_status": "upstream-documented"
+      },
+      {
+        "id": "xml-json-sources",
+        "label": "XML and JSON sources",
+        "description": "Extracts values from XML or JSON sources; no reverse openEHR to XML/JSON path is documented.",
+        "sources": [
+          "https://github.com/crs4/flatehr"
+        ],
+        "evidence_status": "upstream-documented"
+      },
+      {
+        "id": "value-mapping-jinja",
+        "label": "Value maps and Jinja rendering",
+        "description": "Converts source values with value maps and renders values through Jinja templates.",
+        "sources": [
+          "https://github.com/crs4/flatehr"
+        ],
+        "evidence_status": "upstream-documented"
+      },
+      {
+        "id": "repeating-structures",
+        "label": "Repeating and multiple-cardinality structures",
+        "description": "Preserves source-key order to manage multiple-cardinality reference model objects and supports position-based repeated structures.",
+        "sources": [
+          "https://github.com/crs4/flatehr"
+        ],
+        "evidence_status": "upstream-documented"
+      }
+    ],
+    "review": {
+      "status": "pending",
+      "reviewed_at": "2026-12-15",
+      "limitations": [
+        "OCC conformance has not been evaluated.",
+        "No independent clinical assurance or production readiness is claimed.",
+        "Research-reference status: the last release was 2022-11-03 and the last code commit was 2025-02-20; maintenance continuity is unverified.",
+        "Requires an openEHR WebTemplate; terminology transformation is limited to template/value maps and no FHIR value-set validation was found.",
+        "CI is documented but no completed CI run evidence was found on the review date.",
+        "No documented independent use or production deployment was found."
+      ]
+    },
+    "maturity": {
+      "stage": "organizational-experimentation",
+      "assessment_status": "provisional",
+      "assessed_at": "2026-12-15",
+      "methodology_version": "1.0",
+      "rationale": "CRS4, a research centre, published packaged releases (last v1.2.0 in 2022), tests and documentation for a narrow mapping purpose. Maintenance is concentrated in one substantive contributor, there is no documented contribution process, release activity stopped in 2022 and no external participation or independent deployment was found.",
+      "evidence_ids": [
+        "https://github.com/crs4/flatehr",
+        "https://github.com/crs4/flatehr/releases",
+        "https://github.com/crs4/flatehr/commit/01112f491d9dbf7e62b662cbba66f42d35deabd3"
+      ],
+      "limitations": [
+        "Low commit frequency alone is not evidence of abandonment; the dormant lifecycle is inferred from the last code commit and release, with no maintainer statement found.",
+        "The contributor count is a GitHub signal and does not establish maintenance capacity."
+      ],
+      "advancement_opportunities": [
+        "Modernise the Python and dependency support and restore CI evidence.",
+        "Add contribution, security and governance documents and a second maintainer.",
+        "Publish a release and document validation and default-value behaviour.",
+        "Document terminology scope or remove unimplemented claims."
+      ],
+      "advancement_criteria": [
+        "A current release and maintained CI.",
+        "Documented contribution and support process, with outside participation.",
+        "Documented deployment and validation evidence."
+      ]
+    },
+    "lifecycle": {
+      "status": "dormant",
+      "assessed_at": "2026-12-15",
+      "evidence_ids": [
+        "https://github.com/crs4/flatehr/commits/develop",
+        "https://github.com/crs4/flatehr/releases"
+      ],
+      "limitations": [
+        "Inferred from the last code commit (2025-02-20; 2024-2025 commits were documentation only) and last release (2022-11-03); the repository is not archived and no maintainer statement was found."
+      ]
+    },
+    "related_software": [
+      {
+        "software_id": "openehr-on-sql",
+        "relationship": "complements",
+        "basis": "inferred",
+        "note": "Both transform source data into openEHR compositions with different mapping approaches (declarative YAML maps versus template-compiled contracts). No integration or equivalence was tested."
+      }
+    ]
+  },
+  {
+    "schema_version": "1.0",
+    "id": "ferrobridge",
+    "name": "FerroBRIDGE",
+    "kind": "adapter",
+    "summary": "Pure-Rust bridge from openEHR to HL7 FHIR (FHIRconnect) and the OMOP Common Data Model (OMOCL), also accepting HL7 Version 2 messages over MLLP; the server is source-available under BUSL 1.1.",
+    "homepage": "https://ferrobridge.eu/",
+    "repositories": [
+      {
+        "url": "https://github.com/FerroHEALTH/FerroBRIDGE",
+        "role": "primary-source"
+      }
+    ],
+    "licensing": {
+      "classification": "source-available",
+      "spdx_expression": "BUSL-1.1",
+      "applies_to": "upstream project",
+      "verified_at": "2026-12-15",
+      "licence_url": "https://github.com/FerroHEALTH/FerroBRIDGE/blob/main/LICENSE",
+      "limitations": [
+        "Root BUSL 1.1 with Licensor Cadasto B.V.; production grant is non-commercial only, healthcare production use needs a commercial licence, and each version converts to Apache 2.0 four years after publication.",
+        "Ten library crates are MIT OR Apache-2.0 after 2026-12-12; the server/app, operator API, OMOCL and OMOP CDM crates remain BUSL 1.1.",
+        "Not an OSI-approved open-source licence for the server."
+      ]
+    },
+    "governance": {
+      "maintaining_organizations": [
+        "FerroHEALTH",
+        "Cadasto B.V."
+      ],
+      "governance_url": "https://github.com/FerroHEALTH/FerroBRIDGE/blob/main/GOVERNANCE.md",
+      "contribution_url": "https://github.com/FerroHEALTH/FerroBRIDGE/blob/main/CONTRIBUTING.md",
+      "security_policy_url": "https://github.com/FerroHEALTH/FerroBRIDGE/blob/main/SECURITY.md"
+    },
+    "organizations": [
+      {
+        "organization_id": "ferrohealth",
+        "roles": [
+          "originator",
+          "maintainer"
+        ],
+        "evidence_ids": [
+          "https://github.com/FerroHEALTH/FerroBRIDGE"
+        ],
+        "observed_at": "2026-12-15",
+        "note": "Repository owned by the FerroHEALTH GitHub organization; MAINTAINERS.md names one maintainer."
+      },
+      {
+        "organization_id": "cadasto",
+        "roles": [
+          "copyright-holder"
+        ],
+        "evidence_ids": [
+          "https://github.com/FerroHEALTH/FerroBRIDGE/blob/main/LICENSE"
+        ],
+        "observed_at": "2026-12-15",
+        "note": "Named as Licensor in the BUSL 1.1 LICENSE."
+      }
+    ],
+    "standards": [
+      {
+        "name": "openEHR ITS-REST API",
+        "url": "https://specifications.openehr.org/releases/ITS-REST/latest/",
+        "version": "1.1.0",
+        "support_status": "documented"
+      },
+      {
+        "name": "HL7 FHIR and FHIRconnect",
+        "url": "https://www.hl7.org/fhir/",
+        "version": "R4",
+        "support_status": "documented"
+      },
+      {
+        "name": "OMOP Common Data Model (OMOCL)",
+        "url": "https://ohdsi.github.io/CommonDataModel/",
+        "version": "5.4",
+        "support_status": "documented"
+      },
+      {
+        "name": "HL7 Version 2 over MLLP",
+        "url": "https://www.hl7.org/",
+        "version": null,
+        "support_status": "documented"
+      }
+    ],
+    "implementations": [
+      {
+        "block_id": "mapping",
+        "role": "openEHR to FHIR and OMOP transformation bridge",
+        "coverage": "documented-implementation",
+        "software_version": "v0.0.36 (2026-12-11); head 9bdbe4d (2026-12-15)",
+        "specification_version": null,
+        "evidence_ids": [
+          "https://github.com/FerroHEALTH/FerroBRIDGE"
+        ]
+      },
+      {
+        "block_id": "exchange",
+        "role": "FHIR R4 facade and HL7 v2 MLLP listener",
+        "coverage": "documented-implementation",
+        "software_version": "v0.0.36 (2026-12-11)",
+        "specification_version": null,
+        "evidence_ids": [
+          "https://github.com/FerroHEALTH/FerroBRIDGE"
+        ]
+      }
+    ],
+    "external_registries": [],
+    "deployment": {
+      "documentation_url": "https://ferrobridge.eu/docs/",
+      "container_images": [
+        "FerroBRIDGE container image (project-published)"
+      ],
+      "deployment_methods": [
+        "container image",
+        "single binary (documented)"
+      ],
+      "dependencies": [
+        "openEHR CDR over ITS-REST",
+        "FHIR terminology server (e.g. FerroTERM)",
+        "FHIRconnect and OMOCL mapping files"
+      ]
+    },
+    "sources": [
+      {
+        "url": "https://github.com/FerroHEALTH/FerroBRIDGE",
+        "role": "primary-source"
+      },
+      {
+        "url": "https://ferrobridge.eu/",
+        "role": "documentation"
+      },
+      {
+        "url": "https://ferrohealth.eu/",
+        "role": "documentation"
+      }
+    ],
+    "capabilities": [
+      {
+        "id": "openehr-fhir-mapping",
+        "label": "openEHR to FHIR mapping",
+        "description": "Projects openEHR records to HL7 FHIR R4 through FHIRconnect mappings, with $tofhir and $toopenehr operations.",
+        "sources": [
+          "https://github.com/FerroHEALTH/FerroBRIDGE"
+        ],
+        "evidence_status": "upstream-documented"
+      },
+      {
+        "id": "openehr-omop-mapping",
+        "label": "openEHR to OMOP CDM mapping",
+        "description": "Projects openEHR records to the OMOP Common Data Model 5.4 through OMOCL mappings.",
+        "sources": [
+          "https://github.com/FerroHEALTH/FerroBRIDGE"
+        ],
+        "evidence_status": "upstream-documented"
+      },
+      {
+        "id": "hl7v2-inbound",
+        "label": "HL7 Version 2 inbound messages",
+        "description": "Accepts HL7 v2 messages over MLLP and maps them through HL7 v2-to-FHIR ConceptMaps.",
+        "sources": [
+          "https://github.com/FerroHEALTH/FerroBRIDGE"
+        ],
+        "evidence_status": "upstream-documented"
+      },
+      {
+        "id": "fhir-facade",
+        "label": "FHIR facade and change feed",
+        "description": "Exposes a stateless FHIR R4 facade and a change feed/outbox for changed openEHR records.",
+        "sources": [
+          "https://github.com/FerroHEALTH/FerroBRIDGE"
+        ],
+        "evidence_status": "upstream-documented"
+      }
+    ],
+    "review": {
+      "status": "pending",
+      "reviewed_at": "2026-12-15",
+      "limitations": [
+        "OCC conformance has not been evaluated.",
+        "No independent clinical assurance or production readiness is claimed.",
+        "BUSL 1.1 server licence; production use terms must be checked with the licensor.",
+        "Conformance is self-tested and partial. Upstream records FHIRconnect mapping 32/129 passing (97 held upstream) and OMOCL 200/208; badges are not full coverage.",
+        "One listed maintainer (bus factor one) and AI-assisted development is disclosed; no external human contributors or independent review were found.",
+        "Version 0.0.36 of a 3.5-month-old repository; no independent deployment or accessibility audit was found."
+      ]
+    },
+    "maturity": {
+      "stage": "organizational-experimentation",
+      "assessment_status": "provisional",
+      "assessed_at": "2026-12-15",
+      "methodology_version": "1.0",
+      "rationale": "A real interoperability adapter with substantial self-tests and 33 stable releases, but a 0.0.x version line, one listed maintainer, low adoption, source-available licensing and no independent contribution, deployment or conformance evidence.",
+      "evidence_ids": [
+        "https://github.com/FerroHEALTH/FerroBRIDGE",
+        "https://github.com/FerroHEALTH/FerroBRIDGE/releases",
+        "https://github.com/FerroHEALTH/FerroBRIDGE/commit/9bdbe4d9adce108837c0cea5775e748fb2b0f657"
+      ],
+      "limitations": [
+        "Repository age, contributor lists and stars are context, not adoption evidence.",
+        "The upstream conformance record shows partial coverage; held-upstream cases remain unresolved."
+      ],
+      "advancement_opportunities": [
+        "Resolve or upstream the held conformance cases.",
+        "Obtain external contributors, a second maintainer and an independent deployment.",
+        "Publish an accessibility review and independent test evidence."
+      ],
+      "advancement_criteria": [
+        "Independent contribution and maintenance beyond one person.",
+        "Independent deployment and test evidence.",
+        "A stable release line and resolved conformance gaps."
+      ]
+    },
+    "lifecycle": {
+      "status": "active",
+      "assessed_at": "2026-12-15",
+      "evidence_ids": [
+        "https://github.com/FerroHEALTH/FerroBRIDGE/commits/main"
+      ],
+      "limitations": [
+        "Active development; latest stable v0.0.36 (2026-12-11)."
+      ]
+    },
+    "related_software": [
+      {
+        "software_id": "ferroehr",
+        "relationship": "integrates-with",
+        "basis": "explicit",
+        "note": "Reads openEHR records over ITS-REST from a CDR such as FerroEHR."
+      },
+      {
+        "software_id": "ferroterm",
+        "relationship": "integrates-with",
+        "basis": "explicit",
+        "note": "Calls a FHIR terminology server for code lookup and translation, including FerroTERM."
+      },
+      {
+        "software_id": "hl7apy",
+        "relationship": "shares-standard",
+        "basis": "explicit",
+        "note": "Both concern HL7 Version 2 messages; no integration between them was found."
+      }
+    ]
+  },
+  {
+    "schema_version": "1.0",
+    "id": "ferroterm",
+    "name": "FerroTERM",
+    "kind": "terminology-service",
+    "summary": "Pure-Rust HL7 FHIR terminology server loading licensed code systems into a memory-mapped index; the server is source-available under BUSL 1.1 and code-system content is licensed separately.",
+    "homepage": "https://ferroterm.eu/",
+    "repositories": [
+      {
+        "url": "https://github.com/FerroHEALTH/FerroTERM",
+        "role": "primary-source"
+      }
+    ],
+    "licensing": {
+      "classification": "source-available",
+      "spdx_expression": "BUSL-1.1",
+      "applies_to": "upstream project",
+      "verified_at": "2026-12-15",
+      "licence_url": "https://github.com/FerroHEALTH/FerroTERM/blob/main/LICENSE",
+      "limitations": [
+        "Root BUSL 1.1 with Licensor Cadasto B.V.; non-commercial production grant, commercial/healthcare production use needs a commercial licence, four-year conversion to Apache 2.0 per version.",
+        "Ten reader crates are MIT OR Apache-2.0 after 2026-12-12; the server/app and other crates remain BUSL 1.1.",
+        "Code-system content (for example SNOMED CT, LOINC, ICD, RxNorm) is licensed by its owners and is not distributed by FerroTERM; users need their own content licences."
+      ]
+    },
+    "governance": {
+      "maintaining_organizations": [
+        "FerroHEALTH",
+        "Cadasto B.V."
+      ],
+      "governance_url": "https://github.com/FerroHEALTH/FerroTERM/blob/main/GOVERNANCE.md",
+      "contribution_url": "https://github.com/FerroHEALTH/FerroTERM/blob/main/CONTRIBUTING.md",
+      "security_policy_url": "https://github.com/FerroHEALTH/FerroTERM/blob/main/SECURITY.md"
+    },
+    "organizations": [
+      {
+        "organization_id": "ferrohealth",
+        "roles": [
+          "originator",
+          "maintainer"
+        ],
+        "evidence_ids": [
+          "https://github.com/FerroHEALTH/FerroTERM"
+        ],
+        "observed_at": "2026-12-15",
+        "note": "Repository owned by the FerroHEALTH GitHub organization; MAINTAINERS.md names one maintainer."
+      },
+      {
+        "organization_id": "cadasto",
+        "roles": [
+          "copyright-holder"
+        ],
+        "evidence_ids": [
+          "https://github.com/FerroHEALTH/FerroTERM/blob/main/LICENSE"
+        ],
+        "observed_at": "2026-12-15",
+        "note": "Named as Licensor in the BUSL 1.1 LICENSE."
+      }
+    ],
+    "standards": [
+      {
+        "name": "HL7 FHIR terminology services",
+        "url": "https://hl7.org/fhir/terminology-module.html",
+        "version": "R4/R4B/R5/R6 ballot",
+        "support_status": "documented"
+      },
+      {
+        "name": "SNOMED CT",
+        "url": "https://www.snomed.org/",
+        "version": null,
+        "support_status": "content-licensed-separately"
+      },
+      {
+        "name": "LOINC",
+        "url": "https://loinc.org/",
+        "version": null,
+        "support_status": "content-licensed-separately"
+      }
+    ],
+    "implementations": [
+      {
+        "block_id": "terminology",
+        "role": "FHIR terminology server",
+        "coverage": "documented-implementation",
+        "software_version": "v0.6.1 (2026-12-12); head ccd8f7a (2026-12-15)",
+        "specification_version": null,
+        "evidence_ids": [
+          "https://github.com/FerroHEALTH/FerroTERM"
+        ]
+      }
+    ],
+    "external_registries": [],
+    "deployment": {
+      "documentation_url": "https://ferroterm.eu/docs/",
+      "container_images": [
+        "FerroTERM container image (project-published)"
+      ],
+      "deployment_methods": [
+        "container image",
+        "single binary + index (documented)"
+      ],
+      "dependencies": [
+        "Licensed code-system content supplied by the operator",
+        "optional database for stored value sets/history"
+      ]
+    },
+    "sources": [
+      {
+        "url": "https://github.com/FerroHEALTH/FerroTERM",
+        "role": "primary-source"
+      },
+      {
+        "url": "https://ferroterm.eu/",
+        "role": "documentation"
+      },
+      {
+        "url": "https://ferrohealth.eu/",
+        "role": "documentation"
+      }
+    ],
+    "capabilities": [
+      {
+        "id": "fhir-terminology-operations",
+        "label": "FHIR terminology operations",
+        "description": "Serves $lookup, $validate-code, $subsumes, $expand, $translate and $closure over multiple FHIR versions.",
+        "sources": [
+          "https://github.com/FerroHEALTH/FerroTERM"
+        ],
+        "evidence_status": "upstream-documented"
+      },
+      {
+        "id": "code-system-loaders",
+        "label": "Code system loaders",
+        "description": "Loads SNOMED CT, LOINC, UCUM, ICD-10/11, ICF, ATC, ICPC-2, RxNorm, OMOP and national systems from operator-supplied content into a memory-mapped index.",
+        "sources": [
+          "https://github.com/FerroHEALTH/FerroTERM"
+        ],
+        "evidence_status": "upstream-documented"
+      },
+      {
+        "id": "single-binary-index",
+        "label": "Single binary with memory-mapped index",
+        "description": "No JVM, database or search engine is required for serving; a single binary and index are documented, with an optional database for stored value sets and history.",
+        "sources": [
+          "https://github.com/FerroHEALTH/FerroTERM"
+        ],
+        "evidence_status": "upstream-documented"
+      }
+    ],
+    "review": {
+      "status": "pending",
+      "reviewed_at": "2026-12-15",
+      "limitations": [
+        "OCC conformance has not been evaluated.",
+        "No independent clinical assurance or production readiness is claimed.",
+        "BUSL 1.1 server licence and separately licensed code-system content; do not redistribute terminology content without its own licence.",
+        "Conformance is self-tested against terminology ecosystem suites; no independent conformance or deployment was found.",
+        "One listed maintainer (bus factor one); AI-assisted development is disclosed; no external human maintainer or reviewer was found.",
+        "Accessibility e2e checks are automated design checks, not an audit or VPAT."
+      ]
+    },
+    "maturity": {
+      "stage": "organizational-experimentation",
+      "assessment_status": "provisional",
+      "assessed_at": "2026-12-15",
+      "methodology_version": "1.0",
+      "rationale": "A broad terminology server with 37 stable releases, multi-version FHIR operations and documented self-tests, but a 0.6.x line, one listed maintainer, source-available server licence and no independent contribution, deployment or conformance reproduction.",
+      "evidence_ids": [
+        "https://github.com/FerroHEALTH/FerroTERM",
+        "https://github.com/FerroHEALTH/FerroTERM/releases",
+        "https://github.com/FerroHEALTH/FerroTERM/commit/ccd8f7afe2c77366f19bc2b3a5b3459c0497c86e"
+      ],
+      "limitations": [
+        "Contributor lists are GitHub signals; one external commit was a brand asset change."
+      ],
+      "advancement_opportunities": [
+        "Obtain independent deployments, external contributors and a second maintainer.",
+        "Publish content-licence guidance and independent conformance evidence.",
+        "Publish an accessibility audit."
+      ],
+      "advancement_criteria": [
+        "Independent deployment and conformance reproduction.",
+        "Maintenance beyond one person and a documented support policy."
+      ]
+    },
+    "lifecycle": {
+      "status": "active",
+      "assessed_at": "2026-12-15",
+      "evidence_ids": [
+        "https://github.com/FerroHEALTH/FerroTERM/commits/main"
+      ],
+      "limitations": [
+        "Active development; latest stable v0.6.1 (2026-12-12)."
+      ]
+    },
+    "related_software": [
+      {
+        "software_id": "ferroehr",
+        "relationship": "integrates-with",
+        "basis": "explicit",
+        "note": "FerroEHR validates coded values against a FHIR terminology server such as FerroTERM."
+      },
+      {
+        "software_id": "ferrobridge",
+        "relationship": "integrates-with",
+        "basis": "explicit",
+        "note": "FerroBRIDGE calls a FHIR terminology server for code lookup and translation."
+      }
+    ]
   }
 ]

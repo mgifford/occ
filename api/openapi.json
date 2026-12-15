@@ -116,6 +116,23 @@
         }
       }
     },
+    "/api/organizations.json": {
+      "get": {
+        "summary": "Organizations associated with software records",
+        "responses": {
+          "200": {
+            "description": "JSON document",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/api/related.json": {
       "get": {
         "summary": "Knowledge graph nodes and typed edges",

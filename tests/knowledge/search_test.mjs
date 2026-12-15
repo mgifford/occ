@@ -45,6 +45,50 @@ for (const p of evalSet.prohibited) {
   const ids = engine.search(p.query, { limit: 3 }).map(r => r.record_id);
   for (const id of p.not_top) if (ids.includes(id)) failures.push(`${p.query}: unrelated ${id} in top 3`);
 }
+// Software discovery: aliases, organizations, languages, maturity and related terms.
+const discoveryCases = [
+  { query: 'ITS-SQL', expect: 'software:openehr-on-sql', kind: 'software' },
+  { query: 'ehrsql', expect: 'software:openehr-on-sql', kind: 'software' },
+  { query: 'openEHR on SQL', expect: 'software:openehr-on-sql', kind: 'software' },
+  { query: 'ODCS', expect: 'software:openehr-on-sql', kind: 'software' },
+  { query: 'Medblocks', expect: 'software:medblocks-ui', kind: 'software' },
+  { query: 'CRS4', expect: 'software:openehrtool-v2', kind: 'software' },
+  { query: 'FerroHEALTH', expect: 'software:ferroehr', kind: 'software' },
+  { query: 'Rust', expect: 'software:ferroterm', kind: 'software' },
+  { query: 'HL7 v2', expect: 'software:hl7apy', kind: 'software' },
+  { query: 'clinical migration', expect: 'migration-questions:RQ04' },
+  { query: 'Strangler Fig', expect: 'transitions:strangler_fig' },
+  { query: 'repository substitution', expect: 'gaps:G02' },
+];
+for (const c of discoveryCases) {
+  const results = engine.search(c.query, { kind: c.kind, limit: 10 });
+  const ids = results.map(r => r.record_id);
+  if (!ids.includes(c.expect)) failures.push(`${c.query}: expected ${c.expect} in ${ids.join(', ')}`);
+}
+const filterCases = [
+  { query: 'openEHR', filters: { organization: 'CRS4' },
+    expect: ['software:openehrtool-v2', 'software:flatehr'],
+    allowed: ['software:openehrtool-v2', 'software:flatehr', 'software:hl7apy'] },
+  { query: 'openEHR', filters: { language: 'Rust' }, expect: ['software:ferroehr'], allowed: null },
+  { query: 'FerroEHR', filters: { maturity: 'organizational experimentation' },
+    expect: ['software:ferroehr'], allowed: null },
+  { query: 'hl7', filters: { standard: 'HL7 Version 2 messaging' }, expect: ['software:hl7apy'], allowed: null },
+  { query: 'openEHR', filters: { organization: 'Nonexistent Cooperative' }, expect: [], allowed: null },
+];
+for (const c of filterCases) {
+  const results = engine.search(c.query, { kind: 'software', filters: c.filters, limit: 50 });
+  const ids = results.map(r => r.record_id);
+  for (const id of c.expect) if (!ids.includes(id)) failures.push(`${c.query} ${JSON.stringify(c.filters)}: missing ${id}`);
+  if (c.expect.length === 0 && ids.length) failures.push(`${c.query} ${JSON.stringify(c.filters)}: expected no results, got ${ids.join(', ')}`);
+  if (c.allowed && ids.some(id => !c.allowed.includes(id))) {
+    failures.push(`${c.query} ${JSON.stringify(c.filters)}: returned ${ids.filter(id => !c.allowed.includes(id)).join(', ')}`);
+  }
+}
+const itsSqlDoc = bundle.documents.find(d => d.id === 'software:openehr-on-sql');
+if (!itsSqlDoc?.fields?.aliases?.includes('ITS-SQL')) failures.push('openehr-on-sql alias ITS-SQL missing from search index');
+if (!itsSqlDoc?.fields?.organizations?.includes('Medblocks')) failures.push('openehr-on-sql organization missing from search index');
+if (!bundle.documents.some(d => d.collection === 'organizations' && d.key === 'crs4')) failures.push('organizations collection missing CRS4');
+
 // Research explanations must retain limitations and counterevidence in the source record.
 for (const d of bundle.documents.filter(d => d.collection === 'research')) {
   const raw = bundle.documents.find(x => x.id === d.id);

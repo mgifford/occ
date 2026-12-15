@@ -54,7 +54,7 @@ if (!software.json.result.structuredContent?.software?.capabilities?.length) thr
 const ohsSoftware = await rpc({ jsonrpc: '2.0', id: 10, method: 'tools/call', params: { name: 'get_software', arguments: { id: 'ohs-player' } } }, session);
 if (!ohsSoftware.json.result.structuredContent?.ohs) throw new Error('get_software OHS status missing');
 const resources = await rpc({ jsonrpc: '2.0', id: 11, method: 'resources/list' }, session);
-for (const uri of ['occ://ohs-status', 'occ://software-technical', 'occ://technologies', 'occ://collection-status', 'occ://transitions']) {
+for (const uri of ['occ://ohs-status', 'occ://software-technical', 'occ://technologies', 'occ://collection-status', 'occ://transitions', 'occ://organizations']) {
   if (!resources.json.result.resources.some(r => r.uri === uri)) throw new Error(`${uri} resource missing`);
 }
 const technical = await rpc({ jsonrpc: '2.0', id: 12, method: 'tools/call', params: { name: 'get_technical_profile', arguments: { software_id: 'apache-kafka' } } }, session);
@@ -70,6 +70,9 @@ if (!collection.json.result.structuredContent?.datasets) throw new Error('collec
 const capabilitySearch = await rpc({ jsonrpc: '2.0', id: 8, method: 'tools/call', params: { name: 'search', arguments: { query: 'policy-based authorization', kind: 'software', limit: 3 } } }, session);
 const capabilityHits = JSON.parse(capabilitySearch.json.result.content[0].text);
 if (!capabilityHits.some(x => x.record_id === 'software:open-policy-agent')) throw new Error('capability search failed');
+const filteredSearch = await rpc({ jsonrpc: '2.0', id: 17, method: 'tools/call', params: { name: 'search', arguments: { query: 'openEHR', kind: 'software', filters: { organization: 'CRS4' }, limit: 10 } } }, session);
+const filteredHits = JSON.parse(filteredSearch.json.result.content[0].text);
+if (!filteredHits.length || filteredHits.some(x => !['software:openehrtool-v2', 'software:flatehr', 'software:hl7apy'].includes(x.record_id))) throw new Error('search filters failed');
 const read = await rpc({ jsonrpc: '2.0', id: 6, method: 'resources/read', params: { uri: 'occ://summary' } }, session);
 if (!read.json.result.contents[0].text.includes('Open Care Commons')) throw new Error('resource read failed');
 const api = await worker.fetch(new Request('https://example.com/api/search?q=patient%20experience&limit=3'), {}, {});

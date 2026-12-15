@@ -145,6 +145,11 @@
       "description": "Transition principles, pattern library, planner rules, migration assurance dimensions, procurement packages, readiness dimensions and research questions."
     },
     {
+      "uri": "occ://organizations",
+      "name": "Organizations",
+      "description": "Organizations associated with software records, with roles, evidence and limits."
+    },
+    {
       "uri": "occ://research",
       "name": "Patient-experience research",
       "description": "Research records with findings, limitations and counterevidence."

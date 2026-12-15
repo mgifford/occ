@@ -12,7 +12,9 @@
       ],
       "software_ids": [
         "authentik",
-        "ferroehr"
+        "ferrobridge",
+        "ferroehr",
+        "ferroterm"
       ]
     },
     {
@@ -123,7 +125,9 @@
         "baserow",
         "dhis2",
         "ehrbase",
+        "ferrobridge",
         "ferroehr",
+        "ferroterm",
         "ihris",
         "medblocks-ehr-analytics-dlt",
         "medblocks-ehrbase-vitals",
@@ -159,12 +163,16 @@
         "dhis2",
         "dlt",
         "ehrbase",
+        "ferrobridge",
         "ferroehr",
+        "ferroterm",
         "fhir-ig-publisher",
+        "flatehr",
         "flowable",
         "geoserver",
         "gofr",
         "hapi-fhir",
+        "hl7apy",
         "igrant-io",
         "ihris",
         "inferno",
@@ -435,11 +443,23 @@
         "runtime"
       ],
       "software_ids": [
+        "flatehr",
         "openehr-on-sql",
         "openimis",
         "openlmis",
         "snowstorm",
         "sovereign-cloud-stack"
+      ]
+    },
+    {
+      "id": "fluent",
+      "label": "Fluent",
+      "category": "language",
+      "roles": [
+        "runtime"
+      ],
+      "software_ids": [
+        "ferroterm"
       ]
     },
     {
@@ -542,6 +562,7 @@
         "community-health-toolkit",
         "cql-engine",
         "data-contract-cli",
+        "ferroterm",
         "fhir-bridge",
         "geoserver",
         "ihris",
@@ -635,6 +656,7 @@
         "open-concept-lab",
         "opencr",
         "openehr-on-sql",
+        "openehrtool-v2",
         "openhim",
         "openlmis",
         "openrefine",
@@ -688,6 +710,7 @@
         "runtime"
       ],
       "software_ids": [
+        "flatehr",
         "igrant-io",
         "localai",
         "sovereign-cloud-stack"
@@ -765,6 +788,8 @@
         "baserow",
         "data-contract-cli",
         "dlt",
+        "flatehr",
+        "hl7apy",
         "igrant-io",
         "llama-cpp",
         "localai",
@@ -775,6 +800,7 @@
         "open-concept-lab",
         "open-data-contract-standard",
         "openehr-on-sql",
+        "openehrtool-v2",
         "openimis",
         "openlmis",
         "openspp",
@@ -831,7 +857,9 @@
       ],
       "software_ids": [
         "authentik",
+        "ferrobridge",
         "ferroehr",
+        "ferroterm",
         "msupply",
         "vllm"
       ]
@@ -880,6 +908,9 @@
       ],
       "software_ids": [
         "community-health-toolkit",
+        "ferrobridge",
+        "ferroterm",
+        "flatehr",
         "igrant-io",
         "llama-cpp",
         "localai",
@@ -951,6 +982,7 @@
         "gofr",
         "ihris",
         "opencr",
+        "openehrtool-v2",
         "x-road"
       ]
     },
@@ -1021,7 +1053,9 @@
         "authentik",
         "data-contract-cli",
         "dlt",
+        "flatehr",
         "geoserver",
+        "hl7apy",
         "llama-cpp",
         "medblocks-ehr-analytics-dlt",
         "medblocks-fhir-facade-python",

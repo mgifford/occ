@@ -128,7 +128,7 @@ const remoteResources = await workerRpc({ jsonrpc: '2.0', id: 3, method: 'resour
 
 record('resources/list', async () => {
   await sameValue('resources/list', localResources.result, remoteResources.json.result);
-  assert.equal(localResources.result.resources.length, 16, 'expected 16 resources');
+  assert.equal(localResources.result.resources.length, 17, 'expected 17 resources');
 });
 
 record('resources/read', async () => {
