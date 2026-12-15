@@ -936,7 +936,8 @@
       "review_status",
       "limitations",
       "counterevidence",
-      "retrieval"
+      "retrieval",
+      "review_note"
     ],
     "software_licensing_allowed": [
       "open-source",

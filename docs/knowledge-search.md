@@ -32,6 +32,9 @@ normalization, synonym, plural, acronym or ranking layer**. Journeys were not in
   case folding, punctuation/hyphen normalization, simple singular/plural stemming, spelling
   variants, acronym expansion, phrase boosts, token matching and deterministic ranking.
 - The Worker loads `api/knowledge.json`; it does not maintain a second corpus.
+- Research documents preserve `retrieval`, `verified_at`, `review_status`, `review_note`, `reviewed_by`,
+  `assisted_by` and source identifiers. `quantitative` is omitted from generated public documents until
+  a record is `reviewed`. Source access is not research quality, and a citation match is not a claim check.
 
 ## Run and query locally
 

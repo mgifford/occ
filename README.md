@@ -83,7 +83,7 @@ It runs axe-core on every page in closed and expanded states, checks reflow at 3
 - `docs/reviews/assessment-starter-review.md`: readiness, gaps and acceptance evidence for the five proposed tests.
 - `docs/reviews/lessons-learned.md`: December 2026 retrospective, process lessons and cleanup status.
 - `docs/reviews/2026-12-08-community-health-audit.md`: Community Health and Technical Profile audit, evidence defects and staged plan.
-- `docs/handover/2026-12-09.md`: current handover, open work and exact next actions.
+- `docs/handover/2026-12-15-research.md`: current research provenance, interpretation and validation handover. `docs/handover/2026-12-09.md`: previous evidence/MCP handover.
 - `docs/reviews/awaiting-review.md`: decisions needing maintainer review or approval, with recommendations.
 - `docs/reviews/2026-12-08-v2-dry-run.md`: Internal v2 dry-run results and methodology decision points.
 - `docs/reviews/fixture-matrix.md`: Evidence test matrix and the Kafka regression coverage.
@@ -102,7 +102,7 @@ It runs axe-core on every page in closed and expanded states, checks reflow at 3
 - `docs/anchor-links.md`: Stable heading fragments, permalink behaviour and reduced-motion handling.
 - `docs/knowledge-search.md`: Shared lexical search, controlled vocabulary, typed relationships and static API endpoints.
 - `docs/research/ai-ecosystem-fit.md`: OHS, AI Commons, Calibrate, Isaree and Indigenous AI Commons fit, limits and red lines.
-- `docs/research/`: research notes, including CMS “Kill the Clipboard”, QR/SMART Health Link sharing, the patient-experience evidence base and clinically led design. `data/research.json`: canonical research records with method, limits and review status. `docs/adr/`: architecture decision records. `docs/upstream/`: technical proposals, provenance, corpus map and questions for upstream communities. `docs/roadmap.md`: phased plan with dependencies and acceptance evidence.
+- `docs/research/`: research notes, including CMS “Kill the Clipboard”, QR/SMART Health Link sharing, the patient-experience evidence base, migration research guidance and clinically led design. `data/research.json`: canonical research records with method, limits and review status. `docs/adr/`: architecture decision records. `docs/upstream/`: technical proposals, provenance, corpus map and questions for upstream communities. `docs/roadmap.md`: phased plan with dependencies and acceptance evidence.
 - `404.html`, `sitemap.xml` and `robots.txt`: GitHub Pages error page and discovery files. The 404 page uses absolute production URLs because it is served from arbitrary paths.
 - `tools/health_snapshot.py`: manual GitHub metadata snapshot for the software health labels; the site build never calls GitHub.
 - `workers/occ-mcp/`: read-only Cloudflare Worker MCP server over the public JSON (19 tools, 15 resources), with a Node smoke test and an optional CI deployment workflow (`.github/workflows/deploy-worker.yml`) that skips when Cloudflare secrets are absent; local `npx wrangler login && npx wrangler deploy` needs no API token. One shared tool contract in `workers/occ-mcp/src/service.js` is used by both the Worker and the local stdio server (`tools/occ_mcp.py`), with a parity test and a generated discovery card.

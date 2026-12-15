@@ -34,6 +34,18 @@ def text(value):
         return ' '.join(text(v) for v in value.values())
     return str(value)
 
+def public_research(record):
+    """Return a record for public generated output.
+
+    Quantitative fields remain gated until interpretation review is recorded.
+    Provenance fields, including review_note, stay visible because they explain
+    the limits of what was checked.
+    """
+    out = dict(record)
+    if out.get('review_status') != 'reviewed':
+        out.pop('quantitative', None)
+    return out
+
 def url_for(collection, key):
     return {
         'blocks': 'building-blocks.html#' + key,
@@ -80,17 +92,22 @@ def build_documents():
             d['url'] = 'journeys/' + JOURNEY_PAGES[j['title']] + '.html'
         docs.append(d)
     for r in research:
+        public = public_research(r)
         docs.append(doc('research', r['id'], r['title'], {
-            'findings': r.get('findings'), 'limitations': r.get('limitations'),
-            'counterevidence': r.get('counterevidence'), 'methodology': r.get('methodology'),
-            'population': r.get('population'),
-            'quantitative': r.get('quantitative') if r.get('review_status') == 'reviewed' else None,
-            'geography': r.get('geography'), 'authors': r.get('authors'), 'organization': r.get('organization'),
-            'occ_relevance': r.get('occ_relevance'), 'review_status': r.get('review_status'),
-        }, published=r.get('published'), review_status=r.get('review_status'), verified_at=r.get('verified_at'),
-           retrieval=r.get('retrieval'),
-           source_url=r.get('url'), journeys=r.get('journeys', []), blocks=r.get('blocks', []),
-           requirements=r.get('requirements', []), gaps=r.get('gaps', [])))
+            'findings': public.get('findings'), 'limitations': public.get('limitations'),
+            'counterevidence': public.get('counterevidence'), 'methodology': public.get('methodology'),
+            'population': public.get('population'), 'quantitative': public.get('quantitative'),
+            'geography': public.get('geography'), 'authors': public.get('authors'),
+            'organization': public.get('organization'), 'occ_relevance': public.get('occ_relevance'),
+            'review_status': public.get('review_status'), 'review_note': public.get('review_note'),
+            'updated': public.get('updated'),
+        }, published=public.get('published'), review_status=public.get('review_status'),
+           verified_at=public.get('verified_at'), retrieval=public.get('retrieval'),
+           reviewed_by=public.get('reviewed_by'), assisted_by=public.get('assisted_by', []),
+           doi=public.get('doi'), pmid=public.get('pmid'), pmcid=public.get('pmcid'),
+           source_url=public.get('url'), journeys=public.get('journeys', []),
+           blocks=public.get('blocks', []), requirements=public.get('requirements', []),
+           gaps=public.get('gaps', [])))
     for r in requirements:
         docs.append(doc('requirements', r['id'], r['id'], {
             'statement': r.get('statement'), 'rationale': r.get('rationale'),
@@ -273,7 +290,7 @@ def build_knowledge():
             'Relationships are explicit source fields or clearly labelled inferred links.',
             'Research review status does not mean every claim was independently verified.',
             'The OCC draft is not a validated clinical architecture.',
-            'Each research record cites one source. Findings carried over from the earlier combined records are marked in review_note and stay proposed until the owner reviews them.',
+            'Each research record cites one source. Source access, verification dates, interpretation review and recorded assistance are separate; review_note records the scope and limits of verification. A proposed record may contain accurate findings without formal approval.',
         ],
         'orphaned_references': missing,
     }

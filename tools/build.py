@@ -5,7 +5,7 @@ import json
 from html import escape as e, unescape as unescape_html
 from glossary import define_first_use, render_glossary
 import re
-from knowledge import build_knowledge
+from knowledge import build_knowledge, public_research
 from repository_inventory import build as build_repository_inventory
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -48,13 +48,6 @@ RESEARCH = json.loads((ROOT/'data/research.json').read_text())['items']
 RESEARCH_BY_ID = {r['id']: r for r in RESEARCH}
 
 
-def public_research(record):
-    """A record as published: figures only once the owner has reviewed the source."""
-    out = dict(record)
-    if out.get('review_status') != 'reviewed':
-        out.pop('quantitative', None)
-        out.pop('review_note', None)
-    return out
 REQUIREMENTS_BY_BLOCK = {}
 for _r in REQUIREMENTS:
     REQUIREMENTS_BY_BLOCK.setdefault(_r['block_id'], []).append(_r)
@@ -179,6 +172,17 @@ def section(title, body, intro='', cls='', ident=''):
                          f'<span aria-hidden="true">#</span><span class="sr-only">Permalink to {e(label)}</span></a>')
         heading = f'<div class="heading-row"><h2>{title}</h2>{permalink}</div>'
     return f'<section class="section {cls}" {f"id={e(section_id, quote=True)}" if section_id else ""}><div class="wrap">{heading}{f"<p class=section-intro>{intro}</p>" if intro else ""}{body}</div></section>'
+RESEARCH_RETRIEVAL_LABELS = {
+    'read': 'Full text or page read',
+    'abstract-only': 'Abstract or metadata only',
+    'blocked': 'Source not accessible',
+    'not-attempted': 'Not attempted',
+}
+RESEARCH_REVIEW_LABELS = {
+    'proposed': 'Proposed — not formally approved',
+    'reviewed': 'Reviewed interpretation',
+}
+
 def research_card(record):
     r = public_research(record)
     refs = []
@@ -189,21 +193,70 @@ def research_card(record):
         refs.append(link('assurance.html', rid))
     for gid in r.get('gaps', []):
         refs.append(link('gaps.html#' + gid, gid))
+    retrieval = r.get('retrieval') or 'unknown'
+    retrieval_label = RESEARCH_RETRIEVAL_LABELS.get(retrieval, retrieval)
+    verified = r.get('verified_at') or 'not recorded'
+    review_label = RESEARCH_REVIEW_LABELS.get(r.get('review_status'), r.get('review_status') or 'unknown')
+    reviewer = r.get('reviewed_by') or 'not recorded'
+    assistance = r.get('assisted_by') or []
+    identifiers = []
+    if r.get('doi'):
+        identifiers.append('DOI ' + str(r['doi']))
+    if r.get('pmid'):
+        identifiers.append('PMID ' + str(r['pmid']))
+    if r.get('pmcid'):
+        identifiers.append('PMCID ' + str(r['pmcid']))
+    identifier_text = '; '.join(identifiers) if identifiers else 'none recorded'
     details = ''
+    if r.get('review_note'):
+        details += '<h4>Verification note</h4><p>' + e(r['review_note']) + '</p>'
+    details += '<h4>Research provenance</h4><ul>'
+    details += f'<li><strong>Source access:</strong> {e(retrieval_label)}</li>'
+    details += f'<li><strong>Source verification date:</strong> {e(verified)}</li>'
+    details += f'<li><strong>Interpretation review:</strong> {e(review_label)}</li>'
+    details += f'<li><strong>Accountable reviewer:</strong> {e(reviewer)}</li>'
+    details += f'<li><strong>Reported identifiers:</strong> {e(identifier_text)}. Citation metadata checks do not establish that the source supports each claim.</li>'
+    if assistance:
+        details += '<li><strong>Recorded assistance:</strong><ul>' + ''.join(
+            f'<li>{e(a.get("tool"))} / {e(a.get("model"))}: {e(a.get("role"))} ({e(a.get("at"))})</li>'
+            for a in assistance) + '</ul></li>'
+    else:
+        details += '<li><strong>Recorded assistance:</strong> none recorded</li>'
+    details += '</ul>'
     if r.get('quantitative'):
         details += '<h4>Reported figures</h4><ul>' + ''.join(f'<li>{e(x)}</li>' for x in r['quantitative']) + '</ul>'
+    elif record.get('quantitative'):
+        details += '<p class="small">Reported figures are withheld from public summaries until interpretation review is recorded.</p>'
     details += '<h4>What it does not show</h4><ul>' + ''.join(f'<li>{e(x)}</li>' for x in r.get('limitations', [])) + '</ul>'
     if r.get('counterevidence'):
         details += '<h4>Counterevidence or qualification</h4><ul>' + ''.join(f'<li>{e(x)}</li>' for x in r['counterevidence']) + '</ul>'
     details += '<h4>OCC relevance</h4><ul>' + ''.join(f'<li>{e(x)}</li>' for x in r.get('occ_relevance', [])) + '</ul>'
     if refs:
         details += '<p class="small">Related: ' + ' · '.join(refs) + '</p>'
-    return (f'<article class="card research-card" id="research-{r["id"]}"><p class="small"><span class="tag neutral">{e(r["review_status"])}</span> {e(r["organization"])}</p>'
+    updated = f' · updated {e(r["updated"])}' if r.get('updated') else ''
+    return (f'<article class="card research-card" id="research-{r["id"]}"><p class="small"><span class="tag neutral">Interpretation: {e(r["review_status"])}</span> {e(r["organization"])}</p>'
             f'<h3>{link(r["url"], r["title"])}</h3>'
-            f'<p class="small">{e(r["authors"])} · {e(r["published"])}</p>'
+            f'<p class="small">{e(r["authors"])} · {e(r["published"])}{updated}</p>'
+            f'<p class="small"><strong>Source access:</strong> {e(retrieval_label)} · <strong>Source verification date:</strong> {e(verified)} · <strong>Interpretation review:</strong> {e(review_label)}</p>'
             f'<p>{e(r["methodology"])}. {e(r["geography"])}.</p>'
             + '<ul>' + ''.join(f'<li>{e(x)}</li>' for x in r.get('findings', [])) + '</ul>'
-            + f'<details><summary>Limits, figures and OCC relevance</summary>{details}</details></article>')
+            + f'<details><summary>Provenance, limits, figures and OCC relevance</summary>{details}</details></article>')
+
+research_legend_html = (
+    '<details class="research-legend"><summary>How to read source access, verification and interpretation status</summary>'
+    '<div class="tablewrap"><table><caption>Research provenance labels and what they do not establish</caption>'
+    '<thead><tr><th scope="col">Label</th><th scope="col">What it records</th><th scope="col">What it does not establish</th></tr></thead><tbody>'
+    '<tr><th scope="row">Source access (retrieval)</th><td>Whether the page, abstract or full text was read, was blocked or was not attempted.</td><td>Research quality or clinical validity.</td></tr>'
+    '<tr><th scope="row">Source verification date</th><td>The date of the documented source verification activity.</td><td>A quality score, complete verification or clinical assurance.</td></tr>'
+    '<tr><th scope="row">Interpretation review</th><td>Whether OCC has approved the research interpretation: proposed or reviewed, with a named accountable reviewer when reviewed.</td><td>That the source supports every claim, or that a reviewed interpretation is clinically valid.</td></tr>'
+    '<tr><th scope="row">Citation metadata</th><td>Title, authors, journal, year and identifiers compared with PubMed, PMC or Crossref where available.</td><td>That the source supports the individual claims or that the study is high quality.</td></tr>'
+    '<tr><th scope="row">Recorded assistance</th><td>Tools or models used in drafting, citation checking or source review, with roles and dates.</td><td>Independent human approval or accountability.</td></tr>'
+    '<tr><th scope="row">Evidence limitations</th><td>What the source and the record do not show, including counterevidence or qualifications.</td><td>That the limitation has been resolved or that the evidence is universally applicable.</td></tr>'
+    '</tbody></table></div>'
+    '<p class="small">A successful build or test run is not clinical assurance. Figures are shown only after interpretation review; verification notes stay visible so readers can see what was checked. Proposed records may contain accurate findings without being formally approved.</p>'
+    '</details>'
+)
+
 
 def figure(body,caption): return f'<figure class="diagram">{body}<figcaption>{caption}</figcaption></figure>'
 
@@ -1246,7 +1299,7 @@ for index, j in enumerate(JOURNEYS):
          f'An illustrated, fictional OCC journey: {j["scenario"]}',
          journey_detail_page(index, j))
 
-page('assurance.html','Assurance and evidence','Test the capability, the integration and the institution separately.',head('Interoperability is a claim. Evidence makes it credible.','OCC proposes independent verification with explicit scope and version. A product label, licence or registry entry cannot substitute for a safe and usable clinical service.','Assurance')+section('Patient experience and research evidence','<div class="prose"><p>These records summarise research that shapes OCC requirements. They are not evidence that OCC works. Each record states its method, geography, limits and what it does not show; unverified figures are labelled as reported claims.</p><p><a href="docs/research/patient-experience.md">Patient experience evidence note</a> · <a href="data/research.json">Research records (JSON)</a> · <a href="docs/reviews/research-integration-fit.md">How this research maps to phases</a></p></div>'+grid([research_card(r) for r in RESEARCH],'two'),'Read the limits before the numbers. A study about fragmented care is not evidence that a particular implementation fixes it.',cls='tinted')+section('What to verify',grid([card(e(t),f'<p>{e(d)}</p>') for t,d in assurance],'two')+illus('05-repository-independence.svg'))+section('A requirement should lead to a test',figure(block('Clinical or service requirement','What outcome must the health system provide?','shared')+arrow()+block('Versioned implementation profile','Existing specifications · versions · required behaviour')+arrow()+f'<div class="diagram-grid two">{block("Observable evidence","API and workflow tests")}{block("Auditable evidence","Governance, code and operational review")}</div>'+arrow()+block('Versioned evidence bundle','Implementation versions · test fixtures · results · limitations','accent')+arrow()+block('Procurement and clinical acceptance','Independent assessment and accountable decision','shared'),'Proposed traceability mechanism informed by GovSpecs 2.0. Requirements and tests should have stable IDs.')+'<p>'+link('https://govstack.global/news/govstack-2-0-0-core-specifications-are-live-heres-the-rollout-and-alignment-plan/','GovSpecs 2.0 framework')+' · '+link('https://developer.openehr.org/conformance/','openEHR conformance resources')+' · '+link('https://inferno-framework.github.io/','Inferno FHIR testing')+'</p><p>Veredictum is an independent openEHR testing instrument. Its reports are not official openEHR certification; assess tool version, test independence, scope and results. No OCC test results exist yet.</p>',cls='white')+section('Separate decisions, separate evidence',grid([card('Product maturity and DPG recognition','<p>Assess the core solution’s licence, governance, roadmap, maintenance and applicable DPG criteria. Recognition is not local clinical approval.</p>'),card('Supplier stewardship','<p>Assess funded maintainers, actual contributions, maintenance capability, knowledge transfer and ability to support the relevant projects. Avoid raw commit-count incentives.</p>'),card('Institutional readiness','<p>Assess architecture ownership, legal authority, community governance, clinical assurance, procurement capacity and sustainable budgets.</p>')]),cls='tinted')+section('Proposed evidence record','<div class="tablewrap" tabindex="0" role="region" aria-label="Evidence record fields"><table><caption>Illustrative evidence schema</caption><thead><tr><th scope="col">Field</th><th scope="col">Meaning</th></tr></thead><tbody>'+''.join(f'<tr><th scope="row">{e(a)}</th><td>{e(b)}</td></tr>' for a,b in [('Requirement ID and version','The exact requirement evaluated.'),('Component / profile / version','Implementation and applicable normative references.'),('Test method and fixtures','Reproducible inputs; synthetic data only for public test artifacts.'),('Result','Pass, fail, not tested or not applicable with justification.'),('Assessor and date','Evidence origin and independence.'),('Exceptions and limitations','Unsupported operations, deviations, unresolved risks.'),('Artifact references','Logs, configuration, test scripts and review records; protect sensitive information.')])+'</tbody></table></div><p>Do not publish patient data, credentials, confidential security details or community-restricted knowledge as test evidence.</p>') + assessment_section + evidence_section)
+page('assurance.html','Assurance and evidence','Test the capability, the integration and the institution separately.',head('Interoperability is a claim. Evidence makes it credible.','OCC proposes independent verification with explicit scope and version. A product label, licence or registry entry cannot substitute for a safe and usable clinical service.','Assurance')+section('Patient experience and research evidence','<div class="prose"><p>These records summarise research that shapes OCC requirements. They are not evidence that OCC works. Each record states its method, geography, limits and what it does not show; unverified figures are labelled as reported claims.</p><p><a href="docs/research/patient-experience.md">Patient experience evidence note</a> · <a href="data/research.json">Research records (JSON)</a> · <a href="docs/reviews/research-integration-fit.md">How this research maps to phases</a></p></div>'+research_legend_html+grid([research_card(r) for r in RESEARCH],'two'),'Read the limits before the numbers. A study about fragmented care is not evidence that a particular implementation fixes it.',cls='tinted')+section('What to verify',grid([card(e(t),f'<p>{e(d)}</p>') for t,d in assurance],'two')+illus('05-repository-independence.svg'))+section('A requirement should lead to a test',figure(block('Clinical or service requirement','What outcome must the health system provide?','shared')+arrow()+block('Versioned implementation profile','Existing specifications · versions · required behaviour')+arrow()+f'<div class="diagram-grid two">{block("Observable evidence","API and workflow tests")}{block("Auditable evidence","Governance, code and operational review")}</div>'+arrow()+block('Versioned evidence bundle','Implementation versions · test fixtures · results · limitations','accent')+arrow()+block('Procurement and clinical acceptance','Independent assessment and accountable decision','shared'),'Proposed traceability mechanism informed by GovSpecs 2.0. Requirements and tests should have stable IDs.')+'<p>'+link('https://govstack.global/news/govstack-2-0-0-core-specifications-are-live-heres-the-rollout-and-alignment-plan/','GovSpecs 2.0 framework')+' · '+link('https://developer.openehr.org/conformance/','openEHR conformance resources')+' · '+link('https://inferno-framework.github.io/','Inferno FHIR testing')+'</p><p>Veredictum is an independent openEHR testing instrument. Its reports are not official openEHR certification; assess tool version, test independence, scope and results. No OCC test results exist yet.</p>',cls='white')+section('Separate decisions, separate evidence',grid([card('Product maturity and DPG recognition','<p>Assess the core solution’s licence, governance, roadmap, maintenance and applicable DPG criteria. Recognition is not local clinical approval.</p>'),card('Supplier stewardship','<p>Assess funded maintainers, actual contributions, maintenance capability, knowledge transfer and ability to support the relevant projects. Avoid raw commit-count incentives.</p>'),card('Institutional readiness','<p>Assess architecture ownership, legal authority, community governance, clinical assurance, procurement capacity and sustainable budgets.</p>')]),cls='tinted')+section('Proposed evidence record','<div class="tablewrap" tabindex="0" role="region" aria-label="Evidence record fields"><table><caption>Illustrative evidence schema</caption><thead><tr><th scope="col">Field</th><th scope="col">Meaning</th></tr></thead><tbody>'+''.join(f'<tr><th scope="row">{e(a)}</th><td>{e(b)}</td></tr>' for a,b in [('Requirement ID and version','The exact requirement evaluated.'),('Component / profile / version','Implementation and applicable normative references.'),('Test method and fixtures','Reproducible inputs; synthetic data only for public test artifacts.'),('Result','Pass, fail, not tested or not applicable with justification.'),('Assessor and date','Evidence origin and independence.'),('Exceptions and limitations','Unsupported operations, deviations, unresolved risks.'),('Artifact references','Logs, configuration, test scripts and review records; protect sensitive information.')])+'</tbody></table></div><p>Do not publish patient data, credentials, confidential security details or community-restricted knowledge as test evidence.</p>') + assessment_section + evidence_section)
 
 # Gaps
 blocks_by_id=BLOCKS_BY_ID

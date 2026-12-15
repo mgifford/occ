@@ -8,6 +8,44 @@ Digital tools can move work to patients: creating accounts, recovering passwords
 history, chasing referrals, forwarding documents, reconciling conflicting lists and learning several
 portals. Moving work is not an efficiency gain unless the total burden falls.
 
+## Migration and phased modernization
+
+The research records on treatment burden and burden of treatment theory support a general concern:
+health services can delegate work to patients and their social networks, and that work competes with a
+person's capacity and daily life. The sources are conceptual and measurement-focused; they do not
+measure the migration-specific burdens below. Those are OCC observations and design questions, not
+research findings.
+
+Phased modernization can inadvertently add patient and caregiver workload through:
+
+- multiple patient portals and separate accounts;
+- repeated authentication and repeated identity verification;
+- duplicate information entry when systems do not share data;
+- inconsistent or conflicting historical records that the person must reconcile;
+- additional or repeated consent requests;
+- conflicting notifications and unclear next steps;
+- unclear responsibility for correcting records across systems;
+- repeated accessibility accommodation requests when interfaces change.
+
+**OCC principle:** institutions must not transfer the operational burden of migration to patients and
+caregivers. A transition that saves institutional effort while adding patient or caregiver work is not
+an improvement.
+
+**Proposed OCC design requirements** (to be tested, not presented as research findings):
+
+- measure patient and caregiver burden before, during and after each transition increment;
+- avoid requiring the same information, identity proof or accommodation request more than once where
+  lawful and technically feasible;
+- show one clear status and next step across coexisting systems;
+- keep one accountable owner for corrections and outstanding actions;
+- preserve accessible and assisted channels throughout coexistence;
+- tell people which system is authoritative, what changed and how to get help;
+- do not make the person the integration layer between systems.
+
+Related research records: `treatment-burden`, `burden-of-treatment-theory` and
+`cumulative-complexity-model` in `data/research.json`. Their interpretation remains proposed; the
+migration-specific requirements above are OCC proposals.
+
 ## Tasks to assess
 
 - Registering and recovering access to each service.

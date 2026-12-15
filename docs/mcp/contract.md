@@ -41,6 +41,9 @@ git show bb1d8a4:workers/occ-mcp/src/index.js | grep -c "name: '"
 - the 19 tools: names, titles, descriptions, read-only annotations, input schemas and the `search`
   output schema;
 - the 15 `occ://` resources: URI, name, description, and the data path each reads;
+- research provenance fields (`retrieval`, `verified_at`, `review_status`, `review_note`, `reviewed_by`
+  and `assisted_by`) and the publication gate that withholds quantitative fields until a record is
+  `reviewed`;
 - result envelopes, including `structuredContent` for array results and in-band `isError` for tool
   failures;
 - the ranked search and relationship logic, via `assets/knowledge-search.js`.
