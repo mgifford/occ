@@ -1,0 +1,255 @@
+{
+  "schema_version": "1.0",
+  "status": "synthetic-quarantine",
+  "note": "Rejected, quarantined and unsupported records preserved with their source values.",
+  "records": [
+    {
+      "quarantine_id": "urn:occ:quarantine:row:2",
+      "classification": "rejected",
+      "reasons": [
+        "missing_observed_at"
+      ],
+      "source_record": {
+        "_rowid": 2,
+        "reading_id": "R002",
+        "patient_id": "SYN-P002",
+        "encounter_id": "SYN-E002",
+        "systolic": 138.0,
+        "diastolic": 88.0,
+        "units": "mm[Hg]",
+        "position_code": "Sitting",
+        "cuff_size": "Adult",
+        "method_code": "Auscultation",
+        "observed_at": "",
+        "recorded_at": "2026-03-01T09:06:00Z",
+        "recorded_by": "clinician-synthetic-1",
+        "status": "final",
+        "version": 1,
+        "replaces_reading_id": null,
+        "provenance_source": "synthetic-legacy-ehr",
+        "record_kind": "office_bp",
+        "comment": "",
+        "source_schema_version": "synthetic-legacy-v1",
+        "fixture_id": "F02"
+      },
+      "note": "Preserved in quarantine; never silently discarded."
+    },
+    {
+      "quarantine_id": "urn:occ:quarantine:row:5",
+      "classification": "quarantined",
+      "reasons": [
+        "duplicate_reading_id"
+      ],
+      "source_record": {
+        "_rowid": 5,
+        "reading_id": "R004",
+        "patient_id": "SYN-P004",
+        "encounter_id": "SYN-E004",
+        "systolic": 151.0,
+        "diastolic": 96.0,
+        "units": "mm[Hg]",
+        "position_code": "Sitting",
+        "cuff_size": "Adult",
+        "method_code": "Auscultation",
+        "observed_at": "2026-03-01T09:05:00Z",
+        "recorded_at": "2026-03-01T09:06:00Z",
+        "recorded_by": "clinician-synthetic-1",
+        "status": "final",
+        "version": 1,
+        "replaces_reading_id": null,
+        "provenance_source": "synthetic-legacy-ehr",
+        "record_kind": "office_bp",
+        "comment": "",
+        "source_schema_version": "synthetic-legacy-v1",
+        "fixture_id": "F04"
+      },
+      "note": "Preserved in quarantine; never silently discarded."
+    },
+    {
+      "quarantine_id": "urn:occ:quarantine:row:8",
+      "classification": "rejected",
+      "reasons": [
+        "missing_required_systolic"
+      ],
+      "source_record": {
+        "_rowid": 8,
+        "reading_id": "R007",
+        "patient_id": "SYN-P007",
+        "encounter_id": "SYN-E007",
+        "systolic": null,
+        "diastolic": 80.0,
+        "units": "mm[Hg]",
+        "position_code": "Sitting",
+        "cuff_size": "Adult",
+        "method_code": "Auscultation",
+        "observed_at": "2026-03-01T09:05:00Z",
+        "recorded_at": "2026-03-01T09:06:00Z",
+        "recorded_by": "clinician-synthetic-1",
+        "status": "final",
+        "version": 1,
+        "replaces_reading_id": null,
+        "provenance_source": "synthetic-legacy-ehr",
+        "record_kind": "office_bp",
+        "comment": "",
+        "source_schema_version": "synthetic-legacy-v1",
+        "fixture_id": "F07"
+      },
+      "note": "Preserved in quarantine; never silently discarded."
+    },
+    {
+      "quarantine_id": "urn:occ:quarantine:row:9",
+      "classification": "rejected",
+      "reasons": [
+        "invalid_quantity"
+      ],
+      "source_record": {
+        "_rowid": 9,
+        "reading_id": "R008",
+        "patient_id": "SYN-P008",
+        "encounter_id": "SYN-E008",
+        "systolic": 1500.0,
+        "diastolic": -5.0,
+        "units": "mm[Hg]",
+        "position_code": "Sitting",
+        "cuff_size": "Adult",
+        "method_code": "Auscultation",
+        "observed_at": "2026-03-01T09:05:00Z",
+        "recorded_at": "2026-03-01T09:06:00Z",
+        "recorded_by": "clinician-synthetic-1",
+        "status": "final",
+        "version": 1,
+        "replaces_reading_id": null,
+        "provenance_source": "synthetic-legacy-ehr",
+        "record_kind": "office_bp",
+        "comment": "",
+        "source_schema_version": "synthetic-legacy-v1",
+        "fixture_id": "F08"
+      },
+      "note": "Preserved in quarantine; never silently discarded."
+    },
+    {
+      "quarantine_id": "urn:occ:quarantine:row:14",
+      "classification": "quarantined",
+      "reasons": [
+        "conflicting_observation"
+      ],
+      "source_record": {
+        "_rowid": 14,
+        "reading_id": "R011A",
+        "patient_id": "SYN-P011",
+        "encounter_id": "SYN-E011",
+        "systolic": 160.0,
+        "diastolic": 100.0,
+        "units": "mm[Hg]",
+        "position_code": "Sitting",
+        "cuff_size": "Adult",
+        "method_code": "Auscultation",
+        "observed_at": "2026-03-04T09:00:00Z",
+        "recorded_at": "2026-03-01T09:06:00Z",
+        "recorded_by": "clinician-synthetic-1",
+        "status": "final",
+        "version": 1,
+        "replaces_reading_id": null,
+        "provenance_source": "synthetic-legacy-ehr",
+        "record_kind": "office_bp",
+        "comment": "",
+        "source_schema_version": "synthetic-legacy-v1",
+        "fixture_id": "F11"
+      },
+      "note": "Preserved in quarantine; never silently discarded."
+    },
+    {
+      "quarantine_id": "urn:occ:quarantine:row:15",
+      "classification": "quarantined",
+      "reasons": [
+        "conflicting_observation"
+      ],
+      "source_record": {
+        "_rowid": 15,
+        "reading_id": "R011B",
+        "patient_id": "SYN-P011",
+        "encounter_id": "SYN-E011",
+        "systolic": 118.0,
+        "diastolic": 76.0,
+        "units": "mm[Hg]",
+        "position_code": "Sitting",
+        "cuff_size": "Adult",
+        "method_code": "Auscultation",
+        "observed_at": "2026-03-04T09:00:00Z",
+        "recorded_at": "2026-03-01T09:06:00Z",
+        "recorded_by": "clinician-synthetic-1",
+        "status": "final",
+        "version": 1,
+        "replaces_reading_id": null,
+        "provenance_source": "synthetic-legacy-ehr",
+        "record_kind": "office_bp",
+        "comment": "",
+        "source_schema_version": "synthetic-legacy-v1",
+        "fixture_id": "F11"
+      },
+      "note": "Preserved in quarantine; never silently discarded."
+    },
+    {
+      "quarantine_id": "urn:occ:quarantine:row:16",
+      "classification": "unsupported",
+      "reasons": [
+        "unsupported_construct_ambulatory_24h_profile"
+      ],
+      "source_record": {
+        "_rowid": 16,
+        "reading_id": "R012",
+        "patient_id": "SYN-P012",
+        "encounter_id": "SYN-E012",
+        "systolic": 135.0,
+        "diastolic": 85.0,
+        "units": "mm[Hg]",
+        "position_code": "Sitting",
+        "cuff_size": "Adult",
+        "method_code": "Auscultation",
+        "observed_at": "2026-03-01T09:05:00Z",
+        "recorded_at": "2026-03-01T09:06:00Z",
+        "recorded_by": "clinician-synthetic-1",
+        "status": "final",
+        "version": 1,
+        "replaces_reading_id": null,
+        "provenance_source": "synthetic-legacy-ehr",
+        "record_kind": "ambulatory_24h_profile",
+        "comment": "Unsupported structured construct",
+        "source_schema_version": "synthetic-legacy-v1",
+        "fixture_id": "F12"
+      },
+      "note": "Preserved in quarantine; never silently discarded."
+    },
+    {
+      "quarantine_id": "urn:occ:quarantine:row:17",
+      "classification": "quarantined",
+      "reasons": [
+        "incomplete_provenance"
+      ],
+      "source_record": {
+        "_rowid": 17,
+        "reading_id": "R013",
+        "patient_id": "SYN-P013",
+        "encounter_id": "SYN-E013",
+        "systolic": 140.0,
+        "diastolic": 90.0,
+        "units": "mm[Hg]",
+        "position_code": "Sitting",
+        "cuff_size": "Adult",
+        "method_code": "Auscultation",
+        "observed_at": "2026-03-01T09:05:00Z",
+        "recorded_at": "2026-03-01T09:06:00Z",
+        "recorded_by": "",
+        "status": "final",
+        "version": 1,
+        "replaces_reading_id": null,
+        "provenance_source": "",
+        "record_kind": "office_bp",
+        "comment": "",
+        "source_schema_version": "synthetic-legacy-v1",
+        "fixture_id": "F13"
+      },
+      "note": "Preserved in quarantine; never silently discarded."
+    }
+  ]
+}

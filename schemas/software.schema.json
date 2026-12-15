@@ -46,7 +46,8 @@
         "analysis-tool",
         "infrastructure",
         "clinical-modelling-asset",
-        "specification-resource"
+        "specification-resource",
+        "educational-reference"
       ]
     },
     "summary": {
@@ -384,6 +385,71 @@
         },
         "note": {
           "type": "string"
+        }
+      }
+    },
+    "migration": {
+      "type": "object",
+      "description": "Optional migration and transition evidence, separate from Community Health and clinical assurance. Maturity labels are classifications, not scores.",
+      "properties": {
+        "role": {
+          "type": "string"
+        },
+        "maturity": {
+          "enum": [
+            "established-infrastructure",
+            "mature-specialist",
+            "developing",
+            "experimental",
+            "educational",
+            "archived",
+            "unknown"
+          ]
+        },
+        "maturity_basis": {
+          "type": "string"
+        },
+        "evidence_date": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "format": "date"
+        },
+        "maintenance": {
+          "type": "object",
+          "description": "Dated maintenance observations, not a production-readiness verdict."
+        },
+        "release_stability": {
+          "type": "string"
+        },
+        "standards_maturity": {
+          "type": "string"
+        },
+        "operational_deployment_evidence": {
+          "type": "string"
+        },
+        "independent_clinical_assurance": {
+          "type": "string"
+        },
+        "accessibility_evidence": {
+          "type": "string"
+        },
+        "substitution_capabilities": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "resource_requirements": {
+          "type": "string"
+        },
+        "sources": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "format": "uri"
+          }
         }
       }
     }

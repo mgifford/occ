@@ -26,6 +26,7 @@ normalization, synonym, plural, acronym or ranking layer**. Journeys were not in
 - `data/vocabulary.json` is the controlled vocabulary. It contains spelling variants, acronym
   expansions and related concepts. Related concepts are not equivalents.
 - `data/journeys.json` is the canonical journey source.
+- `data/transitions.json` is the canonical transition-pattern and research-question source; transition patterns and migration research questions are indexed as `transitions` and `migration-questions`.
 - `tools/knowledge.py` generates `api/knowledge.json`, `api/search-index.json`, static collection
   endpoints, `api/related.json` and `api/openapi.json`.
 - `assets/knowledge-search.js` is shared by the Worker and browser. It does Unicode normalization,
@@ -108,7 +109,7 @@ genuinely unrelated negative queries.
 
 ## Stable record URLs
 
-Research, journeys, blocks, gaps and software have page anchors. Requirements now have a canonical
+Research, journeys, blocks, gaps, software, transition patterns (`adoption.html#pattern-<id>`) and migration research questions (`gaps.html#rq-<id>`) have page anchors. Requirements now have a canonical
 `requirements.html#<id>` record. The API remains the machine-readable fallback. A URL being reachable is
 not the same as a claim being verified.
 
@@ -125,6 +126,9 @@ Examples:
 - `software.implements_block` / `block.has_software`
 - `gap.candidate_software` / `software.candidate_for_gap` (marked `inferred`)
 - `software.has_limitation` / `limitation.of_software`
+- `pattern.uses_block` / `block.used_by_pattern`
+- `pattern.researched_by` / `question.informs_pattern`
+- `question.addresses_gap` / `gap.researched_by_question`
 
 `basis: explicit` means the edge comes from a reviewed source field. `basis: inferred` means the
 edge is a derived suggestion and must not be read as a reviewed relationship. The build reports
@@ -139,6 +143,7 @@ Static (GitHub Pages):
 - `/api/research.json`
 - `/api/requirements.json`
 - `/api/gaps.json`
+- `/api/transitions.json`
 - `/api/software.json`
 - `/api/software-technical.json`
 - `/api/technologies.json`

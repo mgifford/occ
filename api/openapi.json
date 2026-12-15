@@ -99,6 +99,23 @@
         }
       }
     },
+    "/api/transitions.json": {
+      "get": {
+        "summary": "Transition patterns and migration research questions",
+        "responses": {
+          "200": {
+            "description": "JSON document",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/api/related.json": {
       "get": {
         "summary": "Knowledge graph nodes and typed edges",
@@ -238,6 +255,23 @@
     "/api/knowledge.json": {
       "get": {
         "summary": "Complete knowledge documents, graph and vocabulary bundle",
+        "responses": {
+          "200": {
+            "description": "JSON document",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/data/transitions.json": {
+      "get": {
+        "summary": "Transition principles, pattern library, planner rules, assurance and procurement guidance",
         "responses": {
           "200": {
             "description": "JSON document",

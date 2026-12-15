@@ -7,6 +7,7 @@ from glossary import define_first_use, render_glossary
 import re
 from knowledge import build_knowledge, public_research
 from repository_inventory import build as build_repository_inventory
+from transition_planner import build_plan as build_transition_plan
 
 ROOT = Path(__file__).resolve().parents[1]
 BLOCKS = json.loads((ROOT/'data/blocks.json').read_text())
@@ -23,6 +24,7 @@ ROLE_BY_KIND = {
     'library': 'tooling', 'adapter': 'tooling', 'tooling': 'tooling',
     'ai-runtime': 'tooling', 'analysis-tool': 'tooling',
     'clinical-modelling-asset': 'specification', 'specification-resource': 'specification',
+    'educational-reference': 'reference',
 }
 WHO_BY_ID = {w['id']: w for w in WHO_COMPONENTS}
 REQUIREMENTS = json.loads((ROOT/'data/requirements.json').read_text())['items']
@@ -52,6 +54,10 @@ REQUIREMENTS_BY_BLOCK = {}
 for _r in REQUIREMENTS:
     REQUIREMENTS_BY_BLOCK.setdefault(_r['block_id'], []).append(_r)
 GAPS = json.loads((ROOT/'data/gaps.json').read_text())
+TRANSITIONS = json.loads((ROOT/'data/transitions.json').read_text())
+TRANSITION_PATTERNS = {p['id']: p for p in TRANSITIONS['patterns']}
+TRANSITION_PACKAGES = {p['id']: p for p in TRANSITIONS['procurement_packages']}
+TRANSITION_RQ = {r['id']: r for r in TRANSITIONS['research_questions']}
 NAV = [('Vision','index.html'),('Journeys','journeys.html'),('Adoption','adoption.html'),('Architecture','architecture.html'),('Building blocks','building-blocks.html'),('Software','software.html'),('Sandbox','sandbox.html'),('Assurance','assurance.html'),('Gaps','gaps.html'),('Community','community.html'),('Glossary','glossary.html')]
 ISSUES = 'https://github.com/mgifford/occ/issues'
 SITE = 'https://mgifford.github.io/occ/'
@@ -119,6 +125,9 @@ def filter_tag(text, field, label, cls='neutral'):
 def btn(url, text, secondary=False): return f'<a class="btn{" secondary" if secondary else ""}" href="{e(url,quote=True)}">{e(text)}</a>'
 def block(title, sub='', cls=''): return f'<div class="diagram-block {cls}"><strong>{e(title)}</strong>{f"<span>{e(sub)}</span>" if sub else ""}</div>'
 def arrow(): return '<div class="connector" aria-hidden="true">↕</div>'
+def ul(items, cls='candidates'):
+    return '<ul class="' + cls + '">' + ''.join(f'<li>{e(x)}</li>' for x in items) + '</ul>'
+
 def card(title,body,idx=None,cls=''):
     return f'<article class="card {cls}">{f"<p class=card-index>{e(idx)}</p>" if idx else ""}<h3>{title}</h3>{body}</article>'
 def grid(items,cls=''): return f'<div class="grid {cls}">{"".join(items)}</div>'
@@ -244,7 +253,7 @@ def research_card(record):
 
 research_legend_html = (
     '<details class="research-legend"><summary>How to read source access, verification and interpretation status</summary>'
-    '<div class="tablewrap"><table><caption>Research provenance labels and what they do not establish</caption>'
+    '<div class="tablewrap" tabindex="0" role="region" aria-label="Research provenance labels"><table><caption>Research provenance labels and what they do not establish</caption>'
     '<thead><tr><th scope="col">Label</th><th scope="col">What it records</th><th scope="col">What it does not establish</th></tr></thead><tbody>'
     '<tr><th scope="row">Source access (retrieval)</th><td>Whether the page, abstract or full text was read, was blocked or was not attempted.</td><td>Research quality or clinical validity.</td></tr>'
     '<tr><th scope="row">Source verification date</th><td>The date of the documented source verification activity.</td><td>A quality score, complete verification or clinical assurance.</td></tr>'
@@ -386,6 +395,25 @@ def journey_section(j):
     if art:
         body += f'<p><a href="journeys/{e(art["id"])}.html">View the illustrated version of this journey</a></p>'
     return section(j['title'], body, cls='white', ident=j.get('id'))
+
+JOURNEYS_DOC = json.loads((ROOT / 'data/journeys.json').read_text())
+transition_journeys_html = section(
+    'Care continuity during modernization',
+    '<div class="prose"><p>These design scenarios extend the patient journeys to show what must remain true during incremental migration. They are proposed scenarios, not tested deployments. No patient is responsible for resolving infrastructure inconsistencies; the institution owns authority, provenance, fallback and accessible communication.</p></div>' +
+    grid([
+        card(e(j['title']),
+             f'<p><strong>Situation:</strong> {e(j["situation"])}</p>'
+             f'<p><strong>What continues:</strong> {e(j["what_continues"])}</p>'
+             '<details><summary>Responsibility, provenance, accessibility and evidence</summary>'
+             f'<h4>Responsibility</h4><p>{e(j["responsibility"])}</p>'
+             f'<h4>Provenance</h4><p>{e(j["provenance"])}</p>'
+             f'<h4>Accessibility</h4><p>{e(j["accessibility"])}</p>'
+             '<h4>Evidence required</h4><ul class="candidates">' + ''.join(f'<li>{e(x)}</li>' for x in j['evidence_required']) + '</ul>'
+             '</details>')
+        for j in JOURNEYS_DOC.get('transition_scenarios', [])], 'two') +
+    '<p><a href="adoption.html#pattern-strangler_fig">Transition patterns</a> · <a href="sandbox.html#transition-planner">Transition planner</a> · <a href="assurance.html#migration-assurance">Migration assurance</a></p>',
+    'The institution, not the patient, resolves migration inconsistencies. Accessibility, authority and provenance must continue across coexistence.',
+    cls='tinted', ident='continuity-during-modernization')
 
 page('journeys.html', 'Patient journeys',
      'Start with the person: practical journeys that identify architectural requirements before integration diagrams.',
@@ -540,7 +568,7 @@ LICENCE_ORDER = ['open-source', 'open-core', 'source-available', 'proprietary', 
 KIND_ORDER = ['clinical-data-repository', 'fhir-server', 'terminology-service', 'identity-provider',
               'authorization-engine', 'application', 'server', 'library', 'adapter', 'tooling',
               'workflow-engine', 'ai-runtime', 'registry', 'analysis-tool', 'infrastructure',
-              'clinical-modelling-asset', 'specification-resource']
+              'clinical-modelling-asset', 'specification-resource', 'educational-reference']
 def software_icon(name):
     if name == 'capabilities':
         paths = '<path d="M12 3 3 8l9 5 9-5-9-5Z"/><path d="M3 8v8l9 5 9-5V8"/><path d="M12 13v8"/>'
@@ -760,7 +788,7 @@ def licence_text(spdx):
 
 def technical_profile_html(s):
     profile = TECHNICAL_BY_ID.get(s['id']) or {}
-    if (profile.get('coverage') or {}).get('state') == 'not-measured':
+    if not profile or (profile.get('coverage') or {}).get('state') == 'not-measured':
         return ''
     technologies = profile.get('technologies') or []
     primary_ids = {r['repository_id'] for r in (profile.get('repositories') or []) if r.get('primary')}
@@ -866,6 +894,35 @@ def repository_inventory_html(s):
             '<th scope="col">Assessment</th></tr></thead><tbody>'
             + ''.join(rows) + '</tbody></table></div></details>')
 
+def software_migration_html(s):
+    m = s.get('migration')
+    if not m:
+        return ''
+    maintenance = m.get('maintenance') or {}
+    def maybe(value):
+        return e(value) if value not in (None, '') else 'unknown'
+    subst = ''.join(f'<li>{e(x)}</li>' for x in (m.get('substitution_capabilities') or []))
+    sources = ' · '.join(link(u, u) for u in (m.get('sources') or []))
+    return (
+        '<details class="migration-profile"><summary>Migration role and evidence</summary>'
+        f'<p><strong>Intended migration role:</strong> {maybe(m.get("role"))}</p>'
+        f'<p><strong>Maturity classification:</strong> {maybe(m.get("maturity"))}'
+        f' · evidence date {maybe(m.get("evidence_date"))}. This is a classification, not a score or production-readiness verdict.</p>'
+        f'<p><strong>Basis:</strong> {e(m.get("maturity_basis", "unknown"))}</p>'
+        f'<p><strong>Maintenance checked:</strong> {maybe(maintenance.get("checked_at"))}; '
+        f'archived: {"yes" if maintenance.get("archived") else "no"}; last commit: {maybe(maintenance.get("last_commit_at"))}; '
+        f'latest release: {maybe(maintenance.get("latest_release"))}.</p>'
+        f'<p class="small">{e(maintenance.get("notes", ""))}</p>'
+        f'<p><strong>Release stability:</strong> {e(m.get("release_stability", "unknown"))}</p>'
+        f'<p><strong>Standards maturity:</strong> {e(m.get("standards_maturity", "unknown"))}</p>'
+        f'<p><strong>Operational deployment evidence:</strong> {e(m.get("operational_deployment_evidence", "unknown"))}</p>'
+        f'<p><strong>Independent clinical assurance:</strong> {e(m.get("independent_clinical_assurance", "none recorded"))}</p>'
+        f'<p><strong>Accessibility evidence:</strong> {e(m.get("accessibility_evidence", "not assessed"))}</p>'
+        f'<p><strong>Substitution capabilities:</strong></p>' + (f'<ul class="candidates">{subst}</ul>' if subst else '<p>None identified.</p>') +
+        f'<p><strong>Resource requirements:</strong> {e(m.get("resource_requirements", "unknown"))}</p>'
+        f'<p class="small">Sources: {sources or e("not recorded")}</p>'
+        '</details>')
+
 def software_card(s):
     lic = s['licensing']
     spdx = licence_text(lic['spdx_expression'])
@@ -932,7 +989,7 @@ def software_card(s):
             f'{filter_tag(lic["classification"], "licence", "licence classification", "gap")}' + dpg_tag + ohs_tag + archived_tag + '</p>'
             f'<h3 class="card-title">{e(s["name"])}</h3><p class="software-summary">{e(s["summary"])}</p>'
             f'<p class="software-metadata"><strong>Licence:</strong> {e(spdx)} · <strong>Review:</strong> {e(s["review"]["status"])}</p></div>'
-            + software_capabilities_html(s) + technical_profile_html(s) +
+            + software_capabilities_html(s) + technical_profile_html(s) + software_migration_html(s) +
             f'<div class="software-card-body"><div class="software-details details">'
             f'<h4 class="software-section-heading">{software_icon("blocks")}Building blocks supported</h4><ul class="candidates">{impl}</ul>'
             f'{std_html}{inventory_html or repos_html}{ext_html}'
@@ -975,7 +1032,7 @@ software_filters = (
     '<div class="field"><label for="role-filter">Capability role</label><select id="role-filter">'
     '<option value="">All roles</option><option value="infrastructure">Infrastructure</option>'
     '<option value="application">Application</option><option value="tooling">Tooling</option>'
-    '<option value="specification">Specification</option></select></div>'
+    '<option value="specification">Specification</option><option value="reference">Reference or educational</option></select></div>'
     '<div class="field"><label for="dpg-filter">Digital Public Good</label><select id="dpg-filter">'
     '<option value="">All DPG statuses</option><option value="registered">Registered</option>'
     '<option value="not-found">Not found</option><option value="unknown">Unknown</option></select></div>'
@@ -1088,7 +1145,7 @@ page('software.html', 'Software catalogue',
      head('Software is separate from the capability',
           'A building block defines a responsibility; software implements it. One project may support several blocks, and one block may have competing implementations. Licensing, evidence and limitations are recorded per project.',
           'Software') +
-     section('Community Health labels',f'<p>{health_checked} of {len(HEALTH)} records scored. Not scored: {", ".join(health_unscored)}. DPG status is separate third-party vetting and is not part of the score.</p>'
+     section('Community Health labels',f'<p>{health_checked} of {len(HEALTH)} health-snapshot records scored; {len(SOFTWARE)} software records are catalogued. Not scored in the snapshot: {", ".join(health_unscored)}. DPG status is separate third-party vetting and is not part of the score. Migration maturity classifications are separate evidence-based labels, not scores.</p>'
 +'<div class="tablewrap" tabindex="0" role="region" aria-label="Open-source health snapshot"><table class="health-table" id="health-table"><caption>Health snapshot generated ' + e(next((h['checked_at'] for h in HEALTH if h.get('checked_at')), 'unknown')) + '. Checked projects are sorted by snapshot score. Use the column buttons to change the sort order. <span class="table-note">On small screens, contributor, commit, licence, conduct, docs and site columns are hidden; full data is in the JSON.</span></caption><thead><tr>'
 + health_headers + '</tr></thead><tbody>'
 + health_rows + '</tbody></table></div><p id="health-sort-status" class="sr-only" role="status" aria-live="polite"></p>'
@@ -1142,7 +1199,123 @@ for sid, title, block_id, before_id, after_id, context, warn in SCENARIO_DEFS:
     })
 scenarios = [(x['id'], x['title'], x['context'], x['options'][0], x['options'][1],
               x['contract'], x['test'], x['warning']) for x in scenario_json]
-(ROOT/'data/scenarios.json').write_text(json.dumps({'status':'illustrative-unvalidated','foundation':FOUNDATION,'scenarios':scenario_json},indent=2)+'\n')
+
+# Transition planner data. One source of truth: data/transitions.json.
+planner_options = {
+    'source_type': [{'value': s['id'], 'label': s['label']} for s in TRANSITIONS['starting_conditions']],
+    'data_access': [
+        {'value': 'read_only_replica', 'label': 'Read-only replica'},
+        {'value': 'database_views', 'label': 'Database views'},
+        {'value': 'controlled_export', 'label': 'Controlled export'},
+        {'value': 'api_access', 'label': 'API access'},
+        {'value': 'limited_or_unknown', 'label': 'Limited or unknown access'},
+    ],
+    'clinical_domain': [
+        {'value': 'vital_signs', 'label': 'Vital signs'},
+        {'value': 'prescribing', 'label': 'Prescribing'},
+        {'value': 'laboratory', 'label': 'Laboratory services'},
+        {'value': 'patient_access', 'label': 'Patient access'},
+        {'value': 'document_records', 'label': 'Document-based records'},
+        {'value': 'mixed', 'label': 'Mixed clinical domains'},
+    ],
+    'objective': [
+        {'value': 'improve_data_quality', 'label': 'Improve data quality'},
+        {'value': 'improve_interface_access', 'label': 'Improve interface access'},
+        {'value': 'replace_application', 'label': 'Replace an application'},
+        {'value': 'partial_capability_replacement', 'label': 'Replace one clinical capability'},
+        {'value': 'replace_repository', 'label': 'Replace a repository implementation'},
+        {'value': 'reduce_supplier_dependence', 'label': 'Reduce supplier dependence'},
+        {'value': 'migrate_to_openehr_repository', 'label': 'Move to an openEHR repository'},
+        {'value': 'infrastructure_change', 'label': 'Change hosting or infrastructure'},
+    ],
+    'clinical_criticality': [
+        {'value': 'high', 'label': 'High: direct patient safety impact'},
+        {'value': 'medium', 'label': 'Medium'},
+        {'value': 'low', 'label': 'Low'},
+    ],
+    'clinical_disruption_tolerance': [
+        {'value': 'minimal', 'label': 'Minimal disruption'},
+        {'value': 'moderate', 'label': 'Moderate disruption'},
+        {'value': 'flexible', 'label': 'Flexible'},
+    ],
+    'technical_capacity': [
+        {'value': 'low', 'label': 'Limited local capacity'},
+        {'value': 'medium', 'label': 'Some local capacity'},
+        {'value': 'high', 'label': 'Strong local capacity'},
+    ],
+    'connectivity': [
+        {'value': 'reliable', 'label': 'Reliable connectivity'},
+        {'value': 'intermittent', 'label': 'Intermittent connectivity'},
+        {'value': 'offline_required', 'label': 'Offline operation required'},
+    ],
+    'data_sovereignty': [
+        {'value': 'local_only', 'label': 'Data must remain local or in-jurisdiction'},
+        {'value': 'regional_allowed', 'label': 'Regional or approved hosting allowed'},
+        {'value': 'unknown', 'label': 'Not yet determined'},
+    ],
+    'accessibility_requirements': [
+        {'value': 'wcag_aa_target', 'label': 'WCAG 2.2 AA target'},
+        {'value': 'aaa_where_practical', 'label': 'WCAG 2.2 AA plus AAA improvements where practical'},
+        {'value': 'unknown', 'label': 'Not yet defined'},
+    ],
+    'existing_contracts': [
+        {'value': 'clear', 'label': 'Data access and reuse rights are clear'},
+        {'value': 'restrictive_or_unknown', 'label': 'Restrictive, unclear or unverified'},
+    ],
+}
+planner_patterns = []
+for p in TRANSITIONS['patterns']:
+    software_items = []
+    for cs in p['candidate_software']:
+        s = SOFTWARE_BY_ID.get(cs['software_id'], {})
+        sm = s.get('migration') or {}
+        software_items.append({
+            'software_id': cs['software_id'], 'name': s.get('name', cs['software_id']),
+            'role': cs['role'], 'status': cs['status'],
+            'licence': (s.get('licensing') or {}).get('classification', 'unknown'),
+            'maturity': sm.get('maturity', 'unknown'),
+            'evidence_date': sm.get('evidence_date'),
+        })
+    planner_patterns.append({
+        'id': p['id'], 'name': p['name'], 'definition': p['definition'],
+        'starting_conditions': p['starting_conditions'], 'prerequisites': p['prerequisites'],
+        'candidate_software': software_items, 'evidence_required': p['evidence_required'],
+        'accessibility_implications': p['accessibility_implications'],
+        'clinical_and_operational_risks': p['clinical_and_operational_risks'],
+        'rollback_considerations': p['rollback_considerations'],
+        'evidence_required': p['evidence_required'],
+        'procurement_packages': p.get('procurement_packages', []), 'research_question_ids': p['research_question_ids'],
+        'building_blocks': p['building_blocks'], 'avoid_when': p['avoid_when'],
+    })
+transition_software_ids = {cs['software_id'] for p in TRANSITIONS['patterns']
+                            for cs in p.get('candidate_software', [])}
+transition_software = {
+    sid: {
+        'name': SOFTWARE_BY_ID[sid].get('name', sid),
+        'licensing': {'classification': (SOFTWARE_BY_ID[sid].get('licensing') or {}).get('classification', 'unknown')},
+        'migration': {
+            'maturity': (SOFTWARE_BY_ID[sid].get('migration') or {}).get('maturity', 'unknown'),
+            'evidence_date': (SOFTWARE_BY_ID[sid].get('migration') or {}).get('evidence_date'),
+        },
+    }
+    for sid in sorted(transition_software_ids) if sid in SOFTWARE_BY_ID
+}
+transition_planner = {
+    'schema_version': '1.0',
+    'software': transition_software,
+    'status': 'illustrative-unvalidated',
+    'note': 'Deterministic, client-side planning rules from data/transitions.json. The plan is a proposal, not clinical approval or production readiness.',
+    'options': planner_options,
+    'patterns': planner_patterns,
+    'planner_rules': TRANSITIONS['planner_rules'],
+    'starting_conditions': TRANSITIONS['starting_conditions'],
+    'procurement_packages': TRANSITIONS['procurement_packages'],
+    'assurance_dimensions': TRANSITIONS['assurance_dimensions'],
+    'readiness_dimensions': TRANSITIONS['readiness_dimensions'],
+    'research_questions': [{'id': r['id'], 'question': r['question'], 'gap_ids': r['gap_ids']} for r in TRANSITIONS['research_questions']],
+    'clinical_authority_note': 'Clinical authority must be named explicitly by domain. This planner never asserts that a transfer has been approved.',
+}
+(ROOT/'data/scenarios.json').write_text(json.dumps({'status':'illustrative-unvalidated','foundation':FOUNDATION,'scenarios':scenario_json,'transition_planner':transition_planner},indent=2,ensure_ascii=False)+'\n')
 static_cards=[]
 # Static examples are available without scripts.
 for x in scenario_json:
@@ -1154,8 +1327,113 @@ for x in scenario_json:
 opts=''.join(f'<option value="{x["id"]}">{e(x["title"])}</option>' for x in scenario_json)
 encoded_scenarios=json.dumps(scenario_json).replace('</','<\\/')
 config=f'''<div id="swap-interactive" hidden class="scenario"><form class="config-form" id="swap-form"><fieldset><legend>Choose a capability</legend><div class="field"><label for="scenario-select">Building block</label><select id="scenario-select">{opts}</select></div><div class="field"><label for="before-select">Original implementation</label><select id="before-select"></select></div><div class="field"><label for="after-select">Proposed replacement</label><select id="after-select"></select></div><button type="submit" class="btn">Compare replacement</button></fieldset></form><div class="config-output" id="swap-result"><div class="card"><h3 id="result-title">Proposed substitution</h3><div id="result-diagram"></div><p id="result-status" class="status-message" role="status"></p><h4>Interface to preserve</h4><p id="result-contract"></p><h4>Acceptance test</h4><p id="result-test"></p><h4>Known uncertainty</h4><p id="result-warning"></p><button class="btn secondary" id="export-plan" type="button">Download test plan (JSON)</button></div></div></div><script type="application/json" id="scenario-data">{encoded_scenarios}</script>'''
+
+tp_defaults = {
+    'source_type': 'relational_database', 'data_access': 'read_only_replica',
+    'clinical_domain': 'vital_signs', 'objective': 'improve_data_quality',
+    'clinical_criticality': 'high', 'clinical_disruption_tolerance': 'minimal',
+    'technical_capacity': 'medium', 'connectivity': 'reliable',
+    'data_sovereignty': 'unknown', 'accessibility_requirements': 'wcag_aa_target',
+    'existing_contracts': 'restrictive_or_unknown',
+}
+tp_labels = {
+    'source_type': 'Existing infrastructure', 'data_access': 'Available database or API access',
+    'clinical_domain': 'Clinical domain', 'objective': 'Migration objective',
+    'clinical_criticality': 'Clinical criticality', 'clinical_disruption_tolerance': 'Tolerance for service disruption',
+    'technical_capacity': 'Available local technical capacity', 'connectivity': 'Connectivity constraints',
+    'data_sovereignty': 'Data sovereignty requirements', 'accessibility_requirements': 'Accessibility requirements',
+    'existing_contracts': 'Existing supplier contracts and data rights',
+}
+def tp_select(key):
+    options = planner_options[key]
+    selected = tp_defaults.get(key)
+    opts = ''.join(f'<option value="{e(o["value"], quote=True)}"{ " selected" if o["value"] == selected else ""}>{e(o["label"])}</option>' for o in options)
+    return (f'<div class="field"><label for="tp-{e(key)}">{e(tp_labels[key])}</label>'
+            f'<select id="tp-{e(key)}" name="{e(key)}">{opts}</select></div>')
+tp_fields = ''.join(tp_select(k) for k in tp_labels)
+encoded_transition = json.dumps(transition_planner, ensure_ascii=False).replace('</', '<\\/')
+static_plan = build_transition_plan(TRANSITIONS, tp_defaults, SOFTWARE_BY_ID)
+static_patterns = ' · '.join(link('adoption.html#pattern-' + pid, TRANSITION_PATTERNS[pid]['name']) for pid in static_plan['candidate_patterns'])
+transition_planner_html = section(
+    'Transition planner',
+    callout('<p><strong>No live clinical systems are connected and no external AI service is used.</strong> This deterministic planner generates a candidate transition plan from the starting conditions you describe. It does not approve a clinical transfer, assess production readiness or validate a supplier. <strong>Fixed foundation:</strong> openEHR clinical information, with FHIR exchange and SNOMED CT terminology as complementary standards.</p>', True) +
+    '<div id="transition-interactive" hidden class="scenario">'
+    '<form class="config-form" id="transition-form"><fieldset><legend>Describe your starting conditions</legend>'
+    '<div class="grid two">' + tp_fields + '</div>'
+    '<button type="submit" class="btn">Generate transition plan</button></fieldset></form>'
+    '<p id="transition-status" class="status-message" role="status" aria-live="polite">Describe your starting conditions, then generate a candidate plan.</p>'
+    '<div class="config-output" id="transition-result"><div class="card">'
+    '<h3>Candidate transition plan</h3><p id="tp-result-status" class="status-message"></p>'
+    '<h4>Candidate patterns</h4><div id="tp-patterns"></div>'
+    '<h4>Why these patterns were suggested</h4><div id="tp-rationale"></div>'
+    '<h4>Alternative or complementary patterns</h4><div id="tp-alternatives"></div>'
+    '<h4>Prerequisites</h4><div id="tp-prerequisites"></div>'
+    '<h4>Relevant OCC building blocks</h4><div id="tp-blocks"></div>'
+    '<h4>Candidate software (requires verification)</h4><div id="tp-software"></div>'
+    '<h4>Required evidence</h4><div id="tp-evidence"></div>'
+    '<h4>Clinical authority</h4><p id="tp-authority"></p>'
+    '<h4>Clinical and operational risks</h4><div id="tp-risks"></div>'
+    '<h4>Rollback requirements</h4><div id="tp-rollback"></div>'
+    '<h4>Procurement deliverables</h4><div id="tp-procurement"></div>'
+    '<h4>Exit criteria</h4><div id="tp-exit"></div>'
+    '<h4>Unresolved research questions</h4><div id="tp-questions"></div>'
+    '<h4>Known limitations</h4><div id="tp-limitations"></div>'
+    '<h4>Readiness checks to complete locally</h4><div id="tp-readiness"></div>'
+    '<p id="tp-production-readiness"></p>'
+    '<button class="btn secondary" id="tp-export-plan" type="button" disabled>Download transition plan (JSON)</button>'
+    '</div></div></div>'
+    '<script type="application/json" id="transition-data">' + encoded_transition + '</script>'
+    '<script type="module" src="assets/transition-planner.js"></script>'
+    '<noscript><p class="no-js">The interactive planner requires JavaScript. A static candidate example is provided below; the same rules and data are in <a href="data/scenarios.json">the sandbox JSON</a> and <a href="data/transitions.json">the transition guidance JSON</a>.</p></noscript>',
+    'Rules are deterministic and inspectable. Review every suggestion with clinical, privacy, security and accessibility owners before acting.', cls='white', ident='transition-planner') + section(
+    'Example transition plan (static)',
+    f'<div class="card"><p class="small"><span class="tag neutral">Proposed, not tested</span> Example starting conditions: relational database, read-only replica, vital signs, improve data quality, high clinical criticality, minimal disruption.</p>'
+    f'<h3>Candidate patterns</h3><p>{static_patterns}</p>'
+    '<p>Candidate software includes an experimental contract-validation tool and established data-discovery tools, each with unverified OCC suitability. Evidence requirements include source-to-target reconciliation, clinical semantic fidelity, provenance preservation, accessibility and rollback verification. The initial authoritative system is the legacy system; transfer requires approval. Production readiness is not assessed.</p>'
+    f'<details><summary>Show the example candidate plan (machine-readable)</summary><pre><code>{e(json.dumps(static_plan, indent=2))}</code></pre></details></div>',
+    'This is a deterministic example, not a recommendation. See the research and limits before adopting any pattern or tool.', cls='tinted', ident='transition-plan-example')
+
+
+oos = TRANSITIONS['openehr_on_sql']
+oos_status = oos['governance_and_status']
+oos_workflow = '<ol class="steps">' + ''.join(
+    f'<li><strong>{e(st["step"])}</strong> {e(st["detail"])} <span class="small">(status: {e(st["status"])})</span></li>'
+    for st in oos['demonstrated_workflow']) + '</ol>'
+oos_classes = oos['capability_classes']
+oos_class_labels = {
+    'demonstrated_by_reference_implementation': 'Demonstrated by the reference implementation (as documented upstream)',
+    'supported_by_underlying_dependencies': 'Supported by underlying dependencies',
+    'proposed_or_documented_but_not_verified_by_occ': 'Proposed or documented, not verified by OCC',
+    'unsupported_or_explicitly_limited_in_upstream_documents': 'Unsupported or explicitly limited upstream',
+    'not_provided_by_design': 'Not provided by design',
+    'unknown': 'Unknown',
+}
+oos_class_html = ''.join(
+    f'<h4>{e(oos_class_labels.get(k, k))}</h4>' + ul(v)
+    for k, v in oos_classes.items())
+oos_workflow_text = '\n'.join(f'- {x["step"]}: {x["status"]} — {x["detail"]}' for x in oos['demonstrated_workflow'])
+openehr_on_sql_html = section(
+    'openEHR on SQL: what is demonstrated and what is not',
+    '<div class="prose"><p><strong>Status:</strong> ' + e(oos_status['summary']) + '</p>'
+    '<p><strong>Observed version:</strong> ' + e(oos_status['implementation_version_observed']) + '. '
+    '<strong>Specification status as published:</strong> ' + e(oos_status['spec_status_as_published']) + '.</p>'
+    '<p>OCC did not execute the upstream CLI, its Docker examples, PostgreSQL or DuckDB. The workflow below is documented upstream, not independently reproduced by OCC. OCC\'s separate synthetic experiment in <a href="demo/migration/README.md">demo/migration</a> uses a smaller hand-authored contract and is not an <code>ehrsql</code> reproduction.</p>' +
+    diagram('17-migration-architecture.svg',
+            'Proposed synthetic migration architecture: legacy SQL, read-only profiling, mapping and contracts, validation and reconciliation, FHIR facade and openEHR repository, accessible interface and OCC evidence, with implemented, illustrative and untested status labels.',
+            'Proposed reference migration architecture, with steps marked as implemented in the synthetic experiment, illustrative, or not tested.',
+            'A synthetic legacy SQL database feeds read-only extraction and profiling. The result feeds clinical mapping and data contracts, then validation and reconciliation. Validated records branch to an illustrative FHIR facade and a proposed openEHR repository, then an accessible clinical interface and OCC assurance evidence. Rejected, quarantined and unsupported records are preserved with reasons. Status labels distinguish implemented, illustrative and not tested steps; the EHRbase import was not tested because the Docker daemon was unavailable.') +
+    '<h3>Documented workflow</h3>' + oos_workflow +
+    '<h3>Capability distinctions</h3>' + oos_class_html +
+    '<h3>Architectural limits</h3>' + ul(oos['architecture_limits']) +
+    '<h3>Existing database compatibility</h3>' + ul(oos['existing_database_compatibility']['supported_approaches']) +
+    '<p>' + e(oos['existing_database_compatibility']['caution']) + '</p>'
+    '<h3>Licensing and governance</h3>' + ul(oos_status['licence_notes']) +
+    f'<p>{link("docs/research/openehr-on-sql.md", "Read the research note and sources")} · {link(oos["repository"], "Upstream repository")} · {link(oos["specification"], "Published ITS-SQL specification")}</p></div>',
+    'Relational data validated against generated contracts does not necessarily provide the full functionality of an openEHR clinical data repository.',
+    cls='tinted', ident='openehr-on-sql')
+
 journey=[('Community enrolment','Local identity, appropriate authorization and patient preferences.'),('Offline visit','Capture observations using a governed clinical template; secure local storage.'),('Record and reconcile','Store validated openEHR compositions in the community repository and reconcile the offline queue; preserve clinical terminology bindings.'),('Referral','Send a limited FHIR referral and relevant information to an independently governed hospital.'),('Specialist care','Use a different clinical workspace and preserve relevant clinical provenance.'),('Return to community','Exchange an authorized follow-up summary. Reject an unrelated request for information.'),('Substitution','Replace one service, repeat the same journey, test failure and rollback.')]
-page('sandbox.html','Sandbox and use cases','Explore hypothetical substitutions and an end-to-end community care workflow.',head('What would a real swap look like?','This is a design sandbox, not a deployed clinical system. Compare implementations that preserve the required openEHR clinical foundation. The planner does not offer a switch to another clinical data architecture.','Sandbox')+section('Terminology comparison, without live calls','<div class="prose"><p>This table records what upstream documentation says. <strong>No terminology server was called and no OCC test was executed.</strong> Versions: OCL API 2.3.282, Snowstorm 11.0.0, both checked 2026-12-04.</p><div class="tablewrap"><table><caption>OCL and Snowstorm: documented capabilities, not conformance evidence</caption><thead><tr><th scope="col">Capability</th><th scope="col">Open Concept Lab</th><th scope="col">Snowstorm</th></tr></thead><tbody><tr><th scope="row">Collaborative dictionary management</th><td>Documented</td><td>Not its primary purpose</td></tr><tr><th scope="row">Cross-terminology mapping</th><td>Documented (ConceptMap, <code>$translate</code>)</td><td>Unknown</td></tr><tr><th scope="row">FHIR terminology API</th><td>Documented, beta</td><td>Documented, read-only</td></tr><tr><th scope="row">SNOMED CT-specific services</th><td>Unknown</td><td>Documented (ECL, branches, editions)</td></tr><tr><th scope="row">Value set expansion</th><td>Documented</td><td>Documented</td></tr><tr><th scope="row">Subsumption</th><td>Unknown</td><td>Specialist API documented; FHIR <code>$subsumes</code> not verified</td></tr><tr><th scope="row">Self-hosting</th><td>Documented</td><td>Documented (Docker, Elasticsearch)</td></tr><tr><th scope="row">AI / MCP</th><td>OCL Mapper, beta</td><td>snowstorm-mcp-server</td></tr><tr><th scope="row">Offline operation</th><td>Unknown</td><td>Unknown</td></tr></tbody></table></div><p>Neither product is interchangeable with the other. See <a href="docs/profiles/terminology.md">the terminology profile</a> for deployment models and failure handling.</p></div>','Documented capability is not tested conformance. OCL and Snowstorm overlap, but they are not interchangeable.',cls='tinted')+section('Interactive substitution planner',callout('<p><strong>No live clinical systems are connected.</strong> This planner generates a proposed test plan. It does not execute a conformance test or certify a product. <strong>Fixed foundation:</strong> openEHR clinical information, with FHIR exchange and SNOMED CT terminology as complementary standards.</p>',True)+config+'<noscript><p class="no-js">The interactive planner requires JavaScript. The same candidate examples and proposed verification steps are provided below.</p></noscript>')+section('Five candidate replacement scenarios',illus('04-component-substitution.svg')+grid(static_cards,'two'),cls='white')+section('First end-to-end demonstrator: maternal and community care','<p>Extend GovStack’s postpartum and infant care use case (HLTC-1) with a longitudinal clinical record and federated governance. Use synthetic patients only. Co-design any real pilot with participating healthcare teams and communities.</p><ol class="steps">'+''.join(f'<li><strong>{e(t)}</strong>{e(d)}</li>' for t,d in journey)+'</ol><p>'+link('https://govstack.gitbook.io/use-cases/use-cases/hltc-1-postpartum-and-infant-care','GovStack HLTC-1')+' · '+link('https://github.com/synthetichealth/synthea','Synthea synthetic patient generator')+'</p>',cls='tinted')+section('What the sandbox should become','<p>A future reproducible sandbox should pin software versions and clinical artifacts, provide synthetic records and mock interfaces, execute independent tests and publish evidence of success, failure, incompatible combinations and known limitations.</p>'+btn('assurance.html','Explore the evidence framework')),True)
+page('sandbox.html','Sandbox and use cases','Explore hypothetical substitutions and an end-to-end community care workflow.',head('What would a real swap look like?','This is a design sandbox, not a deployed clinical system. Compare implementations that preserve the required openEHR clinical foundation. The planner does not offer a switch to another clinical data architecture.','Sandbox')+section('Terminology comparison, without live calls','<div class="prose"><p>This table records what upstream documentation says. <strong>No terminology server was called and no OCC test was executed.</strong> Versions: OCL API 2.3.282, Snowstorm 11.0.0, both checked 2026-12-04.</p><div class="tablewrap"><table><caption>OCL and Snowstorm: documented capabilities, not conformance evidence</caption><thead><tr><th scope="col">Capability</th><th scope="col">Open Concept Lab</th><th scope="col">Snowstorm</th></tr></thead><tbody><tr><th scope="row">Collaborative dictionary management</th><td>Documented</td><td>Not its primary purpose</td></tr><tr><th scope="row">Cross-terminology mapping</th><td>Documented (ConceptMap, <code>$translate</code>)</td><td>Unknown</td></tr><tr><th scope="row">FHIR terminology API</th><td>Documented, beta</td><td>Documented, read-only</td></tr><tr><th scope="row">SNOMED CT-specific services</th><td>Unknown</td><td>Documented (ECL, branches, editions)</td></tr><tr><th scope="row">Value set expansion</th><td>Documented</td><td>Documented</td></tr><tr><th scope="row">Subsumption</th><td>Unknown</td><td>Specialist API documented; FHIR <code>$subsumes</code> not verified</td></tr><tr><th scope="row">Self-hosting</th><td>Documented</td><td>Documented (Docker, Elasticsearch)</td></tr><tr><th scope="row">AI / MCP</th><td>OCL Mapper, beta</td><td>snowstorm-mcp-server</td></tr><tr><th scope="row">Offline operation</th><td>Unknown</td><td>Unknown</td></tr></tbody></table></div><p>Neither product is interchangeable with the other. See <a href="docs/profiles/terminology.md">the terminology profile</a> for deployment models and failure handling.</p></div>','Documented capability is not tested conformance. OCL and Snowstorm overlap, but they are not interchangeable.',cls='tinted')+section('Interactive substitution planner',callout('<p><strong>No live clinical systems are connected.</strong> This planner generates a proposed test plan. It does not execute a conformance test or certify a product. <strong>Fixed foundation:</strong> openEHR clinical information, with FHIR exchange and SNOMED CT terminology as complementary standards.</p>',True)+config+'<noscript><p class="no-js">The interactive planner requires JavaScript. The same candidate examples and proposed verification steps are provided below.</p></noscript>')+section('Five candidate replacement scenarios',illus('04-component-substitution.svg')+grid(static_cards,'two'),cls='white')+transition_planner_html+section('First end-to-end demonstrator: maternal and community care','<p>Extend GovStack’s postpartum and infant care use case (HLTC-1) with a longitudinal clinical record and federated governance. Use synthetic patients only. Co-design any real pilot with participating healthcare teams and communities.</p><ol class="steps">'+''.join(f'<li><strong>{e(t)}</strong>{e(d)}</li>' for t,d in journey)+'</ol><p>'+link('https://govstack.gitbook.io/use-cases/use-cases/hltc-1-postpartum-and-infant-care','GovStack HLTC-1')+' · '+link('https://github.com/synthetichealth/synthea','Synthea synthetic patient generator')+'</p>',cls='tinted')+openehr_on_sql_html+section('What the sandbox should become','<p>A future reproducible sandbox should pin software versions and clinical artifacts, provide synthetic records and mock interfaces, execute independent tests and publish evidence of success, failure, incompatible combinations and known limitations.</p>'+btn('assurance.html','Explore the evidence framework')),True)
 
 # Assurance
 assurance=[('Interface conformance','Versioned specifications, OpenAPI contracts, FHIR capability statements and observable requirements.'),('Clinical semantics','Clinically reviewed fixtures, archetype validation, mapping loss, codes, units, timing and provenance.'),('Workflow and safety','Representative patient journeys, safety review, exceptional conditions and appropriate human oversight.'),('Substitution and exit','Switch an implementation or supplier while preserving openEHR models, records, history, provenance and terminology bindings. Restore, measure disruption and roll back.'),('Equity and inclusion','WCAG 2.2 AA and ATAG-informed authoring, multilingual tests, low bandwidth and disabled user participation.'),('Security and sovereignty','Threat models, least privilege, data residency, audit, emergency access and community-approved uses.'),('Operational resilience','Backup recovery, upgrades, incident response, resource use, offline reconciliation and continuity.'),('AI assurance','Task-specific evaluation, model replacement, evidence quality, refusal on missing evidence, security and no-AI baseline.')]
@@ -1299,7 +1577,32 @@ for index, j in enumerate(JOURNEYS):
          f'An illustrated, fictional OCC journey: {j["scenario"]}',
          journey_detail_page(index, j))
 
-page('assurance.html','Assurance and evidence','Test the capability, the integration and the institution separately.',head('Interoperability is a claim. Evidence makes it credible.','OCC proposes independent verification with explicit scope and version. A product label, licence or registry entry cannot substitute for a safe and usable clinical service.','Assurance')+section('Patient experience and research evidence','<div class="prose"><p>These records summarise research that shapes OCC requirements. They are not evidence that OCC works. Each record states its method, geography, limits and what it does not show; unverified figures are labelled as reported claims.</p><p><a href="docs/research/patient-experience.md">Patient experience evidence note</a> · <a href="data/research.json">Research records (JSON)</a> · <a href="docs/reviews/research-integration-fit.md">How this research maps to phases</a></p></div>'+research_legend_html+grid([research_card(r) for r in RESEARCH],'two'),'Read the limits before the numbers. A study about fragmented care is not evidence that a particular implementation fixes it.',cls='tinted')+section('What to verify',grid([card(e(t),f'<p>{e(d)}</p>') for t,d in assurance],'two')+illus('05-repository-independence.svg'))+section('A requirement should lead to a test',figure(block('Clinical or service requirement','What outcome must the health system provide?','shared')+arrow()+block('Versioned implementation profile','Existing specifications · versions · required behaviour')+arrow()+f'<div class="diagram-grid two">{block("Observable evidence","API and workflow tests")}{block("Auditable evidence","Governance, code and operational review")}</div>'+arrow()+block('Versioned evidence bundle','Implementation versions · test fixtures · results · limitations','accent')+arrow()+block('Procurement and clinical acceptance','Independent assessment and accountable decision','shared'),'Proposed traceability mechanism informed by GovSpecs 2.0. Requirements and tests should have stable IDs.')+'<p>'+link('https://govstack.global/news/govstack-2-0-0-core-specifications-are-live-heres-the-rollout-and-alignment-plan/','GovSpecs 2.0 framework')+' · '+link('https://developer.openehr.org/conformance/','openEHR conformance resources')+' · '+link('https://inferno-framework.github.io/','Inferno FHIR testing')+'</p><p>Veredictum is an independent openEHR testing instrument. Its reports are not official openEHR certification; assess tool version, test independence, scope and results. No OCC test results exist yet.</p>',cls='white')+section('Separate decisions, separate evidence',grid([card('Product maturity and DPG recognition','<p>Assess the core solution’s licence, governance, roadmap, maintenance and applicable DPG criteria. Recognition is not local clinical approval.</p>'),card('Supplier stewardship','<p>Assess funded maintainers, actual contributions, maintenance capability, knowledge transfer and ability to support the relevant projects. Avoid raw commit-count incentives.</p>'),card('Institutional readiness','<p>Assess architecture ownership, legal authority, community governance, clinical assurance, procurement capacity and sustainable budgets.</p>')]),cls='tinted')+section('Proposed evidence record','<div class="tablewrap" tabindex="0" role="region" aria-label="Evidence record fields"><table><caption>Illustrative evidence schema</caption><thead><tr><th scope="col">Field</th><th scope="col">Meaning</th></tr></thead><tbody>'+''.join(f'<tr><th scope="row">{e(a)}</th><td>{e(b)}</td></tr>' for a,b in [('Requirement ID and version','The exact requirement evaluated.'),('Component / profile / version','Implementation and applicable normative references.'),('Test method and fixtures','Reproducible inputs; synthetic data only for public test artifacts.'),('Result','Pass, fail, not tested or not applicable with justification.'),('Assessor and date','Evidence origin and independence.'),('Exceptions and limitations','Unsupported operations, deviations, unresolved risks.'),('Artifact references','Logs, configuration, test scripts and review records; protect sensitive information.')])+'</tbody></table></div><p>Do not publish patient data, credentials, confidential security details or community-restricted knowledge as test evidence.</p>') + assessment_section + evidence_section)
+
+migration_assurance_rows = ''.join(
+    f'<tr><th scope="row">{e(x["dimension"])}</th><td>{e(x["evidence"])}</td></tr>'
+    for x in TRANSITIONS['assurance_dimensions'])
+migration_assurance_html = section(
+    'Migration assurance',
+    '<div class="prose"><p>Migration-specific assurance extends the existing evidence framework. The dimensions below are distinct obligations; a pass on one does not imply another. Structural validation must not be classified as clinical correctness, and documentary evidence must not be presented as implementation or production evidence.</p></div>'
+    '<div class="tablewrap" tabindex="0" role="region" aria-label="Migration assurance dimensions"><table><caption>Migration assurance dimensions and required evidence</caption><thead><tr><th scope="col">Assurance dimension</th><th scope="col">Required evidence</th></tr></thead><tbody>'
+    + migration_assurance_rows + '</tbody></table></div>'
+    '<div class="prose"><h3>Evidence states are not interchangeable</h3>'
+    '<p>Keep these states separate in every claim:</p>'
+    '<ul class="candidates">'
+    '<li><strong>Proposed:</strong> a method, pattern or assessment idea exists.</li>'
+    '<li><strong>Documented:</strong> an upstream source describes a capability or requirement.</li>'
+    '<li><strong>Implemented:</strong> code or configuration exists and can be inspected.</li>'
+    '<li><strong>Tested:</strong> a reproducible test ran with a stated scope and result.</li>'
+    '<li><strong>Independently reproduced:</strong> a party other than the author reproduced the result.</li>'
+    '<li><strong>Clinically reviewed:</strong> a named clinical reviewer assessed meaning and safety in a defined scope.</li>'
+    '<li><strong>Production demonstrated:</strong> the capability operated in a real service with operational evidence.</li>'
+    '</ul>'
+    '<p>A successful structural validation is not automatically clinical correctness. OCC has not independently reproduced, clinically reviewed or production-demonstrated any migration.</p>'
+    f'<p>{link("demo/migration/README.md", "Synthetic legacy migration experiment and its actual results")} · {link("demo/migration/evidence/reconciliation-report.md", "Reconciliation report")} · {link("data/transitions.json", "Migration assurance dimensions (JSON)")}</p></div>',
+    'Use the existing evidence tiers and record limitations; do not conflate proposed, documented, implemented, tested, reviewed and production-demonstrated states.',
+    cls='white', ident='migration-assurance')
+
+page('assurance.html','Assurance and evidence','Test the capability, the integration and the institution separately.',head('Interoperability is a claim. Evidence makes it credible.','OCC proposes independent verification with explicit scope and version. A product label, licence or registry entry cannot substitute for a safe and usable clinical service.','Assurance')+section('Patient experience and research evidence','<div class="prose"><p>These records summarise research that shapes OCC requirements. They are not evidence that OCC works. Each record states its method, geography, limits and what it does not show; unverified figures are labelled as reported claims.</p><p><a href="docs/research/patient-experience.md">Patient experience evidence note</a> · <a href="data/research.json">Research records (JSON)</a> · <a href="docs/reviews/research-integration-fit.md">How this research maps to phases</a></p></div>'+research_legend_html+grid([research_card(r) for r in RESEARCH],'two'),'Read the limits before the numbers. A study about fragmented care is not evidence that a particular implementation fixes it.',cls='tinted')+section('What to verify',grid([card(e(t),f'<p>{e(d)}</p>') for t,d in assurance],'two')+illus('05-repository-independence.svg'))+migration_assurance_html+section('A requirement should lead to a test',figure(block('Clinical or service requirement','What outcome must the health system provide?','shared')+arrow()+block('Versioned implementation profile','Existing specifications · versions · required behaviour')+arrow()+f'<div class="diagram-grid two">{block("Observable evidence","API and workflow tests")}{block("Auditable evidence","Governance, code and operational review")}</div>'+arrow()+block('Versioned evidence bundle','Implementation versions · test fixtures · results · limitations','accent')+arrow()+block('Procurement and clinical acceptance','Independent assessment and accountable decision','shared'),'Proposed traceability mechanism informed by GovSpecs 2.0. Requirements and tests should have stable IDs.')+'<p>'+link('https://govstack.global/news/govstack-2-0-0-core-specifications-are-live-heres-the-rollout-and-alignment-plan/','GovSpecs 2.0 framework')+' · '+link('https://developer.openehr.org/conformance/','openEHR conformance resources')+' · '+link('https://inferno-framework.github.io/','Inferno FHIR testing')+'</p><p>Veredictum is an independent openEHR testing instrument. Its reports are not official openEHR certification; assess tool version, test independence, scope and results. No OCC test results exist yet.</p>',cls='white')+section('Separate decisions, separate evidence',grid([card('Product maturity and DPG recognition','<p>Assess the core solution’s licence, governance, roadmap, maintenance and applicable DPG criteria. Recognition is not local clinical approval.</p>'),card('Supplier stewardship','<p>Assess funded maintainers, actual contributions, maintenance capability, knowledge transfer and ability to support the relevant projects. Avoid raw commit-count incentives.</p>'),card('Institutional readiness','<p>Assess architecture ownership, legal authority, community governance, clinical assurance, procurement capacity and sustainable budgets.</p>')]),cls='tinted')+section('Proposed evidence record','<div class="tablewrap" tabindex="0" role="region" aria-label="Evidence record fields"><table><caption>Illustrative evidence schema</caption><thead><tr><th scope="col">Field</th><th scope="col">Meaning</th></tr></thead><tbody>'+''.join(f'<tr><th scope="row">{e(a)}</th><td>{e(b)}</td></tr>' for a,b in [('Requirement ID and version','The exact requirement evaluated.'),('Component / profile / version','Implementation and applicable normative references.'),('Test method and fixtures','Reproducible inputs; synthetic data only for public test artifacts.'),('Result','Pass, fail, not tested or not applicable with justification.'),('Assessor and date','Evidence origin and independence.'),('Exceptions and limitations','Unsupported operations, deviations, unresolved risks.'),('Artifact references','Logs, configuration, test scripts and review records; protect sensitive information.')])+'</tbody></table></div><p>Do not publish patient data, credentials, confidential security details or community-restricted knowledge as test evidence.</p>') + assessment_section + evidence_section)
 
 # Gaps
 blocks_by_id=BLOCKS_BY_ID
@@ -1308,7 +1611,37 @@ for g in GAPS['items']:
     references=' · '.join(link('building-blocks.html#'+k,blocks_by_id[k]['name']) for k in g['blocks'])
     if g.get('software_ids'):
         references += ' · Software: ' + ' · '.join(link('software.html#'+sid, SOFTWARE_BY_ID[sid]['name']) for sid in g['software_ids'])
-    gap_cards.append(f'<article class="card gap-card" id="{g["id"]}"><span class="tag gap">{e(g["priority"])}</span><p class="small">{e(g["id"])} · Proposed investigation</p><h3>{e(g["name"])}</h3><p>{e(g["why"])}</p><dl><dt>Proposed deliverable</dt><dd>{e(g["deliverable"])}</dd><dt>Evidence of completion</dt><dd>{e(g["proof"])}</dd><dt>Related capabilities</dt><dd>{references}</dd></dl></article>')
+    mig = g.get('migration') or {}
+    migration_html = ''
+    if mig:
+        rqs = ' · '.join(link('gaps.html#rq-' + rid, rid) for rid in mig.get('research_question_ids', []))
+        ups = ' · '.join(link('software.html#' + sid, SOFTWARE_BY_ID[sid]['name']) for sid in mig.get('upstream_projects', []) if sid in SOFTWARE_BY_ID)
+        migration_html = (
+            '<details class="migration-extension"><summary>Migration extension for ' + e(g['id']) + '</summary>'
+            f'<p>{e(mig.get("extension", ""))}</p>'
+            '<h4>Research questions</h4><p>' + rqs + '</p>'
+            '<h4>Evidence requirements</h4>' + ''.join(f'<ul class="candidates"><li>{e(x)}</li></ul>' if i == 0 else '' for i, x in enumerate([])) +
+            '<ul class="candidates">' + ''.join(f'<li>{e(x)}</li>' for x in mig.get('evidence_requirements', [])) + '</ul>'
+            '<h4>Limitations</h4><ul class="candidates">' + ''.join(f'<li>{e(x)}</li>' for x in mig.get('limitations', [])) + '</ul>'
+            + ('<h4>Upstream projects</h4><p>' + ups + '</p>' if ups else '') + '</details>')
+    gap_cards.append(f'<article class="card gap-card" id="{g["id"]}"><span class="tag gap">{e(g["priority"])}</span><p class="small">{e(g["id"])} · Proposed investigation</p><h3>{e(g["name"])}</h3><p>{e(g["why"])}</p><dl><dt>Proposed deliverable</dt><dd>{e(g["deliverable"])}</dd><dt>Evidence of completion</dt><dd>{e(g["proof"])}</dd><dt>Related capabilities</dt><dd>{references}</dd></dl>{migration_html}</article>')
+rq_cards = []
+for rq in TRANSITIONS['research_questions']:
+    gap_links = ' · '.join(link('gaps.html#' + gid, gid) for gid in rq.get('gap_ids', []))
+    ups = ' · '.join(link('software.html#' + sid, SOFTWARE_BY_ID[sid]['name']) for sid in rq.get('upstream_projects', []) if sid in SOFTWARE_BY_ID)
+    rq_cards.append(
+        f'<article class="card" id="rq-{e(rq["id"])}"><p class="small"><span class="tag neutral">Open research question</span> {e(rq["id"])}</p>'
+        f'<h3>{e(rq["question"])}</h3>'
+        f'<p><strong>Expected deliverable:</strong> {e(rq["deliverable"])}</p>'
+        '<h4>Evidence requirements</h4><ul class="candidates">' + ''.join(f'<li>{e(x)}</li>' for x in rq['evidence_requirements']) + '</ul>'
+        '<h4>Limitations</h4><ul class="candidates">' + ''.join(f'<li>{e(x)}</li>' for x in rq['limitations']) + '</ul>'
+        f'<p class="small"><strong>Related gaps:</strong> {gap_links}' + (f' · <strong>Upstream projects:</strong> {ups}' if ups else '') + '</p></article>')
+research_questions_html = section(
+    'Migration research questions',
+    grid(rq_cards, 'two') + '<p>' + link('data/transitions.json', 'Research questions and evidence requirements (JSON)') + '</p>',
+    'These questions extend the existing gap register rather than creating a parallel register. They are open investigations; no answer is implied.',
+    cls='white', ident='migration-research-questions')
+
 def requirement_card(r):
     block = BLOCKS_BY_ID.get(r.get('block_id'), {})
     src = r.get('source') or {}
@@ -1346,7 +1679,7 @@ page('requirements.html', 'Requirements register',
              'Use these identifiers in procurement, issues and assessment records. Requirement status is shown as proposed unless a record says otherwise.', cls='white') +
      section('Related registers', '<p><a href="building-blocks.html">Capability catalogue</a> · <a href="gaps.html">Gap register</a> · <a href="assurance.html">Assurance and evidence</a></p>', cls='tinted'))
 
-page('gaps.html','Gaps and roadmap','Identify missing integration, clinical governance, testing and public stewardship capabilities.',head('Where investment could make a difference','The greatest opportunity may be the work between projects: common clinical models, portable configuration, tested interfaces, governance and continuing maintenance.','Gaps')+section('Open gap register',grid(gap_cards,'two')+'<p>'+link('data/gaps.json','Download the gap register (JSON)')+'</p>','These are provisional gaps, not claims that no relevant project exists. Help identify overlooked implementations, documented evidence and upstream work. Priorities refer to the proposed first demonstrator, not clinical or procurement rankings.')+section('Terminology evidence','<div class="prose"><p>Test the operations, the versions and the failure behaviour separately. Record the server and release, the terminology edition, the value set, the request and the result.</p><ul><li>Lookup, validation and expansion return the expected result for the same authorized edition.</li><li>An inactive code, wrong code system, stale version and missing translation produce explicit errors or unknown states.</li><li>With the service removed, the documented fallback works and no code is invented.</li><li>A release change does not rewrite the historical record.</li><li>Mappings are reviewed and their loss and direction are recorded; matching identifiers are not treated as clinical equivalence.</li></ul><p>Protocol conformance is not clinical interoperability. Neither OCL nor Snowstorm has been executed by OCC; the planned fixtures are in <a href="demo/terminology/README.md">demo/terminology</a>.</p></div>','A successful HTTP response is not semantic equivalence. Evidence covers operations, versions, failure and review.',cls='white')+section('Handover and data-quality tests',"<div class=\"prose\"><p>Four synthetic scenarios test whether the receiver can act safely: community referral, hospital discharge, medication reconciliation and result follow-up. Each lists required information, simulated omissions, the expected safe response and one indicator link.</p><p>Measures include unsafe omissions, wrong facts, explicit unknown handling, time to a named next action, duplicate entry, indicator traceability and accessibility barriers. Any unsafe omission is a design failure, not a participant error. An indicator that cannot be reconstructed from clinical records is not ready for public reporting.</p><p><a href=\"docs/assurance/handover-test-design.md\">Test design and method</a> · <a href=\"demo/handover/scenarios.json\">Synthetic scenarios (JSON)</a>. No handover simulation or data-quality audit has been run.</p></div>","Test the handover, not only the database. The receiving clinician is the acceptance test.",cls='tinted')+section('Sequence work around evidence','<ol class="steps">'+''.join(f'<li><strong>{e(t)}</strong>{e(d)}</li>' for t,d in [('Map and agree','Map care needs to existing GovStack interfaces and clinical standards. Identify genuine gaps and engage upstream communities before defining additional requirements.'),('Select a minimum implementation profile','Pin standards and requirements for a synthetic community-to-hospital workflow. Make clinical and local governance explicit.'),('Assemble two implementations','Use existing projects where practical and document configuration, versions and dependencies.'),('Test substitutions','Run shared tests and publish failures as well as successes. Improve upstream projects rather than maintain unnecessary forks.'),('Adapt and procure','Work with public institutions and communities on readiness, financing, procurement, accessibility and legal review.'),('Expand only with evidence','Add more health capabilities, local languages and optional AI as justified.')])+'</ol><div class="actions">'+btn(ISSUES,'Suggest a missing project or gap')+'</div>',cls='tinted'))
+page('gaps.html','Gaps and roadmap','Identify missing integration, clinical governance, testing and public stewardship capabilities.',head('Where investment could make a difference','The greatest opportunity may be the work between projects: common clinical models, portable configuration, tested interfaces, governance and continuing maintenance.','Gaps')+section('Open gap register',grid(gap_cards,'two')+'<p>'+link('data/gaps.json','Download the gap register (JSON)')+'</p>','These are provisional gaps, not claims that no relevant project exists. Help identify overlooked implementations, documented evidence and upstream work. Priorities refer to the proposed first demonstrator, not clinical or procurement rankings.')+research_questions_html+section('Terminology evidence','<div class="prose"><p>Test the operations, the versions and the failure behaviour separately. Record the server and release, the terminology edition, the value set, the request and the result.</p><ul><li>Lookup, validation and expansion return the expected result for the same authorized edition.</li><li>An inactive code, wrong code system, stale version and missing translation produce explicit errors or unknown states.</li><li>With the service removed, the documented fallback works and no code is invented.</li><li>A release change does not rewrite the historical record.</li><li>Mappings are reviewed and their loss and direction are recorded; matching identifiers are not treated as clinical equivalence.</li></ul><p>Protocol conformance is not clinical interoperability. Neither OCL nor Snowstorm has been executed by OCC; the planned fixtures are in <a href="demo/terminology/README.md">demo/terminology</a>.</p></div>','A successful HTTP response is not semantic equivalence. Evidence covers operations, versions, failure and review.',cls='white')+section('Handover and data-quality tests',"<div class=\"prose\"><p>Four synthetic scenarios test whether the receiver can act safely: community referral, hospital discharge, medication reconciliation and result follow-up. Each lists required information, simulated omissions, the expected safe response and one indicator link.</p><p>Measures include unsafe omissions, wrong facts, explicit unknown handling, time to a named next action, duplicate entry, indicator traceability and accessibility barriers. Any unsafe omission is a design failure, not a participant error. An indicator that cannot be reconstructed from clinical records is not ready for public reporting.</p><p><a href=\"docs/assurance/handover-test-design.md\">Test design and method</a> · <a href=\"demo/handover/scenarios.json\">Synthetic scenarios (JSON)</a>. No handover simulation or data-quality audit has been run.</p></div>","Test the handover, not only the database. The receiving clinician is the acceptance test.",cls='tinted')+section('Sequence work around evidence','<ol class="steps">'+''.join(f'<li><strong>{e(t)}</strong>{e(d)}</li>' for t,d in [('Map and agree','Map care needs to existing GovStack interfaces and clinical standards. Identify genuine gaps and engage upstream communities before defining additional requirements.'),('Select a minimum implementation profile','Pin standards and requirements for a synthetic community-to-hospital workflow. Make clinical and local governance explicit.'),('Assemble two implementations','Use existing projects where practical and document configuration, versions and dependencies.'),('Test substitutions','Run shared tests and publish failures as well as successes. Improve upstream projects rather than maintain unnecessary forks.'),('Adapt and procure','Work with public institutions and communities on readiness, financing, procurement, accessibility and legal review.'),('Expand only with evidence','Add more health capabilities, local languages and optional AI as justified.')])+'</ol><div class="actions">'+btn(ISSUES,'Suggest a missing project or gap')+'</div>',cls='tinted'))
 
 # Adoption
 # A sequence that can coexist with an existing health system.
@@ -1359,7 +1692,136 @@ transition = [
 transition_html = '<ol class="steps">'+''.join(f'<li><strong>{e(t)}</strong><p>{e(d)}</p><p class="small"><strong>Outcome:</strong> {e(v)}</p></li>' for t,d,v in transition)+'</ol>'
 coexist = figure(block('Existing systems','Keep current EHR, patient services and clinical history','light')+arrow()+block('Authorized exchange','Versioned FHIR profiles or validated adapters','accent')+arrow()+block('First OCC clinical service','One bounded workflow and one accountable care team','shared')+arrow()+block('openEHR clinical foundation','Approved templates · clinical records · terminology bindings','light'),'A staged transition: existing systems coexist with an openEHR-backed service. Extend the service or replace selected dependencies when justified, not before.')
 lots=[('Clinical information','Required openEHR longitudinal record, Reference Model, governed archetypes and templates, AQL, and SNOMED CT terminology services.'),('Federation and exchange','Registries, interoperability, identity resolution and governed mapping.'),('Care environments','Configurable workspaces, patient access, offline care and local language.'),('Trust and operations','Clinical authorization, hosting, security, recovery and support.'),('Assurance and optional AI','Independent verification and separately scoped optional intelligence services.')]
-page('adoption.html','Government adoption','A modular public acquisition and institutional readiness approach for sustained choice.',head('Start small. Keep your options open.','You do not have to replace your existing EHR or implement every building block to get started. Adopt an openEHR-based clinical foundation for a bounded service, connect it to what you already have, and expand when the evidence supports it.','Adoption')+section('Terminology adoption pathways','<div class="prose"><p><strong>Initial.</strong> Use openEHR with appropriately licensed terminology, a small reviewed value set and existing local codes. Evaluate openly accessible identifiers and CIEL only where clinical requirements allow; this is not full SNOMED CT.</p><p><strong>Collaborative.</strong> Several institutions share dictionaries, local concepts, reviewed mappings and value sets. Open Concept Lab is a candidate for this layer; its FHIR service is documented as beta.</p><p><strong>Advanced.</strong> Where licensed and clinically justified, add SNOMED CT relationships, hierarchies, ECL and national extensions. Snowstorm is a candidate for this layer, not a prerequisite for the first.</p><p><strong>National.</strong> Establish institutional ownership, sustainable funding, multilingual releases, clinical review, approved extensions and mapping governance. Procurement must preserve export and transition rights.</p><p>Each stage builds on the openEHR foundation. Do not buy a terminology server before the content licence, the clinical value sets and the review process are settled.</p></div>','Terminology can be introduced in stages. Full SNOMED CT capabilities are not a prerequisite for a safe first deployment.',cls='tinted')+section('Five programme pathways',diagram('07-adoption-pathways.svg','Five pathways A to E: improve population health reporting, introduce an openEHR repository, improve patient access, shared healthcare infrastructure, and build a new service, all converging on the shared openEHR foundation and reusable infrastructure.','Five independent entry points that converge on the same architecture without a fixed sequence.','Pathway A improves population health reporting through DHIS2 aggregates while keeping existing clinical applications. Pathway B introduces an openEHR repository for one clinical domain with safe exchange and fidelity checks. Pathway C improves patient access through standards-based APIs, accessible interfaces and identity or consent. Pathway D establishes shared healthcare infrastructure: registries, trust, information exchange and gradual clinical data standards. Pathway E builds a new service on openEHR and reused GovStack infrastructure, with DHIS2 where needed. All converge on the shared OCC architecture, not a single product. There is no fixed order, existing systems are retained, and every stage needs validation, reconciliation, fallback and human oversight. A jurisdiction may combine, pause or stop.'),'The three practical starting points below sit inside these five programme pathways. A pathway describes the wider change; a starting point describes the first increment.', cls='white')+section('Three ways to begin',path_cards(),'Choose the entry point that matches your current infrastructure and clinical priorities. The examples are illustrative and require local clinical and technical validation.',ident='starting-points')+section('A practical transition alongside existing systems',f'<div class="layout-split"><div>{transition_html}</div>{coexist}</div>'+illus('06-incremental-adoption.svg')+callout('<p><strong>Do not force migration.</strong> Existing records and services remain authoritative within their agreed scope until an authorized, tested transition. Use read-only exchange where appropriate, define who can write each record, and maintain provenance and continuity of care. No blanket claim of compatibility with a legacy product is made.</p>'),'Each increment should create value for a patient or care team and preserve future choices. Expand only after acceptance, training and operational readiness.',cls='tinted',ident='transition')+section('Organize before selecting software',grid([card('Public architecture ownership','<p>Appoint a public product owner, clinical informatics lead, data stewards, technical architect, procurement and community representatives. Retain interface and integration authority.</p>'),card('Readiness and local law','<p>Identify legal authority, consent arrangements, Indigenous jurisdiction, clinical risk, procurement rules, local languages and accountable decision-makers.</p>'),card('Market and lifecycle','<p>Investigate existing public assets and upstream communities. Fund whole-lifecycle costs, integration, training, maintenance and supplier exit.</p>')]))+section('Modular acquisition packages',grid([card(e(t),f'<p>{e(d)}</p>') for t,d in lots],'two'),'Illustrative lots can be combined or separated based on market capacity and integration risk. Specify openEHR as the OCC clinical foundation, with versioned FHIR exchange profiles and SNOMED CT bindings. Compete implementations and support, not incompatible clinical record models. Avoid creating a single proprietary integration layer. Local procurement law still governs technical specifications and equivalent-evidence procedures.',cls='white')+section('An incremental implementation playbook','<ol class="steps">'+''.join(f'<li><strong>{e(t)}</strong>{e(d)}</li>' for t,d in [('Mandate and discovery','Agree care outcomes, existing infrastructure, clinical journeys and community participation.'),('Readiness and market engagement','Assess governance, skills, law and funding. Invite suppliers and maintainers to provide evidence.'),('Solicitation and evaluation','Define versioned capability contracts, mandatory conditions, representative demonstrations and equivalent evidence routes.'),('Reference implementation','Start with synthetic information, validate interfaces and establish integration responsibilities.'),('Clinical pilot','Complete safety, privacy, accessibility, security and community authorization reviews before real use.'),('Independent acceptance','Test data portability, component and supplier substitution, operations, training and rollback.'),('Federate and sustain','Onboard additional services when ready. Reassess quarterly, fund upstream work and keep exit plans current.')])+'</ol>',cls='tinted')+section('Clinical leadership and the national strategy',"<div class=\"prose\"><p>Public-health reporting should reuse clinically meaningful data, not create a second recording burden. A national strategy needs:</p><ul><li>a minimum data set derived from care pathways and handovers;</li><li>national clinical governance for definitions, indicators and changes;</li><li>versioned openEHR templates, FHIR exchange profiles and terminology editions;</li><li>local workflow, language and template adaptation without forking the clinical model;</li><li>feedback of aggregate results and data-quality findings to recording teams;</li><li>procurement that tests handover, correction and data quality, not only dashboards.</li></ul><p>Missing data often reflects missing access, not missing need. Publish coverage and missingness with indicators, and do not penalise under-served services for data they could not collect.</p><p><a href=\"docs/research/clinically-led-design.md\">Read the position and evidence limits</a>.</p></div>","One clinical recording, multiple governed uses. The indicator is accountable to the clinical definition, not the other way round.",cls='tinted')+section('Require patient experience evidence',"<div class=\"prose\"><p>Ask suppliers to demonstrate representative care journeys with synthetic data, failure paths included. A portal feature is not evidence of continuity, correction, delegation or safe follow-up.</p><ul><li>A person moves between providers without unnecessary repetition.</li><li>A referral is acknowledged, accepted, delayed and escalated.</li><li>A result is reviewed, corrected and explained, with a contact route.</li><li>A caregiver gets scoped access and revocation without sharing credentials.</li><li>A person completes essential care without a smartphone.</li><li>A disabled person completes the same essential task.</li><li>A record error is corrected and propagated.</li><li>Records and outstanding actions survive a component replacement.</li><li>Terminology or exchange is unavailable and care continues safely.</li></ul><p>Score gates, not one aggregate: a critical safety, privacy or accessibility failure cannot be offset by a high technical score. Ask for the same evidence from incumbents and new entrants.</p><p><a href=\"docs/procurement/patient-criteria.md\">Patient-experience criteria</a> · <a href=\"docs/adoption/reference-configurations.md\">Reference configurations</a> · <a href=\"docs/adoption/patient-burden.md\">Burden worksheet</a></p></div>","A feature list is not a care journey. Test the failure paths as well as the happy path.",cls='white')+section('Supplier stewardship: require continuing evidence',illus('08-evidence-and-stewardship.svg')+'<p>Require a funded maintenance and contribution plan with named staff, relevant projects, milestones and evidence. Review it throughout the contract, not just during tender evaluation.</p><div class="tablewrap" tabindex="0" role="region" aria-label="Supplier stewardship review"><table><caption>Illustrative supplier review schedule</caption><thead><tr><th scope="col">Area</th><th scope="col">Evidence</th><th scope="col">Cadence</th></tr></thead><tbody>'+''.join(f'<tr><th scope="row">{e(a)}</th><td>{e(b)}</td><td>{e(c)}</td></tr>' for a,b,c in [('Upstream participation','Relevant issues, reviews, patches, documentation, translations and governance contributions.','Quarterly'),('Maintenance and security','Release tracking, dependency remediation, patch plans and incident handling.','Quarterly'),('Resourcing','Funded maintainer time, named responsibilities, succession and subcontractor obligations.','Quarterly'),('Operational independence','Reproducible deployment, configuration and records export, documentation and training.','At acceptance and annually'),('Public value','Contributions tied to shared needs and reduced downstream divergence.','Annually')])+'</tbody></table></div><p>Use quality and relevance rather than volume. Accept equivalent evidence from new entrants. Do not penalize suppliers solely because upstream maintainers decline a contribution. Protect security-sensitive evidence.</p>')+section('Further procurement resources',grid([card('DITAP',f'<p>Adapt digital acquisition workforce training to local law and public health.</p><p>{link("https://github.com/usds/ditap-curriculum-update","Open curriculum")}</p>'),card('DPG and maturity',f'<p>Assess solutions separately from institutions and suppliers.</p><p>{link("https://www.digitalpublicgoods.net/standard","DPG Standard")} · {link("https://maturity.digitalpublicgoods.net/","Maturity tool")}</p>'),card('Open-source contracting',f'<p>Support upstream work, reuse and knowledge transfer.</p><p>{link("https://mgifford.github.io/open-source-contracting/","Contracting principles")} · {link("https://unicef.github.io/publicgoods-toolkit/procurement/","UNICEF toolkit")}</p>')]),cls='white'))
+
+def ul(items, cls='candidates'):
+    return '<ul class="' + cls + '">' + ''.join(f'<li>{e(x)}</li>' for x in items) + '</ul>'
+
+def pattern_card(p):
+    blocks = ' · '.join(link('building-blocks.html#' + b, BLOCKS_BY_ID[b]['name']) for b in p['building_blocks'] if b in BLOCKS_BY_ID)
+    sw = ' · '.join(
+        link('software.html#' + cs['software_id'], SOFTWARE_BY_ID[cs['software_id']]['name']) + f' <span class="small">({e(cs["status"])})</span>'
+        for cs in p['candidate_software'] if cs['software_id'] in SOFTWARE_BY_ID)
+    refs = ' · '.join(link(r['url'], r['title']) for r in p['references'])
+    return (
+        f'<article class="card pattern-card" id="pattern-{e(p["id"])}">'
+        f'<p class="small"><span class="tag neutral">Proposed pattern</span> {e(p["name"])}</p>'
+        f'<h3>{e(p["name"])}</h3>'
+        f'<p><strong>Definition:</strong> {e(p["definition"])}</p>'
+        f'<details><summary>Starting conditions, risks, evidence and references for {e(p["name"])}</summary>'
+        f'<h4>Appropriate starting conditions</h4>{ul(p["starting_conditions"])}'
+        f'<h4>Expected benefits</h4>{ul(p["expected_benefits"])}'
+        f'<h4>Prerequisites</h4>{ul(p["prerequisites"])}'
+        f'<h4>Clinical and operational risks</h4>{ul(p["clinical_and_operational_risks"])}'
+        f'<h4>Accessibility implications</h4>{ul(p["accessibility_implications"])}'
+        f'<h4>Data governance implications</h4>{ul(p["data_governance_implications"])}'
+        f'<h4>Rollback considerations</h4>{ul(p["rollback_considerations"])}'
+        f'<h4>Relevant OCC building blocks</h4><p>{blocks or e("None specified")}</p>'
+        f'<h4>Candidate software</h4><p>{sw or e("No candidate software identified")}</p>'
+        f'<h4>Required evidence</h4>{ul(p["evidence_required"])}'
+        f'<h4>Do not use when</h4>{ul(p["avoid_when"])}'
+        f'<h4>References</h4><p>{refs}</p>'
+        f'<p class="small">References checked {e(p.get("source_checked_at", ""))}. OCC has not validated this pattern in a healthcare deployment; candidate software is not endorsed.</p>'
+        f'</details></article>')
+
+transition_principles_html = section(
+    'Transition principles',
+    '<ol class="steps">' + ''.join(f'<li><strong>{e(x["statement"])}</strong></li>' for x in TRANSITIONS['principles']) + '</ol>',
+    'These principles extend the existing adoption pathways. They are not a mandatory sequence, a maturity score or a claim that replacement is required.',
+    cls='tinted', ident='transition-principles')
+
+strangler_html = section(
+    'Strangler Fig: replace selected capabilities, not everything',
+    illus('10-strangler-fig.svg') +
+    '<div class="prose"><p><strong>Strangler Fig</strong> modernization retains a functioning legacy system, establishes boundaries around individual capabilities, introduces stable interfaces and shared clinical models, and replaces those capabilities independently. Existing and new services can operate concurrently. Legacy components are retired only when clinical fidelity, operational safety and continuity of care have been verified. Complete replacement is not implied or required.</p>'
+    '<p>In healthcare, the boundaries must be clinical capabilities rather than database tables. A bounded example is <strong>patient access, vital signs, prescribing and laboratory services</strong>. An institution might introduce shared openEHR models and integration for vital signs and patient access first, while prescribing and laboratory services remain in the legacy system. New services can be introduced behind stable interfaces, compared with the existing path, and retired only when evidence supports it. Prescribing and laboratory may remain in use indefinitely if they continue to provide value.</p>'
+    '<ol class="steps">'
+    '<li><strong>Retain functioning legacy capabilities.</strong> Keep existing services authoritative within an agreed scope.</li>'
+    '<li><strong>Establish boundaries around individual clinical services.</strong> Define what each capability owns and how information crosses the boundary.</li>'
+    '<li><strong>Introduce stable interfaces and shared clinical models.</strong> Use versioned interfaces, openEHR models and explicit mapping loss.</li>'
+    '<li><strong>Replace bounded capabilities independently.</strong> Move one capability at a time, with rollback available.</li>'
+    '<li><strong>Operate existing and new services concurrently where necessary.</strong> Define clinical authority and reconciliation.</li>'
+    '<li><strong>Verify clinical fidelity before transferring responsibility.</strong> Structural validation alone is insufficient.</li>'
+    '<li><strong>Retire legacy components only when justified.</strong> Some components may remain indefinitely.</li>'
+    '</ol>'
+    f'<p>{link("https://martinfowler.com/bliki/StranglerFigApplication.html", "StranglerFigApplication (Martin Fowler)")} · {link("https://martinfowler.com/articles/patterns-legacy-displacement/", "Patterns of Legacy Displacement (Martin Fowler)")}</p>'
+    f'<p class="small">These are upstream references, not evidence that OCC patterns have been validated in a healthcare deployment.</p></div>'
+    f'<p>{btn("adoption.html#pattern-strangler_fig", "Read the Strangler Fig pattern card")}</p>',
+    'Retain what works. Replace only bounded capabilities, with explicit authority and evidence.', cls='white', ident='strangler-fig-overview')
+
+df = TRANSITIONS['data_first_modernization']
+data_first_html = section(
+    'Data-first modernization: another entry point',
+    '<div class="prose"><p>' + e(df['summary']) + '</p></div>' +
+    grid([
+        card('Application-first migration', '<ol class="steps">' + ''.join(f'<li>{e(x)}</li>' for x in df['application_first_sequence']) + '</ol>'),
+        card('Data-first modernization', '<ol class="steps">' + ''.join(f'<li>{e(x)}</li>' for x in df['data_first_sequence']) + '</ol>'),
+    ], 'two') +
+    '<div class="prose"><p>' + e(df['relationship']) + '</p>'
+    '<h3>Why it can increase choice</h3>' + ul(df['expected_choice_benefits']) +
+    '<h3>Limitations</h3>' + ul(df['limitations']) +
+    '<h3>Cautions</h3>' + ul(df['cautions']) +
+    f'<p>{link("docs/research/openehr-on-sql.md", "openEHR on SQL research and limits")} · {link("docs/research/healthcare-data-discovery.md", "Data discovery, quality and general infrastructure research")} · {link("demo/migration/README.md", "Synthetic legacy migration experiment")} · {btn("sandbox.html#transition-planner", "Open the transition planner")}</p></div>',
+    'Data-first work can improve information before an application decision. It is not always cheaper, safer or more appropriate than application-first migration.',
+    cls='tinted', ident='data-first')
+
+pattern_library_html = section(
+    'Transition pattern library',
+    '<div class="prose"><p>These complementary patterns can be combined. Each card records appropriate starting conditions, benefits, prerequisites, clinical and operational risks, accessibility and data-governance implications, rollback, OCC building blocks, candidate software, required evidence and when <strong>not</strong> to use it.</p><p><a href="sandbox.html#transition-planner">Generate a candidate transition plan in the Sandbox</a> · <a href="data/transitions.json">Transition guidance JSON</a></p></div>' +
+    grid([pattern_card(p) for p in TRANSITIONS['patterns']], 'two'),
+    'No pattern requires microservices, Kubernetes, cloud hosting or a particular deployment model.', cls='white', ident='pattern-library')
+
+readiness_rows = ''.join(
+    f'<tr><th scope="row">{e(r["dimension"])}</th><td>{e(r["question"])}</td><td>{e(r["evidence"])}</td><td>{e(r["warning"])}</td></tr>'
+    for r in TRANSITIONS['readiness_dimensions'])
+readiness_html = section(
+    'Migration readiness is an institutional capability',
+    '<div class="prose"><p>Migration readiness extends the existing institutional readiness framework. It is assessed by clinical domain, not as one institutional score: an institution may have strong laboratory interoperability but weak prescribing portability. Reassess it continuously, including before contract renewal and major infrastructure changes.</p></div>'
+    '<div class="tablewrap"><table><caption>Migration readiness dimensions and evidence</caption><thead><tr><th scope="col">Dimension</th><th scope="col">Question</th><th scope="col">Evidence to look for</th><th scope="col">Warning sign</th></tr></thead><tbody>'
+    + readiness_rows + '</tbody></table></div>'
+    f'<p>{link("docs/adoption/change-plan-template.md", "Transition readiness and change plan template")} · {link("data/transitions.json", "Readiness dimensions (JSON)")}</p>',
+    'Readiness is not a single maturity score. Record what exists, what is missing and who owns the gap.', cls='tinted', ident='migration-readiness')
+
+migration_assets = TRANSITIONS['migration_assets']
+assets_html = section(
+    'Reusable migration assets as shared infrastructure',
+    '<div class="prose"><p>Migration assets can become shared public infrastructure when they are openly licensed, independently usable and sustainably maintained. Potential assets include:</p>'
+    + ul(migration_assets['asset_types']) +
+    '<h3>Licensing</h3>' + ul(migration_assets['licence_considerations']) +
+    '<h3>Governance and maintenance</h3>' + ul(migration_assets['governance_considerations']) +
+    '<p>' + e(migration_assets['dpg_note']) + '</p></div>',
+    'Do not publish patient information, confidential schemas or sensitive operational details. OCC does not claim any asset is a recognised Digital Public Good.', cls='white', ident='migration-assets')
+
+dhcf = TRANSITIONS['dhcf_alignment']
+dhcf_html = section(
+    'Institutional stewardship and the Digital Health Commons Forum',
+    '<div class="prose"><p>OCC reviewed the Digital Health Commons Forum (DHCF) publications directly. DHCF describes a shared Commons approach and custodians: not-for-profit stewardship organisations that govern open digital health assets. It proposes governance templates, conformance and assurance models, investment structures and peer support, while stating that DHCF is not a regulator or certifier. Citizen rights, participation and control of health data are framing themes.</p>'
+    '<p>These are <strong>proposed governance arrangements</strong>. OCC verified published proposals and organisational statements, not any operational certification scheme, assessment outcome or legal status. OCC technical evidence could complement institutional assurance work, but OCC claims no endorsement, partnership or affiliation and is not creating a competing certification scheme.</p>'
+    + ul(dhcf['proposals_summarised']) +
+    f'<p>{link("docs/research/dhcf-alignment.md", "Read the DHCF alignment note and limits")} · {link("https://dhcf.eu/publications/", "DHCF publications")}</p></div>',
+    'Institutional assurance and technical evidence are different contributions. Neither establishes endorsement.', cls='tinted', ident='dhcf')
+
+migration_procurement_html = section(
+    'Migration procurement packages',
+    '<div class="prose"><p>These modular packages extend the existing procurement guidance. They can be combined or separated according to market capacity and risk. Require institutions to retain sufficient rights to reuse clinical models, mappings, data contracts, transformation scripts, synthetic fixtures, tests, deployment documentation and recovery procedures.</p></div>' +
+    grid([
+        card(e(pkg['title']),
+             '<p><strong>Deliverables:</strong></p>' + ul(pkg['deliverables']) +
+             '<details><summary>Acceptance, evidence, rights and exit for ' + e(pkg['title']) + '</summary>'
+             '<h4>Acceptance criteria</h4>' + ul(pkg['acceptance_criteria']) +
+             '<h4>Required evidence</h4>' + ul(pkg['required_evidence']) +
+             '<h4>Ownership and licensing</h4><p>' + e(pkg['ownership_licensing']) + '</p>'
+             '<h4>Documentation</h4>' + ul([pkg['documentation']]) +
+             '<h4>Security and privacy</h4>' + ul([pkg['security_privacy']]) +
+             '<h4>Accessibility</h4>' + ul([pkg['accessibility']]) +
+             '<h4>Supplier exit</h4>' + ul([pkg['supplier_exit']]) +
+             '<h4>Upstream contribution</h4>' + ul([pkg['upstream_contribution']]) +
+             '</details>')
+        for pkg in TRANSITIONS['procurement_packages']], 'two') +
+    f'<p>{link("docs/procurement/guidance.md", "Procurement and implementation guidance")} · {link("data/transitions.json", "Procurement packages (JSON)")}</p>',
+    'Do not require publication of confidential patient information, proprietary schemas that cannot lawfully be disclosed, or sensitive operational details.', cls='white', ident='migration-procurement')
+
+
+page('adoption.html','Government adoption','A modular public acquisition and institutional readiness approach for sustained choice.',head('Start small. Keep your options open.','You do not have to replace your existing EHR or implement every building block to get started. Adopt an openEHR-based clinical foundation for a bounded service, connect it to what you already have, and expand when the evidence supports it.','Adoption')+section('Terminology adoption pathways','<div class="prose"><p><strong>Initial.</strong> Use openEHR with appropriately licensed terminology, a small reviewed value set and existing local codes. Evaluate openly accessible identifiers and CIEL only where clinical requirements allow; this is not full SNOMED CT.</p><p><strong>Collaborative.</strong> Several institutions share dictionaries, local concepts, reviewed mappings and value sets. Open Concept Lab is a candidate for this layer; its FHIR service is documented as beta.</p><p><strong>Advanced.</strong> Where licensed and clinically justified, add SNOMED CT relationships, hierarchies, ECL and national extensions. Snowstorm is a candidate for this layer, not a prerequisite for the first.</p><p><strong>National.</strong> Establish institutional ownership, sustainable funding, multilingual releases, clinical review, approved extensions and mapping governance. Procurement must preserve export and transition rights.</p><p>Each stage builds on the openEHR foundation. Do not buy a terminology server before the content licence, the clinical value sets and the review process are settled.</p></div>','Terminology can be introduced in stages. Full SNOMED CT capabilities are not a prerequisite for a safe first deployment.',cls='tinted')+section('Five programme pathways',diagram('07-adoption-pathways.svg','Five pathways A to E: improve population health reporting, introduce an openEHR repository, improve patient access, shared healthcare infrastructure, and build a new service, all converging on the shared openEHR foundation and reusable infrastructure.','Five independent entry points that converge on the same architecture without a fixed sequence.','Pathway A improves population health reporting through DHIS2 aggregates while keeping existing clinical applications. Pathway B introduces an openEHR repository for one clinical domain with safe exchange and fidelity checks. Pathway C improves patient access through standards-based APIs, accessible interfaces and identity or consent. Pathway D establishes shared healthcare infrastructure: registries, trust, information exchange and gradual clinical data standards. Pathway E builds a new service on openEHR and reused GovStack infrastructure, with DHIS2 where needed. All converge on the shared OCC architecture, not a single product. There is no fixed order, existing systems are retained, and every stage needs validation, reconciliation, fallback and human oversight. A jurisdiction may combine, pause or stop.'),'The three practical starting points below sit inside these five programme pathways. A pathway describes the wider change; a starting point describes the first increment.', cls='white')+section('Three ways to begin',path_cards(),'Choose the entry point that matches your current infrastructure and clinical priorities. The examples are illustrative and require local clinical and technical validation.',ident='starting-points')+section('A practical transition alongside existing systems',f'<div class="layout-split"><div>{transition_html}</div>{coexist}</div>'+illus('06-incremental-adoption.svg')+callout('<p><strong>Do not force migration.</strong> Existing records and services remain authoritative within their agreed scope until an authorized, tested transition. Use read-only exchange where appropriate, define who can write each record, and maintain provenance and continuity of care. No blanket claim of compatibility with a legacy product is made.</p>'),'Each increment should create value for a patient or care team and preserve future choices. Expand only after acceptance, training and operational readiness.',cls='tinted',ident='transition')+transition_principles_html+strangler_html+data_first_html+pattern_library_html+readiness_html+assets_html+dhcf_html+section('Organize before selecting software',grid([card('Public architecture ownership','<p>Appoint a public product owner, clinical informatics lead, data stewards, technical architect, procurement and community representatives. Retain interface and integration authority.</p>'),card('Readiness and local law','<p>Identify legal authority, consent arrangements, Indigenous jurisdiction, clinical risk, procurement rules, local languages and accountable decision-makers.</p>'),card('Market and lifecycle','<p>Investigate existing public assets and upstream communities. Fund whole-lifecycle costs, integration, training, maintenance and supplier exit.</p>')]))+section('Modular acquisition packages',grid([card(e(t),f'<p>{e(d)}</p>') for t,d in lots],'two'),'Illustrative lots can be combined or separated based on market capacity and integration risk. Specify openEHR as the OCC clinical foundation, with versioned FHIR exchange profiles and SNOMED CT bindings. Compete implementations and support, not incompatible clinical record models. Avoid creating a single proprietary integration layer. Local procurement law still governs technical specifications and equivalent-evidence procedures.',cls='white')+migration_procurement_html+section('An incremental implementation playbook','<ol class="steps">'+''.join(f'<li><strong>{e(t)}</strong>{e(d)}</li>' for t,d in [('Mandate and discovery','Agree care outcomes, existing infrastructure, clinical journeys and community participation.'),('Readiness and market engagement','Assess governance, skills, law and funding. Invite suppliers and maintainers to provide evidence.'),('Solicitation and evaluation','Define versioned capability contracts, mandatory conditions, representative demonstrations and equivalent evidence routes.'),('Reference implementation','Start with synthetic information, validate interfaces and establish integration responsibilities.'),('Clinical pilot','Complete safety, privacy, accessibility, security and community authorization reviews before real use.'),('Independent acceptance','Test data portability, component and supplier substitution, operations, training and rollback.'),('Federate and sustain','Onboard additional services when ready. Reassess quarterly, fund upstream work and keep exit plans current.')])+'</ol>',cls='tinted')+section('Clinical leadership and the national strategy',"<div class=\"prose\"><p>Public-health reporting should reuse clinically meaningful data, not create a second recording burden. A national strategy needs:</p><ul><li>a minimum data set derived from care pathways and handovers;</li><li>national clinical governance for definitions, indicators and changes;</li><li>versioned openEHR templates, FHIR exchange profiles and terminology editions;</li><li>local workflow, language and template adaptation without forking the clinical model;</li><li>feedback of aggregate results and data-quality findings to recording teams;</li><li>procurement that tests handover, correction and data quality, not only dashboards.</li></ul><p>Missing data often reflects missing access, not missing need. Publish coverage and missingness with indicators, and do not penalise under-served services for data they could not collect.</p><p><a href=\"docs/research/clinically-led-design.md\">Read the position and evidence limits</a>.</p></div>","One clinical recording, multiple governed uses. The indicator is accountable to the clinical definition, not the other way round.",cls='tinted')+section('Require patient experience evidence',"<div class=\"prose\"><p>Ask suppliers to demonstrate representative care journeys with synthetic data, failure paths included. A portal feature is not evidence of continuity, correction, delegation or safe follow-up.</p><ul><li>A person moves between providers without unnecessary repetition.</li><li>A referral is acknowledged, accepted, delayed and escalated.</li><li>A result is reviewed, corrected and explained, with a contact route.</li><li>A caregiver gets scoped access and revocation without sharing credentials.</li><li>A person completes essential care without a smartphone.</li><li>A disabled person completes the same essential task.</li><li>A record error is corrected and propagated.</li><li>Records and outstanding actions survive a component replacement.</li><li>Terminology or exchange is unavailable and care continues safely.</li></ul><p>Score gates, not one aggregate: a critical safety, privacy or accessibility failure cannot be offset by a high technical score. Ask for the same evidence from incumbents and new entrants.</p><p><a href=\"docs/procurement/patient-criteria.md\">Patient-experience criteria</a> · <a href=\"docs/adoption/reference-configurations.md\">Reference configurations</a> · <a href=\"docs/adoption/patient-burden.md\">Burden worksheet</a></p></div>","A feature list is not a care journey. Test the failure paths as well as the happy path.",cls='white')+section('Supplier stewardship: require continuing evidence',illus('08-evidence-and-stewardship.svg')+'<p>Require a funded maintenance and contribution plan with named staff, relevant projects, milestones and evidence. Review it throughout the contract, not just during tender evaluation.</p><div class="tablewrap" tabindex="0" role="region" aria-label="Supplier stewardship review"><table><caption>Illustrative supplier review schedule</caption><thead><tr><th scope="col">Area</th><th scope="col">Evidence</th><th scope="col">Cadence</th></tr></thead><tbody>'+''.join(f'<tr><th scope="row">{e(a)}</th><td>{e(b)}</td><td>{e(c)}</td></tr>' for a,b,c in [('Upstream participation','Relevant issues, reviews, patches, documentation, translations and governance contributions.','Quarterly'),('Maintenance and security','Release tracking, dependency remediation, patch plans and incident handling.','Quarterly'),('Resourcing','Funded maintainer time, named responsibilities, succession and subcontractor obligations.','Quarterly'),('Operational independence','Reproducible deployment, configuration and records export, documentation and training.','At acceptance and annually'),('Public value','Contributions tied to shared needs and reduced downstream divergence.','Annually')])+'</tbody></table></div><p>Use quality and relevance rather than volume. Accept equivalent evidence from new entrants. Do not penalize suppliers solely because upstream maintainers decline a contribution. Protect security-sensitive evidence.</p>')+section('Further procurement resources',grid([card('DITAP',f'<p>Adapt digital acquisition workforce training to local law and public health.</p><p>{link("https://github.com/usds/ditap-curriculum-update","Open curriculum")}</p>'),card('DPG and maturity',f'<p>Assess solutions separately from institutions and suppliers.</p><p>{link("https://www.digitalpublicgoods.net/standard","DPG Standard")} · {link("https://maturity.digitalpublicgoods.net/","Maturity tool")}</p>'),card('Open-source contracting',f'<p>Support upstream work, reuse and knowledge transfer.</p><p>{link("https://mgifford.github.io/open-source-contracting/","Contracting principles")} · {link("https://unicef.github.io/publicgoods-toolkit/procurement/","UNICEF toolkit")}</p>')]),cls='white'))
 
 # Community
 sources=[('WHO / ITU DPI-H reference architecture',WHO,'Background reference on digital public infrastructure for health. Not an endorsement of OCC.'),('WHO AI governance guidance','https://www.who.int/publications/i/item/9789240084759','Background on AI governance in health.'),('GovStack offerings and specifications','https://govstack.global/offerings/','Inspiration for the site’s functional organization.'),('GovSpecs 2.0','https://govstack.global/news/govstack-2-0-0-core-specifications-are-live-heres-the-rollout-and-alignment-plan/','Core specification framework, published March 2026; verify individual block versions.'),('openEHR specifications',OPEN,'Clinical information models, interfaces and querying.'),('openEHR developer tools','https://developer.openehr.org/tooling/comparison-table/','Tool types, licensing and documented maturity.'),('HL7 FHIR',FHIR,'Health information models, exchange and APIs; complementary to the OCC openEHR foundation.'),('SNOMED CT',SNOMED,'Clinical terminology used in both openEHR and FHIR; not a competing clinical information architecture.'),('SNOMED CT licensing','https://www.snomed.org/get-snomed','Content licensing, national membership, fees and exemptions must be checked separately from software licensing.'),('FHIRconnect research','https://www.nature.com/articles/s44482-026-00037-3','Research on explicit mappings between openEHR and FHIR.'),('OHS Player architecture','https://docs.ohs.foundation/ohs-player/architecture/','Independent existing initiative with reusable application components.'),('Digital Public Goods Standard','https://www.digitalpublicgoods.net/standard','DPG assessment; does not certify local implementations.'),('CARE principles','https://www.gida-global.org/careprinciples','Indigenous data governance principles.'),('First Nations OCAP principles','https://fnigc.ca/ocap-training/','A First Nations-specific framework, not a universal Indigenous standard.'),('WCAG 2.2','https://www.w3.org/TR/WCAG22/','Web accessibility baseline.'),('ATAG 2.0','https://www.w3.org/TR/ATAG20/','Accessible authoring and support for accessible outputs.'),('Web Sustainability Guidelines','https://www.w3.org/TR/web-sustainability-guidelines/','Sustainability considerations; consult the current publication status.'),('Open Learning Network','https://mgifford.github.io/oln/','Public research and knowledge discovery. Important claims should be checked against primary sources.'),('DPI Ecosystem Atlas','https://mgifford.github.io/dpg-dpi-govstack-map/','Potential complementary catalogue of capabilities and standards.')]

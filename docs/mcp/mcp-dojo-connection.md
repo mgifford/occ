@@ -93,8 +93,8 @@ request timeout:
 | Check | Result |
 |---|---|
 | `initialize` | `occ-knowledge` 0.3.0, protocol `2025-06-18`, capabilities `tools` and `resources` |
-| `tools/list` | 19 tools |
-| `resources/list` | 15 resources |
+| `tools/list` | 20 tools |
+| `resources/list` | 16 resources |
 | `tools/call search` "policy-based authorization" | top hit `software:open-policy-agent` |
 | `tools/call get_journey` with `journeys:managing-a-referral` | in-band error `unknown journey id` — the id-convention finding reproduced through a second client |
 | `tools/call get_journey` with `managing-a-referral` | returns `journeys:managing-a-referral` |

@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0",
-  "snapshot": "2026-12-09",
+  "snapshot": "2026-12-15",
   "mcp_endpoint": "https://occ-mcp.mike-gifford.workers.dev/mcp",
   "server_card": "https://mgifford.github.io/occ/.well-known/mcp.json",
   "server": {
@@ -97,6 +97,11 @@
       "name": "compare_software",
       "title": "Compare software",
       "description": "Compare two to five software records across licence, health, DPG/OHS status, capabilities and Technical Profile coverage. Does not rank clinical suitability."
+    },
+    {
+      "name": "get_transition",
+      "title": "Get transition pattern",
+      "description": "Get one migration transition pattern by id, or list all patterns when no id is given. Includes definition, starting conditions, risks, accessibility and governance implications, rollback, evidence, building blocks, candidate software and references. Proposed guidance, not clinical approval."
     },
     {
       "name": "get_collection_status",

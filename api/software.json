@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0",
-  "snapshot": "2026-12-09",
+  "snapshot": "2026-12-15",
   "items": [
     {
       "schema_version": "1.0",
@@ -2386,7 +2386,7 @@
       "id": "medblocks-ui",
       "name": "Medblocks UI",
       "kind": "application",
-      "summary": "Clinical Web Components; not a complete configurable clinical workspace.",
+      "summary": "Clinical Web Components; not a complete configurable clinical workspace. Maintenance and release cadence require verification.",
       "homepage": "https://github.com/medblocks/medblocks-ui",
       "repositories": [
         {
@@ -2399,7 +2399,7 @@
         "spdx_expression": "Apache-2.0",
         "licence_url": "https://github.com/medblocks/medblocks-ui",
         "applies_to": "upstream project",
-        "verified_at": "2026-12-04",
+        "verified_at": "2026-12-15",
         "limitations": []
       },
       "governance": {
@@ -2436,7 +2436,34 @@
         "status": "pending",
         "reviewed_at": "2026-12-04",
         "limitations": [
-          "OCC conformance has not been evaluated."
+          "OCC conformance has not been evaluated.",
+          "Maintenance requires verification: no release line verified after 2023 and no OCC assessment."
+        ]
+      },
+      "migration": {
+        "role": "clinical interface component library",
+        "maturity": "unknown",
+        "maturity_basis": "Requires maintenance verification: latest GitHub release v0.0.171 dated 2023-05-16 and last commit 2025-05-29. No active release cadence verified.",
+        "evidence_date": "2026-12-15",
+        "maintenance": {
+          "checked_at": "2026-12-15",
+          "archived": false,
+          "last_commit_at": "2025-05-29T11:46:19Z",
+          "latest_release": "v0.0.171",
+          "notes": "Latest GitHub release v0.0.171, 2023-05-16. Web Components library, not a complete configurable clinical workspace."
+        },
+        "release_stability": "No release since 2023 verified; maintenance status uncertain.",
+        "standards_maturity": "No standards conformance claim verified.",
+        "operational_deployment_evidence": "Not verified in OCC research.",
+        "independent_clinical_assurance": "none recorded",
+        "accessibility_evidence": "not assessed",
+        "substitution_capabilities": [
+          "reusable clinical Web Components; not a complete workspace or substitution plan"
+        ],
+        "resource_requirements": "unknown; not measured",
+        "sources": [
+          "https://github.com/medblocks/medblocks-ui",
+          "https://www.npmjs.com/package/medblocks-ui"
         ]
       }
     },
@@ -3381,7 +3408,7 @@
       "id": "openfhir",
       "name": "openFHIR",
       "kind": "adapter",
-      "summary": "FHIRconnect transformation engine.",
+      "summary": "FHIRConnect transformation engine for bidirectional openEHR and FHIR mapping. Development is at the openFHIR organization; the earlier Medblocks openFHIR repository is archived.",
       "homepage": "https://open-fhir.com/",
       "repositories": [
         {
@@ -3394,7 +3421,7 @@
         "spdx_expression": "Apache-2.0",
         "licence_url": "https://github.com/openFHIR/openfhir/blob/HEAD/LICENSE",
         "applies_to": "upstream project",
-        "verified_at": "2026-12-10",
+        "verified_at": "2026-12-15",
         "limitations": []
       },
       "governance": {
@@ -3442,7 +3469,8 @@
         "status": "pending",
         "reviewed_at": "2026-12-04",
         "limitations": [
-          "OCC conformance has not been evaluated."
+          "OCC conformance has not been evaluated.",
+          "Development moved to the openFHIR organization; the Medblocks openFHIR repository is archived. No OCC mapping-fidelity test has been executed."
         ]
       },
       "capabilities": [
@@ -3482,7 +3510,33 @@
           ],
           "evidence_status": "upstream-documented"
         }
-      ]
+      ],
+      "migration": {
+        "role": "openEHR to FHIR mapping engine",
+        "maturity": "developing",
+        "maturity_basis": "Active development at openFHIR/openfhir; latest GitHub release 3.0.8 on 2026-11-30. OCC has not independently tested mapping fidelity.",
+        "evidence_date": "2026-12-15",
+        "maintenance": {
+          "checked_at": "2026-12-15",
+          "archived": false,
+          "last_commit_at": "2026-12-11T01:34:21Z",
+          "latest_release": "3.0.8",
+          "notes": "The Medblocks openFHIR repository is archived. Current upstream is https://github.com/openFHIR/openfhir. Latest GitHub release 3.0.8, 2026-11-30."
+        },
+        "release_stability": "Tags and releases published at the openFHIR organization; pin versions per deployment.",
+        "standards_maturity": "Implements FHIRConnect mappings between openEHR and FHIR; OCC has not verified conformance.",
+        "operational_deployment_evidence": "Not verified in OCC research.",
+        "independent_clinical_assurance": "none recorded",
+        "accessibility_evidence": "not assessed",
+        "substitution_capabilities": [
+          "stateless transformation between openEHR compositions and FHIR resources"
+        ],
+        "resource_requirements": "unknown; not measured",
+        "sources": [
+          "https://github.com/openFHIR/openfhir",
+          "https://github.com/medblocks/openFHIR"
+        ]
+      }
     },
     {
       "schema_version": "1.0",
@@ -4370,6 +4424,2247 @@
           "evidence_status": "upstream-documented"
         }
       ]
+    },
+    {
+      "schema_version": "1.0",
+      "id": "openehr-on-sql",
+      "name": "openEHR on SQL",
+      "kind": "tooling",
+      "summary": "Specification and reference implementation that compiles an openEHR operational template into an ODCS data contract, validates relational data and exports openEHR compositions.",
+      "homepage": "https://medblocks.com/openehr-on-sql/",
+      "repositories": [
+        {
+          "url": "https://github.com/medblocks/openehr-on-sql",
+          "role": "primary-source"
+        }
+      ],
+      "licensing": {
+        "classification": "open-source",
+        "spdx_expression": "Apache-2.0",
+        "licence_url": "https://github.com/medblocks/openehr-on-sql/blob/main/LICENSE",
+        "applies_to": "upstream project",
+        "verified_at": "2026-12-15",
+        "limitations": [
+          "Implementation is Apache-2.0; specification documents in docs/ are CC BY-ND 3.0; copied openEHR BMM files retain the openEHR licence.",
+          "Generated contracts, templates and terminology content require separate licence review."
+        ]
+      },
+      "governance": {
+        "maintaining_organizations": [
+          "Medblocks"
+        ],
+        "governance_url": null,
+        "contribution_url": null,
+        "security_policy_url": null
+      },
+      "standards": [
+        {
+          "name": "openEHR Reference Model and operational templates",
+          "url": "https://specifications.openehr.org/",
+          "version": null,
+          "support_status": "documented-projection"
+        },
+        {
+          "name": "Open Data Contract Standard (ODCS)",
+          "url": "https://bitol-io.github.io/open-data-contract-standard/",
+          "version": "v3.x",
+          "support_status": "documented"
+        }
+      ],
+      "implementations": [
+        {
+          "block_id": "mapping",
+          "role": "candidate-implementation",
+          "coverage": "unknown",
+          "software_version": null,
+          "specification_version": null,
+          "evidence_ids": []
+        }
+      ],
+      "external_registries": [],
+      "deployment": {
+        "documentation_url": "https://medblocks.com/openehr-on-sql/spec/",
+        "container_images": [],
+        "deployment_methods": [],
+        "dependencies": []
+      },
+      "sources": [
+        {
+          "url": "https://github.com/medblocks/openehr-on-sql",
+          "role": "candidate-source"
+        }
+      ],
+      "review": {
+        "status": "pending",
+        "reviewed_at": "2026-12-15",
+        "limitations": [
+          "OCC conformance has not been evaluated.",
+          "No independent clinical assurance or production readiness is claimed.",
+          "The specification is a vendor-maintained proposal under development, not an official openEHR standard.",
+          "Relational validation is not a full clinical data repository: versioning, audit, contributions, access control and repository APIs are not provided by design.",
+          "Only DuckDB and PostgreSQL validation is tested upstream; other engines depend on Data Contract CLI connectivity.",
+          "Outside the existing Community Health snapshot; no Community Health score is assigned."
+        ]
+      },
+      "migration": {
+        "role": "experimental contract-based validation and migration research",
+        "maturity": "experimental",
+        "maturity_basis": "Specification is published as DEVELOPMENT (v0.1.0 in pyproject); no GitHub releases or tags were found on 2026-12-15; maintained by Medblocks, not by openEHR International.",
+        "evidence_date": "2026-12-15",
+        "maintenance": {
+          "checked_at": "2026-12-15",
+          "archived": false,
+          "last_commit_at": "2026-12-15T13:03:25Z",
+          "latest_release": null,
+          "notes": "No tagged release found on 2026-12-15; active development observed. Not an official openEHR specification."
+        },
+        "release_stability": "No tagged release found on 2026-12-15; active development observed. Not an official openEHR specification.",
+        "standards_maturity": "Implements a Medblocks-maintained projection of openEHR operational templates to ODCS; not an adopted openEHR International standard.",
+        "operational_deployment_evidence": "Not verified; examples and a live browser demo are documented.",
+        "independent_clinical_assurance": "none recorded",
+        "accessibility_evidence": "not assessed",
+        "substitution_capabilities": [
+          "OPT to ODCS contract generation",
+          "SQL validation on DuckDB and PostgreSQL",
+          "composition export to JSON or an openEHR CDR"
+        ],
+        "resource_requirements": "Not measured by OCC; depends on Python 3.12+, Data Contract CLI, database drivers and the source SQL engine.",
+        "sources": [
+          "https://github.com/medblocks/openehr-on-sql",
+          "https://medblocks.com/openehr-on-sql/"
+        ]
+      },
+      "capabilities": [
+        {
+          "id": "template-compile",
+          "label": "Operational template to data contract",
+          "description": "Compiles an openEHR operational template into an ODCS contract with tables, columns, types and SQL validation rules.",
+          "sources": [
+            "https://github.com/medblocks/openehr-on-sql"
+          ],
+          "evidence_status": "upstream-documented"
+        },
+        {
+          "id": "sql-validation",
+          "label": "SQL validation against contract",
+          "description": "Runs contract rules in the database through ehrsql or the Data Contract CLI; DuckDB and PostgreSQL are tested upstream.",
+          "sources": [
+            "https://github.com/medblocks/openehr-on-sql"
+          ],
+          "evidence_status": "upstream-documented"
+        },
+        {
+          "id": "composition-export",
+          "label": "Composition export",
+          "description": "Exports validated rows as canonical openEHR compositions, with an optional CDR commit and ledger.",
+          "sources": [
+            "https://github.com/medblocks/openehr-on-sql"
+          ],
+          "evidence_status": "upstream-documented"
+        }
+      ]
+    },
+    {
+      "schema_version": "1.0",
+      "id": "medblocks-sync-service",
+      "name": "openEHR Sync Service",
+      "kind": "adapter",
+      "summary": "Service intended to synchronize patient data between local clinical data repositories and a central repository in an openEHR system.",
+      "homepage": "https://github.com/medblocks/openehr-sync-service",
+      "repositories": [
+        {
+          "url": "https://github.com/medblocks/openehr-sync-service",
+          "role": "primary-source"
+        }
+      ],
+      "licensing": {
+        "classification": "unknown",
+        "spdx_expression": null,
+        "licence_url": null,
+        "applies_to": "upstream project",
+        "verified_at": null,
+        "limitations": [
+          "No licence file was found at the repository root on 2026-12-15; licensing and reuse rights are unverified."
+        ]
+      },
+      "governance": {
+        "maintaining_organizations": [
+          "Medblocks"
+        ],
+        "governance_url": null,
+        "contribution_url": null,
+        "security_policy_url": null
+      },
+      "standards": [],
+      "implementations": [
+        {
+          "block_id": "exchange",
+          "role": "candidate-implementation",
+          "coverage": "unknown",
+          "software_version": null,
+          "specification_version": null,
+          "evidence_ids": []
+        }
+      ],
+      "external_registries": [],
+      "deployment": {
+        "documentation_url": null,
+        "container_images": [],
+        "deployment_methods": [],
+        "dependencies": []
+      },
+      "sources": [
+        {
+          "url": "https://github.com/medblocks/openehr-sync-service",
+          "role": "candidate-source"
+        }
+      ],
+      "review": {
+        "status": "pending",
+        "reviewed_at": "2026-12-15",
+        "limitations": [
+          "OCC conformance has not been evaluated.",
+          "No independent clinical assurance or production readiness is claimed.",
+          "Licensing is unverified.",
+          "Synchronization conflicts, recovery and production suitability have not been tested.",
+          "Outside the existing Community Health snapshot; no Community Health score is assigned."
+        ]
+      },
+      "migration": {
+        "role": "unverified synchronization service",
+        "maturity": "unknown",
+        "maturity_basis": "No licence file and no tagged releases were found on 2026-12-15; maintenance, conflict handling and production suitability are unverified.",
+        "evidence_date": "2026-12-15",
+        "maintenance": {
+          "checked_at": "2026-12-15",
+          "archived": false,
+          "last_commit_at": "2025-12-17T12:26:06Z",
+          "latest_release": null,
+          "notes": "No licence or release verified on 2026-12-15; repository last updated 2025-12-17."
+        },
+        "release_stability": "No licence or release verified on 2026-12-15; repository last updated 2025-12-17.",
+        "standards_maturity": "unknown",
+        "operational_deployment_evidence": "not verified in OCC research",
+        "independent_clinical_assurance": "none recorded",
+        "accessibility_evidence": "not assessed",
+        "substitution_capabilities": [],
+        "resource_requirements": "unknown; not measured",
+        "sources": [
+          "https://github.com/medblocks/openehr-sync-service",
+          "https://github.com/medblocks/openehr-sync-service"
+        ]
+      }
+    },
+    {
+      "schema_version": "1.0",
+      "id": "medblocks-fhir-facade-python",
+      "name": "FHIR Facade Python example",
+      "kind": "adapter",
+      "summary": "Educational Python application that exposes a FHIR interface over a PostgreSQL database.",
+      "homepage": "https://github.com/medblocks/fhir-facade-python-yt",
+      "repositories": [
+        {
+          "url": "https://github.com/medblocks/fhir-facade-python-yt",
+          "role": "primary-source"
+        }
+      ],
+      "licensing": {
+        "classification": "open-source",
+        "spdx_expression": "MIT",
+        "licence_url": "https://github.com/medblocks/fhir-facade-python-yt/blob/HEAD/LICENSE",
+        "applies_to": "upstream project",
+        "verified_at": "2026-12-15",
+        "limitations": []
+      },
+      "governance": {
+        "maintaining_organizations": [
+          "Medblocks"
+        ],
+        "governance_url": null,
+        "contribution_url": null,
+        "security_policy_url": null
+      },
+      "standards": [],
+      "implementations": [
+        {
+          "block_id": "exchange",
+          "role": "educational-example",
+          "coverage": "unknown",
+          "software_version": null,
+          "specification_version": null,
+          "evidence_ids": []
+        },
+        {
+          "block_id": "mapping",
+          "role": "educational-example",
+          "coverage": "unknown",
+          "software_version": null,
+          "specification_version": null,
+          "evidence_ids": []
+        }
+      ],
+      "external_registries": [],
+      "deployment": {
+        "documentation_url": null,
+        "container_images": [],
+        "deployment_methods": [],
+        "dependencies": []
+      },
+      "sources": [
+        {
+          "url": "https://github.com/medblocks/fhir-facade-python-yt",
+          "role": "candidate-source"
+        }
+      ],
+      "review": {
+        "status": "pending",
+        "reviewed_at": "2026-12-15",
+        "limitations": [
+          "OCC conformance has not been evaluated.",
+          "No independent clinical assurance or production readiness is claimed.",
+          "Educational example; not a production implementation and not independently tested by OCC.",
+          "Outside the existing Community Health snapshot; no Community Health score is assigned."
+        ]
+      },
+      "migration": {
+        "role": "educational standards-based facade example",
+        "maturity": "educational",
+        "maturity_basis": "A tutorial example rather than a maintained product; no releases found on 2026-12-15.",
+        "evidence_date": "2026-12-15",
+        "maintenance": {
+          "checked_at": "2026-12-15",
+          "archived": false,
+          "last_commit_at": "2025-05-09T05:52:48Z",
+          "latest_release": null,
+          "notes": "No tagged releases; educational example last updated 2025-05-09."
+        },
+        "release_stability": "No tagged releases; educational example last updated 2025-05-09.",
+        "standards_maturity": "unknown",
+        "operational_deployment_evidence": "Not verified; tutorial context only.",
+        "independent_clinical_assurance": "none recorded",
+        "accessibility_evidence": "not assessed",
+        "substitution_capabilities": [],
+        "resource_requirements": "unknown; not measured",
+        "sources": [
+          "https://github.com/medblocks/fhir-facade-python-yt",
+          "https://github.com/medblocks/fhir-facade-python-yt"
+        ]
+      }
+    },
+    {
+      "schema_version": "1.0",
+      "id": "medblocks-ehrbase-vitals",
+      "name": "EHRbase Vitals example",
+      "kind": "clinical-modelling-asset",
+      "summary": "Example EHRbase setup for storing and querying blood pressure observations, including Docker configuration, openEHR templates and AQL queries.",
+      "homepage": "https://github.com/medblocks/openehr-ehrbase-vitals-implementation",
+      "repositories": [
+        {
+          "url": "https://github.com/medblocks/openehr-ehrbase-vitals-implementation",
+          "role": "primary-source"
+        }
+      ],
+      "licensing": {
+        "classification": "unknown",
+        "spdx_expression": null,
+        "licence_url": null,
+        "applies_to": "upstream project",
+        "verified_at": null,
+        "limitations": [
+          "No licence file was found at the repository root on 2026-12-15; licensing and reuse rights are unverified."
+        ]
+      },
+      "governance": {
+        "maintaining_organizations": [
+          "Medblocks"
+        ],
+        "governance_url": null,
+        "contribution_url": null,
+        "security_policy_url": null
+      },
+      "standards": [],
+      "implementations": [
+        {
+          "block_id": "lhr",
+          "role": "educational-example",
+          "coverage": "unknown",
+          "software_version": null,
+          "specification_version": null,
+          "evidence_ids": []
+        }
+      ],
+      "external_registries": [],
+      "deployment": {
+        "documentation_url": null,
+        "container_images": [],
+        "deployment_methods": [],
+        "dependencies": []
+      },
+      "sources": [
+        {
+          "url": "https://github.com/medblocks/openehr-ehrbase-vitals-implementation",
+          "role": "candidate-source"
+        }
+      ],
+      "review": {
+        "status": "pending",
+        "reviewed_at": "2026-12-15",
+        "limitations": [
+          "OCC conformance has not been evaluated.",
+          "No independent clinical assurance or production readiness is claimed.",
+          "Licensing is unverified.",
+          "Example configuration, not a validated clinical template or production deployment.",
+          "Outside the existing Community Health snapshot; no Community Health score is assigned."
+        ]
+      },
+      "migration": {
+        "role": "educational openEHR vitals demonstration",
+        "maturity": "educational",
+        "maturity_basis": "A bounded demonstration; no licence file or tagged releases were found on 2026-12-15.",
+        "evidence_date": "2026-12-15",
+        "maintenance": {
+          "checked_at": "2026-12-15",
+          "archived": false,
+          "last_commit_at": "2025-11-14T05:08:30Z",
+          "latest_release": null,
+          "notes": "No tagged releases; last updated 2025-11-14."
+        },
+        "release_stability": "No tagged releases; last updated 2025-11-14.",
+        "standards_maturity": "unknown",
+        "operational_deployment_evidence": "Not verified by OCC; documented as a local Docker setup.",
+        "independent_clinical_assurance": "none recorded",
+        "accessibility_evidence": "not assessed",
+        "substitution_capabilities": [],
+        "resource_requirements": "unknown; not measured",
+        "sources": [
+          "https://github.com/medblocks/openehr-ehrbase-vitals-implementation",
+          "https://github.com/medblocks/openehr-ehrbase-vitals-implementation"
+        ]
+      }
+    },
+    {
+      "schema_version": "1.0",
+      "id": "medblocks-smart-on-fhir",
+      "name": "SMART on FHIR example",
+      "kind": "application",
+      "summary": "React demonstration of SMART on FHIR authentication and patient data retrieval with an Epic sandbox.",
+      "homepage": "https://github.com/medblocks/smart-on-fhir-implementation",
+      "repositories": [
+        {
+          "url": "https://github.com/medblocks/smart-on-fhir-implementation",
+          "role": "primary-source"
+        }
+      ],
+      "licensing": {
+        "classification": "unknown",
+        "spdx_expression": null,
+        "licence_url": null,
+        "applies_to": "upstream project",
+        "verified_at": null,
+        "limitations": [
+          "No licence file was found at the repository root on 2026-12-15; licensing and reuse rights are unverified."
+        ]
+      },
+      "governance": {
+        "maintaining_organizations": [
+          "Medblocks"
+        ],
+        "governance_url": null,
+        "contribution_url": null,
+        "security_policy_url": null
+      },
+      "standards": [],
+      "implementations": [
+        {
+          "block_id": "workspace",
+          "role": "educational-example",
+          "coverage": "unknown",
+          "software_version": null,
+          "specification_version": null,
+          "evidence_ids": []
+        },
+        {
+          "block_id": "exchange",
+          "role": "educational-example",
+          "coverage": "unknown",
+          "software_version": null,
+          "specification_version": null,
+          "evidence_ids": []
+        }
+      ],
+      "external_registries": [],
+      "deployment": {
+        "documentation_url": null,
+        "container_images": [],
+        "deployment_methods": [],
+        "dependencies": []
+      },
+      "sources": [
+        {
+          "url": "https://github.com/medblocks/smart-on-fhir-implementation",
+          "role": "candidate-source"
+        }
+      ],
+      "review": {
+        "status": "pending",
+        "reviewed_at": "2026-12-15",
+        "limitations": [
+          "OCC conformance has not been evaluated.",
+          "No independent clinical assurance or production readiness is claimed.",
+          "Licensing is unverified.",
+          "Educational demonstration; accessibility and clinical validation are not established.",
+          "Outside the existing Community Health snapshot; no Community Health score is assigned."
+        ]
+      },
+      "migration": {
+        "role": "educational SMART on FHIR interface example",
+        "maturity": "educational",
+        "maturity_basis": "Demonstration application with no licence file or tagged releases found on 2026-12-15.",
+        "evidence_date": "2026-12-15",
+        "maintenance": {
+          "checked_at": "2026-12-15",
+          "archived": false,
+          "last_commit_at": "2026-03-19T19:41:33Z",
+          "latest_release": null,
+          "notes": "No tagged releases; last updated 2026-03-19."
+        },
+        "release_stability": "No tagged releases; last updated 2026-03-19.",
+        "standards_maturity": "unknown",
+        "operational_deployment_evidence": "Sandbox demonstration only; not verified in production.",
+        "independent_clinical_assurance": "none recorded",
+        "accessibility_evidence": "not assessed",
+        "substitution_capabilities": [],
+        "resource_requirements": "unknown; not measured",
+        "sources": [
+          "https://github.com/medblocks/smart-on-fhir-implementation",
+          "https://github.com/medblocks/smart-on-fhir-implementation"
+        ]
+      }
+    },
+    {
+      "schema_version": "1.0",
+      "id": "medblocks-epic-integration-course",
+      "name": "Epic Integration Course",
+      "kind": "educational-reference",
+      "summary": "Course material with example apps and prompts for Epic integration.",
+      "homepage": "https://github.com/medblocks/Epic-Integration-Course",
+      "repositories": [
+        {
+          "url": "https://github.com/medblocks/Epic-Integration-Course",
+          "role": "primary-source"
+        }
+      ],
+      "licensing": {
+        "classification": "unknown",
+        "spdx_expression": null,
+        "licence_url": null,
+        "applies_to": "upstream project",
+        "verified_at": null,
+        "limitations": [
+          "No licence file was found at the repository root on 2026-12-15; licensing and reuse rights are unverified."
+        ]
+      },
+      "governance": {
+        "maintaining_organizations": [
+          "Medblocks"
+        ],
+        "governance_url": null,
+        "contribution_url": null,
+        "security_policy_url": null
+      },
+      "standards": [],
+      "implementations": [
+        {
+          "block_id": "exchange",
+          "role": "educational-example",
+          "coverage": "unknown",
+          "software_version": null,
+          "specification_version": null,
+          "evidence_ids": []
+        }
+      ],
+      "external_registries": [],
+      "deployment": {
+        "documentation_url": null,
+        "container_images": [],
+        "deployment_methods": [],
+        "dependencies": []
+      },
+      "sources": [
+        {
+          "url": "https://github.com/medblocks/Epic-Integration-Course",
+          "role": "candidate-source"
+        }
+      ],
+      "review": {
+        "status": "pending",
+        "reviewed_at": "2026-12-15",
+        "limitations": [
+          "OCC conformance has not been evaluated.",
+          "No independent clinical assurance or production readiness is claimed.",
+          "Licensing is unverified.",
+          "Course material, not a maintained product; no clinical or accessibility assurance.",
+          "Outside the existing Community Health snapshot; no Community Health score is assigned."
+        ]
+      },
+      "migration": {
+        "role": "educational course reference",
+        "maturity": "educational",
+        "maturity_basis": "Course repository; no licence file or tagged releases found on 2026-12-15. Not assessed as a production product.",
+        "evidence_date": "2026-12-15",
+        "maintenance": {
+          "checked_at": "2026-12-15",
+          "archived": false,
+          "last_commit_at": "2026-11-22T20:15:55Z",
+          "latest_release": null,
+          "notes": "No tagged releases; course material last updated 2026-11-22."
+        },
+        "release_stability": "No tagged releases; course material last updated 2026-11-22.",
+        "standards_maturity": "unknown",
+        "operational_deployment_evidence": "not verified in OCC research",
+        "independent_clinical_assurance": "none recorded",
+        "accessibility_evidence": "not assessed",
+        "substitution_capabilities": [],
+        "resource_requirements": "unknown; not measured",
+        "sources": [
+          "https://github.com/medblocks/Epic-Integration-Course",
+          "https://github.com/medblocks/Epic-Integration-Course"
+        ]
+      }
+    },
+    {
+      "schema_version": "1.0",
+      "id": "medblocks-fhir-benchmarking",
+      "name": "FHIR Benchmarking",
+      "kind": "analysis-tool",
+      "summary": "Repository of scripts for benchmarking FHIR servers.",
+      "homepage": "https://github.com/medblocks/fhir-benchmarking",
+      "repositories": [
+        {
+          "url": "https://github.com/medblocks/fhir-benchmarking",
+          "role": "primary-source"
+        }
+      ],
+      "licensing": {
+        "classification": "unknown",
+        "spdx_expression": null,
+        "licence_url": null,
+        "applies_to": "upstream project",
+        "verified_at": null,
+        "limitations": [
+          "No licence file was found at the repository root on 2026-12-15; licensing and reuse rights are unverified."
+        ]
+      },
+      "governance": {
+        "maintaining_organizations": [
+          "Medblocks"
+        ],
+        "governance_url": null,
+        "contribution_url": null,
+        "security_policy_url": null
+      },
+      "standards": [],
+      "implementations": [
+        {
+          "block_id": "exchange",
+          "role": "candidate-implementation",
+          "coverage": "unknown",
+          "software_version": null,
+          "specification_version": null,
+          "evidence_ids": []
+        }
+      ],
+      "external_registries": [],
+      "deployment": {
+        "documentation_url": null,
+        "container_images": [],
+        "deployment_methods": [],
+        "dependencies": []
+      },
+      "sources": [
+        {
+          "url": "https://github.com/medblocks/fhir-benchmarking",
+          "role": "candidate-source"
+        }
+      ],
+      "review": {
+        "status": "pending",
+        "reviewed_at": "2026-12-15",
+        "limitations": [
+          "OCC conformance has not been evaluated.",
+          "No independent clinical assurance or production readiness is claimed.",
+          "Licensing is unverified.",
+          "Benchmark methodology and results have not been reviewed; performance measurements cannot be treated as institutional evidence.",
+          "Outside the existing Community Health snapshot; no Community Health score is assigned."
+        ]
+      },
+      "migration": {
+        "role": "experimental benchmarking utility",
+        "maturity": "experimental",
+        "maturity_basis": "Exploratory benchmarking repository; no licence file or tagged releases found on 2026-12-15.",
+        "evidence_date": "2026-12-15",
+        "maintenance": {
+          "checked_at": "2026-12-15",
+          "archived": false,
+          "last_commit_at": "2026-02-24T09:36:18Z",
+          "latest_release": null,
+          "notes": "No tagged releases; last updated 2026-02-24."
+        },
+        "release_stability": "No tagged releases; last updated 2026-02-24.",
+        "standards_maturity": "unknown",
+        "operational_deployment_evidence": "Not verified; benchmark results are not published as OCC evidence.",
+        "independent_clinical_assurance": "none recorded",
+        "accessibility_evidence": "not assessed",
+        "substitution_capabilities": [],
+        "resource_requirements": "unknown; not measured",
+        "sources": [
+          "https://github.com/medblocks/fhir-benchmarking",
+          "https://github.com/medblocks/fhir-benchmarking"
+        ]
+      }
+    },
+    {
+      "schema_version": "1.0",
+      "id": "medblocks-openfhir-plugin",
+      "name": "openFHIR custom mapping plugin",
+      "kind": "adapter",
+      "summary": "Example plugin that adds custom mappings to an openFHIR project.",
+      "homepage": "https://github.com/medblocks/openfhir-custom-mapping-plugin",
+      "repositories": [
+        {
+          "url": "https://github.com/medblocks/openfhir-custom-mapping-plugin",
+          "role": "primary-source"
+        }
+      ],
+      "licensing": {
+        "classification": "open-source",
+        "spdx_expression": "MIT",
+        "licence_url": "https://github.com/medblocks/openfhir-custom-mapping-plugin/blob/HEAD/LICENSE",
+        "applies_to": "upstream project",
+        "verified_at": "2026-12-15",
+        "limitations": []
+      },
+      "governance": {
+        "maintaining_organizations": [
+          "Medblocks"
+        ],
+        "governance_url": null,
+        "contribution_url": null,
+        "security_policy_url": null
+      },
+      "standards": [],
+      "implementations": [
+        {
+          "block_id": "mapping",
+          "role": "educational-example",
+          "coverage": "unknown",
+          "software_version": null,
+          "specification_version": null,
+          "evidence_ids": []
+        }
+      ],
+      "external_registries": [],
+      "deployment": {
+        "documentation_url": null,
+        "container_images": [],
+        "deployment_methods": [],
+        "dependencies": []
+      },
+      "sources": [
+        {
+          "url": "https://github.com/medblocks/openfhir-custom-mapping-plugin",
+          "role": "candidate-source"
+        }
+      ],
+      "review": {
+        "status": "pending",
+        "reviewed_at": "2026-12-15",
+        "limitations": [
+          "OCC conformance has not been evaluated.",
+          "No independent clinical assurance or production readiness is claimed.",
+          "Example plugin; compatibility with current openFHIR releases has not been verified.",
+          "Outside the existing Community Health snapshot; no Community Health score is assigned."
+        ]
+      },
+      "migration": {
+        "role": "example mapping plugin",
+        "maturity": "experimental",
+        "maturity_basis": "Small example plugin; no tagged releases found on 2026-12-15. Compatibility with current openFHIR is unverified.",
+        "evidence_date": "2026-12-15",
+        "maintenance": {
+          "checked_at": "2026-12-15",
+          "archived": false,
+          "last_commit_at": "2025-05-12T05:04:59Z",
+          "latest_release": null,
+          "notes": "No tagged releases; last updated 2025-05-12."
+        },
+        "release_stability": "No tagged releases; last updated 2025-05-12.",
+        "standards_maturity": "unknown",
+        "operational_deployment_evidence": "not verified in OCC research",
+        "independent_clinical_assurance": "none recorded",
+        "accessibility_evidence": "not assessed",
+        "substitution_capabilities": [],
+        "resource_requirements": "unknown; not measured",
+        "sources": [
+          "https://github.com/medblocks/openfhir-custom-mapping-plugin",
+          "https://github.com/medblocks/openfhir-custom-mapping-plugin"
+        ]
+      }
+    },
+    {
+      "schema_version": "1.0",
+      "id": "medblocks-ehr-analytics-dlt",
+      "name": "EHR analytics pipeline with dlt",
+      "kind": "analysis-tool",
+      "summary": "Tutorial repository for moving an EHR database into analytics using dlt.",
+      "homepage": "https://github.com/medblocks/ehr_db_to_analytics_dlt_yt",
+      "repositories": [
+        {
+          "url": "https://github.com/medblocks/ehr_db_to_analytics_dlt_yt",
+          "role": "primary-source"
+        }
+      ],
+      "licensing": {
+        "classification": "unknown",
+        "spdx_expression": null,
+        "licence_url": null,
+        "applies_to": "upstream project",
+        "verified_at": null,
+        "limitations": [
+          "No licence file was found at the repository root on 2026-12-15; licensing and reuse rights are unverified."
+        ]
+      },
+      "governance": {
+        "maintaining_organizations": [
+          "Medblocks"
+        ],
+        "governance_url": null,
+        "contribution_url": null,
+        "security_policy_url": null
+      },
+      "standards": [],
+      "implementations": [
+        {
+          "block_id": "population",
+          "role": "educational-example",
+          "coverage": "unknown",
+          "software_version": null,
+          "specification_version": null,
+          "evidence_ids": []
+        },
+        {
+          "block_id": "mapping",
+          "role": "educational-example",
+          "coverage": "unknown",
+          "software_version": null,
+          "specification_version": null,
+          "evidence_ids": []
+        }
+      ],
+      "external_registries": [],
+      "deployment": {
+        "documentation_url": null,
+        "container_images": [],
+        "deployment_methods": [],
+        "dependencies": []
+      },
+      "sources": [
+        {
+          "url": "https://github.com/medblocks/ehr_db_to_analytics_dlt_yt",
+          "role": "candidate-source"
+        }
+      ],
+      "review": {
+        "status": "pending",
+        "reviewed_at": "2026-12-15",
+        "limitations": [
+          "OCC conformance has not been evaluated.",
+          "No independent clinical assurance or production readiness is claimed.",
+          "Licensing is unverified.",
+          "Educational pipeline; not evaluated for clinical use or data protection.",
+          "Outside the existing Community Health snapshot; no Community Health score is assigned."
+        ]
+      },
+      "migration": {
+        "role": "educational analytics pipeline example",
+        "maturity": "educational",
+        "maturity_basis": "Tutorial example; no licence file or tagged releases found on 2026-12-15.",
+        "evidence_date": "2026-12-15",
+        "maintenance": {
+          "checked_at": "2026-12-15",
+          "archived": false,
+          "last_commit_at": "2025-06-12T10:09:13Z",
+          "latest_release": null,
+          "notes": "No tagged releases; last updated 2025-06-12."
+        },
+        "release_stability": "No tagged releases; last updated 2025-06-12.",
+        "standards_maturity": "unknown",
+        "operational_deployment_evidence": "Not verified; tutorial context only.",
+        "independent_clinical_assurance": "none recorded",
+        "accessibility_evidence": "not assessed",
+        "substitution_capabilities": [],
+        "resource_requirements": "unknown; not measured",
+        "sources": [
+          "https://github.com/medblocks/ehr_db_to_analytics_dlt_yt",
+          "https://github.com/medblocks/ehr_db_to_analytics_dlt_yt"
+        ]
+      }
+    },
+    {
+      "schema_version": "1.0",
+      "id": "medblocks-openehr-bootcamp",
+      "name": "openEHR Bootcamp",
+      "kind": "educational-reference",
+      "summary": "Training material for an openEHR bootcamp.",
+      "homepage": "https://github.com/medblocks/openehr-bootcamp",
+      "repositories": [
+        {
+          "url": "https://github.com/medblocks/openehr-bootcamp",
+          "role": "primary-source"
+        }
+      ],
+      "licensing": {
+        "classification": "open-source",
+        "spdx_expression": "MIT",
+        "licence_url": "https://github.com/medblocks/openehr-bootcamp/blob/HEAD/LICENSE",
+        "applies_to": "upstream project",
+        "verified_at": "2026-12-15",
+        "limitations": []
+      },
+      "governance": {
+        "maintaining_organizations": [
+          "Medblocks"
+        ],
+        "governance_url": null,
+        "contribution_url": null,
+        "security_policy_url": null
+      },
+      "standards": [],
+      "implementations": [
+        {
+          "block_id": "models",
+          "role": "educational-example",
+          "coverage": "unknown",
+          "software_version": null,
+          "specification_version": null,
+          "evidence_ids": []
+        }
+      ],
+      "external_registries": [],
+      "deployment": {
+        "documentation_url": null,
+        "container_images": [],
+        "deployment_methods": [],
+        "dependencies": []
+      },
+      "sources": [
+        {
+          "url": "https://github.com/medblocks/openehr-bootcamp",
+          "role": "candidate-source"
+        }
+      ],
+      "review": {
+        "status": "pending",
+        "reviewed_at": "2026-12-15",
+        "limitations": [
+          "OCC conformance has not been evaluated.",
+          "No independent clinical assurance or production readiness is claimed.",
+          "Educational material; not a production product. No clinical or accessibility assurance.",
+          "Outside the existing Community Health snapshot; no Community Health score is assigned."
+        ]
+      },
+      "migration": {
+        "role": "educational reference",
+        "maturity": "educational",
+        "maturity_basis": "Training material; no tagged releases found on 2026-12-15. Not a production product.",
+        "evidence_date": "2026-12-15",
+        "maintenance": {
+          "checked_at": "2026-12-15",
+          "archived": false,
+          "last_commit_at": "2025-04-26T06:18:44Z",
+          "latest_release": null,
+          "notes": "No tagged releases; last updated 2025-04-26."
+        },
+        "release_stability": "No tagged releases; last updated 2025-04-26.",
+        "standards_maturity": "unknown",
+        "operational_deployment_evidence": "not verified in OCC research",
+        "independent_clinical_assurance": "none recorded",
+        "accessibility_evidence": "not assessed",
+        "substitution_capabilities": [],
+        "resource_requirements": "unknown; not measured",
+        "sources": [
+          "https://github.com/medblocks/openehr-bootcamp",
+          "https://github.com/medblocks/openehr-bootcamp"
+        ]
+      }
+    },
+    {
+      "schema_version": "1.0",
+      "id": "medblocks-skills",
+      "name": "Medblocks Skills",
+      "kind": "tooling",
+      "summary": "Medblocks agent skills intended to support easier integration with AI.",
+      "homepage": "https://github.com/medblocks/skills",
+      "repositories": [
+        {
+          "url": "https://github.com/medblocks/skills",
+          "role": "primary-source"
+        }
+      ],
+      "licensing": {
+        "classification": "unknown",
+        "spdx_expression": null,
+        "licence_url": null,
+        "applies_to": "upstream project",
+        "verified_at": null,
+        "limitations": [
+          "No licence file was found at the repository root on 2026-12-15; licensing and reuse rights are unverified."
+        ]
+      },
+      "governance": {
+        "maintaining_organizations": [
+          "Medblocks"
+        ],
+        "governance_url": null,
+        "contribution_url": null,
+        "security_policy_url": null
+      },
+      "standards": [],
+      "implementations": [
+        {
+          "block_id": "ai",
+          "role": "candidate-implementation",
+          "coverage": "unknown",
+          "software_version": null,
+          "specification_version": null,
+          "evidence_ids": []
+        }
+      ],
+      "external_registries": [],
+      "deployment": {
+        "documentation_url": null,
+        "container_images": [],
+        "deployment_methods": [],
+        "dependencies": []
+      },
+      "sources": [
+        {
+          "url": "https://github.com/medblocks/skills",
+          "role": "candidate-source"
+        }
+      ],
+      "review": {
+        "status": "pending",
+        "reviewed_at": "2026-12-15",
+        "limitations": [
+          "OCC conformance has not been evaluated.",
+          "No independent clinical assurance or production readiness is claimed.",
+          "Licensing is unverified.",
+          "Agent skills are not clinical decision support; prompt-injection, evidence and safety behaviour are untested.",
+          "Outside the existing Community Health snapshot; no Community Health score is assigned."
+        ]
+      },
+      "migration": {
+        "role": "AI integration guidance; unverified",
+        "maturity": "developing",
+        "maturity_basis": "Recent repository activity observed but no licence file or tagged releases found on 2026-12-15; not a clinical product.",
+        "evidence_date": "2026-12-15",
+        "maintenance": {
+          "checked_at": "2026-12-15",
+          "archived": false,
+          "last_commit_at": "2026-10-02T06:51:04Z",
+          "latest_release": null,
+          "notes": "No tagged releases; last updated 2026-10-02."
+        },
+        "release_stability": "No tagged releases; last updated 2026-10-02.",
+        "standards_maturity": "unknown",
+        "operational_deployment_evidence": "not verified in OCC research",
+        "independent_clinical_assurance": "none recorded",
+        "accessibility_evidence": "not assessed",
+        "substitution_capabilities": [],
+        "resource_requirements": "unknown; not measured",
+        "sources": [
+          "https://github.com/medblocks/skills",
+          "https://github.com/medblocks/skills"
+        ]
+      }
+    },
+    {
+      "schema_version": "1.0",
+      "id": "ohdsi-whiterabbit",
+      "name": "OHDSI WhiteRabbit",
+      "kind": "analysis-tool",
+      "summary": "Application for analyzing the structure and contents of a database in preparation for ETL design, including interactive ETL mapping.",
+      "homepage": "http://ohdsi.github.io/WhiteRabbit",
+      "repositories": [
+        {
+          "url": "https://github.com/OHDSI/WhiteRabbit",
+          "role": "primary-source"
+        }
+      ],
+      "licensing": {
+        "classification": "open-source",
+        "spdx_expression": "Apache-2.0",
+        "licence_url": "https://github.com/OHDSI/WhiteRabbit/blob/HEAD/LICENSE",
+        "applies_to": "upstream project",
+        "verified_at": "2026-12-15",
+        "limitations": []
+      },
+      "governance": {
+        "maintaining_organizations": [
+          "OHDSI"
+        ],
+        "governance_url": null,
+        "contribution_url": null,
+        "security_policy_url": null
+      },
+      "standards": [],
+      "implementations": [
+        {
+          "block_id": "mapping",
+          "role": "candidate-implementation",
+          "coverage": "unknown",
+          "software_version": null,
+          "specification_version": null,
+          "evidence_ids": []
+        }
+      ],
+      "external_registries": [],
+      "deployment": {
+        "documentation_url": null,
+        "container_images": [],
+        "deployment_methods": [],
+        "dependencies": []
+      },
+      "sources": [
+        {
+          "url": "https://github.com/OHDSI/WhiteRabbit",
+          "role": "candidate-source"
+        }
+      ],
+      "review": {
+        "status": "pending",
+        "reviewed_at": "2026-12-15",
+        "limitations": [
+          "OCC conformance has not been evaluated.",
+          "No independent clinical assurance or production readiness is claimed.",
+          "Profiling output can contain sensitive values; use approved access and de-identification controls.",
+          "OMOP-oriented; not adopted as OCC operational clinical architecture.",
+          "Outside the existing Community Health snapshot; no Community Health score is assigned."
+        ]
+      },
+      "migration": {
+        "role": "legacy database discovery and profiling",
+        "maturity": "mature-specialist",
+        "maturity_basis": "Long-lived specialist tool for database profiling and ETL design; latest release is a release candidate on 2026-09-28.",
+        "evidence_date": "2026-12-15",
+        "maintenance": {
+          "checked_at": "2026-12-15",
+          "archived": false,
+          "last_commit_at": "2026-10-13T00:45:23Z",
+          "latest_release": "v1.1.0-RC2",
+          "notes": "Latest GitHub release v1.1.0-RC2 (pre-release), 2026-09-28."
+        },
+        "release_stability": "Latest GitHub release v1.1.0-RC2 (pre-release), 2026-09-28.",
+        "standards_maturity": "unknown",
+        "operational_deployment_evidence": "Used in observational research ETL contexts; no healthcare clinical-record deployment evidence reviewed by OCC.",
+        "independent_clinical_assurance": "none recorded",
+        "accessibility_evidence": "not assessed",
+        "substitution_capabilities": [],
+        "resource_requirements": "Desktop application; exact resource requirements not measured.",
+        "sources": [
+          "https://github.com/OHDSI/WhiteRabbit",
+          "http://ohdsi.github.io/WhiteRabbit"
+        ]
+      }
+    },
+    {
+      "schema_version": "1.0",
+      "id": "ohdsi-usagi",
+      "name": "OHDSI Usagi",
+      "kind": "analysis-tool",
+      "summary": "Application that helps create mappings between coding systems and vocabulary standard concepts; human review of suggestions is required.",
+      "homepage": "http://ohdsi.github.io/Usagi",
+      "repositories": [
+        {
+          "url": "https://github.com/OHDSI/Usagi",
+          "role": "primary-source"
+        }
+      ],
+      "licensing": {
+        "classification": "unknown",
+        "spdx_expression": null,
+        "licence_url": null,
+        "applies_to": "upstream project",
+        "verified_at": null,
+        "limitations": [
+          "No licence file was found at the repository root on 2026-12-15; licensing and reuse rights are unverified."
+        ]
+      },
+      "governance": {
+        "maintaining_organizations": [
+          "OHDSI"
+        ],
+        "governance_url": null,
+        "contribution_url": null,
+        "security_policy_url": null
+      },
+      "standards": [],
+      "implementations": [
+        {
+          "block_id": "terminology",
+          "role": "candidate-implementation",
+          "coverage": "unknown",
+          "software_version": null,
+          "specification_version": null,
+          "evidence_ids": []
+        },
+        {
+          "block_id": "mapping",
+          "role": "candidate-implementation",
+          "coverage": "unknown",
+          "software_version": null,
+          "specification_version": null,
+          "evidence_ids": []
+        }
+      ],
+      "external_registries": [],
+      "deployment": {
+        "documentation_url": null,
+        "container_images": [],
+        "deployment_methods": [],
+        "dependencies": []
+      },
+      "sources": [
+        {
+          "url": "https://github.com/OHDSI/Usagi",
+          "role": "candidate-source"
+        }
+      ],
+      "review": {
+        "status": "pending",
+        "reviewed_at": "2026-12-15",
+        "limitations": [
+          "OCC conformance has not been evaluated.",
+          "No independent clinical assurance or production readiness is claimed.",
+          "Licensing is unverified.",
+          "Automated mapping suggestions are not equivalence and require clinical review.",
+          "Outside the existing Community Health snapshot; no Community Health score is assigned."
+        ]
+      },
+      "migration": {
+        "role": "terminology mapping review",
+        "maturity": "mature-specialist",
+        "maturity_basis": "Long-lived specialist mapping tool; last commit 2026-05-26; latest GitHub release v1.4.3 (2021-04-09).",
+        "evidence_date": "2026-12-15",
+        "maintenance": {
+          "checked_at": "2026-12-15",
+          "archived": false,
+          "last_commit_at": "2026-05-26T14:25:16Z",
+          "latest_release": "v1.4.3",
+          "notes": "Latest GitHub release v1.4.3, 2021-04-09; repository activity continues."
+        },
+        "release_stability": "Latest GitHub release v1.4.3, 2021-04-09; repository activity continues.",
+        "standards_maturity": "unknown",
+        "operational_deployment_evidence": "Used in observational research mapping; not verified for clinical-record deployment.",
+        "independent_clinical_assurance": "none recorded",
+        "accessibility_evidence": "not assessed",
+        "substitution_capabilities": [],
+        "resource_requirements": "unknown; not measured",
+        "sources": [
+          "https://github.com/OHDSI/Usagi",
+          "http://ohdsi.github.io/Usagi"
+        ]
+      }
+    },
+    {
+      "schema_version": "1.0",
+      "id": "ohdsi-data-quality-dashboard",
+      "name": "OHDSI Data Quality Dashboard",
+      "kind": "analysis-tool",
+      "summary": "Tool to run and visualize data quality checks for observational data, covering completeness, conformance and plausibility checks.",
+      "homepage": "https://ohdsi.github.io/DataQualityDashboard",
+      "repositories": [
+        {
+          "url": "https://github.com/OHDSI/DataQualityDashboard",
+          "role": "primary-source"
+        }
+      ],
+      "licensing": {
+        "classification": "unknown",
+        "spdx_expression": null,
+        "licence_url": null,
+        "applies_to": "upstream project",
+        "verified_at": null,
+        "limitations": [
+          "No licence file was found at the repository root on 2026-12-15; licensing and reuse rights are unverified."
+        ]
+      },
+      "governance": {
+        "maintaining_organizations": [
+          "OHDSI"
+        ],
+        "governance_url": null,
+        "contribution_url": null,
+        "security_policy_url": null
+      },
+      "standards": [],
+      "implementations": [
+        {
+          "block_id": "population",
+          "role": "candidate-implementation",
+          "coverage": "unknown",
+          "software_version": null,
+          "specification_version": null,
+          "evidence_ids": []
+        }
+      ],
+      "external_registries": [],
+      "deployment": {
+        "documentation_url": null,
+        "container_images": [],
+        "deployment_methods": [],
+        "dependencies": []
+      },
+      "sources": [
+        {
+          "url": "https://github.com/OHDSI/DataQualityDashboard",
+          "role": "candidate-source"
+        }
+      ],
+      "review": {
+        "status": "pending",
+        "reviewed_at": "2026-12-15",
+        "limitations": [
+          "OCC conformance has not been evaluated.",
+          "No independent clinical assurance or production readiness is claimed.",
+          "Licensing is unverified.",
+          "Designed for observational data models; does not replace operational clinical governance or OCC assurance.",
+          "Outside the existing Community Health snapshot; no Community Health score is assigned."
+        ]
+      },
+      "migration": {
+        "role": "data quality checks for observational data",
+        "maturity": "mature-specialist",
+        "maturity_basis": "Long-lived specialist data-quality tool; latest release v2.9.1 on 2026-10-17.",
+        "evidence_date": "2026-12-15",
+        "maintenance": {
+          "checked_at": "2026-12-15",
+          "archived": false,
+          "last_commit_at": "2026-12-14T18:18:42Z",
+          "latest_release": "v2.9.1",
+          "notes": "Latest GitHub release v2.9.1, 2026-10-17."
+        },
+        "release_stability": "Latest GitHub release v2.9.1, 2026-10-17.",
+        "standards_maturity": "unknown",
+        "operational_deployment_evidence": "Used in observational research; not a clinical-record conformance engine.",
+        "independent_clinical_assurance": "none recorded",
+        "accessibility_evidence": "not assessed",
+        "substitution_capabilities": [],
+        "resource_requirements": "unknown; not measured",
+        "sources": [
+          "https://github.com/OHDSI/DataQualityDashboard",
+          "https://ohdsi.github.io/DataQualityDashboard"
+        ]
+      }
+    },
+    {
+      "schema_version": "1.0",
+      "id": "apache-nifi",
+      "name": "Apache NiFi",
+      "kind": "infrastructure",
+      "summary": "Data flow system for routing, transforming and mediating data across systems with provenance and back-pressure features.",
+      "homepage": "https://nifi.apache.org/",
+      "repositories": [
+        {
+          "url": "https://github.com/apache/nifi",
+          "role": "primary-source"
+        }
+      ],
+      "licensing": {
+        "classification": "open-source",
+        "spdx_expression": "Apache-2.0",
+        "licence_url": "https://github.com/apache/nifi/blob/HEAD/LICENSE",
+        "applies_to": "upstream project",
+        "verified_at": "2026-12-15",
+        "limitations": []
+      },
+      "governance": {
+        "maintaining_organizations": [
+          "Apache Software Foundation"
+        ],
+        "governance_url": null,
+        "contribution_url": null,
+        "security_policy_url": null
+      },
+      "standards": [],
+      "implementations": [
+        {
+          "block_id": "exchange",
+          "role": "candidate-implementation",
+          "coverage": "unknown",
+          "software_version": null,
+          "specification_version": null,
+          "evidence_ids": []
+        }
+      ],
+      "external_registries": [],
+      "deployment": {
+        "documentation_url": null,
+        "container_images": [],
+        "deployment_methods": [],
+        "dependencies": []
+      },
+      "sources": [
+        {
+          "url": "https://github.com/apache/nifi",
+          "role": "candidate-source"
+        }
+      ],
+      "review": {
+        "status": "pending",
+        "reviewed_at": "2026-12-15",
+        "limitations": [
+          "OCC conformance has not been evaluated.",
+          "No independent clinical assurance or production readiness is claimed.",
+          "General-purpose infrastructure; requiring it adds deployment complexity. Not required by OCC patterns.",
+          "Outside the existing Community Health snapshot; no Community Health score is assigned."
+        ]
+      },
+      "migration": {
+        "role": "general-purpose data flow and integration infrastructure",
+        "maturity": "established-infrastructure",
+        "maturity_basis": "Apache project with long release history; latest release rel/nifi-2.13.0 on 2026-11-26.",
+        "evidence_date": "2026-12-15",
+        "maintenance": {
+          "checked_at": "2026-12-15",
+          "archived": false,
+          "last_commit_at": "2026-12-15T10:58:37Z",
+          "latest_release": "rel/nifi-2.13.0",
+          "notes": "Latest GitHub release rel/nifi-2.13.0, 2026-11-26."
+        },
+        "release_stability": "Latest GitHub release rel/nifi-2.13.0, 2026-11-26.",
+        "standards_maturity": "unknown",
+        "operational_deployment_evidence": "Not verified in healthcare clinical-record deployment by OCC.",
+        "independent_clinical_assurance": "none recorded",
+        "accessibility_evidence": "not assessed",
+        "substitution_capabilities": [],
+        "resource_requirements": "JVM-based service with operational overhead; not measured by OCC.",
+        "sources": [
+          "https://github.com/apache/nifi",
+          "https://nifi.apache.org/"
+        ]
+      }
+    },
+    {
+      "schema_version": "1.0",
+      "id": "debezium",
+      "name": "Debezium",
+      "kind": "infrastructure",
+      "summary": "Open-source change data capture platform that reads database transaction logs and emits change events.",
+      "homepage": "https://debezium.io",
+      "repositories": [
+        {
+          "url": "https://github.com/debezium/debezium",
+          "role": "primary-source"
+        }
+      ],
+      "licensing": {
+        "classification": "open-source",
+        "spdx_expression": "Apache-2.0",
+        "licence_url": "https://github.com/debezium/debezium/blob/HEAD/LICENSE",
+        "applies_to": "upstream project",
+        "verified_at": "2026-12-15",
+        "limitations": []
+      },
+      "governance": {
+        "maintaining_organizations": [
+          "Debezium community"
+        ],
+        "governance_url": null,
+        "contribution_url": null,
+        "security_policy_url": null
+      },
+      "standards": [],
+      "implementations": [
+        {
+          "block_id": "exchange",
+          "role": "candidate-implementation",
+          "coverage": "unknown",
+          "software_version": null,
+          "specification_version": null,
+          "evidence_ids": []
+        }
+      ],
+      "external_registries": [],
+      "deployment": {
+        "documentation_url": null,
+        "container_images": [],
+        "deployment_methods": [],
+        "dependencies": []
+      },
+      "sources": [
+        {
+          "url": "https://github.com/debezium/debezium",
+          "role": "candidate-source"
+        }
+      ],
+      "review": {
+        "status": "pending",
+        "reviewed_at": "2026-12-15",
+        "limitations": [
+          "OCC conformance has not been evaluated.",
+          "No independent clinical assurance or production readiness is claimed.",
+          "Operational complexity and connector/database compatibility must be assessed locally.",
+          "Change streams contain clinical data and require purpose limitation and access controls.",
+          "Outside the existing Community Health snapshot; no Community Health score is assigned."
+        ]
+      },
+      "migration": {
+        "role": "change data capture for incremental extraction",
+        "maturity": "established-infrastructure",
+        "maturity_basis": "Apache-licensed project with long release history; GitHub releases API did not list releases on 2026-12-15 and project publishes through its own channels.",
+        "evidence_date": "2026-12-15",
+        "maintenance": {
+          "checked_at": "2026-12-15",
+          "archived": false,
+          "last_commit_at": "2026-12-15T12:53:32Z",
+          "latest_release": null,
+          "notes": "GitHub releases API returned no release records on 2026-12-15; repository is active. Check upstream release channels before version pinning."
+        },
+        "release_stability": "GitHub releases API returned no release records on 2026-12-15; repository is active. Check upstream release channels before version pinning.",
+        "standards_maturity": "unknown",
+        "operational_deployment_evidence": "Not verified in healthcare clinical-record deployment by OCC.",
+        "independent_clinical_assurance": "none recorded",
+        "accessibility_evidence": "not assessed",
+        "substitution_capabilities": [],
+        "resource_requirements": "Connector services and dependent message infrastructure; not measured by OCC.",
+        "sources": [
+          "https://github.com/debezium/debezium",
+          "https://debezium.io"
+        ]
+      }
+    },
+    {
+      "schema_version": "1.0",
+      "id": "openrefine",
+      "name": "OpenRefine",
+      "kind": "tooling",
+      "summary": "Desktop data tool for cleaning, reconciling and transforming messy tabular data.",
+      "homepage": "https://openrefine.org/",
+      "repositories": [
+        {
+          "url": "https://github.com/OpenRefine/OpenRefine",
+          "role": "primary-source"
+        }
+      ],
+      "licensing": {
+        "classification": "open-source",
+        "spdx_expression": "BSD-3-Clause",
+        "licence_url": "https://github.com/OpenRefine/OpenRefine/blob/HEAD/LICENSE",
+        "applies_to": "upstream project",
+        "verified_at": "2026-12-15",
+        "limitations": []
+      },
+      "governance": {
+        "maintaining_organizations": [
+          "OpenRefine community"
+        ],
+        "governance_url": null,
+        "contribution_url": null,
+        "security_policy_url": null
+      },
+      "standards": [],
+      "implementations": [
+        {
+          "block_id": "mapping",
+          "role": "candidate-implementation",
+          "coverage": "unknown",
+          "software_version": null,
+          "specification_version": null,
+          "evidence_ids": []
+        }
+      ],
+      "external_registries": [],
+      "deployment": {
+        "documentation_url": null,
+        "container_images": [],
+        "deployment_methods": [],
+        "dependencies": []
+      },
+      "sources": [
+        {
+          "url": "https://github.com/OpenRefine/OpenRefine",
+          "role": "candidate-source"
+        }
+      ],
+      "review": {
+        "status": "pending",
+        "reviewed_at": "2026-12-15",
+        "limitations": [
+          "OCC conformance has not been evaluated.",
+          "No independent clinical assurance or production readiness is claimed.",
+          "Manual data processing is not a governed migration pipeline; outputs need provenance and review.",
+          "Do not use with identifiable patient data outside approved controls.",
+          "Outside the existing Community Health snapshot; no Community Health score is assigned."
+        ]
+      },
+      "migration": {
+        "role": "data reconciliation and transformation",
+        "maturity": "mature-specialist",
+        "maturity_basis": "Long-lived general data tool; latest release 3.10.1 on 2026-03-04.",
+        "evidence_date": "2026-12-15",
+        "maintenance": {
+          "checked_at": "2026-12-15",
+          "archived": false,
+          "last_commit_at": "2026-12-15T08:06:16Z",
+          "latest_release": "3.10.1",
+          "notes": "Latest GitHub release 3.10.1, 2026-03-04."
+        },
+        "release_stability": "Latest GitHub release 3.10.1, 2026-03-04.",
+        "standards_maturity": "unknown",
+        "operational_deployment_evidence": "Not verified in clinical-record deployment by OCC.",
+        "independent_clinical_assurance": "none recorded",
+        "accessibility_evidence": "not assessed",
+        "substitution_capabilities": [],
+        "resource_requirements": "Desktop tool; not measured.",
+        "sources": [
+          "https://github.com/OpenRefine/OpenRefine",
+          "https://openrefine.org/"
+        ]
+      }
+    },
+    {
+      "schema_version": "1.0",
+      "id": "dlt",
+      "name": "dlt (data load tool)",
+      "kind": "library",
+      "summary": "Python library for loading data from sources into destinations, commonly used for analytics and data pipelines.",
+      "homepage": "https://dlthub.com/docs",
+      "repositories": [
+        {
+          "url": "https://github.com/dlt-hub/dlt",
+          "role": "primary-source"
+        }
+      ],
+      "licensing": {
+        "classification": "open-source",
+        "spdx_expression": "Apache-2.0",
+        "licence_url": "https://github.com/dlt-hub/dlt/blob/HEAD/LICENSE",
+        "applies_to": "upstream project",
+        "verified_at": "2026-12-15",
+        "limitations": []
+      },
+      "governance": {
+        "maintaining_organizations": [
+          "dlthub"
+        ],
+        "governance_url": null,
+        "contribution_url": null,
+        "security_policy_url": null
+      },
+      "standards": [],
+      "implementations": [
+        {
+          "block_id": "population",
+          "role": "candidate-implementation",
+          "coverage": "unknown",
+          "software_version": null,
+          "specification_version": null,
+          "evidence_ids": []
+        }
+      ],
+      "external_registries": [],
+      "deployment": {
+        "documentation_url": null,
+        "container_images": [],
+        "deployment_methods": [],
+        "dependencies": []
+      },
+      "sources": [
+        {
+          "url": "https://github.com/dlt-hub/dlt",
+          "role": "candidate-source"
+        }
+      ],
+      "review": {
+        "status": "pending",
+        "reviewed_at": "2026-12-15",
+        "limitations": [
+          "OCC conformance has not been evaluated.",
+          "No independent clinical assurance or production readiness is claimed.",
+          "Pipeline code and credentials need governance; not a clinical data repository.",
+          "Outside the existing Community Health snapshot; no Community Health score is assigned."
+        ]
+      },
+      "migration": {
+        "role": "data loading and pipeline library",
+        "maturity": "mature-specialist",
+        "maturity_basis": "Active library with frequent releases; latest release 1.33.0 on 2026-12-02.",
+        "evidence_date": "2026-12-15",
+        "maintenance": {
+          "checked_at": "2026-12-15",
+          "archived": false,
+          "last_commit_at": "2026-12-15T12:23:46Z",
+          "latest_release": "1.33.0",
+          "notes": "Latest GitHub release 1.33.0, 2026-12-02."
+        },
+        "release_stability": "Latest GitHub release 1.33.0, 2026-12-02.",
+        "standards_maturity": "unknown",
+        "operational_deployment_evidence": "Not verified in clinical-record deployment by OCC.",
+        "independent_clinical_assurance": "none recorded",
+        "accessibility_evidence": "not assessed",
+        "substitution_capabilities": [],
+        "resource_requirements": "Python library; resource use depends on pipeline and destination; not measured.",
+        "sources": [
+          "https://github.com/dlt-hub/dlt",
+          "https://dlthub.com/docs"
+        ]
+      }
+    },
+    {
+      "schema_version": "1.0",
+      "id": "soda-core",
+      "name": "Soda Core",
+      "kind": "tooling",
+      "summary": "Data quality engine that evaluates data contracts and quality checks in data platforms.",
+      "homepage": "https://go.soda.io/core-docs",
+      "repositories": [
+        {
+          "url": "https://github.com/sodadata/soda-core",
+          "role": "primary-source"
+        }
+      ],
+      "licensing": {
+        "classification": "source-available",
+        "spdx_expression": null,
+        "licence_url": "https://github.com/sodadata/soda-core/blob/main/LICENSE",
+        "applies_to": "upstream project",
+        "verified_at": "2026-12-15",
+        "limitations": [
+          "Elastic License 2.0 is not an OSI-approved open-source licence and restricts some uses; verify terms before deployment or redistribution."
+        ]
+      },
+      "governance": {
+        "maintaining_organizations": [
+          "Soda"
+        ],
+        "governance_url": null,
+        "contribution_url": null,
+        "security_policy_url": null
+      },
+      "standards": [],
+      "implementations": [
+        {
+          "block_id": "mapping",
+          "role": "candidate-implementation",
+          "coverage": "unknown",
+          "software_version": null,
+          "specification_version": null,
+          "evidence_ids": []
+        }
+      ],
+      "external_registries": [],
+      "deployment": {
+        "documentation_url": null,
+        "container_images": [],
+        "deployment_methods": [],
+        "dependencies": []
+      },
+      "sources": [
+        {
+          "url": "https://github.com/sodadata/soda-core",
+          "role": "candidate-source"
+        }
+      ],
+      "review": {
+        "status": "pending",
+        "reviewed_at": "2026-12-15",
+        "limitations": [
+          "OCC conformance has not been evaluated.",
+          "No independent clinical assurance or production readiness is claimed.",
+          "Elastic License 2.0 restricts some uses; verify licence terms before adoption.",
+          "Checks must be derived from reviewed clinical constraints; quality checks are not clinical validation.",
+          "Outside the existing Community Health snapshot; no Community Health score is assigned."
+        ]
+      },
+      "migration": {
+        "role": "executable data quality checks",
+        "maturity": "mature-specialist",
+        "maturity_basis": "Active data quality project; latest release v4.35.0 on 2026-12-15. Licensing is source-available, not OSI open source.",
+        "evidence_date": "2026-12-15",
+        "maintenance": {
+          "checked_at": "2026-12-15",
+          "archived": false,
+          "last_commit_at": "2026-12-15T09:00:17Z",
+          "latest_release": "v4.35.0",
+          "notes": "Latest GitHub release v4.35.0, 2026-12-15. Elastic License 2.0."
+        },
+        "release_stability": "Latest GitHub release v4.35.0, 2026-12-15. Elastic License 2.0.",
+        "standards_maturity": "unknown",
+        "operational_deployment_evidence": "not verified in OCC research",
+        "independent_clinical_assurance": "none recorded",
+        "accessibility_evidence": "not assessed",
+        "substitution_capabilities": [],
+        "resource_requirements": "Python package plus data-platform connections; not measured.",
+        "sources": [
+          "https://github.com/sodadata/soda-core",
+          "https://go.soda.io/core-docs"
+        ]
+      }
+    },
+    {
+      "schema_version": "1.0",
+      "id": "open-data-contract-standard",
+      "name": "Open Data Contract Standard (ODCS)",
+      "kind": "specification-resource",
+      "summary": "Specification for machine-readable data contracts covering schema, quality rules, ownership, support and related metadata.",
+      "homepage": "https://bitol-io.github.io/open-data-contract-standard/",
+      "repositories": [
+        {
+          "url": "https://github.com/bitol-io/open-data-contract-standard",
+          "role": "primary-source"
+        }
+      ],
+      "licensing": {
+        "classification": "open-source",
+        "spdx_expression": "Apache-2.0",
+        "licence_url": "https://github.com/bitol-io/open-data-contract-standard/blob/main/LICENSE",
+        "applies_to": "upstream project",
+        "verified_at": "2026-12-15",
+        "limitations": []
+      },
+      "governance": {
+        "maintaining_organizations": [
+          "Bitol",
+          "LF AI & Data Foundation"
+        ],
+        "governance_url": null,
+        "contribution_url": null,
+        "security_policy_url": null
+      },
+      "standards": [],
+      "implementations": [
+        {
+          "block_id": "mapping",
+          "role": "candidate-specification",
+          "coverage": "unknown",
+          "software_version": null,
+          "specification_version": null,
+          "evidence_ids": []
+        }
+      ],
+      "external_registries": [],
+      "deployment": {
+        "documentation_url": null,
+        "container_images": [],
+        "deployment_methods": [],
+        "dependencies": []
+      },
+      "sources": [
+        {
+          "url": "https://github.com/bitol-io/open-data-contract-standard",
+          "role": "candidate-source"
+        }
+      ],
+      "review": {
+        "status": "pending",
+        "reviewed_at": "2026-12-15",
+        "limitations": [
+          "OCC conformance has not been evaluated.",
+          "No independent clinical assurance or production readiness is claimed.",
+          "A data contract does not by itself provide openEHR clinical repository behaviour.",
+          "Contract evolution and generated artefacts require version pinning.",
+          "Outside the existing Community Health snapshot; no Community Health score is assigned."
+        ]
+      },
+      "migration": {
+        "role": "data contract specification",
+        "maturity": "mature-specialist",
+        "maturity_basis": "Open standard under Bitol/LF AI & Data; latest release v3.2.0 on 2026-09-08.",
+        "evidence_date": "2026-12-15",
+        "maintenance": {
+          "checked_at": "2026-12-15",
+          "archived": false,
+          "last_commit_at": "2026-12-14T21:57:02Z",
+          "latest_release": "v3.2.0",
+          "notes": "Latest release v3.2.0, 2026-09-08. Check the chosen specification version when comparing tools."
+        },
+        "release_stability": "Latest release v3.2.0, 2026-09-08. Check the chosen specification version when comparing tools.",
+        "standards_maturity": "Current published version v3.2.0 (2026-09-08); independently governed under Bitol.",
+        "operational_deployment_evidence": "Not applicable; specification only.",
+        "independent_clinical_assurance": "none recorded",
+        "accessibility_evidence": "not assessed",
+        "substitution_capabilities": [],
+        "resource_requirements": "unknown; not measured",
+        "sources": [
+          "https://github.com/bitol-io/open-data-contract-standard",
+          "https://bitol-io.github.io/open-data-contract-standard/"
+        ]
+      }
+    },
+    {
+      "schema_version": "1.0",
+      "id": "data-contract-cli",
+      "name": "Data Contract CLI",
+      "kind": "tooling",
+      "summary": "Command-line tool for validating, testing and exporting from data contracts, including ODCS.",
+      "homepage": "https://cli.datacontract.com",
+      "repositories": [
+        {
+          "url": "https://github.com/datacontract/datacontract-cli",
+          "role": "primary-source"
+        }
+      ],
+      "licensing": {
+        "classification": "open-source",
+        "spdx_expression": "MIT",
+        "licence_url": "https://github.com/datacontract/datacontract-cli/blob/HEAD/LICENSE",
+        "applies_to": "upstream project",
+        "verified_at": "2026-12-15",
+        "limitations": []
+      },
+      "governance": {
+        "maintaining_organizations": [
+          "Data Contract CLI community"
+        ],
+        "governance_url": null,
+        "contribution_url": null,
+        "security_policy_url": null
+      },
+      "standards": [],
+      "implementations": [
+        {
+          "block_id": "mapping",
+          "role": "candidate-implementation",
+          "coverage": "unknown",
+          "software_version": null,
+          "specification_version": null,
+          "evidence_ids": []
+        }
+      ],
+      "external_registries": [],
+      "deployment": {
+        "documentation_url": null,
+        "container_images": [],
+        "deployment_methods": [],
+        "dependencies": []
+      },
+      "sources": [
+        {
+          "url": "https://github.com/datacontract/datacontract-cli",
+          "role": "candidate-source"
+        }
+      ],
+      "review": {
+        "status": "pending",
+        "reviewed_at": "2026-12-15",
+        "limitations": [
+          "OCC conformance has not been evaluated.",
+          "No independent clinical assurance or production readiness is claimed.",
+          "Known limits reported by upstream include timestamp offset handling in CSV and Parquet type checking; verify before use.",
+          "Outside the existing Community Health snapshot; no Community Health score is assigned."
+        ]
+      },
+      "migration": {
+        "role": "executable contract validation and export",
+        "maturity": "developing",
+        "maturity_basis": "Active development; latest release v1.2.12 on 2026-12-03. Version compatibility with ODCS and specific data engines must be pinned.",
+        "evidence_date": "2026-12-15",
+        "maintenance": {
+          "checked_at": "2026-12-15",
+          "archived": false,
+          "last_commit_at": "2026-12-14T10:22:33Z",
+          "latest_release": "v1.2.12",
+          "notes": "Latest GitHub release v1.2.12, 2026-12-03."
+        },
+        "release_stability": "Latest GitHub release v1.2.12, 2026-12-03.",
+        "standards_maturity": "Implements ODCS and related contract testing approaches; supported engines and ODCS versions must be verified per release.",
+        "operational_deployment_evidence": "Not verified in clinical-record deployment by OCC.",
+        "independent_clinical_assurance": "none recorded",
+        "accessibility_evidence": "not assessed",
+        "substitution_capabilities": [],
+        "resource_requirements": "Python CLI; not measured.",
+        "sources": [
+          "https://github.com/datacontract/datacontract-cli",
+          "https://cli.datacontract.com"
+        ]
+      }
+    },
+    {
+      "schema_version": "1.0",
+      "id": "openhim",
+      "name": "OpenHIM",
+      "kind": "server",
+      "summary": "Open Health Information Mediator core component for mediating, routing and monitoring health information exchange.",
+      "homepage": "http://openhim.org",
+      "repositories": [
+        {
+          "url": "https://github.com/jembi/openhim-core-js",
+          "role": "primary-source"
+        }
+      ],
+      "licensing": {
+        "classification": "open-source",
+        "spdx_expression": "MPL-2.0",
+        "licence_url": "https://github.com/jembi/openhim-core-js/blob/HEAD/LICENSE",
+        "applies_to": "upstream project",
+        "verified_at": "2026-12-15",
+        "limitations": []
+      },
+      "governance": {
+        "maintaining_organizations": [
+          "Jembi",
+          "OpenHIE"
+        ],
+        "governance_url": null,
+        "contribution_url": null,
+        "security_policy_url": null
+      },
+      "standards": [],
+      "implementations": [
+        {
+          "block_id": "exchange",
+          "role": "candidate-implementation",
+          "coverage": "unknown",
+          "software_version": null,
+          "specification_version": null,
+          "evidence_ids": []
+        },
+        {
+          "block_id": "govstack-information-mediator",
+          "role": "candidate-implementation",
+          "coverage": "unknown",
+          "software_version": null,
+          "specification_version": null,
+          "evidence_ids": []
+        }
+      ],
+      "external_registries": [],
+      "deployment": {
+        "documentation_url": null,
+        "container_images": [],
+        "deployment_methods": [],
+        "dependencies": []
+      },
+      "sources": [
+        {
+          "url": "https://github.com/jembi/openhim-core-js",
+          "role": "candidate-source"
+        }
+      ],
+      "review": {
+        "status": "pending",
+        "reviewed_at": "2026-12-15",
+        "limitations": [
+          "OCC conformance has not been evaluated.",
+          "No independent clinical assurance or production readiness is claimed.",
+          "Deployment and operational support requirements must be assessed locally.",
+          "Mediation is not clinical authority or semantic mapping by itself.",
+          "Outside the existing Community Health snapshot; no Community Health score is assigned."
+        ]
+      },
+      "migration": {
+        "role": "health information mediation and exchange",
+        "maturity": "mature-specialist",
+        "maturity_basis": "Long-lived health information mediator; latest release v8.5.0 on 2024-09-16; repository active through 2026.",
+        "evidence_date": "2026-12-15",
+        "maintenance": {
+          "checked_at": "2026-12-15",
+          "archived": false,
+          "last_commit_at": "2026-09-25T15:20:55Z",
+          "latest_release": "v8.5.0",
+          "notes": "Latest GitHub release v8.5.0, 2024-09-16; activity continues."
+        },
+        "release_stability": "Latest GitHub release v8.5.0, 2024-09-16; activity continues.",
+        "standards_maturity": "unknown",
+        "operational_deployment_evidence": "Used in OpenHIE contexts; OCC has not verified a deployment.",
+        "independent_clinical_assurance": "none recorded",
+        "accessibility_evidence": "not assessed",
+        "substitution_capabilities": [],
+        "resource_requirements": "Node.js service with external database dependencies; not measured by OCC.",
+        "sources": [
+          "https://github.com/jembi/openhim-core-js",
+          "http://openhim.org"
+        ]
+      }
+    },
+    {
+      "schema_version": "1.0",
+      "id": "synthea",
+      "name": "Synthea",
+      "kind": "tooling",
+      "summary": "Open-source synthetic patient population simulator.",
+      "homepage": "https://synthetichealth.github.io/synthea",
+      "repositories": [
+        {
+          "url": "https://github.com/synthetichealth/synthea",
+          "role": "primary-source"
+        }
+      ],
+      "licensing": {
+        "classification": "open-source",
+        "spdx_expression": "Apache-2.0",
+        "licence_url": "https://github.com/synthetichealth/synthea/blob/HEAD/LICENSE",
+        "applies_to": "upstream project",
+        "verified_at": "2026-12-15",
+        "limitations": []
+      },
+      "governance": {
+        "maintaining_organizations": [
+          "Synthea project"
+        ],
+        "governance_url": null,
+        "contribution_url": null,
+        "security_policy_url": null
+      },
+      "standards": [],
+      "implementations": [
+        {
+          "block_id": "exchange",
+          "role": "candidate-test-tool",
+          "coverage": "unknown",
+          "software_version": null,
+          "specification_version": null,
+          "evidence_ids": []
+        }
+      ],
+      "external_registries": [],
+      "deployment": {
+        "documentation_url": null,
+        "container_images": [],
+        "deployment_methods": [],
+        "dependencies": []
+      },
+      "sources": [
+        {
+          "url": "https://github.com/synthetichealth/synthea",
+          "role": "candidate-source"
+        }
+      ],
+      "review": {
+        "status": "pending",
+        "reviewed_at": "2026-12-15",
+        "limitations": [
+          "OCC conformance has not been evaluated.",
+          "No independent clinical assurance or production readiness is claimed.",
+          "Synthetic data does not reproduce real clinical complexity, coding inconsistencies or patient safety risks.",
+          "Generated data is not patient information and must not be represented as real evidence.",
+          "Outside the existing Community Health snapshot; no Community Health score is assigned."
+        ]
+      },
+      "migration": {
+        "role": "synthetic patient data generation and fixtures",
+        "maturity": "mature-specialist",
+        "maturity_basis": "Long-lived synthetic patient generator; latest release master-branch-latest on 2026-11-25.",
+        "evidence_date": "2026-12-15",
+        "maintenance": {
+          "checked_at": "2026-12-15",
+          "archived": false,
+          "last_commit_at": "2026-11-25T14:39:49Z",
+          "latest_release": "master-branch-latest",
+          "notes": "Latest GitHub release master-branch-latest, 2026-11-25."
+        },
+        "release_stability": "Latest GitHub release master-branch-latest, 2026-11-25.",
+        "standards_maturity": "unknown",
+        "operational_deployment_evidence": "Widely referenced for synthetic data; OCC has not executed it in this pass.",
+        "independent_clinical_assurance": "none recorded",
+        "accessibility_evidence": "not assessed",
+        "substitution_capabilities": [],
+        "resource_requirements": "Java application; not measured.",
+        "sources": [
+          "https://github.com/synthetichealth/synthea",
+          "https://synthetichealth.github.io/synthea"
+        ]
+      }
+    },
+    {
+      "schema_version": "1.0",
+      "id": "inferno",
+      "name": "Inferno Framework",
+      "kind": "tooling",
+      "summary": "FHIR conformance testing framework used to author and run FHIR test suites, including ONC certification tests.",
+      "homepage": "https://inferno-framework.github.io",
+      "repositories": [
+        {
+          "url": "https://github.com/inferno-framework/inferno-core",
+          "role": "primary-source"
+        }
+      ],
+      "licensing": {
+        "classification": "open-source",
+        "spdx_expression": "Apache-2.0",
+        "licence_url": "https://github.com/inferno-framework/inferno-core/blob/HEAD/LICENSE",
+        "applies_to": "upstream project",
+        "verified_at": "2026-12-15",
+        "limitations": []
+      },
+      "governance": {
+        "maintaining_organizations": [
+          "Inferno Framework"
+        ],
+        "governance_url": null,
+        "contribution_url": null,
+        "security_policy_url": null
+      },
+      "standards": [],
+      "implementations": [
+        {
+          "block_id": "exchange",
+          "role": "candidate-test-tool",
+          "coverage": "unknown",
+          "software_version": null,
+          "specification_version": null,
+          "evidence_ids": []
+        }
+      ],
+      "external_registries": [],
+      "deployment": {
+        "documentation_url": null,
+        "container_images": [],
+        "deployment_methods": [],
+        "dependencies": []
+      },
+      "sources": [
+        {
+          "url": "https://github.com/inferno-framework/inferno-core",
+          "role": "candidate-source"
+        }
+      ],
+      "review": {
+        "status": "pending",
+        "reviewed_at": "2026-12-15",
+        "limitations": [
+          "OCC conformance has not been evaluated.",
+          "No independent clinical assurance or production readiness is claimed.",
+          "FHIR conformance tests do not establish clinical safety, usability, accessibility or openEHR repository fidelity.",
+          "Outside the existing Community Health snapshot; no Community Health score is assigned."
+        ]
+      },
+      "migration": {
+        "role": "FHIR conformance test infrastructure",
+        "maturity": "mature-specialist",
+        "maturity_basis": "Maintained conformance testing framework; latest release v1.7.0 on 2026-12-14.",
+        "evidence_date": "2026-12-15",
+        "maintenance": {
+          "checked_at": "2026-12-15",
+          "archived": false,
+          "last_commit_at": "2026-12-14T18:39:50Z",
+          "latest_release": "v1.7.0",
+          "notes": "Latest GitHub release v1.7.0, 2026-12-14."
+        },
+        "release_stability": "Latest GitHub release v1.7.0, 2026-12-14.",
+        "standards_maturity": "unknown",
+        "operational_deployment_evidence": "Used for FHIR testing; OCC has not executed a suite.",
+        "independent_clinical_assurance": "none recorded",
+        "accessibility_evidence": "not assessed",
+        "substitution_capabilities": [],
+        "resource_requirements": "Ruby application; not measured.",
+        "sources": [
+          "https://github.com/inferno-framework/inferno-core",
+          "https://inferno-framework.github.io"
+        ]
+      }
     }
   ]
 }

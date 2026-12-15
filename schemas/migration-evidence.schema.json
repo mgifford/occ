@@ -1,0 +1,54 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://mgifford.github.io/occ/schemas/migration-evidence.schema.json",
+  "title": "OCC synthetic migration reconciliation report",
+  "description": "Machine-readable result of the bounded synthetic migration experiment. Synthetic only; not clinical validation.",
+  "type": "object",
+  "required": ["schema_version", "report_id", "status", "generated_at", "synthetic_only", "clinical_accuracy_claimed", "production_readiness", "summary", "records", "tool_and_dependency_versions"],
+  "properties": {
+    "schema_version": {"type": "string"},
+    "report_id": {"type": "string"},
+    "status": {"type": "string"},
+    "generated_at": {"type": "string", "format": "date"},
+    "synthetic_only": {"const": true},
+    "clinical_accuracy_claimed": {"const": false},
+    "production_readiness": {"const": "not_assessed"},
+    "fixture_file_sha256": {"type": "string"},
+    "tool_and_dependency_versions": {"type": "object"},
+    "source_profile": {"type": "object"},
+    "contract": {"type": "object"},
+    "summary": {"type": "object", "required": ["source_records", "outcomes", "expected_outcomes_met", "records_never_silently_discarded"],
+      "properties": {"source_records": {"type": "integer"}, "outcomes": {"type": "object"},
+        "expected_outcomes_met": {"type": "boolean"}, "records_never_silently_discarded": {"const": true},
+        "fixture_expectation_mismatches": {"type": "array"}}},
+    "records": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["fixture_id", "source_record_id", "source_schema_version", "clinical_template_version", "contract_version", "transformation_version", "validation_outcome", "fields_preserved", "fields_transformed", "fields_lost", "fields_unsupported", "provenance_preserved", "required_clinical_review", "tool_and_dependency_versions"],
+        "properties": {
+          "fixture_id": {"type": ["string", "null"]},
+          "source_record_id": {"type": "string"},
+          "source_row_index": {"type": "integer"},
+          "source_schema_version": {"type": ["string", "null"]},
+          "clinical_template_version": {"type": "string"},
+          "contract_version": {"type": "string"},
+          "transformation_version": {"type": "string"},
+          "target_identifier": {"type": ["string", "null"]},
+          "validation_outcome": {"enum": ["accepted", "transformed", "rejected", "quarantined", "unsupported"]},
+          "reasons": {"type": "array", "items": {"type": "string"}},
+          "fields_preserved": {"type": "array", "items": {"type": "string"}},
+          "fields_transformed": {"type": "array", "items": {"type": "string"}},
+          "fields_lost": {"type": "array", "items": {"type": "string"}},
+          "fields_unsupported": {"type": "array", "items": {"type": "string"}},
+          "provenance_preserved": {"type": "boolean"},
+          "required_clinical_review": {"type": "boolean"},
+          "clinical_review_status": {"type": "string"},
+          "tool_and_dependency_versions": {"type": "object"}
+        }
+      }
+    },
+    "failure_and_recovery_notes": {"type": "array", "items": {"type": "string"}},
+    "not_demonstrated": {"type": "array", "items": {"type": "string"}}
+  }
+}

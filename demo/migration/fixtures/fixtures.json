@@ -1,0 +1,557 @@
+{
+  "schema_version": "1.0",
+  "status": "synthetic-only",
+  "note": "Synthetic test records only. No real patient information. These expected outcomes test the experiment, not clinical correctness.",
+  "fixtures": [
+    {
+      "id": "F01",
+      "name": "Valid blood pressure observation",
+      "description": "Complete synthetic office blood pressure reading.",
+      "expected": "accepted"
+    },
+    {
+      "id": "F02",
+      "name": "Missing timestamp",
+      "description": "Observation time is absent.",
+      "expected": "rejected"
+    },
+    {
+      "id": "F03",
+      "name": "Inconsistent units",
+      "description": "Values are in kPa and must be converted to mm[Hg].",
+      "expected": "transformed"
+    },
+    {
+      "id": "F04",
+      "name": "Duplicate identifiers",
+      "description": "Two rows share a reading identifier; the duplicate must not silently overwrite.",
+      "expected": "quarantined (duplicate preserved)"
+    },
+    {
+      "id": "F05",
+      "name": "Local terminology codes",
+      "description": "Local position, cuff and method codes are mapped to standard labels.",
+      "expected": "transformed"
+    },
+    {
+      "id": "F06",
+      "name": "Missing optional values",
+      "description": "Optional position, cuff, method and comment are absent.",
+      "expected": "accepted"
+    },
+    {
+      "id": "F07",
+      "name": "Missing required values",
+      "description": "Required systolic value is absent.",
+      "expected": "rejected"
+    },
+    {
+      "id": "F08",
+      "name": "Invalid quantities",
+      "description": "Systolic and diastolic values are outside plausible bounds.",
+      "expected": "rejected"
+    },
+    {
+      "id": "F09",
+      "name": "Historical corrections",
+      "description": "A later reading replaces an earlier reading and must retain the correction link.",
+      "expected": "accepted and transformed"
+    },
+    {
+      "id": "F10",
+      "name": "Repeated measurements",
+      "description": "Two readings at different times for the same patient.",
+      "expected": "accepted"
+    },
+    {
+      "id": "F11",
+      "name": "Conflicting observations",
+      "description": "Two non-correction readings share a patient and time with different values.",
+      "expected": "quarantined for review"
+    },
+    {
+      "id": "F12",
+      "name": "Unsupported clinical construct",
+      "description": "A structured ambulatory profile is outside the bounded contract.",
+      "expected": "unsupported"
+    },
+    {
+      "id": "F13",
+      "name": "Incomplete provenance",
+      "description": "Recorded-by and provenance source are absent.",
+      "expected": "quarantined"
+    }
+  ],
+  "records": [
+    {
+      "fixture_id": "F01",
+      "reading_id": "R001",
+      "patient_id": "SYN-P001",
+      "encounter_id": "SYN-E001",
+      "systolic": 142,
+      "diastolic": 91,
+      "units": "mm[Hg]",
+      "position_code": "Sitting",
+      "cuff_size": "Adult",
+      "method_code": "Auscultation",
+      "observed_at": "2026-03-01T09:05:00Z",
+      "recorded_at": "2026-03-01T09:06:00Z",
+      "recorded_by": "clinician-synthetic-1",
+      "status": "final",
+      "version": 1,
+      "replaces_reading_id": null,
+      "provenance_source": "synthetic-legacy-ehr",
+      "record_kind": "office_bp",
+      "comment": "",
+      "source_schema_version": "synthetic-legacy-v1"
+    },
+    {
+      "fixture_id": "F02",
+      "reading_id": "R002",
+      "patient_id": "SYN-P002",
+      "encounter_id": "SYN-E002",
+      "systolic": 138,
+      "diastolic": 88,
+      "units": "mm[Hg]",
+      "position_code": "Sitting",
+      "cuff_size": "Adult",
+      "method_code": "Auscultation",
+      "observed_at": "",
+      "recorded_at": "2026-03-01T09:06:00Z",
+      "recorded_by": "clinician-synthetic-1",
+      "status": "final",
+      "version": 1,
+      "replaces_reading_id": null,
+      "provenance_source": "synthetic-legacy-ehr",
+      "record_kind": "office_bp",
+      "comment": "",
+      "source_schema_version": "synthetic-legacy-v1"
+    },
+    {
+      "fixture_id": "F03",
+      "reading_id": "R003",
+      "patient_id": "SYN-P003",
+      "encounter_id": "SYN-E003",
+      "systolic": 18.8,
+      "diastolic": 12.0,
+      "units": "kPa",
+      "position_code": "Sitting",
+      "cuff_size": "Adult",
+      "method_code": "Auscultation",
+      "observed_at": "2026-03-01T09:05:00Z",
+      "recorded_at": "2026-03-01T09:06:00Z",
+      "recorded_by": "clinician-synthetic-1",
+      "status": "final",
+      "version": 1,
+      "replaces_reading_id": null,
+      "provenance_source": "synthetic-legacy-ehr",
+      "record_kind": "office_bp",
+      "comment": "",
+      "source_schema_version": "synthetic-legacy-v1"
+    },
+    {
+      "fixture_id": "F04",
+      "reading_id": "R004",
+      "patient_id": "SYN-P004",
+      "encounter_id": "SYN-E004",
+      "systolic": 150,
+      "diastolic": 95,
+      "units": "mm[Hg]",
+      "position_code": "Sitting",
+      "cuff_size": "Adult",
+      "method_code": "Auscultation",
+      "observed_at": "2026-03-01T09:05:00Z",
+      "recorded_at": "2026-03-01T09:06:00Z",
+      "recorded_by": "clinician-synthetic-1",
+      "status": "final",
+      "version": 1,
+      "replaces_reading_id": null,
+      "provenance_source": "synthetic-legacy-ehr",
+      "record_kind": "office_bp",
+      "comment": "",
+      "source_schema_version": "synthetic-legacy-v1"
+    },
+    {
+      "fixture_id": "F04",
+      "reading_id": "R004",
+      "patient_id": "SYN-P004",
+      "encounter_id": "SYN-E004",
+      "systolic": 151,
+      "diastolic": 96,
+      "units": "mm[Hg]",
+      "position_code": "Sitting",
+      "cuff_size": "Adult",
+      "method_code": "Auscultation",
+      "observed_at": "2026-03-01T09:05:00Z",
+      "recorded_at": "2026-03-01T09:06:00Z",
+      "recorded_by": "clinician-synthetic-1",
+      "status": "final",
+      "version": 1,
+      "replaces_reading_id": null,
+      "provenance_source": "synthetic-legacy-ehr",
+      "record_kind": "office_bp",
+      "comment": "",
+      "source_schema_version": "synthetic-legacy-v1"
+    },
+    {
+      "fixture_id": "F05",
+      "reading_id": "R005",
+      "patient_id": "SYN-P005",
+      "encounter_id": "SYN-E005",
+      "systolic": 128,
+      "diastolic": 82,
+      "units": "mm[Hg]",
+      "position_code": "LOCAL_SIT",
+      "cuff_size": "LOCAL_ADULT",
+      "method_code": "LOCAL_AUSC",
+      "observed_at": "2026-03-01T09:05:00Z",
+      "recorded_at": "2026-03-01T09:06:00Z",
+      "recorded_by": "clinician-synthetic-1",
+      "status": "final",
+      "version": 1,
+      "replaces_reading_id": null,
+      "provenance_source": "synthetic-legacy-ehr",
+      "record_kind": "office_bp",
+      "comment": "",
+      "source_schema_version": "synthetic-legacy-v1"
+    },
+    {
+      "fixture_id": "F06",
+      "reading_id": "R006",
+      "patient_id": "SYN-P006",
+      "encounter_id": "SYN-E006",
+      "systolic": 120,
+      "diastolic": 78,
+      "units": "mm[Hg]",
+      "position_code": null,
+      "cuff_size": null,
+      "method_code": null,
+      "observed_at": "2026-03-01T09:05:00Z",
+      "recorded_at": "2026-03-01T09:06:00Z",
+      "recorded_by": "clinician-synthetic-1",
+      "status": "final",
+      "version": 1,
+      "replaces_reading_id": null,
+      "provenance_source": "synthetic-legacy-ehr",
+      "record_kind": "office_bp",
+      "comment": null,
+      "source_schema_version": "synthetic-legacy-v1"
+    },
+    {
+      "fixture_id": "F07",
+      "reading_id": "R007",
+      "patient_id": "SYN-P007",
+      "encounter_id": "SYN-E007",
+      "systolic": null,
+      "diastolic": 80,
+      "units": "mm[Hg]",
+      "position_code": "Sitting",
+      "cuff_size": "Adult",
+      "method_code": "Auscultation",
+      "observed_at": "2026-03-01T09:05:00Z",
+      "recorded_at": "2026-03-01T09:06:00Z",
+      "recorded_by": "clinician-synthetic-1",
+      "status": "final",
+      "version": 1,
+      "replaces_reading_id": null,
+      "provenance_source": "synthetic-legacy-ehr",
+      "record_kind": "office_bp",
+      "comment": "",
+      "source_schema_version": "synthetic-legacy-v1"
+    },
+    {
+      "fixture_id": "F08",
+      "reading_id": "R008",
+      "patient_id": "SYN-P008",
+      "encounter_id": "SYN-E008",
+      "systolic": 1500,
+      "diastolic": -5,
+      "units": "mm[Hg]",
+      "position_code": "Sitting",
+      "cuff_size": "Adult",
+      "method_code": "Auscultation",
+      "observed_at": "2026-03-01T09:05:00Z",
+      "recorded_at": "2026-03-01T09:06:00Z",
+      "recorded_by": "clinician-synthetic-1",
+      "status": "final",
+      "version": 1,
+      "replaces_reading_id": null,
+      "provenance_source": "synthetic-legacy-ehr",
+      "record_kind": "office_bp",
+      "comment": "",
+      "source_schema_version": "synthetic-legacy-v1"
+    },
+    {
+      "fixture_id": "F09",
+      "reading_id": "R009",
+      "patient_id": "SYN-P009",
+      "encounter_id": "SYN-E009",
+      "systolic": 150,
+      "diastolic": 95,
+      "units": "mm[Hg]",
+      "position_code": "Sitting",
+      "cuff_size": "Adult",
+      "method_code": "Auscultation",
+      "observed_at": "2026-03-01T09:05:00Z",
+      "recorded_at": "2026-03-01T09:06:00Z",
+      "recorded_by": "clinician-synthetic-1",
+      "status": "final",
+      "version": 1,
+      "replaces_reading_id": null,
+      "provenance_source": "synthetic-legacy-ehr",
+      "record_kind": "office_bp",
+      "comment": "",
+      "source_schema_version": "synthetic-legacy-v1"
+    },
+    {
+      "fixture_id": "F09",
+      "reading_id": "R009C",
+      "patient_id": "SYN-P009",
+      "encounter_id": "SYN-E009",
+      "systolic": 134,
+      "diastolic": 84,
+      "units": "mm[Hg]",
+      "position_code": "Sitting",
+      "cuff_size": "Adult",
+      "method_code": "Auscultation",
+      "observed_at": "2026-03-02T10:00:00Z",
+      "recorded_at": "2026-03-01T09:06:00Z",
+      "recorded_by": "clinician-synthetic-1",
+      "status": "final",
+      "version": 2,
+      "replaces_reading_id": "R009",
+      "provenance_source": "synthetic-legacy-ehr",
+      "record_kind": "office_bp",
+      "comment": "Synthetic correction",
+      "source_schema_version": "synthetic-legacy-v1"
+    },
+    {
+      "fixture_id": "F10",
+      "reading_id": "R010A",
+      "patient_id": "SYN-P010",
+      "encounter_id": "SYN-E010",
+      "systolic": 132,
+      "diastolic": 84,
+      "units": "mm[Hg]",
+      "position_code": "Sitting",
+      "cuff_size": "Adult",
+      "method_code": "Auscultation",
+      "observed_at": "2026-03-03T08:00:00Z",
+      "recorded_at": "2026-03-01T09:06:00Z",
+      "recorded_by": "clinician-synthetic-1",
+      "status": "final",
+      "version": 1,
+      "replaces_reading_id": null,
+      "provenance_source": "synthetic-legacy-ehr",
+      "record_kind": "office_bp",
+      "comment": "",
+      "source_schema_version": "synthetic-legacy-v1"
+    },
+    {
+      "fixture_id": "F10",
+      "reading_id": "R010B",
+      "patient_id": "SYN-P010",
+      "encounter_id": "SYN-E010",
+      "systolic": 136,
+      "diastolic": 88,
+      "units": "mm[Hg]",
+      "position_code": "Sitting",
+      "cuff_size": "Adult",
+      "method_code": "Auscultation",
+      "observed_at": "2026-03-03T08:05:00Z",
+      "recorded_at": "2026-03-01T09:06:00Z",
+      "recorded_by": "clinician-synthetic-1",
+      "status": "final",
+      "version": 1,
+      "replaces_reading_id": null,
+      "provenance_source": "synthetic-legacy-ehr",
+      "record_kind": "office_bp",
+      "comment": "",
+      "source_schema_version": "synthetic-legacy-v1"
+    },
+    {
+      "fixture_id": "F11",
+      "reading_id": "R011A",
+      "patient_id": "SYN-P011",
+      "encounter_id": "SYN-E011",
+      "systolic": 160,
+      "diastolic": 100,
+      "units": "mm[Hg]",
+      "position_code": "Sitting",
+      "cuff_size": "Adult",
+      "method_code": "Auscultation",
+      "observed_at": "2026-03-04T09:00:00Z",
+      "recorded_at": "2026-03-01T09:06:00Z",
+      "recorded_by": "clinician-synthetic-1",
+      "status": "final",
+      "version": 1,
+      "replaces_reading_id": null,
+      "provenance_source": "synthetic-legacy-ehr",
+      "record_kind": "office_bp",
+      "comment": "",
+      "source_schema_version": "synthetic-legacy-v1"
+    },
+    {
+      "fixture_id": "F11",
+      "reading_id": "R011B",
+      "patient_id": "SYN-P011",
+      "encounter_id": "SYN-E011",
+      "systolic": 118,
+      "diastolic": 76,
+      "units": "mm[Hg]",
+      "position_code": "Sitting",
+      "cuff_size": "Adult",
+      "method_code": "Auscultation",
+      "observed_at": "2026-03-04T09:00:00Z",
+      "recorded_at": "2026-03-01T09:06:00Z",
+      "recorded_by": "clinician-synthetic-1",
+      "status": "final",
+      "version": 1,
+      "replaces_reading_id": null,
+      "provenance_source": "synthetic-legacy-ehr",
+      "record_kind": "office_bp",
+      "comment": "",
+      "source_schema_version": "synthetic-legacy-v1"
+    },
+    {
+      "fixture_id": "F12",
+      "reading_id": "R012",
+      "patient_id": "SYN-P012",
+      "encounter_id": "SYN-E012",
+      "systolic": 135,
+      "diastolic": 85,
+      "units": "mm[Hg]",
+      "position_code": "Sitting",
+      "cuff_size": "Adult",
+      "method_code": "Auscultation",
+      "observed_at": "2026-03-01T09:05:00Z",
+      "recorded_at": "2026-03-01T09:06:00Z",
+      "recorded_by": "clinician-synthetic-1",
+      "status": "final",
+      "version": 1,
+      "replaces_reading_id": null,
+      "provenance_source": "synthetic-legacy-ehr",
+      "record_kind": "ambulatory_24h_profile",
+      "comment": "Unsupported structured construct",
+      "source_schema_version": "synthetic-legacy-v1"
+    },
+    {
+      "fixture_id": "F13",
+      "reading_id": "R013",
+      "patient_id": "SYN-P013",
+      "encounter_id": "SYN-E013",
+      "systolic": 140,
+      "diastolic": 90,
+      "units": "mm[Hg]",
+      "position_code": "Sitting",
+      "cuff_size": "Adult",
+      "method_code": "Auscultation",
+      "observed_at": "2026-03-01T09:05:00Z",
+      "recorded_at": "2026-03-01T09:06:00Z",
+      "recorded_by": "",
+      "status": "final",
+      "version": 1,
+      "replaces_reading_id": null,
+      "provenance_source": "",
+      "record_kind": "office_bp",
+      "comment": "",
+      "source_schema_version": "synthetic-legacy-v1"
+    }
+  ],
+  "expected_outcomes": {
+    "by_record": {
+      "R001": {
+        "classification": "accepted",
+        "reasons": []
+      },
+      "R002": {
+        "classification": "rejected",
+        "reasons": [
+          "missing_observed_at"
+        ]
+      },
+      "R003": {
+        "classification": "transformed",
+        "reasons": [
+          "converted_units_kPa_to_mmHg"
+        ]
+      },
+      "R004": [
+        {
+          "classification": "accepted",
+          "reasons": []
+        },
+        {
+          "classification": "quarantined",
+          "reasons": [
+            "duplicate_reading_id"
+          ]
+        }
+      ],
+      "R005": {
+        "classification": "transformed",
+        "reasons": [
+          "mapped_local_codes"
+        ]
+      },
+      "R006": {
+        "classification": "accepted",
+        "reasons": []
+      },
+      "R007": {
+        "classification": "rejected",
+        "reasons": [
+          "missing_required_systolic"
+        ]
+      },
+      "R008": {
+        "classification": "rejected",
+        "reasons": [
+          "invalid_quantity"
+        ]
+      },
+      "R009": {
+        "classification": "accepted",
+        "reasons": []
+      },
+      "R009C": {
+        "classification": "transformed",
+        "reasons": [
+          "historical_correction"
+        ]
+      },
+      "R010A": {
+        "classification": "accepted",
+        "reasons": []
+      },
+      "R010B": {
+        "classification": "accepted",
+        "reasons": []
+      },
+      "R011A": {
+        "classification": "quarantined",
+        "reasons": [
+          "conflicting_observation"
+        ]
+      },
+      "R011B": {
+        "classification": "quarantined",
+        "reasons": [
+          "conflicting_observation"
+        ]
+      },
+      "R012": {
+        "classification": "unsupported",
+        "reasons": [
+          "unsupported_construct_ambulatory_24h_profile"
+        ]
+      },
+      "R013": {
+        "classification": "quarantined",
+        "reasons": [
+          "incomplete_provenance"
+        ]
+      }
+    }
+  }
+}

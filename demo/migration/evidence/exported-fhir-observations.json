@@ -1,0 +1,700 @@
+{
+  "schema_version": "1.0",
+  "status": "illustrative-not-conformance-tested",
+  "note": "Illustrative FHIR-shaped resources. No profile conformance is claimed.",
+  "observations": [
+    {
+      "resourceType": "Observation",
+      "_occ_illustrative": true,
+      "id": "occ-bp-R001",
+      "status": "final",
+      "category": [
+        {
+          "coding": [
+            {
+              "system": "urn:occ:synthetic:code-system",
+              "code": "vital-signs",
+              "display": "Vital signs (synthetic)"
+            }
+          ]
+        }
+      ],
+      "code": {
+        "coding": [
+          {
+            "system": "urn:occ:synthetic:code-system",
+            "code": "blood-pressure",
+            "display": "Blood pressure (synthetic)"
+          }
+        ]
+      },
+      "subject": {
+        "identifier": {
+          "system": "urn:occ:synthetic:patient",
+          "value": "SYN-P001"
+        }
+      },
+      "effectiveDateTime": "2026-03-01T09:05:00Z",
+      "component": [
+        {
+          "code": {
+            "coding": [
+              {
+                "system": "urn:occ:synthetic:code-system",
+                "code": "systolic",
+                "display": "Systolic (synthetic)"
+              }
+            ]
+          },
+          "valueQuantity": {
+            "value": 142.0,
+            "unit": "mm[Hg]",
+            "system": "http://unitsofmeasure.org",
+            "code": "mm[Hg]"
+          }
+        },
+        {
+          "code": {
+            "coding": [
+              {
+                "system": "urn:occ:synthetic:code-system",
+                "code": "diastolic",
+                "display": "Diastolic (synthetic)"
+              }
+            ]
+          },
+          "valueQuantity": {
+            "value": 91.0,
+            "unit": "mm[Hg]",
+            "system": "http://unitsofmeasure.org",
+            "code": "mm[Hg]"
+          }
+        }
+      ],
+      "occ_provenance": {
+        "source_record_id": "R001",
+        "contract_version": "1.0.0",
+        "template_version": "1.0.0",
+        "transformation_version": "1.0.0",
+        "recorded_by": "clinician-synthetic-1",
+        "note": "Illustrative FHIR-shaped resource; no profile conformance is claimed."
+      }
+    },
+    {
+      "resourceType": "Observation",
+      "_occ_illustrative": true,
+      "id": "occ-bp-R003",
+      "status": "final",
+      "category": [
+        {
+          "coding": [
+            {
+              "system": "urn:occ:synthetic:code-system",
+              "code": "vital-signs",
+              "display": "Vital signs (synthetic)"
+            }
+          ]
+        }
+      ],
+      "code": {
+        "coding": [
+          {
+            "system": "urn:occ:synthetic:code-system",
+            "code": "blood-pressure",
+            "display": "Blood pressure (synthetic)"
+          }
+        ]
+      },
+      "subject": {
+        "identifier": {
+          "system": "urn:occ:synthetic:patient",
+          "value": "SYN-P003"
+        }
+      },
+      "effectiveDateTime": "2026-03-01T09:05:00Z",
+      "component": [
+        {
+          "code": {
+            "coding": [
+              {
+                "system": "urn:occ:synthetic:code-system",
+                "code": "systolic",
+                "display": "Systolic (synthetic)"
+              }
+            ]
+          },
+          "valueQuantity": {
+            "value": 141.0,
+            "unit": "mm[Hg]",
+            "system": "http://unitsofmeasure.org",
+            "code": "mm[Hg]"
+          }
+        },
+        {
+          "code": {
+            "coding": [
+              {
+                "system": "urn:occ:synthetic:code-system",
+                "code": "diastolic",
+                "display": "Diastolic (synthetic)"
+              }
+            ]
+          },
+          "valueQuantity": {
+            "value": 90.0,
+            "unit": "mm[Hg]",
+            "system": "http://unitsofmeasure.org",
+            "code": "mm[Hg]"
+          }
+        }
+      ],
+      "occ_provenance": {
+        "source_record_id": "R003",
+        "contract_version": "1.0.0",
+        "template_version": "1.0.0",
+        "transformation_version": "1.0.0",
+        "recorded_by": "clinician-synthetic-1",
+        "note": "Illustrative FHIR-shaped resource; no profile conformance is claimed."
+      }
+    },
+    {
+      "resourceType": "Observation",
+      "_occ_illustrative": true,
+      "id": "occ-bp-R004",
+      "status": "final",
+      "category": [
+        {
+          "coding": [
+            {
+              "system": "urn:occ:synthetic:code-system",
+              "code": "vital-signs",
+              "display": "Vital signs (synthetic)"
+            }
+          ]
+        }
+      ],
+      "code": {
+        "coding": [
+          {
+            "system": "urn:occ:synthetic:code-system",
+            "code": "blood-pressure",
+            "display": "Blood pressure (synthetic)"
+          }
+        ]
+      },
+      "subject": {
+        "identifier": {
+          "system": "urn:occ:synthetic:patient",
+          "value": "SYN-P004"
+        }
+      },
+      "effectiveDateTime": "2026-03-01T09:05:00Z",
+      "component": [
+        {
+          "code": {
+            "coding": [
+              {
+                "system": "urn:occ:synthetic:code-system",
+                "code": "systolic",
+                "display": "Systolic (synthetic)"
+              }
+            ]
+          },
+          "valueQuantity": {
+            "value": 150.0,
+            "unit": "mm[Hg]",
+            "system": "http://unitsofmeasure.org",
+            "code": "mm[Hg]"
+          }
+        },
+        {
+          "code": {
+            "coding": [
+              {
+                "system": "urn:occ:synthetic:code-system",
+                "code": "diastolic",
+                "display": "Diastolic (synthetic)"
+              }
+            ]
+          },
+          "valueQuantity": {
+            "value": 95.0,
+            "unit": "mm[Hg]",
+            "system": "http://unitsofmeasure.org",
+            "code": "mm[Hg]"
+          }
+        }
+      ],
+      "occ_provenance": {
+        "source_record_id": "R004",
+        "contract_version": "1.0.0",
+        "template_version": "1.0.0",
+        "transformation_version": "1.0.0",
+        "recorded_by": "clinician-synthetic-1",
+        "note": "Illustrative FHIR-shaped resource; no profile conformance is claimed."
+      }
+    },
+    {
+      "resourceType": "Observation",
+      "_occ_illustrative": true,
+      "id": "occ-bp-R005",
+      "status": "final",
+      "category": [
+        {
+          "coding": [
+            {
+              "system": "urn:occ:synthetic:code-system",
+              "code": "vital-signs",
+              "display": "Vital signs (synthetic)"
+            }
+          ]
+        }
+      ],
+      "code": {
+        "coding": [
+          {
+            "system": "urn:occ:synthetic:code-system",
+            "code": "blood-pressure",
+            "display": "Blood pressure (synthetic)"
+          }
+        ]
+      },
+      "subject": {
+        "identifier": {
+          "system": "urn:occ:synthetic:patient",
+          "value": "SYN-P005"
+        }
+      },
+      "effectiveDateTime": "2026-03-01T09:05:00Z",
+      "component": [
+        {
+          "code": {
+            "coding": [
+              {
+                "system": "urn:occ:synthetic:code-system",
+                "code": "systolic",
+                "display": "Systolic (synthetic)"
+              }
+            ]
+          },
+          "valueQuantity": {
+            "value": 128.0,
+            "unit": "mm[Hg]",
+            "system": "http://unitsofmeasure.org",
+            "code": "mm[Hg]"
+          }
+        },
+        {
+          "code": {
+            "coding": [
+              {
+                "system": "urn:occ:synthetic:code-system",
+                "code": "diastolic",
+                "display": "Diastolic (synthetic)"
+              }
+            ]
+          },
+          "valueQuantity": {
+            "value": 82.0,
+            "unit": "mm[Hg]",
+            "system": "http://unitsofmeasure.org",
+            "code": "mm[Hg]"
+          }
+        }
+      ],
+      "occ_provenance": {
+        "source_record_id": "R005",
+        "contract_version": "1.0.0",
+        "template_version": "1.0.0",
+        "transformation_version": "1.0.0",
+        "recorded_by": "clinician-synthetic-1",
+        "note": "Illustrative FHIR-shaped resource; no profile conformance is claimed."
+      }
+    },
+    {
+      "resourceType": "Observation",
+      "_occ_illustrative": true,
+      "id": "occ-bp-R006",
+      "status": "final",
+      "category": [
+        {
+          "coding": [
+            {
+              "system": "urn:occ:synthetic:code-system",
+              "code": "vital-signs",
+              "display": "Vital signs (synthetic)"
+            }
+          ]
+        }
+      ],
+      "code": {
+        "coding": [
+          {
+            "system": "urn:occ:synthetic:code-system",
+            "code": "blood-pressure",
+            "display": "Blood pressure (synthetic)"
+          }
+        ]
+      },
+      "subject": {
+        "identifier": {
+          "system": "urn:occ:synthetic:patient",
+          "value": "SYN-P006"
+        }
+      },
+      "effectiveDateTime": "2026-03-01T09:05:00Z",
+      "component": [
+        {
+          "code": {
+            "coding": [
+              {
+                "system": "urn:occ:synthetic:code-system",
+                "code": "systolic",
+                "display": "Systolic (synthetic)"
+              }
+            ]
+          },
+          "valueQuantity": {
+            "value": 120.0,
+            "unit": "mm[Hg]",
+            "system": "http://unitsofmeasure.org",
+            "code": "mm[Hg]"
+          }
+        },
+        {
+          "code": {
+            "coding": [
+              {
+                "system": "urn:occ:synthetic:code-system",
+                "code": "diastolic",
+                "display": "Diastolic (synthetic)"
+              }
+            ]
+          },
+          "valueQuantity": {
+            "value": 78.0,
+            "unit": "mm[Hg]",
+            "system": "http://unitsofmeasure.org",
+            "code": "mm[Hg]"
+          }
+        }
+      ],
+      "occ_provenance": {
+        "source_record_id": "R006",
+        "contract_version": "1.0.0",
+        "template_version": "1.0.0",
+        "transformation_version": "1.0.0",
+        "recorded_by": "clinician-synthetic-1",
+        "note": "Illustrative FHIR-shaped resource; no profile conformance is claimed."
+      }
+    },
+    {
+      "resourceType": "Observation",
+      "_occ_illustrative": true,
+      "id": "occ-bp-R009",
+      "status": "final",
+      "category": [
+        {
+          "coding": [
+            {
+              "system": "urn:occ:synthetic:code-system",
+              "code": "vital-signs",
+              "display": "Vital signs (synthetic)"
+            }
+          ]
+        }
+      ],
+      "code": {
+        "coding": [
+          {
+            "system": "urn:occ:synthetic:code-system",
+            "code": "blood-pressure",
+            "display": "Blood pressure (synthetic)"
+          }
+        ]
+      },
+      "subject": {
+        "identifier": {
+          "system": "urn:occ:synthetic:patient",
+          "value": "SYN-P009"
+        }
+      },
+      "effectiveDateTime": "2026-03-01T09:05:00Z",
+      "component": [
+        {
+          "code": {
+            "coding": [
+              {
+                "system": "urn:occ:synthetic:code-system",
+                "code": "systolic",
+                "display": "Systolic (synthetic)"
+              }
+            ]
+          },
+          "valueQuantity": {
+            "value": 150.0,
+            "unit": "mm[Hg]",
+            "system": "http://unitsofmeasure.org",
+            "code": "mm[Hg]"
+          }
+        },
+        {
+          "code": {
+            "coding": [
+              {
+                "system": "urn:occ:synthetic:code-system",
+                "code": "diastolic",
+                "display": "Diastolic (synthetic)"
+              }
+            ]
+          },
+          "valueQuantity": {
+            "value": 95.0,
+            "unit": "mm[Hg]",
+            "system": "http://unitsofmeasure.org",
+            "code": "mm[Hg]"
+          }
+        }
+      ],
+      "occ_provenance": {
+        "source_record_id": "R009",
+        "contract_version": "1.0.0",
+        "template_version": "1.0.0",
+        "transformation_version": "1.0.0",
+        "recorded_by": "clinician-synthetic-1",
+        "note": "Illustrative FHIR-shaped resource; no profile conformance is claimed."
+      }
+    },
+    {
+      "resourceType": "Observation",
+      "_occ_illustrative": true,
+      "id": "occ-bp-R009C",
+      "status": "final",
+      "category": [
+        {
+          "coding": [
+            {
+              "system": "urn:occ:synthetic:code-system",
+              "code": "vital-signs",
+              "display": "Vital signs (synthetic)"
+            }
+          ]
+        }
+      ],
+      "code": {
+        "coding": [
+          {
+            "system": "urn:occ:synthetic:code-system",
+            "code": "blood-pressure",
+            "display": "Blood pressure (synthetic)"
+          }
+        ]
+      },
+      "subject": {
+        "identifier": {
+          "system": "urn:occ:synthetic:patient",
+          "value": "SYN-P009"
+        }
+      },
+      "effectiveDateTime": "2026-03-02T10:00:00Z",
+      "component": [
+        {
+          "code": {
+            "coding": [
+              {
+                "system": "urn:occ:synthetic:code-system",
+                "code": "systolic",
+                "display": "Systolic (synthetic)"
+              }
+            ]
+          },
+          "valueQuantity": {
+            "value": 134.0,
+            "unit": "mm[Hg]",
+            "system": "http://unitsofmeasure.org",
+            "code": "mm[Hg]"
+          }
+        },
+        {
+          "code": {
+            "coding": [
+              {
+                "system": "urn:occ:synthetic:code-system",
+                "code": "diastolic",
+                "display": "Diastolic (synthetic)"
+              }
+            ]
+          },
+          "valueQuantity": {
+            "value": 84.0,
+            "unit": "mm[Hg]",
+            "system": "http://unitsofmeasure.org",
+            "code": "mm[Hg]"
+          }
+        }
+      ],
+      "occ_provenance": {
+        "source_record_id": "R009C",
+        "contract_version": "1.0.0",
+        "template_version": "1.0.0",
+        "transformation_version": "1.0.0",
+        "recorded_by": "clinician-synthetic-1",
+        "note": "Illustrative FHIR-shaped resource; no profile conformance is claimed."
+      }
+    },
+    {
+      "resourceType": "Observation",
+      "_occ_illustrative": true,
+      "id": "occ-bp-R010A",
+      "status": "final",
+      "category": [
+        {
+          "coding": [
+            {
+              "system": "urn:occ:synthetic:code-system",
+              "code": "vital-signs",
+              "display": "Vital signs (synthetic)"
+            }
+          ]
+        }
+      ],
+      "code": {
+        "coding": [
+          {
+            "system": "urn:occ:synthetic:code-system",
+            "code": "blood-pressure",
+            "display": "Blood pressure (synthetic)"
+          }
+        ]
+      },
+      "subject": {
+        "identifier": {
+          "system": "urn:occ:synthetic:patient",
+          "value": "SYN-P010"
+        }
+      },
+      "effectiveDateTime": "2026-03-03T08:00:00Z",
+      "component": [
+        {
+          "code": {
+            "coding": [
+              {
+                "system": "urn:occ:synthetic:code-system",
+                "code": "systolic",
+                "display": "Systolic (synthetic)"
+              }
+            ]
+          },
+          "valueQuantity": {
+            "value": 132.0,
+            "unit": "mm[Hg]",
+            "system": "http://unitsofmeasure.org",
+            "code": "mm[Hg]"
+          }
+        },
+        {
+          "code": {
+            "coding": [
+              {
+                "system": "urn:occ:synthetic:code-system",
+                "code": "diastolic",
+                "display": "Diastolic (synthetic)"
+              }
+            ]
+          },
+          "valueQuantity": {
+            "value": 84.0,
+            "unit": "mm[Hg]",
+            "system": "http://unitsofmeasure.org",
+            "code": "mm[Hg]"
+          }
+        }
+      ],
+      "occ_provenance": {
+        "source_record_id": "R010A",
+        "contract_version": "1.0.0",
+        "template_version": "1.0.0",
+        "transformation_version": "1.0.0",
+        "recorded_by": "clinician-synthetic-1",
+        "note": "Illustrative FHIR-shaped resource; no profile conformance is claimed."
+      }
+    },
+    {
+      "resourceType": "Observation",
+      "_occ_illustrative": true,
+      "id": "occ-bp-R010B",
+      "status": "final",
+      "category": [
+        {
+          "coding": [
+            {
+              "system": "urn:occ:synthetic:code-system",
+              "code": "vital-signs",
+              "display": "Vital signs (synthetic)"
+            }
+          ]
+        }
+      ],
+      "code": {
+        "coding": [
+          {
+            "system": "urn:occ:synthetic:code-system",
+            "code": "blood-pressure",
+            "display": "Blood pressure (synthetic)"
+          }
+        ]
+      },
+      "subject": {
+        "identifier": {
+          "system": "urn:occ:synthetic:patient",
+          "value": "SYN-P010"
+        }
+      },
+      "effectiveDateTime": "2026-03-03T08:05:00Z",
+      "component": [
+        {
+          "code": {
+            "coding": [
+              {
+                "system": "urn:occ:synthetic:code-system",
+                "code": "systolic",
+                "display": "Systolic (synthetic)"
+              }
+            ]
+          },
+          "valueQuantity": {
+            "value": 136.0,
+            "unit": "mm[Hg]",
+            "system": "http://unitsofmeasure.org",
+            "code": "mm[Hg]"
+          }
+        },
+        {
+          "code": {
+            "coding": [
+              {
+                "system": "urn:occ:synthetic:code-system",
+                "code": "diastolic",
+                "display": "Diastolic (synthetic)"
+              }
+            ]
+          },
+          "valueQuantity": {
+            "value": 88.0,
+            "unit": "mm[Hg]",
+            "system": "http://unitsofmeasure.org",
+            "code": "mm[Hg]"
+          }
+        }
+      ],
+      "occ_provenance": {
+        "source_record_id": "R010B",
+        "contract_version": "1.0.0",
+        "template_version": "1.0.0",
+        "transformation_version": "1.0.0",
+        "recorded_by": "clinician-synthetic-1",
+        "note": "Illustrative FHIR-shaped resource; no profile conformance is claimed."
+      }
+    }
+  ]
+}

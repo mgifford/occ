@@ -20,7 +20,7 @@ OCC had two MCP servers that disagreed:
 | Unknown Technical Profile | returned `null` with `isError: false` | in-band error |
 | Discovery card | described the remote server only | — |
 
-The published discovery card (`.well-known/mcp.json`) described 19 tools and 15 resources at version
+The published discovery card (`.well-known/mcp.json`) described the tool and resource contract at version
 `0.3.0`, matching the deployment and not the local server. So the documentation was accurate about the
 deployment and silent about a local server that shared the name, version family and `occ://` scheme
 while answering differently. That is the drift this work resolves.
@@ -38,15 +38,21 @@ git show bb1d8a4:workers/occ-mcp/src/index.js | grep -c "name: '"
 `workers/occ-mcp/src/service.js` is now the only definition of:
 
 - server identity (`occ-knowledge`, version `0.3.0`) and protocol version (`2025-06-18`);
-- the 19 tools: names, titles, descriptions, read-only annotations, input schemas and the `search`
+- the 20 tools: names, titles, descriptions, read-only annotations, input schemas and the `search`
   output schema;
-- the 15 `occ://` resources: URI, name, description, and the data path each reads;
+- the 16 `occ://` resources: URI, name, description, and the data path each reads;
 - research provenance fields (`retrieval`, `verified_at`, `review_status`, `review_note`, `reviewed_by`
   and `assisted_by`) and the publication gate that withholds quantitative fields until a record is
   `reviewed`;
+
 - result envelopes, including `structuredContent` for array results and in-band `isError` for tool
   failures;
 - the ranked search and relationship logic, via `assets/knowledge-search.js`.
+
+The migration extension adds `get_transition` and `occ://transitions` over
+`data/transitions.json`. `get_transition` returns proposed transition guidance and never approves a
+clinical transfer. Transition patterns and migration research questions are also documents in the
+shared knowledge bundle, searchable with the `transitions` and `migration-questions` kind filters.
 
 Two transports load it and nothing else:
 
@@ -77,7 +83,7 @@ node tools/mcp_card.mjs           # write
 node tools/mcp_card.mjs --check   # fail when stale (CI)
 ```
 
-The card now also lists the 15 resources and the protocol version, which the previous hand-written
+The card now also lists the 16 resources and the protocol version, which the previous hand-written
 card omitted while claiming `resources: true`.
 
 ## 4. Tests
@@ -85,7 +91,7 @@ card omitted while claiming `resources: true`.
 `tests/mcp/parity_test.mjs` drives the real local process over stdio and the Worker in-process over the
 same on-disk data, then deep-compares:
 
-- `initialize`, `tools/list`, `resources/list`, all 15 `resources/read`;
+- `initialize`, `tools/list`, `resources/list`, all 16 `resources/read`;
 - 37 tool calls including deliberate failures (unknown id, missing argument, wrong arity, unknown
   tool), and a check that every successful result's `structuredContent` is an object, as MCP
   requires;
@@ -95,7 +101,7 @@ same on-disk data, then deep-compares:
 - the card against the served tools and resources;
 - batch equivalence.
 
-It passes: 19 tools, 15 resources, 37 calls, 8 check groups. `workers/occ-mcp/test.mjs` and
+It passes: 20 tools, 16 resources, 37 calls, 8 check groups. `workers/occ-mcp/test.mjs` and
 `tests/knowledge/search_test.mjs` still pass unchanged, and CI runs all three plus the card check and
 the layered evaluation set.
 
@@ -109,7 +115,7 @@ published the current one.
 
 A warning is not a pass. At the time of writing there are none: the work merged as PR #116, Pages
 published the regenerated card, and the live check passed with no warnings — the published card, the
-repository card and the live server agree on version, the 19 tools and the 15 resources. The Worker's
+repository card and the live server agree on version, the 20 tools and the 16 resources. The Worker's
 deploy step was skipped for lack of credentials, so it still runs the pre-change source; the refactor
 preserved behaviour, so that is a source-level lag, not a capability gap. The dated record is in
 [`deployment-history.md`](deployment-history.md).

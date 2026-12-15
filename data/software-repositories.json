@@ -8,8 +8,8 @@
   ],
   "note": "Repository identity, roles and component membership only. Not a repository score or conformance claim.",
   "counts": {
-    "software": 47,
-    "repositories": 61,
+    "software": 71,
+    "repositories": 85,
     "components": 10,
     "unresolved": 0
   },
@@ -43,11 +43,39 @@
       "community_health": "separate"
     },
     {
+      "id": "github:apache/nifi",
+      "url": "https://github.com/apache/nifi",
+      "state": "github",
+      "software_ids": [
+        "apache-nifi"
+      ],
+      "roles": [
+        "core"
+      ],
+      "components": [],
+      "assessment_state": "not-measured",
+      "community_health": "separate"
+    },
+    {
       "id": "github:baserow/baserow",
       "url": "https://github.com/baserow/baserow",
       "state": "github",
       "software_ids": [
         "baserow"
+      ],
+      "roles": [
+        "core"
+      ],
+      "components": [],
+      "assessment_state": "not-measured",
+      "community_health": "separate"
+    },
+    {
+      "id": "github:bitol-io/open-data-contract-standard",
+      "url": "https://github.com/bitol-io/open-data-contract-standard",
+      "state": "github",
+      "software_ids": [
+        "open-data-contract-standard"
       ],
       "roles": [
         "core"
@@ -71,6 +99,20 @@
       "community_health": "separate"
     },
     {
+      "id": "github:datacontract/datacontract-cli",
+      "url": "https://github.com/datacontract/datacontract-cli",
+      "state": "github",
+      "software_ids": [
+        "data-contract-cli"
+      ],
+      "roles": [
+        "core"
+      ],
+      "components": [],
+      "assessment_state": "not-measured",
+      "community_health": "separate"
+    },
+    {
       "id": "github:datashield/dsbase",
       "url": "https://github.com/datashield/dsBase",
       "state": "github",
@@ -85,11 +127,39 @@
       "community_health": "separate"
     },
     {
+      "id": "github:debezium/debezium",
+      "url": "https://github.com/debezium/debezium",
+      "state": "github",
+      "software_ids": [
+        "debezium"
+      ],
+      "roles": [
+        "core"
+      ],
+      "components": [],
+      "assessment_state": "not-measured",
+      "community_health": "separate"
+    },
+    {
       "id": "github:dhis2/dhis2-core",
       "url": "https://github.com/dhis2/dhis2-core",
       "state": "github",
       "software_ids": [
         "dhis2"
+      ],
+      "roles": [
+        "core"
+      ],
+      "components": [],
+      "assessment_state": "not-measured",
+      "community_health": "separate"
+    },
+    {
+      "id": "github:dlt-hub/dlt",
+      "url": "https://github.com/dlt-hub/dlt",
+      "state": "github",
+      "software_ids": [
+        "dlt"
       ],
       "roles": [
         "core"
@@ -267,6 +337,20 @@
       "community_health": "separate"
     },
     {
+      "id": "github:inferno-framework/inferno-core",
+      "url": "https://github.com/inferno-framework/inferno-core",
+      "state": "github",
+      "software_ids": [
+        "inferno"
+      ],
+      "roles": [
+        "core"
+      ],
+      "components": [],
+      "assessment_state": "not-measured",
+      "community_health": "separate"
+    },
+    {
       "id": "github:intrahealth/client-registry",
       "url": "https://github.com/intrahealth/client-registry",
       "state": "github",
@@ -286,6 +370,20 @@
       "state": "github",
       "software_ids": [
         "gofr"
+      ],
+      "roles": [
+        "core"
+      ],
+      "components": [],
+      "assessment_state": "not-measured",
+      "community_health": "separate"
+    },
+    {
+      "id": "github:jembi/openhim-core-js",
+      "url": "https://github.com/jembi/openhim-core-js",
+      "state": "github",
+      "software_ids": [
+        "openhim"
       ],
       "roles": [
         "core"
@@ -351,11 +449,165 @@
       "community_health": "separate"
     },
     {
+      "id": "github:medblocks/ehr_db_to_analytics_dlt_yt",
+      "url": "https://github.com/medblocks/ehr_db_to_analytics_dlt_yt",
+      "state": "github",
+      "software_ids": [
+        "medblocks-ehr-analytics-dlt"
+      ],
+      "roles": [
+        "core"
+      ],
+      "components": [],
+      "assessment_state": "not-measured",
+      "community_health": "separate"
+    },
+    {
+      "id": "github:medblocks/epic-integration-course",
+      "url": "https://github.com/medblocks/Epic-Integration-Course",
+      "state": "github",
+      "software_ids": [
+        "medblocks-epic-integration-course"
+      ],
+      "roles": [
+        "core"
+      ],
+      "components": [],
+      "assessment_state": "not-measured",
+      "community_health": "separate"
+    },
+    {
+      "id": "github:medblocks/fhir-benchmarking",
+      "url": "https://github.com/medblocks/fhir-benchmarking",
+      "state": "github",
+      "software_ids": [
+        "medblocks-fhir-benchmarking"
+      ],
+      "roles": [
+        "core"
+      ],
+      "components": [],
+      "assessment_state": "not-measured",
+      "community_health": "separate"
+    },
+    {
+      "id": "github:medblocks/fhir-facade-python-yt",
+      "url": "https://github.com/medblocks/fhir-facade-python-yt",
+      "state": "github",
+      "software_ids": [
+        "medblocks-fhir-facade-python"
+      ],
+      "roles": [
+        "core"
+      ],
+      "components": [],
+      "assessment_state": "not-measured",
+      "community_health": "separate"
+    },
+    {
       "id": "github:medblocks/medblocks-ui",
       "url": "https://github.com/medblocks/medblocks-ui",
       "state": "github",
       "software_ids": [
         "medblocks-ui"
+      ],
+      "roles": [
+        "core"
+      ],
+      "components": [],
+      "assessment_state": "not-measured",
+      "community_health": "separate"
+    },
+    {
+      "id": "github:medblocks/openehr-bootcamp",
+      "url": "https://github.com/medblocks/openehr-bootcamp",
+      "state": "github",
+      "software_ids": [
+        "medblocks-openehr-bootcamp"
+      ],
+      "roles": [
+        "core"
+      ],
+      "components": [],
+      "assessment_state": "not-measured",
+      "community_health": "separate"
+    },
+    {
+      "id": "github:medblocks/openehr-ehrbase-vitals-implementation",
+      "url": "https://github.com/medblocks/openehr-ehrbase-vitals-implementation",
+      "state": "github",
+      "software_ids": [
+        "medblocks-ehrbase-vitals"
+      ],
+      "roles": [
+        "core"
+      ],
+      "components": [],
+      "assessment_state": "not-measured",
+      "community_health": "separate"
+    },
+    {
+      "id": "github:medblocks/openehr-on-sql",
+      "url": "https://github.com/medblocks/openehr-on-sql",
+      "state": "github",
+      "software_ids": [
+        "openehr-on-sql"
+      ],
+      "roles": [
+        "core"
+      ],
+      "components": [],
+      "assessment_state": "not-measured",
+      "community_health": "separate"
+    },
+    {
+      "id": "github:medblocks/openehr-sync-service",
+      "url": "https://github.com/medblocks/openehr-sync-service",
+      "state": "github",
+      "software_ids": [
+        "medblocks-sync-service"
+      ],
+      "roles": [
+        "core"
+      ],
+      "components": [],
+      "assessment_state": "not-measured",
+      "community_health": "separate"
+    },
+    {
+      "id": "github:medblocks/openfhir-custom-mapping-plugin",
+      "url": "https://github.com/medblocks/openfhir-custom-mapping-plugin",
+      "state": "github",
+      "software_ids": [
+        "medblocks-openfhir-plugin"
+      ],
+      "roles": [
+        "core"
+      ],
+      "components": [],
+      "assessment_state": "not-measured",
+      "community_health": "separate"
+    },
+    {
+      "id": "github:medblocks/skills",
+      "url": "https://github.com/medblocks/skills",
+      "state": "github",
+      "software_ids": [
+        "medblocks-skills"
+      ],
+      "roles": [
+        "core"
+      ],
+      "components": [],
+      "assessment_state": "not-measured",
+      "community_health": "separate"
+    },
+    {
+      "id": "github:medblocks/smart-on-fhir-implementation",
+      "url": "https://github.com/medblocks/smart-on-fhir-implementation",
+      "state": "github",
+      "software_ids": [
+        "medblocks-smart-on-fhir"
       ],
       "roles": [
         "core"
@@ -440,6 +692,48 @@
       "state": "github",
       "software_ids": [
         "x-road"
+      ],
+      "roles": [
+        "core"
+      ],
+      "components": [],
+      "assessment_state": "not-measured",
+      "community_health": "separate"
+    },
+    {
+      "id": "github:ohdsi/dataqualitydashboard",
+      "url": "https://github.com/OHDSI/DataQualityDashboard",
+      "state": "github",
+      "software_ids": [
+        "ohdsi-data-quality-dashboard"
+      ],
+      "roles": [
+        "core"
+      ],
+      "components": [],
+      "assessment_state": "not-measured",
+      "community_health": "separate"
+    },
+    {
+      "id": "github:ohdsi/usagi",
+      "url": "https://github.com/OHDSI/Usagi",
+      "state": "github",
+      "software_ids": [
+        "ohdsi-usagi"
+      ],
+      "roles": [
+        "core"
+      ],
+      "components": [],
+      "assessment_state": "not-measured",
+      "community_health": "separate"
+    },
+    {
+      "id": "github:ohdsi/whiterabbit",
+      "url": "https://github.com/OHDSI/WhiteRabbit",
+      "state": "github",
+      "software_ids": [
+        "ohdsi-whiterabbit"
       ],
       "roles": [
         "core"
@@ -796,6 +1090,20 @@
       "community_health": "separate"
     },
     {
+      "id": "github:openrefine/openrefine",
+      "url": "https://github.com/OpenRefine/OpenRefine",
+      "state": "github",
+      "software_ids": [
+        "openrefine"
+      ],
+      "roles": [
+        "core"
+      ],
+      "components": [],
+      "assessment_state": "not-measured",
+      "community_health": "separate"
+    },
+    {
       "id": "github:openspp/openspp-modules",
       "url": "https://github.com/OpenSPP/openspp-modules",
       "state": "github",
@@ -852,6 +1160,20 @@
       "community_health": "separate"
     },
     {
+      "id": "github:sodadata/soda-core",
+      "url": "https://github.com/sodadata/soda-core",
+      "state": "github",
+      "software_ids": [
+        "soda-core"
+      ],
+      "roles": [
+        "core"
+      ],
+      "components": [],
+      "assessment_state": "not-measured",
+      "community_health": "separate"
+    },
+    {
       "id": "github:sormas-foundation/sormas-project",
       "url": "https://github.com/SORMAS-Foundation/SORMAS-Project",
       "state": "github",
@@ -871,6 +1193,20 @@
       "state": "github",
       "software_ids": [
         "sovereign-cloud-stack"
+      ],
+      "roles": [
+        "core"
+      ],
+      "components": [],
+      "assessment_state": "not-measured",
+      "community_health": "separate"
+    },
+    {
+      "id": "github:synthetichealth/synthea",
+      "url": "https://github.com/synthetichealth/synthea",
+      "state": "github",
+      "software_ids": [
+        "synthea"
       ],
       "roles": [
         "core"
@@ -1590,6 +1926,294 @@
       "repositories": [
         {
           "repository_id": "github:nordic-institute/x-road",
+          "role": "core",
+          "raw_role": "primary-source",
+          "primary": true
+        }
+      ],
+      "components": []
+    },
+    {
+      "software_id": "openehr-on-sql",
+      "repositories": [
+        {
+          "repository_id": "github:medblocks/openehr-on-sql",
+          "role": "core",
+          "raw_role": "primary-source",
+          "primary": true
+        }
+      ],
+      "components": []
+    },
+    {
+      "software_id": "medblocks-sync-service",
+      "repositories": [
+        {
+          "repository_id": "github:medblocks/openehr-sync-service",
+          "role": "core",
+          "raw_role": "primary-source",
+          "primary": true
+        }
+      ],
+      "components": []
+    },
+    {
+      "software_id": "medblocks-fhir-facade-python",
+      "repositories": [
+        {
+          "repository_id": "github:medblocks/fhir-facade-python-yt",
+          "role": "core",
+          "raw_role": "primary-source",
+          "primary": true
+        }
+      ],
+      "components": []
+    },
+    {
+      "software_id": "medblocks-ehrbase-vitals",
+      "repositories": [
+        {
+          "repository_id": "github:medblocks/openehr-ehrbase-vitals-implementation",
+          "role": "core",
+          "raw_role": "primary-source",
+          "primary": true
+        }
+      ],
+      "components": []
+    },
+    {
+      "software_id": "medblocks-smart-on-fhir",
+      "repositories": [
+        {
+          "repository_id": "github:medblocks/smart-on-fhir-implementation",
+          "role": "core",
+          "raw_role": "primary-source",
+          "primary": true
+        }
+      ],
+      "components": []
+    },
+    {
+      "software_id": "medblocks-epic-integration-course",
+      "repositories": [
+        {
+          "repository_id": "github:medblocks/epic-integration-course",
+          "role": "core",
+          "raw_role": "primary-source",
+          "primary": true
+        }
+      ],
+      "components": []
+    },
+    {
+      "software_id": "medblocks-fhir-benchmarking",
+      "repositories": [
+        {
+          "repository_id": "github:medblocks/fhir-benchmarking",
+          "role": "core",
+          "raw_role": "primary-source",
+          "primary": true
+        }
+      ],
+      "components": []
+    },
+    {
+      "software_id": "medblocks-openfhir-plugin",
+      "repositories": [
+        {
+          "repository_id": "github:medblocks/openfhir-custom-mapping-plugin",
+          "role": "core",
+          "raw_role": "primary-source",
+          "primary": true
+        }
+      ],
+      "components": []
+    },
+    {
+      "software_id": "medblocks-ehr-analytics-dlt",
+      "repositories": [
+        {
+          "repository_id": "github:medblocks/ehr_db_to_analytics_dlt_yt",
+          "role": "core",
+          "raw_role": "primary-source",
+          "primary": true
+        }
+      ],
+      "components": []
+    },
+    {
+      "software_id": "medblocks-openehr-bootcamp",
+      "repositories": [
+        {
+          "repository_id": "github:medblocks/openehr-bootcamp",
+          "role": "core",
+          "raw_role": "primary-source",
+          "primary": true
+        }
+      ],
+      "components": []
+    },
+    {
+      "software_id": "medblocks-skills",
+      "repositories": [
+        {
+          "repository_id": "github:medblocks/skills",
+          "role": "core",
+          "raw_role": "primary-source",
+          "primary": true
+        }
+      ],
+      "components": []
+    },
+    {
+      "software_id": "ohdsi-whiterabbit",
+      "repositories": [
+        {
+          "repository_id": "github:ohdsi/whiterabbit",
+          "role": "core",
+          "raw_role": "primary-source",
+          "primary": true
+        }
+      ],
+      "components": []
+    },
+    {
+      "software_id": "ohdsi-usagi",
+      "repositories": [
+        {
+          "repository_id": "github:ohdsi/usagi",
+          "role": "core",
+          "raw_role": "primary-source",
+          "primary": true
+        }
+      ],
+      "components": []
+    },
+    {
+      "software_id": "ohdsi-data-quality-dashboard",
+      "repositories": [
+        {
+          "repository_id": "github:ohdsi/dataqualitydashboard",
+          "role": "core",
+          "raw_role": "primary-source",
+          "primary": true
+        }
+      ],
+      "components": []
+    },
+    {
+      "software_id": "apache-nifi",
+      "repositories": [
+        {
+          "repository_id": "github:apache/nifi",
+          "role": "core",
+          "raw_role": "primary-source",
+          "primary": true
+        }
+      ],
+      "components": []
+    },
+    {
+      "software_id": "debezium",
+      "repositories": [
+        {
+          "repository_id": "github:debezium/debezium",
+          "role": "core",
+          "raw_role": "primary-source",
+          "primary": true
+        }
+      ],
+      "components": []
+    },
+    {
+      "software_id": "openrefine",
+      "repositories": [
+        {
+          "repository_id": "github:openrefine/openrefine",
+          "role": "core",
+          "raw_role": "primary-source",
+          "primary": true
+        }
+      ],
+      "components": []
+    },
+    {
+      "software_id": "dlt",
+      "repositories": [
+        {
+          "repository_id": "github:dlt-hub/dlt",
+          "role": "core",
+          "raw_role": "primary-source",
+          "primary": true
+        }
+      ],
+      "components": []
+    },
+    {
+      "software_id": "soda-core",
+      "repositories": [
+        {
+          "repository_id": "github:sodadata/soda-core",
+          "role": "core",
+          "raw_role": "primary-source",
+          "primary": true
+        }
+      ],
+      "components": []
+    },
+    {
+      "software_id": "open-data-contract-standard",
+      "repositories": [
+        {
+          "repository_id": "github:bitol-io/open-data-contract-standard",
+          "role": "core",
+          "raw_role": "primary-source",
+          "primary": true
+        }
+      ],
+      "components": []
+    },
+    {
+      "software_id": "data-contract-cli",
+      "repositories": [
+        {
+          "repository_id": "github:datacontract/datacontract-cli",
+          "role": "core",
+          "raw_role": "primary-source",
+          "primary": true
+        }
+      ],
+      "components": []
+    },
+    {
+      "software_id": "openhim",
+      "repositories": [
+        {
+          "repository_id": "github:jembi/openhim-core-js",
+          "role": "core",
+          "raw_role": "primary-source",
+          "primary": true
+        }
+      ],
+      "components": []
+    },
+    {
+      "software_id": "synthea",
+      "repositories": [
+        {
+          "repository_id": "github:synthetichealth/synthea",
+          "role": "core",
+          "raw_role": "primary-source",
+          "primary": true
+        }
+      ],
+      "components": []
+    },
+    {
+      "software_id": "inferno",
+      "repositories": [
+        {
+          "repository_id": "github:inferno-framework/inferno-core",
           "role": "core",
           "raw_role": "primary-source",
           "primary": true

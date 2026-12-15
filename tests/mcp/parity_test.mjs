@@ -111,7 +111,7 @@ const remoteTools = await workerRpc({ jsonrpc: '2.0', id: 2, method: 'tools/list
 
 record('tools/list', async () => {
   await sameValue('tools/list', localTools.result, remoteTools.json.result);
-  assert.equal(localTools.result.tools.length, 19, 'expected 19 tools');
+  assert.equal(localTools.result.tools.length, 20, 'expected 20 tools');
   const names = localTools.result.tools.map(t => t.name);
   assert.equal(new Set(names).size, names.length, 'tool names must be unique');
   for (const tool of localTools.result.tools) {
@@ -128,7 +128,7 @@ const remoteResources = await workerRpc({ jsonrpc: '2.0', id: 3, method: 'resour
 
 record('resources/list', async () => {
   await sameValue('resources/list', localResources.result, remoteResources.json.result);
-  assert.equal(localResources.result.resources.length, 15, 'expected 15 resources');
+  assert.equal(localResources.result.resources.length, 16, 'expected 16 resources');
 });
 
 record('resources/read', async () => {

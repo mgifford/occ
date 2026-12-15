@@ -108,6 +108,11 @@
       "description": "Compare two to five software records across licence, health, DPG/OHS status, capabilities and Technical Profile coverage. Does not rank clinical suitability."
     },
     {
+      "name": "get_transition",
+      "title": "Get transition pattern",
+      "description": "Get one migration transition pattern by id, or list all patterns when no id is given. Includes definition, starting conditions, risks, accessibility and governance implications, rollback, evidence, building blocks, candidate software and references. Proposed guidance, not clinical approval."
+    },
+    {
       "name": "get_collection_status",
       "title": "Get collection status",
       "description": "Get coverage, snapshot dates and last collection attempt for the health, technical and repository datasets."
@@ -133,6 +138,11 @@
       "uri": "occ://gaps",
       "name": "Gap register",
       "description": "Open OCC gaps and proposed deliverables."
+    },
+    {
+      "uri": "occ://transitions",
+      "name": "Transition guidance",
+      "description": "Transition principles, pattern library, planner rules, migration assurance dimensions, procurement packages, readiness dimensions and research questions."
     },
     {
       "uri": "occ://research",

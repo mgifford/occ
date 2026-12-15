@@ -100,6 +100,7 @@
     "software_ids": [
       "archie",
       "fhir-ig-publisher",
+      "medblocks-openehr-bootcamp",
       "openehr-ckm-mirror"
     ],
     "classification": "healthcare-native"
@@ -200,6 +201,7 @@
     ],
     "software_ids": [
       "lhc-forms",
+      "medblocks-smart-on-fhir",
       "medblocks-ui",
       "ohs-player"
     ],
@@ -334,8 +336,18 @@
       }
     ],
     "software_ids": [
+      "apache-nifi",
+      "debezium",
       "hapi-fhir",
-      "medplum"
+      "inferno",
+      "medblocks-epic-integration-course",
+      "medblocks-fhir-benchmarking",
+      "medblocks-fhir-facade-python",
+      "medblocks-smart-on-fhir",
+      "medblocks-sync-service",
+      "medplum",
+      "openhim",
+      "synthea"
     ],
     "classification": "healthcare-native"
   },
@@ -387,7 +399,8 @@
     "software_ids": [
       "cabolabs-ehrserver",
       "ehrbase",
-      "ferroehr"
+      "ferroehr",
+      "medblocks-ehrbase-vitals"
     ],
     "classification": "healthcare-native"
   },
@@ -526,6 +539,9 @@
     "software_ids": [
       "datashield",
       "dhis2",
+      "dlt",
+      "medblocks-ehr-analytics-dlt",
+      "ohdsi-data-quality-dashboard",
       "sormas"
     ],
     "classification": "healthcare-native"
@@ -589,9 +605,19 @@
       }
     ],
     "software_ids": [
+      "data-contract-cli",
       "fhir-bridge",
+      "medblocks-ehr-analytics-dlt",
+      "medblocks-fhir-facade-python",
+      "medblocks-openfhir-plugin",
+      "ohdsi-usagi",
+      "ohdsi-whiterabbit",
+      "open-concept-lab",
+      "open-data-contract-standard",
+      "openehr-on-sql",
       "openfhir",
-      "open-concept-lab"
+      "openrefine",
+      "soda-core"
     ],
     "classification": "extension"
   },
@@ -671,6 +697,7 @@
       }
     ],
     "software_ids": [
+      "ohdsi-usagi",
       "open-concept-lab",
       "snowstorm"
     ],
@@ -722,6 +749,7 @@
     "software_ids": [
       "llama-cpp",
       "localai",
+      "medblocks-skills",
       "vllm"
     ],
     "classification": "research"
@@ -923,8 +951,8 @@
     ],
     "software_ids": [
       "baserow",
-      "openspp",
-      "diia-engine"
+      "diia-engine",
+      "openspp"
     ],
     "classification": "direct-reuse",
     "upstream_variants": [
@@ -1221,6 +1249,7 @@
     ],
     "software_ids": [
       "apache-kafka",
+      "openhim",
       "x-road"
     ],
     "classification": "direct-reuse",

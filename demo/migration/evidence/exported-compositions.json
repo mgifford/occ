@@ -1,0 +1,1132 @@
+{
+  "schema_version": "1.0",
+  "status": "illustrative-not-conformance-tested",
+  "note": "Illustrative openEHR-shaped compositions. Not validated against the Reference Model, archetypes or a CDR.",
+  "compositions": [
+    {
+      "_type": "COMPOSITION",
+      "_occ_illustrative": true,
+      "name": {
+        "_type": "DV_TEXT",
+        "value": "Blood pressure (synthetic)"
+      },
+      "archetype_node_id": "openEHR-EHR-COMPOSITION.report.v1",
+      "uid": {
+        "_type": "OBJECT_VERSION_ID",
+        "value": "occ-bp-R001::synthetic:1"
+      },
+      "context": {
+        "start_time": {
+          "_type": "DV_DATE_TIME",
+          "value": "2026-03-01T09:05:00Z"
+        },
+        "setting": {
+          "_type": "DV_CODED_TEXT",
+          "value": "synthetic-primary-care"
+        },
+        "composer": {
+          "_type": "PARTY_IDENTIFIED",
+          "name": "clinician-synthetic-1"
+        }
+      },
+      "content": [
+        {
+          "_type": "OBSERVATION",
+          "name": {
+            "_type": "DV_TEXT",
+            "value": "Blood pressure"
+          },
+          "archetype_node_id": "openEHR-EHR-OBSERVATION.blood_pressure.v2",
+          "data": [
+            {
+              "_type": "HISTORY",
+              "events": [
+                {
+                  "_type": "POINT_EVENT",
+                  "time": {
+                    "_type": "DV_DATE_TIME",
+                    "value": "2026-03-01T09:05:00Z"
+                  },
+                  "data": {
+                    "_type": "ITEM_TREE",
+                    "items": [
+                      {
+                        "_type": "ELEMENT",
+                        "name": {
+                          "_type": "DV_TEXT",
+                          "value": "Systolic"
+                        },
+                        "value": {
+                          "_type": "DV_QUANTITY",
+                          "magnitude": 142.0,
+                          "units": "mm[Hg]"
+                        }
+                      },
+                      {
+                        "_type": "ELEMENT",
+                        "name": {
+                          "_type": "DV_TEXT",
+                          "value": "Diastolic"
+                        },
+                        "value": {
+                          "_type": "DV_QUANTITY",
+                          "magnitude": 91.0,
+                          "units": "mm[Hg]"
+                        }
+                      },
+                      {
+                        "_type": "ELEMENT",
+                        "name": {
+                          "_type": "DV_TEXT",
+                          "value": "Position"
+                        },
+                        "value": {
+                          "_type": "DV_CODED_TEXT",
+                          "value": "Sitting"
+                        }
+                      },
+                      {
+                        "_type": "ELEMENT",
+                        "name": {
+                          "_type": "DV_TEXT",
+                          "value": "Cuff size"
+                        },
+                        "value": {
+                          "_type": "DV_CODED_TEXT",
+                          "value": "Adult"
+                        }
+                      },
+                      {
+                        "_type": "ELEMENT",
+                        "name": {
+                          "_type": "DV_TEXT",
+                          "value": "Method"
+                        },
+                        "value": {
+                          "_type": "DV_CODED_TEXT",
+                          "value": "Auscultation"
+                        }
+                      }
+                    ]
+                  }
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "occ_provenance": {
+        "source_table": "legacy_bp_reading",
+        "source_record_id": "R001",
+        "source_schema_version": "synthetic-legacy-v1",
+        "contract_id": "occ-synthetic-bp-contract",
+        "contract_version": "1.0.0",
+        "template_id": "occ-synthetic-blood-pressure.v1",
+        "template_version": "1.0.0",
+        "transformation_version": "1.0.0",
+        "recorded_by": "clinician-synthetic-1",
+        "replaces_reading_id": null,
+        "note": "Illustrative composition; not validated against the openEHR Reference Model or a CDR."
+      }
+    },
+    {
+      "_type": "COMPOSITION",
+      "_occ_illustrative": true,
+      "name": {
+        "_type": "DV_TEXT",
+        "value": "Blood pressure (synthetic)"
+      },
+      "archetype_node_id": "openEHR-EHR-COMPOSITION.report.v1",
+      "uid": {
+        "_type": "OBJECT_VERSION_ID",
+        "value": "occ-bp-R003::synthetic:1"
+      },
+      "context": {
+        "start_time": {
+          "_type": "DV_DATE_TIME",
+          "value": "2026-03-01T09:05:00Z"
+        },
+        "setting": {
+          "_type": "DV_CODED_TEXT",
+          "value": "synthetic-primary-care"
+        },
+        "composer": {
+          "_type": "PARTY_IDENTIFIED",
+          "name": "clinician-synthetic-1"
+        }
+      },
+      "content": [
+        {
+          "_type": "OBSERVATION",
+          "name": {
+            "_type": "DV_TEXT",
+            "value": "Blood pressure"
+          },
+          "archetype_node_id": "openEHR-EHR-OBSERVATION.blood_pressure.v2",
+          "data": [
+            {
+              "_type": "HISTORY",
+              "events": [
+                {
+                  "_type": "POINT_EVENT",
+                  "time": {
+                    "_type": "DV_DATE_TIME",
+                    "value": "2026-03-01T09:05:00Z"
+                  },
+                  "data": {
+                    "_type": "ITEM_TREE",
+                    "items": [
+                      {
+                        "_type": "ELEMENT",
+                        "name": {
+                          "_type": "DV_TEXT",
+                          "value": "Systolic"
+                        },
+                        "value": {
+                          "_type": "DV_QUANTITY",
+                          "magnitude": 141.0,
+                          "units": "mm[Hg]"
+                        }
+                      },
+                      {
+                        "_type": "ELEMENT",
+                        "name": {
+                          "_type": "DV_TEXT",
+                          "value": "Diastolic"
+                        },
+                        "value": {
+                          "_type": "DV_QUANTITY",
+                          "magnitude": 90.0,
+                          "units": "mm[Hg]"
+                        }
+                      },
+                      {
+                        "_type": "ELEMENT",
+                        "name": {
+                          "_type": "DV_TEXT",
+                          "value": "Position"
+                        },
+                        "value": {
+                          "_type": "DV_CODED_TEXT",
+                          "value": "Sitting"
+                        }
+                      },
+                      {
+                        "_type": "ELEMENT",
+                        "name": {
+                          "_type": "DV_TEXT",
+                          "value": "Cuff size"
+                        },
+                        "value": {
+                          "_type": "DV_CODED_TEXT",
+                          "value": "Adult"
+                        }
+                      },
+                      {
+                        "_type": "ELEMENT",
+                        "name": {
+                          "_type": "DV_TEXT",
+                          "value": "Method"
+                        },
+                        "value": {
+                          "_type": "DV_CODED_TEXT",
+                          "value": "Auscultation"
+                        }
+                      }
+                    ]
+                  }
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "occ_provenance": {
+        "source_table": "legacy_bp_reading",
+        "source_record_id": "R003",
+        "source_schema_version": "synthetic-legacy-v1",
+        "contract_id": "occ-synthetic-bp-contract",
+        "contract_version": "1.0.0",
+        "template_id": "occ-synthetic-blood-pressure.v1",
+        "template_version": "1.0.0",
+        "transformation_version": "1.0.0",
+        "recorded_by": "clinician-synthetic-1",
+        "replaces_reading_id": null,
+        "note": "Illustrative composition; not validated against the openEHR Reference Model or a CDR."
+      }
+    },
+    {
+      "_type": "COMPOSITION",
+      "_occ_illustrative": true,
+      "name": {
+        "_type": "DV_TEXT",
+        "value": "Blood pressure (synthetic)"
+      },
+      "archetype_node_id": "openEHR-EHR-COMPOSITION.report.v1",
+      "uid": {
+        "_type": "OBJECT_VERSION_ID",
+        "value": "occ-bp-R004::synthetic:1"
+      },
+      "context": {
+        "start_time": {
+          "_type": "DV_DATE_TIME",
+          "value": "2026-03-01T09:05:00Z"
+        },
+        "setting": {
+          "_type": "DV_CODED_TEXT",
+          "value": "synthetic-primary-care"
+        },
+        "composer": {
+          "_type": "PARTY_IDENTIFIED",
+          "name": "clinician-synthetic-1"
+        }
+      },
+      "content": [
+        {
+          "_type": "OBSERVATION",
+          "name": {
+            "_type": "DV_TEXT",
+            "value": "Blood pressure"
+          },
+          "archetype_node_id": "openEHR-EHR-OBSERVATION.blood_pressure.v2",
+          "data": [
+            {
+              "_type": "HISTORY",
+              "events": [
+                {
+                  "_type": "POINT_EVENT",
+                  "time": {
+                    "_type": "DV_DATE_TIME",
+                    "value": "2026-03-01T09:05:00Z"
+                  },
+                  "data": {
+                    "_type": "ITEM_TREE",
+                    "items": [
+                      {
+                        "_type": "ELEMENT",
+                        "name": {
+                          "_type": "DV_TEXT",
+                          "value": "Systolic"
+                        },
+                        "value": {
+                          "_type": "DV_QUANTITY",
+                          "magnitude": 150.0,
+                          "units": "mm[Hg]"
+                        }
+                      },
+                      {
+                        "_type": "ELEMENT",
+                        "name": {
+                          "_type": "DV_TEXT",
+                          "value": "Diastolic"
+                        },
+                        "value": {
+                          "_type": "DV_QUANTITY",
+                          "magnitude": 95.0,
+                          "units": "mm[Hg]"
+                        }
+                      },
+                      {
+                        "_type": "ELEMENT",
+                        "name": {
+                          "_type": "DV_TEXT",
+                          "value": "Position"
+                        },
+                        "value": {
+                          "_type": "DV_CODED_TEXT",
+                          "value": "Sitting"
+                        }
+                      },
+                      {
+                        "_type": "ELEMENT",
+                        "name": {
+                          "_type": "DV_TEXT",
+                          "value": "Cuff size"
+                        },
+                        "value": {
+                          "_type": "DV_CODED_TEXT",
+                          "value": "Adult"
+                        }
+                      },
+                      {
+                        "_type": "ELEMENT",
+                        "name": {
+                          "_type": "DV_TEXT",
+                          "value": "Method"
+                        },
+                        "value": {
+                          "_type": "DV_CODED_TEXT",
+                          "value": "Auscultation"
+                        }
+                      }
+                    ]
+                  }
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "occ_provenance": {
+        "source_table": "legacy_bp_reading",
+        "source_record_id": "R004",
+        "source_schema_version": "synthetic-legacy-v1",
+        "contract_id": "occ-synthetic-bp-contract",
+        "contract_version": "1.0.0",
+        "template_id": "occ-synthetic-blood-pressure.v1",
+        "template_version": "1.0.0",
+        "transformation_version": "1.0.0",
+        "recorded_by": "clinician-synthetic-1",
+        "replaces_reading_id": null,
+        "note": "Illustrative composition; not validated against the openEHR Reference Model or a CDR."
+      }
+    },
+    {
+      "_type": "COMPOSITION",
+      "_occ_illustrative": true,
+      "name": {
+        "_type": "DV_TEXT",
+        "value": "Blood pressure (synthetic)"
+      },
+      "archetype_node_id": "openEHR-EHR-COMPOSITION.report.v1",
+      "uid": {
+        "_type": "OBJECT_VERSION_ID",
+        "value": "occ-bp-R005::synthetic:1"
+      },
+      "context": {
+        "start_time": {
+          "_type": "DV_DATE_TIME",
+          "value": "2026-03-01T09:05:00Z"
+        },
+        "setting": {
+          "_type": "DV_CODED_TEXT",
+          "value": "synthetic-primary-care"
+        },
+        "composer": {
+          "_type": "PARTY_IDENTIFIED",
+          "name": "clinician-synthetic-1"
+        }
+      },
+      "content": [
+        {
+          "_type": "OBSERVATION",
+          "name": {
+            "_type": "DV_TEXT",
+            "value": "Blood pressure"
+          },
+          "archetype_node_id": "openEHR-EHR-OBSERVATION.blood_pressure.v2",
+          "data": [
+            {
+              "_type": "HISTORY",
+              "events": [
+                {
+                  "_type": "POINT_EVENT",
+                  "time": {
+                    "_type": "DV_DATE_TIME",
+                    "value": "2026-03-01T09:05:00Z"
+                  },
+                  "data": {
+                    "_type": "ITEM_TREE",
+                    "items": [
+                      {
+                        "_type": "ELEMENT",
+                        "name": {
+                          "_type": "DV_TEXT",
+                          "value": "Systolic"
+                        },
+                        "value": {
+                          "_type": "DV_QUANTITY",
+                          "magnitude": 128.0,
+                          "units": "mm[Hg]"
+                        }
+                      },
+                      {
+                        "_type": "ELEMENT",
+                        "name": {
+                          "_type": "DV_TEXT",
+                          "value": "Diastolic"
+                        },
+                        "value": {
+                          "_type": "DV_QUANTITY",
+                          "magnitude": 82.0,
+                          "units": "mm[Hg]"
+                        }
+                      },
+                      {
+                        "_type": "ELEMENT",
+                        "name": {
+                          "_type": "DV_TEXT",
+                          "value": "Position"
+                        },
+                        "value": {
+                          "_type": "DV_CODED_TEXT",
+                          "value": "Sitting"
+                        }
+                      },
+                      {
+                        "_type": "ELEMENT",
+                        "name": {
+                          "_type": "DV_TEXT",
+                          "value": "Cuff size"
+                        },
+                        "value": {
+                          "_type": "DV_CODED_TEXT",
+                          "value": "Adult"
+                        }
+                      },
+                      {
+                        "_type": "ELEMENT",
+                        "name": {
+                          "_type": "DV_TEXT",
+                          "value": "Method"
+                        },
+                        "value": {
+                          "_type": "DV_CODED_TEXT",
+                          "value": "Auscultation"
+                        }
+                      }
+                    ]
+                  }
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "occ_provenance": {
+        "source_table": "legacy_bp_reading",
+        "source_record_id": "R005",
+        "source_schema_version": "synthetic-legacy-v1",
+        "contract_id": "occ-synthetic-bp-contract",
+        "contract_version": "1.0.0",
+        "template_id": "occ-synthetic-blood-pressure.v1",
+        "template_version": "1.0.0",
+        "transformation_version": "1.0.0",
+        "recorded_by": "clinician-synthetic-1",
+        "replaces_reading_id": null,
+        "note": "Illustrative composition; not validated against the openEHR Reference Model or a CDR."
+      }
+    },
+    {
+      "_type": "COMPOSITION",
+      "_occ_illustrative": true,
+      "name": {
+        "_type": "DV_TEXT",
+        "value": "Blood pressure (synthetic)"
+      },
+      "archetype_node_id": "openEHR-EHR-COMPOSITION.report.v1",
+      "uid": {
+        "_type": "OBJECT_VERSION_ID",
+        "value": "occ-bp-R006::synthetic:1"
+      },
+      "context": {
+        "start_time": {
+          "_type": "DV_DATE_TIME",
+          "value": "2026-03-01T09:05:00Z"
+        },
+        "setting": {
+          "_type": "DV_CODED_TEXT",
+          "value": "synthetic-primary-care"
+        },
+        "composer": {
+          "_type": "PARTY_IDENTIFIED",
+          "name": "clinician-synthetic-1"
+        }
+      },
+      "content": [
+        {
+          "_type": "OBSERVATION",
+          "name": {
+            "_type": "DV_TEXT",
+            "value": "Blood pressure"
+          },
+          "archetype_node_id": "openEHR-EHR-OBSERVATION.blood_pressure.v2",
+          "data": [
+            {
+              "_type": "HISTORY",
+              "events": [
+                {
+                  "_type": "POINT_EVENT",
+                  "time": {
+                    "_type": "DV_DATE_TIME",
+                    "value": "2026-03-01T09:05:00Z"
+                  },
+                  "data": {
+                    "_type": "ITEM_TREE",
+                    "items": [
+                      {
+                        "_type": "ELEMENT",
+                        "name": {
+                          "_type": "DV_TEXT",
+                          "value": "Systolic"
+                        },
+                        "value": {
+                          "_type": "DV_QUANTITY",
+                          "magnitude": 120.0,
+                          "units": "mm[Hg]"
+                        }
+                      },
+                      {
+                        "_type": "ELEMENT",
+                        "name": {
+                          "_type": "DV_TEXT",
+                          "value": "Diastolic"
+                        },
+                        "value": {
+                          "_type": "DV_QUANTITY",
+                          "magnitude": 78.0,
+                          "units": "mm[Hg]"
+                        }
+                      },
+                      {
+                        "_type": "ELEMENT",
+                        "name": {
+                          "_type": "DV_TEXT",
+                          "value": "Position"
+                        },
+                        "value": null
+                      },
+                      {
+                        "_type": "ELEMENT",
+                        "name": {
+                          "_type": "DV_TEXT",
+                          "value": "Cuff size"
+                        },
+                        "value": null
+                      },
+                      {
+                        "_type": "ELEMENT",
+                        "name": {
+                          "_type": "DV_TEXT",
+                          "value": "Method"
+                        },
+                        "value": null
+                      }
+                    ]
+                  }
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "occ_provenance": {
+        "source_table": "legacy_bp_reading",
+        "source_record_id": "R006",
+        "source_schema_version": "synthetic-legacy-v1",
+        "contract_id": "occ-synthetic-bp-contract",
+        "contract_version": "1.0.0",
+        "template_id": "occ-synthetic-blood-pressure.v1",
+        "template_version": "1.0.0",
+        "transformation_version": "1.0.0",
+        "recorded_by": "clinician-synthetic-1",
+        "replaces_reading_id": null,
+        "note": "Illustrative composition; not validated against the openEHR Reference Model or a CDR."
+      }
+    },
+    {
+      "_type": "COMPOSITION",
+      "_occ_illustrative": true,
+      "name": {
+        "_type": "DV_TEXT",
+        "value": "Blood pressure (synthetic)"
+      },
+      "archetype_node_id": "openEHR-EHR-COMPOSITION.report.v1",
+      "uid": {
+        "_type": "OBJECT_VERSION_ID",
+        "value": "occ-bp-R009::synthetic:1"
+      },
+      "context": {
+        "start_time": {
+          "_type": "DV_DATE_TIME",
+          "value": "2026-03-01T09:05:00Z"
+        },
+        "setting": {
+          "_type": "DV_CODED_TEXT",
+          "value": "synthetic-primary-care"
+        },
+        "composer": {
+          "_type": "PARTY_IDENTIFIED",
+          "name": "clinician-synthetic-1"
+        }
+      },
+      "content": [
+        {
+          "_type": "OBSERVATION",
+          "name": {
+            "_type": "DV_TEXT",
+            "value": "Blood pressure"
+          },
+          "archetype_node_id": "openEHR-EHR-OBSERVATION.blood_pressure.v2",
+          "data": [
+            {
+              "_type": "HISTORY",
+              "events": [
+                {
+                  "_type": "POINT_EVENT",
+                  "time": {
+                    "_type": "DV_DATE_TIME",
+                    "value": "2026-03-01T09:05:00Z"
+                  },
+                  "data": {
+                    "_type": "ITEM_TREE",
+                    "items": [
+                      {
+                        "_type": "ELEMENT",
+                        "name": {
+                          "_type": "DV_TEXT",
+                          "value": "Systolic"
+                        },
+                        "value": {
+                          "_type": "DV_QUANTITY",
+                          "magnitude": 150.0,
+                          "units": "mm[Hg]"
+                        }
+                      },
+                      {
+                        "_type": "ELEMENT",
+                        "name": {
+                          "_type": "DV_TEXT",
+                          "value": "Diastolic"
+                        },
+                        "value": {
+                          "_type": "DV_QUANTITY",
+                          "magnitude": 95.0,
+                          "units": "mm[Hg]"
+                        }
+                      },
+                      {
+                        "_type": "ELEMENT",
+                        "name": {
+                          "_type": "DV_TEXT",
+                          "value": "Position"
+                        },
+                        "value": {
+                          "_type": "DV_CODED_TEXT",
+                          "value": "Sitting"
+                        }
+                      },
+                      {
+                        "_type": "ELEMENT",
+                        "name": {
+                          "_type": "DV_TEXT",
+                          "value": "Cuff size"
+                        },
+                        "value": {
+                          "_type": "DV_CODED_TEXT",
+                          "value": "Adult"
+                        }
+                      },
+                      {
+                        "_type": "ELEMENT",
+                        "name": {
+                          "_type": "DV_TEXT",
+                          "value": "Method"
+                        },
+                        "value": {
+                          "_type": "DV_CODED_TEXT",
+                          "value": "Auscultation"
+                        }
+                      }
+                    ]
+                  }
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "occ_provenance": {
+        "source_table": "legacy_bp_reading",
+        "source_record_id": "R009",
+        "source_schema_version": "synthetic-legacy-v1",
+        "contract_id": "occ-synthetic-bp-contract",
+        "contract_version": "1.0.0",
+        "template_id": "occ-synthetic-blood-pressure.v1",
+        "template_version": "1.0.0",
+        "transformation_version": "1.0.0",
+        "recorded_by": "clinician-synthetic-1",
+        "replaces_reading_id": null,
+        "note": "Illustrative composition; not validated against the openEHR Reference Model or a CDR."
+      }
+    },
+    {
+      "_type": "COMPOSITION",
+      "_occ_illustrative": true,
+      "name": {
+        "_type": "DV_TEXT",
+        "value": "Blood pressure (synthetic)"
+      },
+      "archetype_node_id": "openEHR-EHR-COMPOSITION.report.v1",
+      "uid": {
+        "_type": "OBJECT_VERSION_ID",
+        "value": "occ-bp-R009C::synthetic:1"
+      },
+      "context": {
+        "start_time": {
+          "_type": "DV_DATE_TIME",
+          "value": "2026-03-02T10:00:00Z"
+        },
+        "setting": {
+          "_type": "DV_CODED_TEXT",
+          "value": "synthetic-primary-care"
+        },
+        "composer": {
+          "_type": "PARTY_IDENTIFIED",
+          "name": "clinician-synthetic-1"
+        }
+      },
+      "content": [
+        {
+          "_type": "OBSERVATION",
+          "name": {
+            "_type": "DV_TEXT",
+            "value": "Blood pressure"
+          },
+          "archetype_node_id": "openEHR-EHR-OBSERVATION.blood_pressure.v2",
+          "data": [
+            {
+              "_type": "HISTORY",
+              "events": [
+                {
+                  "_type": "POINT_EVENT",
+                  "time": {
+                    "_type": "DV_DATE_TIME",
+                    "value": "2026-03-02T10:00:00Z"
+                  },
+                  "data": {
+                    "_type": "ITEM_TREE",
+                    "items": [
+                      {
+                        "_type": "ELEMENT",
+                        "name": {
+                          "_type": "DV_TEXT",
+                          "value": "Systolic"
+                        },
+                        "value": {
+                          "_type": "DV_QUANTITY",
+                          "magnitude": 134.0,
+                          "units": "mm[Hg]"
+                        }
+                      },
+                      {
+                        "_type": "ELEMENT",
+                        "name": {
+                          "_type": "DV_TEXT",
+                          "value": "Diastolic"
+                        },
+                        "value": {
+                          "_type": "DV_QUANTITY",
+                          "magnitude": 84.0,
+                          "units": "mm[Hg]"
+                        }
+                      },
+                      {
+                        "_type": "ELEMENT",
+                        "name": {
+                          "_type": "DV_TEXT",
+                          "value": "Position"
+                        },
+                        "value": {
+                          "_type": "DV_CODED_TEXT",
+                          "value": "Sitting"
+                        }
+                      },
+                      {
+                        "_type": "ELEMENT",
+                        "name": {
+                          "_type": "DV_TEXT",
+                          "value": "Cuff size"
+                        },
+                        "value": {
+                          "_type": "DV_CODED_TEXT",
+                          "value": "Adult"
+                        }
+                      },
+                      {
+                        "_type": "ELEMENT",
+                        "name": {
+                          "_type": "DV_TEXT",
+                          "value": "Method"
+                        },
+                        "value": {
+                          "_type": "DV_CODED_TEXT",
+                          "value": "Auscultation"
+                        }
+                      }
+                    ]
+                  }
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "occ_provenance": {
+        "source_table": "legacy_bp_reading",
+        "source_record_id": "R009C",
+        "source_schema_version": "synthetic-legacy-v1",
+        "contract_id": "occ-synthetic-bp-contract",
+        "contract_version": "1.0.0",
+        "template_id": "occ-synthetic-blood-pressure.v1",
+        "template_version": "1.0.0",
+        "transformation_version": "1.0.0",
+        "recorded_by": "clinician-synthetic-1",
+        "replaces_reading_id": "R009",
+        "note": "Illustrative composition; not validated against the openEHR Reference Model or a CDR."
+      }
+    },
+    {
+      "_type": "COMPOSITION",
+      "_occ_illustrative": true,
+      "name": {
+        "_type": "DV_TEXT",
+        "value": "Blood pressure (synthetic)"
+      },
+      "archetype_node_id": "openEHR-EHR-COMPOSITION.report.v1",
+      "uid": {
+        "_type": "OBJECT_VERSION_ID",
+        "value": "occ-bp-R010A::synthetic:1"
+      },
+      "context": {
+        "start_time": {
+          "_type": "DV_DATE_TIME",
+          "value": "2026-03-03T08:00:00Z"
+        },
+        "setting": {
+          "_type": "DV_CODED_TEXT",
+          "value": "synthetic-primary-care"
+        },
+        "composer": {
+          "_type": "PARTY_IDENTIFIED",
+          "name": "clinician-synthetic-1"
+        }
+      },
+      "content": [
+        {
+          "_type": "OBSERVATION",
+          "name": {
+            "_type": "DV_TEXT",
+            "value": "Blood pressure"
+          },
+          "archetype_node_id": "openEHR-EHR-OBSERVATION.blood_pressure.v2",
+          "data": [
+            {
+              "_type": "HISTORY",
+              "events": [
+                {
+                  "_type": "POINT_EVENT",
+                  "time": {
+                    "_type": "DV_DATE_TIME",
+                    "value": "2026-03-03T08:00:00Z"
+                  },
+                  "data": {
+                    "_type": "ITEM_TREE",
+                    "items": [
+                      {
+                        "_type": "ELEMENT",
+                        "name": {
+                          "_type": "DV_TEXT",
+                          "value": "Systolic"
+                        },
+                        "value": {
+                          "_type": "DV_QUANTITY",
+                          "magnitude": 132.0,
+                          "units": "mm[Hg]"
+                        }
+                      },
+                      {
+                        "_type": "ELEMENT",
+                        "name": {
+                          "_type": "DV_TEXT",
+                          "value": "Diastolic"
+                        },
+                        "value": {
+                          "_type": "DV_QUANTITY",
+                          "magnitude": 84.0,
+                          "units": "mm[Hg]"
+                        }
+                      },
+                      {
+                        "_type": "ELEMENT",
+                        "name": {
+                          "_type": "DV_TEXT",
+                          "value": "Position"
+                        },
+                        "value": {
+                          "_type": "DV_CODED_TEXT",
+                          "value": "Sitting"
+                        }
+                      },
+                      {
+                        "_type": "ELEMENT",
+                        "name": {
+                          "_type": "DV_TEXT",
+                          "value": "Cuff size"
+                        },
+                        "value": {
+                          "_type": "DV_CODED_TEXT",
+                          "value": "Adult"
+                        }
+                      },
+                      {
+                        "_type": "ELEMENT",
+                        "name": {
+                          "_type": "DV_TEXT",
+                          "value": "Method"
+                        },
+                        "value": {
+                          "_type": "DV_CODED_TEXT",
+                          "value": "Auscultation"
+                        }
+                      }
+                    ]
+                  }
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "occ_provenance": {
+        "source_table": "legacy_bp_reading",
+        "source_record_id": "R010A",
+        "source_schema_version": "synthetic-legacy-v1",
+        "contract_id": "occ-synthetic-bp-contract",
+        "contract_version": "1.0.0",
+        "template_id": "occ-synthetic-blood-pressure.v1",
+        "template_version": "1.0.0",
+        "transformation_version": "1.0.0",
+        "recorded_by": "clinician-synthetic-1",
+        "replaces_reading_id": null,
+        "note": "Illustrative composition; not validated against the openEHR Reference Model or a CDR."
+      }
+    },
+    {
+      "_type": "COMPOSITION",
+      "_occ_illustrative": true,
+      "name": {
+        "_type": "DV_TEXT",
+        "value": "Blood pressure (synthetic)"
+      },
+      "archetype_node_id": "openEHR-EHR-COMPOSITION.report.v1",
+      "uid": {
+        "_type": "OBJECT_VERSION_ID",
+        "value": "occ-bp-R010B::synthetic:1"
+      },
+      "context": {
+        "start_time": {
+          "_type": "DV_DATE_TIME",
+          "value": "2026-03-03T08:05:00Z"
+        },
+        "setting": {
+          "_type": "DV_CODED_TEXT",
+          "value": "synthetic-primary-care"
+        },
+        "composer": {
+          "_type": "PARTY_IDENTIFIED",
+          "name": "clinician-synthetic-1"
+        }
+      },
+      "content": [
+        {
+          "_type": "OBSERVATION",
+          "name": {
+            "_type": "DV_TEXT",
+            "value": "Blood pressure"
+          },
+          "archetype_node_id": "openEHR-EHR-OBSERVATION.blood_pressure.v2",
+          "data": [
+            {
+              "_type": "HISTORY",
+              "events": [
+                {
+                  "_type": "POINT_EVENT",
+                  "time": {
+                    "_type": "DV_DATE_TIME",
+                    "value": "2026-03-03T08:05:00Z"
+                  },
+                  "data": {
+                    "_type": "ITEM_TREE",
+                    "items": [
+                      {
+                        "_type": "ELEMENT",
+                        "name": {
+                          "_type": "DV_TEXT",
+                          "value": "Systolic"
+                        },
+                        "value": {
+                          "_type": "DV_QUANTITY",
+                          "magnitude": 136.0,
+                          "units": "mm[Hg]"
+                        }
+                      },
+                      {
+                        "_type": "ELEMENT",
+                        "name": {
+                          "_type": "DV_TEXT",
+                          "value": "Diastolic"
+                        },
+                        "value": {
+                          "_type": "DV_QUANTITY",
+                          "magnitude": 88.0,
+                          "units": "mm[Hg]"
+                        }
+                      },
+                      {
+                        "_type": "ELEMENT",
+                        "name": {
+                          "_type": "DV_TEXT",
+                          "value": "Position"
+                        },
+                        "value": {
+                          "_type": "DV_CODED_TEXT",
+                          "value": "Sitting"
+                        }
+                      },
+                      {
+                        "_type": "ELEMENT",
+                        "name": {
+                          "_type": "DV_TEXT",
+                          "value": "Cuff size"
+                        },
+                        "value": {
+                          "_type": "DV_CODED_TEXT",
+                          "value": "Adult"
+                        }
+                      },
+                      {
+                        "_type": "ELEMENT",
+                        "name": {
+                          "_type": "DV_TEXT",
+                          "value": "Method"
+                        },
+                        "value": {
+                          "_type": "DV_CODED_TEXT",
+                          "value": "Auscultation"
+                        }
+                      }
+                    ]
+                  }
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "occ_provenance": {
+        "source_table": "legacy_bp_reading",
+        "source_record_id": "R010B",
+        "source_schema_version": "synthetic-legacy-v1",
+        "contract_id": "occ-synthetic-bp-contract",
+        "contract_version": "1.0.0",
+        "template_id": "occ-synthetic-blood-pressure.v1",
+        "template_version": "1.0.0",
+        "transformation_version": "1.0.0",
+        "recorded_by": "clinician-synthetic-1",
+        "replaces_reading_id": null,
+        "note": "Illustrative composition; not validated against the openEHR Reference Model or a CDR."
+      }
+    }
+  ]
+}

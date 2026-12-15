@@ -20,7 +20,7 @@ RETRIEVAL = {'read', 'abstract-only', 'blocked', 'not-attempted'}
 KINDS = {'clinical-data-repository', 'fhir-server', 'terminology-service', 'identity-provider',
          'authorization-engine', 'application', 'server', 'library', 'adapter', 'tooling',
          'workflow-engine', 'ai-runtime', 'registry', 'analysis-tool', 'infrastructure',
-         'clinical-modelling-asset', 'specification-resource'}
+         'clinical-modelling-asset', 'specification-resource', 'educational-reference'}
 ID = re.compile(r'^[a-z0-9][a-z0-9-]*$')
 URL = re.compile(r'^https?://')
 DOI = re.compile(r'^10\.[0-9]{4,9}/\S+$')
@@ -217,6 +217,13 @@ def validate():
         for i in s.get('implementations', []):
             if i['block_id'] not in block_ids: errors.append(f'{s["id"]}: implementation block missing {i["block_id"]}')
             if i.get('coverage') is None: errors.append(f'{s["id"]}: coverage missing')
+        migration = s.get('migration')
+        if migration:
+            if migration.get('maturity') not in {'established-infrastructure','mature-specialist','developing','experimental','educational','archived','unknown'}:
+                errors.append(f'{s["id"]}: bad migration maturity {migration.get("maturity")!r}')
+            if not migration.get('role'): errors.append(f'{s["id"]}: migration without role')
+            if not migration.get('maturity_basis'): errors.append(f'{s["id"]}: migration without maturity_basis')
+            if not migration.get('evidence_date'): errors.append(f'{s["id"]}: migration without evidence_date')
         if lic.get('classification') in ('open-core', 'source-available') and not lic.get('limitations'):
             errors.append(f'{s["id"]}: restricted licence needs a limitation note')
 
@@ -299,6 +306,14 @@ def validate():
             if b not in block_ids: errors.append(f'gap {g["id"]}: block missing {b}')
         for sid in g.get('software_ids', []):
             if sid not in sw_ids: errors.append(f'gap {g["id"]}: software missing {sid}')
+        mig = g.get('migration') or {}
+        for rid in mig.get('research_question_ids', []):
+            if rid not in {'RQ%02d' % n for n in range(1, 13)}:
+                errors.append(f'gap {g["id"]}: research question missing {rid}')
+        if mig and not mig.get('extension'):
+            errors.append(f'gap {g["id"]}: migration extension without description')
+        if mig and not mig.get('evidence_requirements'):
+            errors.append(f'gap {g["id"]}: migration extension without evidence_requirements')
 
     health = load('software-health.json').get('items', [])
     health_ids = set()
@@ -373,6 +388,45 @@ def validate():
     gap_ids = {g['id'] for g in gaps.get('items', [])}
     research_errors, research_warnings = validate_research_records(research, block_ids, req_ids, gap_ids)
     errors.extend(research_errors)
+
+    transitions = load('transitions.json')
+    tx_patterns = transitions.get('patterns', [])
+    tx_ids = [p.get('id') for p in tx_patterns]
+    if len(tx_ids) != len(set(tx_ids)):
+        errors.append('transitions: duplicate pattern id')
+    tx_id_set = set(tx_ids)
+    for p in tx_patterns:
+        for rid in p.get('research_question_ids', []):
+            if rid not in {r.get('id') for r in transitions.get('research_questions', [])}:
+                errors.append(f'transition {p.get("id")}: research question missing {rid}')
+        for bid in p.get('building_blocks', []):
+            if bid not in block_ids: errors.append(f'transition {p.get("id")}: block missing {bid}')
+        for cs in p.get('candidate_software', []):
+            if cs.get('software_id') not in sw_ids:
+                errors.append(f'transition {p.get("id")}: software missing {cs.get("software_id")}')
+        for pkg in p.get('procurement_packages', []):
+            if pkg not in {x.get('id') for x in transitions.get('procurement_packages', [])}:
+                errors.append(f'transition {p.get("id")}: procurement package missing {pkg}')
+        if not p.get('references') or not all(URL.match(x.get('url', '')) for x in p['references']):
+            errors.append(f'transition {p.get("id")}: bad references')
+    for condition in transitions.get('starting_conditions', []):
+        for pid in condition.get('candidate_patterns', []):
+            if pid not in tx_id_set:
+                errors.append(f'starting condition {condition.get("id")}: pattern missing {pid}')
+    for rule in transitions.get('planner_rules', []):
+        for pid in rule.get('suggest', []):
+            if pid not in tx_id_set:
+                errors.append(f'planner rule {rule.get("id")}: pattern missing {pid}')
+    tx_gap_ids = {g['id'] for g in gaps.get('items', [])}
+    for rq in transitions.get('research_questions', []):
+        for gid in rq.get('gap_ids', []):
+            if gid not in tx_gap_ids: errors.append(f'research question {rq.get("id")}: gap missing {gid}')
+        for sid in rq.get('upstream_projects', []):
+            if sid not in sw_ids: errors.append(f'research question {rq.get("id")}: software missing {sid}')
+    for g in gaps.get('items', []):
+        for rid in (g.get('migration') or {}).get('research_question_ids', []):
+            if rid not in {r.get('id') for r in transitions.get('research_questions', [])}:
+                errors.append(f'gap {g["id"]}: research question not in transitions {rid}')
 
     exported = load('catalogue.json')
     if [b['id'] for b in exported.get('blocks', [])] != [b['id'] for b in blocks]:

@@ -49,6 +49,45 @@ Do not accept a catalogue listing, a logo or a self-assessment as a substitute f
    depends on; avoid permanent OCC-specific forks.
 10. **Operational transparency.** Monitoring, incident reporting, backup and recovery evidence,
     including a tested restore.
+11. **Migration asset rights.** Perpetual rights to reuse and modify models, mappings, data contracts,
+    transformation scripts, synthetic fixtures, tests, deployment documentation and recovery
+    procedures; defined ownership of derivative works and upstream contribution expectations.
+12. **Reversible transition.** A tested rollback or fallback route where technically and clinically
+    feasible, with named clinical authority and exit criteria.
+
+
+## Modular transition procurement packages
+
+Extend the capability lots above with transition-specific packages. They can be combined or
+separated according to market capacity and integration risk. Full package definitions, acceptance
+criteria, evidence, ownership, documentation, security, accessibility, supplier-exit and upstream
+contribution expectations are in `data/transitions.json` and rendered on `adoption.html`.
+
+| Package | Primary deliverables |
+| --- | --- |
+| Legacy infrastructure discovery | Schema, interface and data-flow inventory; unknowns and risks register |
+| Data access and extraction | Read-only access design; extraction pipeline; audit documentation |
+| Clinical modelling | Reviewed templates, terminology bindings and mapping loss |
+| Terminology mapping | Reviewed crosswalks, direction and loss records; licence register |
+| Data contract development | Versioned machine-readable contracts and executable rules |
+| Transformation and validation | Transformation code, validation reports, quarantine handling |
+| Standards-based interfaces | Versioned interfaces, mapping loss declaration, authorization design |
+| Accessible application modernization | Accessible components and manual accessibility evidence |
+| Repository migration | Pinned profile, full-history tests, rollback procedure |
+| Historical archival | Preserved record package, retrieval design, retention plan |
+| Clinical reconciliation | Reconciliation method, clinical review, correction and escalation |
+| Workforce development | Training, competency and local support model |
+| Shared maintenance | Funded maintenance, named maintainers, succession plan |
+
+Require the institution to retain sufficient rights to reuse clinical models, mappings, data
+contracts, transformation scripts, synthetic fixtures, tests, deployment documentation and recovery
+procedures. Do not require publication of confidential patient information, proprietary schemas that
+cannot lawfully be disclosed, or sensitive operational details.
+
+Migration contracts should make clinical authority explicit throughout coexistence and should not
+imply that structural validation proves clinical correctness. Preserve the existing requirements and
+evidence rules above; the additional packages are modular additions, not a replacement procurement
+framework.
 
 ## Evaluation design
 

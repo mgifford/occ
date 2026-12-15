@@ -12,7 +12,28 @@
       ],
       "why": "Clinical teams should be able to adapt their tools without hiring a new application developer for every change.",
       "deliverable": "A versioned configuration package for templates, accessible forms, queries, workflow, translations and validation evidence; import/export in two runtimes.",
-      "proof": "Two teams configure different views against the same clinical model and can transfer one package without data loss."
+      "proof": "Two teams configure different views against the same clinical model and can transfer one package without data loss.",
+      "migration": {
+        "extension": "Incremental interface replacement and assess reusable interface components such as Medblocks UI without treating them as a maintained product.",
+        "research_question_ids": [
+          "RQ09"
+        ],
+        "evidence_requirements": [
+          "Accessible interface test before replacing an existing channel",
+          "Provenance and authority shown for each component",
+          "Rollback to the previous interface",
+          "Maintenance and release evidence for candidate components"
+        ],
+        "limitations": [
+          "Component accessibility at composition boundaries is untested",
+          "No OCC assessment of Medblocks UI exists",
+          "A component library is not a complete clinical workspace"
+        ],
+        "upstream_projects": [
+          "medblocks-ui",
+          "medblocks-smart-on-fhir"
+        ]
+      }
     },
     {
       "id": "G02",
@@ -23,7 +44,33 @@
       ],
       "why": "Repository products must be replaceable without replacing the required openEHR information architecture or losing clinical meaning, provenance or history.",
       "deliverable": "Pinned openEHR profile, synthetic fixtures, common query suite, documented migration/rollback procedure and independent test runner.",
-      "proof": "A second repository serves the required clinical workflow with preserved identifiers, versions and provenance."
+      "proof": "A second repository serves the required clinical workflow with preserved identifiers, versions and provenance.",
+      "migration": {
+        "extension": "Legacy SQL-to-openEHR migration, including full-history fidelity and repository substitution; do not confuse contract validation with a clinical data repository.",
+        "research_question_ids": [
+          "RQ02",
+          "RQ04",
+          "RQ08"
+        ],
+        "evidence_requirements": [
+          "Source schema profiling without patient-identifiable output",
+          "Pinned template and contract versions",
+          "Export, import and reconciliation results",
+          "Historical record retrieval test",
+          "Rollback and recovery evidence"
+        ],
+        "limitations": [
+          "openEHR on SQL is under development and not a formally adopted openEHR standard",
+          "Relational validation does not provide CDR versioning, audit, contributions, access control or repository APIs",
+          "Arbitrary legacy schemas need explicit clinical mapping"
+        ],
+        "upstream_projects": [
+          "openehr-on-sql",
+          "data-contract-cli",
+          "dlt",
+          "ehrbase"
+        ]
+      }
     },
     {
       "id": "G03",
@@ -36,7 +83,35 @@
       ],
       "why": "FHIR exchange and SNOMED CT terminology must complement the authoritative openEHR record. Mapping is not automatic equivalence.",
       "deliverable": "Clinically governed mappings between openEHR, FHIR, SNOMED CT, classifications and aggregate indicators, with explicit loss, provenance, reviewer, approval and a shared place to publish non-restricted mappings.",
-      "proof": "Blood pressure, observations and referrals retain required meaning across approved exchange profiles."
+      "proof": "Blood pressure, observations and referrals retain required meaning across approved exchange profiles.",
+      "migration": {
+        "extension": "Executable data contracts and legacy schema mapping, preserving mapping direction, loss and provenance.",
+        "research_question_ids": [
+          "RQ01",
+          "RQ02",
+          "RQ03",
+          "RQ11"
+        ],
+        "evidence_requirements": [
+          "Reviewed mapping with loss and reviewers",
+          "Executable contract validation",
+          "Reconciliation of accepted, rejected, transformed and quarantined records",
+          "Terminology licence review"
+        ],
+        "limitations": [
+          "Structural validation is not clinical correctness",
+          "Automated terminology suggestions require human review",
+          "ODCS compatibility and generated contracts require version pinning"
+        ],
+        "upstream_projects": [
+          "openehr-on-sql",
+          "open-data-contract-standard",
+          "data-contract-cli",
+          "ohdsi-whiterabbit",
+          "ohdsi-usagi",
+          "openfhir"
+        ]
+      }
     },
     {
       "id": "G04",
@@ -49,7 +124,29 @@
       ],
       "why": "Data residency and identity login alone do not establish purpose-specific permission or collective authority.",
       "deliverable": "Cross-domain trust agreements, local policy enforcement, identifier matching, auditable decisions and emergency procedures.",
-      "proof": "Two independently governed services allow a justified referral and deny unapproved access; neither gains unrestricted access."
+      "proof": "Two independently governed services allow a justified referral and deny unapproved access; neither gains unrestricted access.",
+      "migration": {
+        "extension": "Clinical authority during coexistence, identifier reconciliation and explicit transfer approval.",
+        "research_question_ids": [
+          "RQ06",
+          "RQ07"
+        ],
+        "evidence_requirements": [
+          "Named authoritative system by clinical domain",
+          "Transfer approval record",
+          "Duplicate and unmatched identifier handling",
+          "Audit trail of which system acted",
+          "Fallback procedure"
+        ],
+        "limitations": [
+          "Legal and professional accountability cannot be tested with synthetic data",
+          "Identity rules vary by jurisdiction",
+          "Shared authority may require new governance agreements"
+        ],
+        "upstream_projects": [
+          "openhim"
+        ]
+      }
     },
     {
       "id": "G05",
@@ -62,7 +159,28 @@
       ],
       "why": "Clinical staff and patients must be able to participate in their own language and with assistive technology.",
       "deliverable": "WCAG 2.2 AA target, ATAG-informed authoring, localized strings, reviewed terminology and human evaluation in relevant languages.",
-      "proof": "Disabled users and clinical reviewers complete representative authoring and care workflows in at least two languages."
+      "proof": "Disabled users and clinical reviewers complete representative authoring and care workflows in at least two languages.",
+      "migration": {
+        "extension": "Accessibility preservation during migration, including accessible fallback channels and manual test evidence.",
+        "research_question_ids": [
+          "RQ09"
+        ],
+        "evidence_requirements": [
+          "Automated and manual accessibility evidence",
+          "Keyboard and screen-reader task completion",
+          "Forced-colours, reduced-motion and theme checks",
+          "No regression during coexistence"
+        ],
+        "limitations": [
+          "Automated scans cannot establish WCAG conformance",
+          "Disabled user participation requires funding and time",
+          "No OCC manual assistive-technology review has been completed"
+        ],
+        "upstream_projects": [
+          "medblocks-ui",
+          "medblocks-smart-on-fhir"
+        ]
+      }
     },
     {
       "id": "G06",
@@ -74,7 +192,29 @@
       ],
       "why": "Remote communities cannot depend on uninterrupted network connectivity or a single national identity service.",
       "deliverable": "Local identity, encrypted offline capture, conflict resolution and recovery profiles co-designed with a participating community.",
-      "proof": "A synthetic home visit survives interruption, duplicate submissions and a controlled merge without silent loss."
+      "proof": "A synthetic home visit survives interruption, duplicate submissions and a controlled merge without silent loss.",
+      "migration": {
+        "extension": "Synchronization, conflict handling and recovery during offline and community care transitions.",
+        "research_question_ids": [
+          "RQ05"
+        ],
+        "evidence_requirements": [
+          "Interruption and replay tests",
+          "Duplicate and out-of-order event handling",
+          "Conflict resolution with human review",
+          "Recovery procedure and measured delay"
+        ],
+        "limitations": [
+          "Small synthetic experiments do not establish production consistency",
+          "medblocks sync service licence and maintenance are unverified",
+          "Operational cost of running synchronization is not measured"
+        ],
+        "upstream_projects": [
+          "medblocks-sync-service",
+          "debezium",
+          "openhim"
+        ]
+      }
     },
     {
       "id": "G07",
@@ -89,7 +229,31 @@
       ],
       "why": "Procurement must distinguish self-claims, interface tests, independent clinical review and production evidence.",
       "deliverable": "Versioned requirement IDs, test cases, signed or integrity-checked result bundles, documented limitations and supplier exit tests.",
-      "proof": "A second team reproduces results and identifies incompatible versions; no generic certification claims."
+      "proof": "A second team reproduces results and identifies incompatible versions; no generic certification claims.",
+      "migration": {
+        "extension": "Migration fidelity and reconciliation evidence, including clear evidence states and independent review.",
+        "research_question_ids": [
+          "RQ02",
+          "RQ03",
+          "RQ10"
+        ],
+        "evidence_requirements": [
+          "Versioned requirement IDs and fixtures",
+          "Reconciliation report with preserved, transformed, lost and unsupported fields",
+          "Independent reproduction",
+          "Clinical review separate from structural validation"
+        ],
+        "limitations": [
+          "No OCC migration assessment has been independently reproduced",
+          "Clinical correctness requires named clinical reviewers",
+          "Coexistence cost is not yet measured"
+        ],
+        "upstream_projects": [
+          "data-contract-cli",
+          "synthea",
+          "openehr-on-sql"
+        ]
+      }
     },
     {
       "id": "G08",
@@ -114,7 +278,30 @@
       ],
       "why": "Choice is not practical if the institution cannot finance integration, oversee safety or change supplier.",
       "deliverable": "Public architecture ownership, modular contract lots, funded upstream contribution, readiness gates and quarterly vendor evidence reviews.",
-      "proof": "Independent qualified staff can reproduce deployment, maintain assets and execute a contractual exit exercise."
+      "proof": "Independent qualified staff can reproduce deployment, maintain assets and execute a contractual exit exercise.",
+      "migration": {
+        "extension": "Migration readiness, local technical capacity, supplier exit rights and the cost of coexistence.",
+        "research_question_ids": [
+          "RQ10",
+          "RQ11",
+          "RQ12"
+        ],
+        "evidence_requirements": [
+          "Tested export, rollback and exit exercise",
+          "Named local operational roles",
+          "Measured or clearly labelled estimated coexistence costs",
+          "Retained rights to models, mappings, contracts, scripts and fixtures",
+          "Funded maintenance and succession"
+        ],
+        "limitations": [
+          "Readiness varies by clinical domain and should not be reduced to a single score",
+          "Existing contracts may not be renegotiable",
+          "Small experiments cannot estimate institutional-scale cost"
+        ],
+        "upstream_projects": [
+          "open-data-contract-standard"
+        ]
+      }
     },
     {
       "id": "G10",
@@ -140,7 +327,30 @@
       ],
       "why": "Open-source terminology servers do not confer SNOMED CT content rights. GPS exposes identifiers and names but not relationships or hierarchies; national editions, translations and licensing fees differ by territory and change over time.",
       "deliverable": "A jurisdiction-specific terminology plan covering edition and territory, licensed access, GPS limits, approved value sets, bindings, national extensions, other code systems, server operations, offline fallback and mapping governance.",
-      "proof": "Two candidate services are compared on the same authorized edition and value sets, or the comparison is documented as inconclusive; clinical and licensing approval are recorded; restricted content is not published without permission."
+      "proof": "Two candidate services are compared on the same authorized edition and value sets, or the comparison is documented as inconclusive; clinical and licensing approval are recorded; restricted content is not published without permission.",
+      "migration": {
+        "extension": "Legacy terminology reconciliation, including mapping direction, loss, licensing and human review of automated suggestions.",
+        "research_question_ids": [
+          "RQ03",
+          "RQ11"
+        ],
+        "evidence_requirements": [
+          "Code system, edition and territory recorded",
+          "Mapping tests and reviewer approval",
+          "Loss and direction documented",
+          "Restricted content not redistributed without permission"
+        ],
+        "limitations": [
+          "Terminology content licences differ by territory and change over time",
+          "GPS does not expose relationships or hierarchies",
+          "Automated mapping suggestions are not equivalence"
+        ],
+        "upstream_projects": [
+          "ohdsi-usagi",
+          "openfhir",
+          "open-data-contract-standard"
+        ]
+      }
     },
     {
       "id": "G12",

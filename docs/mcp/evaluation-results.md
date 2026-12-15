@@ -10,7 +10,7 @@ not a comparison of models, and not a clinical, procurement or safety finding.
 |---|---|
 | OCC snapshot | `2026-12-09`, data fingerprint `b421ef612366` |
 | OCC revision | `bb1d8a4f83500dc71c8f898d3cdf0198bd002247` plus the working-tree contract change |
-| Server | `occ-knowledge` 0.3.0, 19 tools, 15 resources |
+| Server | `occ-knowledge` 0.3.0, 20 tools, 16 resources |
 | Model | `deepseek-account/deepseek-flash` (DeepSeek-V4.1-Flash), one route available |
 | Client | DeepSeek Harness subagent driving `tests/agent/occ_tool.mjs` over the shared service |
 | Protocol | tool calls over a logged CLI shim, **not** MCP; protocol correctness is covered by `tests/mcp/parity_test.mjs` |
