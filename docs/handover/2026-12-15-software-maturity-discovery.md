@@ -1,8 +1,10 @@
 # Handover: software maturity, ecosystem discovery and incremental clinical data adoption
 
-Date: 2026-12-15. Branch: `feat/software-maturity-discovery`. Status: **review only — not merged, not
-published and not deployed**. No snapshot collection workflow, Pages deployment or Worker deployment was
-launched for this work; the upstream ITS-SQL experiment ran locally in a temporary environment only.
+Date: 2026-12-15. Branch: `feat/software-maturity-discovery`. Review PR:
+[#131](https://github.com/mgifford/occ/pull/131) (open; MCP, accessibility and AccessLint checks pass).
+Status: **review only — not merged, not published and not deployed**. No snapshot collection workflow,
+Pages deployment or Worker deployment was launched for this work; the upstream ITS-SQL experiment ran
+locally in a temporary environment only.
 
 ## 1. What changed and why
 
@@ -255,8 +257,9 @@ rank above the conceptual block; the note is recorded in the case.
 ## 13. Reviewable increments and publication status
 
 The branch is committed in logical increments (docs/research; canonical data and validation; knowledge,
-search, API and MCP; discovery UI, generated pages, accessibility and CI). **Nothing has been merged,
-published or deployed.** PR CI (MCP tests and accessibility suite) runs as part of the review process;
+search, API and MCP; discovery UI, generated pages, accessibility and CI). **Review PR #131 is open**
+(mergeable; MCP tests, accessibility suite and AccessLint pass). **Nothing has been merged, published or
+deployed.** PR CI (MCP tests and accessibility suite) runs as part of the review process;
 no snapshot workflow, deployment workflow or live check was dispatched. The PR should be reviewed,
 then merged by the maintainer under the established process; Pages/Worker updates follow only after
 that approval.

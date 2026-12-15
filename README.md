@@ -86,7 +86,7 @@ It runs axe-core on every page in closed and expanded states, checks reflow at 3
 - `docs/reviews/assessment-starter-review.md`: readiness, gaps and acceptance evidence for the five proposed tests.
 - `docs/reviews/lessons-learned.md`: December 2026 retrospective, process lessons and cleanup status.
 - `docs/reviews/2026-12-08-community-health-audit.md`: Community Health and Technical Profile audit, evidence defects and staged plan.
-- `docs/handover/2026-12-15-transition.md`: migration and transition handover, results and next steps. `docs/handover/2026-12-15-research.md`: research provenance, interpretation and validation handover. `docs/handover/2026-12-09.md`: previous evidence/MCP handover.
+- `docs/handover/2026-12-15-transition.md`: migration and transition handover, results and next steps. `docs/handover/2026-12-15-research.md`: research provenance, interpretation and validation handover. `docs/handover/2026-12-15-software-maturity-discovery.md`: software maturity, ecosystem discovery and clinical data adoption handover (PR #131). `docs/handover/2026-12-09.md`: previous evidence/MCP handover.
 - `docs/reviews/implementation-inventory.md`: audit of existing capabilities, extensions, duplicate proposals omitted, dependencies and unverified claims.
 - `docs/reviews/awaiting-review.md`: decisions needing maintainer review or approval, with recommendations.
 - `docs/reviews/2026-12-08-v2-dry-run.md`: Internal v2 dry-run results and methodology decision points.
