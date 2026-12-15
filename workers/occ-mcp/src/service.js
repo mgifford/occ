@@ -15,7 +15,7 @@ import { createSearchEngine, related as relatedGraph } from '../../../assets/kno
 
 export const BASE = 'https://mgifford.github.io/occ/';
 export const PROTOCOL = '2025-06-18';
-export const SERVER = { name: 'occ-knowledge', version: '0.3.0' };
+export const SERVER = { name: 'occ-knowledge', version: '0.4.0' };
 
 /**
  * PROPOSED server-level guidance, not served yet.

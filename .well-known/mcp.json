@@ -2,7 +2,7 @@
   "name": "OCC Knowledge",
   "serverInfo": {
     "name": "occ-knowledge",
-    "version": "0.3.0"
+    "version": "0.4.0"
   },
   "description": "A read-only server exposing the Open Care Commons draft’s journeys, research, requirements, gaps, building blocks, software and relationships.",
   "url": "https://occ-mcp.mike-gifford.workers.dev/mcp",
