@@ -43,10 +43,12 @@ standard. The published specification itself says `DEVELOPMENT`.
    composition JSON (`--dry-run`) or committed to a CDR, with a ledger to skip previously committed
    compositions.
 
-OCC did not execute `ehrsql`, Docker, PostgreSQL or DuckDB for this note. This workflow is therefore
-**documented upstream**, not independently reproduced by OCC. OCC's separate synthetic experiment in
-`demo/migration/` uses a smaller, hand-authored contract and must not be presented as an `ehrsql`
-reproduction.
+A bounded upstream execution on 2026-12-15 (DuckDB only, at commit `e8b2ebe`) verified the compile,
+validation and dry-run export steps for the upstream Blood Pressure quickstart. See
+`demo/its-sql-experiment/README.md` for pinned versions, commands and results. That run did not test
+PostgreSQL, a live CDR, clinical fidelity or changed-source-row behaviour. OCC's separate synthetic
+experiment in `demo/migration/` uses a smaller, hand-authored contract and must not be presented as an
+`ehrsql` reproduction.
 
 ## Capability classification
 
@@ -141,6 +143,43 @@ described as a vendor-maintained specification and reference implementation unde
 OCC includes this approach as a **candidate** for data-first modernization and executable contract
 validation (gaps G02, G03, G07, G11; research questions RQ01–RQ04). It does not require the project.
 OCC does not maintain a fork and does not claim a partnership with Medblocks.
+
+## Verification update: 2026-12-15
+
+- **Repository and version.** Default-branch HEAD is `e8b2ebe54057d3ba489d8111f4248ff0312c8f4a`
+  (2026-12-11), package version 0.1.0, with no GitHub releases or tags. A repository push on
+  2026-12-15 was a documentation branch (`safa-a11y-review`), not a new default-branch commit.
+- **Formal standards status.** openEHR International's components page lists no SQL component and the
+  openEHR GitHub organization has no such repository. No SEC/Jira adoption record was found; whether a
+  submission was made is unknown. The specification remains a vendor-maintained `DEVELOPMENT` draft, not
+  an official openEHR standard.
+- **ODCS and Data Contract CLI.** The generated contract is ODCS v3.2.0 (Bitol / Linux Foundation,
+  Apache-2.0; latest release 2026-09-08 at the review date). `ehrsql` uses Data Contract CLI 1.2.12
+  (MIT) for SQL validation and can produce DDL from the contract. DuckDB and PostgreSQL are the engines
+  `ehrsql` tests upstream; other engines are documented through the Data Contract CLI and were not
+  tested here.
+- **Clinical fidelity limits observed in the specification and source review.** The projection is
+  one-way: FEEDER_AUDIT, versioning, contributions, audit details/attestations and access control are
+  left out or assigned by the CDR on commit; a patient composer (`PARTY_SELF`) is not supported;
+  `is_queryable`/`is_modifiable` are constants `true`; language, territory and setting defaults include
+  `en`, `US` and `other care` (`238`); template/contract evolution is not prescribed; the export ledger
+  keys on `composition.id`, so a changed source row that was already exported is skipped rather than
+  re-exported; quantities constrained only by a property are not checked because UCUM dimensions are
+  not evaluated; intervals and partial dates have documented restrictions; and the spec explicitly
+  claims "without loss of anything the tables hold", not lossless migration of arbitrary compositions.
+  Some constructs (for example `narrative`, `expiry_time`, `timing`, instruction details and workflow
+  state transitions) cannot compile.
+- **Bounded upstream experiment.** At the pinned commit, the upstream CLI compiled the upstream Blood
+  Pressure template into a 3-table ODCS contract, validated the upstream example rows in DuckDB
+  (88/88 checks), rejected a deliberately invalid `position` value with a named failing rule (87/88)
+  and exported one composition in `--dry-run` mode. Blockers and exact commands are in
+  `demo/its-sql-experiment/README.md`. PostgreSQL and live-CDR commit were not tested; Docker was
+  unreachable and no EHRbase/FerroEHR environment was set up.
+- **Comparative repository behaviour.** A comparison of how EHRbase and FerroEHR behave through
+  openEHRTool-v2 was scoped from the source review (FerroEHR does not expose contribution update, bulk
+  template delete, admin directory delete or XML contributions; openEHRTool-v2 reports those as explicit
+  errors). No live comparison run was performed in this pass because no isolated CDR environment was
+  available. This is recorded as an open experiment, not a result.
 
 ## Limits of this note
 
