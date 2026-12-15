@@ -2203,6 +2203,12 @@
           "model": "deepseek-flash",
           "role": "citation check, record split and provenance",
           "at": "2026-12-10"
+        },
+        {
+          "tool": "DeepSeek Harness",
+          "model": "deepseek-flash",
+          "role": "source recheck (page still blocked)",
+          "at": "2026-12-15"
         }
       ]
     },
@@ -2302,18 +2308,25 @@
         "G19"
       ],
       "review_status": "proposed",
-      "verified_at": "2026-12-10",
+      "verified_at": "2026-12-15",
       "doi": "10.1001/jamanetworkopen.2020.5867",
       "pmid": "32515797",
-      "retrieval": "abstract-only",
+      "retrieval": "read",
       "assisted_by": [
         {
           "tool": "DeepSeek Harness",
           "model": "deepseek-flash",
           "role": "citation check, record split and provenance",
           "at": "2026-12-10"
+        },
+        {
+          "tool": "DeepSeek Harness",
+          "model": "deepseek-flash",
+          "role": "source reading",
+          "at": "2026-12-15"
         }
-      ]
+      ],
+      "pmcid": "PMC7284300"
     },
     {
       "id": "closed-loop-clinical-care",
@@ -2365,6 +2378,12 @@
           "model": "deepseek-flash",
           "role": "citation check, record split and provenance",
           "at": "2026-12-10"
+        },
+        {
+          "tool": "DeepSeek Harness",
+          "model": "deepseek-flash",
+          "role": "source recheck (page still blocked)",
+          "at": "2026-12-15"
         }
       ]
     },
@@ -2419,13 +2438,19 @@
           "model": "deepseek-flash",
           "role": "citation check, provenance fields and record correction",
           "at": "2026-12-10"
+        },
+        {
+          "tool": "DeepSeek Harness",
+          "model": "deepseek-flash",
+          "role": "source recheck (full text still blocked)",
+          "at": "2026-12-15"
         }
       ]
     },
     {
       "id": "digital-health-inclusion",
       "title": "Inclusive digital healthcare and accessible telehealth",
-      "published": "unknown",
+      "published": "2023",
       "authors": "NHS England",
       "organization": "NHS England",
       "url": "https://www.england.nhs.uk/long-read/inclusive-digital-healthcare-a-framework-for-nhs-action-on-digital-inclusion/",
@@ -2433,8 +2458,9 @@
       "geography": "United Kingdom and international",
       "population": "People facing digital exclusion, including disabled, older, low-income and rural populations",
       "findings": [
-        "Digital participation depends on devices, connectivity, affordability, skills, language, trust and human support.",
-        "Accessibility applies to the whole service, including authentication, documents and communication."
+        "Digital participation depends on access to devices and connectivity, affordability, skills, language, beliefs and trust, and human support.",
+        "Accessibility and ease of use must be designed across the service, with assistive technology and alternative, non-digital routes where digital offerings are unsuitable.",
+        "Digital exclusion is linked to health inequalities and affects groups including older people, disabled people, people on low incomes, people less fluent in English and people with limited connectivity."
       ],
       "limitations": [
         "Frameworks and standards, not outcome trials.",
@@ -2464,15 +2490,21 @@
         "G18"
       ],
       "review_status": "proposed",
-      "verified_at": null,
+      "verified_at": "2026-12-15",
       "doi": null,
-      "retrieval": "blocked",
+      "retrieval": "read",
       "assisted_by": [
         {
           "tool": "DeepSeek Harness",
           "model": "deepseek-flash",
           "role": "citation check, record split and provenance",
           "at": "2026-12-10"
+        },
+        {
+          "tool": "DeepSeek Harness",
+          "model": "deepseek-flash",
+          "role": "source reading and finding correction",
+          "at": "2026-12-15"
         }
       ]
     },
@@ -2487,8 +2519,9 @@
       "geography": "High-income health systems, with wider applicability",
       "population": "People with chronic conditions and their caregivers",
       "findings": [
-        "Healthcare imposes workload on patients and caregivers; capacity varies with health, disability, income and support.",
-        "Adding digital tasks can increase burden rather than reduce it."
+        "Measures of treatment burden assess the impact of healthcare workload on patient function and well-being.",
+        "At least two treatment-burden measures are available for people living with chronic conditions.",
+        "Minimally disruptive medicine aims to advance patients' goals in health and life while minimising the burden of treatment."
       ],
       "limitations": [
         "Theories are not implementation trials.",
@@ -2517,7 +2550,7 @@
         "G18"
       ],
       "review_status": "proposed",
-      "verified_at": "2026-12-10",
+      "verified_at": "2026-12-15",
       "doi": "10.1007/s11606-017-4117-8",
       "pmid": "28699060",
       "pmcid": "PMC5602768",
@@ -2528,6 +2561,12 @@
           "model": "deepseek-flash",
           "role": "citation check, provenance fields and record correction",
           "at": "2026-12-10"
+        },
+        {
+          "tool": "DeepSeek Harness",
+          "model": "deepseek-flash",
+          "role": "source reading and finding correction",
+          "at": "2026-12-15"
         }
       ]
     },
@@ -2582,6 +2621,12 @@
           "model": "deepseek-flash",
           "role": "citation check, record split and provenance",
           "at": "2026-12-10"
+        },
+        {
+          "tool": "DeepSeek Harness",
+          "model": "deepseek-flash",
+          "role": "source recheck",
+          "at": "2026-12-15"
         }
       ]
     },
@@ -2596,13 +2641,12 @@
       "geography": "United States",
       "population": "Patients transferred or referred between hospitals that change EHR vendor",
       "findings": [
-        "Health information exchange benefits are conditional, inconsistent and sometimes inconclusive.",
-        "Hospitals sharing a single EHR vendor may achieve coordination that independent systems find harder."
+        "When two hospitals switch to the same EHR vendor, charges and readmission rates for patients transferred or referred between them decrease by 4% and 11% respectively.",
+        "Interoperability is studied through a direct information-exchange channel and an allocative channel that shifts patients across providers."
       ],
       "limitations": [
         "Working paper not peer reviewed.",
-        "Outcome measures and contexts vary.",
-        "One finding came from a systematic review that could not be identified; that source was dropped on 2026-12-10 and the finding is unsourced until the owner reviews it."
+        "Outcome measures and contexts vary."
       ],
       "occ_relevance": [
         "Measure whether shared information is retrieved and used, not only transported.",
@@ -2627,7 +2671,7 @@
         "G03"
       ],
       "review_status": "proposed",
-      "verified_at": "2026-12-10",
+      "verified_at": "2026-12-15",
       "doi": null,
       "retrieval": "abstract-only",
       "assisted_by": [
@@ -2636,6 +2680,12 @@
           "model": "deepseek-flash",
           "role": "citation check, record split and provenance",
           "at": "2026-12-10"
+        },
+        {
+          "tool": "DeepSeek Harness",
+          "model": "deepseek-flash",
+          "role": "source reading and finding correction",
+          "at": "2026-12-15"
         }
       ]
     },
@@ -2651,7 +2701,7 @@
       "population": "14 Indigenous virtual health services consumers in Modified Monash Model 3-7 communities; the paper respectfully refers to Aboriginal and Torres Strait Islander peoples as Indigenous",
       "findings": [
         "Cultural relevance, community involvement, autonomy, trust and confidentiality shape whether virtual care works.",
-        "Indigenous governance is not authority delegated by a national government."
+        "The co-design process required Indigenous leadership and governance, including an Indigenous Governance Committee."
       ],
       "limitations": [
         "Community-specific; do not generalise across Nations.",
@@ -2681,7 +2731,7 @@
         "G05"
       ],
       "review_status": "proposed",
-      "verified_at": "2026-12-10",
+      "verified_at": "2026-12-15",
       "doi": "10.1111/ajr.13206",
       "pmid": "39686600",
       "pmcid": "PMC11671847",
@@ -2692,6 +2742,12 @@
           "model": "deepseek-flash",
           "role": "citation check, provenance fields and record correction",
           "at": "2026-12-10"
+        },
+        {
+          "tool": "DeepSeek Harness",
+          "model": "deepseek-flash",
+          "role": "source reading and finding correction",
+          "at": "2026-12-15"
         }
       ]
     },
@@ -2739,15 +2795,21 @@
       "gaps": [
         "G17"
       ],
-      "retrieval": "abstract-only",
+      "retrieval": "read",
       "review_status": "proposed",
-      "verified_at": "2026-12-10",
+      "verified_at": "2026-12-15",
       "assisted_by": [
         {
           "tool": "DeepSeek Harness",
           "model": "deepseek-flash",
           "role": "citation check, record split and provenance",
           "at": "2026-12-10"
+        },
+        {
+          "tool": "DeepSeek Harness",
+          "model": "deepseek-flash",
+          "role": "source reading",
+          "at": "2026-12-15"
         }
       ]
     },
@@ -2766,7 +2828,8 @@
       "population": "People with long-term conditions and their social networks",
       "findings": [
         "Health services increasingly delegate routine management work to patients and their social networks.",
-        "Burden of Treatment Theory treats that work as a demand on patient capacity, shaped by social and clinical context."
+        "Burden of Treatment Theory treats that work as a demand on patient capacity, shaped by social and clinical context.",
+        "New technologies and treatment modalities shifted into the community place new demands on patients, which they may experience as burdens of treatment."
       ],
       "limitations": [
         "A conceptual model paper, not an empirical study.",
@@ -2794,15 +2857,21 @@
       "gaps": [
         "G18"
       ],
-      "retrieval": "abstract-only",
+      "retrieval": "read",
       "review_status": "proposed",
-      "verified_at": "2026-12-10",
+      "verified_at": "2026-12-15",
       "assisted_by": [
         {
           "tool": "DeepSeek Harness",
           "model": "deepseek-flash",
           "role": "citation check, record split and provenance",
           "at": "2026-12-10"
+        },
+        {
+          "tool": "DeepSeek Harness",
+          "model": "deepseek-flash",
+          "role": "source reading and finding addition",
+          "at": "2026-12-15"
         }
       ]
     },

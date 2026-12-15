@@ -49,13 +49,19 @@
       "verified_at": null,
       "doi": "10.1787/a1df0046-en",
       "retrieval": "blocked",
-      "review_note": "The DOI resolves to the OECD publication and Crossref gives 2026-03-25, but the landing page returned HTTP 403 on 2026-12-10, so no abstract or figure could be read. The subtitle recorded earlier could not be confirmed and was dropped. The previously recorded percentage-point differences were removed: they were unverified and the record itself said they must not be reproduced. Findings are carried over unread.",
+      "review_note": "The DOI resolves to the OECD publication and Crossref gives 2026-03-25, but the landing page returned HTTP 403 on 2026-12-10 and a Cloudflare challenge (HTTP 403) again on 2026-12-15, so no abstract or figure could be read. The previously recorded percentage-point differences were removed: they were unverified and the record itself said they must not be reproduced. Findings are carried over unread.",
       "assisted_by": [
         {
           "tool": "DeepSeek Harness",
           "model": "deepseek-flash",
           "role": "citation check, record split and provenance",
           "at": "2026-12-10"
+        },
+        {
+          "tool": "DeepSeek Harness",
+          "model": "deepseek-flash",
+          "role": "source recheck (page still blocked)",
+          "at": "2026-12-15"
         }
       ]
     },
@@ -165,19 +171,26 @@
         "G19"
       ],
       "review_status": "proposed",
-      "verified_at": "2026-12-10",
+      "verified_at": "2026-12-15",
       "doi": "10.1001/jamanetworkopen.2020.5867",
       "pmid": "32515797",
-      "retrieval": "abstract-only",
-      "review_note": "PubMed 32515797 and Crossref checked on 2026-12-10; abstract read. The percentages in the abstract match the recorded figures. Full text not read.",
+      "retrieval": "read",
+      "review_note": "PubMed 32515797, PMC7284300 and Crossref checked; abstract and full text read on 2026-12-15. The full text matches the recorded figures and the finding that patients report perceived mistakes, including serious ones. The conclusion supports sharing notes to improve record accuracy.",
       "assisted_by": [
         {
           "tool": "DeepSeek Harness",
           "model": "deepseek-flash",
           "role": "citation check, record split and provenance",
           "at": "2026-12-10"
+        },
+        {
+          "tool": "DeepSeek Harness",
+          "model": "deepseek-flash",
+          "role": "source reading",
+          "at": "2026-12-15"
         }
-      ]
+      ],
+      "pmcid": "PMC7284300"
     },
     {
       "id": "closed-loop-clinical-care",
@@ -224,13 +237,19 @@
       "verified_at": null,
       "doi": null,
       "retrieval": "blocked",
-      "review_note": "ahrq.gov returned an AWS WAF challenge (HTTP 202) on 2026-12-10, so neither the brief nor its date could be read. verified_at cleared; findings carried over unread.",
+      "review_note": "ahrq.gov returned an AWS WAF challenge (HTTP 202) on 2026-12-10 and a CDN 403 to both a direct request and a headless browser on 2026-12-15, so neither the brief nor its date could be read. verified_at is empty; findings carried over unread.",
       "assisted_by": [
         {
           "tool": "DeepSeek Harness",
           "model": "deepseek-flash",
           "role": "citation check, record split and provenance",
           "at": "2026-12-10"
+        },
+        {
+          "tool": "DeepSeek Harness",
+          "model": "deepseek-flash",
+          "role": "source recheck (page still blocked)",
+          "at": "2026-12-15"
         }
       ]
     },
@@ -280,20 +299,26 @@
       "doi": "10.1136/medethics-2021-107759",
       "pmid": "35437282",
       "retrieval": "abstract-only",
-      "review_note": "Citation checked against PubMed 35437282 and Crossref on 2026-12-10: Ganta, Appel and Genes, J Med Ethics, 2023. Abstract read; full text not read. The record previously combined this paper with Latulipe et al. (2018); the 2018 qualitative study and its interview count move to caregiver-proxy-older-adults. Findings were carried over and not re-checked against the full text.",
+      "review_note": "Citation checked against PubMed 35437282 and Crossref: Ganta, Appel and Genes, J Med Ethics, 2023. Abstract read; the BMJ full text is behind a Cloudflare challenge (retried 2026-12-15), so this stays abstract-only. The record previously combined this paper with Latulipe et al. (2018), which is now caregiver-proxy-older-adults. Findings are carried over and not re-checked against the full text.",
       "assisted_by": [
         {
           "tool": "DeepSeek Harness",
           "model": "deepseek-flash",
           "role": "citation check, provenance fields and record correction",
           "at": "2026-12-10"
+        },
+        {
+          "tool": "DeepSeek Harness",
+          "model": "deepseek-flash",
+          "role": "source recheck (full text still blocked)",
+          "at": "2026-12-15"
         }
       ]
     },
     {
       "id": "digital-health-inclusion",
       "title": "Inclusive digital healthcare and accessible telehealth",
-      "published": "unknown",
+      "published": "2023",
       "authors": "NHS England",
       "organization": "NHS England",
       "url": "https://www.england.nhs.uk/long-read/inclusive-digital-healthcare-a-framework-for-nhs-action-on-digital-inclusion/",
@@ -301,8 +326,9 @@
       "geography": "United Kingdom and international",
       "population": "People facing digital exclusion, including disabled, older, low-income and rural populations",
       "findings": [
-        "Digital participation depends on devices, connectivity, affordability, skills, language, trust and human support.",
-        "Accessibility applies to the whole service, including authentication, documents and communication."
+        "Digital participation depends on access to devices and connectivity, affordability, skills, language, beliefs and trust, and human support.",
+        "Accessibility and ease of use must be designed across the service, with assistive technology and alternative, non-digital routes where digital offerings are unsuitable.",
+        "Digital exclusion is linked to health inequalities and affects groups including older people, disabled people, people on low incomes, people less fluent in English and people with limited connectivity."
       ],
       "quantitative": [],
       "limitations": [
@@ -333,16 +359,22 @@
         "G18"
       ],
       "review_status": "proposed",
-      "verified_at": null,
+      "verified_at": "2026-12-15",
       "doi": null,
-      "retrieval": "blocked",
-      "review_note": "england.nhs.uk returned an AWS WAF challenge (HTTP 202) on 2026-12-10, so the framework and its date could not be read. The record also named ITU-T and a Nature Digital Medicine review without links; both were dropped rather than guessed. Findings carried over unread.",
+      "retrieval": "read",
+      "review_note": "Framework read on 2026-12-15 through a browser (published 2023-09-28, last updated 2026-10-29). Findings restated to match it; the framework does not mention authentication specifically. ITU-T and a Nature Digital Medicine review were dropped as unlinked in the earlier pass.",
       "assisted_by": [
         {
           "tool": "DeepSeek Harness",
           "model": "deepseek-flash",
           "role": "citation check, record split and provenance",
           "at": "2026-12-10"
+        },
+        {
+          "tool": "DeepSeek Harness",
+          "model": "deepseek-flash",
+          "role": "source reading and finding correction",
+          "at": "2026-12-15"
         }
       ]
     },
@@ -357,8 +389,9 @@
       "geography": "High-income health systems, with wider applicability",
       "population": "People with chronic conditions and their caregivers",
       "findings": [
-        "Healthcare imposes workload on patients and caregivers; capacity varies with health, disability, income and support.",
-        "Adding digital tasks can increase burden rather than reduce it."
+        "Measures of treatment burden assess the impact of healthcare workload on patient function and well-being.",
+        "At least two treatment-burden measures are available for people living with chronic conditions.",
+        "Minimally disruptive medicine aims to advance patients' goals in health and life while minimising the burden of treatment."
       ],
       "quantitative": [],
       "limitations": [
@@ -388,18 +421,24 @@
         "G18"
       ],
       "review_status": "proposed",
-      "verified_at": "2026-12-10",
+      "verified_at": "2026-12-15",
       "doi": "10.1007/s11606-017-4117-8",
       "pmid": "28699060",
       "pmcid": "PMC5602768",
       "retrieval": "abstract-only",
-      "review_note": "Citation checked against PubMed 28699060, PMC5602768 and Crossref on 2026-12-10: the linked article is Spencer-Bonilla, Quiñones and Montori, not May or Shippee. Abstract read; full text not read. May et al. (2014) and Shippee et al. (2012) were separate sources in the combined record and are split into their own records. The two findings were carried over and have not been re-checked against this source.",
+      "review_note": "The PMC record read on 2026-12-15 carries the abstract and metadata only, so this stays abstract-only. Findings now restate this paper. The earlier \"adding digital tasks\" finding is not in this paper; the related point about new technologies moved into the community is stated in May et al. and now lives in burden-of-treatment-theory. May and Shippee are separate records.",
       "assisted_by": [
         {
           "tool": "DeepSeek Harness",
           "model": "deepseek-flash",
           "role": "citation check, provenance fields and record correction",
           "at": "2026-12-10"
+        },
+        {
+          "tool": "DeepSeek Harness",
+          "model": "deepseek-flash",
+          "role": "source reading and finding correction",
+          "at": "2026-12-15"
         }
       ]
     },
@@ -449,13 +488,19 @@
       "pmid": "39556831",
       "pmcid": "PMC11612585",
       "retrieval": "read",
-      "review_note": "PMID 39556831 and Crossref checked on 2026-12-10. The JMIR page returned HTTP 202, so the PMC full text (PMC11612585) was read instead. The recorded questionnaire counts and completion rate were not found in the full text or abstract and were removed rather than republished.",
+      "review_note": "PMID 39556831 and Crossref checked. The JMIR page returned HTTP 202 on 2026-12-10; the PMC full text (PMC11612585) was read instead, and the JMIR page was read through a browser on 2026-12-15. The recorded questionnaire counts and completion rate were not found in either, so they were removed rather than republished.",
       "assisted_by": [
         {
           "tool": "DeepSeek Harness",
           "model": "deepseek-flash",
           "role": "citation check, record split and provenance",
           "at": "2026-12-10"
+        },
+        {
+          "tool": "DeepSeek Harness",
+          "model": "deepseek-flash",
+          "role": "source recheck",
+          "at": "2026-12-15"
         }
       ]
     },
@@ -470,14 +515,16 @@
       "geography": "United States",
       "population": "Patients transferred or referred between hospitals that change EHR vendor",
       "findings": [
-        "Health information exchange benefits are conditional, inconsistent and sometimes inconclusive.",
-        "Hospitals sharing a single EHR vendor may achieve coordination that independent systems find harder."
+        "When two hospitals switch to the same EHR vendor, charges and readmission rates for patients transferred or referred between them decrease by 4% and 11% respectively.",
+        "Interoperability is studied through a direct information-exchange channel and an allocative channel that shifts patients across providers."
       ],
-      "quantitative": [],
+      "quantitative": [
+        "When two hospitals switch to the same EHR vendor, charges and readmission rates for patients transferred or referred between them decrease by 4% and 11% respectively (authors' abstract).",
+        "Same-vendor hospital pairs share 8% more inpatient transfers and 9-10% more referrals (authors' abstract)."
+      ],
       "limitations": [
         "Working paper not peer reviewed.",
-        "Outcome measures and contexts vary.",
-        "One finding came from a systematic review that could not be identified; that source was dropped on 2026-12-10 and the finding is unsourced until the owner reviews it."
+        "Outcome measures and contexts vary."
       ],
       "occ_relevance": [
         "Measure whether shared information is retrieved and used, not only transported.",
@@ -502,16 +549,22 @@
         "G03"
       ],
       "review_status": "proposed",
-      "verified_at": "2026-12-10",
+      "verified_at": "2026-12-15",
       "doi": null,
       "retrieval": "abstract-only",
-      "review_note": "The PDF was downloaded and its abstract read on 2026-12-10: Dix, Moran and Nguyen, job market paper, 3 April 2025. The record previously also credited unnamed \"systematic review authors\"; no such source could be identified and it was dropped. The results section was not read.",
+      "review_note": "PDF downloaded and abstract read on 2026-12-15. The unnamed systematic review could not be identified and was dropped; its finding was removed rather than left unsourced. Findings and figures now come from this paper's abstract.",
       "assisted_by": [
         {
           "tool": "DeepSeek Harness",
           "model": "deepseek-flash",
           "role": "citation check, record split and provenance",
           "at": "2026-12-10"
+        },
+        {
+          "tool": "DeepSeek Harness",
+          "model": "deepseek-flash",
+          "role": "source reading and finding correction",
+          "at": "2026-12-15"
         }
       ]
     },
@@ -527,7 +580,7 @@
       "population": "14 Indigenous virtual health services consumers in Modified Monash Model 3-7 communities; the paper respectfully refers to Aboriginal and Torres Strait Islander peoples as Indigenous",
       "findings": [
         "Cultural relevance, community involvement, autonomy, trust and confidentiality shape whether virtual care works.",
-        "Indigenous governance is not authority delegated by a national government."
+        "The co-design process required Indigenous leadership and governance, including an Indigenous Governance Committee."
       ],
       "quantitative": [],
       "limitations": [
@@ -558,18 +611,24 @@
         "G05"
       ],
       "review_status": "proposed",
-      "verified_at": "2026-12-10",
+      "verified_at": "2026-12-15",
       "doi": "10.1111/ajr.13206",
       "pmid": "39686600",
       "pmcid": "PMC11671847",
       "retrieval": "read",
-      "review_note": "Citation checked against PubMed 39686600, PMC11671847 and Crossref on 2026-12-10. The PMC full text was retrieved; the abstract, setting and governance sections were read. The paper names Aboriginal and Torres Strait Islander peoples, Goondir Health Services and the Nukal Murra Alliance; no specific Nation is named in the text reviewed. Findings were carried over and not re-checked line by line.",
+      "review_note": "Citation checked against PubMed 39686600, PMC11671847 and Crossref. Full text read on 2026-12-15. The second finding was reworded to what the paper states: the earlier claim that Indigenous governance is not authority delegated by a national government is not a statement in the paper. No specific Nation is named in the text; the paper names Aboriginal and Torres Strait Islander peoples, Goondir Health Services and the Nukal Murra Alliance.",
       "assisted_by": [
         {
           "tool": "DeepSeek Harness",
           "model": "deepseek-flash",
           "role": "citation check, provenance fields and record correction",
           "at": "2026-12-10"
+        },
+        {
+          "tool": "DeepSeek Harness",
+          "model": "deepseek-flash",
+          "role": "source reading and finding correction",
+          "at": "2026-12-15"
         }
       ]
     },
@@ -620,16 +679,22 @@
       "gaps": [
         "G17"
       ],
-      "retrieval": "abstract-only",
+      "retrieval": "read",
       "review_status": "proposed",
-      "verified_at": "2026-12-10",
-      "review_note": "PMID 30389654, PMC6240158 and Crossref checked on 2026-12-10; abstract read; full text not read. Split from caregiver-delegation, which previously mixed this 2018 study with Ganta et al. (2023). Findings drafted from the abstract.",
+      "verified_at": "2026-12-15",
+      "review_note": "PMID 30389654, PMC6240158 and Crossref checked; abstract and full text read on 2026-12-15. The full text confirms credential sharing, discomfort with stigmatised conditions and with non-spouse billing access, and limited awareness of what a caregiver can see.",
       "assisted_by": [
         {
           "tool": "DeepSeek Harness",
           "model": "deepseek-flash",
           "role": "citation check, record split and provenance",
           "at": "2026-12-10"
+        },
+        {
+          "tool": "DeepSeek Harness",
+          "model": "deepseek-flash",
+          "role": "source reading",
+          "at": "2026-12-15"
         }
       ]
     },
@@ -648,7 +713,8 @@
       "population": "People with long-term conditions and their social networks",
       "findings": [
         "Health services increasingly delegate routine management work to patients and their social networks.",
-        "Burden of Treatment Theory treats that work as a demand on patient capacity, shaped by social and clinical context."
+        "Burden of Treatment Theory treats that work as a demand on patient capacity, shaped by social and clinical context.",
+        "New technologies and treatment modalities shifted into the community place new demands on patients, which they may experience as burdens of treatment."
       ],
       "quantitative": [],
       "limitations": [
@@ -677,16 +743,22 @@
       "gaps": [
         "G18"
       ],
-      "retrieval": "abstract-only",
+      "retrieval": "read",
       "review_status": "proposed",
-      "verified_at": "2026-12-10",
-      "review_note": "PMID 24969758, PMC4080515 and Crossref checked on 2026-12-10; abstract read; full text not read. Drafted from the abstract as a source previously merged into treatment-burden. The earlier record called it BMC Medicine; it is BMC Health Services Research.",
+      "verified_at": "2026-12-15",
+      "review_note": "PMID 24969758, PMC4080515 and Crossref checked; full text read on 2026-12-15. Drafted from the abstract and full text as a source previously merged into treatment-burden. The earlier record called it BMC Medicine; it is BMC Health Services Research.",
       "assisted_by": [
         {
           "tool": "DeepSeek Harness",
           "model": "deepseek-flash",
           "role": "citation check, record split and provenance",
           "at": "2026-12-10"
+        },
+        {
+          "tool": "DeepSeek Harness",
+          "model": "deepseek-flash",
+          "role": "source reading and finding addition",
+          "at": "2026-12-15"
         }
       ]
     },
