@@ -54,5 +54,11 @@ jobs:
         with:
           path: _site
 
+      # actions/deploy-pages has intermittently queried the run's artifact
+      # metadata before the freshly uploaded artifact is visible and failed
+      # with "Found 0 artifact(s)". A short pause lets the API catch up.
+      - name: Wait for the Pages artifact to be visible
+        run: sleep 20
+
       - id: deployment
         uses: actions/deploy-pages@v4
