@@ -31,6 +31,9 @@ TARGETS = [
     ('schemas/software-health.schema.json', 'data/software-health.json', 'document'),
     ('schemas/software-repositories.schema.json', 'data/software-repositories.json', 'document'),
     ('schemas/software-technical.schema.json', 'data/software-technical.json', 'document'),
+    ('schemas/transition.schema.json', 'data/transitions.json', 'document'),
+    ('schemas/transition-plan.schema.json', 'demo/scenarios/example-transition-plan.json', 'document'),
+    ('schemas/migration-evidence.schema.json', 'demo/migration/evidence/reconciliation-report.json', 'document'),
 ]
 
 

@@ -70,5 +70,13 @@
     "caption": "AI can help with bounded, evidence-grounded tasks, but care must work without it. Models use restricted interfaces and never define the clinical information architecture.",
     "description": "A person and healthcare team use an essential clinical application that continues to function without AI. The application can access authorized clinical services. An optional local or approved AI model accesses narrow governed APIs or MCP tools, with source authorization, data minimization and auditing. Authoritative information includes openEHR records, clinical models, terminology and approved local guidance. Structured retrieval and validation can improve evidence grounding but do not eliminate errors or hallucinations. AI does not receive unrestricted record access.",
     "placement": "Architecture / optional AI guidance."
+  },
+  {
+    "file": "10-strangler-fig.svg",
+    "title": "Strangler Fig modernization in healthcare",
+    "alt": "Four stages show an existing health system; shared models and integration introduced alongside it; patient access and vital signs incrementally replaced while prescribing and laboratory remain legacy; and selective retirement of replaced components, with legacy prescribing and laboratory potentially remaining indefinitely.",
+    "caption": "Strangler Fig modernization keeps functioning legacy capabilities and replaces bounded clinical services only when clinical and operational evidence supports it. Complete replacement is not required.",
+    "description": "Stage 1 shows an existing healthcare system providing patient access, vital signs, prescribing and laboratory services. Stage 2 introduces shared clinical models, mapping and data contracts alongside an openEHR clinical foundation, while the legacy system keeps operating. Stage 3 provides new patient access and vital signs services while prescribing and laboratory services remain in the legacy system; shared interfaces, reconciliation and provenance connect the systems. Stage 4 retires the replaced legacy patient access and vital signs components, while legacy prescribing and laboratory components may remain indefinitely. Retirement is selective and conditional; some legacy components may remain in service.",
+    "placement": "Adoption / transition pattern guidance."
   }
 ]

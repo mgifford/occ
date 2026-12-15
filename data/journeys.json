@@ -301,5 +301,97 @@
       "id": "the-same-clinical-meaning-across-institutions",
       "url": "journeys.html#the-same-clinical-meaning-across-institutions"
     }
+  ],
+  "transition_scenarios": [
+    {
+      "id": "historical-access-during-portal-replacement",
+      "title": "A patient accesses historical records while a new portal is introduced",
+      "situation": "Institution introduces a new patient portal while the legacy portal and archive remain in service.",
+      "what_continues": "The patient can reach historical records through the new portal or an assisted fallback. Existing records are not hidden or rewritten during coexistence.",
+      "responsibility": "The institution names which system is authoritative for each record type and provides an accessible support route. The patient is not asked to reconcile systems.",
+      "provenance": "Each result shows source, date and whether it is current. Corrections remain linked to prior versions.",
+      "accessibility": "Accessibility must not regress. The legacy route or an assisted channel remains available until the new interface is independently verified.",
+      "evidence_required": [
+        "Historical record retrieval test",
+        "Accessible fallback verification",
+        "Provenance and source display",
+        "Rollback route"
+      ]
+    },
+    {
+      "id": "clinician-reads-two-repositories",
+      "title": "A clinician retrieves observations from existing and new repositories",
+      "situation": "Vital signs exist in a legacy repository and a new openEHR repository during phased migration.",
+      "what_continues": "The clinician sees observations from both, with source and authority clear, and can act safely without repeating tests.",
+      "responsibility": "Clinical authority is named by observation type and period. Discrepancies are reviewed by a named clinical owner.",
+      "provenance": "Results retain source record identifiers, template and contract versions, and transformation history.",
+      "accessibility": "Both paths must remain keyboard and screen-reader operable; status is not conveyed by colour alone.",
+      "evidence_required": [
+        "Source-to-target reconciliation",
+        "Duplicate and conflict handling",
+        "Clinical review of differences",
+        "Interface accessibility test"
+      ]
+    },
+    {
+      "id": "patient-moves-during-phased-migration",
+      "title": "A patient moves between institutions during a phased migration",
+      "situation": "One institution has moved patient access and vital signs to new services while another still uses legacy systems.",
+      "what_continues": "Relevant history and outstanding actions travel with the patient through standards-based interfaces, with explicit unknown or unsupported fields.",
+      "responsibility": "Sending and receiving institutions share the referral and authority rules; the patient is not the integration layer.",
+      "provenance": "Shared information identifies the source institution, record time and mapping version.",
+      "accessibility": "Assisted and paper channels remain available; the patient is not required to use a smartphone.",
+      "evidence_required": [
+        "Cross-institution exchange test",
+        "Clinical semantic fidelity review",
+        "Outstanding action reconciliation",
+        "Supported-channel test"
+      ]
+    },
+    {
+      "id": "rural-clinic-connectivity-disruption",
+      "title": "A rural clinic continues operating during connectivity disruption",
+      "situation": "A community clinic records observations offline while a migration introduces new synchronization services.",
+      "what_continues": "Care continues locally. Observations are held with explicit unsent status and reconciled after reconnection without silent loss.",
+      "responsibility": "The clinic owns local capture and escalation; the institution owns synchronization monitoring and recovery.",
+      "provenance": "Offline records retain author, time, device/source and later reconciliation status.",
+      "accessibility": "Works on low bandwidth and on shared or older devices; status is visible and not colour-only.",
+      "evidence_required": [
+        "Interruption and replay test",
+        "Conflict resolution record",
+        "Recovery procedure",
+        "Offline accessibility test"
+      ]
+    },
+    {
+      "id": "disabled-patient-interface-replacement",
+      "title": "A disabled patient retains access when an interface is replaced",
+      "situation": "An institution replaces a patient-facing interface during incremental modernization.",
+      "what_continues": "The patient completes the same essential tasks with assistive technology or an assisted channel before the old interface is retired.",
+      "responsibility": "The institution owns accessibility acceptance and does not use migration as a reason to defer it.",
+      "provenance": "Accessibility evidence identifies the interface version, tasks, assistive technology and testers.",
+      "accessibility": "Keyboard, screen reader, forced colours, zoom, reduced motion and non-colour status are tested. Automated results are not presented as conformance.",
+      "evidence_required": [
+        "Manual accessibility test",
+        "Task completion with assistive technology",
+        "No-regression comparison",
+        "Accessible fallback"
+      ]
+    },
+    {
+      "id": "correction-request-during-parallel-operation",
+      "title": "A patient requests a correction during parallel operation",
+      "situation": "Two systems operate concurrently while a correction is requested for an earlier record.",
+      "what_continues": "The request is acknowledged, reviewed by a named clinician and propagated to both systems without overwriting history.",
+      "responsibility": "The institution owns the correction workflow and explains the outcome; the patient does not chase each system separately.",
+      "provenance": "The correction creates a new version and records reviewer, date, reason and downstream notification status.",
+      "accessibility": "The request channel and outcome are accessible and available in plain language.",
+      "evidence_required": [
+        "Correction propagation test",
+        "Version history check",
+        "Downstream reconciliation",
+        "Accessible outcome notice"
+      ]
+    }
   ]
 }

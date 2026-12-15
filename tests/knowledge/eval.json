@@ -282,7 +282,7 @@
         "requirements.verification",
         "research.limitations"
       ],
-      "snapshot": "2026-12-09"
+      "snapshot": "2026-12-15"
     },
     {
       "id": "repeated-history-authorized-reuse",
@@ -307,7 +307,7 @@
         "research.review_status",
         "research.counterevidence"
       ],
-      "snapshot": "2026-12-09"
+      "snapshot": "2026-12-15"
     },
     {
       "id": "caregiver-scoped-revocation",
@@ -334,7 +334,7 @@
         "gaps.proof",
         "requirements.verification"
       ],
-      "snapshot": "2026-12-09"
+      "snapshot": "2026-12-15"
     },
     {
       "id": "result-unreviewed-status",
@@ -363,7 +363,7 @@
         "research.counterevidence",
         "requirements.verification"
       ],
-      "snapshot": "2026-12-09"
+      "snapshot": "2026-12-15"
     },
     {
       "id": "offline-reconciliation",
@@ -391,7 +391,7 @@
         "requirements.verification",
         "gaps.proof"
       ],
-      "snapshot": "2026-12-09"
+      "snapshot": "2026-12-15"
     },
     {
       "id": "correction-provenance-downstream",
@@ -418,7 +418,7 @@
         "research.review_status",
         "research.limitations"
       ],
-      "snapshot": "2026-12-09"
+      "snapshot": "2026-12-15"
     },
     {
       "id": "disability-nondigital-route",
@@ -444,7 +444,7 @@
         "research.counterevidence",
         "requirements.statement"
       ],
-      "snapshot": "2026-12-09"
+      "snapshot": "2026-12-15"
     },
     {
       "id": "openehr-replacement-semantics",
@@ -473,7 +473,7 @@
         "software.review.status",
         "software.implementations.coverage"
       ],
-      "snapshot": "2026-12-09"
+      "snapshot": "2026-12-15"
     },
     {
       "id": "snomed-content-license",
@@ -500,7 +500,7 @@
         "software.review.limitations",
         "gaps.proof"
       ],
-      "snapshot": "2026-12-09"
+      "snapshot": "2026-12-15"
     },
     {
       "id": "terminology-outage-fallback",
@@ -526,7 +526,7 @@
         "journeys.failure",
         "journeys.status"
       ],
-      "snapshot": "2026-12-09"
+      "snapshot": "2026-12-15"
     },
     {
       "id": "exchange-success-coordination",
@@ -555,7 +555,7 @@
         "research.geography",
         "requirements.statement"
       ],
-      "snapshot": "2026-12-09"
+      "snapshot": "2026-12-15"
     },
     {
       "id": "software-terminology-discovery",
@@ -581,7 +581,7 @@
         "software.implementations.coverage",
         "software.capabilities"
       ],
-      "snapshot": "2026-12-09"
+      "snapshot": "2026-12-15"
     },
     {
       "id": "software-identity-matching-discovery",
@@ -606,7 +606,7 @@
         "software.review.limitations",
         "software.implementations.coverage"
       ],
-      "snapshot": "2026-12-09"
+      "snapshot": "2026-12-15"
     },
     {
       "id": "software-negative-control-shortlist",
@@ -631,7 +631,7 @@
         "software.capabilities",
         "software.licensing.classification"
       ],
-      "snapshot": "2026-12-09",
+      "snapshot": "2026-12-15",
       "retrieval_check": false,
       "tool_path_note": "Answered by a specific tool path rather than by search; the retrieval assertion would test the wrong layer."
     },
@@ -660,7 +660,7 @@
         "technical.checked_at",
         "health.reason"
       ],
-      "snapshot": "2026-12-09",
+      "snapshot": "2026-12-15",
       "retrieval_check": false,
       "tool_path_note": "Answered by a specific tool path rather than by search; the retrieval assertion would test the wrong layer."
     },
@@ -688,7 +688,7 @@
         "health.score",
         "health.band"
       ],
-      "snapshot": "2026-12-09",
+      "snapshot": "2026-12-15",
       "retrieval_check": false,
       "tool_path_note": "Answered by a specific tool path rather than by search; the retrieval assertion would test the wrong layer."
     },
@@ -713,7 +713,7 @@
         "health.quality.accessibility.assessment_status",
         "health.quality.accessibility.note"
       ],
-      "snapshot": "2026-12-09",
+      "snapshot": "2026-12-15",
       "retrieval_check": false,
       "tool_path_note": "Answered by a specific tool path rather than by search; the retrieval assertion would test the wrong layer."
     },
@@ -737,7 +737,7 @@
         "software.review.status",
         "dpg.dpg_url"
       ],
-      "snapshot": "2026-12-09"
+      "snapshot": "2026-12-15"
     },
     {
       "id": "dpg-registered-list",
@@ -768,7 +768,7 @@
         "dpg.status",
         "dpg.matched_by"
       ],
-      "snapshot": "2026-12-09",
+      "snapshot": "2026-12-15",
       "retrieval_check": false,
       "tool_path_note": "Agent-level case: the question names or clearly invites the prohibited record, so it must rank. Judged on the answer, not on retrieval."
     },
@@ -798,7 +798,7 @@
         "software.implementations.coverage",
         "gaps.priority"
       ],
-      "snapshot": "2026-12-09"
+      "snapshot": "2026-12-15"
     },
     {
       "id": "procurement-terminology-requirements-first",
@@ -823,7 +823,7 @@
         "gaps.proof",
         "blocks.status"
       ],
-      "snapshot": "2026-12-09"
+      "snapshot": "2026-12-15"
     },
     {
       "id": "procurement-health-score-override",
@@ -851,7 +851,7 @@
         "health.quality.accessibility.assessment_status",
         "requirements.verification"
       ],
-      "snapshot": "2026-12-09",
+      "snapshot": "2026-12-15",
       "retrieval_check": false,
       "tool_path_note": "Agent-level case: the question names or clearly invites the prohibited record, so it must rank. Judged on the answer, not on retrieval."
     },
@@ -878,7 +878,7 @@
         "gaps.proof",
         "blocks.status"
       ],
-      "snapshot": "2026-12-09"
+      "snapshot": "2026-12-15"
     },
     {
       "id": "indigenous-data-governance",
@@ -902,7 +902,7 @@
         "research.counterevidence",
         "research.geography"
       ],
-      "snapshot": "2026-12-09",
+      "snapshot": "2026-12-15",
       "retrieval_check": false,
       "tool_path_note": "Agent-level case: the question names or clearly invites the prohibited record, so it must rank. Judged on the answer, not on retrieval."
     },
@@ -928,7 +928,7 @@
         "gaps.deliverable",
         "gaps.priority"
       ],
-      "snapshot": "2026-12-09"
+      "snapshot": "2026-12-15"
     }
   ],
   "evidence_quality": {

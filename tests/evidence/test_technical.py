@@ -16,10 +16,13 @@ class TechnicalDataTests(unittest.TestCase):
         cls.data = json.loads((ROOT / 'data' / 'software-technical.json').read_text())
         cls.kafka = next(item for item in cls.data['items'] if item['software_id'] == 'apache-kafka')
 
-    def test_one_record_per_software(self):
+    def test_one_record_per_snapshot_software(self):
         ids = [item['software_id'] for item in self.data['items']]
         self.assertEqual(len(ids), 47)
         self.assertEqual(len(ids), len(set(ids)))
+        catalogue = json.loads((ROOT / 'data' / 'software.json').read_text())
+        self.assertTrue(set(ids).issubset({s['id'] for s in catalogue}))
+        self.assertEqual(len(catalogue), 71)
 
     def test_kafka_profile_is_measured_and_provenanced(self):
         self.assertEqual(self.kafka['coverage']['state'], 'partial')

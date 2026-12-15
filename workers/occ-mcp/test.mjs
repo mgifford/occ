@@ -28,7 +28,7 @@ const init = await rpc({ jsonrpc: '2.0', id: 1, method: 'initialize', params: { 
 if (!init.json.result?.serverInfo?.name) throw new Error('initialize failed');
 const session = init.res.headers.get('Mcp-Session-Id');
 const tools = await rpc({ jsonrpc: '2.0', id: 2, method: 'tools/list' }, session);
-if (tools.json.result.tools.length !== 19) throw new Error('tools/list must return exactly 19 tools');
+if (tools.json.result.tools.length !== 20) throw new Error('tools/list must return exactly 20 tools');
 if (!tools.json.result.tools.every(t => t.annotations?.readOnlyHint === true && t.title)) throw new Error('tool annotations/titles missing');
 const card = JSON.parse(fs.readFileSync(path.join(ROOT, '.well-known/mcp.json'), 'utf8'));
 
@@ -54,7 +54,7 @@ if (!software.json.result.structuredContent?.software?.capabilities?.length) thr
 const ohsSoftware = await rpc({ jsonrpc: '2.0', id: 10, method: 'tools/call', params: { name: 'get_software', arguments: { id: 'ohs-player' } } }, session);
 if (!ohsSoftware.json.result.structuredContent?.ohs) throw new Error('get_software OHS status missing');
 const resources = await rpc({ jsonrpc: '2.0', id: 11, method: 'resources/list' }, session);
-for (const uri of ['occ://ohs-status', 'occ://software-technical', 'occ://technologies', 'occ://collection-status']) {
+for (const uri of ['occ://ohs-status', 'occ://software-technical', 'occ://technologies', 'occ://collection-status', 'occ://transitions']) {
   if (!resources.json.result.resources.some(r => r.uri === uri)) throw new Error(`${uri} resource missing`);
 }
 const technical = await rpc({ jsonrpc: '2.0', id: 12, method: 'tools/call', params: { name: 'get_technical_profile', arguments: { software_id: 'apache-kafka' } } }, session);
@@ -63,6 +63,8 @@ const found = await rpc({ jsonrpc: '2.0', id: 13, method: 'tools/call', params: 
 if (!found.json.result.structuredContent?.results?.some(r => r.software_id === 'apache-kafka')) throw new Error('technology lookup missed Kafka');
 const compared = await rpc({ jsonrpc: '2.0', id: 14, method: 'tools/call', params: { name: 'compare_software', arguments: { ids: ['apache-kafka', 'hapi-fhir'] } } }, session);
 if (compared.json.result.structuredContent?.records?.length !== 2) throw new Error('compare_software failed');
+const transition = await rpc({ jsonrpc: '2.0', id: 16, method: 'tools/call', params: { name: 'get_transition', arguments: { id: 'strangler_fig' } } }, session);
+if (!transition.json.result.structuredContent?.pattern?.definition) throw new Error('get_transition failed');
 const collection = await rpc({ jsonrpc: '2.0', id: 15, method: 'tools/call', params: { name: 'get_collection_status', arguments: {} } }, session);
 if (!collection.json.result.structuredContent?.datasets) throw new Error('collection status missing');
 const capabilitySearch = await rpc({ jsonrpc: '2.0', id: 8, method: 'tools/call', params: { name: 'search', arguments: { query: 'policy-based authorization', kind: 'software', limit: 3 } } }, session);

@@ -48,7 +48,7 @@ export const TOOLS = [
     annotations: READ_ONLY,
     inputSchema: { type: 'object', properties: {
       query: { type: 'string', description: 'Natural-language words or a phrase.' },
-      kind: { type: 'string', enum: ['journeys', 'research', 'blocks', 'requirements', 'gaps', 'software'], description: 'Optional collection filter.' },
+      kind: { type: 'string', enum: ['journeys', 'research', 'blocks', 'requirements', 'gaps', 'software', 'transitions', 'migration-questions'], description: 'Optional collection filter.' },
       limit: { type: 'integer', minimum: 1, maximum: 50, description: 'Maximum results (default 8).' } }, required: ['query'] },
     outputSchema: { type: 'object', properties: { query: { type: 'string' }, count: { type: 'integer' }, results: { type: 'array' } } } },
   { name: 'get_block', title: 'Get building block',
@@ -125,6 +125,10 @@ export const TOOLS = [
     annotations: READ_ONLY,
     inputSchema: { type: 'object', properties: {
       ids: { type: 'array', items: { type: 'string' }, minItems: 2, maxItems: 5 } }, required: ['ids'] } },
+  { name: 'get_transition', title: 'Get transition pattern',
+    description: 'Get one migration transition pattern by id, or list all patterns when no id is given. Includes definition, starting conditions, risks, accessibility and governance implications, rollback, evidence, building blocks, candidate software and references. Proposed guidance, not clinical approval.',
+    annotations: READ_ONLY,
+    inputSchema: { type: 'object', properties: { id: { type: 'string' } } } },
   { name: 'get_collection_status', title: 'Get collection status',
     description: 'Get coverage, snapshot dates and last collection attempt for the health, technical and repository datasets.',
     annotations: READ_ONLY,
@@ -136,6 +140,7 @@ export const RESOURCES = {
   'occ://software': { path: 'data/software.json', name: 'Software records', description: 'Software records with licensing, limits and implementations.', url: BASE + 'data/software.json' },
   'occ://requirements': { path: 'data/requirements.json', name: 'Requirements', description: 'OCC requirements and verification expectations.', url: BASE + 'data/requirements.json' },
   'occ://gaps': { path: 'data/gaps.json', name: 'Gap register', description: 'Open OCC gaps and proposed deliverables.', url: BASE + 'data/gaps.json' },
+  'occ://transitions': { path: 'data/transitions.json', name: 'Transition guidance', description: 'Transition principles, pattern library, planner rules, migration assurance dimensions, procurement packages, readiness dimensions and research questions.', url: BASE + 'data/transitions.json' },
   'occ://research': { path: 'data/research.json', name: 'Patient-experience research', description: 'Research records with findings, limitations and counterevidence.', url: BASE + 'data/research.json' },
   'occ://journeys': { path: 'api/journeys.json', name: 'Journeys', description: 'Design-scenario journeys and their explicit relationships.', url: BASE + 'api/journeys.json' },
   'occ://relationships': { path: 'api/related.json', name: 'Knowledge relationships', description: 'Typed graph nodes and edges, explicit and inferred.', url: BASE + 'api/related.json' },
@@ -333,6 +338,23 @@ export function createService({ load, loadPath, knowledge }) {
         };
       });
       return { ids, records, note: 'Comparison only; not a ranking of clinical suitability, security or conformance.' };
+    }
+    if (name === 'get_transition') {
+      const transitions = await load('transitions.json');
+      const patterns = transitions.patterns || [];
+      if (!args.id) {
+        return { patterns: patterns.map(p => ({ id: p.id, name: p.name, definition: p.definition,
+            maturity_note: 'proposed guidance, not validated', source_checked_at: p.source_checked_at })),
+          note: 'Proposed transition patterns. Use an id for full conditions, risks, evidence and references.' };
+      }
+      const pattern = patterns.find(p => p.id === args.id);
+      if (!pattern) throw new Error('unknown transition pattern id');
+      const ids = new Set(pattern.research_question_ids || []);
+      const pkgIds = new Set(pattern.procurement_packages || []);
+      return { pattern,
+        research_questions: (transitions.research_questions || []).filter(r => ids.has(r.id)),
+        procurement_packages: (transitions.procurement_packages || []).filter(p => pkgIds.has(p.id)),
+        note: 'Proposed guidance. Structural validation and documentary evidence do not establish clinical correctness.' };
     }
     if (name === 'get_collection_status') {
       return loadPath('api/collection-status.json');

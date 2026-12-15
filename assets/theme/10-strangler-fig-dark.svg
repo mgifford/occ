@@ -1,0 +1,102 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 920" width="1000" height="920" role="img" aria-labelledby="strangler-fig-title" aria-describedby="strangler-fig-desc" lang="en" xml:lang="en">
+<title id="strangler-fig-title">Strangler Fig modernization in healthcare</title>
+<desc id="strangler-fig-desc">Four stages. Stage 1: an existing healthcare system provides patient access, vital signs, prescribing and laboratory services. Stage 2: shared clinical models and integration infrastructure are introduced alongside the legacy system, which keeps working. Stage 3: patient access and vital signs are incrementally provided by new services while prescribing and laboratory services remain in the legacy system. Stage 4: the replaced legacy patient access and vital signs components are retired, while legacy prescribing and laboratory components may remain indefinitely. Retirement is selective and conditional on clinical and operational evidence; complete replacement is not required.</desc>
+<defs>
+<marker id="sf-arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0 L10 5 L0 10 Z" fill="#006c63"/></marker>
+<marker id="sf-arr-muted" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0 L10 5 L0 10 Z" fill="#435e68"/></marker>
+</defs>
+<g font-family="system-ui, -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" shape-rendering="geometricPrecision">
+<rect x="1" y="1" width="998" height="918" rx="24" fill="#f7f8f4" stroke="#c6d5d2" stroke-width="2"/>
+<text x="36" y="40" font-size="15" font-weight="800" fill="#00534e">10 / STRANGLER FIG</text>
+<text x="36" y="80" font-size="31" font-weight="750" fill="#142f39">Replace selected capabilities, not everything</text>
+<text x="36" y="110" font-size="18" font-weight="400" fill="#435e68">Retain functioning legacy services. Retire a component only when the evidence justifies it.</text>
+
+<text x="36" y="157" font-size="21" font-weight="750" fill="#142f39">1. Existing healthcare system</text>
+<rect x="36" y="171" width="928" height="112" rx="14" fill="#ffffff" stroke="#c6d5d2" stroke-width="2"/>
+<text x="56" y="197" font-size="15" font-weight="750" fill="#435e68">LEGACY EHR</text>
+<rect x="56" y="209" width="196" height="54" rx="10" fill="#dceee7" stroke="#8eb8a9" stroke-width="2"/>
+<text x="154" y="242" font-size="19" font-weight="700" fill="#142f39" text-anchor="middle">Patient access</text>
+<rect x="268" y="209" width="196" height="54" rx="10" fill="#dceee7" stroke="#8eb8a9" stroke-width="2"/>
+<text x="366" y="242" font-size="19" font-weight="700" fill="#142f39" text-anchor="middle">Vital signs</text>
+<rect x="480" y="209" width="210" height="54" rx="10" fill="#dceee7" stroke="#8eb8a9" stroke-width="2"/>
+<text x="585" y="242" font-size="19" font-weight="700" fill="#142f39" text-anchor="middle">Prescribing</text>
+<rect x="706" y="209" width="238" height="54" rx="10" fill="#dceee7" stroke="#8eb8a9" stroke-width="2"/>
+<text x="825" y="242" font-size="19" font-weight="700" fill="#142f39" text-anchor="middle">Laboratory services</text>
+
+<path d="M500 284 L500 304" fill="none" stroke="#435e68" stroke-width="2.5" stroke-linecap="round" marker-end="url(#sf-arr-muted)"/>
+
+<text x="36" y="343" font-size="21" font-weight="750" fill="#142f39">2. Introduce shared models and integration infrastructure</text>
+<rect x="36" y="357" width="928" height="150" rx="14" fill="#ffffff" stroke="#c6d5d2" stroke-width="2"/>
+<text x="56" y="383" font-size="15" font-weight="750" fill="#435e68">LEGACY EHR</text>
+<rect x="56" y="395" width="196" height="54" rx="10" fill="#dceee7" stroke="#8eb8a9" stroke-width="2"/>
+<text x="154" y="428" font-size="19" font-weight="700" fill="#142f39" text-anchor="middle">Patient access</text>
+<rect x="268" y="395" width="196" height="54" rx="10" fill="#dceee7" stroke="#8eb8a9" stroke-width="2"/>
+<text x="366" y="428" font-size="19" font-weight="700" fill="#142f39" text-anchor="middle">Vital signs</text>
+<rect x="480" y="395" width="210" height="54" rx="10" fill="#dceee7" stroke="#8eb8a9" stroke-width="2"/>
+<text x="585" y="428" font-size="19" font-weight="700" fill="#142f39" text-anchor="middle">Prescribing</text>
+<rect x="706" y="395" width="238" height="54" rx="10" fill="#dceee7" stroke="#8eb8a9" stroke-width="2"/>
+<text x="825" y="428" font-size="19" font-weight="700" fill="#142f39" text-anchor="middle">Laboratory services</text>
+<path d="M500 451 L500 466" fill="none" stroke="#006c63" stroke-width="2.5" stroke-linecap="round" marker-end="url(#sf-arr)"/>
+<rect x="56" y="471" width="520" height="26" rx="7" fill="#e4eef6" stroke="#c6d5d2" stroke-width="2"/>
+<text x="316" y="490" font-size="16" font-weight="750" fill="#1d5272" text-anchor="middle">Shared clinical models · mapping · data contracts</text>
+<rect x="592" y="471" width="352" height="26" rx="7" fill="#112f3b" stroke="#112f3b" stroke-width="2"/>
+<text x="768" y="490" font-size="16" font-weight="750" fill="#ffffff" text-anchor="middle">openEHR clinical foundation</text>
+
+<path d="M500 512 L500 540" fill="none" stroke="#435e68" stroke-width="2.5" stroke-linecap="round" marker-end="url(#sf-arr-muted)"/>
+
+<text x="36" y="579" font-size="21" font-weight="750" fill="#142f39">3. Incrementally replace selected clinical capabilities</text>
+<rect x="36" y="593" width="928" height="150" rx="14" fill="#ffffff" stroke="#c6d5d2" stroke-width="2"/>
+<text x="56" y="619" font-size="15" font-weight="750" fill="#435e68">NEW SERVICES</text>
+<rect x="56" y="631" width="196" height="54" rx="10" fill="#e4eef6" stroke="#8eb8a9" stroke-width="2"/>
+<text x="154" y="664" font-size="19" font-weight="750" fill="#1d5272" text-anchor="middle">Patient access</text>
+<rect x="268" y="631" width="196" height="54" rx="10" fill="#e4eef6" stroke="#8eb8a9" stroke-width="2"/>
+<text x="366" y="664" font-size="19" font-weight="750" fill="#1d5272" text-anchor="middle">Vital signs</text>
+<rect x="480" y="631" width="210" height="54" rx="10" fill="#dceee7" stroke="#8eb8a9" stroke-width="2" stroke-dasharray="7 4"/>
+<text x="585" y="655" font-size="16" font-weight="700" fill="#142f39" text-anchor="middle">Legacy</text>
+<text x="585" y="674" font-size="16" font-weight="700" fill="#142f39" text-anchor="middle">Prescribing</text>
+<rect x="706" y="631" width="238" height="54" rx="10" fill="#dceee7" stroke="#8eb8a9" stroke-width="2" stroke-dasharray="7 4"/>
+<text x="825" y="655" font-size="16" font-weight="700" fill="#142f39" text-anchor="middle">Legacy</text>
+<text x="825" y="674" font-size="16" font-weight="700" fill="#142f39" text-anchor="middle">Laboratory services</text>
+<rect x="56" y="703" width="520" height="26" rx="7" fill="#e4eef6" stroke="#c6d5d2" stroke-width="2"/>
+<text x="316" y="722" font-size="16" font-weight="750" fill="#1d5272" text-anchor="middle">Shared interfaces · reconciliation · provenance</text>
+<rect x="592" y="703" width="352" height="26" rx="7" fill="#112f3b" stroke="#112f3b" stroke-width="2"/>
+<text x="768" y="722" font-size="16" font-weight="750" fill="#ffffff" text-anchor="middle">openEHR clinical foundation</text>
+
+<path d="M500 744 L500 772" fill="none" stroke="#435e68" stroke-width="2.5" stroke-linecap="round" marker-end="url(#sf-arr-muted)"/>
+
+<text x="36" y="811" font-size="21" font-weight="750" fill="#142f39">4. Retire selected legacy components, if justified</text>
+<rect x="36" y="825" width="928" height="66" rx="14" fill="#ffffff" stroke="#c6d5d2" stroke-width="2"/>
+<rect x="56" y="838" width="196" height="40" rx="9" fill="#e4eef6" stroke="#8eb8a9" stroke-width="2"/>
+<text x="154" y="865" font-size="18" font-weight="750" fill="#1d5272" text-anchor="middle">New patient access</text>
+<rect x="268" y="838" width="196" height="40" rx="9" fill="#e4eef6" stroke="#8eb8a9" stroke-width="2"/>
+<text x="366" y="865" font-size="18" font-weight="750" fill="#1d5272" text-anchor="middle">New vital signs</text>
+<rect x="480" y="838" width="210" height="40" rx="9" fill="#dceee7" stroke="#8eb8a9" stroke-width="2"/>
+<text x="585" y="865" font-size="18" font-weight="750" fill="#142f39" text-anchor="middle">Legacy prescribing</text>
+<rect x="706" y="838" width="238" height="40" rx="9" fill="#dceee7" stroke="#8eb8a9" stroke-width="2"/>
+<text x="825" y="865" font-size="18" font-weight="750" fill="#142f39" text-anchor="middle">Legacy laboratory</text>
+<text x="56" y="891" font-size="15" font-weight="700" fill="#00534e">Retirement is selective and conditional on evidence. Some legacy components may remain indefinitely.</text>
+</g>
+<style>
+  @media all {
+    [fill="#f7f8f4"] { fill: #0f171a; }
+    rect[fill="#ffffff"] { fill: #182327; }
+    [fill="#dceee7"] { fill: #16282b; }
+    [fill="#e4eef6"] { fill: #1a2f3a; }
+    [fill="#142f39"] { fill: #e8f0ed; }
+    [fill="#435e68"] { fill: #b6c7c2; }
+    [fill="#00534e"] { fill: #8fe0d3; }
+    [fill="#006c63"] { fill: #6fd0c1; }
+    [stroke="#006c63"] { stroke: #6fd0c1; }
+    [fill="#1d5272"] { fill: #8fc7e8; }
+    [fill="#112f3b"] { fill: #0b1417; }
+    [stroke="#c6d5d2"] { stroke: #33474c; }
+    [stroke="#8eb8a9"] { stroke: #4f6b70; }
+    [fill="#ffffff"] { fill: #e8f0ed; }
+  }
+  @media (forced-colors: active) {
+    [fill="#f7f8f4"], rect[fill="#ffffff"], [fill="#dceee7"], [fill="#e4eef6"], [fill="#112f3b"] { fill: Canvas; stroke: CanvasText; }
+    [fill="#142f39"], [fill="#435e68"], [fill="#00534e"], [fill="#1d5272"], [fill="#006c63"], text[fill="#ffffff"], tspan[fill="#ffffff"] { fill: CanvasText; }
+    [stroke="#006c63"], [stroke="#c6d5d2"], [stroke="#8eb8a9"] { stroke: CanvasText; }
+  }
+</style>
+</svg>

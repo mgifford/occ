@@ -34,6 +34,34 @@ Do not score the organisation. Record what exists, what is missing and who owns 
 | Technical support | Support desk, escalation, offline plan | No owner after go-live |
 | Financial sustainability | Whole-life costs including maintenance and exit | One-off project funding only |
 | Community trust | Engagement with patients, caregivers and community authority | Communication is a launch event |
+| Data extraction rights | Contract clauses, tested export and legal review | Export rights assumed but never exercised |
+| Documented schemas | Schema inventory, profiling report and known unknowns | Supplier says the data is standard without evidence |
+| Shared clinical models | Versioned openEHR templates, terminology bindings and clinical review | Models exist only inside one application |
+| Executable validation | Contract tests, fixtures and reconciliation reports | Validation is a spreadsheet or vendor claim |
+| Standard interfaces | FHIR capability statements, OpenAPI and test results | Point-to-point custom interfaces only |
+| Independent clinical review | Named clinical authority, review records and escalation | IT alone approves clinical semantics |
+| Supplier substitution | Tested substitution exercise and retained assets | Exit plan written but never tested |
+| Local operational capacity | Named roles, runbooks, training and restore test | Only a supplier can run the system |
+| Historical preservation | Archive completeness and retrieval test | Retention depends on obsolete software |
+| Tested recovery | Recovery and fallback rehearsal reports | Backups exist but restores were never tested |
+| Sustainable governance | Budget, mandate and review cadence | One-off project funding only |
+| Shared maintenance | Maintenance plan, contribution records and succession | Permanent local fork with no maintainer |
+
+## 2a. Migration readiness by clinical domain
+
+Do not reduce migration readiness to one institutional score. Complete this section separately for
+each clinical domain (for example vital signs, prescribing, laboratory or patient access). An
+institution may be strong in one domain and weak in another. Reassess before contract renewal and
+major infrastructure changes, and record what remains unknown.
+
+| Domain | Extraction rights | Shared models | Executable validation | Substitution tested | Historical access | Recovery tested | Local capacity |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| | | | | | | | |
+| | | | | | | | |
+
+Use the migration readiness dimensions and research questions in `data/transitions.json`, rendered
+on `adoption.html#migration-readiness`, as prompts. Evidence states are not interchangeable: do not
+describe a plan as implemented, tested or clinically reviewed without the corresponding evidence.
 
 ## 3. Stakeholders and decision rights
 
@@ -121,5 +149,7 @@ Each gate is a manual-assessment record at best; none is conformance certificati
 
 - `adoption.html` and `journeys.html`
 - `docs/procurement/guidance.md` (training, exit and knowledge transfer)
+- `docs/adoption/migration-assets.md` (shared assets, licensing and governance)
+- `data/transitions.json` (migration readiness dimensions and research questions)
 - `skills/adoption-planning/SKILL.md`
 - `GOVERNANCE.md` (review and disagreement)

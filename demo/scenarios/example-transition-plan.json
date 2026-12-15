@@ -1,0 +1,665 @@
+{
+  "schema_version": "1.0",
+  "status": "proposed-not-tested",
+  "generated_by": "OCC deterministic transition planner (rules from data/transitions.json)",
+  "scenario": {
+    "source_type": "relational_database",
+    "data_access": "read_only_replica",
+    "clinical_domain": "vital_signs",
+    "objective": "improve_data_quality",
+    "clinical_criticality": "high",
+    "clinical_disruption_tolerance": "minimal",
+    "technical_capacity": "medium",
+    "connectivity": "reliable",
+    "data_sovereignty": "unknown",
+    "accessibility_requirements": "wcag_aa_target",
+    "existing_contracts": "restrictive_or_unknown"
+  },
+  "candidate_patterns": [
+    "strangler_fig",
+    "anti_corruption_layer",
+    "parallel_run",
+    "branch_by_abstraction",
+    "standards_based_facade",
+    "canary_deployment",
+    "historical_archival",
+    "data_first_modernization"
+  ],
+  "pattern_rationale": {
+    "strangler_fig": [
+      {
+        "rule_id": "PR17",
+        "rationale": "Minimal disruption calls for shadow comparison, controlled release and reversible boundaries."
+      }
+    ],
+    "anti_corruption_layer": [
+      {
+        "rule_id": "PR02",
+        "rationale": "Profile and validate the existing relational information before selecting a replacement application."
+      },
+      {
+        "rule_id": "PR08",
+        "rationale": "Use the controlled access mechanism to profile, map and validate without writing to the source."
+      },
+      {
+        "rule_id": "PR10",
+        "rationale": "Improve and validate information independently of an application replacement decision."
+      },
+      {
+        "rule_id": "PR18",
+        "rationale": "High clinical criticality requires comparison, controlled release and explicit semantic review."
+      }
+    ],
+    "parallel_run": [
+      {
+        "rule_id": "PR02",
+        "rationale": "Profile and validate the existing relational information before selecting a replacement application."
+      },
+      {
+        "rule_id": "PR08",
+        "rationale": "Use the controlled access mechanism to profile, map and validate without writing to the source."
+      },
+      {
+        "rule_id": "PR10",
+        "rationale": "Improve and validate information independently of an application replacement decision."
+      },
+      {
+        "rule_id": "PR17",
+        "rationale": "Minimal disruption calls for shadow comparison, controlled release and reversible boundaries."
+      },
+      {
+        "rule_id": "PR18",
+        "rationale": "High clinical criticality requires comparison, controlled release and explicit semantic review."
+      },
+      {
+        "rule_id": "PR22",
+        "rationale": "Clarify data-access, reuse and exit rights before committing to a transition path."
+      }
+    ],
+    "branch_by_abstraction": [
+      {
+        "rule_id": "PR17",
+        "rationale": "Minimal disruption calls for shadow comparison, controlled release and reversible boundaries."
+      }
+    ],
+    "standards_based_facade": [
+      {
+        "rule_id": "PR02",
+        "rationale": "Profile and validate the existing relational information before selecting a replacement application."
+      }
+    ],
+    "canary_deployment": [
+      {
+        "rule_id": "PR17",
+        "rationale": "Minimal disruption calls for shadow comparison, controlled release and reversible boundaries."
+      },
+      {
+        "rule_id": "PR18",
+        "rationale": "High clinical criticality requires comparison, controlled release and explicit semantic review."
+      }
+    ],
+    "historical_archival": [
+      {
+        "rule_id": "PR22",
+        "rationale": "Clarify data-access, reuse and exit rights before committing to a transition path."
+      }
+    ],
+    "data_first_modernization": [
+      {
+        "rule_id": "PR02",
+        "rationale": "Profile and validate the existing relational information before selecting a replacement application."
+      },
+      {
+        "rule_id": "PR08",
+        "rationale": "Use the controlled access mechanism to profile, map and validate without writing to the source."
+      },
+      {
+        "rule_id": "PR10",
+        "rationale": "Improve and validate information independently of an application replacement decision."
+      },
+      {
+        "rule_id": "PR22",
+        "rationale": "Clarify data-access, reuse and exit rights before committing to a transition path."
+      }
+    ]
+  },
+  "alternative_patterns": [
+    "change_data_capture"
+  ],
+  "prerequisites": [
+    "Named clinical and technical owner per capability",
+    "Stable interface and clinical model boundary",
+    "Source-to-target reconciliation",
+    "Tested fallback route",
+    "Published mapping specification with direction and loss",
+    "Clinical review of terminology, units and time handling",
+    "Test fixtures including null and malformed values",
+    "Versioned transformation code",
+    "Deterministic comparison method",
+    "Clinical ownership of discrepancy review",
+    "Synthetic or approved data for public tests",
+    "Defined stopping rule and exit criteria",
+    "Ownership of the abstraction",
+    "Contract tests for all implementations",
+    "Version and deprecation policy",
+    "Avoid leaking vendor-specific concepts",
+    "Versioned mapping and API profiles",
+    "Access control and audit",
+    "Explicit representation of unsupported data",
+    "Performance and load impact on legacy system",
+    "Representative cohort and baseline",
+    "Monitoring and stopping rules",
+    "Clinical governance and consent for the trial",
+    "Accessibility testing before exposure",
+    "Export format and completeness",
+    "Retention schedule and lawful access",
+    "Index and retrieval testing",
+    "Provenance, signatures and corrections preserved",
+    "Source schema discovery and lawful access",
+    "Clinical modelling capacity",
+    "Executable validation and reconciliation",
+    "Long-term stewardship of mappings and contracts",
+    "Explicit clinical authority during coexistence"
+  ],
+  "building_blocks": [
+    "lhr",
+    "models",
+    "exchange",
+    "workspace",
+    "workflow",
+    "identity",
+    "mapping",
+    "terminology",
+    "population"
+  ],
+  "candidate_software": [
+    {
+      "project": "openhim",
+      "name": "OpenHIM",
+      "role": "integration routing and mediation candidate",
+      "status": "candidate",
+      "licence": "open-source",
+      "maturity": "mature-specialist",
+      "evidence_date": "2026-12-15"
+    },
+    {
+      "project": "openehr-on-sql",
+      "name": "openEHR on SQL",
+      "role": "contract-based validation candidate",
+      "status": "requires-verification",
+      "licence": "open-source",
+      "maturity": "experimental",
+      "evidence_date": "2026-12-15"
+    },
+    {
+      "project": "medblocks-fhir-facade-python",
+      "name": "FHIR Facade Python example",
+      "role": "standards facade example",
+      "status": "educational",
+      "licence": "open-source",
+      "maturity": "educational",
+      "evidence_date": "2026-12-15"
+    },
+    {
+      "project": "medblocks-ui",
+      "name": "Medblocks UI",
+      "role": "interface component candidate",
+      "status": "requires-verification",
+      "licence": "open-source",
+      "maturity": "unknown",
+      "evidence_date": "2026-12-15"
+    },
+    {
+      "project": "openfhir",
+      "name": "openFHIR",
+      "role": "openEHR-FHIR mapping engine candidate",
+      "status": "candidate",
+      "licence": "open-source",
+      "maturity": "developing",
+      "evidence_date": "2026-12-15"
+    },
+    {
+      "project": "data-contract-cli",
+      "name": "Data Contract CLI",
+      "role": "executable contract checks",
+      "status": "candidate",
+      "licence": "open-source",
+      "maturity": "developing",
+      "evidence_date": "2026-12-15"
+    },
+    {
+      "project": "synthea",
+      "name": "Synthea",
+      "role": "synthetic input generation",
+      "status": "candidate",
+      "licence": "open-source",
+      "maturity": "mature-specialist",
+      "evidence_date": "2026-12-15"
+    },
+    {
+      "project": "dlt",
+      "name": "dlt (data load tool)",
+      "role": "archive loading library",
+      "status": "candidate",
+      "licence": "open-source",
+      "maturity": "mature-specialist",
+      "evidence_date": "2026-12-15"
+    },
+    {
+      "project": "openrefine",
+      "name": "OpenRefine",
+      "role": "data reconciliation tool",
+      "status": "candidate",
+      "licence": "open-source",
+      "maturity": "mature-specialist",
+      "evidence_date": "2026-12-15"
+    },
+    {
+      "project": "open-data-contract-standard",
+      "name": "Open Data Contract Standard (ODCS)",
+      "role": "contract specification",
+      "status": "candidate",
+      "licence": "open-source",
+      "maturity": "mature-specialist",
+      "evidence_date": "2026-12-15"
+    },
+    {
+      "project": "ohdsi-whiterabbit",
+      "name": "OHDSI WhiteRabbit",
+      "role": "schema discovery",
+      "status": "candidate",
+      "licence": "open-source",
+      "maturity": "mature-specialist",
+      "evidence_date": "2026-12-15"
+    },
+    {
+      "project": "ohdsi-usagi",
+      "name": "OHDSI Usagi",
+      "role": "terminology mapping review",
+      "status": "candidate",
+      "licence": "unknown",
+      "maturity": "mature-specialist",
+      "evidence_date": "2026-12-15"
+    }
+  ],
+  "evidence_requirements": [
+    "capability_boundary_defined",
+    "source_to_target_reconciliation",
+    "clinical_authority_assigned",
+    "rollback_verification",
+    "accessibility_assessment",
+    "mapping_specification",
+    "clinical_semantic_fidelity",
+    "provenance_preservation",
+    "fixture_review",
+    "clinical_review_record",
+    "interface_contract_test",
+    "substitution_test",
+    "authorization_test",
+    "mapping_loss_review",
+    "canary_evaluation_plan",
+    "safety_monitoring",
+    "archive_completeness_test",
+    "historical_access_test",
+    "retrieval_fidelity_review",
+    "structural_validity",
+    "completeness",
+    "semantic_fidelity",
+    "clinical_plausibility",
+    "provenance",
+    "identity_continuity",
+    "authorization",
+    "operational_resilience",
+    "accessibility",
+    "substitutability",
+    "sustainability"
+  ],
+  "clinical_authority": {
+    "initial_authoritative_system": "legacy",
+    "transfer_requires_approval": true,
+    "explicit_owner_required": true,
+    "note": "The planner does not identify a named accountable clinician or approve a transfer."
+  },
+  "production_readiness": "not_assessed",
+  "clinical_approval_claimed": false,
+  "known_limitations": [
+    "This is a deterministic candidate plan, not clinical approval, procurement advice or a production-readiness assessment.",
+    "Structural validation is not clinical correctness.",
+    "Patterns and candidate software are proposed and have not been validated by OCC in a healthcare deployment.",
+    "Clinical authority must be named explicitly and transfer approved by the accountable clinical owner.",
+    "Use read-only replicas, views or controlled exports",
+    "Map explicitly; an arbitrary schema cannot be converted automatically",
+    "Include null, unit, time and identifier cases in fixtures"
+  ],
+  "clinical_risks": [
+    "Unclear clinical authority between old and new systems",
+    "Information missed or duplicated at routing boundaries",
+    "Workflow interruption during cutover",
+    "Accumulating undocumented adapters",
+    "Silent semantic loss",
+    "Incorrect unit or code conversion",
+    "Unreviewed automated mappings presented as equivalence",
+    "Translation layer becoming the new lock-in",
+    "Alert fatigue from unexplained differences",
+    "False confidence from structural-only comparison",
+    "Extra workload for clinical staff",
+    "Prolonged dual operation and cost",
+    "Abstraction hides clinically important differences",
+    "Version drift between implementations",
+    "Interface becomes a single point of failure",
+    "Facade may expose fewer fields than the source",
+    "Unsupported semantics must be explicit, not approximated silently",
+    "API design must be accessible for assistive technology where it serves users",
+    "Small sample misses rare but serious failures",
+    "Staff confusion about which system serves which patient",
+    "Monitoring burden",
+    "Under-represented groups excluded from initial cohorts",
+    "Records become unreadable or unlinkable",
+    "Archive is treated as active clinical record and misread",
+    "Loss of provenance or corrections",
+    "Costs not funded long-term",
+    "Mapping errors and loss",
+    "False confidence from structural validation",
+    "Long-term coexistence cost",
+    "Undocumented schemas and missing metadata",
+    "Clinical responsibility ambiguity"
+  ],
+  "rollback_requirements": [
+    "Keep the legacy path available until exit criteria are met",
+    "Version routing configuration",
+    "Rehearse returning a capability to the legacy path",
+    "Retain source values and transformation versions",
+    "Allow re-mapping when rules change",
+    "Keep the legacy path usable",
+    "Keep the original path authoritative until acceptance",
+    "Retain comparison evidence and reversal procedure",
+    "Do not delete source data during the run",
+    "Switch the abstraction back to the previous implementation",
+    "Retain contract tests and version history",
+    "Remove or disable the facade without changing the source",
+    "Retain the legacy interface as fallback",
+    "Route cohort back to previous capability",
+    "Stop release on safety or accessibility threshold",
+    "Keep legacy read access until archive retrieval is proven",
+    "Verify completeness before decommissioning",
+    "Retain source data and mappings",
+    "Re-run from source if validation fails",
+    "Keep legacy workflow until an application is accepted"
+  ],
+  "procurement_packages": [
+    {
+      "id": "legacy-discovery",
+      "title": "Legacy infrastructure discovery"
+    },
+    {
+      "id": "clinical-modelling",
+      "title": "Clinical modelling"
+    },
+    {
+      "id": "transformation-validation",
+      "title": "Transformation and validation"
+    },
+    {
+      "id": "standards-interface",
+      "title": "Standards-based interfaces"
+    },
+    {
+      "id": "accessible-modernization",
+      "title": "Accessible application modernization"
+    },
+    {
+      "id": "clinical-reconciliation",
+      "title": "Clinical reconciliation"
+    },
+    {
+      "id": "terminology-mapping",
+      "title": "Terminology mapping"
+    },
+    {
+      "id": "data-contract-development",
+      "title": "Data contract development"
+    },
+    {
+      "id": "historical-archival",
+      "title": "Historical archival"
+    },
+    {
+      "id": "shared-maintenance",
+      "title": "Shared maintenance"
+    }
+  ],
+  "procurement_deliverables": [
+    "Schema, interface and data-flow inventory",
+    "Data access, usage and criticality map",
+    "Unknowns and risks register",
+    "Reviewed openEHR archetypes and templates",
+    "Terminology bindings and value sets",
+    "Mapping from legacy concepts with explicit loss",
+    "Transformation code and versioning",
+    "Validation and reconciliation reports",
+    "Quarantine and unsupported-record handling",
+    "Versioned FHIR or other standards-based interfaces",
+    "Mapping loss declaration",
+    "Authorization and audit design",
+    "Accessible interface components",
+    "WCAG 2.2 AA evidence and manual test records",
+    "Assisted and offline channel design",
+    "Reconciliation method and comparison reports",
+    "Clinical review of differences",
+    "Correction and escalation process",
+    "Reviewed crosswalks",
+    "Mapping loss and direction records",
+    "Terminology edition and licence register",
+    "Versioned machine-readable data contracts",
+    "Executable validation rules",
+    "Compatibility and evolution policy",
+    "Archived record package with preserved provenance",
+    "Retrieval and access design",
+    "Retention and decommissioning plan",
+    "Funded maintenance plan",
+    "Named maintainers and responsibilities",
+    "Upstream contribution and succession plan"
+  ],
+  "exit_criteria": [
+    "source_to_target_reconciliation_passed",
+    "clinical_review_recorded",
+    "clinical_authority_transfer_approved",
+    "rollback_rehearsed",
+    "accessibility_no_regression_verified",
+    "historical_record_access_verified"
+  ],
+  "unresolved_research_questions": [
+    {
+      "id": "RQ04",
+      "question": "How do clinical templates evolve during migration?"
+    },
+    {
+      "id": "RQ07",
+      "question": "How is clinical authority transferred?"
+    },
+    {
+      "id": "RQ09",
+      "question": "How can accessible interfaces be introduced independently?"
+    },
+    {
+      "id": "RQ10",
+      "question": "What are the costs of coexistence?"
+    },
+    {
+      "id": "RQ01",
+      "question": "Can legacy databases be profiled without exposing patient information?"
+    },
+    {
+      "id": "RQ03",
+      "question": "What clinical meaning is lost during transformations?"
+    },
+    {
+      "id": "RQ11",
+      "question": "What contractual rights enable migration?"
+    },
+    {
+      "id": "RQ02",
+      "question": "Can openEHR-derived contracts validate existing relational data?"
+    },
+    {
+      "id": "RQ05",
+      "question": "How can parallel systems synchronize reliably?"
+    },
+    {
+      "id": "RQ08",
+      "question": "How are historical records preserved?"
+    },
+    {
+      "id": "RQ12",
+      "question": "How can institutions share responsibility for migration assets?"
+    }
+  ],
+  "assurance_dimensions": [
+    {
+      "id": "structural_validity",
+      "dimension": "Structural validity",
+      "evidence": "Schema and contract validation results, including the exact template, contract and tool versions."
+    },
+    {
+      "id": "completeness",
+      "dimension": "Completeness",
+      "evidence": "Reconciliation of required information and explicit measurement of missing or unsupported fields."
+    },
+    {
+      "id": "semantic_fidelity",
+      "dimension": "Semantic fidelity",
+      "evidence": "Preservation of clinical meaning, units, terminology, temporal context and documented loss."
+    },
+    {
+      "id": "clinical_plausibility",
+      "dimension": "Clinical plausibility",
+      "evidence": "Clinically appropriate review by a named reviewer, including counterexamples and limitations."
+    },
+    {
+      "id": "provenance",
+      "dimension": "Provenance",
+      "evidence": "Source, authorship, transformation version and revision history preservation evidence."
+    },
+    {
+      "id": "identity_continuity",
+      "dimension": "Identity continuity",
+      "evidence": "Correct patient and record association, duplicate handling and reconciliation results."
+    },
+    {
+      "id": "authorization",
+      "dimension": "Authorization",
+      "evidence": "Preservation of appropriate access, purpose limitation and audit behaviour."
+    },
+    {
+      "id": "operational_resilience",
+      "dimension": "Operational resilience",
+      "evidence": "Recovery, interruption, duplicate import, partial write and rollback test results."
+    },
+    {
+      "id": "accessibility",
+      "dimension": "Accessibility",
+      "evidence": "Automated and manual accessibility evidence, with manual testing clearly separated from automated results."
+    },
+    {
+      "id": "substitutability",
+      "dimension": "Substitutability",
+      "evidence": "Independent export and import evidence, including full history and provenance."
+    },
+    {
+      "id": "sustainability",
+      "dimension": "Sustainability",
+      "evidence": "Measured resource and maintenance requirements, with estimates distinguished from measurements."
+    }
+  ],
+  "readiness_checks": [
+    {
+      "id": "data_extraction_rights",
+      "dimension": "Data extraction rights",
+      "question": "Can the institution lawfully extract complete records, versions, provenance and metadata in documented formats?",
+      "evidence": "Contract clauses, tested export, legal review.",
+      "warning": "Export rights assumed but never exercised."
+    },
+    {
+      "id": "documented_schemas",
+      "dimension": "Documented schemas",
+      "question": "Are the existing data structures documented or discoverable without exposing patient information?",
+      "evidence": "Schema inventory, profiling report, known unknowns.",
+      "warning": "A supplier says the data is standard without evidence."
+    },
+    {
+      "id": "shared_clinical_models",
+      "dimension": "Shared clinical models",
+      "question": "Are openEHR templates and terminology bindings governed and usable for the in-scope domain?",
+      "evidence": "Versioned models, clinical review, terminology plan.",
+      "warning": "Models exist only inside one application."
+    },
+    {
+      "id": "executable_validation",
+      "dimension": "Executable validation",
+      "question": "Can information be validated against explicit contracts with recorded outcomes?",
+      "evidence": "Contract tests, fixtures, reconciliation reports.",
+      "warning": "Validation is a spreadsheet or vendor claim."
+    },
+    {
+      "id": "standard_interfaces",
+      "dimension": "Standard interfaces",
+      "question": "Are interfaces versioned, documented and independently testable?",
+      "evidence": "FHIR capability statements, OpenAPI, test results.",
+      "warning": "Point-to-point custom interfaces only."
+    },
+    {
+      "id": "independent_clinical_review",
+      "dimension": "Independent clinical review",
+      "question": "Is there named clinical authority to review mappings, safety and disagreements?",
+      "evidence": "Review records, decision log, escalation route.",
+      "warning": "IT alone approves clinical semantics."
+    },
+    {
+      "id": "supplier_substitution",
+      "dimension": "Supplier substitution",
+      "question": "Has the institution changed or tested changing a component or supplier without losing history?",
+      "evidence": "Substitution exercise, exit test, retained assets.",
+      "warning": "Exit plan written but never tested."
+    },
+    {
+      "id": "local_operational_capacity",
+      "dimension": "Local operational capacity",
+      "question": "Can local staff operate, recover and maintain the transition without permanent external dependence?",
+      "evidence": "Named roles, runbooks, training and restore test.",
+      "warning": "Only a supplier can run the system."
+    },
+    {
+      "id": "historical_preservation",
+      "dimension": "Historical preservation",
+      "question": "Can historical records be preserved, retrieved and corrected after the legacy application retires?",
+      "evidence": "Archive completeness and retrieval test.",
+      "warning": "Retention depends on an obsolete application."
+    },
+    {
+      "id": "tested_recovery",
+      "dimension": "Tested recovery",
+      "question": "Have interruption, partial write, duplicate import and rollback been tested?",
+      "evidence": "Recovery test reports and fallback rehearsal.",
+      "warning": "Backups exist but restores were never tested."
+    },
+    {
+      "id": "sustainable_governance",
+      "dimension": "Sustainable governance",
+      "question": "Is funding, ownership and governance maintained beyond the project cycle?",
+      "evidence": "Budget, mandate, review cadence.",
+      "warning": "One-off project funding only."
+    },
+    {
+      "id": "shared_maintenance",
+      "dimension": "Shared maintenance",
+      "question": "Are reusable assets funded and maintained with upstream communities where appropriate?",
+      "evidence": "Maintenance plan, contribution records, succession.",
+      "warning": "Permanent local fork with no maintainer."
+    }
+  ],
+  "fixed_foundation": {
+    "clinical_information": "openEHR",
+    "exchange": "HL7 FHIR",
+    "clinical_terminology": "SNOMED CT (licensed editions; other code systems as required)"
+  }
+}

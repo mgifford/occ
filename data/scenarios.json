@@ -107,5 +107,2543 @@
       "relationship": "supporting-component",
       "evidence_ids": []
     }
-  ]
+  ],
+  "transition_planner": {
+    "schema_version": "1.0",
+    "software": {
+      "data-contract-cli": {
+        "name": "Data Contract CLI",
+        "licensing": {
+          "classification": "open-source"
+        },
+        "migration": {
+          "maturity": "developing",
+          "evidence_date": "2026-12-15"
+        }
+      },
+      "debezium": {
+        "name": "Debezium",
+        "licensing": {
+          "classification": "open-source"
+        },
+        "migration": {
+          "maturity": "established-infrastructure",
+          "evidence_date": "2026-12-15"
+        }
+      },
+      "dlt": {
+        "name": "dlt (data load tool)",
+        "licensing": {
+          "classification": "open-source"
+        },
+        "migration": {
+          "maturity": "mature-specialist",
+          "evidence_date": "2026-12-15"
+        }
+      },
+      "ehrbase": {
+        "name": "EHRbase",
+        "licensing": {
+          "classification": "open-source"
+        },
+        "migration": {
+          "maturity": "unknown",
+          "evidence_date": null
+        }
+      },
+      "medblocks-fhir-facade-python": {
+        "name": "FHIR Facade Python example",
+        "licensing": {
+          "classification": "open-source"
+        },
+        "migration": {
+          "maturity": "educational",
+          "evidence_date": "2026-12-15"
+        }
+      },
+      "medblocks-smart-on-fhir": {
+        "name": "SMART on FHIR example",
+        "licensing": {
+          "classification": "unknown"
+        },
+        "migration": {
+          "maturity": "educational",
+          "evidence_date": "2026-12-15"
+        }
+      },
+      "medblocks-ui": {
+        "name": "Medblocks UI",
+        "licensing": {
+          "classification": "open-source"
+        },
+        "migration": {
+          "maturity": "unknown",
+          "evidence_date": "2026-12-15"
+        }
+      },
+      "ohdsi-usagi": {
+        "name": "OHDSI Usagi",
+        "licensing": {
+          "classification": "unknown"
+        },
+        "migration": {
+          "maturity": "mature-specialist",
+          "evidence_date": "2026-12-15"
+        }
+      },
+      "ohdsi-whiterabbit": {
+        "name": "OHDSI WhiteRabbit",
+        "licensing": {
+          "classification": "open-source"
+        },
+        "migration": {
+          "maturity": "mature-specialist",
+          "evidence_date": "2026-12-15"
+        }
+      },
+      "open-data-contract-standard": {
+        "name": "Open Data Contract Standard (ODCS)",
+        "licensing": {
+          "classification": "open-source"
+        },
+        "migration": {
+          "maturity": "mature-specialist",
+          "evidence_date": "2026-12-15"
+        }
+      },
+      "openehr-on-sql": {
+        "name": "openEHR on SQL",
+        "licensing": {
+          "classification": "open-source"
+        },
+        "migration": {
+          "maturity": "experimental",
+          "evidence_date": "2026-12-15"
+        }
+      },
+      "openfhir": {
+        "name": "openFHIR",
+        "licensing": {
+          "classification": "open-source"
+        },
+        "migration": {
+          "maturity": "developing",
+          "evidence_date": "2026-12-15"
+        }
+      },
+      "openhim": {
+        "name": "OpenHIM",
+        "licensing": {
+          "classification": "open-source"
+        },
+        "migration": {
+          "maturity": "mature-specialist",
+          "evidence_date": "2026-12-15"
+        }
+      },
+      "openrefine": {
+        "name": "OpenRefine",
+        "licensing": {
+          "classification": "open-source"
+        },
+        "migration": {
+          "maturity": "mature-specialist",
+          "evidence_date": "2026-12-15"
+        }
+      },
+      "synthea": {
+        "name": "Synthea",
+        "licensing": {
+          "classification": "open-source"
+        },
+        "migration": {
+          "maturity": "mature-specialist",
+          "evidence_date": "2026-12-15"
+        }
+      }
+    },
+    "status": "illustrative-unvalidated",
+    "note": "Deterministic, client-side planning rules from data/transitions.json. The plan is a proposal, not clinical approval or production readiness.",
+    "options": {
+      "source_type": [
+        {
+          "value": "proprietary_ehr",
+          "label": "Proprietary EHR"
+        },
+        {
+          "value": "relational_database",
+          "label": "Conventional relational database"
+        },
+        {
+          "value": "fhir_native",
+          "label": "FHIR-native system"
+        },
+        {
+          "value": "openehr_repository",
+          "label": "Existing openEHR repository"
+        },
+        {
+          "value": "mixed_infrastructure",
+          "label": "Mixed healthcare infrastructure"
+        },
+        {
+          "value": "document_based",
+          "label": "Document-based historical records"
+        },
+        {
+          "value": "restricted_or_undocumented_access",
+          "label": "Restricted or undocumented data access"
+        }
+      ],
+      "data_access": [
+        {
+          "value": "read_only_replica",
+          "label": "Read-only replica"
+        },
+        {
+          "value": "database_views",
+          "label": "Database views"
+        },
+        {
+          "value": "controlled_export",
+          "label": "Controlled export"
+        },
+        {
+          "value": "api_access",
+          "label": "API access"
+        },
+        {
+          "value": "limited_or_unknown",
+          "label": "Limited or unknown access"
+        }
+      ],
+      "clinical_domain": [
+        {
+          "value": "vital_signs",
+          "label": "Vital signs"
+        },
+        {
+          "value": "prescribing",
+          "label": "Prescribing"
+        },
+        {
+          "value": "laboratory",
+          "label": "Laboratory services"
+        },
+        {
+          "value": "patient_access",
+          "label": "Patient access"
+        },
+        {
+          "value": "document_records",
+          "label": "Document-based records"
+        },
+        {
+          "value": "mixed",
+          "label": "Mixed clinical domains"
+        }
+      ],
+      "objective": [
+        {
+          "value": "improve_data_quality",
+          "label": "Improve data quality"
+        },
+        {
+          "value": "improve_interface_access",
+          "label": "Improve interface access"
+        },
+        {
+          "value": "replace_application",
+          "label": "Replace an application"
+        },
+        {
+          "value": "partial_capability_replacement",
+          "label": "Replace one clinical capability"
+        },
+        {
+          "value": "replace_repository",
+          "label": "Replace a repository implementation"
+        },
+        {
+          "value": "reduce_supplier_dependence",
+          "label": "Reduce supplier dependence"
+        },
+        {
+          "value": "migrate_to_openehr_repository",
+          "label": "Move to an openEHR repository"
+        },
+        {
+          "value": "infrastructure_change",
+          "label": "Change hosting or infrastructure"
+        }
+      ],
+      "clinical_criticality": [
+        {
+          "value": "high",
+          "label": "High: direct patient safety impact"
+        },
+        {
+          "value": "medium",
+          "label": "Medium"
+        },
+        {
+          "value": "low",
+          "label": "Low"
+        }
+      ],
+      "clinical_disruption_tolerance": [
+        {
+          "value": "minimal",
+          "label": "Minimal disruption"
+        },
+        {
+          "value": "moderate",
+          "label": "Moderate disruption"
+        },
+        {
+          "value": "flexible",
+          "label": "Flexible"
+        }
+      ],
+      "technical_capacity": [
+        {
+          "value": "low",
+          "label": "Limited local capacity"
+        },
+        {
+          "value": "medium",
+          "label": "Some local capacity"
+        },
+        {
+          "value": "high",
+          "label": "Strong local capacity"
+        }
+      ],
+      "connectivity": [
+        {
+          "value": "reliable",
+          "label": "Reliable connectivity"
+        },
+        {
+          "value": "intermittent",
+          "label": "Intermittent connectivity"
+        },
+        {
+          "value": "offline_required",
+          "label": "Offline operation required"
+        }
+      ],
+      "data_sovereignty": [
+        {
+          "value": "local_only",
+          "label": "Data must remain local or in-jurisdiction"
+        },
+        {
+          "value": "regional_allowed",
+          "label": "Regional or approved hosting allowed"
+        },
+        {
+          "value": "unknown",
+          "label": "Not yet determined"
+        }
+      ],
+      "accessibility_requirements": [
+        {
+          "value": "wcag_aa_target",
+          "label": "WCAG 2.2 AA target"
+        },
+        {
+          "value": "aaa_where_practical",
+          "label": "WCAG 2.2 AA plus AAA improvements where practical"
+        },
+        {
+          "value": "unknown",
+          "label": "Not yet defined"
+        }
+      ],
+      "existing_contracts": [
+        {
+          "value": "clear",
+          "label": "Data access and reuse rights are clear"
+        },
+        {
+          "value": "restrictive_or_unknown",
+          "label": "Restrictive, unclear or unverified"
+        }
+      ]
+    },
+    "patterns": [
+      {
+        "id": "strangler_fig",
+        "name": "Strangler Fig",
+        "definition": "Incrementally replace selected legacy capabilities by establishing boundaries, routing selected work to new implementations, and retiring legacy components only when clinical and operational evidence justifies it.",
+        "starting_conditions": [
+          "A working legacy system must remain in service",
+          "Individual clinical capabilities can be bounded",
+          "A routing, facade or interface layer can be introduced without rewriting the legacy system"
+        ],
+        "prerequisites": [
+          "Named clinical and technical owner per capability",
+          "Stable interface and clinical model boundary",
+          "Source-to-target reconciliation",
+          "Tested fallback route"
+        ],
+        "candidate_software": [
+          {
+            "software_id": "openhim",
+            "name": "OpenHIM",
+            "role": "integration routing and mediation candidate",
+            "status": "candidate",
+            "licence": "open-source",
+            "maturity": "mature-specialist",
+            "evidence_date": "2026-12-15"
+          },
+          {
+            "software_id": "openehr-on-sql",
+            "name": "openEHR on SQL",
+            "role": "contract-based validation candidate",
+            "status": "requires-verification",
+            "licence": "open-source",
+            "maturity": "experimental",
+            "evidence_date": "2026-12-15"
+          },
+          {
+            "software_id": "medblocks-fhir-facade-python",
+            "name": "FHIR Facade Python example",
+            "role": "standards facade example",
+            "status": "educational",
+            "licence": "open-source",
+            "maturity": "educational",
+            "evidence_date": "2026-12-15"
+          },
+          {
+            "software_id": "medblocks-ui",
+            "name": "Medblocks UI",
+            "role": "interface component candidate",
+            "status": "requires-verification",
+            "licence": "open-source",
+            "maturity": "unknown",
+            "evidence_date": "2026-12-15"
+          }
+        ],
+        "evidence_required": [
+          "capability_boundary_defined",
+          "source_to_target_reconciliation",
+          "clinical_authority_assigned",
+          "rollback_verification",
+          "accessibility_assessment"
+        ],
+        "accessibility_implications": [
+          "New interface must meet accessibility requirements before replacing an accessible channel",
+          "Accessible legacy fallback remains available during coexistence",
+          "Routing must not silently exclude assisted or non-digital channels"
+        ],
+        "clinical_and_operational_risks": [
+          "Unclear clinical authority between old and new systems",
+          "Information missed or duplicated at routing boundaries",
+          "Workflow interruption during cutover",
+          "Accumulating undocumented adapters"
+        ],
+        "rollback_considerations": [
+          "Keep the legacy path available until exit criteria are met",
+          "Version routing configuration",
+          "Rehearse returning a capability to the legacy path"
+        ],
+        "procurement_packages": [
+          "legacy-discovery",
+          "clinical-modelling",
+          "transformation-validation",
+          "standards-interface",
+          "accessible-modernization",
+          "clinical-reconciliation"
+        ],
+        "research_question_ids": [
+          "RQ04",
+          "RQ07",
+          "RQ09",
+          "RQ10"
+        ],
+        "building_blocks": [
+          "lhr",
+          "models",
+          "exchange",
+          "workspace",
+          "workflow",
+          "identity"
+        ],
+        "avoid_when": [
+          "Clinical authority cannot be agreed",
+          "No safe rollback path exists",
+          "The capability cannot be bounded without replacing the whole system"
+        ]
+      },
+      {
+        "id": "anti_corruption_layer",
+        "name": "Anti-corruption layer",
+        "definition": "Isolate legacy semantics and local identifiers from shared clinical models with an explicit translation boundary, so legacy assumptions do not leak into new components.",
+        "starting_conditions": [
+          "Legacy codes, units or record structures differ from shared models",
+          "Translation rules can be made explicit and reviewed",
+          "Legacy behaviour must be preserved for existing users"
+        ],
+        "prerequisites": [
+          "Published mapping specification with direction and loss",
+          "Clinical review of terminology, units and time handling",
+          "Test fixtures including null and malformed values",
+          "Versioned transformation code"
+        ],
+        "candidate_software": [
+          {
+            "software_id": "openehr-on-sql",
+            "name": "openEHR on SQL",
+            "role": "template-derived contract candidate",
+            "status": "requires-verification",
+            "licence": "open-source",
+            "maturity": "experimental",
+            "evidence_date": "2026-12-15"
+          },
+          {
+            "software_id": "medblocks-fhir-facade-python",
+            "name": "FHIR Facade Python example",
+            "role": "mapping example",
+            "status": "educational",
+            "licence": "open-source",
+            "maturity": "educational",
+            "evidence_date": "2026-12-15"
+          },
+          {
+            "software_id": "openfhir",
+            "name": "openFHIR",
+            "role": "openEHR-FHIR mapping engine candidate",
+            "status": "candidate",
+            "licence": "open-source",
+            "maturity": "developing",
+            "evidence_date": "2026-12-15"
+          }
+        ],
+        "evidence_required": [
+          "mapping_specification",
+          "clinical_semantic_fidelity",
+          "provenance_preservation",
+          "fixture_review"
+        ],
+        "accessibility_implications": [
+          "Legacy labels and statuses must remain understandable to users",
+          "Validation errors must be explicit and not colour-only",
+          "Translated content must preserve language metadata"
+        ],
+        "clinical_and_operational_risks": [
+          "Silent semantic loss",
+          "Incorrect unit or code conversion",
+          "Unreviewed automated mappings presented as equivalence",
+          "Translation layer becoming the new lock-in"
+        ],
+        "rollback_considerations": [
+          "Retain source values and transformation versions",
+          "Allow re-mapping when rules change",
+          "Keep the legacy path usable"
+        ],
+        "procurement_packages": [
+          "terminology-mapping",
+          "data-contract-development",
+          "transformation-validation"
+        ],
+        "research_question_ids": [
+          "RQ01",
+          "RQ03",
+          "RQ11"
+        ],
+        "building_blocks": [
+          "mapping",
+          "models",
+          "terminology",
+          "exchange"
+        ],
+        "avoid_when": [
+          "The mapping cannot be clinically reviewed",
+          "Source semantics are undocumented and unavailable",
+          "The institution has no lawful access to required terminology"
+        ]
+      },
+      {
+        "id": "parallel_run",
+        "name": "Parallel Run",
+        "definition": "Operate old and new implementations on the same inputs for a bounded period and compare outputs before transferring clinical responsibility.",
+        "starting_conditions": [
+          "Both implementations can receive the same representative inputs",
+          "Differences can be measured and reviewed",
+          "Clinical responsibility remains explicit during the run"
+        ],
+        "prerequisites": [
+          "Deterministic comparison method",
+          "Clinical ownership of discrepancy review",
+          "Synthetic or approved data for public tests",
+          "Defined stopping rule and exit criteria"
+        ],
+        "candidate_software": [
+          {
+            "software_id": "openehr-on-sql",
+            "name": "openEHR on SQL",
+            "role": "contract validation for comparison",
+            "status": "requires-verification",
+            "licence": "open-source",
+            "maturity": "experimental",
+            "evidence_date": "2026-12-15"
+          },
+          {
+            "software_id": "data-contract-cli",
+            "name": "Data Contract CLI",
+            "role": "executable contract checks",
+            "status": "candidate",
+            "licence": "open-source",
+            "maturity": "developing",
+            "evidence_date": "2026-12-15"
+          },
+          {
+            "software_id": "synthea",
+            "name": "Synthea",
+            "role": "synthetic input generation",
+            "status": "candidate",
+            "licence": "open-source",
+            "maturity": "mature-specialist",
+            "evidence_date": "2026-12-15"
+          }
+        ],
+        "evidence_required": [
+          "source_to_target_reconciliation",
+          "clinical_semantic_fidelity",
+          "clinical_review_record",
+          "rollback_verification"
+        ],
+        "accessibility_implications": [
+          "Same accessible task must be tested in both paths",
+          "Do not make patients resolve discrepancies",
+          "Provide equivalent assisted and digital channels during the run"
+        ],
+        "clinical_and_operational_risks": [
+          "Alert fatigue from unexplained differences",
+          "False confidence from structural-only comparison",
+          "Extra workload for clinical staff",
+          "Prolonged dual operation and cost"
+        ],
+        "rollback_considerations": [
+          "Keep the original path authoritative until acceptance",
+          "Retain comparison evidence and reversal procedure",
+          "Do not delete source data during the run"
+        ],
+        "procurement_packages": [
+          "transformation-validation",
+          "clinical-reconciliation"
+        ],
+        "research_question_ids": [
+          "RQ02",
+          "RQ05",
+          "RQ07",
+          "RQ10"
+        ],
+        "building_blocks": [
+          "lhr",
+          "exchange",
+          "workflow"
+        ],
+        "avoid_when": [
+          "No independent review capacity",
+          "Structural comparison would be mistaken for clinical correctness",
+          "Patient safety cannot be monitored during coexistence"
+        ]
+      },
+      {
+        "id": "branch_by_abstraction",
+        "name": "Branch by Abstraction",
+        "definition": "Introduce a stable abstraction over a capability so alternative implementations can be substituted incrementally behind the same interface.",
+        "starting_conditions": [
+          "Callers can be routed through an abstraction",
+          "The interface can be versioned and tested independently of implementations",
+          "Both implementations can coexist"
+        ],
+        "prerequisites": [
+          "Ownership of the abstraction",
+          "Contract tests for all implementations",
+          "Version and deprecation policy",
+          "Avoid leaking vendor-specific concepts"
+        ],
+        "candidate_software": [
+          {
+            "software_id": "openfhir",
+            "name": "openFHIR",
+            "role": "mapping engine candidate",
+            "status": "candidate",
+            "licence": "open-source",
+            "maturity": "developing",
+            "evidence_date": "2026-12-15"
+          },
+          {
+            "software_id": "medblocks-ui",
+            "name": "Medblocks UI",
+            "role": "interface component candidate",
+            "status": "requires-verification",
+            "licence": "open-source",
+            "maturity": "unknown",
+            "evidence_date": "2026-12-15"
+          },
+          {
+            "software_id": "openhim",
+            "name": "OpenHIM",
+            "role": "mediation candidate",
+            "status": "candidate",
+            "licence": "open-source",
+            "maturity": "mature-specialist",
+            "evidence_date": "2026-12-15"
+          }
+        ],
+        "evidence_required": [
+          "interface_contract_test",
+          "substitution_test",
+          "rollback_verification"
+        ],
+        "accessibility_implications": [
+          "Abstraction must not remove semantic or accessible information",
+          "Focus and error behaviour must be tested across implementations",
+          "Do not make accessible controls depend on one implementation"
+        ],
+        "clinical_and_operational_risks": [
+          "Abstraction hides clinically important differences",
+          "Version drift between implementations",
+          "Interface becomes a single point of failure"
+        ],
+        "rollback_considerations": [
+          "Switch the abstraction back to the previous implementation",
+          "Retain contract tests and version history"
+        ],
+        "procurement_packages": [
+          "clinical-modelling",
+          "standards-interface",
+          "transformation-validation"
+        ],
+        "research_question_ids": [
+          "RQ03",
+          "RQ09"
+        ],
+        "building_blocks": [
+          "lhr",
+          "workspace",
+          "exchange",
+          "mapping"
+        ],
+        "avoid_when": [
+          "The abstraction would erase required clinical context",
+          "No independent contract tests exist",
+          "The interface cannot be versioned safely"
+        ]
+      },
+      {
+        "id": "expand_and_contract",
+        "name": "Expand and Contract",
+        "definition": "Evolve schemas and APIs through backward-compatible expansion, migration of consumers, and only then removal of the old form.",
+        "starting_conditions": [
+          "Consumers and producers can be changed in a controlled order",
+          "Schema versions can be introduced alongside old versions",
+          "Usage of old fields can be measured"
+        ],
+        "prerequisites": [
+          "Versioned schemas and contracts",
+          "Compatibility checks",
+          "Consumer inventory",
+          "Defined deprecation and removal criteria"
+        ],
+        "candidate_software": [
+          {
+            "software_id": "openehr-on-sql",
+            "name": "openEHR on SQL",
+            "role": "template and contract evolution candidate",
+            "status": "requires-verification",
+            "licence": "open-source",
+            "maturity": "experimental",
+            "evidence_date": "2026-12-15"
+          },
+          {
+            "software_id": "open-data-contract-standard",
+            "name": "Open Data Contract Standard (ODCS)",
+            "role": "contract specification",
+            "status": "candidate",
+            "licence": "open-source",
+            "maturity": "mature-specialist",
+            "evidence_date": "2026-12-15"
+          },
+          {
+            "software_id": "data-contract-cli",
+            "name": "Data Contract CLI",
+            "role": "compatibility and validation tooling",
+            "status": "candidate",
+            "licence": "open-source",
+            "maturity": "developing",
+            "evidence_date": "2026-12-15"
+          }
+        ],
+        "evidence_required": [
+          "contract_compatibility_check",
+          "template_evolution_review",
+          "historical_access_test"
+        ],
+        "accessibility_implications": [
+          "Form labels and error messages must remain stable across versions",
+          "Do not remove accessible alternatives before replacement",
+          "Version changes must be announced in accessible language"
+        ],
+        "clinical_and_operational_risks": [
+          "Old and new representations diverge silently",
+          "Historical data becomes unqueryable after removal",
+          "Uncontrolled schema forks"
+        ],
+        "rollback_considerations": [
+          "Retain old schema and data until consumers migrate",
+          "Reverse schema expansion where safe",
+          "Keep export of superseded versions"
+        ],
+        "procurement_packages": [
+          "data-contract-development",
+          "transformation-validation"
+        ],
+        "research_question_ids": [
+          "RQ04",
+          "RQ08"
+        ],
+        "building_blocks": [
+          "models",
+          "exchange",
+          "mapping",
+          "population"
+        ],
+        "avoid_when": [
+          "No consumer inventory exists",
+          "Historical data would be destroyed",
+          "Contract changes cannot be reviewed clinically"
+        ]
+      },
+      {
+        "id": "change_data_capture",
+        "name": "Change Data Capture",
+        "definition": "Extract committed legacy changes incrementally from database logs or equivalent mechanisms and synchronize them with new services under defined consistency and conflict rules.",
+        "starting_conditions": [
+          "The source database exposes a safe change mechanism",
+          "Operations and clinical teams accept near-real-time synchronization",
+          "Ordering and conflict rules can be defined"
+        ],
+        "prerequisites": [
+          "Database access and privilege review",
+          "Monitoring, replay and dead-letter handling",
+          "Schema-change handling",
+          "Data protection for change streams"
+        ],
+        "candidate_software": [
+          {
+            "software_id": "debezium",
+            "name": "Debezium",
+            "role": "change data capture platform",
+            "status": "candidate",
+            "licence": "open-source",
+            "maturity": "established-infrastructure",
+            "evidence_date": "2026-12-15"
+          },
+          {
+            "software_id": "dlt",
+            "name": "dlt (data load tool)",
+            "role": "incremental loading library",
+            "status": "candidate",
+            "licence": "open-source",
+            "maturity": "mature-specialist",
+            "evidence_date": "2026-12-15"
+          },
+          {
+            "software_id": "openhim",
+            "name": "OpenHIM",
+            "role": "message mediation candidate",
+            "status": "candidate",
+            "licence": "open-source",
+            "maturity": "mature-specialist",
+            "evidence_date": "2026-12-15"
+          }
+        ],
+        "evidence_required": [
+          "cdc_consistency_test",
+          "duplicate_and_replay_test",
+          "monitoring_evidence",
+          "source_to_target_reconciliation"
+        ],
+        "accessibility_implications": [
+          "Do not depend on accessible interfaces being kept in sync without verification",
+          "Provide accessible fallback when synchronization lags",
+          "Status messages must be explicit, not colour-only"
+        ],
+        "clinical_and_operational_risks": [
+          "Silent missed changes",
+          "Duplicate or out-of-order events",
+          "Legacy schema changes break extraction",
+          "Operational burden and vendor coupling"
+        ],
+        "rollback_considerations": [
+          "Pause and resume from a known offset",
+          "Replay idempotently",
+          "Keep source authoritative until reconciliation passes"
+        ],
+        "procurement_packages": [
+          "data-access-extraction",
+          "transformation-validation"
+        ],
+        "research_question_ids": [
+          "RQ05",
+          "RQ06"
+        ],
+        "building_blocks": [
+          "exchange",
+          "lhr",
+          "population",
+          "mapping"
+        ],
+        "avoid_when": [
+          "Only bulk controlled exports are possible",
+          "The team cannot operate and monitor streaming infrastructure",
+          "Consistency cannot be verified"
+        ]
+      },
+      {
+        "id": "standards_based_facade",
+        "name": "Standards-based facade",
+        "definition": "Expose existing information through standards-based APIs, such as FHIR, without replacing the underlying system or its database.",
+        "starting_conditions": [
+          "Existing data can be read through a controlled interface",
+          "Required mapping to the standard can be specified",
+          "The legacy system can remain authoritative"
+        ],
+        "prerequisites": [
+          "Versioned mapping and API profiles",
+          "Access control and audit",
+          "Explicit representation of unsupported data",
+          "Performance and load impact on legacy system"
+        ],
+        "candidate_software": [
+          {
+            "software_id": "medblocks-fhir-facade-python",
+            "name": "FHIR Facade Python example",
+            "role": "FHIR facade example",
+            "status": "educational",
+            "licence": "open-source",
+            "maturity": "educational",
+            "evidence_date": "2026-12-15"
+          },
+          {
+            "software_id": "openfhir",
+            "name": "openFHIR",
+            "role": "mapping engine candidate",
+            "status": "candidate",
+            "licence": "open-source",
+            "maturity": "developing",
+            "evidence_date": "2026-12-15"
+          },
+          {
+            "software_id": "openhim",
+            "name": "OpenHIM",
+            "role": "mediation candidate",
+            "status": "candidate",
+            "licence": "open-source",
+            "maturity": "mature-specialist",
+            "evidence_date": "2026-12-15"
+          }
+        ],
+        "evidence_required": [
+          "interface_contract_test",
+          "authorization_test",
+          "mapping_loss_review",
+          "accessibility_assessment"
+        ],
+        "accessibility_implications": [
+          "Interface error messages must be explicit and not colour-only",
+          "Facade status and latency must be understandable",
+          "Do not remove an accessible legacy channel before the new interface is verified"
+        ],
+        "clinical_and_operational_risks": [
+          "Facade may expose fewer fields than the source",
+          "Unsupported semantics must be explicit, not approximated silently",
+          "API design must be accessible for assistive technology where it serves users"
+        ],
+        "rollback_considerations": [
+          "Remove or disable the facade without changing the source",
+          "Retain the legacy interface as fallback"
+        ],
+        "procurement_packages": [
+          "standards-interface",
+          "terminology-mapping",
+          "accessible-modernization"
+        ],
+        "research_question_ids": [
+          "RQ03",
+          "RQ09"
+        ],
+        "building_blocks": [
+          "exchange",
+          "mapping",
+          "terminology",
+          "workspace"
+        ],
+        "avoid_when": [
+          "The mapping would need to invent clinical meaning",
+          "The legacy API cannot sustain the load",
+          "No lawful basis for the exposure"
+        ]
+      },
+      {
+        "id": "ui_composition",
+        "name": "UI Composition",
+        "definition": "Introduce new accessible interfaces that compose information from existing and new services without replacing the underlying systems.",
+        "starting_conditions": [
+          "Services can provide stable data or component interfaces",
+          "A new user interface can be introduced independently",
+          "Existing systems can continue to own their data"
+        ],
+        "prerequisites": [
+          "Component and API contracts",
+          "Consistent identity and authorization",
+          "Accessibility ownership across components",
+          "Provenance presented coherently"
+        ],
+        "candidate_software": [
+          {
+            "software_id": "medblocks-ui",
+            "name": "Medblocks UI",
+            "role": "clinical Web Components candidate",
+            "status": "requires-verification",
+            "licence": "open-source",
+            "maturity": "unknown",
+            "evidence_date": "2026-12-15"
+          },
+          {
+            "software_id": "medblocks-smart-on-fhir",
+            "name": "SMART on FHIR example",
+            "role": "SMART on FHIR interface example",
+            "status": "educational",
+            "licence": "unknown",
+            "maturity": "educational",
+            "evidence_date": "2026-12-15"
+          }
+        ],
+        "evidence_required": [
+          "accessibility_assessment",
+          "component_contract_test",
+          "identity_and_provenance_test"
+        ],
+        "accessibility_implications": [
+          "Each composed component must be keyboard and screen-reader operable",
+          "Focus management across composed views",
+          "Avoid colour-only status and inconsistent labels",
+          "Test zoom, reflow and reduced motion"
+        ],
+        "clinical_and_operational_risks": [
+          "Fragmented focus order and inconsistent interaction patterns",
+          "Duplicate or conflicting data displayed without provenance",
+          "Accessibility regressions at component boundaries",
+          "Performance and latency issues"
+        ],
+        "rollback_considerations": [
+          "Fall back to previous interface",
+          "Keep server-rendered static fallback",
+          "Disable individual composed components"
+        ],
+        "procurement_packages": [
+          "accessible-modernization",
+          "standards-interface"
+        ],
+        "research_question_ids": [
+          "RQ09"
+        ],
+        "building_blocks": [
+          "workspace",
+          "exchange",
+          "identity"
+        ],
+        "avoid_when": [
+          "Components cannot be made accessible at boundaries",
+          "No reliable identity or provenance model",
+          "Composed view would hide which system is authoritative"
+        ]
+      },
+      {
+        "id": "event_driven_integration",
+        "name": "Event-driven integration",
+        "definition": "Connect independently operated services through event messages and explicit contracts, with delivery, ordering and failure semantics agreed in advance.",
+        "starting_conditions": [
+          "Services need to react to changes without tight synchronous coupling",
+          "Event contracts and ownership can be defined",
+          "Failure handling can be operated"
+        ],
+        "prerequisites": [
+          "Event schema and versioning",
+          "Idempotency and ordering rules",
+          "Monitoring, replay and dead-letter handling",
+          "A clear authority for each event type"
+        ],
+        "candidate_software": [
+          {
+            "software_id": "openhim",
+            "name": "OpenHIM",
+            "role": "health information mediator",
+            "status": "candidate",
+            "licence": "open-source",
+            "maturity": "mature-specialist",
+            "evidence_date": "2026-12-15"
+          },
+          {
+            "software_id": "debezium",
+            "name": "Debezium",
+            "role": "change event capture",
+            "status": "candidate",
+            "licence": "open-source",
+            "maturity": "established-infrastructure",
+            "evidence_date": "2026-12-15"
+          },
+          {
+            "software_id": "dlt",
+            "name": "dlt (data load tool)",
+            "role": "pipeline library",
+            "status": "candidate",
+            "licence": "open-source",
+            "maturity": "mature-specialist",
+            "evidence_date": "2026-12-15"
+          }
+        ],
+        "evidence_required": [
+          "event_contract_test",
+          "duplicate_and_replay_test",
+          "monitoring_evidence"
+        ],
+        "accessibility_implications": [
+          "Status and delay must be visible in accessible ways",
+          "Do not rely on background updates that screen readers miss",
+          "Provide an accessible retry or confirmation path"
+        ],
+        "clinical_and_operational_risks": [
+          "Lost or duplicated clinical events",
+          "Eventual consistency misunderstood as immediate truth",
+          "Complex debugging across services",
+          "Hidden central dependency"
+        ],
+        "rollback_considerations": [
+          "Replay or pause event flow",
+          "Retain source of truth while events reconcile",
+          "Reprocess idempotently"
+        ],
+        "procurement_packages": [
+          "data-access-extraction",
+          "standards-interface",
+          "transformation-validation"
+        ],
+        "research_question_ids": [
+          "RQ05",
+          "RQ07"
+        ],
+        "building_blocks": [
+          "exchange",
+          "workflow",
+          "population"
+        ],
+        "avoid_when": [
+          "No operational capacity to run event infrastructure",
+          "Clinical workflow cannot tolerate eventual consistency",
+          "Event contract ownership is unclear"
+        ]
+      },
+      {
+        "id": "canary_deployment",
+        "name": "Canary deployment",
+        "definition": "Introduce a new capability to a small, controlled group or clinical setting before wider release, with measurable safety and accessibility criteria.",
+        "starting_conditions": [
+          "The new capability can be limited to a bounded population or site",
+          "Safety, completeness and accessibility can be measured",
+          "A rollback path exists"
+        ],
+        "prerequisites": [
+          "Representative cohort and baseline",
+          "Monitoring and stopping rules",
+          "Clinical governance and consent for the trial",
+          "Accessibility testing before exposure"
+        ],
+        "candidate_software": [
+          {
+            "software_id": "data-contract-cli",
+            "name": "Data Contract CLI",
+            "role": "validation in controlled release",
+            "status": "candidate",
+            "licence": "open-source",
+            "maturity": "developing",
+            "evidence_date": "2026-12-15"
+          },
+          {
+            "software_id": "synthea",
+            "name": "Synthea",
+            "role": "synthetic rehearsal data",
+            "status": "candidate",
+            "licence": "open-source",
+            "maturity": "mature-specialist",
+            "evidence_date": "2026-12-15"
+          }
+        ],
+        "evidence_required": [
+          "canary_evaluation_plan",
+          "safety_monitoring",
+          "accessibility_assessment",
+          "rollback_verification"
+        ],
+        "accessibility_implications": [
+          "Include disabled users and assistive technology in representative cohorts",
+          "Ensure trial interface meets accessibility requirements before exposure",
+          "Do not use canary status to defer accessibility"
+        ],
+        "clinical_and_operational_risks": [
+          "Small sample misses rare but serious failures",
+          "Staff confusion about which system serves which patient",
+          "Monitoring burden",
+          "Under-represented groups excluded from initial cohorts"
+        ],
+        "rollback_considerations": [
+          "Route cohort back to previous capability",
+          "Stop release on safety or accessibility threshold"
+        ],
+        "procurement_packages": [
+          "accessible-modernization",
+          "clinical-reconciliation"
+        ],
+        "research_question_ids": [
+          "RQ09",
+          "RQ10"
+        ],
+        "building_blocks": [
+          "workflow",
+          "workspace",
+          "lhr"
+        ],
+        "avoid_when": [
+          "No representative cohort can be defined",
+          "Safety monitoring is unavailable",
+          "Accessibility cannot be evaluated before release"
+        ]
+      },
+      {
+        "id": "replatforming",
+        "name": "Replatforming",
+        "definition": "Move hosting or infrastructure without unnecessarily replacing the clinical application, models or repository, while preserving interfaces and operational evidence.",
+        "starting_conditions": [
+          "The application can run on the new platform",
+          "Infrastructure and data dependencies are understood",
+          "Continuity and rollback plans are defined"
+        ],
+        "prerequisites": [
+          "Platform compatibility and capacity",
+          "Backup, recovery and security",
+          "Supplier and data residency constraints",
+          "Measured resource requirements"
+        ],
+        "candidate_software": [
+          {
+            "software_id": "ehrbase",
+            "name": "EHRbase",
+            "role": "repository deployment candidate",
+            "status": "candidate",
+            "licence": "open-source",
+            "maturity": "unknown",
+            "evidence_date": null
+          },
+          {
+            "software_id": "synthea",
+            "name": "Synthea",
+            "role": "synthetic workload generation",
+            "status": "candidate",
+            "licence": "open-source",
+            "maturity": "mature-specialist",
+            "evidence_date": "2026-12-15"
+          }
+        ],
+        "evidence_required": [
+          "platform_compatibility_test",
+          "restore_test",
+          "resource_measurement",
+          "accessibility_assessment"
+        ],
+        "accessibility_implications": [
+          "Rendering, assistive technology and language behaviour must be retested",
+          "Low-bandwidth and local deployment must remain viable",
+          "Avoid platform features that exclude old devices without a fallback"
+        ],
+        "clinical_and_operational_risks": [
+          "Application behaviour changes under the new platform",
+          "Data residency or availability failures",
+          "Accessibility regressions from hosting or rendering changes",
+          "Increased operational complexity"
+        ],
+        "rollback_considerations": [
+          "Retain a tested return path to the prior platform",
+          "Restore from verified backups"
+        ],
+        "procurement_packages": [
+          "legacy-discovery",
+          "accessible-modernization"
+        ],
+        "research_question_ids": [
+          "RQ08",
+          "RQ10"
+        ],
+        "building_blocks": [
+          "lhr",
+          "exchange",
+          "govstack-cloud-infrastructure",
+          "offline"
+        ],
+        "avoid_when": [
+          "The application depends on undocumented platform behaviour",
+          "No tested restore path",
+          "The move would reduce accessibility or data sovereignty"
+        ]
+      },
+      {
+        "id": "historical_archival",
+        "name": "Historical archival",
+        "definition": "Preserve older clinical records in a governed, accessible and retrievable archive when retiring a legacy application, without keeping every legacy workflow operational.",
+        "starting_conditions": [
+          "The legacy application is to be retired or reduced",
+          "Historical records must remain retrievable",
+          "Retention and access rules are known"
+        ],
+        "prerequisites": [
+          "Export format and completeness",
+          "Retention schedule and lawful access",
+          "Index and retrieval testing",
+          "Provenance, signatures and corrections preserved"
+        ],
+        "candidate_software": [
+          {
+            "software_id": "dlt",
+            "name": "dlt (data load tool)",
+            "role": "archive loading library",
+            "status": "candidate",
+            "licence": "open-source",
+            "maturity": "mature-specialist",
+            "evidence_date": "2026-12-15"
+          },
+          {
+            "software_id": "openrefine",
+            "name": "OpenRefine",
+            "role": "data reconciliation tool",
+            "status": "candidate",
+            "licence": "open-source",
+            "maturity": "mature-specialist",
+            "evidence_date": "2026-12-15"
+          }
+        ],
+        "evidence_required": [
+          "archive_completeness_test",
+          "historical_access_test",
+          "provenance_preservation",
+          "retrieval_fidelity_review"
+        ],
+        "accessibility_implications": [
+          "Archived information must remain accessible on request and through assisted channels",
+          "Do not require obsolete software for access",
+          "Include archived records in patient access and correction routes"
+        ],
+        "clinical_and_operational_risks": [
+          "Records become unreadable or unlinkable",
+          "Archive is treated as active clinical record and misread",
+          "Loss of provenance or corrections",
+          "Costs not funded long-term"
+        ],
+        "rollback_considerations": [
+          "Keep legacy read access until archive retrieval is proven",
+          "Verify completeness before decommissioning"
+        ],
+        "procurement_packages": [
+          "historical-archival",
+          "legacy-discovery"
+        ],
+        "research_question_ids": [
+          "RQ08",
+          "RQ12"
+        ],
+        "building_blocks": [
+          "lhr",
+          "population",
+          "identity"
+        ],
+        "avoid_when": [
+          "Retention or access obligations cannot be met",
+          "Records depend on proprietary formats that cannot be preserved",
+          "Archive would be treated as the active record without clinical control"
+        ]
+      },
+      {
+        "id": "data_first_modernization",
+        "name": "Data-first modernization",
+        "definition": "Improve and validate clinical information independently of any single replacement application, then selectively introduce standards-based interfaces and evaluate alternatives.",
+        "starting_conditions": [
+          "Existing information is accessible through a controlled mechanism",
+          "Clinical models and mappings can be reviewed",
+          "The institution wants to reduce dependence on a single replacement procurement"
+        ],
+        "prerequisites": [
+          "Source schema discovery and lawful access",
+          "Clinical modelling capacity",
+          "Executable validation and reconciliation",
+          "Long-term stewardship of mappings and contracts",
+          "Explicit clinical authority during coexistence"
+        ],
+        "candidate_software": [
+          {
+            "software_id": "openehr-on-sql",
+            "name": "openEHR on SQL",
+            "role": "experimental contract validation",
+            "status": "requires-verification",
+            "licence": "open-source",
+            "maturity": "experimental",
+            "evidence_date": "2026-12-15"
+          },
+          {
+            "software_id": "data-contract-cli",
+            "name": "Data Contract CLI",
+            "role": "executable contract testing",
+            "status": "candidate",
+            "licence": "open-source",
+            "maturity": "developing",
+            "evidence_date": "2026-12-15"
+          },
+          {
+            "software_id": "open-data-contract-standard",
+            "name": "Open Data Contract Standard (ODCS)",
+            "role": "contract specification",
+            "status": "candidate",
+            "licence": "open-source",
+            "maturity": "mature-specialist",
+            "evidence_date": "2026-12-15"
+          },
+          {
+            "software_id": "ohdsi-whiterabbit",
+            "name": "OHDSI WhiteRabbit",
+            "role": "schema discovery",
+            "status": "candidate",
+            "licence": "open-source",
+            "maturity": "mature-specialist",
+            "evidence_date": "2026-12-15"
+          },
+          {
+            "software_id": "ohdsi-usagi",
+            "name": "OHDSI Usagi",
+            "role": "terminology mapping review",
+            "status": "candidate",
+            "licence": "unknown",
+            "maturity": "mature-specialist",
+            "evidence_date": "2026-12-15"
+          },
+          {
+            "software_id": "synthea",
+            "name": "Synthea",
+            "role": "synthetic fixtures",
+            "status": "candidate",
+            "licence": "open-source",
+            "maturity": "mature-specialist",
+            "evidence_date": "2026-12-15"
+          }
+        ],
+        "evidence_required": [
+          "source_to_target_reconciliation",
+          "clinical_semantic_fidelity",
+          "provenance_preservation",
+          "accessibility_assessment",
+          "rollback_verification"
+        ],
+        "accessibility_implications": [
+          "Data quality improvements must not remove the accessible channels people rely on",
+          "New interfaces must preserve accessibility before replacing old ones",
+          "Validation reports must use plain language and non-colour cues"
+        ],
+        "clinical_and_operational_risks": [
+          "Mapping errors and loss",
+          "False confidence from structural validation",
+          "Long-term coexistence cost",
+          "Undocumented schemas and missing metadata",
+          "Clinical responsibility ambiguity"
+        ],
+        "rollback_considerations": [
+          "Retain source data and mappings",
+          "Re-run from source if validation fails",
+          "Keep legacy workflow until an application is accepted"
+        ],
+        "procurement_packages": [
+          "legacy-discovery",
+          "clinical-modelling",
+          "data-contract-development",
+          "transformation-validation",
+          "shared-maintenance"
+        ],
+        "research_question_ids": [
+          "RQ01",
+          "RQ02",
+          "RQ03",
+          "RQ04",
+          "RQ10",
+          "RQ11",
+          "RQ12"
+        ],
+        "building_blocks": [
+          "lhr",
+          "models",
+          "mapping",
+          "exchange",
+          "terminology"
+        ],
+        "avoid_when": [
+          "The institution lacks lawful access to the source information",
+          "There is no clinical capacity to review mappings",
+          "The aim is solely to replace an application and data work would add unjustified cost"
+        ]
+      }
+    ],
+    "planner_rules": [
+      {
+        "id": "PR01",
+        "when": {
+          "source_type": [
+            "proprietary_ehr"
+          ]
+        },
+        "suggest": [
+          "strangler_fig",
+          "anti_corruption_layer",
+          "standards_based_facade",
+          "parallel_run"
+        ],
+        "rationale": "Keep the incumbent in service, isolate legacy semantics and expose standards-based boundaries before moving a capability."
+      },
+      {
+        "id": "PR02",
+        "when": {
+          "source_type": [
+            "relational_database"
+          ]
+        },
+        "suggest": [
+          "data_first_modernization",
+          "anti_corruption_layer",
+          "standards_based_facade",
+          "parallel_run"
+        ],
+        "rationale": "Profile and validate the existing relational information before selecting a replacement application."
+      },
+      {
+        "id": "PR03",
+        "when": {
+          "source_type": [
+            "fhir_native"
+          ]
+        },
+        "suggest": [
+          "strangler_fig",
+          "standards_based_facade",
+          "branch_by_abstraction",
+          "event_driven_integration"
+        ],
+        "rationale": "Reuse existing FHIR interfaces where trustworthy and introduce openEHR models behind stable abstractions."
+      },
+      {
+        "id": "PR04",
+        "when": {
+          "source_type": [
+            "openehr_repository"
+          ]
+        },
+        "suggest": [
+          "strangler_fig",
+          "parallel_run",
+          "expand_and_contract",
+          "ui_composition",
+          "replatforming"
+        ],
+        "rationale": "Preserve the openEHR clinical foundation and substitute applications, interfaces or infrastructure independently."
+      },
+      {
+        "id": "PR05",
+        "when": {
+          "source_type": [
+            "mixed_infrastructure"
+          ]
+        },
+        "suggest": [
+          "strangler_fig",
+          "anti_corruption_layer",
+          "standards_based_facade",
+          "ui_composition",
+          "parallel_run"
+        ],
+        "rationale": "Establish shared models and explicit authority across heterogeneous systems before consolidating anything."
+      },
+      {
+        "id": "PR06",
+        "when": {
+          "source_type": [
+            "document_based"
+          ]
+        },
+        "suggest": [
+          "historical_archival",
+          "standards_based_facade",
+          "data_first_modernization"
+        ],
+        "rationale": "Preserve and provide access to documents before attempting structured extraction."
+      },
+      {
+        "id": "PR07",
+        "when": {
+          "source_type": [
+            "restricted_or_undocumented_access"
+          ]
+        },
+        "suggest": [
+          "data_first_modernization",
+          "historical_archival",
+          "anti_corruption_layer",
+          "parallel_run"
+        ],
+        "rationale": "Make access, lawful basis and what remains unknown explicit; do not assume automatic conversion."
+      },
+      {
+        "id": "PR08",
+        "when": {
+          "data_access": [
+            "read_only_replica",
+            "database_views",
+            "controlled_export"
+          ]
+        },
+        "suggest": [
+          "data_first_modernization",
+          "anti_corruption_layer",
+          "parallel_run"
+        ],
+        "rationale": "Use the controlled access mechanism to profile, map and validate without writing to the source."
+      },
+      {
+        "id": "PR09",
+        "when": {
+          "data_access": [
+            "api_access"
+          ]
+        },
+        "suggest": [
+          "standards_based_facade",
+          "strangler_fig",
+          "branch_by_abstraction"
+        ],
+        "rationale": "Existing API access can support a facade or routing boundary while the source remains authoritative."
+      },
+      {
+        "id": "PR10",
+        "when": {
+          "objective": [
+            "improve_data_quality"
+          ]
+        },
+        "suggest": [
+          "data_first_modernization",
+          "anti_corruption_layer",
+          "parallel_run"
+        ],
+        "rationale": "Improve and validate information independently of an application replacement decision."
+      },
+      {
+        "id": "PR11",
+        "when": {
+          "objective": [
+            "replace_application",
+            "partial_capability_replacement"
+          ]
+        },
+        "suggest": [
+          "strangler_fig",
+          "branch_by_abstraction",
+          "parallel_run"
+        ],
+        "rationale": "Bound and substitute one capability at a time, with a comparison period before responsibility transfer."
+      },
+      {
+        "id": "PR12",
+        "when": {
+          "objective": [
+            "replace_repository"
+          ]
+        },
+        "suggest": [
+          "parallel_run",
+          "expand_and_contract",
+          "standards_based_facade",
+          "historical_archival"
+        ],
+        "rationale": "Test full-history fidelity and interfaces before changing repository product; keep the clinical foundation unchanged."
+      },
+      {
+        "id": "PR13",
+        "when": {
+          "objective": [
+            "improve_interface_access"
+          ]
+        },
+        "suggest": [
+          "standards_based_facade",
+          "ui_composition",
+          "strangler_fig"
+        ],
+        "rationale": "Add accessible interfaces and standards-based access without requiring immediate replacement of underlying systems."
+      },
+      {
+        "id": "PR14",
+        "when": {
+          "objective": [
+            "reduce_supplier_dependence"
+          ]
+        },
+        "suggest": [
+          "data_first_modernization",
+          "standards_based_facade",
+          "branch_by_abstraction",
+          "historical_archival"
+        ],
+        "rationale": "Reduce dependence through retained data access, reusable assets and stable interfaces rather than another single-vendor procurement."
+      },
+      {
+        "id": "PR15",
+        "when": {
+          "objective": [
+            "migrate_to_openehr_repository"
+          ]
+        },
+        "suggest": [
+          "data_first_modernization",
+          "parallel_run",
+          "anti_corruption_layer",
+          "strangler_fig"
+        ],
+        "rationale": "Build clinical models and validated data before committing to repository migration."
+      },
+      {
+        "id": "PR16",
+        "when": {
+          "objective": [
+            "infrastructure_change"
+          ]
+        },
+        "suggest": [
+          "replatforming",
+          "parallel_run",
+          "historical_archival"
+        ],
+        "rationale": "Change hosting only where needed, and keep application replacement a separate decision."
+      },
+      {
+        "id": "PR17",
+        "when": {
+          "clinical_disruption_tolerance": [
+            "minimal"
+          ]
+        },
+        "suggest": [
+          "parallel_run",
+          "canary_deployment",
+          "strangler_fig",
+          "branch_by_abstraction"
+        ],
+        "rationale": "Minimal disruption calls for shadow comparison, controlled release and reversible boundaries."
+      },
+      {
+        "id": "PR18",
+        "when": {
+          "clinical_criticality": [
+            "high"
+          ]
+        },
+        "suggest": [
+          "parallel_run",
+          "canary_deployment",
+          "anti_corruption_layer"
+        ],
+        "rationale": "High clinical criticality requires comparison, controlled release and explicit semantic review."
+      },
+      {
+        "id": "PR19",
+        "when": {
+          "connectivity": [
+            "intermittent",
+            "offline_required"
+          ]
+        },
+        "suggest": [
+          "ui_composition",
+          "standards_based_facade",
+          "historical_archival",
+          "parallel_run"
+        ],
+        "rationale": "Keep accessible local operation and avoid designs that require continuous connectivity."
+      },
+      {
+        "id": "PR20",
+        "when": {
+          "technical_capacity": [
+            "low"
+          ]
+        },
+        "suggest": [
+          "standards_based_facade",
+          "parallel_run",
+          "historical_archival"
+        ],
+        "rationale": "Prefer simpler maintained components and avoid adding streaming or orchestration infrastructure without operational capacity."
+      },
+      {
+        "id": "PR21",
+        "when": {
+          "data_sovereignty": [
+            "local_only"
+          ]
+        },
+        "suggest": [
+          "replatforming",
+          "historical_archival",
+          "standards_based_facade",
+          "data_first_modernization"
+        ],
+        "rationale": "Keep data and processing within the required jurisdiction and retain local operation where feasible."
+      },
+      {
+        "id": "PR22",
+        "when": {
+          "existing_contracts": [
+            "restrictive_or_unknown"
+          ]
+        },
+        "suggest": [
+          "data_first_modernization",
+          "historical_archival",
+          "parallel_run"
+        ],
+        "rationale": "Clarify data-access, reuse and exit rights before committing to a transition path."
+      },
+      {
+        "id": "PR23",
+        "when": {
+          "objective": [
+            "improve_interface_access",
+            "reduce_supplier_dependence"
+          ]
+        },
+        "suggest": [
+          "canary_deployment"
+        ],
+        "rationale": "Controlled introduction reduces exposure while new interfaces and dependencies are evaluated."
+      },
+      {
+        "id": "PR24",
+        "when": {
+          "data_access": [
+            "limited_or_unknown"
+          ]
+        },
+        "suggest": [
+          "data_first_modernization",
+          "historical_archival"
+        ],
+        "rationale": "Discovery must come first; data extraction and mapping cannot be assumed."
+      }
+    ],
+    "starting_conditions": [
+      {
+        "id": "proprietary_ehr",
+        "label": "Proprietary EHR",
+        "description": "An established commercial EHR holds the active clinical record and may offer limited APIs or database access.",
+        "considerations": [
+          "Inspect contractual data-access and export rights before designing the transition",
+          "Do not assume the vendor schema or API exposes complete history",
+          "Retain the incumbent where it provides value"
+        ],
+        "candidate_patterns": [
+          "strangler_fig",
+          "anti_corruption_layer",
+          "standards_based_facade",
+          "ui_composition",
+          "parallel_run",
+          "historical_archival"
+        ]
+      },
+      {
+        "id": "relational_database",
+        "label": "Conventional relational database",
+        "description": "A local or departmental application stores clinical information in a conventional relational schema, often with local codes and undocumented semantics.",
+        "considerations": [
+          "Use read-only replicas, views or controlled exports",
+          "Map explicitly; an arbitrary schema cannot be converted automatically",
+          "Include null, unit, time and identifier cases in fixtures"
+        ],
+        "candidate_patterns": [
+          "data_first_modernization",
+          "anti_corruption_layer",
+          "standards_based_facade",
+          "parallel_run",
+          "change_data_capture",
+          "strangler_fig"
+        ]
+      },
+      {
+        "id": "fhir_native",
+        "label": "FHIR-native system",
+        "description": "The system exposes or stores FHIR resources and has a published CapabilityStatement, but may not use openEHR as its clinical information model.",
+        "considerations": [
+          "Check FHIR version, profiles, search behaviour and historical resources",
+          "Assess mapping between FHIR resources and openEHR models as lossy and explicit",
+          "Keep openEHR as the OCC clinical foundation for longitudinal records"
+        ],
+        "candidate_patterns": [
+          "strangler_fig",
+          "standards_based_facade",
+          "branch_by_abstraction",
+          "event_driven_integration",
+          "parallel_run"
+        ]
+      },
+      {
+        "id": "openehr_repository",
+        "label": "Existing openEHR repository",
+        "description": "An openEHR clinical data repository already holds templates and compositions; the institution may want to migrate, add applications or change repository implementations.",
+        "considerations": [
+          "Preserve templates, versions, provenance and identifiers",
+          "Use openEHR-native APIs and AQL where appropriate",
+          "Do not replace the openEHR foundation when only applications or hosts change"
+        ],
+        "candidate_patterns": [
+          "strangler_fig",
+          "parallel_run",
+          "expand_and_contract",
+          "ui_composition",
+          "replatforming",
+          "historical_archival"
+        ]
+      },
+      {
+        "id": "mixed_infrastructure",
+        "label": "Mixed healthcare infrastructure",
+        "description": "Several systems of different generations and standards cooperate, often with local adapters and partial overlap.",
+        "considerations": [
+          "Define clinical authority by domain and record type",
+          "Inventory interfaces and duplicated data flow",
+          "Prefer shared models and stable interfaces over more point-to-point adapters"
+        ],
+        "candidate_patterns": [
+          "strangler_fig",
+          "anti_corruption_layer",
+          "standards_based_facade",
+          "ui_composition",
+          "event_driven_integration",
+          "parallel_run"
+        ]
+      },
+      {
+        "id": "document_based",
+        "label": "Document-based historical records",
+        "description": "Historical information exists as scanned documents, letters, forms or unstructured notes rather than structured clinical data.",
+        "considerations": [
+          "Preserve the original document and its provenance",
+          "Do not invent structured values from ambiguous text",
+          "Provide accessible retrieval and correction routes"
+        ],
+        "candidate_patterns": [
+          "historical_archival",
+          "standards_based_facade",
+          "data_first_modernization",
+          "anti_corruption_layer"
+        ]
+      },
+      {
+        "id": "restricted_or_undocumented_access",
+        "label": "Restricted or undocumented data access",
+        "description": "The institution has limited, read-only, contractual or undocumented access to existing data, or does not know the complete schema.",
+        "considerations": [
+          "Establish lawful data access before profiling",
+          "Use controlled exports and views where possible",
+          "Record what remains unknown; do not claim complete conversion",
+          "Obtain clinical review before any mapping is used"
+        ],
+        "candidate_patterns": [
+          "data_first_modernization",
+          "historical_archival",
+          "anti_corruption_layer",
+          "standards_based_facade",
+          "parallel_run"
+        ]
+      }
+    ],
+    "procurement_packages": [
+      {
+        "id": "legacy-discovery",
+        "title": "Legacy infrastructure discovery",
+        "deliverables": [
+          "Schema, interface and data-flow inventory",
+          "Data access, usage and criticality map",
+          "Unknowns and risks register"
+        ],
+        "acceptance_criteria": [
+          "Inventory covers every in-scope clinical domain",
+          "Unknown elements are named rather than guessed",
+          "No patient-identifiable data is included in public deliverables"
+        ],
+        "required_evidence": [
+          "Discovery method and date",
+          "Coverage and exclusions",
+          "Data protection assessment"
+        ],
+        "ownership_licensing": "Institution owns the inventory, schemas and documentation; supplier retains only pre-existing tools.",
+        "documentation": "Machine-readable inventory and plain-language summary",
+        "security_privacy": "Minimum necessary access; profiling on approved replicas or synthetic data",
+        "accessibility": "Plain-language reporting and accessible deliverables",
+        "supplier_exit": "All discovery artefacts transferred in open formats",
+        "upstream_contribution": "Share generic profiling patterns where safe"
+      },
+      {
+        "id": "data-access-extraction",
+        "title": "Data access and extraction",
+        "deliverables": [
+          "Controlled read-only access design",
+          "Extraction or change-capture pipeline",
+          "Access and audit documentation"
+        ],
+        "acceptance_criteria": [
+          "No writes to source unless authorized",
+          "Extraction can be paused, replayed and reconciled",
+          "Access is purpose-limited and audited"
+        ],
+        "required_evidence": [
+          "Extraction reconciliation",
+          "Failure and replay tests",
+          "Privacy and privilege review"
+        ],
+        "ownership_licensing": "Institution owns extraction scripts, configuration and documentation; third-party components retain their licences.",
+        "documentation": "Runbooks, data dictionary and recovery procedure",
+        "security_privacy": "Encryption, least privilege, retention and deletion rules",
+        "accessibility": "Accessible operational status and notices",
+        "supplier_exit": "Scripts and procedural knowledge transferable and runnable by institution",
+        "upstream_contribution": "Contribute generic connectors and bug fixes upstream"
+      },
+      {
+        "id": "clinical-modelling",
+        "title": "Clinical modelling",
+        "deliverables": [
+          "Reviewed openEHR archetypes and templates",
+          "Terminology bindings and value sets",
+          "Mapping from legacy concepts with explicit loss"
+        ],
+        "acceptance_criteria": [
+          "Clinical reviewers named and recorded",
+          "Losses and assumptions documented",
+          "Models versioned and owned by institution"
+        ],
+        "required_evidence": [
+          "Clinical review records",
+          "Template versions and test fixtures",
+          "Terminology licence verification"
+        ],
+        "ownership_licensing": "Institution retains perpetual rights to use, adapt and share its templates and mappings; restricted terminology remains under its own licence.",
+        "documentation": "Model rationale, constraints and change history",
+        "security_privacy": "No patient data in model artefacts",
+        "accessibility": "Accessible model documentation and review materials",
+        "supplier_exit": "All models, mappings and review records exported",
+        "upstream_contribution": "Propose generic models to openEHR or relevant upstream communities where appropriate"
+      },
+      {
+        "id": "terminology-mapping",
+        "title": "Terminology mapping",
+        "deliverables": [
+          "Reviewed crosswalks",
+          "Mapping loss and direction records",
+          "Terminology edition and licence register"
+        ],
+        "acceptance_criteria": [
+          "Clinical review of mappings",
+          "Code system and version recorded",
+          "Restricted content not redistributed without permission"
+        ],
+        "required_evidence": [
+          "Mapping tests",
+          "Reviewer approvals",
+          "Licence terms",
+          "Provenance of automated suggestions"
+        ],
+        "ownership_licensing": "Institution owns its mapping records subject to terminology content licences; no claim of equivalence without review.",
+        "documentation": "Mapping specification and version history",
+        "security_privacy": "Do not embed restricted content in public repositories",
+        "accessibility": "Accessible mapping reports and error descriptions",
+        "supplier_exit": "Mappings exported in open, documented formats",
+        "upstream_contribution": "Contribute non-restricted mappings to shared communities"
+      },
+      {
+        "id": "data-contract-development",
+        "title": "Data contract development",
+        "deliverables": [
+          "Versioned machine-readable data contracts",
+          "Executable validation rules",
+          "Compatibility and evolution policy"
+        ],
+        "acceptance_criteria": [
+          "Contracts validate on representative fixtures",
+          "Version and ownership recorded",
+          "Constraints trace to clinical model decisions"
+        ],
+        "required_evidence": [
+          "Contract validation results",
+          "Fixture coverage including rejected and quarantined cases",
+          "Clinical review of constraints"
+        ],
+        "ownership_licensing": "Institution retains rights to reuse and modify contracts and generated schemas.",
+        "documentation": "Contract source, generated outputs and regeneration procedure",
+        "security_privacy": "No real patient information in public contracts or fixtures",
+        "accessibility": "Machine-readable errors and accessible human summaries",
+        "supplier_exit": "Contracts and validation tests transferred with source control access",
+        "upstream_contribution": "Contribute reusable contract patterns and defects upstream"
+      },
+      {
+        "id": "transformation-validation",
+        "title": "Transformation and validation",
+        "deliverables": [
+          "Transformation code and versioning",
+          "Validation and reconciliation reports",
+          "Quarantine and unsupported-record handling"
+        ],
+        "acceptance_criteria": [
+          "No silent data loss",
+          "Every rejection or quarantine has a reason",
+          "Structural validation is not labelled clinical correctness"
+        ],
+        "required_evidence": [
+          "Fixture outcomes",
+          "Reconciliation report",
+          "Failure and replay tests",
+          "Independent review where claimed"
+        ],
+        "ownership_licensing": "Institution owns transformation scripts and test fixtures; dependencies are licence-compatible.",
+        "documentation": "Transformation specification, tool and dependency versions",
+        "security_privacy": "Synthetic data by default; protected access to any real test data",
+        "accessibility": "Accessible validation status and error reporting",
+        "supplier_exit": "Scripts, tests, fixtures and reports exported and runnable",
+        "upstream_contribution": "Report upstream defects and contribute generic transformations"
+      },
+      {
+        "id": "standards-interface",
+        "title": "Standards-based interfaces",
+        "deliverables": [
+          "Versioned FHIR or other standards-based interfaces",
+          "Mapping loss declaration",
+          "Authorization and audit design"
+        ],
+        "acceptance_criteria": [
+          "Conformance tests pass for the stated scope",
+          "Unsupported information is explicit",
+          "Access is purpose-limited and auditable"
+        ],
+        "required_evidence": [
+          "Interface contract tests",
+          "Mapping review",
+          "Security and authorization tests"
+        ],
+        "ownership_licensing": "Institution owns its API profiles and integration configuration; standards remain with their owners.",
+        "documentation": "OpenAPI or capability statement, versioning and deprecation policy",
+        "security_privacy": "Least privilege and audit evidence",
+        "accessibility": "Accessible interface documentation and user-facing error handling",
+        "supplier_exit": "Interfaces, mappings and tests transferable",
+        "upstream_contribution": "Contribute profile definitions and test cases upstream"
+      },
+      {
+        "id": "accessible-modernization",
+        "title": "Accessible application modernization",
+        "deliverables": [
+          "Accessible interface components",
+          "WCAG 2.2 AA evidence and manual test records",
+          "Assisted and offline channel design"
+        ],
+        "acceptance_criteria": [
+          "Keyboard, screen-reader and assistive-technology tasks complete",
+          "No accessibility regression during coexistence",
+          "Automated evidence is not presented as conformance alone"
+        ],
+        "required_evidence": [
+          "Automated and manual accessibility evidence",
+          "Testing with disabled users where feasible",
+          "Responsive and forced-colours checks"
+        ],
+        "ownership_licensing": "Institution retains reusable UI components and documentation; upstream components retain their licences.",
+        "documentation": "Design system and accessibility conformance notes",
+        "security_privacy": "No patient data in test artefacts",
+        "accessibility": "This package is the accessibility deliverable; require named testing scope",
+        "supplier_exit": "Components, tests and design documentation transferred",
+        "upstream_contribution": "Contribute accessibility fixes upstream where possible"
+      },
+      {
+        "id": "repository-migration",
+        "title": "Repository migration",
+        "deliverables": [
+          "Pinned openEHR profile and templates",
+          "Export, import and full-history test results",
+          "Rollback procedure"
+        ],
+        "acceptance_criteria": [
+          "Identifiers, versions, provenance and clinical meaning preserved",
+          "Independent reproduction attempted",
+          "Rollback tested"
+        ],
+        "required_evidence": [
+          "Migration and reconciliation report",
+          "Query comparison",
+          "Dependency and version record"
+        ],
+        "ownership_licensing": "Institution owns exports, configurations and test evidence; repository software remains under its licence.",
+        "documentation": "Migration and rollback runbooks",
+        "security_privacy": "Synthetic or approved test data only",
+        "accessibility": "Accessible migration status and clinician-facing notices",
+        "supplier_exit": "Complete history export and documented restoration",
+        "upstream_contribution": "Contribute interoperability defects and test fixtures to repository communities"
+      },
+      {
+        "id": "historical-archival",
+        "title": "Historical archival",
+        "deliverables": [
+          "Archived record package with preserved provenance",
+          "Retrieval and access design",
+          "Retention and decommissioning plan"
+        ],
+        "acceptance_criteria": [
+          "Complete records retrievable",
+          "Corrections and versions preserved",
+          "Access and retention rules verified"
+        ],
+        "required_evidence": [
+          "Completeness and retrieval tests",
+          "Provenance check",
+          "Legal and clinical review"
+        ],
+        "ownership_licensing": "Institution owns archive formats and access arrangements; software dependencies remain licensed.",
+        "documentation": "Archive specification, retention schedule and retrieval procedure",
+        "security_privacy": "Access controls, retention and least privilege",
+        "accessibility": "Accessible retrieval interface and assisted access path",
+        "supplier_exit": "Archive readable without the retiring supplier or application",
+        "upstream_contribution": "Share generic preservation patterns where safe"
+      },
+      {
+        "id": "clinical-reconciliation",
+        "title": "Clinical reconciliation",
+        "deliverables": [
+          "Reconciliation method and comparison reports",
+          "Clinical review of differences",
+          "Correction and escalation process"
+        ],
+        "acceptance_criteria": [
+          "Every discrepancy is investigated or explicitly accepted",
+          "Clinical reviewer recorded",
+          "No silent loss or automatic equivalence claim"
+        ],
+        "required_evidence": [
+          "Reconciliation reports",
+          "Clinical review records",
+          "Rollback decisions"
+        ],
+        "ownership_licensing": "Institution owns reconciliation data and reports.",
+        "documentation": "Method, sampling and decision log",
+        "security_privacy": "De-identified or synthetic comparison data where possible",
+        "accessibility": "Accessible reports and clinical review materials",
+        "supplier_exit": "Reconciliation tooling and records transferred",
+        "upstream_contribution": "Contribute reusable reconciliation tests"
+      },
+      {
+        "id": "workforce-development",
+        "title": "Workforce development",
+        "deliverables": [
+          "Training plan and materials",
+          "Competency assessment",
+          "Local ownership and support model"
+        ],
+        "acceptance_criteria": [
+          "Named staff can operate, maintain and roll back the transition",
+          "Training covers accessibility and data governance",
+          "Knowledge is retained locally"
+        ],
+        "required_evidence": [
+          "Training completion and competency checks",
+          "Support model and escalation path"
+        ],
+        "ownership_licensing": "Institution owns locally developed training materials; third-party material retains its licence.",
+        "documentation": "Training curriculum, runbooks and evaluation",
+        "security_privacy": "No patient data in training examples",
+        "accessibility": "Training material and delivery must be accessible",
+        "supplier_exit": "Knowledge transfer completed and assessed",
+        "upstream_contribution": "Contribute generic training material upstream where appropriate"
+      },
+      {
+        "id": "shared-maintenance",
+        "title": "Shared maintenance",
+        "deliverables": [
+          "Funded maintenance plan",
+          "Named maintainers and responsibilities",
+          "Upstream contribution and succession plan"
+        ],
+        "acceptance_criteria": [
+          "Maintenance is funded beyond the initial project",
+          "Security and dependency responsibilities are explicit",
+          "Exit and succession plan exists"
+        ],
+        "required_evidence": [
+          "Maintenance budget and staffing",
+          "Contribution records",
+          "Review of upstream sustainability"
+        ],
+        "ownership_licensing": "Shared assets retain open licences; institutions retain rights to use and modify their assets.",
+        "documentation": "Maintenance charter and governance",
+        "security_privacy": "Security reporting process and protected information handling",
+        "accessibility": "Accessibility maintenance responsibility named",
+        "supplier_exit": "Maintainer knowledge and access transferred",
+        "upstream_contribution": "Fund maintainer time and contribute fixes, documentation and tests"
+      }
+    ],
+    "assurance_dimensions": [
+      {
+        "id": "structural_validity",
+        "dimension": "Structural validity",
+        "evidence": "Schema and contract validation results, including the exact template, contract and tool versions."
+      },
+      {
+        "id": "completeness",
+        "dimension": "Completeness",
+        "evidence": "Reconciliation of required information and explicit measurement of missing or unsupported fields."
+      },
+      {
+        "id": "semantic_fidelity",
+        "dimension": "Semantic fidelity",
+        "evidence": "Preservation of clinical meaning, units, terminology, temporal context and documented loss."
+      },
+      {
+        "id": "clinical_plausibility",
+        "dimension": "Clinical plausibility",
+        "evidence": "Clinically appropriate review by a named reviewer, including counterexamples and limitations."
+      },
+      {
+        "id": "provenance",
+        "dimension": "Provenance",
+        "evidence": "Source, authorship, transformation version and revision history preservation evidence."
+      },
+      {
+        "id": "identity_continuity",
+        "dimension": "Identity continuity",
+        "evidence": "Correct patient and record association, duplicate handling and reconciliation results."
+      },
+      {
+        "id": "authorization",
+        "dimension": "Authorization",
+        "evidence": "Preservation of appropriate access, purpose limitation and audit behaviour."
+      },
+      {
+        "id": "operational_resilience",
+        "dimension": "Operational resilience",
+        "evidence": "Recovery, interruption, duplicate import, partial write and rollback test results."
+      },
+      {
+        "id": "accessibility",
+        "dimension": "Accessibility",
+        "evidence": "Automated and manual accessibility evidence, with manual testing clearly separated from automated results."
+      },
+      {
+        "id": "substitutability",
+        "dimension": "Substitutability",
+        "evidence": "Independent export and import evidence, including full history and provenance."
+      },
+      {
+        "id": "sustainability",
+        "dimension": "Sustainability",
+        "evidence": "Measured resource and maintenance requirements, with estimates distinguished from measurements."
+      }
+    ],
+    "readiness_dimensions": [
+      {
+        "id": "data_extraction_rights",
+        "dimension": "Data extraction rights",
+        "question": "Can the institution lawfully extract complete records, versions, provenance and metadata in documented formats?",
+        "evidence": "Contract clauses, tested export, legal review.",
+        "warning": "Export rights assumed but never exercised."
+      },
+      {
+        "id": "documented_schemas",
+        "dimension": "Documented schemas",
+        "question": "Are the existing data structures documented or discoverable without exposing patient information?",
+        "evidence": "Schema inventory, profiling report, known unknowns.",
+        "warning": "A supplier says the data is standard without evidence."
+      },
+      {
+        "id": "shared_clinical_models",
+        "dimension": "Shared clinical models",
+        "question": "Are openEHR templates and terminology bindings governed and usable for the in-scope domain?",
+        "evidence": "Versioned models, clinical review, terminology plan.",
+        "warning": "Models exist only inside one application."
+      },
+      {
+        "id": "executable_validation",
+        "dimension": "Executable validation",
+        "question": "Can information be validated against explicit contracts with recorded outcomes?",
+        "evidence": "Contract tests, fixtures, reconciliation reports.",
+        "warning": "Validation is a spreadsheet or vendor claim."
+      },
+      {
+        "id": "standard_interfaces",
+        "dimension": "Standard interfaces",
+        "question": "Are interfaces versioned, documented and independently testable?",
+        "evidence": "FHIR capability statements, OpenAPI, test results.",
+        "warning": "Point-to-point custom interfaces only."
+      },
+      {
+        "id": "independent_clinical_review",
+        "dimension": "Independent clinical review",
+        "question": "Is there named clinical authority to review mappings, safety and disagreements?",
+        "evidence": "Review records, decision log, escalation route.",
+        "warning": "IT alone approves clinical semantics."
+      },
+      {
+        "id": "supplier_substitution",
+        "dimension": "Supplier substitution",
+        "question": "Has the institution changed or tested changing a component or supplier without losing history?",
+        "evidence": "Substitution exercise, exit test, retained assets.",
+        "warning": "Exit plan written but never tested."
+      },
+      {
+        "id": "local_operational_capacity",
+        "dimension": "Local operational capacity",
+        "question": "Can local staff operate, recover and maintain the transition without permanent external dependence?",
+        "evidence": "Named roles, runbooks, training and restore test.",
+        "warning": "Only a supplier can run the system."
+      },
+      {
+        "id": "historical_preservation",
+        "dimension": "Historical preservation",
+        "question": "Can historical records be preserved, retrieved and corrected after the legacy application retires?",
+        "evidence": "Archive completeness and retrieval test.",
+        "warning": "Retention depends on an obsolete application."
+      },
+      {
+        "id": "tested_recovery",
+        "dimension": "Tested recovery",
+        "question": "Have interruption, partial write, duplicate import and rollback been tested?",
+        "evidence": "Recovery test reports and fallback rehearsal.",
+        "warning": "Backups exist but restores were never tested."
+      },
+      {
+        "id": "sustainable_governance",
+        "dimension": "Sustainable governance",
+        "question": "Is funding, ownership and governance maintained beyond the project cycle?",
+        "evidence": "Budget, mandate, review cadence.",
+        "warning": "One-off project funding only."
+      },
+      {
+        "id": "shared_maintenance",
+        "dimension": "Shared maintenance",
+        "question": "Are reusable assets funded and maintained with upstream communities where appropriate?",
+        "evidence": "Maintenance plan, contribution records, succession.",
+        "warning": "Permanent local fork with no maintainer."
+      }
+    ],
+    "research_questions": [
+      {
+        "id": "RQ01",
+        "question": "Can legacy databases be profiled without exposing patient information?",
+        "gap_ids": [
+          "G03",
+          "G09"
+        ]
+      },
+      {
+        "id": "RQ02",
+        "question": "Can openEHR-derived contracts validate existing relational data?",
+        "gap_ids": [
+          "G02",
+          "G03"
+        ]
+      },
+      {
+        "id": "RQ03",
+        "question": "What clinical meaning is lost during transformations?",
+        "gap_ids": [
+          "G03",
+          "G11"
+        ]
+      },
+      {
+        "id": "RQ04",
+        "question": "How do clinical templates evolve during migration?",
+        "gap_ids": [
+          "G02",
+          "G03"
+        ]
+      },
+      {
+        "id": "RQ05",
+        "question": "How can parallel systems synchronize reliably?",
+        "gap_ids": [
+          "G06",
+          "G07"
+        ]
+      },
+      {
+        "id": "RQ06",
+        "question": "How are patient identifiers reconciled?",
+        "gap_ids": [
+          "G04"
+        ]
+      },
+      {
+        "id": "RQ07",
+        "question": "How is clinical authority transferred?",
+        "gap_ids": [
+          "G04"
+        ]
+      },
+      {
+        "id": "RQ08",
+        "question": "How are historical records preserved?",
+        "gap_ids": [
+          "G02"
+        ]
+      },
+      {
+        "id": "RQ09",
+        "question": "How can accessible interfaces be introduced independently?",
+        "gap_ids": [
+          "G05"
+        ]
+      },
+      {
+        "id": "RQ10",
+        "question": "What are the costs of coexistence?",
+        "gap_ids": [
+          "G09"
+        ]
+      },
+      {
+        "id": "RQ11",
+        "question": "What contractual rights enable migration?",
+        "gap_ids": [
+          "G09"
+        ]
+      },
+      {
+        "id": "RQ12",
+        "question": "How can institutions share responsibility for migration assets?",
+        "gap_ids": [
+          "G09"
+        ]
+      }
+    ],
+    "clinical_authority_note": "Clinical authority must be named explicitly by domain. This planner never asserts that a transfer has been approved."
+  }
 }

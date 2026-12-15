@@ -54,6 +54,8 @@ def url_for(collection, key):
         'gaps': 'gaps.html#' + key,
         'research': 'assurance.html#research-' + key,
         'journeys': 'journeys.html#' + key,
+        'transitions': 'adoption.html#pattern-' + key,
+        'migration-questions': 'gaps.html#rq-' + key,
     }.get(collection, 'index.html')
 
 def doc(collection, key, title, fields, **extra):
@@ -126,6 +128,26 @@ def build_documents():
             'repositories': s.get('repositories'), 'sources': s.get('sources'),
             'external_registries': s.get('external_registries'), 'capabilities': s.get('capabilities'), 'status': (s.get('review') or {}).get('status'),
         }, status=(s.get('review') or {}).get('status')))
+    transitions = load('transitions.json')
+    for p in transitions['patterns']:
+        docs.append(doc('transitions', p['id'], p['name'], {
+            'definition': p.get('definition'), 'starting_conditions': p.get('starting_conditions'),
+            'expected_benefits': p.get('expected_benefits'), 'prerequisites': p.get('prerequisites'),
+            'clinical_and_operational_risks': p.get('clinical_and_operational_risks'),
+            'accessibility_implications': p.get('accessibility_implications'),
+            'data_governance_implications': p.get('data_governance_implications'),
+            'rollback_considerations': p.get('rollback_considerations'),
+            'evidence_required': p.get('evidence_required'), 'avoid_when': p.get('avoid_when'),
+            'references': p.get('references'), 'building_blocks': p.get('building_blocks'),
+            'candidate_software': p.get('candidate_software'),
+        }, status='proposed', source_link='data/transitions.json'))
+    for rq in transitions['research_questions']:
+        docs.append(doc('migration-questions', rq['id'], rq['question'], {
+            'question': rq.get('question'), 'deliverable': rq.get('deliverable'),
+            'evidence_requirements': rq.get('evidence_requirements'),
+            'limitations': rq.get('limitations'),
+            'gap_ids': rq.get('gap_ids'), 'upstream_projects': rq.get('upstream_projects'),
+        }, status='open-research-question'))
     return docs
 
 def add_edge(edges, by_id, source, target, kind, basis='explicit', field=None):
@@ -145,6 +167,9 @@ def add_edge(edges, by_id, source, target, kind, basis='explicit', field=None):
         'software.has_limitation': 'limitation.of_software',
         'software.has_dpg': 'dpg.of_software',
         'software.has_ohs': 'ohs.of_software',
+        'pattern.uses_block': 'block.used_by_pattern',
+        'pattern.researched_by': 'question.informs_pattern',
+        'question.addresses_gap': 'gap.researched_by_question',
     }.get(kind)
     if reverse:
         edges.append({'from': target, 'to': source, 'type': reverse, 'basis': basis,
@@ -222,6 +247,20 @@ def build_relationships(docs):
         if health.get(s['id']):
             d = by_id[sid]
             d['health'] = {k: health[s['id']].get(k) for k in ('score', 'band', 'checked_at', 'reason')}
+    # Transition patterns and migration research questions.
+    transitions = load('transitions.json')
+    for p in transitions['patterns']:
+        pid = f"transitions:{p['id']}"
+        for bid in p.get('building_blocks', []):
+            if not add_edge(edges, by_id, pid, f'blocks:{bid}', 'pattern.uses_block'):
+                missing.add(f'blocks:{bid}')
+        for rqid in p.get('research_question_ids', []):
+            if not add_edge(edges, by_id, pid, f'migration-questions:{rqid}', 'pattern.researched_by'):
+                missing.add(f'migration-questions:{rqid}')
+    for rq in transitions['research_questions']:
+        for gid in rq.get('gap_ids', []):
+            if not add_edge(edges, by_id, f"migration-questions:{rq['id']}", f'gaps:{gid}', 'question.addresses_gap'):
+                missing.add(f'gaps:{gid}')
     # Deduplicate edges deterministically.
     unique = {tuple(sorted((e['from'], e['to'], e['type'], e['basis'], e.get('source_field', '')))): e for e in edges}
     edges = sorted(unique.values(), key=lambda e: (e['from'], e['type'], e['to']))
@@ -281,7 +320,7 @@ def build_knowledge():
         'generated_from': ['data/blocks.json', 'data/journeys.json', 'data/research.json',
                            'data/requirements.json', 'data/gaps.json', 'data/software.json',
                            'data/software-health.json', 'data/dpg-status.json', 'data/ohs-status.json',
-                           'data/assessments.json', 'data/vocabulary.json'],
+                           'data/assessments.json', 'data/vocabulary.json', 'data/transitions.json'],
         'counts': counts,
         'relationships': len(edges),
         'review_status': review,
@@ -313,6 +352,11 @@ def build_knowledge():
     (API / 'software.json').write_text(json.dumps({
         'schema_version': SCHEMA, 'snapshot': manifest['snapshot'],
         'items': json.loads((DATA / 'software.json').read_text())}, indent=2, ensure_ascii=False) + '\n')
+    (API / 'transitions.json').write_text(json.dumps({
+        'schema_version': SCHEMA, 'snapshot': manifest['snapshot'],
+        'collection': 'transitions',
+        'items': [d for d in docs if d['collection'] in ('transitions', 'migration-questions')]},
+        indent=2, ensure_ascii=False) + '\n')
     technical_path = DATA / 'software-technical.json'
     if technical_path.exists():
         technical = json.loads(technical_path.read_text())
@@ -454,6 +498,7 @@ def build_knowledge():
         ('/api/research.json', 'Patient-experience research records with limits'),
         ('/api/requirements.json', 'OCC requirements'),
         ('/api/gaps.json', 'Gap register'),
+        ('/api/transitions.json', 'Transition patterns and migration research questions'),
         ('/api/related.json', 'Knowledge graph nodes and typed edges'),
         ('/api/software.json', 'Software records and evidence-backed capabilities'),
         ('/api/software-technical.json', 'Bounded Technical Profile observations'),
@@ -463,6 +508,7 @@ def build_knowledge():
         ('/api/search-index.json', 'Documents and vocabulary for client-side lexical search'),
         ('/api/tools.json', 'MCP endpoint and canonical tool descriptions'),
         ('/api/knowledge.json', 'Complete knowledge documents, graph and vocabulary bundle'),
+        ('/data/transitions.json', 'Transition principles, pattern library, planner rules, assurance and procurement guidance'),
         ('/data/software-health.json', 'Community Health snapshot with coverage and provenance'),
         ('/data/dpg-status.json', 'Digital Public Good registry match status'),
         ('/data/ohs-status.json', 'Open Health Stack Foundation status and flags'),

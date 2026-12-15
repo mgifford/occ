@@ -1,0 +1,28 @@
+{
+  "schema_version": "1.0",
+  "status": "illustrative-not-an-official-openEHR-template",
+  "note": "Hand-authored bounded template for the OCC synthetic experiment. It is not an official openEHR operational template and has not been validated against archetypes, the Reference Model or a CDR.",
+  "template_id": "occ-synthetic-blood-pressure.v1",
+  "template_version": "1.0.0",
+  "clinical_domain": "vital_signs.blood_pressure",
+  "composition_context": {
+    "category": "event",
+    "setting": "synthetic-primary-care"
+  },
+  "elements": [
+    {"name": "Systolic", "type": "DV_QUANTITY", "required": false, "units": ["mm[Hg]"], "range": [0, 1000], "exclusive_upper": true},
+    {"name": "Diastolic", "type": "DV_QUANTITY", "required": false, "units": ["mm[Hg]"], "range": [0, 1000], "exclusive_upper": true},
+    {"name": "Position", "type": "coded", "required": false, "local_codes": ["LOCAL_STAND", "LOCAL_SIT", "LOCAL_RECLINE", "LOCAL_LIE", "LOCAL_TILT"]},
+    {"name": "Cuff size", "type": "coded", "required": false, "local_codes": ["LOCAL_SMALL", "LOCAL_ADULT", "LOCAL_LARGE"]},
+    {"name": "Method", "type": "coded", "required": false, "local_codes": ["LOCAL_AUSC", "LOCAL_OSC"]},
+    {"name": "Comment", "type": "DV_TEXT", "required": false},
+    {"name": "History", "type": "revision link", "required": false, "note": "A correction replaces an earlier reading and preserves the link; this experiment does not implement full openEHR versioning."}
+  ],
+  "unsupported_for_this_experiment": [
+    "24-hour ambulatory blood pressure profile",
+    "mean arterial pressure derivation",
+    "full openEHR versioned composition history",
+    "clinical query semantics",
+    "access control and audit contributions"
+  ]
+}

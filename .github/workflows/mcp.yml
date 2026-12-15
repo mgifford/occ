@@ -40,6 +40,8 @@ jobs:
         run: node tests/mcp/parity_test.mjs
       - name: Test shared knowledge search
         run: node tests/knowledge/search_test.mjs
+      - name: Test transition planner rules and parity
+        run: node tests/knowledge/transition_planner_test.mjs
       - name: Test the knowledge evaluation set
         run: node tests/knowledge/eval_test.mjs
       - name: Test the evaluation shim guard (no model calls)

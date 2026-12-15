@@ -1,0 +1,46 @@
+{
+  "schema_version": "1.0",
+  "format": "occ-illustrative-data-contract",
+  "disclaimer": "Hand-authored contract using a small subset of data-contract concepts. It is not claimed to conform to ODCS v3.2.0 or any other published standard.",
+  "contract_id": "occ-synthetic-bp-contract",
+  "contract_version": "1.0.0",
+  "template_id": "occ-synthetic-blood-pressure.v1",
+  "template_version": "1.0.0",
+  "source_table": "legacy_bp_reading",
+  "source_schema_version": "synthetic-legacy-v1",
+  "required_fields": ["reading_id", "patient_id", "systolic", "diastolic", "units", "observed_at", "recorded_by", "provenance_source", "status", "record_kind"],
+  "optional_fields": ["encounter_id", "position_code", "cuff_size", "method_code", "recorded_at", "version", "replaces_reading_id", "comment"],
+  "units": {
+    "canonical": "mm[Hg]",
+    "accepted": {"mm[Hg]": 1.0, "mmHg": 1.0, "mm Hg": 1.0, "kPa": 7.50062}
+  },
+  "quantity_rules": {
+    "systolic": {"min": 0, "max": 1000, "exclusive_max": true},
+    "diastolic": {"min": 0, "max": 1000, "exclusive_max": true}
+  },
+  "code_mappings": {
+    "position_code": {
+      "LOCAL_STAND": "Standing",
+      "LOCAL_SIT": "Sitting",
+      "LOCAL_RECLINE": "Reclining",
+      "LOCAL_LIE": "Lying",
+      "LOCAL_TILT": "Lying with tilt to left"
+    },
+    "cuff_size": {
+      "LOCAL_SMALL": "Small adult",
+      "LOCAL_ADULT": "Adult",
+      "LOCAL_LARGE": "Large adult"
+    },
+    "method_code": {
+      "LOCAL_AUSC": "Auscultation",
+      "LOCAL_OSC": "Oscillometric"
+    }
+  },
+  "unsupported_constructs": ["ambulatory_24h_profile"],
+  "export_targets": ["openEHR-composition-illustrative", "FHIR-Observation-illustrative"],
+  "limitations": [
+    "No full openEHR versioning, audit, contributions, access control or repository APIs.",
+    "Exports are illustrative JSON and are not validated against the openEHR Reference Model or FHIR profiles.",
+    "Structural validation and deterministic mapping are not clinical correctness."
+  ]
+}

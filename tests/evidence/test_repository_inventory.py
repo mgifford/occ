@@ -12,7 +12,7 @@ class RepositoryInventoryTests(unittest.TestCase):
         cls.data = json.loads((ROOT / 'data' / 'software-repositories.json').read_text())
 
     def test_counts_and_unique_ids(self):
-        self.assertEqual(self.data['counts']['software'], 47)
+        self.assertEqual(self.data['counts']['software'], 71)
         self.assertEqual(self.data['counts']['components'], 10)
         self.assertEqual(self.data['counts']['unresolved'], 0)
         ids = [repo['id'] for repo in self.data['repositories']]

@@ -131,6 +131,25 @@ Live check passed.
 After the redeploy, re-run the check. Both warnings should disappear; then change that `warn` to
 `expect` in `tools/check_live.py` so a regression fails.
 
+### Transition extension (2026-12-15)
+
+The transition work adds `get_transition` and `occ://transitions` to the shared service and the
+generated card: 20 tools and 16 resources. Observed on the merged tree before any redeploy:
+
+```text
+Worker occ-knowledge 0.3.0 · 19 tools · 15 resources
+Live check FAILED:
+ - expected 20 tools, got 19
+ - tool names differ from the card: missing ['get_transition'], extra []
+ - expected 16 resources, got 15
+ - resource URIs differ from the card: missing ['occ://transitions'], extra []
+```
+
+The published card (Pages) advertises the tool and resource as soon as this change merges. The Worker
+keeps serving 19 tools and 15 resources, and the earlier unknown-id warnings remain, until
+`npx wrangler deploy` runs with Cloudflare credentials; the deploy workflow skips the deploy step
+without them. `check_live.py` fails until then.
+
 ## Preserved historical facts
 
 - The published discovery manifest at `bb1d8a4` declared version 0.3.0 and 19 tools, with no resource

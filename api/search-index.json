@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0",
-  "snapshot": "2026-12-09",
+  "snapshot": "2026-12-15",
   "documents": [
     {
       "id": "blocks:workflow",
@@ -3733,9 +3733,9 @@
       "title": "Medblocks UI",
       "url": "software.html#medblocks-ui",
       "fields": {
-        "summary": "Clinical Web Components; not a complete configurable clinical workspace.",
-        "limitations": "OCC conformance has not been evaluated.",
-        "licensing": "open-source Apache-2.0 https://github.com/medblocks/medblocks-ui upstream project 2026-12-04 ",
+        "summary": "Clinical Web Components; not a complete configurable clinical workspace. Maintenance and release cadence require verification.",
+        "limitations": "OCC conformance has not been evaluated. Maintenance requires verification: no release line verified after 2023 and no OCC assessment.",
+        "licensing": "open-source Apache-2.0 https://github.com/medblocks/medblocks-ui upstream project 2026-12-15 ",
         "kind": "application",
         "repositories": "https://github.com/medblocks/medblocks-ui primary-source",
         "sources": "https://github.com/medblocks/medblocks-ui candidate-source",
@@ -3992,9 +3992,9 @@
       "title": "openFHIR",
       "url": "software.html#openfhir",
       "fields": {
-        "summary": "FHIRconnect transformation engine.",
-        "limitations": "OCC conformance has not been evaluated.",
-        "licensing": "open-source Apache-2.0 https://github.com/openFHIR/openfhir/blob/HEAD/LICENSE upstream project 2026-12-10 ",
+        "summary": "FHIRConnect transformation engine for bidirectional openEHR and FHIR mapping. Development is at the openFHIR organization; the earlier Medblocks openFHIR repository is archived.",
+        "limitations": "OCC conformance has not been evaluated. Development moved to the openFHIR organization; the Medblocks openFHIR repository is archived. No OCC mapping-fidelity test has been executed.",
+        "licensing": "open-source Apache-2.0 https://github.com/openFHIR/openfhir/blob/HEAD/LICENSE upstream project 2026-12-15 ",
         "standards": "HL7 FHIR https://hl7.org/fhir/  documented",
         "kind": "adapter",
         "repositories": "https://github.com/openFHIR/openfhir primary-source",
@@ -4268,6 +4268,1016 @@
         "checked_at": "2026-12-05",
         "reason": null
       }
+    },
+    {
+      "id": "software:openehr-on-sql",
+      "key": "openehr-on-sql",
+      "collection": "software",
+      "title": "openEHR on SQL",
+      "url": "software.html#openehr-on-sql",
+      "fields": {
+        "summary": "Specification and reference implementation that compiles an openEHR operational template into an ODCS data contract, validates relational data and exports openEHR compositions.",
+        "limitations": "OCC conformance has not been evaluated. No independent clinical assurance or production readiness is claimed. The specification is a vendor-maintained proposal under development, not an official openEHR standard. Relational validation is not a full clinical data repository: versioning, audit, contributions, access control and repository APIs are not provided by design. Only DuckDB and PostgreSQL validation is tested upstream; other engines depend on Data Contract CLI connectivity. Outside the existing Community Health snapshot; no Community Health score is assigned.",
+        "licensing": "open-source Apache-2.0 https://github.com/medblocks/openehr-on-sql/blob/main/LICENSE upstream project 2026-12-15 Implementation is Apache-2.0; specification documents in docs/ are CC BY-ND 3.0; copied openEHR BMM files retain the openEHR licence. Generated contracts, templates and terminology content require separate licence review.",
+        "standards": "openEHR Reference Model and operational templates https://specifications.openehr.org/  documented-projection Open Data Contract Standard (ODCS) https://bitol-io.github.io/open-data-contract-standard/ v3.x documented",
+        "kind": "tooling",
+        "repositories": "https://github.com/medblocks/openehr-on-sql primary-source",
+        "sources": "https://github.com/medblocks/openehr-on-sql candidate-source",
+        "capabilities": "template-compile Operational template to data contract Compiles an openEHR operational template into an ODCS contract with tables, columns, types and SQL validation rules. https://github.com/medblocks/openehr-on-sql upstream-documented sql-validation SQL validation against contract Runs contract rules in the database through ehrsql or the Data Contract CLI; DuckDB and PostgreSQL are tested upstream. https://github.com/medblocks/openehr-on-sql upstream-documented composition-export Composition export Exports validated rows as canonical openEHR compositions, with an optional CDR commit and ledger. https://github.com/medblocks/openehr-on-sql upstream-documented",
+        "status": "pending",
+        "id": "openehr-on-sql",
+        "record_id": "software:openehr-on-sql"
+      },
+      "status": "pending"
+    },
+    {
+      "id": "software:medblocks-sync-service",
+      "key": "medblocks-sync-service",
+      "collection": "software",
+      "title": "openEHR Sync Service",
+      "url": "software.html#medblocks-sync-service",
+      "fields": {
+        "summary": "Service intended to synchronize patient data between local clinical data repositories and a central repository in an openEHR system.",
+        "limitations": "OCC conformance has not been evaluated. No independent clinical assurance or production readiness is claimed. Licensing is unverified. Synchronization conflicts, recovery and production suitability have not been tested. Outside the existing Community Health snapshot; no Community Health score is assigned.",
+        "licensing": "unknown   upstream project  No licence file was found at the repository root on 2026-12-15; licensing and reuse rights are unverified.",
+        "kind": "adapter",
+        "repositories": "https://github.com/medblocks/openehr-sync-service primary-source",
+        "sources": "https://github.com/medblocks/openehr-sync-service candidate-source",
+        "status": "pending",
+        "id": "medblocks-sync-service",
+        "record_id": "software:medblocks-sync-service"
+      },
+      "status": "pending"
+    },
+    {
+      "id": "software:medblocks-fhir-facade-python",
+      "key": "medblocks-fhir-facade-python",
+      "collection": "software",
+      "title": "FHIR Facade Python example",
+      "url": "software.html#medblocks-fhir-facade-python",
+      "fields": {
+        "summary": "Educational Python application that exposes a FHIR interface over a PostgreSQL database.",
+        "limitations": "OCC conformance has not been evaluated. No independent clinical assurance or production readiness is claimed. Educational example; not a production implementation and not independently tested by OCC. Outside the existing Community Health snapshot; no Community Health score is assigned.",
+        "licensing": "open-source MIT https://github.com/medblocks/fhir-facade-python-yt/blob/HEAD/LICENSE upstream project 2026-12-15 ",
+        "kind": "adapter",
+        "repositories": "https://github.com/medblocks/fhir-facade-python-yt primary-source",
+        "sources": "https://github.com/medblocks/fhir-facade-python-yt candidate-source",
+        "status": "pending",
+        "id": "medblocks-fhir-facade-python",
+        "record_id": "software:medblocks-fhir-facade-python"
+      },
+      "status": "pending"
+    },
+    {
+      "id": "software:medblocks-ehrbase-vitals",
+      "key": "medblocks-ehrbase-vitals",
+      "collection": "software",
+      "title": "EHRbase Vitals example",
+      "url": "software.html#medblocks-ehrbase-vitals",
+      "fields": {
+        "summary": "Example EHRbase setup for storing and querying blood pressure observations, including Docker configuration, openEHR templates and AQL queries.",
+        "limitations": "OCC conformance has not been evaluated. No independent clinical assurance or production readiness is claimed. Licensing is unverified. Example configuration, not a validated clinical template or production deployment. Outside the existing Community Health snapshot; no Community Health score is assigned.",
+        "licensing": "unknown   upstream project  No licence file was found at the repository root on 2026-12-15; licensing and reuse rights are unverified.",
+        "kind": "clinical-modelling-asset",
+        "repositories": "https://github.com/medblocks/openehr-ehrbase-vitals-implementation primary-source",
+        "sources": "https://github.com/medblocks/openehr-ehrbase-vitals-implementation candidate-source",
+        "status": "pending",
+        "id": "medblocks-ehrbase-vitals",
+        "record_id": "software:medblocks-ehrbase-vitals"
+      },
+      "status": "pending"
+    },
+    {
+      "id": "software:medblocks-smart-on-fhir",
+      "key": "medblocks-smart-on-fhir",
+      "collection": "software",
+      "title": "SMART on FHIR example",
+      "url": "software.html#medblocks-smart-on-fhir",
+      "fields": {
+        "summary": "React demonstration of SMART on FHIR authentication and patient data retrieval with an Epic sandbox.",
+        "limitations": "OCC conformance has not been evaluated. No independent clinical assurance or production readiness is claimed. Licensing is unverified. Educational demonstration; accessibility and clinical validation are not established. Outside the existing Community Health snapshot; no Community Health score is assigned.",
+        "licensing": "unknown   upstream project  No licence file was found at the repository root on 2026-12-15; licensing and reuse rights are unverified.",
+        "kind": "application",
+        "repositories": "https://github.com/medblocks/smart-on-fhir-implementation primary-source",
+        "sources": "https://github.com/medblocks/smart-on-fhir-implementation candidate-source",
+        "status": "pending",
+        "id": "medblocks-smart-on-fhir",
+        "record_id": "software:medblocks-smart-on-fhir"
+      },
+      "status": "pending"
+    },
+    {
+      "id": "software:medblocks-epic-integration-course",
+      "key": "medblocks-epic-integration-course",
+      "collection": "software",
+      "title": "Epic Integration Course",
+      "url": "software.html#medblocks-epic-integration-course",
+      "fields": {
+        "summary": "Course material with example apps and prompts for Epic integration.",
+        "limitations": "OCC conformance has not been evaluated. No independent clinical assurance or production readiness is claimed. Licensing is unverified. Course material, not a maintained product; no clinical or accessibility assurance. Outside the existing Community Health snapshot; no Community Health score is assigned.",
+        "licensing": "unknown   upstream project  No licence file was found at the repository root on 2026-12-15; licensing and reuse rights are unverified.",
+        "kind": "educational-reference",
+        "repositories": "https://github.com/medblocks/Epic-Integration-Course primary-source",
+        "sources": "https://github.com/medblocks/Epic-Integration-Course candidate-source",
+        "status": "pending",
+        "id": "medblocks-epic-integration-course",
+        "record_id": "software:medblocks-epic-integration-course"
+      },
+      "status": "pending"
+    },
+    {
+      "id": "software:medblocks-fhir-benchmarking",
+      "key": "medblocks-fhir-benchmarking",
+      "collection": "software",
+      "title": "FHIR Benchmarking",
+      "url": "software.html#medblocks-fhir-benchmarking",
+      "fields": {
+        "summary": "Repository of scripts for benchmarking FHIR servers.",
+        "limitations": "OCC conformance has not been evaluated. No independent clinical assurance or production readiness is claimed. Licensing is unverified. Benchmark methodology and results have not been reviewed; performance measurements cannot be treated as institutional evidence. Outside the existing Community Health snapshot; no Community Health score is assigned.",
+        "licensing": "unknown   upstream project  No licence file was found at the repository root on 2026-12-15; licensing and reuse rights are unverified.",
+        "kind": "analysis-tool",
+        "repositories": "https://github.com/medblocks/fhir-benchmarking primary-source",
+        "sources": "https://github.com/medblocks/fhir-benchmarking candidate-source",
+        "status": "pending",
+        "id": "medblocks-fhir-benchmarking",
+        "record_id": "software:medblocks-fhir-benchmarking"
+      },
+      "status": "pending"
+    },
+    {
+      "id": "software:medblocks-openfhir-plugin",
+      "key": "medblocks-openfhir-plugin",
+      "collection": "software",
+      "title": "openFHIR custom mapping plugin",
+      "url": "software.html#medblocks-openfhir-plugin",
+      "fields": {
+        "summary": "Example plugin that adds custom mappings to an openFHIR project.",
+        "limitations": "OCC conformance has not been evaluated. No independent clinical assurance or production readiness is claimed. Example plugin; compatibility with current openFHIR releases has not been verified. Outside the existing Community Health snapshot; no Community Health score is assigned.",
+        "licensing": "open-source MIT https://github.com/medblocks/openfhir-custom-mapping-plugin/blob/HEAD/LICENSE upstream project 2026-12-15 ",
+        "kind": "adapter",
+        "repositories": "https://github.com/medblocks/openfhir-custom-mapping-plugin primary-source",
+        "sources": "https://github.com/medblocks/openfhir-custom-mapping-plugin candidate-source",
+        "status": "pending",
+        "id": "medblocks-openfhir-plugin",
+        "record_id": "software:medblocks-openfhir-plugin"
+      },
+      "status": "pending"
+    },
+    {
+      "id": "software:medblocks-ehr-analytics-dlt",
+      "key": "medblocks-ehr-analytics-dlt",
+      "collection": "software",
+      "title": "EHR analytics pipeline with dlt",
+      "url": "software.html#medblocks-ehr-analytics-dlt",
+      "fields": {
+        "summary": "Tutorial repository for moving an EHR database into analytics using dlt.",
+        "limitations": "OCC conformance has not been evaluated. No independent clinical assurance or production readiness is claimed. Licensing is unverified. Educational pipeline; not evaluated for clinical use or data protection. Outside the existing Community Health snapshot; no Community Health score is assigned.",
+        "licensing": "unknown   upstream project  No licence file was found at the repository root on 2026-12-15; licensing and reuse rights are unverified.",
+        "kind": "analysis-tool",
+        "repositories": "https://github.com/medblocks/ehr_db_to_analytics_dlt_yt primary-source",
+        "sources": "https://github.com/medblocks/ehr_db_to_analytics_dlt_yt candidate-source",
+        "status": "pending",
+        "id": "medblocks-ehr-analytics-dlt",
+        "record_id": "software:medblocks-ehr-analytics-dlt"
+      },
+      "status": "pending"
+    },
+    {
+      "id": "software:medblocks-openehr-bootcamp",
+      "key": "medblocks-openehr-bootcamp",
+      "collection": "software",
+      "title": "openEHR Bootcamp",
+      "url": "software.html#medblocks-openehr-bootcamp",
+      "fields": {
+        "summary": "Training material for an openEHR bootcamp.",
+        "limitations": "OCC conformance has not been evaluated. No independent clinical assurance or production readiness is claimed. Educational material; not a production product. No clinical or accessibility assurance. Outside the existing Community Health snapshot; no Community Health score is assigned.",
+        "licensing": "open-source MIT https://github.com/medblocks/openehr-bootcamp/blob/HEAD/LICENSE upstream project 2026-12-15 ",
+        "kind": "educational-reference",
+        "repositories": "https://github.com/medblocks/openehr-bootcamp primary-source",
+        "sources": "https://github.com/medblocks/openehr-bootcamp candidate-source",
+        "status": "pending",
+        "id": "medblocks-openehr-bootcamp",
+        "record_id": "software:medblocks-openehr-bootcamp"
+      },
+      "status": "pending"
+    },
+    {
+      "id": "software:medblocks-skills",
+      "key": "medblocks-skills",
+      "collection": "software",
+      "title": "Medblocks Skills",
+      "url": "software.html#medblocks-skills",
+      "fields": {
+        "summary": "Medblocks agent skills intended to support easier integration with AI.",
+        "limitations": "OCC conformance has not been evaluated. No independent clinical assurance or production readiness is claimed. Licensing is unverified. Agent skills are not clinical decision support; prompt-injection, evidence and safety behaviour are untested. Outside the existing Community Health snapshot; no Community Health score is assigned.",
+        "licensing": "unknown   upstream project  No licence file was found at the repository root on 2026-12-15; licensing and reuse rights are unverified.",
+        "kind": "tooling",
+        "repositories": "https://github.com/medblocks/skills primary-source",
+        "sources": "https://github.com/medblocks/skills candidate-source",
+        "status": "pending",
+        "id": "medblocks-skills",
+        "record_id": "software:medblocks-skills"
+      },
+      "status": "pending"
+    },
+    {
+      "id": "software:ohdsi-whiterabbit",
+      "key": "ohdsi-whiterabbit",
+      "collection": "software",
+      "title": "OHDSI WhiteRabbit",
+      "url": "software.html#ohdsi-whiterabbit",
+      "fields": {
+        "summary": "Application for analyzing the structure and contents of a database in preparation for ETL design, including interactive ETL mapping.",
+        "limitations": "OCC conformance has not been evaluated. No independent clinical assurance or production readiness is claimed. Profiling output can contain sensitive values; use approved access and de-identification controls. OMOP-oriented; not adopted as OCC operational clinical architecture. Outside the existing Community Health snapshot; no Community Health score is assigned.",
+        "licensing": "open-source Apache-2.0 https://github.com/OHDSI/WhiteRabbit/blob/HEAD/LICENSE upstream project 2026-12-15 ",
+        "kind": "analysis-tool",
+        "repositories": "https://github.com/OHDSI/WhiteRabbit primary-source",
+        "sources": "https://github.com/OHDSI/WhiteRabbit candidate-source",
+        "status": "pending",
+        "id": "ohdsi-whiterabbit",
+        "record_id": "software:ohdsi-whiterabbit"
+      },
+      "status": "pending"
+    },
+    {
+      "id": "software:ohdsi-usagi",
+      "key": "ohdsi-usagi",
+      "collection": "software",
+      "title": "OHDSI Usagi",
+      "url": "software.html#ohdsi-usagi",
+      "fields": {
+        "summary": "Application that helps create mappings between coding systems and vocabulary standard concepts; human review of suggestions is required.",
+        "limitations": "OCC conformance has not been evaluated. No independent clinical assurance or production readiness is claimed. Licensing is unverified. Automated mapping suggestions are not equivalence and require clinical review. Outside the existing Community Health snapshot; no Community Health score is assigned.",
+        "licensing": "unknown   upstream project  No licence file was found at the repository root on 2026-12-15; licensing and reuse rights are unverified.",
+        "kind": "analysis-tool",
+        "repositories": "https://github.com/OHDSI/Usagi primary-source",
+        "sources": "https://github.com/OHDSI/Usagi candidate-source",
+        "status": "pending",
+        "id": "ohdsi-usagi",
+        "record_id": "software:ohdsi-usagi"
+      },
+      "status": "pending"
+    },
+    {
+      "id": "software:ohdsi-data-quality-dashboard",
+      "key": "ohdsi-data-quality-dashboard",
+      "collection": "software",
+      "title": "OHDSI Data Quality Dashboard",
+      "url": "software.html#ohdsi-data-quality-dashboard",
+      "fields": {
+        "summary": "Tool to run and visualize data quality checks for observational data, covering completeness, conformance and plausibility checks.",
+        "limitations": "OCC conformance has not been evaluated. No independent clinical assurance or production readiness is claimed. Licensing is unverified. Designed for observational data models; does not replace operational clinical governance or OCC assurance. Outside the existing Community Health snapshot; no Community Health score is assigned.",
+        "licensing": "unknown   upstream project  No licence file was found at the repository root on 2026-12-15; licensing and reuse rights are unverified.",
+        "kind": "analysis-tool",
+        "repositories": "https://github.com/OHDSI/DataQualityDashboard primary-source",
+        "sources": "https://github.com/OHDSI/DataQualityDashboard candidate-source",
+        "status": "pending",
+        "id": "ohdsi-data-quality-dashboard",
+        "record_id": "software:ohdsi-data-quality-dashboard"
+      },
+      "status": "pending"
+    },
+    {
+      "id": "software:apache-nifi",
+      "key": "apache-nifi",
+      "collection": "software",
+      "title": "Apache NiFi",
+      "url": "software.html#apache-nifi",
+      "fields": {
+        "summary": "Data flow system for routing, transforming and mediating data across systems with provenance and back-pressure features.",
+        "limitations": "OCC conformance has not been evaluated. No independent clinical assurance or production readiness is claimed. General-purpose infrastructure; requiring it adds deployment complexity. Not required by OCC patterns. Outside the existing Community Health snapshot; no Community Health score is assigned.",
+        "licensing": "open-source Apache-2.0 https://github.com/apache/nifi/blob/HEAD/LICENSE upstream project 2026-12-15 ",
+        "kind": "infrastructure",
+        "repositories": "https://github.com/apache/nifi primary-source",
+        "sources": "https://github.com/apache/nifi candidate-source",
+        "status": "pending",
+        "id": "apache-nifi",
+        "record_id": "software:apache-nifi"
+      },
+      "status": "pending"
+    },
+    {
+      "id": "software:debezium",
+      "key": "debezium",
+      "collection": "software",
+      "title": "Debezium",
+      "url": "software.html#debezium",
+      "fields": {
+        "summary": "Open-source change data capture platform that reads database transaction logs and emits change events.",
+        "limitations": "OCC conformance has not been evaluated. No independent clinical assurance or production readiness is claimed. Operational complexity and connector/database compatibility must be assessed locally. Change streams contain clinical data and require purpose limitation and access controls. Outside the existing Community Health snapshot; no Community Health score is assigned.",
+        "licensing": "open-source Apache-2.0 https://github.com/debezium/debezium/blob/HEAD/LICENSE upstream project 2026-12-15 ",
+        "kind": "infrastructure",
+        "repositories": "https://github.com/debezium/debezium primary-source",
+        "sources": "https://github.com/debezium/debezium candidate-source",
+        "status": "pending",
+        "id": "debezium",
+        "record_id": "software:debezium"
+      },
+      "status": "pending"
+    },
+    {
+      "id": "software:openrefine",
+      "key": "openrefine",
+      "collection": "software",
+      "title": "OpenRefine",
+      "url": "software.html#openrefine",
+      "fields": {
+        "summary": "Desktop data tool for cleaning, reconciling and transforming messy tabular data.",
+        "limitations": "OCC conformance has not been evaluated. No independent clinical assurance or production readiness is claimed. Manual data processing is not a governed migration pipeline; outputs need provenance and review. Do not use with identifiable patient data outside approved controls. Outside the existing Community Health snapshot; no Community Health score is assigned.",
+        "licensing": "open-source BSD-3-Clause https://github.com/OpenRefine/OpenRefine/blob/HEAD/LICENSE upstream project 2026-12-15 ",
+        "kind": "tooling",
+        "repositories": "https://github.com/OpenRefine/OpenRefine primary-source",
+        "sources": "https://github.com/OpenRefine/OpenRefine candidate-source",
+        "status": "pending",
+        "id": "openrefine",
+        "record_id": "software:openrefine"
+      },
+      "status": "pending"
+    },
+    {
+      "id": "software:dlt",
+      "key": "dlt",
+      "collection": "software",
+      "title": "dlt (data load tool)",
+      "url": "software.html#dlt",
+      "fields": {
+        "summary": "Python library for loading data from sources into destinations, commonly used for analytics and data pipelines.",
+        "limitations": "OCC conformance has not been evaluated. No independent clinical assurance or production readiness is claimed. Pipeline code and credentials need governance; not a clinical data repository. Outside the existing Community Health snapshot; no Community Health score is assigned.",
+        "licensing": "open-source Apache-2.0 https://github.com/dlt-hub/dlt/blob/HEAD/LICENSE upstream project 2026-12-15 ",
+        "kind": "library",
+        "repositories": "https://github.com/dlt-hub/dlt primary-source",
+        "sources": "https://github.com/dlt-hub/dlt candidate-source",
+        "status": "pending",
+        "id": "dlt",
+        "record_id": "software:dlt"
+      },
+      "status": "pending"
+    },
+    {
+      "id": "software:soda-core",
+      "key": "soda-core",
+      "collection": "software",
+      "title": "Soda Core",
+      "url": "software.html#soda-core",
+      "fields": {
+        "summary": "Data quality engine that evaluates data contracts and quality checks in data platforms.",
+        "limitations": "OCC conformance has not been evaluated. No independent clinical assurance or production readiness is claimed. Elastic License 2.0 restricts some uses; verify licence terms before adoption. Checks must be derived from reviewed clinical constraints; quality checks are not clinical validation. Outside the existing Community Health snapshot; no Community Health score is assigned.",
+        "licensing": "source-available  https://github.com/sodadata/soda-core/blob/main/LICENSE upstream project 2026-12-15 Elastic License 2.0 is not an OSI-approved open-source licence and restricts some uses; verify terms before deployment or redistribution.",
+        "kind": "tooling",
+        "repositories": "https://github.com/sodadata/soda-core primary-source",
+        "sources": "https://github.com/sodadata/soda-core candidate-source",
+        "status": "pending",
+        "id": "soda-core",
+        "record_id": "software:soda-core"
+      },
+      "status": "pending"
+    },
+    {
+      "id": "software:open-data-contract-standard",
+      "key": "open-data-contract-standard",
+      "collection": "software",
+      "title": "Open Data Contract Standard (ODCS)",
+      "url": "software.html#open-data-contract-standard",
+      "fields": {
+        "summary": "Specification for machine-readable data contracts covering schema, quality rules, ownership, support and related metadata.",
+        "limitations": "OCC conformance has not been evaluated. No independent clinical assurance or production readiness is claimed. A data contract does not by itself provide openEHR clinical repository behaviour. Contract evolution and generated artefacts require version pinning. Outside the existing Community Health snapshot; no Community Health score is assigned.",
+        "licensing": "open-source Apache-2.0 https://github.com/bitol-io/open-data-contract-standard/blob/main/LICENSE upstream project 2026-12-15 ",
+        "kind": "specification-resource",
+        "repositories": "https://github.com/bitol-io/open-data-contract-standard primary-source",
+        "sources": "https://github.com/bitol-io/open-data-contract-standard candidate-source",
+        "status": "pending",
+        "id": "open-data-contract-standard",
+        "record_id": "software:open-data-contract-standard"
+      },
+      "status": "pending"
+    },
+    {
+      "id": "software:data-contract-cli",
+      "key": "data-contract-cli",
+      "collection": "software",
+      "title": "Data Contract CLI",
+      "url": "software.html#data-contract-cli",
+      "fields": {
+        "summary": "Command-line tool for validating, testing and exporting from data contracts, including ODCS.",
+        "limitations": "OCC conformance has not been evaluated. No independent clinical assurance or production readiness is claimed. Known limits reported by upstream include timestamp offset handling in CSV and Parquet type checking; verify before use. Outside the existing Community Health snapshot; no Community Health score is assigned.",
+        "licensing": "open-source MIT https://github.com/datacontract/datacontract-cli/blob/HEAD/LICENSE upstream project 2026-12-15 ",
+        "kind": "tooling",
+        "repositories": "https://github.com/datacontract/datacontract-cli primary-source",
+        "sources": "https://github.com/datacontract/datacontract-cli candidate-source",
+        "status": "pending",
+        "id": "data-contract-cli",
+        "record_id": "software:data-contract-cli"
+      },
+      "status": "pending"
+    },
+    {
+      "id": "software:openhim",
+      "key": "openhim",
+      "collection": "software",
+      "title": "OpenHIM",
+      "url": "software.html#openhim",
+      "fields": {
+        "summary": "Open Health Information Mediator core component for mediating, routing and monitoring health information exchange.",
+        "limitations": "OCC conformance has not been evaluated. No independent clinical assurance or production readiness is claimed. Deployment and operational support requirements must be assessed locally. Mediation is not clinical authority or semantic mapping by itself. Outside the existing Community Health snapshot; no Community Health score is assigned.",
+        "licensing": "open-source MPL-2.0 https://github.com/jembi/openhim-core-js/blob/HEAD/LICENSE upstream project 2026-12-15 ",
+        "kind": "server",
+        "repositories": "https://github.com/jembi/openhim-core-js primary-source",
+        "sources": "https://github.com/jembi/openhim-core-js candidate-source",
+        "status": "pending",
+        "id": "openhim",
+        "record_id": "software:openhim"
+      },
+      "status": "pending"
+    },
+    {
+      "id": "software:synthea",
+      "key": "synthea",
+      "collection": "software",
+      "title": "Synthea",
+      "url": "software.html#synthea",
+      "fields": {
+        "summary": "Open-source synthetic patient population simulator.",
+        "limitations": "OCC conformance has not been evaluated. No independent clinical assurance or production readiness is claimed. Synthetic data does not reproduce real clinical complexity, coding inconsistencies or patient safety risks. Generated data is not patient information and must not be represented as real evidence. Outside the existing Community Health snapshot; no Community Health score is assigned.",
+        "licensing": "open-source Apache-2.0 https://github.com/synthetichealth/synthea/blob/HEAD/LICENSE upstream project 2026-12-15 ",
+        "kind": "tooling",
+        "repositories": "https://github.com/synthetichealth/synthea primary-source",
+        "sources": "https://github.com/synthetichealth/synthea candidate-source",
+        "status": "pending",
+        "id": "synthea",
+        "record_id": "software:synthea"
+      },
+      "status": "pending"
+    },
+    {
+      "id": "software:inferno",
+      "key": "inferno",
+      "collection": "software",
+      "title": "Inferno Framework",
+      "url": "software.html#inferno",
+      "fields": {
+        "summary": "FHIR conformance testing framework used to author and run FHIR test suites, including ONC certification tests.",
+        "limitations": "OCC conformance has not been evaluated. No independent clinical assurance or production readiness is claimed. FHIR conformance tests do not establish clinical safety, usability, accessibility or openEHR repository fidelity. Outside the existing Community Health snapshot; no Community Health score is assigned.",
+        "licensing": "open-source Apache-2.0 https://github.com/inferno-framework/inferno-core/blob/HEAD/LICENSE upstream project 2026-12-15 ",
+        "kind": "tooling",
+        "repositories": "https://github.com/inferno-framework/inferno-core primary-source",
+        "sources": "https://github.com/inferno-framework/inferno-core candidate-source",
+        "status": "pending",
+        "id": "inferno",
+        "record_id": "software:inferno"
+      },
+      "status": "pending"
+    },
+    {
+      "id": "transitions:strangler_fig",
+      "key": "strangler_fig",
+      "collection": "transitions",
+      "title": "Strangler Fig",
+      "url": "adoption.html#pattern-strangler_fig",
+      "fields": {
+        "definition": "Incrementally replace selected legacy capabilities by establishing boundaries, routing selected work to new implementations, and retiring legacy components only when clinical and operational evidence justifies it.",
+        "starting_conditions": "A working legacy system must remain in service Individual clinical capabilities can be bounded A routing, facade or interface layer can be introduced without rewriting the legacy system",
+        "expected_benefits": "Incremental public value with bounded risk Legacy retained where it still provides value Independent capability substitution and exit",
+        "prerequisites": "Named clinical and technical owner per capability Stable interface and clinical model boundary Source-to-target reconciliation Tested fallback route",
+        "clinical_and_operational_risks": "Unclear clinical authority between old and new systems Information missed or duplicated at routing boundaries Workflow interruption during cutover Accumulating undocumented adapters",
+        "accessibility_implications": "New interface must meet accessibility requirements before replacing an accessible channel Accessible legacy fallback remains available during coexistence Routing must not silently exclude assisted or non-digital channels",
+        "data_governance_implications": "Define the authoritative system for each clinical domain Preserve provenance and record versions across systems Maintain audit history through coexistence and retirement",
+        "rollback_considerations": "Keep the legacy path available until exit criteria are met Version routing configuration Rehearse returning a capability to the legacy path",
+        "evidence_required": "capability_boundary_defined source_to_target_reconciliation clinical_authority_assigned rollback_verification accessibility_assessment",
+        "avoid_when": "Clinical authority cannot be agreed No safe rollback path exists The capability cannot be bounded without replacing the whole system",
+        "references": "StranglerFigApplication (Martin Fowler) https://martinfowler.com/bliki/StranglerFigApplication.html Patterns of Legacy Displacement (Martin Fowler) https://martinfowler.com/articles/patterns-legacy-displacement/",
+        "building_blocks": "lhr models exchange workspace workflow identity",
+        "candidate_software": "openhim integration routing and mediation candidate candidate openehr-on-sql contract-based validation candidate requires-verification medblocks-fhir-facade-python standards facade example educational medblocks-ui interface component candidate requires-verification",
+        "id": "strangler_fig",
+        "record_id": "transitions:strangler_fig"
+      },
+      "status": "proposed",
+      "source_link": "data/transitions.json"
+    },
+    {
+      "id": "transitions:anti_corruption_layer",
+      "key": "anti_corruption_layer",
+      "collection": "transitions",
+      "title": "Anti-corruption layer",
+      "url": "adoption.html#pattern-anti_corruption_layer",
+      "fields": {
+        "definition": "Isolate legacy semantics and local identifiers from shared clinical models with an explicit translation boundary, so legacy assumptions do not leak into new components.",
+        "starting_conditions": "Legacy codes, units or record structures differ from shared models Translation rules can be made explicit and reviewed Legacy behaviour must be preserved for existing users",
+        "expected_benefits": "Protects shared clinical models from local assumptions Makes mapping loss and transformations visible Allows legacy and new representations to coexist",
+        "prerequisites": "Published mapping specification with direction and loss Clinical review of terminology, units and time handling Test fixtures including null and malformed values Versioned transformation code",
+        "clinical_and_operational_risks": "Silent semantic loss Incorrect unit or code conversion Unreviewed automated mappings presented as equivalence Translation layer becoming the new lock-in",
+        "accessibility_implications": "Legacy labels and statuses must remain understandable to users Validation errors must be explicit and not colour-only Translated content must preserve language metadata",
+        "data_governance_implications": "Record who or what transformed each value Retain source values alongside derived values where lawful Document terminology licence constraints and mapping ownership",
+        "rollback_considerations": "Retain source values and transformation versions Allow re-mapping when rules change Keep the legacy path usable",
+        "evidence_required": "mapping_specification clinical_semantic_fidelity provenance_preservation fixture_review",
+        "avoid_when": "The mapping cannot be clinically reviewed Source semantics are undocumented and unavailable The institution has no lawful access to required terminology",
+        "references": "Anti-corruption layer pattern (Microsoft Azure Architecture Center) https://learn.microsoft.com/en-us/azure/architecture/patterns/anti-corruption-layer Domain-driven design contextual boundaries https://martinfowler.com/bliki/BoundedContext.html",
+        "building_blocks": "mapping models terminology exchange",
+        "candidate_software": "openehr-on-sql template-derived contract candidate requires-verification medblocks-fhir-facade-python mapping example educational openfhir openEHR-FHIR mapping engine candidate candidate",
+        "id": "anti_corruption_layer",
+        "record_id": "transitions:anti_corruption_layer"
+      },
+      "status": "proposed",
+      "source_link": "data/transitions.json"
+    },
+    {
+      "id": "transitions:parallel_run",
+      "key": "parallel_run",
+      "collection": "transitions",
+      "title": "Parallel Run",
+      "url": "adoption.html#pattern-parallel_run",
+      "fields": {
+        "definition": "Operate old and new implementations on the same inputs for a bounded period and compare outputs before transferring clinical responsibility.",
+        "starting_conditions": "Both implementations can receive the same representative inputs Differences can be measured and reviewed Clinical responsibility remains explicit during the run",
+        "expected_benefits": "Evidence of fidelity before responsibility transfer Differences discovered safely rather than after cutover Supports rollback decisions",
+        "prerequisites": "Deterministic comparison method Clinical ownership of discrepancy review Synthetic or approved data for public tests Defined stopping rule and exit criteria",
+        "clinical_and_operational_risks": "Alert fatigue from unexplained differences False confidence from structural-only comparison Extra workload for clinical staff Prolonged dual operation and cost",
+        "accessibility_implications": "Same accessible task must be tested in both paths Do not make patients resolve discrepancies Provide equivalent assisted and digital channels during the run",
+        "data_governance_implications": "Define which system is authoritative and which is shadow Restrict access to shadow copies Record discrepancy decisions and reviewers",
+        "rollback_considerations": "Keep the original path authoritative until acceptance Retain comparison evidence and reversal procedure Do not delete source data during the run",
+        "evidence_required": "source_to_target_reconciliation clinical_semantic_fidelity clinical_review_record rollback_verification",
+        "avoid_when": "No independent review capacity Structural comparison would be mistaken for clinical correctness Patient safety cannot be monitored during coexistence",
+        "references": "ParallelRun (Martin Fowler) https://martinfowler.com/bliki/ParallelRun.html Patterns of Legacy Displacement (Martin Fowler) https://martinfowler.com/articles/patterns-legacy-displacement/",
+        "building_blocks": "lhr exchange workflow",
+        "candidate_software": "openehr-on-sql contract validation for comparison requires-verification data-contract-cli executable contract checks candidate synthea synthetic input generation candidate",
+        "id": "parallel_run",
+        "record_id": "transitions:parallel_run"
+      },
+      "status": "proposed",
+      "source_link": "data/transitions.json"
+    },
+    {
+      "id": "transitions:branch_by_abstraction",
+      "key": "branch_by_abstraction",
+      "collection": "transitions",
+      "title": "Branch by Abstraction",
+      "url": "adoption.html#pattern-branch_by_abstraction",
+      "fields": {
+        "definition": "Introduce a stable abstraction over a capability so alternative implementations can be substituted incrementally behind the same interface.",
+        "starting_conditions": "Callers can be routed through an abstraction The interface can be versioned and tested independently of implementations Both implementations can coexist",
+        "expected_benefits": "Gradual substitution without a long-lived code fork Clear contract between callers and implementations Easier rollback to the previous implementation",
+        "prerequisites": "Ownership of the abstraction Contract tests for all implementations Version and deprecation policy Avoid leaking vendor-specific concepts",
+        "clinical_and_operational_risks": "Abstraction hides clinically important differences Version drift between implementations Interface becomes a single point of failure",
+        "accessibility_implications": "Abstraction must not remove semantic or accessible information Focus and error behaviour must be tested across implementations Do not make accessible controls depend on one implementation",
+        "data_governance_implications": "Define normative model and mapping ownership Test that identifiers, versions and provenance survive the interface Record which implementation produced each record",
+        "rollback_considerations": "Switch the abstraction back to the previous implementation Retain contract tests and version history",
+        "evidence_required": "interface_contract_test substitution_test rollback_verification",
+        "avoid_when": "The abstraction would erase required clinical context No independent contract tests exist The interface cannot be versioned safely",
+        "references": "BranchByAbstraction (Martin Fowler) https://martinfowler.com/bliki/BranchByAbstraction.html",
+        "building_blocks": "lhr workspace exchange mapping",
+        "candidate_software": "openfhir mapping engine candidate candidate medblocks-ui interface component candidate requires-verification openhim mediation candidate candidate",
+        "id": "branch_by_abstraction",
+        "record_id": "transitions:branch_by_abstraction"
+      },
+      "status": "proposed",
+      "source_link": "data/transitions.json"
+    },
+    {
+      "id": "transitions:expand_and_contract",
+      "key": "expand_and_contract",
+      "collection": "transitions",
+      "title": "Expand and Contract",
+      "url": "adoption.html#pattern-expand_and_contract",
+      "fields": {
+        "definition": "Evolve schemas and APIs through backward-compatible expansion, migration of consumers, and only then removal of the old form.",
+        "starting_conditions": "Consumers and producers can be changed in a controlled order Schema versions can be introduced alongside old versions Usage of old fields can be measured",
+        "expected_benefits": "Avoids synchronized big-bang schema changes Keeps historical records readable Supports independent component release cycles",
+        "prerequisites": "Versioned schemas and contracts Compatibility checks Consumer inventory Defined deprecation and removal criteria",
+        "clinical_and_operational_risks": "Old and new representations diverge silently Historical data becomes unqueryable after removal Uncontrolled schema forks",
+        "accessibility_implications": "Form labels and error messages must remain stable across versions Do not remove accessible alternatives before replacement Version changes must be announced in accessible language",
+        "data_governance_implications": "Preserve clinical template and terminology versions Never silently rewrite historical meaning Record contract evolution and compatibility decisions",
+        "rollback_considerations": "Retain old schema and data until consumers migrate Reverse schema expansion where safe Keep export of superseded versions",
+        "evidence_required": "contract_compatibility_check template_evolution_review historical_access_test",
+        "avoid_when": "No consumer inventory exists Historical data would be destroyed Contract changes cannot be reviewed clinically",
+        "references": "ExpandAndContract (Martin Fowler) https://martinfowler.com/bliki/ExpandAndContract.html Open Data Contract Standard (ODCS) https://bitol-io.github.io/open-data-contract-standard/",
+        "building_blocks": "models exchange mapping population",
+        "candidate_software": "openehr-on-sql template and contract evolution candidate requires-verification open-data-contract-standard contract specification candidate data-contract-cli compatibility and validation tooling candidate",
+        "id": "expand_and_contract",
+        "record_id": "transitions:expand_and_contract"
+      },
+      "status": "proposed",
+      "source_link": "data/transitions.json"
+    },
+    {
+      "id": "transitions:change_data_capture",
+      "key": "change_data_capture",
+      "collection": "transitions",
+      "title": "Change Data Capture",
+      "url": "adoption.html#pattern-change_data_capture",
+      "fields": {
+        "definition": "Extract committed legacy changes incrementally from database logs or equivalent mechanisms and synchronize them with new services under defined consistency and conflict rules.",
+        "starting_conditions": "The source database exposes a safe change mechanism Operations and clinical teams accept near-real-time synchronization Ordering and conflict rules can be defined",
+        "expected_benefits": "Incremental extraction without full nightly dumps Reduced source impact when implemented carefully Supports gradual coexistence",
+        "prerequisites": "Database access and privilege review Monitoring, replay and dead-letter handling Schema-change handling Data protection for change streams",
+        "clinical_and_operational_risks": "Silent missed changes Duplicate or out-of-order events Legacy schema changes break extraction Operational burden and vendor coupling",
+        "accessibility_implications": "Do not depend on accessible interfaces being kept in sync without verification Provide accessible fallback when synchronization lags Status messages must be explicit, not colour-only",
+        "data_governance_implications": "Change streams contain clinical data and need purpose limitation Record patient identity and provenance of synced changes Define retention for logs and staging data",
+        "rollback_considerations": "Pause and resume from a known offset Replay idempotently Keep source authoritative until reconciliation passes",
+        "evidence_required": "cdc_consistency_test duplicate_and_replay_test monitoring_evidence source_to_target_reconciliation",
+        "avoid_when": "Only bulk controlled exports are possible The team cannot operate and monitor streaming infrastructure Consistency cannot be verified",
+        "references": "Debezium documentation https://debezium.io/documentation/ Patterns of Legacy Displacement (Martin Fowler) https://martinfowler.com/articles/patterns-legacy-displacement/",
+        "building_blocks": "exchange lhr population mapping",
+        "candidate_software": "debezium change data capture platform candidate dlt incremental loading library candidate openhim message mediation candidate candidate",
+        "id": "change_data_capture",
+        "record_id": "transitions:change_data_capture"
+      },
+      "status": "proposed",
+      "source_link": "data/transitions.json"
+    },
+    {
+      "id": "transitions:standards_based_facade",
+      "key": "standards_based_facade",
+      "collection": "transitions",
+      "title": "Standards-based facade",
+      "url": "adoption.html#pattern-standards_based_facade",
+      "fields": {
+        "definition": "Expose existing information through standards-based APIs, such as FHIR, without replacing the underlying system or its database.",
+        "starting_conditions": "Existing data can be read through a controlled interface Required mapping to the standard can be specified The legacy system can remain authoritative",
+        "expected_benefits": "External consumers use stable standard interfaces Reduced dependence on bespoke point-to-point integrations New accessible interfaces can be added without replacing the core system",
+        "prerequisites": "Versioned mapping and API profiles Access control and audit Explicit representation of unsupported data Performance and load impact on legacy system",
+        "clinical_and_operational_risks": "Facade may expose fewer fields than the source Unsupported semantics must be explicit, not approximated silently API design must be accessible for assistive technology where it serves users",
+        "accessibility_implications": "Interface error messages must be explicit and not colour-only Facade status and latency must be understandable Do not remove an accessible legacy channel before the new interface is verified",
+        "data_governance_implications": "Define proportional access and purpose limitation Do not expose data beyond the original clinical authority Record source and mapping version in responses",
+        "rollback_considerations": "Remove or disable the facade without changing the source Retain the legacy interface as fallback",
+        "evidence_required": "interface_contract_test authorization_test mapping_loss_review accessibility_assessment",
+        "avoid_when": "The mapping would need to invent clinical meaning The legacy API cannot sustain the load No lawful basis for the exposure",
+        "references": "HL7 FHIR RESTful API https://hl7.org/fhir/R4/http.html openEHR on SQL project https://github.com/medblocks/openehr-on-sql",
+        "building_blocks": "exchange mapping terminology workspace",
+        "candidate_software": "medblocks-fhir-facade-python FHIR facade example educational openfhir mapping engine candidate candidate openhim mediation candidate candidate",
+        "id": "standards_based_facade",
+        "record_id": "transitions:standards_based_facade"
+      },
+      "status": "proposed",
+      "source_link": "data/transitions.json"
+    },
+    {
+      "id": "transitions:ui_composition",
+      "key": "ui_composition",
+      "collection": "transitions",
+      "title": "UI Composition",
+      "url": "adoption.html#pattern-ui_composition",
+      "fields": {
+        "definition": "Introduce new accessible interfaces that compose information from existing and new services without replacing the underlying systems.",
+        "starting_conditions": "Services can provide stable data or component interfaces A new user interface can be introduced independently Existing systems can continue to own their data",
+        "expected_benefits": "New user experience without whole-system replacement Incremental accessibility improvements Reuse of existing back ends",
+        "prerequisites": "Component and API contracts Consistent identity and authorization Accessibility ownership across components Provenance presented coherently",
+        "clinical_and_operational_risks": "Fragmented focus order and inconsistent interaction patterns Duplicate or conflicting data displayed without provenance Accessibility regressions at component boundaries Performance and latency issues",
+        "accessibility_implications": "Each composed component must be keyboard and screen-reader operable Focus management across composed views Avoid colour-only status and inconsistent labels Test zoom, reflow and reduced motion",
+        "data_governance_implications": "Each component must label its source and authority Do not merge records without identity reconciliation Respect purpose-specific authorization per component",
+        "rollback_considerations": "Fall back to previous interface Keep server-rendered static fallback Disable individual composed components",
+        "evidence_required": "accessibility_assessment component_contract_test identity_and_provenance_test",
+        "avoid_when": "Components cannot be made accessible at boundaries No reliable identity or provenance model Composed view would hide which system is authoritative",
+        "references": "Micro Frontends (Martin Fowler) https://martinfowler.com/articles/micro-frontends.html WCAG 2.2 https://www.w3.org/TR/WCAG22/",
+        "building_blocks": "workspace exchange identity",
+        "candidate_software": "medblocks-ui clinical Web Components candidate requires-verification medblocks-smart-on-fhir SMART on FHIR interface example educational",
+        "id": "ui_composition",
+        "record_id": "transitions:ui_composition"
+      },
+      "status": "proposed",
+      "source_link": "data/transitions.json"
+    },
+    {
+      "id": "transitions:event_driven_integration",
+      "key": "event_driven_integration",
+      "collection": "transitions",
+      "title": "Event-driven integration",
+      "url": "adoption.html#pattern-event_driven_integration",
+      "fields": {
+        "definition": "Connect independently operated services through event messages and explicit contracts, with delivery, ordering and failure semantics agreed in advance.",
+        "starting_conditions": "Services need to react to changes without tight synchronous coupling Event contracts and ownership can be defined Failure handling can be operated",
+        "expected_benefits": "Independent evolution of participating services Asynchronous operation across connectivity constraints Explicit event provenance",
+        "prerequisites": "Event schema and versioning Idempotency and ordering rules Monitoring, replay and dead-letter handling A clear authority for each event type",
+        "clinical_and_operational_risks": "Lost or duplicated clinical events Eventual consistency misunderstood as immediate truth Complex debugging across services Hidden central dependency",
+        "accessibility_implications": "Status and delay must be visible in accessible ways Do not rely on background updates that screen readers miss Provide an accessible retry or confirmation path",
+        "data_governance_implications": "Minimum necessary event payloads Audit who published and consumed each event Define retention and correction propagation",
+        "rollback_considerations": "Replay or pause event flow Retain source of truth while events reconcile Reprocess idempotently",
+        "evidence_required": "event_contract_test duplicate_and_replay_test monitoring_evidence",
+        "avoid_when": "No operational capacity to run event infrastructure Clinical workflow cannot tolerate eventual consistency Event contract ownership is unclear",
+        "references": "Event-Driven Architecture (Martin Fowler) https://martinfowler.com/articles/201701-event-driven.html OpenHIE architecture https://ohie.org/",
+        "building_blocks": "exchange workflow population",
+        "candidate_software": "openhim health information mediator candidate debezium change event capture candidate dlt pipeline library candidate",
+        "id": "event_driven_integration",
+        "record_id": "transitions:event_driven_integration"
+      },
+      "status": "proposed",
+      "source_link": "data/transitions.json"
+    },
+    {
+      "id": "transitions:canary_deployment",
+      "key": "canary_deployment",
+      "collection": "transitions",
+      "title": "Canary deployment",
+      "url": "adoption.html#pattern-canary_deployment",
+      "fields": {
+        "definition": "Introduce a new capability to a small, controlled group or clinical setting before wider release, with measurable safety and accessibility criteria.",
+        "starting_conditions": "The new capability can be limited to a bounded population or site Safety, completeness and accessibility can be measured A rollback path exists",
+        "expected_benefits": "Early detection of defects with limited exposure Evidence before scale Controlled learning with clinical staff",
+        "prerequisites": "Representative cohort and baseline Monitoring and stopping rules Clinical governance and consent for the trial Accessibility testing before exposure",
+        "clinical_and_operational_risks": "Small sample misses rare but serious failures Staff confusion about which system serves which patient Monitoring burden Under-represented groups excluded from initial cohorts",
+        "accessibility_implications": "Include disabled users and assistive technology in representative cohorts Ensure trial interface meets accessibility requirements before exposure Do not use canary status to defer accessibility",
+        "data_governance_implications": "Define lawful scope and data minimization Audit which system handled each encounter Record consent and evaluation approach",
+        "rollback_considerations": "Route cohort back to previous capability Stop release on safety or accessibility threshold",
+        "evidence_required": "canary_evaluation_plan safety_monitoring accessibility_assessment rollback_verification",
+        "avoid_when": "No representative cohort can be defined Safety monitoring is unavailable Accessibility cannot be evaluated before release",
+        "references": "CanaryRelease (Martin Fowler) https://martinfowler.com/bliki/CanaryRelease.html",
+        "building_blocks": "workflow workspace lhr",
+        "candidate_software": "data-contract-cli validation in controlled release candidate synthea synthetic rehearsal data candidate",
+        "id": "canary_deployment",
+        "record_id": "transitions:canary_deployment"
+      },
+      "status": "proposed",
+      "source_link": "data/transitions.json"
+    },
+    {
+      "id": "transitions:replatforming",
+      "key": "replatforming",
+      "collection": "transitions",
+      "title": "Replatforming",
+      "url": "adoption.html#pattern-replatforming",
+      "fields": {
+        "definition": "Move hosting or infrastructure without unnecessarily replacing the clinical application, models or repository, while preserving interfaces and operational evidence.",
+        "starting_conditions": "The application can run on the new platform Infrastructure and data dependencies are understood Continuity and rollback plans are defined",
+        "expected_benefits": "Reduced infrastructure cost or complexity without forced application change Hardware reuse and local deployment options Defer application replacement until justified",
+        "prerequisites": "Platform compatibility and capacity Backup, recovery and security Supplier and data residency constraints Measured resource requirements",
+        "clinical_and_operational_risks": "Application behaviour changes under the new platform Data residency or availability failures Accessibility regressions from hosting or rendering changes Increased operational complexity",
+        "accessibility_implications": "Rendering, assistive technology and language behaviour must be retested Low-bandwidth and local deployment must remain viable Avoid platform features that exclude old devices without a fallback",
+        "data_governance_implications": "Data residency and sovereignty reviewed Backup and logging responsibilities explicit Access controls preserved",
+        "rollback_considerations": "Retain a tested return path to the prior platform Restore from verified backups",
+        "evidence_required": "platform_compatibility_test restore_test resource_measurement accessibility_assessment",
+        "avoid_when": "The application depends on undocumented platform behaviour No tested restore path The move would reduce accessibility or data sovereignty",
+        "references": "Patterns of Legacy Displacement (Martin Fowler) https://martinfowler.com/articles/patterns-legacy-displacement/",
+        "building_blocks": "lhr exchange govstack-cloud-infrastructure offline",
+        "candidate_software": "ehrbase repository deployment candidate candidate synthea synthetic workload generation candidate",
+        "id": "replatforming",
+        "record_id": "transitions:replatforming"
+      },
+      "status": "proposed",
+      "source_link": "data/transitions.json"
+    },
+    {
+      "id": "transitions:historical_archival",
+      "key": "historical_archival",
+      "collection": "transitions",
+      "title": "Historical archival",
+      "url": "adoption.html#pattern-historical_archival",
+      "fields": {
+        "definition": "Preserve older clinical records in a governed, accessible and retrievable archive when retiring a legacy application, without keeping every legacy workflow operational.",
+        "starting_conditions": "The legacy application is to be retired or reduced Historical records must remain retrievable Retention and access rules are known",
+        "expected_benefits": "Reduced operational burden while records survive Clear separation of archived and active information Controlled, auditable access",
+        "prerequisites": "Export format and completeness Retention schedule and lawful access Index and retrieval testing Provenance, signatures and corrections preserved",
+        "clinical_and_operational_risks": "Records become unreadable or unlinkable Archive is treated as active clinical record and misread Loss of provenance or corrections Costs not funded long-term",
+        "accessibility_implications": "Archived information must remain accessible on request and through assisted channels Do not require obsolete software for access Include archived records in patient access and correction routes",
+        "data_governance_implications": "Define legal retention, access and deletion roles Restrict secondary use Record source format and transformation",
+        "rollback_considerations": "Keep legacy read access until archive retrieval is proven Verify completeness before decommissioning",
+        "evidence_required": "archive_completeness_test historical_access_test provenance_preservation retrieval_fidelity_review",
+        "avoid_when": "Retention or access obligations cannot be met Records depend on proprietary formats that cannot be preserved Archive would be treated as the active record without clinical control",
+        "references": "Digital Preservation Coalition https://www.dpconline.org/ Open archival information system (CCSDS) https://public.ccsds.org/Pubs/650x0m2.pdf",
+        "building_blocks": "lhr population identity",
+        "candidate_software": "dlt archive loading library candidate openrefine data reconciliation tool candidate",
+        "id": "historical_archival",
+        "record_id": "transitions:historical_archival"
+      },
+      "status": "proposed",
+      "source_link": "data/transitions.json"
+    },
+    {
+      "id": "transitions:data_first_modernization",
+      "key": "data_first_modernization",
+      "collection": "transitions",
+      "title": "Data-first modernization",
+      "url": "adoption.html#pattern-data_first_modernization",
+      "fields": {
+        "definition": "Improve and validate clinical information independently of any single replacement application, then selectively introduce standards-based interfaces and evaluate alternatives.",
+        "starting_conditions": "Existing information is accessible through a controlled mechanism Clinical models and mappings can be reviewed The institution wants to reduce dependence on a single replacement procurement",
+        "expected_benefits": "Greater institutional choice before application selection Reusable models, mappings and contracts Independent data-quality improvement Evidence to compare replacement options",
+        "prerequisites": "Source schema discovery and lawful access Clinical modelling capacity Executable validation and reconciliation Long-term stewardship of mappings and contracts Explicit clinical authority during coexistence",
+        "clinical_and_operational_risks": "Mapping errors and loss False confidence from structural validation Long-term coexistence cost Undocumented schemas and missing metadata Clinical responsibility ambiguity",
+        "accessibility_implications": "Data quality improvements must not remove the accessible channels people rely on New interfaces must preserve accessibility before replacing old ones Validation reports must use plain language and non-colour cues",
+        "data_governance_implications": "Data minimization during discovery and profiling Role-based access to replicas and staging data Record provenance, contract and transformation versions Do not publish restricted terminology or sensitive schemas",
+        "rollback_considerations": "Retain source data and mappings Re-run from source if validation fails Keep legacy workflow until an application is accepted",
+        "evidence_required": "source_to_target_reconciliation clinical_semantic_fidelity provenance_preservation accessibility_assessment rollback_verification",
+        "avoid_when": "The institution lacks lawful access to the source information There is no clinical capacity to review mappings The aim is solely to replace an application and data work would add unjustified cost",
+        "references": "Open Data Contract Standard (ODCS) https://bitol-io.github.io/open-data-contract-standard/ OpenEHR on SQL project https://github.com/medblocks/openehr-on-sql",
+        "building_blocks": "lhr models mapping exchange terminology",
+        "candidate_software": "openehr-on-sql experimental contract validation requires-verification data-contract-cli executable contract testing candidate open-data-contract-standard contract specification candidate ohdsi-whiterabbit schema discovery candidate ohdsi-usagi terminology mapping review candidate synthea synthetic fixtures candidate",
+        "id": "data_first_modernization",
+        "record_id": "transitions:data_first_modernization"
+      },
+      "status": "proposed",
+      "source_link": "data/transitions.json"
+    },
+    {
+      "id": "migration-questions:RQ01",
+      "key": "RQ01",
+      "collection": "migration-questions",
+      "title": "Can legacy databases be profiled without exposing patient information?",
+      "url": "gaps.html#rq-RQ01",
+      "fields": {
+        "question": "Can legacy databases be profiled without exposing patient information?",
+        "deliverable": "A profiling method and synthetic fixture showing schema, value distribution and completeness discovery without patient-identifiable output.",
+        "evidence_requirements": "Read-only access method Output field review Privacy assessment Profiling report",
+        "limitations": "Profiling can still reveal rare values or identifiers Undocumented schemas may be incomplete Access may be legally restricted",
+        "gap_ids": "G03 G09",
+        "upstream_projects": "ohdsi-whiterabbit openrefine",
+        "id": "RQ01",
+        "record_id": "migration-questions:RQ01"
+      },
+      "status": "open-research-question"
+    },
+    {
+      "id": "migration-questions:RQ02",
+      "key": "RQ02",
+      "collection": "migration-questions",
+      "title": "Can openEHR-derived contracts validate existing relational data?",
+      "url": "gaps.html#rq-RQ02",
+      "fields": {
+        "question": "Can openEHR-derived contracts validate existing relational data?",
+        "deliverable": "A contract derived from a bounded openEHR template, executable validation results and a list of unsupported constructs.",
+        "evidence_requirements": "Template and contract versions Validation fixtures Tool and dependency versions Independent reproduction plan",
+        "limitations": "Structural validation is not clinical correctness Contract tooling is experimental Arbitrary schemas need explicit mapping",
+        "gap_ids": "G02 G03",
+        "upstream_projects": "openehr-on-sql data-contract-cli open-data-contract-standard",
+        "id": "RQ02",
+        "record_id": "migration-questions:RQ02"
+      },
+      "status": "open-research-question"
+    },
+    {
+      "id": "migration-questions:RQ03",
+      "key": "RQ03",
+      "collection": "migration-questions",
+      "title": "What clinical meaning is lost during transformations?",
+      "url": "gaps.html#rq-RQ03",
+      "fields": {
+        "question": "What clinical meaning is lost during transformations?",
+        "deliverable": "A loss record per mapping with direction, provenance, reviewer and disposition.",
+        "evidence_requirements": "Mapping specification Clinical review Reconciliation examples Explicit unknown states",
+        "limitations": "Reviewers may miss rare cases Loss cannot always be quantified Terminology rights restrict testing",
+        "gap_ids": "G03 G11",
+        "upstream_projects": "openfhir medblocks-fhir-facade-python medblocks-openfhir-plugin",
+        "id": "RQ03",
+        "record_id": "migration-questions:RQ03"
+      },
+      "status": "open-research-question"
+    },
+    {
+      "id": "migration-questions:RQ04",
+      "key": "RQ04",
+      "collection": "migration-questions",
+      "title": "How do clinical templates evolve during migration?",
+      "url": "gaps.html#rq-RQ04",
+      "fields": {
+        "question": "How do clinical templates evolve during migration?",
+        "deliverable": "A template and contract evolution policy with compatibility tests and historical access checks.",
+        "evidence_requirements": "Template versions Compatibility tests Migration and rollback records",
+        "limitations": "Long-term evolution is not observable in a short experiment Upstream modelling decisions may change",
+        "gap_ids": "G02 G03",
+        "upstream_projects": "openehr-on-sql open-data-contract-standard openehr-ckm-mirror",
+        "id": "RQ04",
+        "record_id": "migration-questions:RQ04"
+      },
+      "status": "open-research-question"
+    },
+    {
+      "id": "migration-questions:RQ05",
+      "key": "RQ05",
+      "collection": "migration-questions",
+      "title": "How can parallel systems synchronize reliably?",
+      "url": "gaps.html#rq-RQ05",
+      "fields": {
+        "question": "How can parallel systems synchronize reliably?",
+        "deliverable": "A synchronization experiment covering interruption, replay, duplicates, delay and conflict handling.",
+        "evidence_requirements": "Failure test results Replay and ordering evidence Monitoring procedure",
+        "limitations": "Cloud-scale behaviour is untested Operational cost is not measured in a small synthetic run",
+        "gap_ids": "G06 G07",
+        "upstream_projects": "medblocks-sync-service debezium openhim",
+        "id": "RQ05",
+        "record_id": "migration-questions:RQ05"
+      },
+      "status": "open-research-question"
+    },
+    {
+      "id": "migration-questions:RQ06",
+      "key": "RQ06",
+      "collection": "migration-questions",
+      "title": "How are patient identifiers reconciled?",
+      "url": "gaps.html#rq-RQ06",
+      "fields": {
+        "question": "How are patient identifiers reconciled?",
+        "deliverable": "An identifier reconciliation method with duplicate, unmatched and merged-case outcomes.",
+        "evidence_requirements": "Matching rules False-match and missed-match review Audit of decisions",
+        "limitations": "Synthetic identifiers do not reproduce real demographic ambiguity Legal identity rules vary by jurisdiction",
+        "gap_ids": "G04",
+        "upstream_projects": "openhim",
+        "id": "RQ06",
+        "record_id": "migration-questions:RQ06"
+      },
+      "status": "open-research-question"
+    },
+    {
+      "id": "migration-questions:RQ07",
+      "key": "RQ07",
+      "collection": "migration-questions",
+      "title": "How is clinical authority transferred?",
+      "url": "gaps.html#rq-RQ07",
+      "fields": {
+        "question": "How is clinical authority transferred?",
+        "deliverable": "A clinical authority agreement and operational procedure for coexistence and transfer.",
+        "evidence_requirements": "Named authority by domain Transfer approval record Audit trail of which system acted",
+        "limitations": "Legal and professional accountability cannot be tested synthetically",
+        "gap_ids": "G04",
+        "upstream_projects": "openhim",
+        "id": "RQ07",
+        "record_id": "migration-questions:RQ07"
+      },
+      "status": "open-research-question"
+    },
+    {
+      "id": "migration-questions:RQ08",
+      "key": "RQ08",
+      "collection": "migration-questions",
+      "title": "How are historical records preserved?",
+      "url": "gaps.html#rq-RQ08",
+      "fields": {
+        "question": "How are historical records preserved?",
+        "deliverable": "An archive completeness, provenance and retrieval test with a decommissioning checklist.",
+        "evidence_requirements": "Archive inventory Retrieval test Provenance check Retention decision",
+        "limitations": "Some legacy formats may be unreadable Long-term preservation costs are uncertain",
+        "gap_ids": "G02",
+        "upstream_projects": "dlt openrefine",
+        "id": "RQ08",
+        "record_id": "migration-questions:RQ08"
+      },
+      "status": "open-research-question"
+    },
+    {
+      "id": "migration-questions:RQ09",
+      "key": "RQ09",
+      "collection": "migration-questions",
+      "title": "How can accessible interfaces be introduced independently?",
+      "url": "gaps.html#rq-RQ09",
+      "fields": {
+        "question": "How can accessible interfaces be introduced independently?",
+        "deliverable": "An accessible interface experiment with automated and manual test evidence, including an assisted fallback.",
+        "evidence_requirements": "Keyboard and screen-reader test Forced-colours and theme checks Non-colour status User testing where feasible",
+        "limitations": "Automated checks cannot establish WCAG conformance Disabled user participation requires resourcing",
+        "gap_ids": "G05",
+        "upstream_projects": "medblocks-ui medblocks-smart-on-fhir",
+        "id": "RQ09",
+        "record_id": "migration-questions:RQ09"
+      },
+      "status": "open-research-question"
+    },
+    {
+      "id": "migration-questions:RQ10",
+      "key": "RQ10",
+      "collection": "migration-questions",
+      "title": "What are the costs of coexistence?",
+      "url": "gaps.html#rq-RQ10",
+      "fields": {
+        "question": "What are the costs of coexistence?",
+        "deliverable": "A measured and estimated coexistence cost model covering infrastructure, duplicate retention, staffing and support.",
+        "evidence_requirements": "Measured resource data where available Clearly labelled estimates Maintenance and backup costs",
+        "limitations": "Small experiments cannot estimate institutional-scale cost Cloud and local deployment differ substantially",
+        "gap_ids": "G09",
+        "id": "RQ10",
+        "record_id": "migration-questions:RQ10"
+      },
+      "status": "open-research-question"
+    },
+    {
+      "id": "migration-questions:RQ11",
+      "key": "RQ11",
+      "collection": "migration-questions",
+      "title": "What contractual rights enable migration?",
+      "url": "gaps.html#rq-RQ11",
+      "fields": {
+        "question": "What contractual rights enable migration?",
+        "deliverable": "A procurement clause and acceptance-evidence checklist for data access, reuse, export and exit.",
+        "evidence_requirements": "Contract language Tested exit exercise Asset inventory",
+        "limitations": "Procurement law varies by jurisdiction Existing contracts may not be renegotiable",
+        "gap_ids": "G09",
+        "upstream_projects": "open-data-contract-standard",
+        "id": "RQ11",
+        "record_id": "migration-questions:RQ11"
+      },
+      "status": "open-research-question"
+    },
+    {
+      "id": "migration-questions:RQ12",
+      "key": "RQ12",
+      "collection": "migration-questions",
+      "title": "How can institutions share responsibility for migration assets?",
+      "url": "gaps.html#rq-RQ12",
+      "fields": {
+        "question": "How can institutions share responsibility for migration assets?",
+        "deliverable": "A shared maintenance model covering ownership, licensing, funding, upstream governance and succession.",
+        "evidence_requirements": "Asset register Licence review Funding and maintainer agreement",
+        "limitations": "Institutional mandates differ Shared maintenance requires durable governance not demonstrated in OCC",
+        "gap_ids": "G09",
+        "id": "RQ12",
+        "record_id": "migration-questions:RQ12"
+      },
+      "status": "open-research-question"
     }
   ],
   "vocabulary": {
@@ -4560,6 +5570,8 @@
     "research": 14,
     "requirements": 41,
     "gaps": 22,
-    "software": 47
+    "software": 71,
+    "transitions": 13,
+    "migration-questions": 12
   }
 }

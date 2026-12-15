@@ -11,11 +11,13 @@ The catalogue is a set of canonical JSON records plus generated views. It is des
 | `data/who-dpi-h.json` | The twelve WHO DPI-H components and their candidate block mappings. |
 | `data/assessments.json` | Versioned evidence records. Currently empty: OCC has executed no assessments. |
 | `data/requirements.json` | Normative and informative requirements with stable `OCC-<BLOCK>-R<NNN>` identifiers. |
-| `data/gaps.json` | Prioritized gaps, referencing block identifiers and, where relevant, software identifiers. |
+| `data/gaps.json` | Prioritized gaps, referencing block identifiers and, where relevant, software identifiers. G01–G11 optionally carry a `migration` extension linking research questions, evidence requirements, limitations and upstream projects. |
+| `data/transitions.json` | Canonical transition principles, pattern library, planner rules, migration assurance dimensions, procurement packages, readiness dimensions and research questions. |
+| `data/scenarios.json` | Generated sandbox data: replacement scenarios and the transition planner's options, patterns and deterministic rules. |
 | `data/catalogue.json` | **Generated** consolidated export. Do not edit. |
 | `data/legacy/catalogue-0.3.0.json` | Frozen input used by `tools/migrate_catalogue.py`. |
 
-Schemas: [`schemas/block.schema.json`](../schemas/block.schema.json), [`schemas/software.schema.json`](../schemas/software.schema.json), [`schemas/assessment.schema.json`](../schemas/assessment.schema.json), [`schemas/software-repositories.schema.json`](../schemas/software-repositories.schema.json).
+Schemas: [`schemas/block.schema.json`](../schemas/block.schema.json), [`schemas/software.schema.json`](../schemas/software.schema.json), [`schemas/assessment.schema.json`](../schemas/assessment.schema.json), [`schemas/software-repositories.schema.json`](../schemas/software-repositories.schema.json), [`schemas/transition.schema.json`](../schemas/transition.schema.json), [`schemas/transition-plan.schema.json`](../schemas/transition-plan.schema.json), [`schemas/migration-evidence.schema.json`](../schemas/migration-evidence.schema.json).
 
 ## Identifiers
 
@@ -38,7 +40,8 @@ Required: `id`, `name`, `category`, `origin`, `status`, `kind`, `purpose`, `heal
 
 Required: `schema_version`, `id`, `name`, `kind`, `summary`, `homepage`, `licensing`, `implementations`, `sources`, `review`.
 
-- `kind` distinguishes a deployable implementation from a library, adapter, tooling, content or specification resource. A FHIR SDK is not a FHIR server.
+- `kind` distinguishes a deployable implementation from a library, adapter, tooling, content or specification resource. `educational-reference` identifies course or training material that is not a production product. A FHIR SDK is not a FHIR server.
+- `migration` is an optional object recording intended migration role, a classification (`established-infrastructure`, `mature-specialist`, `developing`, `experimental`, `educational`, `archived` or `unknown`), maturity basis, evidence date, dated maintenance observations, release stability, standards maturity, operational deployment evidence, independent clinical assurance, accessibility evidence, substitution capabilities, resource requirements and sources. These are classifications and observations, not a score and not a production-readiness verdict. OCC keeps Community Health, software maturity and clinical assurance separate.
 - `licensing.classification`: `open-source`, `open-core`, `source-available`, `proprietary`, `unknown`. `open-source` requires a verified `spdx_expression` and `verified_at`.
 - `implementations[]` records the block mapping: `block_id`, `role`, `coverage`, versions and `evidence_ids`. Coverage and assessment provenance are separate. Allowed coverage values are `candidate`, `documented-partial`, `documented-implementation`, `externally-assessed`, `independently-tested`, `not-applicable` and `unknown`; the schema is authoritative.
 - `review.status`: `pending`, `reviewed`, `rejected`. Every record carries its limitations.
@@ -149,7 +152,11 @@ explained on the assurance page.
 
 Each gap has `id`, `name`, `priority`, `blocks`, `why`, `deliverable` and `proof`. An optional
 `software_ids` array names the software records a gap concerns (for example, records whose licence
-is unverified). Gaps are proposals for investigation; they are not claims that no implementation exists.
+is unverified). An optional `migration` object extends an existing gap (G01–G11) with an
+`extension` description, `research_question_ids`, `evidence_requirements`, `limitations` and
+`upstream_projects`. Existing gap identifiers are preserved; research questions are defined once in
+`data/transitions.json` and linked from the gaps. Gaps are proposals for investigation; they are not
+claims that no implementation exists.
 
 ## Assessments
 
@@ -158,6 +165,25 @@ An assessment links one software release to one block and specification, with an
 ## Generated export and compatibility
 
 `data/catalogue.json` is rebuilt by `tools/build.py`. It keeps the legacy fields (`group`, `role`, `contract`, `test`, `gap`) for the original fifteen blocks so existing readers do not break, and adds the normalized structures. Its `schema_version` is `1.0.0`.
+
+## Transition knowledge and plans
+
+`data/transitions.json` is the source of truth for transition principles, the 13-pattern library,
+starting conditions, deterministic planner rules, migration assurance dimensions, procurement
+packages, readiness dimensions and 12 research questions. The same rules are implemented in
+`tools/transition_planner.py` and `assets/transition-planner.js`; the published example plan is
+`demo/scenarios/example-transition-plan.json` and is validated against
+`schemas/transition-plan.schema.json`. Plans must state `production_readiness: not_assessed` and
+must not claim clinical approval.
+
+## Migration evidence
+
+`demo/migration/evidence/reconciliation-report.json` records the result of the bounded synthetic
+experiment. `schemas/migration-evidence.schema.json` requires the fixture and source identifiers,
+template, contract and transformation versions, target identifier, validation outcome, preserved,
+transformed, lost and unsupported fields, provenance status, required clinical review, tool
+versions, synthetic-only status and `production_readiness: not_assessed`. The human-readable report
+is generated from the same run.
 
 ## Source monitoring
 
