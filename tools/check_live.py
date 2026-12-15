@@ -143,13 +143,13 @@ def check(base, worker):
     expect((missing.get('isError') is True),
            'an unknown id must be an in-band error so the model can see the failure')
 
-    # Fixed in source on 2026-12-09: these returned structuredContent null, which MCP
-    # SDK clients reject. A warning until the Worker is redeployed; then make it expect().
+    # Fixed in source on 2026-12-09 and deployed on 2026-12-15: these returned
+    # structuredContent null, which MCP SDK clients reject.
     for ident, tool, arguments in ((9, 'get_health', {'software_id': 'no-such-software'}),
                                    (10, 'get_research', {'id': 'no-such-research'})):
         result = call(worker, session, ident, tool, arguments)
-        warn(result.get('isError') is True,
-             f'{tool} with an unknown id is not an in-band error: the Worker predates the unknown-id fix (redeploy)')
+        expect(result.get('isError') is True,
+               f'{tool} with an unknown id must be an in-band error (unknown-id fix)')
 
     # The published card must describe the running server, not a hoped-for one.
     try:

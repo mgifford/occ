@@ -11,8 +11,8 @@ now includes software metadata and the full readiness dimensions so the interact
 the Python planner and the example plan; the migration evidence no longer embeds the interpreter and
 SQLite versions in every record (they remain at report level), so the determinism test is portable;
 and the research legend and migration assurance tables carry distinct landmark names on
-`assurance.html`. The MCP card now advertises 20 tools and 16 resources, while the live Worker still
-serves 19 tools and 15 resources until it is redeployed: `tools/check_live.py` fails until then
+`assurance.html`. The Worker was redeployed on 2026-12-15 and now serves 20 tools and 16 resources;
+`tools/check_live.py` passes and the two unknown-id checks are hard expectations
 (`docs/mcp/deployment-history.md`).
 
 ## 1. Executive summary
