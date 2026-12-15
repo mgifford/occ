@@ -2269,6 +2269,1113 @@
           "accessibility_assessment"
         ]
       }
+    },
+    {
+      "software_id": "openehr-on-sql",
+      "name": "openEHR on SQL",
+      "dimensions": {
+        "activity": {
+          "commits_12m": null,
+          "active_weeks_12m": 1,
+          "last_commit": "2026-12-11T06:58:13Z"
+        },
+        "contributors": {
+          "lifetime_reported": 1,
+          "active_12m": 2,
+          "top_contributor_share": 0.58,
+          "concentration_hhi": 0.513
+        },
+        "responsiveness": {
+          "issue_closure": null,
+          "median_issue_response_hours": null,
+          "issue_response_proportion": null,
+          "pr_review_proportion": 0.0,
+          "median_pr_review_hours": null,
+          "pr_merge_proportion": 0.875
+        },
+        "governance": {
+          "code_of_conduct": false,
+          "security": false,
+          "documentation": true,
+          "accessibility_file": false
+        },
+        "adoption_context": {
+          "stars": 0,
+          "forks": 0,
+          "github_release_downloads": 0
+        }
+      },
+      "technical_coverage": null,
+      "coverage": {
+        "measured": 10,
+        "total": 13,
+        "state": "partial",
+        "unmeasured": [
+          "issue_closure_rate",
+          "median_response_hours",
+          "accessibility_assessment"
+        ]
+      }
+    },
+    {
+      "software_id": "medblocks-sync-service",
+      "name": "openEHR Sync Service",
+      "dimensions": {
+        "activity": {
+          "commits_12m": null,
+          "active_weeks_12m": 1,
+          "last_commit": "2025-12-17T12:25:19Z"
+        },
+        "contributors": {
+          "lifetime_reported": 9,
+          "active_12m": 0,
+          "top_contributor_share": null,
+          "concentration_hhi": null
+        },
+        "responsiveness": {
+          "issue_closure": null,
+          "median_issue_response_hours": null,
+          "issue_response_proportion": null,
+          "pr_review_proportion": 0.0,
+          "median_pr_review_hours": null,
+          "pr_merge_proportion": 1.0
+        },
+        "governance": {
+          "code_of_conduct": false,
+          "security": false,
+          "documentation": false,
+          "accessibility_file": false
+        },
+        "adoption_context": {
+          "stars": 1,
+          "forks": 0,
+          "github_release_downloads": 0
+        }
+      },
+      "technical_coverage": null,
+      "coverage": {
+        "measured": 10,
+        "total": 13,
+        "state": "partial",
+        "unmeasured": [
+          "issue_closure_rate",
+          "median_response_hours",
+          "accessibility_assessment"
+        ]
+      }
+    },
+    {
+      "software_id": "medblocks-fhir-facade-python",
+      "name": "FHIR Facade Python example",
+      "dimensions": {
+        "activity": {
+          "commits_12m": null,
+          "active_weeks_12m": 0,
+          "last_commit": "2025-05-09T05:52:45Z"
+        },
+        "contributors": {
+          "lifetime_reported": 1,
+          "active_12m": 0,
+          "top_contributor_share": null,
+          "concentration_hhi": null
+        },
+        "responsiveness": {
+          "issue_closure": null,
+          "median_issue_response_hours": null,
+          "issue_response_proportion": null,
+          "pr_review_proportion": null,
+          "median_pr_review_hours": null,
+          "pr_merge_proportion": null
+        },
+        "governance": {
+          "code_of_conduct": false,
+          "security": false,
+          "documentation": false,
+          "accessibility_file": false
+        },
+        "adoption_context": {
+          "stars": 4,
+          "forks": 1,
+          "github_release_downloads": 0
+        }
+      },
+      "technical_coverage": null,
+      "coverage": {
+        "measured": 10,
+        "total": 13,
+        "state": "partial",
+        "unmeasured": [
+          "issue_closure_rate",
+          "median_response_hours",
+          "accessibility_assessment"
+        ]
+      }
+    },
+    {
+      "software_id": "medblocks-ehrbase-vitals",
+      "name": "EHRbase Vitals example",
+      "dimensions": {
+        "activity": {
+          "commits_12m": null,
+          "active_weeks_12m": 0,
+          "last_commit": "2025-11-14T05:08:21Z"
+        },
+        "contributors": {
+          "lifetime_reported": 1,
+          "active_12m": 0,
+          "top_contributor_share": null,
+          "concentration_hhi": null
+        },
+        "responsiveness": {
+          "issue_closure": null,
+          "median_issue_response_hours": null,
+          "issue_response_proportion": null,
+          "pr_review_proportion": null,
+          "median_pr_review_hours": null,
+          "pr_merge_proportion": null
+        },
+        "governance": {
+          "code_of_conduct": false,
+          "security": false,
+          "documentation": false,
+          "accessibility_file": false
+        },
+        "adoption_context": {
+          "stars": 1,
+          "forks": 0,
+          "github_release_downloads": 0
+        }
+      },
+      "technical_coverage": null,
+      "coverage": {
+        "measured": 10,
+        "total": 13,
+        "state": "partial",
+        "unmeasured": [
+          "issue_closure_rate",
+          "median_response_hours",
+          "accessibility_assessment"
+        ]
+      }
+    },
+    {
+      "software_id": "medblocks-smart-on-fhir",
+      "name": "SMART on FHIR example",
+      "dimensions": {
+        "activity": {
+          "commits_12m": null,
+          "active_weeks_12m": 1,
+          "last_commit": "2026-03-19T19:41:00Z"
+        },
+        "contributors": {
+          "lifetime_reported": 1,
+          "active_12m": 1,
+          "top_contributor_share": 1.0,
+          "concentration_hhi": 1.0
+        },
+        "responsiveness": {
+          "issue_closure": null,
+          "median_issue_response_hours": null,
+          "issue_response_proportion": null,
+          "pr_review_proportion": null,
+          "median_pr_review_hours": null,
+          "pr_merge_proportion": null
+        },
+        "governance": {
+          "code_of_conduct": false,
+          "security": false,
+          "documentation": false,
+          "accessibility_file": false
+        },
+        "adoption_context": {
+          "stars": 0,
+          "forks": 1,
+          "github_release_downloads": 0
+        }
+      },
+      "technical_coverage": null,
+      "coverage": {
+        "measured": 10,
+        "total": 13,
+        "state": "partial",
+        "unmeasured": [
+          "issue_closure_rate",
+          "median_response_hours",
+          "accessibility_assessment"
+        ]
+      }
+    },
+    {
+      "software_id": "medblocks-epic-integration-course",
+      "name": "Epic Integration Course",
+      "dimensions": {
+        "activity": {
+          "commits_12m": null,
+          "active_weeks_12m": 3,
+          "last_commit": "2026-11-22T20:08:38Z"
+        },
+        "contributors": {
+          "lifetime_reported": 1,
+          "active_12m": 1,
+          "top_contributor_share": 1.0,
+          "concentration_hhi": 1.0
+        },
+        "responsiveness": {
+          "issue_closure": null,
+          "median_issue_response_hours": null,
+          "issue_response_proportion": null,
+          "pr_review_proportion": null,
+          "median_pr_review_hours": null,
+          "pr_merge_proportion": null
+        },
+        "governance": {
+          "code_of_conduct": false,
+          "security": false,
+          "documentation": false,
+          "accessibility_file": false
+        },
+        "adoption_context": {
+          "stars": 0,
+          "forks": 0,
+          "github_release_downloads": 0
+        }
+      },
+      "technical_coverage": null,
+      "coverage": {
+        "measured": 10,
+        "total": 13,
+        "state": "partial",
+        "unmeasured": [
+          "issue_closure_rate",
+          "median_response_hours",
+          "accessibility_assessment"
+        ]
+      }
+    },
+    {
+      "software_id": "medblocks-fhir-benchmarking",
+      "name": "FHIR Benchmarking",
+      "dimensions": {
+        "activity": {
+          "commits_12m": null,
+          "active_weeks_12m": 2,
+          "last_commit": "2026-02-24T09:36:10Z"
+        },
+        "contributors": {
+          "lifetime_reported": 1,
+          "active_12m": null,
+          "top_contributor_share": null,
+          "concentration_hhi": null
+        },
+        "responsiveness": {
+          "issue_closure": null,
+          "median_issue_response_hours": null,
+          "issue_response_proportion": null,
+          "pr_review_proportion": null,
+          "median_pr_review_hours": null,
+          "pr_merge_proportion": null
+        },
+        "governance": {
+          "code_of_conduct": false,
+          "security": false,
+          "documentation": false,
+          "accessibility_file": false
+        },
+        "adoption_context": {
+          "stars": 0,
+          "forks": 0,
+          "github_release_downloads": 0
+        }
+      },
+      "technical_coverage": null,
+      "coverage": {
+        "measured": 10,
+        "total": 13,
+        "state": "partial",
+        "unmeasured": [
+          "issue_closure_rate",
+          "median_response_hours",
+          "accessibility_assessment"
+        ]
+      }
+    },
+    {
+      "software_id": "medblocks-openfhir-plugin",
+      "name": "openFHIR custom mapping plugin",
+      "dimensions": {
+        "activity": {
+          "commits_12m": null,
+          "active_weeks_12m": 0,
+          "last_commit": "2025-05-12T05:04:46Z"
+        },
+        "contributors": {
+          "lifetime_reported": 1,
+          "active_12m": 0,
+          "top_contributor_share": null,
+          "concentration_hhi": null
+        },
+        "responsiveness": {
+          "issue_closure": null,
+          "median_issue_response_hours": null,
+          "issue_response_proportion": null,
+          "pr_review_proportion": null,
+          "median_pr_review_hours": null,
+          "pr_merge_proportion": null
+        },
+        "governance": {
+          "code_of_conduct": false,
+          "security": false,
+          "documentation": false,
+          "accessibility_file": false
+        },
+        "adoption_context": {
+          "stars": 0,
+          "forks": 0,
+          "github_release_downloads": 0
+        }
+      },
+      "technical_coverage": null,
+      "coverage": {
+        "measured": 10,
+        "total": 13,
+        "state": "partial",
+        "unmeasured": [
+          "issue_closure_rate",
+          "median_response_hours",
+          "accessibility_assessment"
+        ]
+      }
+    },
+    {
+      "software_id": "medblocks-ehr-analytics-dlt",
+      "name": "EHR analytics pipeline with dlt",
+      "dimensions": {
+        "activity": {
+          "commits_12m": null,
+          "active_weeks_12m": 0,
+          "last_commit": "2025-06-12T10:09:06Z"
+        },
+        "contributors": {
+          "lifetime_reported": 2,
+          "active_12m": 0,
+          "top_contributor_share": null,
+          "concentration_hhi": null
+        },
+        "responsiveness": {
+          "issue_closure": null,
+          "median_issue_response_hours": null,
+          "issue_response_proportion": null,
+          "pr_review_proportion": null,
+          "median_pr_review_hours": null,
+          "pr_merge_proportion": null
+        },
+        "governance": {
+          "code_of_conduct": false,
+          "security": false,
+          "documentation": false,
+          "accessibility_file": false
+        },
+        "adoption_context": {
+          "stars": 0,
+          "forks": 0,
+          "github_release_downloads": 0
+        }
+      },
+      "technical_coverage": null,
+      "coverage": {
+        "measured": 10,
+        "total": 13,
+        "state": "partial",
+        "unmeasured": [
+          "issue_closure_rate",
+          "median_response_hours",
+          "accessibility_assessment"
+        ]
+      }
+    },
+    {
+      "software_id": "medblocks-openehr-bootcamp",
+      "name": "openEHR Bootcamp",
+      "dimensions": {
+        "activity": {
+          "commits_12m": null,
+          "active_weeks_12m": 0,
+          "last_commit": "2025-04-26T06:18:38Z"
+        },
+        "contributors": {
+          "lifetime_reported": 2,
+          "active_12m": 0,
+          "top_contributor_share": null,
+          "concentration_hhi": null
+        },
+        "responsiveness": {
+          "issue_closure": null,
+          "median_issue_response_hours": null,
+          "issue_response_proportion": null,
+          "pr_review_proportion": null,
+          "median_pr_review_hours": null,
+          "pr_merge_proportion": null
+        },
+        "governance": {
+          "code_of_conduct": false,
+          "security": false,
+          "documentation": false,
+          "accessibility_file": false
+        },
+        "adoption_context": {
+          "stars": 5,
+          "forks": 2,
+          "github_release_downloads": 0
+        }
+      },
+      "technical_coverage": null,
+      "coverage": {
+        "measured": 10,
+        "total": 13,
+        "state": "partial",
+        "unmeasured": [
+          "issue_closure_rate",
+          "median_response_hours",
+          "accessibility_assessment"
+        ]
+      }
+    },
+    {
+      "software_id": "medblocks-skills",
+      "name": "Medblocks Skills",
+      "dimensions": {
+        "activity": {
+          "commits_12m": null,
+          "active_weeks_12m": 4,
+          "last_commit": "2026-09-14T09:08:48Z"
+        },
+        "contributors": {
+          "lifetime_reported": 2,
+          "active_12m": 4,
+          "top_contributor_share": 0.625,
+          "concentration_hhi": 0.438
+        },
+        "responsiveness": {
+          "issue_closure": 0.0,
+          "median_issue_response_hours": null,
+          "issue_response_proportion": 0.0,
+          "pr_review_proportion": null,
+          "median_pr_review_hours": null,
+          "pr_merge_proportion": null
+        },
+        "governance": {
+          "code_of_conduct": false,
+          "security": false,
+          "documentation": false,
+          "accessibility_file": false
+        },
+        "adoption_context": {
+          "stars": 0,
+          "forks": 1,
+          "github_release_downloads": 0
+        }
+      },
+      "technical_coverage": null,
+      "coverage": {
+        "measured": 11,
+        "total": 13,
+        "state": "partial",
+        "unmeasured": [
+          "median_response_hours",
+          "accessibility_assessment"
+        ]
+      }
+    },
+    {
+      "software_id": "ohdsi-whiterabbit",
+      "name": "OHDSI WhiteRabbit",
+      "dimensions": {
+        "activity": {
+          "commits_12m": null,
+          "active_weeks_12m": 1,
+          "last_commit": "2026-09-28T07:26:19Z"
+        },
+        "contributors": {
+          "lifetime_reported": 29,
+          "active_12m": 8,
+          "top_contributor_share": 0.222,
+          "concentration_hhi": 0.136
+        },
+        "responsiveness": {
+          "issue_closure": 0.571,
+          "median_issue_response_hours": 42.78,
+          "issue_response_proportion": 0.286,
+          "pr_review_proportion": 0.2,
+          "median_pr_review_hours": 45.83,
+          "pr_merge_proportion": 0.2
+        },
+        "governance": {
+          "code_of_conduct": false,
+          "security": false,
+          "documentation": true,
+          "accessibility_file": false
+        },
+        "adoption_context": {
+          "stars": 232,
+          "forks": 103,
+          "github_release_downloads": 9434
+        }
+      },
+      "technical_coverage": null,
+      "coverage": {
+        "measured": 12,
+        "total": 13,
+        "state": "partial",
+        "unmeasured": [
+          "accessibility_assessment"
+        ]
+      }
+    },
+    {
+      "software_id": "ohdsi-usagi",
+      "name": "OHDSI Usagi",
+      "dimensions": {
+        "activity": {
+          "commits_12m": null,
+          "active_weeks_12m": 0,
+          "last_commit": "2024-05-28T12:45:43Z"
+        },
+        "contributors": {
+          "lifetime_reported": 6,
+          "active_12m": 0,
+          "top_contributor_share": null,
+          "concentration_hhi": null
+        },
+        "responsiveness": {
+          "issue_closure": 0.333,
+          "median_issue_response_hours": 171.12,
+          "issue_response_proportion": 1.0,
+          "pr_review_proportion": null,
+          "median_pr_review_hours": null,
+          "pr_merge_proportion": null
+        },
+        "governance": {
+          "code_of_conduct": false,
+          "security": false,
+          "documentation": true,
+          "accessibility_file": false
+        },
+        "adoption_context": {
+          "stars": 122,
+          "forks": 35,
+          "github_release_downloads": 9686
+        }
+      },
+      "technical_coverage": null,
+      "coverage": {
+        "measured": 12,
+        "total": 13,
+        "state": "partial",
+        "unmeasured": [
+          "accessibility_assessment"
+        ]
+      }
+    },
+    {
+      "software_id": "ohdsi-data-quality-dashboard",
+      "name": "OHDSI Data Quality Dashboard",
+      "dimensions": {
+        "activity": {
+          "commits_12m": null,
+          "active_weeks_12m": 16,
+          "last_commit": "2026-10-17T20:14:02Z"
+        },
+        "contributors": {
+          "lifetime_reported": 47,
+          "active_12m": 6,
+          "top_contributor_share": 0.222,
+          "concentration_hhi": 0.185
+        },
+        "responsiveness": {
+          "issue_closure": 0.5,
+          "median_issue_response_hours": 55.03,
+          "issue_response_proportion": 0.7,
+          "pr_review_proportion": 0.4,
+          "median_pr_review_hours": 192.18,
+          "pr_merge_proportion": 0.2
+        },
+        "governance": {
+          "code_of_conduct": false,
+          "security": false,
+          "documentation": true,
+          "accessibility_file": false
+        },
+        "adoption_context": {
+          "stars": 200,
+          "forks": 129,
+          "github_release_downloads": 0
+        }
+      },
+      "technical_coverage": null,
+      "coverage": {
+        "measured": 12,
+        "total": 13,
+        "state": "partial",
+        "unmeasured": [
+          "accessibility_assessment"
+        ]
+      }
+    },
+    {
+      "software_id": "apache-nifi",
+      "name": "Apache NiFi",
+      "dimensions": {
+        "activity": {
+          "commits_12m": null,
+          "active_weeks_12m": 52,
+          "last_commit": "2026-12-15T17:23:05Z"
+        },
+        "contributors": {
+          "lifetime_reported": 771,
+          "active_12m": 75,
+          "top_contributor_share": 0.269,
+          "concentration_hhi": 0.126
+        },
+        "responsiveness": {
+          "issue_closure": null,
+          "median_issue_response_hours": null,
+          "issue_response_proportion": null,
+          "pr_review_proportion": 0.6,
+          "median_pr_review_hours": 44.92,
+          "pr_merge_proportion": 0.3
+        },
+        "governance": {
+          "code_of_conduct": "https://github.com/apache/.github/blob/main/.github/CODE_OF_CONDUCT.md",
+          "security": true,
+          "documentation": false,
+          "accessibility_file": false
+        },
+        "adoption_context": {
+          "stars": 6371,
+          "forks": 3016,
+          "github_release_downloads": 0
+        }
+      },
+      "technical_coverage": null,
+      "coverage": {
+        "measured": 10,
+        "total": 13,
+        "state": "partial",
+        "unmeasured": [
+          "issue_closure_rate",
+          "median_response_hours",
+          "accessibility_assessment"
+        ]
+      }
+    },
+    {
+      "software_id": "debezium",
+      "name": "Debezium",
+      "dimensions": {
+        "activity": {
+          "commits_12m": null,
+          "active_weeks_12m": 52,
+          "last_commit": "2026-12-15T17:44:54Z"
+        },
+        "contributors": {
+          "lifetime_reported": 960,
+          "active_12m": 165,
+          "top_contributor_share": 0.21,
+          "concentration_hhi": 0.07
+        },
+        "responsiveness": {
+          "issue_closure": null,
+          "median_issue_response_hours": null,
+          "issue_response_proportion": null,
+          "pr_review_proportion": 0.4,
+          "median_pr_review_hours": 16.43,
+          "pr_merge_proportion": 0.5
+        },
+        "governance": {
+          "code_of_conduct": "https://github.com/debezium/.github/blob/main/CODE_OF_CONDUCT.md",
+          "security": false,
+          "documentation": true,
+          "accessibility_file": false
+        },
+        "adoption_context": {
+          "stars": 13437,
+          "forks": 3159,
+          "github_release_downloads": 0
+        }
+      },
+      "technical_coverage": null,
+      "coverage": {
+        "measured": 10,
+        "total": 13,
+        "state": "partial",
+        "unmeasured": [
+          "issue_closure_rate",
+          "median_response_hours",
+          "accessibility_assessment"
+        ]
+      }
+    },
+    {
+      "software_id": "openrefine",
+      "name": "OpenRefine",
+      "dimensions": {
+        "activity": {
+          "commits_12m": null,
+          "active_weeks_12m": 52,
+          "last_commit": "2026-12-15T08:06:07Z"
+        },
+        "contributors": {
+          "lifetime_reported": 431,
+          "active_12m": 16,
+          "top_contributor_share": 0.574,
+          "concentration_hhi": 0.389
+        },
+        "responsiveness": {
+          "issue_closure": 0.2,
+          "median_issue_response_hours": 233.67,
+          "issue_response_proportion": 0.8,
+          "pr_review_proportion": 0.4,
+          "median_pr_review_hours": 61.61,
+          "pr_merge_proportion": 0.4
+        },
+        "governance": {
+          "code_of_conduct": "https://github.com/OpenRefine/OpenRefine/blob/master/CODE_OF_CONDUCT.md",
+          "security": true,
+          "documentation": false,
+          "accessibility_file": false
+        },
+        "adoption_context": {
+          "stars": 12232,
+          "forks": 2238,
+          "github_release_downloads": 476721
+        }
+      },
+      "technical_coverage": null,
+      "coverage": {
+        "measured": 12,
+        "total": 13,
+        "state": "partial",
+        "unmeasured": [
+          "accessibility_assessment"
+        ]
+      }
+    },
+    {
+      "software_id": "dlt",
+      "name": "dlt (data load tool)",
+      "dimensions": {
+        "activity": {
+          "commits_12m": null,
+          "active_weeks_12m": 52,
+          "last_commit": "2026-12-14T15:48:30Z"
+        },
+        "contributors": {
+          "lifetime_reported": 239,
+          "active_12m": 57,
+          "top_contributor_share": 0.329,
+          "concentration_hhi": 0.132
+        },
+        "responsiveness": {
+          "issue_closure": 0.125,
+          "median_issue_response_hours": 504.38,
+          "issue_response_proportion": 0.625,
+          "pr_review_proportion": 0.5,
+          "median_pr_review_hours": 93.76,
+          "pr_merge_proportion": 0.1
+        },
+        "governance": {
+          "code_of_conduct": false,
+          "security": false,
+          "documentation": true,
+          "accessibility_file": false
+        },
+        "adoption_context": {
+          "stars": 6220,
+          "forks": 697,
+          "github_release_downloads": 0
+        }
+      },
+      "technical_coverage": null,
+      "coverage": {
+        "measured": 12,
+        "total": 13,
+        "state": "partial",
+        "unmeasured": [
+          "accessibility_assessment"
+        ]
+      }
+    },
+    {
+      "software_id": "soda-core",
+      "name": "Soda Core",
+      "dimensions": {
+        "activity": {
+          "commits_12m": null,
+          "active_weeks_12m": 46,
+          "last_commit": "2026-12-15T09:00:15Z"
+        },
+        "contributors": {
+          "lifetime_reported": 15,
+          "active_12m": 21,
+          "top_contributor_share": 0.318,
+          "concentration_hhi": 0.197
+        },
+        "responsiveness": {
+          "issue_closure": 0.0,
+          "median_issue_response_hours": null,
+          "issue_response_proportion": 0.0,
+          "pr_review_proportion": 0.9,
+          "median_pr_review_hours": 22.53,
+          "pr_merge_proportion": 0.4
+        },
+        "governance": {
+          "code_of_conduct": false,
+          "security": false,
+          "documentation": true,
+          "accessibility_file": false
+        },
+        "adoption_context": {
+          "stars": 2473,
+          "forks": 306,
+          "github_release_downloads": 0
+        }
+      },
+      "technical_coverage": null,
+      "coverage": {
+        "measured": 11,
+        "total": 13,
+        "state": "partial",
+        "unmeasured": [
+          "median_response_hours",
+          "accessibility_assessment"
+        ]
+      }
+    },
+    {
+      "software_id": "open-data-contract-standard",
+      "name": "Open Data Contract Standard (ODCS)",
+      "dimensions": {
+        "activity": {
+          "commits_12m": null,
+          "active_weeks_12m": 35,
+          "last_commit": "2026-12-09T14:29:15Z"
+        },
+        "contributors": {
+          "lifetime_reported": 51,
+          "active_12m": 28,
+          "top_contributor_share": 0.323,
+          "concentration_hhi": 0.155
+        },
+        "responsiveness": {
+          "issue_closure": 0.5,
+          "median_issue_response_hours": 234.27,
+          "issue_response_proportion": 0.4,
+          "pr_review_proportion": 0.5,
+          "median_pr_review_hours": 236.61,
+          "pr_merge_proportion": 0.6
+        },
+        "governance": {
+          "code_of_conduct": "https://github.com/bitol-io/.github/blob/main/CODE_OF_CONDUCT.md",
+          "security": true,
+          "documentation": true,
+          "accessibility_file": false
+        },
+        "adoption_context": {
+          "stars": 1277,
+          "forks": 112,
+          "github_release_downloads": 0
+        }
+      },
+      "technical_coverage": null,
+      "coverage": {
+        "measured": 12,
+        "total": 13,
+        "state": "partial",
+        "unmeasured": [
+          "accessibility_assessment"
+        ]
+      }
+    },
+    {
+      "software_id": "data-contract-cli",
+      "name": "Data Contract CLI",
+      "dimensions": {
+        "activity": {
+          "commits_12m": null,
+          "active_weeks_12m": 48,
+          "last_commit": "2026-12-14T10:22:30Z"
+        },
+        "contributors": {
+          "lifetime_reported": 184,
+          "active_12m": 57,
+          "top_contributor_share": 0.274,
+          "concentration_hhi": 0.161
+        },
+        "responsiveness": {
+          "issue_closure": 1.0,
+          "median_issue_response_hours": 29.38,
+          "issue_response_proportion": 1.0,
+          "pr_review_proportion": 0.0,
+          "median_pr_review_hours": null,
+          "pr_merge_proportion": 0.4
+        },
+        "governance": {
+          "code_of_conduct": false,
+          "security": true,
+          "documentation": true,
+          "accessibility_file": false
+        },
+        "adoption_context": {
+          "stars": 1135,
+          "forks": 321,
+          "github_release_downloads": 137
+        }
+      },
+      "technical_coverage": null,
+      "coverage": {
+        "measured": 12,
+        "total": 13,
+        "state": "partial",
+        "unmeasured": [
+          "accessibility_assessment"
+        ]
+      }
+    },
+    {
+      "software_id": "openhim",
+      "name": "OpenHIM",
+      "dimensions": {
+        "activity": {
+          "commits_12m": null,
+          "active_weeks_12m": 4,
+          "last_commit": "2026-04-15T08:48:14Z"
+        },
+        "contributors": {
+          "lifetime_reported": 55,
+          "active_12m": 1,
+          "top_contributor_share": 1.0,
+          "concentration_hhi": 1.0
+        },
+        "responsiveness": {
+          "issue_closure": 0.0,
+          "median_issue_response_hours": 510.03,
+          "issue_response_proportion": 0.5,
+          "pr_review_proportion": 0.2,
+          "median_pr_review_hours": 492.77,
+          "pr_merge_proportion": 0.2
+        },
+        "governance": {
+          "code_of_conduct": false,
+          "security": false,
+          "documentation": false,
+          "accessibility_file": false
+        },
+        "adoption_context": {
+          "stars": 97,
+          "forks": 83,
+          "github_release_downloads": 0
+        }
+      },
+      "technical_coverage": null,
+      "coverage": {
+        "measured": 12,
+        "total": 13,
+        "state": "partial",
+        "unmeasured": [
+          "accessibility_assessment"
+        ]
+      }
+    },
+    {
+      "software_id": "synthea",
+      "name": "Synthea",
+      "dimensions": {
+        "activity": {
+          "commits_12m": null,
+          "active_weeks_12m": 21,
+          "last_commit": "2026-11-25T14:29:16Z"
+        },
+        "contributors": {
+          "lifetime_reported": 120,
+          "active_12m": 18,
+          "top_contributor_share": 0.167,
+          "concentration_hhi": 0.094
+        },
+        "responsiveness": {
+          "issue_closure": 0.0,
+          "median_issue_response_hours": 1239.89,
+          "issue_response_proportion": 0.5,
+          "pr_review_proportion": 0.1,
+          "median_pr_review_hours": 0.07,
+          "pr_merge_proportion": 0.0
+        },
+        "governance": {
+          "code_of_conduct": "https://github.com/synthetichealth/synthea/blob/master/CODE_OF_CONDUCT.md",
+          "security": false,
+          "documentation": false,
+          "accessibility_file": false
+        },
+        "adoption_context": {
+          "stars": 3520,
+          "forks": 990,
+          "github_release_downloads": 41803
+        }
+      },
+      "technical_coverage": null,
+      "coverage": {
+        "measured": 12,
+        "total": 13,
+        "state": "partial",
+        "unmeasured": [
+          "accessibility_assessment"
+        ]
+      }
+    },
+    {
+      "software_id": "inferno",
+      "name": "Inferno Framework",
+      "dimensions": {
+        "activity": {
+          "commits_12m": null,
+          "active_weeks_12m": 28,
+          "last_commit": "2026-12-14T18:38:20Z"
+        },
+        "contributors": {
+          "lifetime_reported": 33,
+          "active_12m": 11,
+          "top_contributor_share": 0.684,
+          "concentration_hhi": 0.481
+        },
+        "responsiveness": {
+          "issue_closure": 0.0,
+          "median_issue_response_hours": null,
+          "issue_response_proportion": 0.0,
+          "pr_review_proportion": 0.6,
+          "median_pr_review_hours": 32.49,
+          "pr_merge_proportion": 0.6
+        },
+        "governance": {
+          "code_of_conduct": false,
+          "security": false,
+          "documentation": true,
+          "accessibility_file": false
+        },
+        "adoption_context": {
+          "stars": 38,
+          "forks": 17,
+          "github_release_downloads": 0
+        }
+      },
+      "technical_coverage": null,
+      "coverage": {
+        "measured": 11,
+        "total": 13,
+        "state": "partial",
+        "unmeasured": [
+          "median_response_hours",
+          "accessibility_assessment"
+        ]
+      }
     }
   ]
 }

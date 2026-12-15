@@ -81,7 +81,9 @@ class PublishedContractTests(unittest.TestCase):
         preview = load(API / 'community-health-v2-preview.json')
         self.assertEqual(preview['status'], 'preview-not-scored')
         self.assertEqual(preview['methodology_version'], '2.0-draft')
-        self.assertEqual(len(preview['items']), 47)
+        software = load(DATA / 'software.json')
+        software_items = software['items'] if isinstance(software, dict) else software
+        self.assertEqual(len(preview['items']), len(software_items))
         for item in preview['items']:
             self.assertNotIn('score', item)
             self.assertIn('dimensions', item)
