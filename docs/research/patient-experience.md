@@ -1,6 +1,6 @@
 # Patient experience evidence base
 
-Status: 2026-12-10. A selective, sourced review. OCC has not conducted patient research. Findings are
+Status: 2026-12-15. A selective, sourced review. OCC has not conducted patient research. Findings are
 not representative of every health system; geography, population, method and limitations are recorded.
 
 ## What the evidence suggests
@@ -28,11 +28,10 @@ the record has no verified date.
 ### Digital inclusion is a service requirement
 
 The OCC record [`digital-health-inclusion`](../../assurance.html#research-digital-health-inclusion)
-covers the NHS England inclusive digital healthcare framework. The page returned an access challenge
-(HTTP 202) when checked on 2026-12-10, so the record is proposed, unverified, and carries no verified
-date; this note describes it from the earlier reading. ITU-T F.780.2 (2023) addresses accessibility of
-telehealth services. Both point to the same design rule: device, connectivity, skills, language, trust
-and human support must be planned for, and an assisted route must remain.
+holds the NHS England framework, read on 2026-12-15 (published 2023, updated 2026). Its domains are
+access to devices and connectivity, accessibility, skills, beliefs and trust, and leadership and
+partnership; non-digital support must remain available. ITU-T F.780.2 (2023) is a separate
+accessibility standard and is not part of that record.
 ([NHS framework](https://www.england.nhs.uk/long-read/inclusive-digital-healthcare-a-framework-for-nhs-action-on-digital-inclusion/),
 [ITU-T F.780.2](https://www.itu.int/rec/T-REC-F.780.2-202304-I))
 
@@ -71,9 +70,9 @@ conditions, and does not claim evidence from high-income countries generalises.
 
 - Mostly English-language, high-income-country sources; no direct patient testimony.
 - No systematic search, meta-analysis or GRADE assessment.
-- Several primary pages were not retrievable in this environment: the NHS and AHRQ pages returned access
-  challenges (HTTP 202) and the OECD page returned HTTP 403. Their records are marked `retrieval: blocked`
-  and have no verified date.
+- Primary pages not retrievable in this environment: the AHRQ page returned a CDN block and the OECD page
+  a Cloudflare challenge, so their records are marked `retrieval: blocked` and have no verified date. The
+  NHS framework was read through a browser on 2026-12-15.
 - OECD 2026 abstracts were not available; no result is asserted and no figure is published.
 - OCC has not interviewed patients, caregivers or clinicians.
 

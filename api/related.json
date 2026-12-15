@@ -3155,7 +3155,7 @@
       "title": "Rethinking the patient: using Burden of Treatment Theory to understand the changing dynamics of illness",
       "url": "assurance.html#research-burden-of-treatment-theory",
       "fields": {
-        "findings": "Health services increasingly delegate routine management work to patients and their social networks. Burden of Treatment Theory treats that work as a demand on patient capacity, shaped by social and clinical context.",
+        "findings": "Health services increasingly delegate routine management work to patients and their social networks. Burden of Treatment Theory treats that work as a demand on patient capacity, shaped by social and clinical context. New technologies and treatment modalities shifted into the community place new demands on patients, which they may experience as burdens of treatment.",
         "limitations": "A conceptual model paper, not an empirical study. The abstract does not quantify burden for any population.",
         "counterevidence": "The model is conceptual: the paper does not report a trial showing that reducing treatment burden improves outcomes.",
         "methodology": "Conceptual model paper",
@@ -3170,8 +3170,8 @@
       },
       "published": "2014",
       "review_status": "proposed",
-      "verified_at": "2026-12-10",
-      "retrieval": "abstract-only",
+      "verified_at": "2026-12-15",
+      "retrieval": "read",
       "source_url": "https://doi.org/10.1186/1472-6963-14-281",
       "journeys": [
         "living-with-chronic-conditions",
@@ -3250,8 +3250,8 @@
       },
       "published": "2018",
       "review_status": "proposed",
-      "verified_at": "2026-12-10",
-      "retrieval": "abstract-only",
+      "verified_at": "2026-12-15",
+      "retrieval": "read",
       "source_url": "https://pubmed.ncbi.nlm.nih.gov/30389654/",
       "journeys": [
         "living-with-chronic-conditions",
@@ -3395,7 +3395,7 @@
       "title": "Inclusive digital healthcare and accessible telehealth",
       "url": "assurance.html#research-digital-health-inclusion",
       "fields": {
-        "findings": "Digital participation depends on devices, connectivity, affordability, skills, language, trust and human support. Accessibility applies to the whole service, including authentication, documents and communication.",
+        "findings": "Digital participation depends on access to devices and connectivity, affordability, skills, language, beliefs and trust, and human support. Accessibility and ease of use must be designed across the service, with assistive technology and alternative, non-digital routes where digital offerings are unsuitable. Digital exclusion is linked to health inequalities and affects groups including older people, disabled people, people on low incomes, people less fluent in English and people with limited connectivity.",
         "limitations": "Frameworks and standards, not outcome trials. Country contexts differ.",
         "counterevidence": "Digital channels can widen access when designed with inclusion and support.",
         "methodology": "Policy framework, international standard and review",
@@ -3408,10 +3408,10 @@
         "id": "digital-health-inclusion",
         "record_id": "research:digital-health-inclusion"
       },
-      "published": "unknown",
+      "published": "2023",
       "review_status": "proposed",
-      "verified_at": null,
-      "retrieval": "blocked",
+      "verified_at": "2026-12-15",
+      "retrieval": "read",
       "source_url": "https://www.england.nhs.uk/long-read/inclusive-digital-healthcare-a-framework-for-nhs-action-on-digital-inclusion/",
       "journeys": [
         "care-without-connectivity",
@@ -3436,7 +3436,7 @@
       "title": "Co-creating an Indigenous-led virtual health services model for Indigenous Australians living with chronic disease",
       "url": "assurance.html#research-indigenous-led-digital-health",
       "fields": {
-        "findings": "Cultural relevance, community involvement, autonomy, trust and confidentiality shape whether virtual care works. Indigenous governance is not authority delegated by a national government.",
+        "findings": "Cultural relevance, community involvement, autonomy, trust and confidentiality shape whether virtual care works. The co-design process required Indigenous leadership and governance, including an Indigenous Governance Committee.",
         "limitations": "Community-specific; do not generalise across Nations. Governance principles are not a technical specification.",
         "counterevidence": "No single Indigenous governance model applies everywhere.",
         "methodology": "Co-creation and qualitative research; governance principles",
@@ -3451,7 +3451,7 @@
       },
       "published": "2025",
       "review_status": "proposed",
-      "verified_at": "2026-12-10",
+      "verified_at": "2026-12-15",
       "retrieval": "read",
       "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11671847/",
       "journeys": [
@@ -3477,8 +3477,8 @@
       "title": "Costs of Technological Frictions: Evidence from EHR (Non-)Interoperability",
       "url": "assurance.html#research-interoperability-outcomes",
       "fields": {
-        "findings": "Health information exchange benefits are conditional, inconsistent and sometimes inconclusive. Hospitals sharing a single EHR vendor may achieve coordination that independent systems find harder.",
-        "limitations": "Working paper not peer reviewed. Outcome measures and contexts vary. One finding came from a systematic review that could not be identified; that source was dropped on 2026-12-10 and the finding is unsourced until the owner reviews it.",
+        "findings": "When two hospitals switch to the same EHR vendor, charges and readmission rates for patients transferred or referred between them decrease by 4% and 11% respectively. Interoperability is studied through a direct information-exchange channel and an allocative channel that shifts patients across providers.",
+        "limitations": "Working paper not peer reviewed. Outcome measures and contexts vary.",
         "counterevidence": "Independent architectures must demonstrate comparable coordination, not assume it.",
         "methodology": "Event study of US hospital pairs that change EHR vendor",
         "population": "Patients transferred or referred between hospitals that change EHR vendor",
@@ -3492,7 +3492,7 @@
       },
       "published": "2025",
       "review_status": "proposed",
-      "verified_at": "2026-12-10",
+      "verified_at": "2026-12-15",
       "retrieval": "abstract-only",
       "source_url": "https://cowles.yale.edu/sites/default/files/2025-05/moran_jmp.pdf",
       "journeys": [
@@ -3613,8 +3613,8 @@
       },
       "published": "2020-06-02",
       "review_status": "proposed",
-      "verified_at": "2026-12-10",
-      "retrieval": "abstract-only",
+      "verified_at": "2026-12-15",
+      "retrieval": "read",
       "source_url": "https://doi.org/10.1001/jamanetworkopen.2020.5867",
       "journeys": [
         "receiving-results",
@@ -3638,7 +3638,7 @@
       "title": "Assessing the Burden of Treatment",
       "url": "assurance.html#research-treatment-burden",
       "fields": {
-        "findings": "Healthcare imposes workload on patients and caregivers; capacity varies with health, disability, income and support. Adding digital tasks can increase burden rather than reduce it.",
+        "findings": "Measures of treatment burden assess the impact of healthcare workload on patient function and well-being. At least two treatment-burden measures are available for people living with chronic conditions. Minimally disruptive medicine aims to advance patients' goals in health and life while minimising the burden of treatment.",
         "limitations": "Theories are not implementation trials. Workload measures vary.",
         "counterevidence": "Some digital tasks are valued when they replace travel or repeated calls.",
         "methodology": "Theory and related empirical reviews",
@@ -3653,7 +3653,7 @@
       },
       "published": "2017",
       "review_status": "proposed",
-      "verified_at": "2026-12-10",
+      "verified_at": "2026-12-15",
       "retrieval": "abstract-only",
       "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5602768/",
       "journeys": [
