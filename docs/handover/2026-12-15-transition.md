@@ -2,8 +2,18 @@
 
 Date: 2026-12-15. This report covers the transition-capability extension to Open Care Commons. It
 records what was implemented, what was actually verified, what remains unverified and what should
-happen next. No changes were merged, no unsupported production-readiness claims were made, and no
-unrelated repositories were modified.
+happen next. No changes were merged when it was written, no unsupported production-readiness claims
+were made, and no unrelated repositories were modified.
+
+**Merged after this report was written.** The work landed on `main` as PR #123 (merge commit
+`9d0f1b3`) on 2026-12-15, with three integration fixes: the planner data embedded in `sandbox.html`
+now includes software metadata and the full readiness dimensions so the interactive planner matches
+the Python planner and the example plan; the migration evidence no longer embeds the interpreter and
+SQLite versions in every record (they remain at report level), so the determinism test is portable;
+and the research legend and migration assurance tables carry distinct landmark names on
+`assurance.html`. The MCP card now advertises 20 tools and 16 resources, while the live Worker still
+serves 19 tools and 15 resources until it is redeployed: `tools/check_live.py` fails until then
+(`docs/mcp/deployment-history.md`).
 
 ## 1. Executive summary
 
