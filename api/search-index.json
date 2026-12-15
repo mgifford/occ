@@ -4288,7 +4288,13 @@
         "id": "openehr-on-sql",
         "record_id": "software:openehr-on-sql"
       },
-      "status": "pending"
+      "status": "pending",
+      "health": {
+        "score": 35,
+        "band": "limited",
+        "checked_at": "2026-12-15",
+        "reason": null
+      }
     },
     {
       "id": "software:medblocks-sync-service",
@@ -4307,7 +4313,13 @@
         "id": "medblocks-sync-service",
         "record_id": "software:medblocks-sync-service"
       },
-      "status": "pending"
+      "status": "pending",
+      "health": {
+        "score": 24,
+        "band": "weak",
+        "checked_at": "2026-12-15",
+        "reason": null
+      }
     },
     {
       "id": "software:medblocks-fhir-facade-python",
@@ -4326,7 +4338,13 @@
         "id": "medblocks-fhir-facade-python",
         "record_id": "software:medblocks-fhir-facade-python"
       },
-      "status": "pending"
+      "status": "pending",
+      "health": {
+        "score": 10,
+        "band": "weak",
+        "checked_at": "2026-12-15",
+        "reason": null
+      }
     },
     {
       "id": "software:medblocks-ehrbase-vitals",
@@ -4345,7 +4363,13 @@
         "id": "medblocks-ehrbase-vitals",
         "record_id": "software:medblocks-ehrbase-vitals"
       },
-      "status": "pending"
+      "status": "pending",
+      "health": {
+        "score": 9,
+        "band": "weak",
+        "checked_at": "2026-12-15",
+        "reason": null
+      }
     },
     {
       "id": "software:medblocks-smart-on-fhir",
@@ -4364,7 +4388,13 @@
         "id": "medblocks-smart-on-fhir",
         "record_id": "software:medblocks-smart-on-fhir"
       },
-      "status": "pending"
+      "status": "pending",
+      "health": {
+        "score": 18,
+        "band": "weak",
+        "checked_at": "2026-12-15",
+        "reason": null
+      }
     },
     {
       "id": "software:medblocks-epic-integration-course",
@@ -4383,7 +4413,13 @@
         "id": "medblocks-epic-integration-course",
         "record_id": "software:medblocks-epic-integration-course"
       },
-      "status": "pending"
+      "status": "pending",
+      "health": {
+        "score": 25,
+        "band": "limited",
+        "checked_at": "2026-12-15",
+        "reason": null
+      }
     },
     {
       "id": "software:medblocks-fhir-benchmarking",
@@ -4402,7 +4438,13 @@
         "id": "medblocks-fhir-benchmarking",
         "record_id": "software:medblocks-fhir-benchmarking"
       },
-      "status": "pending"
+      "status": "pending",
+      "health": {
+        "score": 17,
+        "band": "weak",
+        "checked_at": "2026-12-15",
+        "reason": null
+      }
     },
     {
       "id": "software:medblocks-openfhir-plugin",
@@ -4421,7 +4463,13 @@
         "id": "medblocks-openfhir-plugin",
         "record_id": "software:medblocks-openfhir-plugin"
       },
-      "status": "pending"
+      "status": "pending",
+      "health": {
+        "score": 9,
+        "band": "weak",
+        "checked_at": "2026-12-15",
+        "reason": null
+      }
     },
     {
       "id": "software:medblocks-ehr-analytics-dlt",
@@ -4440,7 +4488,13 @@
         "id": "medblocks-ehr-analytics-dlt",
         "record_id": "software:medblocks-ehr-analytics-dlt"
       },
-      "status": "pending"
+      "status": "pending",
+      "health": {
+        "score": 9,
+        "band": "weak",
+        "checked_at": "2026-12-15",
+        "reason": null
+      }
     },
     {
       "id": "software:medblocks-openehr-bootcamp",
@@ -4459,7 +4513,13 @@
         "id": "medblocks-openehr-bootcamp",
         "record_id": "software:medblocks-openehr-bootcamp"
       },
-      "status": "pending"
+      "status": "pending",
+      "health": {
+        "score": 11,
+        "band": "weak",
+        "checked_at": "2026-12-15",
+        "reason": null
+      }
     },
     {
       "id": "software:medblocks-skills",
@@ -4478,7 +4538,13 @@
         "id": "medblocks-skills",
         "record_id": "software:medblocks-skills"
       },
-      "status": "pending"
+      "status": "pending",
+      "health": {
+        "score": 18,
+        "band": "weak",
+        "checked_at": "2026-12-15",
+        "reason": null
+      }
     },
     {
       "id": "software:ohdsi-whiterabbit",
@@ -4497,7 +4563,13 @@
         "id": "ohdsi-whiterabbit",
         "record_id": "software:ohdsi-whiterabbit"
       },
-      "status": "pending"
+      "status": "pending",
+      "health": {
+        "score": 63,
+        "band": "moderate",
+        "checked_at": "2026-12-15",
+        "reason": null
+      }
     },
     {
       "id": "software:ohdsi-usagi",
@@ -4516,7 +4588,13 @@
         "id": "ohdsi-usagi",
         "record_id": "software:ohdsi-usagi"
       },
-      "status": "pending"
+      "status": "pending",
+      "health": {
+        "score": 37,
+        "band": "limited",
+        "checked_at": "2026-12-15",
+        "reason": null
+      }
     },
     {
       "id": "software:ohdsi-data-quality-dashboard",
@@ -4535,7 +4613,13 @@
         "id": "ohdsi-data-quality-dashboard",
         "record_id": "software:ohdsi-data-quality-dashboard"
       },
-      "status": "pending"
+      "status": "pending",
+      "health": {
+        "score": 58,
+        "band": "moderate",
+        "checked_at": "2026-12-15",
+        "reason": null
+      }
     },
     {
       "id": "software:apache-nifi",
@@ -4554,7 +4638,13 @@
         "id": "apache-nifi",
         "record_id": "software:apache-nifi"
       },
-      "status": "pending"
+      "status": "pending",
+      "health": {
+        "score": 70,
+        "band": "moderate",
+        "checked_at": "2026-12-15",
+        "reason": null
+      }
     },
     {
       "id": "software:debezium",
@@ -4573,7 +4663,13 @@
         "id": "debezium",
         "record_id": "software:debezium"
       },
-      "status": "pending"
+      "status": "pending",
+      "health": {
+        "score": 65,
+        "band": "moderate",
+        "checked_at": "2026-12-15",
+        "reason": null
+      }
     },
     {
       "id": "software:openrefine",
@@ -4592,7 +4688,13 @@
         "id": "openrefine",
         "record_id": "software:openrefine"
       },
-      "status": "pending"
+      "status": "pending",
+      "health": {
+        "score": 75,
+        "band": "strong",
+        "checked_at": "2026-12-15",
+        "reason": null
+      }
     },
     {
       "id": "software:dlt",
@@ -4611,7 +4713,13 @@
         "id": "dlt",
         "record_id": "software:dlt"
       },
-      "status": "pending"
+      "status": "pending",
+      "health": {
+        "score": 60,
+        "band": "moderate",
+        "checked_at": "2026-12-15",
+        "reason": null
+      }
     },
     {
       "id": "software:soda-core",
@@ -4630,7 +4738,13 @@
         "id": "soda-core",
         "record_id": "software:soda-core"
       },
-      "status": "pending"
+      "status": "pending",
+      "health": {
+        "score": 60,
+        "band": "moderate",
+        "checked_at": "2026-12-15",
+        "reason": null
+      }
     },
     {
       "id": "software:open-data-contract-standard",
@@ -4649,7 +4763,13 @@
         "id": "open-data-contract-standard",
         "record_id": "software:open-data-contract-standard"
       },
-      "status": "pending"
+      "status": "pending",
+      "health": {
+        "score": 80,
+        "band": "strong",
+        "checked_at": "2026-12-15",
+        "reason": null
+      }
     },
     {
       "id": "software:data-contract-cli",
@@ -4668,7 +4788,13 @@
         "id": "data-contract-cli",
         "record_id": "software:data-contract-cli"
       },
-      "status": "pending"
+      "status": "pending",
+      "health": {
+        "score": 78,
+        "band": "strong",
+        "checked_at": "2026-12-15",
+        "reason": null
+      }
     },
     {
       "id": "software:openhim",
@@ -4687,7 +4813,13 @@
         "id": "openhim",
         "record_id": "software:openhim"
       },
-      "status": "pending"
+      "status": "pending",
+      "health": {
+        "score": 38,
+        "band": "limited",
+        "checked_at": "2026-12-15",
+        "reason": null
+      }
     },
     {
       "id": "software:synthea",
@@ -4706,7 +4838,13 @@
         "id": "synthea",
         "record_id": "software:synthea"
       },
-      "status": "pending"
+      "status": "pending",
+      "health": {
+        "score": 60,
+        "band": "moderate",
+        "checked_at": "2026-12-15",
+        "reason": null
+      }
     },
     {
       "id": "software:inferno",
@@ -4725,7 +4863,13 @@
         "id": "inferno",
         "record_id": "software:inferno"
       },
-      "status": "pending"
+      "status": "pending",
+      "health": {
+        "score": 54,
+        "band": "moderate",
+        "checked_at": "2026-12-15",
+        "reason": null
+      }
     },
     {
       "id": "transitions:strangler_fig",
