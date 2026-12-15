@@ -76,10 +76,10 @@
       }
     },
     "software_technical": {
-      "snapshot": "2026-12-08",
-      "items": 47,
-      "measured_or_partial": 43,
-      "not_measured": 4
+      "snapshot": "2026-12-15",
+      "items": 71,
+      "measured_or_partial": 66,
+      "not_measured": 5
     },
     "software_repositories": {
       "snapshot": "2026-12-15",
