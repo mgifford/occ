@@ -253,7 +253,7 @@ def research_card(record):
 
 research_legend_html = (
     '<details class="research-legend"><summary>How to read source access, verification and interpretation status</summary>'
-    '<div class="tablewrap"><table><caption>Research provenance labels and what they do not establish</caption>'
+    '<div class="tablewrap" tabindex="0" role="region" aria-label="Research provenance labels"><table><caption>Research provenance labels and what they do not establish</caption>'
     '<thead><tr><th scope="col">Label</th><th scope="col">What it records</th><th scope="col">What it does not establish</th></tr></thead><tbody>'
     '<tr><th scope="row">Source access (retrieval)</th><td>Whether the page, abstract or full text was read, was blocked or was not attempted.</td><td>Research quality or clinical validity.</td></tr>'
     '<tr><th scope="row">Source verification date</th><td>The date of the documented source verification activity.</td><td>A quality score, complete verification or clinical assurance.</td></tr>'
@@ -1584,7 +1584,7 @@ migration_assurance_rows = ''.join(
 migration_assurance_html = section(
     'Migration assurance',
     '<div class="prose"><p>Migration-specific assurance extends the existing evidence framework. The dimensions below are distinct obligations; a pass on one does not imply another. Structural validation must not be classified as clinical correctness, and documentary evidence must not be presented as implementation or production evidence.</p></div>'
-    '<div class="tablewrap"><table><caption>Migration assurance dimensions and required evidence</caption><thead><tr><th scope="col">Assurance dimension</th><th scope="col">Required evidence</th></tr></thead><tbody>'
+    '<div class="tablewrap" tabindex="0" role="region" aria-label="Migration assurance dimensions"><table><caption>Migration assurance dimensions and required evidence</caption><thead><tr><th scope="col">Assurance dimension</th><th scope="col">Required evidence</th></tr></thead><tbody>'
     + migration_assurance_rows + '</tbody></table></div>'
     '<div class="prose"><h3>Evidence states are not interchangeable</h3>'
     '<p>Keep these states separate in every claim:</p>'
