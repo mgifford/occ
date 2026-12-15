@@ -338,7 +338,9 @@
     "software_ids": [
       "apache-nifi",
       "debezium",
+      "ferrobridge",
       "hapi-fhir",
+      "hl7apy",
       "inferno",
       "medblocks-epic-integration-course",
       "medblocks-fhir-benchmarking",
@@ -400,7 +402,8 @@
       "cabolabs-ehrserver",
       "ehrbase",
       "ferroehr",
-      "medblocks-ehrbase-vitals"
+      "medblocks-ehrbase-vitals",
+      "openehrtool-v2"
     ],
     "classification": "healthcare-native"
   },
@@ -606,7 +609,9 @@
     ],
     "software_ids": [
       "data-contract-cli",
+      "ferrobridge",
       "fhir-bridge",
+      "flatehr",
       "medblocks-ehr-analytics-dlt",
       "medblocks-fhir-facade-python",
       "medblocks-openfhir-plugin",
@@ -697,6 +702,7 @@
       }
     ],
     "software_ids": [
+      "ferroterm",
       "ohdsi-usagi",
       "open-concept-lab",
       "snowstorm"

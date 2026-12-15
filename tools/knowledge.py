@@ -56,6 +56,7 @@ def url_for(collection, key):
         'journeys': 'journeys.html#' + key,
         'transitions': 'adoption.html#pattern-' + key,
         'migration-questions': 'gaps.html#rq-' + key,
+        'organizations': 'organizations.html#' + key,
     }.get(collection, 'index.html')
 
 def doc(collection, key, title, fields, **extra):
@@ -121,14 +122,48 @@ def build_documents():
             'why': g.get('why'), 'deliverable': g.get('deliverable'), 'proof': g.get('proof'),
             'priority': g.get('priority'), 'blocks': g.get('blocks'),
         }))
+    organizations = load('organizations.json').get('items', [])
+    org_by_id = {o['id']: o for o in organizations}
+    technical_by_id = {t['software_id']: t for t in load('software-technical.json').get('items', [])}
+    transitions = load('transitions.json')
+    patterns_for_software = {}
+    for p in transitions.get('patterns', []):
+        for cs in p.get('candidate_software', []):
+            patterns_for_software.setdefault(cs.get('software_id'), []).append(p['name'])
+    block_names_by_id = {b['id']: b.get('name', b['id']) for b in blocks}
     for s in software:
+        tech = technical_by_id.get(s['id'], {})
+        tech_items = tech.get('technologies') or []
+        languages = sorted({i.get('label') or i['id'] for i in tech_items if i.get('category') == 'language'})
+        frameworks = sorted({i.get('label') or i['id'] for i in tech_items if i.get('category') == 'framework'})
+        org_refs = s.get('organizations') or []
+        org_names = [org_by_id.get(o['organization_id'], {}).get('name', o['organization_id']) for o in org_refs]
+        org_roles = [f"{org_by_id.get(o['organization_id'], {}).get('name', o['organization_id'])}: {', '.join(o.get('roles', []))}" for o in org_refs]
+        standards = [x.get('name') for x in s.get('standards') or [] if x.get('name')]
+        maturity = s.get('maturity') or {}
+        lifecycle = s.get('lifecycle') or {}
         docs.append(doc('software', s['id'], s['name'], {
             'summary': s.get('summary'), 'limitations': s.get('review', {}).get('limitations'),
-            'licensing': s.get('licensing'), 'standards': s.get('standards'), 'kind': s.get('kind'),
+            'licensing': s.get('licensing'), 'standards': standards, 'kind': s.get('kind'),
             'repositories': s.get('repositories'), 'sources': s.get('sources'),
-            'external_registries': s.get('external_registries'), 'capabilities': s.get('capabilities'), 'status': (s.get('review') or {}).get('status'),
+            'external_registries': s.get('external_registries'),
+            'capabilities': [f"{c.get('label')}: {c.get('description')}" for c in s.get('capabilities') or []],
+            'status': (s.get('review') or {}).get('status'),
+            'aliases': s.get('aliases'), 'organizations': org_names + org_roles,
+            'languages': languages, 'frameworks': frameworks,
+            'maturity': (' '.join(x for x in [str(maturity.get('stage', '')).replace('-', ' '),
+                                              maturity.get('assessment_status')] if x)
+                         if maturity else None),
+            'lifecycle': (lifecycle.get('status') if lifecycle else None),
+            'migration_patterns': patterns_for_software.get(s['id']),
+            'blocks': [block_names_by_id.get(i.get('block_id'), i.get('block_id'))
+                       for i in s.get('implementations') or []],
         }, status=(s.get('review') or {}).get('status')))
-    transitions = load('transitions.json')
+    for o in organizations:
+        docs.append(doc('organizations', o['id'], o['name'], {
+            'description': o.get('description'), 'kind': o.get('kind'), 'homepage': o.get('homepage'),
+            'github_org': o.get('github_org'), 'limitations': o.get('limitations'),
+        }, status=(o.get('review') or {}).get('status')))
     for p in transitions['patterns']:
         docs.append(doc('transitions', p['id'], p['name'], {
             'definition': p.get('definition'), 'starting_conditions': p.get('starting_conditions'),
@@ -170,6 +205,29 @@ def add_edge(edges, by_id, source, target, kind, basis='explicit', field=None):
         'pattern.uses_block': 'block.used_by_pattern',
         'pattern.researched_by': 'question.informs_pattern',
         'question.addresses_gap': 'gap.researched_by_question',
+        'software.originated_by': 'organization.originates',
+        'software.maintained_by': 'organization.maintains',
+        'software.governed_by': 'organization.governs',
+        'software.sponsored_by': 'organization.sponsors',
+        'software.funded_by': 'organization.funds',
+        'software.copyright_held_by': 'organization.holds_copyright',
+        'software.participant_organization': 'organization.participates_in',
+        'software.distributed_by': 'organization.distributes',
+        'software.implements_standard': 'standard.implemented_by',
+        'software.has_capability': 'capability.used_by_software',
+        'software.uses_language': 'language.used_by_software',
+        'software.uses_framework': 'framework.used_by_software',
+        'pattern.candidate_software': 'software.candidate_for_pattern',
+        'software.candidate_alternative_to': 'software.candidate_alternative_for',
+        'software.integrates_with': 'software.integrates_with',
+        'software.tested_with': 'software.tested_with',
+        'software.depends_on': 'software.depended_on_by',
+        'software.shares_capability_with': 'software.shares_capability_with',
+        'software.transforms_to': 'software.transformed_from',
+        'software.derived_from': 'software.derived_into',
+        'software.supersedes': 'software.superseded_by',
+        'software.complements': 'software.complements',
+        'software.shares_standard': 'software.shares_standard',
     }.get(kind)
     if reverse:
         edges.append({'from': target, 'to': source, 'type': reverse, 'basis': basis,
@@ -247,6 +305,69 @@ def build_relationships(docs):
         if health.get(s['id']):
             d = by_id[sid]
             d['health'] = {k: health[s['id']].get(k) for k in ('score', 'band', 'checked_at', 'reason')}
+    # Organizations, standards, technologies, capabilities and explicit related software.
+    def slug(value):
+        return re.sub(r'[^a-z0-9]+', '-', str(value).lower()).strip('-')
+    organizations = {o['id']: o for o in load('organizations.json').get('items', [])}
+    org_edge = {'originator': 'software.originated_by', 'maintainer': 'software.maintained_by',
+                'governor': 'software.governed_by', 'sponsor': 'software.sponsored_by',
+                'funder': 'software.funded_by', 'copyright-holder': 'software.copyright_held_by',
+                'participant': 'software.participant_organization', 'distributor': 'software.distributed_by'}
+    technical_by_id = {t['software_id']: t for t in load('software-technical.json').get('items', [])}
+    related_map = {'candidate-alternative-to': 'software.candidate_alternative_to',
+                   'integrates-with': 'software.integrates_with', 'tested-with': 'software.tested_with',
+                   'depends-on': 'software.depends_on', 'shares-capability-with': 'software.shares_capability_with',
+                   'transforms-to': 'software.transforms_to', 'derived-from': 'software.derived_from',
+                   'supersedes': 'software.supersedes', 'complements': 'software.complements',
+                   'shares-standard': 'software.shares_standard'}
+    for s in load('software.json'):
+        sid = f"software:{s['id']}"
+        for ref in s.get('organizations') or []:
+            oid = ref.get('organization_id')
+            if oid not in organizations or f'organizations:{oid}' not in by_id:
+                missing.add(f'organizations:{oid}')
+                continue
+            for role in ref.get('roles', []):
+                edge_type = org_edge.get(role)
+                if edge_type:
+                    add_edge(edges, by_id, sid, f'organizations:{oid}', edge_type)
+        for std in s.get('standards') or []:
+            name = std.get('name')
+            if not name:
+                continue
+            key = slug(name)
+            nid = f'standard:{key}'
+            by_id.setdefault(nid, {'id': nid, 'collection': 'standards', 'key': key, 'title': name,
+                                   'url': 'software.html#software-catalogue', 'fields': {'text': name}})
+            add_edge(edges, by_id, sid, nid, 'software.implements_standard')
+        for cap in s.get('capabilities') or []:
+            key = slug(cap.get('label', ''))
+            if not key:
+                continue
+            nid = f'capability:{key}'
+            by_id.setdefault(nid, {'id': nid, 'collection': 'capabilities', 'key': key,
+                                   'title': cap.get('label'), 'url': 'software.html#' + s['id'],
+                                   'fields': {'text': (cap.get('label') or '') + ' ' + (cap.get('description') or '')}})
+            add_edge(edges, by_id, sid, nid, 'software.has_capability')
+        tech = technical_by_id.get(s['id'], {})
+        for item in tech.get('technologies') or []:
+            category, key = item.get('category'), item.get('id')
+            if category not in ('language', 'framework') or not key:
+                continue
+            label = item.get('label') or key
+            nid = f'{category}:{key}'
+            by_id.setdefault(nid, {'id': nid, 'collection': 'languages' if category == 'language' else 'frameworks',
+                                   'key': key, 'title': label, 'url': 'software.html#software-catalogue',
+                                   'fields': {'text': label}})
+            add_edge(edges, by_id, sid, nid,
+                     'software.uses_language' if category == 'language' else 'software.uses_framework')
+        for rel in s.get('related_software') or []:
+            edge_type = related_map.get(rel.get('relationship'))
+            if not edge_type:
+                continue
+            if not add_edge(edges, by_id, sid, f"software:{rel.get('software_id')}", edge_type,
+                            rel.get('basis', 'explicit')):
+                missing.add(f"software:{rel.get('software_id')}")
     # Transition patterns and migration research questions.
     transitions = load('transitions.json')
     for p in transitions['patterns']:
@@ -257,6 +378,10 @@ def build_relationships(docs):
         for rqid in p.get('research_question_ids', []):
             if not add_edge(edges, by_id, pid, f'migration-questions:{rqid}', 'pattern.researched_by'):
                 missing.add(f'migration-questions:{rqid}')
+        for cs in p.get('candidate_software', []):
+            sid = cs.get('software_id')
+            if sid and not add_edge(edges, by_id, pid, f'software:{sid}', 'pattern.candidate_software'):
+                missing.add(f'software:{sid}')
     for rq in transitions['research_questions']:
         for gid in rq.get('gap_ids', []):
             if not add_edge(edges, by_id, f"migration-questions:{rq['id']}", f'gaps:{gid}', 'question.addresses_gap'):
@@ -320,7 +445,8 @@ def build_knowledge():
         'generated_from': ['data/blocks.json', 'data/journeys.json', 'data/research.json',
                            'data/requirements.json', 'data/gaps.json', 'data/software.json',
                            'data/software-health.json', 'data/dpg-status.json', 'data/ohs-status.json',
-                           'data/assessments.json', 'data/vocabulary.json', 'data/transitions.json'],
+                           'data/assessments.json', 'data/vocabulary.json', 'data/transitions.json',
+                           'data/organizations.json'],
         'counts': counts,
         'relationships': len(edges),
         'review_status': review,
@@ -356,6 +482,11 @@ def build_knowledge():
         'schema_version': SCHEMA, 'snapshot': manifest['snapshot'],
         'collection': 'transitions',
         'items': [d for d in docs if d['collection'] in ('transitions', 'migration-questions')]},
+        indent=2, ensure_ascii=False) + '\n')
+    (API / 'organizations.json').write_text(json.dumps({
+        'schema_version': SCHEMA, 'snapshot': manifest['snapshot'],
+        'collection': 'organizations',
+        'items': [d for d in docs if d['collection'] == 'organizations']},
         indent=2, ensure_ascii=False) + '\n')
     technical_path = DATA / 'software-technical.json'
     if technical_path.exists():
@@ -499,6 +630,7 @@ def build_knowledge():
         ('/api/requirements.json', 'OCC requirements'),
         ('/api/gaps.json', 'Gap register'),
         ('/api/transitions.json', 'Transition patterns and migration research questions'),
+        ('/api/organizations.json', 'Organizations associated with software records'),
         ('/api/related.json', 'Knowledge graph nodes and typed edges'),
         ('/api/software.json', 'Software records and evidence-backed capabilities'),
         ('/api/software-technical.json', 'Bounded Technical Profile observations'),

@@ -1,0 +1,169 @@
+{
+  "schema_version": "1.0",
+  "status": "draft",
+  "checked_at": "2026-12-15",
+  "items": [
+    {
+      "id": "medblocks",
+      "name": "Medblocks",
+      "kind": "company",
+      "homepage": "https://medblocks.com/",
+      "github_org": "https://github.com/medblocks",
+      "description": "Medblocks is a health-technology company; its 2026-10-05 Terms name Medblocks Inc., a Delaware corporation. Its GitHub organization (created 2019-03-04) held 70 public repositories on 2026-12-15 (20 forks, one archived) and owns the Medblocks software records in this catalogue. The public site self-reports data-integration products, services, training and a 24-person team.",
+      "evidence": [
+        {
+          "url": "https://github.com/medblocks",
+          "observed_at": "2026-12-15",
+          "note": "GitHub organization profile and repository list (70 public repositories on 2026-12-15)."
+        },
+        {
+          "url": "https://medblocks.com/",
+          "observed_at": "2026-12-15",
+          "note": "Company website: products, services, training and jobs."
+        },
+        {
+          "url": "https://medblocks.com/terms",
+          "observed_at": "2026-12-15",
+          "note": "Terms naming Medblocks Inc., a Delaware corporation."
+        },
+        {
+          "url": "https://medblocks.com/about",
+          "observed_at": "2026-12-15",
+          "note": "Self-reported team and offices."
+        }
+      ],
+      "limitations": [
+        "Legal form beyond the published Terms and funding/ownership are unverified; company claims are self-reported.",
+        "The organization exposes no public members, CODEOWNERS or governance; org ownership does not identify maintainers.",
+        "40 of 70 public repositories had no detected licence on 2026-12-15; the organization cannot be described as uniformly open source."
+      ],
+      "review": {
+        "status": "pending",
+        "reviewed_at": "2026-12-15",
+        "limitations": [
+          "Organization profile has not been reviewed by an owner."
+        ]
+      }
+    },
+    {
+      "id": "crs4",
+      "name": "CRS4",
+      "kind": "research-centre",
+      "homepage": "https://www.crs4.it/",
+      "github_org": "https://github.com/crs4",
+      "description": "CRS4 (Centro di Ricerca, Sviluppo e Studi Superiori in Sardegna) is a public interdisciplinary research centre founded in 1990 by the Autonomous Region of Sardinia; its sole shareholder is the regional agency Sardegna Ricerche. Its GitHub organization hosts hl7apy, openEHRTool-v2, FLATEHR and other software. Its Chi siamo page reports 130 employees, sites in Pula and Cagliari, and a ~€12m annual budget.",
+      "evidence": [
+        {
+          "url": "https://web.archive.org/web/20260721192750/https://www.crs4.it/chi-siamo/",
+          "observed_at": "2026-12-15",
+          "note": "Archived official Chi siamo page: public research centre founded in 1990; 130 employees; ~€12m budget (self-reported)."
+        },
+        {
+          "url": "https://web.archive.org/web/20260810201243/https://www.crs4.it/chi-siamo/organizzazione/",
+          "observed_at": "2026-12-15",
+          "note": "Archived organization page."
+        },
+        {
+          "url": "https://github.com/crs4",
+          "observed_at": "2026-12-15",
+          "note": "GitHub organization profile (213 public repositories on 2026-12-15)."
+        }
+      ],
+      "limitations": [
+        "Live crs4.it was unreachable from the research environment on 2026-12-15; the figures and mission wording come from documented Wayback snapshots and are self-reported.",
+        "Roles are recorded per software record; repository ownership does not establish that CRS4 funds or governs every downstream project.",
+        "No shared governance across its software projects was found; each key project has a very small maintainer set."
+      ],
+      "review": {
+        "status": "pending",
+        "reviewed_at": "2026-12-15",
+        "limitations": [
+          "Organization profile has not been reviewed by an owner."
+        ]
+      }
+    },
+    {
+      "id": "ferrohealth",
+      "name": "FerroHEALTH",
+      "kind": "other",
+      "homepage": "https://ferrohealth.eu/",
+      "github_org": "https://github.com/FerroHEALTH",
+      "description": "FerroHEALTH is the product family of pure-Rust health-data servers built on openEHR, HL7 FHIR and OMOP: FerroEHR, FerroBRIDGE, FerroFED, FerroTERM, FerroPIX and FerroSMART, with paused FerroFORMS and planned FerroTASK, plus shared FerroAUDIT, FerroUI and FerroSYS libraries. Its GitHub organization (created 2026-10-01) had 15 public repositories and one public member on 2026-12-15.",
+      "evidence": [
+        {
+          "url": "https://ferrohealth.eu/",
+          "observed_at": "2026-12-15",
+          "note": "Official product-family page: products, supported standards, licence summary and status."
+        },
+        {
+          "url": "https://github.com/FerroHEALTH",
+          "observed_at": "2026-12-15",
+          "note": "GitHub organization (created 2026-10-01; 15 public repositories on 2026-12-15; one public member)."
+        },
+        {
+          "url": "https://github.com/FerroHEALTH/.github/blob/main/profile/README.md",
+          "observed_at": "2026-12-15",
+          "note": "Profile states the products are made by Cadasto B.V."
+        },
+        {
+          "url": "https://github.com/FerroHEALTH/FerroEHR/blob/main/MAINTAINERS.md",
+          "observed_at": "2026-12-15",
+          "note": "Names one maintainer and states bus factor one."
+        }
+      ],
+      "limitations": [
+        "The legal form of FerroHEALTH and its relationship to Cadasto B.V. are unresolved across public sources (product family run by one maintainer, products described as made by Cadasto, a public partnership announcement).",
+        "One named technical maintainer across the product family (MAINTAINERS.md and CODEOWNERS state bus factor one); no independent human review or deployment was found.",
+        "Conformance and EHDS/CRA figures on the family sites are self-tested or self-assessed; no independent certification or OCC reproduction was verified."
+      ],
+      "review": {
+        "status": "pending",
+        "reviewed_at": "2026-12-15",
+        "limitations": [
+          "Organization profile has not been reviewed by an owner."
+        ]
+      }
+    },
+    {
+      "id": "cadasto",
+      "name": "Cadasto B.V.",
+      "kind": "company",
+      "homepage": "https://www.cadasto.com/",
+      "github_org": null,
+      "description": "Cadasto B.V. is a Dutch company behind the Cadasto openEHR platform. It is named as Licensor, copyright holder and manufacturer in the BUSL 1.1 licences of FerroEHR, FerroBRIDGE, FerroFED and FerroTERM, and has announced a partnership with FerroHEALTH. Its site and product pages describe a commercial platform; certifications and team details are self-reported.",
+      "evidence": [
+        {
+          "url": "https://github.com/FerroHEALTH/FerroEHR/blob/main/LICENSE",
+          "observed_at": "2026-12-15",
+          "note": "BUSL 1.1 Parameters: Licensor Cadasto B.V.; Licensed Work FerroEHR. Equivalent parameters appear in the FerroBRIDGE, FerroFED and FerroTERM LICENSE files."
+        },
+        {
+          "url": "https://ferrohealth.eu/",
+          "observed_at": "2026-12-15",
+          "note": "Product-family page stating the licence terms and Cadasto B.V. as Licensor."
+        },
+        {
+          "url": "https://www.cadasto.com/",
+          "observed_at": "2026-12-15",
+          "note": "Company website: Cadasto openEHR platform and self-reported certifications."
+        },
+        {
+          "url": "https://www.cadasto.com/cadasto-x-ferrohealth-collaborating-for-a-stronger-openehr/",
+          "observed_at": "2026-12-15",
+          "note": "Company announcement of collaboration with FerroHEALTH."
+        }
+      ],
+      "limitations": [
+        "Organization type, ownership and other activities were not independently verified.",
+        "Being the licensor does not establish that Cadasto B.V. is the current maintainer or operator of every product."
+      ],
+      "review": {
+        "status": "pending",
+        "reviewed_at": "2026-12-15",
+        "limitations": [
+          "Organization profile has not been reviewed by an owner."
+        ]
+      }
+    }
+  ]
+}

@@ -56,6 +56,41 @@ Do not accept a catalogue listing, a logo or a self-assessment as a substitute f
     feasible, with named clinical authority and exit criteria.
 
 
+## Match the procurement posture to maturity evidence
+
+Software maturity (`docs/software/maturity-pathway.md`) and Community Health are separate signals. Use
+the evidence you actually need for the decision, not a single score.
+
+| Posture | Typical maturity evidence | Suitable use | Not sufficient for |
+| --- | --- | --- | --- |
+| Experimental evaluation or research collaboration | Documented experiments, prototypes, early tests; stage 1–2 | Time-boxed evaluation, research, contributing tests or requirements | Production care, clinical claims, long-term support |
+| Limited pilot | Stage 3: repeatable releases, external contribution or credible collaboration, documented support | Bounded pilot with explicit exit, rollback and clinical oversight | Institutional system of record without safeguards |
+| Production procurement | Stage 4: demonstrated operational use, support and security arrangements, independent assurance | Contracted production service with portability and exit terms | Assumption of open-source licensing unless verified |
+| Long-term shared infrastructure investment | Stage 5: unrestricted open-source licensing, multi-organisation governance, shared funding/support | Shared public infrastructure with governed maintenance | Short-term procurement or vendor-specific extensions |
+
+Warnings to carry into evaluation:
+
+- **Source-available is not open source.** BUSL-1.1 projects can be evaluated and piloted only under
+  their actual terms (for example the FerroHEALTH non-commercial production grant); commercial or
+  healthcare production use needs a licence. Do not record such software as open source or as stage 5.
+- **Self-tests and vendor instruments are not independent assurance.** A conformance run produced by the
+  same maintainer, or using an instrument owned by the same maintainer, is self-tested evidence with a
+  disclosed conflict of interest. Ask for independent reproduction or a third-party assessment.
+- **One maintainer is a concentration risk.** Check MAINTAINERS/CODEOWNERS, bus-factor statements,
+  release and security policies, and whether a second organisation can maintain or interpret the code.
+- **AI-assisted development is disclosed, not disqualifying.** Evaluate review, tests and accountability
+  as for any other code; do not assume independent human review.
+- **Ecosystem concentration.** Several records from one organization are not several independent
+  maintenance communities. Check shared dependencies (for example the `openehr-*` crates or
+  `medblocks-ui`), licence mix and exit/export paths; see
+  `docs/reviews/ecosystem-concentration.md`.
+- **Data-first validation is not a CDR.** A validated relational projection is not an openEHR clinical
+  data repository; require record versioning, audit, access control and clinical reconciliation for the
+  system of record.
+
+For the evidence-tier language used in this guidance, see `docs/data-format.md` and the requirements
+table above.
+
 ## Modular transition procurement packages
 
 Extend the capability lots above with transition-specific packages. They can be combined or

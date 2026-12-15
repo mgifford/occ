@@ -48,7 +48,11 @@ export const TOOLS = [
     annotations: READ_ONLY,
     inputSchema: { type: 'object', properties: {
       query: { type: 'string', description: 'Natural-language words or a phrase.' },
-      kind: { type: 'string', enum: ['journeys', 'research', 'blocks', 'requirements', 'gaps', 'software', 'transitions', 'migration-questions'], description: 'Optional collection filter.' },
+      kind: { type: 'string', enum: ['journeys', 'research', 'blocks', 'requirements', 'gaps', 'software', 'transitions', 'migration-questions', 'organizations'], description: 'Optional collection filter.' },
+      filters: { type: 'object', description: 'Optional field filters combined with AND. Supported keys: organization, language, standard, block, maturity, lifecycle, capability.',
+        properties: { organization: { type: 'string' }, language: { type: 'string' }, standard: { type: 'string' },
+          block: { type: 'string' }, maturity: { type: 'string' }, lifecycle: { type: 'string' },
+          capability: { type: 'string' } } },
       limit: { type: 'integer', minimum: 1, maximum: 50, description: 'Maximum results (default 8).' } }, required: ['query'] },
     outputSchema: { type: 'object', properties: { query: { type: 'string' }, count: { type: 'integer' }, results: { type: 'array' } } } },
   { name: 'get_block', title: 'Get building block',
@@ -141,6 +145,7 @@ export const RESOURCES = {
   'occ://requirements': { path: 'data/requirements.json', name: 'Requirements', description: 'OCC requirements and verification expectations.', url: BASE + 'data/requirements.json' },
   'occ://gaps': { path: 'data/gaps.json', name: 'Gap register', description: 'Open OCC gaps and proposed deliverables.', url: BASE + 'data/gaps.json' },
   'occ://transitions': { path: 'data/transitions.json', name: 'Transition guidance', description: 'Transition principles, pattern library, planner rules, migration assurance dimensions, procurement packages, readiness dimensions and research questions.', url: BASE + 'data/transitions.json' },
+  'occ://organizations': { path: 'data/organizations.json', name: 'Organizations', description: 'Organizations associated with software records, with roles, evidence and limits.', url: BASE + 'data/organizations.json' },
   'occ://research': { path: 'data/research.json', name: 'Patient-experience research', description: 'Research records with findings, limitations and counterevidence.', url: BASE + 'data/research.json' },
   'occ://journeys': { path: 'api/journeys.json', name: 'Journeys', description: 'Design-scenario journeys and their explicit relationships.', url: BASE + 'api/journeys.json' },
   'occ://relationships': { path: 'api/related.json', name: 'Knowledge relationships', description: 'Typed graph nodes and edges, explicit and inferred.', url: BASE + 'api/related.json' },
@@ -201,7 +206,7 @@ export function createService({ load, loadPath, knowledge }) {
   async function search(args) {
     const query = String(args.query || '').trim();
     if (!query) return [];
-    return (await engine()).search(query, { kind: args.kind, limit: args.limit });
+    return (await engine()).search(query, { kind: args.kind, limit: args.limit, filters: args.filters });
   }
 
   function findDoc(bundle, collection, id) {

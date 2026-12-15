@@ -3376,6 +3376,237 @@
           "accessibility_assessment"
         ]
       }
+    },
+    {
+      "software_id": "openehrtool-v2",
+      "name": "openEHRTool-v2",
+      "dimensions": {
+        "activity": {
+          "commits_12m": null,
+          "active_weeks_12m": 5,
+          "last_commit": "2026-12-11T09:22:36Z"
+        },
+        "contributors": {
+          "lifetime_reported": 1,
+          "active_12m": 1,
+          "top_contributor_share": 1.0,
+          "concentration_hhi": 1.0
+        },
+        "responsiveness": {
+          "issue_closure": null,
+          "median_issue_response_hours": null,
+          "issue_response_proportion": null,
+          "pr_review_proportion": null,
+          "median_pr_review_hours": null,
+          "pr_merge_proportion": null
+        },
+        "governance": {
+          "code_of_conduct": false,
+          "security": false,
+          "documentation": false,
+          "accessibility_file": false
+        },
+        "adoption_context": {
+          "stars": 8,
+          "forks": 2,
+          "github_release_downloads": 0
+        }
+      },
+      "technical_coverage": "partial",
+      "coverage": {
+        "measured": 10,
+        "total": 13,
+        "state": "partial",
+        "unmeasured": [
+          "issue_closure_rate",
+          "median_response_hours",
+          "accessibility_assessment"
+        ]
+      }
+    },
+    {
+      "software_id": "hl7apy",
+      "name": "hl7apy",
+      "dimensions": {
+        "activity": {
+          "commits_12m": null,
+          "active_weeks_12m": 5,
+          "last_commit": "2026-12-11T10:21:48Z"
+        },
+        "contributors": {
+          "lifetime_reported": 24,
+          "active_12m": 2,
+          "top_contributor_share": 0.913,
+          "concentration_hhi": 0.841
+        },
+        "responsiveness": {
+          "issue_closure": 0.8,
+          "median_issue_response_hours": 2259.14,
+          "issue_response_proportion": 0.5,
+          "pr_review_proportion": 0.2,
+          "median_pr_review_hours": 10257.66,
+          "pr_merge_proportion": 0.7
+        },
+        "governance": {
+          "code_of_conduct": false,
+          "security": true,
+          "documentation": true,
+          "accessibility_file": false
+        },
+        "adoption_context": {
+          "stars": 285,
+          "forks": 101,
+          "github_release_downloads": 0
+        }
+      },
+      "technical_coverage": "partial",
+      "coverage": {
+        "measured": 12,
+        "total": 13,
+        "state": "partial",
+        "unmeasured": [
+          "accessibility_assessment"
+        ]
+      }
+    },
+    {
+      "software_id": "flatehr",
+      "name": "FLATEHR",
+      "dimensions": {
+        "activity": {
+          "commits_12m": null,
+          "active_weeks_12m": 0,
+          "last_commit": "2025-02-20T09:12:35Z"
+        },
+        "contributors": {
+          "lifetime_reported": 3,
+          "active_12m": 0,
+          "top_contributor_share": null,
+          "concentration_hhi": null
+        },
+        "responsiveness": {
+          "issue_closure": null,
+          "median_issue_response_hours": null,
+          "issue_response_proportion": null,
+          "pr_review_proportion": null,
+          "median_pr_review_hours": null,
+          "pr_merge_proportion": null
+        },
+        "governance": {
+          "code_of_conduct": false,
+          "security": false,
+          "documentation": true,
+          "accessibility_file": false
+        },
+        "adoption_context": {
+          "stars": 16,
+          "forks": 2,
+          "github_release_downloads": 34
+        }
+      },
+      "technical_coverage": "partial",
+      "coverage": {
+        "measured": 10,
+        "total": 13,
+        "state": "partial",
+        "unmeasured": [
+          "issue_closure_rate",
+          "median_response_hours",
+          "accessibility_assessment"
+        ]
+      }
+    },
+    {
+      "software_id": "ferrobridge",
+      "name": "FerroBRIDGE",
+      "dimensions": {
+        "activity": {
+          "commits_12m": null,
+          "active_weeks_12m": 15,
+          "last_commit": "2026-12-15T15:48:33Z"
+        },
+        "contributors": {
+          "lifetime_reported": 2,
+          "active_12m": 3,
+          "top_contributor_share": 0.953,
+          "concentration_hhi": 0.909
+        },
+        "responsiveness": {
+          "issue_closure": 1.0,
+          "median_issue_response_hours": null,
+          "issue_response_proportion": 0.0,
+          "pr_review_proportion": 0.0,
+          "median_pr_review_hours": null,
+          "pr_merge_proportion": 0.6
+        },
+        "governance": {
+          "code_of_conduct": "https://github.com/FerroHEALTH/FerroBRIDGE/blob/main/CODE_OF_CONDUCT.md",
+          "security": true,
+          "documentation": true,
+          "accessibility_file": false
+        },
+        "adoption_context": {
+          "stars": 1,
+          "forks": 0,
+          "github_release_downloads": 203
+        }
+      },
+      "technical_coverage": "partial",
+      "coverage": {
+        "measured": 11,
+        "total": 13,
+        "state": "partial",
+        "unmeasured": [
+          "median_response_hours",
+          "accessibility_assessment"
+        ]
+      }
+    },
+    {
+      "software_id": "ferroterm",
+      "name": "FerroTERM",
+      "dimensions": {
+        "activity": {
+          "commits_12m": null,
+          "active_weeks_12m": 14,
+          "last_commit": "2026-12-15T12:43:27Z"
+        },
+        "contributors": {
+          "lifetime_reported": 3,
+          "active_12m": 4,
+          "top_contributor_share": 0.927,
+          "concentration_hhi": 0.863
+        },
+        "responsiveness": {
+          "issue_closure": 0.444,
+          "median_issue_response_hours": null,
+          "issue_response_proportion": 0.0,
+          "pr_review_proportion": 0.0,
+          "median_pr_review_hours": null,
+          "pr_merge_proportion": 0.9
+        },
+        "governance": {
+          "code_of_conduct": "https://github.com/FerroHEALTH/FerroTERM/blob/main/CODE_OF_CONDUCT.md",
+          "security": true,
+          "documentation": true,
+          "accessibility_file": false
+        },
+        "adoption_context": {
+          "stars": 4,
+          "forks": 1,
+          "github_release_downloads": 585
+        }
+      },
+      "technical_coverage": "partial",
+      "coverage": {
+        "measured": 11,
+        "total": 13,
+        "state": "partial",
+        "unmeasured": [
+          "median_response_hours",
+          "accessibility_assessment"
+        ]
+      }
     }
   ]
 }

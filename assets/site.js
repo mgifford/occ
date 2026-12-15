@@ -103,79 +103,290 @@ if (swap) {
 // Progressive enhancement for the software catalogue: static records remain visible without it.
 const softwareFilters = document.querySelector('#software-filters');
 if (softwareFilters) {
-  const softwareQuery = document.querySelector('#search-software');
-  const licenceFilter = document.querySelector('#licence-filter');
-  const kindFilter = document.querySelector('#kind-filter');
-  const roleFilter = document.querySelector('#role-filter');
-  const dpgFilter = document.querySelector('#dpg-filter');
-  const ohsFilter = document.querySelector('#ohs-filter');
-  const languageFilter = document.querySelector('#language-filter');
-  const technologyFilter = document.querySelector('#technology-filter');
-  const softwareCards = Array.from(document.querySelectorAll('.software-card'));
-  const softwareCount = document.querySelector('#software-count');
-  function filterSoftware() {
-    const term = softwareQuery.value.trim().toLocaleLowerCase();
-    let visible = 0;
-    for (const card of softwareCards) {
-      const matches = (!licenceFilter.value || card.dataset.licence === licenceFilter.value) &&
-        (!kindFilter.value || card.dataset.kind === kindFilter.value) &&
-        (!roleFilter.value || card.dataset.role === roleFilter.value) &&
-        (!dpgFilter.value || card.dataset.dpg === dpgFilter.value) &&
-        (!ohsFilter || !ohsFilter.value || (card.dataset.ohs || 'none').split(' ').includes(ohsFilter.value)) &&
-        (!languageFilter || !languageFilter.value || (card.dataset.languages || '').split(' ').includes(languageFilter.value)) &&
-        (!technologyFilter || !technologyFilter.value || (card.dataset.technologies || '').split(' ').includes(technologyFilter.value)) &&
-        (!term || card.textContent.toLocaleLowerCase().includes(term));
-      card.hidden = !matches;
-      if (matches) visible += 1;
-    }
-    const archived = document.querySelector('#archived-software');
-    if (archived) archived.hidden = !archived.querySelector('.software-card:not([hidden])');
-    const technical = (languageFilter && languageFilter.value) || (technologyFilter && technologyFilter.value);
-    softwareCount.textContent = `${visible} of ${softwareCards.length} software records shown.` +
-      (visible === 0 ? ' Change your search or filters to see results.' :
-        ' Only records marked open-source are treated as verified open source.') +
-      (technical ? ' Technical filters match only records with a measured profile.' : '');
-  }
-  const filterSelects = {
-    licence: licenceFilter, kind: kindFilter, role: roleFilter, dpg: dpgFilter, ohs: ohsFilter,
-    language: languageFilter, technology: technologyFilter,
+  const q = id => document.querySelector('#' + id);
+  const controls = {
+    licence: q('licence-filter'), kind: q('kind-filter'), role: q('role-filter'),
+    dpg: q('dpg-filter'), ohs: q('ohs-filter'), language: q('language-filter'),
+    technology: q('technology-filter'), maturity: q('maturity-filter'), lifecycle: q('lifecycle-filter'),
+    organization: q('organization-filter'), health: q('health-band-filter'), standard: q('standard-filter'),
+    block: q('block-filter'), capability: q('capability-filter'),
   };
-  const paramNames = {licence: 'licence', kind: 'kind', role: 'role', dpg: 'dpg', ohs: 'ohs',
-    language: 'language', technology: 'technology'};
-  function syncUrl() {
-    const url = new URL(window.location.href);
-    for (const [key, select] of Object.entries(filterSelects)) {
-      if (!select) continue;
-      if (select.value) url.searchParams.set(paramNames[key], select.value);
-      else url.searchParams.delete(paramNames[key]);
+  const paramFor = {
+    licence: 'licence', kind: 'kind', role: 'role', dpg: 'dpg', ohs: 'ohs', language: 'language',
+    technology: 'technology', maturity: 'maturity', lifecycle: 'lifecycle', organization: 'org',
+    health: 'health', standard: 'standard', block: 'block', capability: 'capability',
+  };
+  const attr = {
+    licence: 'licence', kind: 'kind', role: 'role', dpg: 'dpg', ohs: 'ohs', language: 'languages',
+    technology: 'technologies', maturity: 'maturity', lifecycle: 'lifecycle', organization: 'organizations',
+    health: 'healthBand', standard: 'standards', block: 'blocks', capability: 'capabilities',
+  };
+  const search = q('search-software');
+  const groupSelect = q('group-software');
+  const viewSelect = q('software-view');
+  const clearButton = q('clear-software-filters');
+  const count = q('software-count');
+  const grid = document.querySelector('.software-catalogue-grid');
+  const softwareCards = Array.from(document.querySelectorAll('.software-card'));
+  const mainCards = softwareCards.filter(card => !card.closest('#archived-software'));
+  const originalOrder = new Map(mainCards.map((card, index) => [card, index]));
+  const labelsNode = q('software-group-labels');
+  const labels = labelsNode ? JSON.parse(labelsNode.textContent) : {};
+  const compareDataNode = q('software-compare-data');
+  const compareData = compareDataNode ? JSON.parse(compareDataNode.textContent) : [];
+  const compareById = Object.fromEntries(compareData.map(row => [row.id, row]));
+  const compareRegion = q('software-compare');
+  const compareStatus = q('software-compare-status');
+  const compareTable = q('software-compare-table');
+  const compareClear = q('clear-software-compare');
+  const compareBoxes = Array.from(document.querySelectorAll('[data-compare-id]'));
+  for (const label of document.querySelectorAll('.compare-check')) label.hidden = false;
+
+  function cardMatches(card) {
+    const term = search.value.trim().toLocaleLowerCase();
+    const searchable = (card.textContent + ' ' + (card.dataset.aliases || '')).toLocaleLowerCase();
+    if (term && !searchable.includes(term)) return false;
+    for (const key of Object.keys(controls)) {
+      const control = controls[key];
+      if (!control || !control.value) continue;
+      const data = card.dataset[attr[key]] || '';
+      const value = control.value;
+      if (key === 'ohs') {
+        if (value === 'none') { if (data !== 'none') return false; }
+        else if (!data.split(' ').includes(value)) return false;
+      } else if (['language', 'technology', 'organization', 'standard', 'block', 'capability'].includes(key)) {
+        if (!data.split(' ').includes(value)) return false;
+      } else if (data !== value) {
+        return false;
+      }
     }
-    history.replaceState(null, '', url);
+    return true;
   }
-  function changed() {
-    filterSoftware();
-    syncUrl();
+
+  function groupKey(card, mode) {
+    const rawValue = card.dataset[attr[mode]] || '';
+    const raw = mode === 'maturity' ? rawValue : rawValue.split(' ').filter(Boolean)[0];
+    if (mode === 'maturity') return raw || 'Not assessed';
+    if (!raw) return 'Not recorded';
+    if (mode === 'organization') return (labels.organizations || {})[raw] || raw;
+    if (mode === 'language') return (labels.languages || {})[raw] || raw;
+    if (mode === 'standard') return (labels.standards || {})[raw] || raw;
+    if (mode === 'capability') return (labels.capabilities || {})[raw] || raw;
+    return '';
   }
-  softwareQuery.addEventListener('input', filterSoftware);
-  for (const select of Object.values(filterSelects)) {
-    if (select) select.addEventListener('change', changed);
+
+  function apply() {
+    let shown = 0;
+    for (const card of softwareCards) {
+      const match = cardMatches(card);
+      card.hidden = !match;
+      if (match) shown += 1;
+    }
+    const archived = q('archived-software');
+    if (archived) archived.hidden = !archived.querySelector('.software-card:not([hidden])');
+    const mode = groupSelect.value;
+    if (grid) {
+      for (const heading of grid.querySelectorAll('.software-group-heading')) heading.remove();
+      const ordered = [...mainCards].sort((a, b) => {
+        if (mode) {
+          const cmp = groupKey(a, mode).localeCompare(groupKey(b, mode), undefined, { sensitivity: 'base' });
+          if (cmp) return cmp;
+        }
+        return originalOrder.get(a) - originalOrder.get(b);
+      });
+      let currentGroup = null;
+      for (const card of ordered) {
+        if (mode) {
+          const key = groupKey(card, mode);
+          if (key !== currentGroup) {
+            currentGroup = key;
+            const heading = document.createElement('h3');
+            heading.className = 'software-group-heading';
+            heading.textContent = key;
+            grid.append(heading);
+          }
+        }
+        grid.append(card);
+      }
+    }
+    const technical = (controls.language && controls.language.value) || (controls.technology && controls.technology.value);
+    count.textContent = `${shown} of ${softwareCards.length} software records shown.` +
+      (shown === 0 ? ' No record matches all selected filters. Clear a filter or try fewer words; unknown values are available through the Not assessed, Unknown and Not scored options.' :
+        ' Only records marked open-source are treated as verified open source.') +
+      (technical ? ' Technical filters match only records with a measured profile.' : '') +
+      (mode ? ' Grouping uses the first recorded value when a record has several.' : '');
+  }
+
+  function applyView() {
+    if (grid) grid.dataset.view = viewSelect.value === 'compact' ? 'compact' : 'detailed';
+  }
+
+  function selectedCompare() {
+    return compareBoxes.filter(box => box.checked).map(box => box.dataset.compareId);
+  }
+
+  function compareText(value, fallback = 'Not recorded') {
+    if (Array.isArray(value)) return value.length ? value.join('; ') : fallback;
+    if (value === null || value === undefined || value === '') return fallback;
+    return String(value);
+  }
+
+  function renderCompare() {
+    const ids = selectedCompare();
+    if (compareRegion) compareRegion.hidden = ids.length < 2;
+    if (compareStatus) {
+      compareStatus.textContent = ids.length > 4 ? 'Select up to four records for comparison.' :
+        (ids.length >= 2 ? `${ids.length} records selected for comparison.` : '');
+    }
+    if (!compareTable) return;
+    compareTable.replaceChildren();
+    if (ids.length < 2) return;
+    const shownIds = ids.slice(0, 4);
+    const rows = [
+      ['Kind', r => r.kind],
+      ['Organizations', r => r.organizations],
+      ['Licence', r => r.licence],
+      ['Maturity', r => `${r.maturity} (${r.maturity_status})`],
+      ['Lifecycle', r => r.lifecycle],
+      ['Programming languages', r => r.languages],
+      ['Standards', r => r.standards],
+      ['Building blocks', r => r.blocks],
+      ['Community Health', r => (r.health[0] === null || r.health[0] === undefined) ? 'Not scored' : `${r.health[0]}/100 (${r.health[1]})`],
+      ['Security policy', r => r.security],
+      ['Accessibility file', r => r.accessibility],
+      ['Deployment evidence', r => r.deployment],
+      ['Limitations', r => r.limitations],
+      ['Homepage', r => r.homepage],
+    ];
+    const table = document.createElement('table');
+    table.className = 'compare-table';
+    const caption = document.createElement('caption');
+    caption.textContent = 'Comparison of selected software records';
+    table.append(caption);
+    const thead = document.createElement('thead');
+    const headRow = document.createElement('tr');
+    const corner = document.createElement('th');
+    corner.scope = 'col';
+    corner.textContent = 'Attribute';
+    headRow.append(corner);
+    for (const id of shownIds) {
+      const th = document.createElement('th');
+      th.scope = 'col';
+      const record = compareById[id];
+      if (record) {
+        const a = document.createElement('a');
+        a.href = `software.html#${id}`;
+        a.textContent = record.name;
+        th.append(a);
+      } else {
+        th.textContent = id;
+      }
+      headRow.append(th);
+    }
+    thead.append(headRow);
+    table.append(thead);
+    const tbody = document.createElement('tbody');
+    for (const [label, getter] of rows) {
+      const tr = document.createElement('tr');
+      const th = document.createElement('th');
+      th.scope = 'row';
+      th.textContent = label;
+      tr.append(th);
+      for (const id of shownIds) {
+        const td = document.createElement('td');
+        const record = compareById[id];
+        td.textContent = record ? compareText(getter(record)) : 'Not available';
+        tr.append(td);
+      }
+      tbody.append(tr);
+    }
+    table.append(tbody);
+    compareTable.append(table);
+  }
+
+  function syncUrl(push) {
+    const url = new URL(window.location.href);
+    for (const [key, control] of Object.entries(controls)) {
+      if (!control) continue;
+      if (control.value) url.searchParams.set(paramFor[key], control.value);
+      else url.searchParams.delete(paramFor[key]);
+    }
+    const term = search.value.trim();
+    if (term) url.searchParams.set('q', term); else url.searchParams.delete('q');
+    if (groupSelect.value) url.searchParams.set('group', groupSelect.value); else url.searchParams.delete('group');
+    if (viewSelect.value === 'compact') url.searchParams.set('view', 'compact'); else url.searchParams.delete('view');
+    const ids = selectedCompare();
+    if (ids.length >= 2) url.searchParams.set('compare', ids.join(',')); else url.searchParams.delete('compare');
+    if (push) history.pushState(null, '', url); else history.replaceState(null, '', url);
+  }
+
+  function readUrl() {
+    const params = new URLSearchParams(window.location.search);
+    for (const [key, control] of Object.entries(controls)) {
+      if (!control) continue;
+      const value = params.get(paramFor[key]);
+      control.value = value && Array.from(control.options).some(option => option.value === value) ? value : '';
+    }
+    search.value = params.get('q') || '';
+    const group = params.get('group');
+    groupSelect.value = group && Array.from(groupSelect.options).some(option => option.value === group) ? group : '';
+    viewSelect.value = params.get('view') === 'compact' ? 'compact' : 'detailed';
+    const compare = (params.get('compare') || '').split(',').filter(Boolean);
+    for (const box of compareBoxes) box.checked = compare.includes(box.dataset.compareId);
+  }
+
+  function refresh() { apply(); applyView(); renderCompare(); }
+
+  function changed(push = true) {
+    syncUrl(push);
+    refresh();
+  }
+
+  search.addEventListener('input', () => { syncUrl(false); apply(); });
+  for (const control of Object.values(controls)) {
+    if (control) control.addEventListener('change', () => changed(true));
+  }
+  groupSelect.addEventListener('change', () => changed(true));
+  viewSelect.addEventListener('change', () => changed(true));
+  for (const box of compareBoxes) {
+    box.addEventListener('change', () => {
+      if (selectedCompare().length > 4) {
+        box.checked = false;
+        if (compareStatus) compareStatus.textContent = 'Select up to four records for comparison.';
+        return;
+      }
+      changed(true);
+    });
+  }
+  if (clearButton) {
+    clearButton.addEventListener('click', () => {
+      for (const control of Object.values(controls)) if (control) control.value = '';
+      search.value = '';
+      for (const box of compareBoxes) box.checked = false;
+      changed(true);
+    });
+  }
+  if (compareClear) {
+    compareClear.addEventListener('click', () => {
+      for (const box of compareBoxes) box.checked = false;
+      changed(true);
+    });
   }
   document.querySelectorAll('.filter-tag').forEach(button => {
+    if (!button.closest('.software-card')) return;
     button.disabled = false;
     button.addEventListener('click', () => {
-      const select = filterSelects[button.dataset.filterField];
-      if (!select) return;
-      select.value = button.dataset.filterValue;
-      changed();
+      const control = controls[button.dataset.filterField];
+      if (!control) return;
+      control.value = button.dataset.filterValue;
+      changed(true);
     });
   });
-  const params = new URLSearchParams(window.location.search);
-  for (const [key, select] of Object.entries(filterSelects)) {
-    if (!select) continue;
-    const value = params.get(paramNames[key]);
-    if (value && Array.from(select.options).some(option => option.value === value)) select.value = value;
-  }
+  window.addEventListener('popstate', () => { readUrl(); refresh(); });
+
+  readUrl();
   softwareFilters.hidden = false;
-  filterSoftware();
+  refresh();
 }
 
 

@@ -56,7 +56,8 @@
         "blocks:terminology",
         "requirements:OCC-TERMINOLOGY-R001"
       ],
-      "max_rank": 3
+      "max_rank": 4,
+      "note": "Raised from 3 to 4 on 2026-12-15: FerroTERM and a second terminology-server software record were added; they legitimately match the SNOMED/SNOMED CT licensing query above the conceptual block."
     },
     {
       "id": "single-vendor",

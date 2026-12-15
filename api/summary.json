@@ -5,7 +5,7 @@
   "manifest": {
     "schema_version": "1.0",
     "snapshot": "2026-12-15",
-    "data_fingerprint": "4118f156d647",
+    "data_fingerprint": "25bc97d17a6b",
     "generated_from": [
       "data/blocks.json",
       "data/journeys.json",
@@ -18,7 +18,8 @@
       "data/ohs-status.json",
       "data/assessments.json",
       "data/vocabulary.json",
-      "data/transitions.json"
+      "data/transitions.json",
+      "data/organizations.json"
     ],
     "counts": {
       "assessments": 5,
@@ -27,11 +28,12 @@
       "research": 14,
       "requirements": 41,
       "gaps": 22,
-      "software": 71,
+      "software": 76,
+      "organizations": 4,
       "transitions": 13,
       "migration-questions": 12
     },
-    "relationships": 1788,
+    "relationships": 3009,
     "review_status": {
       "proposed": 14
     },

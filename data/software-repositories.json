@@ -8,8 +8,8 @@
   ],
   "note": "Repository identity, roles and component membership only. Not a repository score or conformance claim.",
   "counts": {
-    "software": 71,
-    "repositories": 85,
+    "software": 76,
+    "repositories": 90,
     "components": 10,
     "unresolved": 0
   },
@@ -90,6 +90,48 @@
       "state": "github",
       "software_ids": [
         "cql-engine"
+      ],
+      "roles": [
+        "core"
+      ],
+      "components": [],
+      "assessment_state": "not-measured",
+      "community_health": "separate"
+    },
+    {
+      "id": "github:crs4/flatehr",
+      "url": "https://github.com/crs4/flatehr",
+      "state": "github",
+      "software_ids": [
+        "flatehr"
+      ],
+      "roles": [
+        "core"
+      ],
+      "components": [],
+      "assessment_state": "not-measured",
+      "community_health": "separate"
+    },
+    {
+      "id": "github:crs4/hl7apy",
+      "url": "https://github.com/crs4/hl7apy",
+      "state": "github",
+      "software_ids": [
+        "hl7apy"
+      ],
+      "roles": [
+        "core"
+      ],
+      "components": [],
+      "assessment_state": "not-measured",
+      "community_health": "separate"
+    },
+    {
+      "id": "github:crs4/openehrtool-v2",
+      "url": "https://github.com/crs4/openEHRTool-v2",
+      "state": "github",
+      "software_ids": [
+        "openehrtool-v2"
       ],
       "roles": [
         "core"
@@ -197,11 +239,39 @@
       "community_health": "separate"
     },
     {
+      "id": "github:ferrohealth/ferrobridge",
+      "url": "https://github.com/FerroHEALTH/FerroBRIDGE",
+      "state": "github",
+      "software_ids": [
+        "ferrobridge"
+      ],
+      "roles": [
+        "core"
+      ],
+      "components": [],
+      "assessment_state": "not-measured",
+      "community_health": "separate"
+    },
+    {
       "id": "github:ferrohealth/ferroehr",
       "url": "https://github.com/FerroHEALTH/FerroEHR",
       "state": "github",
       "software_ids": [
         "ferroehr"
+      ],
+      "roles": [
+        "core"
+      ],
+      "components": [],
+      "assessment_state": "not-measured",
+      "community_health": "separate"
+    },
+    {
+      "id": "github:ferrohealth/ferroterm",
+      "url": "https://github.com/FerroHEALTH/FerroTERM",
+      "state": "github",
+      "software_ids": [
+        "ferroterm"
       ],
       "roles": [
         "core"
@@ -2214,6 +2284,66 @@
       "repositories": [
         {
           "repository_id": "github:inferno-framework/inferno-core",
+          "role": "core",
+          "raw_role": "primary-source",
+          "primary": true
+        }
+      ],
+      "components": []
+    },
+    {
+      "software_id": "openehrtool-v2",
+      "repositories": [
+        {
+          "repository_id": "github:crs4/openehrtool-v2",
+          "role": "core",
+          "raw_role": "primary-source",
+          "primary": true
+        }
+      ],
+      "components": []
+    },
+    {
+      "software_id": "hl7apy",
+      "repositories": [
+        {
+          "repository_id": "github:crs4/hl7apy",
+          "role": "core",
+          "raw_role": "primary-source",
+          "primary": true
+        }
+      ],
+      "components": []
+    },
+    {
+      "software_id": "flatehr",
+      "repositories": [
+        {
+          "repository_id": "github:crs4/flatehr",
+          "role": "core",
+          "raw_role": "primary-source",
+          "primary": true
+        }
+      ],
+      "components": []
+    },
+    {
+      "software_id": "ferrobridge",
+      "repositories": [
+        {
+          "repository_id": "github:ferrohealth/ferrobridge",
+          "role": "core",
+          "raw_role": "primary-source",
+          "primary": true
+        }
+      ],
+      "components": []
+    },
+    {
+      "software_id": "ferroterm",
+      "repositories": [
+        {
+          "repository_id": "github:ferrohealth/ferroterm",
           "role": "core",
           "raw_role": "primary-source",
           "primary": true

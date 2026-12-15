@@ -1,0 +1,74 @@
+{
+  "schema_version": "1.0",
+  "snapshot": "2026-12-15",
+  "collection": "organizations",
+  "items": [
+    {
+      "id": "organizations:medblocks",
+      "key": "medblocks",
+      "collection": "organizations",
+      "title": "Medblocks",
+      "url": "organizations.html#medblocks",
+      "fields": {
+        "description": "Medblocks is a health-technology company; its 2026-10-05 Terms name Medblocks Inc., a Delaware corporation. Its GitHub organization (created 2019-03-04) held 70 public repositories on 2026-12-15 (20 forks, one archived) and owns the Medblocks software records in this catalogue. The public site self-reports data-integration products, services, training and a 24-person team.",
+        "kind": "company",
+        "homepage": "https://medblocks.com/",
+        "github_org": "https://github.com/medblocks",
+        "limitations": "Legal form beyond the published Terms and funding/ownership are unverified; company claims are self-reported. The organization exposes no public members, CODEOWNERS or governance; org ownership does not identify maintainers. 40 of 70 public repositories had no detected licence on 2026-12-15; the organization cannot be described as uniformly open source.",
+        "id": "medblocks",
+        "record_id": "organizations:medblocks"
+      },
+      "status": "pending"
+    },
+    {
+      "id": "organizations:crs4",
+      "key": "crs4",
+      "collection": "organizations",
+      "title": "CRS4",
+      "url": "organizations.html#crs4",
+      "fields": {
+        "description": "CRS4 (Centro di Ricerca, Sviluppo e Studi Superiori in Sardegna) is a public interdisciplinary research centre founded in 1990 by the Autonomous Region of Sardinia; its sole shareholder is the regional agency Sardegna Ricerche. Its GitHub organization hosts hl7apy, openEHRTool-v2, FLATEHR and other software. Its Chi siamo page reports 130 employees, sites in Pula and Cagliari, and a ~€12m annual budget.",
+        "kind": "research-centre",
+        "homepage": "https://www.crs4.it/",
+        "github_org": "https://github.com/crs4",
+        "limitations": "Live crs4.it was unreachable from the research environment on 2026-12-15; the figures and mission wording come from documented Wayback snapshots and are self-reported. Roles are recorded per software record; repository ownership does not establish that CRS4 funds or governs every downstream project. No shared governance across its software projects was found; each key project has a very small maintainer set.",
+        "id": "crs4",
+        "record_id": "organizations:crs4"
+      },
+      "status": "pending"
+    },
+    {
+      "id": "organizations:ferrohealth",
+      "key": "ferrohealth",
+      "collection": "organizations",
+      "title": "FerroHEALTH",
+      "url": "organizations.html#ferrohealth",
+      "fields": {
+        "description": "FerroHEALTH is the product family of pure-Rust health-data servers built on openEHR, HL7 FHIR and OMOP: FerroEHR, FerroBRIDGE, FerroFED, FerroTERM, FerroPIX and FerroSMART, with paused FerroFORMS and planned FerroTASK, plus shared FerroAUDIT, FerroUI and FerroSYS libraries. Its GitHub organization (created 2026-10-01) had 15 public repositories and one public member on 2026-12-15.",
+        "kind": "other",
+        "homepage": "https://ferrohealth.eu/",
+        "github_org": "https://github.com/FerroHEALTH",
+        "limitations": "The legal form of FerroHEALTH and its relationship to Cadasto B.V. are unresolved across public sources (product family run by one maintainer, products described as made by Cadasto, a public partnership announcement). One named technical maintainer across the product family (MAINTAINERS.md and CODEOWNERS state bus factor one); no independent human review or deployment was found. Conformance and EHDS/CRA figures on the family sites are self-tested or self-assessed; no independent certification or OCC reproduction was verified.",
+        "id": "ferrohealth",
+        "record_id": "organizations:ferrohealth"
+      },
+      "status": "pending"
+    },
+    {
+      "id": "organizations:cadasto",
+      "key": "cadasto",
+      "collection": "organizations",
+      "title": "Cadasto B.V.",
+      "url": "organizations.html#cadasto",
+      "fields": {
+        "description": "Cadasto B.V. is a Dutch company behind the Cadasto openEHR platform. It is named as Licensor, copyright holder and manufacturer in the BUSL 1.1 licences of FerroEHR, FerroBRIDGE, FerroFED and FerroTERM, and has announced a partnership with FerroHEALTH. Its site and product pages describe a commercial platform; certifications and team details are self-reported.",
+        "kind": "company",
+        "homepage": "https://www.cadasto.com/",
+        "limitations": "Organization type, ownership and other activities were not independently verified. Being the licensor does not establish that Cadasto B.V. is the current maintainer or operator of every product.",
+        "id": "cadasto",
+        "record_id": "organizations:cadasto"
+      },
+      "status": "pending"
+    }
+  ]
+}

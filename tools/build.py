@@ -58,7 +58,7 @@ TRANSITIONS = json.loads((ROOT/'data/transitions.json').read_text())
 TRANSITION_PATTERNS = {p['id']: p for p in TRANSITIONS['patterns']}
 TRANSITION_PACKAGES = {p['id']: p for p in TRANSITIONS['procurement_packages']}
 TRANSITION_RQ = {r['id']: r for r in TRANSITIONS['research_questions']}
-NAV = [('Vision','index.html'),('Journeys','journeys.html'),('Adoption','adoption.html'),('Architecture','architecture.html'),('Building blocks','building-blocks.html'),('Software','software.html'),('Sandbox','sandbox.html'),('Assurance','assurance.html'),('Gaps','gaps.html'),('Community','community.html'),('Glossary','glossary.html')]
+NAV = [('Vision','index.html'),('Journeys','journeys.html'),('Adoption','adoption.html'),('Architecture','architecture.html'),('Building blocks','building-blocks.html'),('Software','software.html'),('Organizations','organizations.html'),('Sandbox','sandbox.html'),('Assurance','assurance.html'),('Gaps','gaps.html'),('Community','community.html'),('Glossary','glossary.html')]
 ISSUES = 'https://github.com/mgifford/occ/issues'
 SITE = 'https://mgifford.github.io/occ/'
 SITE_NAME = 'Open Care Commons'
@@ -111,6 +111,158 @@ REPOSITORY_BY_SOFTWARE = {x['software_id']: x for x in REPOSITORY_INVENTORY['sof
 REPOSITORY_BY_ID = {x['id']: x for x in REPOSITORY_INVENTORY['repositories']}
 TECHNICAL = json.loads((ROOT/'data/software-technical.json').read_text())
 TECHNICAL_BY_ID = {x['software_id']: x for x in TECHNICAL['items']}
+
+
+ORGANIZATIONS = json.loads((ROOT/'data/organizations.json').read_text())
+ORGANIZATION_BY_ID = {o['id']: o for o in ORGANIZATIONS['items']}
+MATURITY_LABELS = {
+    'not-assessed': 'Not assessed',
+    'individual-experimentation': 'Individual experimentation',
+    'organizational-experimentation': 'Organizational experimentation',
+    'developing-shared-software': 'Developing shared software',
+    'established-production-software': 'Established production software',
+    'sustainable-shared-infrastructure': 'Sustainable shared infrastructure',
+}
+MATURITY_STATUS_LABELS = {
+    'not-assessed': 'Not assessed', 'insufficient-evidence': 'Insufficient evidence',
+    'provisional': 'Provisional assessment', 'reviewed': 'Reviewed assessment', 'stale': 'Stale assessment',
+}
+LIFECYCLE_LABELS = {
+    'active': 'Active', 'maintenance-mode': 'Maintenance mode', 'dormant': 'Dormant',
+    'discontinued': 'Discontinued', 'archived': 'Archived', 'superseded': 'Superseded', 'unknown': 'Unknown',
+}
+ORG_ROLE_LABELS = {
+    'originator': 'originator', 'maintainer': 'maintainer', 'governor': 'governor', 'sponsor': 'sponsor',
+    'funder': 'funder', 'copyright-holder': 'copyright holder', 'participant': 'participating organization',
+    'distributor': 'distributor',
+}
+ORG_ROLE_ORDER = ['originator', 'maintainer', 'governor', 'sponsor', 'funder', 'copyright-holder',
+                  'participant', 'distributor']
+RELATED_LABELS = {
+    'candidate-alternative-to': 'candidate alternative to',
+    'integrates-with': 'integrates with', 'tested-with': 'tested with', 'depends-on': 'depends on',
+    'shares-capability-with': 'shares a capability with', 'transforms-to': 'transforms to',
+    'derived-from': 'derived from', 'supersedes': 'supersedes', 'complements': 'complements',
+    'shares-standard': 'shares a standard with',
+}
+
+
+def slug_text(value):
+    return re.sub(r'[^a-z0-9]+', '-', str(value).lower()).strip('-')
+
+
+def organization_refs(software):
+    return software.get('organizations') or []
+
+
+def technology_ids(software_id, category=None):
+    profile = TECHNICAL_BY_ID.get(software_id) or {}
+    items = [t for t in (profile.get('technologies') or []) if not category or t.get('category') == category]
+    return sorted({t.get('id') for t in items if t.get('id')})
+
+
+def software_related(software):
+    """Labelled related software: explicit relationships plus shared attributes.
+
+    A shared language, organization or standard is never presented as a verified
+    integration. Explicit relationships rank first.
+    """
+    results = {}
+
+    def add(target, reason):
+        if not target or target == software['id'] or target not in SOFTWARE_BY_ID:
+            return
+        bucket = results.setdefault(target, [])
+        if reason not in bucket:
+            bucket.append(reason)
+
+    for rel in software.get('related_software') or []:
+        label = RELATED_LABELS.get(rel.get('relationship'), rel.get('relationship') or 'related')
+        add(rel.get('software_id'), f"{label} ({rel.get('basis', 'explicit')})")
+    for other in SOFTWARE:
+        for rel in other.get('related_software') or []:
+            if rel.get('software_id') == software['id']:
+                label = RELATED_LABELS.get(rel.get('relationship'), rel.get('relationship') or 'related')
+                add(other['id'], f"{label}, listed on {other['name']} ({rel.get('basis', 'explicit')})")
+        if other['id'] == software['id']:
+            continue
+        own_orgs = {o.get('organization_id') for o in organization_refs(software)}
+        if own_orgs & {o.get('organization_id') for o in organization_refs(other)}:
+            add(other['id'], 'shared organization')
+        own_blocks = {i.get('block_id') for i in software.get('implementations') or []}
+        if own_blocks & {i.get('block_id') for i in other.get('implementations') or []}:
+            add(other['id'], 'supports the same building block')
+        own_std = {x.get('name') for x in software.get('standards') or [] if x.get('name')}
+        if own_std & {x.get('name') for x in other.get('standards') or []}:
+            add(other['id'], 'shares a standard')
+        own_caps = {c.get('label') for c in software.get('capabilities') or []}
+        if own_caps & {c.get('label') for c in other.get('capabilities') or []}:
+            add(other['id'], 'shares a capability')
+        if set(technology_ids(software['id'], 'language')) & set(technology_ids(other['id'], 'language')):
+            add(other['id'], 'uses a shared language')
+
+    def rank(pair):
+        target, reasons = pair
+        joined = ' '.join(reasons)
+        if '(explicit)' in joined or '(inferred)' in joined:
+            best = 0
+        elif 'shared organization' in joined:
+            best = 1
+        elif 'supports the same building block' in joined:
+            best = 2
+        elif 'shares a standard' in joined:
+            best = 3
+        elif 'shares a capability' in joined:
+            best = 4
+        else:
+            best = 5
+        return (best, -len(reasons), SOFTWARE_BY_ID[target]['name'].lower())
+
+    return sorted(results.items(), key=rank)[:8]
+
+
+def software_maturity_html(software):
+    maturity = software.get('maturity')
+    if not maturity:
+        return '<p class="small">Maturity: not assessed. Community Health is a separate signal.</p>'
+    stage = MATURITY_LABELS.get(maturity.get('stage'), maturity.get('stage'))
+    status = MATURITY_STATUS_LABELS.get(maturity.get('assessment_status'), maturity.get('assessment_status'))
+    assessed = maturity.get('assessed_at')
+    limitations = ''.join(f'<li>{e(x)}</li>' for x in maturity.get('limitations') or [])
+    advancement = ''.join(f'<li>{e(x)}</li>' for x in maturity.get('advancement_opportunities') or [])
+    criteria = ''.join(f'<li>{e(x)}</li>' for x in maturity.get('advancement_criteria') or [])
+    html = (f'<div class="maturity"><p class="software-metadata"><strong>Maturity:</strong> {e(stage)} '
+            f'<small>({e(status)}{", assessed " + e(assessed) if assessed else ""})</small></p>'
+            f'<p class="small">{e(maturity.get("rationale", ""))}</p>')
+    if limitations:
+        html += f'<h4>Maturity limitations</h4><ul class="candidates">{limitations}</ul>'
+    if advancement or criteria:
+        html += '<h4>What would support advancement</h4><ul class="candidates">' + advancement + criteria + '</ul>'
+    return html + '</div>'
+
+
+def software_organizations_html(software):
+    refs = organization_refs(software)
+    if not refs:
+        return ''
+    parts = []
+    for ref in refs:
+        oid = ref.get('organization_id')
+        name = ORGANIZATION_BY_ID.get(oid, {}).get('name', oid)
+        roles = ', '.join(ORG_ROLE_LABELS.get(r, r) for r in ref.get('roles') or [])
+        parts.append(f'{link("organizations.html#" + oid, name)} <small>({e(roles)})</small>')
+    return '<p class="software-metadata"><strong>Organizations:</strong> ' + ' · '.join(parts) + '</p>'
+
+
+def software_related_html(software):
+    pairs = software_related(software)
+    if not pairs:
+        return ''
+    items = ''.join(
+        f'<li>{link("software.html#" + target, SOFTWARE_BY_ID[target]["name"])} '
+        f'<small>— {e("; ".join(reasons))}</small></li>'
+        for target, reasons in pairs)
+    return f'<h4>Related software</h4><ul class="candidates">{items}</ul>'
 
 def link(url, text): return f'<a href="{e(url,quote=True)}">{e(text)}</a>'
 def reltime(value):
@@ -981,19 +1133,30 @@ def software_card(s):
     technology_ids = sorted({item['id'] for item in tech_items if item.get('category') != 'language'})
     language_attr = e(' '.join(language_ids), quote=True)
     technology_attr = e(' '.join(technology_ids), quote=True)
+    maturity_display = MATURITY_LABELS.get((s.get('maturity') or {}).get('stage', 'not-assessed'), 'Not assessed')
+    lifecycle_display = LIFECYCLE_LABELS.get((s.get('lifecycle') or {}).get('status', 'unknown'), 'Unknown')
+    organization_attr = e(' '.join(o.get('organization_id', '') for o in organization_refs(s)), quote=True)
+    standards_attr = e(' '.join(slug_text(x.get('name', '')) for x in s.get('standards') or [] if x.get('name')), quote=True)
+    blocks_attr = e(' '.join(i.get('block_id', '') for i in s.get('implementations') or []), quote=True)
+    capabilities_attr = e(' '.join(slug_text(c.get('label', '')) for c in s.get('capabilities') or []), quote=True)
+    health_band_attr = e((HEALTH_BY_ID.get(s['id']) or {}).get('band') or 'not-scored', quote=True)
     archived_tag = ('<span class="tag gap">archived</span>'
                     if (health or {}).get('reason') == 'archived' else '')
-    return (f'<article class="card block-card software-card" id="{s["id"]}" data-licence="{lic["classification"]}" data-kind="{s["kind"]}" data-role="{ROLE_BY_KIND.get(s["kind"],"other")}" data-dpg="{DPG_BY_ID.get(s["id"],{}).get("status","unknown")}" data-ohs="{" ".join(f.lower() for f in ohs_flags) or "none"}" data-languages="{language_attr}" data-technologies="{technology_attr}">'
+    return (f'<article class="card block-card software-card" id="{s["id"]}" data-licence="{lic["classification"]}" data-kind="{s["kind"]}" data-role="{ROLE_BY_KIND.get(s["kind"],"other")}" data-dpg="{DPG_BY_ID.get(s["id"],{}).get("status","unknown")}" data-ohs="{" ".join(f.lower() for f in ohs_flags) or "none"}" data-languages="{language_attr}" data-technologies="{technology_attr}" data-maturity="{e(maturity_display, quote=True)}" data-lifecycle="{e(lifecycle_display, quote=True)}" data-organizations="{organization_attr}" data-standards="{standards_attr}" data-blocks="{blocks_attr}" data-capabilities="{capabilities_attr}" data-health-band="{health_band_attr}" data-aliases="{e(' '.join(s.get('aliases') or []), quote=True)}">'
             f'<div class="software-card-header"><p class="statusline">{filter_tag(s["kind"], "kind", "software type")}'
             f'{filter_tag(ROLE_BY_KIND.get(s["kind"], "other"), "role", "capability role")}'
-            f'{filter_tag(lic["classification"], "licence", "licence classification", "gap")}' + dpg_tag + ohs_tag + archived_tag + '</p>'
+            f'{filter_tag(lic["classification"], "licence", "licence classification", "gap")}'
+            f'{filter_tag(maturity_display, "maturity", "maturity stage")}'
+            f'{filter_tag(lifecycle_display, "lifecycle", "lifecycle state")}' + dpg_tag + ohs_tag + archived_tag + '</p>'
             f'<h3 class="card-title">{e(s["name"])}</h3><p class="software-summary">{e(s["summary"])}</p>'
-            f'<p class="software-metadata"><strong>Licence:</strong> {e(spdx)} · <strong>Review:</strong> {e(s["review"]["status"])}</p></div>'
+            f'<p class="software-metadata"><strong>Licence:</strong> {e(spdx)} · <strong>Review:</strong> {e(s["review"]["status"])}</p>'
+            + software_organizations_html(s) +
+            f'<label class="compare-check" hidden><input type="checkbox" data-compare-id="{e(s["id"], quote=True)}" aria-label="Compare {e(s["name"], quote=True)}"> Compare</label></div>'
             + software_capabilities_html(s) + technical_profile_html(s) + software_migration_html(s) +
             f'<div class="software-card-body"><div class="software-details details">'
             f'<h4 class="software-section-heading">{software_icon("blocks")}Building blocks supported</h4><ul class="candidates">{impl}</ul>'
             f'{std_html}{inventory_html or repos_html}{ext_html}'
-            f'<h4>Limitations</h4><ul class="candidates">{limits}</ul>{dpg_html}{ohs_html}'
+            f'<h4>Limitations</h4><ul class="candidates">{limits}</ul>{software_maturity_html(s)}{software_related_html(s)}{dpg_html}{ohs_html}'
             f'<h4>Homepage</h4><p class="small">{link(s["homepage"], s["homepage"])}</p></div>'
             + render_community_health(s['id'], health) + '</div></article>')
 
@@ -1019,16 +1182,83 @@ for _profile in TECHNICAL['items']:
             _technology_options[_tech['id']] = f"{_tech['label']} ({_tech['category']})"
 language_options = sorted(_language_options.items(), key=lambda item: item[1].lower())
 technology_options = sorted(_technology_options.items(), key=lambda item: item[1].lower())
+_maturity_counts = {}
+_lifecycle_counts = {}
+_org_counts = {}
+_org_names = {}
+_std_counts = {}
+_std_names = {}
+_block_counts = {}
+_cap_counts = {}
+_cap_names = {}
+_health_band_counts = {}
+for _s in SOFTWARE:
+    _m = MATURITY_LABELS.get((_s.get('maturity') or {}).get('stage', 'not-assessed'), 'Not assessed')
+    _maturity_counts[_m] = _maturity_counts.get(_m, 0) + 1
+    _l = LIFECYCLE_LABELS.get((_s.get('lifecycle') or {}).get('status', 'unknown'), 'Unknown')
+    _lifecycle_counts[_l] = _lifecycle_counts.get(_l, 0) + 1
+    _band = (HEALTH_BY_ID.get(_s['id']) or {}).get('band') or 'not-scored'
+    _health_band_counts[_band] = _health_band_counts.get(_band, 0) + 1
+    for _o in organization_refs(_s):
+        _oid = _o.get('organization_id')
+        if _oid in ORGANIZATION_BY_ID:
+            _org_counts[_oid] = _org_counts.get(_oid, 0) + 1
+            _org_names[_oid] = ORGANIZATION_BY_ID[_oid]['name']
+    for _x in _s.get('standards') or []:
+        if _x.get('name'):
+            _key = slug_text(_x['name'])
+            _std_counts[_key] = _std_counts.get(_key, 0) + 1
+            _std_names[_key] = _x['name']
+    for _i in _s.get('implementations') or []:
+        _bid = _i.get('block_id')
+        if _bid in BLOCKS_BY_ID:
+            _block_counts[_bid] = _block_counts.get(_bid, 0) + 1
+    for _c in _s.get('capabilities') or []:
+        _key = slug_text(_c.get('label', ''))
+        if _key:
+            _cap_counts[_key] = _cap_counts.get(_key, 0) + 1
+            _cap_names[_key] = _c.get('label', '')
+
+
+def _counted_options(counter, names):
+    order = sorted(names, key=lambda key: names[key].lower())
+    return ''.join(f'<option value="{e(key, quote=True)}">{e(names[key])} ({counter[key]})</option>' for key in order)
+
+
+def _labelled_options(values, counts):
+    return ''.join(f'<option value="{e(v, quote=True)}">{e(v)} ({counts.get(v, 0)})</option>' for v in values)
+
+
+_band_order = ['strong', 'moderate', 'limited', 'weak', 'unknown', 'not-scored']
+_band_names = {'strong': 'Strong', 'moderate': 'Moderate', 'limited': 'Limited', 'weak': 'Weak',
+               'unknown': 'Unknown', 'not-scored': 'Not scored'}
+
 software_filters = (
-    '<div class="filters" id="software-filters" hidden><div class="field">'
-    '<label for="search-software">Search software, standards or blocks</label>'
-    '<input type="search" id="search-software" placeholder="e.g. FHIR, terminology or repository"></div>'
+    '<div class="filters" id="software-filters" hidden>'
+    '<div class="field"><label for="search-software">Search software, standards, organizations or blocks</label>'
+    '<input type="search" id="search-software" placeholder="e.g. FHIR, CRS4, Rust or repository"></div>'
+    '<div class="field"><label for="maturity-filter">Maturity stage</label><select id="maturity-filter">'
+    '<option value="">All maturity stages</option>' + _labelled_options(list(MATURITY_LABELS.values()), _maturity_counts) + '</select></div>'
+    '<div class="field"><label for="organization-filter">Organization</label><select id="organization-filter">'
+    '<option value="">All organizations</option>' + _counted_options(_org_counts, _org_names) + '</select></div>'
     '<div class="field"><label for="licence-filter">Licensing classification</label><select id="licence-filter">'
-    '<option value="">All classifications</option>' +
-    ''.join(f'<option value="{l}">{l}</option>' for l in licences) + '</select></div>'
+    '<option value="">All classifications</option>' + ''.join(f'<option value="{l}">{l}</option>' for l in licences) + '</select></div>'
     '<div class="field"><label for="kind-filter">Software type</label><select id="kind-filter">'
-    '<option value="">All types</option>' +
-    ''.join(f'<option value="{k}">{k}</option>' for k in kinds) + '</select></div>'
+    '<option value="">All types</option>' + ''.join(f'<option value="{k}">{k}</option>' for k in kinds) + '</select></div>'
+    '<div class="field"><label for="language-filter">Programming language</label><select id="language-filter">'
+    '<option value="">All languages</option>' + ''.join(f'<option value="{e(value, quote=True)}">{e(label)}</option>' for value, label in language_options) + '</select></div>'
+    '<div class="field"><label for="group-software">Group results by</label><select id="group-software">'
+    '<option value="">No grouping</option><option value="organization">Organization</option>'
+    '<option value="language">Programming language</option><option value="maturity">Maturity stage</option>'
+    '<option value="capability">Capability</option><option value="standard">Standard</option></select></div>'
+    '<div class="field"><label for="software-view">View</label><select id="software-view">'
+    '<option value="detailed">Detailed cards</option><option value="compact">Compact list</option></select></div>'
+    '<div class="field"><button type="button" class="btn secondary" id="clear-software-filters">Clear all filters</button></div>'
+    '<details class="advanced-filters"><summary>More filters</summary><div class="filters">'
+    '<div class="field"><label for="lifecycle-filter">Lifecycle state</label><select id="lifecycle-filter">'
+    '<option value="">All lifecycle states</option>' + _labelled_options(list(LIFECYCLE_LABELS.values()), _lifecycle_counts) + '</select></div>'
+    '<div class="field"><label for="health-band-filter">Community Health band</label><select id="health-band-filter">'
+    '<option value="">All bands</option>' + ''.join(f'<option value="{b}">{_band_names[b]} ({_health_band_counts.get(b, 0)})</option>' for b in _band_order) + '</select></div>'
     '<div class="field"><label for="role-filter">Capability role</label><select id="role-filter">'
     '<option value="">All roles</option><option value="infrastructure">Infrastructure</option>'
     '<option value="application">Application</option><option value="tooling">Tooling</option>'
@@ -1039,16 +1269,64 @@ software_filters = (
     '<div class="field"><label for="ohs-filter">Open Health Stack</label><select id="ohs-filter">'
     '<option value="">All records</option><option value="ohs">OHS: foundation software</option>'
     '<option value="aic">AIC: AI Commons</option><option value="none">Not OHS</option></select></div>'
-    '<div class="field"><label for="language-filter">Programming language</label><select id="language-filter">'
-    '<option value="">All languages</option>' +
-    ''.join(f'<option value="{e(value, quote=True)}">{e(label)}</option>' for value, label in language_options) +
-    '</select></div>'
+    '<div class="field"><label for="standard-filter">Standard</label><select id="standard-filter">'
+    '<option value="">All standards</option>' + _counted_options(_std_counts, _std_names) + '</select></div>'
+    '<div class="field"><label for="block-filter">Building block</label><select id="block-filter">'
+    '<option value="">All building blocks</option>' + _counted_options(_block_counts, {k: BLOCKS_BY_ID[k]['name'] for k in _block_counts}) + '</select></div>'
+    '<div class="field"><label for="capability-filter">Capability</label><select id="capability-filter">'
+    '<option value="">All capabilities</option>' + _counted_options(_cap_counts, _cap_names) + '</select></div>'
     '<div class="field"><label for="technology-filter">Technology</label><select id="technology-filter">'
-    '<option value="">All technologies</option>' +
-    ''.join(f'<option value="{e(value, quote=True)}">{e(label)}</option>' for value, label in technology_options) +
-    '</select></div></div>'
+    '<option value="">All technologies</option>' + ''.join(f'<option value="{e(value, quote=True)}">{e(label)}</option>' for value, label in technology_options) + '</select></div>'
+    '</div></details></div>'
     f'<p class="small" id="software-count" role="status">{len(SOFTWARE)} software records. '
-    'Only records marked open-source are treated as verified open source.</p>')
+    'Only records marked open-source are treated as verified open source. Filters combine with AND; '
+    'each facet takes one selection. Unknown values remain discoverable through the Not assessed, '
+    'Unknown and Not scored options.</p>')
+
+_compare_data = []
+for _s in SOFTWARE:
+    _m = _s.get('maturity') or {}
+    _l = _s.get('lifecycle') or {}
+    _tech = TECHNICAL_BY_ID.get(_s['id']) or {}
+    _h = HEALTH_BY_ID.get(_s['id']) or {}
+    _metrics = _h.get('metrics') or {}
+    _compare_data.append({
+        'id': _s['id'], 'name': _s['name'], 'kind': _s['kind'],
+        'licence': _s['licensing'].get('spdx_expression') or _s['licensing']['classification'],
+        'organizations': [((ORGANIZATION_BY_ID.get(_o.get('organization_id'), {}) or {}).get('name', _o.get('organization_id'))
+                           + ' (' + ', '.join(_o.get('roles') or []) + ')') for _o in organization_refs(_s)],
+        'maturity': MATURITY_LABELS.get(_m.get('stage', 'not-assessed'), 'Not assessed'),
+        'maturity_status': MATURITY_STATUS_LABELS.get(_m.get('assessment_status', 'not-assessed'), 'Not assessed'),
+        'lifecycle': LIFECYCLE_LABELS.get(_l.get('status', 'unknown'), 'Unknown'),
+        'languages': sorted({t.get('label') or t.get('id') for t in _tech.get('technologies') or [] if t.get('category') == 'language'}),
+        'standards': sorted({x.get('name') for x in _s.get('standards') or [] if x.get('name')}),
+        'blocks': sorted({BLOCKS_BY_ID[i['block_id']]['name'] for i in _s.get('implementations') or [] if i.get('block_id') in BLOCKS_BY_ID}),
+        'health': (_h.get('score'), _h.get('band') or 'not scored'),
+        'security': ('documented' if _metrics.get('has_security') else ('not documented' if _metrics else 'not measured')),
+        'accessibility': ('file present' if _metrics.get('has_accessibility') else ('not present' if _metrics else 'not measured')),
+        'deployment': ((_s.get('migration') or {}).get('operational_deployment_evidence') or 'not recorded'),
+        'limitations': list((_s.get('review') or {}).get('limitations') or []),
+        'homepage': _s['homepage'],
+    })
+software_compare_data = json.dumps(_compare_data, ensure_ascii=False).replace('</', '<\\/')
+software_group_labels = json.dumps({
+    'organizations': {o['id']: o['name'] for o in ORGANIZATIONS['items']},
+    'languages': {value: label for value, label in language_options},
+    'standards': _std_names,
+    'capabilities': _cap_names,
+}, ensure_ascii=False).replace('</', '<\\/')
+software_compare_html = (
+    '<div id="software-compare" hidden>'
+    + section('Compare software',
+              '<p class="small">Select two to four software records with the checkboxes in the catalogue. '
+              'The comparison shows their recorded evidence and unknown values; it does not rank unlike software '
+              'or combine them into a score. A migration library and a clinical repository are not direct substitutes.</p>'
+              '<p class="small" id="software-compare-status" role="status" aria-live="polite"></p>'
+              '<button type="button" class="btn secondary" id="clear-software-compare">Clear comparison</button>'
+              '<div id="software-compare-table"></div>',
+              '', cls='tinted', ident='software-compare-region')
+    + '</div>')
+
 health_checked = sum(1 for h in HEALTH if h['score'] is not None)
 health_sorted = sorted(HEALTH, key=lambda h: (h['score'] is None, -(h['score'] or 0)))
 def health_cell(h):
@@ -1151,8 +1429,8 @@ page('software.html', 'Software catalogue',
 + health_rows + '</tbody></table></div><p id="health-sort-status" class="sr-only" role="status" aria-live="polite"></p>'
 + health_method,'Each record has a Community Health panel: a few community facts that are quick to read from GitHub, such as how many people contribute, how recently, and which community files exist. They are clues, not a verdict. Whether a lively community stands behind a project, with people answering questions, reviewing changes and deciding in the open, takes reading its own channels. A low score can mean missing metadata rather than a struggling project, and no score speaks to clinical suitability or security.',cls='tinted')+section('Open software catalogue',
              callout('<p><strong>Not an endorsement or assessment.</strong> Records combine upstream sources with an OCC review note. An open-source licence does not establish clinical suitability, GovStack compliance or DPG recognition. Unknown values mean the fact was not verified, not that it is absent.</p>', True) +
-             software_filters + grid(software_cards, 'software-catalogue-grid') + archived_html +
-             '<p class="small">' + link('data/software.json', 'Download software records (JSON)') + ' · ' +
+             software_filters + grid(software_cards, 'software-catalogue-grid') + archived_html + software_compare_html + '<script type="application/json" id="software-compare-data">' + software_compare_data + '</script>' + '<script type="application/json" id="software-group-labels">' + software_group_labels + '</script>' +
+             '<p class="small">' + link('organizations.html', 'Organizations and their software') + ' · ' + link('data/software.json', 'Download software records (JSON)') + ' · ' +
              link('data/catalogue.json', 'Consolidated catalogue (JSON)') + '</p>',
              'Filtering is a progressive enhancement; every record is present in the static page. Each project has a stable anchor so building block records can link to it directly.') +
      section('How records are classified',
@@ -1165,6 +1443,74 @@ page('software.html', 'Software catalogue',
              '<p>The catalogue is maintained through GitHub issues and pull requests. Submissions need a name, canonical source, short description, relevant blocks, licensing evidence and known limitations.</p><div class="actions">' +
              btn('https://github.com/mgifford/occ/blob/main/CONTRIBUTING.md', 'Read the contribution guide') +
              btn('https://github.com/mgifford/occ/issues/new/choose', 'Open a submission', True) + '</div>'),
+     True)
+
+
+# Organizations discovered from the canonical software records.
+kind_labels = {'company': 'Company', 'research-centre': 'Research centre', 'foundation': 'Foundation',
+               'community': 'Community', 'government': 'Government', 'other': 'Organization', 'unknown': 'Unknown'}
+org_cards = []
+concentration_rows = []
+for _o in ORGANIZATIONS['items']:
+    _oid = _o['id']
+    _software = [s for s in SOFTWARE if any(ref.get('organization_id') == _oid for ref in organization_refs(s))]
+    from collections import Counter as _Counter
+    _role_counts = _Counter()
+    rows = []
+    for _s in _software:
+        _roles = [r for ref in organization_refs(_s) if ref.get('organization_id') == _oid for r in ref.get('roles') or []]
+        for _r in _roles:
+            _role_counts[_r] += 1
+        rows.append(f'<li>{link("software.html#" + _s["id"], _s["name"])} '
+                    f'<small>({e(", ".join(ORG_ROLE_LABELS.get(r, r) for r in _roles))})</small></li>')
+    _stds = sorted({x.get('name') for _s in _software for x in _s.get('standards') or [] if x.get('name')})
+    _caps = sorted({c.get('label') for _s in _software for c in _s.get('capabilities') or [] if c.get('label')})
+    _langs = sorted({t.get('label') for _s in _software for t in (TECHNICAL_BY_ID.get(_s['id'], {}).get('technologies') or [])
+                     if t.get('category') == 'language'})
+    _evidence = ''.join(
+        f'<li>{link(ev["url"], ev["url"])} <small>observed {e(ev["observed_at"])}'
+        + (f' — {e(ev.get("note", ""))}' if ev.get('note') else '') + '</small></li>'
+        for ev in _o.get('evidence') or [])
+    _limits = ''.join(f'<li>{e(x)}</li>' for x in _o.get('limitations') or [])
+    _roles_summary = ', '.join(f'{ORG_ROLE_LABELS.get(r, r)} ({n})' for r, n in _role_counts.items())
+    org_cards.append(
+        f'<article class="card organization-card" id="{e(_oid)}">'
+        f'<h3>{e(_o["name"])}</h3>'
+        f'<p class="small">{e(kind_labels.get(_o.get("kind"), _o.get("kind", "Unknown")))} · '
+        f'Record review: {e((_o.get("review") or {}).get("status", "pending"))}</p>'
+        f'<p>{e(_o.get("description", ""))}</p>'
+        + (f'<p class="small"><strong>Website:</strong> {link(_o["homepage"], _o["homepage"])}</p>' if _o.get('homepage') else '')
+        + (f'<p class="small"><strong>GitHub organization:</strong> {link(_o["github_org"], _o["github_org"])}</p>' if _o.get('github_org') else '')
+        + (f'<p class="small"><strong>Roles recorded in software records:</strong> {e(_roles_summary)}</p>' if _roles_summary else '')
+        + f'<h4>Software records ({len(_software)})</h4><ul class="candidates">{"".join(rows)}</ul>'
+        + (f'<p class="small"><strong>Shared standards:</strong> {e("; ".join(_stds))}</p>' if _stds else '')
+        + (f'<p class="small"><strong>Languages in Technical Profiles:</strong> {e(", ".join(_langs))}</p>' if _langs else '')
+        + (f'<p class="small"><strong>Capabilities:</strong> {e("; ".join(_caps))}</p>' if _caps else '')
+        + (f'<h4>Evidence for the organization record</h4><ul class="candidates">{_evidence}</ul>' if _evidence else '')
+        + (f'<h4>Limitations</h4><ul class="candidates">{_limits}</ul>' if _limits else '')
+        + '</article>')
+    concentration_rows.append(
+        f'<tr><th scope="row">{link("organizations.html#" + _oid, _o["name"])}</th>'
+        f'<td>{len(_software)}</td><td>{e(", ".join(sorted({r.split(" (")[0] for r in _roles_summary.split(", ")})) if _roles_summary else "not recorded")}</td>'
+        f'<td>{e("; ".join(_stds[:3]) + ("; …" if len(_stds) > 3 else "")) if _stds else "none recorded"}</td></tr>')
+
+page('organizations.html', 'Organizations', 'Organizations associated with OCC software records, with roles, shared standards and evidence.',
+     head('Who develops, maintains and governs the software?',
+          'Organization records separate the GitHub organization, originating developer, current maintainer, sponsor, funder and governing institution. They are roles recorded per software record from public evidence; a shared organization is a concentration consideration, not a claim of shared governance.',
+          'Organizations') +
+     section('Organizations in the catalogue',
+             '<div class="prose"><p>Every organization below is referenced by at least one software record. Roles are recorded on the software record; nothing here is a partnership, endorsement or verified deployment claim. Open the organization anchor for the evidence and limits. The ecosystem concentration findings are in <a href="docs/reviews/ecosystem-concentration.md">the concentration review</a>.</p></div>'
+             + grid(org_cards, 'two'),
+             '', cls='white') +
+     section('Concentration at a glance',
+             '<div class="tablewrap"><table><caption>Organizations with software records in the catalogue</caption>'
+             '<thead><tr><th scope="col">Organization</th><th scope="col">Software records</th><th scope="col">Recorded roles</th><th scope="col">Shared standards (sample)</th></tr></thead><tbody>'
+             + ''.join(concentration_rows) + '</tbody></table></div>'
+             '<p class="small">Several records from one organization are not independent maintenance communities. Community Health scores are per repository and do not offset that concentration.</p>',
+             '', cls='tinted', ident='concentration') +
+     section('How to contribute organization evidence',
+             '<p>Add or correct an organization through the software record that references it: role, evidence URL and observation date. Organization records are <code>pending</code> until an owner reviews them; no record is promoted automatically.</p>',
+             '', cls='white'),
      True)
 
 
@@ -1760,7 +2106,16 @@ data_first_html = section(
     '<h3>Why it can increase choice</h3>' + ul(df['expected_choice_benefits']) +
     '<h3>Limitations</h3>' + ul(df['limitations']) +
     '<h3>Cautions</h3>' + ul(df['cautions']) +
-    f'<p>{link("docs/research/openehr-on-sql.md", "openEHR on SQL research and limits")} · {link("docs/research/healthcare-data-discovery.md", "Data discovery, quality and general infrastructure research")} · {link("demo/migration/README.md", "Synthetic legacy migration experiment")} · {btn("sandbox.html#transition-planner", "Open the transition planner")}</p></div>',
+    '<h3>Deployment contexts for data-first work</h3>'
+    + '<ul class="steps">'
+    + '<li><strong>Application-owned database.</strong> The application keeps its own tables; clinical data is mapped to a contract and validated in place. No CDR is involved yet.</li>'
+    + '<li><strong>Application edge.</strong> Views, scheduled exports or a mapping service expose existing data through the contract without making the database the record of truth.</li>'
+    + '<li><strong>Analytical data lake.</strong> Bronze/silver/gold layers use the contract for quality gates; this is not where clinical work is recorded.</li>'
+    + '</ul>'
+    + '<div class="prose"><p>Clinical modelling can start before a repository decision: an institution can agree shared archetypes and templates, compile contracts, map and validate data, and export selected information to an openEHR repository when appropriate. '
+    + 'This can benefit organisations that do not immediately operate a CDR. Two cautions remain: a relational projection is not a complete openEHR clinical data repository (versioning, audit, access control and repository APIs are absent or assigned elsewhere), and contract validation plus export is not proven lossless migration. '
+    + 'The shared source of truth for shared care stays with a conforming record; do not treat a validated dataset or data lake as that record.</p></div>'
+    + f'<p>{link("docs/research/openehr-on-sql.md", "openEHR on SQL research and limits")} · {link("docs/research/healthcare-data-discovery.md", "Data discovery, quality and general infrastructure research")} · {link("demo/migration/README.md", "Synthetic legacy migration experiment")} · {btn("sandbox.html#transition-planner", "Open the transition planner")}</p></div>',
     'Data-first work can improve information before an application decision. It is not always cheaper, safer or more appropriate than application-first migration.',
     cls='tinted', ident='data-first')
 

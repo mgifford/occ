@@ -23,6 +23,7 @@ except ImportError:
 TARGETS = [
     ('schemas/block.schema.json', 'data/blocks.json', 'items'),
     ('schemas/software.schema.json', 'data/software.json', 'items'),
+    ('schemas/organization.schema.json', 'data/organizations.json', 'document'),
     ('schemas/assessment.schema.json', 'data/assessments.json', 'items'),
     ('schemas/requirement.schema.json', 'data/requirements.json', 'items'),
     ('schemas/research.schema.json', 'data/research.json', 'items'),

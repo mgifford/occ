@@ -452,6 +452,252 @@
           }
         }
       }
+    },
+    "aliases": {
+      "type": "array",
+      "description": "Alternative names or acronyms users may search for (for example ITS-SQL or ehrsql).",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      }
+    },
+    "maturity": {
+      "type": "object",
+      "description": "Evidence-based maturity classification from docs/software/maturity-pathway.md. It is a classification, not a score, ranking, clinical assurance or procurement approval.",
+      "required": [
+        "stage",
+        "assessment_status",
+        "assessed_at",
+        "methodology_version",
+        "rationale",
+        "evidence_ids",
+        "limitations",
+        "advancement_opportunities"
+      ],
+      "properties": {
+        "stage": {
+          "enum": [
+            "not-assessed",
+            "individual-experimentation",
+            "organizational-experimentation",
+            "developing-shared-software",
+            "established-production-software",
+            "sustainable-shared-infrastructure"
+          ]
+        },
+        "assessment_status": {
+          "enum": [
+            "not-assessed",
+            "insufficient-evidence",
+            "provisional",
+            "reviewed",
+            "stale"
+          ]
+        },
+        "assessed_at": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "format": "date"
+        },
+        "methodology_version": {
+          "type": "string"
+        },
+        "rationale": {
+          "type": "string"
+        },
+        "evidence_ids": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "limitations": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "advancement_opportunities": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "advancement_criteria": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "dimensions": {
+          "type": "object",
+          "description": "Optional separate evidence dimensions. Never combine into a composite score.",
+          "additionalProperties": {
+            "type": "object",
+            "required": [
+              "status"
+            ],
+            "properties": {
+              "status": {
+                "enum": [
+                  "not-assessed",
+                  "insufficient-evidence",
+                  "verified-absent",
+                  "provisional",
+                  "reviewed",
+                  "stale"
+                ]
+              },
+              "evidence_ids": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              },
+              "note": {
+                "type": "string"
+              }
+            }
+          }
+        }
+      }
+    },
+    "lifecycle": {
+      "type": "object",
+      "description": "Lifecycle state, separate from maturity and Community Health.",
+      "required": [
+        "status"
+      ],
+      "properties": {
+        "status": {
+          "enum": [
+            "active",
+            "maintenance-mode",
+            "dormant",
+            "discontinued",
+            "archived",
+            "superseded",
+            "unknown"
+          ]
+        },
+        "assessed_at": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "format": "date"
+        },
+        "evidence_ids": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "limitations": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "organizations": {
+      "type": "array",
+      "description": "Stable references to data/organizations.json with the role this organization plays for the software.",
+      "items": {
+        "type": "object",
+        "required": [
+          "organization_id",
+          "roles"
+        ],
+        "properties": {
+          "organization_id": {
+            "type": "string",
+            "pattern": "^[a-z0-9][a-z0-9-]*$"
+          },
+          "roles": {
+            "type": "array",
+            "minItems": 1,
+            "items": {
+              "enum": [
+                "originator",
+                "maintainer",
+                "governor",
+                "sponsor",
+                "funder",
+                "copyright-holder",
+                "participant",
+                "distributor"
+              ]
+            }
+          },
+          "evidence_ids": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "observed_at": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "date"
+          },
+          "note": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "related_software": {
+      "type": "array",
+      "description": "Explicit or inferred relationships to other software records. Always label the basis; a shared language or organization is not a verified integration.",
+      "items": {
+        "type": "object",
+        "required": [
+          "software_id",
+          "relationship",
+          "basis"
+        ],
+        "properties": {
+          "software_id": {
+            "type": "string",
+            "pattern": "^[a-z0-9][a-z0-9-]*$"
+          },
+          "relationship": {
+            "enum": [
+              "candidate-alternative-to",
+              "integrates-with",
+              "tested-with",
+              "depends-on",
+              "shares-capability-with",
+              "transforms-to",
+              "derived-from",
+              "supersedes",
+              "complements",
+              "shares-standard"
+            ]
+          },
+          "basis": {
+            "enum": [
+              "explicit",
+              "inferred"
+            ]
+          },
+          "note": {
+            "type": "string"
+          },
+          "evidence_ids": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        }
+      }
     }
   }
 }

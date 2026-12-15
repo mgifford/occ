@@ -20,6 +20,8 @@ const FIELD_WEIGHTS = {
   deliverable: 1.5, proof: 1.5, verification: 1.5, why_occ_specific: 1.5, contract: 1.5,
   quantitative: 1.5, occ_relevance: 1.8, geography: 1.2, authors: 1, organization: 1, capabilities: 2.5, external_registries: 1.3,
   id: 1.5, block_id: 1.5, priority: 1, status: 1, review_status: 1,
+  aliases: 3, organizations: 2, languages: 1.8, frameworks: 1.5, maturity: 1.5, lifecycle: 1,
+  blocks: 1.5, migration_patterns: 1.2,
 };
 const NOISE = new Set(['the','a','an','and','or','of','to','in','on','for','with','by','is','are','be','from','as','at','that','this','it','its','can','how','why','what','when','which','who','do','does','not','no','into','about','across','after','before','between','than','then','their','they','we','you','your','our']);
 
@@ -135,6 +137,22 @@ export function createSearchEngine(bundle) {
   const avgLength = docs.length ? totalLength / docs.length : 1;
   const N = docs.length || 1;
 
+  const FILTER_FIELDS = { organization: 'organizations', language: 'languages', standard: 'standards',
+    block: 'blocks', maturity: 'maturity', lifecycle: 'lifecycle', capability: 'capabilities' };
+
+  function matchesFilters(doc, filters) {
+    if (!filters) return true;
+    for (const [key, value] of Object.entries(filters)) {
+      if (!value) continue;
+      const field = doc._fields[FILTER_FIELDS[key] || key];
+      if (!field) return false;
+      const wanted = normalize(value).split(' ').filter(Boolean).map(stem);
+      if (!wanted.length) continue;
+      if (!wanted.every(t => field.tokens.includes(t))) return false;
+    }
+    return true;
+  }
+
   function rankedSearch(query, options = {}) {
     const q = expandQuery(query, vocabulary, acronyms);
     if (!q.normalized) return [];
@@ -143,6 +161,7 @@ export function createSearchEngine(bundle) {
     const results = [];
     for (const d of docs) {
       if (kinds && !kinds.includes(d.collection)) continue;
+      if (!matchesFilters(d, options.filters)) continue;
       let score = 0;
       const matchedTerms = new Set();
       const matchedFields = new Set();
@@ -200,6 +219,7 @@ export function createSearchEngine(bundle) {
           matched_terms: [...matchedTerms].sort(),
           matched_fields: [...matchedFields].sort(),
           expanded_concepts: q.concepts,
+          filters: options.filters || {},
         },
       });
     }

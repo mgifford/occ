@@ -40,7 +40,7 @@ git show bb1d8a4:workers/occ-mcp/src/index.js | grep -c "name: '"
 - server identity (`occ-knowledge`, version `0.4.0`) and protocol version (`2025-06-18`);
 - the 20 tools: names, titles, descriptions, read-only annotations, input schemas and the `search`
   output schema;
-- the 16 `occ://` resources: URI, name, description, and the data path each reads;
+- the 17 `occ://` resources: URI, name, description, and the data path each reads;
 - research provenance fields (`retrieval`, `verified_at`, `review_status`, `review_note`, `reviewed_by`
   and `assisted_by`) and the publication gate that withholds quantitative fields until a record is
   `reviewed`;
@@ -83,7 +83,7 @@ node tools/mcp_card.mjs           # write
 node tools/mcp_card.mjs --check   # fail when stale (CI)
 ```
 
-The card now also lists the 16 resources and the protocol version, which the previous hand-written
+The card now also lists the 17 resources and the protocol version, which the previous hand-written
 card omitted while claiming `resources: true`.
 
 ## 4. Tests
@@ -101,7 +101,7 @@ same on-disk data, then deep-compares:
 - the card against the served tools and resources;
 - batch equivalence.
 
-It passes: 20 tools, 16 resources, 37 calls, 8 check groups. `workers/occ-mcp/test.mjs` and
+It passes: 20 tools, 17 resources, 37 calls, 8 check groups. `workers/occ-mcp/test.mjs` and
 `tests/knowledge/search_test.mjs` still pass unchanged, and CI runs all three plus the card check and
 the layered evaluation set.
 
@@ -115,7 +115,7 @@ published the current one.
 
 A warning is not a pass. At the time of writing there are none: the work merged as PR #116, Pages
 published the regenerated card, and the live check passed with no warnings — the published card, the
-repository card and the live server agree on version, the 20 tools and the 16 resources. The Worker's
+repository card and the live server agree on version, the 20 tools and the 17 resources. The Worker's
 deploy step was skipped for lack of credentials, so it still runs the pre-change source; the refactor
 preserved behaviour, so that is a source-level lag, not a capability gap. The dated record is in
 [`deployment-history.md`](deployment-history.md).
