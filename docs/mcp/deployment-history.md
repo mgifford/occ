@@ -131,24 +131,21 @@ Live check passed.
 After the redeploy, re-run the check. Both warnings should disappear; then change that `warn` to
 `expect` in `tools/check_live.py` so a regression fails.
 
-### Transition extension (2026-12-15)
+### Transition extension and unknown-id fix deployed (2026-12-15)
 
-The transition work adds `get_transition` and `occ://transitions` to the shared service and the
-generated card: 20 tools and 16 resources. Observed on the merged tree before any redeploy:
+The transition work added `get_transition` and `occ://transitions` to the shared service and the
+generated card: 20 tools and 16 resources. Between the merge and the redeploy the card was ahead of
+the live Worker, which still served 19 tools and 15 resources and the pre-fix unknown-id behaviour;
+`check_live.py` failed in that state. The Worker was then deployed locally with Wrangler OAuth on
+2026-12-15 (the CI deploy step skips without Cloudflare secrets; the first attempts hit the
+Cloudflare deployments API error 10013 and a retry succeeded). Observed afterwards:
 
 ```text
-Worker occ-knowledge 0.3.0 · 19 tools · 15 resources
-Live check FAILED:
- - expected 20 tools, got 19
- - tool names differ from the card: missing ['get_transition'], extra []
- - expected 16 resources, got 15
- - resource URIs differ from the card: missing ['occ://transitions'], extra []
+Worker occ-knowledge 0.3.0 · 20 tools · 16 resources · fingerprint d61656735fb9
+Live check passed.
 ```
 
-The published card (Pages) advertises the tool and resource as soon as this change merges. The Worker
-keeps serving 19 tools and 15 resources, and the earlier unknown-id warnings remain, until
-`npx wrangler deploy` runs with Cloudflare credentials; the deploy workflow skips the deploy step
-without them. `check_live.py` fails until then.
+The two unknown-id checks in `tools/check_live.py` are now `expect()` rather than warnings.
 
 ## Preserved historical facts
 
