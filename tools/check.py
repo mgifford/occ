@@ -130,5 +130,24 @@ for name in ('search-index.json', 'summary.json', 'journeys.json', 'research.jso
              'requirements.json', 'gaps.json', 'software.json', 'related.json', 'openapi.json', 'tools.json'):
     assert (ROOT/'api'/name).exists(), name
 assert len(json.loads((ROOT/'api/search-index.json').read_text())['documents']) == len(docs)
+# Generated research output must preserve provenance and uncertainty. In particular, quantitative
+# fields stay out of public generated output until a record is reviewed, while review notes and
+# limitations remain available.
+_research_source = {r['id']: r for r in json.loads((ROOT/'data/research.json').read_text())['items']}
+_api_research = {d['key']: d for d in json.loads((ROOT/'api/research.json').read_text())['items']}
+_index_research = {d['key']: d for d in json.loads((ROOT/'api/search-index.json').read_text())['documents']
+                   if d.get('collection') == 'research'}
+assert set(_research_source) == set(_api_research) == set(_index_research), 'research generated output is incomplete'
+for _rid, _record in _research_source.items():
+    for _generated in (_api_research[_rid], _index_research[_rid]):
+        assert _generated.get('review_status') == _record.get('review_status'), _rid
+        assert _generated.get('retrieval') == _record.get('retrieval'), _rid
+        assert _generated.get('verified_at') == _record.get('verified_at'), _rid
+        assert _generated.get('source_url') == _record.get('url'), _rid
+        assert _generated['fields'].get('limitations'), _rid
+        assert _generated['fields'].get('counterevidence'), _rid
+        assert _generated['fields'].get('review_note'), _rid
+        if _record.get('review_status') != 'reviewed':
+            assert 'quantitative' not in _generated['fields'], (_rid, 'quantitative leaked into generated output')
 
 print(f'{len(pages)} pages checked; {len(ids)} unique capabilities; {len(gaps["items"])} linked gaps; {len(art)} illustrations in {len(used_list)} placements; {len(svg_assets)} SVG assets themed. All local targets resolve.')

@@ -70,6 +70,15 @@ Roles are not honorary titles. A reviewer who did not review a change is not nam
 6. Say who drafted the record: a person, or the tool, model and role in `assisted_by`.
 7. Set `reviewed` last, with `reviewed_by`, a date and one line on what was checked in `review_note`.
 
+`retrieval` records how much of the source was accessed. `verified_at` is the date of the documented
+source verification activity. `review_status` records OCC's approval of the interpretation, not the
+quality of the source. Source retrieval does not establish research quality; reading a paper does not
+establish clinical validity; citation validation does not establish claim accuracy; AI-assisted review
+is not independent human approval; and a successful CI run is not clinical assurance. Do not populate
+`reviewed_by` without the reviewer's authorization and do not promote a record automatically. See
+`docs/data-format.md` for the full field meanings. Migration and software-research guidance is in
+`docs/research/migration-research-guidance.md`.
+
 ## Disagreement
 
 - Alternatives belong in the ADR or proposal, including the option not chosen.

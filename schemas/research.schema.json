@@ -30,6 +30,7 @@
     "review_note": {"type": ["string", "null"]},
     "retrieval": {"enum": ["read", "abstract-only", "blocked", "not-attempted"]},
     "verified_at": {"type": ["string", "null"], "format": "date"},
+    "updated": {"type": ["string", "null"], "format": "date"},
     "assisted_by": {
       "type": "array",
       "items": {

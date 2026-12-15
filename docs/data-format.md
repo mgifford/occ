@@ -59,17 +59,42 @@ specification is insufficient.
 ## Research records
 
 One record, one source. A record cites a paper, report or standard, not several; split further sources
-into their own records and ids. Every record carries `retrieval` (`read`, `abstract-only`, `blocked` or
-`not-attempted`), a nullable `verified_at` (the date the source was actually read), `review_note` (what
-was checked) and `assisted_by` (`tool`, `model`, `role`, `at`) when a model drafted or changed it.
-`doi`, `pmid` and `pmcid` are filled only from the source or an identifier lookup. Schema:
-[`schemas/research.schema.json`](../schemas/research.schema.json).
+into their own records and ids. `doi`, `pmid` and `pmcid` are filled only from the source or an
+identifier lookup. Schema: [`schemas/research.schema.json`](../schemas/research.schema.json).
+
+### Provenance semantics
+
+| Field | Intended meaning |
+| --- | --- |
+| `retrieval` | Extent to which the source was accessed: `read`, `abstract-only`, `blocked` or `not-attempted`. |
+| `verified_at` | Date of the documented source verification activity (which may be an abstract or full-text read). Null when no verification was completed. |
+| `review_status` | Status of OCC's approval of the research interpretation: `proposed` or `reviewed`. |
+| `reviewed_by` | Accountable reviewer where applicable. Do not populate with a human identity without that person's authorization. |
+| `review_note` | Scope, limitations and results of verification, including access routes and what was not checked. |
+| `assisted_by` | Recorded AI or other assistance (`tool`, `model`, `role`, `at`). |
+| `updated` | Optional date of a later revision to the same source, kept separate from the original `published` date. |
+| `published` | Original publication date or year; `unknown` is permitted when the source could not be read. |
+
+Explicit boundaries:
+
+- Source retrieval does not establish research quality.
+- Reading a paper does not establish clinical validity.
+- Citation validation does not establish claim accuracy.
+- AI-assisted source review does not constitute independent human approval.
+- A successful CI run does not constitute clinical assurance.
+- A proposed research record may contain accurate findings without being formally approved.
 
 Reviewers follow the same seven steps as [`GOVERNANCE.md`](../GOVERNANCE.md): one source per record;
 start from the identifier; check findings and figures against the source; record a blocked page without
 a verified date; leave unknown details empty; disclose who drafted it; and set `reviewed` last with a
-name, a date and one line on what was checked. Figures are published only for `reviewed` records;
-`tools/build.py` drops them from the HTML and the API for everything else.
+name, a date and one line on what was checked. Do not automatically promote records from `proposed` to
+`reviewed`.
+
+Figures are published only for `reviewed` records; `tools/build.py` and `tools/knowledge.py` drop
+`quantitative` from the HTML and API for everything else. `review_note` stays visible so readers can see
+what was checked; do not put figures in a review note for a proposed record. The research card displays
+source access, interpretation review and verification dates as distinct labels. The provenance labels
+on `assurance.html` explain what those labels do and do not establish.
 
 `tools/check_citations.py` compares recorded titles, first authors, journals, years and DOIs with
 PubMed/PMC and Crossref. It runs by hand, never during the build, reports mismatches and changes nothing:
@@ -77,6 +102,35 @@ PubMed/PMC and Crossref. It runs by hand, never during the build, reports mismat
 ```zsh
 python3 tools/check_citations.py
 ```
+
+`tools/validate_catalogue.py` validates research ids, source identifiers, retrieval/date consistency,
+required notes, reviewer fields, DOI/PMID/PMCID formats, publication-date shape and cross-references.
+It also prints non-failing advisories for heuristics such as wording that suggests more than the one
+cited source, figures recorded for an unread source, or potentially overconfident causal language.
+Advisory warnings are prompts for human review, not proof of a research error. Schema validation and
+interpretive review remain separate.
+
+## Migration and software research
+
+Forthcoming investigations into Medblocks, openEHR on SQL, openFHIR, Strangler Fig, data-first
+modernization and institutional transition follow [`docs/research/migration-research-guidance.md`](research/migration-research-guidance.md).
+The guide maps claim types to required evidence and records the cautions for openEHR on SQL and
+similar approaches. It reuses the existing research schema, software records and assurance tiers.
+
+### Validation boundaries
+
+| Validation activity | Can establish | Cannot establish |
+| --- | --- | --- |
+| Schema validation | Structural consistency | Research accuracy |
+| Citation metadata check | Publication identity | Support for individual claims |
+| Link checking | URL accessibility or resolution | Publication quality |
+| Source comparison | Whether a statement is supported by accessible text | Independent clinical validity |
+| Human review | Accountable interpretation | Universal applicability |
+| Clinical evaluation | Suitability within an evaluated context | Suitability in every healthcare setting |
+
+Automated checks and advisory warnings are separated from interpretive review. Heuristics such as
+multiple-source wording, causal language or figures recorded for an unread source are prompts for a
+person to check, not proof of a research error. No mandatory external AI service is used in validation.
 
 ## Evidence model
 

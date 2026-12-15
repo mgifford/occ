@@ -23,9 +23,117 @@ KINDS = {'clinical-data-repository', 'fhir-server', 'terminology-service', 'iden
          'clinical-modelling-asset', 'specification-resource'}
 ID = re.compile(r'^[a-z0-9][a-z0-9-]*$')
 URL = re.compile(r'^https?://')
+DOI = re.compile(r'^10\.[0-9]{4,9}/\S+$')
+DATE_OR_YEAR = re.compile(r'^(?:[0-9]{4}|[0-9]{4}-[0-9]{2}|[0-9]{4}-[0-9]{2}-[0-9]{2})$')
+DATE_ONLY = re.compile(r'^[0-9]{4}-[0-9]{2}-[0-9]{2}$')
+PERCENT_CLAIM = re.compile(r'\b[0-9]+(?:\.[0-9]+)?\s*(?:%|percent\b|percentage points?\b)', re.I)
+MULTI_SOURCE_METHODOLOGY = re.compile(r'\b(international standard|multiple sources|several (?:studies|papers|sources)|combined (?:records|studies)|policy framework[^.]*\breview\b)\b', re.I)
+CAUSAL_LANGUAGE = re.compile(r'\b(proves?|proven|guarantees?|always|never|eliminates?|causes?|caused by|leads? to|cures?)\b', re.I)
 
 def load(name):
     return json.loads((ROOT/'data'/name).read_text())
+
+
+def validate_research_records(research, block_ids, req_ids, gap_ids):
+    """Validate research provenance and source references.
+
+    Returns (errors, warnings). Warnings are advisory heuristics, not proof of a
+    research error. Schema validation remains separate in validate_schemas.py.
+    """
+    errors, warnings = [], []
+    research_ids = set()
+    seen = {'url': {}, 'doi': {}, 'pmid': {}, 'pmcid': {}}
+    for r in research:
+        rid = r.get('id')
+        if not ID.match(str(rid or '')):
+            errors.append(f'research id invalid: {rid!r}')
+        if rid in research_ids:
+            errors.append(f'duplicate research id: {rid}')
+        research_ids.add(rid)
+        for key in ('title','authors','organization','methodology','geography','published','url','review_status'):
+            if not r.get(key): errors.append(f'research {rid}: missing {key}')
+        if not r.get('findings'): errors.append(f'research {rid}: missing findings')
+        if not r.get('limitations'): errors.append(f'research {rid}: missing limitations')
+        if not r.get('counterevidence'): errors.append(f'research {rid}: missing counterevidence or qualification')
+        if not r.get('occ_relevance'): errors.append(f'research {rid}: missing occ_relevance')
+        if not r.get('review_note'): errors.append(f'research {rid}: missing review_note')
+        if r.get('review_status') not in RESEARCH_REVIEW:
+            errors.append(f'research {rid}: bad review_status')
+        retrieval = r.get('retrieval')
+        if retrieval not in RETRIEVAL:
+            errors.append(f'research {rid}: bad or missing retrieval {retrieval!r}')
+        if retrieval == 'blocked' and r.get('verified_at'):
+            errors.append(f'research {rid}: a blocked source cannot have verified_at')
+        if retrieval in ('read','abstract-only') and not r.get('verified_at'):
+            errors.append(f'research {rid}: a {retrieval} source needs verified_at')
+        if retrieval == 'not-attempted' and r.get('verified_at'):
+            errors.append(f'research {rid}: not-attempted source cannot have verified_at')
+        if r.get('verified_at') and not DATE_ONLY.match(str(r.get('verified_at'))):
+            errors.append(f'research {rid}: verified_at is not an ISO date')
+        if r.get('published') and r.get('published') != 'unknown' and not DATE_OR_YEAR.match(str(r.get('published'))):
+            errors.append(f'research {rid}: published is not a year/date or unknown: {r.get("published")!r}')
+        if r.get('updated'):
+            if not DATE_ONLY.match(str(r.get('updated'))):
+                errors.append(f'research {rid}: updated is not an ISO date')
+            elif DATE_ONLY.match(str(r.get('published', ''))) and str(r.get('updated')) < str(r.get('published')):
+                errors.append(f'research {rid}: updated date precedes published date')
+        if r.get('doi') and not DOI.match(str(r.get('doi'))):
+            errors.append(f'research {rid}: bad doi {r.get("doi")!r}')
+        if r.get('pmid') and not re.match(r'^[0-9]+$', str(r['pmid'])):
+            errors.append(f'research {rid}: bad pmid')
+        if r.get('pmcid') and not re.match(r'^PMC[0-9]+$', str(r['pmcid'])):
+            errors.append(f'research {rid}: bad pmcid')
+        if not URL.match(str(r.get('url',''))):
+            errors.append(f'research {rid}: url invalid')
+        for source_key in ('url','doi','pmid','pmcid'):
+            value = r.get(source_key)
+            if not value:
+                continue
+            normal = str(value).lower() if source_key == 'doi' else str(value)
+            if normal in seen[source_key]:
+                errors.append(f'research {rid}: duplicate {source_key} also used by {seen[source_key][normal]}')
+            else:
+                seen[source_key][normal] = rid
+        if r.get('review_status') == 'reviewed':
+            if not r.get('reviewed_by'):
+                errors.append(f'research {rid}: reviewed without reviewed_by')
+            if not r.get('review_note'):
+                errors.append(f'research {rid}: reviewed without review_note')
+            if not any(r.get(k) for k in ('doi','pmid','pmcid')):
+                errors.append(f'research {rid}: reviewed without an identifier')
+            if retrieval in ('blocked','not-attempted'):
+                errors.append(f'research {rid}: reviewed record cannot have an unread source ({retrieval})')
+        if r.get('review_status') == 'proposed' and r.get('reviewed_by'):
+            warnings.append(f'research {rid}: reviewed_by is populated on a proposed record; check status')
+        for entry in r.get('assisted_by') or []:
+            for field in ('tool','model','role','at'):
+                if not entry.get(field): errors.append(f'research {rid}: assisted_by missing {field}')
+            if entry.get('at') and not DATE_ONLY.match(str(entry.get('at'))):
+                errors.append(f'research {rid}: assisted_by date is not an ISO date')
+        if r.get('review_status') != 'reviewed' and PERCENT_CLAIM.search(str(r.get('review_note',''))):
+            errors.append(f'research {rid}: review_note contains a percentage claim while the record is not reviewed; remove figures from notes before publication')
+        if retrieval in ('blocked','not-attempted'):
+            if r.get('findings'):
+                warnings.append(f'research {rid}: findings are recorded for an unread source ({retrieval})')
+            if r.get('counterevidence'):
+                warnings.append(f'research {rid}: counterevidence is recorded for an unread source ({retrieval})')
+            if r.get('quantitative'):
+                warnings.append(f'research {rid}: quantitative claims are recorded for an unread source ({retrieval})')
+        if r.get('published') == 'unknown' and retrieval in ('read','abstract-only'):
+            warnings.append(f'research {rid}: publication date is unknown although the source was accessed')
+        if MULTI_SOURCE_METHODOLOGY.search(str(r.get('methodology',''))):
+            warnings.append(f'research {rid}: methodology may describe more than the single cited source; verify against the source')
+        for field_name in ('findings','counterevidence','occ_relevance'):
+            for text in r.get(field_name) or []:
+                if CAUSAL_LANGUAGE.search(str(text)):
+                    warnings.append(f'research {rid}: {field_name} has potentially overconfident causal language: {text!r}')
+        for b in r.get('blocks', []):
+            if b not in block_ids: errors.append(f'research {rid}: block missing {b}')
+        for req in r.get('requirements', []):
+            if req not in req_ids: errors.append(f'research {rid}: requirement missing {req}')
+        for gid in r.get('gaps', []):
+            if gid not in gap_ids: errors.append(f'research {rid}: gap missing {gid}')
+    return errors, warnings
 
 def validate():
     errors = []
@@ -262,46 +370,9 @@ def validate():
             if pillar not in ohs_pillars: errors.append(f'ohs {sid}: unknown pillar {pillar}')
 
     research = load('research.json').get('items', [])
-    research_ids = set()
     gap_ids = {g['id'] for g in gaps.get('items', [])}
-    for r in research:
-        if not ID.match(r.get('id','')):
-            errors.append(f'research id invalid: {r.get("id")!r}')
-        if r.get('id') in research_ids:
-            errors.append(f'duplicate research id: {r["id"]}')
-        research_ids.add(r.get('id'))
-        for key in ('title','authors','organization','methodology','geography','review_status'):
-            if not r.get(key): errors.append(f'research {r.get("id")}: missing {key}')
-        if r.get('review_status') not in RESEARCH_REVIEW:
-            errors.append(f'research {r["id"]}: bad review_status')
-        retrieval = r.get('retrieval')
-        if retrieval not in RETRIEVAL:
-            errors.append(f'research {r["id"]}: bad or missing retrieval {retrieval!r}')
-        if retrieval == 'blocked' and r.get('verified_at'):
-            errors.append(f'research {r["id"]}: a blocked source cannot have verified_at')
-        if retrieval in ('read', 'abstract-only') and not r.get('verified_at'):
-            errors.append(f'research {r["id"]}: a {retrieval} source needs verified_at')
-        if retrieval == 'not-attempted' and r.get('verified_at'):
-            errors.append(f'research {r["id"]}: not-attempted source cannot have verified_at')
-        if r.get('review_status') == 'reviewed':
-            if not r.get('reviewed_by'):
-                errors.append(f'research {r["id"]}: reviewed without reviewed_by')
-            if not r.get('review_note'):
-                errors.append(f'research {r["id"]}: reviewed without review_note')
-            if not any(r.get(k) for k in ('doi', 'pmid', 'pmcid')):
-                errors.append(f'research {r["id"]}: reviewed without an identifier')
-        if r.get('pmid') and not re.match(r'^[0-9]+$', str(r['pmid'])):
-            errors.append(f'research {r["id"]}: bad pmid')
-        if r.get('pmcid') and not re.match(r'^PMC[0-9]+$', str(r['pmcid'])):
-            errors.append(f'research {r["id"]}: bad pmcid')
-        if not URL.match(r.get('url','')):
-            errors.append(f'research {r.get("id")}: url invalid')
-        for b in r.get('blocks', []):
-            if b not in block_ids: errors.append(f'research {r["id"]}: block missing {b}')
-        for rid in r.get('requirements', []):
-            if rid not in req_ids: errors.append(f'research {r["id"]}: requirement missing {rid}')
-        for gid in r.get('gaps', []):
-            if gid not in gap_ids: errors.append(f'research {r["id"]}: gap missing {gid}')
+    research_errors, research_warnings = validate_research_records(research, block_ids, req_ids, gap_ids)
+    errors.extend(research_errors)
 
     exported = load('catalogue.json')
     if [b['id'] for b in exported.get('blocks', [])] != [b['id'] for b in blocks]:
@@ -322,6 +393,10 @@ def validate():
         for e in errors: print(' -', e)
         return False
     print(f'Catalogue valid: {len(blocks)} blocks (14 GovStack), {len(who)} WHO components, {len(software)} software records, {len(assessments.get("items", []))} assessments.')
+    if research_warnings:
+        print(f'Research advisories ({len(research_warnings)}; non-failing):')
+        for warning in research_warnings:
+            print(' -', warning)
     return True
 
 if __name__ == '__main__':

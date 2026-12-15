@@ -82,7 +82,7 @@ JSON:
 - [Software catalogue redesign](docs/software/catalogue-redesign.md): Reusable Community Health and capability components with before/after evidence.
 - [Assessment starter review](docs/reviews/assessment-starter-review.md): Readiness, gaps and acceptance evidence for five proposed tests.
 - [Lessons learned](docs/reviews/lessons-learned.md): December 2026 retrospective and cleanup status.
-- [Current handover](docs/handover/2026-12-07.md): Delivered state, open work and next actions.
+- [Current handover](docs/handover/2026-12-15-research.md): Research provenance, interpretation, validation and remaining review.
 - [Software capabilities](docs/software/capabilities.md): Evidence-backed functions, separate from building-block fit and Community Health.
 - [Software API](https://mgifford.github.io/occ/api/software.json): Full software records, including capabilities.
 - [GovStack compliance evidence](docs/software/govstack-compliance.md): Diia.engine candidate fit-gap, limits and external-assessment metadata.
@@ -108,6 +108,7 @@ JSON:
 - [AI ecosystem fit](docs/research/ai-ecosystem-fit.md): OHS, AI Commons, Calibrate, Isaree and Indigenous AI Commons; role, limits and red lines.
 - [Clinically led design](docs/research/clinically-led-design.md): Why recording meaning determines safe reuse, and what a national public-health strategy needs.
 - [Patient experience evidence](docs/research/patient-experience.md): Sourced findings with context and limits.
+- [Migration research guidance](docs/research/migration-research-guidance.md): Claim types, required evidence and cautions for openEHR on SQL, Medblocks, openFHIR and Strangler Fig.
 - [Change plan template](docs/adoption/change-plan-template.md): Readiness, stakeholders, transition, fallback and adoption metrics for one pathway.
 - [Dark mode ADR](docs/adr/0005-dark-mode.md) and [multilingual ADR](docs/adr/0006-multilingual.md): Theme and locale strategy, including SVG theming and reviewed translation.
 - [Procurement guidance](docs/procurement/guidance.md): Requirements, evidence, contract clauses and an open-contracting reference section.

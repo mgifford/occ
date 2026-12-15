@@ -60,7 +60,7 @@
     {
       "name": "get_evidence",
       "title": "Get evidence records",
-      "description": "Get research evidence for a record or id, preserving findings, limitations, counterevidence, review status and source identifiers."
+      "description": "Get research evidence for a record or id, preserving findings, limitations, counterevidence, source access, verification date, review status, review notes and source identifiers."
     },
     {
       "name": "list_requirements",
@@ -75,7 +75,7 @@
     {
       "name": "get_research",
       "title": "Get research record",
-      "description": "Get one or all patient-experience research records, including limits and review status. Prefer get_evidence when following relationships."
+      "description": "Get one or all patient-experience research records, including limits, source access, verification dates and review status. Prefer get_evidence when following relationships."
     },
     {
       "name": "get_health",
