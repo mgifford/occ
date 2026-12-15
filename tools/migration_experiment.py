@@ -409,8 +409,6 @@ def run_experiment(write=True):
             'clinical_review_status': 'not-performed',
             'tool_and_dependency_versions': {
                 'experiment_script': TRANSFORMATION_VERSION,
-                'python': platform.python_version(),
-                'sqlite': sqlite3.sqlite_version,
                 'contract': contract['contract_version'],
                 'template': contract['template_version'],
             },
