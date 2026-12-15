@@ -183,6 +183,84 @@ for (const name of PAGES) {
   await page.close();
 }
 
+// Software discovery interactions: combined facets, grouping, compact view, aliases,
+// shareable URL state, browser Back/Forward, empty state and comparison.
+const discovery = { ok: false, errors: [] };
+{
+  const page = await context.newPage();
+  page.on('pageerror', e => discovery.errors.push(`pageerror: ${e.message}`));
+  await page.goto(`${BASE}/software.html`, { waitUntil: 'load' });
+  await page.waitForTimeout(200);
+  const visible = () => page.locator('.software-card:visible').count();
+  const param = name => page.evaluate(n => new URL(location.href).searchParams.get(n), name);
+  discovery.initial = await visible();
+  discovery.compareLabelsVisible = await page.locator('.compare-check').first().isVisible();
+  await page.selectOption('#maturity-filter', 'Organizational experimentation');
+  await page.waitForTimeout(120);
+  discovery.maturityCount = await visible();
+  discovery.maturityUrl = await param('maturity');
+  await page.selectOption('#organization-filter', 'crs4');
+  await page.waitForTimeout(120);
+  discovery.combinedCount = await visible();
+  discovery.combinedIds = await page.locator('.software-card:visible').evaluateAll(els => els.map(e => e.id).sort());
+  await page.selectOption('#software-view', 'compact');
+  await page.waitForTimeout(120);
+  discovery.view = await page.locator('.software-catalogue-grid').first().getAttribute('data-view');
+  discovery.compactSummaryHidden = !(await page.locator('.software-card:visible .software-summary').first().isVisible().catch(() => false));
+  await page.goBack();
+  await page.waitForTimeout(200);
+  discovery.backOrg = await page.inputValue('#organization-filter');
+  discovery.backCount = await visible();
+  await page.goForward();
+  await page.waitForTimeout(200);
+  discovery.forwardCount = await visible();
+  await page.click('#clear-software-filters');
+  await page.waitForTimeout(120);
+  discovery.clearedCount = await visible();
+  discovery.clearedUrl = page.url();
+  await page.selectOption('#group-software', 'maturity');
+  await page.waitForTimeout(120);
+  discovery.groupHeadings = await page.locator('.software-group-heading').allTextContents();
+  await page.fill('#search-software', 'ITS-SQL');
+  await page.waitForTimeout(150);
+  discovery.aliasIds = await page.locator('.software-card:visible').evaluateAll(els => els.map(e => e.id));
+  await page.fill('#search-software', '');
+  await page.selectOption('#group-software', '');
+  await page.waitForTimeout(120);
+  await page.check('[data-compare-id="ferroehr"]');
+  await page.check('[data-compare-id="openehr-on-sql"]');
+  await page.waitForTimeout(200);
+  discovery.compareRegionVisible = await page.locator('#software-compare').isVisible();
+  discovery.compareRows = await page.locator('#software-compare-table tbody tr').count();
+  discovery.compareUrl = await param('compare');
+  discovery.compareAxe = (await axeScan(page)).violations.map(v => v.id);
+  await page.click('#clear-software-compare');
+  await page.waitForTimeout(150);
+  discovery.compareCleared = !(await page.locator('#software-compare').isVisible()) && !(await param('compare'));
+  await page.selectOption('#maturity-filter', 'Individual experimentation');
+  await page.waitForTimeout(150);
+  discovery.emptyShown = await visible();
+  discovery.emptyText = (await page.locator('#software-count').textContent()) || '';
+  const headings = discovery.groupHeadings || [];
+  discovery.ok = discovery.initial === 76 && discovery.compareLabelsVisible &&
+    discovery.maturityCount === 6 && discovery.maturityUrl === 'Organizational experimentation' &&
+    discovery.combinedCount === 2 && JSON.stringify(discovery.combinedIds) === JSON.stringify(['flatehr', 'openehrtool-v2']) &&
+    discovery.view === 'compact' && discovery.compactSummaryHidden &&
+    discovery.backOrg === 'crs4' && discovery.backCount === 2 && discovery.forwardCount === 2 &&
+    discovery.clearedCount === 76 && !discovery.clearedUrl.includes('maturity=') && !discovery.clearedUrl.includes('organization=') &&
+    headings.includes('Organizational experimentation') && headings.includes('Not assessed') &&
+    discovery.aliasIds.includes('openehr-on-sql') &&
+    discovery.compareRegionVisible && discovery.compareRows > 5 && (discovery.compareUrl || '').includes('openehr-on-sql') &&
+    discovery.compareCleared && discovery.compareAxe.length === 0 &&
+    discovery.emptyShown === 0 && discovery.emptyText.includes('No record matches') &&
+    discovery.errors.length === 0;
+  report.discovery = discovery;
+  if (!discovery.ok || discovery.errors.length) failures += 1;
+  console.log(`software discovery ${discovery.ok ? 'ok' : 'FAIL'} · facets ${discovery.maturityCount}/${discovery.combinedCount} · compact ${discovery.view} · back/forward ${discovery.backCount}/${discovery.forwardCount} · clear ${discovery.clearedCount} · compare rows ${discovery.compareRows} · empty ${discovery.emptyShown} · axe ${discovery.compareAxe.length}`);
+  for (const e of discovery.errors) console.log(`   ${e}`);
+  await page.close();
+}
+
 await browser.close();
 fs.writeFileSync(path.join(OUT, 'a11y.json'), JSON.stringify(report, null, 2));
 console.log(`\n${PAGES.length} pages · ${failures} with failures · axe-core ${report.axe} · details written to tests/results/a11y.json`);
