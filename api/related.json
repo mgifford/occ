@@ -699,6 +699,16 @@
       }
     },
     {
+      "id": "dpg:synthea",
+      "collection": "dpg",
+      "key": "synthea",
+      "title": "Registered DPG: Synthea",
+      "url": "https://www.digitalpublicgoods.net/r/synthea",
+      "fields": {
+        "text": "registered Digital Public Good"
+      }
+    },
+    {
       "id": "dpg:x-road",
       "collection": "dpg",
       "key": "x-road",
@@ -9296,6 +9306,12 @@
     {
       "from": "dpg:sormas",
       "to": "software:sormas",
+      "type": "dpg.of_software",
+      "basis": "explicit"
+    },
+    {
+      "from": "dpg:synthea",
+      "to": "software:synthea",
       "type": "dpg.of_software",
       "basis": "explicit"
     },
@@ -18273,6 +18289,12 @@
       "type": "software.candidate_for_gap",
       "basis": "inferred",
       "source_field": "shared block"
+    },
+    {
+      "from": "software:synthea",
+      "to": "dpg:synthea",
+      "type": "software.has_dpg",
+      "basis": "explicit"
     },
     {
       "from": "software:synthea",

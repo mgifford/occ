@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0",
-  "checked_at": "2026-12-05",
+  "checked_at": "2026-12-15",
   "registry_count": 165,
   "source": "https://raw.githubusercontent.com/DPGAlliance/dpg-api/main/docs/dpgs/index.json",
   "registry_url": "https://www.digitalpublicgoods.net/registry",
@@ -366,6 +366,140 @@
           "url": "https://github.com/nordic-institute/X-Road"
         }
       ]
+    },
+    {
+      "software_id": "openehr-on-sql",
+      "status": "not-found",
+      "matched_by": null
+    },
+    {
+      "software_id": "medblocks-sync-service",
+      "status": "not-found",
+      "matched_by": null
+    },
+    {
+      "software_id": "medblocks-fhir-facade-python",
+      "status": "not-found",
+      "matched_by": null
+    },
+    {
+      "software_id": "medblocks-ehrbase-vitals",
+      "status": "not-found",
+      "matched_by": null
+    },
+    {
+      "software_id": "medblocks-smart-on-fhir",
+      "status": "not-found",
+      "matched_by": null
+    },
+    {
+      "software_id": "medblocks-epic-integration-course",
+      "status": "not-found",
+      "matched_by": null
+    },
+    {
+      "software_id": "medblocks-fhir-benchmarking",
+      "status": "not-found",
+      "matched_by": null
+    },
+    {
+      "software_id": "medblocks-openfhir-plugin",
+      "status": "not-found",
+      "matched_by": null
+    },
+    {
+      "software_id": "medblocks-ehr-analytics-dlt",
+      "status": "not-found",
+      "matched_by": null
+    },
+    {
+      "software_id": "medblocks-openehr-bootcamp",
+      "status": "not-found",
+      "matched_by": null
+    },
+    {
+      "software_id": "medblocks-skills",
+      "status": "not-found",
+      "matched_by": null
+    },
+    {
+      "software_id": "ohdsi-whiterabbit",
+      "status": "not-found",
+      "matched_by": null
+    },
+    {
+      "software_id": "ohdsi-usagi",
+      "status": "not-found",
+      "matched_by": null
+    },
+    {
+      "software_id": "ohdsi-data-quality-dashboard",
+      "status": "not-found",
+      "matched_by": null
+    },
+    {
+      "software_id": "apache-nifi",
+      "status": "not-found",
+      "matched_by": null
+    },
+    {
+      "software_id": "debezium",
+      "status": "not-found",
+      "matched_by": null
+    },
+    {
+      "software_id": "openrefine",
+      "status": "not-found",
+      "matched_by": null
+    },
+    {
+      "software_id": "dlt",
+      "status": "not-found",
+      "matched_by": null
+    },
+    {
+      "software_id": "soda-core",
+      "status": "not-found",
+      "matched_by": null
+    },
+    {
+      "software_id": "open-data-contract-standard",
+      "status": "not-found",
+      "matched_by": null
+    },
+    {
+      "software_id": "data-contract-cli",
+      "status": "not-found",
+      "matched_by": null
+    },
+    {
+      "software_id": "openhim",
+      "status": "not-found",
+      "matched_by": null
+    },
+    {
+      "software_id": "synthea",
+      "status": "registered",
+      "matched_by": "repository",
+      "dpg_id": "synthea",
+      "dpg_name": "Synthea",
+      "dpg_url": "https://www.digitalpublicgoods.net/r/synthea",
+      "website": "https://synthetichealth.github.io/synthea/",
+      "repositories": [
+        {
+          "name": "Synthea",
+          "url": "https://github.com/synthetichealth/synthea"
+        },
+        {
+          "name": "Synthea International",
+          "url": "https://github.com/synthetichealth/synthea-international"
+        }
+      ]
+    },
+    {
+      "software_id": "inferno",
+      "status": "not-found",
+      "matched_by": null
     }
   ]
 }

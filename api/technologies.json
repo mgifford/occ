@@ -41,7 +41,8 @@
         "archie",
         "cabolabs-ehrserver",
         "cql-engine",
-        "ohs-player"
+        "ohs-player",
+        "synthea"
       ]
     },
     {
@@ -52,15 +53,21 @@
         "build"
       ],
       "software_ids": [
+        "apache-nifi",
+        "debezium",
         "ehrbase",
         "fhir-bridge",
         "fhir-ig-publisher",
         "flowable",
         "hapi-fhir",
         "keycloak",
+        "medblocks-openfhir-plugin",
+        "medblocks-sync-service",
+        "ohdsi-whiterabbit",
         "ohs-player",
         "open-concept-lab",
         "openfhir",
+        "openrefine",
         "snowstorm"
       ]
     },
@@ -72,9 +79,12 @@
         "runtime"
       ],
       "software_ids": [
+        "debezium",
         "fhir-bridge",
         "hapi-fhir",
-        "keycloak"
+        "keycloak",
+        "medblocks-sync-service",
+        "ohdsi-whiterabbit"
       ]
     },
     {
@@ -86,14 +96,17 @@
       ],
       "software_ids": [
         "cabolabs-ehrserver",
+        "data-contract-cli",
         "ehrbase",
         "fhir-ig-publisher",
+        "inferno",
         "localai",
         "medplum",
         "msupply",
         "open-concept-lab",
         "open-policy-agent",
         "openfhir",
+        "openhim",
         "openimis",
         "snowstorm"
       ]
@@ -112,6 +125,8 @@
         "ehrbase",
         "ferroehr",
         "ihris",
+        "medblocks-ehr-analytics-dlt",
+        "medblocks-ehrbase-vitals",
         "medplum",
         "ohs-player",
         "open-concept-lab",
@@ -132,13 +147,17 @@
       "software_ids": [
         "apache-fineract",
         "apache-kafka",
+        "apache-nifi",
         "authentik",
         "baserow",
         "cabolabs-ehrserver",
         "community-health-toolkit",
         "cql-engine",
+        "data-contract-cli",
         "datashield",
+        "debezium",
         "dhis2",
+        "dlt",
         "ehrbase",
         "ferroehr",
         "fhir-ig-publisher",
@@ -148,23 +167,32 @@
         "hapi-fhir",
         "igrant-io",
         "ihris",
+        "inferno",
         "keycloak",
         "llama-cpp",
         "localai",
         "medblocks-ui",
         "medplum",
         "msupply",
+        "ohdsi-data-quality-dashboard",
+        "ohdsi-whiterabbit",
         "ohs-player",
         "open-concept-lab",
+        "open-data-contract-standard",
         "open-policy-agent",
         "opencr",
+        "openehr-on-sql",
         "openfhir",
+        "openhim",
         "openimis",
+        "openrefine",
         "openspp",
         "qgis",
         "snowstorm",
+        "soda-core",
         "sormas",
         "sovereign-cloud-stack",
+        "synthea",
         "vllm",
         "x-road"
       ]
@@ -223,7 +251,19 @@
         "runtime"
       ],
       "software_ids": [
+        "medblocks-fhir-facade-python",
         "openspp"
+      ]
+    },
+    {
+      "id": "flask",
+      "label": "Flask",
+      "category": "framework",
+      "roles": [
+        "runtime"
+      ],
+      "software_ids": [
+        "medblocks-ehr-analytics-dlt"
       ]
     },
     {
@@ -234,6 +274,8 @@
         "runtime"
       ],
       "software_ids": [
+        "inferno",
+        "medblocks-smart-on-fhir",
         "open-concept-lab"
       ]
     },
@@ -251,6 +293,7 @@
         "fhir-bridge",
         "flowable",
         "hapi-fhir",
+        "medblocks-sync-service",
         "ohs-player",
         "open-concept-lab",
         "openfhir",
@@ -267,8 +310,10 @@
       "software_ids": [
         "fhir-bridge",
         "hapi-fhir",
+        "medblocks-openfhir-plugin",
         "openfhir",
-        "snowstorm"
+        "snowstorm",
+        "synthea"
       ]
     },
     {
@@ -279,7 +324,8 @@
         "runtime"
       ],
       "software_ids": [
-        "apache-kafka"
+        "apache-kafka",
+        "apache-nifi"
       ]
     },
     {
@@ -301,7 +347,8 @@
         "runtime"
       ],
       "software_ids": [
-        "archie"
+        "archie",
+        "debezium"
       ]
     },
     {
@@ -358,9 +405,14 @@
         "joget",
         "lhc-forms",
         "localai",
+        "medblocks-epic-integration-course",
+        "medblocks-smart-on-fhir",
         "medplum",
         "msupply",
-        "ohs-player"
+        "ohdsi-data-quality-dashboard",
+        "ohs-player",
+        "openehr-on-sql",
+        "openrefine"
       ]
     },
     {
@@ -383,10 +435,22 @@
         "runtime"
       ],
       "software_ids": [
+        "openehr-on-sql",
         "openimis",
         "openlmis",
         "snowstorm",
         "sovereign-cloud-stack"
+      ]
+    },
+    {
+      "id": "freemarker",
+      "label": "FreeMarker",
+      "category": "language",
+      "roles": [
+        "runtime"
+      ],
+      "software_ids": [
+        "synthea"
       ]
     },
     {
@@ -449,7 +513,19 @@
         "runtime"
       ],
       "software_ids": [
-        "cabolabs-ehrserver"
+        "cabolabs-ehrserver",
+        "debezium"
+      ]
+    },
+    {
+      "id": "handlebars",
+      "label": "Handlebars",
+      "category": "language",
+      "roles": [
+        "runtime"
+      ],
+      "software_ids": [
+        "openhim"
       ]
     },
     {
@@ -461,19 +537,28 @@
       ],
       "software_ids": [
         "apache-fineract",
+        "apache-nifi",
         "baserow",
         "community-health-toolkit",
         "cql-engine",
+        "data-contract-cli",
         "fhir-bridge",
         "geoserver",
         "ihris",
+        "inferno",
         "lhc-forms",
         "llama-cpp",
+        "medblocks-openehr-bootcamp",
+        "medblocks-smart-on-fhir",
         "medplum",
         "msupply",
+        "ohdsi-data-quality-dashboard",
+        "ohdsi-usagi",
         "open-concept-lab",
         "opencr",
+        "openehr-on-sql",
         "openfhir",
+        "openrefine",
         "openspp",
         "snowstorm"
       ]
@@ -488,8 +573,10 @@
       "software_ids": [
         "apache-fineract",
         "apache-kafka",
+        "apache-nifi",
         "archie",
         "cabolabs-ehrserver",
+        "debezium",
         "dhis2",
         "ehrbase",
         "fhir-bridge",
@@ -499,11 +586,17 @@
         "hapi-fhir",
         "joget",
         "keycloak",
+        "medblocks-openfhir-plugin",
+        "medblocks-sync-service",
+        "ohdsi-usagi",
+        "ohdsi-whiterabbit",
         "ohs-player",
         "open-concept-lab",
         "openfhir",
+        "openrefine",
         "snowstorm",
         "sormas",
+        "synthea",
         "x-road"
       ]
     },
@@ -515,11 +608,13 @@
         "runtime"
       ],
       "software_ids": [
+        "apache-nifi",
         "archie",
         "authentik",
         "baserow",
         "cabolabs-ehrserver",
         "community-health-toolkit",
+        "data-contract-cli",
         "dhis2",
         "fhir-ig-publisher",
         "flowable",
@@ -529,16 +624,24 @@
         "joget",
         "lhc-forms",
         "localai",
+        "medblocks-epic-integration-course",
+        "medblocks-openehr-bootcamp",
+        "medblocks-smart-on-fhir",
         "medblocks-ui",
         "medplum",
         "msupply",
+        "ohdsi-data-quality-dashboard",
         "ohs-player",
         "open-concept-lab",
         "opencr",
+        "openehr-on-sql",
+        "openhim",
         "openlmis",
+        "openrefine",
         "openspp",
         "snowstorm",
-        "sormas"
+        "sormas",
+        "synthea"
       ]
     },
     {
@@ -632,9 +735,21 @@
       ],
       "software_ids": [
         "ehrbase",
+        "medblocks-ehr-analytics-dlt",
         "msupply",
         "openimis",
         "openlmis"
+      ]
+    },
+    {
+      "id": "plsql",
+      "label": "PLSQL",
+      "category": "language",
+      "roles": [
+        "runtime"
+      ],
+      "software_ids": [
+        "debezium"
       ]
     },
     {
@@ -648,17 +763,25 @@
         "apache-kafka",
         "authentik",
         "baserow",
+        "data-contract-cli",
+        "dlt",
         "igrant-io",
         "llama-cpp",
         "localai",
+        "medblocks-ehr-analytics-dlt",
+        "medblocks-fhir-benchmarking",
+        "medblocks-fhir-facade-python",
         "ohs-player",
         "open-concept-lab",
+        "open-data-contract-standard",
+        "openehr-on-sql",
         "openimis",
         "openlmis",
         "openspp",
         "prozorro-sale",
         "qgis",
         "snowstorm",
+        "soda-core",
         "sovereign-cloud-stack",
         "vllm",
         "x-road"
@@ -672,7 +795,8 @@
         "runtime"
       ],
       "software_ids": [
-        "datashield"
+        "datashield",
+        "ohdsi-data-quality-dashboard"
       ]
     },
     {
@@ -684,6 +808,18 @@
       ],
       "software_ids": [
         "fhir-bridge"
+      ]
+    },
+    {
+      "id": "ruby",
+      "label": "Ruby",
+      "category": "language",
+      "roles": [
+        "runtime"
+      ],
+      "software_ids": [
+        "inferno",
+        "open-data-contract-standard"
       ]
     },
     {
@@ -730,6 +866,7 @@
         "runtime"
       ],
       "software_ids": [
+        "apache-nifi",
         "baserow",
         "open-concept-lab"
       ]
@@ -746,8 +883,13 @@
         "igrant-io",
         "llama-cpp",
         "localai",
+        "medblocks-ehr-analytics-dlt",
+        "medblocks-fhir-benchmarking",
         "open-concept-lab",
+        "open-data-contract-standard",
+        "openehr-on-sql",
         "openfhir",
+        "openhim",
         "openimis",
         "openlmis",
         "snowstorm",
@@ -763,7 +905,8 @@
         "runtime"
       ],
       "software_ids": [
-        "llama-cpp"
+        "llama-cpp",
+        "medblocks-openehr-bootcamp"
       ]
     },
     {
@@ -775,14 +918,20 @@
         "runtime"
       ],
       "software_ids": [
+        "apache-nifi",
         "authentik",
         "baserow",
         "community-health-toolkit",
         "cql-engine",
+        "inferno",
         "keycloak",
         "lhc-forms",
         "llama-cpp",
         "localai",
+        "medblocks-epic-integration-course",
+        "medblocks-fhir-benchmarking",
+        "medblocks-openehr-bootcamp",
+        "medblocks-smart-on-fhir",
         "medblocks-ui",
         "medplum",
         "msupply",
@@ -829,6 +978,17 @@
       ]
     },
     {
+      "id": "bundler",
+      "label": "Bundler",
+      "category": "package-ecosystem",
+      "roles": [
+        "package-management"
+      ],
+      "software_ids": [
+        "inferno"
+      ]
+    },
+    {
       "id": "npm",
       "label": "npm",
       "category": "package-ecosystem",
@@ -838,12 +998,15 @@
       "software_ids": [
         "authentik",
         "community-health-toolkit",
+        "inferno",
         "lhc-forms",
+        "medblocks-smart-on-fhir",
         "medblocks-ui",
         "medplum",
         "msupply",
         "ohs-player",
         "open-concept-lab",
+        "openhim",
         "sovereign-cloud-stack"
       ]
     },
@@ -856,15 +1019,21 @@
       ],
       "software_ids": [
         "authentik",
+        "data-contract-cli",
+        "dlt",
         "geoserver",
         "llama-cpp",
+        "medblocks-ehr-analytics-dlt",
+        "medblocks-fhir-facade-python",
         "open-concept-lab",
         "opencr",
+        "openehr-on-sql",
         "openimis",
         "openspp",
         "prozorro-sale",
         "qgis",
         "snowstorm",
+        "soda-core",
         "vllm"
       ]
     },

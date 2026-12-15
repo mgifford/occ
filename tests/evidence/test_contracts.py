@@ -19,11 +19,13 @@ class PublishedContractTests(unittest.TestCase):
         status = load(API / 'collection-status.json')
         items = technical['items']
         measured = [x for x in items if x['coverage']['state'] != 'not-measured']
-        self.assertEqual(len(items), 47)
-        self.assertEqual(len(measured), 43)
-        self.assertEqual(status['datasets']['software_technical']['items'], 47)
-        self.assertEqual(status['datasets']['software_technical']['measured_or_partial'], 43)
-        self.assertEqual(status['datasets']['software_technical']['not_measured'], 4)
+        software = load(DATA / 'software.json')
+        software_items = software['items'] if isinstance(software, dict) else software
+        self.assertEqual(len(items), len(software_items))
+        dataset = status['datasets']['software_technical']
+        self.assertEqual(dataset['items'], len(items))
+        self.assertEqual(dataset['measured_or_partial'], len(measured))
+        self.assertEqual(dataset['not_measured'], len(items) - len(measured))
 
     def test_every_technical_software_id_is_in_the_catalogue(self):
         catalogue = load(DATA / 'catalogue.json')
