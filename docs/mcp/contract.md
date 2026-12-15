@@ -37,7 +37,7 @@ git show bb1d8a4:workers/occ-mcp/src/index.js | grep -c "name: '"
 
 `workers/occ-mcp/src/service.js` is now the only definition of:
 
-- server identity (`occ-knowledge`, version `0.3.0`) and protocol version (`2025-06-18`);
+- server identity (`occ-knowledge`, version `0.4.0`) and protocol version (`2025-06-18`);
 - the 20 tools: names, titles, descriptions, read-only annotations, input schemas and the `search`
   output schema;
 - the 16 `occ://` resources: URI, name, description, and the data path each reads;

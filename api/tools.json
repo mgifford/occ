@@ -5,7 +5,7 @@
   "server_card": "https://mgifford.github.io/occ/.well-known/mcp.json",
   "server": {
     "name": "occ-knowledge",
-    "version": "0.3.0"
+    "version": "0.4.0"
   },
   "tools": [
     {
