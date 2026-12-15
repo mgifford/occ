@@ -1,6 +1,6 @@
 # Lessons learned: December 2026 cycle
 
-Status: retrospective, 2026-12-07; a research-source entry was added 2026-12-10. This records project lessons, not validated findings about OCC.
+Status: retrospective, 2026-12-07; a research-source entry was added 2026-12-10 and process lessons on 2026-12-15. This records project lessons, not validated findings about OCC.
 
 ## What worked
 
@@ -97,6 +97,29 @@ schema; figures published only for reviewed records; `tools/check_citations.py` 
 checks; and the seven-step research checklist in `GOVERNANCE.md`, `CONTRIBUTING.md` and
 `docs/data-format.md`. A blocked page is recorded as blocked, without a verified date.
 
+### Data invariants live outside the validator (2026-12-15)
+
+The research-source pass was green on every check in its own done-when list, then failed in CI twice.
+`tests/knowledge/search_test.mjs` requires `counterevidence` on every research record; two split records
+held an empty array, and the generated document omits empty values, so they published with no stated
+limit. Fixing that exposed `tests/knowledge/eval_test.mjs`, which still required `verified_at` on every
+record even though the new schema allows none for a blocked page.
+
+Three things generalise:
+
+- A schema-valid record is not invariant-valid. Run every step of the MCP workflow for a data-shape
+  change, not only the Python suite and the task's own test list.
+- An empty array in a source record can be absent from the published document. If a field is part of
+  the evidence contract, state the limit rather than leaving it empty.
+- Adding the validator rule before correcting the data was worth it: the rule immediately caught three
+  blocked records that still carried a date from the previous pass.
+
+Two smaller traps from the same pass. A `review_note` that explained which figures had been removed
+republished those figures through the API; keep figures out of notes or out of the published view.
+Identifier lookups need conventions: PubMed gives the issue year where Crossref gives the online-first
+year, a shortened title does not compare equal to the source title, and a PMCID can resolve to a
+different paper than the attribution claims. `tools/check_citations.py` now encodes those.
+
 ## Practices to keep
 
 1. Start from a short-lived branch created from current `main`.
@@ -111,6 +134,11 @@ checks; and the seven-step research checklist in `GOVERNANCE.md`, `CONTRIBUTING.
 10. Delete merged local branches and prune worktrees regularly.
 11. Keep accessibility defects and manual review gaps visible.
 12. Prefer static HTML, native controls and no new runtime dependency.
+13. For a data-shape change, run every step of the MCP workflow; a schema-valid record is not
+    invariant-valid.
+14. Do not leave a required evidence field as an empty array; the generated document may omit it.
+15. Keep figures out of review notes, or keep review notes out of the published view.
+16. Check the identifier first: a plausible citation can survive every automated check.
 
 ## Cleanup status
 
@@ -131,6 +159,8 @@ The next real constraints are human and external:
 - Search Console and crawler-policy verification;
 - DHIS2 execution;
 - seven parked software licences;
-- the remaining 19 capability records.
+- the remaining 19 capability records;
+- owner review of the 13 proposed research records: `reviewed_by`, the four blocked sources (NHS,
+  AHRQ, OECD, JMIR), and the carried-over findings flagged in `review_note`.
 
 The build phase is substantially complete. The next phase is evidence, review and accountable claims.
