@@ -48,10 +48,10 @@ npx wrangler deploy
 ```
 
 After deploying, run `python3 tools/check_live.py` from the repository root. It compares the deployed
-`/health` `data_fingerprint` with the live `api/summary.json`, checks `resources/list` for
-`occ://ohs-status`, `occ://software-technical`, `occ://technologies` and `occ://collection-status`,
-verifies 19 tools and 15 resources, and confirms the `ohs` field on `get_software`. A tool-count reply
-alone does not prove the Worker is current.
+`/health` `data_fingerprint` with the live `api/summary.json`, checks `resources/list` against the
+discovery card (including `occ://organizations`, `occ://ohs-status`, `occ://software-technical`,
+`occ://technologies` and `occ://collection-status`), verifies 20 tools and 17 resources, and confirms
+the `ohs` field on `get_software`. A tool-count reply alone does not prove the Worker is current.
 
 ### Deploy from GitHub Actions
 
@@ -59,8 +59,18 @@ alone does not prove the Worker is current.
 search module) and can also be run manually. It needs two repository secrets under
 **Settings → Secrets and variables → Actions**:
 
-- `CLOUDFLARE_API_TOKEN` — a token with **Workers Scripts: Edit** for this account.
+- `CLOUDFLARE_API_TOKEN` — a Cloudflare **API token** with **Workers Scripts: Edit** for this account
+  (the "Edit Cloudflare Workers" template is sufficient). Do not paste the short-lived OAuth token
+  from `wrangler login`: it expires and is rejected with `Invalid access token [code: 9109]`.
 - `CLOUDFLARE_ACCOUNT_ID` — the Cloudflare account ID.
+
+Set them with `gh secret set CLOUDFLARE_API_TOKEN --repo <owner>/occ` and
+`gh secret set CLOUDFLARE_ACCOUNT_ID --repo <owner>/occ --body <account-id>`.
+
+The workflow pins `wranglerVersion: "4.173.1"` because `wrangler-action@v3` otherwise installs
+Wrangler 3.90.0, which does not read `workers/occ-mcp/wrangler.jsonc` and fails with
+`Missing entry-point` (even though the config declares `main`). When deploying locally, use Wrangler 4
+(`workers/occ-mcp/package.json` declares `wrangler: ^4.0.0`).
 
 If either secret is absent, the workflow skips the deploy with a notice rather than failing. That is
 deliberate: a local OAuth deployment does not need a token, and this workflow is optional. The weekly
