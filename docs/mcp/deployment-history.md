@@ -147,6 +147,20 @@ Live check passed.
 
 The two unknown-id checks in `tools/check_live.py` are now `expect()` rather than warnings.
 
+The server version was then bumped to `0.4.0` for the larger tool surface (PR #127) and redeployed
+the same day:
+
+```text
+site snapshot 2026-12-15 fingerprint d61656735fb9
+Worker occ-knowledge 0.4.0 · 20 tools · 16 resources · fingerprint d61656735fb9
+Live check passed.
+```
+
+The Pages deployments for #126 and #127 failed with "Found 0 artifact(s)" immediately after
+`upload-pages-artifact` succeeded, while the artifact API listed the artifact moments later; a fresh
+run raced the same way. PR #128 adds a 20-second wait between upload and deploy, after which the site
+published and the live check passed.
+
 ## Preserved historical facts
 
 - The published discovery manifest at `bb1d8a4` declared version 0.3.0 and 19 tools, with no resource
