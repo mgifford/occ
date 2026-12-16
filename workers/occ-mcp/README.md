@@ -67,12 +67,13 @@ under **Settings → Secrets and variables → Actions**:
 - `CLOUDFLARE_ACCOUNT_ID` — the Cloudflare account ID.
 
 Full token setup and manual-dispatch instructions are in
-[Deploy the MCP Worker](../../README.md#deploy-the-mcp-worker). The workflow pins
-`wranglerVersion: "4"` because `wrangler-action@v3` otherwise installs Wrangler 3.90.0, which does not
-read `workers/occ-mcp/wrangler.jsonc` and fails with `Missing entry-point` (even though the config
-declares `main`). When deploying locally, use Wrangler 4 (`workers/occ-mcp/package.json` declares
-`wrangler: ^4.0.0`). The weekly **Live deployment check** workflow runs `tools/check_live.py` and fails
-if the Worker drifts from the static API.
+[Deploy the MCP Worker](../../README.md#deploy-the-mcp-worker). The workflow pins Wrangler 4.174.0 and
+uses Node.js 24 in CI; Wrangler requires Node.js 22.19 or newer, and Node 20 is end-of-life. The pin
+matters because `wrangler-action@v3` otherwise installs Wrangler 3.90.0, which does not read
+`workers/occ-mcp/wrangler.jsonc` and fails with `Missing entry-point` (even though the config declares
+`main`). `workers/occ-mcp/package.json` also pins `wrangler: 4.174.0` and declares the Node engine
+requirement. The weekly **Live deployment check** workflow runs `tools/check_live.py` and fails if the
+Worker drifts from the static API.
 
 Wrangler prints the URL, normally:
 

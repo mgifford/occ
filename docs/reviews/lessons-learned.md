@@ -1,6 +1,6 @@
 # Lessons learned: December 2026 cycle
 
-Status: retrospective, 2026-12-07; a research-source entry was added 2026-12-10, process lessons on 2026-12-15 and deployment lessons on 2026-12-16. This records project lessons, not validated findings about OCC.
+Status: retrospective, 2026-12-07; a research-source entry was added 2026-12-10, process lessons on 2026-12-15, and a session wrap-up on 2026-12-16. This records project lessons, not validated findings about OCC.
 
 ## What worked
 
@@ -155,6 +155,36 @@ Two verification lessons:
 - **Propagation is not instant.** `check_live.py` can see the new data fingerprint before the Worker
   reports all resources; it retried once (16 → 17) before passing. Keep the retry and re-run after a
   short wait rather than treating the first mismatch as a failed deploy.
+### Read the methods, not only the abstract (2026-12-16)
+
+The working paper's abstract rounded 3.7% and 11.3% to 4% and 11% and did not make clear that the
+figures referred to different groups of patients. Reading the full paper was needed to distinguish
+charges from costs, transfer patients from referral patients, relative percentages from percentage
+points, and same-vendor status as a proxy for interoperability. Evidence that challenged OCC's
+architectural preference was recorded and examined, not dismissed; it did not become proof that vendor
+consolidation is superior.
+
+### A blocked page is not always a permanently blocked source (2026-12-16)
+
+The OECD PaRIS brief was read through the official oecd.org PDF and the AHRQ issue brief through a
+public-data mirror of ahrq.gov after their canonical pages were blocked. The NHS framework was read
+through a browser. Keep the canonical citation, record the actual access route, and do not leave a
+record marked `blocked` when a legitimate route allowed reading. The Ganta et al. paper remained
+paywalled and stayed `abstract-only`.
+
+### Source access, citation verification and interpretation review are separate (2026-12-16)
+
+A record can be read and still be `proposed`. A citation can match and still not support the claim.
+A reviewer can be named only when that person has authorized it. Review notes are public, so
+verification notes must not become a back door for figures that are withheld until interpretation
+review; quantitative fields stay gated and generated outputs must be checked for lost qualifications.
+
+### Do not keep an end-of-life toolchain in CI (2026-12-16)
+
+The Worker deployment needed a supported Node LTS and an explicit Wrangler version. The final setup
+uses Node 24 in CI, pins Wrangler 4.174.0 in both `workers/occ-mcp/package.json` and the deploy
+workflow, and records the Node engine requirement. Package metadata, workflow comments and current
+guidance must agree; historical handovers keep their dated statements.
 
 ## Practices to keep
 
@@ -197,21 +227,45 @@ Two verification lessons:
   locally and on origin. The scratch notes under `local/`, temporary experiment environments and the
   local test server were also removed. `chore/wrangler-node-lts` (PR #134) and the older branches listed
   above were left for the sessions using them.
+17. Read the methods and full text when numbers or causal interpretation matter; keep charges versus costs and relative percentages versus percentage points explicit.
+18. Try legitimate alternate access routes before accepting `blocked`; keep the canonical citation and record the route.
+19. Do not publish figures through a review note; keep quantitative fields gated and check generated output for lost qualifications.
+20. Pin the CI toolchain to a supported Node LTS and an explicit Wrangler version; keep package.json and the workflow in sync.
+21. Before closing a session, delete only merged local branches, keep open PR branches and unmerged work, and record what remains.
+
+## Cleanup status (2026-12-16)
+
+- Merged local branches were deleted except `main` and the open PR #134 branch
+  `chore/wrangler-node-lts`; no extra Git worktrees remain.
+- Unmerged local branches retained for review: `feat/glossary-first-use`,
+  `feat/patient-assurance`, `feat/software-health`, `feat/terminology` and
+  `fix/mcp-null-results-and-handover`. `feat/seo-aeo-task` is merged into `main` but
+  `git branch -d` refused because it is ahead of its own remote branch; it was not force-deleted.
+- Remote branches were not mass-deleted. Review merged remote branches before removing them.
+- Research-quality PR #122, the transition work, software-maturity/discovery work #131 and the
+  deployment workflow #133 are merged. Node/Wrangler updates and this wrap-up are in PR #134.
+- Historical handover documents retain their dated Node 20 references; current guidance and
+  `.github/workflows/deploy.yml` use Node 24 and pinned Wrangler 4.174.0.
 
 ## Open work
 
-The next real constraints are human and external:
+The next constraints are human and external:
 
-- manual screen-reader and assistive-technology review;
-- clinical and terminology review;
-- assessor and environment assignment for the five proposed tests;
+- owner review of the 14 proposed research records, including the withheld OECD figures, the
+  interoperability working-paper interpretation, the NHS/ITU accessibility recommendations, the AHRQ
+  source-use decision and the abstract-only Ganta record;
+- manual screen-reader and assistive-technology review; clinical and terminology review;
+- owner review of organization profiles and provisional software maturity assessments from PR #131;
+- EHRbase/Docker import, ITS-SQL PostgreSQL and live CDR checks, migration failure and recovery tests,
+  coexistence cost measurement, procurement acceptance criteria and primary-source case studies;
 - Search Console and crawler-policy verification;
-- DHIS2 execution;
 - seven parked software licences;
 - the remaining 19 capability records;
 - owner review of the 13 proposed research records: `reviewed_by`, the four blocked sources (NHS,
   AHRQ, OECD, JMIR), and the carried-over findings flagged in `review_note`;
 - keep the Worker deployment toolchain and Cloudflare API token current: Wrangler and Node engine
   requirements change, and an expired API token fails the deploy workflow.
+- DHIS2 execution, remaining licences and shared maintenance;
+- merge decision for PR #134.
 
 The build phase is substantially complete. The next phase is evidence, review and accountable claims.
