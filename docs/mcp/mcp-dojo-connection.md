@@ -120,7 +120,8 @@ exercised because that needs a running MCP Dojo app; OCC's Worker was tested dir
   MCP Dojo. A recording made locally can be opened on the hosted site for replay.
 - **Agent mode needs an Anthropic API key.** Manual connection, capability listing and resource reading
   do not. Agent mode today is Anthropic-backed; OCC did not test it and did not add a model route.
-- **The local server needs Node 20+.** `python3 tools/occ_mcp.py` execs the Node host. The child
+- **The local server needs a supported Node.js release (currently Node.js 22.19 or newer; Node 20 is
+  end-of-life).** `python3 tools/occ_mcp.py` execs the Node host. The child
   environment MCP Dojo allows includes `PATH`, so an ordinary installation works; a Python or Node
   version manager that depends on `PYENV_ROOT`, `NVM_DIR` or `VIRTUAL_ENV` would not, and MCP Dojo
   strips those. Declare them in `transport.env` if needed.

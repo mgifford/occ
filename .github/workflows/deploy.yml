@@ -47,8 +47,8 @@ jobs:
       - name: Set up Node.js
         uses: actions/setup-node@v4
         with:
-          # Wrangler 4.173+ requires Node.js >=22.19; Node 20 fails at Wrangler startup.
-          node-version: '22'
+          # Wrangler 4.174.0 requires Node.js >=22.19.0. Use the current LTS and avoid Node 20.
+          node-version: '24'
 
       - name: Install dependencies (if package.json exists)
         shell: bash
@@ -97,8 +97,8 @@ jobs:
           apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
           workingDirectory: ${{ env.WORKER_DIRECTORY }}
-          # workers/occ-mcp/wrangler.jsonc is JSONC; Wrangler 3 cannot read it.
-          wranglerVersion: "4"
+          # Pin Wrangler; workers/occ-mcp/wrangler.jsonc is JSONC and Wrangler 3 cannot read it.
+          wranglerVersion: "4.174.0"
           command: deploy
 
       # Pull requests only upload a preview version; they never deploy to production.
@@ -110,5 +110,5 @@ jobs:
           apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
           workingDirectory: ${{ env.WORKER_DIRECTORY }}
-          wranglerVersion: "4"
+          wranglerVersion: "4.174.0"
           command: versions upload
