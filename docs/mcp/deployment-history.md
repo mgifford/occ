@@ -161,6 +161,35 @@ The Pages deployments for #126 and #127 failed with "Found 0 artifact(s)" immedi
 run raced the same way. PR #128 adds a 20-second wait between upload and deploy, after which the site
 published and the live check passed.
 
+## Maturity/discovery release and Worker deployment, 2026-12-15/16
+
+PR #131 (`c57f35b`) published the maturity pathway, organization records and discovery work. Pages
+published the site at fingerprint `25bc97d17a6b` (76 software records, 4 organizations); the published
+card lists 17 resources, including `occ://organizations`. The Worker deploy run at that point skipped
+its deploy step because Cloudflare credentials were not configured, so the live Worker still reported
+16 resources and `check_live.py` failed until it was redeployed.
+
+The Worker was then brought to the same release through this sequence:
+
+| Step | Action | Evidence |
+| --- | --- | --- |
+| Local OAuth deploy with Wrangler 4 | Updated the live Worker without repository secrets | Version ID `8aefdbef-e467-4dc2-92de-b724c40a34c3`; `check_live.py` passed after one retry (16 → 17 resources) |
+| PR #132 (`49b3418`) | Pinned Wrangler 4 for `wrangler-action@v3` | The action's default Wrangler 3.90.0 could not read `wrangler.jsonc` and failed with `Missing entry-point` |
+| Workflow dispatch with the stored token | Failed at Cloudflare authentication | `Authentication error [code: 10000]`, `Invalid access token [code: 9109]`; the local OAuth token had expired and was not a suitable CI credential |
+| PR #133 (`476a174`) | Replaced `deploy-worker.yml` with `deploy.yml`; added pull-request previews and manual dispatch | Dispatch run `49864561544` on `main` succeeded: `Uploaded occ-mcp`, `Deployed occ-mcp triggers`, Version ID `cad382db-fb36-4e02-8ea0-8fea7051983e` |
+
+After the successful workflow dispatch:
+
+```text
+site snapshot 2026-12-15 fingerprint 25bc97d17a6b
+Worker occ-knowledge 0.4.0 · 20 tools · 17 resources · fingerprint 25bc97d17a6b
+Live check passed.
+```
+
+The successful run used Node.js 22 and Wrangler 4.174.0. Wrangler 4.173+ requires Node.js 22.19.0 or
+newer; Node 20 fails at Wrangler startup. The new `deploy.yml` guards the Worker name against
+`wrangler.jsonc` before building or deploying.
+
 ## Preserved historical facts
 
 - The published discovery manifest at `bb1d8a4` declared version 0.3.0 and 19 tools, with no resource
