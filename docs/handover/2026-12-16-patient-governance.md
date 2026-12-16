@@ -220,14 +220,17 @@ axe-core, reflow, skip link, focus and disclosure checks; it cannot confirm scre
 real high-contrast settings or target size. The manual accessibility review in
 `docs/assurance/manual-review-plan.md` remains outstanding.
 
-**Failure or environment limits:** the live MCP Worker was not deployed or live-checked in this
-workspace. No automated test failure remains; the last a11y run passed after fixing heading levels in
-the new journey sections and making the software-count check derive from the catalogue instead of a
-hard-coded 76. The browser suite still cannot establish WCAG conformance or screen-reader behaviour. `tools/check_live.py` would report the Worker/card lag until deployment. The generated MCP
-card advertises 0.5.0 and must not be published ahead of the Worker deploy. The synthetic experiment
-does not test a real policy service, identity provider, FHIR server, openEHR repository, device or
-network. No failure was hidden; the report lists every denial reason it found, including multiple
-reasons on some negative cases.
+**Failure or environment limits:** no automated test failure remains; the last a11y run passed after
+fixing heading levels in the new journey sections and making the software-count check derive from the
+catalogue instead of a hard-coded 76. The browser suite still cannot establish WCAG conformance or
+screen-reader behaviour. The synthetic experiment does not test a real policy service, identity
+provider, FHIR server, openEHR repository, device or network. No failure was hidden; the report lists
+every denial reason it found, including multiple reasons on some negative cases.
+
+**Deployment completed:** the Worker was deployed from the feature branch before the pull request
+merged; the pull request then published the site and card. The live check passed on 2026-12-16:
+`Worker occ-knowledge 0.5.0 · 21 tools · 18 resources · fingerprint b99bd380e928`. See
+`docs/mcp/deployment-history.md`.
 
 ## 12. Maintenance costs introduced
 
@@ -258,8 +261,6 @@ reasons on some negative cases.
   governance, community health, accessibility and DPA/DPG status.
 - Review of the OLN records used and their current verification state; update or remove links when a
   record changes.
-- Worker deployment, then `python3 tools/check_live.py`; Pages publication only after the Worker serves
-  0.5.0.
 - Manual accessibility testing of the new governance and journey content with the existing plan.
 - Decision on whether the proposed 5-minute cache and 24-hour offline-grace values should be changed,
   and confirmation of the legal basis for retention-versus-access separation in each target
@@ -267,19 +268,19 @@ reasons on some negative cases.
 
 ## 14. Deployment and handover steps
 
-1. Review the diff and the audit/evidence documents.
-2. Run the build and validation commands in section 11.
-3. Run `node tools/mcp_card.mjs --check`; it should pass.
-4. Deploy the MCP Worker (`workers/occ-mcp`) before publishing the regenerated `.well-known/mcp.json`.
-   The repository card claims a capability the currently deployed Worker does not yet serve.
-   The Worker fetches `data/governance.json` from the public site, so Pages must serve the governance
-   data no later than the first call to the new tool. Coordinate the two deployments: either deploy
-   the Worker and then publish Pages in the same release window, or publish the data-only site change
-   before the card; do not leave the card advertising a tool whose data file is unpublished.
-5. Run `python3 tools/check_live.py` and confirm the Worker reports 0.5.0, 21 tools and 18 resources
-   and that the published card matches.
-6. Publish the site through the existing Pages workflow only after the Worker deploy order above.
-7. Re-run the accessibility suite and record manual accessibility/clinical/legal review separately.
+Deployment completed on 2026-12-16:
+
+1. The feature branch was reviewed locally and validated with the commands in section 11.
+2. `node tools/mcp_card.mjs --check` passed.
+3. The Worker was deployed from `feat/patient-governance` with a manual workflow dispatch
+   (run 49916417745) before the card was published.
+4. Pull request #136 merged; the site, `data/governance.json` and the regenerated card were published.
+5. `python3 tools/check_live.py` passed: Worker 0.5.0, 21 tools, 18 resources, matching snapshot and
+   fingerprint.
+6. Re-run the accessibility suite and record manual accessibility/clinical/legal review separately.
+
+For future releases, keep the Worker-deploy-before-card order, make sure Pages publishes the data file
+the Worker fetches, and run `python3 tools/check_live.py` after both deployments.
 
 ## 15. Relevant files and records
 

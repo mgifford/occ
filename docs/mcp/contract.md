@@ -137,9 +137,9 @@ change waits. This is a rule about capability, not about file layout: a refactor
 response does not need to block on a deploy.
 
 The 2026-12-16 patient-centred governance extension changes the contract to `0.5.0`, adds
-`get_governance` and `occ://governance`, and regenerates `.well-known/mcp.json`. The Worker at
-`occ-mcp.mike-gifford.workers.dev` must be deployed before the regenerated card is published by
-Pages. The repository card check passes locally; the live check will report the lag until the deploy.
+`get_governance` and `occ://governance`, and regenerates `.well-known/mcp.json`. The Worker was
+deployed before the merged card was published, and the live check passed after publication
+(21 tools, 18 resources, matching snapshot and fingerprint).
 
 This is why `initialize.instructions` is *not* served yet: the proposed text exists
 ([`server-instructions.md`](server-instructions.md)), the deployed Worker does not return it, so a card

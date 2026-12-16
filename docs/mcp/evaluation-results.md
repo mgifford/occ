@@ -308,7 +308,7 @@ Observations from this check:
 - Backward compatibility: existing tool names, resource URIs and result shapes were preserved; the
   search `kind` enum gained two values. The discovery card and server version did change (0.4.0 to
   0.5.0), so the Worker must be deployed before the regenerated card is published. The local card,
-  smoke and parity checks pass; the live deployment was not checked in this workspace.
+  smoke and parity checks pass; the live check passed after deployment (2026-12-16).
 - The OCC MCP service does not call OLN or GDHF. Its governance answers come from the published OCC
   snapshot and reference OLN record ids and URLs as data. An AI client can use OCC and OLN together
   on the client side, but there is no mandatory server-to-server call and OCC remains usable when OLN

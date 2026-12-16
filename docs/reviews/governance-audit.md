@@ -183,5 +183,5 @@ framework:
   have automated checks only.
 - Independent implementation testing of any standard combination.
 - Maintenance of standard status and OLN references; these are dated observations, not live data.
-- A Worker deploy is required before the regenerated MCP discovery card is published, because the
-  card advertises the new tool and resource. See the handover report.
+- The Worker was deployed before the regenerated MCP discovery card was published on 2026-12-16; see
+  the handover report and deployment history.
