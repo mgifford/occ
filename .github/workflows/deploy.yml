@@ -1,0 +1,114 @@
+name: Deploy Worker
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+# One deployment at a time per git ref; a newer run cancels an older one.
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  WORKER_NAME: occ-mcp
+  WORKER_DIRECTORY: workers/occ-mcp
+  WRANGLER_CONFIG: workers/occ-mcp/wrangler.jsonc
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      # Safety guard: fail before building or deploying if the config would
+      # target a Worker other than WORKER_NAME.
+      - name: Verify Worker name in Wrangler config
+        shell: bash
+        run: |
+          set -euo pipefail
+          if [ ! -f "$WRANGLER_CONFIG" ]; then
+            echo "::error::Wrangler config not found at $WRANGLER_CONFIG"
+            exit 1
+          fi
+          actual="$(grep -m1 -oE '"name"[[:space:]]*:[[:space:]]*"[^"]+"' "$WRANGLER_CONFIG" | head -n1 | sed -E 's/.*"([^"]+)"$/\1/' || true)"
+          if [ "$actual" != "$WORKER_NAME" ]; then
+            echo "::error::Worker name mismatch: expected '$WORKER_NAME' in $WRANGLER_CONFIG, found '${actual:-<missing>}'."
+            exit 1
+          fi
+          echo "Verified Worker name '$actual' in $WRANGLER_CONFIG"
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          # Wrangler 4.173+ requires Node.js >=22.19; Node 20 fails at Wrangler startup.
+          node-version: '22'
+
+      - name: Install dependencies (if package.json exists)
+        shell: bash
+        working-directory: ${{ env.WORKER_DIRECTORY }}
+        run: |
+          set -euo pipefail
+          if [ ! -f package.json ]; then
+            echo "No package.json in $PWD; skipping dependency installation."
+            exit 0
+          fi
+          if [ -f package-lock.json ] || [ -f npm-shrinkwrap.json ]; then
+            echo "Lockfile found; running npm ci."
+            npm ci
+          else
+            echo "No lockfile found; running npm install."
+            npm install
+          fi
+
+      - name: Typecheck (if present)
+        shell: bash
+        working-directory: ${{ env.WORKER_DIRECTORY }}
+        run: |
+          set -euo pipefail
+          if [ ! -f package.json ]; then
+            echo "No package.json in $PWD; skipping typecheck."
+            exit 0
+          fi
+          npm run --if-present typecheck
+
+      - name: Build (if present)
+        shell: bash
+        working-directory: ${{ env.WORKER_DIRECTORY }}
+        run: |
+          set -euo pipefail
+          if [ ! -f package.json ]; then
+            echo "No package.json in $PWD; skipping build."
+            exit 0
+          fi
+          npm run --if-present build
+
+      # Production deploy: every push to main, plus manual dispatch from the Actions tab.
+      - name: Deploy Worker
+        if: github.event_name == 'push' || github.event_name == 'workflow_dispatch'
+        uses: cloudflare/wrangler-action@v3
+        with:
+          apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          workingDirectory: ${{ env.WORKER_DIRECTORY }}
+          # workers/occ-mcp/wrangler.jsonc is JSONC; Wrangler 3 cannot read it.
+          wranglerVersion: "4"
+          command: deploy
+
+      # Pull requests only upload a preview version; they never deploy to production.
+      # Fork pull requests do not receive repository secrets, so their preview is skipped.
+      - name: Upload preview version
+        if: github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name == github.repository
+        uses: cloudflare/wrangler-action@v3
+        with:
+          apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          workingDirectory: ${{ env.WORKER_DIRECTORY }}
+          wranglerVersion: "4"
+          command: versions upload
