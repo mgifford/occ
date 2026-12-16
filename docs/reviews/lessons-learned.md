@@ -1,6 +1,6 @@
 # Lessons learned: December 2026 cycle
 
-Status: retrospective, 2026-12-07; a research-source entry was added 2026-12-10 and process lessons on 2026-12-15. This records project lessons, not validated findings about OCC.
+Status: retrospective, 2026-12-07; a research-source entry was added 2026-12-10, process lessons on 2026-12-15 and deployment lessons on 2026-12-16. This records project lessons, not validated findings about OCC.
 
 ## What worked
 
@@ -49,6 +49,14 @@ the rendered page.
 
 The assessment starter pack now states what has not been done: no environment, fixture, assessor,
 date or result. That is more trustworthy than an empty “passed” claim.
+
+### Guard the deploy target before deploying (2026-12-16)
+
+The new Worker deployment workflow greps the Worker `name` from `workers/occ-mcp/wrangler.jsonc` and
+fails before install or deploy if it is not `occ-mcp`. It also pins the working directory to the config
+directory and leaves production deployment to pushes to `main` and manual dispatch; pull requests only
+upload a preview version with `wrangler versions upload`. A config or directory mistake becomes a failed
+guard instead of a deployment to the wrong Worker.
 
 ## What caused friction
 
@@ -120,6 +128,34 @@ Identifier lookups need conventions: PubMed gives the issue year where Crossref 
 year, a shortened title does not compare equal to the source title, and a PMCID can resolve to a
 different paper than the attribution claims. `tools/check_citations.py` now encodes those.
 
+### Deployment toolchain and credentials (2026-12-16)
+
+The Worker deployment work produced three failures that looked like code problems but were not:
+
+- **Wrangler version versus config format.** `cloudflare/wrangler-action@v3` defaulted to Wrangler 3.90.0,
+  which does not read `wrangler.jsonc`; it ignored the config and failed with `Missing entry-point`.
+  The config was correct. Pinning Wrangler 4 made the same config bundle. Check which config formats the
+  tool supports and pin a compatible version in CI instead of relying on an action default.
+- **Node version versus Wrangler version.** Wrangler 4.173+ requires Node.js 22.19.0 or newer and exits
+  on Node 20.19.5 with an explicit message; Node 20 is also end-of-life. A workflow can be internally
+  consistent and still fail at CLI startup. Check the CLI's `engines` range before choosing the Node
+  version, and pin a current LTS and a Wrangler version together.
+- **OAuth token versus API token.** `wrangler login` stores a short-lived OAuth token (about an hour)
+  for local use; it is not a Cloudflare API token. A CI secret named `CLOUDFLARE_API_TOKEN` must contain
+  a long-lived API token with **Workers Scripts: Edit**, scoped to the account; the account ID is a
+  separate secret. An expired or wrong token gives `Authentication error [code: 10000]` and
+  `Invalid access token [code: 9109]`. Replacing the secret, not the workflow, fixed it.
+
+Two verification lessons:
+
+- **A green run is not a deployment.** Before credentials were configured, a Worker deploy run was
+  reported as successful with its deploy step skipped. Later, a local OAuth deploy made
+  `check_live.py` pass while the CI path was still broken. Read the job's step log for `Uploaded` and
+  `Deployed` and a new Version ID, and run `check_live.py` after the workflow.
+- **Propagation is not instant.** `check_live.py` can see the new data fingerprint before the Worker
+  reports all resources; it retried once (16 → 17) before passing. Keep the retry and re-run after a
+  short wait rather than treating the first mismatch as a failed deploy.
+
 ## Practices to keep
 
 1. Start from a short-lived branch created from current `main`.
@@ -139,6 +175,14 @@ different paper than the attribution claims. `tools/check_citations.py` now enco
 14. Do not leave a required evidence field as an empty array; the generated document may omit it.
 15. Keep figures out of review notes, or keep review notes out of the published view.
 16. Check the identifier first: a plausible citation can survive every automated check.
+17. Pin the CLI and Node versions together and check the CLI's `engines` range; an action's default
+    version may not read your config or may not start on the Node version you chose.
+18. Use a long-lived Cloudflare API token for CI, not the short-lived `wrangler login` OAuth token; keep
+    the token value separate from the GitHub secret name and the account ID.
+19. A green workflow is not a deployment: inspect the deploy step log and run `check_live.py`.
+20. Guard the deploy target (Worker name and config directory) before building or deploying.
+21. When another session shares the checkout, do documentation and cleanup in a separate Git worktree and
+    delete only branches and files you created.
 
 ## Cleanup status
 
@@ -148,6 +192,11 @@ different paper than the attribution claims. `tools/check_citations.py` now enco
   `feat/glossary-first-use`, `feat/patient-assurance`, `feat/software-health` and `feat/terminology`.
   `feat/seo-aeo-task` was merged but not deleted; remove it after a final check.
 - Remote branches were not mass-deleted. Review merged remote branches before removing them.
+- 2026-12-16: the three merged branches from the maturity/discovery and Worker deployment work
+  (`feat/software-maturity-discovery`, `fix/deploy-worker-wrangler4`, `ci/deploy-workflow`) were removed
+  locally and on origin. The scratch notes under `local/`, temporary experiment environments and the
+  local test server were also removed. `chore/wrangler-node-lts` (PR #134) and the older branches listed
+  above were left for the sessions using them.
 
 ## Open work
 
@@ -161,6 +210,8 @@ The next real constraints are human and external:
 - seven parked software licences;
 - the remaining 19 capability records;
 - owner review of the 13 proposed research records: `reviewed_by`, the four blocked sources (NHS,
-  AHRQ, OECD, JMIR), and the carried-over findings flagged in `review_note`.
+  AHRQ, OECD, JMIR), and the carried-over findings flagged in `review_note`;
+- keep the Worker deployment toolchain and Cloudflare API token current: Wrangler and Node engine
+  requirements change, and an expired API token fails the deploy workflow.
 
 The build phase is substantially complete. The next phase is evidence, review and accountable claims.
