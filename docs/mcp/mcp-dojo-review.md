@@ -391,13 +391,15 @@ from MCP Dojo.
 Notes on the local profile:
 
 - `tools/occ_mcp.py` is the documented local stdio entrypoint: a Python 3.9+ shim that `exec`s
-  `tools/occ_mcp_host.mjs` with Node.js 20+ (`tools/occ_mcp.py:1-18,24-25,32-43`). The Node host imports
+  `tools/occ_mcp_host.mjs` with Node.js 20+ at the time of review; the current supported baseline is
+  Node.js 22.19+ because Node 20 is end-of-life (`tools/occ_mcp.py:1-18,24-25,32-43`). The Node
+  host imports
   the shared service in `workers/occ-mcp/src/service.js`, so local and deployed tools are meant to share
   one implementation and tool contract (`tools/occ_mcp_host.mjs:2-20`). It reads the
   repository's generated JSON; the docstrings say no network, no writes, no credentials
   (`tools/occ_mcp.py:11-12`; `tools/occ_mcp_host.mjs:6-7`).
-- It needs both Python 3.9+ and Node.js 20+ on PATH. No Python packages beyond the standard library are
-  needed.
+- It needs both Python 3.9+ and Node.js 20+ at the time of review; the current baseline is Node.js
+  22.19+ (Node 20 is end-of-life). No Python packages beyond the standard library are needed.
 - The script argument is relative, so `cwd` must be the OCC repository root. The shim resolves its own
   root and the host path from `__file__` (`tools/occ_mcp.py:24-25`), so its location does not depend on
   the working directory, but locating the relative script argument does.

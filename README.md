@@ -35,9 +35,9 @@ The MCP Worker (`workers/occ-mcp`, Cloudflare Worker name `occ-mcp`, config
   `gh workflow run deploy.yml --repo mgifford/occ --ref main`.
 
 The workflow stops if the `name` in `workers/occ-mcp/wrangler.jsonc` is not `occ-mcp`. It uses Node.js
-22 because the current Wrangler release requires Node.js 22.19 or newer (Node 20 fails at Wrangler
-startup). The Worker has no bindings, runtime variables, secrets or custom domain. Pull requests from
-forks do not receive repository secrets, so their preview upload is skipped.
+24 in CI; Wrangler 4.174.0 requires Node.js 22.19 or newer, and Node 20 is end-of-life. The Worker has
+no bindings, runtime variables, secrets or custom domain. Pull requests from forks do not receive
+repository secrets, so their preview upload is skipped.
 
 ### Required repository secrets
 
@@ -62,7 +62,8 @@ gh secret set CLOUDFLARE_ACCOUNT_ID --repo mgifford/occ --body 2efd25dffa1634380
 
 After any deployment, run `python3 tools/check_live.py` from the repository root to verify the live
 Worker. The local OAuth alternative remains available: `cd workers/occ-mcp && npx wrangler login &&
-npx wrangler deploy` (Wrangler 4 is required; Wrangler 3 cannot read `wrangler.jsonc`).
+npx wrangler deploy` (use Wrangler 4.174.0 or newer and Node.js 22.19 or newer; Wrangler 3 cannot read
+`wrangler.jsonc`).
 
 ## Local development
 
