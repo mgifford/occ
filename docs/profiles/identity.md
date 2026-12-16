@@ -24,6 +24,16 @@ patient matching, care relationships or clinical authorization.
 - Caregiver, proxy and guardian access require explicit, auditable relationships.
 - Emergency access is time-bound, justified and reviewed.
 
+- **Dynamic care-relationship authorization** (`OCC-IDENTITY-R002`): current care relationship,
+  purpose, jurisdiction, time and legal authority must be evaluated; affiliation or a prior
+  relationship alone is not enough.
+- **Bounded token and cache lifetime** (`OCC-IDENTITY-R003`): document the maximum lifetime and
+  revocation behaviour, and test the effective delay.
+- **Affiliation changes** (`OCC-IDENTITY-R004`): moving organisation ends old access and requires a
+  new authorization decision.
+- **Delegation without shared credentials** (`OCC-GOVSTACK-CONSENT-R003`): authority types and scopes
+  are separate from authentication.
+
 ## Security and privacy
 
 - National identifiers increase correlation risk; use them only with a lawful basis and minimum
@@ -39,4 +49,4 @@ clinical authorization are healthcare-specific and belong in this profile and th
 
 ## Evidence
 
-None. EHRbase's basic-auth demo is not an identity integration. No patient-matching test exists.
+None. EHRbase's basic-auth demo is not an identity integration. No patient-matching test exists. The synthetic authorization experiment in `demo/authorization/` tests a local policy model only; it is not an identity-provider test, and it does not establish OAuth, OIDC, SMART or UMA conformance. See `data/governance.json` for the dated standards assessment.

@@ -21,6 +21,17 @@ Recording, evaluating and enforcing consent decisions for data sharing.
 - Withdrawal must propagate to caches, queues and downstream recipients within a stated period.
 - Consent interfaces must be accessible and available through assisted, non-digital channels.
 
+- **Revocation propagation** (`OCC-GOVSTACK-CONSENT-R002`): changes must reach caches, queues,
+  subscriptions and issued credentials within a documented maximum delay, with residual risk and
+  compensating controls recorded where immediate propagation is impossible.
+- **Delegation types** (`OCC-GOVSTACK-CONSENT-R003`): viewing, healthcare decisions, granting access,
+  appointments and emergency action are distinct authorities and are recorded separately from
+  authentication.
+- **Retention is not future access** (`OCC-LHR-R003`, `OCC-LHR-R004`): a former provider's lawful
+  retention of records it created does not create a right to future information.
+- **Accessible controls** (`OCC-WORKSPACE-R002`): permission management must meet WCAG 2.2 AA, use
+  grouped scopes and plain language, and provide assisted and non-smartphone routes.
+
 ## Security and privacy
 
 - Consent records reveal sensitive relationships; access must be restricted and audited.
@@ -34,4 +45,4 @@ belong in this healthcare profile.
 
 ## Evidence
 
-None. No consent service has been integrated or tested.
+None. No consent service has been integrated or tested. `data/governance.json` records dated assessments of FHIR Consent, IHE PCF, ODRL, OAuth/SMART, UMA and verifiable credentials, with enforcement and revocation limits. The synthetic experiment in `demo/authorization/` is a local policy model, not a consent-service test.

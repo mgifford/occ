@@ -262,3 +262,56 @@ Ordered by value:
 Publication of any excerpt requires the review in `docs/mcp/demonstrations.md`. The answers quote OCC's
 public knowledge only, but a raw run also contains the model's system prompt and tool list, and that is
 why the runs stay private until reviewed.
+
+## 11. Governance retrieval baseline (2026-12-16)
+
+The patient-centred governance extension adds deterministic retrieval cases and a tool-contract test,
+not a new agent-behaviour evaluation. No new model runs were recorded, so no claim is made about how
+an agent would answer the questions.
+
+| Check | Result |
+| --- | --- |
+| `node tests/knowledge/eval_test.mjs` | Passed: 25 health cases + 17 governance cases, 14 research records with limits, 78 health records |
+| `node tests/mcp/parity_test.mjs` | Passed: 21 tools, 18 resources, 44 tool calls, local and Worker responses identical on the same data |
+| `node workers/occ-mcp/test.mjs` | Passed: 21 tools, resources including `occ://governance`, governance tool/index |
+| `node tools/mcp_card.mjs --check` | Card matches the source contract after regeneration |
+| `node tests/agent/shim_test.mjs` | Present; updates the policy-search expectation to accept either of the two authorization candidates |
+
+The governance cases cover the questions in the extension brief: cross-border record movement, a
+former provider after a relationship ends, retention versus future access, which blocks support
+authorization, which standards represent consent, enforcement components, procurement, offline
+revocation, age transitions, experimental-software labelling, what public research supports,
+unverified proposals, vaccination credential versus record, an insufficient-evidence question,
+emergency access, meaningful control, and AI secondary use. Each case expects a specific record and
+the correct answer to the "insufficient evidence" question is represented by the evidence model and
+gap register, not by an invented finding.
+
+Observations from this check:
+
+- The retrieval set is a coverage test, not a precision benchmark. Expected records are examples, not
+  the only acceptable answers. The cases do not grade an answer's reasoning, citation support or
+  treatment of legal uncertainty; those still need recorded runs and human review.
+- No token accounting was available. The size below is a bytes proxy for one tool, measured from the
+  contract on 2026-12-16:
+
+| `get_governance` call | Pretty value bytes | Combined MCP envelope bytes |
+| --- | ---: | ---: |
+| No id (index) | 20,913 | 40,315 |
+| `principle-continuity-is-not-authorization` | 2,216 | 4,316 |
+| `standard-fhir-consent` | 2,766 | 5,540 |
+| `authorization-propagation` | 1,863 | 3,619 |
+| `OCC-EXCHANGE-R003` | 1,365 | 2,764 |
+
+- The index is the largest governance response. It is an index with lists and short statements, not
+  the full standards dataset. A client that needs one principle, standard, event, category or
+  research question should pass its id rather than repeatedly fetch the index.
+- Backward compatibility: existing tool names, resource URIs and result shapes were preserved; the
+  search `kind` enum gained two values. The discovery card and server version did change (0.4.0 to
+  0.5.0), so the Worker must be deployed before the regenerated card is published. The local card,
+  smoke and parity checks pass; the live deployment was not checked in this workspace.
+- The OCC MCP service does not call OLN or GDHF. Its governance answers come from the published OCC
+  snapshot and reference OLN record ids and URLs as data. An AI client can use OCC and OLN together
+  on the client side, but there is no mandatory server-to-server call and OCC remains usable when OLN
+  is unavailable.
+- This evaluation does not establish clinical correctness, legal validity, accessibility or
+  procurement suitability. OCC's governance records are proposals with dated evidence and limits.

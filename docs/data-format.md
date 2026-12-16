@@ -11,13 +11,14 @@ The catalogue is a set of canonical JSON records plus generated views. It is des
 | `data/who-dpi-h.json` | The twelve WHO DPI-H components and their candidate block mappings. |
 | `data/assessments.json` | Versioned evidence records. Currently empty: OCC has executed no assessments. |
 | `data/requirements.json` | Normative and informative requirements with stable `OCC-<BLOCK>-R<NNN>` identifiers. |
-| `data/gaps.json` | Prioritized gaps, referencing block identifiers and, where relevant, software identifiers. G01–G11 optionally carry a `migration` extension linking research questions, evidence requirements, limitations and upstream projects. |
+| `data/gaps.json` | Prioritized gaps, referencing block identifiers and, where relevant, software identifiers. G01–G11 optionally carry a `migration` extension. G23–G31 record governance gaps and link `related_governance` principle identifiers and `research_question_ids` in `data/governance.json`. |
 | `data/transitions.json` | Canonical transition principles, pattern library, planner rules, migration assurance dimensions, procurement packages, readiness dimensions and research questions. |
+| `data/governance.json` | Patient-centred governance principles, information categories, dynamic authorization model, lifecycle events, revocation classes, standards assessments, evidence model, procurement acceptance evidence, readiness dimensions and research questions. Proposed interpretation, not a consent standard or legal advice. |
 | `data/scenarios.json` | Generated sandbox data: replacement scenarios and the transition planner's options, patterns and deterministic rules. |
 | `data/catalogue.json` | **Generated** consolidated export. Do not edit. |
 | `data/legacy/catalogue-0.3.0.json` | Frozen input used by `tools/migrate_catalogue.py`. |
 
-Schemas: [`schemas/block.schema.json`](../schemas/block.schema.json), [`schemas/software.schema.json`](../schemas/software.schema.json), [`schemas/assessment.schema.json`](../schemas/assessment.schema.json), [`schemas/software-repositories.schema.json`](../schemas/software-repositories.schema.json), [`schemas/transition.schema.json`](../schemas/transition.schema.json), [`schemas/transition-plan.schema.json`](../schemas/transition-plan.schema.json), [`schemas/migration-evidence.schema.json`](../schemas/migration-evidence.schema.json).
+Schemas: [`schemas/block.schema.json`](../schemas/block.schema.json), [`schemas/software.schema.json`](../schemas/software.schema.json), [`schemas/assessment.schema.json`](../schemas/assessment.schema.json), [`schemas/software-repositories.schema.json`](../schemas/software-repositories.schema.json), [`schemas/transition.schema.json`](../schemas/transition.schema.json), [`schemas/transition-plan.schema.json`](../schemas/transition-plan.schema.json), [`schemas/migration-evidence.schema.json`](../schemas/migration-evidence.schema.json), [`schemas/governance.schema.json`](../schemas/governance.schema.json), [`schemas/authorization-evidence.schema.json`](../schemas/authorization-evidence.schema.json).
 
 ## Identifiers
 
@@ -175,6 +176,40 @@ packages, readiness dimensions and 12 research questions. The same rules are imp
 `demo/scenarios/example-transition-plan.json` and is validated against
 `schemas/transition-plan.schema.json`. Plans must state `production_readiness: not_assessed` and
 must not claim clinical approval.
+
+## Patient-centred information governance
+
+`data/governance.json` is the single source for the governance principles, information categories,
+dynamic authorization model, lifecycle events, revocation classes, standards assessments, evidence
+model, procurement acceptance evidence, readiness dimensions and research questions. The same record
+is rendered on existing pages (`architecture.html#patient-governance`,
+`architecture.html#authorization-model`, `architecture.html#authorization-lifecycle`,
+`assurance.html#standards-evidence`, `assurance.html#governance-evidence`,
+`adoption.html#authorization-procurement`, `adoption.html#authorization-readiness`,
+`gaps.html#governance-research-questions`) and exposed through the knowledge bundle and MCP.
+
+Boundaries:
+
+- The model does not create a universal consent standard or policy format. The illustrative policy is
+  labelled conceptual.
+- Policy representation and policy enforcement are distinguished. A consent decision does not enforce
+  itself across independent systems.
+- Standards assessments are dated readings of public sources. They are not conformance tests.
+- OLN references keep their own verification status and are not OCC endorsements.
+- Restrictive legal, clinical and accessibility questions remain open; the data says so.
+
+Requirement identifiers added for this work are listed in `data/requirements.json` and mapped to
+acceptance evidence in `data/governance.json#procurement_acceptance`. Requirements are not restated in
+the acceptance evidence.
+
+## Synthetic authorization evidence
+
+`demo/authorization/evidence/authorization-report.json` is the result of the deterministic local policy
+experiment. `schemas/authorization-evidence.schema.json` requires the fixture hash, policy engine
+version, synthetic-only and not-clinically-validated flags, the sequence, decisions, negative-case
+results, patient view, limitations and not-demonstrated list. The experiment tests a local policy model;
+it does not test a real identity provider, FHIR server, openEHR repository, network, device or legal
+system. The negative cases are simulated by flags where no real component exists; the report says so.
 
 ## Migration evidence
 

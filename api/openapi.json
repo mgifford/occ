@@ -116,6 +116,23 @@
         }
       }
     },
+    "/api/governance.json": {
+      "get": {
+        "summary": "Patient-centred governance principles, standards assessments, lifecycle events and research questions",
+        "responses": {
+          "200": {
+            "description": "JSON document",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/api/organizations.json": {
       "get": {
         "summary": "Organizations associated with software records",
@@ -289,6 +306,23 @@
     "/data/transitions.json": {
       "get": {
         "summary": "Transition principles, pattern library, planner rules, assurance and procurement guidance",
+        "responses": {
+          "200": {
+            "description": "JSON document",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/data/governance.json": {
+      "get": {
+        "summary": "Patient-centred governance principles, standards assessments, authorization model and procurement acceptance evidence",
         "responses": {
           "200": {
             "description": "JSON document",

@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0",
-  "snapshot": "2026-12-15",
+  "snapshot": "2026-12-16",
   "collection": "gaps",
   "items": [
     {
@@ -353,6 +353,150 @@
         "blocks": "lhr population mapping",
         "id": "G22",
         "record_id": "gaps:G22"
+      }
+    },
+    {
+      "id": "gaps:G23",
+      "key": "G23",
+      "collection": "gaps",
+      "title": "Cross-border continuity and identity reconciliation",
+      "url": "gaps.html#G23",
+      "fields": {
+        "why": "A person who moves countries can lose access to their history, and identity reconciliation across jurisdictions is unresolved.",
+        "deliverable": "Tested federated summary and provenance pattern with synthetic cross-border records.",
+        "proof": "Two or more independent systems exchange a synthetic history, reconcile identity and denial cases are reported.",
+        "priority": "First demonstrator",
+        "blocks": "lhr registry exchange identity",
+        "id": "G23",
+        "record_id": "gaps:G23"
+      }
+    },
+    {
+      "id": "gaps:G24",
+      "key": "G24",
+      "collection": "gaps",
+      "title": "Dynamic authorization propagation and revocation",
+      "url": "gaps.html#G24",
+      "fields": {
+        "why": "Permission changes across independent systems, caches, tokens, queues and disconnected devices are not reliably propagated.",
+        "deliverable": "Propagation mechanism, measured maximum delays and residual-risk report.",
+        "proof": "Independent implementations demonstrate revocation within documented bounds and report where immediate revocation is impossible.",
+        "priority": "First demonstrator",
+        "blocks": "identity govstack-consent exchange offline",
+        "id": "G24",
+        "record_id": "gaps:G24"
+      }
+    },
+    {
+      "id": "gaps:G25",
+      "key": "G25",
+      "collection": "gaps",
+      "title": "Historical retention versus future access",
+      "url": "gaps.html#G25",
+      "fields": {
+        "why": "Retention duties and changing patient permissions are often conflated, creating either unlawful deletion or indefinite access.",
+        "deliverable": "Record-category and retention/authorization matrix tested in a synthetic multi-provider scenario.",
+        "proof": "Legal review, tested denial of future access, retained historical records and audit evidence.",
+        "priority": "First demonstrator",
+        "blocks": "lhr identity govstack-consent",
+        "id": "G25",
+        "record_id": "gaps:G25"
+      }
+    },
+    {
+      "id": "gaps:G26",
+      "key": "G26",
+      "collection": "gaps",
+      "title": "Selective disclosure of summaries and credentials",
+      "url": "gaps.html#G26",
+      "fields": {
+        "why": "Summaries and credentials can become a route to the whole record or to over-broad disclosure.",
+        "deliverable": "Minimal-disclosure profile and test fixtures for summary and credential exchange.",
+        "proof": "Over-broad request refused or reduced, minimal disclosure verified and provenance preserved.",
+        "priority": "First demonstrator",
+        "blocks": "exchange lhr govstack-wallet terminology",
+        "id": "G26",
+        "record_id": "gaps:G26"
+      }
+    },
+    {
+      "id": "gaps:G27",
+      "key": "G27",
+      "collection": "gaps",
+      "title": "Delegation, guardianship and age transitions",
+      "url": "gaps.html#G27",
+      "fields": {
+        "why": "Caregivers and representatives need scoped access without sharing credentials, and authority changes over a lifetime.",
+        "deliverable": "Delegation authority model with scope types, transitions, review and conflict handling.",
+        "proof": "Tested guardianship, temporary incapacity, conflicting claims, age transition and revocation cases.",
+        "priority": "Implementation prerequisite",
+        "blocks": "identity govstack-consent workspace",
+        "id": "G27",
+        "record_id": "gaps:G27"
+      }
+    },
+    {
+      "id": "gaps:G28",
+      "key": "G28",
+      "collection": "gaps",
+      "title": "Accessible and understandable permission management",
+      "url": "gaps.html#G28",
+      "fields": {
+        "why": "Permission controls that are hard to understand or use exclude disabled, low-literacy and non-smartphone users.",
+        "deliverable": "Plain-language, localisable, grouped permission interface and assisted route.",
+        "proof": "WCAG 2.2 AA evaluation, manual assistive-technology tests and user evaluation with disabled people.",
+        "priority": "Implementation prerequisite",
+        "blocks": "workspace identity govstack-consent",
+        "id": "G28",
+        "record_id": "gaps:G28"
+      }
+    },
+    {
+      "id": "gaps:G29",
+      "key": "G29",
+      "collection": "gaps",
+      "title": "Offline and emergency authorization",
+      "url": "gaps.html#G29",
+      "fields": {
+        "why": "Outages and emergencies expose a choice between unsafe disclosure and unsafe denial of care.",
+        "deliverable": "Bounded offline and emergency-access pattern with audit and post-event review.",
+        "proof": "Fail-closed/fallback tests, expiry tests, emergency access review and documented jurisdictional limits.",
+        "priority": "Implementation prerequisite",
+        "blocks": "offline identity exchange workflow",
+        "id": "G29",
+        "record_id": "gaps:G29"
+      }
+    },
+    {
+      "id": "gaps:G30",
+      "key": "G30",
+      "collection": "gaps",
+      "title": "Independent evidence for authorization interoperability",
+      "url": "gaps.html#G30",
+      "fields": {
+        "why": "No proven combination of FHIR Consent, SMART, openEHR access control and external policy engines avoids inconsistent authorization decisions.",
+        "deliverable": "Traceable requirement-test-evidence register and independent interoperability report.",
+        "proof": "Two independent implementations, positive and negative tests, published failures and limitations.",
+        "priority": "First demonstrator",
+        "blocks": "identity govstack-consent exchange lhr",
+        "id": "G30",
+        "record_id": "gaps:G30"
+      }
+    },
+    {
+      "id": "gaps:G31",
+      "key": "G31",
+      "collection": "gaps",
+      "title": "Immunization credential and clinical record separation",
+      "url": "gaps.html#G31",
+      "fields": {
+        "why": "A border or school verifier may need to verify a vaccination credential without accessing the full clinical history.",
+        "deliverable": "Credential verification pattern and selective-disclosure fixtures for childhood immunization.",
+        "proof": "Credential verification with minimal disclosure, offline freshness limit and denial of full-record access.",
+        "priority": "Early extension",
+        "blocks": "exchange govstack-wallet registry lhr",
+        "id": "G31",
+        "record_id": "gaps:G31"
       }
     }
   ]

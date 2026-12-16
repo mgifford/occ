@@ -56,6 +56,8 @@ def url_for(collection, key):
         'journeys': 'journeys.html#' + key,
         'transitions': 'adoption.html#pattern-' + key,
         'migration-questions': 'gaps.html#rq-' + key,
+        'governance': 'architecture.html',
+        'governance-questions': 'gaps.html#grq-' + key,
         'organizations': 'organizations.html#' + key,
     }.get(collection, 'index.html')
 
@@ -75,12 +77,23 @@ def build_documents():
     gaps = load('gaps.json')['items']
     research = load('research.json')['items']
     software = load('software.json')
+    governance = load('governance.json')
+    gov_by_block = {}
+    gov_by_journey = {}
+    gov_by_requirement = {}
+    for _p in governance.get('principles', []):
+        _text = _p['statement'] + ' [' + _p['id'] + ']'
+        for _bid in _p.get('related_blocks', []): gov_by_block.setdefault(_bid, []).append(_text)
+        for _jid in _p.get('related_journeys', []): gov_by_journey.setdefault(_jid, []).append(_text)
+        for _rid in _p.get('related_requirements', []): gov_by_requirement.setdefault(_rid, []).append(_text)
     docs = []
     for b in blocks:
         docs.append(doc('blocks', b['id'], b['name'], {
             'purpose': b.get('purpose'), 'role': b.get('role'), 'classification': b.get('classification'),
             'group': b.get('group'), 'contract': b.get('capability_contract'),
             'gaps': b.get('known_gap'), 'sources': b.get('sources'), 'specifications': b.get('specifications'),
+            'healthcare_application': b.get('healthcare_application'),
+            'governance_principles': gov_by_block.get(b['id']),
             'status': b.get('status'),
         }, status=b.get('status')))
     for j in journeys:
@@ -90,7 +103,9 @@ def build_documents():
             'fallback': j.get('fallback'), 'safety': j.get('safety'), 'evaluation': j.get('evaluation'),
             'people': j.get('people'), 'information': j.get('information'), 'standards': j.get('standards'),
             'access': j.get('access'), 'failure': j.get('failure'), 'status': j.get('status'),
-        }, blocks=j.get('blocks', []), research=j.get('research', []))
+            'stages': j.get('stages'), 'governance_notes': j.get('governance_notes'),
+            'governance_principles': gov_by_journey.get(j['id']),
+        }, blocks=j.get('blocks', []), research=j.get('research', []), synthetic_only=j.get('synthetic_only', False))
         if j['title'] in JOURNEY_PAGES:
             d['url'] = 'journeys/' + JOURNEY_PAGES[j['title']] + '.html'
         docs.append(d)
@@ -116,6 +131,7 @@ def build_documents():
             'statement': r.get('statement'), 'rationale': r.get('rationale'),
             'why_occ_specific': r.get('why_occ_specific'), 'verification': r.get('verification'),
             'block_id': r.get('block_id'), 'source': r.get('source'), 'status': r.get('status'),
+            'governance_principles': gov_by_requirement.get(r['id']),
         }, status=r.get('status'), requirement_type=r.get('type')))
     for g in gaps:
         docs.append(doc('gaps', g['id'], g['name'], {
@@ -183,6 +199,103 @@ def build_documents():
             'limitations': rq.get('limitations'),
             'gap_ids': rq.get('gap_ids'), 'upstream_projects': rq.get('upstream_projects'),
         }, status='open-research-question'))
+    for p in governance['principles']:
+        d = doc('governance', 'principle-' + p['id'], p['statement'], {
+            'statement': p.get('statement'), 'evidence': p.get('evidence'),
+            'limitations': p.get('limitations'), 'related_blocks': p.get('related_blocks'),
+            'related_requirements': p.get('related_requirements'),
+            'related_journeys': p.get('related_journeys'),
+            'unresolved_question_ids': p.get('unresolved_question_ids'),
+            'related_oln': p.get('related_oln'),
+        }, status=p.get('implementation_status'), governance_type='principle')
+        d['url'] = 'architecture.html#principle-' + p['id']
+        docs.append(d)
+    for c in governance['information_categories']:
+        d = doc('governance', 'category-' + c['id'], c['name'], {
+            'description': c.get('description'), 'authorization': c.get('authorization'),
+            'retention': c.get('retention'), 'limitations': c.get('limitations'),
+        }, status='proposed', governance_type='information-category')
+        d['url'] = 'architecture.html#information-continuity'
+        docs.append(d)
+    for ev in governance['lifecycle_events']:
+        d = doc('governance', 'event-' + ev['id'], ev['event'], {
+            'description': ev.get('description'), 'access_effect': ev.get('access_effect'),
+            'propagation': ev.get('propagation'), 'evidence_required': ev.get('evidence_required'),
+        }, status='proposed', governance_type='lifecycle-event')
+        d['url'] = 'architecture.html#event-' + ev['id']
+        docs.append(d)
+    for st in governance['standards']:
+        d = doc('governance', 'standard-' + st['id'], st['name'], {
+            'intended_purpose': st.get('intended_purpose'), 'specification_status': st.get('specification_status'),
+            'version_checked': st.get('version_checked'), 'implementation_maturity': st.get('implementation_maturity'),
+            'governance_model': st.get('governance_model'), 'licensing': st.get('licensing'),
+            'interoperability_boundaries': st.get('interoperability_boundaries'),
+            'security_assumptions': st.get('security_assumptions'), 'identity_assumptions': st.get('identity_assumptions'),
+            'policy_representation': st.get('policy_representation'), 'policy_enforcement': st.get('policy_enforcement'),
+            'revocation': st.get('revocation'), 'offline_limitations': st.get('offline_limitations'),
+            'relationship_to_other_standards': st.get('relationship_to_other_standards'),
+            'independent_implementation_evidence': st.get('independent_implementation_evidence'),
+            'gaps': st.get('gaps'),
+        }, status='assessed-proposal', governance_type='standard', sources=st.get('sources'),
+           checked_at=st.get('checked_at'), category=st.get('category'))
+        d['url'] = 'assurance.html#standard-' + st['id']
+        docs.append(d)
+    auth = governance['authorization_model']
+    d = doc('governance', 'authorization-model', 'Dynamic authorization model and enforcement components', {
+        'summary': auth.get('summary'),
+        'decision_inputs': [x.get('name') + ': ' + x.get('description') for x in auth.get('decision_inputs', [])],
+        'representation_options': [x.get('standard') + ': ' + x.get('can_express') + ' Not: ' + x.get('cannot_express_or_enforce') for x in auth.get('representation_options', [])],
+        'enforcement_architecture': auth.get('enforcement_architecture'),
+        'limitations': auth.get('limitations'),
+    }, status='proposed', governance_type='authorization-model')
+    d['url'] = 'architecture.html#authorization-model'
+    docs.append(d)
+    em = governance['evidence_model']
+    d = doc('governance', 'evidence-model', 'Evidence traceability for patient-centred authorization and public research', {
+        'summary': em.get('summary'),
+        'levels': [x.get('name') + ': ' + x.get('meaning') + ' Not implied: ' + x.get('not_implied') for x in em.get('levels', [])],
+        'traceability_chain': em.get('traceability_chain'),
+        'states': em.get('states'),
+        'claims_to_avoid': em.get('claims_to_avoid'),
+        'research_boundaries': 'Public research findings, OLN synthesis, OCC architectural proposals, experimental implementations, verified test evidence and unresolved questions are different categories. Review status and limitations travel with each research record.',
+    }, status='proposed', governance_type='evidence-model')
+    d['url'] = 'assurance.html#governance-evidence'
+    docs.append(d)
+    for rc in governance['revocation_classes']:
+        d = doc('governance', 'revocation-' + rc['id'], 'Revocation: ' + rc['name'], {
+            'proposed_maximum_delay': rc.get('proposed_maximum_delay'),
+            'risks': rc.get('risks'), 'compensating_controls': rc.get('compensating_controls'),
+        }, status='proposed', governance_type='revocation-class')
+        d['url'] = 'architecture.html#revocation-' + rc['id']
+        docs.append(d)
+    d = doc('governance', 'procurement-acceptance', 'Government procurement of dynamic authorization capabilities', {
+        'summary': 'How should a government procure dynamic authorization capabilities? Use acceptance evidence and negative cases mapped to existing OCC requirement identifiers. A requirement is not duplicated here.',
+        'procurement_acceptance': [x.get('requirement_id') + ': ' + '; '.join(x.get('acceptance_evidence', [])) + ' Negative case: ' + x.get('negative_case', '') for x in governance.get('procurement_acceptance', [])],
+        'limitations': ['Acceptance evidence is proposed. No OCC assessment has been executed and no procurement recommendation is implied.'],
+    }, status='proposed', governance_type='procurement-acceptance')
+    d['url'] = 'adoption.html#authorization-procurement'
+    docs.append(d)
+    d = doc('governance', 'readiness', 'Government readiness for patient-centred authorization', {
+        'readiness_dimensions': [x.get('dimension') + ': ' + x.get('question') + ' Evidence: ' + x.get('evidence') + ' Warning: ' + x.get('warning') for x in governance.get('readiness_dimensions', [])],
+        'limitations': ['Readiness is assessed by clinical domain and legal context, not as one score.'],
+    }, status='proposed', governance_type='readiness')
+    d['url'] = 'adoption.html#authorization-readiness'
+    docs.append(d)
+    exp = governance.get('experiment', {})
+    d = doc('governance', 'experiment', 'Synthetic authorization-continuity experiment', {
+        'status': exp.get('status'), 'specification': exp.get('specification'),
+        'sequence': exp.get('sequence'), 'negative_cases': exp.get('negative_cases'),
+        'limitations': exp.get('limitations'), 'production_readiness': exp.get('production_readiness'),
+    }, status='executed-synthetic-experiment', governance_type='experiment', synthetic_only=True)
+    d['url'] = 'sandbox.html#authorization-experiment'
+    docs.append(d)
+    for rq in governance['research_questions']:
+        docs.append(doc('governance-questions', rq['id'], rq['question'], {
+            'question': rq.get('question'), 'category': rq.get('category'),
+            'deliverable': rq.get('deliverable'), 'evidence_requirements': rq.get('evidence_requirements'),
+            'limitations': rq.get('limitations'), 'gap_ids': rq.get('gap_ids'),
+            'upstream_projects': rq.get('upstream_projects'),
+        }, status='open-research-question'))
     return docs
 
 def add_edge(edges, by_id, source, target, kind, basis='explicit', field=None):
@@ -205,6 +318,12 @@ def add_edge(edges, by_id, source, target, kind, basis='explicit', field=None):
         'pattern.uses_block': 'block.used_by_pattern',
         'pattern.researched_by': 'question.informs_pattern',
         'question.addresses_gap': 'gap.researched_by_question',
+        'principle.uses_block': 'block.used_by_principle',
+        'principle.informs_requirement': 'requirement.informed_by_principle',
+        'principle.supports_journey': 'journey.supported_by_principle',
+        'principle.supported_by_oln': 'oln.supports_principle',
+        'question.investigates_software': 'software.researched_by_question',
+        'governance.documents_requirement': 'requirement.documented_by_governance',
         'software.originated_by': 'organization.originates',
         'software.maintained_by': 'organization.maintains',
         'software.governed_by': 'organization.governs',
@@ -386,6 +505,40 @@ def build_relationships(docs):
         for gid in rq.get('gap_ids', []):
             if not add_edge(edges, by_id, f"migration-questions:{rq['id']}", f'gaps:{gid}', 'question.addresses_gap'):
                 missing.add(f'gaps:{gid}')
+    # Patient-centred information governance: principles, research questions and OLN references.
+    governance = load('governance.json')
+    oln_by_id = {x['id']: x for x in governance.get('related_oln', [])}
+    for oid, rec in oln_by_id.items():
+        nid = f'oln:{oid}'
+        by_id.setdefault(nid, {'id': nid, 'collection': 'oln', 'key': oid, 'title': rec['title'],
+                               'url': rec['url'], 'fields': {'text': rec.get('use', '') + ' ' + rec['title'],
+                                                             'verification': rec.get('verification')}})
+    for p in governance.get('principles', []):
+        pid = f"governance:principle-{p['id']}"
+        for bid in p.get('related_blocks', []):
+            if not add_edge(edges, by_id, pid, f'blocks:{bid}', 'principle.uses_block'):
+                missing.add(f'blocks:{bid}')
+        for rid in p.get('related_requirements', []):
+            if not add_edge(edges, by_id, pid, f'requirements:{rid}', 'principle.informs_requirement'):
+                missing.add(f'requirements:{rid}')
+        for jid in p.get('related_journeys', []):
+            if not add_edge(edges, by_id, pid, f'journeys:{jid}', 'principle.supports_journey'):
+                missing.add(f'journeys:{jid}')
+        for oid in p.get('related_oln', []):
+            if not add_edge(edges, by_id, pid, f'oln:{oid}', 'principle.supported_by_oln'):
+                missing.add(f'oln:{oid}')
+    for acc in governance.get('procurement_acceptance', []):
+        rid = acc.get('requirement_id')
+        if rid and not add_edge(edges, by_id, 'governance:procurement-acceptance', f'requirements:{rid}', 'governance.documents_requirement'):
+            missing.add(f'requirements:{rid}')
+    for rq in governance.get('research_questions', []):
+        qid = f"governance-questions:{rq['id']}"
+        for gid in rq.get('gap_ids', []):
+            if not add_edge(edges, by_id, qid, f'gaps:{gid}', 'question.addresses_gap'):
+                missing.add(f'gaps:{gid}')
+        for sid in rq.get('upstream_projects', []):
+            if not add_edge(edges, by_id, qid, f'software:{sid}', 'question.investigates_software'):
+                missing.add(f'software:{sid}')
     # Deduplicate edges deterministically.
     unique = {tuple(sorted((e['from'], e['to'], e['type'], e['basis'], e.get('source_field', '')))): e for e in edges}
     edges = sorted(unique.values(), key=lambda e: (e['from'], e['type'], e['to']))
@@ -446,7 +599,7 @@ def build_knowledge():
                            'data/requirements.json', 'data/gaps.json', 'data/software.json',
                            'data/software-health.json', 'data/dpg-status.json', 'data/ohs-status.json',
                            'data/assessments.json', 'data/vocabulary.json', 'data/transitions.json',
-                           'data/organizations.json'],
+                           'data/governance.json', 'data/organizations.json'],
         'counts': counts,
         'relationships': len(edges),
         'review_status': review,
@@ -482,6 +635,12 @@ def build_knowledge():
         'schema_version': SCHEMA, 'snapshot': manifest['snapshot'],
         'collection': 'transitions',
         'items': [d for d in docs if d['collection'] in ('transitions', 'migration-questions')]},
+        indent=2, ensure_ascii=False) + '\n')
+    (API / 'governance.json').write_text(json.dumps({
+        'schema_version': SCHEMA, 'snapshot': manifest['snapshot'],
+        'collection': 'governance',
+        'note': 'Proposed patient-centred information governance. Not a normative consent standard, legal advice or clinical validation.',
+        'items': [d for d in docs if d['collection'] in ('governance', 'governance-questions')]},
         indent=2, ensure_ascii=False) + '\n')
     (API / 'organizations.json').write_text(json.dumps({
         'schema_version': SCHEMA, 'snapshot': manifest['snapshot'],
@@ -630,6 +789,7 @@ def build_knowledge():
         ('/api/requirements.json', 'OCC requirements'),
         ('/api/gaps.json', 'Gap register'),
         ('/api/transitions.json', 'Transition patterns and migration research questions'),
+        ('/api/governance.json', 'Patient-centred governance principles, standards assessments, lifecycle events and research questions'),
         ('/api/organizations.json', 'Organizations associated with software records'),
         ('/api/related.json', 'Knowledge graph nodes and typed edges'),
         ('/api/software.json', 'Software records and evidence-backed capabilities'),
@@ -641,6 +801,7 @@ def build_knowledge():
         ('/api/tools.json', 'MCP endpoint and canonical tool descriptions'),
         ('/api/knowledge.json', 'Complete knowledge documents, graph and vocabulary bundle'),
         ('/data/transitions.json', 'Transition principles, pattern library, planner rules, assurance and procurement guidance'),
+        ('/data/governance.json', 'Patient-centred governance principles, standards assessments, authorization model and procurement acceptance evidence'),
         ('/data/software-health.json', 'Community Health snapshot with coverage and provenance'),
         ('/data/dpg-status.json', 'Digital Public Good registry match status'),
         ('/data/ohs-status.json', 'Open Health Stack Foundation status and flags'),

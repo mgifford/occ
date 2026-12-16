@@ -128,8 +128,8 @@ def check(base, worker):
 
     search = call(worker, session, 6, 'search', {'query': 'policy-based authorization', 'kind': 'software', 'limit': 3})
     hits = (search.get('structuredContent') or {}).get('results') or []
-    expect(bool(hits) and hits[0].get('record_id') == 'software:open-policy-agent',
-           f'ranked search did not return open-policy-agent first: {[h.get("record_id") for h in hits][:3]}')
+    expect(bool(hits) and hits[0].get('record_id') in {'software:open-policy-agent', 'software:openfga'},
+           f'ranked search did not return a policy candidate first: {[h.get("record_id") for h in hits][:3]}')
 
     compared = call(worker, session, 7, 'compare_software', {'ids': ['apache-kafka', 'hapi-fhir']})
     records = (compared.get('structuredContent') or {}).get('records') or []
@@ -142,6 +142,10 @@ def check(base, worker):
     missing = call(worker, session, 8, 'get_journey', {'id': 'no-such-journey'})
     expect((missing.get('isError') is True),
            'an unknown id must be an in-band error so the model can see the failure')
+
+    governance = call(worker, session, 11, 'get_governance', {'id': 'principle-continuity-is-not-authorization'})
+    expect(bool((governance.get('structuredContent') or {}).get('record', {}).get('statement')),
+           'get_governance did not return the governance principle (the Worker may not yet serve 0.5.0)')
 
     # Fixed in source on 2026-12-09 and deployed on 2026-12-15: these returned
     # structuredContent null, which MCP SDK clients reject.

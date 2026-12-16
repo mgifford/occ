@@ -1,26 +1,23 @@
 {
-  "generated_at": "2026-12-15",
-  "software_filter": null,
+  "generated_at": "2026-12-16",
+  "software_filter": [
+    "open-integration-engine",
+    "openfga"
+  ],
   "retry_failed": false,
   "refresh_stale": false,
-  "planned": 76,
+  "planned": 78,
   "attempted": [
-    "openehrtool-v2",
-    "hl7apy",
-    "flatehr",
-    "ferrobridge",
-    "ferroterm"
+    "openfga",
+    "open-integration-engine"
   ],
   "succeeded": [
-    "openehrtool-v2",
-    "hl7apy",
-    "flatehr",
-    "ferrobridge",
-    "ferroterm"
+    "openfga",
+    "open-integration-engine"
   ],
   "retained_after_failure": [],
   "failed": [],
   "rate_limited": false,
-  "workers": 1,
+  "workers": 2,
   "complete": true
 }

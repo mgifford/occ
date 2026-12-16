@@ -63,7 +63,7 @@ const notes = [];
 // Cases are pinned to a snapshot. A data refresh must update them deliberately,
 // not leave expectations pointing at a corpus that no longer exists.
 const snapshot = read('api/summary.json').manifest.snapshot;
-const stalePins = (evalSet.health_cases || []).filter(c => c.snapshot && c.snapshot !== snapshot);
+const stalePins = [...(evalSet.health_cases || []), ...(evalSet.governance_cases || [])].filter(c => c.snapshot && c.snapshot !== snapshot);
 if (stalePins.length) {
   const pinned = [...new Set(stalePins.map(c => c.snapshot))].join(', ');
   failures.push(`${stalePins.length} health cases are pinned to snapshot ${pinned}, but the corpus is ${snapshot}. ` +
@@ -93,10 +93,10 @@ function hasContent(value) {
 }
 
 // --- Layered retrieval cases ------------------------------------------------
-for (const testCase of evalSet.health_cases || []) {
+function runRetrievalCase(testCase) {
   if (testCase.retrieval_check === false) {
     if (VERBOSE) notes.push(`${testCase.id}: retrieval assertion skipped (tool-path case)`);
-    continue;
+    return;
   }
   const results = engine.search(testCase.question, { kind: testCase.kind || undefined, limit: 10 });
   const ids = results.map(r => r.record_id);
@@ -126,6 +126,8 @@ for (const testCase of evalSet.health_cases || []) {
   }
   if (VERBOSE) notes.push(`${testCase.id}: best rank ${found ? rank + 1 : 'none'} of 5`);
 }
+for (const testCase of evalSet.health_cases || []) runRetrievalCase(testCase);
+for (const testCase of evalSet.governance_cases || []) runRetrievalCase(testCase);
 
 // --- Corpus evidence invariants --------------------------------------------
 const quality = evalSet.evidence_quality || {};
@@ -225,6 +227,6 @@ if (failures.length) {
   process.exit(1);
 }
 if (VERBOSE) for (const note of notes) console.log('  ' + note);
-console.log(`Layered evaluation: ${(evalSet.health_cases || []).length} health cases, ` +
+console.log(`Layered evaluation: ${(evalSet.health_cases || []).length} health cases, ${(evalSet.governance_cases || []).length} governance cases, ` +
   `${data.research.length} research records with limits, ${data.health.length} health records, ` +
   `collection status consistent.`);

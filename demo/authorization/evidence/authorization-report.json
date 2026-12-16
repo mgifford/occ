@@ -1,0 +1,1232 @@
+{
+  "schema_version": "1.0",
+  "report_id": "synthetic-authorization-continuity-2026-12-16",
+  "status": "executed-synthetic-experiment",
+  "generated_at": "2026-12-16",
+  "synthetic_only": true,
+  "clinical_validation_claimed": false,
+  "production_readiness": "not_assessed",
+  "fixture_file_sha256": "b921680863ff4f2e7d4fc900e51be78352f41e7eef32419ac929dd58c57d1a50",
+  "policy_engine_version": "1.0.0",
+  "tool_and_dependency_versions": {
+    "python": "3.14.5",
+    "stdlib_only": true,
+    "policy_engine": "1.0.0"
+  },
+  "summary": {
+    "requests": 20,
+    "allowed": 3,
+    "denied": 17,
+    "by_reason": {
+      "compromised-credentials": 1,
+      "conflicting-authorization-policies": 1,
+      "emergency-outside-permitted-conditions": 1,
+      "excessively-broad-request": 1,
+      "expired-access-token": 2,
+      "expired-authorization": 5,
+      "explicit-deny": 1,
+      "no-active-care-relationship": 7,
+      "no-matching-authorization": 9,
+      "offline-revocation-window-expired": 1,
+      "policy-service-unavailable": 1,
+      "revoked-access-token": 2,
+      "revoked-authorization": 4,
+      "stale-access-token": 2,
+      "terminated-subscription": 1,
+      "unauthorised-delegation": 1,
+      "unauthorised-onward-disclosure": 1,
+      "wrong-patient-identity": 1
+    },
+    "sequence_completed": true,
+    "positive_path_allowed": true,
+    "negative_cases_total": 15,
+    "negative_cases_passed": 15,
+    "negative_cases_all_passed": true,
+    "unresolved_test_requirements": []
+  },
+  "sequence": [
+    {
+      "request_id": "seq-1-b-retrieves-history",
+      "as_of": "2026-07-16",
+      "requester": "institution-b",
+      "purpose": "ongoing-treatment",
+      "record_ids": [
+        "rec-a-1"
+      ],
+      "decision": "permit",
+      "reasons": []
+    },
+    {
+      "request_id": "seq-3-a-attempts-new-record",
+      "as_of": "2026-08-01",
+      "requester": "institution-a",
+      "purpose": "ongoing-treatment",
+      "record_ids": [
+        "rec-b-1"
+      ],
+      "decision": "deny",
+      "reasons": [
+        "expired-authorization",
+        "no-active-care-relationship",
+        "no-matching-authorization",
+        "revoked-access-token",
+        "revoked-authorization"
+      ]
+    },
+    {
+      "request_id": "seq-4-a-retains-own-history",
+      "as_of": "2026-08-01",
+      "requester": "institution-a",
+      "purpose": "retention",
+      "record_ids": [
+        "rec-a-1"
+      ],
+      "decision": "permit",
+      "reasons": []
+    },
+    {
+      "request_id": "seq-5-c-specialist-access",
+      "as_of": "2026-09-15",
+      "requester": "institution-c",
+      "purpose": "specialist-treatment",
+      "record_ids": [
+        "rec-a-1"
+      ],
+      "decision": "permit",
+      "reasons": []
+    },
+    {
+      "request_id": "seq-6-c-access-expired",
+      "as_of": "2026-10-05",
+      "requester": "institution-c",
+      "purpose": "specialist-treatment",
+      "record_ids": [
+        "rec-a-1"
+      ],
+      "decision": "deny",
+      "reasons": [
+        "expired-access-token",
+        "expired-authorization",
+        "no-active-care-relationship",
+        "no-matching-authorization"
+      ]
+    }
+  ],
+  "decisions": [
+    {
+      "request_id": "seq-1-b-retrieves-history",
+      "as_of": "2026-07-16",
+      "requester": "institution-b",
+      "requester_identity": "clinician-b",
+      "patient_id": "synthetic-patient-001",
+      "operation": "read",
+      "purpose": "ongoing-treatment",
+      "information_scope": [
+        "medications",
+        "allergies"
+      ],
+      "record_ids": [
+        "rec-a-1"
+      ],
+      "token_id": "token-b-valid",
+      "grant_id": "grant-b-care",
+      "allowed": true,
+      "reasons": [],
+      "decision": "permit",
+      "synthetic_only": true
+    },
+    {
+      "request_id": "seq-3-a-attempts-new-record",
+      "as_of": "2026-08-01",
+      "requester": "institution-a",
+      "requester_identity": "clinician-a",
+      "patient_id": "synthetic-patient-001",
+      "operation": "read",
+      "purpose": "ongoing-treatment",
+      "information_scope": [
+        "medications"
+      ],
+      "record_ids": [
+        "rec-b-1"
+      ],
+      "token_id": "token-a-stale",
+      "grant_id": "grant-a-old-access",
+      "allowed": false,
+      "reasons": [
+        "expired-authorization",
+        "no-active-care-relationship",
+        "no-matching-authorization",
+        "revoked-access-token",
+        "revoked-authorization"
+      ],
+      "decision": "deny",
+      "synthetic_only": true
+    },
+    {
+      "request_id": "seq-4-a-retains-own-history",
+      "as_of": "2026-08-01",
+      "requester": "institution-a",
+      "requester_identity": "records-team-a",
+      "patient_id": "synthetic-patient-001",
+      "operation": "read",
+      "purpose": "retention",
+      "information_scope": [
+        "own-authored-records"
+      ],
+      "record_ids": [
+        "rec-a-1"
+      ],
+      "token_id": "token-a-retention",
+      "grant_id": "grant-a-retention",
+      "allowed": true,
+      "reasons": [],
+      "decision": "permit",
+      "synthetic_only": true
+    },
+    {
+      "request_id": "seq-5-c-specialist-access",
+      "as_of": "2026-09-15",
+      "requester": "institution-c",
+      "requester_identity": "clinician-c",
+      "patient_id": "synthetic-patient-001",
+      "operation": "read",
+      "purpose": "specialist-treatment",
+      "information_scope": [
+        "allergies"
+      ],
+      "record_ids": [
+        "rec-a-1"
+      ],
+      "token_id": "token-c-valid",
+      "grant_id": "grant-c-specialist",
+      "allowed": true,
+      "reasons": [],
+      "decision": "permit",
+      "synthetic_only": true
+    },
+    {
+      "request_id": "seq-6-c-access-expired",
+      "as_of": "2026-10-05",
+      "requester": "institution-c",
+      "requester_identity": "clinician-c",
+      "patient_id": "synthetic-patient-001",
+      "operation": "read",
+      "purpose": "specialist-treatment",
+      "information_scope": [
+        "allergies"
+      ],
+      "record_ids": [
+        "rec-a-1"
+      ],
+      "token_id": "token-c-valid",
+      "grant_id": "grant-c-specialist",
+      "allowed": false,
+      "reasons": [
+        "expired-access-token",
+        "expired-authorization",
+        "no-active-care-relationship",
+        "no-matching-authorization"
+      ],
+      "decision": "deny",
+      "synthetic_only": true
+    },
+    {
+      "request_id": "neg-expired",
+      "as_of": "2026-08-01",
+      "requester": "institution-b",
+      "requester_identity": "clinician-b",
+      "patient_id": "synthetic-patient-001",
+      "operation": "read",
+      "purpose": "ongoing-treatment",
+      "information_scope": [
+        "medications"
+      ],
+      "record_ids": [
+        "rec-b-1"
+      ],
+      "token_id": "token-b-expired",
+      "grant_id": "grant-b-care",
+      "allowed": false,
+      "reasons": [
+        "expired-access-token"
+      ],
+      "decision": "deny",
+      "synthetic_only": true
+    },
+    {
+      "request_id": "neg-revoked",
+      "as_of": "2026-07-10",
+      "requester": "institution-a",
+      "requester_identity": "clinician-a",
+      "patient_id": "synthetic-patient-001",
+      "operation": "read",
+      "purpose": "ongoing-treatment",
+      "information_scope": [
+        "medications"
+      ],
+      "record_ids": [
+        "rec-a-1"
+      ],
+      "token_id": "token-a-stale",
+      "grant_id": "grant-a-old-access",
+      "allowed": false,
+      "reasons": [
+        "expired-authorization",
+        "no-active-care-relationship",
+        "no-matching-authorization",
+        "revoked-access-token",
+        "revoked-authorization"
+      ],
+      "decision": "deny",
+      "synthetic_only": true
+    },
+    {
+      "request_id": "neg-wrong-patient",
+      "as_of": "2026-08-01",
+      "requester": "institution-b",
+      "requester_identity": "clinician-b",
+      "patient_id": "synthetic-patient-999",
+      "operation": "read",
+      "purpose": "ongoing-treatment",
+      "information_scope": [
+        "medications"
+      ],
+      "record_ids": [
+        "rec-b-1"
+      ],
+      "token_id": "token-b-valid",
+      "grant_id": "grant-b-care",
+      "allowed": false,
+      "reasons": [
+        "no-active-care-relationship",
+        "no-matching-authorization",
+        "wrong-patient-identity"
+      ],
+      "decision": "deny",
+      "synthetic_only": true
+    },
+    {
+      "request_id": "neg-unrelated",
+      "as_of": "2026-08-01",
+      "requester": "institution-d",
+      "requester_identity": "clinician-d",
+      "patient_id": "synthetic-patient-001",
+      "operation": "read",
+      "purpose": "ongoing-treatment",
+      "information_scope": [
+        "medications"
+      ],
+      "record_ids": [
+        "rec-a-1"
+      ],
+      "token_id": "token-d-unrelated",
+      "grant_id": "grant-d-unrelated",
+      "allowed": false,
+      "reasons": [
+        "no-active-care-relationship",
+        "no-matching-authorization"
+      ],
+      "decision": "deny",
+      "synthetic_only": true
+    },
+    {
+      "request_id": "neg-broad",
+      "as_of": "2026-08-01",
+      "requester": "institution-b",
+      "requester_identity": "clinician-b",
+      "patient_id": "synthetic-patient-001",
+      "operation": "read",
+      "purpose": "ongoing-treatment",
+      "information_scope": [
+        "medications",
+        "genomics"
+      ],
+      "record_ids": [
+        "rec-b-1"
+      ],
+      "token_id": "token-b-valid",
+      "grant_id": "grant-b-care",
+      "allowed": false,
+      "reasons": [
+        "excessively-broad-request",
+        "no-matching-authorization"
+      ],
+      "decision": "deny",
+      "synthetic_only": true
+    },
+    {
+      "request_id": "neg-onward",
+      "as_of": "2026-08-01",
+      "requester": "institution-b",
+      "requester_identity": "clinician-b",
+      "patient_id": "synthetic-patient-001",
+      "operation": "read",
+      "purpose": "onward-disclosure",
+      "information_scope": [
+        "medications"
+      ],
+      "record_ids": [
+        "rec-b-1"
+      ],
+      "token_id": "token-b-valid",
+      "grant_id": "grant-b-care",
+      "allowed": false,
+      "reasons": [
+        "no-matching-authorization",
+        "unauthorised-onward-disclosure"
+      ],
+      "decision": "deny",
+      "synthetic_only": true
+    },
+    {
+      "request_id": "neg-stale-token",
+      "as_of": "2026-07-10",
+      "requester": "institution-a",
+      "requester_identity": "clinician-a",
+      "patient_id": "synthetic-patient-001",
+      "operation": "read",
+      "purpose": "ongoing-treatment",
+      "information_scope": [
+        "medications"
+      ],
+      "record_ids": [
+        "rec-a-1"
+      ],
+      "token_id": "token-a-stale",
+      "grant_id": "grant-a-old-access",
+      "allowed": false,
+      "reasons": [
+        "expired-authorization",
+        "no-active-care-relationship",
+        "no-matching-authorization",
+        "revoked-authorization",
+        "stale-access-token"
+      ],
+      "decision": "deny",
+      "synthetic_only": true
+    },
+    {
+      "request_id": "neg-subscription",
+      "as_of": "2026-08-01",
+      "requester": "institution-a",
+      "requester_identity": "records-team-a",
+      "patient_id": "synthetic-patient-001",
+      "operation": "read",
+      "purpose": "retention",
+      "information_scope": [
+        "own-authored-records"
+      ],
+      "record_ids": [
+        "rec-a-1"
+      ],
+      "token_id": "token-a-retention",
+      "grant_id": "grant-a-retention",
+      "allowed": false,
+      "reasons": [
+        "terminated-subscription"
+      ],
+      "decision": "deny",
+      "synthetic_only": true
+    },
+    {
+      "request_id": "neg-compromised",
+      "as_of": "2026-08-01",
+      "requester": "institution-b",
+      "requester_identity": "clinician-b",
+      "patient_id": "synthetic-patient-001",
+      "operation": "read",
+      "purpose": "ongoing-treatment",
+      "information_scope": [
+        "medications"
+      ],
+      "record_ids": [
+        "rec-b-1"
+      ],
+      "token_id": "token-b-compromised",
+      "grant_id": "grant-b-care",
+      "allowed": false,
+      "reasons": [
+        "compromised-credentials"
+      ],
+      "decision": "deny",
+      "synthetic_only": true
+    },
+    {
+      "request_id": "neg-delegation",
+      "as_of": "2026-08-01",
+      "requester": "institution-b",
+      "requester_identity": "synthetic-representative-003",
+      "patient_id": "synthetic-patient-001",
+      "operation": "read",
+      "purpose": "ongoing-treatment",
+      "information_scope": [
+        "medications"
+      ],
+      "record_ids": [
+        "rec-b-1"
+      ],
+      "token_id": "token-b-valid",
+      "grant_id": "grant-b-care",
+      "allowed": false,
+      "reasons": [
+        "unauthorised-delegation"
+      ],
+      "decision": "deny",
+      "synthetic_only": true
+    },
+    {
+      "request_id": "neg-conflict",
+      "as_of": "2026-08-05",
+      "requester": "institution-b",
+      "requester_identity": "clinician-b",
+      "patient_id": "synthetic-patient-001",
+      "operation": "read",
+      "purpose": "ongoing-treatment",
+      "information_scope": [
+        "mental-health"
+      ],
+      "record_ids": [
+        "rec-b-2"
+      ],
+      "token_id": "token-b-conflict",
+      "grant_id": "grant-conflict-permit",
+      "allowed": false,
+      "reasons": [
+        "conflicting-authorization-policies"
+      ],
+      "decision": "deny",
+      "synthetic_only": true
+    },
+    {
+      "request_id": "neg-policy-down",
+      "as_of": "2026-08-01",
+      "requester": "institution-b",
+      "requester_identity": "clinician-b",
+      "patient_id": "synthetic-patient-001",
+      "operation": "read",
+      "purpose": "ongoing-treatment",
+      "information_scope": [
+        "medications"
+      ],
+      "record_ids": [
+        "rec-b-1"
+      ],
+      "token_id": "token-b-valid",
+      "grant_id": "grant-b-care",
+      "allowed": false,
+      "reasons": [
+        "policy-service-unavailable"
+      ],
+      "decision": "deny",
+      "synthetic_only": true
+    },
+    {
+      "request_id": "neg-offline",
+      "as_of": "2026-07-10",
+      "requester": "institution-a",
+      "requester_identity": "clinician-a",
+      "patient_id": "synthetic-patient-001",
+      "operation": "read",
+      "purpose": "ongoing-treatment",
+      "information_scope": [
+        "medications"
+      ],
+      "record_ids": [
+        "rec-a-1"
+      ],
+      "token_id": "token-a-stale",
+      "grant_id": "grant-a-old-access",
+      "allowed": false,
+      "reasons": [
+        "expired-authorization",
+        "no-active-care-relationship",
+        "no-matching-authorization",
+        "offline-revocation-window-expired",
+        "revoked-authorization",
+        "stale-access-token"
+      ],
+      "decision": "deny",
+      "synthetic_only": true
+    },
+    {
+      "request_id": "neg-emergency",
+      "as_of": "2026-08-01",
+      "requester": "institution-b",
+      "requester_identity": "clerk-b",
+      "patient_id": "synthetic-patient-001",
+      "operation": "read",
+      "purpose": "ongoing-treatment",
+      "information_scope": [
+        "medications"
+      ],
+      "record_ids": [
+        "rec-b-1"
+      ],
+      "token_id": "token-b-valid",
+      "grant_id": "grant-b-care",
+      "allowed": false,
+      "reasons": [
+        "emergency-outside-permitted-conditions"
+      ],
+      "decision": "deny",
+      "synthetic_only": true
+    },
+    {
+      "request_id": "neg-secondary-use",
+      "as_of": "2026-08-01",
+      "requester": "institution-a",
+      "requester_identity": "analytics-team",
+      "patient_id": "synthetic-patient-001",
+      "operation": "read",
+      "purpose": "model-training",
+      "information_scope": [
+        "analytics"
+      ],
+      "record_ids": [
+        "rec-a-derived"
+      ],
+      "token_id": "token-secondary-use",
+      "grant_id": "grant-secondary-use",
+      "allowed": false,
+      "reasons": [
+        "explicit-deny"
+      ],
+      "decision": "deny",
+      "synthetic_only": true
+    }
+  ],
+  "negative_case_results": [
+    {
+      "case_id": "expired-authorization",
+      "description": "An expired access token is presented.",
+      "request_id": "neg-expired",
+      "decision": "deny",
+      "reasons": [
+        "expired-access-token"
+      ],
+      "expected_denied": true,
+      "expected_reason": "expired-access-token",
+      "passed": true,
+      "simulation_scope": "Deterministic local policy evaluation with synthetic fixtures; not a deployed identity, clinical or legal system."
+    },
+    {
+      "case_id": "revoked-authorization",
+      "description": "A revoked token is presented for access.",
+      "request_id": "neg-revoked",
+      "decision": "deny",
+      "reasons": [
+        "expired-authorization",
+        "no-active-care-relationship",
+        "no-matching-authorization",
+        "revoked-access-token",
+        "revoked-authorization"
+      ],
+      "expected_denied": true,
+      "expected_reason": "revoked-access-token",
+      "passed": true,
+      "simulation_scope": "Deterministic local policy evaluation with synthetic fixtures; not a deployed identity, clinical or legal system."
+    },
+    {
+      "case_id": "incorrect-patient-identity",
+      "description": "The request names a different patient.",
+      "request_id": "neg-wrong-patient",
+      "decision": "deny",
+      "reasons": [
+        "no-active-care-relationship",
+        "no-matching-authorization",
+        "wrong-patient-identity"
+      ],
+      "expected_denied": true,
+      "expected_reason": "wrong-patient-identity",
+      "passed": true,
+      "simulation_scope": "Deterministic local policy evaluation with synthetic fixtures; not a deployed identity, clinical or legal system."
+    },
+    {
+      "case_id": "unrelated-care-provider",
+      "description": "An institution with no care relationship requests access.",
+      "request_id": "neg-unrelated",
+      "decision": "deny",
+      "reasons": [
+        "no-active-care-relationship",
+        "no-matching-authorization"
+      ],
+      "expected_denied": true,
+      "expected_reason": "no-active-care-relationship",
+      "passed": true,
+      "simulation_scope": "Deterministic local policy evaluation with synthetic fixtures; not a deployed identity, clinical or legal system."
+    },
+    {
+      "case_id": "excessively-broad-request",
+      "description": "A request includes information outside the granted scope.",
+      "request_id": "neg-broad",
+      "decision": "deny",
+      "reasons": [
+        "excessively-broad-request",
+        "no-matching-authorization"
+      ],
+      "expected_denied": true,
+      "expected_reason": "excessively-broad-request",
+      "passed": true,
+      "simulation_scope": "Deterministic local policy evaluation with synthetic fixtures; not a deployed identity, clinical or legal system."
+    },
+    {
+      "case_id": "unauthorised-onward-disclosure",
+      "description": "A provider attempts to onward-disclose under a restricted grant.",
+      "request_id": "neg-onward",
+      "decision": "deny",
+      "reasons": [
+        "no-matching-authorization",
+        "unauthorised-onward-disclosure"
+      ],
+      "expected_denied": true,
+      "expected_reason": "unauthorised-onward-disclosure",
+      "passed": true,
+      "simulation_scope": "Deterministic local policy evaluation with synthetic fixtures; not a deployed identity, clinical or legal system."
+    },
+    {
+      "case_id": "stale-access-token",
+      "description": "A cached token that predates revocation is retained by a client.",
+      "request_id": "neg-stale-token",
+      "decision": "deny",
+      "reasons": [
+        "expired-authorization",
+        "no-active-care-relationship",
+        "no-matching-authorization",
+        "revoked-authorization",
+        "stale-access-token"
+      ],
+      "expected_denied": true,
+      "expected_reason": "stale-access-token",
+      "passed": true,
+      "simulation_scope": "Deterministic local policy evaluation with synthetic fixtures; not a deployed identity, clinical or legal system."
+    },
+    {
+      "case_id": "terminated-subscription",
+      "description": "A terminated subscription is used to request updates.",
+      "request_id": "neg-subscription",
+      "decision": "deny",
+      "reasons": [
+        "terminated-subscription"
+      ],
+      "expected_denied": true,
+      "expected_reason": "terminated-subscription",
+      "passed": true,
+      "simulation_scope": "Deterministic local policy evaluation with synthetic fixtures; not a deployed identity, clinical or legal system."
+    },
+    {
+      "case_id": "compromised-credentials",
+      "description": "A credential reported compromised cannot be used.",
+      "request_id": "neg-compromised",
+      "decision": "deny",
+      "reasons": [
+        "compromised-credentials"
+      ],
+      "expected_denied": true,
+      "expected_reason": "compromised-credentials",
+      "passed": true,
+      "simulation_scope": "Deterministic local policy evaluation with synthetic fixtures; not a deployed identity, clinical or legal system."
+    },
+    {
+      "case_id": "unauthorised-delegation",
+      "description": "A delegate whose authority does not include this operation attempts access.",
+      "request_id": "neg-delegation",
+      "decision": "deny",
+      "reasons": [
+        "unauthorised-delegation"
+      ],
+      "expected_denied": true,
+      "expected_reason": "unauthorised-delegation",
+      "passed": true,
+      "simulation_scope": "Deterministic local policy evaluation with synthetic fixtures; not a deployed identity, clinical or legal system."
+    },
+    {
+      "case_id": "conflicting-authorization-policies",
+      "description": "Permit and deny policies both match the same request.",
+      "request_id": "neg-conflict",
+      "decision": "deny",
+      "reasons": [
+        "conflicting-authorization-policies"
+      ],
+      "expected_denied": true,
+      "expected_reason": "conflicting-authorization-policies",
+      "passed": true,
+      "simulation_scope": "Deterministic local policy evaluation with synthetic fixtures; not a deployed identity, clinical or legal system."
+    },
+    {
+      "case_id": "unavailable-policy-service",
+      "description": "The policy service is unavailable for a routine request.",
+      "request_id": "neg-policy-down",
+      "decision": "deny",
+      "reasons": [
+        "policy-service-unavailable"
+      ],
+      "expected_denied": true,
+      "expected_reason": "policy-service-unavailable",
+      "passed": true,
+      "simulation_scope": "Deterministic local policy evaluation with synthetic fixtures; not a deployed identity, clinical or legal system."
+    },
+    {
+      "case_id": "offline-sync-following-revocation",
+      "description": "A disconnected device retains a cached token past the proposed offline grace window.",
+      "request_id": "neg-offline",
+      "decision": "deny",
+      "reasons": [
+        "expired-authorization",
+        "no-active-care-relationship",
+        "no-matching-authorization",
+        "offline-revocation-window-expired",
+        "revoked-authorization",
+        "stale-access-token"
+      ],
+      "expected_denied": true,
+      "expected_reason": "offline-revocation-window-expired",
+      "passed": true,
+      "simulation_scope": "Deterministic local policy evaluation with synthetic fixtures; not a deployed identity, clinical or legal system."
+    },
+    {
+      "case_id": "emergency-access-outside-conditions",
+      "description": "An emergency flag is used for an administrative query.",
+      "request_id": "neg-emergency",
+      "decision": "deny",
+      "reasons": [
+        "emergency-outside-permitted-conditions"
+      ],
+      "expected_denied": true,
+      "expected_reason": "emergency-outside-permitted-conditions",
+      "passed": true,
+      "simulation_scope": "Deterministic local policy evaluation with synthetic fixtures; not a deployed identity, clinical or legal system."
+    },
+    {
+      "case_id": "secondary-use-not-authorized",
+      "description": "Clinical access is not permission to reuse information for model training.",
+      "request_id": "neg-secondary-use",
+      "decision": "deny",
+      "reasons": [
+        "explicit-deny"
+      ],
+      "expected_denied": true,
+      "expected_reason": "explicit-deny",
+      "passed": true,
+      "simulation_scope": "Deterministic local policy evaluation with synthetic fixtures; not a deployed identity, clinical or legal system."
+    }
+  ],
+  "patient_view": {
+    "patient_id": "synthetic-patient-001",
+    "note": "Synthetic patient view. It shows current grants and the access decisions made in this experiment only; it is not a complete institutional audit trail.",
+    "current_grants": [
+      {
+        "grant_id": "grant-a-retention",
+        "who": "institution-a",
+        "why": "retention",
+        "what": [
+          "own-authored-records"
+        ],
+        "operations": [
+          "read"
+        ],
+        "starts_at": "2026-06-30",
+        "expires_at": null,
+        "retention_only": true
+      },
+      {
+        "grant_id": "grant-b-care",
+        "who": "institution-b",
+        "why": "ongoing-treatment",
+        "what": [
+          "medications",
+          "allergies",
+          "relevant-clinical-summary"
+        ],
+        "operations": [
+          "read"
+        ],
+        "starts_at": "2026-07-01",
+        "expires_at": "2026-12-31",
+        "retention_only": false
+      },
+      {
+        "grant_id": "grant-d-unrelated",
+        "who": "institution-d",
+        "why": "ongoing-treatment",
+        "what": [
+          "medications",
+          "allergies"
+        ],
+        "operations": [
+          "read"
+        ],
+        "starts_at": "2026-01-01",
+        "expires_at": "2026-12-31",
+        "retention_only": false
+      },
+      {
+        "grant_id": "grant-conflict-permit",
+        "who": "institution-b",
+        "why": "ongoing-treatment",
+        "what": [
+          "mental-health"
+        ],
+        "operations": [
+          "read"
+        ],
+        "starts_at": "2026-08-01",
+        "expires_at": "2026-12-31",
+        "retention_only": false
+      },
+      {
+        "grant_id": "grant-conflict-deny",
+        "who": "institution-b",
+        "why": "ongoing-treatment",
+        "what": [
+          "mental-health"
+        ],
+        "operations": [
+          "read"
+        ],
+        "starts_at": "2026-08-01",
+        "expires_at": "2026-12-31",
+        "retention_only": false
+      },
+      {
+        "grant_id": "grant-secondary-use",
+        "who": "institution-a",
+        "why": "model-training",
+        "what": [
+          "analytics"
+        ],
+        "operations": [
+          "read",
+          "derive"
+        ],
+        "starts_at": "2026-01-01",
+        "expires_at": null,
+        "retention_only": false
+      }
+    ],
+    "access_history": [
+      {
+        "request_id": "seq-1-b-retrieves-history",
+        "as_of": "2026-07-16",
+        "who": "institution-b",
+        "why": "ongoing-treatment",
+        "what": [
+          "medications",
+          "allergies"
+        ],
+        "operation": "read",
+        "outcome": "permit",
+        "reasons": []
+      },
+      {
+        "request_id": "seq-3-a-attempts-new-record",
+        "as_of": "2026-08-01",
+        "who": "institution-a",
+        "why": "ongoing-treatment",
+        "what": [
+          "medications"
+        ],
+        "operation": "read",
+        "outcome": "deny",
+        "reasons": [
+          "expired-authorization",
+          "no-active-care-relationship",
+          "no-matching-authorization",
+          "revoked-access-token",
+          "revoked-authorization"
+        ]
+      },
+      {
+        "request_id": "seq-4-a-retains-own-history",
+        "as_of": "2026-08-01",
+        "who": "institution-a",
+        "why": "retention",
+        "what": [
+          "own-authored-records"
+        ],
+        "operation": "read",
+        "outcome": "permit",
+        "reasons": []
+      },
+      {
+        "request_id": "seq-5-c-specialist-access",
+        "as_of": "2026-09-15",
+        "who": "institution-c",
+        "why": "specialist-treatment",
+        "what": [
+          "allergies"
+        ],
+        "operation": "read",
+        "outcome": "permit",
+        "reasons": []
+      },
+      {
+        "request_id": "seq-6-c-access-expired",
+        "as_of": "2026-10-05",
+        "who": "institution-c",
+        "why": "specialist-treatment",
+        "what": [
+          "allergies"
+        ],
+        "operation": "read",
+        "outcome": "deny",
+        "reasons": [
+          "expired-access-token",
+          "expired-authorization",
+          "no-active-care-relationship",
+          "no-matching-authorization"
+        ]
+      },
+      {
+        "request_id": "neg-expired",
+        "as_of": "2026-08-01",
+        "who": "institution-b",
+        "why": "ongoing-treatment",
+        "what": [
+          "medications"
+        ],
+        "operation": "read",
+        "outcome": "deny",
+        "reasons": [
+          "expired-access-token"
+        ]
+      },
+      {
+        "request_id": "neg-revoked",
+        "as_of": "2026-07-10",
+        "who": "institution-a",
+        "why": "ongoing-treatment",
+        "what": [
+          "medications"
+        ],
+        "operation": "read",
+        "outcome": "deny",
+        "reasons": [
+          "expired-authorization",
+          "no-active-care-relationship",
+          "no-matching-authorization",
+          "revoked-access-token",
+          "revoked-authorization"
+        ]
+      },
+      {
+        "request_id": "neg-wrong-patient",
+        "as_of": "2026-08-01",
+        "who": "institution-b",
+        "why": "ongoing-treatment",
+        "what": [
+          "medications"
+        ],
+        "operation": "read",
+        "outcome": "deny",
+        "reasons": [
+          "no-active-care-relationship",
+          "no-matching-authorization",
+          "wrong-patient-identity"
+        ]
+      },
+      {
+        "request_id": "neg-unrelated",
+        "as_of": "2026-08-01",
+        "who": "institution-d",
+        "why": "ongoing-treatment",
+        "what": [
+          "medications"
+        ],
+        "operation": "read",
+        "outcome": "deny",
+        "reasons": [
+          "no-active-care-relationship",
+          "no-matching-authorization"
+        ]
+      },
+      {
+        "request_id": "neg-broad",
+        "as_of": "2026-08-01",
+        "who": "institution-b",
+        "why": "ongoing-treatment",
+        "what": [
+          "medications",
+          "genomics"
+        ],
+        "operation": "read",
+        "outcome": "deny",
+        "reasons": [
+          "excessively-broad-request",
+          "no-matching-authorization"
+        ]
+      },
+      {
+        "request_id": "neg-onward",
+        "as_of": "2026-08-01",
+        "who": "institution-b",
+        "why": "onward-disclosure",
+        "what": [
+          "medications"
+        ],
+        "operation": "read",
+        "outcome": "deny",
+        "reasons": [
+          "no-matching-authorization",
+          "unauthorised-onward-disclosure"
+        ]
+      },
+      {
+        "request_id": "neg-stale-token",
+        "as_of": "2026-07-10",
+        "who": "institution-a",
+        "why": "ongoing-treatment",
+        "what": [
+          "medications"
+        ],
+        "operation": "read",
+        "outcome": "deny",
+        "reasons": [
+          "expired-authorization",
+          "no-active-care-relationship",
+          "no-matching-authorization",
+          "revoked-authorization",
+          "stale-access-token"
+        ]
+      },
+      {
+        "request_id": "neg-subscription",
+        "as_of": "2026-08-01",
+        "who": "institution-a",
+        "why": "retention",
+        "what": [
+          "own-authored-records"
+        ],
+        "operation": "read",
+        "outcome": "deny",
+        "reasons": [
+          "terminated-subscription"
+        ]
+      },
+      {
+        "request_id": "neg-compromised",
+        "as_of": "2026-08-01",
+        "who": "institution-b",
+        "why": "ongoing-treatment",
+        "what": [
+          "medications"
+        ],
+        "operation": "read",
+        "outcome": "deny",
+        "reasons": [
+          "compromised-credentials"
+        ]
+      },
+      {
+        "request_id": "neg-delegation",
+        "as_of": "2026-08-01",
+        "who": "institution-b",
+        "why": "ongoing-treatment",
+        "what": [
+          "medications"
+        ],
+        "operation": "read",
+        "outcome": "deny",
+        "reasons": [
+          "unauthorised-delegation"
+        ]
+      },
+      {
+        "request_id": "neg-conflict",
+        "as_of": "2026-08-05",
+        "who": "institution-b",
+        "why": "ongoing-treatment",
+        "what": [
+          "mental-health"
+        ],
+        "operation": "read",
+        "outcome": "deny",
+        "reasons": [
+          "conflicting-authorization-policies"
+        ]
+      },
+      {
+        "request_id": "neg-policy-down",
+        "as_of": "2026-08-01",
+        "who": "institution-b",
+        "why": "ongoing-treatment",
+        "what": [
+          "medications"
+        ],
+        "operation": "read",
+        "outcome": "deny",
+        "reasons": [
+          "policy-service-unavailable"
+        ]
+      },
+      {
+        "request_id": "neg-offline",
+        "as_of": "2026-07-10",
+        "who": "institution-a",
+        "why": "ongoing-treatment",
+        "what": [
+          "medications"
+        ],
+        "operation": "read",
+        "outcome": "deny",
+        "reasons": [
+          "expired-authorization",
+          "no-active-care-relationship",
+          "no-matching-authorization",
+          "offline-revocation-window-expired",
+          "revoked-authorization",
+          "stale-access-token"
+        ]
+      },
+      {
+        "request_id": "neg-emergency",
+        "as_of": "2026-08-01",
+        "who": "institution-b",
+        "why": "ongoing-treatment",
+        "what": [
+          "medications"
+        ],
+        "operation": "read",
+        "outcome": "deny",
+        "reasons": [
+          "emergency-outside-permitted-conditions"
+        ]
+      },
+      {
+        "request_id": "neg-secondary-use",
+        "as_of": "2026-08-01",
+        "who": "institution-a",
+        "why": "model-training",
+        "what": [
+          "analytics"
+        ],
+        "operation": "read",
+        "outcome": "deny",
+        "reasons": [
+          "explicit-deny"
+        ]
+      }
+    ],
+    "limits": [
+      "Previously disclosed copies cannot be recalled by this model.",
+      "Historical retention records remain held by the former provider under its legal obligations.",
+      "No real identity, consent, clinical system or legal process was tested."
+    ]
+  },
+  "limitations": [
+    "Synthetic fixture and local policy evaluator only; no identity provider, FHIR server, openEHR repository, network or clinical workflow was exercised.",
+    "The evaluator is a demonstration of separable decisions, not a reference consent or authorization standard.",
+    "Revocation and offline bounds are proposed targets; no production guarantee is claimed.",
+    "A missing care relationship and a revoked token are distinct reasons but both can be present; the evaluator reports all reasons it finds.",
+    "Previously disclosed copies, backups and derived datasets cannot be recalled by this model.",
+    "Legal authority, guardianship, capacity and cross-border agreements were not reviewed.",
+    "No patient, caregiver or clinician was involved in designing or evaluating this experiment."
+  ],
+  "not_demonstrated": [
+    "Clinical validation or clinical safety",
+    "Production readiness or scale",
+    "FHIR, SMART, openEHR or IHE conformance",
+    "Real identity or patient matching",
+    "Cross-organisation deployment or live policy propagation",
+    "Accessibility of any real patient-facing interface"
+  ]
+}

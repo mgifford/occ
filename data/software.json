@@ -8043,5 +8043,267 @@
         "note": "FerroBRIDGE calls a FHIR terminology server for code lookup and translation."
       }
     ]
+  },
+  {
+    "schema_version": "1.0",
+    "id": "openfga",
+    "name": "OpenFGA",
+    "kind": "authorization-engine",
+    "summary": "Authorization and permission engine inspired by Google Zanzibar; a research candidate for fine-grained authorization, not a clinical policy or consent service.",
+    "homepage": "https://openfga.dev/",
+    "repositories": [
+      {
+        "url": "https://github.com/openfga/openfga",
+        "role": "primary-source"
+      }
+    ],
+    "licensing": {
+      "classification": "open-source",
+      "spdx_expression": "Apache-2.0",
+      "licence_url": "https://github.com/openfga/openfga/blob/main/LICENSE",
+      "applies_to": "upstream project",
+      "verified_at": "2026-12-16",
+      "limitations": []
+    },
+    "governance": {
+      "maintaining_organizations": [],
+      "governance_url": "https://github.com/cncf/toc/tree/main/proposals/incubation/openfga.md",
+      "contribution_url": "https://github.com/openfga/openfga/blob/main/CONTRIBUTING.md",
+      "security_policy_url": "https://github.com/openfga/openfga/security/policy"
+    },
+    "standards": [],
+    "implementations": [
+      {
+        "block_id": "identity",
+        "role": "candidate-authorization-decision-engine",
+        "coverage": "candidate",
+        "software_version": null,
+        "specification_version": null,
+        "evidence_ids": []
+      }
+    ],
+    "external_registries": [],
+    "deployment": {
+      "documentation_url": "https://openfga.dev/docs",
+      "container_images": [
+        "openfga/openfga"
+      ],
+      "deployment_methods": [
+        "Container",
+        "Kubernetes"
+      ],
+      "dependencies": [
+        "PostgreSQL or an in-memory store for evaluation"
+      ]
+    },
+    "sources": [
+      {
+        "url": "https://openfga.dev/",
+        "role": "candidate-source"
+      },
+      {
+        "url": "https://github.com/openfga/openfga",
+        "role": "upstream-repository"
+      },
+      {
+        "url": "https://github.com/cncf/toc/pull/1276",
+        "role": "governance-evidence"
+      }
+    ],
+    "review": {
+      "status": "pending",
+      "reviewed_at": "2026-12-16",
+      "limitations": [
+        "OCC has not tested OpenFGA or a health-specific authorization model.",
+        "Relationship-based authorization does not encode care relationship, legal authority or consent by itself.",
+        "OCC has not verified a production deployment or accessibility of its administration interfaces."
+      ]
+    },
+    "capabilities": [
+      {
+        "id": "relationship-authorization",
+        "label": "Relationship-based authorization",
+        "description": "Evaluates authorization from object-relationship tuples and a configured authorization model.",
+        "sources": [
+          "https://openfga.dev/docs/concepts"
+        ],
+        "evidence_status": "upstream-documented"
+      },
+      {
+        "id": "policy-model-configuration",
+        "label": "Authorization model",
+        "description": "Central authorization model with relation and permission definitions; not a clinical policy decision or consent record.",
+        "sources": [
+          "https://openfga.dev/docs/concepts"
+        ],
+        "evidence_status": "upstream-documented"
+      },
+      {
+        "id": "decision-api",
+        "label": "Authorization decision API",
+        "description": "Provides check, expand and list-objects style authorization queries.",
+        "sources": [
+          "https://openfga.dev/docs/interacting"
+        ],
+        "evidence_status": "upstream-documented"
+      }
+    ],
+    "maturity": {
+      "stage": "not-assessed",
+      "assessment_status": "not-assessed",
+      "assessed_at": null,
+      "methodology_version": "1.0",
+      "rationale": "OCC reviewed public documentation only; no maturity assessment was performed.",
+      "evidence_ids": [],
+      "limitations": [
+        "No OCC conformance, security or community-health assessment."
+      ],
+      "advancement_opportunities": [
+        "Test a synthetic care-relationship authorization model."
+      ]
+    },
+    "lifecycle": {
+      "status": "active",
+      "assessed_at": "2026-12-16",
+      "evidence_ids": [],
+      "limitations": [
+        "Current activity was not re-measured by OCC for this record."
+      ]
+    }
+  },
+  {
+    "schema_version": "1.0",
+    "id": "open-integration-engine",
+    "name": "Open Integration Engine",
+    "kind": "infrastructure",
+    "summary": "Community-driven healthcare integration engine, compatible with Mirth Connect; a research candidate for message routing and transformation, not a clinical record or authorization service.",
+    "homepage": "https://openintegrationengine.org/",
+    "repositories": [
+      {
+        "url": "https://github.com/OpenIntegrationEngine/engine",
+        "role": "primary-source"
+      }
+    ],
+    "licensing": {
+      "classification": "open-source",
+      "spdx_expression": "MPL-2.0",
+      "licence_url": "https://github.com/OpenIntegrationEngine/engine/blob/main/LICENSE",
+      "applies_to": "upstream project",
+      "verified_at": "2026-12-16",
+      "limitations": []
+    },
+    "governance": {
+      "maintaining_organizations": [],
+      "governance_url": "https://github.com/OpenIntegrationEngine/governance",
+      "contribution_url": "https://github.com/OpenIntegrationEngine/engine/blob/main/CONTRIBUTING.md",
+      "security_policy_url": "https://github.com/OpenIntegrationEngine/engine/security/policy"
+    },
+    "standards": [],
+    "implementations": [
+      {
+        "block_id": "exchange",
+        "role": "candidate-integration-engine",
+        "coverage": "candidate",
+        "software_version": null,
+        "specification_version": null,
+        "evidence_ids": []
+      },
+      {
+        "block_id": "govstack-messaging",
+        "role": "candidate-messaging-implementation",
+        "coverage": "candidate",
+        "software_version": null,
+        "specification_version": null,
+        "evidence_ids": []
+      }
+    ],
+    "external_registries": [],
+    "deployment": {
+      "documentation_url": "https://docs.openintegrationengine.org/engine/",
+      "container_images": [],
+      "deployment_methods": [
+        "Installer",
+        "JRE or custom environment"
+      ],
+      "dependencies": [
+        "Java runtime",
+        "Database for the engine configuration"
+      ]
+    },
+    "sources": [
+      {
+        "url": "https://openintegrationengine.org/",
+        "role": "candidate-source"
+      },
+      {
+        "url": "https://github.com/OpenIntegrationEngine/engine",
+        "role": "upstream-repository"
+      },
+      {
+        "url": "https://openintegrationengine.org/downloads/",
+        "role": "release-evidence"
+      }
+    ],
+    "review": {
+      "status": "pending",
+      "reviewed_at": "2026-12-16",
+      "limitations": [
+        "OCC has not tested Open Integration Engine.",
+        "An integration engine does not provide clinical semantics, terminology validation or authorization decisions by itself.",
+        "Eclipse Foundation incubation status and the project's release/security practice require ongoing verification.",
+        "Compatibility with Mirth Connect is an upstream claim, not an OCC compatibility test."
+      ]
+    },
+    "capabilities": [
+      {
+        "id": "message-routing",
+        "label": "Message routing and transformation",
+        "description": "Routes and transforms health messages through configurable channels.",
+        "sources": [
+          "https://docs.openintegrationengine.org/engine/"
+        ],
+        "evidence_status": "upstream-documented"
+      },
+      {
+        "id": "role-based-access",
+        "label": "Role-based administration access",
+        "description": "Role-based access control for administration interfaces, with denied operations enforced server-side.",
+        "sources": [
+          "https://openintegrationengine.org/"
+        ],
+        "evidence_status": "upstream-documented"
+      },
+      {
+        "id": "channel-history",
+        "label": "Channel and code-template history",
+        "description": "Maintains history for channels and code templates through project tooling.",
+        "sources": [
+          "https://openintegrationengine.org/"
+        ],
+        "evidence_status": "upstream-documented"
+      }
+    ],
+    "maturity": {
+      "stage": "not-assessed",
+      "assessment_status": "not-assessed",
+      "assessed_at": null,
+      "methodology_version": "1.0",
+      "rationale": "Public documentation and release page reviewed; OCC did not evaluate community health or deployment maturity.",
+      "evidence_ids": [],
+      "limitations": [
+        "No OCC conformance or security test."
+      ],
+      "advancement_opportunities": [
+        "Test a synthetic FHIR message route with explicit authorization and provenance checks."
+      ]
+    },
+    "lifecycle": {
+      "status": "active",
+      "assessed_at": "2026-12-16",
+      "evidence_ids": [],
+      "limitations": [
+        "Current activity and support arrangements were not independently verified."
+      ]
+    }
   }
 ]

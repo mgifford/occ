@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0",
-  "snapshot": "2026-12-15",
+  "snapshot": "2026-12-16",
   "collection": "journeys",
   "items": [
     {
@@ -26,7 +26,8 @@
         "lhr",
         "models"
       ],
-      "research": []
+      "research": [],
+      "synthetic_only": false
     },
     {
       "id": "journeys:a-patient-accesses-their-own-information",
@@ -51,7 +52,8 @@
         "lhr",
         "exchange"
       ],
-      "research": []
+      "research": [],
+      "synthetic_only": false
     },
     {
       "id": "journeys:a-referral-to-another-provider",
@@ -76,7 +78,8 @@
         "facility",
         "lhr"
       ],
-      "research": []
+      "research": [],
+      "synthetic_only": false
     },
     {
       "id": "journeys:a-laboratory-result-becomes-available",
@@ -101,7 +104,8 @@
         "terminology",
         "mapping"
       ],
-      "research": []
+      "research": [],
+      "synthetic_only": false
     },
     {
       "id": "journeys:a-public-health-indicator-is-reported",
@@ -125,7 +129,8 @@
         "population",
         "terminology"
       ],
-      "research": []
+      "research": [],
+      "synthetic_only": false
     },
     {
       "id": "journeys:access-history-and-a-correction-request",
@@ -141,6 +146,7 @@
         "access": "Request forms and status updates usable without email or a smartphone.",
         "failure": "If the audit trail is incomplete, the request is escalated rather than answered with an unsupported claim.",
         "status": "Designed only; no audit or correction workflow has been built.",
+        "governance_principles": "Continuity of clinical information does not imply continuity of authorization. The ability to retrieve a longitudinal history is not a permission for every past provider to keep receiving future information. [continuity-is-not-authorization] Authorization decisions, access events, disclosures and changes should be recorded and exposed to the person where lawful and technically available. People need a route to query, correct, limit, delegate and complain. [authorization-is-auditable-and-contestable]",
         "id": "access-history-and-a-correction-request",
         "record_id": "journeys:access-history-and-a-correction-request"
       },
@@ -149,7 +155,8 @@
         "lhr",
         "workflow"
       ],
-      "research": []
+      "research": [],
+      "synthetic_only": false
     },
     {
       "id": "journeys:care-with-limited-connectivity",
@@ -165,6 +172,7 @@
         "access": "Low-bandwidth interfaces, printable fallbacks and no dependency on continuous internet.",
         "failure": "Conflicts are surfaced for human resolution; no silent last-write-wins.",
         "status": "Designed only; no offline synchronisation test exists.",
+        "governance_principles": "Systems should not either disclose everything during an outage or deny essential care indiscriminately. Offline, emergency and cached authorization need bounded scope, expiry, clear risk documentation, compensating controls and post-event audit. [degraded-mode-safety-must-be-bounded]",
         "id": "care-with-limited-connectivity",
         "record_id": "journeys:care-with-limited-connectivity"
       },
@@ -174,7 +182,8 @@
         "lhr",
         "identity"
       ],
-      "research": []
+      "research": [],
+      "synthetic_only": false
     },
     {
       "id": "journeys:an-existing-system-exchanges-information",
@@ -198,7 +207,8 @@
         "mapping",
         "lhr"
       ],
-      "research": []
+      "research": [],
+      "synthetic_only": false
     },
     {
       "id": "journeys:a-patient-shares-their-history-at-check-in",
@@ -223,7 +233,8 @@
         "identity",
         "lhr"
       ],
-      "research": []
+      "research": [],
+      "synthetic_only": false
     },
     {
       "id": "journeys:living-with-chronic-conditions",
@@ -261,7 +272,8 @@
         "patient-information-continuity",
         "patient-portal-fragmentation",
         "treatment-burden"
-      ]
+      ],
+      "synthetic_only": false
     },
     {
       "id": "journeys:managing-a-referral",
@@ -297,7 +309,8 @@
       "research": [
         "patient-information-continuity",
         "closed-loop-clinical-care"
-      ]
+      ],
+      "synthetic_only": false
     },
     {
       "id": "journeys:receiving-results",
@@ -333,7 +346,8 @@
       "research": [
         "closed-loop-clinical-care",
         "patient-record-correction"
-      ]
+      ],
+      "synthetic_only": false
     },
     {
       "id": "journeys:care-without-connectivity",
@@ -369,7 +383,8 @@
       "research": [
         "digital-health-inclusion",
         "caregiver-delegation"
-      ]
+      ],
+      "synthetic_only": false
     },
     {
       "id": "journeys:the-same-clinical-meaning-across-institutions",
@@ -394,7 +409,94 @@
         "mapping",
         "exchange"
       ],
-      "research": []
+      "research": [],
+      "synthetic_only": false
+    },
+    {
+      "id": "journeys:cross-border-continuity-of-care",
+      "key": "cross-border-continuity-of-care",
+      "collection": "journeys",
+      "title": "Continuity of care across three countries",
+      "url": "journeys.html#cross-border-continuity-of-care",
+      "fields": {
+        "scenario": "A fictional adult, synthetic patient P-001, receives care in Country A, moves to Country B, then receives specialist treatment in Country C. The person's history should remain available to authorised care providers, while previous institutions do not automatically keep access to information created after their care relationships end.",
+        "person": "A fictional adult who changes country and provider for work and later needs specialist treatment.",
+        "matters": "Not having to reconstruct a clinical history manually, understanding who can see what and why, and knowing that old providers cannot keep watching new records.",
+        "barriers": "Separate national systems, different identifiers, languages and terminology, and authorisation records tied to institutions rather than current care relationships.",
+        "current": "The person carries printed summaries and asks each new provider to request records by fax or portal; old providers may retain portal access indefinitely.",
+        "future": "The longitudinal openEHR record remains continuous; each provider enforces a current, purpose-bound, time-limited authorisation; the person can see grants, change them and request corrections.",
+        "fallback": "Assisted lookup, telephone confirmation and a printable summary; essential care is not refused solely because a digital credential or cross-border service is unavailable.",
+        "safety": "Wrong-patient matching, over-broad access, missing allergy or medication information, and unpropagated revocation are the main harms. Clinicians reconcile summaries rather than treating them as the record.",
+        "evaluation": "History reuse without manual reconstruction; access denials after relationship end; time to revoke; patient comprehension of grants; correction propagation; accessibility task success.",
+        "people": "Synthetic patient P-001, care teams in Country A, Country B and Country C, a delegated representative later in the journey, privacy and records staff.",
+        "information": "Allergies, medications, problems, relevant clinical summaries, encounter authoring and provenance, authorisation decisions and access history.",
+        "standards": "openEHR for longitudinal clinical information; FHIR profiles for exchange and summaries; SNOMED CT and local terminology where licensed; FHIR Consent, SMART App Launch, OAuth 2.0 and AuditEvent for the authorization context; Identity credentials as appropriate.",
+        "access": "WCAG 2.2 AA for patient-facing views; plain-language permission groups; assisted, paper and non-smartphone routes; interpretation and translated display terms.",
+        "failure": "If a trust credential, term mapping or policy service is unavailable, the receiving clinician uses a documented fallback, records the gap and does not silently infer access or merge records.",
+        "status": "Proposed design scenario using synthetic information only. No cross-border implementation or legal review has been performed.",
+        "stages": "1 Initial care in Country A The person is registered with a locally governed identifier; no civil registration is required for care. The care team creates longitudinal openEHR clinical information with author, time and source. An authorized care relationship and its purpose, scope and legal basis are recorded. The team retrieves relevant records under a current, role- and purpose-based decision. A current care relationship enables role- and purpose-based access; the record of the decision and its legal basis is retained. Relationship record, openEHR versions, access decision and audit event; synthetic only. 2 Relocation to Country B Identity reconciliation links the synthetic patient to a new local identifier with audit. A new care relationship is established with the new provider. A minimum necessary summary is retrieved; additional historical information is requested only with justification. Original clinical authorship and provenance remain visible; language and terminology differences are recorded. Country A's care team retains lawful historical records but loses future access. Country B's team receives access for its current purpose and period. Reconciliation audit, summary exchange, provenance check and denial of Country A access to new Country B records. 3 Specialist care in Country C A purpose-specific, time-limited specialist authorisation is created. Only the minimum necessary information is disclosed. The specialist creates new clinical information and communicates with the authorised ongoing care providers. Specialist access expires when the episode ends. Narrow scope, purpose and expiry; onward disclosure restricted; expiry enforced by the decision and enforcement points. Scope/expiry test, minimal-disclosure check, new record authorship and denied access after expiry. 4 Return to Country A A new care relationship is established with a Country A provider. The person does not reconstruct their history manually. Previous authorisation is not treated as permanently valid; a new decision is required. The new provider receives relevant history under the new purpose and period. A new relationship and decision; historical permissions are not silently restored. New grant, history retrieval, old permission non-revival test and patient explanation. 5 Review and accountability The person discovers which institutions have access, and the purpose, scope and duration. The person inspects access history where legally and technically available, requests corrections, changes permissions and delegates appropriate authority. The person reports suspected misuse and obtains accessible copies of relevant information. Statutory or clinical constraints on individual control are explained. The person can change future access and delegate; lawful retention and mandatory disclosures are explained rather than hidden. Access-history view, correction workflow, delegation and withdrawal tests, complaint route and accessible copy.",
+        "governance_notes": "Information continuity is independent of authorization continuity. Retention of historical records does not create a subscription to future records. Previously disclosed information cannot always be recalled. A summary is a bounded view, not the record; conformance does not establish interoperability.",
+        "governance_principles": "The longitudinal clinical record belongs to the person's care history across their lifetime, not to any one institution, application or repository. Information should follow the patient across care relationships and jurisdictions. [patient-centred-information-continuity] Continuity of clinical information does not imply continuity of authorization. The ability to retrieve a longitudinal history is not a permission for every past provider to keep receiving future information. [continuity-is-not-authorization] A former care provider may be legally required to retain records created during a historical care relationship. That obligation must be separated from any right to receive, query or subscribe to information created later. [historical-retention-is-not-future-access] Patient-centred authorization follows the person's current circumstances and legitimate care relationships: identity, care relationship, role, purpose, time, jurisdiction, delegation and lawful authority. A prior relationship or institutional affiliation alone is not enough. [authorization-follows-current-circumstances] Clinical access should be purpose-bound, time-bound and limited to the information necessary for that purpose. A summary or credential verification should not become a route to the whole record. [minimum-necessary-purpose-bound-access] Authorization decisions, access events, disclosures and changes should be recorded and exposed to the person where lawful and technically available. People need a route to query, correct, limit, delegate and complain. [authorization-is-auditable-and-contestable] Patient-facing permission management is part of the clinical system and must give people meaningful control over who can access their information. It must meet WCAG 2.2 AA as the baseline, use plain language, group scopes, support assistive technology and offer assisted, non-smartphone routes. Avoid hundreds of technical settings. [permission-controls-must-be-accessible] Consent is not the only lawful basis for processing clinical information. Applicable law, public-health duties, emergency provisions and retention obligations must be modelled as distinct bases and interpreted by the relevant jurisdiction. [law-and-jurisdiction-set-authority] Systems should not either disclose everything during an outage or deny essential care indiscriminately. Offline, emergency and cached authorization need bounded scope, expiry, clear risk documentation, compensating controls and post-event audit. [degraded-mode-safety-must-be-bounded]",
+        "id": "cross-border-continuity-of-care",
+        "record_id": "journeys:cross-border-continuity-of-care"
+      },
+      "blocks": [
+        "lhr",
+        "identity",
+        "govstack-consent",
+        "exchange",
+        "registry",
+        "terminology"
+      ],
+      "research": [
+        "patient-information-continuity",
+        "interoperability-outcomes"
+      ],
+      "synthetic_only": true
+    },
+    {
+      "id": "journeys:cross-border-childhood-immunization",
+      "key": "cross-border-childhood-immunization",
+      "collection": "journeys",
+      "title": "A childhood immunization record crosses borders",
+      "url": "journeys.html#cross-border-childhood-immunization",
+      "fields": {
+        "scenario": "A fictional child is born in Country A, moves to Country B, and later lives in Country C. Guardianship changes, the child grows into independent authority, and a school or border authority needs only a verified vaccination credential — not the full clinical record.",
+        "person": "A fictional child, with a parent or guardian, and later the young person's own authority as they reach the relevant legal age.",
+        "matters": "Vaccinations are not repeated unnecessarily, the child can be enrolled or receive care without losing history, and a verifier sees only what is necessary.",
+        "barriers": "Different immunization registers and code systems, incomplete paper records, guardianship changes, missing legal identity documents, and verifier systems that ask for the full record.",
+        "current": "Parents carry paper cards and photographs of them; the new country repeats vaccinations when records cannot be verified or accepted.",
+        "future": "The child's longitudinal immunization history stays with the person; a verifier checks a selective credential and trust status; clinicians reconcile conflicting entries; authority transitions to the young person.",
+        "fallback": "Paper records, assisted verification, telephone confirmation with the administering service and an accessible written summary; a smartphone is not required.",
+        "safety": "Duplicate vaccination, missed dose, wrong-child matching, unauthorized disclosure to a school or border authority and use of a credential as a key to full history are the main harms.",
+        "evaluation": "Duplicate doses avoided; time to reconcile records; credential verification accuracy; minimum-disclosure compliance; guardian-to-young-person transition; family understanding and accessibility.",
+        "people": "Fictional child, parent or guardian, community clinic, national immunization programme, school or border verifier, later the young person and a support worker.",
+        "information": "Vaccine, dose, date, batch/lot where available, administering organization and clinician, provenance, source record, authorisation, credential status and trust anchor.",
+        "standards": "openEHR for the longitudinal record; FHIR Immunization and International Patient Summary profiles for exchange; SNOMED CT or local vaccine code systems where licensed; FHIR Consent and AuditEvent; verifiable credentials and WHO GDHCN/SMART Trust where applicable; trust-list and PKI mechanisms.",
+        "access": "WCAG 2.2 AA, plain language, multilingual forms, screen-reader and keyboard support, accessible alternatives to QR codes, and support for people without reliable devices or documents.",
+        "failure": "If a credential cannot be verified, the clinician records an explicit unknown, offers a safe catch-up plan and does not silently assume immunity or duplicate a dose. A verifier sees only the requested claim.",
+        "status": "Proposed design scenario using fictional information only. No immunization registry, credential, trust network or accessibility test has been executed by OCC.",
+        "stages": "1 Birth and first immunizations Birth registration is used where available, but essential care and a local identifier do not depend on it. A guardian relationship and authority are recorded, including who may act and for how long. Immunizations are recorded in the longitudinal record with provenance and guardian involvement. The family receives an accessible record and understands what may be shared. Guardian authority is recorded separately from the child's identity; consent is not the only lawful basis for public-health immunization programmes. Guardian authority record, immunization provenance, accessible family copy and local-identifier pathway. 2 Move to another country Identity reconciliation and guardian relationship are re-established. A minimum immunization summary is exchanged or a credential is presented. Conflicting or missing records are flagged for human reconciliation; doses are not silently duplicated. The previous provider's access to future records ends while lawful records are retained. The new care team receives a purpose-bound summary; the old team retains historical records without future access. Reconciliation record, conflict handling, provenance and retention/future-access test. 3 School or border verification A verifier requests a specific vaccination status, not the complete record. A selective credential or minimal summary is presented; issuer trust and credential status are checked. The verifier receives only what is needed for its lawful purpose and cannot query unrelated history. If verification is unavailable or ambiguous, the person is not automatically excluded from essential care or schooling; an assisted or clinical route is defined. Purpose-limited verification; credential verification does not authorize full-record access. Selective-disclosure test, trust-status check, no-full-record-access denial and an accessible alternative route. 4 Guardianship change and growing authority A change of guardian or carer is recorded with the authority type, scope, review date and evidence. A temporary incapacity arrangement can be bounded and reviewed. As the child reaches the relevant legal age, authority transitions to the young person with an accessible explanation. Conflicting claims are escalated for human review; family relationship alone is not authority. Authority types and scopes are explicit; review and age transition create new decisions rather than inheriting all permissions. Guardian-change test, conflicting-claim escalation, age-transition test and withdrawal of old access. 5 Displacement, missing documents and low connectivity A displaced or undocumented child receives essential immunization care with a locally governed identifier. A household without a smartphone or reliable device can use paper and an assisted service. Offline or low-bandwidth capture is bounded, synchronized and reconciled without silent loss. Access to the full history is not a precondition for a safe catch-up plan. Emergency and essential-care routes are documented, auditable and reviewable; they do not create indefinite access for others. Undocumented-child care test, paper/assisted pathway, offline expiry and reconciliation, and emergency-access review.",
+        "governance_notes": "Verification of a vaccination credential is distinct from retrieval of a clinical summary and from access to a longitudinal health record. Guardian authority is not automatic from a family relationship and changes over time. Selective disclosure and purpose limitation are required for schools and border authorities. Legal identity documentation is not a prerequisite for essential healthcare.",
+        "governance_principles": "Portable clinical information and credentials must not become a general right of access. Export, selective disclosure and verification should be limited to a stated purpose and the minimum information necessary. [portability-is-not-unrestricted-access] Clinical access should be purpose-bound, time-bound and limited to the information necessary for that purpose. A summary or credential verification should not become a route to the whole record. [minimum-necessary-purpose-bound-access] Patient-facing permission management is part of the clinical system and must give people meaningful control over who can access their information. It must meet WCAG 2.2 AA as the baseline, use plain language, group scopes, support assistive technology and offer assisted, non-smartphone routes. Avoid hundreds of technical settings. [permission-controls-must-be-accessible] Delegated authority must use separate, scoped, revocable access, not shared accounts. It should distinguish viewing, healthcare decision-making, granting access to others, appointment management and emergency action, and should change across a person's lifetime. [delegation-without-shared-credentials]",
+        "id": "cross-border-childhood-immunization",
+        "record_id": "journeys:cross-border-childhood-immunization"
+      },
+      "blocks": [
+        "lhr",
+        "registry",
+        "identity",
+        "govstack-consent",
+        "govstack-wallet",
+        "exchange",
+        "terminology"
+      ],
+      "research": [
+        "digital-health-inclusion",
+        "caregiver-delegation",
+        "patient-information-continuity"
+      ],
+      "synthetic_only": true
     }
   ]
 }

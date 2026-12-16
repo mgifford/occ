@@ -1,0 +1,55 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://mgifford.github.io/occ/schemas/authorization-evidence.schema.json",
+  "title": "OCC synthetic authorization-continuity experiment report",
+  "description": "Machine-readable result of a bounded deterministic authorization experiment using synthetic fixtures. Not clinical validation or production evidence.",
+  "type": "object",
+  "required": ["schema_version", "report_id", "status", "generated_at", "synthetic_only", "clinical_validation_claimed", "production_readiness", "fixture_file_sha256", "policy_engine_version", "summary", "sequence", "decisions", "negative_case_results", "patient_view", "limitations", "not_demonstrated"],
+  "properties": {
+    "schema_version": {"type": "string"},
+    "report_id": {"type": "string"},
+    "status": {"type": "string"},
+    "generated_at": {"type": "string", "format": "date"},
+    "synthetic_only": {"const": true},
+    "clinical_validation_claimed": {"const": false},
+    "production_readiness": {"const": "not_assessed"},
+    "fixture_file_sha256": {"type": "string"},
+    "policy_engine_version": {"type": "string"},
+    "summary": {
+      "type": "object",
+      "required": ["requests", "allowed", "denied", "by_reason", "sequence_completed", "positive_path_allowed", "negative_cases_total", "negative_cases_passed", "negative_cases_all_passed", "unresolved_test_requirements"],
+      "properties": {
+        "requests": {"type": "integer"}, "allowed": {"type": "integer"}, "denied": {"type": "integer"},
+        "by_reason": {"type": "object", "additionalProperties": {"type": "integer"}},
+        "sequence_completed": {"type": "boolean"}, "positive_path_allowed": {"type": "boolean"},
+        "negative_cases_total": {"type": "integer"}, "negative_cases_passed": {"type": "integer"},
+        "negative_cases_all_passed": {"type": "boolean"},
+        "unresolved_test_requirements": {"type": "array", "items": {"type": "string"}}
+      }
+    },
+    "sequence": {"type": "array", "items": {"type": "object"}},
+    "decisions": {
+      "type": "array", "items": {"type": "object",
+        "required": ["request_id", "as_of", "requester", "patient_id", "operation", "purpose", "allowed", "reasons", "decision", "synthetic_only"],
+        "properties": {
+          "request_id": {"type": "string"}, "as_of": {"type": "string", "format": "date"},
+          "requester": {"type": "string"}, "patient_id": {"type": "string"}, "operation": {"type": "string"},
+          "purpose": {"type": "string"}, "allowed": {"type": "boolean"}, "reasons": {"type": "array", "items": {"type": "string"}},
+          "decision": {"enum": ["permit", "deny"]}, "synthetic_only": {"const": true}
+        }}
+    },
+    "negative_case_results": {
+      "type": "array", "minItems": 14,
+      "items": {"type": "object", "required": ["case_id", "description", "request_id", "decision", "reasons", "expected_denied", "expected_reason", "passed", "simulation_scope"],
+        "properties": {
+          "case_id": {"type": "string"}, "description": {"type": "string"}, "request_id": {"type": "string"},
+          "decision": {"enum": ["permit", "deny"]}, "reasons": {"type": "array", "items": {"type": "string"}},
+          "expected_denied": {"const": true}, "expected_reason": {"type": "string"}, "passed": {"type": "boolean"},
+          "simulation_scope": {"type": "string"}
+        }}
+    },
+    "patient_view": {"type": "object", "required": ["patient_id", "note", "current_grants", "access_history", "limits"]},
+    "limitations": {"type": "array", "items": {"type": "string"}},
+    "not_demonstrated": {"type": "array", "items": {"type": "string"}}
+  }
+}

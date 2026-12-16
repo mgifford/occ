@@ -1,0 +1,476 @@
+{
+  "schema_version": "1.0",
+  "synthetic_only": true,
+  "note": "Synthetic fixtures for a bounded authorization-continuity experiment. No real patient, clinician, institution or clinical record is represented.",
+  "patient": {
+    "id": "synthetic-patient-001",
+    "display_name": "Synthetic Patient One",
+    "synthetic": true
+  },
+  "institutions": [
+    {
+      "id": "institution-a",
+      "name": "Synthetic Institution A",
+      "country": "Country A"
+    },
+    {
+      "id": "institution-b",
+      "name": "Synthetic Institution B",
+      "country": "Country B"
+    },
+    {
+      "id": "institution-c",
+      "name": "Synthetic Institution C",
+      "country": "Country C"
+    },
+    {
+      "id": "institution-d",
+      "name": "Synthetic Unrelated Institution D",
+      "country": "Country A"
+    }
+  ],
+  "relationships": [
+    {
+      "id": "rel-a",
+      "institution_id": "institution-a",
+      "patient_id": "synthetic-patient-001",
+      "started_at": "2026-01-01",
+      "ended_at": "2026-06-30",
+      "status": "ended",
+      "roles": [
+        "primary-care"
+      ]
+    },
+    {
+      "id": "rel-b",
+      "institution_id": "institution-b",
+      "patient_id": "synthetic-patient-001",
+      "started_at": "2026-07-01",
+      "ended_at": null,
+      "status": "active",
+      "roles": [
+        "primary-care"
+      ]
+    },
+    {
+      "id": "rel-c",
+      "institution_id": "institution-c",
+      "patient_id": "synthetic-patient-001",
+      "started_at": "2026-09-01",
+      "ended_at": "2026-09-30",
+      "status": "ended",
+      "roles": [
+        "specialist-care"
+      ]
+    }
+  ],
+  "records": [
+    {
+      "id": "rec-a-1",
+      "patient_id": "synthetic-patient-001",
+      "authored_by": "institution-a",
+      "authored_by_role": "clinician-a",
+      "created_at": "2026-02-01",
+      "category": "authored-by-institution",
+      "information_scope": [
+        "medications",
+        "allergies"
+      ],
+      "summary": "Synthetic medication and allergy summary created during the Country A care relationship."
+    },
+    {
+      "id": "rec-b-1",
+      "patient_id": "synthetic-patient-001",
+      "authored_by": "institution-b",
+      "authored_by_role": "clinician-b",
+      "created_at": "2026-07-15",
+      "category": "authored-by-institution",
+      "information_scope": [
+        "medications"
+      ],
+      "summary": "Synthetic medication update created after the Country B care relationship began."
+    },
+    {
+      "id": "rec-b-2",
+      "patient_id": "synthetic-patient-001",
+      "authored_by": "institution-b",
+      "authored_by_role": "clinician-b",
+      "created_at": "2026-08-01",
+      "category": "authored-by-institution",
+      "information_scope": [
+        "mental-health"
+      ],
+      "summary": "Synthetic sensitive-category record used to test conflicting policies."
+    },
+    {
+      "id": "rec-c-1",
+      "patient_id": "synthetic-patient-001",
+      "authored_by": "institution-c",
+      "authored_by_role": "clinician-c",
+      "created_at": "2026-09-10",
+      "category": "authored-by-institution",
+      "information_scope": [
+        "allergies"
+      ],
+      "summary": "Synthetic specialist allergy assessment."
+    },
+    {
+      "id": "rec-a-derived",
+      "patient_id": "synthetic-patient-001",
+      "authored_by": "institution-a",
+      "authored_by_role": "analytics-team",
+      "created_at": "2026-06-20",
+      "category": "derived-from-access",
+      "information_scope": [
+        "analytics"
+      ],
+      "derived_from": [
+        "rec-a-1"
+      ],
+      "summary": "Synthetic derived dataset; clinical access does not authorize its reuse for training."
+    }
+  ],
+  "grants": [
+    {
+      "id": "grant-a-old-access",
+      "patient_id": "synthetic-patient-001",
+      "recipient": "institution-a",
+      "purpose": "ongoing-treatment",
+      "decision": "permit",
+      "operations": [
+        "read"
+      ],
+      "information_scope": [
+        "medications",
+        "allergies"
+      ],
+      "starts_at": "2026-01-01",
+      "expires_at": "2026-06-30",
+      "conditions": {
+        "active_care_relationship": true,
+        "onward_disclosure": "restricted"
+      },
+      "status": "revoked",
+      "revoked_at": "2026-06-30"
+    },
+    {
+      "id": "grant-a-retention",
+      "patient_id": "synthetic-patient-001",
+      "recipient": "institution-a",
+      "purpose": "retention",
+      "decision": "permit",
+      "operations": [
+        "read"
+      ],
+      "information_scope": [
+        "own-authored-records"
+      ],
+      "starts_at": "2026-06-30",
+      "expires_at": null,
+      "conditions": {
+        "active_care_relationship": false,
+        "retention_only": true,
+        "onward_disclosure": "prohibited"
+      },
+      "status": "active"
+    },
+    {
+      "id": "grant-b-care",
+      "patient_id": "synthetic-patient-001",
+      "recipient": "institution-b",
+      "purpose": "ongoing-treatment",
+      "decision": "permit",
+      "operations": [
+        "read"
+      ],
+      "information_scope": [
+        "medications",
+        "allergies",
+        "relevant-clinical-summary"
+      ],
+      "starts_at": "2026-07-01",
+      "expires_at": "2026-12-31",
+      "conditions": {
+        "active_care_relationship": true,
+        "onward_disclosure": "restricted"
+      },
+      "status": "active"
+    },
+    {
+      "id": "grant-c-specialist",
+      "patient_id": "synthetic-patient-001",
+      "recipient": "institution-c",
+      "purpose": "specialist-treatment",
+      "decision": "permit",
+      "operations": [
+        "read"
+      ],
+      "information_scope": [
+        "allergies",
+        "medications",
+        "relevant-clinical-summary"
+      ],
+      "starts_at": "2026-09-01",
+      "expires_at": "2026-09-30",
+      "conditions": {
+        "active_care_relationship": true,
+        "onward_disclosure": "restricted"
+      },
+      "status": "active"
+    },
+    {
+      "id": "grant-d-unrelated",
+      "patient_id": "synthetic-patient-001",
+      "recipient": "institution-d",
+      "purpose": "ongoing-treatment",
+      "decision": "permit",
+      "operations": [
+        "read"
+      ],
+      "information_scope": [
+        "medications",
+        "allergies"
+      ],
+      "starts_at": "2026-01-01",
+      "expires_at": "2026-12-31",
+      "conditions": {
+        "active_care_relationship": true,
+        "onward_disclosure": "restricted"
+      },
+      "status": "active"
+    },
+    {
+      "id": "grant-conflict-permit",
+      "patient_id": "synthetic-patient-001",
+      "recipient": "institution-b",
+      "purpose": "ongoing-treatment",
+      "decision": "permit",
+      "operations": [
+        "read"
+      ],
+      "information_scope": [
+        "mental-health"
+      ],
+      "starts_at": "2026-08-01",
+      "expires_at": "2026-12-31",
+      "conditions": {
+        "active_care_relationship": true,
+        "onward_disclosure": "restricted"
+      },
+      "status": "active"
+    },
+    {
+      "id": "grant-conflict-deny",
+      "patient_id": "synthetic-patient-001",
+      "recipient": "institution-b",
+      "purpose": "ongoing-treatment",
+      "decision": "deny",
+      "operations": [
+        "read"
+      ],
+      "information_scope": [
+        "mental-health"
+      ],
+      "starts_at": "2026-08-01",
+      "expires_at": "2026-12-31",
+      "conditions": {
+        "active_care_relationship": true
+      },
+      "status": "active"
+    },
+    {
+      "id": "grant-secondary-use",
+      "patient_id": "synthetic-patient-001",
+      "recipient": "institution-a",
+      "purpose": "model-training",
+      "decision": "deny",
+      "operations": [
+        "read",
+        "derive"
+      ],
+      "information_scope": [
+        "analytics"
+      ],
+      "starts_at": "2026-01-01",
+      "expires_at": null,
+      "conditions": {
+        "active_care_relationship": false,
+        "secondary_use": "requires-separate-basis"
+      },
+      "status": "active"
+    }
+  ],
+  "tokens": [
+    {
+      "id": "token-b-valid",
+      "grant_id": "grant-b-care",
+      "recipient": "institution-b",
+      "patient_id": "synthetic-patient-001",
+      "issued_at": "2026-07-02",
+      "expires_at": "2026-12-31",
+      "status": "active"
+    },
+    {
+      "id": "token-c-valid",
+      "grant_id": "grant-c-specialist",
+      "recipient": "institution-c",
+      "patient_id": "synthetic-patient-001",
+      "issued_at": "2026-09-02",
+      "expires_at": "2026-09-30",
+      "status": "active"
+    },
+    {
+      "id": "token-a-retention",
+      "grant_id": "grant-a-retention",
+      "recipient": "institution-a",
+      "patient_id": "synthetic-patient-001",
+      "issued_at": "2026-07-01",
+      "expires_at": null,
+      "status": "active"
+    },
+    {
+      "id": "token-a-stale",
+      "grant_id": "grant-a-old-access",
+      "recipient": "institution-a",
+      "patient_id": "synthetic-patient-001",
+      "issued_at": "2026-05-01",
+      "expires_at": "2026-12-31",
+      "status": "revoked",
+      "revoked_at": "2026-06-30",
+      "cached": true
+    },
+    {
+      "id": "token-b-expired",
+      "grant_id": "grant-b-care",
+      "recipient": "institution-b",
+      "patient_id": "synthetic-patient-001",
+      "issued_at": "2026-07-02",
+      "expires_at": "2026-07-10",
+      "status": "active"
+    },
+    {
+      "id": "token-b-compromised",
+      "grant_id": "grant-b-care",
+      "recipient": "institution-b",
+      "patient_id": "synthetic-patient-001",
+      "issued_at": "2026-07-02",
+      "expires_at": "2026-12-31",
+      "status": "compromised"
+    },
+    {
+      "id": "token-d-unrelated",
+      "grant_id": "grant-d-unrelated",
+      "recipient": "institution-d",
+      "patient_id": "synthetic-patient-001",
+      "issued_at": "2026-02-01",
+      "expires_at": "2026-12-31",
+      "status": "active"
+    },
+    {
+      "id": "token-b-conflict",
+      "grant_id": "grant-conflict-permit",
+      "recipient": "institution-b",
+      "patient_id": "synthetic-patient-001",
+      "issued_at": "2026-08-01",
+      "expires_at": "2026-12-31",
+      "status": "active"
+    },
+    {
+      "id": "token-secondary-use",
+      "grant_id": "grant-secondary-use",
+      "recipient": "institution-a",
+      "patient_id": "synthetic-patient-001",
+      "issued_at": "2026-07-01",
+      "expires_at": null,
+      "status": "active"
+    }
+  ],
+  "subscriptions": [
+    {
+      "id": "sub-a-updates",
+      "subscriber": "institution-a",
+      "patient_id": "synthetic-patient-001",
+      "grant_id": "grant-a-old-access",
+      "starts_at": "2026-01-01",
+      "ends_at": "2026-06-30",
+      "status": "terminated",
+      "events": [
+        "new-record"
+      ]
+    },
+    {
+      "id": "sub-b-updates",
+      "subscriber": "institution-b",
+      "patient_id": "synthetic-patient-001",
+      "grant_id": "grant-b-care",
+      "starts_at": "2026-07-01",
+      "ends_at": "2026-12-31",
+      "status": "active",
+      "events": [
+        "new-record"
+      ]
+    }
+  ],
+  "delegations": [
+    {
+      "id": "delegation-view",
+      "delegator": "synthetic-patient-001",
+      "delegate": "synthetic-representative-001",
+      "recipient": "institution-b",
+      "authority_type": "view",
+      "information_scope": [
+        "medications",
+        "allergies"
+      ],
+      "starts_at": "2026-07-01",
+      "expires_at": "2026-12-31",
+      "status": "active"
+    },
+    {
+      "id": "delegation-expired",
+      "delegator": "synthetic-patient-001",
+      "delegate": "synthetic-representative-002",
+      "recipient": "institution-b",
+      "authority_type": "view",
+      "information_scope": [
+        "medications"
+      ],
+      "starts_at": "2026-01-01",
+      "expires_at": "2026-02-01",
+      "status": "expired"
+    },
+    {
+      "id": "delegation-appointments-only",
+      "delegator": "synthetic-patient-001",
+      "delegate": "synthetic-representative-003",
+      "recipient": "institution-b",
+      "authority_type": "manage-appointments",
+      "information_scope": [
+        "appointments"
+      ],
+      "starts_at": "2026-07-01",
+      "expires_at": "2026-12-31",
+      "status": "active"
+    }
+  ],
+  "emergency_rules": {
+    "permitted_conditions": [
+      "life-threatening",
+      "patient-unable-to-consent"
+    ],
+    "review_required": true,
+    "scope": [
+      "allergies",
+      "medications",
+      "relevant-clinical-summary"
+    ]
+  },
+  "retention_policy": {
+    "historical_retention_after_relationship_end_days": 3650,
+    "note": "Illustrative only; OCC is not a legal authority."
+  },
+  "offline_policy": {
+    "proposed_maximum_offline_grace_hours": 24,
+    "note": "Proposed evaluation target only; no universal guarantee is claimed."
+  }
+}

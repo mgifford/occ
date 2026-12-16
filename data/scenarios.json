@@ -80,7 +80,7 @@
         "Keycloak",
         "Authentik"
       ],
-      "contract": "OIDC/OAuth 2.0 discovery and tokens; separate clinical policy decision contract and audit events.",
+      "contract": "OIDC/OAuth 2.0 discovery, scoped tokens and introspection; a separate clinical policy decision contract; audit events; documented maximum token and cache lifetime.",
       "test": "Swap identity provider for representative OIDC flows, map claims consistently, revoke access; independently test clinical policies and break-glass procedures.",
       "warning": "Protocol-level candidate. A login provider does not enforce health-data permissions.",
       "block_id": "identity",

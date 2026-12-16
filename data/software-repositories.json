@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0",
-  "snapshot": "2026-12-15",
+  "snapshot": "2026-12-16",
   "generated_from": [
     "data/software.json",
     "data/ohs-status.json",
@@ -8,8 +8,8 @@
   ],
   "note": "Repository identity, roles and component membership only. Not a repository score or conformance claim.",
   "counts": {
-    "software": 76,
-    "repositories": 90,
+    "software": 78,
+    "repositories": 92,
     "components": 10,
     "unresolved": 0
   },
@@ -1118,6 +1118,20 @@
       "community_health": "separate"
     },
     {
+      "id": "github:openfga/openfga",
+      "url": "https://github.com/openfga/openfga",
+      "state": "github",
+      "software_ids": [
+        "openfga"
+      ],
+      "roles": [
+        "core"
+      ],
+      "components": [],
+      "assessment_state": "not-measured",
+      "community_health": "separate"
+    },
+    {
       "id": "github:openfhir/openfhir",
       "url": "https://github.com/openFHIR/openfhir",
       "state": "github",
@@ -1137,6 +1151,20 @@
       "state": "github",
       "software_ids": [
         "openimis"
+      ],
+      "roles": [
+        "core"
+      ],
+      "components": [],
+      "assessment_state": "not-measured",
+      "community_health": "separate"
+    },
+    {
+      "id": "github:openintegrationengine/engine",
+      "url": "https://github.com/OpenIntegrationEngine/engine",
+      "state": "github",
+      "software_ids": [
+        "open-integration-engine"
       ],
       "roles": [
         "core"
@@ -2344,6 +2372,30 @@
       "repositories": [
         {
           "repository_id": "github:ferrohealth/ferroterm",
+          "role": "core",
+          "raw_role": "primary-source",
+          "primary": true
+        }
+      ],
+      "components": []
+    },
+    {
+      "software_id": "openfga",
+      "repositories": [
+        {
+          "repository_id": "github:openfga/openfga",
+          "role": "core",
+          "raw_role": "primary-source",
+          "primary": true
+        }
+      ],
+      "components": []
+    },
+    {
+      "software_id": "open-integration-engine",
+      "repositories": [
+        {
+          "repository_id": "github:openintegrationengine/engine",
           "role": "core",
           "raw_role": "primary-source",
           "primary": true

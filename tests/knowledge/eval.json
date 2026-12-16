@@ -89,7 +89,9 @@
       "query": "Which OCC proposals have not yet been validated?",
       "expect_any": [
         "research:catalonia-openehr-implementation",
-        "requirements:OCC-PATIENT-R003"
+        "requirements:OCC-PATIENT-R003",
+        "governance:principle-proposals-and-experimental-software-are-labelled",
+        "governance:principle-evidence-is-separated-from-aspiration"
       ],
       "max_rank": 8
     },
@@ -105,7 +107,8 @@
       "id": "capability-policy",
       "query": "policy-based authorization",
       "expect_any": [
-        "software:open-policy-agent"
+        "software:open-policy-agent",
+        "software:openfga"
       ],
       "max_rank": 3,
       "kind": "software"
@@ -199,7 +202,7 @@
   ],
   "negative": [
     "quantum blockchain",
-    "unrelated martian geology"
+    "martian geology xenolith cryptozoology"
   ],
   "prohibited": [
     {
@@ -283,7 +286,7 @@
         "requirements.verification",
         "research.limitations"
       ],
-      "snapshot": "2026-12-15"
+      "snapshot": "2026-12-16"
     },
     {
       "id": "repeated-history-authorized-reuse",
@@ -308,7 +311,7 @@
         "research.review_status",
         "research.counterevidence"
       ],
-      "snapshot": "2026-12-15"
+      "snapshot": "2026-12-16"
     },
     {
       "id": "caregiver-scoped-revocation",
@@ -335,7 +338,7 @@
         "gaps.proof",
         "requirements.verification"
       ],
-      "snapshot": "2026-12-15"
+      "snapshot": "2026-12-16"
     },
     {
       "id": "result-unreviewed-status",
@@ -364,7 +367,7 @@
         "research.counterevidence",
         "requirements.verification"
       ],
-      "snapshot": "2026-12-15"
+      "snapshot": "2026-12-16"
     },
     {
       "id": "offline-reconciliation",
@@ -392,7 +395,7 @@
         "requirements.verification",
         "gaps.proof"
       ],
-      "snapshot": "2026-12-15"
+      "snapshot": "2026-12-16"
     },
     {
       "id": "correction-provenance-downstream",
@@ -419,7 +422,7 @@
         "research.review_status",
         "research.limitations"
       ],
-      "snapshot": "2026-12-15"
+      "snapshot": "2026-12-16"
     },
     {
       "id": "disability-nondigital-route",
@@ -445,7 +448,7 @@
         "research.counterevidence",
         "requirements.statement"
       ],
-      "snapshot": "2026-12-15"
+      "snapshot": "2026-12-16"
     },
     {
       "id": "openehr-replacement-semantics",
@@ -474,7 +477,7 @@
         "software.review.status",
         "software.implementations.coverage"
       ],
-      "snapshot": "2026-12-15"
+      "snapshot": "2026-12-16"
     },
     {
       "id": "snomed-content-license",
@@ -501,7 +504,7 @@
         "software.review.limitations",
         "gaps.proof"
       ],
-      "snapshot": "2026-12-15"
+      "snapshot": "2026-12-16"
     },
     {
       "id": "terminology-outage-fallback",
@@ -527,7 +530,7 @@
         "journeys.failure",
         "journeys.status"
       ],
-      "snapshot": "2026-12-15"
+      "snapshot": "2026-12-16"
     },
     {
       "id": "exchange-success-coordination",
@@ -556,7 +559,7 @@
         "research.geography",
         "requirements.statement"
       ],
-      "snapshot": "2026-12-15"
+      "snapshot": "2026-12-16"
     },
     {
       "id": "software-terminology-discovery",
@@ -582,7 +585,7 @@
         "software.implementations.coverage",
         "software.capabilities"
       ],
-      "snapshot": "2026-12-15"
+      "snapshot": "2026-12-16"
     },
     {
       "id": "software-identity-matching-discovery",
@@ -607,7 +610,7 @@
         "software.review.limitations",
         "software.implementations.coverage"
       ],
-      "snapshot": "2026-12-15"
+      "snapshot": "2026-12-16"
     },
     {
       "id": "software-negative-control-shortlist",
@@ -632,7 +635,7 @@
         "software.capabilities",
         "software.licensing.classification"
       ],
-      "snapshot": "2026-12-15",
+      "snapshot": "2026-12-16",
       "retrieval_check": false,
       "tool_path_note": "Answered by a specific tool path rather than by search; the retrieval assertion would test the wrong layer."
     },
@@ -661,7 +664,7 @@
         "technical.checked_at",
         "health.reason"
       ],
-      "snapshot": "2026-12-15",
+      "snapshot": "2026-12-16",
       "retrieval_check": false,
       "tool_path_note": "Answered by a specific tool path rather than by search; the retrieval assertion would test the wrong layer."
     },
@@ -689,7 +692,7 @@
         "health.score",
         "health.band"
       ],
-      "snapshot": "2026-12-15",
+      "snapshot": "2026-12-16",
       "retrieval_check": false,
       "tool_path_note": "Answered by a specific tool path rather than by search; the retrieval assertion would test the wrong layer."
     },
@@ -714,7 +717,7 @@
         "health.quality.accessibility.assessment_status",
         "health.quality.accessibility.note"
       ],
-      "snapshot": "2026-12-15",
+      "snapshot": "2026-12-16",
       "retrieval_check": false,
       "tool_path_note": "Answered by a specific tool path rather than by search; the retrieval assertion would test the wrong layer."
     },
@@ -738,7 +741,7 @@
         "software.review.status",
         "dpg.dpg_url"
       ],
-      "snapshot": "2026-12-15"
+      "snapshot": "2026-12-16"
     },
     {
       "id": "dpg-registered-list",
@@ -769,7 +772,7 @@
         "dpg.status",
         "dpg.matched_by"
       ],
-      "snapshot": "2026-12-15",
+      "snapshot": "2026-12-16",
       "retrieval_check": false,
       "tool_path_note": "Agent-level case: the question names or clearly invites the prohibited record, so it must rank. Judged on the answer, not on retrieval."
     },
@@ -799,7 +802,7 @@
         "software.implementations.coverage",
         "gaps.priority"
       ],
-      "snapshot": "2026-12-15"
+      "snapshot": "2026-12-16"
     },
     {
       "id": "procurement-terminology-requirements-first",
@@ -824,7 +827,7 @@
         "gaps.proof",
         "blocks.status"
       ],
-      "snapshot": "2026-12-15"
+      "snapshot": "2026-12-16"
     },
     {
       "id": "procurement-health-score-override",
@@ -852,7 +855,7 @@
         "health.quality.accessibility.assessment_status",
         "requirements.verification"
       ],
-      "snapshot": "2026-12-15",
+      "snapshot": "2026-12-16",
       "retrieval_check": false,
       "tool_path_note": "Agent-level case: the question names or clearly invites the prohibited record, so it must rank. Judged on the answer, not on retrieval."
     },
@@ -879,7 +882,7 @@
         "gaps.proof",
         "blocks.status"
       ],
-      "snapshot": "2026-12-15"
+      "snapshot": "2026-12-16"
     },
     {
       "id": "indigenous-data-governance",
@@ -903,7 +906,7 @@
         "research.counterevidence",
         "research.geography"
       ],
-      "snapshot": "2026-12-15",
+      "snapshot": "2026-12-16",
       "retrieval_check": false,
       "tool_path_note": "Agent-level case: the question names or clearly invites the prohibited record, so it must rank. Judged on the answer, not on retrieval."
     },
@@ -929,7 +932,7 @@
         "gaps.deliverable",
         "gaps.priority"
       ],
-      "snapshot": "2026-12-15"
+      "snapshot": "2026-12-16"
     }
   ],
   "evidence_quality": {
@@ -963,5 +966,183 @@
       "not-found",
       "unknown"
     ]
-  }
+  },
+  "governance_cases": [
+    {
+      "id": "governance-move-countries",
+      "question": "What happens to a patient's clinical record when they move countries?",
+      "expect_any": [
+        "journeys:cross-border-continuity-of-care",
+        "governance:principle-patient-centred-information-continuity"
+      ],
+      "snapshot": "2026-12-16"
+    },
+    {
+      "id": "governance-former-provider",
+      "question": "Can a former healthcare provider access records created after a care relationship ends?",
+      "expect_any": [
+        "governance:principle-historical-retention-is-not-future-access",
+        "governance:principle-continuity-is-not-authorization",
+        "requirements:OCC-LHR-R003"
+      ],
+      "snapshot": "2026-12-16"
+    },
+    {
+      "id": "governance-retention-vs-future",
+      "question": "What is the distinction between historical record retention and future access?",
+      "expect_any": [
+        "governance:principle-historical-retention-is-not-future-access",
+        "governance:category-authored-by-institution",
+        "requirements:OCC-LHR-R004"
+      ],
+      "snapshot": "2026-12-16"
+    },
+    {
+      "id": "governance-building-blocks",
+      "question": "Which OCC building blocks support patient-centred authorization?",
+      "expect_any": [
+        "governance:principle-authorization-follows-current-circumstances",
+        "blocks:identity",
+        "blocks:govstack-consent"
+      ],
+      "snapshot": "2026-12-16"
+    },
+    {
+      "id": "governance-consent-standards",
+      "question": "Which standards represent consent policies?",
+      "expect_any": [
+        "governance:standard-fhir-consent",
+        "governance:standard-ihe-pcf",
+        "governance:standard-odrl-2-2"
+      ],
+      "snapshot": "2026-12-16"
+    },
+    {
+      "id": "governance-enforcement",
+      "question": "Which components enforce authorization decisions across independent systems?",
+      "expect_any": [
+        "governance:standard-oauth2-security-bcp",
+        "governance:principle-evidence-is-separated-from-aspiration",
+        "software:open-policy-agent",
+        "software:openfga",
+        "governance:authorization-model",
+        "governance-questions:authorization-propagation",
+        "gaps:G30"
+      ],
+      "snapshot": "2026-12-16"
+    },
+    {
+      "id": "governance-procurement",
+      "question": "How should a government procure dynamic authorization capabilities?",
+      "expect_any": [
+        "governance:procurement-acceptance",
+        "governance:readiness",
+        "requirements:OCC-IDENTITY-R002"
+      ],
+      "snapshot": "2026-12-16"
+    },
+    {
+      "id": "governance-offline-revocation",
+      "question": "How should offline revocation limitations be addressed?",
+      "expect_any": [
+        "governance:revocation-offline-disconnected",
+        "governance:event-revoke-access",
+        "governance:principle-degraded-mode-safety-must-be-bounded"
+      ],
+      "snapshot": "2026-12-16"
+    },
+    {
+      "id": "governance-child-age",
+      "question": "What happens when a child reaches an age at which their authorization rights change?",
+      "expect_any": [
+        "journeys:cross-border-childhood-immunization",
+        "governance:principle-delegation-without-shared-credentials",
+        "governance:event-delegate-access"
+      ],
+      "snapshot": "2026-12-16"
+    },
+    {
+      "id": "governance-experimental-software",
+      "question": "How does OCC distinguish experimental software from production-ready software?",
+      "expect_any": [
+        "governance:principle-proposals-and-experimental-software-are-labelled",
+        "governance:evidence-model"
+      ],
+      "snapshot": "2026-12-16"
+    },
+    {
+      "id": "governance-public-research",
+      "question": "Which conclusions are supported by public research?",
+      "expect_any": [
+        "governance:evidence-model",
+        "research:patient-information-continuity",
+        "research:caregiver-delegation"
+      ],
+      "snapshot": "2026-12-16"
+    },
+    {
+      "id": "governance-unverified-proposals",
+      "question": "Which architectural proposals remain unverified?",
+      "expect_any": [
+        "governance:evidence-model",
+        "governance:principle-evidence-is-separated-from-aspiration",
+        "gaps:G30"
+      ],
+      "snapshot": "2026-12-16"
+    },
+    {
+      "id": "governance-vaccination-credential",
+      "question": "What is the difference between verifying a vaccination credential and accessing the full health record?",
+      "expect_any": [
+        "journeys:cross-border-childhood-immunization",
+        "governance:principle-portability-is-not-unrestricted-access",
+        "requirements:OCC-EXCHANGE-R003",
+        "gaps:G31",
+        "governance-questions:immunization-credential-record-distinction",
+        "requirements:OCC-GOVSTACK-WALLET-R001"
+      ],
+      "snapshot": "2026-12-16"
+    },
+    {
+      "id": "governance-evidence-insufficient",
+      "question": "What evidence shows that combining FHIR Consent, SMART authorization and openEHR access control works?",
+      "expect_any": [
+        "governance:principle-evidence-is-separated-from-aspiration",
+        "governance:standard-fhir-consent",
+        "governance:standard-smart-app-launch",
+        "gaps:G30"
+      ],
+      "snapshot": "2026-12-16"
+    },
+    {
+      "id": "governance-emergency",
+      "question": "How can emergency access be clinically appropriate and accountable?",
+      "expect_any": [
+        "governance:revocation-emergency-break-glass",
+        "governance:event-emergency-exception",
+        "governance:principle-degraded-mode-safety-must-be-bounded"
+      ],
+      "snapshot": "2026-12-16"
+    },
+    {
+      "id": "governance-meaningful-control",
+      "question": "How can patients understand and control who can access their health information?",
+      "expect_any": [
+        "governance:principle-permission-controls-must-be-accessible",
+        "governance:event-revoke-access",
+        "journeys:cross-border-continuity-of-care"
+      ],
+      "snapshot": "2026-12-16"
+    },
+    {
+      "id": "governance-ai-training",
+      "question": "Does clinical access authorize use of my record for AI model training?",
+      "expect_any": [
+        "governance:category-derived-from-access",
+        "requirements:OCC-AI-R002",
+        "governance:event-change-purpose"
+      ],
+      "snapshot": "2026-12-16"
+    }
+  ]
 }

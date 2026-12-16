@@ -547,6 +547,55 @@ def validate():
             if rid not in {r.get('id') for r in transitions.get('research_questions', [])}:
                 errors.append(f'gap {g["id"]}: research question not in transitions {rid}')
 
+    governance = load('governance.json')
+    journey_ids = {j['id'] for j in load('journeys.json').get('items', [])}
+    gov_rq_ids = {r['id'] for r in governance.get('research_questions', [])}
+    gov_principle_ids = {p['id'] for p in governance.get('principles', [])}
+    gov_oln_ids = {o['id'] for o in governance.get('related_oln', [])}
+    gov_standard_ids = {st['id'] for st in governance.get('standards', [])}
+    gov_event_ids = {ev['id'] for ev in governance.get('lifecycle_events', [])}
+    gov_category_ids = {c['id'] for c in governance.get('information_categories', [])}
+    for label, ids in (('principle', gov_principle_ids), ('research question', gov_rq_ids),
+                       ('OLN reference', gov_oln_ids), ('standard', gov_standard_ids),
+                       ('lifecycle event', gov_event_ids), ('information category', gov_category_ids)):
+        values = [x for x in ids]
+        if len(values) != len(set(values)):
+            errors.append(f'governance: duplicate {label} id')
+    for p in governance.get('principles', []):
+        for bid in p.get('related_blocks', []):
+            if bid not in block_ids: errors.append(f'governance principle {p.get("id")}: block missing {bid}')
+        for rid in p.get('related_requirements', []):
+            if rid not in req_ids: errors.append(f'governance principle {p.get("id")}: requirement missing {rid}')
+        for jid in p.get('related_journeys', []):
+            if jid not in journey_ids: errors.append(f'governance principle {p.get("id")}: journey missing {jid}')
+        for oid in p.get('related_oln', []):
+            if oid not in gov_oln_ids: errors.append(f'governance principle {p.get("id")}: OLN id missing {oid}')
+        for qid in p.get('unresolved_question_ids', []):
+            if qid not in gov_rq_ids: errors.append(f'governance principle {p.get("id")}: research question missing {qid}')
+        if not p.get('evidence'): errors.append(f'governance principle {p.get("id")}: no evidence')
+        for ev in p.get('evidence', []):
+            if not URL.match(ev.get('url', '')): errors.append(f'governance principle {p.get("id")}: bad evidence url')
+    for rq in governance.get('research_questions', []):
+        for gid in rq.get('gap_ids', []):
+            if gid not in gap_ids: errors.append(f'governance question {rq.get("id")}: gap missing {gid}')
+        for sid in rq.get('upstream_projects', []):
+            if sid not in sw_ids: errors.append(f'governance question {rq.get("id")}: software missing {sid}')
+    for acc in governance.get('procurement_acceptance', []):
+        if acc.get('requirement_id') not in req_ids:
+            errors.append(f'governance procurement acceptance: requirement missing {acc.get("requirement_id")}')
+    for st in governance.get('standards', []):
+        if not st.get('sources') or not all(URL.match(x.get('url', '')) for x in st['sources']):
+            errors.append(f'governance standard {st.get("id")}: bad sources')
+        if not st.get('checked_at'):
+            errors.append(f'governance standard {st.get("id")}: missing checked_at')
+    for g in gaps.get('items', []):
+        for rid in g.get('research_question_ids', []):
+            if rid not in gov_rq_ids:
+                errors.append(f'gap {g["id"]}: governance research question missing {rid}')
+        for prid in g.get('related_governance', []):
+            if prid not in gov_principle_ids:
+                errors.append(f'gap {g["id"]}: governance principle missing {prid}')
+
     exported = load('catalogue.json')
     if [b['id'] for b in exported.get('blocks', [])] != [b['id'] for b in blocks]:
         errors.append('data/catalogue.json is stale; run tools/build.py')
