@@ -33,11 +33,12 @@ Requires a Cloudflare account and Workers enabled.
 
 There are two supported ways to deploy. They are independent:
 
-1. **Local OAuth (default, no API token).** `wrangler login` opens a browser, stores the credential
-   locally, and `wrangler deploy` uses it. This is the simplest option and is what the maintainer has
-   used.
-2. **GitHub Actions (optional, needs repository secrets).** The workflow cannot read a local OAuth
-   credential, so it needs a Cloudflare API token and account ID as secrets.
+1. **Local OAuth (no API token).** `wrangler login` opens a browser, stores the credential locally,
+   and `wrangler deploy` uses it. This is the simplest option for a one-off deploy.
+2. **GitHub Actions (recommended, needs repository secrets).** `.github/workflows/deploy.yml` deploys
+   on every push to `main`, uploads preview versions for pull requests and can be run manually. The
+   workflow cannot read a local OAuth credential, so it needs a Cloudflare API token and account ID as
+   repository secrets; see [Deploy the MCP Worker](../../README.md#deploy-the-mcp-worker).
 
 Local:
 
@@ -55,27 +56,23 @@ the `ohs` field on `get_software`. A tool-count reply alone does not prove the W
 
 ### Deploy from GitHub Actions
 
-`.github/workflows/deploy-worker.yml` deploys on changes under `workers/occ-mcp/src/` (or the shared
-search module) and can also be run manually. It needs two repository secrets under
-**Settings → Secrets and variables → Actions**:
+`.github/workflows/deploy.yml` runs on every push to `main`, on pull requests targeting `main`, and on
+manual dispatch. Push and manual runs deploy with `wrangler deploy`; pull requests only upload a preview
+version with `wrangler versions upload` (never a production deploy). It needs two repository secrets
+under **Settings → Secrets and variables → Actions**:
 
 - `CLOUDFLARE_API_TOKEN` — a Cloudflare **API token** with **Workers Scripts: Edit** for this account
   (the "Edit Cloudflare Workers" template is sufficient). Do not paste the short-lived OAuth token
   from `wrangler login`: it expires and is rejected with `Invalid access token [code: 9109]`.
 - `CLOUDFLARE_ACCOUNT_ID` — the Cloudflare account ID.
 
-Set them with `gh secret set CLOUDFLARE_API_TOKEN --repo <owner>/occ` and
-`gh secret set CLOUDFLARE_ACCOUNT_ID --repo <owner>/occ --body <account-id>`.
-
-The workflow pins `wranglerVersion: "4.173.1"` because `wrangler-action@v3` otherwise installs
-Wrangler 3.90.0, which does not read `workers/occ-mcp/wrangler.jsonc` and fails with
-`Missing entry-point` (even though the config declares `main`). When deploying locally, use Wrangler 4
-(`workers/occ-mcp/package.json` declares `wrangler: ^4.0.0`).
-
-If either secret is absent, the workflow skips the deploy with a notice rather than failing. That is
-deliberate: a local OAuth deployment does not need a token, and this workflow is optional. The weekly
-**Live deployment check** workflow runs `tools/check_live.py` and fails if the Worker drifts from the
-static API.
+Full token setup and manual-dispatch instructions are in
+[Deploy the MCP Worker](../../README.md#deploy-the-mcp-worker). The workflow pins
+`wranglerVersion: "4"` because `wrangler-action@v3` otherwise installs Wrangler 3.90.0, which does not
+read `workers/occ-mcp/wrangler.jsonc` and fails with `Missing entry-point` (even though the config
+declares `main`). When deploying locally, use Wrangler 4 (`workers/occ-mcp/package.json` declares
+`wrangler: ^4.0.0`). The weekly **Live deployment check** workflow runs `tools/check_live.py` and fails
+if the Worker drifts from the static API.
 
 Wrangler prints the URL, normally:
 

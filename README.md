@@ -22,6 +22,48 @@ Pages is configured with **Source: GitHub Actions**. The workflow in `.github/wo
 
 Do not switch Pages to "Deploy from a branch" unless you also remove that workflow. Publishing is automatic only on `main`; changes on other branches stay unpublished.
 
+## Deploy the MCP Worker
+
+The MCP Worker (`workers/occ-mcp`, Cloudflare Worker name `occ-mcp`, config
+`workers/occ-mcp/wrangler.jsonc`) is deployed by `.github/workflows/deploy.yml`:
+
+- **Push to `main`:** deploys the Worker to production on every push.
+- **Pull requests targeting `main`:** builds the project and uploads a preview version with
+  `wrangler versions upload`; it does **not** deploy to production.
+- **Manual:** open the repository's **Actions** tab, choose **Deploy Worker**, select **Run workflow**,
+  pick the `main` branch and run it. With the GitHub CLI:
+  `gh workflow run deploy.yml --repo mgifford/occ --ref main`.
+
+The workflow stops if the `name` in `workers/occ-mcp/wrangler.jsonc` is not `occ-mcp`. It uses Node.js
+22 because the current Wrangler release requires Node.js 22.19 or newer (Node 20 fails at Wrangler
+startup). The Worker has no bindings, runtime variables, secrets or custom domain. Pull requests from
+forks do not receive repository secrets, so their preview upload is skipped.
+
+### Required repository secrets
+
+Add both under **Settings → Secrets and variables → Actions**:
+
+| Secret | Value |
+| --- | --- |
+| `CLOUDFLARE_API_TOKEN` | A Cloudflare API token with **Workers Scripts: Edit**, scoped to the account below |
+| `CLOUDFLARE_ACCOUNT_ID` | `2efd25dffa1634380086a92df2ab4884` |
+
+Create the token in the Cloudflare dashboard under **My Profile → API Tokens → Create Token** using the
+**"Edit Cloudflare Workers"** template, scoped to account `2efd25dffa1634380086a92df2ab4884`. Use a
+long-lived API token, not the short-lived OAuth token from `wrangler login` (those expire and Cloudflare
+rejects them as an invalid access token in CI).
+
+With the GitHub CLI:
+
+```zsh
+gh secret set CLOUDFLARE_API_TOKEN --repo mgifford/occ
+gh secret set CLOUDFLARE_ACCOUNT_ID --repo mgifford/occ --body 2efd25dffa1634380086a92df2ab4884
+```
+
+After any deployment, run `python3 tools/check_live.py` from the repository root to verify the live
+Worker. The local OAuth alternative remains available: `cd workers/occ-mcp && npx wrangler login &&
+npx wrangler deploy` (Wrangler 4 is required; Wrangler 3 cannot read `wrangler.jsonc`).
+
 ## Local development
 
 ```zsh
@@ -109,7 +151,7 @@ It runs axe-core on every page in closed and expanded states, checks reflow at 3
 - `docs/research/`: research notes, including CMS “Kill the Clipboard”, QR/SMART Health Link sharing, the patient-experience evidence base, migration research guidance and clinically led design. `data/research.json`: canonical research records with method, limits and review status. `docs/adr/`: architecture decision records. `docs/upstream/`: technical proposals, provenance, corpus map and questions for upstream communities. `docs/roadmap.md`: phased plan with dependencies and acceptance evidence.
 - `404.html`, `sitemap.xml` and `robots.txt`: GitHub Pages error page and discovery files. The 404 page uses absolute production URLs because it is served from arbitrary paths.
 - `tools/health_snapshot.py`: manual GitHub metadata snapshot for the software health labels; the site build never calls GitHub.
-- `workers/occ-mcp/`: read-only Cloudflare Worker MCP server over the public JSON (20 tools, 17 resources), with a Node smoke test and an optional CI deployment workflow (`.github/workflows/deploy-worker.yml`) that skips when Cloudflare secrets are absent; local `npx wrangler login && npx wrangler deploy` needs no API token. One shared tool contract in `workers/occ-mcp/src/service.js` is used by both the Worker and the local stdio server (`tools/occ_mcp.py`), with a parity test and a generated discovery card.
+- `workers/occ-mcp/`: read-only Cloudflare Worker MCP server over the public JSON (20 tools, 17 resources), with a Node smoke test and a GitHub Actions deployment workflow (`.github/workflows/deploy.yml`) that deploys on every push to `main`, uploads preview versions for pull requests and supports manual dispatch; see [Deploy the MCP Worker](#deploy-the-mcp-worker). Local `npx wrangler login && npx wrangler deploy` needs no API token. One shared tool contract in `workers/occ-mcp/src/service.js` is used by both the Worker and the local stdio server (`tools/occ_mcp.py`), with a parity test and a generated discovery card.
 - `docs/mcp/`: the MCP contract, deployment history, connection profiles, evaluation design and results, demonstration library, and reviews of MCP Dojo and OLN. `tests/mcp/` holds the local/remote parity test; `tests/agent/` holds the non-CI agent evaluation harness and its guard test.
 - `tools/evidence/`: shared repository identity, observation, HTTP and GitHub collection primitives, with fixture tests in `tests/evidence/`.
 - `tools/build.py`: site generator. `tools/migration_experiment.py` runs the synthetic migration experiment; `tools/transition_planner.py` implements the deterministic rules. `tools/check.py` verifies local links, headings, image alternatives, illustration and sitemap coverage. `tools/validate_catalogue.py` checks identifiers, references, licensing evidence and GovStack/WHO coverage; `tools/repository_inventory.py` builds the repository/component inventory; `tools/validate_schemas.py` validates records against `schemas/*.json`; `tools/check_live.py` compares the deployed Worker with the live API; `tools/migrate_catalogue.py` is the reproducible one-time migration. `tools/monitor_sources.py` is an optional manual source check (availability and change markers); it never runs during the build. `assets/`: CSS, brand mark and progressive enhancement.
