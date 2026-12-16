@@ -300,6 +300,208 @@
       "status": "Designed only; no terminology service, binding or cross-institution test has been executed.",
       "id": "the-same-clinical-meaning-across-institutions",
       "url": "journeys.html#the-same-clinical-meaning-across-institutions"
+    },
+    {
+      "id": "cross-border-continuity-of-care",
+      "title": "Continuity of care across three countries",
+      "scenario": "A fictional adult, synthetic patient P-001, receives care in Country A, moves to Country B, then receives specialist treatment in Country C. The person's history should remain available to authorised care providers, while previous institutions do not automatically keep access to information created after their care relationships end.",
+      "person": "A fictional adult who changes country and provider for work and later needs specialist treatment.",
+      "matters": "Not having to reconstruct a clinical history manually, understanding who can see what and why, and knowing that old providers cannot keep watching new records.",
+      "barriers": "Separate national systems, different identifiers, languages and terminology, and authorisation records tied to institutions rather than current care relationships.",
+      "current": "The person carries printed summaries and asks each new provider to request records by fax or portal; old providers may retain portal access indefinitely.",
+      "future": "The longitudinal openEHR record remains continuous; each provider enforces a current, purpose-bound, time-limited authorisation; the person can see grants, change them and request corrections.",
+      "people": "Synthetic patient P-001, care teams in Country A, Country B and Country C, a delegated representative later in the journey, privacy and records staff.",
+      "information": "Allergies, medications, problems, relevant clinical summaries, encounter authoring and provenance, authorisation decisions and access history.",
+      "blocks": [
+        "lhr",
+        "identity",
+        "govstack-consent",
+        "exchange",
+        "registry",
+        "terminology"
+      ],
+      "standards": "openEHR for longitudinal clinical information; FHIR profiles for exchange and summaries; SNOMED CT and local terminology where licensed; FHIR Consent, SMART App Launch, OAuth 2.0 and AuditEvent for the authorization context; Identity credentials as appropriate.",
+      "failure": "If a trust credential, term mapping or policy service is unavailable, the receiving clinician uses a documented fallback, records the gap and does not silently infer access or merge records.",
+      "fallback": "Assisted lookup, telephone confirmation and a printable summary; essential care is not refused solely because a digital credential or cross-border service is unavailable.",
+      "safety": "Wrong-patient matching, over-broad access, missing allergy or medication information, and unpropagated revocation are the main harms. Clinicians reconcile summaries rather than treating them as the record.",
+      "access": "WCAG 2.2 AA for patient-facing views; plain-language permission groups; assisted, paper and non-smartphone routes; interpretation and translated display terms.",
+      "evaluation": "History reuse without manual reconstruction; access denials after relationship end; time to revoke; patient comprehension of grants; correction propagation; accessibility task success.",
+      "research": [
+        "patient-information-continuity",
+        "interoperability-outcomes"
+      ],
+      "status": "Proposed design scenario using synthetic information only. No cross-border implementation or legal review has been performed.",
+      "synthetic_only": true,
+      "stages": [
+        {
+          "stage": 1,
+          "title": "Initial care in Country A",
+          "demonstration": [
+            "The person is registered with a locally governed identifier; no civil registration is required for care.",
+            "The care team creates longitudinal openEHR clinical information with author, time and source.",
+            "An authorized care relationship and its purpose, scope and legal basis are recorded.",
+            "The team retrieves relevant records under a current, role- and purpose-based decision."
+          ],
+          "authorization": "A current care relationship enables role- and purpose-based access; the record of the decision and its legal basis is retained.",
+          "evidence": "Relationship record, openEHR versions, access decision and audit event; synthetic only."
+        },
+        {
+          "stage": 2,
+          "title": "Relocation to Country B",
+          "demonstration": [
+            "Identity reconciliation links the synthetic patient to a new local identifier with audit.",
+            "A new care relationship is established with the new provider.",
+            "A minimum necessary summary is retrieved; additional historical information is requested only with justification.",
+            "Original clinical authorship and provenance remain visible; language and terminology differences are recorded."
+          ],
+          "authorization": "Country A's care team retains lawful historical records but loses future access. Country B's team receives access for its current purpose and period.",
+          "evidence": "Reconciliation audit, summary exchange, provenance check and denial of Country A access to new Country B records."
+        },
+        {
+          "stage": 3,
+          "title": "Specialist care in Country C",
+          "demonstration": [
+            "A purpose-specific, time-limited specialist authorisation is created.",
+            "Only the minimum necessary information is disclosed.",
+            "The specialist creates new clinical information and communicates with the authorised ongoing care providers.",
+            "Specialist access expires when the episode ends."
+          ],
+          "authorization": "Narrow scope, purpose and expiry; onward disclosure restricted; expiry enforced by the decision and enforcement points.",
+          "evidence": "Scope/expiry test, minimal-disclosure check, new record authorship and denied access after expiry."
+        },
+        {
+          "stage": 4,
+          "title": "Return to Country A",
+          "demonstration": [
+            "A new care relationship is established with a Country A provider.",
+            "The person does not reconstruct their history manually.",
+            "Previous authorisation is not treated as permanently valid; a new decision is required.",
+            "The new provider receives relevant history under the new purpose and period."
+          ],
+          "authorization": "A new relationship and decision; historical permissions are not silently restored.",
+          "evidence": "New grant, history retrieval, old permission non-revival test and patient explanation."
+        },
+        {
+          "stage": 5,
+          "title": "Review and accountability",
+          "demonstration": [
+            "The person discovers which institutions have access, and the purpose, scope and duration.",
+            "The person inspects access history where legally and technically available, requests corrections, changes permissions and delegates appropriate authority.",
+            "The person reports suspected misuse and obtains accessible copies of relevant information.",
+            "Statutory or clinical constraints on individual control are explained."
+          ],
+          "authorization": "The person can change future access and delegate; lawful retention and mandatory disclosures are explained rather than hidden.",
+          "evidence": "Access-history view, correction workflow, delegation and withdrawal tests, complaint route and accessible copy."
+        }
+      ],
+      "governance_notes": [
+        "Information continuity is independent of authorization continuity.",
+        "Retention of historical records does not create a subscription to future records.",
+        "Previously disclosed information cannot always be recalled.",
+        "A summary is a bounded view, not the record; conformance does not establish interoperability."
+      ]
+    },
+    {
+      "id": "cross-border-childhood-immunization",
+      "title": "A childhood immunization record crosses borders",
+      "scenario": "A fictional child is born in Country A, moves to Country B, and later lives in Country C. Guardianship changes, the child grows into independent authority, and a school or border authority needs only a verified vaccination credential — not the full clinical record.",
+      "person": "A fictional child, with a parent or guardian, and later the young person's own authority as they reach the relevant legal age.",
+      "matters": "Vaccinations are not repeated unnecessarily, the child can be enrolled or receive care without losing history, and a verifier sees only what is necessary.",
+      "barriers": "Different immunization registers and code systems, incomplete paper records, guardianship changes, missing legal identity documents, and verifier systems that ask for the full record.",
+      "current": "Parents carry paper cards and photographs of them; the new country repeats vaccinations when records cannot be verified or accepted.",
+      "future": "The child's longitudinal immunization history stays with the person; a verifier checks a selective credential and trust status; clinicians reconcile conflicting entries; authority transitions to the young person.",
+      "people": "Fictional child, parent or guardian, community clinic, national immunization programme, school or border verifier, later the young person and a support worker.",
+      "information": "Vaccine, dose, date, batch/lot where available, administering organization and clinician, provenance, source record, authorisation, credential status and trust anchor.",
+      "blocks": [
+        "lhr",
+        "registry",
+        "identity",
+        "govstack-consent",
+        "govstack-wallet",
+        "exchange",
+        "terminology"
+      ],
+      "standards": "openEHR for the longitudinal record; FHIR Immunization and International Patient Summary profiles for exchange; SNOMED CT or local vaccine code systems where licensed; FHIR Consent and AuditEvent; verifiable credentials and WHO GDHCN/SMART Trust where applicable; trust-list and PKI mechanisms.",
+      "failure": "If a credential cannot be verified, the clinician records an explicit unknown, offers a safe catch-up plan and does not silently assume immunity or duplicate a dose. A verifier sees only the requested claim.",
+      "fallback": "Paper records, assisted verification, telephone confirmation with the administering service and an accessible written summary; a smartphone is not required.",
+      "safety": "Duplicate vaccination, missed dose, wrong-child matching, unauthorized disclosure to a school or border authority and use of a credential as a key to full history are the main harms.",
+      "access": "WCAG 2.2 AA, plain language, multilingual forms, screen-reader and keyboard support, accessible alternatives to QR codes, and support for people without reliable devices or documents.",
+      "evaluation": "Duplicate doses avoided; time to reconcile records; credential verification accuracy; minimum-disclosure compliance; guardian-to-young-person transition; family understanding and accessibility.",
+      "research": [
+        "digital-health-inclusion",
+        "caregiver-delegation",
+        "patient-information-continuity"
+      ],
+      "status": "Proposed design scenario using fictional information only. No immunization registry, credential, trust network or accessibility test has been executed by OCC.",
+      "synthetic_only": true,
+      "stages": [
+        {
+          "stage": 1,
+          "title": "Birth and first immunizations",
+          "demonstration": [
+            "Birth registration is used where available, but essential care and a local identifier do not depend on it.",
+            "A guardian relationship and authority are recorded, including who may act and for how long.",
+            "Immunizations are recorded in the longitudinal record with provenance and guardian involvement.",
+            "The family receives an accessible record and understands what may be shared."
+          ],
+          "authorization": "Guardian authority is recorded separately from the child's identity; consent is not the only lawful basis for public-health immunization programmes.",
+          "evidence": "Guardian authority record, immunization provenance, accessible family copy and local-identifier pathway."
+        },
+        {
+          "stage": 2,
+          "title": "Move to another country",
+          "demonstration": [
+            "Identity reconciliation and guardian relationship are re-established.",
+            "A minimum immunization summary is exchanged or a credential is presented.",
+            "Conflicting or missing records are flagged for human reconciliation; doses are not silently duplicated.",
+            "The previous provider's access to future records ends while lawful records are retained."
+          ],
+          "authorization": "The new care team receives a purpose-bound summary; the old team retains historical records without future access.",
+          "evidence": "Reconciliation record, conflict handling, provenance and retention/future-access test."
+        },
+        {
+          "stage": 3,
+          "title": "School or border verification",
+          "demonstration": [
+            "A verifier requests a specific vaccination status, not the complete record.",
+            "A selective credential or minimal summary is presented; issuer trust and credential status are checked.",
+            "The verifier receives only what is needed for its lawful purpose and cannot query unrelated history.",
+            "If verification is unavailable or ambiguous, the person is not automatically excluded from essential care or schooling; an assisted or clinical route is defined."
+          ],
+          "authorization": "Purpose-limited verification; credential verification does not authorize full-record access.",
+          "evidence": "Selective-disclosure test, trust-status check, no-full-record-access denial and an accessible alternative route."
+        },
+        {
+          "stage": 4,
+          "title": "Guardianship change and growing authority",
+          "demonstration": [
+            "A change of guardian or carer is recorded with the authority type, scope, review date and evidence.",
+            "A temporary incapacity arrangement can be bounded and reviewed.",
+            "As the child reaches the relevant legal age, authority transitions to the young person with an accessible explanation.",
+            "Conflicting claims are escalated for human review; family relationship alone is not authority."
+          ],
+          "authorization": "Authority types and scopes are explicit; review and age transition create new decisions rather than inheriting all permissions.",
+          "evidence": "Guardian-change test, conflicting-claim escalation, age-transition test and withdrawal of old access."
+        },
+        {
+          "stage": 5,
+          "title": "Displacement, missing documents and low connectivity",
+          "demonstration": [
+            "A displaced or undocumented child receives essential immunization care with a locally governed identifier.",
+            "A household without a smartphone or reliable device can use paper and an assisted service.",
+            "Offline or low-bandwidth capture is bounded, synchronized and reconciled without silent loss.",
+            "Access to the full history is not a precondition for a safe catch-up plan."
+          ],
+          "authorization": "Emergency and essential-care routes are documented, auditable and reviewable; they do not create indefinite access for others.",
+          "evidence": "Undocumented-child care test, paper/assisted pathway, offline expiry and reconciliation, and emergency-access review."
+        }
+      ],
+      "governance_notes": [
+        "Verification of a vaccination credential is distinct from retrieval of a clinical summary and from access to a longitudinal health record.",
+        "Guardian authority is not automatic from a family relationship and changes over time.",
+        "Selective disclosure and purpose limitation are required for schools and border authorities.",
+        "Legal identity documentation is not a prerequisite for essential healthcare."
+      ]
     }
   ],
   "transition_scenarios": [

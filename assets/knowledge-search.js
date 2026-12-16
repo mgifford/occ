@@ -21,7 +21,9 @@ const FIELD_WEIGHTS = {
   quantitative: 1.5, occ_relevance: 1.8, geography: 1.2, authors: 1, organization: 1, capabilities: 2.5, external_registries: 1.3,
   id: 1.5, block_id: 1.5, priority: 1, status: 1, review_status: 1,
   aliases: 3, organizations: 2, languages: 1.8, frameworks: 1.5, maturity: 1.5, lifecycle: 1,
-  blocks: 1.5, migration_patterns: 1.2,
+  blocks: 1.5, migration_patterns: 1.2, governance_principles: 2, healthcare_application: 1.5,
+  intended_purpose: 2, specification_status: 1.5, policy_representation: 1.5, policy_enforcement: 1.5,
+  revocation: 1.5, acceptance_evidence: 1.5, negative_case: 1.5, proposed_maximum_delay: 1.5,
 };
 const NOISE = new Set(['the','a','an','and','or','of','to','in','on','for','with','by','is','are','be','from','as','at','that','this','it','its','can','how','why','what','when','which','who','do','does','not','no','into','about','across','after','before','between','than','then','their','they','we','you','your','our']);
 

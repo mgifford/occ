@@ -15,7 +15,7 @@ import { createSearchEngine, related as relatedGraph } from '../../../assets/kno
 
 export const BASE = 'https://mgifford.github.io/occ/';
 export const PROTOCOL = '2025-06-18';
-export const SERVER = { name: 'occ-knowledge', version: '0.4.0' };
+export const SERVER = { name: 'occ-knowledge', version: '0.5.0' };
 
 /**
  * PROPOSED server-level guidance, not served yet.
@@ -48,7 +48,7 @@ export const TOOLS = [
     annotations: READ_ONLY,
     inputSchema: { type: 'object', properties: {
       query: { type: 'string', description: 'Natural-language words or a phrase.' },
-      kind: { type: 'string', enum: ['journeys', 'research', 'blocks', 'requirements', 'gaps', 'software', 'transitions', 'migration-questions', 'organizations'], description: 'Optional collection filter.' },
+      kind: { type: 'string', enum: ['journeys', 'research', 'blocks', 'requirements', 'gaps', 'software', 'transitions', 'migration-questions', 'governance', 'governance-questions', 'organizations'], description: 'Optional collection filter.' },
       filters: { type: 'object', description: 'Optional field filters combined with AND. Supported keys: organization, language, standard, block, maturity, lifecycle, capability.',
         properties: { organization: { type: 'string' }, language: { type: 'string' }, standard: { type: 'string' },
           block: { type: 'string' }, maturity: { type: 'string' }, lifecycle: { type: 'string' },
@@ -133,6 +133,10 @@ export const TOOLS = [
     description: 'Get one migration transition pattern by id, or list all patterns when no id is given. Includes definition, starting conditions, risks, accessibility and governance implications, rollback, evidence, building blocks, candidate software and references. Proposed guidance, not clinical approval.',
     annotations: READ_ONLY,
     inputSchema: { type: 'object', properties: { id: { type: 'string' } } } },
+  { name: 'get_governance', title: 'Get patient-centred governance',
+    description: 'Get OCC patient-centred information-governance principles, standards assessments, authorization model, lifecycle events, revocation classes, evidence model, procurement acceptance evidence, readiness dimensions and research questions. Proposed architectural interpretation, not a consent standard, legal advice or clinical validation. Call without an id for an index; call with principle-<id>, standard-<id>, event-<id>, category-<id>, a governance research question id, or an OCC requirement id for detail.',
+    annotations: READ_ONLY,
+    inputSchema: { type: 'object', properties: { id: { type: 'string', description: 'Optional governance record id, research question id, or OCC requirement id.' } } } },
   { name: 'get_collection_status', title: 'Get collection status',
     description: 'Get coverage, snapshot dates and last collection attempt for the health, technical and repository datasets.',
     annotations: READ_ONLY,
@@ -145,6 +149,7 @@ export const RESOURCES = {
   'occ://requirements': { path: 'data/requirements.json', name: 'Requirements', description: 'OCC requirements and verification expectations.', url: BASE + 'data/requirements.json' },
   'occ://gaps': { path: 'data/gaps.json', name: 'Gap register', description: 'Open OCC gaps and proposed deliverables.', url: BASE + 'data/gaps.json' },
   'occ://transitions': { path: 'data/transitions.json', name: 'Transition guidance', description: 'Transition principles, pattern library, planner rules, migration assurance dimensions, procurement packages, readiness dimensions and research questions.', url: BASE + 'data/transitions.json' },
+  'occ://governance': { path: 'data/governance.json', name: 'Patient-centred governance', description: 'Principles, information categories, authorization model, lifecycle events, revocation classes, standards assessments, evidence model, procurement acceptance evidence, readiness dimensions and research questions.', url: BASE + 'data/governance.json' },
   'occ://organizations': { path: 'data/organizations.json', name: 'Organizations', description: 'Organizations associated with software records, with roles, evidence and limits.', url: BASE + 'data/organizations.json' },
   'occ://research': { path: 'data/research.json', name: 'Patient-experience research', description: 'Research records with findings, limitations and counterevidence.', url: BASE + 'data/research.json' },
   'occ://journeys': { path: 'api/journeys.json', name: 'Journeys', description: 'Design-scenario journeys and their explicit relationships.', url: BASE + 'api/journeys.json' },
@@ -360,6 +365,71 @@ export function createService({ load, loadPath, knowledge }) {
         research_questions: (transitions.research_questions || []).filter(r => ids.has(r.id)),
         procurement_packages: (transitions.procurement_packages || []).filter(p => pkgIds.has(p.id)),
         note: 'Proposed guidance. Structural validation and documentary evidence do not establish clinical correctness.' };
+    }
+    if (name === 'get_governance') {
+      const g = await load('governance.json');
+      const note = 'Proposed patient-centred information governance. Not a normative consent standard, legal advice or clinical validation.';
+      if (!args.id) {
+        return {
+          note, checked_at: g.checked_at, status: g.status,
+          counts: { principles: g.principles.length, information_categories: g.information_categories.length,
+            decision_inputs: g.authorization_model.decision_inputs.length, representation_options: g.authorization_model.representation_options.length,
+            lifecycle_events: g.lifecycle_events.length, revocation_classes: g.revocation_classes.length,
+            standards: g.standards.length, evidence_levels: g.evidence_model.levels.length,
+            procurement_acceptance: g.procurement_acceptance.length, readiness_dimensions: g.readiness_dimensions.length,
+            research_questions: g.research_questions.length, related_oln: g.related_oln.length },
+          principles: g.principles.map(p => ({ id: 'principle-' + p.id, statement: p.statement, implementation_status: p.implementation_status })),
+          standards: g.standards.map(s => ({ id: 'standard-' + s.id, name: s.name, category: s.category, specification_status: s.specification_status })),
+          lifecycle_events: g.lifecycle_events.map(e => ({ id: 'event-' + e.id, event: e.event })),
+          information_categories: g.information_categories.map(c => ({ id: 'category-' + c.id, name: c.name })),
+          research_questions: g.research_questions.map(r => ({ id: r.id, question: r.question, category: r.category, gap_ids: r.gap_ids })),
+          related_oln: g.related_oln.map(o => ({ id: o.id, url: o.url, title: o.title, verification: o.verification })),
+          boundaries: {
+            international_standards: 'Specifications and profiles as published; status and limits are dated readings, not conformance tests.',
+            public_research_findings: 'Public research records with their own method, limits and review status.',
+            oln_synthesis: 'Referenced OLN records retain their own verification status and are not OCC endorsements.',
+            occ_architectural_proposals: 'OCC principles, requirements and journeys are proposals, not established clinical practice.',
+            experimental_implementations: 'The synthetic authorization experiment and candidate software are labelled experimental or not assessed.',
+            verified_test_evidence: 'Only OCC self-tests and the synthetic experiment exist; no independent clinical or conformance verification is claimed.',
+            unresolved_questions: 'Open research questions and gaps remain open; absence of evidence is stated rather than filled.',
+          },
+          hint: 'Call again with an id for full detail. Building blocks, requirements, journeys and software are available through their existing tools.' };
+      }
+      const id = String(args.id);
+      if (id.startsWith('principle-')) {
+        const item = g.principles.find(p => p.id === id.slice('principle-'.length));
+        if (!item) throw new Error('unknown governance principle id');
+        return { type: 'principle', record: item, note };
+      }
+      if (id.startsWith('standard-')) {
+        const item = g.standards.find(s => s.id === id.slice('standard-'.length));
+        if (!item) throw new Error('unknown governance standard id');
+        return { type: 'standard', record: item, note };
+      }
+      if (id.startsWith('event-')) {
+        const item = g.lifecycle_events.find(e => e.id === id.slice('event-'.length));
+        if (!item) throw new Error('unknown lifecycle event id');
+        return { type: 'lifecycle-event', record: item, note };
+      }
+      if (id.startsWith('category-')) {
+        const item = g.information_categories.find(c => c.id === id.slice('category-'.length));
+        if (!item) throw new Error('unknown information category id');
+        return { type: 'information-category', record: item, note };
+      }
+      const question = g.research_questions.find(r => r.id === id);
+      if (question) {
+        const gaps = await load('gaps.json');
+        return { type: 'research-question', record: question,
+          related_gaps: (gaps.items || []).filter(x => (question.gap_ids || []).includes(x.id)), note };
+      }
+      if (/^OCC-[A-Z0-9-]+-R[0-9]{3}$/.test(id)) {
+        const acceptance = g.procurement_acceptance.find(a => a.requirement_id === id);
+        const catalogue = await load('catalogue.json');
+        const requirement = (catalogue.requirements || []).find(r => r.id === id);
+        if (!requirement && !acceptance) throw new Error('unknown requirement id');
+        return { type: 'requirement', requirement: requirement || null, acceptance_evidence: acceptance || null, note };
+      }
+      throw new Error('unknown governance id');
     }
     if (name === 'get_collection_status') {
       return loadPath('api/collection-status.json');

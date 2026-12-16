@@ -28538,6 +28538,84 @@
         "Dependencies are detected from manifests, not executed or resolved.",
         "This is not a security, conformance or clinical assessment."
       ]
+    },
+    {
+      "software_id": "openfga",
+      "schema_version": "1.0",
+      "checked_at": null,
+      "repositories": [
+        {
+          "repository_id": "github:openfga/openfga",
+          "role": "core",
+          "primary": true,
+          "revision": null,
+          "languages": {
+            "state": "not-measured",
+            "bytes": null,
+            "total": null
+          },
+          "technologies": [],
+          "manifests": [],
+          "deployment": [],
+          "coverage": {
+            "state": "not-measured"
+          }
+        }
+      ],
+      "technologies": [],
+      "deployment": {
+        "state": "not-measured"
+      },
+      "health_standards": [],
+      "external_services": [],
+      "coverage": {
+        "state": "not-measured"
+      },
+      "limitations": [
+        "Language percentages are GitHub byte estimates, not build or runtime dependency evidence.",
+        "Manifests are a bounded set; absence is not proof that a technology is unused.",
+        "Dependencies are detected from manifests, not executed or resolved.",
+        "This is not a security, conformance or clinical assessment."
+      ]
+    },
+    {
+      "software_id": "open-integration-engine",
+      "schema_version": "1.0",
+      "checked_at": null,
+      "repositories": [
+        {
+          "repository_id": "github:openintegrationengine/engine",
+          "role": "core",
+          "primary": true,
+          "revision": null,
+          "languages": {
+            "state": "not-measured",
+            "bytes": null,
+            "total": null
+          },
+          "technologies": [],
+          "manifests": [],
+          "deployment": [],
+          "coverage": {
+            "state": "not-measured"
+          }
+        }
+      ],
+      "technologies": [],
+      "deployment": {
+        "state": "not-measured"
+      },
+      "health_standards": [],
+      "external_services": [],
+      "coverage": {
+        "state": "not-measured"
+      },
+      "limitations": [
+        "Language percentages are GitHub byte estimates, not build or runtime dependency evidence.",
+        "Manifests are a bounded set; absence is not proof that a technology is unused.",
+        "Dependencies are detected from manifests, not executed or resolved.",
+        "This is not a security, conformance or clinical assessment."
+      ]
     }
   ]
 }

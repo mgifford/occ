@@ -2,7 +2,7 @@
   "name": "OCC Knowledge",
   "serverInfo": {
     "name": "occ-knowledge",
-    "version": "0.4.0"
+    "version": "0.5.0"
   },
   "description": "A read-only server exposing the Open Care Commons draft’s journeys, research, requirements, gaps, building blocks, software and relationships.",
   "url": "https://occ-mcp.mike-gifford.workers.dev/mcp",
@@ -113,6 +113,11 @@
       "description": "Get one migration transition pattern by id, or list all patterns when no id is given. Includes definition, starting conditions, risks, accessibility and governance implications, rollback, evidence, building blocks, candidate software and references. Proposed guidance, not clinical approval."
     },
     {
+      "name": "get_governance",
+      "title": "Get patient-centred governance",
+      "description": "Get OCC patient-centred information-governance principles, standards assessments, authorization model, lifecycle events, revocation classes, evidence model, procurement acceptance evidence, readiness dimensions and research questions. Proposed architectural interpretation, not a consent standard, legal advice or clinical validation. Call without an id for an index; call with principle-<id>, standard-<id>, event-<id>, category-<id>, a governance research question id, or an OCC requirement id for detail."
+    },
+    {
       "name": "get_collection_status",
       "title": "Get collection status",
       "description": "Get coverage, snapshot dates and last collection attempt for the health, technical and repository datasets."
@@ -143,6 +148,11 @@
       "uri": "occ://transitions",
       "name": "Transition guidance",
       "description": "Transition principles, pattern library, planner rules, migration assurance dimensions, procurement packages, readiness dimensions and research questions."
+    },
+    {
+      "uri": "occ://governance",
+      "name": "Patient-centred governance",
+      "description": "Principles, information categories, authorization model, lifecycle events, revocation classes, standards assessments, evidence model, procurement acceptance evidence, readiness dimensions and research questions."
     },
     {
       "uri": "occ://organizations",

@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0",
-  "snapshot": "2026-12-15",
+  "snapshot": "2026-12-16",
   "collection": "requirements",
   "items": [
     {
@@ -17,6 +17,7 @@
         "block_id": "lhr",
         "source": "occ docs/adr/0001-openehr-foundation.md",
         "status": "proposed",
+        "governance_principles": "The longitudinal clinical record belongs to the person's care history across their lifetime, not to any one institution, application or repository. Information should follow the patient across care relationships and jurisdictions. [patient-centred-information-continuity] Open standards are necessary but do not independently eliminate vendor dependency. Independent implementations, tested exports, documented interfaces and operational evidence are needed for institutions to replace suppliers. [open-standards-enable-but-do-not-guarantee-replacement]",
         "id": "OCC-LHR-R001",
         "record_id": "requirements:OCC-LHR-R001"
       },
@@ -77,6 +78,7 @@
         "block_id": "exchange",
         "source": "occ docs/adr/0002-fhir-boundary.md",
         "status": "proposed",
+        "governance_principles": "Open standards are necessary but do not independently eliminate vendor dependency. Independent implementations, tested exports, documented interfaces and operational evidence are needed for institutions to replace suppliers. [open-standards-enable-but-do-not-guarantee-replacement]",
         "id": "OCC-EXCHANGE-R001",
         "record_id": "requirements:OCC-EXCHANGE-R001"
       },
@@ -136,6 +138,7 @@
         "block_id": "population",
         "source": "occ docs/reference-implementations/dhis2.md",
         "status": "proposed",
+        "governance_principles": "Consent is not the only lawful basis for processing clinical information. Applicable law, public-health duties, emergency provisions and retention obligations must be modelled as distinct bases and interpreted by the relevant jurisdiction. [law-and-jurisdiction-set-authority]",
         "id": "OCC-POPULATION-R001",
         "record_id": "requirements:OCC-POPULATION-R001"
       },
@@ -156,6 +159,7 @@
         "block_id": "govstack-consent",
         "source": "occ docs/adr/0003-govstack-dependency.md",
         "status": "proposed",
+        "governance_principles": "Consent is not the only lawful basis for processing clinical information. Applicable law, public-health duties, emergency provisions and retention obligations must be modelled as distinct bases and interpreted by the relevant jurisdiction. [law-and-jurisdiction-set-authority]",
         "id": "OCC-GOVSTACK-CONSENT-R001",
         "record_id": "requirements:OCC-GOVSTACK-CONSENT-R001"
       },
@@ -196,6 +200,7 @@
         "block_id": "ai",
         "source": "occ docs/adr/0001-openehr-foundation.md",
         "status": "proposed",
+        "governance_principles": "AI in clinical work is optional and governed: it needs clinical validation, human oversight, model and version traceability, data-quality checks, post-deployment monitoring, incident reporting and a withdrawal path. Clinical access is not authorization for model training, secondary research or commercial analytics. [ai-governed-clinical-work]",
         "id": "OCC-AI-R001",
         "record_id": "requirements:OCC-AI-R001"
       },
@@ -376,6 +381,7 @@
         "block_id": "govstack-identity",
         "source": "occ docs/block-specification-template.md",
         "status": "proposed",
+        "governance_principles": "Systems should not either disclose everything during an outage or deny essential care indiscriminately. Offline, emergency and cached authorization need bounded scope, expiry, clear risk documentation, compensating controls and post-event audit. [degraded-mode-safety-must-be-bounded]",
         "id": "OCC-GOVSTACK-IDENTITY-R001",
         "record_id": "requirements:OCC-GOVSTACK-IDENTITY-R001"
       },
@@ -516,6 +522,7 @@
         "block_id": "workspace",
         "source": "occ docs/adoption/patient-charter.md",
         "status": "proposed",
+        "governance_principles": "Patient-facing permission management is part of the clinical system and must give people meaningful control over who can access their information. It must meet WCAG 2.2 AA as the baseline, use plain language, group scopes, support assistive technology and offer assisted, non-smartphone routes. Avoid hundreds of technical settings. [permission-controls-must-be-accessible]",
         "id": "OCC-PATIENT-R001",
         "record_id": "requirements:OCC-PATIENT-R001"
       },
@@ -596,6 +603,7 @@
         "block_id": "lhr",
         "source": "occ docs/adoption/patient-charter.md",
         "status": "proposed",
+        "governance_principles": "Authorization decisions, access events, disclosures and changes should be recorded and exposed to the person where lawful and technically available. People need a route to query, correct, limit, delegate and complain. [authorization-is-auditable-and-contestable]",
         "id": "OCC-PATIENT-R005",
         "record_id": "requirements:OCC-PATIENT-R005"
       },
@@ -616,6 +624,7 @@
         "block_id": "govstack-consent",
         "source": "occ docs/adoption/patient-charter.md",
         "status": "proposed",
+        "governance_principles": "Delegated authority must use separate, scoped, revocable access, not shared accounts. It should distinguish viewing, healthcare decision-making, granting access to others, appointment management and emergency action, and should change across a person's lifetime. [delegation-without-shared-credentials]",
         "id": "OCC-PATIENT-R006",
         "record_id": "requirements:OCC-PATIENT-R006"
       },
@@ -636,6 +645,7 @@
         "block_id": "govstack-consent",
         "source": "occ docs/adoption/patient-charter.md",
         "status": "proposed",
+        "governance_principles": "Authorization decisions, access events, disclosures and changes should be recorded and exposed to the person where lawful and technically available. People need a route to query, correct, limit, delegate and complain. [authorization-is-auditable-and-contestable]",
         "id": "OCC-PATIENT-R007",
         "record_id": "requirements:OCC-PATIENT-R007"
       },
@@ -656,6 +666,7 @@
         "block_id": "lhr",
         "source": "occ docs/adoption/patient-charter.md",
         "status": "proposed",
+        "governance_principles": "Systems should not either disclose everything during an outage or deny essential care indiscriminately. Offline, emergency and cached authorization need bounded scope, expiry, clear risk documentation, compensating controls and post-event audit. [degraded-mode-safety-must-be-bounded]",
         "id": "OCC-PATIENT-R008",
         "record_id": "requirements:OCC-PATIENT-R008"
       },
@@ -696,6 +707,7 @@
         "block_id": "lhr",
         "source": "occ docs/adoption/patient-charter.md",
         "status": "proposed",
+        "governance_principles": "The longitudinal clinical record belongs to the person's care history across their lifetime, not to any one institution, application or repository. Information should follow the patient across care relationships and jurisdictions. [patient-centred-information-continuity] Open standards are necessary but do not independently eliminate vendor dependency. Independent implementations, tested exports, documented interfaces and operational evidence are needed for institutions to replace suppliers. [open-standards-enable-but-do-not-guarantee-replacement]",
         "id": "OCC-PATIENT-R010",
         "record_id": "requirements:OCC-PATIENT-R010"
       },
@@ -716,6 +728,7 @@
         "block_id": "ai",
         "source": "occ docs/adoption/patient-charter.md",
         "status": "proposed",
+        "governance_principles": "Architectural proposals, experimental software and unverified implementations must be labelled as such. A named standard, a catalogue listing or a passing structural test does not establish clinical safety, conformance or production readiness. [proposals-and-experimental-software-are-labelled] AI in clinical work is optional and governed: it needs clinical validation, human oversight, model and version traceability, data-quality checks, post-deployment monitoring, incident reporting and a withdrawal path. Clinical access is not authorization for model training, secondary research or commercial analytics. [ai-governed-clinical-work]",
         "id": "OCC-PATIENT-R011",
         "record_id": "requirements:OCC-PATIENT-R011"
       },
@@ -818,6 +831,423 @@
         "status": "proposed",
         "id": "OCC-CLINICAL-R002",
         "record_id": "requirements:OCC-CLINICAL-R002"
+      },
+      "status": "proposed",
+      "requirement_type": "normative"
+    },
+    {
+      "id": "requirements:OCC-IDENTITY-R002",
+      "key": "OCC-IDENTITY-R002",
+      "collection": "requirements",
+      "title": "OCC-IDENTITY-R002",
+      "url": "requirements.html#OCC-IDENTITY-R002",
+      "fields": {
+        "statement": "An authorization decision for clinical access shall consider the current care relationship, purpose, jurisdiction, time and applicable legal authority, not institutional affiliation or a prior relationship alone.",
+        "rationale": "A valid login or a historical association does not establish a right to current clinical information.",
+        "why_occ_specific": "Dynamic authorization requires relationship, purpose and legal context beyond authentication.",
+        "verification": "Authorization test with a former provider, an unrelated role holder and expired access; the decision inputs and outcome are recorded.",
+        "block_id": "identity",
+        "source": "occ data/governance.json",
+        "status": "proposed",
+        "governance_principles": "Continuity of clinical information does not imply continuity of authorization. The ability to retrieve a longitudinal history is not a permission for every past provider to keep receiving future information. [continuity-is-not-authorization] Patient-centred authorization follows the person's current circumstances and legitimate care relationships: identity, care relationship, role, purpose, time, jurisdiction, delegation and lawful authority. A prior relationship or institutional affiliation alone is not enough. [authorization-follows-current-circumstances]",
+        "id": "OCC-IDENTITY-R002",
+        "record_id": "requirements:OCC-IDENTITY-R002"
+      },
+      "status": "proposed",
+      "requirement_type": "normative"
+    },
+    {
+      "id": "requirements:OCC-IDENTITY-R003",
+      "key": "OCC-IDENTITY-R003",
+      "collection": "requirements",
+      "title": "OCC-IDENTITY-R003",
+      "url": "requirements.html#OCC-IDENTITY-R003",
+      "fields": {
+        "statement": "Cached authorization decisions and access tokens shall have a documented maximum lifetime and revocation behaviour, and the system shall expose the effective delay.",
+        "rationale": "A decision can outlive the relationship or legal basis that justified it.",
+        "why_occ_specific": "OAuth and role checks are commonly cached or long-lived; clinical governance needs explicit bounds.",
+        "verification": "Documented lifetime per use case, revocation configuration, and clock-based tests before and after expiry.",
+        "block_id": "identity",
+        "source": "occ data/governance.json",
+        "status": "proposed",
+        "id": "OCC-IDENTITY-R003",
+        "record_id": "requirements:OCC-IDENTITY-R003"
+      },
+      "status": "proposed",
+      "requirement_type": "normative"
+    },
+    {
+      "id": "requirements:OCC-IDENTITY-R004",
+      "key": "OCC-IDENTITY-R004",
+      "collection": "requirements",
+      "title": "OCC-IDENTITY-R004",
+      "url": "requirements.html#OCC-IDENTITY-R004",
+      "fields": {
+        "statement": "A change of institutional affiliation or role shall not silently transfer access; the old access shall end and new access shall require a new authorization decision.",
+        "rationale": "Institutional access is often implemented through role membership that follows a clinician between organisations.",
+        "why_occ_specific": "Generic identity systems do not model care relationships or the end of an organisation's responsibility.",
+        "verification": "Affiliation-change test: withdrawal from one organisation, denial of old access, and a new grant in the target organisation.",
+        "block_id": "identity",
+        "source": "occ data/governance.json",
+        "status": "proposed",
+        "governance_principles": "Patient-centred authorization follows the person's current circumstances and legitimate care relationships: identity, care relationship, role, purpose, time, jurisdiction, delegation and lawful authority. A prior relationship or institutional affiliation alone is not enough. [authorization-follows-current-circumstances]",
+        "id": "OCC-IDENTITY-R004",
+        "record_id": "requirements:OCC-IDENTITY-R004"
+      },
+      "status": "proposed",
+      "requirement_type": "normative"
+    },
+    {
+      "id": "requirements:OCC-GOVSTACK-CONSENT-R002",
+      "key": "OCC-GOVSTACK-CONSENT-R002",
+      "collection": "requirements",
+      "title": "OCC-GOVSTACK-CONSENT-R002",
+      "url": "requirements.html#OCC-GOVSTACK-CONSENT-R002",
+      "fields": {
+        "statement": "Revocation or change of consent shall propagate to caches, queues, subscriptions and issued credentials within a documented maximum delay; where immediate propagation is impossible, the residual risk and compensating control shall be recorded.",
+        "rationale": "Consent changes are ineffective if previously issued tokens and queued transfers survive them.",
+        "why_occ_specific": "Generic consent evaluation does not define propagation boundaries across independently operated systems.",
+        "verification": "Revocation test covering a cached decision, an active queue, a subscription and an issued token, with timestamps and a residual-risk note.",
+        "block_id": "govstack-consent",
+        "source": "occ data/governance.json",
+        "status": "proposed",
+        "governance_principles": "Claimed capability, documented capability, standards conformance, demonstrated interoperability, independent verification, operational deployment and clinical validation are different evidence states. OCC must keep them separate, state that an architectural proposal is unverified, and make gaps visible. [evidence-is-separated-from-aspiration]",
+        "id": "OCC-GOVSTACK-CONSENT-R002",
+        "record_id": "requirements:OCC-GOVSTACK-CONSENT-R002"
+      },
+      "status": "proposed",
+      "requirement_type": "normative"
+    },
+    {
+      "id": "requirements:OCC-GOVSTACK-CONSENT-R003",
+      "key": "OCC-GOVSTACK-CONSENT-R003",
+      "collection": "requirements",
+      "title": "OCC-GOVSTACK-CONSENT-R003",
+      "url": "requirements.html#OCC-GOVSTACK-CONSENT-R003",
+      "fields": {
+        "statement": "Delegated authority shall be recorded separately from authentication and shall distinguish authority to view information, make healthcare decisions, grant access to others, manage appointments and act in emergencies.",
+        "rationale": "A family or caregiver relationship does not create uniform authority, and shared credentials cannot express distinctions.",
+        "why_occ_specific": "Health-specific guardianship, capacity and supported decision-making are outside the generic consent block.",
+        "verification": "Delegation test covering separate scopes, expiry, revocation, conflicting claims, age transition and denial of excess authority.",
+        "block_id": "govstack-consent",
+        "source": "occ data/governance.json",
+        "status": "proposed",
+        "governance_principles": "Delegated authority must use separate, scoped, revocable access, not shared accounts. It should distinguish viewing, healthcare decision-making, granting access to others, appointment management and emergency action, and should change across a person's lifetime. [delegation-without-shared-credentials]",
+        "id": "OCC-GOVSTACK-CONSENT-R003",
+        "record_id": "requirements:OCC-GOVSTACK-CONSENT-R003"
+      },
+      "status": "proposed",
+      "requirement_type": "normative"
+    },
+    {
+      "id": "requirements:OCC-LHR-R003",
+      "key": "OCC-LHR-R003",
+      "collection": "requirements",
+      "title": "OCC-LHR-R003",
+      "url": "requirements.html#OCC-LHR-R003",
+      "fields": {
+        "statement": "Continuity of the longitudinal record shall not create continuity of authorization; a former care provider shall not receive information created after the care relationship ends without a new lawful basis.",
+        "rationale": "Information continuity and access control are separate concerns, and retention duties must not become a subscription.",
+        "why_occ_specific": "openEHR preserves the longitudinal record but does not define cross-organisation authorization.",
+        "verification": "Synthetic multi-provider test: the record remains retrievable by the new provider while the former provider is denied new information.",
+        "block_id": "lhr",
+        "source": "occ data/governance.json",
+        "status": "proposed",
+        "governance_principles": "The longitudinal clinical record belongs to the person's care history across their lifetime, not to any one institution, application or repository. Information should follow the patient across care relationships and jurisdictions. [patient-centred-information-continuity] Continuity of clinical information does not imply continuity of authorization. The ability to retrieve a longitudinal history is not a permission for every past provider to keep receiving future information. [continuity-is-not-authorization]",
+        "id": "OCC-LHR-R003",
+        "record_id": "requirements:OCC-LHR-R003"
+      },
+      "status": "proposed",
+      "requirement_type": "normative"
+    },
+    {
+      "id": "requirements:OCC-LHR-R004",
+      "key": "OCC-LHR-R004",
+      "collection": "requirements",
+      "title": "OCC-LHR-R004",
+      "url": "requirements.html#OCC-LHR-R004",
+      "fields": {
+        "statement": "Where retention obligations require a former provider to keep records, those records shall remain distinguishable from future access and shall not become a basis for ongoing retrieval of new information.",
+        "rationale": "Statutory retention exists for accountability and care continuity, not for indefinite access to unrelated records.",
+        "why_occ_specific": "Health record systems often blur custody, retention and access permissions.",
+        "verification": "Retention test: lawful historical records remain retrievable by an authorised custodian while newly created records are not returned to that provider.",
+        "block_id": "lhr",
+        "source": "occ data/governance.json",
+        "status": "proposed",
+        "governance_principles": "A former care provider may be legally required to retain records created during a historical care relationship. That obligation must be separated from any right to receive, query or subscribe to information created later. [historical-retention-is-not-future-access]",
+        "id": "OCC-LHR-R004",
+        "record_id": "requirements:OCC-LHR-R004"
+      },
+      "status": "proposed",
+      "requirement_type": "normative"
+    },
+    {
+      "id": "requirements:OCC-LHR-R005",
+      "key": "OCC-LHR-R005",
+      "collection": "requirements",
+      "title": "OCC-LHR-R005",
+      "url": "requirements.html#OCC-LHR-R005",
+      "fields": {
+        "statement": "Identity reconciliation and record linkage shall preserve clinical authorship, source and provenance; a merged view shall not overwrite or conceal the original author.",
+        "rationale": "Reconciliation that creates a false single source undermines attribution and correction.",
+        "why_occ_specific": "Patient matching across institutions can collapse different authors and jurisdictions into one apparent record.",
+        "verification": "Linkage test with two authors and a reconciliation event; original authors, versions and sources remain visible.",
+        "block_id": "lhr",
+        "source": "occ data/governance.json",
+        "status": "proposed",
+        "id": "OCC-LHR-R005",
+        "record_id": "requirements:OCC-LHR-R005"
+      },
+      "status": "proposed",
+      "requirement_type": "normative"
+    },
+    {
+      "id": "requirements:OCC-EXCHANGE-R003",
+      "key": "OCC-EXCHANGE-R003",
+      "collection": "requirements",
+      "title": "OCC-EXCHANGE-R003",
+      "url": "requirements.html#OCC-EXCHANGE-R003",
+      "fields": {
+        "statement": "Cross-border exchange shall make the authorization basis, purpose, information scope and jurisdiction explicit; verification of a credential shall not grant access to the full record.",
+        "rationale": "A verifier can check a claim without being entitled to the person's complete medical history.",
+        "why_occ_specific": "FHIR profiles and credential systems do not themselves define purpose limitation or legal authority.",
+        "verification": "Credential-verification test with a border or specialist verifier; the response is minimal and full-record access is denied.",
+        "block_id": "exchange",
+        "source": "occ data/governance.json",
+        "status": "proposed",
+        "governance_principles": "Portable clinical information and credentials must not become a general right of access. Export, selective disclosure and verification should be limited to a stated purpose and the minimum information necessary. [portability-is-not-unrestricted-access] Patient-centred authorization follows the person's current circumstances and legitimate care relationships: identity, care relationship, role, purpose, time, jurisdiction, delegation and lawful authority. A prior relationship or institutional affiliation alone is not enough. [authorization-follows-current-circumstances] Clinical access should be purpose-bound, time-bound and limited to the information necessary for that purpose. A summary or credential verification should not become a route to the whole record. [minimum-necessary-purpose-bound-access]",
+        "id": "OCC-EXCHANGE-R003",
+        "record_id": "requirements:OCC-EXCHANGE-R003"
+      },
+      "status": "proposed",
+      "requirement_type": "normative"
+    },
+    {
+      "id": "requirements:OCC-EXCHANGE-R004",
+      "key": "OCC-EXCHANGE-R004",
+      "collection": "requirements",
+      "title": "OCC-EXCHANGE-R004",
+      "url": "requirements.html#OCC-EXCHANGE-R004",
+      "fields": {
+        "statement": "Selective disclosure shall be supported for summaries and credentials, and verifiers shall receive only the information required for the stated purpose.",
+        "rationale": "Minimum necessary disclosure is a privacy and trust requirement, not an optional convenience.",
+        "why_occ_specific": "Exchange profiles tend to represent whole resources; selective disclosure needs explicit test cases.",
+        "verification": "Summary/credential test with an over-broad request; the system returns only the permitted fields or rejects the request.",
+        "block_id": "exchange",
+        "source": "occ data/governance.json",
+        "status": "proposed",
+        "governance_principles": "Portable clinical information and credentials must not become a general right of access. Export, selective disclosure and verification should be limited to a stated purpose and the minimum information necessary. [portability-is-not-unrestricted-access] Clinical access should be purpose-bound, time-bound and limited to the information necessary for that purpose. A summary or credential verification should not become a route to the whole record. [minimum-necessary-purpose-bound-access]",
+        "id": "OCC-EXCHANGE-R004",
+        "record_id": "requirements:OCC-EXCHANGE-R004"
+      },
+      "status": "proposed",
+      "requirement_type": "normative"
+    },
+    {
+      "id": "requirements:OCC-EXCHANGE-R005",
+      "key": "OCC-EXCHANGE-R005",
+      "collection": "requirements",
+      "title": "OCC-EXCHANGE-R005",
+      "url": "requirements.html#OCC-EXCHANGE-R005",
+      "fields": {
+        "statement": "Exchange and authorization tests shall include denial, expiry, revocation, wrong-patient and unavailable-service cases as first-class results, not only successful retrieval.",
+        "rationale": "A successful exchange proves only that one path works; unsafe access is a design failure.",
+        "why_occ_specific": "Conformance and interoperability demonstrations often report positive examples only.",
+        "verification": "Published test results with positive and negative cases, expected outcomes and limitations; a pass requires the denial cases too.",
+        "block_id": "exchange",
+        "source": "occ data/governance.json",
+        "status": "proposed",
+        "governance_principles": "Architectural proposals, experimental software and unverified implementations must be labelled as such. A named standard, a catalogue listing or a passing structural test does not establish clinical safety, conformance or production readiness. [proposals-and-experimental-software-are-labelled] Claimed capability, documented capability, standards conformance, demonstrated interoperability, independent verification, operational deployment and clinical validation are different evidence states. OCC must keep them separate, state that an architectural proposal is unverified, and make gaps visible. [evidence-is-separated-from-aspiration]",
+        "id": "OCC-EXCHANGE-R005",
+        "record_id": "requirements:OCC-EXCHANGE-R005"
+      },
+      "status": "proposed",
+      "requirement_type": "normative"
+    },
+    {
+      "id": "requirements:OCC-OFFLINE-R002",
+      "key": "OCC-OFFLINE-R002",
+      "collection": "requirements",
+      "title": "OCC-OFFLINE-R002",
+      "url": "requirements.html#OCC-OFFLINE-R002",
+      "fields": {
+        "statement": "Offline authorization shall be bounded by a documented scope and time; cached permissions shall expire or require revalidation, and emergency offline access shall be audited and reviewed after reconnection.",
+        "rationale": "Disconnected devices cannot receive immediate revocation, so access must be deliberately bounded.",
+        "why_occ_specific": "Generic offline capture guidance does not specify authorization lifetime or review.",
+        "verification": "Offline test: permitted window, expiry, denied access after expiry, emergency route and post-event audit.",
+        "block_id": "offline",
+        "source": "occ data/governance.json",
+        "status": "proposed",
+        "governance_principles": "Systems should not either disclose everything during an outage or deny essential care indiscriminately. Offline, emergency and cached authorization need bounded scope, expiry, clear risk documentation, compensating controls and post-event audit. [degraded-mode-safety-must-be-bounded]",
+        "id": "OCC-OFFLINE-R002",
+        "record_id": "requirements:OCC-OFFLINE-R002"
+      },
+      "status": "proposed",
+      "requirement_type": "normative"
+    },
+    {
+      "id": "requirements:OCC-WORKSPACE-R002",
+      "key": "OCC-WORKSPACE-R002",
+      "collection": "requirements",
+      "title": "OCC-WORKSPACE-R002",
+      "url": "requirements.html#OCC-WORKSPACE-R002",
+      "fields": {
+        "statement": "Patient-facing permission management shall meet WCAG 2.2 AA, use plain language and grouped scopes, and offer assisted or non-smartphone alternatives.",
+        "rationale": "Patient-centred control fails if people cannot understand or operate it.",
+        "why_occ_specific": "Accessibility is a requirement of the control, not a presentation afterthought.",
+        "verification": "WCAG 2.2 AA evaluation, manual keyboard and assistive-technology tests, user evaluation with disabled people, and a completed permission task without a smartphone.",
+        "block_id": "workspace",
+        "source": "occ data/governance.json",
+        "status": "proposed",
+        "governance_principles": "Patient-facing permission management is part of the clinical system and must give people meaningful control over who can access their information. It must meet WCAG 2.2 AA as the baseline, use plain language, group scopes, support assistive technology and offer assisted, non-smartphone routes. Avoid hundreds of technical settings. [permission-controls-must-be-accessible] Delegated authority must use separate, scoped, revocable access, not shared accounts. It should distinguish viewing, healthcare decision-making, granting access to others, appointment management and emergency action, and should change across a person's lifetime. [delegation-without-shared-credentials]",
+        "id": "OCC-WORKSPACE-R002",
+        "record_id": "requirements:OCC-WORKSPACE-R002"
+      },
+      "status": "proposed",
+      "requirement_type": "normative"
+    },
+    {
+      "id": "requirements:OCC-PATIENT-R012",
+      "key": "OCC-PATIENT-R012",
+      "collection": "requirements",
+      "title": "OCC-PATIENT-R012",
+      "url": "requirements.html#OCC-PATIENT-R012",
+      "fields": {
+        "statement": "A former care provider's access shall end when the care relationship ends, without deleting records the provider is lawfully required to retain.",
+        "rationale": "Ending access and deleting records are different obligations, and conflating them breaks lawful retention or privacy.",
+        "why_occ_specific": "Patient-centred continuity needs an explicit end to future access that respects retention duties.",
+        "verification": "Care-relationship-end test showing denied new access and retained historical records; the person receives a plain-language explanation.",
+        "block_id": "lhr",
+        "source": "occ data/governance.json",
+        "status": "proposed",
+        "governance_principles": "Continuity of clinical information does not imply continuity of authorization. The ability to retrieve a longitudinal history is not a permission for every past provider to keep receiving future information. [continuity-is-not-authorization] A former care provider may be legally required to retain records created during a historical care relationship. That obligation must be separated from any right to receive, query or subscribe to information created later. [historical-retention-is-not-future-access]",
+        "id": "OCC-PATIENT-R012",
+        "record_id": "requirements:OCC-PATIENT-R012"
+      },
+      "status": "proposed",
+      "requirement_type": "normative"
+    },
+    {
+      "id": "requirements:OCC-PATIENT-R013",
+      "key": "OCC-PATIENT-R013",
+      "collection": "requirements",
+      "title": "OCC-PATIENT-R013",
+      "url": "requirements.html#OCC-PATIENT-R013",
+      "fields": {
+        "statement": "Patients shall be able to see current access grants with their purpose, scope and duration, and to withdraw future access through an accessible route.",
+        "rationale": "People cannot exercise control over access they cannot discover.",
+        "why_occ_specific": "Consent and authorization records are often institution-facing and not exposed in an understandable form.",
+        "verification": "Patient access view and withdrawal test, including confirmation, audit and explanation of what remains due to legal retention.",
+        "block_id": "workspace",
+        "source": "occ data/governance.json",
+        "status": "proposed",
+        "governance_principles": "A former care provider may be legally required to retain records created during a historical care relationship. That obligation must be separated from any right to receive, query or subscribe to information created later. [historical-retention-is-not-future-access] Authorization decisions, access events, disclosures and changes should be recorded and exposed to the person where lawful and technically available. People need a route to query, correct, limit, delegate and complain. [authorization-is-auditable-and-contestable] Patient-facing permission management is part of the clinical system and must give people meaningful control over who can access their information. It must meet WCAG 2.2 AA as the baseline, use plain language, group scopes, support assistive technology and offer assisted, non-smartphone routes. Avoid hundreds of technical settings. [permission-controls-must-be-accessible]",
+        "id": "OCC-PATIENT-R013",
+        "record_id": "requirements:OCC-PATIENT-R013"
+      },
+      "status": "proposed",
+      "requirement_type": "normative"
+    },
+    {
+      "id": "requirements:OCC-AI-R002",
+      "key": "OCC-AI-R002",
+      "collection": "requirements",
+      "title": "OCC-AI-R002",
+      "url": "requirements.html#OCC-AI-R002",
+      "fields": {
+        "statement": "Authorization for clinical care shall not be treated as authorization for AI model training, secondary research, product development, commercial analytics or model evaluation.",
+        "rationale": "Clinical access and secondary use have different purposes and lawful bases.",
+        "why_occ_specific": "AI guidance often assumes that available clinical data may be reused.",
+        "verification": "Secondary-use test: clinical access is granted, a training request without a separate basis is denied, and provenance/restrictions travel with derived data.",
+        "block_id": "ai",
+        "source": "occ data/governance.json",
+        "status": "proposed",
+        "governance_principles": "Consent is not the only lawful basis for processing clinical information. Applicable law, public-health duties, emergency provisions and retention obligations must be modelled as distinct bases and interpreted by the relevant jurisdiction. [law-and-jurisdiction-set-authority] AI in clinical work is optional and governed: it needs clinical validation, human oversight, model and version traceability, data-quality checks, post-deployment monitoring, incident reporting and a withdrawal path. Clinical access is not authorization for model training, secondary research or commercial analytics. [ai-governed-clinical-work]",
+        "id": "OCC-AI-R002",
+        "record_id": "requirements:OCC-AI-R002"
+      },
+      "status": "proposed",
+      "requirement_type": "normative"
+    },
+    {
+      "id": "requirements:OCC-REGISTRY-R002",
+      "key": "OCC-REGISTRY-R002",
+      "collection": "requirements",
+      "title": "OCC-REGISTRY-R002",
+      "url": "requirements.html#OCC-REGISTRY-R002",
+      "fields": {
+        "statement": "Legal identity documentation shall not be a prerequisite for essential healthcare; an unmatched or undocumented person shall receive care with a locally governed identifier.",
+        "rationale": "Exclusion from identity systems can deny care and worsen inequity.",
+        "why_occ_specific": "Generic registries may assume a civil registration or national identifier.",
+        "verification": "Essential-care test for an undocumented or displaced person, including emergency and follow-up, with a local identifier and later reconciliation.",
+        "block_id": "registry",
+        "source": "occ data/governance.json",
+        "status": "proposed",
+        "id": "OCC-REGISTRY-R002",
+        "record_id": "requirements:OCC-REGISTRY-R002"
+      },
+      "status": "proposed",
+      "requirement_type": "normative"
+    },
+    {
+      "id": "requirements:OCC-GOVSTACK-WALLET-R001",
+      "key": "OCC-GOVSTACK-WALLET-R001",
+      "collection": "requirements",
+      "title": "OCC-GOVSTACK-WALLET-R001",
+      "url": "requirements.html#OCC-GOVSTACK-WALLET-R001",
+      "fields": {
+        "statement": "Health credentials shall support selective disclosure, status checking and offline verification, and verification shall not be treated as access to the longitudinal record.",
+        "rationale": "A vaccination or insurance credential establishes a limited claim, not a general right to health information.",
+        "why_occ_specific": "Portable credentials and clinical record access are often conflated.",
+        "verification": "Credential presentation test with minimal disclosure, status check, offline freshness bound and denial of full-record access.",
+        "block_id": "govstack-wallet",
+        "source": "occ data/governance.json",
+        "status": "proposed",
+        "governance_principles": "Portable clinical information and credentials must not become a general right of access. Export, selective disclosure and verification should be limited to a stated purpose and the minimum information necessary. [portability-is-not-unrestricted-access] Clinical access should be purpose-bound, time-bound and limited to the information necessary for that purpose. A summary or credential verification should not become a route to the whole record. [minimum-necessary-purpose-bound-access]",
+        "id": "OCC-GOVSTACK-WALLET-R001",
+        "record_id": "requirements:OCC-GOVSTACK-WALLET-R001"
+      },
+      "status": "proposed",
+      "requirement_type": "normative"
+    },
+    {
+      "id": "requirements:OCC-AI-R003",
+      "key": "OCC-AI-R003",
+      "collection": "requirements",
+      "title": "OCC-AI-R003",
+      "url": "requirements.html#OCC-AI-R003",
+      "fields": {
+        "statement": "AI used in a clinical workflow shall record the model and version, be validated for its intended task and language, require named human oversight, and have documented data-quality checks, post-deployment monitoring, incident reporting and withdrawal procedures.",
+        "rationale": "A model can change, drift or fail after deployment; safety requires versioned evidence and an exit route.",
+        "why_occ_specific": "Generic AI governance does not provide clinical workflow oversight, model-version traceability or a patient-safety withdrawal path.",
+        "verification": "Model registry, versioned validation report, monitoring and incident drill, and a withdrawal test with a named clinical owner.",
+        "block_id": "ai",
+        "source": "occ data/governance.json",
+        "status": "proposed",
+        "governance_principles": "AI in clinical work is optional and governed: it needs clinical validation, human oversight, model and version traceability, data-quality checks, post-deployment monitoring, incident reporting and a withdrawal path. Clinical access is not authorization for model training, secondary research or commercial analytics. [ai-governed-clinical-work]",
+        "id": "OCC-AI-R003",
+        "record_id": "requirements:OCC-AI-R003"
+      },
+      "status": "proposed",
+      "requirement_type": "normative"
+    },
+    {
+      "id": "requirements:OCC-AI-R004",
+      "key": "OCC-AI-R004",
+      "collection": "requirements",
+      "title": "OCC-AI-R004",
+      "url": "requirements.html#OCC-AI-R004",
+      "fields": {
+        "statement": "AI evaluation shall assess bias, automation bias, multilingual and accessibility performance, data quality, workforce impact and environmental cost, and shall publish limitations for the intended setting.",
+        "rationale": "Evaluation on one language, population or disability profile does not establish safe or equitable use in another.",
+        "why_occ_specific": "Health AI evaluation often omits disability, language, equity and environmental evidence.",
+        "verification": "Evaluation report with disaggregated performance, testing with disabled and multilingual users, automation-bias scenario, resource measurement and published limitations.",
+        "block_id": "ai",
+        "source": "occ data/governance.json",
+        "status": "proposed",
+        "governance_principles": "AI in clinical work is optional and governed: it needs clinical validation, human oversight, model and version traceability, data-quality checks, post-deployment monitoring, incident reporting and a withdrawal path. Clinical access is not authorization for model training, secondary research or commercial analytics. [ai-governed-clinical-work]",
+        "id": "OCC-AI-R004",
+        "record_id": "requirements:OCC-AI-R004"
       },
       "status": "proposed",
       "requirement_type": "normative"

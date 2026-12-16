@@ -1,6 +1,6 @@
 # Transition readiness and change plan
 
-Status: template, 2026-12-04. Copy it for one pathway and one bounded increment. It is not a maturity
+Status: template, 2026-12-16. Copy it for one pathway and one bounded increment. It is not a maturity
 score and does not prove that adoption happened.
 
 ## How to use
@@ -62,6 +62,27 @@ major infrastructure changes, and record what remains unknown.
 Use the migration readiness dimensions and research questions in `data/transitions.json`, rendered
 on `adoption.html#migration-readiness`, as prompts. Evidence states are not interchangeable: do not
 describe a plan as implemented, tested or clinically reviewed without the corresponding evidence.
+
+## 2b. Patient-centred authorization readiness
+
+Assess this separately for each clinical domain and legal context. Do not reduce it to one score.
+This table extends the readiness section; the authoritative dimension definitions are in
+`data/governance.json` and `adoption.html#authorization-readiness`.
+
+| Dimension | Question | Evidence to look for | Warning sign |
+| --- | --- | --- | --- |
+| Legal authority and lawful basis | Which bases apply for care, public health, emergencies, research and retention, and who interprets conflicts? | Legal review, purpose register, jurisdiction-specific policy, cross-border agreements | Consent treated as the only basis; one law assumed everywhere |
+| Care-relationship records | How are current care relationships recorded, verified, changed and ended, and which system is authoritative? | Relationship register with dates, owner, update process and audit | A provider directory treated as proof of every relationship |
+| Delegation and changing capacity | How are guardians, carers, supported decision-making, minors and age transitions recorded and reviewed? | Delegation register, authority types, review dates, age-transition process, safeguarding escalation | Family relationship assumed to create authority; shared credentials |
+| Revocation and token/cache management | What are the documented maximum delays for tokens, caches, subscriptions, queues and offline copies, and how were they tested? | Revocation design, maximum lifetime setting, test results, residual-risk register | Immediate revocation claimed without evidence; no cache expiry |
+| Accessible permission management | Can people understand and change permissions with assistive technology, low digital literacy and no smartphone? | WCAG 2.2 AA evaluation, manual AT test, user evaluation with disabled people, assisted channel | Hundreds of technical settings; automated scan treated as user evidence |
+| Cross-border trust and recognition | Which trust credentials, agreements and identity reconciliation are accepted across jurisdictions, and what is not recognised? | Trust framework, credential/trust-list policy, agreement register, reconciliation tests, jurisdiction map | A credential or trust list assumed to grant access to a full record |
+| Offline and emergency authorization | What is available when the network or policy service is down, for how long, under whose authority and with what review? | Bounded offline policy, minimum summary, emergency access log, retrospective review, fallback procedure | Disclose-everything or deny-everything default; no post-event review |
+| Procurement evidence and independent verification | Which requirement IDs have passed which tests, who assessed them, and what remains unverified? | Traceable requirement-test-evidence register, independent assessor, procurement clauses, public limitations | A standards claim, logo or self-assessment accepted as evidence |
+
+Record what exists, what is missing and who owns the gap. The synthetic experiment in
+`demo/authorization/` can prompt test questions, but it is not an assessment of the institution or a
+supplier.
 
 ## 3. Stakeholders and decision rights
 

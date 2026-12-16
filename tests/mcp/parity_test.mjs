@@ -111,7 +111,7 @@ const remoteTools = await workerRpc({ jsonrpc: '2.0', id: 2, method: 'tools/list
 
 record('tools/list', async () => {
   await sameValue('tools/list', localTools.result, remoteTools.json.result);
-  assert.equal(localTools.result.tools.length, 20, 'expected 20 tools');
+  assert.equal(localTools.result.tools.length, 21, 'expected 21 tools');
   const names = localTools.result.tools.map(t => t.name);
   assert.equal(new Set(names).size, names.length, 'tool names must be unique');
   for (const tool of localTools.result.tools) {
@@ -128,7 +128,7 @@ const remoteResources = await workerRpc({ jsonrpc: '2.0', id: 3, method: 'resour
 
 record('resources/list', async () => {
   await sameValue('resources/list', localResources.result, remoteResources.json.result);
-  assert.equal(localResources.result.resources.length, 17, 'expected 17 resources');
+  assert.equal(localResources.result.resources.length, 18, 'expected 18 resources');
 });
 
 record('resources/read', async () => {
@@ -154,6 +154,12 @@ const CALLS = [
   ['list-journeys', 'list_journeys', {}],
   ['get-gap', 'get_gap', { id: 'G02' }],
   ['get-requirement', 'get_requirement', { id: 'OCC-LHR-R001' }],
+  ['get-governance-index', 'get_governance', {}],
+  ['get-governance-principle', 'get_governance', { id: 'principle-continuity-is-not-authorization' }],
+  ['get-governance-standard', 'get_governance', { id: 'standard-fhir-consent' }],
+  ['get-governance-question', 'get_governance', { id: 'authorization-propagation' }],
+  ['get-governance-requirement', 'get_governance', { id: 'OCC-EXCHANGE-R003' }],
+  ['search-governance', 'search', { query: 'former provider access care relationship', kind: 'governance', limit: 5 }],
   ['get-related', 'get_related', { id: 'research:caregiver-delegation', depth: 1, limit: 10 }],
   ['get-related-alias', 'get_related', { id: 'caregiver-delegation', depth: 2, limit: 15 }],
   ['get-evidence-id', 'get_evidence', { id: 'research:caregiver-delegation' }],
@@ -178,6 +184,7 @@ const CALLS = [
   ['err-research-unknown', 'get_research', { id: 'no-such-research' }],
   ['err-compare-too-few', 'compare_software', { ids: ['apache-kafka'] }],
   ['err-compare-unknown', 'compare_software', { ids: ['apache-kafka', 'no-such-software'] }],
+  ['err-governance-unknown', 'get_governance', { id: 'no-such-governance' }],
   ['err-unknown-method', '__not_a_tool__', {}],
 ];
 
@@ -207,7 +214,7 @@ record('semantics', async () => {
   const search = await local.request({ jsonrpc: '2.0', id: 500, method: 'tools/call',
     params: { name: 'search', arguments: { query: 'policy-based authorization', kind: 'software', limit: 3 } } });
   const hits = search.result.structuredContent.results;
-  assert.equal(hits[0].record_id, 'software:open-policy-agent', 'ranked search must find the policy candidate');
+  assert.ok(['software:open-policy-agent', 'software:openfga'].includes(hits[0].record_id), 'ranked search must find a policy candidate');
 
   const software = await local.request({ jsonrpc: '2.0', id: 501, method: 'tools/call',
     params: { name: 'get_software', arguments: { id: 'apache-kafka' } } });
@@ -225,6 +232,12 @@ record('semantics', async () => {
   const empty = await local.request({ jsonrpc: '2.0', id: 503, method: 'tools/call',
     params: { name: 'search', arguments: { query: '   ', limit: 3 } } });
   assert.equal(empty.result.structuredContent.count, 0);
+
+  const governance = await local.request({ jsonrpc: '2.0', id: 504, method: 'tools/call',
+    params: { name: 'get_governance', arguments: {} } });
+  assert.ok(governance.result.structuredContent.principles.length >= 12, 'governance index must list principles');
+  assert.ok(governance.result.structuredContent.standards.some(s => s.id === 'standard-fhir-consent'), 'governance index must list standards');
+  assert.equal(governance.result.structuredContent.note.includes('Not a normative consent standard'), true, 'governance note must state limits');
 });
 
 // --- Discovery card must match the contract --------------------------------

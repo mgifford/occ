@@ -1,6 +1,6 @@
 # OCC MCP contract: one implementation, two transports
 
-Status: working note, 2026-12-09. Describes what the server does, what it did at the revision this
+Status: working note, 2026-12-16. Describes what the server does, what it did at the revision this
 work started from, and what is still unproven. It is not a conformance document.
 
 ## 1. Why this exists
@@ -37,10 +37,10 @@ git show bb1d8a4:workers/occ-mcp/src/index.js | grep -c "name: '"
 
 `workers/occ-mcp/src/service.js` is now the only definition of:
 
-- server identity (`occ-knowledge`, version `0.4.0`) and protocol version (`2025-06-18`);
-- the 20 tools: names, titles, descriptions, read-only annotations, input schemas and the `search`
+- server identity (`occ-knowledge`, version `0.5.0`) and protocol version (`2025-06-18`);
+- the 21 tools: names, titles, descriptions, read-only annotations, input schemas and the `search`
   output schema;
-- the 17 `occ://` resources: URI, name, description, and the data path each reads;
+- the 18 `occ://` resources: URI, name, description, and the data path each reads;
 - research provenance fields (`retrieval`, `verified_at`, `review_status`, `review_note`, `reviewed_by`
   and `assisted_by`) and the publication gate that withholds quantitative fields until a record is
   `reviewed`;
@@ -50,7 +50,12 @@ git show bb1d8a4:workers/occ-mcp/src/index.js | grep -c "name: '"
 - the ranked search and relationship logic, via `assets/knowledge-search.js`.
 
 The migration extension adds `get_transition` and `occ://transitions` over
-`data/transitions.json`. `get_transition` returns proposed transition guidance and never approves a
+`data/transitions.json`. The patient-centred governance extension adds one consolidated
+`get_governance` tool and one `occ://governance` resource over `data/governance.json`, plus the
+`governance` and `governance-questions` search kinds. Governance principles, standards, lifecycle
+events and research questions are also documents in the shared knowledge bundle. `get_governance`
+returns proposed architectural interpretation and research context, not a consent standard, legal
+advice or clinical validation. It does not require OLN or GDHF to be available. `get_transition` returns proposed transition guidance and never approves a
 clinical transfer. Transition patterns and migration research questions are also documents in the
 shared knowledge bundle, searchable with the `transitions` and `migration-questions` kind filters.
 
@@ -83,7 +88,7 @@ node tools/mcp_card.mjs           # write
 node tools/mcp_card.mjs --check   # fail when stale (CI)
 ```
 
-The card now also lists the 17 resources and the protocol version, which the previous hand-written
+The card now also lists the 18 resources and the protocol version, which the previous hand-written
 card omitted while claiming `resources: true`.
 
 ## 4. Tests
@@ -91,17 +96,17 @@ card omitted while claiming `resources: true`.
 `tests/mcp/parity_test.mjs` drives the real local process over stdio and the Worker in-process over the
 same on-disk data, then deep-compares:
 
-- `initialize`, `tools/list`, `resources/list`, all 16 `resources/read`;
-- 37 tool calls including deliberate failures (unknown id, missing argument, wrong arity, unknown
+- `initialize`, `tools/list`, `resources/list`, all 18 `resources/read`;
+- 44 tool calls including deliberate failures (unknown id, missing argument, wrong arity, unknown
   tool), and a check that every successful result's `structuredContent` is an object, as MCP
   requires;
-- semantic guarantees that equality alone would miss: ranked search finds `software:open-policy-agent`
+- semantic guarantees that equality alone would miss: ranked search finds `software:open-policy-agent` or `software:openfga`
   for "policy-based authorization"; `get_software` returns the stored health record; `compare_software`
   reports licence, capabilities and technical coverage; an empty query returns zero results;
 - the card against the served tools and resources;
 - batch equivalence.
 
-It passes: 20 tools, 17 resources, 37 calls, 8 check groups. `workers/occ-mcp/test.mjs` and
+It passes: 21 tools, 18 resources, 44 calls, 8 check groups. `workers/occ-mcp/test.mjs` and
 `tests/knowledge/search_test.mjs` still pass unchanged, and CI runs all three plus the card check and
 the layered evaluation set.
 
@@ -130,6 +135,11 @@ serve.** The card is generated from the contract, so a contract change that alte
 Worker deploy before the commit that publishes the new card. If that is not possible in one step, the
 change waits. This is a rule about capability, not about file layout: a refactor that preserves every
 response does not need to block on a deploy.
+
+The 2026-12-16 patient-centred governance extension changes the contract to `0.5.0`, adds
+`get_governance` and `occ://governance`, and regenerates `.well-known/mcp.json`. The Worker at
+`occ-mcp.mike-gifford.workers.dev` must be deployed before the regenerated card is published by
+Pages. The repository card check passes locally; the live check will report the lag until the deploy.
 
 This is why `initialize.instructions` is *not* served yet: the proposed text exists
 ([`server-instructions.md`](server-instructions.md)), the deployed Worker does not return it, so a card

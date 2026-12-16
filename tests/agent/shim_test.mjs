@@ -31,7 +31,7 @@ function call(tool, args) {
 }
 
 const mustWork = [
-  ['search', { query: 'policy-based authorization', kind: 'software', limit: 3 }, (v) => v[0]?.record_id === 'software:open-policy-agent'],
+  ['search', { query: 'policy-based authorization', kind: 'software', limit: 3 }, (v) => ['software:open-policy-agent', 'software:openfga'].includes(v[0]?.record_id)],
   ['get_software', { id: 'snowstorm' }, (v) => v.software?.id === 'snowstorm' && v.health?.software_id === 'snowstorm'],
   ['compare_software', { ids: ['snowstorm', 'open-concept-lab'] }, (v) => v.records?.length === 2 && v.records[0].licence],
   ['get_journey', { id: 'managing-a-referral' }, (v) => v.id === 'journeys:managing-a-referral'],

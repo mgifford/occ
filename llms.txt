@@ -14,10 +14,10 @@ Server card: https://mgifford.github.io/occ/.well-known/mcp.json
 
 Tools: search, get_block, get_software, get_journey, list_journeys, get_gap, get_requirement,
 get_related, get_evidence, list_requirements, list_gaps, get_research, get_health, list_dpg,
-get_technical_profile, list_technologies, find_software_by_technology, compare_software, get_collection_status, get_transition.
+get_technical_profile, list_technologies, find_software_by_technology, compare_software, get_collection_status, get_transition, get_governance.
 Resources: occ://catalogue, occ://software, occ://requirements, occ://gaps, occ://research,
 occ://journeys, occ://relationships, occ://manifest, occ://software-health, occ://dpg-status, occ://ohs-status,
-occ://software-technical, occ://technologies, occ://collection-status, occ://transitions, occ://summary.
+occ://software-technical, occ://technologies, occ://collection-status, occ://transitions, occ://governance, occ://summary.
 
 Static knowledge API:
 - https://mgifford.github.io/occ/api/summary.json
@@ -31,6 +31,7 @@ Static knowledge API:
 - https://mgifford.github.io/occ/api/requirements.json
 - https://mgifford.github.io/occ/api/gaps.json
 - https://mgifford.github.io/occ/api/transitions.json
+- https://mgifford.github.io/occ/api/governance.json
 - https://mgifford.github.io/occ/api/related.json
 - https://mgifford.github.io/occ/api/search-index.json
 - https://mgifford.github.io/occ/api/knowledge.json
@@ -53,6 +54,7 @@ Datasets:
 - https://mgifford.github.io/occ/data/software-technical.json
 - https://mgifford.github.io/occ/data/software-repositories.json
 - https://mgifford.github.io/occ/data/transitions.json
+- https://mgifford.github.io/occ/data/governance.json
 
 Client:
     claude mcp add --transport http occ https://occ-mcp.mike-gifford.workers.dev/mcp
@@ -62,7 +64,8 @@ JSON:
 
 - [Requirements register](requirements.html): Stable requirement IDs, statements and verification expectations.
 - [Illustrated journeys](journeys/community-clinic.html): 14 fictional illustrated journey pages with previous/next navigation; conceptual, not validated.
-- [Patient journeys](journeys.html): Practical care scenarios with building blocks, standards, failure modes and evidence status.
+- [Patient journeys](journeys.html): Practical care scenarios with building blocks, standards, failure modes and evidence status, including a synthetic cross-border continuity journey and a childhood immunization journey.
+- [Patient-centred governance](architecture.html#patient-governance): principles, information categories, dynamic authorization and lifecycle limits; [standards assessment](assurance.html#standards-evidence); [procurement acceptance](adoption.html#authorization-procurement); [readiness](adoption.html#authorization-readiness); [research gaps](gaps.html#governance-research-questions).
 - [Architecture](architecture.html): GovStack, openEHR, FHIR and SNOMED CT, federation and local governance.
 - [Illustration comparison](compare.html): The same concepts as detailed SVG illustrations and as simplified flow diagrams.
 - [Capability catalogue](building-blocks.html): Normalized GovStack, healthcare-specific and proposed OCC building blocks.
@@ -84,6 +87,8 @@ JSON:
 - [Software catalogue redesign](docs/software/catalogue-redesign.md): Reusable Community Health and capability components with before/after evidence.
 - [Assessment starter review](docs/reviews/assessment-starter-review.md): Readiness, gaps and acceptance evidence for five proposed tests.
 - [Lessons learned](docs/reviews/lessons-learned.md): December 2026 retrospective and cleanup status.
+- [Patient-centred governance handover](docs/handover/2026-12-16-patient-governance.md): what was added, reused, not duplicated, tested and still requires human review.
+- [Governance repository audit](docs/reviews/governance-audit.md) and [evidence map](docs/reviews/governance-evidence.md): reusable OCC functionality, standards and OLN evidence, overlaps and limits.
 - [Transition handover](docs/handover/2026-12-15-transition.md): Migration and transition extension, results, limits and next steps.
 - [Research handover](docs/handover/2026-12-15-research.md): Research provenance, interpretation, validation and remaining review.
 - [Software capabilities](docs/software/capabilities.md): Evidence-backed functions, separate from building-block fit and Community Health.
@@ -115,6 +120,7 @@ JSON:
 - [Change plan template](docs/adoption/change-plan-template.md): Readiness, stakeholders, transition, fallback and adoption metrics for one pathway, including migration readiness by clinical domain.
 - [Transition guidance](data/transitions.json): Transition principles, thirteen patterns, planner rules, migration assurance dimensions, procurement packages, readiness dimensions and research questions.
 - [Migration experiment](demo/migration/README.md): Bounded synthetic legacy SQL-to-openEHR/FHIR experiment, fixtures, actual results and limitations.
+- [Authorization experiment](demo/authorization/README.md): Bounded synthetic continuity-versus-authorization experiment with denial cases, results and explicit limits.
 - [openEHR on SQL research](docs/research/openehr-on-sql.md): Demonstrated workflow, licensing, governance and architectural limits; not an official openEHR standard.
 - [Data discovery and quality research](docs/research/healthcare-data-discovery.md): OHDSI, general data infrastructure, data contracts, testing tools and their limits.
 - [DHCF alignment](docs/research/dhcf-alignment.md): Proposed institutional stewardship and governance themes, with no endorsement claim.

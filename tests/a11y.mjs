@@ -11,6 +11,7 @@ const axeSource = fs.readFileSync(require.resolve('axe-core/axe.min.js'), 'utf8'
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const OUT = path.join(ROOT, 'tests/results');
 const BASE = process.env.BASE_URL || 'http://127.0.0.1:8137';
+const SOFTWARE_COUNT = JSON.parse(fs.readFileSync(path.join(ROOT, 'data/software.json'), 'utf8')).length;
 const PAGES = [...fs.readFileSync(path.join(ROOT, 'sitemap.xml'), 'utf8')
   .matchAll(/<loc>https:\/\/mgifford\.github\.io\/occ\/([^<]*)<\/loc>/g)]
   .map(m => {
@@ -242,12 +243,12 @@ const discovery = { ok: false, errors: [] };
   discovery.emptyShown = await visible();
   discovery.emptyText = (await page.locator('#software-count').textContent()) || '';
   const headings = discovery.groupHeadings || [];
-  discovery.ok = discovery.initial === 76 && discovery.compareLabelsVisible &&
+  discovery.ok = discovery.initial === SOFTWARE_COUNT && discovery.compareLabelsVisible &&
     discovery.maturityCount === 6 && discovery.maturityUrl === 'Organizational experimentation' &&
     discovery.combinedCount === 2 && JSON.stringify(discovery.combinedIds) === JSON.stringify(['flatehr', 'openehrtool-v2']) &&
     discovery.view === 'compact' && discovery.compactSummaryHidden &&
     discovery.backOrg === 'crs4' && discovery.backCount === 2 && discovery.forwardCount === 2 &&
-    discovery.clearedCount === 76 && !discovery.clearedUrl.includes('maturity=') && !discovery.clearedUrl.includes('organization=') &&
+    discovery.clearedCount === SOFTWARE_COUNT && !discovery.clearedUrl.includes('maturity=') && !discovery.clearedUrl.includes('organization=') &&
     headings.includes('Organizational experimentation') && headings.includes('Not assessed') &&
     discovery.aliasIds.includes('openehr-on-sql') &&
     discovery.compareRegionVisible && discovery.compareRows > 5 && (discovery.compareUrl || '').includes('openehr-on-sql') &&

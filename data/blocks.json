@@ -119,13 +119,16 @@
     "acceptance_tests": [
       "Record encounters offline, restart a device, reconnect, reconcile concurrent changes and demonstrate no silent data loss."
     ],
-    "known_gap": "Portable offline synchronization and reconciliation profiles, device security, local-language accessibility.",
+    "known_gap": "Portable offline synchronisation and reconciliation profiles, device security, bounded offline authorization, local-language accessibility.",
     "healthcare_application": {
       "summary": "Community and offline care workflows with safe reconciliation.",
       "additional_requirements": [
         "Offline authorisation",
         "Conflict resolution",
-        "Synchronisation evidence"
+        "Synchronisation evidence",
+        "Bounded offline authorization and expiry",
+        "Audited emergency offline access",
+        "Post-event review"
       ]
     },
     "specifications": [
@@ -175,7 +178,10 @@
       "additional_requirements": [
         "Clinical safety",
         "Accessibility (WCAG 2.2 AA)",
-        "Offline behaviour"
+        "Offline behaviour",
+        "Accessible permission management",
+        "Grouped scopes and plain language",
+        "Assisted authorization without shared credentials"
       ]
     },
     "specifications": [
@@ -186,6 +192,14 @@
         "maturity": "draft",
         "checked_at": "2026-12-04",
         "note": "Legacy OCC source reference; upstream version not re-verified."
+      },
+      {
+        "organization": "W3C",
+        "url": "https://www.w3.org/TR/WCAG22/",
+        "version": "2.2",
+        "maturity": "Recommendation",
+        "checked_at": "2026-12-16",
+        "note": "OCC target baseline; no OCC patient-facing authorization workflow has completed a conformance evaluation."
       }
     ],
     "related_blocks": [
@@ -305,13 +319,16 @@
     "acceptance_tests": [
       "Repeat a referral, lab result exchange, search and denied access against each server; compare supported profiles and operations. Check that the originating openEHR clinical record and terminology bindings are preserved."
     ],
-    "known_gap": "Profile-specific compatibility, identity reconciliation, consent enforcement and reliable cross-service exchange.",
+    "known_gap": "Profile-specific compatibility, identity reconciliation, authorization enforcement across systems, selective disclosure and reliable cross-border exchange.",
     "healthcare_application": {
       "summary": "Standards-based clinical information exchange between independent systems.",
       "additional_requirements": [
         "FHIR profiles and operations",
         "Clinical provenance",
-        "Purpose-specific authorisation"
+        "Purpose-specific authorisation",
+        "Selective disclosure and minimum necessary scope",
+        "Credential verification separated from record access",
+        "Negative access and failure tests"
       ]
     },
     "specifications": [
@@ -322,6 +339,14 @@
         "maturity": "draft",
         "checked_at": "2026-12-04",
         "note": "Legacy OCC source reference; upstream version not re-verified."
+      },
+      {
+        "organization": "ISO / HL7 / CEN",
+        "url": "https://international-patient-summary.net/",
+        "version": null,
+        "maturity": "International Patient Summary, several implementations",
+        "checked_at": "2026-12-16",
+        "note": "Minimal summary data set; conformance does not establish technical interoperability."
       }
     ],
     "related_blocks": [
@@ -348,6 +373,7 @@
       "medblocks-smart-on-fhir",
       "medblocks-sync-service",
       "medplum",
+      "open-integration-engine",
       "openhim",
       "synthea"
     ],
@@ -367,13 +393,16 @@
     "acceptance_tests": [
       "Load the same templates, execute common AQL queries, preserve composition identifiers, versions and provenance through migration; check authorization and downtime. Do not replace openEHR with a different clinical architecture."
     ],
-    "known_gap": "Portable migration of complete record history; validated equivalence across implementations.",
+    "known_gap": "Portable migration of complete record history; validated equivalence across implementations; a cross-organisation authorization model that openEHR does not define.",
     "healthcare_application": {
       "summary": "The required OCC clinical information foundation: an openEHR-based lifelong record.",
       "additional_requirements": [
         "openEHR Reference Model and AQL",
         "Versioned clinical models",
-        "Repository substitution evidence"
+        "Repository substitution evidence",
+        "Continuity of information does not imply continuity of authorization",
+        "Retention obligations do not create future-access rights",
+        "Authorship preserved across reconciliation"
       ]
     },
     "specifications": [
@@ -384,6 +413,14 @@
         "maturity": "draft",
         "checked_at": "2026-12-04",
         "note": "Legacy OCC source reference; upstream version not re-verified."
+      },
+      {
+        "organization": "openEHR",
+        "url": "https://specifications.openehr.org/releases/BASE/latest/architecture_overview.html",
+        "version": "BASE 1.2.0",
+        "maturity": "STABLE",
+        "checked_at": "2026-12-16",
+        "note": "Architecture Overview: EHR_ACCESS and the statement that no published formal, proven shared access-control model exists."
       }
     ],
     "related_blocks": [
@@ -427,7 +464,10 @@
       "additional_requirements": [
         "Patient matching",
         "Identifier lifecycle",
-        "Privacy and consent"
+        "Privacy and consent",
+        "No legal identity prerequisite for essential care",
+        "Identity reconciliation preserves authorship",
+        "Local identifiers and later reconciliation"
       ]
     },
     "specifications": [
@@ -729,7 +769,13 @@
       "additional_requirements": [
         "Abstention and validation",
         "Data minimisation",
-        "Works with AI disabled"
+        "Works with AI disabled",
+        "Clinical access is not authorization for model training or secondary use",
+        "Provenance and restrictions travel with derived data",
+        "Model and version traceability",
+        "Post-deployment monitoring, incident reporting and withdrawal",
+        "Bias, automation-bias and accessibility evaluation",
+        "Workforce and environmental impact"
       ]
     },
     "specifications": [
@@ -769,18 +815,22 @@
     "kind": "building-block",
     "group": "Exchange and trust",
     "role": "Foundational DPI and trust services",
-    "purpose": "Authenticate people and services; evaluate access based on role, purpose, care relationship, consent and applicable law.",
-    "capability_contract": "OIDC/OAuth 2.0 discovery and tokens; separate clinical policy decision contract and audit events.",
+    "purpose": "Authenticate people and services; evaluate access based on current role, purpose, care relationship, time, jurisdiction and applicable law, not affiliation alone.",
+    "capability_contract": "OIDC/OAuth 2.0 discovery, scoped tokens and introspection; a separate clinical policy decision contract; audit events; documented maximum token and cache lifetime.",
     "acceptance_tests": [
       "Swap identity provider for representative OIDC flows, map claims consistently, revoke access; independently test clinical policies and break-glass procedures."
     ],
-    "known_gap": "Interoperable purpose-based clinical authorization and community-approved data-use controls. OIDC alone cannot solve these.",
+    "known_gap": "Interoperable purpose- and care-relationship-based clinical authorization, bounded revocation, and community-approved data-use controls. OIDC or OAuth alone cannot solve these.",
     "healthcare_application": {
       "summary": "Authentication and authorisation for people, services and clinical roles.",
       "additional_requirements": [
         "Clinical roles",
         "Patient and caregiver access",
-        "Emergency access"
+        "Emergency access",
+        "Dynamic care-relationship authorization",
+        "Bounded token and cache lifetime",
+        "Delegated access without shared credentials",
+        "Revocation delay and audit evidence"
       ]
     },
     "specifications": [
@@ -791,6 +841,30 @@
         "maturity": "draft",
         "checked_at": "2026-12-04",
         "note": "Legacy OCC source reference; upstream version not re-verified."
+      },
+      {
+        "organization": "HL7",
+        "url": "https://hl7.org/fhir/smart-app-launch/",
+        "version": "2.2.0",
+        "maturity": "STU 2.2",
+        "checked_at": "2026-12-16",
+        "note": "SMART App Launch scopes, launch context and introspection; OCC has not tested a launch."
+      },
+      {
+        "organization": "IETF",
+        "url": "https://www.rfc-editor.org/rfc/rfc9700.html",
+        "version": "RFC 9700 / BCP 240",
+        "maturity": "Best Current Practice",
+        "checked_at": "2026-12-16",
+        "note": "OAuth 2.0 security best practice, January 2025; not a clinical authorization model."
+      },
+      {
+        "organization": "Kantara Initiative",
+        "url": "https://docs.kantarainitiative.org/uma/wg/rec-oauth-uma-grant-2.0.html",
+        "version": "2.0",
+        "maturity": "Recommendation (2018)",
+        "checked_at": "2026-12-16",
+        "note": "User-managed access grant; policy UI and health semantics are outside the grant."
       }
     ],
     "related_blocks": [
@@ -806,7 +880,8 @@
     "software_ids": [
       "authentik",
       "keycloak",
-      "open-policy-agent"
+      "open-policy-agent",
+      "openfga"
     ],
     "classification": "healthcare-profile"
   },
@@ -869,13 +944,16 @@
     "purpose": "Record and enforce permissions for sharing personal information.",
     "capability_contract": null,
     "acceptance_tests": [],
-    "known_gap": null,
+    "known_gap": "Clinical purpose, guardianship, delegation types, revocation propagation and accessibility are not fully covered by the generic consent block.",
     "healthcare_application": {
       "summary": "Represent clinical consent, guardianship and purpose limitation for health information.",
       "additional_requirements": [
         "Guardianship and minors",
         "Emergency access",
-        "Withdrawal and provenance of consent"
+        "Withdrawal and provenance of consent",
+        "Revocation propagation to caches, queues and subscriptions",
+        "Distinct delegation authority types",
+        "Accessible withdrawal and assisted channels"
       ]
     },
     "specifications": [
@@ -886,6 +964,22 @@
         "maturity": "unknown",
         "checked_at": "2026-12-04",
         "note": "Reviewed 2026-12-04: no machine-readable per-block version or maturity metadata was found (specifications repository has no tags or version manifest; current page is unversioned). Published variant paths: consent-1.0, consent-23q4, consent-23q4.1, consent-development."
+      },
+      {
+        "organization": "HL7",
+        "url": "https://hl7.org/fhir/consent.html",
+        "version": "R5 (5.0.0)",
+        "maturity": "Trial Use, maturity level 2",
+        "checked_at": "2026-12-16",
+        "note": "Represents consent decisions and provisions; enforcement is explicitly out of scope."
+      },
+      {
+        "organization": "IHE",
+        "url": "https://profiles.ihe.net/ITI/PCF/",
+        "version": "1.1.0",
+        "maturity": "Trial Implementation",
+        "checked_at": "2026-12-16",
+        "note": "Privacy Consent on FHIR for document-sharing exchanges; not every consent use case."
       }
     ],
     "related_blocks": [
@@ -1308,7 +1402,9 @@
         "role": "normative-reference"
       }
     ],
-    "software_ids": [],
+    "software_ids": [
+      "open-integration-engine"
+    ],
     "classification": "direct-reuse",
     "upstream_variants": [
       "messaging-1.0",
@@ -1489,7 +1585,10 @@
       "additional_requirements": [
         "Selective disclosure",
         "Revocation",
-        "Offline verification"
+        "Offline verification",
+        "Credential verification is not record access",
+        "Offline status freshness limits",
+        "Accessible alternatives to QR codes"
       ]
     },
     "specifications": [
@@ -1500,6 +1599,22 @@
         "maturity": "unknown",
         "checked_at": "2026-12-04",
         "note": "Reviewed 2026-12-04: no machine-readable per-block version or maturity metadata was found (specifications repository has no tags or version manifest; current page is unversioned). Published variant paths: 1.1.0, wallet-1.0.0, wallet-1.0.0-rc, wallet-development."
+      },
+      {
+        "organization": "W3C",
+        "url": "https://www.w3.org/TR/vc-data-model-2.0/",
+        "version": "2.0",
+        "maturity": "Recommendation (15 May 2025)",
+        "checked_at": "2026-12-16",
+        "note": "Credential data model; trust registries, health governance and selective-disclosure formats are external."
+      },
+      {
+        "organization": "WHO",
+        "url": "https://smart.who.int/trust/",
+        "version": "1.7.4",
+        "maturity": "Release, with WHO demo disclaimer",
+        "checked_at": "2026-12-16",
+        "note": "Global Digital Health Certification Network trust specifications; OCC has not verified a participant implementation."
       }
     ],
     "related_blocks": [

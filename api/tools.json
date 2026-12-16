@@ -1,11 +1,11 @@
 {
   "schema_version": "1.0",
-  "snapshot": "2026-12-15",
+  "snapshot": "2026-12-16",
   "mcp_endpoint": "https://occ-mcp.mike-gifford.workers.dev/mcp",
   "server_card": "https://mgifford.github.io/occ/.well-known/mcp.json",
   "server": {
     "name": "occ-knowledge",
-    "version": "0.4.0"
+    "version": "0.5.0"
   },
   "tools": [
     {
@@ -102,6 +102,11 @@
       "name": "get_transition",
       "title": "Get transition pattern",
       "description": "Get one migration transition pattern by id, or list all patterns when no id is given. Includes definition, starting conditions, risks, accessibility and governance implications, rollback, evidence, building blocks, candidate software and references. Proposed guidance, not clinical approval."
+    },
+    {
+      "name": "get_governance",
+      "title": "Get patient-centred governance",
+      "description": "Get OCC patient-centred information-governance principles, standards assessments, authorization model, lifecycle events, revocation classes, evidence model, procurement acceptance evidence, readiness dimensions and research questions. Proposed architectural interpretation, not a consent standard, legal advice or clinical validation. Call without an id for an index; call with principle-<id>, standard-<id>, event-<id>, category-<id>, a governance research question id, or an OCC requirement id for detail."
     },
     {
       "name": "get_collection_status",

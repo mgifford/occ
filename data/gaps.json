@@ -517,6 +517,195 @@
       "why": "Clinicians often record data designed for reporting, then work around it; public-health indicators are hard to trace to clinical definitions.",
       "deliverable": "Clinical design method, clinically defined minimum data set, handover tests, national governance model and indicator reconciliation.",
       "proof": "Handover simulation and data-quality audit; indicator traceable to a clinical definition; duplicate entry measured before and after."
+    },
+    {
+      "id": "G23",
+      "name": "Cross-border continuity and identity reconciliation",
+      "priority": "First demonstrator",
+      "blocks": [
+        "lhr",
+        "registry",
+        "exchange",
+        "identity"
+      ],
+      "why": "A person who moves countries can lose access to their history, and identity reconciliation across jurisdictions is unresolved.",
+      "deliverable": "Tested federated summary and provenance pattern with synthetic cross-border records.",
+      "proof": "Two or more independent systems exchange a synthetic history, reconcile identity and denial cases are reported.",
+      "related_governance": [
+        "patient-centred-information-continuity",
+        "authorization-follows-current-circumstances"
+      ],
+      "research_question_ids": [
+        "verify-care-relationships",
+        "portability-without-single-national-architecture"
+      ]
+    },
+    {
+      "id": "G24",
+      "name": "Dynamic authorization propagation and revocation",
+      "priority": "First demonstrator",
+      "blocks": [
+        "identity",
+        "govstack-consent",
+        "exchange",
+        "offline"
+      ],
+      "why": "Permission changes across independent systems, caches, tokens, queues and disconnected devices are not reliably propagated.",
+      "deliverable": "Propagation mechanism, measured maximum delays and residual-risk report.",
+      "proof": "Independent implementations demonstrate revocation within documented bounds and report where immediate revocation is impossible.",
+      "related_governance": [
+        "continuity-is-not-authorization",
+        "degraded-mode-safety-must-be-bounded"
+      ],
+      "research_question_ids": [
+        "authorization-propagation",
+        "revocation-guarantees"
+      ]
+    },
+    {
+      "id": "G25",
+      "name": "Historical retention versus future access",
+      "priority": "First demonstrator",
+      "blocks": [
+        "lhr",
+        "identity",
+        "govstack-consent"
+      ],
+      "why": "Retention duties and changing patient permissions are often conflated, creating either unlawful deletion or indefinite access.",
+      "deliverable": "Record-category and retention/authorization matrix tested in a synthetic multi-provider scenario.",
+      "proof": "Legal review, tested denial of future access, retained historical records and audit evidence.",
+      "related_governance": [
+        "historical-retention-is-not-future-access"
+      ],
+      "research_question_ids": [
+        "retention-vs-permissions"
+      ]
+    },
+    {
+      "id": "G26",
+      "name": "Selective disclosure of summaries and credentials",
+      "priority": "First demonstrator",
+      "blocks": [
+        "exchange",
+        "lhr",
+        "govstack-wallet",
+        "terminology"
+      ],
+      "why": "Summaries and credentials can become a route to the whole record or to over-broad disclosure.",
+      "deliverable": "Minimal-disclosure profile and test fixtures for summary and credential exchange.",
+      "proof": "Over-broad request refused or reduced, minimal disclosure verified and provenance preserved.",
+      "related_governance": [
+        "portability-is-not-unrestricted-access",
+        "minimum-necessary-purpose-bound-access"
+      ],
+      "research_question_ids": [
+        "summary-selective-disclosure",
+        "immunization-credential-record-distinction"
+      ]
+    },
+    {
+      "id": "G27",
+      "name": "Delegation, guardianship and age transitions",
+      "priority": "Implementation prerequisite",
+      "blocks": [
+        "identity",
+        "govstack-consent",
+        "workspace"
+      ],
+      "why": "Caregivers and representatives need scoped access without sharing credentials, and authority changes over a lifetime.",
+      "deliverable": "Delegation authority model with scope types, transitions, review and conflict handling.",
+      "proof": "Tested guardianship, temporary incapacity, conflicting claims, age transition and revocation cases.",
+      "related_governance": [
+        "delegation-without-shared-credentials"
+      ],
+      "research_question_ids": [
+        "delegation-through-lifetime"
+      ]
+    },
+    {
+      "id": "G28",
+      "name": "Accessible and understandable permission management",
+      "priority": "Implementation prerequisite",
+      "blocks": [
+        "workspace",
+        "identity",
+        "govstack-consent"
+      ],
+      "why": "Permission controls that are hard to understand or use exclude disabled, low-literacy and non-smartphone users.",
+      "deliverable": "Plain-language, localisable, grouped permission interface and assisted route.",
+      "proof": "WCAG 2.2 AA evaluation, manual assistive-technology tests and user evaluation with disabled people.",
+      "related_governance": [
+        "permission-controls-must-be-accessible"
+      ],
+      "research_question_ids": [
+        "understandable-cross-jurisdiction",
+        "meaningful-control-without-burden"
+      ]
+    },
+    {
+      "id": "G29",
+      "name": "Offline and emergency authorization",
+      "priority": "Implementation prerequisite",
+      "blocks": [
+        "offline",
+        "identity",
+        "exchange",
+        "workflow"
+      ],
+      "why": "Outages and emergencies expose a choice between unsafe disclosure and unsafe denial of care.",
+      "deliverable": "Bounded offline and emergency-access pattern with audit and post-event review.",
+      "proof": "Fail-closed/fallback tests, expiry tests, emergency access review and documented jurisdictional limits.",
+      "related_governance": [
+        "degraded-mode-safety-must-be-bounded"
+      ],
+      "research_question_ids": [
+        "revocation-guarantees",
+        "emergency-access-accountability"
+      ]
+    },
+    {
+      "id": "G30",
+      "name": "Independent evidence for authorization interoperability",
+      "priority": "First demonstrator",
+      "blocks": [
+        "identity",
+        "govstack-consent",
+        "exchange",
+        "lhr"
+      ],
+      "why": "No proven combination of FHIR Consent, SMART, openEHR access control and external policy engines avoids inconsistent authorization decisions.",
+      "deliverable": "Traceable requirement-test-evidence register and independent interoperability report.",
+      "proof": "Two independent implementations, positive and negative tests, published failures and limitations.",
+      "related_governance": [
+        "open-standards-enable-but-do-not-guarantee-replacement",
+        "evidence-is-separated-from-aspiration"
+      ],
+      "research_question_ids": [
+        "openehr-fhir-external-authorization",
+        "authorization-procurement-evidence",
+        "authorization-propagation"
+      ]
+    },
+    {
+      "id": "G31",
+      "name": "Immunization credential and clinical record separation",
+      "priority": "Early extension",
+      "blocks": [
+        "exchange",
+        "govstack-wallet",
+        "registry",
+        "lhr"
+      ],
+      "why": "A border or school verifier may need to verify a vaccination credential without accessing the full clinical history.",
+      "deliverable": "Credential verification pattern and selective-disclosure fixtures for childhood immunization.",
+      "proof": "Credential verification with minimal disclosure, offline freshness limit and denial of full-record access.",
+      "related_governance": [
+        "portability-is-not-unrestricted-access",
+        "minimum-necessary-purpose-bound-access"
+      ],
+      "research_question_ids": [
+        "immunization-credential-record-distinction"
+      ]
     }
   ]
 }

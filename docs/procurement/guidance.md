@@ -1,6 +1,6 @@
 # Procurement and implementation guidance
 
-Status: draft, 2026-12-04. This is technical guidance for interoperable procurement. It is not legal
+Status: draft, 2026-12-16. This is technical guidance for interoperable procurement. It is not legal
 advice and does not claim compliance with any jurisdiction's procurement rules.
 
 ## Procure capabilities, not a monolith
@@ -26,6 +26,22 @@ tiers are defined in `docs/data-format.md`; a vendor claim alone is the weakest 
 | `OCC-OFFLINE-R001` reconciliation | Conflict fixtures and human resolution record | Automated test |
 | `OCC-GOVSTACK-IDENTITY-R001` authorization | Clinical role and purpose enforcement | Automated test |
 | `OCC-AI-R001` AI independence | Workflow run with AI disabled | Deployment demonstration |
+| `OCC-IDENTITY-R002` current care relationship | Decision inputs: relationship, purpose, time, jurisdiction; denial for a former provider | Automated test + manual review |
+| `OCC-IDENTITY-R003` bounded token and cache lifetime | Documented maximum lifetime; revocation test within the bound | Automated test |
+| `OCC-GOVSTACK-CONSENT-R002` revocation propagation | Cache, queue, subscription and issued-token revocation test; residual-risk note | Automated test + manual review |
+| `OCC-GOVSTACK-CONSENT-R003` delegation types | Separate scopes, expiry, conflict and age-transition tests | Manual assessment + test |
+| `OCC-LHR-R003` continuity is not authorization | Former provider denied newly created records | Automated test |
+| `OCC-LHR-R004` retention versus future access | Historical retention available, future access denied | Automated test + legal review |
+| `OCC-EXCHANGE-R003` credential verification | Vaccination credential verified without full-record access | Automated test |
+| `OCC-EXCHANGE-R004` selective disclosure | Over-broad request rejected or reduced | Automated test |
+| `OCC-EXCHANGE-R005` negative tests | Denial, expiry, revocation, wrong-patient and unavailable-service results published | Automated test + manual review |
+| `OCC-OFFLINE-R002` bounded offline authorization | Offline scope/expiry and post-event review | Automated test + manual review |
+| `OCC-WORKSPACE-R002` accessible permission management | WCAG 2.2 AA evaluation, manual keyboard and assistive-technology testing, disabled-person user evaluation | Manual assessment |
+| `OCC-AI-R002` secondary use | Clinical access does not permit training or analytics without a separate basis | Automated test + manual review |
+| `OCC-AI-R003` AI lifecycle and oversight | Model/version registry, validation, named oversight, monitoring, incident and withdrawal test | Automated test + manual review |
+| `OCC-AI-R004` AI evaluation | Disaggregated bias, multilingual and accessibility results, automation-bias scenario, workforce and environmental impact | Manual assessment |
+| `OCC-REGISTRY-R002` identity without documentation | Undocumented or displaced person receives essential care with a local identifier | Manual assessment + test |
+| `OCC-GOVSTACK-WALLET-R001` credential verification | Selective disclosure, status check, offline freshness bound; no record access | Automated test |
 
 Do not accept a catalogue listing, a logo or a self-assessment as a substitute for the evidence named.
 
@@ -90,6 +106,36 @@ Warnings to carry into evaluation:
 
 For the evidence-tier language used in this guidance, see `docs/data-format.md` and the requirements
 table above.
+
+## Patient-centred authorization acceptance evidence
+
+The acceptance evidence and negative cases for the requirements above are maintained once in
+`data/governance.json` and rendered on `adoption.html#authorization-procurement`. This guidance does not
+duplicate the requirement statements. Ask for the following as a minimum:
+
+- **Ending a care relationship:** a former provider cannot retrieve newly created information without a
+  new lawful basis; existing subscriptions are terminated or restricted; cached credentials expire
+  within the documented limit; the change is audited; legally required historical records remain
+  available to authorized custodians.
+- **Information portability:** export and exchange use specified open standards and profiles; an
+  independently implemented system consumes the result; clinical semantics, provenance and unsupported
+  fields are documented; patient-facing copies are accessible.
+- **Accessible permission management:** automated accessibility evaluation is reported separately from
+  manual keyboard and assistive-technology testing; representative disabled users are involved;
+  essential tasks work without a smartphone; barriers are documented and remediated.
+- **Institutional independence:** a supplier can be replaced without losing access to clinical
+  information or essential operations, demonstrated through documented migration procedures, export
+  and import tests, open interfaces and configuration documentation.
+
+Negative cases are not optional. A vendor demonstration that shows only successful exchange does not
+establish that inappropriate exchange is prevented. Ask for results covering expired and revoked
+authorization, wrong patient, unrelated provider, over-broad request, onward disclosure, stale token,
+terminated subscription, compromised credentials, unauthorized delegation, conflicting policy,
+unavailable policy service, offline synchronization after revocation and emergency access outside its
+permitted conditions. Where a case was not tested, require that it be stated, not omitted.
+
+The experiment in `demo/authorization/` is OCC's own synthetic fixture. It is not a supplier assessment
+and must not be submitted as proof that a bidder's product works.
 
 ## Modular transition procurement packages
 
