@@ -15,6 +15,43 @@
     "limits": "Source handles are mapped to OCC-REF identifiers. Most references were read as excerpts, not full text. The archive predates the patient-centred governance release and the bounded authorization experiment; counts are historical. The restricted consultation draft and its feedback are not included.",
     "methods": "See the research protocol, review and correction process and collaboration plan in docs/research/."
   },
+  "pending_elements": [
+    {
+      "id": "source-figures",
+      "type": "figures",
+      "description": "The source package contains seven visualisations in light and dark variants and four CSVs. None is imported. The two published papers include textual equivalents.",
+      "status": "pending-review",
+      "next_step": "Review the figures and integrate them using the existing OCC theme and asset pipeline; regenerate any counts from current data."
+    },
+    {
+      "id": "claims-review-queue",
+      "type": "claims",
+      "description": "The source package claims.csv is a material-claim review queue, not a set of verified findings. It is not published.",
+      "status": "pending-review",
+      "next_step": "A named human reviews claims, locators and dispositions before any claim is added to a working paper."
+    },
+    {
+      "id": "crosswalk-tables",
+      "type": "crosswalks",
+      "description": "Question, standards and software crosswalks were import aids, not a separate public registry. The linked questions now point to current OCC IDs.",
+      "status": "not-published-integration-aid",
+      "next_step": "Regenerate from current canonical data if a public export is requested."
+    },
+    {
+      "id": "aeo-answer-evaluation",
+      "type": "evaluation",
+      "description": "Ten AEO cases are used only as deterministic retrieval coverage tests. Answer-quality, citation and forbidden-claim scoring has not been run.",
+      "status": "retrieval-only",
+      "next_step": "Run a recorded human/model evaluation with agreement and limitations; do not treat it as clinical validation."
+    },
+    {
+      "id": "install-prompt-and-acceptance",
+      "type": "integration-guidance",
+      "description": "The package implementation prompt and acceptance notes guided integration; they are not published as OCC policy.",
+      "status": "internal-guidance",
+      "next_step": "Retain in the source archive unless a maintainer decides to publish a revised version."
+    }
+  ],
   "questions": [
     {
       "id": "OCC-RQ-E01",
@@ -1369,7 +1406,9 @@
         "description": "Digital health infrastructure is not one market or architecture."
       },
       "path": null,
-      "source_package_path": "research/01-landscape.md"
+      "source_package_path": "research/01-landscape.md",
+      "stub": true,
+      "stub_reason": "Full text has not been reviewed for publication in OCC. The title, summary, questions and provenance are retained as a planning record so the work is not lost."
     },
     {
       "id": "OCC-WP-02",
@@ -1411,7 +1450,9 @@
         "description": "A transferable health record is more than a successful data export."
       },
       "path": null,
-      "source_package_path": "research/02-clinical-information-and-process-portability.md"
+      "source_package_path": "research/02-clinical-information-and-process-portability.md",
+      "stub": true,
+      "stub_reason": "Full text has not been reviewed for publication in OCC. The title, summary, questions and provenance are retained as a planning record so the work is not lost."
     },
     {
       "id": "OCC-WP-03",
@@ -1460,7 +1501,9 @@
         "description": "Information should remain available to the patient and legitimately authorized care teams as relationships change."
       },
       "path": "docs/research/continuity-without-permanent-access.md",
-      "source_package_path": "research/03-patient-autonomy-across-institutions.md"
+      "source_package_path": "research/03-patient-autonomy-across-institutions.md",
+      "stub": false,
+      "stub_reason": null
     },
     {
       "id": "OCC-WP-04",
@@ -1507,7 +1550,9 @@
         "description": "Open standards and open licences can remove important barriers, but institutional independence requires an operational ability to maintain and replace software, access and migrate clinical information, preserve clinical and service workflows, fund ongoing support and participate in governance."
       },
       "path": null,
-      "source_package_path": "research/04-governance-and-software-independence.md"
+      "source_package_path": "research/04-governance-and-software-independence.md",
+      "stub": true,
+      "stub_reason": "Full text has not been reviewed for publication in OCC. The title, summary, questions and provenance are retained as a planning record so the work is not lost."
     },
     {
       "id": "OCC-WP-05",
@@ -1548,7 +1593,9 @@
         "description": "Accessibility and sustainability belong in architecture, procurement and assurance, not just application checklists."
       },
       "path": null,
-      "source_package_path": "research/05-accessibility-equity-and-environment.md"
+      "source_package_path": "research/05-accessibility-equity-and-environment.md",
+      "stub": true,
+      "stub_reason": "Full text has not been reviewed for publication in OCC. The title, summary, questions and provenance are retained as a planning record so the work is not lost."
     },
     {
       "id": "OCC-WP-06",
@@ -1593,7 +1640,9 @@
         "description": "Scientific progress depends on the ability to inspect, transfer, reproduce, challenge and extend evidence."
       },
       "path": "docs/research/reproducible-evidence.md",
-      "source_package_path": "research/06-scientific-reproducibility-and-open-evidence.md"
+      "source_package_path": "research/06-scientific-reproducibility-and-open-evidence.md",
+      "stub": false,
+      "stub_reason": null
     }
   ],
   "references": [

@@ -7,7 +7,9 @@ not the full research hub described in the package's `INSTALL-PROMPT.md`.
 ## 1. What was added
 
 - [`data/research-programme.json`](../../data/research-programme.json) with 20 proposed questions,
-  6 working-paper records, 53 cited contextual references and 3 methods records.
+  6 working-paper records (2 published, 4 explicit stubs), 53 cited contextual references, 3 methods
+  records and a `pending_elements` register for unincorporated figures, claims queue, crosswalks, AEO
+  answer-quality evaluation and implementation guidance.
 - [`schemas/research-programme.schema.json`](../../schemas/research-programme.schema.json).
 - [`research.html`](../../research.html): proposed questions, working-paper records, methods, source
   register, experiment/protocol link and explicit limits.
@@ -48,7 +50,9 @@ not the full research hub described in the package's `INSTALL-PROMPT.md`.
 ## 3. Deliberately not integrated yet
 
 - Four working papers (`OCC-WP-01`, `OCC-WP-02`, `OCC-WP-04`, `OCC-WP-05`) remain unpublished planning
-  records pending review. Their metadata is present so questions can point to them.
+  records pending review. They are explicit stubs with titles, summaries, linked questions and
+  provenance; their full text is not published. The other unincorporated source-package elements are
+  tracked in `pending_elements` on `research.html#source-pending`, not silently dropped.
 - The source package's seven figures and image renderer were not imported. The two published papers
   retain textual equivalents and state that the source SVGs are not yet integrated. No stale snapshot
   counts were copied onto the site as current metrics.
@@ -113,7 +117,7 @@ not the full research hub described in the package's `INSTALL-PROMPT.md`.
 | `python3 tools/check.py` | Passed; 31 HTML pages, all local targets resolve. |
 | `python3 tools/validate_catalogue.py` | Passed; research question, publication, reference, method, experiment and OCC links resolve. |
 | `local/venv/bin/python tools/validate_schemas.py` | Passed; 200 records across 17 schemas. |
-| `python3 -m unittest discover -s tests/evidence -p 'test_*.py'` | Passed; 151 tests including `test_research_programme.py`. |
+| `python3 -m unittest discover -s tests/evidence -p 'test_*.py'` | Passed; 152 tests including `test_research_programme.py`. |
 | `node workers/occ-mcp/test.mjs` | Passed; 21 tools, 19 resources; research agenda/publication checks. |
 | `node tools/mcp_card.mjs --check` | Passed; card matches source contract 0.6.0. |
 | `node tests/mcp/parity_test.mjs` | Passed; 21 tools, 19 resources, 49 calls, 8 check groups. |
@@ -129,16 +133,19 @@ manual assistive-technology testing is still required.
 
 ## 8. Deployment and live state
 
-This integration changes the MCP contract to `0.6.0` and regenerates `.well-known/mcp.json`. The
-`0.5.0` Worker is currently deployed. Before this card is published:
+This integration changes the MCP contract to `0.6.0` and regenerates `.well-known/mcp.json`. PR #137
+merged and published the card; the Worker was then deployed from `feat/research-programme` with
+workflow dispatch run 49962175552 (the first dispatch, run 49962159650, was cancelled by concurrency).
+The live check passed:
 
-1. Commit and merge the change to `main`.
-2. Deploy the Worker first (or in the same release window with the Worker finishing first). The Worker
-   fetches `data/research-programme.json` from the public site, so Pages must serve that file by the
-   first research-programme call.
-3. Run `python3 tools/check_live.py` and confirm `occ-knowledge 0.6.0 · 21 tools · 19 resources` and a
-   matching snapshot/fingerprint.
-4. Publish the regenerated card only after the Worker serves `0.6.0`.
+```text
+Worker occ-knowledge 0.6.0 · 21 tools · 19 resources · fingerprint d2ff41c68e50
+Live check passed.
+```
+
+The stub/pending-elements commit was pushed after PR #137 merged, so a follow-up change brings it to
+`main` and republishes the research data. For future releases, deploy the Worker before the card, make
+sure Pages serves the data file the Worker fetches, and run `python3 tools/check_live.py` after both.
 
 ## 9. Maintenance costs and further human review
 

@@ -173,6 +173,7 @@ const CALLS = [
   ['get-research-publication', 'get_research', { id: 'OCC-WP-03' }],
   ['get-research-reference', 'get_research', { id: 'OCC-REF-029' }],
   ['get-research-overview', 'get_research', { id: 'overview' }],
+  ['get-research-pending', 'get_research', { id: 'pending-from-source' }],
   ['search-research-agenda', 'search', { query: 'former provider denied new records', kind: 'research-agenda', limit: 5 }],
   ['get-health', 'get_health', { software_id: 'apache-kafka' }],
   ['list-dpg', 'list_dpg', { status: 'registered' }],
