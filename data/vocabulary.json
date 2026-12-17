@@ -115,7 +115,12 @@
         "FHIR",
         "HL7 FHIR",
         "interface",
-        "exchange"
+        "exchange",
+        "interchangeable",
+        "portability",
+        "portable record",
+        "record portability",
+        "openEHR and FHIR"
       ],
       "related": [
         "clinical-record",
@@ -263,6 +268,41 @@
       ],
       "related": [
         "governance"
+      ]
+    },
+    {
+      "id": "reproducibility",
+      "label": "reproducibility of research",
+      "terms": [
+        "reproducible",
+        "reproduce",
+        "reproduced",
+        "reproducibility",
+        "independent reproduction",
+        "replication",
+        "rerun",
+        "research infrastructure",
+        "research protocol"
+      ],
+      "related": [
+        "interoperability"
+      ]
+    },
+    {
+      "id": "endorsement",
+      "label": "endorsement and affiliation",
+      "terms": [
+        "endorse",
+        "endorsed",
+        "endorsement",
+        "endorsements",
+        "official initiative",
+        "partnership",
+        "affiliation",
+        "not endorsed"
+      ],
+      "related": [
+        "interoperability"
       ]
     }
   ],

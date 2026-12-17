@@ -63,7 +63,7 @@ const notes = [];
 // Cases are pinned to a snapshot. A data refresh must update them deliberately,
 // not leave expectations pointing at a corpus that no longer exists.
 const snapshot = read('api/summary.json').manifest.snapshot;
-const stalePins = [...(evalSet.health_cases || []), ...(evalSet.governance_cases || [])].filter(c => c.snapshot && c.snapshot !== snapshot);
+const stalePins = [...(evalSet.health_cases || []), ...(evalSet.governance_cases || []), ...(evalSet.research_cases || [])].filter(c => c.snapshot && c.snapshot !== snapshot);
 if (stalePins.length) {
   const pinned = [...new Set(stalePins.map(c => c.snapshot))].join(', ');
   failures.push(`${stalePins.length} health cases are pinned to snapshot ${pinned}, but the corpus is ${snapshot}. ` +
@@ -128,6 +128,7 @@ function runRetrievalCase(testCase) {
 }
 for (const testCase of evalSet.health_cases || []) runRetrievalCase(testCase);
 for (const testCase of evalSet.governance_cases || []) runRetrievalCase(testCase);
+for (const testCase of evalSet.research_cases || []) runRetrievalCase(testCase);
 
 // --- Corpus evidence invariants --------------------------------------------
 const quality = evalSet.evidence_quality || {};
@@ -227,6 +228,6 @@ if (failures.length) {
   process.exit(1);
 }
 if (VERBOSE) for (const note of notes) console.log('  ' + note);
-console.log(`Layered evaluation: ${(evalSet.health_cases || []).length} health cases, ${(evalSet.governance_cases || []).length} governance cases, ` +
+console.log(`Layered evaluation: ${(evalSet.health_cases || []).length} health cases, ${(evalSet.governance_cases || []).length} governance cases, ${(evalSet.research_cases || []).length} research cases, ` +
   `${data.research.length} research records with limits, ${data.health.length} health records, ` +
   `collection status consistent.`);

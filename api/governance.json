@@ -626,6 +626,7 @@
       "title": "HL7 FHIR R5 Consent resource",
       "url": "assurance.html#standard-fhir-consent",
       "fields": {
+        "aliases": "consent policy consent policies privacy consent consent directive",
         "intended_purpose": "Record a patient's or representative's consent decisions and machine-readable provisions for healthcare privacy, treatment and research uses.",
         "specification_status": "FHIR R5 (5.0.0) is the current published version; Consent is Trial Use, maturity level 2. R4 and earlier versions remain in use.",
         "version_checked": "FHIR v5.0.0 (R5), Consent; checked 2026-12-16",
@@ -774,6 +775,7 @@
       "title": "IHE Privacy Consent on FHIR (PCF) v1.1.0",
       "url": "assurance.html#standard-ihe-pcf",
       "fields": {
+        "aliases": "privacy consent policies consent policy access consent",
         "intended_purpose": "Support patient privacy consents and access control where a FHIR API accesses document-sharing health information exchanges.",
         "specification_status": "v1.1.0, Trial Implementation, based on FHIR R4, published 2024-02-23.",
         "version_checked": "IHE ITI PCF v1.1.0; checked 2026-12-16",
@@ -926,6 +928,7 @@
       "title": "W3C ODRL Information Model 2.2",
       "url": "assurance.html#standard-odrl-2-2",
       "fields": {
+        "aliases": "policy expression permissions prohibitions obligations",
         "intended_purpose": "Express permissions, prohibitions, obligations and constraints about the use of content and services.",
         "specification_status": "W3C Recommendation, 15 February 2018.",
         "version_checked": "ODRL 2.2 Recommendation; checked 2026-12-16",
@@ -1119,6 +1122,7 @@
       "title": "GovStack Consent building block specification",
       "url": "assurance.html#standard-govstack-consent",
       "fields": {
+        "aliases": "consent policy consent policies consent management",
         "intended_purpose": "Record, evaluate and enforce consent decisions for sharing personal information.",
         "specification_status": "Version and maturity were not verified; the public specification is unversioned at the checked path and variants are published as paths.",
         "version_checked": "GovStack Consent public page; checked 2026-12-16 (no version asserted)",

@@ -2424,6 +2424,11 @@
       "No deployment, identity provider, FHIR server or clinical validation.",
       "Negative cases may be simulated as unresolved where the fixture cannot represent them; the report states which."
     ],
-    "production_readiness": "not_assessed"
+    "production_readiness": "not_assessed",
+    "protocol_id": "OCC-AUTH-01",
+    "research_question_ids": [
+      "OCC-RQ-P01"
+    ],
+    "research_programme_note": "This bounded synthetic experiment partially exercises the proposed OCC-AUTH-01 protocol and research question OCC-RQ-P01. It is not a completed study or a generalisable result."
   }
 }

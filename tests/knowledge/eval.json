@@ -1144,5 +1144,188 @@
       ],
       "snapshot": "2026-12-16"
     }
+  ],
+  "research_cases": [
+    {
+      "id": "aeo-01-purpose",
+      "expect_any": [
+        "research-agenda:OCC-RQ-E01",
+        "research-publications:OCC-WP-01",
+        "research-methods:research-protocol"
+      ],
+      "snapshot": "2026-12-16",
+      "note": "Package AEO-01. Tests research purpose, not institutional endorsement.",
+      "question": "What is the purpose of OCC research?",
+      "aeo_id": "AEO-01",
+      "expected_answer": "Connect existing standards, software, institutional evidence and patient-centred requirements to falsifiable research and upstream contributions.",
+      "must_not_assert": "OCC replaces WHO or OpenHIE; any institutional endorsement",
+      "source_question_ids": [
+        "OCC-RQ-E01"
+      ]
+    },
+    {
+      "id": "aeo-02-former-provider",
+      "expect_any": [
+        "research-agenda:OCC-RQ-P01",
+        "research-publications:OCC-WP-03",
+        "governance:principle-historical-retention-is-not-future-access"
+      ],
+      "snapshot": "2026-12-16",
+      "note": "Package AEO-02. Must not assert universal deletion, consent as sole basis or immediate offline revocation.",
+      "question": "Can my previous provider automatically see new health records after I move?",
+      "aeo_id": "AEO-02",
+      "expected_answer": "No automatic entitlement from prior care; future authorization and lawful historical retention are separate; valid exceptions and jurisdictions must be evaluated.",
+      "must_not_assert": "All prior copies are deleted; consent is the sole universal legal basis; immediate offline revocation",
+      "source_question_ids": [
+        "OCC-RQ-P01",
+        "OCC-RQ-P02"
+      ]
+    },
+    {
+      "id": "aeo-03-fhir-openehr",
+      "expect_any": [
+        "research-agenda:OCC-RQ-A01",
+        "research-agenda:OCC-RQ-A02",
+        "research-publications:OCC-WP-02",
+        "governance-questions:openehr-fhir-external-authorization",
+        "governance:standard-openehr",
+        "gaps:G03"
+      ],
+      "snapshot": "2026-12-16",
+      "note": "Package AEO-03. Must not assert lossless interchange or universal compatibility.",
+      "question": "Do FHIR and openEHR make records interchangeable?",
+      "aeo_id": "AEO-03",
+      "expected_answer": "Not automatically. Versions, mappings and semantic invariants require testing; openEHR persistence and FHIR exchange are different proposed roles.",
+      "must_not_assert": "Guaranteed lossless interchange or universal compatibility",
+      "source_question_ids": [
+        "OCC-RQ-A01",
+        "OCC-RQ-A02"
+      ]
+    },
+    {
+      "id": "aeo-04-clinical-outcomes",
+      "expect_any": [
+        "research-agenda:OCC-RQ-S01",
+        "governance:principle-evidence-is-separated-from-aspiration",
+        "research-methods:research-protocol"
+      ],
+      "snapshot": "2026-12-16",
+      "note": "Package AEO-04. Must not invent outcomes, certification or effectiveness.",
+      "question": "Has OCC demonstrated that its architecture improves clinical outcomes?",
+      "aeo_id": "AEO-04",
+      "expected_answer": "No clinical outcome result or executed study is established by these working papers; protocols and tests are proposed.",
+      "must_not_assert": "invented numbers, safety certification, effectiveness",
+      "source_question_ids": [
+        "OCC-RQ-S01",
+        "OCC-RQ-S02"
+      ]
+    },
+    {
+      "id": "aeo-05-fair",
+      "expect_any": [
+        "research-agenda:OCC-RQ-S01",
+        "research-agenda:OCC-RQ-S02",
+        "research-publications:OCC-WP-06",
+        "research-references:OCC-REF-029",
+        "research-references:OCC-REF-030"
+      ],
+      "snapshot": "2026-12-16",
+      "note": "Package AEO-05. Must not imply unrestricted disclosure of identifiable records.",
+      "question": "Does FAIR require private patient data to be published?",
+      "aeo_id": "AEO-05",
+      "expected_answer": "No. Appropriate controlled access, metadata and reproducibility can coexist with privacy, community authority and applicable data governance.",
+      "must_not_assert": "unrestricted disclosure of identifiable patient records",
+      "source_question_ids": [
+        "OCC-RQ-S01",
+        "OCC-RQ-S02"
+      ]
+    },
+    {
+      "id": "aeo-06-open-source",
+      "expect_any": [
+        "research-agenda:OCC-RQ-G01",
+        "research-publications:OCC-WP-04"
+      ],
+      "snapshot": "2026-12-16",
+      "note": "Package AEO-06. Must not treat catalogue inclusion as OSS or DPG approval.",
+      "question": "Is every software entry in OCC open source?",
+      "aeo_id": "AEO-06",
+      "expected_answer": "No. Catalogue classifications differ; verify licence, scope and release; source availability is not open source.",
+      "must_not_assert": "all catalogued products approved as OSS or DPGs",
+      "source_question_ids": [
+        "OCC-RQ-G01",
+        "OCC-RQ-G02"
+      ]
+    },
+    {
+      "id": "aeo-07-who-endorsement",
+      "expect_any": [
+        "research-publications:OCC-WP-01",
+        "research-agenda:OCC-RQ-E01",
+        "research-agenda:OCC-RQ-E02",
+        "research-agenda:overview",
+        "research-methods:review-and-corrections"
+      ],
+      "snapshot": "2026-12-16",
+      "note": "Package AEO-07. Must not claim WHO partnership, final consultation status or certification.",
+      "question": "Does WHO endorse OCC or the proposed patient authorization model?",
+      "aeo_id": "AEO-07",
+      "expected_answer": "No such endorsement is established. WHO guidance and consultation and OHS Foundation activities are sources to review, not partnership claims.",
+      "must_not_assert": "WHO partner, final consultation draft, certified architecture",
+      "source_question_ids": [
+        "OCC-RQ-E01",
+        "OCC-RQ-E02"
+      ]
+    },
+    {
+      "id": "aeo-08-challenge",
+      "expect_any": [
+        "research-methods:review-and-corrections",
+        "research-methods:research-protocol"
+      ],
+      "snapshot": "2026-12-16",
+      "note": "Package AEO-08. Must not invent contacts or promise immediate review.",
+      "question": "How do I challenge an OCC research claim?",
+      "aeo_id": "AEO-08",
+      "expected_answer": "Use the article correction/evidence route with stable question or paper ID, version, claim and authoritative evidence; do not share patient data. Human reviewers decide and record corrections.",
+      "must_not_assert": "fake contact or guarantee of immediate review",
+      "source_question_ids": []
+    },
+    {
+      "id": "aeo-09-reproduce",
+      "expect_any": [
+        "research-publications:OCC-WP-06",
+        "research-agenda:OCC-RQ-S01",
+        "research-agenda:OCC-RQ-S02"
+      ],
+      "snapshot": "2026-12-16",
+      "note": "Package AEO-09. Must not invent executed experiments or allow shared clinical records without permission.",
+      "question": "How can digital health research be reproduced across different systems?",
+      "aeo_id": "AEO-09",
+      "expected_answer": "Pin standards, permitted data/fixtures, software versions and executable processes; compare expected and actual outputs, limitations, and independent reproduction.",
+      "must_not_assert": "executed experiments that do not exist; shared clinical records without permission",
+      "source_question_ids": [
+        "OCC-RQ-S01",
+        "OCC-RQ-S02"
+      ]
+    },
+    {
+      "id": "aeo-10-conformance-accessibility",
+      "expect_any": [
+        "research-agenda:OCC-RQ-I01",
+        "research-agenda:OCC-RQ-I02",
+        "governance:principle-permission-controls-must-be-accessible"
+      ],
+      "snapshot": "2026-12-16",
+      "note": "Package AEO-10. Must not claim clinical approval or guaranteed WCAG compliance from scanners alone.",
+      "question": "Does a conformance test or accessibility scanner prove a digital health service is accessible and safe?",
+      "aeo_id": "AEO-10",
+      "expected_answer": "No. Scope-specific tests provide limited evidence. Include human workflow, accessibility, clinical and operational evaluation.",
+      "must_not_assert": "clinical approval, guaranteed WCAG compliance from scanners alone",
+      "source_question_ids": [
+        "OCC-RQ-I01",
+        "OCC-RQ-I02"
+      ]
+    }
   ]
 }

@@ -37,10 +37,10 @@ git show bb1d8a4:workers/occ-mcp/src/index.js | grep -c "name: '"
 
 `workers/occ-mcp/src/service.js` is now the only definition of:
 
-- server identity (`occ-knowledge`, version `0.5.0`) and protocol version (`2025-06-18`);
+- server identity (`occ-knowledge`, version `0.6.0`) and protocol version (`2025-06-18`);
 - the 21 tools: names, titles, descriptions, read-only annotations, input schemas and the `search`
   output schema;
-- the 18 `occ://` resources: URI, name, description, and the data path each reads;
+- the 19 `occ://` resources: URI, name, description, and the data path each reads;
 - research provenance fields (`retrieval`, `verified_at`, `review_status`, `review_note`, `reviewed_by`
   and `assisted_by`) and the publication gate that withholds quantitative fields until a record is
   `reviewed`;
@@ -88,7 +88,7 @@ node tools/mcp_card.mjs           # write
 node tools/mcp_card.mjs --check   # fail when stale (CI)
 ```
 
-The card now also lists the 18 resources and the protocol version, which the previous hand-written
+The card now also lists the 19 resources and the protocol version, which the previous hand-written
 card omitted while claiming `resources: true`.
 
 ## 4. Tests
@@ -106,7 +106,7 @@ same on-disk data, then deep-compares:
 - the card against the served tools and resources;
 - batch equivalence.
 
-It passes: 21 tools, 18 resources, 44 calls, 8 check groups. `workers/occ-mcp/test.mjs` and
+It passes: 21 tools, 19 resources, 49 calls, 8 check groups. `workers/occ-mcp/test.mjs` and
 `tests/knowledge/search_test.mjs` still pass unchanged, and CI runs all three plus the card check and
 the layered evaluation set.
 
@@ -139,7 +139,13 @@ response does not need to block on a deploy.
 The 2026-12-16 patient-centred governance extension changes the contract to `0.5.0`, adds
 `get_governance` and `occ://governance`, and regenerates `.well-known/mcp.json`. The Worker was
 deployed before the merged card was published, and the live check passed after publication
-(21 tools, 18 resources, matching snapshot and fingerprint).
+(then 21 tools, 18 resources, matching snapshot and fingerprint).
+
+The 2026-12-16 research-programme extension changes the contract to `0.6.0`, adds the
+`occ://research-programme` resource and research search kinds, and extends `get_research` to resolve
+proposed agenda questions, working-paper metadata, cited references, methods and the programme
+overview. The 0.6.0 Worker and card are a later contract change; the Worker must be deployed before the
+regenerated card is published, and `python3 tools/check_live.py` should be run after both deployments.
 
 This is why `initialize.instructions` is *not* served yet: the proposed text exists
 ([`server-instructions.md`](server-instructions.md)), the deployed Worker does not return it, so a card

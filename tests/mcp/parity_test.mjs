@@ -128,7 +128,7 @@ const remoteResources = await workerRpc({ jsonrpc: '2.0', id: 3, method: 'resour
 
 record('resources/list', async () => {
   await sameValue('resources/list', localResources.result, remoteResources.json.result);
-  assert.equal(localResources.result.resources.length, 18, 'expected 18 resources');
+  assert.equal(localResources.result.resources.length, 19, 'expected 19 resources');
 });
 
 record('resources/read', async () => {
@@ -169,6 +169,11 @@ const CALLS = [
   ['list-requirements-all', 'list_requirements', {}],
   ['list-gaps', 'list_gaps', { priority: 'high' }],
   ['get-research', 'get_research', { id: 'treatment-burden' }],
+  ['get-research-agenda', 'get_research', { id: 'OCC-RQ-P01' }],
+  ['get-research-publication', 'get_research', { id: 'OCC-WP-03' }],
+  ['get-research-reference', 'get_research', { id: 'OCC-REF-029' }],
+  ['get-research-overview', 'get_research', { id: 'overview' }],
+  ['search-research-agenda', 'search', { query: 'former provider denied new records', kind: 'research-agenda', limit: 5 }],
   ['get-health', 'get_health', { software_id: 'apache-kafka' }],
   ['list-dpg', 'list_dpg', { status: 'registered' }],
   ['technical-profile', 'get_technical_profile', { software_id: 'apache-kafka' }],

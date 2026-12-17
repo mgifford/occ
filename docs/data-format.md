@@ -14,11 +14,12 @@ The catalogue is a set of canonical JSON records plus generated views. It is des
 | `data/gaps.json` | Prioritized gaps, referencing block identifiers and, where relevant, software identifiers. G01–G11 optionally carry a `migration` extension. G23–G31 record governance gaps and link `related_governance` principle identifiers and `research_question_ids` in `data/governance.json`. |
 | `data/transitions.json` | Canonical transition principles, pattern library, planner rules, migration assurance dimensions, procurement packages, readiness dimensions and research questions. |
 | `data/governance.json` | Patient-centred governance principles, information categories, dynamic authorization model, lifecycle events, revocation classes, standards assessments, evidence model, procurement acceptance evidence, readiness dimensions and research questions. Proposed interpretation, not a consent standard or legal advice. |
+| `data/research-programme.json` | Proposed research agenda questions, working-paper metadata, cited contextual references and methods, reconciled from the 2026-12-16 research package. Research questions and bibliographic leads, not a results register or parallel evidence catalogue. |
 | `data/scenarios.json` | Generated sandbox data: replacement scenarios and the transition planner's options, patterns and deterministic rules. |
 | `data/catalogue.json` | **Generated** consolidated export. Do not edit. |
 | `data/legacy/catalogue-0.3.0.json` | Frozen input used by `tools/migrate_catalogue.py`. |
 
-Schemas: [`schemas/block.schema.json`](../schemas/block.schema.json), [`schemas/software.schema.json`](../schemas/software.schema.json), [`schemas/assessment.schema.json`](../schemas/assessment.schema.json), [`schemas/software-repositories.schema.json`](../schemas/software-repositories.schema.json), [`schemas/transition.schema.json`](../schemas/transition.schema.json), [`schemas/transition-plan.schema.json`](../schemas/transition-plan.schema.json), [`schemas/migration-evidence.schema.json`](../schemas/migration-evidence.schema.json), [`schemas/governance.schema.json`](../schemas/governance.schema.json), [`schemas/authorization-evidence.schema.json`](../schemas/authorization-evidence.schema.json).
+Schemas: [`schemas/block.schema.json`](../schemas/block.schema.json), [`schemas/software.schema.json`](../schemas/software.schema.json), [`schemas/assessment.schema.json`](../schemas/assessment.schema.json), [`schemas/software-repositories.schema.json`](../schemas/software-repositories.schema.json), [`schemas/transition.schema.json`](../schemas/transition.schema.json), [`schemas/transition-plan.schema.json`](../schemas/transition-plan.schema.json), [`schemas/migration-evidence.schema.json`](../schemas/migration-evidence.schema.json), [`schemas/governance.schema.json`](../schemas/governance.schema.json), [`schemas/authorization-evidence.schema.json`](../schemas/authorization-evidence.schema.json), [`schemas/research-programme.schema.json`](../schemas/research-programme.schema.json).
 
 ## Identifiers
 
@@ -201,6 +202,31 @@ Boundaries:
 Requirement identifiers added for this work are listed in `data/requirements.json` and mapped to
 acceptance evidence in `data/governance.json#procurement_acceptance`. Requirements are not restated in
 the acceptance evidence.
+
+## Research programme
+
+`data/research-programme.json` holds the research programme's four distinct objects:
+
+- research agenda questions (`OCC-RQ-*`) with hypothesis or tension, method, measure/disconfirm criteria,
+  existing OCC links, working-paper links and reference links;
+- working-paper metadata (`OCC-WP-*`) with proposed status, provenance and publication state. Two
+  papers are published as Markdown under `docs/research/`; the other records are planning metadata;
+- cited contextual references (`OCC-REF-001`–`OCC-REF-053`), retaining the archive handles `S01`–`S53`,
+  retrieval status and limits, and linking existing empirical research records where they match;
+- research methods records pointing to the proposed protocol, review/correction process and
+  collaboration plan.
+
+It is not a second empirical evidence register: `data/research.json` remains the one-source empirical
+research collection. Sources are referenced, not duplicated. The archive snapshot was reconciled with
+current OCC in `docs/research/research-package-reconciliation.md`. The programme was authored with AI
+assistance; authors and reviewers are deliberately unassigned until a named human accepts responsibility.
+Publication metadata states what is published and does not imply peer review, clinical validation or
+institutional endorsement. The source figures are not integrated; the published papers include textual
+equivalents and the records preserve the figure names.
+
+Research agenda questions and publications are exposed through the knowledge index, the read-only MCP
+service and `api/research-programme.json`. MCP `get_research` accepts empirical research IDs plus
+`OCC-RQ-*`, `OCC-WP-*`, `OCC-REF-*`, method IDs and `overview`.
 
 ## Synthetic authorization evidence
 

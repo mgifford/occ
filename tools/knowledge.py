@@ -58,6 +58,10 @@ def url_for(collection, key):
         'migration-questions': 'gaps.html#rq-' + key,
         'governance': 'architecture.html',
         'governance-questions': 'gaps.html#grq-' + key,
+        'research-agenda': 'research.html#rq-' + key,
+        'research-publications': 'research.html#paper-' + key,
+        'research-references': 'research.html#ref-' + key,
+        'research-methods': 'research.html#research-methods',
         'organizations': 'organizations.html#' + key,
     }.get(collection, 'index.html')
 
@@ -225,7 +229,14 @@ def build_documents():
         d['url'] = 'architecture.html#event-' + ev['id']
         docs.append(d)
     for st in governance['standards']:
+        aliases = {
+            'fhir-consent': 'consent policy consent policies privacy consent consent directive',
+            'ihe-pcf': 'privacy consent policies consent policy access consent',
+            'govstack-consent': 'consent policy consent policies consent management',
+            'odrl-2-2': 'policy expression permissions prohibitions obligations',
+        }.get(st['id'])
         d = doc('governance', 'standard-' + st['id'], st['name'], {
+            'aliases': aliases,
             'intended_purpose': st.get('intended_purpose'), 'specification_status': st.get('specification_status'),
             'version_checked': st.get('version_checked'), 'implementation_maturity': st.get('implementation_maturity'),
             'governance_model': st.get('governance_model'), 'licensing': st.get('licensing'),
@@ -296,6 +307,63 @@ def build_documents():
             'limitations': rq.get('limitations'), 'gap_ids': rq.get('gap_ids'),
             'upstream_projects': rq.get('upstream_projects'),
         }, status='open-research-question'))
+    programme = load('research-programme.json')
+    overview = programme.get('overview') or {}
+    if overview:
+        d = doc('research-agenda', 'overview', overview.get('title') or 'Research programme overview', {
+            'summary': overview.get('summary'), 'independence': overview.get('independence'),
+            'limits': overview.get('limits'), 'methods': overview.get('methods'),
+        }, status='proposed', research_type='overview')
+        d['url'] = 'research.html#research-overview'
+        docs.append(d)
+    programme_questions = {q['id']: q for q in programme.get('questions', [])}
+    programme_publications = {pub['id']: pub for pub in programme.get('publications', [])}
+    for q in programme.get('questions', []):
+        pub_text = ' '.join(
+            programme_publications[pid]['title'] + ' ' + programme_publications[pid].get('summary', '')
+            for pid in q.get('working_paper_ids', []) if pid in programme_publications)
+        docs.append(doc('research-agenda', q['id'], q['question'], {
+            'related_publications': pub_text,
+            'theme': q.get('theme'), 'priority': q.get('priority'), 'question': q.get('question'),
+            'hypothesis_or_tension': q.get('hypothesis_or_tension'), 'method': q.get('method'),
+            'measure_and_disconfirm': q.get('measure_and_disconfirm'),
+            'blocks': q.get('blocks'), 'gaps': q.get('gaps'), 'requirements': q.get('requirements'),
+            'migration_questions': q.get('migration_questions'),
+            'governance_questions': q.get('governance_questions'), 'journeys': q.get('journeys'),
+            'software': q.get('software'), 'working_paper_ids': q.get('working_paper_ids'),
+            'experiment_ids': q.get('experiment_ids'), 'protocol_ids': q.get('protocol_ids'),
+            'reference_ids': q.get('reference_ids'),
+            'standard_reference_ids': q.get('standard_reference_ids'),
+            'collaboration': q.get('collaboration'), 'version': q.get('version'),
+            'review_status': q.get('review_status'), 'reviewed_by': q.get('reviewed_by'),
+        }, status=q.get('status'), review_status=q.get('review_status')))
+    for pub in programme.get('publications', []):
+        question_text = ' '.join(
+            programme_questions[qid]['question'] + ' ' + (programme_questions[qid].get('method') or '') + ' ' + (programme_questions[qid].get('measure_and_disconfirm') or '')
+            for qid in pub.get('question_ids', []) if qid in programme_questions)
+        docs.append(doc('research-publications', pub['id'], pub['title'], {
+            'summary': pub.get('summary'), 'related_questions': question_text,
+            'publication_status': pub.get('publication_status'),
+            'status': pub.get('status'), 'version': pub.get('version'),
+            'draft_date': pub.get('draft_date'), 'path': pub.get('path'),
+            'authors': pub.get('authors'), 'reviewed_by': pub.get('reviewed_by'),
+            'assisted_by': pub.get('assisted_by'), 'question_ids': pub.get('question_ids'),
+            'reference_ids': pub.get('reference_ids'), 'figures': pub.get('figures'),
+            'source_package_path': pub.get('source_package_path'),
+        }, status=pub.get('publication_status'), version=pub.get('version'),
+           review_status=pub.get('status'), published=pub.get('publication_status') == 'published'))
+    for ref in programme.get('references', []):
+        docs.append(doc('research-references', ref['id'], ref['title'], {
+            'archive_id': ref.get('archive_id'), 'issuer': ref.get('issuer'),
+            'url': ref.get('url'), 'type': ref.get('type'), 'access': ref.get('access'),
+            'claim_scope': ref.get('claim_scope'), 'limitation': ref.get('limitation'),
+            'observed_date': ref.get('observed_date'), 'review_status': ref.get('review_status'),
+            'existing_research_id': ref.get('existing_research_id'),
+        }, status='proposed', archive_id=ref.get('archive_id')))
+    for method in programme.get('methods', []):
+        docs.append(doc('research-methods', method['id'], method['title'], {
+            'summary': method.get('summary'), 'path': method.get('path'),
+        }, status='proposed'))
     return docs
 
 def add_edge(edges, by_id, source, target, kind, basis='explicit', field=None):
@@ -324,6 +392,18 @@ def add_edge(edges, by_id, source, target, kind, basis='explicit', field=None):
         'principle.supported_by_oln': 'oln.supports_principle',
         'question.investigates_software': 'software.researched_by_question',
         'governance.documents_requirement': 'requirement.documented_by_governance',
+        'agenda.uses_block': 'block.used_by_agenda',
+        'agenda.addresses_gap': 'gap.researched_by_agenda',
+        'agenda.informs_requirement': 'requirement.researched_by_agenda',
+        'agenda.links_migration_question': 'migration-question.related_agenda',
+        'agenda.links_governance_question': 'governance-question.related_agenda',
+        'agenda.links_journey': 'journey.related_agenda',
+        'agenda.investigates_software': 'software.researched_by_agenda',
+        'agenda.has_working_paper': 'publication.studies_question',
+        'agenda.cites_reference': 'reference.cited_by_agenda',
+        'agenda.uses_experiment': 'experiment.researched_by_agenda',
+        'publication.cites_reference': 'reference.cited_by_publication',
+        'reference.describes_research': 'research.described_by_reference',
         'software.originated_by': 'organization.originates',
         'software.maintained_by': 'organization.maintains',
         'software.governed_by': 'organization.governs',
@@ -539,6 +619,38 @@ def build_relationships(docs):
         for sid in rq.get('upstream_projects', []):
             if not add_edge(edges, by_id, qid, f'software:{sid}', 'question.investigates_software'):
                 missing.add(f'software:{sid}')
+    # Research programme agenda, working-paper metadata and cited references.
+    programme = load('research-programme.json')
+    for q in programme.get('questions', []):
+        qid = f"research-agenda:{q['id']}"
+        for bid in q.get('blocks', []):
+            if not add_edge(edges, by_id, qid, f'blocks:{bid}', 'agenda.uses_block'): missing.add(f'blocks:{bid}')
+        for gid in q.get('gaps', []):
+            if not add_edge(edges, by_id, qid, f'gaps:{gid}', 'agenda.addresses_gap'): missing.add(f'gaps:{gid}')
+        for rid in q.get('requirements', []):
+            if not add_edge(edges, by_id, qid, f'requirements:{rid}', 'agenda.informs_requirement'): missing.add(f'requirements:{rid}')
+        for rid in q.get('migration_questions', []):
+            if not add_edge(edges, by_id, qid, f'migration-questions:{rid}', 'agenda.links_migration_question'): missing.add(f'migration-questions:{rid}')
+        for rid in q.get('governance_questions', []):
+            if not add_edge(edges, by_id, qid, f'governance-questions:{rid}', 'agenda.links_governance_question'): missing.add(f'governance-questions:{rid}')
+        for jid in q.get('journeys', []):
+            if not add_edge(edges, by_id, qid, f'journeys:{jid}', 'agenda.links_journey'): missing.add(f'journeys:{jid}')
+        for sid in q.get('software', []):
+            if not add_edge(edges, by_id, qid, f'software:{sid}', 'agenda.investigates_software'): missing.add(f'software:{sid}')
+        for pid in q.get('working_paper_ids', []):
+            if not add_edge(edges, by_id, qid, f'research-publications:{pid}', 'agenda.has_working_paper'): missing.add(f'research-publications:{pid}')
+        for rid in q.get('reference_ids', []):
+            if not add_edge(edges, by_id, qid, f'research-references:{rid}', 'agenda.cites_reference'): missing.add(f'research-references:{rid}')
+        for eid in q.get('experiment_ids', []):
+            if not add_edge(edges, by_id, qid, 'governance:experiment', 'agenda.uses_experiment'): missing.add('governance:experiment')
+    for pub in programme.get('publications', []):
+        pid = f"research-publications:{pub['id']}"
+        for rid in pub.get('reference_ids', []):
+            if not add_edge(edges, by_id, pid, f'research-references:{rid}', 'publication.cites_reference'): missing.add(f'research-references:{rid}')
+    for ref in programme.get('references', []):
+        if ref.get('existing_research_id'):
+            if not add_edge(edges, by_id, f"research-references:{ref['id']}", f"research:{ref['existing_research_id']}", 'reference.describes_research'):
+                missing.add(f"research:{ref['existing_research_id']}")
     # Deduplicate edges deterministically.
     unique = {tuple(sorted((e['from'], e['to'], e['type'], e['basis'], e.get('source_field', '')))): e for e in edges}
     edges = sorted(unique.values(), key=lambda e: (e['from'], e['type'], e['to']))
@@ -599,7 +711,7 @@ def build_knowledge():
                            'data/requirements.json', 'data/gaps.json', 'data/software.json',
                            'data/software-health.json', 'data/dpg-status.json', 'data/ohs-status.json',
                            'data/assessments.json', 'data/vocabulary.json', 'data/transitions.json',
-                           'data/governance.json', 'data/organizations.json'],
+                           'data/governance.json', 'data/research-programme.json', 'data/organizations.json'],
         'counts': counts,
         'relationships': len(edges),
         'review_status': review,
@@ -641,6 +753,12 @@ def build_knowledge():
         'collection': 'governance',
         'note': 'Proposed patient-centred information governance. Not a normative consent standard, legal advice or clinical validation.',
         'items': [d for d in docs if d['collection'] in ('governance', 'governance-questions')]},
+        indent=2, ensure_ascii=False) + '\n')
+    (API / 'research-programme.json').write_text(json.dumps({
+        'schema_version': SCHEMA, 'snapshot': manifest['snapshot'],
+        'collection': 'research-programme',
+        'note': 'Proposed research agenda, working-paper metadata, cited references and methods. Not a results register, systematic review, clinical guidance or legal opinion.',
+        'items': [d for d in docs if d['collection'] in ('research-agenda', 'research-publications', 'research-references', 'research-methods')]},
         indent=2, ensure_ascii=False) + '\n')
     (API / 'organizations.json').write_text(json.dumps({
         'schema_version': SCHEMA, 'snapshot': manifest['snapshot'],
@@ -790,6 +908,8 @@ def build_knowledge():
         ('/api/gaps.json', 'Gap register'),
         ('/api/transitions.json', 'Transition patterns and migration research questions'),
         ('/api/governance.json', 'Patient-centred governance principles, standards assessments, lifecycle events and research questions'),
+        ('/api/research-programme.json', 'Proposed research agenda, working-paper metadata, cited references and methods'),
+        ('/data/research-programme.json', 'Canonical research programme data: 20 questions, 6 publication records, 53 contextual references and 3 methods documents'),
         ('/api/organizations.json', 'Organizations associated with software records'),
         ('/api/related.json', 'Knowledge graph nodes and typed edges'),
         ('/api/software.json', 'Software records and evidence-backed capabilities'),
