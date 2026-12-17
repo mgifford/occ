@@ -144,8 +144,9 @@ deployed before the merged card was published, and the live check passed after p
 The 2026-12-16 research-programme extension changes the contract to `0.6.0`, adds the
 `occ://research-programme` resource and research search kinds, and extends `get_research` to resolve
 proposed agenda questions, working-paper metadata, cited references, methods and the programme
-overview. The 0.6.0 Worker and card are a later contract change; the Worker must be deployed before the
-regenerated card is published, and `python3 tools/check_live.py` should be run after both deployments.
+overview. The 0.6.0 Worker was deployed and the live check passed after card publication (21 tools, 19
+resources). For future releases, deploy the Worker before the card and run `python3 tools/check_live.py`
+after both deployments.
 
 This is why `initialize.instructions` is *not* served yet: the proposed text exists
 ([`server-instructions.md`](server-instructions.md)), the deployed Worker does not return it, so a card

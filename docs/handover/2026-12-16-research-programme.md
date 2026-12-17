@@ -133,16 +133,19 @@ manual assistive-technology testing is still required.
 
 ## 8. Deployment and live state
 
-This integration changes the MCP contract to `0.6.0` and regenerates `.well-known/mcp.json`. The
-`0.5.0` Worker is currently deployed. Before this card is published:
+This integration changes the MCP contract to `0.6.0` and regenerates `.well-known/mcp.json`. PR #137
+merged and published the card; the Worker was then deployed from `feat/research-programme` with
+workflow dispatch run 49962175552 (the first dispatch, run 49962159650, was cancelled by concurrency).
+The live check passed:
 
-1. Commit and merge the change to `main`.
-2. Deploy the Worker first (or in the same release window with the Worker finishing first). The Worker
-   fetches `data/research-programme.json` from the public site, so Pages must serve that file by the
-   first research-programme call.
-3. Run `python3 tools/check_live.py` and confirm `occ-knowledge 0.6.0 · 21 tools · 19 resources` and a
-   matching snapshot/fingerprint.
-4. Publish the regenerated card only after the Worker serves `0.6.0`.
+```text
+Worker occ-knowledge 0.6.0 · 21 tools · 19 resources · fingerprint d2ff41c68e50
+Live check passed.
+```
+
+The stub/pending-elements commit was pushed after PR #137 merged, so a follow-up change brings it to
+`main` and republishes the research data. For future releases, deploy the Worker before the card, make
+sure Pages serves the data file the Worker fetches, and run `python3 tools/check_live.py` after both.
 
 ## 9. Maintenance costs and further human review
 

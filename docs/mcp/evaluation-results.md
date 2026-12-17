@@ -357,6 +357,5 @@ source package are not integrated in this change.
 
 Backward compatibility: existing tool names, resource URIs and result shapes were preserved. The
 `search` kind enum gained research collection values, one resource was added and `get_research` now
-resolves additional ids. The discovery card and server version changed to 0.6.0, so the Worker must be
-deployed before the regenerated card is published. The live deployment was not checked in this
-change.
+resolves additional ids. The discovery card and server version changed to 0.6.0. The Worker was
+deployed and the live check passed after card publication (Worker 0.6.0, 21 tools, 19 resources).
