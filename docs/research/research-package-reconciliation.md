@@ -49,7 +49,11 @@ current OCC. It is an integration record, not a research result.
 ## Deliberately not integrated yet
 
 - Working papers `OCC-WP-01`, `OCC-WP-02`, `OCC-WP-04` and `OCC-WP-05` remain unpublished planning
-  records pending review.
+  records pending review. They are marked as stubs in the data and on `research.html`; their titles,
+  summaries, linked questions and provenance remain visible, but their full text is not published.
+- `data/research-programme.json#pending_elements` tracks the other unincorporated items: source figures,
+  the claims-review queue, crosswalk tables, AEO answer-quality evaluation and the implementation
+  prompt/acceptance notes. The source package remains the archive; stubs are not substitute findings.
 - The source package's figures and renderer are not imported. The two published papers include the
   textual equivalents of their figures and state that the SVGs are not yet integrated. Any future
   visual integration should use the existing OCC theme/asset pipeline and must not import the archive's

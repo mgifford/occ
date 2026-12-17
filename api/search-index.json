@@ -8339,6 +8339,21 @@
       "status": "open-research-question"
     },
     {
+      "id": "research-agenda:pending-from-source",
+      "key": "pending-from-source",
+      "collection": "research-agenda",
+      "title": "Pending elements from the research package",
+      "url": "research.html#source-pending",
+      "fields": {
+        "pending_elements": "source-figures: The source package contains seven visualisations in light and dark variants and four CSVs. None is imported. The two published papers include textual equivalents. Status: pending-review Next: Review the figures and integrate them using the existing OCC theme and asset pipeline; regenerate any counts from current data. claims-review-queue: The source package claims.csv is a material-claim review queue, not a set of verified findings. It is not published. Status: pending-review Next: A named human reviews claims, locators and dispositions before any claim is added to a working paper. crosswalk-tables: Question, standards and software crosswalks were import aids, not a separate public registry. The linked questions now point to current OCC IDs. Status: not-published-integration-aid Next: Regenerate from current canonical data if a public export is requested. aeo-answer-evaluation: Ten AEO cases are used only as deterministic retrieval coverage tests. Answer-quality, citation and forbidden-claim scoring has not been run. Status: retrieval-only Next: Run a recorded human/model evaluation with agreement and limitations; do not treat it as clinical validation. install-prompt-and-acceptance: The package implementation prompt and acceptance notes guided integration; they are not published as OCC policy. Status: internal-guidance Next: Retain in the source archive unless a maintainer decides to publish a revised version.",
+        "note": "Stubs keep unincorporated source-package elements visible. They are not published working papers or verified findings.",
+        "id": "pending-from-source",
+        "record_id": "research-agenda:pending-from-source"
+      },
+      "status": "pending",
+      "research_type": "pending-elements"
+    },
+    {
       "id": "research-agenda:overview",
       "key": "overview",
       "collection": "research-agenda",
@@ -9009,6 +9024,8 @@
         "reference_ids": "OCC-REF-001 OCC-REF-002 OCC-REF-003 OCC-REF-004 OCC-REF-005 OCC-REF-006 OCC-REF-007 OCC-REF-008 OCC-REF-009 OCC-REF-010 OCC-REF-011 OCC-REF-012 OCC-REF-013 OCC-REF-014 OCC-REF-015 OCC-REF-016 OCC-REF-017 OCC-REF-018 OCC-REF-019 OCC-REF-023 OCC-REF-024 OCC-REF-046 OCC-REF-047 OCC-REF-049 OCC-REF-053",
         "figures": "ecosystem-roles",
         "source_package_path": "research/01-landscape.md",
+        "stub": "True",
+        "stub_reason": "Full text has not been reviewed for publication in OCC. The title, summary, questions and provenance are retained as a planning record so the work is not lost.",
         "id": "OCC-WP-01",
         "record_id": "research-publications:OCC-WP-01"
       },
@@ -9034,6 +9051,8 @@
         "question_ids": "OCC-RQ-A01 OCC-RQ-A02 OCC-RQ-A03 OCC-RQ-A04",
         "reference_ids": "OCC-REF-015 OCC-REF-018 OCC-REF-019 OCC-REF-021 OCC-REF-022 OCC-REF-023 OCC-REF-024 OCC-REF-031 OCC-REF-049",
         "source_package_path": "research/02-clinical-information-and-process-portability.md",
+        "stub": "True",
+        "stub_reason": "Full text has not been reviewed for publication in OCC. The title, summary, questions and provenance are retained as a planning record so the work is not lost.",
         "id": "OCC-WP-02",
         "record_id": "research-publications:OCC-WP-02"
       },
@@ -9061,6 +9080,7 @@
         "reference_ids": "OCC-REF-019 OCC-REF-020 OCC-REF-021 OCC-REF-022 OCC-REF-023 OCC-REF-024 OCC-REF-025 OCC-REF-026 OCC-REF-027 OCC-REF-028 OCC-REF-043 OCC-REF-044 OCC-REF-049 OCC-REF-050",
         "figures": "authorization-timeline",
         "source_package_path": "research/03-patient-autonomy-across-institutions.md",
+        "stub": "False",
         "id": "OCC-WP-03",
         "record_id": "research-publications:OCC-WP-03"
       },
@@ -9087,6 +9107,8 @@
         "reference_ids": "OCC-REF-005 OCC-REF-006 OCC-REF-008 OCC-REF-009 OCC-REF-010 OCC-REF-011 OCC-REF-012 OCC-REF-013 OCC-REF-017 OCC-REF-048 OCC-REF-049 OCC-REF-051",
         "figures": "catalogue-licensing catalogue-counts",
         "source_package_path": "research/04-governance-and-software-independence.md",
+        "stub": "True",
+        "stub_reason": "Full text has not been reviewed for publication in OCC. The title, summary, questions and provenance are retained as a planning record so the work is not lost.",
         "id": "OCC-WP-04",
         "record_id": "research-publications:OCC-WP-04"
       },
@@ -9112,6 +9134,8 @@
         "question_ids": "OCC-RQ-I01 OCC-RQ-I02 OCC-RQ-I03",
         "reference_ids": "OCC-REF-028 OCC-REF-032 OCC-REF-033 OCC-REF-034 OCC-REF-035 OCC-REF-043 OCC-REF-044 OCC-REF-049 OCC-REF-050",
         "source_package_path": "research/05-accessibility-equity-and-environment.md",
+        "stub": "True",
+        "stub_reason": "Full text has not been reviewed for publication in OCC. The title, summary, questions and provenance are retained as a planning record so the work is not lost.",
         "id": "OCC-WP-05",
         "record_id": "research-publications:OCC-WP-05"
       },
@@ -9139,6 +9163,7 @@
         "reference_ids": "OCC-REF-013 OCC-REF-014 OCC-REF-015 OCC-REF-029 OCC-REF-030 OCC-REF-044 OCC-REF-046 OCC-REF-047 OCC-REF-049",
         "figures": "reproducible-evidence research-retrieval",
         "source_package_path": "research/06-scientific-reproducibility-and-open-evidence.md",
+        "stub": "False",
         "id": "OCC-WP-06",
         "record_id": "research-publications:OCC-WP-06"
       },
@@ -10694,7 +10719,7 @@
     "migration-questions": 12,
     "governance": 62,
     "governance-questions": 13,
-    "research-agenda": 21,
+    "research-agenda": 22,
     "research-publications": 6,
     "research-references": 53,
     "research-methods": 3

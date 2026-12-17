@@ -76,6 +76,14 @@ class ResearchProgrammeTests(unittest.TestCase):
     def test_only_two_working_papers_are_published(self):
         published = sorted(p['id'] for p in self.publications.values() if p['publication_status'] == 'published')
         self.assertEqual(published, ['OCC-WP-03', 'OCC-WP-06'])
+        stubs = sorted(p['id'] for p in self.publications.values() if p['stub'])
+        self.assertEqual(stubs, ['OCC-WP-01', 'OCC-WP-02', 'OCC-WP-04', 'OCC-WP-05'])
+        for pid in stubs:
+            self.assertEqual(self.publications[pid]['publication_status'], 'not-published')
+            self.assertTrue(self.publications[pid]['stub_reason'])
+        for pid in published:
+            self.assertFalse(self.publications[pid]['stub'])
+            self.assertIsNone(self.publications[pid]['stub_reason'])
         for pid in published:
             pub = self.publications[pid]
             self.assertTrue(pub['path'])
@@ -117,6 +125,15 @@ class ResearchProgrammeTests(unittest.TestCase):
         self.assertNotIn('patient record', serialized)
         self.assertNotIn('client_secret', serialized)
         self.assertNotIn('access_token_value', serialized)
+
+    def test_pending_elements_are_tracked(self):
+        pending = {x['id']: x for x in self.programme['pending_elements']}
+        for key in ('source-figures', 'claims-review-queue', 'crosswalk-tables',
+                    'aeo-answer-evaluation', 'install-prompt-and-acceptance'):
+            self.assertIn(key, pending)
+            self.assertTrue(pending[key]['description'])
+            self.assertTrue(pending[key]['status'])
+            self.assertTrue(pending[key]['next_step'])
 
     def test_visual_counts_are_not_presented_as_current(self):
         for pub in self.publications.values():

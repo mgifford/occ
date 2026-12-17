@@ -789,7 +789,7 @@ def programme_question_card(q):
 
 
 def programme_publication_card(pub):
-    status = 'Published proposed text' if pub.get('publication_status') == 'published' else 'Not yet published'
+    status = 'Published proposed text' if pub.get('publication_status') == 'published' else ('Stub — not yet published' if pub.get('stub') else 'Not yet published')
     if pub.get('path'):
         title = link(pub['path'], pub['title'])
     else:
@@ -810,7 +810,8 @@ def programme_publication_card(pub):
         f'<p class="small"><strong>Questions:</strong> {qlinks or "none"} · <strong>Path:</strong> {e(pub.get("path") or "not published in OCC")}</p>'
         '<details><summary>Status, figures, authorship and review</summary>'
         f'<p><strong>Status:</strong> {e(pub["status"])}. <strong>Publication status:</strong> {e(status)}. <strong>Authors:</strong> {e("; ".join(pub.get("authors") or []) or "none recorded")}. <strong>Reviewer:</strong> {e(pub.get("reviewed_by") or "not assigned")}.</p>'
-        f'<p><strong>Assistance recorded in the source package:</strong> {assistance}.</p>'
+        + (f'<p><strong>Stub record:</strong> {e(pub.get("stub_reason") or "")}</p>' if pub.get('stub') else '')
+        + f'<p><strong>Assistance recorded in the source package:</strong> {assistance}.</p>'
         f'<p><strong>Figures:</strong> {e(figures)}. {e(figure_status)}</p>'
         f'<p><strong>References:</strong> {len(pub.get("reference_ids", []))} records in the <a href="research.html#source-register">source register</a>.</p>'
         '</details></article>')
@@ -849,7 +850,7 @@ research_page_body = (
     section('A research agenda, not a results register',
             '<div class="prose"><p>This programme turns open questions into falsifiable studies and links them to existing OCC requirements, gaps, building blocks, software, journeys, governance questions and experiments. It is an independent proposal, not a systematic review, legal opinion, clinical guideline or procurement endorsement.</p>'
             f'<p><strong>{len(RESEARCH_PROGRAMME["questions"])} proposed questions</strong> across six themes, linked to {len(RESEARCH_PROGRAMME["references"])} contextual references and {len(RESEARCH_PROGRAMME["publications"])} working-paper records. Two working papers are published here as proposed texts; four remain planning records.</p>'
-            '<p>No named accountable reviewer has approved any question or paper. All statuses are proposed. The package was drafted against OCC main <code>8f2ed23</code>; it was reconciled with current OCC on 2026-12-16. See the <a href="docs/research/research-package-reconciliation.md">reconciliation note</a>.</p>'
+            '<p>No named accountable reviewer has approved any question or paper. All statuses are proposed. The package was drafted against OCC main <code>8f2ed23</code>; it was reconciled with current OCC on 2026-12-16. See the <a href="docs/research/research-package-reconciliation.md">reconciliation note</a> and <a href="research.html#source-pending">pending package elements</a>.</p>'
             f'<p>{e(RESEARCH_PROGRAMME["overview"]["independence"])}</p></div>'
             + callout('<p><strong>No experiment was executed by the source research package.</strong> The <a href="sandbox.html#authorization-experiment">bounded synthetic authorization experiment</a> is OCC\'s own local policy test. It partially exercises the proposed OCC-AUTH-01 protocol and research question OCC-RQ-P01; it does not complete that study or establish clinical or legal validity.</p>', True)
             + '<p>' + link('docs/research/research-protocol.md', 'Research method and publication protocol') + ' · ' + link('docs/research/review-and-corrections.md', 'Review, right of response and corrections') + ' · ' + link('docs/research/collaboration-plan.md', 'Collaboration plan') + ' · ' + link('data/research-programme.json', 'Research programme JSON') + '</p>',
@@ -885,6 +886,11 @@ research_page_body = (
             '</tbody></table></div>',
             'Most references were consulted as excerpts, not full text. A publication link does not establish that the source supports every claim.',
             cls='tinted', ident='source-register') +
+    section('Pending from the source package',
+            '<div class="prose"><p>These package elements were not published as part of the first integration. They remain tracked so they are not silently dropped. A stub record is a planning record, not a published paper or a verified finding.</p></div>'
+            + grid([card(f'<span>{e(x["id"])}</span>', f'<p>{e(x["description"])}</p><p><strong>Status:</strong> {e(x["status"])}</p><p><strong>Next step:</strong> {e(x["next_step"])}</p>') for x in RESEARCH_PROGRAMME.get('pending_elements', [])], 'two'),
+            'Nothing disappears merely because it is not yet published. Stubs keep the question visible without turning an unverified draft into a public claim.',
+            cls='tinted', ident='source-pending') +
     section('What this programme does not claim',
             '<div class="prose"><ul class="candidates">'
             '<li>It is not a systematic review, clinical guideline, legal opinion, procurement recommendation or certification.</li>'

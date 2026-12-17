@@ -73,6 +73,8 @@ const agenda = await rpc({ jsonrpc: '2.0', id: 20, method: 'tools/call', params:
 if (!agenda.json.result.structuredContent?.question) throw new Error('get_research agenda failed');
 const publication = await rpc({ jsonrpc: '2.0', id: 21, method: 'tools/call', params: { name: 'get_research', arguments: { id: 'OCC-WP-03' } } }, session);
 if (publication.json.result.structuredContent?.id !== 'OCC-WP-03') throw new Error('get_research publication failed');
+const pending = await rpc({ jsonrpc: '2.0', id: 22, method: 'tools/call', params: { name: 'get_research', arguments: { id: 'pending-from-source' } } }, session);
+if (!pending.json.result.structuredContent?.pending_elements?.length) throw new Error('get_research pending elements failed');
 const collection = await rpc({ jsonrpc: '2.0', id: 15, method: 'tools/call', params: { name: 'get_collection_status', arguments: {} } }, session);
 if (!collection.json.result.structuredContent?.datasets) throw new Error('collection status missing');
 const capabilitySearch = await rpc({ jsonrpc: '2.0', id: 8, method: 'tools/call', params: { name: 'search', arguments: { query: 'policy-based authorization', kind: 'software', limit: 3 } } }, session);

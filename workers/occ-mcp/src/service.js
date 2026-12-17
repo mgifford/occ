@@ -290,6 +290,7 @@ export function createService({ load, loadPath, knowledge }) {
       if (item) return item;
       const p = await load('research-programme.json');
       if (args.id === 'overview') return { ...p.overview, record_type: 'research-overview', status: p.status };
+      if (args.id === 'pending-from-source') return { record_type: 'research-pending-elements', status: 'pending', pending_elements: p.pending_elements || [] };
       const question = (p.questions || []).find(x => x.id === args.id);
       if (question) return { ...question, record_type: 'research-agenda' };
       const publication = (p.publications || []).find(x => x.id === args.id);

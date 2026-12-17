@@ -13,7 +13,8 @@
     "questions",
     "publications",
     "references",
-    "methods"
+    "methods",
+    "pending_elements"
   ],
   "properties": {
     "schema_version": {
@@ -230,7 +231,9 @@
           "figures_integrated",
           "seo",
           "path",
-          "source_package_path"
+          "source_package_path",
+          "stub",
+          "stub_reason"
         ],
         "properties": {
           "id": {
@@ -327,6 +330,15 @@
             ]
           },
           "source_package_path": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "stub": {
+            "type": "boolean"
+          },
+          "stub_reason": {
             "type": [
               "string",
               "null"
@@ -465,6 +477,37 @@
         },
         "methods": {
           "type": "string"
+        }
+      }
+    },
+    "pending_elements": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "type",
+          "description",
+          "status",
+          "next_step"
+        ],
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "type": {
+            "type": "string"
+          },
+          "description": {
+            "type": "string"
+          },
+          "status": {
+            "type": "string"
+          },
+          "next_step": {
+            "type": "string"
+          }
         }
       }
     }

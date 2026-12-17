@@ -308,6 +308,14 @@ def build_documents():
             'upstream_projects': rq.get('upstream_projects'),
         }, status='open-research-question'))
     programme = load('research-programme.json')
+    if programme.get('pending_elements'):
+        pending = programme['pending_elements']
+        d = doc('research-agenda', 'pending-from-source', 'Pending elements from the research package', {
+            'pending_elements': [x.get('id') + ': ' + x.get('description', '') + ' Status: ' + x.get('status', '') + ' Next: ' + x.get('next_step', '') for x in pending],
+            'note': 'Stubs keep unincorporated source-package elements visible. They are not published working papers or verified findings.',
+        }, status='pending', research_type='pending-elements')
+        d['url'] = 'research.html#source-pending'
+        docs.append(d)
     overview = programme.get('overview') or {}
     if overview:
         d = doc('research-agenda', 'overview', overview.get('title') or 'Research programme overview', {
@@ -350,6 +358,7 @@ def build_documents():
             'assisted_by': pub.get('assisted_by'), 'question_ids': pub.get('question_ids'),
             'reference_ids': pub.get('reference_ids'), 'figures': pub.get('figures'),
             'source_package_path': pub.get('source_package_path'),
+            'stub': pub.get('stub'), 'stub_reason': pub.get('stub_reason'),
         }, status=pub.get('publication_status'), version=pub.get('version'),
            review_status=pub.get('status'), published=pub.get('publication_status') == 'published'))
     for ref in programme.get('references', []):
