@@ -143,9 +143,17 @@ Worker occ-knowledge 0.6.0 · 21 tools · 19 resources · fingerprint d2ff41c68e
 Live check passed.
 ```
 
-The stub/pending-elements commit was pushed after PR #137 merged, so a follow-up change brings it to
-`main` and republishes the research data. For future releases, deploy the Worker before the card, make
-sure Pages serves the data file the Worker fetches, and run `python3 tools/check_live.py` after both.
+The stub/pending-elements commit was pushed after PR #137 merged, so PR #138 brought it to `main`
+and republished the research data. The final live check after both deployments reported:
+
+```text
+site snapshot 2026-12-16 fingerprint e9d62588ee6b
+Worker occ-knowledge 0.6.0 · 21 tools · 19 resources · fingerprint e9d62588ee6b
+Live check passed.
+```
+
+For future releases, deploy the Worker before the card, make sure Pages serves the data file the
+Worker fetches, and run `python3 tools/check_live.py` after both.
 
 ## 9. Maintenance costs and further human review
 
