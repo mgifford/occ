@@ -17,7 +17,7 @@ get_related, get_evidence, list_requirements, list_gaps, get_research, get_healt
 get_technical_profile, list_technologies, find_software_by_technology, compare_software, get_collection_status, get_transition, get_governance.
 Resources: occ://catalogue, occ://software, occ://requirements, occ://gaps, occ://research,
 occ://journeys, occ://relationships, occ://manifest, occ://software-health, occ://dpg-status, occ://ohs-status,
-occ://software-technical, occ://technologies, occ://collection-status, occ://transitions, occ://governance, occ://summary.
+occ://software-technical, occ://technologies, occ://collection-status, occ://transitions, occ://governance, occ://research-programme, occ://summary.
 
 Static knowledge API:
 - https://mgifford.github.io/occ/api/summary.json
@@ -32,6 +32,7 @@ Static knowledge API:
 - https://mgifford.github.io/occ/api/gaps.json
 - https://mgifford.github.io/occ/api/transitions.json
 - https://mgifford.github.io/occ/api/governance.json
+- https://mgifford.github.io/occ/api/research-programme.json
 - https://mgifford.github.io/occ/api/related.json
 - https://mgifford.github.io/occ/api/search-index.json
 - https://mgifford.github.io/occ/api/knowledge.json
@@ -55,6 +56,7 @@ Datasets:
 - https://mgifford.github.io/occ/data/software-repositories.json
 - https://mgifford.github.io/occ/data/transitions.json
 - https://mgifford.github.io/occ/data/governance.json
+- https://mgifford.github.io/occ/data/research-programme.json
 
 Client:
     claude mcp add --transport http occ https://occ-mcp.mike-gifford.workers.dev/mcp
@@ -66,6 +68,7 @@ JSON:
 - [Illustrated journeys](journeys/community-clinic.html): 14 fictional illustrated journey pages with previous/next navigation; conceptual, not validated.
 - [Patient journeys](journeys.html): Practical care scenarios with building blocks, standards, failure modes and evidence status, including a synthetic cross-border continuity journey and a childhood immunization journey.
 - [Patient-centred governance](architecture.html#patient-governance): principles, information categories, dynamic authorization and lifecycle limits; [standards assessment](assurance.html#standards-evidence); [procurement acceptance](adoption.html#authorization-procurement); [readiness](adoption.html#authorization-readiness); [research gaps](gaps.html#governance-research-questions).
+- [Research programme](research.html): 20 proposed questions, 6 working-paper records (2 published as proposed Markdown texts), 53 cited contextual references and research methods. No named reviewer has approved it; it is not a systematic review or clinical guidance.
 - [Architecture](architecture.html): GovStack, openEHR, FHIR and SNOMED CT, federation and local governance.
 - [Illustration comparison](compare.html): The same concepts as detailed SVG illustrations and as simplified flow diagrams.
 - [Capability catalogue](building-blocks.html): Normalized GovStack, healthcare-specific and proposed OCC building blocks.
@@ -88,6 +91,10 @@ JSON:
 - [Assessment starter review](docs/reviews/assessment-starter-review.md): Readiness, gaps and acceptance evidence for five proposed tests.
 - [Lessons learned](docs/reviews/lessons-learned.md): December 2026 retrospective and cleanup status.
 - [Patient-centred governance handover](docs/handover/2026-12-16-patient-governance.md): what was added, reused, not duplicated, tested and still requires human review.
+- [Research programme reconciliation](docs/research/research-package-reconciliation.md): what was integrated, reused, not duplicated and deliberately left unpublished from the 2026-12-16 research package.
+- [Research integration handover](docs/handover/2026-12-16-research-programme.md): added/reused material, tests, limits and deployment steps.
+- [Working paper: information continuity without permanent institutional access](docs/research/continuity-without-permanent-access.md) and [working paper: standards, software, data and processes as research infrastructure](docs/research/reproducible-evidence.md): proposed texts with explicit limits.
+- [Research protocol](docs/research/research-protocol.md), [review and corrections](docs/research/review-and-corrections.md) and [collaboration plan](docs/research/collaboration-plan.md): proposed editorial policies, not yet adopted by a maintainer.
 - [Governance repository audit](docs/reviews/governance-audit.md) and [evidence map](docs/reviews/governance-evidence.md): reusable OCC functionality, standards and OLN evidence, overlaps and limits.
 - [Transition handover](docs/handover/2026-12-15-transition.md): Migration and transition extension, results, limits and next steps.
 - [Research handover](docs/handover/2026-12-15-research.md): Research provenance, interpretation, validation and remaining review.

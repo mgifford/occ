@@ -69,8 +69,8 @@ python3 tools/check_live.py                  # deployed Worker vs static API and
 
 ### After a data refresh
 
-The 25 health cases and 17 governance cases in `tests/knowledge/eval.json` are pinned to the corpus
-snapshot they were written against (`2026-12-16`). Any refresh that changes `data/` dates, including the monthly snapshot PR and
+The 25 health cases, 17 governance cases and 10 research cases in `tests/knowledge/eval.json` are pinned
+to the corpus snapshot they were written against (`2026-12-16`). Any refresh that changes `data/` dates, including the monthly snapshot PR and
 the batch v2 evidence refreshes, moves the snapshot, and `eval_test.mjs` then fails until the cases are
 re-pinned. That is deliberate: it makes someone confirm the expectations still hold. GitHub does not
 start workflows for a pull request opened with `GITHUB_TOKEN`, so the monthly bot PR will not show

@@ -146,6 +146,9 @@ def check(base, worker):
     governance = call(worker, session, 11, 'get_governance', {'id': 'principle-continuity-is-not-authorization'})
     expect(bool((governance.get('structuredContent') or {}).get('record', {}).get('statement')),
            'get_governance did not return the governance principle (the Worker may not yet serve 0.5.0)')
+    research = call(worker, session, 12, 'get_research', {'id': 'OCC-RQ-P01'})
+    expect(bool((research.get('structuredContent') or {}).get('question')),
+           'get_research did not return the research agenda question (the Worker may not yet serve 0.6.0)')
 
     # Fixed in source on 2026-12-09 and deployed on 2026-12-15: these returned
     # structuredContent null, which MCP SDK clients reject.

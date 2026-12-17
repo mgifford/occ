@@ -5,7 +5,7 @@
   "server_card": "https://mgifford.github.io/occ/.well-known/mcp.json",
   "server": {
     "name": "occ-knowledge",
-    "version": "0.5.0"
+    "version": "0.6.0"
   },
   "tools": [
     {
@@ -66,7 +66,7 @@
     {
       "name": "get_research",
       "title": "Get research record",
-      "description": "Get one or all patient-experience research records, including limits, source access, verification dates and review status. Prefer get_evidence when following relationships."
+      "description": "Get one or all patient-experience research records, including limits, source access, verification dates and review status. When an id matches, also returns a proposed research agenda question (OCC-RQ-*), working-paper metadata (OCC-WP-*), cited reference (OCC-REF-*), research method, or the research programme overview. Preferred for records; use get_evidence for relationships."
     },
     {
       "name": "get_health",

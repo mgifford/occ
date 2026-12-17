@@ -133,6 +133,40 @@
         }
       }
     },
+    "/api/research-programme.json": {
+      "get": {
+        "summary": "Proposed research agenda, working-paper metadata, cited references and methods",
+        "responses": {
+          "200": {
+            "description": "JSON document",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/data/research-programme.json": {
+      "get": {
+        "summary": "Canonical research programme data: 20 questions, 6 publication records, 53 contextual references and 3 methods documents",
+        "responses": {
+          "200": {
+            "description": "JSON document",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/api/organizations.json": {
       "get": {
         "summary": "Organizations associated with software records",

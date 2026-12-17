@@ -51,7 +51,7 @@ npx wrangler deploy
 After deploying, run `python3 tools/check_live.py` from the repository root. It compares the deployed
 `/health` `data_fingerprint` with the live `api/summary.json`, checks `resources/list` against the
 discovery card (including `occ://organizations`, `occ://ohs-status`, `occ://software-technical`,
-`occ://technologies`, `occ://collection-status` and `occ://governance`), verifies 21 tools and 18 resources, and confirms
+`occ://technologies`, `occ://collection-status`, `occ://governance` and `occ://research-programme`), verifies 21 tools and 19 resources, and confirms
 the `ohs` field on `get_software`. A tool-count reply alone does not prove the Worker is current.
 
 ### Deploy from GitHub Actions

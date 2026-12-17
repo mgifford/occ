@@ -36,6 +36,7 @@ TARGETS = [
     ('schemas/transition-plan.schema.json', 'demo/scenarios/example-transition-plan.json', 'document'),
     ('schemas/migration-evidence.schema.json', 'demo/migration/evidence/reconciliation-report.json', 'document'),
     ('schemas/governance.schema.json', 'data/governance.json', 'document'),
+    ('schemas/research-programme.schema.json', 'data/research-programme.json', 'document'),
     ('schemas/authorization-evidence.schema.json', 'demo/authorization/evidence/authorization-report.json', 'document'),
 ]
 

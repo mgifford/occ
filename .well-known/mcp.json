@@ -2,7 +2,7 @@
   "name": "OCC Knowledge",
   "serverInfo": {
     "name": "occ-knowledge",
-    "version": "0.5.0"
+    "version": "0.6.0"
   },
   "description": "A read-only server exposing the Open Care Commons draft’s journeys, research, requirements, gaps, building blocks, software and relationships.",
   "url": "https://occ-mcp.mike-gifford.workers.dev/mcp",
@@ -75,7 +75,7 @@
     {
       "name": "get_research",
       "title": "Get research record",
-      "description": "Get one or all patient-experience research records, including limits, source access, verification dates and review status. Prefer get_evidence when following relationships."
+      "description": "Get one or all patient-experience research records, including limits, source access, verification dates and review status. When an id matches, also returns a proposed research agenda question (OCC-RQ-*), working-paper metadata (OCC-WP-*), cited reference (OCC-REF-*), research method, or the research programme overview. Preferred for records; use get_evidence for relationships."
     },
     {
       "name": "get_health",
@@ -163,6 +163,11 @@
       "uri": "occ://research",
       "name": "Patient-experience research",
       "description": "Research records with findings, limitations and counterevidence."
+    },
+    {
+      "uri": "occ://research-programme",
+      "name": "Research programme",
+      "description": "Proposed research agenda questions, working-paper metadata, cited contextual references and research methods."
     },
     {
       "uri": "occ://journeys",

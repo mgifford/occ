@@ -596,6 +596,65 @@ def validate():
             if prid not in gov_principle_ids:
                 errors.append(f'gap {g["id"]}: governance principle missing {prid}')
 
+    programme = load('research-programme.json')
+    research_ids = {r['id'] for r in research}
+    tx_research_ids = {r.get('id') for r in transitions.get('research_questions', [])}
+    programme_question_ids = {q['id'] for q in programme.get('questions', [])}
+    programme_publication_ids = {p['id'] for p in programme.get('publications', [])}
+    programme_reference_ids = {r['id'] for r in programme.get('references', [])}
+    programme_method_ids = {m['id'] for m in programme.get('methods', [])}
+    for label, values in (
+            ('question', [q['id'] for q in programme.get('questions', [])]),
+            ('publication', [p['id'] for p in programme.get('publications', [])]),
+            ('reference', [r['id'] for r in programme.get('references', [])]),
+            ('method', [m['id'] for m in programme.get('methods', [])])):
+        if len(values) != len(set(values)):
+            errors.append(f'research programme: duplicate {label} id')
+    for q in programme.get('questions', []):
+        for bid in q.get('blocks', []):
+            if bid not in block_ids: errors.append(f'research question {q.get("id")}: block missing {bid}')
+        for gid in q.get('gaps', []):
+            if gid not in gap_ids: errors.append(f'research question {q.get("id")}: gap missing {gid}')
+        for rid in q.get('requirements', []):
+            if rid not in req_ids: errors.append(f'research question {q.get("id")}: requirement missing {rid}')
+        for rid in q.get('migration_questions', []):
+            if rid not in tx_research_ids: errors.append(f'research question {q.get("id")}: migration question missing {rid}')
+        for rid in q.get('governance_questions', []):
+            if rid not in gov_rq_ids: errors.append(f'research question {q.get("id")}: governance question missing {rid}')
+        for jid in q.get('journeys', []):
+            if jid not in journey_ids: errors.append(f'research question {q.get("id")}: journey missing {jid}')
+        for sid in q.get('software', []):
+            if sid not in sw_ids: errors.append(f'research question {q.get("id")}: software missing {sid}')
+        for pid in q.get('working_paper_ids', []):
+            if pid not in programme_publication_ids: errors.append(f'research question {q.get("id")}: publication missing {pid}')
+        for pid in q.get('protocol_ids', []):
+            if pid != governance.get('experiment', {}).get('protocol_id'):
+                errors.append(f'research question {q.get("id")}: protocol missing {pid}')
+        for eid in q.get('experiment_ids', []):
+            if eid != governance.get('experiment', {}).get('id'):
+                errors.append(f'research question {q.get("id")}: experiment missing {eid}')
+        for rid in q.get('reference_ids', []):
+            if rid not in programme_reference_ids: errors.append(f'research question {q.get("id")}: reference missing {rid}')
+        for rid in q.get('standard_reference_ids', []):
+            if rid not in programme_reference_ids: errors.append(f'research question {q.get("id")}: standard reference missing {rid}')
+    for pub in programme.get('publications', []):
+        for qid in pub.get('question_ids', []):
+            if qid not in programme_question_ids: errors.append(f'publication {pub.get("id")}: question missing {qid}')
+        for rid in pub.get('reference_ids', []):
+            if rid not in programme_reference_ids: errors.append(f'publication {pub.get("id")}: reference missing {rid}')
+        if pub.get('path') and not (ROOT / pub['path']).exists():
+            errors.append(f'publication {pub.get("id")}: path missing {pub.get("path")}')
+        if pub.get('publication_status') == 'published' and not pub.get('path'):
+            errors.append(f'publication {pub.get("id")}: published without path')
+    for ref in programme.get('references', []):
+        if not URL.match(ref.get('url', '')):
+            errors.append(f'reference {ref.get("id")}: bad url')
+        if ref.get('existing_research_id') and ref['existing_research_id'] not in research_ids:
+            errors.append(f'reference {ref.get("id")}: research record missing {ref.get("existing_research_id")}')
+    for method in programme.get('methods', []):
+        if not (ROOT / method['path']).exists():
+            errors.append(f'research method {method.get("id")}: path missing {method.get("path")}')
+
     exported = load('catalogue.json')
     if [b['id'] for b in exported.get('blocks', [])] != [b['id'] for b in blocks]:
         errors.append('data/catalogue.json is stale; run tools/build.py')

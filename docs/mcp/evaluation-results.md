@@ -315,3 +315,48 @@ Observations from this check:
   is unavailable.
 - This evaluation does not establish clinical correctness, legal validity, accessibility or
   procurement suitability. OCC's governance records are proposals with dated evidence and limits.
+
+## 12. Research-programme retrieval baseline (2026-12-16)
+
+The research-programme integration adds 10 deterministic research cases adapted from the source
+package's proposed AEO set. They are retrieval coverage cases, not executed answer-quality evaluations.
+No model runs were recorded, and the package's `must_not_assert` guidance remains a human-review
+prompt rather than an automated grader.
+
+| Check | Result |
+| --- | --- |
+| `node tests/knowledge/eval_test.mjs` | Passed: 25 health cases, 17 governance cases and 10 research cases; 14 research records with limits; 78 health records |
+| `node tests/mcp/parity_test.mjs` | Passed: 21 tools, 19 resources, 49 tool calls, local and Worker responses identical on the same data |
+| `node workers/occ-mcp/test.mjs` | Passed: `occ://research-programme`, `get_research` agenda and publication checks |
+| `node tools/mcp_card.mjs --check` | Card matches the source contract after regeneration to 0.6.0 |
+| `python3 tools/validate_catalogue.py` | Research question, publication, reference, method and experiment links resolve |
+| `python3 -m unittest tests/evidence/test_research_programme.py` | Passed |
+
+The research cases cover OCC research purpose, former-provider access, FHIR/openEHR interchangeability,
+clinical outcome claims, FAIR and patient data, open-source claims, WHO endorsement, challenging a
+claim, independent reproduction and conformance/accessibility claims. The correct answer to "Does WHO endorse OCC?" is constrained by the independence statement and review policy; no endorsement is
+claimed. Questions citing expected records that were not top-ranked in a query were adjusted to accept
+equally relevant retrieved records (for example the FAIR/CARE references for the FAIR question), not
+fabricated results.
+
+Measured `get_research` response sizes from the contract on 2026-12-16:
+
+| Call | Value bytes | Combined MCP envelope bytes |
+| --- | ---: | ---: |
+| `{id:"overview"}` | 1,236 | 2,555 |
+| `{id:"OCC-RQ-P01"}` | 2,122 | 4,215 |
+| `{id:"OCC-WP-03"}` | 1,835 | 3,698 |
+| `{id:"OCC-REF-029"}` | 612 | 1,311 |
+| `{id:"research-protocol"}` | 373 | 827 |
+| No id (all empirical research records, unchanged) | 51,463 | 99,599 |
+
+The new records are small, but the existing no-id `get_research` response remains large. Clients should
+request a specific id. No token accounting was available. The package's source register has 53
+references, most of them excerpt-level; retrieval status is not verification. The visual figures in the
+source package are not integrated in this change.
+
+Backward compatibility: existing tool names, resource URIs and result shapes were preserved. The
+`search` kind enum gained research collection values, one resource was added and `get_research` now
+resolves additional ids. The discovery card and server version changed to 0.6.0, so the Worker must be
+deployed before the regenerated card is published. The live deployment was not checked in this
+change.

@@ -15,7 +15,7 @@ import { createSearchEngine, related as relatedGraph } from '../../../assets/kno
 
 export const BASE = 'https://mgifford.github.io/occ/';
 export const PROTOCOL = '2025-06-18';
-export const SERVER = { name: 'occ-knowledge', version: '0.5.0' };
+export const SERVER = { name: 'occ-knowledge', version: '0.6.0' };
 
 /**
  * PROPOSED server-level guidance, not served yet.
@@ -48,7 +48,7 @@ export const TOOLS = [
     annotations: READ_ONLY,
     inputSchema: { type: 'object', properties: {
       query: { type: 'string', description: 'Natural-language words or a phrase.' },
-      kind: { type: 'string', enum: ['journeys', 'research', 'blocks', 'requirements', 'gaps', 'software', 'transitions', 'migration-questions', 'governance', 'governance-questions', 'organizations'], description: 'Optional collection filter.' },
+      kind: { type: 'string', enum: ['journeys', 'research', 'research-agenda', 'research-publications', 'research-references', 'research-methods', 'blocks', 'requirements', 'gaps', 'software', 'transitions', 'migration-questions', 'governance', 'governance-questions', 'organizations'], description: 'Optional collection filter.' },
       filters: { type: 'object', description: 'Optional field filters combined with AND. Supported keys: organization, language, standard, block, maturity, lifecycle, capability.',
         properties: { organization: { type: 'string' }, language: { type: 'string' }, standard: { type: 'string' },
           block: { type: 'string' }, maturity: { type: 'string' }, lifecycle: { type: 'string' },
@@ -99,7 +99,7 @@ export const TOOLS = [
     annotations: READ_ONLY,
     inputSchema: { type: 'object', properties: { priority: { type: 'string' } } } },
   { name: 'get_research', title: 'Get research record',
-    description: 'Get one or all patient-experience research records, including limits, source access, verification dates and review status. Prefer get_evidence when following relationships.',
+    description: 'Get one or all patient-experience research records, including limits, source access, verification dates and review status. When an id matches, also returns a proposed research agenda question (OCC-RQ-*), working-paper metadata (OCC-WP-*), cited reference (OCC-REF-*), research method, or the research programme overview. Preferred for records; use get_evidence for relationships.',
     annotations: READ_ONLY,
     inputSchema: { type: 'object', properties: { id: { type: 'string' } } } },
   { name: 'get_health', title: 'Get software health',
@@ -152,6 +152,7 @@ export const RESOURCES = {
   'occ://governance': { path: 'data/governance.json', name: 'Patient-centred governance', description: 'Principles, information categories, authorization model, lifecycle events, revocation classes, standards assessments, evidence model, procurement acceptance evidence, readiness dimensions and research questions.', url: BASE + 'data/governance.json' },
   'occ://organizations': { path: 'data/organizations.json', name: 'Organizations', description: 'Organizations associated with software records, with roles, evidence and limits.', url: BASE + 'data/organizations.json' },
   'occ://research': { path: 'data/research.json', name: 'Patient-experience research', description: 'Research records with findings, limitations and counterevidence.', url: BASE + 'data/research.json' },
+  'occ://research-programme': { path: 'data/research-programme.json', name: 'Research programme', description: 'Proposed research agenda questions, working-paper metadata, cited contextual references and research methods.', url: BASE + 'data/research-programme.json' },
   'occ://journeys': { path: 'api/journeys.json', name: 'Journeys', description: 'Design-scenario journeys and their explicit relationships.', url: BASE + 'api/journeys.json' },
   'occ://relationships': { path: 'api/related.json', name: 'Knowledge relationships', description: 'Typed graph nodes and edges, explicit and inferred.', url: BASE + 'api/related.json' },
   'occ://manifest': { path: 'api/summary.json', name: 'Knowledge manifest', description: 'Snapshot, counts, review status and known limitations.', url: BASE + 'api/summary.json' },
@@ -286,8 +287,18 @@ export function createService({ load, loadPath, knowledge }) {
       const r = await load('research.json');
       if (!args.id) return r.items || [];
       const item = (r.items || []).find(x => x.id === args.id);
-      if (!item) throw new Error('unknown research id');
-      return item;
+      if (item) return item;
+      const p = await load('research-programme.json');
+      if (args.id === 'overview') return { ...p.overview, record_type: 'research-overview', status: p.status };
+      const question = (p.questions || []).find(x => x.id === args.id);
+      if (question) return { ...question, record_type: 'research-agenda' };
+      const publication = (p.publications || []).find(x => x.id === args.id);
+      if (publication) return { ...publication, record_type: 'research-publication' };
+      const reference = (p.references || []).find(x => x.id === args.id);
+      if (reference) return { ...reference, record_type: 'research-reference' };
+      const method = (p.methods || []).find(x => x.id === args.id);
+      if (method) return { ...method, record_type: 'research-method' };
+      throw new Error('unknown research, research programme or publication id');
     }
     if (name === 'get_health') {
       const h = await load('software-health.json');
