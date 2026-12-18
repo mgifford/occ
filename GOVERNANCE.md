@@ -35,7 +35,8 @@ Roles are not honorary titles. A reviewer who did not review a change is not nam
 | Software record or licence correction | Pull request with source evidence | Software record + review note |
 | New or changed requirement | Proposal issue → pull request | `data/requirements.json` + rationale |
 | New building block or profile | Proposal issue → discussion → pull request | Block record + ADR if architectural |
-| Architectural change | ADR in `docs/adr/` → pull request | ADR with status |
+| Architectural change | ADR in `docs/adr/` → pull request | ADR with status; index updated or the decision explicitly reviewed |
+| Session close-out | Pull request; no separate approval needed | Dated handover in `docs/handover/` with a linked `Lessons learned` section and a durable entry in `docs/lessons/` |
 | Assessment evidence | Pull request with method, fixtures and result | Assessment record |
 | Deployment example | Pull request with reproducible steps | Repository example |
 | Governance change | Pull request to this file | Commit history |

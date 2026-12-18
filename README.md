@@ -99,6 +99,7 @@ It runs axe-core on every page in closed and expanded states, checks reflow at 3
 
 ## Content structure
 
+- [docs/README.md](docs/README.md): documentation map — where handovers, durable lessons, reviews, assurance plans, ADRs and implementation plans belong.
 - `index.html`: vision and guiding principles.
 - `journeys.html`: patient-centred journeys with building blocks, standards, failure modes and evidence status.
 - `architecture.html`: Existing standards, clinical modelling, federation, localization, AI.
@@ -125,16 +126,16 @@ It runs axe-core on every page in closed and expanded states, checks reflow at 3
 - `docs/profiles/`: healthcare profile notes for identity, consent, registries, information mediation and terminology, including T2 capability profiles and acceptance criteria.
 - `docs/exchange/`: exchange-model assessment (X-Road, OpenHIE/OpenHIM and alternatives).
 - `docs/adoption/`: transition readiness, change-plan template, patient charter and burden method.
-- `docs/adr/0005-dark-mode.md` and `0006-multilingual.md`: theme and locale decisions.
+- `docs/adr/README.md`: architecture decision index (0001–0009, reviewed 2026-12-18). `docs/adr/0005-dark-mode.md` and `0006-multilingual.md`: theme and locale decisions.
 - `docs/assurance/manual-review-plan.md`: accessibility, visual and patient-review plan with severity and record templates.
 - `docs/assurance/handover-test-design.md`: synthetic handover and data-quality test design.
 - `docs/discoverability-plan.md`: planned SEO/AEO scope, non-goals and acceptance evidence.
 - `docs/style-guide.md`: US English spelling standard and exceptions.
 - `docs/reviews/assessment-starter-review.md`: readiness, gaps and acceptance evidence for the five proposed tests.
-- `docs/reviews/lessons-learned.md`: December 2026 retrospective, process lessons and cleanup status.
-- `docs/reviews/fosdem-2027-healthcare-track.md`: review of selected FOSDEM 2027 Open Source Healthcare projects; CARE (Open Healthcare Network) and Open Hospital added as review-pending software candidates, and the separate Public Health Action Network CARE recorded as a research lead.
+- `docs/lessons/2026-12.md`: December 2026 retrospective and durable lessons; [lessons index](docs/lessons/README.md) lists all lesson records. `docs/handover/2026-12-18-fosdem-review.md`: FOSDEM review handover.
+- `docs/reviews/fosdem-2027-healthcare-track.md`: review of selected FOSDEM 2027 Open Source Healthcare projects; CARE (Open Healthcare Network) and Open Hospital added as review-pending software candidates, and the separate Public Health Action Network CARE recorded as a research lead. `docs/handover/2026-12-18-fosdem-review.md`: the resulting handover, verification and lessons.
 - `docs/reviews/2026-12-08-community-health-audit.md`: Community Health and Technical Profile audit, evidence defects and staged plan.
-- `docs/handover/2026-12-17-wrap-up.md`: final session state, outstanding review, research stubs, deployment and branch cleanup. `docs/handover/2026-12-16-patient-governance.md`: patient-centred information-governance handover, decisions, limits, tests and remaining human review. `docs/reviews/governance-audit.md`: audit of reusable OCC functionality and the smallest coherent extension. `docs/reviews/governance-evidence.md`: the standards and OLN evidence map, with verification and exclusion notes.
+- `docs/handover/2026-12-17-wrap-up.md`: session state, outstanding review, research stubs, deployment and branch cleanup, with an explicit Lessons learned section. `docs/handover/2026-12-16-patient-governance.md`: patient-centred information-governance handover, decisions, limits, tests and remaining human review. `docs/reviews/governance-audit.md`: audit of reusable OCC functionality and the smallest coherent extension. `docs/reviews/governance-evidence.md`: the standards and OLN evidence map, with verification and exclusion notes.
 - `docs/research/research-package-reconciliation.md`: how the 2026-12-16 research package was reconciled, what was integrated or deliberately not integrated, and the remaining human review. Two proposed working papers are published as Markdown alongside [the research methods and review policy](docs/research/research-protocol.md).
 - `docs/handover/2026-12-15-transition.md`: migration and transition handover, results and next steps. `docs/handover/2026-12-15-research.md`: research provenance, interpretation and validation handover. `docs/handover/2026-12-15-software-maturity-discovery.md`: software maturity, ecosystem discovery and clinical data adoption handover (PR #131). `docs/handover/2026-12-09.md`: previous evidence/MCP handover.
 - `docs/reviews/implementation-inventory.md`: audit of existing capabilities, extensions, duplicate proposals omitted, dependencies and unverified claims.
@@ -145,7 +146,7 @@ It runs axe-core on every page in closed and expanded states, checks reflow at 3
 - `docs/plans/patient-journey-illustrations.md`: illustrated journey pilot and remaining rollout.
 - `GOVERNANCE.md`: roles, decision paths, review checklist, disagreement and deprecation.
 - `docs/procurement/`: procurement and implementation guidance, including patient-experience criteria and open-contracting references, tied to requirements and evidence tiers. `docs/adoption/reference-configurations.md`: five proposed configurations.
-- `docs/diagrams/`: diagram plan and accessibility rules. `assets/diagrams/`: published SVG diagrams.
+- `docs/plans/diagrams.md`: diagram plan and accessibility rules. `assets/diagrams/`: published SVG diagrams.
 - `docs/software/`: licence evidence backlog, the open-source health-snapshot method, the draft v2 Community Health methodology and dry-run scoring proposal, the bounded Technical Profile method, the Atlas evidence-exchange policy, DPG registry status and Open Health Stack (OHS/AIC) status.
 - `docs/research/terminology-licensing.md`: verified licensing evidence, GPS limits and a rights checklist.
 - `docs/software/catalogue-redesign.md`: Before/after evidence and component structure for the software catalogue.
