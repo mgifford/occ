@@ -1,8 +1,8 @@
 {
   "manifest": {
     "schema_version": "1.0",
-    "snapshot": "2026-12-16",
-    "data_fingerprint": "e9d62588ee6b",
+    "snapshot": "2026-12-18",
+    "data_fingerprint": "74b4b5898365",
     "generated_from": [
       "data/blocks.json",
       "data/journeys.json",
@@ -27,8 +27,8 @@
       "research": 14,
       "requirements": 61,
       "gaps": 31,
-      "software": 78,
-      "organizations": 4,
+      "software": 80,
+      "organizations": 6,
       "transitions": 13,
       "migration-questions": 12,
       "governance": 62,
@@ -38,7 +38,7 @@
       "research-references": 53,
       "research-methods": 3
     },
-    "relationships": 5107,
+    "relationships": 5248,
     "review_status": {
       "proposed": 14
     },
@@ -6052,6 +6052,70 @@
       }
     },
     {
+      "id": "software:care-ohc",
+      "key": "care-ohc",
+      "collection": "software",
+      "title": "CARE (Open Healthcare Network)",
+      "url": "software.html#care-ohc",
+      "fields": {
+        "summary": "Open-source EMR and hospital platform stewarded by the Open Healthcare Network Foundation. The core is described as FHIR R5-aligned, with configurable forms, plugins and self-hosting; it is a clinical application, not an openEHR repository or an OCC lifelong health record.",
+        "limitations": "OCC conformance has not been evaluated. CARE is an EMR/hospital application, not an openEHR repository. It does not by itself satisfy OCC's lifelong health record requirement. FHIR R5, SNOMED CT, LOINC, UCUM, ICD-10 and ABDM support are upstream website and governance claims; no independent implementation, conformance or interoperability test was performed by OCC. Deployment and coverage figures are self-reported and not independently verified. The FOSDEM 2027 abstract reports 2,900 facilities, 10 states and two countries, while the website reports 3,456 facilities and 193 million people covered, with a source dated 3 December 2026. Accessibility, security, clinical assurance and local regulatory fitness have not been assessed by OCC. CARE is also the name of a separate Public Health Action Network patient-led research project; record id care-ohc disambiguates this Open Healthcare Network platform.",
+        "licensing": "open-source MIT https://github.com/ohcnetwork/care/blob/develop/LICENSE CARE backend and frontend repositories 2026-12-18 MIT was verified from GitHub licence metadata and the LICENSE files for care and care_fe on 2026-12-18; related plugins and other organization repositories have varying or missing licence metadata. The project reports a verified Digital Public Good status. That registry listing is separate from OCC conformance, clinical assurance, security assessment and accessibility review.",
+        "standards": "HL7 FHIR SNOMED CT LOINC UCUM ICD-10 Ayushman Bharat Digital Mission (ABDM)",
+        "kind": "application",
+        "repositories": "https://github.com/ohcnetwork/care backend-source https://github.com/ohcnetwork/care_fe frontend-source",
+        "sources": "https://ohc.network/ project-homepage https://ohc.network/product/standards-architecture standards-documentation https://ohc.network/foundation/governance governance-documentation https://github.com/ohcnetwork/care upstream-repository https://github.com/ohcnetwork/care_fe upstream-repository https://www.digitalpublicgoods.net/r/care external-registry https://fosdem.org/2027/schedule/event/fosdem-2027-11565-one-healthcare-core-many-clinical-workflows-building-care-in-the-open/ conference-session https://fosdem.org/2027/schedule/track/open-source-healthcare/ conference-track",
+        "external_registries": "Digital Public Goods Registry DPG listed https://www.digitalpublicgoods.net/r/care 2026-12-18 Listing is third-party registry vetting of Digital Public Goods criteria; it is not OCC conformance, clinical assurance, security assessment or accessibility assessment.",
+        "capabilities": "Longitudinal patient record: Maintains one record per patient across facilities, encounters and years of care. Hospital and clinic workflows: Covers outpatient, inpatient, emergency and home-visit encounters, forms, notes, orders, prescriptions, labs, pharmacy, billing and care coordination. Configurable forms and plugin architecture: Uses configurable clinical forms and runtime plugin extension on a shared core. FHIR R5-aligned core: Describes a record and API model rebuilt around FHIR R5 resources, with terminology bindings and open APIs. Self-hosted deployment: Supports self-hosted, government-cloud, hospital-VPC and hybrid deployment patterns.",
+        "status": "pending",
+        "organizations": "Open Healthcare Network Foundation Open Healthcare Network Foundation: originator, maintainer, governor",
+        "languages": "Python TypeScript",
+        "frameworks": "React",
+        "lifecycle": "active",
+        "blocks": "Configurable clinical workspaces Care coordination and decision support",
+        "id": "care-ohc",
+        "record_id": "software:care-ohc"
+      },
+      "status": "pending",
+      "health": {
+        "score": 78,
+        "band": "strong",
+        "checked_at": "2026-12-18",
+        "reason": null
+      }
+    },
+    {
+      "id": "software:open-hospital",
+      "key": "open-hospital",
+      "collection": "software",
+      "title": "Open Hospital",
+      "url": "software.html#open-hospital",
+      "fields": {
+        "summary": "GPL-3.0 hospital information management system created by Informatici Senza Frontiere. It is a Java desktop application for low-resource facilities, with standalone and client/server modes and an explicit design goal of working without an internet connection. It is a facility application, not an openEHR repository or configurable OCC workspace.",
+        "limitations": "OCC conformance has not been evaluated. Open Hospital is an EMR/HIS application, not an openEHR repository and not a configurable OCC workspace built on governed clinical models. No FHIR or openEHR support was found in the reviewed project documentation; the REST API is marked work in progress. Installation, country and patient counts are self-reported and vary across website pages: the homepage reports 23 active installations and 13 countries, while the About page reports 33 installations in 15 countries, checked 2026-12-18. The documentation repository has no GitHub-detected licence; GPL-3.0 is verified for the core, GUI, API, UI and release repositories. Accessibility, security, clinical assurance and local regulatory fitness have not been assessed by OCC.",
+        "licensing": "open-source GPL-3.0 https://github.com/informatici/openhospital/blob/master/LICENSE Open Hospital release assembly, core, GUI, API and web UI repositories 2026-12-18 GPL-3.0 was detected for the release, core, GUI, API and UI repositories on 2026-12-18; the documentation repository has no GitHub-detected licence.",
+        "kind": "application",
+        "repositories": "https://github.com/informatici/openhospital release-assembly https://github.com/informatici/openhospital-core core-library https://github.com/informatici/openhospital-gui desktop-gui https://github.com/informatici/openhospital-api rest-api-work-in-progress https://github.com/informatici/openhospital-ui web-ui-work-in-progress https://github.com/informatici/openhospital-doc documentation",
+        "sources": "https://www.open-hospital.org/ project-homepage https://www.open-hospital.org/about-open-hospital/ project-about https://github.com/informatici/openhospital upstream-repository https://github.com/informatici/openhospital-core upstream-repository https://fosdem.org/2027/schedule/event/fosdem-2027-11705-more-code-more-contributors-more-maintenance/ conference-session https://fosdem.org/2027/schedule/track/open-source-healthcare/ conference-track",
+        "capabilities": "Patient registration and visits: Registers patients and records internal and external visits, with digital and photographic documentation. Hospitalisation management: Manages patient admissions and hospital stays in the facility record. Pharmacy and warehouse management: Tracks supplies, pharmaceutical stock and material costs. Laboratory results: Records and reports laboratory results for patients. Vaccination and birth records: Records vaccination dates and birth records for reporting. Standalone offline and client/server operation: Runs as a portable desktop application in single-user mode or in a client/server network without requiring an internet connection. Multilingual interface: Describes English, Arabic, French, German, Italian, Spanish and Swahili language support.",
+        "status": "pending",
+        "organizations": "Informatici Senza Frontiere Informatici Senza Frontiere: originator, maintainer",
+        "languages": "Batchfile Java Makefile PowerShell Shell TypeScript",
+        "frameworks": "React Spring Boot",
+        "lifecycle": "active",
+        "blocks": "Configurable clinical workspaces",
+        "id": "open-hospital",
+        "record_id": "software:open-hospital"
+      },
+      "status": "pending",
+      "health": {
+        "score": 57,
+        "band": "moderate",
+        "checked_at": "2026-12-18",
+        "reason": null
+      }
+    },
+    {
       "id": "organizations:medblocks",
       "key": "medblocks",
       "collection": "organizations",
@@ -6115,6 +6179,40 @@
         "limitations": "Organization type, ownership and other activities were not independently verified. Being the licensor does not establish that Cadasto B.V. is the current maintainer or operator of every product.",
         "id": "cadasto",
         "record_id": "organizations:cadasto"
+      },
+      "status": "pending"
+    },
+    {
+      "id": "organizations:open-healthcare-network",
+      "key": "open-healthcare-network",
+      "collection": "organizations",
+      "title": "Open Healthcare Network Foundation",
+      "url": "organizations.html#open-healthcare-network",
+      "fields": {
+        "description": "Open Healthcare Network Foundation stewards CARE, an open-source EMR and hospital platform. Its website publishes a foundation board, technical steering committee, project maintainers and project groups, and lists CARE under the MIT licence as a verified Digital Public Good. Its GitHub organization holds the CARE backend, frontend and plugin repositories.",
+        "kind": "foundation",
+        "homepage": "https://ohc.network/",
+        "github_org": "https://github.com/ohcnetwork",
+        "limitations": "Legal status, CIN and governance roles are self-published on the website and have not been independently verified. Deployment, contributor and population-coverage figures are self-reported and vary across sources. GitHub organization ownership does not itself identify individual maintainers for every repository.",
+        "id": "open-healthcare-network",
+        "record_id": "organizations:open-healthcare-network"
+      },
+      "status": "pending"
+    },
+    {
+      "id": "organizations:informatici-senza-frontiere",
+      "key": "informatici-senza-frontiere",
+      "collection": "organizations",
+      "title": "Informatici Senza Frontiere",
+      "url": "organizations.html#informatici-senza-frontiere",
+      "fields": {
+        "description": "Informatici Senza Frontiere is an Italian non-profit organization that created and maintains Open Hospital, a GPL-3.0 hospital information management system for low-resource facilities. Its GitHub organization also hosts other software and data projects.",
+        "kind": "other",
+        "homepage": "https://www.informaticisenzafrontiere.org/en",
+        "github_org": "https://github.com/informatici",
+        "limitations": "Legal registration, funding and organizational details were not independently verified. The GitHub organization hosts projects beyond Open Hospital; repository ownership does not identify individual maintainers for every project.",
+        "id": "informatici-senza-frontiere",
+        "record_id": "organizations:informatici-senza-frontiere"
       },
       "status": "pending"
     },
@@ -11325,6 +11423,16 @@
       }
     },
     {
+      "id": "capability:configurable-forms-and-plugin-architecture",
+      "collection": "capabilities",
+      "key": "configurable-forms-and-plugin-architecture",
+      "title": "Configurable forms and plugin architecture",
+      "url": "software.html#care-ohc",
+      "fields": {
+        "text": "Configurable forms and plugin architecture Uses configurable clinical forms and runtime plugin extension on a shared core."
+      }
+    },
+    {
       "id": "capability:configurable-patient-matching",
       "collection": "capabilities",
       "key": "configurable-patient-matching",
@@ -11545,6 +11653,16 @@
       }
     },
     {
+      "id": "capability:fhir-r5-aligned-core",
+      "collection": "capabilities",
+      "key": "fhir-r5-aligned-core",
+      "title": "FHIR R5-aligned core",
+      "url": "software.html#care-ohc",
+      "fields": {
+        "text": "FHIR R5-aligned core Describes a record and API model rebuilt around FHIR R5 resources, with terminology bindings and open APIs."
+      }
+    },
+    {
       "id": "capability:fhir-resource-persistence",
       "collection": "capabilities",
       "key": "fhir-resource-persistence",
@@ -11715,6 +11833,26 @@
       }
     },
     {
+      "id": "capability:hospital-and-clinic-workflows",
+      "collection": "capabilities",
+      "key": "hospital-and-clinic-workflows",
+      "title": "Hospital and clinic workflows",
+      "url": "software.html#care-ohc",
+      "fields": {
+        "text": "Hospital and clinic workflows Covers outpatient, inpatient, emergency and home-visit encounters, forms, notes, orders, prescriptions, labs, pharmacy, billing and care coordination."
+      }
+    },
+    {
+      "id": "capability:hospitalisation-management",
+      "collection": "capabilities",
+      "key": "hospitalisation-management",
+      "title": "Hospitalisation management",
+      "url": "software.html#open-hospital",
+      "fields": {
+        "text": "Hospitalisation management Manages patient admissions and hospital stays in the facility record."
+      }
+    },
+    {
       "id": "capability:identity-brokering",
       "collection": "capabilities",
       "key": "identity-brokering",
@@ -11785,6 +11923,16 @@
       }
     },
     {
+      "id": "capability:laboratory-results",
+      "collection": "capabilities",
+      "key": "laboratory-results",
+      "title": "Laboratory results",
+      "url": "software.html#open-hospital",
+      "fields": {
+        "text": "Laboratory results Records and reports laboratory results for patients."
+      }
+    },
+    {
       "id": "capability:layer-styling",
       "collection": "capabilities",
       "key": "layer-styling",
@@ -11825,6 +11973,16 @@
       }
     },
     {
+      "id": "capability:longitudinal-patient-record",
+      "collection": "capabilities",
+      "key": "longitudinal-patient-record",
+      "title": "Longitudinal patient record",
+      "url": "software.html#care-ohc",
+      "fields": {
+        "text": "Longitudinal patient record Maintains one record per patient across facilities, encounters and years of care."
+      }
+    },
+    {
       "id": "capability:map-layouts-and-atlas-composition",
       "collection": "capabilities",
       "key": "map-layouts-and-atlas-composition",
@@ -11852,6 +12010,16 @@
       "url": "software.html#open-integration-engine",
       "fields": {
         "text": "Message routing and transformation Routes and transforms health messages through configurable channels."
+      }
+    },
+    {
+      "id": "capability:multilingual-interface",
+      "collection": "capabilities",
+      "key": "multilingual-interface",
+      "title": "Multilingual interface",
+      "url": "software.html#open-hospital",
+      "fields": {
+        "text": "Multilingual interface Describes English, Arabic, French, German, Italian, Spanish and Swahili language support."
       }
     },
     {
@@ -12065,6 +12233,26 @@
       }
     },
     {
+      "id": "capability:patient-registration-and-visits",
+      "collection": "capabilities",
+      "key": "patient-registration-and-visits",
+      "title": "Patient registration and visits",
+      "url": "software.html#open-hospital",
+      "fields": {
+        "text": "Patient registration and visits Registers patients and records internal and external visits, with digital and photographic documentation."
+      }
+    },
+    {
+      "id": "capability:pharmacy-and-warehouse-management",
+      "collection": "capabilities",
+      "key": "pharmacy-and-warehouse-management",
+      "title": "Pharmacy and warehouse management",
+      "url": "software.html#open-hospital",
+      "fields": {
+        "text": "Pharmacy and warehouse management Tracks supplies, pharmaceutical stock and material costs."
+      }
+    },
+    {
       "id": "capability:policy-distribution",
       "collection": "capabilities",
       "key": "policy-distribution",
@@ -12215,6 +12403,16 @@
       }
     },
     {
+      "id": "capability:self-hosted-deployment",
+      "collection": "capabilities",
+      "key": "self-hosted-deployment",
+      "title": "Self-hosted deployment",
+      "url": "software.html#care-ohc",
+      "fields": {
+        "text": "Self-hosted deployment Supports self-hosted, government-cloud, hospital-VPC and hybrid deployment patterns."
+      }
+    },
+    {
       "id": "capability:server-side-automation",
       "collection": "capabilities",
       "key": "server-side-automation",
@@ -12335,6 +12533,16 @@
       }
     },
     {
+      "id": "capability:standalone-offline-and-client-server-operation",
+      "collection": "capabilities",
+      "key": "standalone-offline-and-client-server-operation",
+      "title": "Standalone offline and client/server operation",
+      "url": "software.html#open-hospital",
+      "fields": {
+        "text": "Standalone offline and client/server operation Runs as a portable desktop application in single-user mode or in a client/server network without requiring an internet connection."
+      }
+    },
+    {
       "id": "capability:stateless-transformation",
       "collection": "capabilities",
       "key": "stateless-transformation",
@@ -12442,6 +12650,16 @@
       "url": "software.html#opencr",
       "fields": {
         "text": "Unique patient identifier management Assigns and looks up unique patient identifiers."
+      }
+    },
+    {
+      "id": "capability:vaccination-and-birth-records",
+      "collection": "capabilities",
+      "key": "vaccination-and-birth-records",
+      "title": "Vaccination and birth records",
+      "url": "software.html#open-hospital",
+      "fields": {
+        "text": "Vaccination and birth records Records vaccination dates and birth records for reporting."
       }
     },
     {
@@ -15424,6 +15642,16 @@
       }
     },
     {
+      "id": "language:batchfile",
+      "collection": "languages",
+      "key": "batchfile",
+      "title": "Batchfile",
+      "url": "software.html#software-catalogue",
+      "fields": {
+        "text": "Batchfile"
+      }
+    },
+    {
       "id": "language:c",
       "collection": "languages",
       "key": "c",
@@ -15684,6 +15912,16 @@
       }
     },
     {
+      "id": "language:powershell",
+      "collection": "languages",
+      "key": "powershell",
+      "title": "PowerShell",
+      "url": "software.html#software-catalogue",
+      "fields": {
+        "text": "PowerShell"
+      }
+    },
+    {
       "id": "language:python",
       "collection": "languages",
       "key": "python",
@@ -15941,6 +16179,66 @@
       "url": "software.html#cabolabs-ehrserver",
       "fields": {
         "text": "OCC conformance has not been evaluated."
+      }
+    },
+    {
+      "id": "limitation:care-ohc:1",
+      "collection": "limitations",
+      "key": "1",
+      "title": "OCC conformance has not been evaluated.",
+      "url": "software.html#care-ohc",
+      "fields": {
+        "text": "OCC conformance has not been evaluated."
+      }
+    },
+    {
+      "id": "limitation:care-ohc:2",
+      "collection": "limitations",
+      "key": "2",
+      "title": "CARE is an EMR/hospital application, not an openEHR repository. It does not by itself satisfy OCC's lifelong health record requirement.",
+      "url": "software.html#care-ohc",
+      "fields": {
+        "text": "CARE is an EMR/hospital application, not an openEHR repository. It does not by itself satisfy OCC's lifelong health record requirement."
+      }
+    },
+    {
+      "id": "limitation:care-ohc:3",
+      "collection": "limitations",
+      "key": "3",
+      "title": "FHIR R5, SNOMED CT, LOINC, UCUM, ICD-10 and ABDM support are upstream website and governance claims; no independent implementation, conformance or interoperability test was performed by OCC.",
+      "url": "software.html#care-ohc",
+      "fields": {
+        "text": "FHIR R5, SNOMED CT, LOINC, UCUM, ICD-10 and ABDM support are upstream website and governance claims; no independent implementation, conformance or interoperability test was performed by OCC."
+      }
+    },
+    {
+      "id": "limitation:care-ohc:4",
+      "collection": "limitations",
+      "key": "4",
+      "title": "Deployment and coverage figures are self-reported and not independently verified. The FOSDEM 2027 abstract reports 2,900 facilities, 10 states and two countries, while the website reports 3,456 facilities and 193 million people covered, with a source dated 3 December 2026.",
+      "url": "software.html#care-ohc",
+      "fields": {
+        "text": "Deployment and coverage figures are self-reported and not independently verified. The FOSDEM 2027 abstract reports 2,900 facilities, 10 states and two countries, while the website reports 3,456 facilities and 193 million people covered, with a source dated 3 December 2026."
+      }
+    },
+    {
+      "id": "limitation:care-ohc:5",
+      "collection": "limitations",
+      "key": "5",
+      "title": "Accessibility, security, clinical assurance and local regulatory fitness have not been assessed by OCC.",
+      "url": "software.html#care-ohc",
+      "fields": {
+        "text": "Accessibility, security, clinical assurance and local regulatory fitness have not been assessed by OCC."
+      }
+    },
+    {
+      "id": "limitation:care-ohc:6",
+      "collection": "limitations",
+      "key": "6",
+      "title": "CARE is also the name of a separate Public Health Action Network patient-led research project; record id care-ohc disambiguates this Open Healthcare Network platform.",
+      "url": "software.html#care-ohc",
+      "fields": {
+        "text": "CARE is also the name of a separate Public Health Action Network patient-led research project; record id care-ohc disambiguates this Open Healthcare Network platform."
       }
     },
     {
@@ -17604,6 +17902,66 @@
       }
     },
     {
+      "id": "limitation:open-hospital:1",
+      "collection": "limitations",
+      "key": "1",
+      "title": "OCC conformance has not been evaluated.",
+      "url": "software.html#open-hospital",
+      "fields": {
+        "text": "OCC conformance has not been evaluated."
+      }
+    },
+    {
+      "id": "limitation:open-hospital:2",
+      "collection": "limitations",
+      "key": "2",
+      "title": "Open Hospital is an EMR/HIS application, not an openEHR repository and not a configurable OCC workspace built on governed clinical models.",
+      "url": "software.html#open-hospital",
+      "fields": {
+        "text": "Open Hospital is an EMR/HIS application, not an openEHR repository and not a configurable OCC workspace built on governed clinical models."
+      }
+    },
+    {
+      "id": "limitation:open-hospital:3",
+      "collection": "limitations",
+      "key": "3",
+      "title": "No FHIR or openEHR support was found in the reviewed project documentation; the REST API is marked work in progress.",
+      "url": "software.html#open-hospital",
+      "fields": {
+        "text": "No FHIR or openEHR support was found in the reviewed project documentation; the REST API is marked work in progress."
+      }
+    },
+    {
+      "id": "limitation:open-hospital:4",
+      "collection": "limitations",
+      "key": "4",
+      "title": "Installation, country and patient counts are self-reported and vary across website pages: the homepage reports 23 active installations and 13 countries, while the About page reports 33 installations in 15 countries, checked 2026-12-18.",
+      "url": "software.html#open-hospital",
+      "fields": {
+        "text": "Installation, country and patient counts are self-reported and vary across website pages: the homepage reports 23 active installations and 13 countries, while the About page reports 33 installations in 15 countries, checked 2026-12-18."
+      }
+    },
+    {
+      "id": "limitation:open-hospital:5",
+      "collection": "limitations",
+      "key": "5",
+      "title": "The documentation repository has no GitHub-detected licence; GPL-3.0 is verified for the core, GUI, API, UI and release repositories.",
+      "url": "software.html#open-hospital",
+      "fields": {
+        "text": "The documentation repository has no GitHub-detected licence; GPL-3.0 is verified for the core, GUI, API, UI and release repositories."
+      }
+    },
+    {
+      "id": "limitation:open-hospital:6",
+      "collection": "limitations",
+      "key": "6",
+      "title": "Accessibility, security, clinical assurance and local regulatory fitness have not been assessed by OCC.",
+      "url": "software.html#open-hospital",
+      "fields": {
+        "text": "Accessibility, security, clinical assurance and local regulatory fitness have not been assessed by OCC."
+      }
+    },
+    {
       "id": "limitation:open-integration-engine:1",
       "collection": "limitations",
       "key": "1",
@@ -18698,6 +19056,23 @@
       "status": "pending"
     },
     {
+      "id": "organizations:informatici-senza-frontiere",
+      "key": "informatici-senza-frontiere",
+      "collection": "organizations",
+      "title": "Informatici Senza Frontiere",
+      "url": "organizations.html#informatici-senza-frontiere",
+      "fields": {
+        "description": "Informatici Senza Frontiere is an Italian non-profit organization that created and maintains Open Hospital, a GPL-3.0 hospital information management system for low-resource facilities. Its GitHub organization also hosts other software and data projects.",
+        "kind": "other",
+        "homepage": "https://www.informaticisenzafrontiere.org/en",
+        "github_org": "https://github.com/informatici",
+        "limitations": "Legal registration, funding and organizational details were not independently verified. The GitHub organization hosts projects beyond Open Hospital; repository ownership does not identify individual maintainers for every project.",
+        "id": "informatici-senza-frontiere",
+        "record_id": "organizations:informatici-senza-frontiere"
+      },
+      "status": "pending"
+    },
+    {
       "id": "organizations:medblocks",
       "key": "medblocks",
       "collection": "organizations",
@@ -18711,6 +19086,23 @@
         "limitations": "Legal form beyond the published Terms and funding/ownership are unverified; company claims are self-reported. The organization exposes no public members, CODEOWNERS or governance; org ownership does not identify maintainers. 40 of 70 public repositories had no detected licence on 2026-12-15; the organization cannot be described as uniformly open source.",
         "id": "medblocks",
         "record_id": "organizations:medblocks"
+      },
+      "status": "pending"
+    },
+    {
+      "id": "organizations:open-healthcare-network",
+      "key": "open-healthcare-network",
+      "collection": "organizations",
+      "title": "Open Healthcare Network Foundation",
+      "url": "organizations.html#open-healthcare-network",
+      "fields": {
+        "description": "Open Healthcare Network Foundation stewards CARE, an open-source EMR and hospital platform. Its website publishes a foundation board, technical steering committee, project maintainers and project groups, and lists CARE under the MIT licence as a verified Digital Public Good. Its GitHub organization holds the CARE backend, frontend and plugin repositories.",
+        "kind": "foundation",
+        "homepage": "https://ohc.network/",
+        "github_org": "https://github.com/ohcnetwork",
+        "limitations": "Legal status, CIN and governance roles are self-published on the website and have not been independently verified. Deployment, contributor and population-coverage figures are self-reported and vary across sources. GitHub organization ownership does not itself identify individual maintainers for every repository.",
+        "id": "open-healthcare-network",
+        "record_id": "organizations:open-healthcare-network"
       },
       "status": "pending"
     },
@@ -23098,6 +23490,39 @@
       }
     },
     {
+      "id": "software:care-ohc",
+      "key": "care-ohc",
+      "collection": "software",
+      "title": "CARE (Open Healthcare Network)",
+      "url": "software.html#care-ohc",
+      "fields": {
+        "summary": "Open-source EMR and hospital platform stewarded by the Open Healthcare Network Foundation. The core is described as FHIR R5-aligned, with configurable forms, plugins and self-hosting; it is a clinical application, not an openEHR repository or an OCC lifelong health record.",
+        "limitations": "OCC conformance has not been evaluated. CARE is an EMR/hospital application, not an openEHR repository. It does not by itself satisfy OCC's lifelong health record requirement. FHIR R5, SNOMED CT, LOINC, UCUM, ICD-10 and ABDM support are upstream website and governance claims; no independent implementation, conformance or interoperability test was performed by OCC. Deployment and coverage figures are self-reported and not independently verified. The FOSDEM 2027 abstract reports 2,900 facilities, 10 states and two countries, while the website reports 3,456 facilities and 193 million people covered, with a source dated 3 December 2026. Accessibility, security, clinical assurance and local regulatory fitness have not been assessed by OCC. CARE is also the name of a separate Public Health Action Network patient-led research project; record id care-ohc disambiguates this Open Healthcare Network platform.",
+        "licensing": "open-source MIT https://github.com/ohcnetwork/care/blob/develop/LICENSE CARE backend and frontend repositories 2026-12-18 MIT was verified from GitHub licence metadata and the LICENSE files for care and care_fe on 2026-12-18; related plugins and other organization repositories have varying or missing licence metadata. The project reports a verified Digital Public Good status. That registry listing is separate from OCC conformance, clinical assurance, security assessment and accessibility review.",
+        "standards": "HL7 FHIR SNOMED CT LOINC UCUM ICD-10 Ayushman Bharat Digital Mission (ABDM)",
+        "kind": "application",
+        "repositories": "https://github.com/ohcnetwork/care backend-source https://github.com/ohcnetwork/care_fe frontend-source",
+        "sources": "https://ohc.network/ project-homepage https://ohc.network/product/standards-architecture standards-documentation https://ohc.network/foundation/governance governance-documentation https://github.com/ohcnetwork/care upstream-repository https://github.com/ohcnetwork/care_fe upstream-repository https://www.digitalpublicgoods.net/r/care external-registry https://fosdem.org/2027/schedule/event/fosdem-2027-11565-one-healthcare-core-many-clinical-workflows-building-care-in-the-open/ conference-session https://fosdem.org/2027/schedule/track/open-source-healthcare/ conference-track",
+        "external_registries": "Digital Public Goods Registry DPG listed https://www.digitalpublicgoods.net/r/care 2026-12-18 Listing is third-party registry vetting of Digital Public Goods criteria; it is not OCC conformance, clinical assurance, security assessment or accessibility assessment.",
+        "capabilities": "Longitudinal patient record: Maintains one record per patient across facilities, encounters and years of care. Hospital and clinic workflows: Covers outpatient, inpatient, emergency and home-visit encounters, forms, notes, orders, prescriptions, labs, pharmacy, billing and care coordination. Configurable forms and plugin architecture: Uses configurable clinical forms and runtime plugin extension on a shared core. FHIR R5-aligned core: Describes a record and API model rebuilt around FHIR R5 resources, with terminology bindings and open APIs. Self-hosted deployment: Supports self-hosted, government-cloud, hospital-VPC and hybrid deployment patterns.",
+        "status": "pending",
+        "organizations": "Open Healthcare Network Foundation Open Healthcare Network Foundation: originator, maintainer, governor",
+        "languages": "Python TypeScript",
+        "frameworks": "React",
+        "lifecycle": "active",
+        "blocks": "Configurable clinical workspaces Care coordination and decision support",
+        "id": "care-ohc",
+        "record_id": "software:care-ohc"
+      },
+      "status": "pending",
+      "health": {
+        "score": 78,
+        "band": "strong",
+        "checked_at": "2026-12-18",
+        "reason": null
+      }
+    },
+    {
       "id": "software:community-health-toolkit",
       "key": "community-health-toolkit",
       "collection": "software",
@@ -24497,6 +24922,37 @@
       }
     },
     {
+      "id": "software:open-hospital",
+      "key": "open-hospital",
+      "collection": "software",
+      "title": "Open Hospital",
+      "url": "software.html#open-hospital",
+      "fields": {
+        "summary": "GPL-3.0 hospital information management system created by Informatici Senza Frontiere. It is a Java desktop application for low-resource facilities, with standalone and client/server modes and an explicit design goal of working without an internet connection. It is a facility application, not an openEHR repository or configurable OCC workspace.",
+        "limitations": "OCC conformance has not been evaluated. Open Hospital is an EMR/HIS application, not an openEHR repository and not a configurable OCC workspace built on governed clinical models. No FHIR or openEHR support was found in the reviewed project documentation; the REST API is marked work in progress. Installation, country and patient counts are self-reported and vary across website pages: the homepage reports 23 active installations and 13 countries, while the About page reports 33 installations in 15 countries, checked 2026-12-18. The documentation repository has no GitHub-detected licence; GPL-3.0 is verified for the core, GUI, API, UI and release repositories. Accessibility, security, clinical assurance and local regulatory fitness have not been assessed by OCC.",
+        "licensing": "open-source GPL-3.0 https://github.com/informatici/openhospital/blob/master/LICENSE Open Hospital release assembly, core, GUI, API and web UI repositories 2026-12-18 GPL-3.0 was detected for the release, core, GUI, API and UI repositories on 2026-12-18; the documentation repository has no GitHub-detected licence.",
+        "kind": "application",
+        "repositories": "https://github.com/informatici/openhospital release-assembly https://github.com/informatici/openhospital-core core-library https://github.com/informatici/openhospital-gui desktop-gui https://github.com/informatici/openhospital-api rest-api-work-in-progress https://github.com/informatici/openhospital-ui web-ui-work-in-progress https://github.com/informatici/openhospital-doc documentation",
+        "sources": "https://www.open-hospital.org/ project-homepage https://www.open-hospital.org/about-open-hospital/ project-about https://github.com/informatici/openhospital upstream-repository https://github.com/informatici/openhospital-core upstream-repository https://fosdem.org/2027/schedule/event/fosdem-2027-11705-more-code-more-contributors-more-maintenance/ conference-session https://fosdem.org/2027/schedule/track/open-source-healthcare/ conference-track",
+        "capabilities": "Patient registration and visits: Registers patients and records internal and external visits, with digital and photographic documentation. Hospitalisation management: Manages patient admissions and hospital stays in the facility record. Pharmacy and warehouse management: Tracks supplies, pharmaceutical stock and material costs. Laboratory results: Records and reports laboratory results for patients. Vaccination and birth records: Records vaccination dates and birth records for reporting. Standalone offline and client/server operation: Runs as a portable desktop application in single-user mode or in a client/server network without requiring an internet connection. Multilingual interface: Describes English, Arabic, French, German, Italian, Spanish and Swahili language support.",
+        "status": "pending",
+        "organizations": "Informatici Senza Frontiere Informatici Senza Frontiere: originator, maintainer",
+        "languages": "Batchfile Java Makefile PowerShell Shell TypeScript",
+        "frameworks": "React Spring Boot",
+        "lifecycle": "active",
+        "blocks": "Configurable clinical workspaces",
+        "id": "open-hospital",
+        "record_id": "software:open-hospital"
+      },
+      "status": "pending",
+      "health": {
+        "score": 57,
+        "band": "moderate",
+        "checked_at": "2026-12-18",
+        "reason": null
+      }
+    },
+    {
       "id": "software:open-integration-engine",
       "key": "open-integration-engine",
       "collection": "software",
@@ -25127,6 +25583,16 @@
       }
     },
     {
+      "id": "standard:ayushman-bharat-digital-mission-abdm",
+      "collection": "standards",
+      "key": "ayushman-bharat-digital-mission-abdm",
+      "title": "Ayushman Bharat Digital Mission (ABDM)",
+      "url": "software.html#software-catalogue",
+      "fields": {
+        "text": "Ayushman Bharat Digital Mission (ABDM)"
+      }
+    },
+    {
       "id": "standard:ciel",
       "collection": "standards",
       "key": "ciel",
@@ -25334,6 +25800,16 @@
       "url": "software.html#software-catalogue",
       "fields": {
         "text": "SNOMED CT"
+      }
+    },
+    {
+      "id": "standard:ucum",
+      "collection": "standards",
+      "key": "ucum",
+      "title": "UCUM",
+      "url": "software.html#software-catalogue",
+      "fields": {
+        "text": "UCUM"
       }
     },
     {
@@ -28192,6 +28668,12 @@
     },
     {
       "from": "blocks:workflow",
+      "to": "software:care-ohc",
+      "type": "block.has_software",
+      "basis": "explicit"
+    },
+    {
+      "from": "blocks:workflow",
       "to": "software:cql-engine",
       "type": "block.has_software",
       "basis": "explicit"
@@ -28348,6 +28830,12 @@
     },
     {
       "from": "blocks:workspace",
+      "to": "software:care-ohc",
+      "type": "block.has_software",
+      "basis": "explicit"
+    },
+    {
+      "from": "blocks:workspace",
       "to": "software:lhc-forms",
       "type": "block.has_software",
       "basis": "explicit"
@@ -28367,6 +28855,12 @@
     {
       "from": "blocks:workspace",
       "to": "software:ohs-player",
+      "type": "block.has_software",
+      "basis": "explicit"
+    },
+    {
+      "from": "blocks:workspace",
+      "to": "software:open-hospital",
       "type": "block.has_software",
       "basis": "explicit"
     },
@@ -28653,6 +29147,12 @@
       "basis": "explicit"
     },
     {
+      "from": "capability:configurable-forms-and-plugin-architecture",
+      "to": "software:care-ohc",
+      "type": "capability.used_by_software",
+      "basis": "explicit"
+    },
+    {
       "from": "capability:configurable-patient-matching",
       "to": "software:opencr",
       "type": "capability.used_by_software",
@@ -28785,6 +29285,12 @@
       "basis": "explicit"
     },
     {
+      "from": "capability:fhir-r5-aligned-core",
+      "to": "software:care-ohc",
+      "type": "capability.used_by_software",
+      "basis": "explicit"
+    },
+    {
       "from": "capability:fhir-resource-persistence",
       "to": "software:hapi-fhir",
       "type": "capability.used_by_software",
@@ -28893,6 +29399,18 @@
       "basis": "explicit"
     },
     {
+      "from": "capability:hospital-and-clinic-workflows",
+      "to": "software:care-ohc",
+      "type": "capability.used_by_software",
+      "basis": "explicit"
+    },
+    {
+      "from": "capability:hospitalisation-management",
+      "to": "software:open-hospital",
+      "type": "capability.used_by_software",
+      "basis": "explicit"
+    },
+    {
       "from": "capability:identity-brokering",
       "to": "software:keycloak",
       "type": "capability.used_by_software",
@@ -28935,6 +29453,12 @@
       "basis": "explicit"
     },
     {
+      "from": "capability:laboratory-results",
+      "to": "software:open-hospital",
+      "type": "capability.used_by_software",
+      "basis": "explicit"
+    },
+    {
       "from": "capability:layer-styling",
       "to": "software:geoserver",
       "type": "capability.used_by_software",
@@ -28959,6 +29483,12 @@
       "basis": "explicit"
     },
     {
+      "from": "capability:longitudinal-patient-record",
+      "to": "software:care-ohc",
+      "type": "capability.used_by_software",
+      "basis": "explicit"
+    },
+    {
       "from": "capability:map-layouts-and-atlas-composition",
       "to": "software:qgis",
       "type": "capability.used_by_software",
@@ -28973,6 +29503,12 @@
     {
       "from": "capability:message-routing-and-transformation",
       "to": "software:open-integration-engine",
+      "type": "capability.used_by_software",
+      "basis": "explicit"
+    },
+    {
+      "from": "capability:multilingual-interface",
+      "to": "software:open-hospital",
       "type": "capability.used_by_software",
       "basis": "explicit"
     },
@@ -29115,6 +29651,18 @@
       "basis": "explicit"
     },
     {
+      "from": "capability:patient-registration-and-visits",
+      "to": "software:open-hospital",
+      "type": "capability.used_by_software",
+      "basis": "explicit"
+    },
+    {
+      "from": "capability:pharmacy-and-warehouse-management",
+      "to": "software:open-hospital",
+      "type": "capability.used_by_software",
+      "basis": "explicit"
+    },
+    {
       "from": "capability:policy-distribution",
       "to": "software:open-policy-agent",
       "type": "capability.used_by_software",
@@ -29205,6 +29753,12 @@
       "basis": "explicit"
     },
     {
+      "from": "capability:self-hosted-deployment",
+      "to": "software:care-ohc",
+      "type": "capability.used_by_software",
+      "basis": "explicit"
+    },
+    {
       "from": "capability:server-side-automation",
       "to": "software:medplum",
       "type": "capability.used_by_software",
@@ -29277,6 +29831,12 @@
       "basis": "explicit"
     },
     {
+      "from": "capability:standalone-offline-and-client-server-operation",
+      "to": "software:open-hospital",
+      "type": "capability.used_by_software",
+      "basis": "explicit"
+    },
+    {
       "from": "capability:stateless-transformation",
       "to": "software:openfhir",
       "type": "capability.used_by_software",
@@ -29339,6 +29899,12 @@
     {
       "from": "capability:unique-patient-identifier-management",
       "to": "software:opencr",
+      "type": "capability.used_by_software",
+      "basis": "explicit"
+    },
+    {
+      "from": "capability:vaccination-and-birth-records",
+      "to": "software:open-hospital",
       "type": "capability.used_by_software",
       "basis": "explicit"
     },
@@ -29506,6 +30072,12 @@
     },
     {
       "from": "framework:react",
+      "to": "software:care-ohc",
+      "type": "framework.used_by_software",
+      "basis": "explicit"
+    },
+    {
+      "from": "framework:react",
       "to": "software:inferno",
       "type": "framework.used_by_software",
       "basis": "explicit"
@@ -29519,6 +30091,12 @@
     {
       "from": "framework:react",
       "to": "software:open-concept-lab",
+      "type": "framework.used_by_software",
+      "basis": "explicit"
+    },
+    {
+      "from": "framework:react",
+      "to": "software:open-hospital",
       "type": "framework.used_by_software",
       "basis": "explicit"
     },
@@ -29578,6 +30156,12 @@
     },
     {
       "from": "framework:spring-boot",
+      "to": "software:open-hospital",
+      "type": "framework.used_by_software",
+      "basis": "explicit"
+    },
+    {
+      "from": "framework:spring-boot",
       "to": "software:openfhir",
       "type": "framework.used_by_software",
       "basis": "explicit"
@@ -29603,6 +30187,13 @@
     {
       "from": "gaps:G01",
       "to": "software:archie",
+      "type": "gap.candidate_software",
+      "basis": "inferred",
+      "source_field": "shared block"
+    },
+    {
+      "from": "gaps:G01",
+      "to": "software:care-ohc",
       "type": "gap.candidate_software",
       "basis": "inferred",
       "source_field": "shared block"
@@ -29645,6 +30236,13 @@
     {
       "from": "gaps:G01",
       "to": "software:ohs-player",
+      "type": "gap.candidate_software",
+      "basis": "inferred",
+      "source_field": "shared block"
+    },
+    {
+      "from": "gaps:G01",
+      "to": "software:open-hospital",
       "type": "gap.candidate_software",
       "basis": "inferred",
       "source_field": "shared block"
@@ -30228,6 +30826,13 @@
     },
     {
       "from": "gaps:G05",
+      "to": "software:care-ohc",
+      "type": "gap.candidate_software",
+      "basis": "inferred",
+      "source_field": "shared block"
+    },
+    {
+      "from": "gaps:G05",
       "to": "software:ferroterm",
       "type": "gap.candidate_software",
       "basis": "inferred",
@@ -30285,6 +30890,13 @@
     {
       "from": "gaps:G05",
       "to": "software:open-concept-lab",
+      "type": "gap.candidate_software",
+      "basis": "inferred",
+      "source_field": "shared block"
+    },
+    {
+      "from": "gaps:G05",
+      "to": "software:open-hospital",
       "type": "gap.candidate_software",
       "basis": "inferred",
       "source_field": "shared block"
@@ -30443,6 +31055,13 @@
     },
     {
       "from": "gaps:G07",
+      "to": "software:care-ohc",
+      "type": "gap.candidate_software",
+      "basis": "inferred",
+      "source_field": "shared block"
+    },
+    {
+      "from": "gaps:G07",
       "to": "software:debezium",
       "type": "gap.candidate_software",
       "basis": "inferred",
@@ -30584,6 +31203,13 @@
     {
       "from": "gaps:G07",
       "to": "software:ohs-player",
+      "type": "gap.candidate_software",
+      "basis": "inferred",
+      "source_field": "shared block"
+    },
+    {
+      "from": "gaps:G07",
+      "to": "software:open-hospital",
       "type": "gap.candidate_software",
       "basis": "inferred",
       "source_field": "shared block"
@@ -30787,6 +31413,13 @@
     },
     {
       "from": "gaps:G09",
+      "to": "software:care-ohc",
+      "type": "gap.candidate_software",
+      "basis": "inferred",
+      "source_field": "shared block"
+    },
+    {
+      "from": "gaps:G09",
       "to": "software:debezium",
       "type": "gap.candidate_software",
       "basis": "inferred",
@@ -30900,6 +31533,13 @@
     {
       "from": "gaps:G09",
       "to": "software:ohs-player",
+      "type": "gap.candidate_software",
+      "basis": "inferred",
+      "source_field": "shared block"
+    },
+    {
+      "from": "gaps:G09",
+      "to": "software:open-hospital",
       "type": "gap.candidate_software",
       "basis": "inferred",
       "source_field": "shared block"
@@ -31828,6 +32468,13 @@
     },
     {
       "from": "gaps:G15",
+      "to": "software:care-ohc",
+      "type": "gap.candidate_software",
+      "basis": "inferred",
+      "source_field": "shared block"
+    },
+    {
+      "from": "gaps:G15",
       "to": "software:cql-engine",
       "type": "gap.candidate_software",
       "basis": "inferred",
@@ -31999,6 +32646,13 @@
     },
     {
       "from": "gaps:G16",
+      "to": "software:care-ohc",
+      "type": "gap.candidate_software",
+      "basis": "inferred",
+      "source_field": "shared block"
+    },
+    {
+      "from": "gaps:G16",
       "to": "software:ehrbase",
       "type": "gap.candidate_software",
       "basis": "inferred",
@@ -32063,6 +32717,13 @@
     {
       "from": "gaps:G16",
       "to": "software:open-concept-lab",
+      "type": "gap.candidate_software",
+      "basis": "inferred",
+      "source_field": "shared block"
+    },
+    {
+      "from": "gaps:G16",
+      "to": "software:open-hospital",
       "type": "gap.candidate_software",
       "basis": "inferred",
       "source_field": "shared block"
@@ -32209,6 +32870,13 @@
     },
     {
       "from": "gaps:G18",
+      "to": "software:care-ohc",
+      "type": "gap.candidate_software",
+      "basis": "inferred",
+      "source_field": "shared block"
+    },
+    {
+      "from": "gaps:G18",
       "to": "software:community-health-toolkit",
       "type": "gap.candidate_software",
       "basis": "inferred",
@@ -32315,6 +32983,13 @@
     {
       "from": "gaps:G18",
       "to": "software:ohs-player",
+      "type": "gap.candidate_software",
+      "basis": "inferred",
+      "source_field": "shared block"
+    },
+    {
+      "from": "gaps:G18",
+      "to": "software:open-hospital",
       "type": "gap.candidate_software",
       "basis": "inferred",
       "source_field": "shared block"
@@ -32523,6 +33198,13 @@
     },
     {
       "from": "gaps:G20",
+      "to": "software:care-ohc",
+      "type": "gap.candidate_software",
+      "basis": "inferred",
+      "source_field": "shared block"
+    },
+    {
+      "from": "gaps:G20",
       "to": "software:ehrbase",
       "type": "gap.candidate_software",
       "basis": "inferred",
@@ -32593,6 +33275,13 @@
     },
     {
       "from": "gaps:G20",
+      "to": "software:open-hospital",
+      "type": "gap.candidate_software",
+      "basis": "inferred",
+      "source_field": "shared block"
+    },
+    {
+      "from": "gaps:G20",
       "to": "software:openehrtool-v2",
       "type": "gap.candidate_software",
       "basis": "inferred",
@@ -32645,6 +33334,13 @@
     {
       "from": "gaps:G21",
       "to": "software:cabolabs-ehrserver",
+      "type": "gap.candidate_software",
+      "basis": "inferred",
+      "source_field": "shared block"
+    },
+    {
+      "from": "gaps:G21",
+      "to": "software:care-ohc",
       "type": "gap.candidate_software",
       "basis": "inferred",
       "source_field": "shared block"
@@ -33732,6 +34428,13 @@
     },
     {
       "from": "gaps:G27",
+      "to": "software:care-ohc",
+      "type": "gap.candidate_software",
+      "basis": "inferred",
+      "source_field": "shared block"
+    },
+    {
+      "from": "gaps:G27",
       "to": "software:igrant-io",
       "type": "gap.candidate_software",
       "basis": "inferred",
@@ -33768,6 +34471,13 @@
     {
       "from": "gaps:G27",
       "to": "software:ohs-player",
+      "type": "gap.candidate_software",
+      "basis": "inferred",
+      "source_field": "shared block"
+    },
+    {
+      "from": "gaps:G27",
+      "to": "software:open-hospital",
       "type": "gap.candidate_software",
       "basis": "inferred",
       "source_field": "shared block"
@@ -33819,6 +34529,13 @@
     },
     {
       "from": "gaps:G28",
+      "to": "software:care-ohc",
+      "type": "gap.candidate_software",
+      "basis": "inferred",
+      "source_field": "shared block"
+    },
+    {
+      "from": "gaps:G28",
       "to": "software:igrant-io",
       "type": "gap.candidate_software",
       "basis": "inferred",
@@ -33855,6 +34572,13 @@
     {
       "from": "gaps:G28",
       "to": "software:ohs-player",
+      "type": "gap.candidate_software",
+      "basis": "inferred",
+      "source_field": "shared block"
+    },
+    {
+      "from": "gaps:G28",
+      "to": "software:open-hospital",
       "type": "gap.candidate_software",
       "basis": "inferred",
       "source_field": "shared block"
@@ -33919,6 +34643,13 @@
     {
       "from": "gaps:G29",
       "to": "software:authentik",
+      "type": "gap.candidate_software",
+      "basis": "inferred",
+      "source_field": "shared block"
+    },
+    {
+      "from": "gaps:G29",
+      "to": "software:care-ohc",
       "type": "gap.candidate_software",
       "basis": "inferred",
       "source_field": "shared block"
@@ -36019,6 +36750,12 @@
       "basis": "explicit"
     },
     {
+      "from": "language:batchfile",
+      "to": "software:open-hospital",
+      "type": "language.used_by_software",
+      "basis": "explicit"
+    },
+    {
       "from": "language:c",
       "to": "software:cql-engine",
       "type": "language.used_by_software",
@@ -36596,6 +37333,12 @@
     },
     {
       "from": "language:java",
+      "to": "software:open-hospital",
+      "type": "language.used_by_software",
+      "basis": "explicit"
+    },
+    {
+      "from": "language:java",
       "to": "software:openfhir",
       "type": "language.used_by_software",
       "basis": "explicit"
@@ -36896,6 +37639,12 @@
     },
     {
       "from": "language:makefile",
+      "to": "software:open-hospital",
+      "type": "language.used_by_software",
+      "basis": "explicit"
+    },
+    {
+      "from": "language:makefile",
       "to": "software:sovereign-cloud-stack",
       "type": "language.used_by_software",
       "basis": "explicit"
@@ -36955,6 +37704,12 @@
       "basis": "explicit"
     },
     {
+      "from": "language:powershell",
+      "to": "software:open-hospital",
+      "type": "language.used_by_software",
+      "basis": "explicit"
+    },
+    {
       "from": "language:python",
       "to": "software:apache-kafka",
       "type": "language.used_by_software",
@@ -36969,6 +37724,12 @@
     {
       "from": "language:python",
       "to": "software:baserow",
+      "type": "language.used_by_software",
+      "basis": "explicit"
+    },
+    {
+      "from": "language:python",
+      "to": "software:care-ohc",
       "type": "language.used_by_software",
       "basis": "explicit"
     },
@@ -37286,6 +38047,12 @@
     },
     {
       "from": "language:shell",
+      "to": "software:open-hospital",
+      "type": "language.used_by_software",
+      "basis": "explicit"
+    },
+    {
+      "from": "language:shell",
       "to": "software:openehr-on-sql",
       "type": "language.used_by_software",
       "basis": "explicit"
@@ -37359,6 +38126,12 @@
     {
       "from": "language:typescript",
       "to": "software:baserow",
+      "type": "language.used_by_software",
+      "basis": "explicit"
+    },
+    {
+      "from": "language:typescript",
+      "to": "software:care-ohc",
       "type": "language.used_by_software",
       "basis": "explicit"
     },
@@ -37449,6 +38222,12 @@
     {
       "from": "language:typescript",
       "to": "software:ohs-player",
+      "type": "language.used_by_software",
+      "basis": "explicit"
+    },
+    {
+      "from": "language:typescript",
+      "to": "software:open-hospital",
       "type": "language.used_by_software",
       "basis": "explicit"
     },
@@ -37581,6 +38360,42 @@
     {
       "from": "limitation:cabolabs-ehrserver:1",
       "to": "software:cabolabs-ehrserver",
+      "type": "limitation.of_software",
+      "basis": "explicit"
+    },
+    {
+      "from": "limitation:care-ohc:1",
+      "to": "software:care-ohc",
+      "type": "limitation.of_software",
+      "basis": "explicit"
+    },
+    {
+      "from": "limitation:care-ohc:2",
+      "to": "software:care-ohc",
+      "type": "limitation.of_software",
+      "basis": "explicit"
+    },
+    {
+      "from": "limitation:care-ohc:3",
+      "to": "software:care-ohc",
+      "type": "limitation.of_software",
+      "basis": "explicit"
+    },
+    {
+      "from": "limitation:care-ohc:4",
+      "to": "software:care-ohc",
+      "type": "limitation.of_software",
+      "basis": "explicit"
+    },
+    {
+      "from": "limitation:care-ohc:5",
+      "to": "software:care-ohc",
+      "type": "limitation.of_software",
+      "basis": "explicit"
+    },
+    {
+      "from": "limitation:care-ohc:6",
+      "to": "software:care-ohc",
       "type": "limitation.of_software",
       "basis": "explicit"
     },
@@ -38577,6 +39392,42 @@
     {
       "from": "limitation:open-data-contract-standard:5",
       "to": "software:open-data-contract-standard",
+      "type": "limitation.of_software",
+      "basis": "explicit"
+    },
+    {
+      "from": "limitation:open-hospital:1",
+      "to": "software:open-hospital",
+      "type": "limitation.of_software",
+      "basis": "explicit"
+    },
+    {
+      "from": "limitation:open-hospital:2",
+      "to": "software:open-hospital",
+      "type": "limitation.of_software",
+      "basis": "explicit"
+    },
+    {
+      "from": "limitation:open-hospital:3",
+      "to": "software:open-hospital",
+      "type": "limitation.of_software",
+      "basis": "explicit"
+    },
+    {
+      "from": "limitation:open-hospital:4",
+      "to": "software:open-hospital",
+      "type": "limitation.of_software",
+      "basis": "explicit"
+    },
+    {
+      "from": "limitation:open-hospital:5",
+      "to": "software:open-hospital",
+      "type": "limitation.of_software",
+      "basis": "explicit"
+    },
+    {
+      "from": "limitation:open-hospital:6",
+      "to": "software:open-hospital",
       "type": "limitation.of_software",
       "basis": "explicit"
     },
@@ -39805,6 +40656,18 @@
       "basis": "explicit"
     },
     {
+      "from": "organizations:informatici-senza-frontiere",
+      "to": "software:open-hospital",
+      "type": "organization.maintains",
+      "basis": "explicit"
+    },
+    {
+      "from": "organizations:informatici-senza-frontiere",
+      "to": "software:open-hospital",
+      "type": "organization.originates",
+      "basis": "explicit"
+    },
+    {
       "from": "organizations:medblocks",
       "to": "software:medblocks-ehr-analytics-dlt",
       "type": "organization.maintains",
@@ -39945,6 +40808,24 @@
     {
       "from": "organizations:medblocks",
       "to": "software:openehr-on-sql",
+      "type": "organization.originates",
+      "basis": "explicit"
+    },
+    {
+      "from": "organizations:open-healthcare-network",
+      "to": "software:care-ohc",
+      "type": "organization.governs",
+      "basis": "explicit"
+    },
+    {
+      "from": "organizations:open-healthcare-network",
+      "to": "software:care-ohc",
+      "type": "organization.maintains",
+      "basis": "explicit"
+    },
+    {
+      "from": "organizations:open-healthcare-network",
+      "to": "software:care-ohc",
       "type": "organization.originates",
       "basis": "explicit"
     },
@@ -47665,6 +48546,246 @@
       "basis": "explicit"
     },
     {
+      "from": "software:care-ohc",
+      "to": "gaps:G01",
+      "type": "software.candidate_for_gap",
+      "basis": "inferred",
+      "source_field": "shared block"
+    },
+    {
+      "from": "software:care-ohc",
+      "to": "gaps:G05",
+      "type": "software.candidate_for_gap",
+      "basis": "inferred",
+      "source_field": "shared block"
+    },
+    {
+      "from": "software:care-ohc",
+      "to": "gaps:G07",
+      "type": "software.candidate_for_gap",
+      "basis": "inferred",
+      "source_field": "shared block"
+    },
+    {
+      "from": "software:care-ohc",
+      "to": "gaps:G09",
+      "type": "software.candidate_for_gap",
+      "basis": "inferred",
+      "source_field": "shared block"
+    },
+    {
+      "from": "software:care-ohc",
+      "to": "gaps:G15",
+      "type": "software.candidate_for_gap",
+      "basis": "inferred",
+      "source_field": "shared block"
+    },
+    {
+      "from": "software:care-ohc",
+      "to": "gaps:G16",
+      "type": "software.candidate_for_gap",
+      "basis": "inferred",
+      "source_field": "shared block"
+    },
+    {
+      "from": "software:care-ohc",
+      "to": "gaps:G18",
+      "type": "software.candidate_for_gap",
+      "basis": "inferred",
+      "source_field": "shared block"
+    },
+    {
+      "from": "software:care-ohc",
+      "to": "gaps:G20",
+      "type": "software.candidate_for_gap",
+      "basis": "inferred",
+      "source_field": "shared block"
+    },
+    {
+      "from": "software:care-ohc",
+      "to": "gaps:G21",
+      "type": "software.candidate_for_gap",
+      "basis": "inferred",
+      "source_field": "shared block"
+    },
+    {
+      "from": "software:care-ohc",
+      "to": "gaps:G27",
+      "type": "software.candidate_for_gap",
+      "basis": "inferred",
+      "source_field": "shared block"
+    },
+    {
+      "from": "software:care-ohc",
+      "to": "gaps:G28",
+      "type": "software.candidate_for_gap",
+      "basis": "inferred",
+      "source_field": "shared block"
+    },
+    {
+      "from": "software:care-ohc",
+      "to": "gaps:G29",
+      "type": "software.candidate_for_gap",
+      "basis": "inferred",
+      "source_field": "shared block"
+    },
+    {
+      "from": "software:care-ohc",
+      "to": "organizations:open-healthcare-network",
+      "type": "software.governed_by",
+      "basis": "explicit"
+    },
+    {
+      "from": "software:care-ohc",
+      "to": "capability:configurable-forms-and-plugin-architecture",
+      "type": "software.has_capability",
+      "basis": "explicit"
+    },
+    {
+      "from": "software:care-ohc",
+      "to": "capability:fhir-r5-aligned-core",
+      "type": "software.has_capability",
+      "basis": "explicit"
+    },
+    {
+      "from": "software:care-ohc",
+      "to": "capability:hospital-and-clinic-workflows",
+      "type": "software.has_capability",
+      "basis": "explicit"
+    },
+    {
+      "from": "software:care-ohc",
+      "to": "capability:longitudinal-patient-record",
+      "type": "software.has_capability",
+      "basis": "explicit"
+    },
+    {
+      "from": "software:care-ohc",
+      "to": "capability:self-hosted-deployment",
+      "type": "software.has_capability",
+      "basis": "explicit"
+    },
+    {
+      "from": "software:care-ohc",
+      "to": "limitation:care-ohc:1",
+      "type": "software.has_limitation",
+      "basis": "explicit"
+    },
+    {
+      "from": "software:care-ohc",
+      "to": "limitation:care-ohc:2",
+      "type": "software.has_limitation",
+      "basis": "explicit"
+    },
+    {
+      "from": "software:care-ohc",
+      "to": "limitation:care-ohc:3",
+      "type": "software.has_limitation",
+      "basis": "explicit"
+    },
+    {
+      "from": "software:care-ohc",
+      "to": "limitation:care-ohc:4",
+      "type": "software.has_limitation",
+      "basis": "explicit"
+    },
+    {
+      "from": "software:care-ohc",
+      "to": "limitation:care-ohc:5",
+      "type": "software.has_limitation",
+      "basis": "explicit"
+    },
+    {
+      "from": "software:care-ohc",
+      "to": "limitation:care-ohc:6",
+      "type": "software.has_limitation",
+      "basis": "explicit"
+    },
+    {
+      "from": "software:care-ohc",
+      "to": "blocks:workflow",
+      "type": "software.implements_block",
+      "basis": "explicit"
+    },
+    {
+      "from": "software:care-ohc",
+      "to": "blocks:workspace",
+      "type": "software.implements_block",
+      "basis": "explicit"
+    },
+    {
+      "from": "software:care-ohc",
+      "to": "standard:ayushman-bharat-digital-mission-abdm",
+      "type": "software.implements_standard",
+      "basis": "explicit"
+    },
+    {
+      "from": "software:care-ohc",
+      "to": "standard:hl7-fhir",
+      "type": "software.implements_standard",
+      "basis": "explicit"
+    },
+    {
+      "from": "software:care-ohc",
+      "to": "standard:icd-10",
+      "type": "software.implements_standard",
+      "basis": "explicit"
+    },
+    {
+      "from": "software:care-ohc",
+      "to": "standard:loinc",
+      "type": "software.implements_standard",
+      "basis": "explicit"
+    },
+    {
+      "from": "software:care-ohc",
+      "to": "standard:snomed-ct",
+      "type": "software.implements_standard",
+      "basis": "explicit"
+    },
+    {
+      "from": "software:care-ohc",
+      "to": "standard:ucum",
+      "type": "software.implements_standard",
+      "basis": "explicit"
+    },
+    {
+      "from": "software:care-ohc",
+      "to": "organizations:open-healthcare-network",
+      "type": "software.maintained_by",
+      "basis": "explicit"
+    },
+    {
+      "from": "software:care-ohc",
+      "to": "organizations:open-healthcare-network",
+      "type": "software.originated_by",
+      "basis": "explicit"
+    },
+    {
+      "from": "software:care-ohc",
+      "to": "software:open-hospital",
+      "type": "software.shares_capability_with",
+      "basis": "inferred"
+    },
+    {
+      "from": "software:care-ohc",
+      "to": "framework:react",
+      "type": "software.uses_framework",
+      "basis": "explicit"
+    },
+    {
+      "from": "software:care-ohc",
+      "to": "language:python",
+      "type": "software.uses_language",
+      "basis": "explicit"
+    },
+    {
+      "from": "software:care-ohc",
+      "to": "language:typescript",
+      "type": "software.uses_language",
+      "basis": "explicit"
+    },
+    {
       "from": "software:community-health-toolkit",
       "to": "gaps:G06",
       "type": "software.candidate_for_gap",
@@ -53873,6 +54994,213 @@
       "basis": "explicit"
     },
     {
+      "from": "software:open-hospital",
+      "to": "gaps:G01",
+      "type": "software.candidate_for_gap",
+      "basis": "inferred",
+      "source_field": "shared block"
+    },
+    {
+      "from": "software:open-hospital",
+      "to": "gaps:G05",
+      "type": "software.candidate_for_gap",
+      "basis": "inferred",
+      "source_field": "shared block"
+    },
+    {
+      "from": "software:open-hospital",
+      "to": "gaps:G07",
+      "type": "software.candidate_for_gap",
+      "basis": "inferred",
+      "source_field": "shared block"
+    },
+    {
+      "from": "software:open-hospital",
+      "to": "gaps:G09",
+      "type": "software.candidate_for_gap",
+      "basis": "inferred",
+      "source_field": "shared block"
+    },
+    {
+      "from": "software:open-hospital",
+      "to": "gaps:G16",
+      "type": "software.candidate_for_gap",
+      "basis": "inferred",
+      "source_field": "shared block"
+    },
+    {
+      "from": "software:open-hospital",
+      "to": "gaps:G18",
+      "type": "software.candidate_for_gap",
+      "basis": "inferred",
+      "source_field": "shared block"
+    },
+    {
+      "from": "software:open-hospital",
+      "to": "gaps:G20",
+      "type": "software.candidate_for_gap",
+      "basis": "inferred",
+      "source_field": "shared block"
+    },
+    {
+      "from": "software:open-hospital",
+      "to": "gaps:G27",
+      "type": "software.candidate_for_gap",
+      "basis": "inferred",
+      "source_field": "shared block"
+    },
+    {
+      "from": "software:open-hospital",
+      "to": "gaps:G28",
+      "type": "software.candidate_for_gap",
+      "basis": "inferred",
+      "source_field": "shared block"
+    },
+    {
+      "from": "software:open-hospital",
+      "to": "capability:hospitalisation-management",
+      "type": "software.has_capability",
+      "basis": "explicit"
+    },
+    {
+      "from": "software:open-hospital",
+      "to": "capability:laboratory-results",
+      "type": "software.has_capability",
+      "basis": "explicit"
+    },
+    {
+      "from": "software:open-hospital",
+      "to": "capability:multilingual-interface",
+      "type": "software.has_capability",
+      "basis": "explicit"
+    },
+    {
+      "from": "software:open-hospital",
+      "to": "capability:patient-registration-and-visits",
+      "type": "software.has_capability",
+      "basis": "explicit"
+    },
+    {
+      "from": "software:open-hospital",
+      "to": "capability:pharmacy-and-warehouse-management",
+      "type": "software.has_capability",
+      "basis": "explicit"
+    },
+    {
+      "from": "software:open-hospital",
+      "to": "capability:standalone-offline-and-client-server-operation",
+      "type": "software.has_capability",
+      "basis": "explicit"
+    },
+    {
+      "from": "software:open-hospital",
+      "to": "capability:vaccination-and-birth-records",
+      "type": "software.has_capability",
+      "basis": "explicit"
+    },
+    {
+      "from": "software:open-hospital",
+      "to": "limitation:open-hospital:1",
+      "type": "software.has_limitation",
+      "basis": "explicit"
+    },
+    {
+      "from": "software:open-hospital",
+      "to": "limitation:open-hospital:2",
+      "type": "software.has_limitation",
+      "basis": "explicit"
+    },
+    {
+      "from": "software:open-hospital",
+      "to": "limitation:open-hospital:3",
+      "type": "software.has_limitation",
+      "basis": "explicit"
+    },
+    {
+      "from": "software:open-hospital",
+      "to": "limitation:open-hospital:4",
+      "type": "software.has_limitation",
+      "basis": "explicit"
+    },
+    {
+      "from": "software:open-hospital",
+      "to": "limitation:open-hospital:5",
+      "type": "software.has_limitation",
+      "basis": "explicit"
+    },
+    {
+      "from": "software:open-hospital",
+      "to": "limitation:open-hospital:6",
+      "type": "software.has_limitation",
+      "basis": "explicit"
+    },
+    {
+      "from": "software:open-hospital",
+      "to": "blocks:workspace",
+      "type": "software.implements_block",
+      "basis": "explicit"
+    },
+    {
+      "from": "software:open-hospital",
+      "to": "organizations:informatici-senza-frontiere",
+      "type": "software.maintained_by",
+      "basis": "explicit"
+    },
+    {
+      "from": "software:open-hospital",
+      "to": "organizations:informatici-senza-frontiere",
+      "type": "software.originated_by",
+      "basis": "explicit"
+    },
+    {
+      "from": "software:open-hospital",
+      "to": "framework:react",
+      "type": "software.uses_framework",
+      "basis": "explicit"
+    },
+    {
+      "from": "software:open-hospital",
+      "to": "framework:spring-boot",
+      "type": "software.uses_framework",
+      "basis": "explicit"
+    },
+    {
+      "from": "software:open-hospital",
+      "to": "language:batchfile",
+      "type": "software.uses_language",
+      "basis": "explicit"
+    },
+    {
+      "from": "software:open-hospital",
+      "to": "language:java",
+      "type": "software.uses_language",
+      "basis": "explicit"
+    },
+    {
+      "from": "software:open-hospital",
+      "to": "language:makefile",
+      "type": "software.uses_language",
+      "basis": "explicit"
+    },
+    {
+      "from": "software:open-hospital",
+      "to": "language:powershell",
+      "type": "software.uses_language",
+      "basis": "explicit"
+    },
+    {
+      "from": "software:open-hospital",
+      "to": "language:shell",
+      "type": "software.uses_language",
+      "basis": "explicit"
+    },
+    {
+      "from": "software:open-hospital",
+      "to": "language:typescript",
+      "type": "software.uses_language",
+      "basis": "explicit"
+    },
+    {
       "from": "software:open-integration-engine",
       "to": "gaps:G03",
       "type": "software.candidate_for_gap",
@@ -56375,6 +57703,12 @@
       "basis": "explicit"
     },
     {
+      "from": "standard:ayushman-bharat-digital-mission-abdm",
+      "to": "software:care-ohc",
+      "type": "standard.implemented_by",
+      "basis": "explicit"
+    },
+    {
       "from": "standard:ciel",
       "to": "software:open-concept-lab",
       "type": "standard.implemented_by",
@@ -56389,6 +57723,12 @@
     {
       "from": "standard:hl7-cql",
       "to": "software:cql-engine",
+      "type": "standard.implemented_by",
+      "basis": "explicit"
+    },
+    {
+      "from": "standard:hl7-fhir",
+      "to": "software:care-ohc",
       "type": "standard.implemented_by",
       "basis": "explicit"
     },
@@ -56460,7 +57800,19 @@
     },
     {
       "from": "standard:icd-10",
+      "to": "software:care-ohc",
+      "type": "standard.implemented_by",
+      "basis": "explicit"
+    },
+    {
+      "from": "standard:icd-10",
       "to": "software:snowstorm",
+      "type": "standard.implemented_by",
+      "basis": "explicit"
+    },
+    {
+      "from": "standard:loinc",
+      "to": "software:care-ohc",
       "type": "standard.implemented_by",
       "basis": "explicit"
     },
@@ -56574,6 +57926,12 @@
     },
     {
       "from": "standard:snomed-ct",
+      "to": "software:care-ohc",
+      "type": "standard.implemented_by",
+      "basis": "explicit"
+    },
+    {
+      "from": "standard:snomed-ct",
       "to": "software:ferroterm",
       "type": "standard.implemented_by",
       "basis": "explicit"
@@ -56587,6 +57945,12 @@
     {
       "from": "standard:snomed-ct",
       "to": "software:snowstorm",
+      "type": "standard.implemented_by",
+      "basis": "explicit"
+    },
+    {
+      "from": "standard:ucum",
+      "to": "software:care-ohc",
       "type": "standard.implemented_by",
       "basis": "explicit"
     },

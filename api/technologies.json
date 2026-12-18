@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0",
-  "snapshot": "2026-12-16",
+  "snapshot": "2026-12-18",
   "note": "Technology identifiers detected in measured Technical Profiles; absence is not proof of non-use.",
   "technologies": [
     {
@@ -68,6 +68,7 @@
         "ohdsi-whiterabbit",
         "ohs-player",
         "open-concept-lab",
+        "open-hospital",
         "openfhir",
         "openrefine",
         "snowstorm"
@@ -98,6 +99,7 @@
       ],
       "software_ids": [
         "cabolabs-ehrserver",
+        "care-ohc",
         "data-contract-cli",
         "ehrbase",
         "fhir-ig-publisher",
@@ -134,6 +136,7 @@
         "medplum",
         "ohs-player",
         "open-concept-lab",
+        "open-hospital",
         "opencr",
         "openfhir",
         "openimis",
@@ -155,6 +158,7 @@
         "authentik",
         "baserow",
         "cabolabs-ehrserver",
+        "care-ohc",
         "community-health-toolkit",
         "cql-engine",
         "data-contract-cli",
@@ -187,6 +191,7 @@
         "ohs-player",
         "open-concept-lab",
         "open-data-contract-standard",
+        "open-hospital",
         "open-policy-agent",
         "opencr",
         "openehr-on-sql",
@@ -282,9 +287,11 @@
         "runtime"
       ],
       "software_ids": [
+        "care-ohc",
         "inferno",
         "medblocks-smart-on-fhir",
-        "open-concept-lab"
+        "open-concept-lab",
+        "open-hospital"
       ]
     },
     {
@@ -304,6 +311,7 @@
         "medblocks-sync-service",
         "ohs-player",
         "open-concept-lab",
+        "open-hospital",
         "openfhir",
         "snowstorm"
       ]
@@ -357,6 +365,17 @@
       "software_ids": [
         "archie",
         "debezium"
+      ]
+    },
+    {
+      "id": "batchfile",
+      "label": "Batchfile",
+      "category": "language",
+      "roles": [
+        "runtime"
+      ],
+      "software_ids": [
+        "open-hospital"
       ]
     },
     {
@@ -613,6 +632,7 @@
         "ohdsi-whiterabbit",
         "ohs-player",
         "open-concept-lab",
+        "open-hospital",
         "openfhir",
         "openrefine",
         "snowstorm",
@@ -713,6 +733,7 @@
         "flatehr",
         "igrant-io",
         "localai",
+        "open-hospital",
         "sovereign-cloud-stack"
       ]
     },
@@ -776,6 +797,17 @@
       ]
     },
     {
+      "id": "powershell",
+      "label": "PowerShell",
+      "category": "language",
+      "roles": [
+        "runtime"
+      ],
+      "software_ids": [
+        "open-hospital"
+      ]
+    },
+    {
       "id": "python",
       "label": "Python",
       "category": "language",
@@ -786,6 +818,7 @@
         "apache-kafka",
         "authentik",
         "baserow",
+        "care-ohc",
         "data-contract-cli",
         "dlt",
         "flatehr",
@@ -918,6 +951,7 @@
         "medblocks-fhir-benchmarking",
         "open-concept-lab",
         "open-data-contract-standard",
+        "open-hospital",
         "openehr-on-sql",
         "openfhir",
         "openhim",
@@ -952,6 +986,7 @@
         "apache-nifi",
         "authentik",
         "baserow",
+        "care-ohc",
         "community-health-toolkit",
         "cql-engine",
         "inferno",
@@ -967,6 +1002,7 @@
         "medplum",
         "msupply",
         "ohs-player",
+        "open-hospital",
         "x-road"
       ]
     },
@@ -1029,6 +1065,7 @@
       ],
       "software_ids": [
         "authentik",
+        "care-ohc",
         "community-health-toolkit",
         "inferno",
         "lhc-forms",
@@ -1038,6 +1075,7 @@
         "msupply",
         "ohs-player",
         "open-concept-lab",
+        "open-hospital",
         "openhim",
         "sovereign-cloud-stack"
       ]
@@ -1051,6 +1089,7 @@
       ],
       "software_ids": [
         "authentik",
+        "care-ohc",
         "data-contract-cli",
         "dlt",
         "flatehr",

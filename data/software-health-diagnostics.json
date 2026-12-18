@@ -1,19 +1,16 @@
 {
-  "generated_at": "2026-12-16",
-  "software_filter": [
-    "open-integration-engine",
-    "openfga"
-  ],
+  "generated_at": "2026-12-18",
+  "software_filter": null,
   "retry_failed": false,
   "refresh_stale": false,
-  "planned": 78,
+  "planned": 80,
   "attempted": [
-    "openfga",
-    "open-integration-engine"
+    "care-ohc",
+    "open-hospital"
   ],
   "succeeded": [
-    "openfga",
-    "open-integration-engine"
+    "care-ohc",
+    "open-hospital"
   ],
   "retained_after_failure": [],
   "failed": [],
