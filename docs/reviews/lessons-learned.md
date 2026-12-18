@@ -269,3 +269,34 @@ The next constraints are human and external:
 - merge decision for PR #134.
 
 The build phase is substantially complete. The next phase is evidence, review and accountable claims.
+
+## Governance, research integration and release reflections (2026-12-17)
+
+The detailed state and outstanding-work list are in
+[the 2026-12-17 wrap-up](../handover/2026-12-17-wrap-up.md). The short lessons are:
+
+1. Extend existing canonical collections before creating another registry. The research programme points
+   to existing gaps, requirements, blocks, software, journeys and governance questions rather than
+   duplicating them.
+2. A stub is a planning record, not a finding. Four unreviewed papers and the source figures remain visible
+   as stubs or pending elements without being represented as published or validated.
+3. Verify the branch tip, not just the PR's check run, before merging. The research stub commit was
+   pushed after PR #137 merged and needed follow-up PR #138.
+4. Record the actual deployment sequence and final live fingerprint. A green workflow is not proof that
+   the card, Worker and data agree.
+5. Snapshot-based research needs a reconciliation step. Counts, crosswalks and source handles from an
+   older repository state must not become current site metrics.
+6. Retrieval is not verification. Most integrated research references were read as excerpts; a broken
+   link was corrected and three sources remained blocked or rate-limited.
+7. One additive MCP contract with one tool and a small number of resources is easier to maintain and
+   test than a tool per topic.
+8. Delete only branches that are merged or whose post-merge commits are confirmed obsolete. At cleanup,
+   all non-main branches had merged pull-request history; 11 local and 114 remote branches were removed.
+
+### Cleanup status (2026-12-17)
+
+- Local branches other than `main`: none. Remote branches other than `main`: none.
+- No open PRs or issues; working tree clean.
+- Worker `occ-knowledge` `0.6.0`, 21 tools, 19 resources; live check passed at snapshot 2026-12-16,
+  fingerprint `e9d62588ee6b`.
+- The restricted consultation draft remains excluded from OCC and its public services.

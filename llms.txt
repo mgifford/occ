@@ -93,6 +93,7 @@ JSON:
 - [Patient-centred governance handover](docs/handover/2026-12-16-patient-governance.md): what was added, reused, not duplicated, tested and still requires human review.
 - [Research programme reconciliation](docs/research/research-package-reconciliation.md): what was integrated, reused, not duplicated and deliberately left unpublished from the 2026-12-16 research package.
 - [Research integration handover](docs/handover/2026-12-16-research-programme.md): added/reused material, tests, limits and deployment steps.
+- [Session wrap-up and reflections](docs/handover/2026-12-17-wrap-up.md): current state, outstanding review, stubs, deployment, reflections and branch cleanup.
 - [Working paper: information continuity without permanent institutional access](docs/research/continuity-without-permanent-access.md) and [working paper: standards, software, data and processes as research infrastructure](docs/research/reproducible-evidence.md): proposed texts with explicit limits.
 - [Research protocol](docs/research/research-protocol.md), [review and corrections](docs/research/review-and-corrections.md) and [collaboration plan](docs/research/collaboration-plan.md): proposed editorial policies, not yet adopted by a maintainer.
 - [Governance repository audit](docs/reviews/governance-audit.md) and [evidence map](docs/reviews/governance-evidence.md): reusable OCC functionality, standards and OLN evidence, overlaps and limits.
