@@ -9,3 +9,6 @@ link-report.json
 # Nothing here is published; see docs/mcp/demonstrations.md for the reviewed excerpts.
 local/
 dan-goodwin-occ-mcp-dojo-collaboration.md
+
+# Local Codex workspace configuration.
+.codex/
