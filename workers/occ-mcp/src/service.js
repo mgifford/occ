@@ -44,11 +44,11 @@ export const INSTRUCTIONS =
 const READ_ONLY = { readOnlyHint: true, destructiveHint: false, idempotentHint: true, openWorldHint: false };
 export const TOOLS = [
   { name: 'search', title: 'Search OCC knowledge',
-    description: 'Search all OCC knowledge collections (journeys, research, blocks, requirements, gaps and software) with ranked lexical matching, synonyms, spelling variants and phrase boosts. Use this first; then use get_* or get_related for detail.',
+    description: 'Search all OCC knowledge collections (journeys, research, blocks, requirements, gaps, software and the WHO DPI-H alignment) with ranked lexical matching, synonyms, spelling variants and phrase boosts. Use this first; then use get_* or get_related for detail.',
     annotations: READ_ONLY,
     inputSchema: { type: 'object', properties: {
       query: { type: 'string', description: 'Natural-language words or a phrase.' },
-      kind: { type: 'string', enum: ['journeys', 'research', 'research-agenda', 'research-publications', 'research-references', 'research-methods', 'blocks', 'requirements', 'gaps', 'software', 'transitions', 'migration-questions', 'governance', 'governance-questions', 'organizations'], description: 'Optional collection filter.' },
+      kind: { type: 'string', enum: ['journeys', 'research', 'research-agenda', 'research-publications', 'research-references', 'research-methods', 'blocks', 'requirements', 'gaps', 'software', 'transitions', 'migration-questions', 'governance', 'governance-questions', 'organizations', 'who-alignment'], description: 'Optional collection filter.' },
       filters: { type: 'object', description: 'Optional field filters combined with AND. Supported keys: organization, language, standard, block, maturity, lifecycle, capability.',
         properties: { organization: { type: 'string' }, language: { type: 'string' }, standard: { type: 'string' },
           block: { type: 'string' }, maturity: { type: 'string' }, lifecycle: { type: 'string' },
@@ -153,6 +153,7 @@ export const RESOURCES = {
   'occ://organizations': { path: 'data/organizations.json', name: 'Organizations', description: 'Organizations associated with software records, with roles, evidence and limits.', url: BASE + 'data/organizations.json' },
   'occ://research': { path: 'data/research.json', name: 'Patient-experience research', description: 'Research records with findings, limitations and counterevidence.', url: BASE + 'data/research.json' },
   'occ://research-programme': { path: 'data/research-programme.json', name: 'Research programme', description: 'Proposed research agenda questions, working-paper metadata, cited contextual references and research methods.', url: BASE + 'data/research-programme.json' },
+  'occ://who-dpi-h': { path: 'api/who-dpi-h.json', name: 'WHO DPI-H alignment', description: 'WHO/ITU DPI-H Draft V1.0 alignment: local goals, candidate component mappings, proposed Appendix C review entries and source observations. Provisional; no endorsement or conformance claim.', url: BASE + 'api/who-dpi-h.json' },
   'occ://journeys': { path: 'api/journeys.json', name: 'Journeys', description: 'Design-scenario journeys and their explicit relationships.', url: BASE + 'api/journeys.json' },
   'occ://relationships': { path: 'api/related.json', name: 'Knowledge relationships', description: 'Typed graph nodes and edges, explicit and inferred.', url: BASE + 'api/related.json' },
   'occ://manifest': { path: 'api/summary.json', name: 'Knowledge manifest', description: 'Snapshot, counts, review status and known limitations.', url: BASE + 'api/summary.json' },

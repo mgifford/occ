@@ -63,6 +63,10 @@ def url_for(collection, key):
         'research-references': 'research.html#ref-' + key,
         'research-methods': 'research.html#research-methods',
         'organizations': 'organizations.html#' + key,
+        'who-goals': 'who-dpi-h.html#goal-' + key,
+        'who-components': 'who-dpi-h.html#who-' + key,
+        'who-review': 'who-dpi-h.html#review-' + key,
+        'who-alignment': 'who-dpi-h.html',
     }.get(collection, 'index.html')
 
 def doc(collection, key, title, fields, **extra):
@@ -373,6 +377,41 @@ def build_documents():
         docs.append(doc('research-methods', method['id'], method['title'], {
             'summary': method.get('summary'), 'path': method.get('path'),
         }, status='proposed'))
+    # WHO / ITU DPI-H alignment. Keep this as one search document: the full
+    # goal/component/review data lives in data/who-dpi-h-*.json and
+    # api/who-dpi-h.json. One document adds discovery without disturbing the
+    # calibrated rankings of the existing evaluation set.
+    who_components = load('who-dpi-h.json')
+    who_goals = load('who-dpi-h-goals.json')
+    who_review = load('who-dpi-h-review.json')
+    who_sources = load('who-dpi-h-sources.json')
+    goals_text = '; '.join(
+        f"{g['id']} {g['title']} (OCC editorial reading: {g['assessment']}). {g['scenario']} {g['gap']} Proposed indicator: {g['indicator']}."
+        for g in who_goals.get('goals', []))
+    components_text = '; '.join(
+        f"{c['name']} ({c['section']}, {c['layer_name']}): {c['summary']} {c['mapping_rationale']}"
+        for c in who_components)
+    review_text = '; '.join(
+        i.get('component_id', '') + ': ' + i.get('paraphrase', '') + ' Reviewer status: ' + i.get('reviewer_status', '')
+        for i in who_review.get('items', []))
+    sources_text = '; '.join(
+        s.get('title', '') + ' ' + (s.get('publisher', '')) + ' ' + (s.get('edition') or 'edition not verified')
+        for s in who_sources.get('sources', []))
+    docs.append(doc('who-alignment', 'overview', 'WHO DPI-H alignment: from reference architecture to implementation', {
+        'summary': 'How Open Care Commons interprets the WHO and ITU DPI-H Draft V1.0: seven health goals, twelve candidate component mappings, implementation choices, federation, governance, accessibility, assurance, migration and the open Appendix C review.',
+        'scope': 'Component catalogue only; Appendix C is not reviewed. Candidate mappings are not verified equivalence, conformance, product certification or endorsement.',
+        'source_edition': who_goals.get('source_edition'),
+        'sources': sources_text,
+        'search_terms': 'WHO ITU DPIH DPI-H REDDHI LHR LIMR semantic governance climate funding financing conformance federation shared capabilities health goals candidate mapping interoperability Appendix C',
+        'aliases': ['WHO DPI-H alignment','WHO/ITU DPI-H','WHO DPIH','DPI-H','DPIH','REDDHI','LHR','LIMR','semantic governance','climate resilience','health funding','health financing','conformance','federation'],
+        'answers': 'What WHO and ITU specify. Why OCC selects openEHR. Whether central storage is required: no, WHO allows centralized, federated and hybrid records, and OCC favors federation. How GovStack fits. Which mappings remain provisional. Does WHO endorse OCC? No such endorsement is established. Who endorses the work: OCC is independent.',
+        'goals': goals_text,
+        'components': components_text,
+        'appendix_c_review': review_text,
+        'independence': 'OCC is independent. No WHO or ITU endorsement, product certification or deployment outcome is claimed.',
+        'federation': 'WHO allows centralized, federated, hybrid and virtual arrangements for the longitudinal record. OCC favors federation, with local authority and bounded permissions.',
+        'limitations': 'Dated source observations, OCC paraphrases and proposed tests only. No component-level test has been executed. The PDF and online folio editions are separate; the online edition is not verified.'
+    }, status='draft', review_status='draft'))
     return docs
 
 def add_edge(edges, by_id, source, target, kind, basis='explicit', field=None):
@@ -720,7 +759,7 @@ def build_knowledge():
                            'data/requirements.json', 'data/gaps.json', 'data/software.json',
                            'data/software-health.json', 'data/dpg-status.json', 'data/ohs-status.json',
                            'data/assessments.json', 'data/vocabulary.json', 'data/transitions.json',
-                           'data/governance.json', 'data/research-programme.json', 'data/organizations.json'],
+                           'data/governance.json', 'data/research-programme.json', 'data/organizations.json', 'data/who-dpi-h.json', 'data/who-dpi-h-goals.json', 'data/who-dpi-h-review.json', 'data/who-dpi-h-sources.json'],
         'counts': counts,
         'relationships': len(edges),
         'review_status': review,
@@ -774,6 +813,20 @@ def build_knowledge():
         'collection': 'organizations',
         'items': [d for d in docs if d['collection'] == 'organizations']},
         indent=2, ensure_ascii=False) + '\n')
+    who_components = load('who-dpi-h.json')
+    who_goals = load('who-dpi-h-goals.json')
+    who_review = load('who-dpi-h-review.json')
+    who_sources = load('who-dpi-h-sources.json')
+    (API / 'who-dpi-h.json').write_text(json.dumps({
+        'schema_version': SCHEMA, 'snapshot': manifest['snapshot'],
+        'collection': 'who-dpi-h',
+        'note': 'Local OCC interpretation of WHO/ITU DPI-H Draft V1.0. Candidate component mappings; Appendix C not reviewed; no WHO endorsement or conformance result.',
+        'source_edition': who_goals.get('source_edition'),
+        'components': who_components,
+        'goals': who_goals,
+        'appendix_c_review': who_review,
+        'sources': who_sources,
+    }, indent=2, ensure_ascii=False) + '\n')
     technical_path = DATA / 'software-technical.json'
     if technical_path.exists():
         technical = json.loads(technical_path.read_text())
@@ -926,6 +979,7 @@ def build_knowledge():
         ('/api/technologies.json', 'Detected technology identifiers and software membership'),
         ('/api/collection-status.json', 'Coverage and collection state for the health, technical and repository datasets'),
         ('/api/community-health-v2-preview.json', 'V2 evidence dimensions; no composite score is published'),
+        ('/api/who-dpi-h.json', 'WHO/ITU DPI-H alignment: goals, candidate component mappings, Appendix C review register and source observations'),
         ('/api/search-index.json', 'Documents and vocabulary for client-side lexical search'),
         ('/api/tools.json', 'MCP endpoint and canonical tool descriptions'),
         ('/api/knowledge.json', 'Complete knowledge documents, graph and vocabulary bundle'),

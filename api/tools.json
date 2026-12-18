@@ -11,7 +11,7 @@
     {
       "name": "search",
       "title": "Search OCC knowledge",
-      "description": "Search all OCC knowledge collections (journeys, research, blocks, requirements, gaps and software) with ranked lexical matching, synonyms, spelling variants and phrase boosts. Use this first; then use get_* or get_related for detail."
+      "description": "Search all OCC knowledge collections (journeys, research, blocks, requirements, gaps, software and the WHO DPI-H alignment) with ranked lexical matching, synonyms, spelling variants and phrase boosts. Use this first; then use get_* or get_related for detail."
     },
     {
       "name": "get_block",

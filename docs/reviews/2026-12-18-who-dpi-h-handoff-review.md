@@ -1,0 +1,67 @@
+# WHO DPI-H handoff review
+
+Reviewed: 2026-12-18. Source package: `OCC-WHO-DPI-H-handoff.zip`, 13 files.
+Work branch: `feat/who-dpi-h-alignment`, based on `main` at `7bb5d84`.
+
+This note records what was checked before changing the site, the corrections made to the handoff's public copy, and what remains proposed. It is not a WHO review or an endorsement.
+
+## What the package asks for
+
+The package asks OCC to publish the connection between its proposal and the WHO/ITU Digital Public Infrastructure for Health (DPI-H) Draft V1.0: a homepage introduction, a generated alignment page, canonical goal and component data, a source register, structured discovery, an accessible diagram and evidence-boundary tests. It correctly keeps WHO guidance, OCC choices and implementation evidence separate. It also says the full Appendix C review remains open and that deployment and external communications stay with the owner.
+
+## Checks against the repository and sources
+
+| Check | Result |
+| --- | --- |
+| Handoff requirements snapshot | 61 items, identical to `data/requirements.json` at review start. |
+| Handoff WHO component snapshot | 12 records, identical to `data/who-dpi-h.json` at review start (`ee5ec41...`). |
+| Handoff blocks snapshot | Differs from current `data/blocks.json`: only CARE (`care-ohc`) and Open Hospital (`open-hospital`) software candidate additions changed since the snapshot. No WHO mapping changed. Current data was treated as canonical. |
+| WHO PDF | Retrieved; 254 pages as the copy says; WHO/ITU draft, 2026-07-08 document metadata; SHA-256 recorded in `data/who-dpi-h-sources.json`. |
+| WHO online folio | Reachable; edition not verified. It is a separate source record and is not labelled Draft V1.0. |
+| WHO/ITU authorship | PDF executive summary and online folio identify joint WHO and ITU development. The package's copy repeatedly says only "WHO". Corrected in site copy; source notes explain the limit. |
+| Goal wording | The seven labels in the package are shortened paraphrases. Some drop "health". Source phrases are stored and the public page labels the labels as paraphrases. |
+| Goal assessment | `Strong`, `Partial` and `Limited` are editorial readings, not WHO ratings or measured results. The page labels them as OCC editorial judgments and uses no composite score. |
+| openEHR attribution | The openEHR International announcement supports the CEO title and its "core architect" description on the accessed date. The claim that conversations informed OCC comes from the OCC creator and was not independently verified. No quotation or endorsement is attributed. |
+| Component names | WHO section 3.5.3.1 calls one entry "Client Registry for Health"; OCC data retains the existing slug/name and stores `source_name`. |
+| OCC identifiers cited by the package | All resolve in the current requirements data. |
+| Existing guidance | No `AGENTS.md` or `ACCESSIBILITY.md` was present. README, ADRs, style guide, assurance guidance and CI workflows were reviewed. |
+| Local health check | `python3 tools/build.py`, `tools/check.py`, `tools/validate_catalogue.py` and schema validation passed after the change. Node worker, knowledge and MCP tests passed as recorded in the final session report. |
+
+## Corrections and decisions
+
+1. **Joint authorship.** Public copy says WHO and ITU; links to the PDF and the joint public-comment page. The page does not attribute the draft to WHO alone.
+2. **No new evidence ladder.** Submission 04 proposed an additional 0–6 label scheme. OCC already has evidence tiers and result states on `assurance.html`; publishing another ladder would conflict. The page uses existing OCC tiers and states and will not present the 0–6 proposal as adopted. The proposed labels remain a follow-up to reconcile with the assurance model.
+3. **Do not promote block requirements.** Requirements, candidate software, journeys and proposed assessments are derived from a mapped block for discovery. The component records do not copy them as matched requirements. Appendix C entries list specific discovery links and keep `reviewer_status: not-reviewed`.
+4. **Appendix C.** Only the opening scope of Lifelong Health Record, Terminology Service and Logical Information Model Repository was paraphrased. Nine components and the rest of those three are listed as explicitly unreviewed. No reviewer or date of review is invented.
+5. **Scenario probes remain proposals.** The six fictional scenarios and the research backlog in 03 are shown as proposed and tied to existing records. No new journey records or execution results were added.
+6. **Source separation.** The Draft V1.0 PDF digest, page count, dates and observations are in `data/who-dpi-h-sources.json`. The online folio remains edition-unverified. No later edition was confirmed.
+7. **Spelling.** Public copy uses US spelling where it changed (for example "favors", "centralized", "recognizes", "licenses"). Quoted source phrases and source titles are left as published.
+8. **Navigation.** "WHO DPI-H alignment" is linked from the top navigation, footer and contextual notes on architecture, research, adoption, requirements, gaps, assurance, software, building blocks and procurement guidance.
+
+## Deliberate limits
+
+- No WHO submission, external consultation, deployment or outreach was made.
+- No component-level conformance, clinical outcome or independence claim was created.
+- No product certification or WHO endorsement is stated.
+- No new page was added to the sitemap by hand; the generator includes every indexable HTML page.
+- No second repository comparison or migration was executed. The page distinguishes the already executed synthetic legacy migration experiment (2026-12-15, one blood-pressure domain) from the proposed two-repository exercise.
+- The page does not claim full WCAG conformance. Automated checks do not replace assistive-technology testing.
+
+## Files added or changed for this work
+
+Canonical data: `data/who-dpi-h.json` (added fields only; ids and block mappings preserved), `data/who-dpi-h-goals.json`, `data/who-dpi-h-review.json`, `data/who-dpi-h-sources.json`.
+Schemas and validation: `schemas/who-*.schema.json`, `tools/who_dpi_h.py`, `tools/validate_schemas.py`, `tools/validate_catalogue.py`, `tools/monitor_sources.py`.
+Generator and discovery: `tools/build.py`, `tools/knowledge.py`, `api/who-dpi-h.json`, `who-dpi-h.html`, `api/knowledge.json`, `api/search-index.json`, `api/summary.json`, `api/openapi.json`, `api/related.json`, `sitemap.xml`, `.well-known/mcp.json`, `workers/occ-mcp/src/service.js`.
+Diagram: `assets/diagrams/who-dpi-h-alignment.svg` plus its generated `assets/theme/` light and dark variants.
+Tests: `tests/evidence/test_who_dpi_h.py`; WHO discovery queries in `tests/knowledge/search_test.mjs`; one added relevant expectation in `tests/knowledge/eval.json`; updated MCP resource count in `tests/mcp/parity_test.mjs`.
+Documentation: `docs/data-format.md`, `docs/procurement/guidance.md`, `README.md`, `llms.txt`.
+
+## Outstanding review
+
+- Appendix C for all twelve components, including the three proposed local entries.
+- Human or specialist review of goal assessments, indicators, scenario probes and the attribution wording.
+- Review of the citation of Dr Jordi Piera-Jiménez and any future reuse of the origin account.
+- Recheck of the WHO/ITU edition status and links before publication.
+- Reconcile the handoff's 0–6 evidence-label proposal with the existing OCC assurance tiers, or leave it unpublished.
+- Accessibility review with disabled users and assistive technology; automated checks are not a substitute.
+- The Worker and site have not been deployed as part of this work.

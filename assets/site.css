@@ -446,3 +446,11 @@ html { scroll-padding-block-start: 1.5rem; }
 .compare-table tbody th { background: transparent; font-size: .88rem; }
 @media (forced-colors: active) { .compare-table th, .compare-table td { border: 1px solid CanvasText; } }
 @media (max-width: 550px) { .software-group-heading { margin-top: .4rem; } }
+
+/* WHO DPI-H alignment: keep diagram labels readable on narrow screens. */
+.who-diagram-scroll { max-width: 100%; }
+.who-diagram-scroll:focus-visible { outline: 3px solid var(--focus); outline-offset: 3px; }
+@media (max-width: 640px) {
+  .who-diagram-scroll { overflow-x: auto; border-radius: var(--radius); }
+  .who-diagram-scroll .occ-illustration > img { min-width: 680px; }
+}

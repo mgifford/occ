@@ -1057,7 +1057,8 @@
       "expect_any": [
         "journeys:cross-border-childhood-immunization",
         "governance:principle-delegation-without-shared-credentials",
-        "governance:event-delegate-access"
+        "governance:event-delegate-access",
+        "governance-questions:delegation-through-lifetime"
       ],
       "snapshot": "2026-12-18"
     },

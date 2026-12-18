@@ -1,0 +1,119 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 920" width="1000" height="920" role="img" aria-labelledby="who-dpi-h-alignment-title" aria-describedby="who-dpi-h-alignment-desc" lang="en" xml:lang="en">
+<title id="who-dpi-h-alignment-title">From WHO/ITU DPI-H goals to tested outcomes: the OCC alignment chain</title>
+<desc id="who-dpi-h-alignment-desc">WHO and ITU health goals lead to shared capabilities, which national and community governance informs. Shared capabilities lead to OCC implementation choices, then to two connected work areas: clinical models and terminology, and exchange and shared services. Both lead to candidate implementations, independent tests, procurement and transition, and outcomes for people and care teams. A return path shows that outcomes and feedback inform governance. This is a conceptual alignment, not a conformance result or endorsement.</desc>
+<defs>
+  <marker id="who-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0 L10 5 L0 10 Z" class="arrowhead"/></marker>
+</defs>
+<style>
+  .bg { fill: #f7f8f4; stroke: #c6d5d2; stroke-width: 2; }
+  .box { fill: #ffffff; stroke: #9eb5b1; stroke-width: 2; }
+  .box-dark { fill: #112f3b; stroke: #112f3b; stroke-width: 2; }
+  .box-accent { fill: #dceee7; stroke: #006c63; stroke-width: 2.5; }
+  .arrow { fill: none; stroke: #006c63; stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; marker-end: url(#who-arrow); }
+  .arrowhead { fill: #006c63; }
+  .eyebrow { fill: #00534e; font-size: 15px; font-weight: 800; letter-spacing: 1px; }
+  .title { fill: #142f39; font-size: 34px; font-weight: 750; }
+  .subtitle { fill: #435e68; font-size: 18px; font-weight: 450; }
+  .heading { fill: #142f39; font-size: 22px; font-weight: 750; }
+  .detail { fill: #435e68; font-size: 16px; font-weight: 450; }
+  .on-dark { fill: #ffffff; font-size: 22px; font-weight: 750; }
+  .on-dark-detail { fill: #d6ed9a; font-size: 15px; font-weight: 500; }
+  .label { fill: #00534e; font-size: 15px; font-weight: 650; }
+  .foot { fill: #435e68; font-size: 14px; font-weight: 500; }
+  .rule { fill: none; stroke: #c6d5d2; stroke-width: 1.5; }
+
+  /* OCC theme: self-theming SVG for dark and forced-colors modes. */
+  @media all {
+    .bg { fill: #0f171a; stroke: #31484c; }
+    .box { fill: #182327; stroke: #5c7774; }
+    .box-dark { fill: #102a33; stroke: #5bc8bc; }
+    .box-accent { fill: #153a36; stroke: #5bc8bc; }
+    .arrow { stroke: #5bc8bc; }
+    .arrowhead { fill: #5bc8bc; }
+    .eyebrow { fill: #8fe0d3; }
+    .title { fill: #e8f0ed; }
+    .subtitle { fill: #b6c7c2; }
+    .heading { fill: #e8f0ed; }
+    .detail { fill: #b6c7c2; }
+    .on-dark { fill: #e8f0ed; }
+    .on-dark-detail { fill: #d6ed9a; }
+    .label { fill: #8fe0d3; }
+    .foot { fill: #b6c7c2; }
+    .rule { stroke: #31484c; }
+  }
+  @media (forced-colors: active) {
+    .bg, .box, .box-dark, .box-accent { fill: Canvas; stroke: CanvasText; }
+    .arrow { stroke: CanvasText; }
+    .arrowhead { fill: CanvasText; }
+    .eyebrow, .title, .subtitle, .heading, .detail, .on-dark, .on-dark-detail, .label, .foot { fill: CanvasText; }
+    .rule { stroke: CanvasText; }
+  }
+  @media print {
+    .bg, .box, .box-dark, .box-accent { fill: #ffffff; stroke: #000000; }
+    .arrow { stroke: #000000; }
+    .arrowhead { fill: #000000; }
+    .eyebrow, .title, .subtitle, .heading, .detail, .on-dark, .on-dark-detail, .label, .foot { fill: #000000; }
+    .rule { stroke: #000000; }
+  }
+</style>
+<g font-family="system-ui, -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" shape-rendering="geometricPrecision">
+  <rect x="1" y="1" width="998" height="918" rx="24" class="bg"/>
+  <text x="40" y="46" class="eyebrow">WHO / ITU DPI-H  →  OCC</text>
+  <text x="40" y="86" class="title">From shared goals to tested care</text>
+  <text x="40" y="114" class="subtitle">A learning loop, not a compliance claim</text>
+
+  <!-- WHO health goals -->
+  <rect x="330" y="132" width="340" height="60" rx="14" class="box-dark"/>
+  <text x="500" y="157" text-anchor="middle" class="on-dark">WHO/ITU health goals</text>
+  <text x="500" y="180" text-anchor="middle" class="on-dark-detail">Seven priorities in Draft V1.0</text>
+  <path d="M500 192 L500 214" class="arrow"/>
+
+  <!-- Governance and shared capabilities -->
+  <rect x="22" y="214" width="254" height="58" rx="14" class="box"/>
+  <text x="149" y="238" text-anchor="middle" class="heading">National and</text>
+  <text x="149" y="260" text-anchor="middle" class="heading">community governance</text>
+  <path d="M276 243 L330 243" class="arrow"/>
+  <rect x="330" y="214" width="340" height="58" rx="14" class="box-accent"/>
+  <text x="500" y="238" text-anchor="middle" class="heading">Shared capabilities</text>
+  <text x="500" y="259" text-anchor="middle" class="detail">Twelve components · governance</text>
+  <path d="M500 272 L500 306" class="arrow"/>
+
+  <!-- OCC implementation choices -->
+  <rect x="330" y="306" width="340" height="58" rx="14" class="box-dark"/>
+  <text x="500" y="330" text-anchor="middle" class="on-dark">OCC implementation choices</text>
+  <text x="500" y="351" text-anchor="middle" class="on-dark-detail">openEHR · FHIR · federation</text>
+  <path d="M500 364 L500 388 L275 388 L275 410" class="arrow"/>
+  <path d="M500 364 L500 388 L725 388 L725 410" class="arrow"/>
+
+  <!-- Two connected work areas -->
+  <rect x="80" y="410" width="390" height="64" rx="14" class="box"/>
+  <text x="275" y="436" text-anchor="middle" class="heading">Clinical models and terminology</text>
+  <text x="275" y="458" text-anchor="middle" class="detail">openEHR · SNOMED CT · versioning</text>
+  <rect x="530" y="410" width="390" height="64" rx="14" class="box"/>
+  <text x="725" y="436" text-anchor="middle" class="heading">Exchange and shared services</text>
+  <text x="725" y="458" text-anchor="middle" class="detail">FHIR profiles · registries · consent</text>
+  <path d="M275 474 L275 490 L500 490 L500 514" class="arrow"/>
+  <path d="M725 474 L725 490 L500 490 L500 514" class="arrow"/>
+
+  <!-- Candidate implementations and evidence -->
+  <rect x="330" y="514" width="340" height="52" rx="14" class="box-dark"/>
+  <text x="500" y="546" text-anchor="middle" class="on-dark">Candidate implementations</text>
+  <path d="M500 566 L500 606" class="arrow"/>
+  <rect x="330" y="606" width="340" height="52" rx="14" class="box-accent"/>
+  <text x="500" y="638" text-anchor="middle" class="heading">Independent tests</text>
+  <path d="M500 658 L500 698" class="arrow"/>
+  <rect x="330" y="698" width="340" height="52" rx="14" class="box"/>
+  <text x="500" y="730" text-anchor="middle" class="heading">Procurement and transition</text>
+  <path d="M500 750 L500 790" class="arrow"/>
+  <rect x="280" y="790" width="440" height="58" rx="14" class="box-dark"/>
+  <text x="500" y="815" text-anchor="middle" class="on-dark">Outcomes for people and care teams</text>
+  <text x="500" y="836" text-anchor="middle" class="on-dark-detail">evidence of better care, not a score</text>
+
+  <!-- Feedback loop -->
+  <path d="M280 819 L16 819 L16 243 L22 243" class="arrow"/>
+  <text x="10" y="540" transform="rotate(-90 10 540)" text-anchor="middle" class="label">Outcomes and feedback inform governance</text>
+
+  <path d="M36 872 L964 872" class="rule"/>
+  <text x="36" y="895" class="foot">OCC / DISCUSSION DRAFT  ·  Conceptual alignment; no WHO endorsement, conformance result or deployment claim.</text>
+</g>
+</svg>

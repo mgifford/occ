@@ -1,0 +1,42 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://mgifford.github.io/occ/schemas/who-sources.schema.json",
+  "title": "OCC source register for the WHO/ITU DPI-H alignment",
+  "type": "object",
+  "required": ["schema_version", "status", "note", "sources"],
+  "properties": {
+    "schema_version": {"type": "string"},
+    "status": {"enum": ["draft", "reviewed", "superseded"]},
+    "note": {"type": "string", "minLength": 1},
+    "sources": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": ["id", "kind", "publisher", "title", "url", "retrieved_at", "verified_on", "verification_scope"],
+        "properties": {
+          "id": {"type": "string", "pattern": "^[a-z0-9][a-z0-9-]*$"},
+          "kind": {"type": "string"},
+          "publisher": {"type": "string"},
+          "title": {"type": "string"},
+          "url": {"type": "string", "format": "uri"},
+          "edition": {"type": ["string", "null"]},
+          "document_status": {"type": "string"},
+          "published": {"type": "string"},
+          "pages": {"type": "integer", "minimum": 1},
+          "retrieved_at": {"type": "string", "format": "date"},
+          "verified_on": {"type": "string", "format": "date"},
+          "http_last_modified": {"type": "string"},
+          "metadata_created_at": {"type": "string"},
+          "digest": {"type": ["object", "null"]},
+          "verification_scope": {"type": "string", "minLength": 1},
+          "licence": {"type": "string"},
+          "supersession": {"type": "string"},
+          "attribution_note": {"type": "string"}
+        },
+        "additionalProperties": false
+      }
+    }
+  },
+  "additionalProperties": false
+}

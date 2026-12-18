@@ -20,7 +20,7 @@
     {
       "name": "search",
       "title": "Search OCC knowledge",
-      "description": "Search all OCC knowledge collections (journeys, research, blocks, requirements, gaps and software) with ranked lexical matching, synonyms, spelling variants and phrase boosts. Use this first; then use get_* or get_related for detail."
+      "description": "Search all OCC knowledge collections (journeys, research, blocks, requirements, gaps, software and the WHO DPI-H alignment) with ranked lexical matching, synonyms, spelling variants and phrase boosts. Use this first; then use get_* or get_related for detail."
     },
     {
       "name": "get_block",
@@ -168,6 +168,11 @@
       "uri": "occ://research-programme",
       "name": "Research programme",
       "description": "Proposed research agenda questions, working-paper metadata, cited contextual references and research methods."
+    },
+    {
+      "uri": "occ://who-dpi-h",
+      "name": "WHO DPI-H alignment",
+      "description": "WHO/ITU DPI-H Draft V1.0 alignment: local goals, candidate component mappings, proposed Appendix C review entries and source observations. Provisional; no endorsement or conformance claim."
     },
     {
       "uri": "occ://journeys",

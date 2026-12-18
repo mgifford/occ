@@ -40,7 +40,7 @@ git show bb1d8a4:workers/occ-mcp/src/index.js | grep -c "name: '"
 - server identity (`occ-knowledge`, version `0.6.0`) and protocol version (`2025-06-18`);
 - the 21 tools: names, titles, descriptions, read-only annotations, input schemas and the `search`
   output schema;
-- the 19 `occ://` resources: URI, name, description, and the data path each reads;
+- the 20 `occ://` resources: URI, name, description, and the data path each reads;
 - research provenance fields (`retrieval`, `verified_at`, `review_status`, `review_note`, `reviewed_by`
   and `assisted_by`) and the publication gate that withholds quantitative fields until a record is
   `reviewed`;
@@ -88,7 +88,7 @@ node tools/mcp_card.mjs           # write
 node tools/mcp_card.mjs --check   # fail when stale (CI)
 ```
 
-The card now also lists the 19 resources and the protocol version, which the previous hand-written
+The card now also lists the 20 resources and the protocol version, which the previous hand-written
 card omitted while claiming `resources: true`.
 
 ## 4. Tests
@@ -96,7 +96,7 @@ card omitted while claiming `resources: true`.
 `tests/mcp/parity_test.mjs` drives the real local process over stdio and the Worker in-process over the
 same on-disk data, then deep-compares:
 
-- `initialize`, `tools/list`, `resources/list`, all 18 `resources/read`;
+- `initialize`, `tools/list`, `resources/list`, all 20 `resources/read`;
 - 44 tool calls including deliberate failures (unknown id, missing argument, wrong arity, unknown
   tool), and a check that every successful result's `structuredContent` is an object, as MCP
   requires;
@@ -106,7 +106,7 @@ same on-disk data, then deep-compares:
 - the card against the served tools and resources;
 - batch equivalence.
 
-It passes: 21 tools, 19 resources, 49 calls, 8 check groups. `workers/occ-mcp/test.mjs` and
+It passes: 21 tools, 20 resources, 50 calls, 8 check groups. `workers/occ-mcp/test.mjs` and
 `tests/knowledge/search_test.mjs` still pass unchanged, and CI runs all three plus the card check and
 the layered evaluation set.
 

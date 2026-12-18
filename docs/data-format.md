@@ -8,7 +8,10 @@ The catalogue is a set of canonical JSON records plus generated views. It is des
 | --- | --- |
 | `data/blocks.json` | Building blocks: shared public infrastructure, healthcare-specific infrastructure and proposed OCC capabilities. |
 | `data/software.json` | Independently identified software projects and artefacts. |
-| `data/who-dpi-h.json` | The twelve WHO DPI-H components and their candidate block mappings. |
+| `data/who-dpi-h.json` | The twelve WHO/ITU DPI-H Draft V1.0 components: candidate block mappings, source section, layer, rationale, review status and limits. |
+| `data/who-dpi-h-goals.json` | Local G1–G7 goal dataset: paraphrase, source phrase, editorial assessment, components, scenario, proposed indicator, journeys, research questions and gaps. |
+| `data/who-dpi-h-review.json` | Proposed Appendix C review register: local IDs, locators, paraphrases, relationships, reviewer status and explicit unreviewed scope. |
+| `data/who-dpi-h-sources.json` | Dated source register: publisher, URL, edition, retrieval and verification dates, PDF digest and limits. |
 | `data/assessments.json` | Versioned evidence records. Currently empty: OCC has executed no assessments. |
 | `data/requirements.json` | Normative and informative requirements with stable `OCC-<BLOCK>-R<NNN>` identifiers. |
 | `data/gaps.json` | Prioritized gaps, referencing block identifiers and, where relevant, software identifiers. G01–G11 optionally carry a `migration` extension. G23–G31 record governance gaps and link `related_governance` principle identifiers and `research_question_ids` in `data/governance.json`. |
@@ -19,7 +22,7 @@ The catalogue is a set of canonical JSON records plus generated views. It is des
 | `data/catalogue.json` | **Generated** consolidated export. Do not edit. |
 | `data/legacy/catalogue-0.3.0.json` | Frozen input used by `tools/migrate_catalogue.py`. |
 
-Schemas: [`schemas/block.schema.json`](../schemas/block.schema.json), [`schemas/software.schema.json`](../schemas/software.schema.json), [`schemas/assessment.schema.json`](../schemas/assessment.schema.json), [`schemas/software-repositories.schema.json`](../schemas/software-repositories.schema.json), [`schemas/transition.schema.json`](../schemas/transition.schema.json), [`schemas/transition-plan.schema.json`](../schemas/transition-plan.schema.json), [`schemas/migration-evidence.schema.json`](../schemas/migration-evidence.schema.json), [`schemas/governance.schema.json`](../schemas/governance.schema.json), [`schemas/authorization-evidence.schema.json`](../schemas/authorization-evidence.schema.json), [`schemas/research-programme.schema.json`](../schemas/research-programme.schema.json).
+Schemas: [`schemas/who-component.schema.json`](../schemas/who-component.schema.json), [`schemas/who-goals.schema.json`](../schemas/who-goals.schema.json), [`schemas/who-review.schema.json`](../schemas/who-review.schema.json), [`schemas/who-sources.schema.json`](../schemas/who-sources.schema.json), [`schemas/block.schema.json`](../schemas/block.schema.json), [`schemas/software.schema.json`](../schemas/software.schema.json), [`schemas/assessment.schema.json`](../schemas/assessment.schema.json), [`schemas/software-repositories.schema.json`](../schemas/software-repositories.schema.json), [`schemas/transition.schema.json`](../schemas/transition.schema.json), [`schemas/transition-plan.schema.json`](../schemas/transition-plan.schema.json), [`schemas/migration-evidence.schema.json`](../schemas/migration-evidence.schema.json), [`schemas/governance.schema.json`](../schemas/governance.schema.json), [`schemas/authorization-evidence.schema.json`](../schemas/authorization-evidence.schema.json), [`schemas/research-programme.schema.json`](../schemas/research-programme.schema.json).
 
 ## Identifiers
 
@@ -60,6 +63,16 @@ Coverage rule: every healthcare/OCC block has at least one requirement. GovStack
 `direct-reuse` carry no OCC-specific normative requirement; their upstream requirements apply and are
 referenced rather than restated. A `healthcare-profile` block may add requirements where the generic
 specification is insufficient.
+
+## WHO DPI-H alignment records
+
+`data/who-dpi-h.json` keeps the existing component IDs and block_ids. Each record now adds `section`, `layer`, `layer_name`, `mapping_rationale`, `mapping_status`, `proposed_check`, `source` and `review`. The source edition is WHO/ITU **Draft V1.0**, not the unverified online folio. `review.reviewer_status` is `not-reviewed`; a reviewed claim requires a named reviewer, date and evidence. Requirement, journey, software and assessment references are derived from the mapped block and list, not copied into the component records.
+
+`data/who-dpi-h-goals.json` is an OCC reading. The goal titles are shortened paraphrases with the source phrase retained; `assessment` (`Strong`, `Partial`, `Limited`) is editorial, not a WHO rating or a composite score. Local goal IDs are `G1`–`G7`. `expected_counts` records the Draft V1.0 scope (seven goals, twelve components, two layers); a later edition may change those counts when its own dataset states and matches them.
+
+`data/who-dpi-h-review.json` holds local Appendix C IDs (`OCC-WHO-AC-*`) because WHO supplies no requirement IDs for these paraphrases. A relationship carries a type from `direct`, `partial`, `specialization`, `extension`, `alternative`, `potential-conflict`, `unmapped` and `outside-scope`, candidate requirement IDs and uncovered parts. Requirement links are discovery candidates only. `reviewer_status: reviewed` needs a named reviewer and dated review. The register always lists every component that has not been reviewed.
+
+`data/who-dpi-h-sources.json` records the WHO/ITU PDF and the online folio separately. Do not assign the PDF's edition to the folio without evidence. Source observations are dated and retrieval is not verification of every claim. `tools/monitor_sources.py` includes these URLs in its optional availability/change-marker report.
 
 ## Research records
 

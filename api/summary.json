@@ -5,7 +5,7 @@
   "manifest": {
     "schema_version": "1.0",
     "snapshot": "2026-12-18",
-    "data_fingerprint": "74b4b5898365",
+    "data_fingerprint": "8e00c76cc7d1",
     "generated_from": [
       "data/blocks.json",
       "data/journeys.json",
@@ -21,7 +21,11 @@
       "data/transitions.json",
       "data/governance.json",
       "data/research-programme.json",
-      "data/organizations.json"
+      "data/organizations.json",
+      "data/who-dpi-h.json",
+      "data/who-dpi-h-goals.json",
+      "data/who-dpi-h-review.json",
+      "data/who-dpi-h-sources.json"
     ],
     "counts": {
       "assessments": 5,
@@ -39,7 +43,8 @@
       "research-agenda": 22,
       "research-publications": 6,
       "research-references": 53,
-      "research-methods": 3
+      "research-methods": 3,
+      "who-alignment": 1
     },
     "relationships": 5248,
     "review_status": {

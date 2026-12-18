@@ -1,0 +1,58 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://mgifford.github.io/occ/schemas/who-review.schema.json",
+  "title": "OCC proposed Appendix C review register for WHO/ITU DPI-H",
+  "description": "Local review records with paraphrases, relationships, reviewer status, evidence and explicitly unreviewed sections. Not WHO requirement text.",
+  "type": "object",
+  "required": ["schema_version", "status", "source_edition", "source_section", "started_on", "note", "relationship_types", "reviewer_statuses", "items", "unreviewed_components", "unreviewed_sections"],
+  "properties": {
+    "schema_version": {"type": "string"},
+    "status": {"enum": ["draft", "reviewed", "superseded"]},
+    "source_edition": {"type": "string", "minLength": 1},
+    "source_section": {"type": "string", "minLength": 1},
+    "started_on": {"type": "string", "format": "date"},
+    "note": {"type": "string", "minLength": 1},
+    "relationship_types": {"type": "array", "items": {"enum": ["direct", "partial", "specialization", "extension", "alternative", "potential-conflict", "unmapped", "outside-scope"]}},
+    "reviewer_statuses": {"type": "array", "items": {"enum": ["not-reviewed", "in-review", "reviewed"]}},
+    "items": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "id_authority", "component_id", "source_edition", "locator", "paraphrase", "relationships", "reviewer_status", "reviewer", "reviewed_on", "next_step"],
+        "properties": {
+          "id": {"type": "string", "pattern": "^OCC-WHO-AC-[A-Z0-9]+-[0-9]+$"},
+          "id_authority": {"type": "string", "minLength": 1},
+          "component_id": {"type": "string"},
+          "source_edition": {"type": "string"},
+          "locator": {"type": "string"},
+          "paraphrase": {"type": "string", "minLength": 1},
+          "relationships": {
+            "type": "array",
+            "minItems": 1,
+            "items": {
+              "type": "object",
+              "required": ["relationship", "block_id", "requirement_ids", "rationale", "evidence", "uncovered_parts"],
+              "properties": {
+                "relationship": {"enum": ["direct", "partial", "specialization", "extension", "alternative", "potential-conflict", "unmapped", "outside-scope"]},
+                "block_id": {"type": "string"},
+                "requirement_ids": {"type": "array", "items": {"type": "string"}},
+                "rationale": {"type": "string", "minLength": 1},
+                "evidence": {"type": "array", "items": {"type": "string"}},
+                "uncovered_parts": {"type": "array", "minItems": 1, "items": {"type": "string"}}
+              },
+              "additionalProperties": false
+            }
+          },
+          "reviewer_status": {"enum": ["not-reviewed", "in-review", "reviewed"]},
+          "reviewer": {"type": ["string", "null"]},
+          "reviewed_on": {"type": ["string", "null"], "format": "date"},
+          "next_step": {"type": "string", "minLength": 1}
+        },
+        "additionalProperties": false
+      }
+    },
+    "unreviewed_components": {"type": "array", "items": {"type": "string"}},
+    "unreviewed_sections": {"type": "array", "items": {"type": "string"}}
+  },
+  "additionalProperties": false
+}

@@ -17,7 +17,7 @@ get_related, get_evidence, list_requirements, list_gaps, get_research, get_healt
 get_technical_profile, list_technologies, find_software_by_technology, compare_software, get_collection_status, get_transition, get_governance.
 Resources: occ://catalogue, occ://software, occ://requirements, occ://gaps, occ://research,
 occ://journeys, occ://relationships, occ://manifest, occ://software-health, occ://dpg-status, occ://ohs-status,
-occ://software-technical, occ://technologies, occ://collection-status, occ://transitions, occ://governance, occ://research-programme, occ://summary.
+occ://software-technical, occ://technologies, occ://collection-status, occ://transitions, occ://governance, occ://research-programme, occ://who-dpi-h, occ://summary.
 
 Static knowledge API:
 - https://mgifford.github.io/occ/api/summary.json
@@ -33,6 +33,7 @@ Static knowledge API:
 - https://mgifford.github.io/occ/api/transitions.json
 - https://mgifford.github.io/occ/api/governance.json
 - https://mgifford.github.io/occ/api/research-programme.json
+- https://mgifford.github.io/occ/api/who-dpi-h.json
 - https://mgifford.github.io/occ/api/related.json
 - https://mgifford.github.io/occ/api/search-index.json
 - https://mgifford.github.io/occ/api/knowledge.json
@@ -74,7 +75,10 @@ JSON:
 - [Capability catalogue](building-blocks.html): Normalized GovStack, healthcare-specific and proposed OCC building blocks.
 - [Software catalogue](software.html): Independently identified software records with licensing and limitations.
 - [Requirements JSON](data/requirements.json) and [block specification template](docs/block-specification-template.md): Stable requirement IDs and the twenty-section authoring format.
-- [Blocks JSON](data/blocks.json), [software JSON](data/software.json), [WHO DPI-H mapping](data/who-dpi-h.json): Canonical machine-readable records.
+- [WHO DPI-H alignment](who-dpi-h.html): How OCC interprets WHO and ITU DPI-H Draft V1.0: seven goals, twelve candidate component mappings, OCC choices, Appendix C review status and evidence limits. The draft is jointly WHO/ITU; OCC is independent and no endorsement is claimed.
+- [WHO DPI-H components JSON](data/who-dpi-h.json), [goals JSON](data/who-dpi-h-goals.json), [Appendix C review register](data/who-dpi-h-review.json), [source register](data/who-dpi-h-sources.json): candidate mappings, local ids, dates and unreviewed scope.
+- [Blocks JSON](data/blocks.json), [software JSON](data/software.json): Canonical machine-readable records.
+- [WHO DPI-H API](api/who-dpi-h.json): generated snapshot of the alignment records.
 - [Consolidated catalogue](data/catalogue.json): Generated export of blocks, software and WHO mappings.
 - [OCC skills](skills/README.md): Operational instructions for architecture, GovStack alignment, software evaluation, evidence and adoption; upstream text is not reproduced.
 - [Healthcare profiles](docs/profiles/README.md): Added clinical constraints for identity, consent, registries and information mediation.
@@ -91,6 +95,7 @@ JSON:
 - [Assessment starter review](docs/reviews/assessment-starter-review.md): Readiness, gaps and acceptance evidence for five proposed tests.
 - [Documentation map](docs/README.md): where handovers, durable lessons, reviews, assurance plans, ADRs and implementation plans belong.
 - [Lessons learned](docs/lessons/2026-12.md): December 2026 retrospective, practices to keep and FOSDEM review lessons; [lessons index](docs/lessons/README.md).
+- [WHO DPI-H handoff review](docs/reviews/2026-12-18-who-dpi-h-handoff-review.md): Source corrections, reconciliation decisions, limits and outstanding review for the WHO/ITU alignment work.
 - [Patient-centred governance handover](docs/handover/2026-12-16-patient-governance.md): what was added, reused, not duplicated, tested and still requires human review.
 - [Research programme reconciliation](docs/research/research-package-reconciliation.md): what was integrated, reused, not duplicated and deliberately left unpublished from the 2026-12-16 research package.
 - [Research integration handover](docs/handover/2026-12-16-research-programme.md): added/reused material, tests, limits and deployment steps.
