@@ -19,7 +19,7 @@ Start with the question you have.
 | Compare OCC's method with OLN's | [oln-capability-comparison.md](oln-capability-comparison.md) |
 | See generalisable lessons prepared for OLN | [oln-candidates.md](oln-candidates.md) |
 | Read the proposed (not served) server instructions | [server-instructions.md](server-instructions.md) |
-| Read what went wrong and what I would do differently | [lessons-learned.md](lessons-learned.md) |
+| Read what went wrong and what I would do differently | [mcp-contract.md](../lessons/mcp-contract.md) |
 | Pick up the work | [../handover/2026-12-09-mcp-evaluation.md](../handover/2026-12-09-mcp-evaluation.md) |
 
 ## What the server supports, and what it does not

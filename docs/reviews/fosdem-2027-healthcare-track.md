@@ -49,3 +49,8 @@ The [DataKind Data Observation Toolkit](https://github.com/datakind/Data-Observa
 - No FOSDEM talk had occurred yet at the time of review.
 - The two records added are review-pending. Their block mappings are candidates, not conformance findings, and their capabilities are upstream-documented.
 - The catalogue now has 80 software records and 6 organization records. The added records do not create an endorsement, partnership, deployment claim or recommendation to use either platform.
+
+## Related records
+
+- [FOSDEM review handover](../handover/2026-12-18-fosdem-review.md) — merge state, verification and outstanding work.
+- [Durable lessons](../lessons/2026-12.md#fosdem-2027-review-and-software-catalogue-lessons-2026-12-18) — what the review changed in OCC practice.

@@ -3,7 +3,7 @@
 Working handover for the MCP contract, evaluation and attribution work. It states what was executed and
 what was not. Nothing here is a clinical, conformance or procurement finding. The method retrospective,
 including the harness defect and what to do differently, is in
-[`docs/mcp/lessons-learned.md`](../mcp/lessons-learned.md).
+[`docs/lessons/mcp-contract.md`](../lessons/mcp-contract.md).
 
 ## 1. What this work was
 

@@ -89,7 +89,8 @@ JSON:
 - [DPG registry status](docs/software/dpg-status.md): Which catalogue projects matched the public DPG registry, and the limits of the match.
 - [Software catalogue redesign](docs/software/catalogue-redesign.md): Reusable Community Health and capability components with before/after evidence.
 - [Assessment starter review](docs/reviews/assessment-starter-review.md): Readiness, gaps and acceptance evidence for five proposed tests.
-- [Lessons learned](docs/reviews/lessons-learned.md): December 2026 retrospective and cleanup status.
+- [Documentation map](docs/README.md): where handovers, durable lessons, reviews, assurance plans, ADRs and implementation plans belong.
+- [Lessons learned](docs/lessons/2026-12.md): December 2026 retrospective, practices to keep and FOSDEM review lessons; [lessons index](docs/lessons/README.md).
 - [Patient-centred governance handover](docs/handover/2026-12-16-patient-governance.md): what was added, reused, not duplicated, tested and still requires human review.
 - [Research programme reconciliation](docs/research/research-package-reconciliation.md): what was integrated, reused, not duplicated and deliberately left unpublished from the 2026-12-16 research package.
 - [Research integration handover](docs/handover/2026-12-16-research-programme.md): added/reused material, tests, limits and deployment steps.
@@ -115,7 +116,7 @@ JSON:
 - [Technical profile](docs/software/technical-profile.md): Bounded language, manifest and deployment observations with provenance, filters and limits.
 - [Health snapshot](docs/software/health-snapshot.md): Contributors, last commit, code of conduct and docs, with coverage, provenance, scoring method and limits; licence is recorded in the software record, not scored.
 - [Licence backlog](docs/software/licence-backlog.md): Dated evidence for the seven records still unknown.
-- [Diagram plan](docs/diagrams/plan.md): Fifteen accessible SVG diagrams: nine planned, one plan item covered by an illustration, and six additional.
+- [Diagram plan](docs/plans/diagrams.md): Sixteen accessible SVG diagrams in `assets/diagrams`, plus one plan item covered by an illustration.
 - [Kill the Clipboard research](docs/research/kill-the-clipboard.md): CMS QR/SMART Health Link sharing, hazards and OCC requirements.
 - [Research records](data/research.json): Canonical patient-experience evidence with methods, limits and OCC relevance.
 - [Patient demonstrations](docs/adoption/patient-demonstrations.md): PROM and correction plan; not started.
@@ -133,6 +134,7 @@ JSON:
 - [Data discovery and quality research](docs/research/healthcare-data-discovery.md): OHDSI, general data infrastructure, data contracts, testing tools and their limits.
 - [DHCF alignment](docs/research/dhcf-alignment.md): Proposed institutional stewardship and governance themes, with no endorsement claim.
 - [Implementation inventory](docs/reviews/implementation-inventory.md): Existing functionality, extensions, duplicates omitted, dependencies and unverified claims.
+- [Architecture decisions](docs/adr/README.md): Index of accepted ADRs 0001–0009, including authorization, research-programme and MCP boundaries; reviewed 2026-12-18.
 - [Dark mode ADR](docs/adr/0005-dark-mode.md) and [multilingual ADR](docs/adr/0006-multilingual.md): Theme and locale strategy, including SVG theming and reviewed translation.
 - [Procurement guidance](docs/procurement/guidance.md): Requirements, evidence, contract clauses and an open-contracting reference section.
 - [Patient procurement criteria](docs/procurement/patient-criteria.md): Mandatory gates and demonstration scenarios for patient experience.

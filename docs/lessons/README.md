@@ -1,0 +1,20 @@
+# Lessons learned
+
+This is the canonical home for durable lessons: what changed our practice, what failed, and what to do differently next time. A lesson records a practice, not a validated finding about clinical or digital health.
+
+## Index
+
+| Record | Scope |
+| --- | --- |
+| [2026-12](2026-12.md) | General December 2026 cycle: catalogue, research, accessibility, deployment, governance and the 2026-12-18 FOSDEM review. |
+| [mcp-contract](mcp-contract.md) | OCC MCP contract and agent-evaluation lessons, 2026-12-09. |
+| [catalogue-phase-1](catalogue-phase-1.md) | Initial catalogue normalisation phase, 2026-12-04. |
+
+## How lessons are recorded
+
+- A new recurring lesson goes in the current cycle record, or a separate topic file if the record would become unwieldy. Add it to the index above.
+- Each lesson points to its evidence or the handover that prompted it. Write the practice that should change, not only what happened.
+- A dated handover or wrap-up must include `## Lessons learned` and link here, or state `No new durable lessons.` See [the handover guide](../handover/README.md).
+- Put the lesson and the wrap-up in the same pull request as the change. Do not leave lessons only in a handover or commit message.
+- `docs/reviews/` holds point-in-time audits and `docs/assurance/` holds proposed assurance methods. Neither is the durable lessons archive.
+- Earlier records were moved to this folder on 2026-12-18 from `docs/reviews/lessons-learned.md` and `docs/mcp/lessons-learned.md`; all current links use the paths above.

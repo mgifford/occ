@@ -112,6 +112,22 @@ from check_handover_fixtures import validate as validate_handover
 assert validate()
 assert validate_handover()
 
+# From 2026-12-17, every dated handover or wrap-up must make its lessons explicit:
+# a level-two Lessons learned section, linked to docs/lessons (or saying none are new).
+for _handover in sorted((ROOT/'docs'/'handover').glob('20*.md')):
+    if _handover.name < '2026-12-17':
+        continue
+    _text = _handover.read_text()
+    _match = re.search(r'^## .*\blessons learned\b.*$', _text, re.I | re.M)
+    assert _match, f'{_handover.name}: missing Lessons learned section'
+    _section = _text[_match.end():]
+    _next = re.search(r'^## ', _section, re.M)
+    if _next:
+        _section = _section[:_next.start()]
+    assert '../lessons/' in _section or 'No new durable lessons' in _section, (
+        f'{_handover.name}: Lessons learned must link to docs/lessons or state that none are new')
+
+
 # Shared knowledge index, graph and API consistency.
 knowledge = json.loads((ROOT/'api/knowledge.json').read_text())
 docs = knowledge['documents']
