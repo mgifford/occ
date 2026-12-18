@@ -109,6 +109,11 @@
       "description": "Get OCC patient-centred information-governance principles, standards assessments, authorization model, lifecycle events, revocation classes, evidence model, procurement acceptance evidence, readiness dimensions and research questions. Proposed architectural interpretation, not a consent standard, legal advice or clinical validation. Call without an id for an index; call with principle-<id>, standard-<id>, event-<id>, category-<id>, a governance research question id, or an OCC requirement id for detail."
     },
     {
+      "name": "get_who_dpi_h",
+      "title": "Get WHO/ITU DPI-H alignment",
+      "description": "Get OCC’s provisional alignment with WHO/ITU DPI-H Draft V1.0. With no id, return seven goal summaries, twelve component summaries, review status and sources. With id, return one local goal (G1-G7), component id, Appendix C review id or source id. Includes dates, limitations and stable ids; no WHO endorsement or conformance claim."
+    },
+    {
       "name": "get_collection_status",
       "title": "Get collection status",
       "description": "Get coverage, snapshot dates and last collection attempt for the health, technical and repository datasets."

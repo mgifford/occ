@@ -111,7 +111,7 @@ const remoteTools = await workerRpc({ jsonrpc: '2.0', id: 2, method: 'tools/list
 
 record('tools/list', async () => {
   await sameValue('tools/list', localTools.result, remoteTools.json.result);
-  assert.equal(localTools.result.tools.length, 21, 'expected 21 tools');
+  assert.equal(localTools.result.tools.length, 22, 'expected 21 tools');
   const names = localTools.result.tools.map(t => t.name);
   assert.equal(new Set(names).size, names.length, 'tool names must be unique');
   for (const tool of localTools.result.tools) {
@@ -182,6 +182,11 @@ const CALLS = [
   ['find-by-technology', 'find_software_by_technology', { technology: 'java' }],
   ['compare', 'compare_software', { ids: ['apache-kafka', 'hapi-fhir'] }],
   ['collection-status', 'get_collection_status', {}],
+  ['get-who-index', 'get_who_dpi_h', {}],
+  ['get-who-goal', 'get_who_dpi_h', { id: 'G1' }],
+  ['get-who-component', 'get_who_dpi_h', { id: 'lifelong-health-record' }],
+  ['get-who-review', 'get_who_dpi_h', { id: 'OCC-WHO-AC-LHR-01' }],
+  ['err-who-unknown', 'get_who_dpi_h', { id: 'no-such-who-id' }],
   ['err-unknown-tool', 'get_journey', { id: 'no-such-journey' }],
   ['err-unknown-block', 'get_block', { id: 'no-such-block' }],
   ['err-missing-id', 'get_requirement', {}],

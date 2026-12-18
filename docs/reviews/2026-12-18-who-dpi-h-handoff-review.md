@@ -56,6 +56,24 @@ Diagram: `assets/diagrams/who-dpi-h-alignment.svg` plus its generated `assets/th
 Tests: `tests/evidence/test_who_dpi_h.py`; WHO discovery queries in `tests/knowledge/search_test.mjs`; one added relevant expectation in `tests/knowledge/eval.json`; updated MCP resource count in `tests/mcp/parity_test.mjs`.
 Documentation: `docs/data-format.md`, `docs/procurement/guidance.md`, `README.md`, `llms.txt`.
 
+## Checks run
+
+- `python3 tools/build.py` twice: byte-identical; deterministic.
+- `python3 tools/check.py`: 32 pages checked, 30 unique capabilities, 31 linked gaps, 27 themed SVG assets; all local targets resolve.
+- `python3 tools/validate_catalogue.py`: 30 blocks, 12 WHO components, 80 software records, 5 assessments; alignment references valid.
+- `python3 tools/validate_schemas.py` with `jsonschema`: 217 records across 21 schemas passed.
+- `git diff --check`: clean.
+- `python3 -m unittest discover -s tests/evidence -p 'test_*.py'`: 161 tests passed, including the new WHO alignment regressions.
+- `node workers/occ-mcp/test.mjs`: 22 tools, 20 resources, index and goal calls for `get_who_dpi_h` passed.
+- `node tests/mcp/parity_test.mjs`: 22 tools, 20 resources, 55 tool calls, 8 check groups; local and Worker responses identical.
+- `node tests/knowledge/search_test.mjs`: 18 cases, 6 baselines, 6 boolean, 2 negative queries plus WHO discovery assertions passed.
+- `node tests/knowledge/eval_test.mjs`: 25 health, 17 governance and 10 research cases passed after adding one relevant existing record to one expectation.
+- `node tests/knowledge/transition_planner_test.mjs`, `discovery_test.mjs`, `tests/agent/shim_test.mjs` and `node tools/mcp_card.mjs --check`: passed.
+- `BASE_URL=http://127.0.0.1:8137 node tests/a11y.mjs`: 31 pages, 0 failures, axe-core 4.14.1; new page shows 0 violations in closed, expanded and dark states, reflow, skip-link and focus checks pass.
+- Manual browser probes: JavaScript-disabled page still exposes content; forced-colors media query active; reduced-motion query active; print keeps the H1 and hides navigation; 320px viewport has no page overflow and the diagram scrolls inside a 680px-wide focusable region.
+
+The MCP extension keeps 21 existing tools and adds one read-only `get_who_dpi_h` lookup (index, goal, component, Appendix C review or source by stable id). It also adds the `who-alignment` search kind, the `occ://who-dpi-h` resource and the `api/who-dpi-h.json` snapshot. It has not been deployed in this change.
+
 ## Outstanding review
 
 - Appendix C for all twelve components, including the three proposed local entries.

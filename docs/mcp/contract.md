@@ -38,7 +38,7 @@ git show bb1d8a4:workers/occ-mcp/src/index.js | grep -c "name: '"
 `workers/occ-mcp/src/service.js` is now the only definition of:
 
 - server identity (`occ-knowledge`, version `0.6.0`) and protocol version (`2025-06-18`);
-- the 21 tools: names, titles, descriptions, read-only annotations, input schemas and the `search`
+- the 22 tools: names, titles, descriptions, read-only annotations, input schemas and the `search`
   output schema;
 - the 20 `occ://` resources: URI, name, description, and the data path each reads;
 - research provenance fields (`retrieval`, `verified_at`, `review_status`, `review_note`, `reviewed_by`
@@ -58,6 +58,12 @@ returns proposed architectural interpretation and research context, not a consen
 advice or clinical validation. It does not require OLN or GDHF to be available. `get_transition` returns proposed transition guidance and never approves a
 clinical transfer. Transition patterns and migration research questions are also documents in the
 shared knowledge bundle, searchable with the `transitions` and `migration-questions` kind filters.
+
+The WHO DPI-H alignment extension adds `get_who_dpi_h` and `occ://who-dpi-h` over
+`api/who-dpi-h.json`, plus the `who-alignment` search kind. With no id it returns a bounded index;
+with a stable id it returns one local goal, component, proposed Appendix C review entry or source.
+It preserves dates, limitations and reviewer status. It is an interpretation of WHO/ITU DPI-H
+Draft V1.0, not a WHO requirement or conformance claim.
 
 Two transports load it and nothing else:
 
@@ -106,7 +112,7 @@ same on-disk data, then deep-compares:
 - the card against the served tools and resources;
 - batch equivalence.
 
-It passes: 21 tools, 20 resources, 50 calls, 8 check groups. `workers/occ-mcp/test.mjs` and
+It passes: 22 tools, 20 resources, 55 calls, 8 check groups. `workers/occ-mcp/test.mjs` and
 `tests/knowledge/search_test.mjs` still pass unchanged, and CI runs all three plus the card check and
 the layered evaluation set.
 
