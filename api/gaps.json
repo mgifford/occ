@@ -498,6 +498,22 @@
         "id": "G31",
         "record_id": "gaps:G31"
       }
+    },
+    {
+      "id": "gaps:G32",
+      "key": "G32",
+      "collection": "gaps",
+      "title": "WHO/ITU DPI-H Appendix C requirement coverage",
+      "url": "gaps.html#G32",
+      "fields": {
+        "why": "The first-pass comparison of the Lifelong Health Record, Terminology Service and Logical Information Model Repository Appendix C functional requirements finds many obligations with no proposed OCC requirement or test. Without an owner, these gaps can be mistaken for coverage or silently omitted.",
+        "deliverable": "A reviewed requirement-level crosswalk with accepted or rejected mappings, owners for uncovered obligations, and a test for each high-risk requirement.",
+        "proof": "A named reviewer records decisions; every WHO functional requirement has a reviewed status and owner; unmapped items have a proposed requirement or an explicit out-of-scope decision; tests link to OCC evidence.",
+        "priority": "First demonstrator",
+        "blocks": "lhr terminology models",
+        "id": "G32",
+        "record_id": "gaps:G32"
+      }
     }
   ]
 }

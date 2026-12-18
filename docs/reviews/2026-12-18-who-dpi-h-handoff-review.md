@@ -32,11 +32,19 @@ The package asks OCC to publish the connection between its proposal and the WHO/
 1. **Joint authorship.** Public copy says WHO and ITU; links to the PDF and the joint public-comment page. The page does not attribute the draft to WHO alone.
 2. **No new evidence ladder.** Submission 04 proposed an additional 0–6 label scheme. OCC already has evidence tiers and result states on `assurance.html`; publishing another ladder would conflict. The page uses existing OCC tiers and states and will not present the 0–6 proposal as adopted. The proposed labels remain a follow-up to reconcile with the assurance model.
 3. **Do not promote block requirements.** Requirements, candidate software, journeys and proposed assessments are derived from a mapped block for discovery. The component records do not copy them as matched requirements. Appendix C entries list specific discovery links and keep `reviewer_status: not-reviewed`.
-4. **Appendix C.** Only the opening scope of Lifelong Health Record, Terminology Service and Logical Information Model Repository was paraphrased. Nine components and the rest of those three are listed as explicitly unreviewed. No reviewer or date of review is invented.
+4. **Appendix C.** A first pass now compares all 63 functional requirements in the three starting Appendix C entries: 21 Lifelong Health Record, 25 Terminology Service and 17 Logical Information Model Repository. Each row has a local ID, source row, paraphrase, relationship, rationale, uncovered parts, reviewer status and evidence. 23 rows propose an existing OCC requirement; 40 are recorded as `unmapped`. All remain `not-reviewed`; no reviewer, approval date or evidence is invented. The other nine components and the governance/background prose stay explicitly unreviewed. Gap G32 records the uncovered requirement coverage.
 5. **Scenario probes remain proposals.** The six fictional scenarios and the research backlog in 03 are shown as proposed and tied to existing records. No new journey records or execution results were added.
 6. **Source separation.** The Draft V1.0 PDF digest, page count, dates and observations are in `data/who-dpi-h-sources.json`. The online folio remains edition-unverified. No later edition was confirmed.
 7. **Spelling.** Public copy uses US spelling where it changed (for example "favors", "centralized", "recognizes", "licenses"). Quoted source phrases and source titles are left as published.
 8. **Navigation.** "WHO DPI-H alignment" is linked from the top navigation, footer and contextual notes on architecture, research, adoption, requirements, gaps, assurance, software, building blocks and procurement guidance.
+
+## Requirement-level Appendix C first pass
+
+The follow-up compares the complete functional requirement tables for the three starting components against OCC's existing requirements. Local row IDs (`OCC-WHO-AC-LHR-FR01`, `-TS-`, `-LIMR-`) identify the comparison; source row numbers, official external references where present (for example `SHRF-1`, `TSF-3`, `TSWF-3`), source status (`Required` or `Recommended`), a paraphrase and a locator travel with each row.
+
+The six supported relationship types remain available. In this first pass, rows use `partial`, `specialization` or `unmapped`. A proposed `partial` relationship depends on a named OCC requirement and records only the overlap; it is not a verified match. An `unmapped` row means no existing OCC requirement is currently proposed, not that no implementation can exist. Uncovered requirement coverage is tracked as gap G32, and every row and relationship is `not-reviewed`.
+
+The result shows uneven coverage: 23 of 63 obligations have a proposed OCC requirement candidate and 40 do not. The page and data present that as a coverage finding for review, not a conformance percentage. No editorial aggregate score is calculated.
 
 ## Deliberate limits
 
@@ -49,7 +57,7 @@ The package asks OCC to publish the connection between its proposal and the WHO/
 
 ## Files added or changed for this work
 
-Canonical data: `data/who-dpi-h.json` (added fields only; ids and block mappings preserved), `data/who-dpi-h-goals.json`, `data/who-dpi-h-review.json`, `data/who-dpi-h-sources.json`.
+Canonical data: `data/who-dpi-h.json` (added fields only; ids and block mappings preserved), `data/who-dpi-h-goals.json`, `data/who-dpi-h-review.json`, `data/who-dpi-h-sources.json`; `data/gaps.json` gained G32.
 Schemas and validation: `schemas/who-*.schema.json`, `tools/who_dpi_h.py`, `tools/validate_schemas.py`, `tools/validate_catalogue.py`, `tools/monitor_sources.py`.
 Generator and discovery: `tools/build.py`, `tools/knowledge.py`, `api/who-dpi-h.json`, `who-dpi-h.html`, `api/knowledge.json`, `api/search-index.json`, `api/summary.json`, `api/openapi.json`, `api/related.json`, `sitemap.xml`, `.well-known/mcp.json`, `workers/occ-mcp/src/service.js`.
 Diagram: `assets/diagrams/who-dpi-h-alignment.svg` plus its generated `assets/theme/` light and dark variants.
@@ -59,24 +67,24 @@ Documentation: `docs/data-format.md`, `docs/procurement/guidance.md`, `README.md
 ## Checks run
 
 - `python3 tools/build.py` twice: byte-identical; deterministic.
-- `python3 tools/check.py`: 32 pages checked, 30 unique capabilities, 31 linked gaps, 27 themed SVG assets; all local targets resolve.
+- `python3 tools/check.py`: 32 pages checked, 30 unique capabilities, 32 linked gaps, 27 themed SVG assets; all local targets resolve.
 - `python3 tools/validate_catalogue.py`: 30 blocks, 12 WHO components, 80 software records, 5 assessments; alignment references valid.
 - `python3 tools/validate_schemas.py` with `jsonschema`: 217 records across 21 schemas passed.
 - `git diff --check`: clean.
-- `python3 -m unittest discover -s tests/evidence -p 'test_*.py'`: 161 tests passed, including the new WHO alignment regressions.
+- `python3 -m unittest discover -s tests/evidence -p 'test_*.py'`: 164 tests passed, including the new WHO alignment and requirement-row regressions.
 - `node workers/occ-mcp/test.mjs`: 22 tools, 20 resources, index and goal calls for `get_who_dpi_h` passed.
-- `node tests/mcp/parity_test.mjs`: 22 tools, 20 resources, 55 tool calls, 8 check groups; local and Worker responses identical.
+- `node tests/mcp/parity_test.mjs`: 22 tools, 20 resources, 56 tool calls, 8 check groups; local and Worker responses identical.
 - `node tests/knowledge/search_test.mjs`: 18 cases, 6 baselines, 6 boolean, 2 negative queries plus WHO discovery assertions passed.
-- `node tests/knowledge/eval_test.mjs`: 25 health, 17 governance and 10 research cases passed after adding one relevant existing record to one expectation.
+- `node tests/knowledge/eval_test.mjs`: 25 health, 17 governance and 10 research cases passed after adding relevant existing expectations for WHO alignment.
 - `node tests/knowledge/transition_planner_test.mjs`, `discovery_test.mjs`, `tests/agent/shim_test.mjs` and `node tools/mcp_card.mjs --check`: passed.
 - `BASE_URL=http://127.0.0.1:8137 node tests/a11y.mjs`: 31 pages, 0 failures, axe-core 4.14.1; new page shows 0 violations in closed, expanded and dark states, reflow, skip-link and focus checks pass.
 - Manual browser probes: JavaScript-disabled page still exposes content; forced-colors media query active; reduced-motion query active; print keeps the H1 and hides navigation; 320px viewport has no page overflow and the diagram scrolls inside a 680px-wide focusable region.
 
-The MCP extension keeps 21 existing tools and adds one read-only `get_who_dpi_h` lookup (index, goal, component, Appendix C review or source by stable id). It also adds the `who-alignment` search kind, the `occ://who-dpi-h` resource and the `api/who-dpi-h.json` snapshot. It has not been deployed in this change.
+The MCP extension keeps 21 existing tools and adds one read-only `get_who_dpi_h` lookup (index, goal, component, Appendix C review, functional requirement review or source by stable id). It also adds the `who-alignment` search kind, the `occ://who-dpi-h` resource and the `api/who-dpi-h.json` snapshot. It has not been deployed in this change.
 
 ## Outstanding review
 
-- Appendix C for all twelve components, including the three proposed local entries.
+- Independent review of the 63 proposed requirement-level comparisons; completion of Appendix C for the other nine components; review of the governance and background prose.
 - Human or specialist review of goal assessments, indicators, scenario probes and the attribution wording.
 - Review of the citation of Dr Jordi Piera-Jiménez and any future reuse of the origin account.
 - Recheck of the WHO/ITU edition status and links before publication.

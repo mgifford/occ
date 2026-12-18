@@ -397,17 +397,20 @@ def build_documents():
     sources_text = '; '.join(
         s.get('title', '') + ' ' + (s.get('publisher', '')) + ' ' + (s.get('edition') or 'edition not verified')
         for s in who_sources.get('sources', []))
+    fr_rows = who_review.get('functional_requirement_reviews', [])
+    fr_text = f"{len(fr_rows)} proposed requirement-level comparisons for Lifelong Health Record, Terminology Service and Logical Information Model Repository; all remain not-reviewed. Many rows are unmapped to an OCC requirement." if fr_rows else ''
     docs.append(doc('who-alignment', 'overview', 'WHO DPI-H alignment: from reference architecture to implementation', {
         'summary': 'How Open Care Commons interprets the WHO and ITU DPI-H Draft V1.0: seven health goals, twelve candidate component mappings, implementation choices, federation, governance, accessibility, assurance, migration and the open Appendix C review.',
         'scope': 'Component catalogue only; Appendix C is not reviewed. Candidate mappings are not verified equivalence, conformance, product certification or endorsement.',
         'source_edition': who_goals.get('source_edition'),
         'sources': sources_text,
         'search_terms': 'WHO ITU DPIH DPI-H REDDHI LHR LIMR semantic governance climate funding financing conformance federation shared capabilities health goals candidate mapping interoperability Appendix C',
-        'aliases': ['WHO DPI-H alignment','WHO/ITU DPI-H','WHO DPIH','DPI-H','DPIH','REDDHI','LHR','LIMR','semantic governance','climate resilience','health funding','health financing','conformance','federation'],
-        'answers': 'What WHO and ITU specify. Why OCC selects openEHR. Whether central storage is required: no, WHO allows centralized, federated and hybrid records, and OCC favors federation. How GovStack fits. Which mappings remain provisional. Does WHO endorse OCC? No such endorsement is established. Who endorses the work: OCC is independent.',
+        'aliases': ['WHO DPI-H alignment','WHO/ITU DPI-H','WHO DPIH','DPI-H','DPIH','REDDHI','LHR','LIMR','semantic governance','climate resilience','health funding','health financing','conformance','federation','Does WHO endorse OCC or the proposed patient authorization model? No endorsement is established.'],
+        'answers': 'What WHO and ITU specify. Why OCC selects openEHR. Whether central storage is required: no, WHO allows centralized, federated and hybrid records, and OCC favors federation. How GovStack fits. Which mappings remain provisional. Does WHO endorse OCC? Does WHO endorse OCC or the proposed patient authorization model? Does WHO or ITU endorse OCC or the proposed patient authorization model? No such endorsement is established. Who endorses the work: OCC is independent.',
         'goals': goals_text,
         'components': components_text,
         'appendix_c_review': review_text,
+        'functional_requirement_review': fr_text,
         'independence': 'OCC is independent. No WHO or ITU endorsement, product certification or deployment outcome is claimed.',
         'federation': 'WHO allows centralized, federated, hybrid and virtual arrangements for the longitudinal record. OCC favors federation, with local authority and bounded permissions.',
         'limitations': 'Dated source observations, OCC paraphrases and proposed tests only. No component-level test has been executed. The PDF and online folio editions are separate; the online edition is not verified.'

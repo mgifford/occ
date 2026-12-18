@@ -186,6 +186,7 @@ const CALLS = [
   ['get-who-goal', 'get_who_dpi_h', { id: 'G1' }],
   ['get-who-component', 'get_who_dpi_h', { id: 'lifelong-health-record' }],
   ['get-who-review', 'get_who_dpi_h', { id: 'OCC-WHO-AC-LHR-01' }],
+  ['get-who-fr', 'get_who_dpi_h', { id: 'OCC-WHO-AC-LHR-FR01' }],
   ['err-who-unknown', 'get_who_dpi_h', { id: 'no-such-who-id' }],
   ['err-unknown-tool', 'get_journey', { id: 'no-such-journey' }],
   ['err-unknown-block', 'get_block', { id: 'no-such-block' }],

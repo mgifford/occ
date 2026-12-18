@@ -2,7 +2,7 @@
   "manifest": {
     "schema_version": "1.0",
     "snapshot": "2026-12-18",
-    "data_fingerprint": "8e00c76cc7d1",
+    "data_fingerprint": "373f287fe5e6",
     "generated_from": [
       "data/blocks.json",
       "data/journeys.json",
@@ -30,7 +30,7 @@
       "journeys": 16,
       "research": 14,
       "requirements": 61,
-      "gaps": 31,
+      "gaps": 32,
       "software": 80,
       "organizations": 6,
       "transitions": 13,
@@ -43,7 +43,7 @@
       "research-methods": 3,
       "who-alignment": 1
     },
-    "relationships": 5248,
+    "relationships": 5280,
     "review_status": {
       "proposed": 14
     },
@@ -3827,6 +3827,22 @@
         "blocks": "exchange govstack-wallet registry lhr",
         "id": "G31",
         "record_id": "gaps:G31"
+      }
+    },
+    {
+      "id": "gaps:G32",
+      "key": "G32",
+      "collection": "gaps",
+      "title": "WHO/ITU DPI-H Appendix C requirement coverage",
+      "url": "gaps.html#G32",
+      "fields": {
+        "why": "The first-pass comparison of the Lifelong Health Record, Terminology Service and Logical Information Model Repository Appendix C functional requirements finds many obligations with no proposed OCC requirement or test. Without an owner, these gaps can be mistaken for coverage or silently omitted.",
+        "deliverable": "A reviewed requirement-level crosswalk with accepted or rejected mappings, owners for uncovered obligations, and a test for each high-risk requirement.",
+        "proof": "A named reviewer records decisions; every WHO functional requirement has a reviewed status and owner; unmapped items have a proposed requirement or an explicit out-of-scope decision; tests link to OCC evidence.",
+        "priority": "First demonstrator",
+        "blocks": "lhr terminology models",
+        "id": "G32",
+        "record_id": "gaps:G32"
       }
     },
     {
@@ -10547,11 +10563,12 @@
         "source_edition": "WHO/ITU DPI-H Draft V1.0",
         "sources": "Reference Architecture and Guidance for Digital Public Infrastructure for the Health Sector: A Digital Transformation Handbook for Digital Public Infrastructure for Health (DPI-H) World Health Organization and International Telecommunication Union Draft V1.0; Reference Architecture and Guidance for Digital Public Infrastructure for the Health Sector World Health Organization and International Telecommunication Union edition not verified; Call for public comments and invitation to review: Draft Reference Architecture Guidance for Digital Public Infrastructure for Health (DPI-H) World Health Organization edition not verified; NEWS: Our new CEO: Dr Jordi Piera-Jiménez openEHR International edition not verified",
         "search_terms": "WHO ITU DPIH DPI-H REDDHI LHR LIMR semantic governance climate funding financing conformance federation shared capabilities health goals candidate mapping interoperability Appendix C",
-        "aliases": "WHO DPI-H alignment WHO/ITU DPI-H WHO DPIH DPI-H DPIH REDDHI LHR LIMR semantic governance climate resilience health funding health financing conformance federation",
-        "answers": "What WHO and ITU specify. Why OCC selects openEHR. Whether central storage is required: no, WHO allows centralized, federated and hybrid records, and OCC favors federation. How GovStack fits. Which mappings remain provisional. Does WHO endorse OCC? No such endorsement is established. Who endorses the work: OCC is independent.",
+        "aliases": "WHO DPI-H alignment WHO/ITU DPI-H WHO DPIH DPI-H DPIH REDDHI LHR LIMR semantic governance climate resilience health funding health financing conformance federation Does WHO endorse OCC or the proposed patient authorization model? No endorsement is established.",
+        "answers": "What WHO and ITU specify. Why OCC selects openEHR. Whether central storage is required: no, WHO allows centralized, federated and hybrid records, and OCC favors federation. How GovStack fits. Which mappings remain provisional. Does WHO endorse OCC? Does WHO endorse OCC or the proposed patient authorization model? Does WHO or ITU endorse OCC or the proposed patient authorization model? No such endorsement is established. Who endorses the work: OCC is independent.",
         "goals": "G1 Trusted data foundations (OCC editorial reading: Strong). Reuse validated clinical data for postpartum monitoring. Reconcile denominators, provenance and missing data across sites. Proposed indicator: Duplicate entries per encounter.; G2 A capable, well-distributed workforce (OCC editorial reading: Partial). Verify credentials when a clinician transfers. Connect licensing, payroll, retention and distribution without conflating employment and clinical access. Proposed indicator: Time to withdraw obsolete privileges.; G3 Quality and continuity of care (OCC editorial reading: Strong). Deliver a referral with its clinical context and a named recipient. Test closed-loop referrals, decision support safety and clinical outcomes. Proposed indicator: Proportion of referrals acknowledged within the agreed interval.; G4 Trusted personal health records (OCC editorial reading: Strong). Let people see who can read a record, correct it and transfer care. Prove that access changes reach previous providers, including offline devices. Proposed indicator: Time between revocation and enforcement across systems.; G5 Supply chain management (OCC editorial reading: Partial). Trace a recalled product to affected facilities. Test stock visibility, shortage escalation and substitution. Proposed indicator: Days without essential stock per facility.; G6 Efficient and equitable financing (OCC editorial reading: Partial). Explain an eligibility decision using the policy in force at the time. Follow a claim through appeal, reconciliation and reimbursement. Assess financial protection separately. Proposed indicator: Median time to resolve a disputed claim.; G7 Climate and epidemic resilience (OCC editorial reading: Limited). Use a heat alert to coordinate local outreach during a connectivity outage. Connect environmental and disease signals to accountable response and recovery. Proposed indicator: Time from validated signal to acknowledged response.",
         "components": "Client Registry (3.5.3.1, Foundational shared data layer): Authoritative identity and demographic record for people receiving care. OCC's patient identity and client registry block covers unique identity, matching, corrections and duplicate resolution. Identifier authority still needs separate review; this is a candidate mapping, not equivalence.; Health Facility Registry (3.5.3.1, Foundational shared data layer): Authoritative register of facilities, services and locations. OCC's combined facility and workforce registry block includes the facility authority, identifiers and locations. Facility status, hierarchy and historical identifiers need requirement-level review.; Health Workforce Registry (3.5.3.1, Foundational shared data layer): Register of practitioners, credentials and active care relationships. The same OCC block includes distinct workforce responsibilities. Employment, licensure, credentials, clinical privileges and payroll need separate authorities and tests.; Product Registry (3.5.3.1, Foundational shared data layer): Register of regulated products, identifiers and supply information. OCC's products, suppliers and supply chain block covers product identity, recalls and traceability. Product identity remains distinct from supplier status.; Lifelong Health Record (3.5.3.1, Foundational shared data layer): Longitudinal, person-centred clinical record. In OCC this is the required openEHR foundation. OCC's lifelong health record block is the closest match. OCC specializes the WHO outcome with an openEHR representation and versioned corrections; WHO leaves centralized, federated and hybrid implementation open.; Terminology Service (3.5.3.1, Foundational shared data layer): Distribute and bind clinical terminology and code systems. OCC's terminology services block is a candidate for the terminology service capability. WHO's national semantic-governance role, content rights, lifecycle and change management need separate review.; Logical Information Model Repository (3.5.3.1, Foundational shared data layer): Govern reusable clinical models, archetypes and implementation guides. OCC's clinical knowledge and models block covers reusable archetypes, templates, terminology bindings and guidelines. WHO's LIMR focuses on logical information models; the overlap needs requirement-level review.; Computable Decision Support Engine (3.5.3.2, Business services layer): Evaluate computable clinical guidance against patient information. OCC's care coordination and decision support block covers computable guidance, task planning and clinical sign-off. Guideline provenance, override and safety need separate tests.; Supplier Registry (3.5.3.2, Business services layer): Register of suppliers, contracts and stewardship obligations. OCC's shared products block also contains supplier identity and regulatory status. Supplier suspension is distinct from product identity and historical contracts.; Benefits Package Registry (3.5.3.2, Business services layer): Define and administer covered benefits and entitlements. OCC's health benefits and financing block covers benefit policy and entitlement. Claims processing, appeal, reconciliation and payment need separate evidence.; Health Management Information System (3.5.3.2, Business services layer): Aggregate service, programme and system performance information. OCC's public health and secondary use block covers aggregate reporting, indicators and small-cell suppression. WHO's HMIS is a specifically aggregate-reporting capability.; Public Health Surveillance Platform (3.5.3.2, Business services layer): Detect, investigate and respond to public-health signals. The same OCC block also covers public health surveillance. Detection, investigation, escalation and closure need separate authority and evidence from aggregate reporting.",
-        "appendix_c_review": "lifelong-health-record: One or more governed repositories, centralized, federated, hybrid or virtual, maintain a longitudinal, person-centred record in computable, standards-based form. The capability is defined by its outcomes, not by an implementation model. Reviewer status: not-reviewed; terminology-service: A governed, publicly accessible national service for standard and local code systems, value sets and concept maps. It exposes standards-based validation, expansion, lookup and translation, and governs terminology lifecycle and change. Reviewer status: not-reviewed; logical-information-model-repository: A governed, publicly accessible repository for computable clinical and administrative logical information models: their structure, constraints, cardinality and terminology bindings, independent of implementation technology. It may also hold computable guideline content. Reviewer status: not-reviewed",
+        "appendix_c_review": "lifelong-health-record: One or more governed repositories, centralized, federated, hybrid or virtual, maintain a longitudinal, person-centered record in computable, standards-based form. The capability is defined by its outcomes, not by an implementation model. Reviewer status: not-reviewed; terminology-service: A governed, publicly accessible national service for standard and local code systems, value sets and concept maps. It exposes standards-based validation, expansion, lookup and translation, and governs terminology lifecycle and change. Reviewer status: not-reviewed; logical-information-model-repository: A governed, publicly accessible repository for computable clinical and administrative logical information models: their structure, constraints, cardinality and terminology bindings, independent of implementation technology. It may also hold computable guideline content. Reviewer status: not-reviewed",
+        "functional_requirement_review": "63 proposed requirement-level comparisons for Lifelong Health Record, Terminology Service and Logical Information Model Repository; all remain not-reviewed. Many rows are unmapped to an OCC requirement.",
         "independence": "OCC is independent. No WHO or ITU endorsement, product certification or deployment outcome is claimed.",
         "federation": "WHO allows centralized, federated, hybrid and virtual arrangements for the longitudinal record. OCC favors federation, with local authority and bounded permissions.",
         "limitations": "Dated source observations, OCC paraphrases and proposed tests only. No component-level test has been executed. The PDF and online folio editions are separate; the online edition is not verified.",
@@ -13447,6 +13464,22 @@
         "blocks": "exchange govstack-wallet registry lhr",
         "id": "G31",
         "record_id": "gaps:G31"
+      }
+    },
+    {
+      "id": "gaps:G32",
+      "key": "G32",
+      "collection": "gaps",
+      "title": "WHO/ITU DPI-H Appendix C requirement coverage",
+      "url": "gaps.html#G32",
+      "fields": {
+        "why": "The first-pass comparison of the Lifelong Health Record, Terminology Service and Logical Information Model Repository Appendix C functional requirements finds many obligations with no proposed OCC requirement or test. Without an owner, these gaps can be mistaken for coverage or silently omitted.",
+        "deliverable": "A reviewed requirement-level crosswalk with accepted or rejected mappings, owners for uncovered obligations, and a test for each high-risk requirement.",
+        "proof": "A named reviewer records decisions; every WHO functional requirement has a reviewed status and owner; unmapped items have a proposed requirement or an explicit out-of-scope decision; tests link to OCC evidence.",
+        "priority": "First demonstrator",
+        "blocks": "lhr terminology models",
+        "id": "G32",
+        "record_id": "gaps:G32"
       }
     },
     {
@@ -26193,11 +26226,12 @@
         "source_edition": "WHO/ITU DPI-H Draft V1.0",
         "sources": "Reference Architecture and Guidance for Digital Public Infrastructure for the Health Sector: A Digital Transformation Handbook for Digital Public Infrastructure for Health (DPI-H) World Health Organization and International Telecommunication Union Draft V1.0; Reference Architecture and Guidance for Digital Public Infrastructure for the Health Sector World Health Organization and International Telecommunication Union edition not verified; Call for public comments and invitation to review: Draft Reference Architecture Guidance for Digital Public Infrastructure for Health (DPI-H) World Health Organization edition not verified; NEWS: Our new CEO: Dr Jordi Piera-Jiménez openEHR International edition not verified",
         "search_terms": "WHO ITU DPIH DPI-H REDDHI LHR LIMR semantic governance climate funding financing conformance federation shared capabilities health goals candidate mapping interoperability Appendix C",
-        "aliases": "WHO DPI-H alignment WHO/ITU DPI-H WHO DPIH DPI-H DPIH REDDHI LHR LIMR semantic governance climate resilience health funding health financing conformance federation",
-        "answers": "What WHO and ITU specify. Why OCC selects openEHR. Whether central storage is required: no, WHO allows centralized, federated and hybrid records, and OCC favors federation. How GovStack fits. Which mappings remain provisional. Does WHO endorse OCC? No such endorsement is established. Who endorses the work: OCC is independent.",
+        "aliases": "WHO DPI-H alignment WHO/ITU DPI-H WHO DPIH DPI-H DPIH REDDHI LHR LIMR semantic governance climate resilience health funding health financing conformance federation Does WHO endorse OCC or the proposed patient authorization model? No endorsement is established.",
+        "answers": "What WHO and ITU specify. Why OCC selects openEHR. Whether central storage is required: no, WHO allows centralized, federated and hybrid records, and OCC favors federation. How GovStack fits. Which mappings remain provisional. Does WHO endorse OCC? Does WHO endorse OCC or the proposed patient authorization model? Does WHO or ITU endorse OCC or the proposed patient authorization model? No such endorsement is established. Who endorses the work: OCC is independent.",
         "goals": "G1 Trusted data foundations (OCC editorial reading: Strong). Reuse validated clinical data for postpartum monitoring. Reconcile denominators, provenance and missing data across sites. Proposed indicator: Duplicate entries per encounter.; G2 A capable, well-distributed workforce (OCC editorial reading: Partial). Verify credentials when a clinician transfers. Connect licensing, payroll, retention and distribution without conflating employment and clinical access. Proposed indicator: Time to withdraw obsolete privileges.; G3 Quality and continuity of care (OCC editorial reading: Strong). Deliver a referral with its clinical context and a named recipient. Test closed-loop referrals, decision support safety and clinical outcomes. Proposed indicator: Proportion of referrals acknowledged within the agreed interval.; G4 Trusted personal health records (OCC editorial reading: Strong). Let people see who can read a record, correct it and transfer care. Prove that access changes reach previous providers, including offline devices. Proposed indicator: Time between revocation and enforcement across systems.; G5 Supply chain management (OCC editorial reading: Partial). Trace a recalled product to affected facilities. Test stock visibility, shortage escalation and substitution. Proposed indicator: Days without essential stock per facility.; G6 Efficient and equitable financing (OCC editorial reading: Partial). Explain an eligibility decision using the policy in force at the time. Follow a claim through appeal, reconciliation and reimbursement. Assess financial protection separately. Proposed indicator: Median time to resolve a disputed claim.; G7 Climate and epidemic resilience (OCC editorial reading: Limited). Use a heat alert to coordinate local outreach during a connectivity outage. Connect environmental and disease signals to accountable response and recovery. Proposed indicator: Time from validated signal to acknowledged response.",
         "components": "Client Registry (3.5.3.1, Foundational shared data layer): Authoritative identity and demographic record for people receiving care. OCC's patient identity and client registry block covers unique identity, matching, corrections and duplicate resolution. Identifier authority still needs separate review; this is a candidate mapping, not equivalence.; Health Facility Registry (3.5.3.1, Foundational shared data layer): Authoritative register of facilities, services and locations. OCC's combined facility and workforce registry block includes the facility authority, identifiers and locations. Facility status, hierarchy and historical identifiers need requirement-level review.; Health Workforce Registry (3.5.3.1, Foundational shared data layer): Register of practitioners, credentials and active care relationships. The same OCC block includes distinct workforce responsibilities. Employment, licensure, credentials, clinical privileges and payroll need separate authorities and tests.; Product Registry (3.5.3.1, Foundational shared data layer): Register of regulated products, identifiers and supply information. OCC's products, suppliers and supply chain block covers product identity, recalls and traceability. Product identity remains distinct from supplier status.; Lifelong Health Record (3.5.3.1, Foundational shared data layer): Longitudinal, person-centred clinical record. In OCC this is the required openEHR foundation. OCC's lifelong health record block is the closest match. OCC specializes the WHO outcome with an openEHR representation and versioned corrections; WHO leaves centralized, federated and hybrid implementation open.; Terminology Service (3.5.3.1, Foundational shared data layer): Distribute and bind clinical terminology and code systems. OCC's terminology services block is a candidate for the terminology service capability. WHO's national semantic-governance role, content rights, lifecycle and change management need separate review.; Logical Information Model Repository (3.5.3.1, Foundational shared data layer): Govern reusable clinical models, archetypes and implementation guides. OCC's clinical knowledge and models block covers reusable archetypes, templates, terminology bindings and guidelines. WHO's LIMR focuses on logical information models; the overlap needs requirement-level review.; Computable Decision Support Engine (3.5.3.2, Business services layer): Evaluate computable clinical guidance against patient information. OCC's care coordination and decision support block covers computable guidance, task planning and clinical sign-off. Guideline provenance, override and safety need separate tests.; Supplier Registry (3.5.3.2, Business services layer): Register of suppliers, contracts and stewardship obligations. OCC's shared products block also contains supplier identity and regulatory status. Supplier suspension is distinct from product identity and historical contracts.; Benefits Package Registry (3.5.3.2, Business services layer): Define and administer covered benefits and entitlements. OCC's health benefits and financing block covers benefit policy and entitlement. Claims processing, appeal, reconciliation and payment need separate evidence.; Health Management Information System (3.5.3.2, Business services layer): Aggregate service, programme and system performance information. OCC's public health and secondary use block covers aggregate reporting, indicators and small-cell suppression. WHO's HMIS is a specifically aggregate-reporting capability.; Public Health Surveillance Platform (3.5.3.2, Business services layer): Detect, investigate and respond to public-health signals. The same OCC block also covers public health surveillance. Detection, investigation, escalation and closure need separate authority and evidence from aggregate reporting.",
-        "appendix_c_review": "lifelong-health-record: One or more governed repositories, centralized, federated, hybrid or virtual, maintain a longitudinal, person-centred record in computable, standards-based form. The capability is defined by its outcomes, not by an implementation model. Reviewer status: not-reviewed; terminology-service: A governed, publicly accessible national service for standard and local code systems, value sets and concept maps. It exposes standards-based validation, expansion, lookup and translation, and governs terminology lifecycle and change. Reviewer status: not-reviewed; logical-information-model-repository: A governed, publicly accessible repository for computable clinical and administrative logical information models: their structure, constraints, cardinality and terminology bindings, independent of implementation technology. It may also hold computable guideline content. Reviewer status: not-reviewed",
+        "appendix_c_review": "lifelong-health-record: One or more governed repositories, centralized, federated, hybrid or virtual, maintain a longitudinal, person-centered record in computable, standards-based form. The capability is defined by its outcomes, not by an implementation model. Reviewer status: not-reviewed; terminology-service: A governed, publicly accessible national service for standard and local code systems, value sets and concept maps. It exposes standards-based validation, expansion, lookup and translation, and governs terminology lifecycle and change. Reviewer status: not-reviewed; logical-information-model-repository: A governed, publicly accessible repository for computable clinical and administrative logical information models: their structure, constraints, cardinality and terminology bindings, independent of implementation technology. It may also hold computable guideline content. Reviewer status: not-reviewed",
+        "functional_requirement_review": "63 proposed requirement-level comparisons for Lifelong Health Record, Terminology Service and Logical Information Model Repository; all remain not-reviewed. Many rows are unmapped to an OCC requirement.",
         "independence": "OCC is independent. No WHO or ITU endorsement, product certification or deployment outcome is claimed.",
         "federation": "WHO allows centralized, federated, hybrid and virtual arrangements for the longitudinal record. OCC favors federation, with local authority and bounded permissions.",
         "limitations": "Dated source observations, OCC paraphrases and proposed tests only. No component-level test has been executed. The PDF and online folio editions are separate; the online edition is not verified.",
@@ -27615,6 +27649,12 @@
     },
     {
       "from": "blocks:lhr",
+      "to": "gaps:G32",
+      "type": "block.affected_by_gap",
+      "basis": "explicit"
+    },
+    {
+      "from": "blocks:lhr",
       "to": "requirements:OCC-CLINICAL-R001",
       "type": "block.has_requirement",
       "basis": "explicit"
@@ -28167,6 +28207,12 @@
     },
     {
       "from": "blocks:models",
+      "to": "gaps:G32",
+      "type": "block.affected_by_gap",
+      "basis": "explicit"
+    },
+    {
+      "from": "blocks:models",
       "to": "requirements:OCC-MODELS-R001",
       "type": "block.has_requirement",
       "basis": "explicit"
@@ -28594,6 +28640,12 @@
     {
       "from": "blocks:terminology",
       "to": "gaps:G26",
+      "type": "block.affected_by_gap",
+      "basis": "explicit"
+    },
+    {
+      "from": "blocks:terminology",
+      "to": "gaps:G32",
       "type": "block.affected_by_gap",
       "basis": "explicit"
     },
@@ -35257,6 +35309,115 @@
       "to": "governance-questions:immunization-credential-record-distinction",
       "type": "gap.researched_by_question",
       "basis": "explicit"
+    },
+    {
+      "from": "gaps:G32",
+      "to": "blocks:lhr",
+      "type": "gap.affects_block",
+      "basis": "explicit"
+    },
+    {
+      "from": "gaps:G32",
+      "to": "blocks:models",
+      "type": "gap.affects_block",
+      "basis": "explicit"
+    },
+    {
+      "from": "gaps:G32",
+      "to": "blocks:terminology",
+      "type": "gap.affects_block",
+      "basis": "explicit"
+    },
+    {
+      "from": "gaps:G32",
+      "to": "software:archie",
+      "type": "gap.candidate_software",
+      "basis": "inferred",
+      "source_field": "shared block"
+    },
+    {
+      "from": "gaps:G32",
+      "to": "software:cabolabs-ehrserver",
+      "type": "gap.candidate_software",
+      "basis": "inferred",
+      "source_field": "shared block"
+    },
+    {
+      "from": "gaps:G32",
+      "to": "software:ehrbase",
+      "type": "gap.candidate_software",
+      "basis": "inferred",
+      "source_field": "shared block"
+    },
+    {
+      "from": "gaps:G32",
+      "to": "software:ferroehr",
+      "type": "gap.candidate_software",
+      "basis": "inferred",
+      "source_field": "shared block"
+    },
+    {
+      "from": "gaps:G32",
+      "to": "software:ferroterm",
+      "type": "gap.candidate_software",
+      "basis": "inferred",
+      "source_field": "shared block"
+    },
+    {
+      "from": "gaps:G32",
+      "to": "software:fhir-ig-publisher",
+      "type": "gap.candidate_software",
+      "basis": "inferred",
+      "source_field": "shared block"
+    },
+    {
+      "from": "gaps:G32",
+      "to": "software:medblocks-ehrbase-vitals",
+      "type": "gap.candidate_software",
+      "basis": "inferred",
+      "source_field": "shared block"
+    },
+    {
+      "from": "gaps:G32",
+      "to": "software:medblocks-openehr-bootcamp",
+      "type": "gap.candidate_software",
+      "basis": "inferred",
+      "source_field": "shared block"
+    },
+    {
+      "from": "gaps:G32",
+      "to": "software:ohdsi-usagi",
+      "type": "gap.candidate_software",
+      "basis": "inferred",
+      "source_field": "shared block"
+    },
+    {
+      "from": "gaps:G32",
+      "to": "software:open-concept-lab",
+      "type": "gap.candidate_software",
+      "basis": "inferred",
+      "source_field": "shared block"
+    },
+    {
+      "from": "gaps:G32",
+      "to": "software:openehr-ckm-mirror",
+      "type": "gap.candidate_software",
+      "basis": "inferred",
+      "source_field": "shared block"
+    },
+    {
+      "from": "gaps:G32",
+      "to": "software:openehrtool-v2",
+      "type": "gap.candidate_software",
+      "basis": "inferred",
+      "source_field": "shared block"
+    },
+    {
+      "from": "gaps:G32",
+      "to": "software:snowstorm",
+      "type": "gap.candidate_software",
+      "basis": "inferred",
+      "source_field": "shared block"
     },
     {
       "from": "governance-questions:authorization-procurement-evidence",
@@ -48138,6 +48299,13 @@
     },
     {
       "from": "software:archie",
+      "to": "gaps:G32",
+      "type": "software.candidate_for_gap",
+      "basis": "inferred",
+      "source_field": "shared block"
+    },
+    {
+      "from": "software:archie",
       "to": "capability:adl-2-parsing-and-archetype-object-model",
       "type": "software.has_capability",
       "basis": "explicit"
@@ -48502,6 +48670,13 @@
     {
       "from": "software:cabolabs-ehrserver",
       "to": "gaps:G31",
+      "type": "software.candidate_for_gap",
+      "basis": "inferred",
+      "source_field": "shared block"
+    },
+    {
+      "from": "software:cabolabs-ehrserver",
+      "to": "gaps:G32",
       "type": "software.candidate_for_gap",
       "basis": "inferred",
       "source_field": "shared block"
@@ -49728,6 +49903,13 @@
     },
     {
       "from": "software:ehrbase",
+      "to": "gaps:G32",
+      "type": "software.candidate_for_gap",
+      "basis": "inferred",
+      "source_field": "shared block"
+    },
+    {
+      "from": "software:ehrbase",
       "to": "transitions:replatforming",
       "type": "software.candidate_for_pattern",
       "basis": "explicit"
@@ -50233,6 +50415,13 @@
     },
     {
       "from": "software:ferroehr",
+      "to": "gaps:G32",
+      "type": "software.candidate_for_gap",
+      "basis": "inferred",
+      "source_field": "shared block"
+    },
+    {
+      "from": "software:ferroehr",
       "to": "organizations:cadasto",
       "type": "software.copyright_held_by",
       "basis": "explicit"
@@ -50443,6 +50632,13 @@
     {
       "from": "software:ferroterm",
       "to": "gaps:G26",
+      "type": "software.candidate_for_gap",
+      "basis": "inferred",
+      "source_field": "shared block"
+    },
+    {
+      "from": "software:ferroterm",
+      "to": "gaps:G32",
       "type": "software.candidate_for_gap",
       "basis": "inferred",
       "source_field": "shared block"
@@ -50685,6 +50881,13 @@
     {
       "from": "software:fhir-ig-publisher",
       "to": "gaps:G11",
+      "type": "software.candidate_for_gap",
+      "basis": "inferred",
+      "source_field": "shared block"
+    },
+    {
+      "from": "software:fhir-ig-publisher",
+      "to": "gaps:G32",
       "type": "software.candidate_for_gap",
       "basis": "inferred",
       "source_field": "shared block"
@@ -52585,6 +52788,13 @@
     },
     {
       "from": "software:medblocks-ehrbase-vitals",
+      "to": "gaps:G32",
+      "type": "software.candidate_for_gap",
+      "basis": "inferred",
+      "source_field": "shared block"
+    },
+    {
+      "from": "software:medblocks-ehrbase-vitals",
       "to": "limitation:medblocks-ehrbase-vitals:1",
       "type": "software.has_limitation",
       "basis": "explicit"
@@ -53159,6 +53369,13 @@
     {
       "from": "software:medblocks-openehr-bootcamp",
       "to": "gaps:G11",
+      "type": "software.candidate_for_gap",
+      "basis": "inferred",
+      "source_field": "shared block"
+    },
+    {
+      "from": "software:medblocks-openehr-bootcamp",
+      "to": "gaps:G32",
       "type": "software.candidate_for_gap",
       "basis": "inferred",
       "source_field": "shared block"
@@ -54305,6 +54522,13 @@
     },
     {
       "from": "software:ohdsi-usagi",
+      "to": "gaps:G32",
+      "type": "software.candidate_for_gap",
+      "basis": "inferred",
+      "source_field": "shared block"
+    },
+    {
+      "from": "software:ohdsi-usagi",
       "to": "transitions:data_first_modernization",
       "type": "software.candidate_for_pattern",
       "basis": "explicit"
@@ -54803,6 +55027,13 @@
     {
       "from": "software:open-concept-lab",
       "to": "gaps:G26",
+      "type": "software.candidate_for_gap",
+      "basis": "inferred",
+      "source_field": "shared block"
+    },
+    {
+      "from": "software:open-concept-lab",
+      "to": "gaps:G32",
       "type": "software.candidate_for_gap",
       "basis": "inferred",
       "source_field": "shared block"
@@ -55732,6 +55963,13 @@
     },
     {
       "from": "software:openehr-ckm-mirror",
+      "to": "gaps:G32",
+      "type": "software.candidate_for_gap",
+      "basis": "inferred",
+      "source_field": "shared block"
+    },
+    {
+      "from": "software:openehr-ckm-mirror",
       "to": "limitation:openehr-ckm-mirror:1",
       "type": "software.has_limitation",
       "basis": "explicit"
@@ -56039,6 +56277,13 @@
     {
       "from": "software:openehrtool-v2",
       "to": "gaps:G31",
+      "type": "software.candidate_for_gap",
+      "basis": "inferred",
+      "source_field": "shared block"
+    },
+    {
+      "from": "software:openehrtool-v2",
+      "to": "gaps:G32",
       "type": "software.candidate_for_gap",
       "basis": "inferred",
       "source_field": "shared block"
@@ -57078,6 +57323,13 @@
     {
       "from": "software:snowstorm",
       "to": "gaps:G26",
+      "type": "software.candidate_for_gap",
+      "basis": "inferred",
+      "source_field": "shared block"
+    },
+    {
+      "from": "software:snowstorm",
+      "to": "gaps:G32",
       "type": "software.candidate_for_gap",
       "basis": "inferred",
       "source_field": "shared block"

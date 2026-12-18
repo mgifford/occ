@@ -1090,6 +1090,60 @@ for cid in WHO_REVIEW_DOC['unreviewed_components']:
         unreviewed_items.append('<li>' + _who_component_link(cid) + '</li>')
 unreviewed_sections = ''.join('<li>' + e(x) + '</li>' for x in WHO_REVIEW_DOC['unreviewed_sections'])
 
+
+WHO_FR = WHO_REVIEW_DOC['functional_requirement_reviews']
+WHO_FR_BY_COMPONENT = {}
+for _row in WHO_FR:
+    WHO_FR_BY_COMPONENT.setdefault(_row['component_id'], []).append(_row)
+for _rows in WHO_FR_BY_COMPONENT.values():
+    _rows.sort(key=lambda r: r['source_number'])
+
+def _who_fr_table(component_id):
+    rows = WHO_FR_BY_COMPONENT.get(component_id, [])
+    if not rows:
+        return ''
+    out = ['<div class="tablewrap" tabindex="0" role="region" aria-label="Proposed Appendix C functional requirement comparison for ' + e(WHO_BY_ID[component_id]['name']) + '"><table class="who-fr-table">',
+           '<caption>Proposed row-level comparison with the WHO/ITU DPI-H Draft V1.0 Appendix C functional requirements. All entries remain unreviewed.</caption>',
+           '<thead><tr><th scope="col">WHO row</th><th scope="col">WHO requirement</th><th scope="col">WHO status</th>'
+           '<th scope="col">Proposed OCC relationship</th><th scope="col">Rationale and uncovered</th></tr></thead><tbody>']
+    for row in rows:
+        reqs = ' · '.join(_who_req_link(rid) for rid in row['occ_requirement_ids']) if row['occ_requirement_ids'] else '<span class="tag gap">unmapped</span>'
+        rel = (f'<code>{e(row["relationship"])}</code> → {reqs}' if row['occ_requirement_ids']
+               else f'<code>{e(row["relationship"])}</code>')
+        uncovered = '; '.join(row['uncovered_parts'])
+        ext = (' · '.join('<code>' + e(x) + '</code>' for x in row.get('source_external_ids', [])) or '—')
+        out.append(
+            f'<tr id="{e(row["id"])}"><th scope="row">{e(str(row["source_number"]))}'
+            f'<br><span class="small">{e(row["id"])}</span></th>'
+            f'<td><strong>{e(row["title"])}</strong><br><span class="small">{e(row["paraphrase"])}</span>'
+            f'<br><span class="small">Source refs: {ext}</span></td>'
+            f'<td><span class="tag neutral">{e(row["source_status"])}</span></td>'
+            f'<td>{rel}</td>'
+            f'<td>{e(row["rationale"])}<br><span class="small">{e(uncovered)}</span></td></tr>')
+    out.append('</tbody></table></div>')
+    return ''.join(out)
+
+_who_fr_mapped = sum(1 for r in WHO_FR if r['relationship'] != 'unmapped')
+_who_fr_unmapped = sum(1 for r in WHO_FR if r['relationship'] == 'unmapped')
+who_functional_review_html = (
+    '<h4 id="appendix-c-functional-requirements">Appendix C functional requirement review — first pass</h4>'
+    '<div class="prose"><p>OCC has paraphrased and compared all <strong>' + str(len(WHO_FR)) + '</strong> functional requirements in the Draft V1.0 Appendix C entries for the three starting components. '
+    'There are <strong>' + str(_who_fr_mapped) + '</strong> rows with a proposed relationship to an existing OCC requirement and '
+    '<strong>' + str(_who_fr_unmapped) + '</strong> rows recorded as <code>unmapped</code>. '
+    'These are analyst proposals, not reviewer-approved matches or a completion score. Source status is the WHO/ITU status column, not OCC adoption. Unmapped rows are collected in ' + link('gaps.html#G32', 'gap G32') + '.</p>'
+    '<p>Every row has a local OCC ID, the source row number, a paraphrase, proposed relationship, rationale, uncovered parts and reviewer status. '
+    'No independent reviewer has checked these comparisons and no row is marked reviewed. The counts cover only these three components.</p></div>'
+)
+for _review in WHO_REVIEW_DOC['items']:
+    _cid = _review['component_id']
+    _rows = WHO_FR_BY_COMPONENT.get(_cid, [])
+    if not _rows:
+        continue
+    who_functional_review_html += (
+        '<h5 id="fr-' + e(_cid) + '">' + e(WHO_BY_ID[_cid]['name']) + ' — ' + str(len(_rows)) + ' functional requirements</h5>'
+        '<details><summary>Open the proposed Appendix C requirement comparison for ' + e(WHO_BY_ID[_cid]['name']) + '</summary>'
+        + _who_fr_table(_cid) + '</details>')
+
 source_rows = []
 for src in WHO_SOURCES_DOC['sources']:
     edition = e(src.get('edition') or 'not verified')
@@ -1112,7 +1166,7 @@ who_source_table = (
 
 who_toc_items = [
     ('origins', 'Origins'), ('goals', 'Seven goals'), ('components', 'Twelve components'),
-    ('appendix-c-review', 'Appendix C review'), ('implementation-choices', 'Implementation choices'),
+    ('appendix-c-review', 'Appendix C review'), ('appendix-c-functional-requirements', 'Appendix C requirements'), ('implementation-choices', 'Implementation choices'),
     ('federation', 'Federation'), ('governance', 'Governance'), ('accessibility', 'Accessibility'),
     ('assurance', 'Assurance'), ('migration', 'Migration'), ('gaps', 'Gaps'),
     ('research', 'Research'), ('corrections', 'Corrections'), ('sources', 'Sources')]
@@ -1169,8 +1223,9 @@ who_page = (
         + '<p>Expand a component for its source locator, mapping rationale, review status, limitations, requirement links, candidate software and proposed assessments. Candidate software is derived from the mapped OCC block and is not an assessment of fitness for this WHO component.</p>'
         + who_component_notes
         + '<h3 id="appendix-c-review">Appendix C review</h3>'
-        + '<div class="prose"><p>The component catalogue above is not a review of Appendix C. This register records local paraphrases and proposed relationships only for Lifelong Health Record, Terminology Service and Logical Information Model Repository. No reviewer has approved any entry. The other nine Appendix C sections and the remainder of these three are explicitly unreviewed.</p></div>'
+        + '<div class="prose"><p>The component catalogue above is not a review of Appendix C. This register records local paraphrases and proposed relationships only for Lifelong Health Record, Terminology Service and Logical Information Model Repository. No reviewer has approved any entry. The other nine Appendix C sections are explicitly unreviewed. For the three starting components, a first-pass requirement-level comparison is also included below; background and governance prose remains context only.</p></div>'
         + review_cards_html
+        + who_functional_review_html
         + '<h3>Explicitly unreviewed Appendix C sections</h3>'
         + '<div class="grid two"><div><p><strong>Components without an Appendix C review entry</strong></p><ul class="candidates">'
         + ''.join(unreviewed_items) + '</ul></div><div><p><strong>Unreviewed sections and scope</strong></p><ul class="candidates">'

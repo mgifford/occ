@@ -72,6 +72,8 @@ specification is insufficient.
 
 `data/who-dpi-h-review.json` holds local Appendix C IDs (`OCC-WHO-AC-*`) because WHO supplies no requirement IDs for these paraphrases. A relationship carries a type from `direct`, `partial`, `specialization`, `extension`, `alternative`, `potential-conflict`, `unmapped` and `outside-scope`, candidate requirement IDs and uncovered parts. Requirement links are discovery candidates only. `reviewer_status: reviewed` needs a named reviewer and dated review. The register always lists every component that has not been reviewed.
 
+The register's `functional_requirement_reviews` array records a first-pass row-level comparison for Lifelong Health Record (21 rows), Terminology Service (25 rows) and Logical Information Model Repository (17 rows). Each row has a local ID such as `OCC-WHO-AC-LHR-FR01`, source row number, official external references when present, business process, source status, locator, paraphrase, relationship, candidate OCC requirement IDs, rationale, uncovered parts, reviewer status and evidence. `unmapped` means no OCC requirement is currently proposed. Every row stays `not-reviewed` until a named reviewer records a decision. The rows are not a conformance score; uncovered coverage is tracked as gap G32.
+
 `data/who-dpi-h-sources.json` records the WHO/ITU PDF and the online folio separately. Do not assign the PDF's edition to the folio without evidence. Source observations are dated and retrieval is not verification of every claim. `tools/monitor_sources.py` includes these URLs in its optional availability/change-marker report.
 
 ## Research records

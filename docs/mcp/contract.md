@@ -112,7 +112,7 @@ same on-disk data, then deep-compares:
 - the card against the served tools and resources;
 - batch equivalence.
 
-It passes: 22 tools, 20 resources, 55 calls, 8 check groups. `workers/occ-mcp/test.mjs` and
+It passes: 22 tools, 20 resources, 56 calls, 8 check groups. `workers/occ-mcp/test.mjs` and
 `tests/knowledge/search_test.mjs` still pass unchanged, and CI runs all three plus the card check and
 the layered evaluation set.
 

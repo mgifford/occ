@@ -10,6 +10,10 @@ import re
 DATE_RE = re.compile(r'^[0-9]{4}-[0-9]{2}-[0-9]{2}$')
 DRAFT_V1_0_COUNTS = {'goals': 7, 'components': 12, 'layers': 2}
 DRAFT_V1_0_LABEL = 'WHO/ITU DPI-H Draft V1.0'
+DRAFT_V1_0_FUNCTIONAL_REQUIREMENT_COUNTS = {
+    'lifelong-health-record': 21, 'terminology-service': 25,
+    'logical-information-model-repository': 17,
+}
 RELATIONSHIPS = {'direct', 'partial', 'specialization', 'extension', 'alternative',
                  'potential-conflict', 'unmapped', 'outside-scope'}
 REVIEWER_STATUSES = {'not-reviewed', 'in-review', 'reviewed'}
@@ -168,6 +172,57 @@ def validate_alignment(components, goals, review, sources, blocks, requirements,
     if set(review.get('relationship_types', [])) != RELATIONSHIPS:
         errors.append('Appendix C review: relationship_types do not cover the supported vocabulary')
 
+    fr_rows = review.get('functional_requirement_reviews', [])
+    fr_ids = set()
+    fr_by_component = {}
+    for row in fr_rows:
+        fid = row.get('id')
+        if fid in fr_ids:
+            errors.append(f'Appendix C functional review duplicate id: {fid}')
+        fr_ids.add(fid)
+        cid = row.get('component_id')
+        if cid not in component_ids:
+            errors.append(f'Appendix C functional review {fid}: unknown component {cid}')
+        fr_by_component.setdefault(cid, []).append(row)
+        if not row.get('source_edition'):
+            errors.append(f'Appendix C functional review {fid}: missing source edition')
+        if row.get('source_edition') != review.get('source_edition'):
+            errors.append(f'Appendix C functional review {fid}: source edition differs from the register')
+        if row.get('relationship') not in RELATIONSHIPS:
+            errors.append(f'Appendix C functional review {fid}: unknown relationship {row.get("relationship")!r}')
+        if row.get('reviewer_status') not in REVIEWER_STATUSES:
+            errors.append(f'Appendix C functional review {fid}: bad reviewer status')
+        if row.get('reviewer_status') == 'reviewed':
+            if not row.get('reviewer') or not _date(row.get('reviewed_on')) or not row.get('evidence'):
+                errors.append(f'Appendix C functional review {fid}: reviewed row needs reviewer, date and evidence')
+        reqs = row.get('occ_requirement_ids', [])
+        if row.get('relationship') == 'unmapped' and reqs:
+            errors.append(f'Appendix C functional review {fid}: unmapped row must not claim requirements')
+        if row.get('relationship') in ('partial', 'specialization', 'direct') and not reqs:
+            errors.append(f'Appendix C functional review {fid}: {row.get("relationship")} row needs an OCC requirement candidate')
+        if len(reqs) != len(set(reqs)):
+            errors.append(f'Appendix C functional review {fid}: duplicate OCC requirement ids')
+        for rid in reqs:
+            if rid not in requirement_by_id:
+                errors.append(f'Appendix C functional review {fid}: unknown requirement {rid}')
+        if not row.get('uncovered_parts'):
+            errors.append(f'Appendix C functional review {fid}: missing uncovered parts')
+        if not row.get('paraphrase') or not row.get('rationale'):
+            errors.append(f'Appendix C functional review {fid}: missing paraphrase or rationale')
+    for cid, rows in fr_by_component.items():
+        nums = sorted(r.get('source_number') for r in rows)
+        if nums != list(range(1, len(rows) + 1)):
+            errors.append(f'Appendix C functional review {cid}: source numbers are not contiguous from 1')
+        if len({r.get('source_number') for r in rows}) != len(rows):
+            errors.append(f'Appendix C functional review {cid}: duplicate source number')
+    if 'Draft V1.0' in str(review.get('source_edition') or ''):
+        for cid, expected in DRAFT_V1_0_FUNCTIONAL_REQUIREMENT_COUNTS.items():
+            if len(fr_by_component.get(cid, [])) != expected:
+                errors.append(f'Appendix C functional review: Draft V1.0 {cid} must have {expected} rows, found {len(fr_by_component.get(cid, []))}')
+        unknown = sorted(set(fr_by_component) - set(DRAFT_V1_0_FUNCTIONAL_REQUIREMENT_COUNTS))
+        if unknown:
+            errors.append(f'Appendix C functional review: unexpected Draft V1.0 component rows {unknown}')
+
     source_ids = set()
     for s in sources.get('sources', []):
         sid = s.get('id')
@@ -190,4 +245,6 @@ def validate_alignment(components, goals, review, sources, blocks, requirements,
             errors.append('data/catalogue.json who_goals is stale; run tools/build.py')
         if [i.get('id') for i in exp.get('who_review', {}).get('items', [])] != [i.get('id') for i in review.get('items', [])]:
             errors.append('data/catalogue.json who_review is stale; run tools/build.py')
+        if [i.get('id') for i in exp.get('who_review', {}).get('functional_requirement_reviews', [])] != [i.get('id') for i in review.get('functional_requirement_reviews', [])]:
+            errors.append('data/catalogue.json who_review functional requirement rows are stale; run tools/build.py')
     return errors

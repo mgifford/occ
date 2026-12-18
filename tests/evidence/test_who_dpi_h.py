@@ -113,6 +113,43 @@ class WhoDpiHValidation(unittest.TestCase):
         self.assertTrue(any('expected goals' in e for e in errors))
 
 
+    def test_requirement_rows_cover_three_components_without_claiming_review(self):
+        from collections import Counter
+        rows = self.review['functional_requirement_reviews']
+        counts = Counter(r['component_id'] for r in rows)
+        self.assertEqual(counts, {'lifelong-health-record': 21, 'terminology-service': 25,
+                                  'logical-information-model-repository': 17})
+        self.assertEqual(len(rows), 63)
+        self.assertTrue(all(r['reviewer_status'] == 'not-reviewed' for r in rows))
+        self.assertTrue(all(r['reviewer'] is None and r['reviewed_on'] is None for r in rows))
+        self.assertTrue(all(not r['evidence'] for r in rows))
+        self.assertTrue(all(not r['occ_requirement_ids'] for r in rows if r['relationship'] == 'unmapped'))
+        self.assertTrue(all(r['occ_requirement_ids'] for r in rows if r['relationship'] != 'unmapped'))
+
+    def test_unmapped_row_cannot_claim_a_requirement_and_reviewed_row_needs_evidence(self):
+        review = copy.deepcopy(self.review)
+        row = next(r for r in review['functional_requirement_reviews'] if r['relationship'] == 'unmapped')
+        row['occ_requirement_ids'] = ['OCC-LHR-R001']
+        errors = validate_alignment(self.components, self.goals, review, self.sources,
+                                    self.blocks, self.requirements, self.journey_ids,
+                                    self.research_ids, self.gap_ids)
+        self.assertTrue(any('unmapped row' in e for e in errors))
+        review = copy.deepcopy(self.review)
+        review['functional_requirement_reviews'][0]['reviewer_status'] = 'reviewed'
+        errors = validate_alignment(self.components, self.goals, review, self.sources,
+                                    self.blocks, self.requirements, self.journey_ids,
+                                    self.research_ids, self.gap_ids)
+        self.assertTrue(any('reviewed row needs' in e for e in errors))
+
+    def test_stale_functional_requirement_export_is_rejected(self):
+        catalogue = copy.deepcopy(self.catalogue)
+        catalogue['who_review']['functional_requirement_reviews'] = catalogue['who_review']['functional_requirement_reviews'][:-1]
+        errors = validate_alignment(self.components, self.goals, self.review, self.sources,
+                                    self.blocks, self.requirements, self.journey_ids,
+                                    self.research_ids, self.gap_ids, catalogue)
+        self.assertTrue(any('functional requirement rows are stale' in e for e in errors))
+
+
 class WhoDpiHPage(unittest.TestCase):
     def test_generated_page_has_required_anchors_and_sections(self):
         page = (ROOT / 'who-dpi-h.html').read_text()

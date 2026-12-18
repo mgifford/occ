@@ -138,7 +138,7 @@ export const TOOLS = [
     annotations: READ_ONLY,
     inputSchema: { type: 'object', properties: { id: { type: 'string', description: 'Optional governance record id, research question id, or OCC requirement id.' } } } },
   { name: 'get_who_dpi_h', title: 'Get WHO/ITU DPI-H alignment',
-    description: 'Get OCC’s provisional alignment with WHO/ITU DPI-H Draft V1.0. With no id, return seven goal summaries, twelve component summaries, review status and sources. With id, return one local goal (G1-G7), component id, Appendix C review id or source id. Includes dates, limitations and stable ids; no WHO endorsement or conformance claim.',
+    description: 'Get OCC’s provisional alignment with WHO/ITU DPI-H Draft V1.0. With no id, return seven goal summaries, twelve component summaries, review status and sources. With id, return one local goal (G1-G7), component id, Appendix C review id, functional-requirement review id or source id. Includes dates, limitations and stable ids; no WHO endorsement or conformance claim.',
     annotations: READ_ONLY,
     inputSchema: { type: 'object', properties: { id: { type: 'string', description: 'Optional local goal id (G1-G7), WHO/ITU component id, local Appendix C review id or source id.' } } } },
   { name: 'get_collection_status', title: 'Get collection status',
@@ -457,7 +457,8 @@ export function createService({ load, loadPath, knowledge }) {
           source_edition: who.source_edition,
           counts: { goals: who.goals.goals.length, components: who.components.length,
             layers: new Set(who.components.map(c => c.layer)).size,
-            appendix_c_entries: who.appendix_c_review.items.length },
+            appendix_c_entries: who.appendix_c_review.items.length,
+            functional_requirement_reviews: (who.appendix_c_review.functional_requirement_reviews || []).length },
           goals: who.goals.goals.map(g => ({ id: g.id, title: g.title, assessment: g.assessment })),
           components: who.components.map(c => ({ id: c.id, name: c.name, section: c.section,
             layer: c.layer, reviewer_status: c.review.reviewer_status, block_ids: c.block_ids })),
@@ -475,9 +476,13 @@ export function createService({ load, loadPath, knowledge }) {
       if (goal) return { type: 'goal', record: goal, note };
       const component = who.components.find(c => c.id === id);
       if (component) return { type: 'component', record: component,
-        appendix_c_review: who.appendix_c_review.items.filter(i => i.component_id === id), note };
+        appendix_c_review: who.appendix_c_review.items.filter(i => i.component_id === id),
+        functional_requirement_reviews: (who.appendix_c_review.functional_requirement_reviews || []).filter(r => r.component_id === id),
+        note };
       const review = who.appendix_c_review.items.find(i => i.id === id);
       if (review) return { type: 'appendix-c-review', record: review, note };
+      const fr = (who.appendix_c_review.functional_requirement_reviews || []).find(r => r.id === id);
+      if (fr) return { type: 'appendix-c-functional-requirement-review', record: fr, note };
       const source = (who.sources.sources || []).find(s => s.id === id);
       if (source) return { type: 'source', record: source, note };
       throw new Error('unknown WHO DPI-H id');

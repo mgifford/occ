@@ -103,7 +103,7 @@ It runs axe-core on every page in closed and expanded states, checks reflow at 3
 - `index.html`: vision and guiding principles.
 - `journeys.html`: patient-centred journeys with building blocks, standards, failure modes and evidence status.
 - `architecture.html`: Existing standards, clinical modelling, federation, localization, AI.
-- `who-dpi-h.html`: generated WHO/ITU DPI-H alignment: seven goals, twelve candidate component mappings, OCC implementation choices, Appendix C review status, evidence limits and sources. `this is an independent interpretation`, not a WHO endorsement.
+- `who-dpi-h.html`: generated WHO/ITU DPI-H alignment: seven goals, twelve candidate component mappings, OCC implementation choices, first-pass Appendix C functional requirement comparison, evidence limits and sources. This is an independent interpretation, not a WHO endorsement.
 - `research.html`: proposed research agenda, working-paper records, methods and cited references. Not a results register or peer-reviewed publication venue.
 - `building-blocks.html`: capability-first catalogue of GovStack, healthcare-specific and proposed OCC blocks, with the software mapped to each.
 - `software.html`: software discovery view with licensing classification, block mappings, limitations and stable anchors.
