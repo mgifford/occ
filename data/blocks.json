@@ -46,6 +46,7 @@
       }
     ],
     "software_ids": [
+      "care-ohc",
       "cql-engine",
       "flowable"
     ],
@@ -214,10 +215,12 @@
       }
     ],
     "software_ids": [
+      "care-ohc",
       "lhc-forms",
       "medblocks-smart-on-fhir",
       "medblocks-ui",
-      "ohs-player"
+      "ohs-player",
+      "open-hospital"
     ],
     "classification": "extension"
   },

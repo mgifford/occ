@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0",
-  "snapshot": "2026-12-15",
+  "snapshot": "2026-12-18",
   "generated_from": [
     "data/software.json",
     "data/software-repositories.json",
@@ -28609,6 +28609,1976 @@
       "external_services": [],
       "coverage": {
         "state": "not-measured"
+      },
+      "limitations": [
+        "Language percentages are GitHub byte estimates, not build or runtime dependency evidence.",
+        "Manifests are a bounded set; absence is not proof that a technology is unused.",
+        "Dependencies are detected from manifests, not executed or resolved.",
+        "This is not a security, conformance or clinical assessment."
+      ]
+    },
+    {
+      "software_id": "care-ohc",
+      "schema_version": "1.0",
+      "checked_at": "2026-12-18",
+      "repositories": [
+        {
+          "repository_id": "github:ohcnetwork/care",
+          "role": "package-management",
+          "primary": true,
+          "revision": null,
+          "languages": {
+            "state": "measured",
+            "bytes": {
+              "Python": 6797809,
+              "Nix": 22828,
+              "Shell": 14110,
+              "HTML": 8412,
+              "Makefile": 4558,
+              "Dockerfile": 3271,
+              "CSS": 928,
+              "JavaScript": 870,
+              "SCSS": 610,
+              "Procfile": 116
+            },
+            "total": 6853512,
+            "source": "https://api.github.com/repos/ohcnetwork/care/languages",
+            "observed_at": "2026-12-18T19:03:36+00:00"
+          },
+          "technologies": [
+            {
+              "id": "github-actions",
+              "label": "GitHub Actions",
+              "category": "deployment",
+              "technical_role": "deployment",
+              "version": null,
+              "scope": {
+                "software_id": "care-ohc",
+                "repository_id": "github:ohcnetwork/care"
+              },
+              "evidence": {
+                "source": "https://api.github.com/repos/ohcnetwork/care/contents/.github/workflows",
+                "method": "contents:.github/workflows",
+                "state": "measured",
+                "observed_at": "2026-12-18"
+              },
+              "evidence_status": "observed-manifest"
+            },
+            {
+              "id": "python",
+              "label": "Python",
+              "category": "language",
+              "technical_role": "runtime",
+              "version": null,
+              "scope": {
+                "software_id": "care-ohc",
+                "repository_id": "github:ohcnetwork/care"
+              },
+              "evidence": {
+                "source": "https://api.github.com/repos/ohcnetwork/care/languages",
+                "method": "GET /languages",
+                "state": "measured",
+                "observed_at": "2026-12-18"
+              },
+              "evidence_status": "observed",
+              "bytes": 6797809,
+              "percent": 99.2
+            },
+            {
+              "id": "pypi",
+              "label": "Python package",
+              "category": "package-ecosystem",
+              "technical_role": "package-management",
+              "version": null,
+              "scope": {
+                "software_id": "care-ohc",
+                "repository_id": "github:ohcnetwork/care"
+              },
+              "evidence": {
+                "source": "https://api.github.com/repos/ohcnetwork/care/contents/pyproject.toml",
+                "method": "manifest:pyproject.toml",
+                "state": "measured",
+                "observed_at": "2026-12-18"
+              },
+              "evidence_status": "observed-manifest"
+            }
+          ],
+          "manifests": [
+            {
+              "path": "package.json",
+              "state": "not-found"
+            },
+            {
+              "path": "composer.json",
+              "state": "not-found"
+            },
+            {
+              "path": "pyproject.toml",
+              "state": "measured"
+            },
+            {
+              "path": "requirements.txt",
+              "state": "not-found"
+            },
+            {
+              "path": "pom.xml",
+              "state": "not-found"
+            },
+            {
+              "path": "build.gradle",
+              "state": "not-found"
+            },
+            {
+              "path": "build.gradle.kts",
+              "state": "not-found"
+            },
+            {
+              "path": "gradle.properties",
+              "state": "not-found"
+            },
+            {
+              "path": "go.mod",
+              "state": "not-found"
+            },
+            {
+              "path": "Cargo.toml",
+              "state": "not-found"
+            },
+            {
+              "path": "Gemfile",
+              "state": "not-found"
+            },
+            {
+              "path": "pubspec.yaml",
+              "state": "not-found"
+            },
+            {
+              "path": "Dockerfile",
+              "state": "not-found"
+            },
+            {
+              "path": "docker-compose.yml",
+              "state": "not-found"
+            },
+            {
+              "path": "compose.yaml",
+              "state": "not-found"
+            },
+            {
+              "path": "Chart.yaml",
+              "state": "not-found"
+            }
+          ],
+          "deployment": [
+            "github-actions"
+          ],
+          "coverage": {
+            "state": "partial"
+          }
+        },
+        {
+          "repository_id": "github:ohcnetwork/care_fe",
+          "role": "development",
+          "primary": false,
+          "revision": null,
+          "languages": {
+            "state": "measured",
+            "bytes": {
+              "TypeScript": 19203106,
+              "CSS": 67163,
+              "Typst": 43401,
+              "JavaScript": 35434,
+              "Shell": 5558,
+              "HTML": 3629,
+              "Dockerfile": 746
+            },
+            "total": 19359037,
+            "source": "https://api.github.com/repos/ohcnetwork/care_fe/languages",
+            "observed_at": "2026-12-18T19:03:49+00:00"
+          },
+          "technologies": [
+            {
+              "id": "docker",
+              "label": "Docker",
+              "category": "deployment",
+              "technical_role": "deployment",
+              "version": null,
+              "scope": {
+                "software_id": "care-ohc",
+                "repository_id": "github:ohcnetwork/care_fe"
+              },
+              "evidence": {
+                "source": "https://api.github.com/repos/ohcnetwork/care_fe/contents/Dockerfile",
+                "method": "manifest:Dockerfile",
+                "state": "measured",
+                "observed_at": "2026-12-18"
+              },
+              "evidence_status": "observed-manifest"
+            },
+            {
+              "id": "github-actions",
+              "label": "GitHub Actions",
+              "category": "deployment",
+              "technical_role": "deployment",
+              "version": null,
+              "scope": {
+                "software_id": "care-ohc",
+                "repository_id": "github:ohcnetwork/care_fe"
+              },
+              "evidence": {
+                "source": "https://api.github.com/repos/ohcnetwork/care_fe/contents/.github/workflows",
+                "method": "contents:.github/workflows",
+                "state": "measured",
+                "observed_at": "2026-12-18"
+              },
+              "evidence_status": "observed-manifest"
+            },
+            {
+              "id": "react",
+              "label": "React",
+              "category": "framework",
+              "technical_role": "runtime",
+              "version": null,
+              "scope": {
+                "software_id": "care-ohc",
+                "repository_id": "github:ohcnetwork/care_fe"
+              },
+              "evidence": {
+                "source": "https://github.com/ohcnetwork/care_fe",
+                "method": "manifest dependency: react",
+                "state": "measured",
+                "observed_at": "2026-12-18"
+              },
+              "evidence_status": "observed-manifest"
+            },
+            {
+              "id": "typescript",
+              "label": "TypeScript",
+              "category": "language",
+              "technical_role": "development",
+              "version": null,
+              "scope": {
+                "software_id": "care-ohc",
+                "repository_id": "github:ohcnetwork/care_fe"
+              },
+              "evidence": {
+                "source": "https://github.com/ohcnetwork/care_fe",
+                "method": "manifest dependency: typescript",
+                "state": "measured",
+                "observed_at": "2026-12-18"
+              },
+              "evidence_status": "observed-manifest"
+            },
+            {
+              "id": "typescript",
+              "label": "TypeScript",
+              "category": "language",
+              "technical_role": "runtime",
+              "version": null,
+              "scope": {
+                "software_id": "care-ohc",
+                "repository_id": "github:ohcnetwork/care_fe"
+              },
+              "evidence": {
+                "source": "https://api.github.com/repos/ohcnetwork/care_fe/languages",
+                "method": "GET /languages",
+                "state": "measured",
+                "observed_at": "2026-12-18"
+              },
+              "evidence_status": "observed",
+              "bytes": 19203106,
+              "percent": 99.2
+            },
+            {
+              "id": "npm",
+              "label": "npm",
+              "category": "package-ecosystem",
+              "technical_role": "package-management",
+              "version": null,
+              "scope": {
+                "software_id": "care-ohc",
+                "repository_id": "github:ohcnetwork/care_fe"
+              },
+              "evidence": {
+                "source": "https://api.github.com/repos/ohcnetwork/care_fe/contents/package.json",
+                "method": "manifest:package.json",
+                "state": "measured",
+                "observed_at": "2026-12-18"
+              },
+              "evidence_status": "observed-manifest"
+            }
+          ],
+          "manifests": [
+            {
+              "path": "package.json",
+              "state": "measured"
+            },
+            {
+              "path": "composer.json",
+              "state": "not-found"
+            },
+            {
+              "path": "pyproject.toml",
+              "state": "not-found"
+            },
+            {
+              "path": "requirements.txt",
+              "state": "not-found"
+            },
+            {
+              "path": "pom.xml",
+              "state": "not-found"
+            },
+            {
+              "path": "build.gradle",
+              "state": "not-found"
+            },
+            {
+              "path": "build.gradle.kts",
+              "state": "not-found"
+            },
+            {
+              "path": "gradle.properties",
+              "state": "not-found"
+            },
+            {
+              "path": "go.mod",
+              "state": "not-found"
+            },
+            {
+              "path": "Cargo.toml",
+              "state": "not-found"
+            },
+            {
+              "path": "Gemfile",
+              "state": "not-found"
+            },
+            {
+              "path": "pubspec.yaml",
+              "state": "not-found"
+            },
+            {
+              "path": "Dockerfile",
+              "state": "measured"
+            },
+            {
+              "path": "docker-compose.yml",
+              "state": "not-found"
+            },
+            {
+              "path": "compose.yaml",
+              "state": "not-found"
+            },
+            {
+              "path": "Chart.yaml",
+              "state": "not-found"
+            }
+          ],
+          "deployment": [
+            "docker",
+            "github-actions"
+          ],
+          "coverage": {
+            "state": "partial"
+          }
+        }
+      ],
+      "technologies": [
+        {
+          "id": "docker",
+          "label": "Docker",
+          "category": "deployment",
+          "technical_role": "deployment",
+          "version": null,
+          "scope": {
+            "software_id": "care-ohc",
+            "repository_id": "github:ohcnetwork/care_fe"
+          },
+          "evidence": {
+            "source": "https://api.github.com/repos/ohcnetwork/care_fe/contents/Dockerfile",
+            "method": "manifest:Dockerfile",
+            "state": "measured",
+            "observed_at": "2026-12-18"
+          },
+          "evidence_status": "observed-manifest"
+        },
+        {
+          "id": "github-actions",
+          "label": "GitHub Actions",
+          "category": "deployment",
+          "technical_role": "deployment",
+          "version": null,
+          "scope": {
+            "software_id": "care-ohc",
+            "repository_id": "github:ohcnetwork/care"
+          },
+          "evidence": {
+            "source": "https://api.github.com/repos/ohcnetwork/care/contents/.github/workflows",
+            "method": "contents:.github/workflows",
+            "state": "measured",
+            "observed_at": "2026-12-18"
+          },
+          "evidence_status": "observed-manifest"
+        },
+        {
+          "id": "github-actions",
+          "label": "GitHub Actions",
+          "category": "deployment",
+          "technical_role": "deployment",
+          "version": null,
+          "scope": {
+            "software_id": "care-ohc",
+            "repository_id": "github:ohcnetwork/care_fe"
+          },
+          "evidence": {
+            "source": "https://api.github.com/repos/ohcnetwork/care_fe/contents/.github/workflows",
+            "method": "contents:.github/workflows",
+            "state": "measured",
+            "observed_at": "2026-12-18"
+          },
+          "evidence_status": "observed-manifest"
+        },
+        {
+          "id": "react",
+          "label": "React",
+          "category": "framework",
+          "technical_role": "runtime",
+          "version": null,
+          "scope": {
+            "software_id": "care-ohc",
+            "repository_id": "github:ohcnetwork/care_fe"
+          },
+          "evidence": {
+            "source": "https://github.com/ohcnetwork/care_fe",
+            "method": "manifest dependency: react",
+            "state": "measured",
+            "observed_at": "2026-12-18"
+          },
+          "evidence_status": "observed-manifest"
+        },
+        {
+          "id": "python",
+          "label": "Python",
+          "category": "language",
+          "technical_role": "runtime",
+          "version": null,
+          "scope": {
+            "software_id": "care-ohc",
+            "repository_id": "github:ohcnetwork/care"
+          },
+          "evidence": {
+            "source": "https://api.github.com/repos/ohcnetwork/care/languages",
+            "method": "GET /languages",
+            "state": "measured",
+            "observed_at": "2026-12-18"
+          },
+          "evidence_status": "observed",
+          "bytes": 6797809,
+          "percent": 99.2
+        },
+        {
+          "id": "typescript",
+          "label": "TypeScript",
+          "category": "language",
+          "technical_role": "development",
+          "version": null,
+          "scope": {
+            "software_id": "care-ohc",
+            "repository_id": "github:ohcnetwork/care_fe"
+          },
+          "evidence": {
+            "source": "https://github.com/ohcnetwork/care_fe",
+            "method": "manifest dependency: typescript",
+            "state": "measured",
+            "observed_at": "2026-12-18"
+          },
+          "evidence_status": "observed-manifest"
+        },
+        {
+          "id": "typescript",
+          "label": "TypeScript",
+          "category": "language",
+          "technical_role": "runtime",
+          "version": null,
+          "scope": {
+            "software_id": "care-ohc",
+            "repository_id": "github:ohcnetwork/care_fe"
+          },
+          "evidence": {
+            "source": "https://api.github.com/repos/ohcnetwork/care_fe/languages",
+            "method": "GET /languages",
+            "state": "measured",
+            "observed_at": "2026-12-18"
+          },
+          "evidence_status": "observed",
+          "bytes": 19203106,
+          "percent": 99.2
+        },
+        {
+          "id": "npm",
+          "label": "npm",
+          "category": "package-ecosystem",
+          "technical_role": "package-management",
+          "version": null,
+          "scope": {
+            "software_id": "care-ohc",
+            "repository_id": "github:ohcnetwork/care_fe"
+          },
+          "evidence": {
+            "source": "https://api.github.com/repos/ohcnetwork/care_fe/contents/package.json",
+            "method": "manifest:package.json",
+            "state": "measured",
+            "observed_at": "2026-12-18"
+          },
+          "evidence_status": "observed-manifest"
+        },
+        {
+          "id": "pypi",
+          "label": "Python package",
+          "category": "package-ecosystem",
+          "technical_role": "package-management",
+          "version": null,
+          "scope": {
+            "software_id": "care-ohc",
+            "repository_id": "github:ohcnetwork/care"
+          },
+          "evidence": {
+            "source": "https://api.github.com/repos/ohcnetwork/care/contents/pyproject.toml",
+            "method": "manifest:pyproject.toml",
+            "state": "measured",
+            "observed_at": "2026-12-18"
+          },
+          "evidence_status": "observed-manifest"
+        }
+      ],
+      "deployment": {
+        "state": "measured",
+        "methods": [
+          "docker",
+          "github-actions"
+        ]
+      },
+      "health_standards": [
+        {
+          "id": "hl7-fhir",
+          "label": "HL7 FHIR",
+          "url": "https://hl7.org/fhir/R5/"
+        },
+        {
+          "id": "snomed-ct",
+          "label": "SNOMED CT",
+          "url": "https://www.snomed.org/"
+        },
+        {
+          "id": "loinc",
+          "label": "LOINC",
+          "url": "https://loinc.org/"
+        },
+        {
+          "id": "ucum",
+          "label": "UCUM",
+          "url": "https://ucum.org/"
+        },
+        {
+          "id": "icd-10",
+          "label": "ICD-10",
+          "url": "https://icd.who.int/"
+        },
+        {
+          "id": "ayushman-bharat-digital-mission-abdm",
+          "label": "Ayushman Bharat Digital Mission (ABDM)",
+          "url": "https://abdm.gov.in/"
+        }
+      ],
+      "external_services": [],
+      "coverage": {
+        "state": "partial",
+        "languages": "measured",
+        "manifests": "partial",
+        "technologies": 9
+      },
+      "limitations": [
+        "Language percentages are GitHub byte estimates, not build or runtime dependency evidence.",
+        "Manifests are a bounded set; absence is not proof that a technology is unused.",
+        "Dependencies are detected from manifests, not executed or resolved.",
+        "This is not a security, conformance or clinical assessment."
+      ]
+    },
+    {
+      "software_id": "open-hospital",
+      "schema_version": "1.0",
+      "checked_at": "2026-12-18",
+      "repositories": [
+        {
+          "repository_id": "github:informatici/openhospital",
+          "role": "core",
+          "primary": true,
+          "revision": null,
+          "languages": {
+            "state": "measured",
+            "bytes": {
+              "Makefile": 18487
+            },
+            "total": 18487,
+            "source": "https://api.github.com/repos/informatici/openhospital/languages",
+            "observed_at": "2026-12-18T19:04:02+00:00"
+          },
+          "technologies": [
+            {
+              "id": "github-actions",
+              "label": "GitHub Actions",
+              "category": "deployment",
+              "technical_role": "deployment",
+              "version": null,
+              "scope": {
+                "software_id": "open-hospital",
+                "repository_id": "github:informatici/openhospital"
+              },
+              "evidence": {
+                "source": "https://api.github.com/repos/informatici/openhospital/contents/.github/workflows",
+                "method": "contents:.github/workflows",
+                "state": "measured",
+                "observed_at": "2026-12-18"
+              },
+              "evidence_status": "observed-manifest"
+            },
+            {
+              "id": "makefile",
+              "label": "Makefile",
+              "category": "language",
+              "technical_role": "runtime",
+              "version": null,
+              "scope": {
+                "software_id": "open-hospital",
+                "repository_id": "github:informatici/openhospital"
+              },
+              "evidence": {
+                "source": "https://api.github.com/repos/informatici/openhospital/languages",
+                "method": "GET /languages",
+                "state": "measured",
+                "observed_at": "2026-12-18"
+              },
+              "evidence_status": "observed",
+              "bytes": 18487,
+              "percent": 100.0
+            }
+          ],
+          "manifests": [
+            {
+              "path": "package.json",
+              "state": "not-found"
+            },
+            {
+              "path": "composer.json",
+              "state": "not-found"
+            },
+            {
+              "path": "pyproject.toml",
+              "state": "not-found"
+            },
+            {
+              "path": "requirements.txt",
+              "state": "not-found"
+            },
+            {
+              "path": "pom.xml",
+              "state": "not-found"
+            },
+            {
+              "path": "build.gradle",
+              "state": "not-found"
+            },
+            {
+              "path": "build.gradle.kts",
+              "state": "not-found"
+            },
+            {
+              "path": "gradle.properties",
+              "state": "not-found"
+            },
+            {
+              "path": "go.mod",
+              "state": "not-found"
+            },
+            {
+              "path": "Cargo.toml",
+              "state": "not-found"
+            },
+            {
+              "path": "Gemfile",
+              "state": "not-found"
+            },
+            {
+              "path": "pubspec.yaml",
+              "state": "not-found"
+            },
+            {
+              "path": "Dockerfile",
+              "state": "not-found"
+            },
+            {
+              "path": "docker-compose.yml",
+              "state": "not-found"
+            },
+            {
+              "path": "compose.yaml",
+              "state": "not-found"
+            },
+            {
+              "path": "Chart.yaml",
+              "state": "not-found"
+            }
+          ],
+          "deployment": [
+            "github-actions"
+          ],
+          "coverage": {
+            "state": "partial"
+          }
+        },
+        {
+          "repository_id": "github:informatici/openhospital-core",
+          "role": "runtime",
+          "primary": false,
+          "revision": null,
+          "languages": {
+            "state": "measured",
+            "bytes": {
+              "Java": 3729761
+            },
+            "total": 3729761,
+            "source": "https://api.github.com/repos/informatici/openhospital-core/languages",
+            "observed_at": "2026-12-18T19:04:15+00:00"
+          },
+          "technologies": [
+            {
+              "id": "maven",
+              "label": "Maven",
+              "category": "build",
+              "technical_role": "build",
+              "version": null,
+              "scope": {
+                "software_id": "open-hospital",
+                "repository_id": "github:informatici/openhospital-core"
+              },
+              "evidence": {
+                "source": "https://api.github.com/repos/informatici/openhospital-core/contents/pom.xml",
+                "method": "manifest:pom.xml",
+                "state": "measured",
+                "observed_at": "2026-12-18"
+              },
+              "evidence_status": "observed-manifest"
+            },
+            {
+              "id": "docker-compose",
+              "label": "Docker Compose",
+              "category": "deployment",
+              "technical_role": "deployment",
+              "version": null,
+              "scope": {
+                "software_id": "open-hospital",
+                "repository_id": "github:informatici/openhospital-core"
+              },
+              "evidence": {
+                "source": "https://api.github.com/repos/informatici/openhospital-core/contents/docker-compose.yml",
+                "method": "manifest:docker-compose.yml",
+                "state": "measured",
+                "observed_at": "2026-12-18"
+              },
+              "evidence_status": "observed-manifest"
+            },
+            {
+              "id": "github-actions",
+              "label": "GitHub Actions",
+              "category": "deployment",
+              "technical_role": "deployment",
+              "version": null,
+              "scope": {
+                "software_id": "open-hospital",
+                "repository_id": "github:informatici/openhospital-core"
+              },
+              "evidence": {
+                "source": "https://api.github.com/repos/informatici/openhospital-core/contents/.github/workflows",
+                "method": "contents:.github/workflows",
+                "state": "measured",
+                "observed_at": "2026-12-18"
+              },
+              "evidence_status": "observed-manifest"
+            },
+            {
+              "id": "spring-boot",
+              "label": "Spring Boot",
+              "category": "framework",
+              "technical_role": "runtime",
+              "version": null,
+              "scope": {
+                "software_id": "open-hospital",
+                "repository_id": "github:informatici/openhospital-core"
+              },
+              "evidence": {
+                "source": "https://github.com/informatici/openhospital-core",
+                "method": "manifest dependency: spring-boot",
+                "state": "measured",
+                "observed_at": "2026-12-18"
+              },
+              "evidence_status": "observed-manifest"
+            },
+            {
+              "id": "java",
+              "label": "Java",
+              "category": "language",
+              "technical_role": "runtime",
+              "version": null,
+              "scope": {
+                "software_id": "open-hospital",
+                "repository_id": "github:informatici/openhospital-core"
+              },
+              "evidence": {
+                "source": "https://api.github.com/repos/informatici/openhospital-core/languages",
+                "method": "GET /languages",
+                "state": "measured",
+                "observed_at": "2026-12-18"
+              },
+              "evidence_status": "observed",
+              "bytes": 3729761,
+              "percent": 100.0
+            }
+          ],
+          "manifests": [
+            {
+              "path": "package.json",
+              "state": "not-found"
+            },
+            {
+              "path": "composer.json",
+              "state": "not-found"
+            },
+            {
+              "path": "pyproject.toml",
+              "state": "not-found"
+            },
+            {
+              "path": "requirements.txt",
+              "state": "not-found"
+            },
+            {
+              "path": "pom.xml",
+              "state": "measured"
+            },
+            {
+              "path": "build.gradle",
+              "state": "not-found"
+            },
+            {
+              "path": "build.gradle.kts",
+              "state": "not-found"
+            },
+            {
+              "path": "gradle.properties",
+              "state": "not-found"
+            },
+            {
+              "path": "go.mod",
+              "state": "not-found"
+            },
+            {
+              "path": "Cargo.toml",
+              "state": "not-found"
+            },
+            {
+              "path": "Gemfile",
+              "state": "not-found"
+            },
+            {
+              "path": "pubspec.yaml",
+              "state": "not-found"
+            },
+            {
+              "path": "Dockerfile",
+              "state": "not-found"
+            },
+            {
+              "path": "docker-compose.yml",
+              "state": "measured"
+            },
+            {
+              "path": "compose.yaml",
+              "state": "not-found"
+            },
+            {
+              "path": "Chart.yaml",
+              "state": "not-found"
+            }
+          ],
+          "deployment": [
+            "docker-compose",
+            "github-actions"
+          ],
+          "coverage": {
+            "state": "partial"
+          }
+        },
+        {
+          "repository_id": "github:informatici/openhospital-gui",
+          "role": "build",
+          "primary": false,
+          "revision": null,
+          "languages": {
+            "state": "measured",
+            "bytes": {
+              "Java": 2762444,
+              "Shell": 106670,
+              "PowerShell": 85540,
+              "Batchfile": 17079
+            },
+            "total": 2971733,
+            "source": "https://api.github.com/repos/informatici/openhospital-gui/languages",
+            "observed_at": "2026-12-18T19:04:29+00:00"
+          },
+          "technologies": [
+            {
+              "id": "maven",
+              "label": "Maven",
+              "category": "build",
+              "technical_role": "build",
+              "version": null,
+              "scope": {
+                "software_id": "open-hospital",
+                "repository_id": "github:informatici/openhospital-gui"
+              },
+              "evidence": {
+                "source": "https://api.github.com/repos/informatici/openhospital-gui/contents/pom.xml",
+                "method": "manifest:pom.xml",
+                "state": "measured",
+                "observed_at": "2026-12-18"
+              },
+              "evidence_status": "observed-manifest"
+            },
+            {
+              "id": "github-actions",
+              "label": "GitHub Actions",
+              "category": "deployment",
+              "technical_role": "deployment",
+              "version": null,
+              "scope": {
+                "software_id": "open-hospital",
+                "repository_id": "github:informatici/openhospital-gui"
+              },
+              "evidence": {
+                "source": "https://api.github.com/repos/informatici/openhospital-gui/contents/.github/workflows",
+                "method": "contents:.github/workflows",
+                "state": "measured",
+                "observed_at": "2026-12-18"
+              },
+              "evidence_status": "observed-manifest"
+            },
+            {
+              "id": "batchfile",
+              "label": "Batchfile",
+              "category": "language",
+              "technical_role": "runtime",
+              "version": null,
+              "scope": {
+                "software_id": "open-hospital",
+                "repository_id": "github:informatici/openhospital-gui"
+              },
+              "evidence": {
+                "source": "https://api.github.com/repos/informatici/openhospital-gui/languages",
+                "method": "GET /languages",
+                "state": "measured",
+                "observed_at": "2026-12-18"
+              },
+              "evidence_status": "observed",
+              "bytes": 17079,
+              "percent": 0.6
+            },
+            {
+              "id": "java",
+              "label": "Java",
+              "category": "language",
+              "technical_role": "runtime",
+              "version": null,
+              "scope": {
+                "software_id": "open-hospital",
+                "repository_id": "github:informatici/openhospital-gui"
+              },
+              "evidence": {
+                "source": "https://api.github.com/repos/informatici/openhospital-gui/languages",
+                "method": "GET /languages",
+                "state": "measured",
+                "observed_at": "2026-12-18"
+              },
+              "evidence_status": "observed",
+              "bytes": 2762444,
+              "percent": 93.0
+            },
+            {
+              "id": "powershell",
+              "label": "PowerShell",
+              "category": "language",
+              "technical_role": "runtime",
+              "version": null,
+              "scope": {
+                "software_id": "open-hospital",
+                "repository_id": "github:informatici/openhospital-gui"
+              },
+              "evidence": {
+                "source": "https://api.github.com/repos/informatici/openhospital-gui/languages",
+                "method": "GET /languages",
+                "state": "measured",
+                "observed_at": "2026-12-18"
+              },
+              "evidence_status": "observed",
+              "bytes": 85540,
+              "percent": 2.9
+            },
+            {
+              "id": "shell",
+              "label": "Shell",
+              "category": "language",
+              "technical_role": "runtime",
+              "version": null,
+              "scope": {
+                "software_id": "open-hospital",
+                "repository_id": "github:informatici/openhospital-gui"
+              },
+              "evidence": {
+                "source": "https://api.github.com/repos/informatici/openhospital-gui/languages",
+                "method": "GET /languages",
+                "state": "measured",
+                "observed_at": "2026-12-18"
+              },
+              "evidence_status": "observed",
+              "bytes": 106670,
+              "percent": 3.6
+            }
+          ],
+          "manifests": [
+            {
+              "path": "package.json",
+              "state": "not-found"
+            },
+            {
+              "path": "composer.json",
+              "state": "not-found"
+            },
+            {
+              "path": "pyproject.toml",
+              "state": "not-found"
+            },
+            {
+              "path": "requirements.txt",
+              "state": "not-found"
+            },
+            {
+              "path": "pom.xml",
+              "state": "measured"
+            },
+            {
+              "path": "build.gradle",
+              "state": "not-found"
+            },
+            {
+              "path": "build.gradle.kts",
+              "state": "not-found"
+            },
+            {
+              "path": "gradle.properties",
+              "state": "not-found"
+            },
+            {
+              "path": "go.mod",
+              "state": "not-found"
+            },
+            {
+              "path": "Cargo.toml",
+              "state": "not-found"
+            },
+            {
+              "path": "Gemfile",
+              "state": "not-found"
+            },
+            {
+              "path": "pubspec.yaml",
+              "state": "not-found"
+            },
+            {
+              "path": "Dockerfile",
+              "state": "not-found"
+            },
+            {
+              "path": "docker-compose.yml",
+              "state": "not-found"
+            },
+            {
+              "path": "compose.yaml",
+              "state": "not-found"
+            },
+            {
+              "path": "Chart.yaml",
+              "state": "not-found"
+            }
+          ],
+          "deployment": [
+            "github-actions"
+          ],
+          "coverage": {
+            "state": "partial"
+          }
+        },
+        {
+          "repository_id": "github:informatici/openhospital-api",
+          "role": "runtime",
+          "primary": false,
+          "revision": null,
+          "languages": {
+            "state": "measured",
+            "bytes": {
+              "Java": 1264980,
+              "Makefile": 2134
+            },
+            "total": 1267114,
+            "source": "https://api.github.com/repos/informatici/openhospital-api/languages",
+            "observed_at": "2026-12-18T19:04:42+00:00"
+          },
+          "technologies": [
+            {
+              "id": "maven",
+              "label": "Maven",
+              "category": "build",
+              "technical_role": "build",
+              "version": null,
+              "scope": {
+                "software_id": "open-hospital",
+                "repository_id": "github:informatici/openhospital-api"
+              },
+              "evidence": {
+                "source": "https://api.github.com/repos/informatici/openhospital-api/contents/pom.xml",
+                "method": "manifest:pom.xml",
+                "state": "measured",
+                "observed_at": "2026-12-18"
+              },
+              "evidence_status": "observed-manifest"
+            },
+            {
+              "id": "docker-compose",
+              "label": "Docker Compose",
+              "category": "deployment",
+              "technical_role": "deployment",
+              "version": null,
+              "scope": {
+                "software_id": "open-hospital",
+                "repository_id": "github:informatici/openhospital-api"
+              },
+              "evidence": {
+                "source": "https://api.github.com/repos/informatici/openhospital-api/contents/docker-compose.yml",
+                "method": "manifest:docker-compose.yml",
+                "state": "measured",
+                "observed_at": "2026-12-18"
+              },
+              "evidence_status": "observed-manifest"
+            },
+            {
+              "id": "github-actions",
+              "label": "GitHub Actions",
+              "category": "deployment",
+              "technical_role": "deployment",
+              "version": null,
+              "scope": {
+                "software_id": "open-hospital",
+                "repository_id": "github:informatici/openhospital-api"
+              },
+              "evidence": {
+                "source": "https://api.github.com/repos/informatici/openhospital-api/contents/.github/workflows",
+                "method": "contents:.github/workflows",
+                "state": "measured",
+                "observed_at": "2026-12-18"
+              },
+              "evidence_status": "observed-manifest"
+            },
+            {
+              "id": "spring-boot",
+              "label": "Spring Boot",
+              "category": "framework",
+              "technical_role": "runtime",
+              "version": null,
+              "scope": {
+                "software_id": "open-hospital",
+                "repository_id": "github:informatici/openhospital-api"
+              },
+              "evidence": {
+                "source": "https://github.com/informatici/openhospital-api",
+                "method": "manifest dependency: spring-boot",
+                "state": "measured",
+                "observed_at": "2026-12-18"
+              },
+              "evidence_status": "observed-manifest"
+            },
+            {
+              "id": "java",
+              "label": "Java",
+              "category": "language",
+              "technical_role": "runtime",
+              "version": null,
+              "scope": {
+                "software_id": "open-hospital",
+                "repository_id": "github:informatici/openhospital-api"
+              },
+              "evidence": {
+                "source": "https://api.github.com/repos/informatici/openhospital-api/languages",
+                "method": "GET /languages",
+                "state": "measured",
+                "observed_at": "2026-12-18"
+              },
+              "evidence_status": "observed",
+              "bytes": 1264980,
+              "percent": 99.8
+            }
+          ],
+          "manifests": [
+            {
+              "path": "package.json",
+              "state": "not-found"
+            },
+            {
+              "path": "composer.json",
+              "state": "not-found"
+            },
+            {
+              "path": "pyproject.toml",
+              "state": "not-found"
+            },
+            {
+              "path": "requirements.txt",
+              "state": "not-found"
+            },
+            {
+              "path": "pom.xml",
+              "state": "measured"
+            },
+            {
+              "path": "build.gradle",
+              "state": "not-found"
+            },
+            {
+              "path": "build.gradle.kts",
+              "state": "not-found"
+            },
+            {
+              "path": "gradle.properties",
+              "state": "not-found"
+            },
+            {
+              "path": "go.mod",
+              "state": "not-found"
+            },
+            {
+              "path": "Cargo.toml",
+              "state": "not-found"
+            },
+            {
+              "path": "Gemfile",
+              "state": "not-found"
+            },
+            {
+              "path": "pubspec.yaml",
+              "state": "not-found"
+            },
+            {
+              "path": "Dockerfile",
+              "state": "not-found"
+            },
+            {
+              "path": "docker-compose.yml",
+              "state": "measured"
+            },
+            {
+              "path": "compose.yaml",
+              "state": "not-found"
+            },
+            {
+              "path": "Chart.yaml",
+              "state": "not-found"
+            }
+          ],
+          "deployment": [
+            "docker-compose",
+            "github-actions"
+          ],
+          "coverage": {
+            "state": "partial"
+          }
+        },
+        {
+          "repository_id": "github:informatici/openhospital-ui",
+          "role": "development",
+          "primary": false,
+          "revision": null,
+          "languages": {
+            "state": "collection-error",
+            "bytes": null,
+            "total": null,
+            "source": "https://api.github.com/repos/informatici/openhospital-ui/languages",
+            "observed_at": null
+          },
+          "technologies": [
+            {
+              "id": "github-actions",
+              "label": "GitHub Actions",
+              "category": "deployment",
+              "technical_role": "deployment",
+              "version": null,
+              "scope": {
+                "software_id": "open-hospital",
+                "repository_id": "github:informatici/openhospital-ui"
+              },
+              "evidence": {
+                "source": "https://api.github.com/repos/informatici/openhospital-ui/contents/.github/workflows",
+                "method": "contents:.github/workflows",
+                "state": "measured",
+                "observed_at": "2026-12-18"
+              },
+              "evidence_status": "observed-manifest"
+            },
+            {
+              "id": "react",
+              "label": "React",
+              "category": "framework",
+              "technical_role": "runtime",
+              "version": null,
+              "scope": {
+                "software_id": "open-hospital",
+                "repository_id": "github:informatici/openhospital-ui"
+              },
+              "evidence": {
+                "source": "https://github.com/informatici/openhospital-ui",
+                "method": "manifest dependency: react",
+                "state": "measured",
+                "observed_at": "2026-12-18"
+              },
+              "evidence_status": "observed-manifest"
+            },
+            {
+              "id": "typescript",
+              "label": "TypeScript",
+              "category": "language",
+              "technical_role": "development",
+              "version": null,
+              "scope": {
+                "software_id": "open-hospital",
+                "repository_id": "github:informatici/openhospital-ui"
+              },
+              "evidence": {
+                "source": "https://github.com/informatici/openhospital-ui",
+                "method": "manifest dependency: typescript",
+                "state": "measured",
+                "observed_at": "2026-12-18"
+              },
+              "evidence_status": "observed-manifest"
+            },
+            {
+              "id": "npm",
+              "label": "npm",
+              "category": "package-ecosystem",
+              "technical_role": "package-management",
+              "version": null,
+              "scope": {
+                "software_id": "open-hospital",
+                "repository_id": "github:informatici/openhospital-ui"
+              },
+              "evidence": {
+                "source": "https://api.github.com/repos/informatici/openhospital-ui/contents/package.json",
+                "method": "manifest:package.json",
+                "state": "measured",
+                "observed_at": "2026-12-18"
+              },
+              "evidence_status": "observed-manifest"
+            }
+          ],
+          "manifests": [
+            {
+              "path": "package.json",
+              "state": "measured"
+            },
+            {
+              "path": "composer.json",
+              "state": "not-found"
+            },
+            {
+              "path": "pyproject.toml",
+              "state": "not-found"
+            },
+            {
+              "path": "requirements.txt",
+              "state": "not-found"
+            },
+            {
+              "path": "pom.xml",
+              "state": "not-found"
+            },
+            {
+              "path": "build.gradle",
+              "state": "not-found"
+            },
+            {
+              "path": "build.gradle.kts",
+              "state": "not-found"
+            },
+            {
+              "path": "gradle.properties",
+              "state": "not-found"
+            },
+            {
+              "path": "go.mod",
+              "state": "not-found"
+            },
+            {
+              "path": "Cargo.toml",
+              "state": "not-found"
+            },
+            {
+              "path": "Gemfile",
+              "state": "not-found"
+            },
+            {
+              "path": "pubspec.yaml",
+              "state": "not-found"
+            },
+            {
+              "path": "Dockerfile",
+              "state": "not-found"
+            },
+            {
+              "path": "docker-compose.yml",
+              "state": "not-found"
+            },
+            {
+              "path": "compose.yaml",
+              "state": "not-found"
+            },
+            {
+              "path": "Chart.yaml",
+              "state": "not-found"
+            }
+          ],
+          "deployment": [
+            "github-actions"
+          ],
+          "coverage": {
+            "state": "partial"
+          }
+        },
+        {
+          "repository_id": "github:informatici/openhospital-doc",
+          "role": "documentation",
+          "primary": false,
+          "revision": null,
+          "languages": {
+            "state": "measured",
+            "bytes": {},
+            "total": 0,
+            "source": "https://api.github.com/repos/informatici/openhospital-doc/languages",
+            "observed_at": "2026-12-18T19:05:20+00:00"
+          },
+          "technologies": [],
+          "manifests": [
+            {
+              "path": "package.json",
+              "state": "not-found"
+            },
+            {
+              "path": "composer.json",
+              "state": "not-found"
+            },
+            {
+              "path": "pyproject.toml",
+              "state": "not-found"
+            },
+            {
+              "path": "requirements.txt",
+              "state": "not-found"
+            },
+            {
+              "path": "pom.xml",
+              "state": "not-found"
+            },
+            {
+              "path": "build.gradle",
+              "state": "not-found"
+            },
+            {
+              "path": "build.gradle.kts",
+              "state": "not-found"
+            },
+            {
+              "path": "gradle.properties",
+              "state": "not-found"
+            },
+            {
+              "path": "go.mod",
+              "state": "not-found"
+            },
+            {
+              "path": "Cargo.toml",
+              "state": "not-found"
+            },
+            {
+              "path": "Gemfile",
+              "state": "not-found"
+            },
+            {
+              "path": "pubspec.yaml",
+              "state": "not-found"
+            },
+            {
+              "path": "Dockerfile",
+              "state": "not-found"
+            },
+            {
+              "path": "docker-compose.yml",
+              "state": "not-found"
+            },
+            {
+              "path": "compose.yaml",
+              "state": "not-found"
+            },
+            {
+              "path": "Chart.yaml",
+              "state": "not-found"
+            }
+          ],
+          "deployment": [],
+          "coverage": {
+            "state": "partial"
+          }
+        }
+      ],
+      "technologies": [
+        {
+          "id": "maven",
+          "label": "Maven",
+          "category": "build",
+          "technical_role": "build",
+          "version": null,
+          "scope": {
+            "software_id": "open-hospital",
+            "repository_id": "github:informatici/openhospital-core"
+          },
+          "evidence": {
+            "source": "https://api.github.com/repos/informatici/openhospital-core/contents/pom.xml",
+            "method": "manifest:pom.xml",
+            "state": "measured",
+            "observed_at": "2026-12-18"
+          },
+          "evidence_status": "observed-manifest"
+        },
+        {
+          "id": "maven",
+          "label": "Maven",
+          "category": "build",
+          "technical_role": "build",
+          "version": null,
+          "scope": {
+            "software_id": "open-hospital",
+            "repository_id": "github:informatici/openhospital-gui"
+          },
+          "evidence": {
+            "source": "https://api.github.com/repos/informatici/openhospital-gui/contents/pom.xml",
+            "method": "manifest:pom.xml",
+            "state": "measured",
+            "observed_at": "2026-12-18"
+          },
+          "evidence_status": "observed-manifest"
+        },
+        {
+          "id": "maven",
+          "label": "Maven",
+          "category": "build",
+          "technical_role": "build",
+          "version": null,
+          "scope": {
+            "software_id": "open-hospital",
+            "repository_id": "github:informatici/openhospital-api"
+          },
+          "evidence": {
+            "source": "https://api.github.com/repos/informatici/openhospital-api/contents/pom.xml",
+            "method": "manifest:pom.xml",
+            "state": "measured",
+            "observed_at": "2026-12-18"
+          },
+          "evidence_status": "observed-manifest"
+        },
+        {
+          "id": "docker-compose",
+          "label": "Docker Compose",
+          "category": "deployment",
+          "technical_role": "deployment",
+          "version": null,
+          "scope": {
+            "software_id": "open-hospital",
+            "repository_id": "github:informatici/openhospital-core"
+          },
+          "evidence": {
+            "source": "https://api.github.com/repos/informatici/openhospital-core/contents/docker-compose.yml",
+            "method": "manifest:docker-compose.yml",
+            "state": "measured",
+            "observed_at": "2026-12-18"
+          },
+          "evidence_status": "observed-manifest"
+        },
+        {
+          "id": "docker-compose",
+          "label": "Docker Compose",
+          "category": "deployment",
+          "technical_role": "deployment",
+          "version": null,
+          "scope": {
+            "software_id": "open-hospital",
+            "repository_id": "github:informatici/openhospital-api"
+          },
+          "evidence": {
+            "source": "https://api.github.com/repos/informatici/openhospital-api/contents/docker-compose.yml",
+            "method": "manifest:docker-compose.yml",
+            "state": "measured",
+            "observed_at": "2026-12-18"
+          },
+          "evidence_status": "observed-manifest"
+        },
+        {
+          "id": "github-actions",
+          "label": "GitHub Actions",
+          "category": "deployment",
+          "technical_role": "deployment",
+          "version": null,
+          "scope": {
+            "software_id": "open-hospital",
+            "repository_id": "github:informatici/openhospital"
+          },
+          "evidence": {
+            "source": "https://api.github.com/repos/informatici/openhospital/contents/.github/workflows",
+            "method": "contents:.github/workflows",
+            "state": "measured",
+            "observed_at": "2026-12-18"
+          },
+          "evidence_status": "observed-manifest"
+        },
+        {
+          "id": "github-actions",
+          "label": "GitHub Actions",
+          "category": "deployment",
+          "technical_role": "deployment",
+          "version": null,
+          "scope": {
+            "software_id": "open-hospital",
+            "repository_id": "github:informatici/openhospital-core"
+          },
+          "evidence": {
+            "source": "https://api.github.com/repos/informatici/openhospital-core/contents/.github/workflows",
+            "method": "contents:.github/workflows",
+            "state": "measured",
+            "observed_at": "2026-12-18"
+          },
+          "evidence_status": "observed-manifest"
+        },
+        {
+          "id": "github-actions",
+          "label": "GitHub Actions",
+          "category": "deployment",
+          "technical_role": "deployment",
+          "version": null,
+          "scope": {
+            "software_id": "open-hospital",
+            "repository_id": "github:informatici/openhospital-gui"
+          },
+          "evidence": {
+            "source": "https://api.github.com/repos/informatici/openhospital-gui/contents/.github/workflows",
+            "method": "contents:.github/workflows",
+            "state": "measured",
+            "observed_at": "2026-12-18"
+          },
+          "evidence_status": "observed-manifest"
+        },
+        {
+          "id": "github-actions",
+          "label": "GitHub Actions",
+          "category": "deployment",
+          "technical_role": "deployment",
+          "version": null,
+          "scope": {
+            "software_id": "open-hospital",
+            "repository_id": "github:informatici/openhospital-api"
+          },
+          "evidence": {
+            "source": "https://api.github.com/repos/informatici/openhospital-api/contents/.github/workflows",
+            "method": "contents:.github/workflows",
+            "state": "measured",
+            "observed_at": "2026-12-18"
+          },
+          "evidence_status": "observed-manifest"
+        },
+        {
+          "id": "github-actions",
+          "label": "GitHub Actions",
+          "category": "deployment",
+          "technical_role": "deployment",
+          "version": null,
+          "scope": {
+            "software_id": "open-hospital",
+            "repository_id": "github:informatici/openhospital-ui"
+          },
+          "evidence": {
+            "source": "https://api.github.com/repos/informatici/openhospital-ui/contents/.github/workflows",
+            "method": "contents:.github/workflows",
+            "state": "measured",
+            "observed_at": "2026-12-18"
+          },
+          "evidence_status": "observed-manifest"
+        },
+        {
+          "id": "react",
+          "label": "React",
+          "category": "framework",
+          "technical_role": "runtime",
+          "version": null,
+          "scope": {
+            "software_id": "open-hospital",
+            "repository_id": "github:informatici/openhospital-ui"
+          },
+          "evidence": {
+            "source": "https://github.com/informatici/openhospital-ui",
+            "method": "manifest dependency: react",
+            "state": "measured",
+            "observed_at": "2026-12-18"
+          },
+          "evidence_status": "observed-manifest"
+        },
+        {
+          "id": "spring-boot",
+          "label": "Spring Boot",
+          "category": "framework",
+          "technical_role": "runtime",
+          "version": null,
+          "scope": {
+            "software_id": "open-hospital",
+            "repository_id": "github:informatici/openhospital-core"
+          },
+          "evidence": {
+            "source": "https://github.com/informatici/openhospital-core",
+            "method": "manifest dependency: spring-boot",
+            "state": "measured",
+            "observed_at": "2026-12-18"
+          },
+          "evidence_status": "observed-manifest"
+        },
+        {
+          "id": "spring-boot",
+          "label": "Spring Boot",
+          "category": "framework",
+          "technical_role": "runtime",
+          "version": null,
+          "scope": {
+            "software_id": "open-hospital",
+            "repository_id": "github:informatici/openhospital-api"
+          },
+          "evidence": {
+            "source": "https://github.com/informatici/openhospital-api",
+            "method": "manifest dependency: spring-boot",
+            "state": "measured",
+            "observed_at": "2026-12-18"
+          },
+          "evidence_status": "observed-manifest"
+        },
+        {
+          "id": "batchfile",
+          "label": "Batchfile",
+          "category": "language",
+          "technical_role": "runtime",
+          "version": null,
+          "scope": {
+            "software_id": "open-hospital",
+            "repository_id": "github:informatici/openhospital-gui"
+          },
+          "evidence": {
+            "source": "https://api.github.com/repos/informatici/openhospital-gui/languages",
+            "method": "GET /languages",
+            "state": "measured",
+            "observed_at": "2026-12-18"
+          },
+          "evidence_status": "observed",
+          "bytes": 17079,
+          "percent": 0.6
+        },
+        {
+          "id": "java",
+          "label": "Java",
+          "category": "language",
+          "technical_role": "runtime",
+          "version": null,
+          "scope": {
+            "software_id": "open-hospital",
+            "repository_id": "github:informatici/openhospital-core"
+          },
+          "evidence": {
+            "source": "https://api.github.com/repos/informatici/openhospital-core/languages",
+            "method": "GET /languages",
+            "state": "measured",
+            "observed_at": "2026-12-18"
+          },
+          "evidence_status": "observed",
+          "bytes": 3729761,
+          "percent": 100.0
+        },
+        {
+          "id": "java",
+          "label": "Java",
+          "category": "language",
+          "technical_role": "runtime",
+          "version": null,
+          "scope": {
+            "software_id": "open-hospital",
+            "repository_id": "github:informatici/openhospital-gui"
+          },
+          "evidence": {
+            "source": "https://api.github.com/repos/informatici/openhospital-gui/languages",
+            "method": "GET /languages",
+            "state": "measured",
+            "observed_at": "2026-12-18"
+          },
+          "evidence_status": "observed",
+          "bytes": 2762444,
+          "percent": 93.0
+        },
+        {
+          "id": "java",
+          "label": "Java",
+          "category": "language",
+          "technical_role": "runtime",
+          "version": null,
+          "scope": {
+            "software_id": "open-hospital",
+            "repository_id": "github:informatici/openhospital-api"
+          },
+          "evidence": {
+            "source": "https://api.github.com/repos/informatici/openhospital-api/languages",
+            "method": "GET /languages",
+            "state": "measured",
+            "observed_at": "2026-12-18"
+          },
+          "evidence_status": "observed",
+          "bytes": 1264980,
+          "percent": 99.8
+        },
+        {
+          "id": "makefile",
+          "label": "Makefile",
+          "category": "language",
+          "technical_role": "runtime",
+          "version": null,
+          "scope": {
+            "software_id": "open-hospital",
+            "repository_id": "github:informatici/openhospital"
+          },
+          "evidence": {
+            "source": "https://api.github.com/repos/informatici/openhospital/languages",
+            "method": "GET /languages",
+            "state": "measured",
+            "observed_at": "2026-12-18"
+          },
+          "evidence_status": "observed",
+          "bytes": 18487,
+          "percent": 100.0
+        },
+        {
+          "id": "powershell",
+          "label": "PowerShell",
+          "category": "language",
+          "technical_role": "runtime",
+          "version": null,
+          "scope": {
+            "software_id": "open-hospital",
+            "repository_id": "github:informatici/openhospital-gui"
+          },
+          "evidence": {
+            "source": "https://api.github.com/repos/informatici/openhospital-gui/languages",
+            "method": "GET /languages",
+            "state": "measured",
+            "observed_at": "2026-12-18"
+          },
+          "evidence_status": "observed",
+          "bytes": 85540,
+          "percent": 2.9
+        },
+        {
+          "id": "shell",
+          "label": "Shell",
+          "category": "language",
+          "technical_role": "runtime",
+          "version": null,
+          "scope": {
+            "software_id": "open-hospital",
+            "repository_id": "github:informatici/openhospital-gui"
+          },
+          "evidence": {
+            "source": "https://api.github.com/repos/informatici/openhospital-gui/languages",
+            "method": "GET /languages",
+            "state": "measured",
+            "observed_at": "2026-12-18"
+          },
+          "evidence_status": "observed",
+          "bytes": 106670,
+          "percent": 3.6
+        },
+        {
+          "id": "typescript",
+          "label": "TypeScript",
+          "category": "language",
+          "technical_role": "development",
+          "version": null,
+          "scope": {
+            "software_id": "open-hospital",
+            "repository_id": "github:informatici/openhospital-ui"
+          },
+          "evidence": {
+            "source": "https://github.com/informatici/openhospital-ui",
+            "method": "manifest dependency: typescript",
+            "state": "measured",
+            "observed_at": "2026-12-18"
+          },
+          "evidence_status": "observed-manifest"
+        },
+        {
+          "id": "npm",
+          "label": "npm",
+          "category": "package-ecosystem",
+          "technical_role": "package-management",
+          "version": null,
+          "scope": {
+            "software_id": "open-hospital",
+            "repository_id": "github:informatici/openhospital-ui"
+          },
+          "evidence": {
+            "source": "https://api.github.com/repos/informatici/openhospital-ui/contents/package.json",
+            "method": "manifest:package.json",
+            "state": "measured",
+            "observed_at": "2026-12-18"
+          },
+          "evidence_status": "observed-manifest"
+        }
+      ],
+      "deployment": {
+        "state": "measured",
+        "methods": [
+          "docker-compose",
+          "github-actions"
+        ]
+      },
+      "health_standards": [],
+      "external_services": [],
+      "coverage": {
+        "state": "partial",
+        "languages": "measured",
+        "manifests": "partial",
+        "technologies": 22
       },
       "limitations": [
         "Language percentages are GitHub byte estimates, not build or runtime dependency evidence.",

@@ -144,6 +144,7 @@ JSON:
 - [Patient journey illustrations](docs/plans/patient-journey-illustrations.md): Planned index/detail pages, assets and acceptance checks.
 - [Confidence gate](docs/reviews/confidence-gate.md): What must be reviewed manually before extending claims.
 - [Decisions awaiting review](docs/reviews/awaiting-review.md): What needs approval, with a recommendation and the cost of delay.
+- [FOSDEM 2027 healthcare track review](docs/reviews/fosdem-2027-healthcare-track.md): CARE (Open Healthcare Network) and Open Hospital added as review-pending software candidates; Public Health Action Network CARE distinguished as a separate research lead.
 - [Governance](GOVERNANCE.md) and [upstream collaboration proposals](docs/upstream/collaboration.md): Decision paths and issue-ready community asks.
 - [Procurement guidance](docs/procurement/guidance.md): Requirements, evidence to request, contract clauses and failure modes.
 - [EHRbase operations](docs/reference-implementations/ehrbase-operations.md): Deployment, backup, restore and upgrade; backup/restore unexecuted.

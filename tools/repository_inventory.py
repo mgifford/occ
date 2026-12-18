@@ -23,6 +23,14 @@ ROLE_MAP = {
     'ai-mapping-tool': 'auxiliary',
     'fhir-service': 'integration',
     'mcp-server': 'auxiliary',
+    'backend-source': 'backend',
+    'frontend-source': 'frontend',
+    'release-assembly': 'core',
+    'core-library': 'core',
+    'desktop-gui': 'frontend',
+    'rest-api-work-in-progress': 'backend',
+    'web-ui-work-in-progress': 'frontend',
+    'documentation': 'documentation',
 }
 KIND_MAP = {
     'Core Library': 'library',

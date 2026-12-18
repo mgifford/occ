@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0",
-  "snapshot": "2026-12-16",
+  "snapshot": "2026-12-18",
   "collection": "organizations",
   "items": [
     {
@@ -67,6 +67,40 @@
         "limitations": "Organization type, ownership and other activities were not independently verified. Being the licensor does not establish that Cadasto B.V. is the current maintainer or operator of every product.",
         "id": "cadasto",
         "record_id": "organizations:cadasto"
+      },
+      "status": "pending"
+    },
+    {
+      "id": "organizations:open-healthcare-network",
+      "key": "open-healthcare-network",
+      "collection": "organizations",
+      "title": "Open Healthcare Network Foundation",
+      "url": "organizations.html#open-healthcare-network",
+      "fields": {
+        "description": "Open Healthcare Network Foundation stewards CARE, an open-source EMR and hospital platform. Its website publishes a foundation board, technical steering committee, project maintainers and project groups, and lists CARE under the MIT licence as a verified Digital Public Good. Its GitHub organization holds the CARE backend, frontend and plugin repositories.",
+        "kind": "foundation",
+        "homepage": "https://ohc.network/",
+        "github_org": "https://github.com/ohcnetwork",
+        "limitations": "Legal status, CIN and governance roles are self-published on the website and have not been independently verified. Deployment, contributor and population-coverage figures are self-reported and vary across sources. GitHub organization ownership does not itself identify individual maintainers for every repository.",
+        "id": "open-healthcare-network",
+        "record_id": "organizations:open-healthcare-network"
+      },
+      "status": "pending"
+    },
+    {
+      "id": "organizations:informatici-senza-frontiere",
+      "key": "informatici-senza-frontiere",
+      "collection": "organizations",
+      "title": "Informatici Senza Frontiere",
+      "url": "organizations.html#informatici-senza-frontiere",
+      "fields": {
+        "description": "Informatici Senza Frontiere is an Italian non-profit organization that created and maintains Open Hospital, a GPL-3.0 hospital information management system for low-resource facilities. Its GitHub organization also hosts other software and data projects.",
+        "kind": "other",
+        "homepage": "https://www.informaticisenzafrontiere.org/en",
+        "github_org": "https://github.com/informatici",
+        "limitations": "Legal registration, funding and organizational details were not independently verified. The GitHub organization hosts projects beyond Open Hospital; repository ownership does not identify individual maintainers for every project.",
+        "id": "informatici-senza-frontiere",
+        "record_id": "organizations:informatici-senza-frontiere"
       },
       "status": "pending"
     }

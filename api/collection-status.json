@@ -1,31 +1,28 @@
 {
   "schema_version": "1.0",
-  "snapshot": "2026-12-16",
+  "snapshot": "2026-12-18",
   "note": "Collection state and coverage only. Not a quality, security or conformance assessment.",
   "datasets": {
     "software_health": {
-      "snapshot": "2026-12-16",
-      "items": 78,
-      "scored": 75,
+      "snapshot": "2026-12-18",
+      "items": 80,
+      "scored": 77,
       "retained_after_failure": 1,
       "retained_metrics": 0,
       "failed": 3,
       "last_run": {
-        "generated_at": "2026-12-16",
-        "software_filter": [
-          "open-integration-engine",
-          "openfga"
-        ],
+        "generated_at": "2026-12-18",
+        "software_filter": null,
         "retry_failed": false,
         "refresh_stale": false,
-        "planned": 78,
+        "planned": 80,
         "attempted": [
-          "openfga",
-          "open-integration-engine"
+          "care-ohc",
+          "open-hospital"
         ],
         "succeeded": [
-          "openfga",
-          "open-integration-engine"
+          "care-ohc",
+          "open-hospital"
         ],
         "retained_after_failure": [],
         "failed": [],
@@ -35,15 +32,15 @@
       }
     },
     "software_technical": {
-      "snapshot": "2026-12-15",
-      "items": 78,
-      "measured_or_partial": 71,
+      "snapshot": "2026-12-18",
+      "items": 80,
+      "measured_or_partial": 73,
       "not_measured": 7
     },
     "software_repositories": {
-      "snapshot": "2026-12-16",
-      "software": 78,
-      "repositories": 92,
+      "snapshot": "2026-12-18",
+      "software": 80,
+      "repositories": 100,
       "components": 10
     }
   }

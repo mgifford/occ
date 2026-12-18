@@ -8305,5 +8305,487 @@
         "Current activity and support arrangements were not independently verified."
       ]
     }
+  },
+  {
+    "schema_version": "1.0",
+    "id": "care-ohc",
+    "name": "CARE (Open Healthcare Network)",
+    "kind": "application",
+    "summary": "Open-source EMR and hospital platform stewarded by the Open Healthcare Network Foundation. The core is described as FHIR R5-aligned, with configurable forms, plugins and self-hosting; it is a clinical application, not an openEHR repository or an OCC lifelong health record.",
+    "homepage": "https://ohc.network/",
+    "repositories": [
+      {
+        "url": "https://github.com/ohcnetwork/care",
+        "role": "backend-source"
+      },
+      {
+        "url": "https://github.com/ohcnetwork/care_fe",
+        "role": "frontend-source"
+      }
+    ],
+    "licensing": {
+      "classification": "open-source",
+      "spdx_expression": "MIT",
+      "licence_url": "https://github.com/ohcnetwork/care/blob/develop/LICENSE",
+      "applies_to": "CARE backend and frontend repositories",
+      "verified_at": "2026-12-18",
+      "limitations": [
+        "MIT was verified from GitHub licence metadata and the LICENSE files for care and care_fe on 2026-12-18; related plugins and other organization repositories have varying or missing licence metadata.",
+        "The project reports a verified Digital Public Good status. That registry listing is separate from OCC conformance, clinical assurance, security assessment and accessibility review."
+      ]
+    },
+    "governance": {
+      "maintaining_organizations": [
+        "Open Healthcare Network Foundation"
+      ],
+      "governance_url": "https://ohc.network/foundation/governance",
+      "contribution_url": "https://github.com/ohcnetwork/care/blob/develop/CONTRIBUTING.md",
+      "security_policy_url": "https://github.com/ohcnetwork/care/blob/develop/SECURITY.md"
+    },
+    "standards": [
+      {
+        "name": "HL7 FHIR",
+        "url": "https://hl7.org/fhir/R5/",
+        "version": "R5",
+        "support_status": "Upstream website describes a FHIR R5-aligned core and resources; OCC has not verified resource coverage or exchange conformance."
+      },
+      {
+        "name": "SNOMED CT",
+        "url": "https://www.snomed.org/",
+        "version": null,
+        "support_status": "Upstream website claims terminology bindings; OCC has not verified licensing, value-set coverage or implementation."
+      },
+      {
+        "name": "LOINC",
+        "url": "https://loinc.org/",
+        "version": null,
+        "support_status": "Upstream website claims LOINC use; OCC has not verified implementation."
+      },
+      {
+        "name": "UCUM",
+        "url": "https://ucum.org/",
+        "version": null,
+        "support_status": "Upstream website claims UCUM units; OCC has not verified implementation."
+      },
+      {
+        "name": "ICD-10",
+        "url": "https://icd.who.int/",
+        "version": null,
+        "support_status": "Upstream website claims diagnosis classification support; OCC has not verified implementation."
+      },
+      {
+        "name": "Ayushman Bharat Digital Mission (ABDM)",
+        "url": "https://abdm.gov.in/",
+        "version": null,
+        "support_status": "Upstream website claims ABDM integration patterns; OCC has not verified them."
+      }
+    ],
+    "implementations": [
+      {
+        "block_id": "workspace",
+        "role": "candidate-emr-workspace",
+        "coverage": "unknown",
+        "software_version": null,
+        "specification_version": null,
+        "evidence_ids": []
+      },
+      {
+        "block_id": "workflow",
+        "role": "candidate-care-coordination",
+        "coverage": "unknown",
+        "software_version": null,
+        "specification_version": null,
+        "evidence_ids": []
+      }
+    ],
+    "external_registries": [
+      {
+        "registry": "Digital Public Goods Registry",
+        "type": "DPG",
+        "status": "listed",
+        "url": "https://www.digitalpublicgoods.net/r/care",
+        "checked_at": "2026-12-18",
+        "limitations": [
+          "Listing is third-party registry vetting of Digital Public Goods criteria; it is not OCC conformance, clinical assurance, security assessment or accessibility assessment."
+        ]
+      }
+    ],
+    "deployment": {
+      "documentation_url": "https://care-be-docs.ohc.network",
+      "container_images": [
+        "ghcr.io/ohcnetwork/care"
+      ],
+      "deployment_methods": [
+        "Docker Compose",
+        "Docker image",
+        "self-hosted deployment"
+      ],
+      "dependencies": [
+        "PostgreSQL",
+        "Redis",
+        "Celery"
+      ]
+    },
+    "sources": [
+      {
+        "url": "https://ohc.network/",
+        "role": "project-homepage"
+      },
+      {
+        "url": "https://ohc.network/product/standards-architecture",
+        "role": "standards-documentation"
+      },
+      {
+        "url": "https://ohc.network/foundation/governance",
+        "role": "governance-documentation"
+      },
+      {
+        "url": "https://github.com/ohcnetwork/care",
+        "role": "upstream-repository"
+      },
+      {
+        "url": "https://github.com/ohcnetwork/care_fe",
+        "role": "upstream-repository"
+      },
+      {
+        "url": "https://www.digitalpublicgoods.net/r/care",
+        "role": "external-registry"
+      },
+      {
+        "url": "https://fosdem.org/2027/schedule/event/fosdem-2027-11565-one-healthcare-core-many-clinical-workflows-building-care-in-the-open/",
+        "role": "conference-session"
+      },
+      {
+        "url": "https://fosdem.org/2027/schedule/track/open-source-healthcare/",
+        "role": "conference-track"
+      }
+    ],
+    "review": {
+      "status": "pending",
+      "reviewed_at": "2026-12-18",
+      "limitations": [
+        "OCC conformance has not been evaluated.",
+        "CARE is an EMR/hospital application, not an openEHR repository. It does not by itself satisfy OCC's lifelong health record requirement.",
+        "FHIR R5, SNOMED CT, LOINC, UCUM, ICD-10 and ABDM support are upstream website and governance claims; no independent implementation, conformance or interoperability test was performed by OCC.",
+        "Deployment and coverage figures are self-reported and not independently verified. The FOSDEM 2027 abstract reports 2,900 facilities, 10 states and two countries, while the website reports 3,456 facilities and 193 million people covered, with a source dated 3 December 2026.",
+        "Accessibility, security, clinical assurance and local regulatory fitness have not been assessed by OCC.",
+        "CARE is also the name of a separate Public Health Action Network patient-led research project; record id care-ohc disambiguates this Open Healthcare Network platform."
+      ]
+    },
+    "capabilities": [
+      {
+        "id": "longitudinal-patient-record",
+        "label": "Longitudinal patient record",
+        "description": "Maintains one record per patient across facilities, encounters and years of care.",
+        "sources": [
+          "https://ohc.network/"
+        ],
+        "evidence_status": "upstream-documented"
+      },
+      {
+        "id": "ehr-workflows",
+        "label": "Hospital and clinic workflows",
+        "description": "Covers outpatient, inpatient, emergency and home-visit encounters, forms, notes, orders, prescriptions, labs, pharmacy, billing and care coordination.",
+        "sources": [
+          "https://ohc.network/"
+        ],
+        "evidence_status": "upstream-documented"
+      },
+      {
+        "id": "configurable-forms-and-plugins",
+        "label": "Configurable forms and plugin architecture",
+        "description": "Uses configurable clinical forms and runtime plugin extension on a shared core.",
+        "sources": [
+          "https://ohc.network/product/standards-architecture"
+        ],
+        "evidence_status": "upstream-documented"
+      },
+      {
+        "id": "fhir-aligned-core",
+        "label": "FHIR R5-aligned core",
+        "description": "Describes a record and API model rebuilt around FHIR R5 resources, with terminology bindings and open APIs.",
+        "sources": [
+          "https://ohc.network/product/standards-architecture"
+        ],
+        "evidence_status": "upstream-documented"
+      },
+      {
+        "id": "self-hosted-deployment",
+        "label": "Self-hosted deployment",
+        "description": "Supports self-hosted, government-cloud, hospital-VPC and hybrid deployment patterns.",
+        "sources": [
+          "https://ohc.network/product/standards-architecture"
+        ],
+        "evidence_status": "upstream-documented"
+      }
+    ],
+    "issue_tracker": {
+      "type": "github",
+      "name": "CARE issues",
+      "url": "https://github.com/ohcnetwork/care/issues"
+    },
+    "release_channel": {
+      "type": "github-releases",
+      "name": "CARE releases",
+      "url": "https://github.com/ohcnetwork/care/releases"
+    },
+    "lifecycle": {
+      "status": "active",
+      "assessed_at": "2026-12-18",
+      "evidence_ids": [
+        "https://github.com/ohcnetwork/care/commits/develop",
+        "https://github.com/ohcnetwork/care_fe/commits/develop"
+      ],
+      "limitations": [
+        "Backend and frontend commits were observed on 2026-12-18; GitHub release tags may not reflect every 3.x release named on the website."
+      ]
+    },
+    "organizations": [
+      {
+        "organization_id": "open-healthcare-network",
+        "roles": [
+          "originator",
+          "maintainer",
+          "governor"
+        ],
+        "evidence_ids": [
+          "https://github.com/ohcnetwork/care",
+          "https://ohc.network/foundation/governance"
+        ],
+        "observed_at": "2026-12-18",
+        "note": "The foundation describes itself as the steward of CARE; repository ownership and governance roles are recorded as observed, not individual maintainer identities."
+      }
+    ],
+    "related_software": [
+      {
+        "software_id": "open-hospital",
+        "relationship": "shares-capability-with",
+        "basis": "inferred",
+        "note": "Both are candidate EMR/HIS applications. OCC has not compared feature coverage or tested substitution."
+      }
+    ]
+  },
+  {
+    "schema_version": "1.0",
+    "id": "open-hospital",
+    "name": "Open Hospital",
+    "kind": "application",
+    "summary": "GPL-3.0 hospital information management system created by Informatici Senza Frontiere. It is a Java desktop application for low-resource facilities, with standalone and client/server modes and an explicit design goal of working without an internet connection. It is a facility application, not an openEHR repository or configurable OCC workspace.",
+    "homepage": "https://www.open-hospital.org/",
+    "repositories": [
+      {
+        "url": "https://github.com/informatici/openhospital",
+        "role": "release-assembly"
+      },
+      {
+        "url": "https://github.com/informatici/openhospital-core",
+        "role": "core-library"
+      },
+      {
+        "url": "https://github.com/informatici/openhospital-gui",
+        "role": "desktop-gui"
+      },
+      {
+        "url": "https://github.com/informatici/openhospital-api",
+        "role": "rest-api-work-in-progress"
+      },
+      {
+        "url": "https://github.com/informatici/openhospital-ui",
+        "role": "web-ui-work-in-progress"
+      },
+      {
+        "url": "https://github.com/informatici/openhospital-doc",
+        "role": "documentation"
+      }
+    ],
+    "licensing": {
+      "classification": "open-source",
+      "spdx_expression": "GPL-3.0",
+      "licence_url": "https://github.com/informatici/openhospital/blob/master/LICENSE",
+      "applies_to": "Open Hospital release assembly, core, GUI, API and web UI repositories",
+      "verified_at": "2026-12-18",
+      "limitations": [
+        "GPL-3.0 was detected for the release, core, GUI, API and UI repositories on 2026-12-18; the documentation repository has no GitHub-detected licence."
+      ]
+    },
+    "governance": {
+      "maintaining_organizations": [
+        "Informatici Senza Frontiere"
+      ],
+      "governance_url": null,
+      "contribution_url": "https://www.open-hospital.org/get-involved/",
+      "security_policy_url": null
+    },
+    "standards": [],
+    "implementations": [
+      {
+        "block_id": "workspace",
+        "role": "candidate-facility-his",
+        "coverage": "unknown",
+        "software_version": null,
+        "specification_version": null,
+        "evidence_ids": []
+      }
+    ],
+    "external_registries": [],
+    "deployment": {
+      "documentation_url": "https://www.open-hospital.org/documentation/",
+      "container_images": [],
+      "deployment_methods": [
+        "portable desktop (standalone)",
+        "client/server network"
+      ],
+      "dependencies": [
+        "Java"
+      ]
+    },
+    "sources": [
+      {
+        "url": "https://www.open-hospital.org/",
+        "role": "project-homepage"
+      },
+      {
+        "url": "https://www.open-hospital.org/about-open-hospital/",
+        "role": "project-about"
+      },
+      {
+        "url": "https://github.com/informatici/openhospital",
+        "role": "upstream-repository"
+      },
+      {
+        "url": "https://github.com/informatici/openhospital-core",
+        "role": "upstream-repository"
+      },
+      {
+        "url": "https://fosdem.org/2027/schedule/event/fosdem-2027-11705-more-code-more-contributors-more-maintenance/",
+        "role": "conference-session"
+      },
+      {
+        "url": "https://fosdem.org/2027/schedule/track/open-source-healthcare/",
+        "role": "conference-track"
+      }
+    ],
+    "review": {
+      "status": "pending",
+      "reviewed_at": "2026-12-18",
+      "limitations": [
+        "OCC conformance has not been evaluated.",
+        "Open Hospital is an EMR/HIS application, not an openEHR repository and not a configurable OCC workspace built on governed clinical models.",
+        "No FHIR or openEHR support was found in the reviewed project documentation; the REST API is marked work in progress.",
+        "Installation, country and patient counts are self-reported and vary across website pages: the homepage reports 23 active installations and 13 countries, while the About page reports 33 installations in 15 countries, checked 2026-12-18.",
+        "The documentation repository has no GitHub-detected licence; GPL-3.0 is verified for the core, GUI, API, UI and release repositories.",
+        "Accessibility, security, clinical assurance and local regulatory fitness have not been assessed by OCC."
+      ]
+    },
+    "capabilities": [
+      {
+        "id": "patient-registration-and-visits",
+        "label": "Patient registration and visits",
+        "description": "Registers patients and records internal and external visits, with digital and photographic documentation.",
+        "sources": [
+          "https://www.open-hospital.org/"
+        ],
+        "evidence_status": "upstream-documented"
+      },
+      {
+        "id": "hospital-admissions",
+        "label": "Hospitalisation management",
+        "description": "Manages patient admissions and hospital stays in the facility record.",
+        "sources": [
+          "https://www.open-hospital.org/"
+        ],
+        "evidence_status": "upstream-documented"
+      },
+      {
+        "id": "pharmacy-and-warehouse",
+        "label": "Pharmacy and warehouse management",
+        "description": "Tracks supplies, pharmaceutical stock and material costs.",
+        "sources": [
+          "https://www.open-hospital.org/"
+        ],
+        "evidence_status": "upstream-documented"
+      },
+      {
+        "id": "laboratory",
+        "label": "Laboratory results",
+        "description": "Records and reports laboratory results for patients.",
+        "sources": [
+          "https://www.open-hospital.org/"
+        ],
+        "evidence_status": "upstream-documented"
+      },
+      {
+        "id": "vaccinations-and-births",
+        "label": "Vaccination and birth records",
+        "description": "Records vaccination dates and birth records for reporting.",
+        "sources": [
+          "https://www.open-hospital.org/"
+        ],
+        "evidence_status": "upstream-documented"
+      },
+      {
+        "id": "offline-operation",
+        "label": "Standalone offline and client/server operation",
+        "description": "Runs as a portable desktop application in single-user mode or in a client/server network without requiring an internet connection.",
+        "sources": [
+          "https://github.com/informatici/openhospital"
+        ],
+        "evidence_status": "upstream-documented"
+      },
+      {
+        "id": "multilingual-interface",
+        "label": "Multilingual interface",
+        "description": "Describes English, Arabic, French, German, Italian, Spanish and Swahili language support.",
+        "sources": [
+          "https://www.open-hospital.org/"
+        ],
+        "evidence_status": "upstream-documented"
+      }
+    ],
+    "issue_tracker": {
+      "type": "jira",
+      "name": "Open Hospital Jira",
+      "url": "https://openhospital.atlassian.net/browse/OP",
+      "note": "Jira is linked from the project README."
+    },
+    "release_channel": {
+      "type": "github-releases",
+      "name": "Open Hospital releases",
+      "url": "https://github.com/informatici/openhospital/releases"
+    },
+    "lifecycle": {
+      "status": "active",
+      "assessed_at": "2026-12-18",
+      "evidence_ids": [
+        "https://github.com/informatici/openhospital/releases",
+        "https://github.com/informatici/openhospital-core/commits/develop"
+      ],
+      "limitations": [
+        "The latest GitHub release observed was v1.15.2 dated 2026-10-12; core and UI repositories had commits in December 2026."
+      ]
+    },
+    "organizations": [
+      {
+        "organization_id": "informatici-senza-frontiere",
+        "roles": [
+          "originator",
+          "maintainer"
+        ],
+        "evidence_ids": [
+          "https://www.open-hospital.org/about-open-hospital/",
+          "https://github.com/informatici/openhospital"
+        ],
+        "observed_at": "2026-12-18",
+        "note": "Informatici Senza Frontiere is described as the creator of Open Hospital; individual maintainers are not inferred from repository ownership."
+      }
+    ],
+    "related_software": [
+      {
+        "software_id": "care-ohc",
+        "relationship": "shares-capability-with",
+        "basis": "inferred",
+        "note": "Both are candidate EMR/HIS applications. OCC has not compared feature coverage or tested substitution."
+      }
+    ]
   }
 ]

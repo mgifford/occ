@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0",
-  "snapshot": "2026-12-16",
+  "snapshot": "2026-12-18",
   "generated_from": [
     "data/software.json",
     "data/ohs-status.json",
@@ -8,8 +8,8 @@
   ],
   "note": "Repository identity, roles and component membership only. Not a repository score or conformance claim.",
   "counts": {
-    "software": 78,
-    "repositories": 92,
+    "software": 80,
+    "repositories": 100,
     "components": 10,
     "unresolved": 0
   },
@@ -421,6 +421,90 @@
       "community_health": "separate"
     },
     {
+      "id": "github:informatici/openhospital",
+      "url": "https://github.com/informatici/openhospital",
+      "state": "github",
+      "software_ids": [
+        "open-hospital"
+      ],
+      "roles": [
+        "core"
+      ],
+      "components": [],
+      "assessment_state": "not-measured",
+      "community_health": "separate"
+    },
+    {
+      "id": "github:informatici/openhospital-api",
+      "url": "https://github.com/informatici/openhospital-api",
+      "state": "github",
+      "software_ids": [
+        "open-hospital"
+      ],
+      "roles": [
+        "backend"
+      ],
+      "components": [],
+      "assessment_state": "not-measured",
+      "community_health": "separate"
+    },
+    {
+      "id": "github:informatici/openhospital-core",
+      "url": "https://github.com/informatici/openhospital-core",
+      "state": "github",
+      "software_ids": [
+        "open-hospital"
+      ],
+      "roles": [
+        "core"
+      ],
+      "components": [],
+      "assessment_state": "not-measured",
+      "community_health": "separate"
+    },
+    {
+      "id": "github:informatici/openhospital-doc",
+      "url": "https://github.com/informatici/openhospital-doc",
+      "state": "github",
+      "software_ids": [
+        "open-hospital"
+      ],
+      "roles": [
+        "documentation"
+      ],
+      "components": [],
+      "assessment_state": "not-measured",
+      "community_health": "separate"
+    },
+    {
+      "id": "github:informatici/openhospital-gui",
+      "url": "https://github.com/informatici/openhospital-gui",
+      "state": "github",
+      "software_ids": [
+        "open-hospital"
+      ],
+      "roles": [
+        "frontend"
+      ],
+      "components": [],
+      "assessment_state": "not-measured",
+      "community_health": "separate"
+    },
+    {
+      "id": "github:informatici/openhospital-ui",
+      "url": "https://github.com/informatici/openhospital-ui",
+      "state": "github",
+      "software_ids": [
+        "open-hospital"
+      ],
+      "roles": [
+        "frontend"
+      ],
+      "components": [],
+      "assessment_state": "not-measured",
+      "community_health": "separate"
+    },
+    {
       "id": "github:intrahealth/client-registry",
       "url": "https://github.com/intrahealth/client-registry",
       "state": "github",
@@ -765,6 +849,34 @@
       ],
       "roles": [
         "core"
+      ],
+      "components": [],
+      "assessment_state": "not-measured",
+      "community_health": "separate"
+    },
+    {
+      "id": "github:ohcnetwork/care",
+      "url": "https://github.com/ohcnetwork/care",
+      "state": "github",
+      "software_ids": [
+        "care-ohc"
+      ],
+      "roles": [
+        "backend"
+      ],
+      "components": [],
+      "assessment_state": "not-measured",
+      "community_health": "separate"
+    },
+    {
+      "id": "github:ohcnetwork/care_fe",
+      "url": "https://github.com/ohcnetwork/care_fe",
+      "state": "github",
+      "software_ids": [
+        "care-ohc"
+      ],
+      "roles": [
+        "frontend"
       ],
       "components": [],
       "assessment_state": "not-measured",
@@ -2399,6 +2511,66 @@
           "role": "core",
           "raw_role": "primary-source",
           "primary": true
+        }
+      ],
+      "components": []
+    },
+    {
+      "software_id": "care-ohc",
+      "repositories": [
+        {
+          "repository_id": "github:ohcnetwork/care",
+          "role": "backend",
+          "raw_role": "backend-source",
+          "primary": true
+        },
+        {
+          "repository_id": "github:ohcnetwork/care_fe",
+          "role": "frontend",
+          "raw_role": "frontend-source",
+          "primary": false
+        }
+      ],
+      "components": []
+    },
+    {
+      "software_id": "open-hospital",
+      "repositories": [
+        {
+          "repository_id": "github:informatici/openhospital",
+          "role": "core",
+          "raw_role": "release-assembly",
+          "primary": true
+        },
+        {
+          "repository_id": "github:informatici/openhospital-core",
+          "role": "core",
+          "raw_role": "core-library",
+          "primary": false
+        },
+        {
+          "repository_id": "github:informatici/openhospital-gui",
+          "role": "frontend",
+          "raw_role": "desktop-gui",
+          "primary": false
+        },
+        {
+          "repository_id": "github:informatici/openhospital-api",
+          "role": "backend",
+          "raw_role": "rest-api-work-in-progress",
+          "primary": false
+        },
+        {
+          "repository_id": "github:informatici/openhospital-ui",
+          "role": "frontend",
+          "raw_role": "web-ui-work-in-progress",
+          "primary": false
+        },
+        {
+          "repository_id": "github:informatici/openhospital-doc",
+          "role": "documentation",
+          "raw_role": "documentation",
+          "primary": false
         }
       ],
       "components": []

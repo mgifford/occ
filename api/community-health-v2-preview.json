@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0",
-  "snapshot": "2026-12-16",
+  "snapshot": "2026-12-18",
   "methodology_version": "2.0-draft",
   "status": "preview-not-scored",
   "note": "Evidence dimensions only. No v2 composite score or ranking is published; legacy scores are unchanged.",
@@ -3694,6 +3694,102 @@
         "total": 13,
         "state": "partial",
         "unmeasured": [
+          "accessibility_assessment"
+        ]
+      }
+    },
+    {
+      "software_id": "care-ohc",
+      "name": "CARE (Open Healthcare Network)",
+      "dimensions": {
+        "activity": {
+          "commits_12m": null,
+          "active_weeks_12m": 45,
+          "last_commit": "2026-12-18T14:09:11Z"
+        },
+        "contributors": {
+          "lifetime_reported": 135,
+          "active_12m": 30,
+          "top_contributor_share": 0.472,
+          "concentration_hhi": 0.273
+        },
+        "responsiveness": {
+          "issue_closure": null,
+          "median_issue_response_hours": null,
+          "issue_response_proportion": null,
+          "pr_review_proportion": 0.3,
+          "median_pr_review_hours": 1.19,
+          "pr_merge_proportion": 0.4
+        },
+        "governance": {
+          "code_of_conduct": "https://github.com/ohcnetwork/care/blob/develop/CODE_OF_CONDUCT.md",
+          "security": true,
+          "documentation": true,
+          "accessibility_file": false
+        },
+        "adoption_context": {
+          "stars": 434,
+          "forks": 650,
+          "github_release_downloads": 0
+        }
+      },
+      "technical_coverage": "partial",
+      "coverage": {
+        "measured": 9,
+        "total": 13,
+        "state": "partial",
+        "unmeasured": [
+          "releases_12m",
+          "issue_closure_rate",
+          "median_response_hours",
+          "accessibility_assessment"
+        ]
+      }
+    },
+    {
+      "software_id": "open-hospital",
+      "name": "Open Hospital",
+      "dimensions": {
+        "activity": {
+          "commits_12m": null,
+          "active_weeks_12m": 9,
+          "last_commit": "2026-10-14T19:56:50Z"
+        },
+        "contributors": {
+          "lifetime_reported": 9,
+          "active_12m": 3,
+          "top_contributor_share": 0.857,
+          "concentration_hhi": 0.749
+        },
+        "responsiveness": {
+          "issue_closure": null,
+          "median_issue_response_hours": null,
+          "issue_response_proportion": null,
+          "pr_review_proportion": 0.556,
+          "median_pr_review_hours": 100.32,
+          "pr_merge_proportion": 0.667
+        },
+        "governance": {
+          "code_of_conduct": false,
+          "security": false,
+          "documentation": true,
+          "accessibility_file": false
+        },
+        "adoption_context": {
+          "stars": 644,
+          "forks": 147,
+          "github_release_downloads": 43139
+        }
+      },
+      "technical_coverage": "partial",
+      "coverage": {
+        "measured": 9,
+        "total": 13,
+        "state": "partial",
+        "unmeasured": [
+          "releases_12m",
+          "issue_closure_rate",
+          "median_response_hours",
           "accessibility_assessment"
         ]
       }
