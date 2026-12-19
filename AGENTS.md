@@ -57,4 +57,5 @@ suites for the MCP Worker, parity and knowledge evaluation live under `workers/o
 Each change needs the dated handover and its durable lessons entry in the same pull request. Use
 the [handover guide](docs/handover/README.md) and [lessons index](docs/lessons/README.md). The
 [ANC pilot lesson review](docs/lessons/anc-pilot.md) records the practices learned from the
-2026-12-19 requirement-provenance and ANC work.
+2026-12-19 requirement-provenance and ANC work. Durable lessons belong in `docs/lessons/`, not in
+issue bodies or issue comments; an issue may link to the lesson file but is not the record.
