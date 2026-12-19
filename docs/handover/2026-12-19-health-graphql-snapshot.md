@@ -1,6 +1,6 @@
 # Handover: health-community GraphQL snapshot and map repairs
 
-Date: 2026-12-19. Scope: the health-community intake, GitHub GraphQL snapshot, OpenMRS candidate, map repository corrections and the first full GraphQL snapshot. Status: in review. Branch: `chore/graphql-snapshot-wrapup`.
+Date: 2026-12-19. Scope: the health-community intake, GitHub GraphQL snapshot, OpenMRS candidate, map repository corrections and the first full GraphQL snapshot. Status: in review. PR: [#156](https://github.com/mgifford/occ/pull/156).
 
 ## What changed
 
