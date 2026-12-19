@@ -34,6 +34,8 @@ WHO_REVIEW_DOC = json.loads((ROOT/'data/who-dpi-h-review.json').read_text())
 WHO_REVIEW_BY_COMPONENT = {i['component_id']: i for i in WHO_REVIEW_DOC['items']}
 WHO_SOURCES_DOC = json.loads((ROOT/'data/who-dpi-h-sources.json').read_text())
 WHO_SOURCE_BY_ID = {x['id']: x for x in WHO_SOURCES_DOC['sources']}
+WHO_ADJUDICATION_DOC = json.loads((ROOT/'data/who-dpi-h-adjudication.json').read_text())
+WHO_ADJUDICATION = WHO_ADJUDICATION_DOC['decisions']
 WHO_LAYERS = [('foundational-shared-data', 'Foundational shared data'), ('business-services', 'Business services')]
 REQUIREMENTS = json.loads((ROOT/'data/requirements.json').read_text())['items']
 ASSESSMENTS = json.loads((ROOT/'data/assessments.json').read_text())['items']
@@ -123,6 +125,7 @@ FOUNDATION = {
     'who_components': WHO_COMPONENTS,
     'who_goals': json.loads((ROOT/'data/who-dpi-h-goals.json').read_text())['goals'],
     'who_review': json.loads((ROOT/'data/who-dpi-h-review.json').read_text()),
+    'who_adjudication': json.loads((ROOT/'data/who-dpi-h-adjudication.json').read_text()),
 }, indent=2, ensure_ascii=False) + '\n')
 
 build_repository_inventory()
@@ -1144,6 +1147,49 @@ for _review in WHO_REVIEW_DOC['items']:
         '<details><summary>Open the proposed Appendix C requirement comparison for ' + e(WHO_BY_ID[_cid]['name']) + '</summary>'
         + _who_fr_table(_cid) + '</details>')
 
+WHO_FR_BY_ID = {r['id']: r for r in WHO_FR}
+_who_adj_row_ids = {rid for d in WHO_ADJUDICATION for rid in d['requirement_review_ids']}
+_who_adj_unresolved = sum(1 for r in WHO_FR if r['relationship'] == 'unmapped' and r['id'] not in _who_adj_row_ids)
+
+def _who_adjudication_card(d):
+    row_links = ' · '.join(link('#' + rid, rid) for rid in d['requirement_review_ids'])
+    pid = d.get('proposed_requirement_id')
+    req = REQUIREMENTS_BY_ID.get(pid) if pid else None
+    if req:
+        req_html = ('<p><strong>Proposed new OCC requirement:</strong> ' + link('requirements.html#' + pid, pid) +
+                    ' <span class="tag neutral">status: ' + e(req['status']) + '</span></p><p>' + e(req['statement']) + '</p>')
+    else:
+        req_html = '<p><strong>Proposed new OCC requirement:</strong> none</p>'
+    tp = d['test_proposal']
+    return ('<article class="card" id="adjudication-' + e(d['id']) + '">'
+            '<p class="statusline"><span class="tag neutral">' + e(d['id']) + '</span>'
+            '<span class="tag gap">decision: ' + e(d['state']) + '</span>'
+            '<span class="tag neutral">' + e(d['priority']) + ' priority</span></p>'
+            '<h5>' + e(d['theme']) + '</h5>'
+            '<p><strong>Proposed outcome:</strong> <code>' + e(d['outcome']) + '</code></p>'
+            '<p><strong>WHO/ITU requirement review rows:</strong> ' + row_links + '</p>'
+            + req_html +
+            '<p><strong>Rationale:</strong> ' + e(d['rationale']) + '</p>'
+            '<h6>Proposed test</h6><p>' + e(tp['method']) + '</p>'
+            '<p><strong>Acceptance criteria</strong></p><ul class="candidates">' +
+            ''.join('<li>' + e(x) + '</li>' for x in tp['acceptance_criteria']) + '</ul>'
+            '<p><strong>Negative cases</strong></p><ul class="candidates">' +
+            ''.join('<li>' + e(x) + '</li>' for x in tp['negative_cases']) + '</ul>'
+            '<p class="small"><strong>Reviewer:</strong> ' + e(d['reviewer'] or 'not assigned') + '; <strong>owner:</strong> ' +
+            e(d['owner'] or 'not assigned') + '; <strong>decided on:</strong> ' + e(d['decided_on'] or 'not yet') +
+            '; <strong>evidence:</strong> none recorded.</p>'
+            '<p class="small"><strong>Next step:</strong> ' + e(d['next_step']) + '</p></article>')
+
+who_adjudication_html = (
+    '<h4 id="coverage-decisions">Adjudication and high-priority coverage decisions</h4>'
+    '<div class="prose"><p>This first proposed decision batch links <strong>' + str(len(_who_adj_row_ids)) +
+    '</strong> of the <strong>' + str(_who_fr_unmapped) + '</strong> previously unmapped functional requirement rows to '
+    '<strong>' + str(len(WHO_ADJUDICATION)) + '</strong> proposed new OCC requirements. Each decision includes an outcome, a rationale, a proposed synthetic test with acceptance criteria and negative cases, and an unassigned owner and reviewer.</p>'
+    '<p>All decisions remain <code>proposed</code>: no reviewer has accepted them, no evidence has been recorded and the new OCC requirement text is also status <code>proposed</code>. ' +
+    str(_who_adj_unresolved) + ' unmapped rows still lack a coverage decision. Decisions do not change the first-pass relationship counts and are not a conformance judgment.</p></div>'
+    + grid([_who_adjudication_card(d) for d in WHO_ADJUDICATION], 'two')
+    + '<p class="small">Register: <a href="data/who-dpi-h-adjudication.json">coverage decisions (JSON)</a>.</p>')
+
 source_rows = []
 for src in WHO_SOURCES_DOC['sources']:
     edition = e(src.get('edition') or 'not verified')
@@ -1166,7 +1212,7 @@ who_source_table = (
 
 who_toc_items = [
     ('origins', 'Origins'), ('goals', 'Seven goals'), ('components', 'Twelve components'),
-    ('appendix-c-review', 'Appendix C review'), ('appendix-c-functional-requirements', 'Appendix C requirements'), ('implementation-choices', 'Implementation choices'),
+    ('appendix-c-review', 'Appendix C review'), ('appendix-c-functional-requirements', 'Appendix C requirements'), ('coverage-decisions', 'Coverage decisions'), ('implementation-choices', 'Implementation choices'),
     ('federation', 'Federation'), ('governance', 'Governance'), ('accessibility', 'Accessibility'),
     ('assurance', 'Assurance'), ('migration', 'Migration'), ('gaps', 'Gaps'),
     ('research', 'Research'), ('corrections', 'Corrections'), ('sources', 'Sources')]
@@ -1226,6 +1272,7 @@ who_page = (
         + '<div class="prose"><p>The component catalogue above is not a review of Appendix C. This register records local paraphrases and proposed relationships only for Lifelong Health Record, Terminology Service and Logical Information Model Repository. No reviewer has approved any entry. The other nine Appendix C sections are explicitly unreviewed. For the three starting components, a first-pass requirement-level comparison is also included below; background and governance prose remains context only.</p></div>'
         + review_cards_html
         + who_functional_review_html
+        + who_adjudication_html
         + '<h3>Explicitly unreviewed Appendix C sections</h3>'
         + '<div class="grid two"><div><p><strong>Components without an Appendix C review entry</strong></p><ul class="candidates">'
         + ''.join(unreviewed_items) + '</ul></div><div><p><strong>Unreviewed sections and scope</strong></p><ul class="candidates">'

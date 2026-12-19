@@ -46,6 +46,20 @@ The six supported relationship types remain available. In this first pass, rows 
 
 The result shows uneven coverage: 23 of 63 obligations have a proposed OCC requirement candidate and 40 do not. The page and data present that as a coverage finding for review, not a conformance percentage. No editorial aggregate score is calculated.
 
+## Coverage decision follow-up
+
+The next pass adds `data/who-dpi-h-adjudication.json` and six proposed coverage decisions for formerly unmapped Appendix C rows. The decisions connect 15 of the 40 `unmapped` rows to six proposed OCC requirements:
+
+- `OCC-LHR-R006` — individual access and portable export
+- `OCC-LHR-R007` — data-quality reconciliation
+- `OCC-TERMINOLOGY-R004` — version-aware runtime terminology operations
+- `OCC-TERMINOLOGY-R005` — terminology authoring and publication governance
+- `OCC-MODELS-R002` — model discovery, access and validation
+- `OCC-MODELS-R003` — dependency, impact and change notification
+
+Each decision records the linked review rows, rationale, proposed test method, acceptance criteria, negative cases, owner and reviewer fields. Every decision and new requirement remains `proposed`: reviewer and date are null, evidence is empty and owner is unassigned. A proposed decision is forbidden from claiming a reviewer or evidence. A decided state requires a named reviewer and date. 25 previously unmapped rows remain without a decision.
+
+
 ## Deliberate limits
 
 - No WHO submission, external consultation, deployment or outreach was made.
@@ -57,7 +71,7 @@ The result shows uneven coverage: 23 of 63 obligations have a proposed OCC requi
 
 ## Files added or changed for this work
 
-Canonical data: `data/who-dpi-h.json` (added fields only; ids and block mappings preserved), `data/who-dpi-h-goals.json`, `data/who-dpi-h-review.json`, `data/who-dpi-h-sources.json`; `data/gaps.json` gained G32.
+Canonical data: `data/who-dpi-h.json` (added fields only; ids and block mappings preserved), `data/who-dpi-h-goals.json`, `data/who-dpi-h-review.json`, `data/who-dpi-h-sources.json`, `data/who-dpi-h-adjudication.json`; `data/requirements.json` gained six proposed requirements; `data/gaps.json` gained G32.
 Schemas and validation: `schemas/who-*.schema.json`, `tools/who_dpi_h.py`, `tools/validate_schemas.py`, `tools/validate_catalogue.py`, `tools/monitor_sources.py`.
 Generator and discovery: `tools/build.py`, `tools/knowledge.py`, `api/who-dpi-h.json`, `who-dpi-h.html`, `api/knowledge.json`, `api/search-index.json`, `api/summary.json`, `api/openapi.json`, `api/related.json`, `sitemap.xml`, `.well-known/mcp.json`, `workers/occ-mcp/src/service.js`.
 Diagram: `assets/diagrams/who-dpi-h-alignment.svg` plus its generated `assets/theme/` light and dark variants.
@@ -69,9 +83,9 @@ Documentation: `docs/data-format.md`, `docs/procurement/guidance.md`, `README.md
 - `python3 tools/build.py` twice: byte-identical; deterministic.
 - `python3 tools/check.py`: 32 pages checked, 30 unique capabilities, 32 linked gaps, 27 themed SVG assets; all local targets resolve.
 - `python3 tools/validate_catalogue.py`: 30 blocks, 12 WHO components, 80 software records, 5 assessments; alignment references valid.
-- `python3 tools/validate_schemas.py` with `jsonschema`: 217 records across 21 schemas passed.
+- `python3 tools/validate_schemas.py` with `jsonschema`: 224 records across 22 schemas passed.
 - `git diff --check`: clean.
-- `python3 -m unittest discover -s tests/evidence -p 'test_*.py'`: 164 tests passed, including the new WHO alignment and requirement-row regressions.
+- `python3 -m unittest discover -s tests/evidence -p 'test_*.py'`: 167 tests passed, including the WHO alignment, requirement-row and decision regressions.
 - `node workers/occ-mcp/test.mjs`: 22 tools, 20 resources, index and goal calls for `get_who_dpi_h` passed.
 - `node tests/mcp/parity_test.mjs`: 22 tools, 20 resources, 56 tool calls, 8 check groups; local and Worker responses identical.
 - `node tests/knowledge/search_test.mjs`: 18 cases, 6 baselines, 6 boolean, 2 negative queries plus WHO discovery assertions passed.
@@ -84,7 +98,7 @@ The MCP extension keeps 21 existing tools and adds one read-only `get_who_dpi_h`
 
 ## Outstanding review
 
-- Independent review of the 63 proposed requirement-level comparisons; completion of Appendix C for the other nine components; review of the governance and background prose.
+- Independent review of the 63 proposed requirement-level comparisons and the six proposed coverage decisions; completion of Appendix C for the other nine components; review of the governance and background prose.
 - Human or specialist review of goal assessments, indicators, scenario probes and the attribution wording.
 - Review of the citation of Dr Jordi Piera-Jiménez and any future reuse of the origin account.
 - Recheck of the WHO/ITU edition status and links before publication.

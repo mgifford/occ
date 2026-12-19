@@ -1251,6 +1251,126 @@
       },
       "status": "proposed",
       "requirement_type": "normative"
+    },
+    {
+      "id": "requirements:OCC-LHR-R006",
+      "key": "OCC-LHR-R006",
+      "collection": "requirements",
+      "title": "OCC-LHR-R006",
+      "url": "requirements.html#OCC-LHR-R006",
+      "fields": {
+        "statement": "Individuals shall be able to view their own record through an accessible interface and request a portable, machine-readable export that preserves the record's content, versions and provenance.",
+        "rationale": "Access and portability are part of a trusted personal health record; an export that loses context is not a usable record.",
+        "why_occ_specific": "Generic exchange APIs do not establish a person's right to view and receive their own longitudinal record.",
+        "verification": "A person accesses their own record and requests an export; compare content, versions, provenance and declared limits with the source. Verify that another person or role is denied and that the export does not silently omit history.",
+        "block_id": "lhr",
+        "source": "occ data/who-dpi-h-adjudication.json#OCC-WHO-ADJ-01",
+        "status": "proposed",
+        "id": "OCC-LHR-R006",
+        "record_id": "requirements:OCC-LHR-R006"
+      },
+      "status": "proposed",
+      "requirement_type": "normative"
+    },
+    {
+      "id": "requirements:OCC-LHR-R007",
+      "key": "OCC-LHR-R007",
+      "collection": "requirements",
+      "title": "OCC-LHR-R007",
+      "url": "requirements.html#OCC-LHR-R007",
+      "fields": {
+        "statement": "The LHR shall detect and flag duplicate, conflicting or incomplete records and shall support authorized reconciliation decisions with an audit trail.",
+        "rationale": "Unresolved conflicting or incomplete data can cause unsafe care; reconciliation must preserve the correction and its reasons.",
+        "why_occ_specific": "Generic audit requirements do not define clinical data-quality reconciliation.",
+        "verification": "Submit synthetic duplicate, conflicting and incomplete records. Confirm flags, authorized resolution, preserved prior state, reasons and audit entries; confirm that unauthorized resolution is rejected.",
+        "block_id": "lhr",
+        "source": "occ data/who-dpi-h-adjudication.json#OCC-WHO-ADJ-02",
+        "status": "proposed",
+        "id": "OCC-LHR-R007",
+        "record_id": "requirements:OCC-LHR-R007"
+      },
+      "status": "proposed",
+      "requirement_type": "normative"
+    },
+    {
+      "id": "requirements:OCC-TERMINOLOGY-R004",
+      "key": "OCC-TERMINOLOGY-R004",
+      "collection": "requirements",
+      "title": "OCC-TERMINOLOGY-R004",
+      "url": "requirements.html#OCC-TERMINOLOGY-R004",
+      "fields": {
+        "statement": "Terminology services shall provide version-aware validation, concept lookup, value-set expansion, translation and query operations through documented APIs, and return explicit not-found, invalid and version-mismatch outcomes.",
+        "rationale": "Runtime terminology operations must preserve the requested terminology version and fail explicitly rather than invent a code.",
+        "why_occ_specific": "A licensing record alone does not specify the runtime terminology interface required by clinical systems.",
+        "verification": "Against synthetic fixtures, validate an active and an inactive code at pinned versions, look up concept details, expand a value set, translate a concept and query a code system. Verify explicit errors for invalid codes, unavailable versions and unsupported operations.",
+        "block_id": "terminology",
+        "source": "occ data/who-dpi-h-adjudication.json#OCC-WHO-ADJ-03",
+        "status": "proposed",
+        "id": "OCC-TERMINOLOGY-R004",
+        "record_id": "requirements:OCC-TERMINOLOGY-R004"
+      },
+      "status": "proposed",
+      "requirement_type": "normative"
+    },
+    {
+      "id": "requirements:OCC-TERMINOLOGY-R005",
+      "key": "OCC-TERMINOLOGY-R005",
+      "collection": "requirements",
+      "title": "OCC-TERMINOLOGY-R005",
+      "url": "requirements.html#OCC-TERMINOLOGY-R005",
+      "fields": {
+        "statement": "Terminology content shall be authored, reviewed, approved, published, deprecated and retired under a documented, role-based governance workflow that records its provenance and accountable stewards.",
+        "rationale": "Uncontrolled terminology change can alter clinical meaning; roles, reviews and lifecycle states must be visible.",
+        "why_occ_specific": "OCC terminology requirements did not yet define the publication workflow or stewardship roles.",
+        "verification": "Use synthetic terminology content to attempt each lifecycle transition. Confirm that only authorized roles can approve publication and retirement, that clinical and technical review are recorded and that the audit trail identifies the actor, change and version.",
+        "block_id": "terminology",
+        "source": "occ data/who-dpi-h-adjudication.json#OCC-WHO-ADJ-04",
+        "status": "proposed",
+        "id": "OCC-TERMINOLOGY-R005",
+        "record_id": "requirements:OCC-TERMINOLOGY-R005"
+      },
+      "status": "proposed",
+      "requirement_type": "normative"
+    },
+    {
+      "id": "requirements:OCC-MODELS-R002",
+      "key": "OCC-MODELS-R002",
+      "collection": "requirements",
+      "title": "OCC-MODELS-R002",
+      "url": "requirements.html#OCC-MODELS-R002",
+      "fields": {
+        "statement": "A model repository shall provide governed, versioned releases through searchable, machine-readable APIs and make validation artefacts or a validation service available for those releases.",
+        "rationale": "Models are only reusable if implementers can find the right version and test against it.",
+        "why_occ_specific": "Clinical model governance does not by itself provide accessible releases, machine-readable access or validation support.",
+        "verification": "Retrieve a pinned model release and its dependencies through the API; resolve search by version and status; validate a conforming and a non-conforming synthetic instance against all required constraints.",
+        "block_id": "models",
+        "source": "occ data/who-dpi-h-adjudication.json#OCC-WHO-ADJ-05",
+        "status": "proposed",
+        "id": "OCC-MODELS-R002",
+        "record_id": "requirements:OCC-MODELS-R002"
+      },
+      "status": "proposed",
+      "requirement_type": "normative"
+    },
+    {
+      "id": "requirements:OCC-MODELS-R003",
+      "key": "OCC-MODELS-R003",
+      "collection": "requirements",
+      "title": "OCC-MODELS-R003",
+      "url": "requirements.html#OCC-MODELS-R003",
+      "fields": {
+        "statement": "Before changing a model or terminology binding, the model repository shall record dependencies, identify affected models and data elements and notify affected owners for review.",
+        "rationale": "A change to a model or value-set binding can invalidate downstream models and clinical guidance.",
+        "why_occ_specific": "Generic change control does not identify the dependency chain between models, terminology bindings and computable guidance.",
+        "verification": "Create a synthetic dependency chain from a model to a value set and a downstream guideline; propose a change and confirm that the report lists all affected artefacts, notifies their owners and blocks closure until review is recorded.",
+        "block_id": "models",
+        "source": "occ data/who-dpi-h-adjudication.json#OCC-WHO-ADJ-06",
+        "status": "proposed",
+        "id": "OCC-MODELS-R003",
+        "record_id": "requirements:OCC-MODELS-R003"
+      },
+      "status": "proposed",
+      "requirement_type": "normative"
     }
   ]
 }

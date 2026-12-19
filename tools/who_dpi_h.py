@@ -248,3 +248,82 @@ def validate_alignment(components, goals, review, sources, blocks, requirements,
         if [i.get('id') for i in exp.get('who_review', {}).get('functional_requirement_reviews', [])] != [i.get('id') for i in review.get('functional_requirement_reviews', [])]:
             errors.append('data/catalogue.json who_review functional requirement rows are stale; run tools/build.py')
     return errors
+
+
+def validate_adjudication(adjudication, review, requirements, components, catalogue=None):
+    """Validate the proposed coverage-decision register and its two-way links."""
+    errors = []
+    rows = {r.get('id'): r for r in review.get('functional_requirement_reviews', [])}
+    reqs = {r.get('id'): r for r in requirements}
+    comp_by_id = {c.get('id'): c for c in components}
+    if adjudication.get('source_edition') != review.get('source_edition'):
+        errors.append('WHO adjudication: source edition differs from review register')
+    allowed_states = set(adjudication.get('decision_states', []))
+    allowed_outcomes = set(adjudication.get('outcome_types', []))
+    if 'proposed' not in allowed_states or 'accepted' not in allowed_states:
+        errors.append('WHO adjudication: decision_states must include proposed and accepted')
+    if 'add-requirement' not in allowed_outcomes:
+        errors.append('WHO adjudication: outcome_types must include add-requirement')
+    seen_ids = set()
+    seen_rows = set()
+    for d in adjudication.get('decisions', []):
+        did = d.get('id')
+        if did in seen_ids:
+            errors.append(f'WHO adjudication duplicate id: {did}')
+        seen_ids.add(did)
+        if d.get('state') not in allowed_states:
+            errors.append(f'WHO adjudication {did}: bad state {d.get("state")!r}')
+        if d.get('outcome') not in allowed_outcomes:
+            errors.append(f'WHO adjudication {did}: bad outcome {d.get("outcome")!r}')
+        if d.get('priority') not in {'high', 'medium', 'low'}:
+            errors.append(f'WHO adjudication {did}: bad priority')
+        if not d.get('rationale') or not d.get('theme'):
+            errors.append(f'WHO adjudication {did}: missing theme or rationale')
+        tp = d.get('test_proposal') or {}
+        if not tp.get('method') or not tp.get('acceptance_criteria') or not tp.get('negative_cases'):
+            errors.append(f'WHO adjudication {did}: incomplete test proposal')
+        if d.get('state') == 'proposed':
+            if d.get('reviewer') or d.get('decided_on') or d.get('evidence'):
+                errors.append(f'WHO adjudication {did}: proposed decision must not claim reviewer or evidence')
+        elif d.get('state') in {'accepted', 'rejected', 'corrected', 'deferred'}:
+            if not d.get('reviewer') or not _date(d.get('decided_on')):
+                errors.append(f'WHO adjudication {did}: decided state needs reviewer and date')
+        rids = d.get('requirement_review_ids', [])
+        if not rids:
+            errors.append(f'WHO adjudication {did}: no linked requirement review rows')
+        if len(rids) != len(set(rids)):
+            errors.append(f'WHO adjudication {did}: duplicate requirement review ids')
+        for rid in rids:
+            row = rows.get(rid)
+            if not row:
+                errors.append(f'WHO adjudication {did}: unknown requirement review id {rid}')
+                continue
+            if rid in seen_rows:
+                errors.append(f'WHO adjudication {did}: requirement review row reused across decisions: {rid}')
+            seen_rows.add(rid)
+            if row.get('adjudication_id') != did:
+                errors.append(f'WHO adjudication {did}: {rid} does not link back')
+            if row.get('relationship') != 'unmapped':
+                errors.append(f'WHO adjudication {did}: {rid} is not an unmapped requirement')
+        pid = d.get('proposed_requirement_id')
+        if d.get('outcome') == 'add-requirement':
+            if not pid:
+                errors.append(f'WHO adjudication {did}: add-requirement needs a proposed requirement id')
+            elif pid not in reqs:
+                errors.append(f'WHO adjudication {did}: unknown proposed requirement id {pid}')
+            elif reqs[pid].get('status') != 'proposed':
+                errors.append(f'WHO adjudication {did}: proposed requirement {pid} must have status proposed')
+            else:
+                row_bits = rows.get(rids[0], {}) if rids else {}
+                comp = comp_by_id.get(row_bits.get('component_id'), {})
+                if comp and reqs[pid].get('block_id') not in comp.get('block_ids', []):
+                    errors.append(f'WHO adjudication {did}: proposed requirement {pid} is not in a mapped block')
+    for rid, row in rows.items():
+        aid = row.get('adjudication_id')
+        if aid and aid not in seen_ids:
+            errors.append(f'WHO review row {rid}: unknown adjudication id {aid}')
+    if catalogue is not None:
+        exp = catalogue.get('who_adjudication', {})
+        if [d.get('id') for d in exp.get('decisions', [])] != [d.get('id') for d in adjudication.get('decisions', [])]:
+            errors.append('data/catalogue.json who_adjudication is stale; run tools/build.py')
+    return errors

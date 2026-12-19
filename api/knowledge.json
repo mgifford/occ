@@ -2,7 +2,7 @@
   "manifest": {
     "schema_version": "1.0",
     "snapshot": "2026-12-18",
-    "data_fingerprint": "373f287fe5e6",
+    "data_fingerprint": "e1aaa9eded84",
     "generated_from": [
       "data/blocks.json",
       "data/journeys.json",
@@ -22,14 +22,15 @@
       "data/who-dpi-h.json",
       "data/who-dpi-h-goals.json",
       "data/who-dpi-h-review.json",
-      "data/who-dpi-h-sources.json"
+      "data/who-dpi-h-sources.json",
+      "data/who-dpi-h-adjudication.json"
     ],
     "counts": {
       "assessments": 5,
       "blocks": 30,
       "journeys": 16,
       "research": 14,
-      "requirements": 61,
+      "requirements": 67,
       "gaps": 32,
       "software": 80,
       "organizations": 6,
@@ -43,7 +44,7 @@
       "research-methods": 3,
       "who-alignment": 1
     },
-    "relationships": 5280,
+    "relationships": 5292,
     "review_status": {
       "proposed": 14
     },
@@ -3329,6 +3330,126 @@
         "governance_principles": "AI in clinical work is optional and governed: it needs clinical validation, human oversight, model and version traceability, data-quality checks, post-deployment monitoring, incident reporting and a withdrawal path. Clinical access is not authorization for model training, secondary research or commercial analytics. [ai-governed-clinical-work]",
         "id": "OCC-AI-R004",
         "record_id": "requirements:OCC-AI-R004"
+      },
+      "status": "proposed",
+      "requirement_type": "normative"
+    },
+    {
+      "id": "requirements:OCC-LHR-R006",
+      "key": "OCC-LHR-R006",
+      "collection": "requirements",
+      "title": "OCC-LHR-R006",
+      "url": "requirements.html#OCC-LHR-R006",
+      "fields": {
+        "statement": "Individuals shall be able to view their own record through an accessible interface and request a portable, machine-readable export that preserves the record's content, versions and provenance.",
+        "rationale": "Access and portability are part of a trusted personal health record; an export that loses context is not a usable record.",
+        "why_occ_specific": "Generic exchange APIs do not establish a person's right to view and receive their own longitudinal record.",
+        "verification": "A person accesses their own record and requests an export; compare content, versions, provenance and declared limits with the source. Verify that another person or role is denied and that the export does not silently omit history.",
+        "block_id": "lhr",
+        "source": "occ data/who-dpi-h-adjudication.json#OCC-WHO-ADJ-01",
+        "status": "proposed",
+        "id": "OCC-LHR-R006",
+        "record_id": "requirements:OCC-LHR-R006"
+      },
+      "status": "proposed",
+      "requirement_type": "normative"
+    },
+    {
+      "id": "requirements:OCC-LHR-R007",
+      "key": "OCC-LHR-R007",
+      "collection": "requirements",
+      "title": "OCC-LHR-R007",
+      "url": "requirements.html#OCC-LHR-R007",
+      "fields": {
+        "statement": "The LHR shall detect and flag duplicate, conflicting or incomplete records and shall support authorized reconciliation decisions with an audit trail.",
+        "rationale": "Unresolved conflicting or incomplete data can cause unsafe care; reconciliation must preserve the correction and its reasons.",
+        "why_occ_specific": "Generic audit requirements do not define clinical data-quality reconciliation.",
+        "verification": "Submit synthetic duplicate, conflicting and incomplete records. Confirm flags, authorized resolution, preserved prior state, reasons and audit entries; confirm that unauthorized resolution is rejected.",
+        "block_id": "lhr",
+        "source": "occ data/who-dpi-h-adjudication.json#OCC-WHO-ADJ-02",
+        "status": "proposed",
+        "id": "OCC-LHR-R007",
+        "record_id": "requirements:OCC-LHR-R007"
+      },
+      "status": "proposed",
+      "requirement_type": "normative"
+    },
+    {
+      "id": "requirements:OCC-TERMINOLOGY-R004",
+      "key": "OCC-TERMINOLOGY-R004",
+      "collection": "requirements",
+      "title": "OCC-TERMINOLOGY-R004",
+      "url": "requirements.html#OCC-TERMINOLOGY-R004",
+      "fields": {
+        "statement": "Terminology services shall provide version-aware validation, concept lookup, value-set expansion, translation and query operations through documented APIs, and return explicit not-found, invalid and version-mismatch outcomes.",
+        "rationale": "Runtime terminology operations must preserve the requested terminology version and fail explicitly rather than invent a code.",
+        "why_occ_specific": "A licensing record alone does not specify the runtime terminology interface required by clinical systems.",
+        "verification": "Against synthetic fixtures, validate an active and an inactive code at pinned versions, look up concept details, expand a value set, translate a concept and query a code system. Verify explicit errors for invalid codes, unavailable versions and unsupported operations.",
+        "block_id": "terminology",
+        "source": "occ data/who-dpi-h-adjudication.json#OCC-WHO-ADJ-03",
+        "status": "proposed",
+        "id": "OCC-TERMINOLOGY-R004",
+        "record_id": "requirements:OCC-TERMINOLOGY-R004"
+      },
+      "status": "proposed",
+      "requirement_type": "normative"
+    },
+    {
+      "id": "requirements:OCC-TERMINOLOGY-R005",
+      "key": "OCC-TERMINOLOGY-R005",
+      "collection": "requirements",
+      "title": "OCC-TERMINOLOGY-R005",
+      "url": "requirements.html#OCC-TERMINOLOGY-R005",
+      "fields": {
+        "statement": "Terminology content shall be authored, reviewed, approved, published, deprecated and retired under a documented, role-based governance workflow that records its provenance and accountable stewards.",
+        "rationale": "Uncontrolled terminology change can alter clinical meaning; roles, reviews and lifecycle states must be visible.",
+        "why_occ_specific": "OCC terminology requirements did not yet define the publication workflow or stewardship roles.",
+        "verification": "Use synthetic terminology content to attempt each lifecycle transition. Confirm that only authorized roles can approve publication and retirement, that clinical and technical review are recorded and that the audit trail identifies the actor, change and version.",
+        "block_id": "terminology",
+        "source": "occ data/who-dpi-h-adjudication.json#OCC-WHO-ADJ-04",
+        "status": "proposed",
+        "id": "OCC-TERMINOLOGY-R005",
+        "record_id": "requirements:OCC-TERMINOLOGY-R005"
+      },
+      "status": "proposed",
+      "requirement_type": "normative"
+    },
+    {
+      "id": "requirements:OCC-MODELS-R002",
+      "key": "OCC-MODELS-R002",
+      "collection": "requirements",
+      "title": "OCC-MODELS-R002",
+      "url": "requirements.html#OCC-MODELS-R002",
+      "fields": {
+        "statement": "A model repository shall provide governed, versioned releases through searchable, machine-readable APIs and make validation artefacts or a validation service available for those releases.",
+        "rationale": "Models are only reusable if implementers can find the right version and test against it.",
+        "why_occ_specific": "Clinical model governance does not by itself provide accessible releases, machine-readable access or validation support.",
+        "verification": "Retrieve a pinned model release and its dependencies through the API; resolve search by version and status; validate a conforming and a non-conforming synthetic instance against all required constraints.",
+        "block_id": "models",
+        "source": "occ data/who-dpi-h-adjudication.json#OCC-WHO-ADJ-05",
+        "status": "proposed",
+        "id": "OCC-MODELS-R002",
+        "record_id": "requirements:OCC-MODELS-R002"
+      },
+      "status": "proposed",
+      "requirement_type": "normative"
+    },
+    {
+      "id": "requirements:OCC-MODELS-R003",
+      "key": "OCC-MODELS-R003",
+      "collection": "requirements",
+      "title": "OCC-MODELS-R003",
+      "url": "requirements.html#OCC-MODELS-R003",
+      "fields": {
+        "statement": "Before changing a model or terminology binding, the model repository shall record dependencies, identify affected models and data elements and notify affected owners for review.",
+        "rationale": "A change to a model or value-set binding can invalidate downstream models and clinical guidance.",
+        "why_occ_specific": "Generic change control does not identify the dependency chain between models, terminology bindings and computable guidance.",
+        "verification": "Create a synthetic dependency chain from a model to a value set and a downstream guideline; propose a change and confirm that the report lists all affected artefacts, notifies their owners and blocks closure until review is recorded.",
+        "block_id": "models",
+        "source": "occ data/who-dpi-h-adjudication.json#OCC-WHO-ADJ-06",
+        "status": "proposed",
+        "id": "OCC-MODELS-R003",
+        "record_id": "requirements:OCC-MODELS-R003"
       },
       "status": "proposed",
       "requirement_type": "normative"
@@ -10569,6 +10690,7 @@
         "components": "Client Registry (3.5.3.1, Foundational shared data layer): Authoritative identity and demographic record for people receiving care. OCC's patient identity and client registry block covers unique identity, matching, corrections and duplicate resolution. Identifier authority still needs separate review; this is a candidate mapping, not equivalence.; Health Facility Registry (3.5.3.1, Foundational shared data layer): Authoritative register of facilities, services and locations. OCC's combined facility and workforce registry block includes the facility authority, identifiers and locations. Facility status, hierarchy and historical identifiers need requirement-level review.; Health Workforce Registry (3.5.3.1, Foundational shared data layer): Register of practitioners, credentials and active care relationships. The same OCC block includes distinct workforce responsibilities. Employment, licensure, credentials, clinical privileges and payroll need separate authorities and tests.; Product Registry (3.5.3.1, Foundational shared data layer): Register of regulated products, identifiers and supply information. OCC's products, suppliers and supply chain block covers product identity, recalls and traceability. Product identity remains distinct from supplier status.; Lifelong Health Record (3.5.3.1, Foundational shared data layer): Longitudinal, person-centred clinical record. In OCC this is the required openEHR foundation. OCC's lifelong health record block is the closest match. OCC specializes the WHO outcome with an openEHR representation and versioned corrections; WHO leaves centralized, federated and hybrid implementation open.; Terminology Service (3.5.3.1, Foundational shared data layer): Distribute and bind clinical terminology and code systems. OCC's terminology services block is a candidate for the terminology service capability. WHO's national semantic-governance role, content rights, lifecycle and change management need separate review.; Logical Information Model Repository (3.5.3.1, Foundational shared data layer): Govern reusable clinical models, archetypes and implementation guides. OCC's clinical knowledge and models block covers reusable archetypes, templates, terminology bindings and guidelines. WHO's LIMR focuses on logical information models; the overlap needs requirement-level review.; Computable Decision Support Engine (3.5.3.2, Business services layer): Evaluate computable clinical guidance against patient information. OCC's care coordination and decision support block covers computable guidance, task planning and clinical sign-off. Guideline provenance, override and safety need separate tests.; Supplier Registry (3.5.3.2, Business services layer): Register of suppliers, contracts and stewardship obligations. OCC's shared products block also contains supplier identity and regulatory status. Supplier suspension is distinct from product identity and historical contracts.; Benefits Package Registry (3.5.3.2, Business services layer): Define and administer covered benefits and entitlements. OCC's health benefits and financing block covers benefit policy and entitlement. Claims processing, appeal, reconciliation and payment need separate evidence.; Health Management Information System (3.5.3.2, Business services layer): Aggregate service, programme and system performance information. OCC's public health and secondary use block covers aggregate reporting, indicators and small-cell suppression. WHO's HMIS is a specifically aggregate-reporting capability.; Public Health Surveillance Platform (3.5.3.2, Business services layer): Detect, investigate and respond to public-health signals. The same OCC block also covers public health surveillance. Detection, investigation, escalation and closure need separate authority and evidence from aggregate reporting.",
         "appendix_c_review": "lifelong-health-record: One or more governed repositories, centralized, federated, hybrid or virtual, maintain a longitudinal, person-centered record in computable, standards-based form. The capability is defined by its outcomes, not by an implementation model. Reviewer status: not-reviewed; terminology-service: A governed, publicly accessible national service for standard and local code systems, value sets and concept maps. It exposes standards-based validation, expansion, lookup and translation, and governs terminology lifecycle and change. Reviewer status: not-reviewed; logical-information-model-repository: A governed, publicly accessible repository for computable clinical and administrative logical information models: their structure, constraints, cardinality and terminology bindings, independent of implementation technology. It may also hold computable guideline content. Reviewer status: not-reviewed",
         "functional_requirement_review": "63 proposed requirement-level comparisons for Lifelong Health Record, Terminology Service and Logical Information Model Repository; all remain not-reviewed. Many rows are unmapped to an OCC requirement.",
+        "coverage_decisions": "OCC-WHO-ADJ-01: Individual access and portability — proposed decision; proposed requirement OCC-LHR-R006; OCC-WHO-ADJ-02: Data quality and reconciliation — proposed decision; proposed requirement OCC-LHR-R007; OCC-WHO-ADJ-03: Runtime terminology operations — proposed decision; proposed requirement OCC-TERMINOLOGY-R004; OCC-WHO-ADJ-04: Terminology authoring and publication governance — proposed decision; proposed requirement OCC-TERMINOLOGY-R005; OCC-WHO-ADJ-05: Model repository access, releases and validation — proposed decision; proposed requirement OCC-MODELS-R002; OCC-WHO-ADJ-06: Model dependency, change and notification — proposed decision; proposed requirement OCC-MODELS-R003",
         "independence": "OCC is independent. No WHO or ITU endorsement, product certification or deployment outcome is claimed.",
         "federation": "WHO allows centralized, federated, hybrid and virtual arrangements for the longitudinal record. OCC favors federation, with local authority and bounded permissions.",
         "limitations": "Dated source observations, OCC paraphrases and proposed tests only. No component-level test has been executed. The PDF and online folio editions are separate; the online edition is not verified.",
@@ -19808,6 +19930,46 @@
       "requirement_type": "normative"
     },
     {
+      "id": "requirements:OCC-LHR-R006",
+      "key": "OCC-LHR-R006",
+      "collection": "requirements",
+      "title": "OCC-LHR-R006",
+      "url": "requirements.html#OCC-LHR-R006",
+      "fields": {
+        "statement": "Individuals shall be able to view their own record through an accessible interface and request a portable, machine-readable export that preserves the record's content, versions and provenance.",
+        "rationale": "Access and portability are part of a trusted personal health record; an export that loses context is not a usable record.",
+        "why_occ_specific": "Generic exchange APIs do not establish a person's right to view and receive their own longitudinal record.",
+        "verification": "A person accesses their own record and requests an export; compare content, versions, provenance and declared limits with the source. Verify that another person or role is denied and that the export does not silently omit history.",
+        "block_id": "lhr",
+        "source": "occ data/who-dpi-h-adjudication.json#OCC-WHO-ADJ-01",
+        "status": "proposed",
+        "id": "OCC-LHR-R006",
+        "record_id": "requirements:OCC-LHR-R006"
+      },
+      "status": "proposed",
+      "requirement_type": "normative"
+    },
+    {
+      "id": "requirements:OCC-LHR-R007",
+      "key": "OCC-LHR-R007",
+      "collection": "requirements",
+      "title": "OCC-LHR-R007",
+      "url": "requirements.html#OCC-LHR-R007",
+      "fields": {
+        "statement": "The LHR shall detect and flag duplicate, conflicting or incomplete records and shall support authorized reconciliation decisions with an audit trail.",
+        "rationale": "Unresolved conflicting or incomplete data can cause unsafe care; reconciliation must preserve the correction and its reasons.",
+        "why_occ_specific": "Generic audit requirements do not define clinical data-quality reconciliation.",
+        "verification": "Submit synthetic duplicate, conflicting and incomplete records. Confirm flags, authorized resolution, preserved prior state, reasons and audit entries; confirm that unauthorized resolution is rejected.",
+        "block_id": "lhr",
+        "source": "occ data/who-dpi-h-adjudication.json#OCC-WHO-ADJ-02",
+        "status": "proposed",
+        "id": "OCC-LHR-R007",
+        "record_id": "requirements:OCC-LHR-R007"
+      },
+      "status": "proposed",
+      "requirement_type": "normative"
+    },
+    {
       "id": "requirements:OCC-MAPPING-R001",
       "key": "OCC-MAPPING-R001",
       "collection": "requirements",
@@ -19863,6 +20025,46 @@
         "status": "proposed",
         "id": "OCC-MODELS-R001",
         "record_id": "requirements:OCC-MODELS-R001"
+      },
+      "status": "proposed",
+      "requirement_type": "normative"
+    },
+    {
+      "id": "requirements:OCC-MODELS-R002",
+      "key": "OCC-MODELS-R002",
+      "collection": "requirements",
+      "title": "OCC-MODELS-R002",
+      "url": "requirements.html#OCC-MODELS-R002",
+      "fields": {
+        "statement": "A model repository shall provide governed, versioned releases through searchable, machine-readable APIs and make validation artefacts or a validation service available for those releases.",
+        "rationale": "Models are only reusable if implementers can find the right version and test against it.",
+        "why_occ_specific": "Clinical model governance does not by itself provide accessible releases, machine-readable access or validation support.",
+        "verification": "Retrieve a pinned model release and its dependencies through the API; resolve search by version and status; validate a conforming and a non-conforming synthetic instance against all required constraints.",
+        "block_id": "models",
+        "source": "occ data/who-dpi-h-adjudication.json#OCC-WHO-ADJ-05",
+        "status": "proposed",
+        "id": "OCC-MODELS-R002",
+        "record_id": "requirements:OCC-MODELS-R002"
+      },
+      "status": "proposed",
+      "requirement_type": "normative"
+    },
+    {
+      "id": "requirements:OCC-MODELS-R003",
+      "key": "OCC-MODELS-R003",
+      "collection": "requirements",
+      "title": "OCC-MODELS-R003",
+      "url": "requirements.html#OCC-MODELS-R003",
+      "fields": {
+        "statement": "Before changing a model or terminology binding, the model repository shall record dependencies, identify affected models and data elements and notify affected owners for review.",
+        "rationale": "A change to a model or value-set binding can invalidate downstream models and clinical guidance.",
+        "why_occ_specific": "Generic change control does not identify the dependency chain between models, terminology bindings and computable guidance.",
+        "verification": "Create a synthetic dependency chain from a model to a value set and a downstream guideline; propose a change and confirm that the report lists all affected artefacts, notifies their owners and blocks closure until review is recorded.",
+        "block_id": "models",
+        "source": "occ data/who-dpi-h-adjudication.json#OCC-WHO-ADJ-06",
+        "status": "proposed",
+        "id": "OCC-MODELS-R003",
+        "record_id": "requirements:OCC-MODELS-R003"
       },
       "status": "proposed",
       "requirement_type": "normative"
@@ -20354,6 +20556,46 @@
         "status": "proposed",
         "id": "OCC-TERMINOLOGY-R003",
         "record_id": "requirements:OCC-TERMINOLOGY-R003"
+      },
+      "status": "proposed",
+      "requirement_type": "normative"
+    },
+    {
+      "id": "requirements:OCC-TERMINOLOGY-R004",
+      "key": "OCC-TERMINOLOGY-R004",
+      "collection": "requirements",
+      "title": "OCC-TERMINOLOGY-R004",
+      "url": "requirements.html#OCC-TERMINOLOGY-R004",
+      "fields": {
+        "statement": "Terminology services shall provide version-aware validation, concept lookup, value-set expansion, translation and query operations through documented APIs, and return explicit not-found, invalid and version-mismatch outcomes.",
+        "rationale": "Runtime terminology operations must preserve the requested terminology version and fail explicitly rather than invent a code.",
+        "why_occ_specific": "A licensing record alone does not specify the runtime terminology interface required by clinical systems.",
+        "verification": "Against synthetic fixtures, validate an active and an inactive code at pinned versions, look up concept details, expand a value set, translate a concept and query a code system. Verify explicit errors for invalid codes, unavailable versions and unsupported operations.",
+        "block_id": "terminology",
+        "source": "occ data/who-dpi-h-adjudication.json#OCC-WHO-ADJ-03",
+        "status": "proposed",
+        "id": "OCC-TERMINOLOGY-R004",
+        "record_id": "requirements:OCC-TERMINOLOGY-R004"
+      },
+      "status": "proposed",
+      "requirement_type": "normative"
+    },
+    {
+      "id": "requirements:OCC-TERMINOLOGY-R005",
+      "key": "OCC-TERMINOLOGY-R005",
+      "collection": "requirements",
+      "title": "OCC-TERMINOLOGY-R005",
+      "url": "requirements.html#OCC-TERMINOLOGY-R005",
+      "fields": {
+        "statement": "Terminology content shall be authored, reviewed, approved, published, deprecated and retired under a documented, role-based governance workflow that records its provenance and accountable stewards.",
+        "rationale": "Uncontrolled terminology change can alter clinical meaning; roles, reviews and lifecycle states must be visible.",
+        "why_occ_specific": "OCC terminology requirements did not yet define the publication workflow or stewardship roles.",
+        "verification": "Use synthetic terminology content to attempt each lifecycle transition. Confirm that only authorized roles can approve publication and retirement, that clinical and technical review are recorded and that the audit trail identifies the actor, change and version.",
+        "block_id": "terminology",
+        "source": "occ data/who-dpi-h-adjudication.json#OCC-WHO-ADJ-04",
+        "status": "proposed",
+        "id": "OCC-TERMINOLOGY-R005",
+        "record_id": "requirements:OCC-TERMINOLOGY-R005"
       },
       "status": "proposed",
       "requirement_type": "normative"
@@ -26232,6 +26474,7 @@
         "components": "Client Registry (3.5.3.1, Foundational shared data layer): Authoritative identity and demographic record for people receiving care. OCC's patient identity and client registry block covers unique identity, matching, corrections and duplicate resolution. Identifier authority still needs separate review; this is a candidate mapping, not equivalence.; Health Facility Registry (3.5.3.1, Foundational shared data layer): Authoritative register of facilities, services and locations. OCC's combined facility and workforce registry block includes the facility authority, identifiers and locations. Facility status, hierarchy and historical identifiers need requirement-level review.; Health Workforce Registry (3.5.3.1, Foundational shared data layer): Register of practitioners, credentials and active care relationships. The same OCC block includes distinct workforce responsibilities. Employment, licensure, credentials, clinical privileges and payroll need separate authorities and tests.; Product Registry (3.5.3.1, Foundational shared data layer): Register of regulated products, identifiers and supply information. OCC's products, suppliers and supply chain block covers product identity, recalls and traceability. Product identity remains distinct from supplier status.; Lifelong Health Record (3.5.3.1, Foundational shared data layer): Longitudinal, person-centred clinical record. In OCC this is the required openEHR foundation. OCC's lifelong health record block is the closest match. OCC specializes the WHO outcome with an openEHR representation and versioned corrections; WHO leaves centralized, federated and hybrid implementation open.; Terminology Service (3.5.3.1, Foundational shared data layer): Distribute and bind clinical terminology and code systems. OCC's terminology services block is a candidate for the terminology service capability. WHO's national semantic-governance role, content rights, lifecycle and change management need separate review.; Logical Information Model Repository (3.5.3.1, Foundational shared data layer): Govern reusable clinical models, archetypes and implementation guides. OCC's clinical knowledge and models block covers reusable archetypes, templates, terminology bindings and guidelines. WHO's LIMR focuses on logical information models; the overlap needs requirement-level review.; Computable Decision Support Engine (3.5.3.2, Business services layer): Evaluate computable clinical guidance against patient information. OCC's care coordination and decision support block covers computable guidance, task planning and clinical sign-off. Guideline provenance, override and safety need separate tests.; Supplier Registry (3.5.3.2, Business services layer): Register of suppliers, contracts and stewardship obligations. OCC's shared products block also contains supplier identity and regulatory status. Supplier suspension is distinct from product identity and historical contracts.; Benefits Package Registry (3.5.3.2, Business services layer): Define and administer covered benefits and entitlements. OCC's health benefits and financing block covers benefit policy and entitlement. Claims processing, appeal, reconciliation and payment need separate evidence.; Health Management Information System (3.5.3.2, Business services layer): Aggregate service, programme and system performance information. OCC's public health and secondary use block covers aggregate reporting, indicators and small-cell suppression. WHO's HMIS is a specifically aggregate-reporting capability.; Public Health Surveillance Platform (3.5.3.2, Business services layer): Detect, investigate and respond to public-health signals. The same OCC block also covers public health surveillance. Detection, investigation, escalation and closure need separate authority and evidence from aggregate reporting.",
         "appendix_c_review": "lifelong-health-record: One or more governed repositories, centralized, federated, hybrid or virtual, maintain a longitudinal, person-centered record in computable, standards-based form. The capability is defined by its outcomes, not by an implementation model. Reviewer status: not-reviewed; terminology-service: A governed, publicly accessible national service for standard and local code systems, value sets and concept maps. It exposes standards-based validation, expansion, lookup and translation, and governs terminology lifecycle and change. Reviewer status: not-reviewed; logical-information-model-repository: A governed, publicly accessible repository for computable clinical and administrative logical information models: their structure, constraints, cardinality and terminology bindings, independent of implementation technology. It may also hold computable guideline content. Reviewer status: not-reviewed",
         "functional_requirement_review": "63 proposed requirement-level comparisons for Lifelong Health Record, Terminology Service and Logical Information Model Repository; all remain not-reviewed. Many rows are unmapped to an OCC requirement.",
+        "coverage_decisions": "OCC-WHO-ADJ-01: Individual access and portability — proposed decision; proposed requirement OCC-LHR-R006; OCC-WHO-ADJ-02: Data quality and reconciliation — proposed decision; proposed requirement OCC-LHR-R007; OCC-WHO-ADJ-03: Runtime terminology operations — proposed decision; proposed requirement OCC-TERMINOLOGY-R004; OCC-WHO-ADJ-04: Terminology authoring and publication governance — proposed decision; proposed requirement OCC-TERMINOLOGY-R005; OCC-WHO-ADJ-05: Model repository access, releases and validation — proposed decision; proposed requirement OCC-MODELS-R002; OCC-WHO-ADJ-06: Model dependency, change and notification — proposed decision; proposed requirement OCC-MODELS-R003",
         "independence": "OCC is independent. No WHO or ITU endorsement, product certification or deployment outcome is claimed.",
         "federation": "WHO allows centralized, federated, hybrid and virtual arrangements for the longitudinal record. OCC favors federation, with local authority and bounded permissions.",
         "limitations": "Dated source observations, OCC paraphrases and proposed tests only. No component-level test has been executed. The PDF and online folio editions are separate; the online edition is not verified.",
@@ -27691,6 +27934,18 @@
     },
     {
       "from": "blocks:lhr",
+      "to": "requirements:OCC-LHR-R006",
+      "type": "block.has_requirement",
+      "basis": "explicit"
+    },
+    {
+      "from": "blocks:lhr",
+      "to": "requirements:OCC-LHR-R007",
+      "type": "block.has_requirement",
+      "basis": "explicit"
+    },
+    {
+      "from": "blocks:lhr",
       "to": "requirements:OCC-PATIENT-R004",
       "type": "block.has_requirement",
       "basis": "explicit"
@@ -28219,6 +28474,18 @@
     },
     {
       "from": "blocks:models",
+      "to": "requirements:OCC-MODELS-R002",
+      "type": "block.has_requirement",
+      "basis": "explicit"
+    },
+    {
+      "from": "blocks:models",
+      "to": "requirements:OCC-MODELS-R003",
+      "type": "block.has_requirement",
+      "basis": "explicit"
+    },
+    {
+      "from": "blocks:models",
       "to": "software:archie",
       "type": "block.has_software",
       "basis": "explicit"
@@ -28664,6 +28931,18 @@
     {
       "from": "blocks:terminology",
       "to": "requirements:OCC-TERMINOLOGY-R003",
+      "type": "block.has_requirement",
+      "basis": "explicit"
+    },
+    {
+      "from": "blocks:terminology",
+      "to": "requirements:OCC-TERMINOLOGY-R004",
+      "type": "block.has_requirement",
+      "basis": "explicit"
+    },
+    {
+      "from": "blocks:terminology",
+      "to": "requirements:OCC-TERMINOLOGY-R005",
       "type": "block.has_requirement",
       "basis": "explicit"
     },
@@ -41582,6 +41861,18 @@
       "basis": "explicit"
     },
     {
+      "from": "requirements:OCC-LHR-R006",
+      "to": "blocks:lhr",
+      "type": "requirement.for_block",
+      "basis": "explicit"
+    },
+    {
+      "from": "requirements:OCC-LHR-R007",
+      "to": "blocks:lhr",
+      "type": "requirement.for_block",
+      "basis": "explicit"
+    },
+    {
       "from": "requirements:OCC-MAPPING-R001",
       "to": "blocks:mapping",
       "type": "requirement.for_block",
@@ -41637,6 +41928,18 @@
     },
     {
       "from": "requirements:OCC-MODELS-R001",
+      "to": "blocks:models",
+      "type": "requirement.for_block",
+      "basis": "explicit"
+    },
+    {
+      "from": "requirements:OCC-MODELS-R002",
+      "to": "blocks:models",
+      "type": "requirement.for_block",
+      "basis": "explicit"
+    },
+    {
+      "from": "requirements:OCC-MODELS-R003",
       "to": "blocks:models",
       "type": "requirement.for_block",
       "basis": "explicit"
@@ -42161,6 +42464,18 @@
       "from": "requirements:OCC-TERMINOLOGY-R003",
       "to": "research-agenda:OCC-RQ-A04",
       "type": "requirement.researched_by_agenda",
+      "basis": "explicit"
+    },
+    {
+      "from": "requirements:OCC-TERMINOLOGY-R004",
+      "to": "blocks:terminology",
+      "type": "requirement.for_block",
+      "basis": "explicit"
+    },
+    {
+      "from": "requirements:OCC-TERMINOLOGY-R005",
+      "to": "blocks:terminology",
+      "type": "requirement.for_block",
       "basis": "explicit"
     },
     {

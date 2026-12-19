@@ -7,7 +7,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / 'tools'))
-from who_dpi_h import validate_alignment  # noqa: E402
+from who_dpi_h import validate_adjudication, validate_alignment  # noqa: E402
 
 
 def _load(name):
@@ -21,6 +21,7 @@ class WhoDpiHValidation(unittest.TestCase):
         cls.goals = _load('who-dpi-h-goals.json')
         cls.review = _load('who-dpi-h-review.json')
         cls.sources = _load('who-dpi-h-sources.json')
+        cls.adjudication = _load('who-dpi-h-adjudication.json')
         cls.blocks = _load('blocks.json')
         cls.requirements = _load('requirements.json')['items']
         cls.journey_ids = {j['id'] for j in _load('journeys.json')['items']}
@@ -150,6 +151,38 @@ class WhoDpiHValidation(unittest.TestCase):
         self.assertTrue(any('functional requirement rows are stale' in e for e in errors))
 
 
+    def test_coverage_decisions_are_proposed_and_link_unmapped_rows(self):
+        decisions = self.adjudication['decisions']
+        self.assertEqual(len(decisions), 6)
+        self.assertTrue(all(d['state'] == 'proposed' for d in decisions))
+        self.assertTrue(all(d['reviewer'] is None and d['decided_on'] is None for d in decisions))
+        linked = [rid for d in decisions for rid in d['requirement_review_ids']]
+        self.assertEqual(len(linked), 15)
+        self.assertEqual(len(set(linked)), 15)
+        rows = {r['id']: r for r in self.review['functional_requirement_reviews']}
+        for d in decisions:
+            for rid in d['requirement_review_ids']:
+                self.assertEqual(rows[rid]['relationship'], 'unmapped')
+                self.assertEqual(rows[rid]['adjudication_id'], d['id'])
+            self.assertIn(d['proposed_requirement_id'], {r['id'] for r in self.requirements})
+        errors = validate_adjudication(self.adjudication, self.review, self.requirements,
+                                       self.components, self.catalogue)
+        self.assertEqual(errors, [])
+
+    def test_accepted_decision_needs_reviewer_and_date(self):
+        adjudication = copy.deepcopy(self.adjudication)
+        adjudication['decisions'][0]['state'] = 'accepted'
+        errors = validate_adjudication(adjudication, self.review, self.requirements, self.components)
+        self.assertTrue(any('decided state needs reviewer' in e for e in errors))
+
+    def test_stale_adjudication_export_is_rejected(self):
+        catalogue = copy.deepcopy(self.catalogue)
+        catalogue['who_adjudication']['decisions'] = catalogue['who_adjudication']['decisions'][:-1]
+        errors = validate_adjudication(self.adjudication, self.review, self.requirements,
+                                       self.components, catalogue)
+        self.assertTrue(any('who_adjudication is stale' in e for e in errors))
+
+
 class WhoDpiHPage(unittest.TestCase):
     def test_generated_page_has_required_anchors_and_sections(self):
         page = (ROOT / 'who-dpi-h.html').read_text()
@@ -162,6 +195,8 @@ class WhoDpiHPage(unittest.TestCase):
         self.assertEqual(page.count('class="card" id="who-'), 12)
         self.assertIn('who-dpi-h-alignment.svg', page)
         self.assertIn('BreadcrumbList', page)
+        self.assertIn('id="coverage-decisions"', page)
+        self.assertEqual(page.count('id="adjudication-OCC-WHO-ADJ-'), 6)
         self.assertIn('WHO/ITU', page)
         self.assertNotIn('WHO endorsement is claimed', page)
 

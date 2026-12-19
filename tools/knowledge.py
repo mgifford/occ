@@ -398,6 +398,8 @@ def build_documents():
         s.get('title', '') + ' ' + (s.get('publisher', '')) + ' ' + (s.get('edition') or 'edition not verified')
         for s in who_sources.get('sources', []))
     fr_rows = who_review.get('functional_requirement_reviews', [])
+    who_adjudication = load('who-dpi-h-adjudication.json')
+    adj_text = '; '.join(d['id'] + ': ' + d['theme'] + ' — ' + d['state'] + ' decision; proposed requirement ' + (d.get('proposed_requirement_id') or 'none') for d in who_adjudication.get('decisions', []))
     fr_text = f"{len(fr_rows)} proposed requirement-level comparisons for Lifelong Health Record, Terminology Service and Logical Information Model Repository; all remain not-reviewed. Many rows are unmapped to an OCC requirement." if fr_rows else ''
     docs.append(doc('who-alignment', 'overview', 'WHO DPI-H alignment: from reference architecture to implementation', {
         'summary': 'How Open Care Commons interprets the WHO and ITU DPI-H Draft V1.0: seven health goals, twelve candidate component mappings, implementation choices, federation, governance, accessibility, assurance, migration and the open Appendix C review.',
@@ -411,6 +413,7 @@ def build_documents():
         'components': components_text,
         'appendix_c_review': review_text,
         'functional_requirement_review': fr_text,
+        'coverage_decisions': adj_text,
         'independence': 'OCC is independent. No WHO or ITU endorsement, product certification or deployment outcome is claimed.',
         'federation': 'WHO allows centralized, federated, hybrid and virtual arrangements for the longitudinal record. OCC favors federation, with local authority and bounded permissions.',
         'limitations': 'Dated source observations, OCC paraphrases and proposed tests only. No component-level test has been executed. The PDF and online folio editions are separate; the online edition is not verified.'
@@ -762,7 +765,7 @@ def build_knowledge():
                            'data/requirements.json', 'data/gaps.json', 'data/software.json',
                            'data/software-health.json', 'data/dpg-status.json', 'data/ohs-status.json',
                            'data/assessments.json', 'data/vocabulary.json', 'data/transitions.json',
-                           'data/governance.json', 'data/research-programme.json', 'data/organizations.json', 'data/who-dpi-h.json', 'data/who-dpi-h-goals.json', 'data/who-dpi-h-review.json', 'data/who-dpi-h-sources.json'],
+                           'data/governance.json', 'data/research-programme.json', 'data/organizations.json', 'data/who-dpi-h.json', 'data/who-dpi-h-goals.json', 'data/who-dpi-h-review.json', 'data/who-dpi-h-sources.json', 'data/who-dpi-h-adjudication.json'],
         'counts': counts,
         'relationships': len(edges),
         'review_status': review,
@@ -820,6 +823,7 @@ def build_knowledge():
     who_goals = load('who-dpi-h-goals.json')
     who_review = load('who-dpi-h-review.json')
     who_sources = load('who-dpi-h-sources.json')
+    who_adjudication = load('who-dpi-h-adjudication.json')
     (API / 'who-dpi-h.json').write_text(json.dumps({
         'schema_version': SCHEMA, 'snapshot': manifest['snapshot'],
         'collection': 'who-dpi-h',
@@ -828,6 +832,7 @@ def build_knowledge():
         'components': who_components,
         'goals': who_goals,
         'appendix_c_review': who_review,
+        'adjudication': who_adjudication,
         'sources': who_sources,
     }, indent=2, ensure_ascii=False) + '\n')
     technical_path = DATA / 'software-technical.json'

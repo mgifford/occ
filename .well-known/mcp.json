@@ -120,7 +120,7 @@
     {
       "name": "get_who_dpi_h",
       "title": "Get WHO/ITU DPI-H alignment",
-      "description": "Get OCC’s provisional alignment with WHO/ITU DPI-H Draft V1.0. With no id, return seven goal summaries, twelve component summaries, review status and sources. With id, return one local goal (G1-G7), component id, Appendix C review id, functional-requirement review id or source id. Includes dates, limitations and stable ids; no WHO endorsement or conformance claim."
+      "description": "Get OCC’s provisional alignment with WHO/ITU DPI-H Draft V1.0. With no id, return seven goal summaries, twelve component summaries, review status and sources. With id, return one local goal (G1-G7), component id, Appendix C review id, functional-requirement review id, coverage-decision id or source id. Includes dates, limitations and stable ids; no WHO endorsement or conformance claim."
     },
     {
       "name": "get_collection_status",

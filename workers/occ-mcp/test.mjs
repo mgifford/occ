@@ -70,9 +70,11 @@ if (!governance.json.result.structuredContent?.record?.statement) throw new Erro
 const governanceIndex = await rpc({ jsonrpc: '2.0', id: 19, method: 'tools/call', params: { name: 'get_governance', arguments: {} } }, session);
 if (!governanceIndex.json.result.structuredContent?.standards?.length) throw new Error('get_governance index failed');
 const whoIndex = await rpc({ jsonrpc: '2.0', id: 23, method: 'tools/call', params: { name: 'get_who_dpi_h', arguments: {} } }, session);
-if (whoIndex.json.result.structuredContent?.counts?.goals !== 7 || whoIndex.json.result.structuredContent?.counts?.components !== 12) throw new Error('get_who_dpi_h index failed');
+if (whoIndex.json.result.structuredContent?.counts?.goals !== 7 || whoIndex.json.result.structuredContent?.counts?.components !== 12 || whoIndex.json.result.structuredContent?.counts?.coverage_decisions !== 6) throw new Error('get_who_dpi_h index failed');
 const whoGoal = await rpc({ jsonrpc: '2.0', id: 24, method: 'tools/call', params: { name: 'get_who_dpi_h', arguments: { id: 'G1' } } }, session);
 if (whoGoal.json.result.structuredContent?.type !== 'goal') throw new Error('get_who_dpi_h goal failed');
+const whoDecision = await rpc({ jsonrpc: '2.0', id: 25, method: 'tools/call', params: { name: 'get_who_dpi_h', arguments: { id: 'OCC-WHO-ADJ-01' } } }, session);
+if (whoDecision.json.result.structuredContent?.type !== 'coverage-decision') throw new Error('get_who_dpi_h decision failed');
 const agenda = await rpc({ jsonrpc: '2.0', id: 20, method: 'tools/call', params: { name: 'get_research', arguments: { id: 'OCC-RQ-P01' } } }, session);
 if (!agenda.json.result.structuredContent?.question) throw new Error('get_research agenda failed');
 const publication = await rpc({ jsonrpc: '2.0', id: 21, method: 'tools/call', params: { name: 'get_research', arguments: { id: 'OCC-WP-03' } } }, session);

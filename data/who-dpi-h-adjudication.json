@@ -1,0 +1,214 @@
+{
+  "schema_version": "1.0.0",
+  "status": "draft",
+  "source_edition": "WHO/ITU DPI-H Draft V1.0",
+  "started_on": "2026-12-19",
+  "note": "First batch of proposed OCC coverage decisions for Appendix C requirement rows that were unmapped in the first pass. These are analyst proposals, not reviewer-approved decisions: state is proposed, reviewer and decided_on are null, and no evidence is claimed. The linked new OCC requirement texts are also status proposed. A named reviewer must set state to accepted, rejected or corrected and record reviewer, date, rationale and evidence. Other unmapped rows remain unresolved.",
+  "decision_states": [
+    "proposed",
+    "accepted",
+    "rejected",
+    "corrected",
+    "deferred"
+  ],
+  "outcome_types": [
+    "add-requirement",
+    "extend-requirement",
+    "out-of-scope",
+    "defer",
+    "confirm-existing"
+  ],
+  "decisions": [
+    {
+      "id": "OCC-WHO-ADJ-01",
+      "theme": "Individual access and portability",
+      "priority": "high",
+      "requirement_review_ids": [
+        "OCC-WHO-AC-LHR-FR15"
+      ],
+      "state": "proposed",
+      "outcome": "add-requirement",
+      "proposed_requirement_id": "OCC-LHR-R006",
+      "rationale": "WHO requires individual access and machine-readable portability. The first-pass register found no existing OCC requirement for this; patient result display and correction requirements do not cover it.",
+      "test_proposal": {
+        "method": "Using a synthetic longitudinal record with versions and corrections, let the person view it through the accessible interface and request a machine-readable export. Compare exported content, identifiers, versions, provenance and declared limits with the source; repeat as an unauthorized user or role.",
+        "acceptance_criteria": [
+          "The person can view their own record and request a machine-readable export through an accessible route.",
+          "The export preserves required content, identifiers, versions and provenance; any omitted or transformed field is declared.",
+          "An unauthorized user cannot view or export the record through the same path."
+        ],
+        "negative_cases": [
+          "Request an export as another person and expect an explicit denial.",
+          "Omit a prior version and require validation or export to fail visibly.",
+          "Reject an export claimed as portable that silently loses corrections."
+        ]
+      },
+      "owner": null,
+      "reviewer": null,
+      "decided_on": null,
+      "evidence": [],
+      "next_step": "Assign a named reviewer; confirm or reject the proposed OCC-LHR-R006 text and then create the synthetic acceptance test."
+    },
+    {
+      "id": "OCC-WHO-ADJ-02",
+      "theme": "Data quality and reconciliation",
+      "priority": "high",
+      "requirement_review_ids": [
+        "OCC-WHO-AC-LHR-FR04"
+      ],
+      "state": "proposed",
+      "outcome": "add-requirement",
+      "proposed_requirement_id": "OCC-LHR-R007",
+      "rationale": "WHO requires detection and flagging of duplicate, conflicting or incomplete records, with audited reconciliation. OCC-LHR-R005 preserves identity-reconciliation provenance but does not define this data-quality workflow.",
+      "test_proposal": {
+        "method": "Submit synthetic duplicate, conflicting and incomplete records. Confirm they are flagged; attempt an authorized resolution and confirm that both original values, the decision, reason, actor and resulting state are retained. Repeat without authorization.",
+        "acceptance_criteria": [
+          "Duplicates, conflicts and incomplete records are flagged with an explicit reason and linked evidence.",
+          "Authorized reconciliation records the decision, actor, time and both the prior and current state.",
+          "An unauthorized or rejected reconciliation leaves source records unchanged and auditable."
+        ],
+        "negative_cases": [
+          "A conflict is silently overwritten: fail.",
+          "A resolution without authority succeeds: fail.",
+          "A reconciliation has no audit entry: fail."
+        ]
+      },
+      "owner": null,
+      "reviewer": null,
+      "decided_on": null,
+      "evidence": [],
+      "next_step": "Assign a named reviewer; confirm or reject the proposed OCC-LHR-R007 text and then create the synthetic acceptance test."
+    },
+    {
+      "id": "OCC-WHO-ADJ-03",
+      "theme": "Runtime terminology operations",
+      "priority": "high",
+      "requirement_review_ids": [
+        "OCC-WHO-AC-TS-FR11",
+        "OCC-WHO-AC-TS-FR12",
+        "OCC-WHO-AC-TS-FR13",
+        "OCC-WHO-AC-TS-FR14",
+        "OCC-WHO-AC-TS-FR15",
+        "OCC-WHO-AC-TS-FR16"
+      ],
+      "state": "proposed",
+      "outcome": "add-requirement",
+      "proposed_requirement_id": "OCC-TERMINOLOGY-R004",
+      "rationale": "WHO requires code validation, concept lookup, value-set expansion, translation and terminology queries. OCC records licensing, historical meaning and safe degradation, but no requirement for these runtime operations.",
+      "test_proposal": {
+        "method": "Run a synthetic terminology fixture at pinned code-system versions through the documented API: validate an active code, reject an invalid code, look up concept details, expand a value set, translate a concept and query code systems, value sets and concept maps. Include an unavailable or mismatched version.",
+        "acceptance_criteria": [
+          "Version-aware validation, lookup, expansion, translation and query responses use documented APIs and return the requested version and concepts.",
+          "Invalid codes, unknown versions and unsupported operations return explicit errors rather than invented or silently substituted results.",
+          "When the service is unavailable, the OCC-TERMINOLOGY-R003 fallback applies and care continues."
+        ],
+        "negative_cases": [
+          "Validation of a code outside the requested value set succeeds: fail.",
+          "Expansion ignores a pinned version: fail.",
+          "Translation reports equivalence without context or mapping source: fail.",
+          "A timeout silently substitutes a different code: fail."
+        ]
+      },
+      "owner": null,
+      "reviewer": null,
+      "decided_on": null,
+      "evidence": [],
+      "next_step": "Assign a named terminology reviewer; confirm or reject the proposed OCC-TERMINOLOGY-R004 text and then create the synthetic acceptance test."
+    },
+    {
+      "id": "OCC-WHO-ADJ-04",
+      "theme": "Terminology authoring and publication governance",
+      "priority": "high",
+      "requirement_review_ids": [
+        "OCC-WHO-AC-TS-FR18"
+      ],
+      "state": "proposed",
+      "outcome": "add-requirement",
+      "proposed_requirement_id": "OCC-TERMINOLOGY-R005",
+      "rationale": "WHO requires a role-based workflow for authoring, reviewing, approving, publishing, deprecating and retiring terminology content with clinical and domain expertise. OCC has clinical model governance but no terminology authoring and publication lifecycle requirement.",
+      "test_proposal": {
+        "method": "With synthetic terminology content, attempt every lifecycle transition (draft, review, approve, publish, deprecate, retire). Verify allowed roles, recorded clinical and domain review, separation of duties and an audit trail; attempt publication and retirement without authority.",
+        "acceptance_criteria": [
+          "Only authorized roles can author, review, approve, publish, deprecate or retire terminology content.",
+          "Before publication, clinical and domain review is recorded and the approver and version are identifiable.",
+          "Lifecycle states, prior versions and change reasons remain visible."
+        ],
+        "negative_cases": [
+          "An author publishes directly without review: expect denial or a recorded exception.",
+          "An unauthorized role retires active content: deny.",
+          "A lifecycle change has no actor, time or version: fail."
+        ]
+      },
+      "owner": null,
+      "reviewer": null,
+      "decided_on": null,
+      "evidence": [],
+      "next_step": "Assign a named terminology reviewer; confirm or reject the proposed OCC-TERMINOLOGY-R005 text and then create the synthetic acceptance test."
+    },
+    {
+      "id": "OCC-WHO-ADJ-05",
+      "theme": "Model repository access, releases and validation",
+      "priority": "high",
+      "requirement_review_ids": [
+        "OCC-WHO-AC-LIMR-FR08",
+        "OCC-WHO-AC-LIMR-FR09",
+        "OCC-WHO-AC-LIMR-FR10",
+        "OCC-WHO-AC-LIMR-FR11"
+      ],
+      "state": "proposed",
+      "outcome": "add-requirement",
+      "proposed_requirement_id": "OCC-MODELS-R002",
+      "rationale": "WHO requires discovery, programmatic access, validation support and implementation artefact generation from the model repository. OCC-MODELS-R001 covers governance and versioning, not these repository access and validation capabilities.",
+      "test_proposal": {
+        "method": "Publish a synthetic model release with its dependencies, then search for it, retrieve it by version, fetch validation artefacts and validate conforming and non-conforming instances. Check that only published versions are served and that generated artefacts are traceable to the model.",
+        "acceptance_criteria": [
+          "Published models, data elements and definitions are searchable by name, domain, version, status and standard.",
+          "A pinned model release and its dependencies are retrievable through documented machine-readable APIs.",
+          "Conforming instances validate; non-conforming instances fail with the violated constraint.",
+          "Generated implementation artefacts identify their source model and version."
+        ],
+        "negative_cases": [
+          "An unpublished draft model appears as a published release: fail.",
+          "Validation accepts an instance missing a required element: fail.",
+          "An artefact cannot be traced to the source model: fail."
+        ]
+      },
+      "owner": null,
+      "reviewer": null,
+      "decided_on": null,
+      "evidence": [],
+      "next_step": "Assign a named clinical informatics reviewer; confirm or reject the proposed OCC-MODELS-R002 text and then create the synthetic acceptance test."
+    },
+    {
+      "id": "OCC-WHO-ADJ-06",
+      "theme": "Model dependency, change and notification",
+      "priority": "high",
+      "requirement_review_ids": [
+        "OCC-WHO-AC-LIMR-FR07",
+        "OCC-WHO-AC-LIMR-FR15"
+      ],
+      "state": "proposed",
+      "outcome": "add-requirement",
+      "proposed_requirement_id": "OCC-MODELS-R003",
+      "rationale": "WHO requires dependency and impact tracking, change notification from terminology and subscription notification for models. OCC-MODELS-R001 requires governed change but does not define these mechanisms.",
+      "test_proposal": {
+        "method": "Create a synthetic dependency chain: a guideline depends on a model, the model references a terminology value set and a data element. Propose changes to the model and the value-set binding; inspect the dependency report, notifications to affected owners and the resulting review state.",
+        "acceptance_criteria": [
+          "The model repository records dependencies between models, data elements, terminology bindings and guidelines.",
+          "A proposed change produces an impact analysis listing affected artefacts and owners before approval.",
+          "Dependent owners receive notification and the change remains open until required review is recorded."
+        ],
+        "negative_cases": [
+          "A change is approved without checking a dependent guideline: fail.",
+          "A value set referenced by a model changes with no notification: fail.",
+          "An impact report omits a known dependent: fail."
+        ]
+      },
+      "owner": null,
+      "reviewer": null,
+      "decided_on": null,
+      "evidence": [],
+      "next_step": "Assign a named clinical informatics reviewer; confirm or reject the proposed OCC-MODELS-R003 text and then create the synthetic acceptance test."
+    }
+  ]
+}
