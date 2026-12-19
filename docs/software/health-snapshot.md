@@ -210,6 +210,12 @@ uses a small subset — contributors and commit recency — and adds code of con
 `ACCESSIBILITY.md` and `SECURITY.md` because they affect adoption and governance. It does not implement CHAOSS metrics
 formally; a future version should adopt the relevant metric definitions and document deviations.
 
+## Opt-in GraphQL pilot
+
+`python3 tools/health_snapshot.py --graphql` uses one GitHub GraphQL query per repository for repository metadata, the latest commit, the ten most recent releases with asset downloads, and the root and `.github` file names. Contributor requests, participation, issue samples and pull-request review samples remain on REST.
+
+The query is enabled only with `GITHUB_TOKEN`; without a token the CLI prints a note and uses REST. If a field has a GraphQL error path, only that field falls back to REST. If the query itself fails, every overridden field falls back. `github_requests` in the diagnostics counts the GraphQL POST plus any REST fallback requests. This is a fetch-layer pilot: it does not change the Community Health method or scoring weights.
+
 ## Scheduled refresh
 
 `.github/workflows/snapshot.yml` runs on the first day of each month and can be started manually.

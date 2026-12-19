@@ -13,6 +13,7 @@ from pathlib import Path
 from evidence.aggregation import collection_reason, merge_health_item
 from evidence.github import GitHubClient
 from evidence.observations import file_presence, merge_observations, observation
+from evidence.github_graphql import GitHubGraphQLClient
 from evidence.repositories import repository_source
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -372,13 +373,20 @@ def main():
                     help='refresh records with no score or a last failed attempt')
     ap.add_argument('--refresh-stale', action='store_true',
                     help=f'refresh records older than {STALE_AFTER_DAYS} days or marked stale')
+    ap.add_argument('--graphql', action='store_true',
+                    help='pilot: read metadata, latest commit, releases and file listings with one GraphQL query; requires GITHUB_TOKEN and falls back to REST')
     args = ap.parse_args()
-    request_start = getattr(CLIENT, 'request_count', 0)
     if args.rescore:
         rescore()
         return 0
     software = json.loads((ROOT / 'data/software.json').read_text())
     checked = datetime.now(timezone.utc).strftime('%Y-%m-%d')
+    if args.graphql:
+        if TOKEN:
+            CLIENT = GitHubGraphQLClient(token=TOKEN, as_of=checked)
+        else:
+            print('--graphql requires GITHUB_TOKEN; falling back to REST.', file=sys.stderr)
+    request_start = getattr(CLIENT, 'request_count', 0)
     previous_all = {}
     previous_scored = 0
     if (ROOT / 'data/software-health.json').exists():
