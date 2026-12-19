@@ -2546,18 +2546,6 @@
         "retrieved_at": "2026-12-18",
         "verified_on": "2026-12-18",
         "verification_scope": "Reachable. The page describes the WHO/ITU call for comments on the draft. No comment submission, endorsement or response has been made by OCC."
-      },
-      {
-        "id": "openehr-ceo-announcement",
-        "kind": "origin-attribution",
-        "publisher": "openEHR International",
-        "title": "NEWS: Our new CEO: Dr Jordi Piera-Jiménez",
-        "url": "https://openehr.org/news-our-new-ceo-dr-jordi-piera-jimenez/",
-        "edition": null,
-        "published": "2026-04-01",
-        "retrieved_at": "2026-12-18",
-        "verified_on": "2026-12-18",
-        "verification_scope": "Reachable. Supports the CEO title and the description 'a core architect of the WHO's Digital Public Infrastructure for Health initiative'. The title is time-sensitive. The claim that discussions informed OCC comes from the OCC creator and has not been independently verified."
       }
     ]
   }

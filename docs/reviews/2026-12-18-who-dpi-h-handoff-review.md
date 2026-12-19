@@ -21,7 +21,7 @@ The package asks OCC to publish the connection between its proposal and the WHO/
 | WHO/ITU authorship | PDF executive summary and online folio identify joint WHO and ITU development. The package's copy repeatedly says only "WHO". Corrected in site copy; source notes explain the limit. |
 | Goal wording | The seven labels in the package are shortened paraphrases. Some drop "health". Source phrases are stored and the public page labels the labels as paraphrases. |
 | Goal assessment | `Strong`, `Partial` and `Limited` are editorial readings, not WHO ratings or measured results. The page labels them as OCC editorial judgments and uses no composite score. |
-| openEHR attribution | The openEHR International announcement supports the CEO title and its "core architect" description on the accessed date. The claim that conversations informed OCC comes from the OCC creator and was not independently verified. No quotation or endorsement is attributed. |
+| Origin attribution | The claim that conversations informed OCC comes from the OCC creator and was not independently verified. Public copy names only “a core architect of the WHO’s DPI-H initiative”; the individual’s name, title, announcement link and source record were removed as unnecessary detail. No quotation or endorsement is attributed. |
 | Component names | WHO section 3.5.3.1 calls one entry "Client Registry for Health"; OCC data retains the existing slug/name and stores `source_name`. |
 | OCC identifiers cited by the package | All resolve in the current requirements data. |
 | Existing guidance | No `AGENTS.md` or `ACCESSIBILITY.md` was present. README, ADRs, style guide, assurance guidance and CI workflows were reviewed. |
@@ -37,6 +37,7 @@ The package asks OCC to publish the connection between its proposal and the WHO/
 6. **Source separation.** The Draft V1.0 PDF digest, page count, dates and observations are in `data/who-dpi-h-sources.json`. The online folio remains edition-unverified. No later edition was confirmed.
 7. **Spelling.** Public copy uses US spelling where it changed (for example "favors", "centralized", "recognizes", "licenses"). Quoted source phrases and source titles are left as published.
 8. **Navigation.** "WHO DPI-H alignment" is linked from the top navigation, footer and contextual notes on architecture, research, adoption, requirements, gaps, assurance, software, building blocks and procurement guidance.
+9. **Attribution shortened.** After review, the public copy refers only to “a core architect of the WHO’s DPI-H initiative”. The individual’s name, employer and title, announcement link and source record were removed as unnecessary detail. The claim remains attributed to the OCC creator and is not a quotation or endorsement.
 
 ## Requirement-level Appendix C first pass
 
@@ -85,7 +86,7 @@ Documentation: `docs/data-format.md`, `docs/procurement/guidance.md`, `README.md
 - `python3 tools/validate_catalogue.py`: 30 blocks, 12 WHO components, 80 software records, 5 assessments; alignment references valid.
 - `python3 tools/validate_schemas.py` with `jsonschema`: 224 records across 22 schemas passed.
 - `git diff --check`: clean.
-- `python3 -m unittest discover -s tests/evidence -p 'test_*.py'`: 167 tests passed, including the WHO alignment, requirement-row and decision regressions.
+- `python3 -m unittest discover -s tests/evidence -p 'test_*.py'`: 168 tests passed, including the WHO alignment, requirement-row, decision and attribution regressions.
 - `node workers/occ-mcp/test.mjs`: 22 tools, 20 resources, index and goal calls for `get_who_dpi_h` passed.
 - `node tests/mcp/parity_test.mjs`: 22 tools, 20 resources, 56 tool calls, 8 check groups; local and Worker responses identical.
 - `node tests/knowledge/search_test.mjs`: 18 cases, 6 baselines, 6 boolean, 2 negative queries plus WHO discovery assertions passed.
@@ -100,7 +101,7 @@ The MCP extension keeps 21 existing tools and adds one read-only `get_who_dpi_h`
 
 - Independent review of the 63 proposed requirement-level comparisons and the six proposed coverage decisions; completion of Appendix C for the other nine components; review of the governance and background prose.
 - Human or specialist review of goal assessments, indicators, scenario probes and the attribution wording.
-- Review of the citation of Dr Jordi Piera-Jiménez and any future reuse of the origin account.
+- Review of the remaining origin-account wording and any future reuse of that account.
 - Recheck of the WHO/ITU edition status and links before publication.
 - Reconcile the handoff's 0–6 evidence-label proposal with the existing OCC assurance tiers, or leave it unpublished.
 - Accessibility review with disabled users and assistive technology; automated checks are not a substitute.
