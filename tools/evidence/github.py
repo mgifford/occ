@@ -1,7 +1,7 @@
 """GitHub API adapter that returns explicit observations."""
 import re
 import time
-from datetime import date, datetime, time, timedelta
+from datetime import date, datetime, time as dt_time, timedelta
 
 from .http import ConditionalCache, request_json
 from .observations import NOT_FOUND, PARTIAL, PENDING, observation
@@ -354,7 +354,7 @@ class GitHubClient:
                 cutoff = date.fromordinal(cutoff)
             except ValueError:
                 cutoff = date.today() - timedelta(days=365)
-            cutoff_epoch = int(datetime.combine(cutoff, time.min).timestamp())
+            cutoff_epoch = int(datetime.combine(cutoff, dt_time.min).timestamp())
             totals = []
             for contributor in result.data:
                 weeks = contributor.get('weeks') or []
