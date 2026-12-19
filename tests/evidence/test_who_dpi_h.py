@@ -114,6 +114,9 @@ class WhoDpiHValidation(unittest.TestCase):
         self.assertTrue(any('expected goals' in e for e in errors))
 
 
+    def test_attribution_source_was_removed(self):
+        self.assertNotIn('openehr-ceo-announcement', [s['id'] for s in self.sources['sources']])
+
     def test_requirement_rows_cover_three_components_without_claiming_review(self):
         from collections import Counter
         rows = self.review['functional_requirement_reviews']
@@ -195,6 +198,9 @@ class WhoDpiHPage(unittest.TestCase):
         self.assertEqual(page.count('class="card" id="who-'), 12)
         self.assertIn('who-dpi-h-alignment.svg', page)
         self.assertIn('BreadcrumbList', page)
+        self.assertNotIn('Jordi', page)
+        self.assertNotIn('CEO of openEHR', page)
+        self.assertIn('a core architect of the WHO’s DPI-H initiative', page)
         self.assertIn('id="coverage-decisions"', page)
         self.assertEqual(page.count('id="adjudication-OCC-WHO-ADJ-'), 6)
         self.assertIn('WHO/ITU', page)
@@ -205,6 +211,8 @@ class WhoDpiHPage(unittest.TestCase):
         self.assertIn('href="who-dpi-h.html"', index)
         self.assertIn('explores how the World Health Organization and International Telecommunication Union', index)
         self.assertIn('OCC is an independent proposal.', index)
+        self.assertNotIn('Jordi', index)
+        self.assertNotIn('CEO of openEHR', index)
 
 
 if __name__ == '__main__':
