@@ -6,6 +6,7 @@ This is the canonical home for durable lessons: what changed our practice, what 
 
 | Record | Scope |
 | --- | --- |
+| [anc-pilot](anc-pilot.md) | Reviewed requirements-provenance and ANC pilot lessons, 2026-12-19; consolidates the dated entries in 2026-12. |
 | [2026-12](2026-12.md) | General December 2026 cycle: catalogue, research, accessibility, deployment, governance and the 2026-12-18 FOSDEM review. |
 | [mcp-contract](mcp-contract.md) | OCC MCP contract and agent-evaluation lessons, 2026-12-09. |
 | [catalogue-phase-1](catalogue-phase-1.md) | Initial catalogue normalisation phase, 2026-12-04. |
