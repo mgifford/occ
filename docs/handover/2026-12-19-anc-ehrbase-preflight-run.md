@@ -1,7 +1,7 @@
 # Handover: ANC EHRbase preflight execution and fixes
 
 Date: 2026-12-19. Scope: the executed EHRbase 2.39.0 preflight for the ANC blood-pressure pilot.
-Status: in review. PR: pending.
+Status: in review. PR: [#153](https://github.com/mgifford/occ/pull/153).
 
 ## What changed
 
