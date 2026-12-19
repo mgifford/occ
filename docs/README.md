@@ -1,11 +1,12 @@
 # OCC documentation map
 
-Last reviewed: 2026-12-18. This is the routing guide for the documentation in this folder. It records where material belongs and the close-out rule for a change.
+Last reviewed: 2026-12-19. This is the routing guide for the documentation in this folder. It records where material belongs and the close-out rule for a change.
 
 ## Where each kind of record goes
 
 | Material | Home | Rule |
 | --- | --- | --- |
+| Agent working notes | [`../AGENTS.md`](../AGENTS.md) | Environment and routing for AI agents (macOS/zsh copy-paste rules, Docker preflight, checkout checks). Read with the authoritative project docs. |
 | Dated handover or session wrap-up | [`handover/`](handover/) | Point-in-time state of a change or session: what changed, verification, outstanding work and **lessons learned**. Never the only home for a durable lesson. |
 | Durable lessons | [`lessons/`](lessons/) | Cross-session lessons, corrections and practices to keep. Canonical index: [lessons/README.md](lessons/README.md). |
 | Point-in-time review or audit | [`reviews/`](reviews/) | Evidence-based assessment with a scope, date and disposition. Do not use this folder as the lessons archive. |

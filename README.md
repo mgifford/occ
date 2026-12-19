@@ -99,6 +99,7 @@ It runs axe-core on every page in closed and expanded states, checks reflow at 3
 
 ## Content structure
 
+- [AGENTS.md](AGENTS.md): working notes for AI agents — macOS/zsh command rules, Docker preflight and checkout checks, plus links to the authoritative docs.
 - [docs/README.md](docs/README.md): documentation map — where handovers, durable lessons, reviews, assurance plans, ADRs and implementation plans belong.
 - `index.html`: vision and guiding principles.
 - `journeys.html`: patient-centred journeys with building blocks, standards, failure modes and evidence status.
