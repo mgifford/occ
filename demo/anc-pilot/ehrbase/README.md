@@ -47,6 +47,10 @@ What the first live attempts exposed, now fixed in the template, runner and draf
    validity for required elements and units.
 5. `DELETE /definition/template/adl1.4/{id}` returned 405 in this version, so the runner records it
    and a clean `docker compose down -v` before a rerun is the reliable reset.
+6. `docker compose up -d` returns when the container starts, not when the app is ready. A run
+   started immediately after `up` could hit `ConnectionResetError` at the first request (the
+   template delete). The runner now waits up to `--wait` seconds for the EHRbase REST API before any
+   request; `--wait 0` disables that wait.
 
 ## Template provenance and status
 
@@ -90,7 +94,8 @@ What the first live attempts exposed, now fixed in the template, runner and draf
    python3 tools/anc_ehrbase_check.py
    ```
 
-   It retries the template endpoint for up to 120 seconds while EHRbase starts. Defaults:
+   It waits up to 120 seconds for the EHRbase REST API before its first request, then runs the
+   template upload, EHRs, compositions and queries. Defaults:
    `http://127.0.0.1:8080`, `ehrbase-user:SuperSecretPassword`, from
    [`demo/ehrbase-dhis2/compose.yaml`](../../ehrbase-dhis2/compose.yaml). Override with `--ehrbase`
    and `--auth`.
