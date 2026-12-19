@@ -19,7 +19,7 @@ Date: 2026-12-19. Scope: the health-community intake, GitHub GraphQL snapshot, O
 
 - Full token-backed snapshot: `Wrote 81 of 81 records; 78 checked; complete=True`; `github_requests: 1134`; `rate_limited: false`.
 - `python3 tools/build.py`, `tools/check.py`, `tools/validate_catalogue.py`, `tools/validate_schemas.py`: passed (81 software records, 225 schema records).
-- `python3 -m unittest discover -s tests/evidence -p 'test_*.py'`: 204 tests passed, including the new CLI wiring test.
+- `python3 -m unittest discover -s tests/evidence -p 'test_*.py'`: 206 tests passed, including the new CLI wiring test.
 - `node tests/knowledge/search_test.mjs`, `tests/knowledge/eval_test.mjs`, `workers/occ-mcp/test.mjs`, `tests/mcp/parity_test.mjs`: passed; evaluation re-pinned to 2026-12-19.
 - `BASE_URL=http://127.0.0.1:8139 node tests/a11y.mjs`: 31 pages, 0 failures.
 - Map PR #66: `npm run validate:data`, `npm test` (277 tests), `npm run build`, `npm run check`; CI green and mergeable.
