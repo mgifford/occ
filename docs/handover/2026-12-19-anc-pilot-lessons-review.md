@@ -1,7 +1,7 @@
 # Handover: ANC pilot lessons review and environment record
 
 Date: 2026-12-19. Scope: the final review of lessons from the requirements-provenance and ANC pilot
-work, plus the macOS/zsh environment notes. Status: in review. PR: pending.
+work, plus the macOS/zsh environment notes. Status: in review. PR: [#158](https://github.com/mgifford/occ/pull/158).
 
 ## What changed
 
