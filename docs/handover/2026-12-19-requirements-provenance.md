@@ -1,6 +1,6 @@
 # Handover: requirements provenance decision and WHO trace
 
-Date: 2026-12-19. Scope: the decision on issue #139 and the requirement-to-WHO trace. Status: unmerged; branch `docs/requirements-provenance`. PR: pending.
+Date: 2026-12-19. Scope: the decision on issue #139 and the requirement-to-WHO trace. Status: in review. PR: [#147](https://github.com/mgifford/occ/pull/147).
 
 ## What changed
 
