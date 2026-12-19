@@ -2925,11 +2925,17 @@ def requirement_card(r):
     source = ''
     if isinstance(src, dict) and src.get('reference'):
         source = f"<p class='small'>Source: {e(src['reference'])}</p>"
+    trace = r.get('derived_from') or []
+    trace_html = ''
+    if trace:
+        trace_links = ' · '.join(link('who-dpi-h.html#' + fid, fid) for fid in trace)
+        trace_html = ("<p class='small'><strong>WHO/ITU DPI-H Appendix C trace:</strong> " + trace_links +
+                      " <span class=\"tag neutral\">candidate; not reviewed</span></p>")
     return (f'<article class="card" id="{e(r["id"])}"><p class="small"><span class="tag neutral">{e(r.get("type", "requirement"))}</span> '
             f'{e(r.get("id"))}</p><h3>{e(r.get("statement", ""))}</h3>'
             f'<p>{e(r.get("rationale", ""))}</p>'
             f'<p class="small"><strong>Block:</strong> <a href="building-blocks.html#{e(r.get("block_id", ""))}">{e(block.get("name", r.get("block_id", "")))}</a></p>'
-            f'<p class="small"><strong>Verification:</strong> {e(r.get("verification", ""))}</p>{source}</article>')
+            f'<p class="small"><strong>Verification:</strong> {e(r.get("verification", ""))}</p>{source}{trace_html}</article>')
 
 page('search.html', 'Search OCC knowledge',
      'Search OCC journeys, research, building blocks, requirements, gaps and software.',

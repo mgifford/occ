@@ -38,7 +38,7 @@ At 2026-12-18, `data/assessments.json` contains five proposed assessment plans a
 
 ## Architecture decisions
 
-[adr/README.md](adr/README.md) is the index. The six original decisions (0001–0006) are still accepted and were reviewed on 2026-12-18. Decisions from the governance, research-programme and MCP work are recorded as 0007–0009. Update the index and add a new ADR when a decision changes; an accepted ADR is superseded, not silently rewritten.
+[adr/README.md](adr/README.md) is the index. The six original decisions (0001–0006) are still accepted and were reviewed on 2026-12-18. Decisions from the governance, research-programme, MCP and requirements-provenance work are recorded as 0007–0010. Update the index and add a new ADR when a decision changes; an accepted ADR is superseded, not silently rewritten.
 
 ## Plans and diagrams
 

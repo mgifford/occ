@@ -2593,6 +2593,9 @@
         "kind": "occ",
         "reference": "data/who-dpi-h-adjudication.json#OCC-WHO-ADJ-01"
       },
+      "derived_from": [
+        "OCC-WHO-AC-LHR-FR15"
+      ],
       "why_occ_specific": "Generic exchange APIs do not establish a person's right to view and receive their own longitudinal record.",
       "verification": "A person accesses their own record and requests an export; compare content, versions, provenance and declared limits with the source. Verify that another person or role is denied and that the export does not silently omit history."
     },
@@ -2607,6 +2610,9 @@
         "kind": "occ",
         "reference": "data/who-dpi-h-adjudication.json#OCC-WHO-ADJ-02"
       },
+      "derived_from": [
+        "OCC-WHO-AC-LHR-FR04"
+      ],
       "why_occ_specific": "Generic audit requirements do not define clinical data-quality reconciliation.",
       "verification": "Submit synthetic duplicate, conflicting and incomplete records. Confirm flags, authorized resolution, preserved prior state, reasons and audit entries; confirm that unauthorized resolution is rejected."
     },
@@ -2621,6 +2627,14 @@
         "kind": "occ",
         "reference": "data/who-dpi-h-adjudication.json#OCC-WHO-ADJ-03"
       },
+      "derived_from": [
+        "OCC-WHO-AC-TS-FR11",
+        "OCC-WHO-AC-TS-FR12",
+        "OCC-WHO-AC-TS-FR13",
+        "OCC-WHO-AC-TS-FR14",
+        "OCC-WHO-AC-TS-FR15",
+        "OCC-WHO-AC-TS-FR16"
+      ],
       "why_occ_specific": "A licensing record alone does not specify the runtime terminology interface required by clinical systems.",
       "verification": "Against synthetic fixtures, validate an active and an inactive code at pinned versions, look up concept details, expand a value set, translate a concept and query a code system. Verify explicit errors for invalid codes, unavailable versions and unsupported operations."
     },
@@ -2635,6 +2649,9 @@
         "kind": "occ",
         "reference": "data/who-dpi-h-adjudication.json#OCC-WHO-ADJ-04"
       },
+      "derived_from": [
+        "OCC-WHO-AC-TS-FR18"
+      ],
       "why_occ_specific": "OCC terminology requirements did not yet define the publication workflow or stewardship roles.",
       "verification": "Use synthetic terminology content to attempt each lifecycle transition. Confirm that only authorized roles can approve publication and retirement, that clinical and technical review are recorded and that the audit trail identifies the actor, change and version."
     },
@@ -2649,6 +2666,12 @@
         "kind": "occ",
         "reference": "data/who-dpi-h-adjudication.json#OCC-WHO-ADJ-05"
       },
+      "derived_from": [
+        "OCC-WHO-AC-LIMR-FR08",
+        "OCC-WHO-AC-LIMR-FR09",
+        "OCC-WHO-AC-LIMR-FR10",
+        "OCC-WHO-AC-LIMR-FR11"
+      ],
       "why_occ_specific": "Clinical model governance does not by itself provide accessible releases, machine-readable access or validation support.",
       "verification": "Retrieve a pinned model release and its dependencies through the API; resolve search by version and status; validate a conforming and a non-conforming synthetic instance against all required constraints."
     },
@@ -2663,6 +2686,10 @@
         "kind": "occ",
         "reference": "data/who-dpi-h-adjudication.json#OCC-WHO-ADJ-06"
       },
+      "derived_from": [
+        "OCC-WHO-AC-LIMR-FR07",
+        "OCC-WHO-AC-LIMR-FR15"
+      ],
       "why_occ_specific": "Generic change control does not identify the dependency chain between models, terminology bindings and computable guidance.",
       "verification": "Create a synthetic dependency chain from a model to a value set and a downstream guideline; propose a change and confirm that the report lists all affected artefacts, notifies their owners and blocks closure until review is recorded."
     }

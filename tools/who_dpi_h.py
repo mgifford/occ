@@ -209,6 +209,20 @@ def validate_alignment(components, goals, review, sources, blocks, requirements,
             errors.append(f'Appendix C functional review {fid}: missing uncovered parts')
         if not row.get('paraphrase') or not row.get('rationale'):
             errors.append(f'Appendix C functional review {fid}: missing paraphrase or rationale')
+    for requirement in requirements:
+        rid = requirement.get('id')
+        trace = requirement.get('derived_from', [])
+        if not isinstance(trace, list):
+            errors.append(f'requirement {rid}: derived_from must be a list')
+            continue
+        if any(not isinstance(fid, str) for fid in trace):
+            errors.append(f'requirement {rid}: derived_from entries must be strings')
+            continue
+        if len(trace) != len(set(trace)):
+            errors.append(f'requirement {rid}: duplicate derived_from ids')
+        for fid in trace:
+            if fid not in fr_ids:
+                errors.append(f'requirement {rid}: unknown derived_from WHO review row {fid}')
     for cid, rows in fr_by_component.items():
         nums = sorted(r.get('source_number') for r in rows)
         if nums != list(range(1, len(rows) + 1)):
@@ -318,6 +332,13 @@ def validate_adjudication(adjudication, review, requirements, components, catalo
                 comp = comp_by_id.get(row_bits.get('component_id'), {})
                 if comp and reqs[pid].get('block_id') not in comp.get('block_ids', []):
                     errors.append(f'WHO adjudication {did}: proposed requirement {pid} is not in a mapped block')
+                derived = reqs[pid].get('derived_from')
+                trace = set(derived) if isinstance(derived, list) else set()
+                for rid in rids:
+                    if rid not in trace:
+                        errors.append(f'WHO adjudication {did}: proposed requirement {pid} derived_from is missing {rid}')
+                for rid in sorted(trace - set(rids)):
+                    errors.append(f'WHO adjudication {did}: proposed requirement {pid} derived_from {rid} is not linked to this decision')
     for rid, row in rows.items():
         aid = row.get('adjudication_id')
         if aid and aid not in seen_ids:

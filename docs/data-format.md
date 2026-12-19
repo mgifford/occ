@@ -65,6 +65,14 @@ Coverage rule: every healthcare/OCC block has at least one requirement. GovStack
 referenced rather than restated. A `healthcare-profile` block may add requirements where the generic
 specification is insufficient.
 
+An OCC requirement may also carry `derived_from`, a list of WHO/ITU DPI-H Appendix C functional
+requirement review row IDs it answers. This is a candidate provenance trace, not an adoption claim or a
+review outcome; `source.kind` stays `occ` for an OCC-authored requirement. `source.kind: upstream` is
+reserved for a requirement reproduced from an upstream source, with its reference, URL and version.
+The validator requires every `derived_from` id to exist in `data/who-dpi-h-review.json` and the trace to
+match an `add-requirement` coverage decision in both directions. See
+[ADR 0010](../adr/0010-requirements-provenance.md).
+
 ## WHO DPI-H alignment records
 
 `data/who-dpi-h.json` keeps the existing component IDs and block_ids. Each record now adds `section`, `layer`, `layer_name`, `mapping_rationale`, `mapping_status`, `proposed_check`, `source` and `review`. The source edition is WHO/ITU **Draft V1.0**, not the unverified online folio. `review.reviewer_status` is `not-reviewed`; a reviewed claim requires a named reviewer, date and evidence. Requirement, journey, software and assessment references are derived from the mapped block and list, not copied into the component records.
@@ -81,7 +89,7 @@ The register's `functional_requirement_reviews` array records a first-pass row-l
 
 `data/who-dpi-h-adjudication.json` holds the first batch of analyst-proposed coverage decisions for rows recorded as `unmapped` in the requirement-level register. Each decision names the requirement review rows, a proposed outcome, the proposed new OCC requirement id, a rationale, a synthetic test proposal with acceptance criteria and negative cases, and unassigned owner/reviewer fields. State starts as `proposed`; a proposed decision must not name a reviewer, date or evidence. A real decision (`accepted`, `rejected`, `corrected` or `deferred`) requires a named reviewer and date. The proposed requirement text is added to `data/requirements.json` with status `proposed`.
 
-The six first-batch decisions link 15 previously unmapped rows to six proposed OCC requirements: `OCC-LHR-R006`, `OCC-LHR-R007`, `OCC-TERMINOLOGY-R004`, `OCC-TERMINOLOGY-R005`, `OCC-MODELS-R002` and `OCC-MODELS-R003`. The validator checks two-way row links, duplicate decision ownership, decision state requirements and that each proposed requirement exists in a mapped block. A decision is not a conformance result; the remaining unmapped rows stay unresolved.
+The six first-batch decisions link 15 previously unmapped rows to six proposed OCC requirements: `OCC-LHR-R006`, `OCC-LHR-R007`, `OCC-TERMINOLOGY-R004`, `OCC-TERMINOLOGY-R005`, `OCC-MODELS-R002` and `OCC-MODELS-R003`. The validator checks two-way row links, duplicate decision ownership, decision state requirements, that each proposed requirement exists in a mapped block, and that an `add-requirement` requirement's `derived_from` rows match the decision's review rows. A decision is not a conformance result; the remaining unmapped rows stay unresolved.
 
 ## Research records
 

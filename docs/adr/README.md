@@ -2,7 +2,7 @@
 
 Short records of decisions that constrain the OCC architecture. They describe intent and trade-offs; they are not conformance evidence.
 
-Last reviewed: 2026-12-18. Review the index at an architecture change and at a session wrap-up. Add a new ADR for a changed decision and mark an accepted ADR `superseded` with its replacement; do not silently rewrite the record of the original decision.
+Last reviewed: 2026-12-19. Review the index at an architecture change and at a session wrap-up. Add a new ADR for a changed decision and mark an accepted ADR `superseded` with its replacement; do not silently rewrite the record of the original decision.
 
 | ADR | Decision | Status |
 | --- | --- | --- |
@@ -15,3 +15,4 @@ Last reviewed: 2026-12-18. Review the index at an architecture change and at a s
 | [0007](0007-authorization-separate-from-record-continuity.md) | Authorization is separate from record continuity and authentication | Accepted |
 | [0008](0008-research-programme-is-not-an-evidence-register.md) | The research programme is a proposed agenda layer, not the empirical evidence register | Accepted |
 | [0009](0009-mcp-is-one-read-only-contract.md) | OCC MCP is read-only and shared by both transports | Accepted |
+| [0010](0010-requirements-provenance.md) | Patient journeys lead and upstream requirements are traced, not adopted as a baseline | Accepted |
