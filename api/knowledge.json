@@ -2,7 +2,7 @@
   "manifest": {
     "schema_version": "1.0",
     "snapshot": "2026-12-18",
-    "data_fingerprint": "daa6f3024ae3",
+    "data_fingerprint": "1154a3429c23",
     "generated_from": [
       "data/blocks.json",
       "data/journeys.json",
@@ -31,7 +31,7 @@
       "journeys": 16,
       "research": 14,
       "requirements": 67,
-      "gaps": 32,
+      "gaps": 33,
       "software": 80,
       "organizations": 6,
       "transitions": 13,
@@ -44,7 +44,7 @@
       "research-methods": 3,
       "who-alignment": 1
     },
-    "relationships": 5292,
+    "relationships": 5358,
     "review_status": {
       "proposed": 14
     },
@@ -3964,6 +3964,22 @@
         "blocks": "lhr terminology models",
         "id": "G32",
         "record_id": "gaps:G32"
+      }
+    },
+    {
+      "id": "gaps:G33",
+      "key": "G33",
+      "collection": "gaps",
+      "title": "Health platform community coverage",
+      "url": "gaps.html#G33",
+      "fields": {
+        "why": "OCC has no software record for several widely used health platforms found in the DPI map, including OpenMRS, OpenELIS Global, Bahmni, CommCare and OpenSRP. The gap concerns evidence about their fit, maintenance and boundaries, not a claim that the projects are absent from the sector.",
+        "deliverable": "A reviewed intake note and, where warranted, pending OCC software records beginning with the five candidates in docs/reviews/2026-12-19-health-community-intake.md.",
+        "proof": "Each candidate has a confirmed canonical repository, primary documentation, license and block fit checked; Community Health data comes from OCC's own snapshot; no map score is copied as an OCC finding.",
+        "priority": "Early extension",
+        "blocks": "lhr workflow exchange population",
+        "id": "G33",
+        "record_id": "gaps:G33"
       }
     },
     {
@@ -13602,6 +13618,22 @@
         "blocks": "lhr terminology models",
         "id": "G32",
         "record_id": "gaps:G32"
+      }
+    },
+    {
+      "id": "gaps:G33",
+      "key": "G33",
+      "collection": "gaps",
+      "title": "Health platform community coverage",
+      "url": "gaps.html#G33",
+      "fields": {
+        "why": "OCC has no software record for several widely used health platforms found in the DPI map, including OpenMRS, OpenELIS Global, Bahmni, CommCare and OpenSRP. The gap concerns evidence about their fit, maintenance and boundaries, not a claim that the projects are absent from the sector.",
+        "deliverable": "A reviewed intake note and, where warranted, pending OCC software records beginning with the five candidates in docs/reviews/2026-12-19-health-community-intake.md.",
+        "proof": "Each candidate has a confirmed canonical repository, primary documentation, license and block fit checked; Community Health data comes from OCC's own snapshot; no map score is copied as an OCC finding.",
+        "priority": "Early extension",
+        "blocks": "lhr workflow exchange population",
+        "id": "G33",
+        "record_id": "gaps:G33"
       }
     },
     {
@@ -26692,6 +26724,12 @@
     },
     {
       "from": "blocks:exchange",
+      "to": "gaps:G33",
+      "type": "block.affected_by_gap",
+      "basis": "explicit"
+    },
+    {
+      "from": "blocks:exchange",
       "to": "requirements:OCC-EXCHANGE-R001",
       "type": "block.has_requirement",
       "basis": "explicit"
@@ -27898,6 +27936,12 @@
     },
     {
       "from": "blocks:lhr",
+      "to": "gaps:G33",
+      "type": "block.affected_by_gap",
+      "basis": "explicit"
+    },
+    {
+      "from": "blocks:lhr",
       "to": "requirements:OCC-CLINICAL-R001",
       "type": "block.has_requirement",
       "basis": "explicit"
@@ -28696,6 +28740,12 @@
     },
     {
       "from": "blocks:population",
+      "to": "gaps:G33",
+      "type": "block.affected_by_gap",
+      "basis": "explicit"
+    },
+    {
+      "from": "blocks:population",
       "to": "requirements:OCC-CLINICAL-R002",
       "type": "block.has_requirement",
       "basis": "explicit"
@@ -29039,6 +29089,12 @@
     {
       "from": "blocks:workflow",
       "to": "gaps:G29",
+      "type": "block.affected_by_gap",
+      "basis": "explicit"
+    },
+    {
+      "from": "blocks:workflow",
+      "to": "gaps:G33",
       "type": "block.affected_by_gap",
       "basis": "explicit"
     },
@@ -35694,6 +35750,233 @@
     {
       "from": "gaps:G32",
       "to": "software:snowstorm",
+      "type": "gap.candidate_software",
+      "basis": "inferred",
+      "source_field": "shared block"
+    },
+    {
+      "from": "gaps:G33",
+      "to": "blocks:exchange",
+      "type": "gap.affects_block",
+      "basis": "explicit"
+    },
+    {
+      "from": "gaps:G33",
+      "to": "blocks:lhr",
+      "type": "gap.affects_block",
+      "basis": "explicit"
+    },
+    {
+      "from": "gaps:G33",
+      "to": "blocks:population",
+      "type": "gap.affects_block",
+      "basis": "explicit"
+    },
+    {
+      "from": "gaps:G33",
+      "to": "blocks:workflow",
+      "type": "gap.affects_block",
+      "basis": "explicit"
+    },
+    {
+      "from": "gaps:G33",
+      "to": "software:apache-nifi",
+      "type": "gap.candidate_software",
+      "basis": "inferred",
+      "source_field": "shared block"
+    },
+    {
+      "from": "gaps:G33",
+      "to": "software:cabolabs-ehrserver",
+      "type": "gap.candidate_software",
+      "basis": "inferred",
+      "source_field": "shared block"
+    },
+    {
+      "from": "gaps:G33",
+      "to": "software:care-ohc",
+      "type": "gap.candidate_software",
+      "basis": "inferred",
+      "source_field": "shared block"
+    },
+    {
+      "from": "gaps:G33",
+      "to": "software:cql-engine",
+      "type": "gap.candidate_software",
+      "basis": "inferred",
+      "source_field": "shared block"
+    },
+    {
+      "from": "gaps:G33",
+      "to": "software:datashield",
+      "type": "gap.candidate_software",
+      "basis": "inferred",
+      "source_field": "shared block"
+    },
+    {
+      "from": "gaps:G33",
+      "to": "software:debezium",
+      "type": "gap.candidate_software",
+      "basis": "inferred",
+      "source_field": "shared block"
+    },
+    {
+      "from": "gaps:G33",
+      "to": "software:dhis2",
+      "type": "gap.candidate_software",
+      "basis": "inferred",
+      "source_field": "shared block"
+    },
+    {
+      "from": "gaps:G33",
+      "to": "software:dlt",
+      "type": "gap.candidate_software",
+      "basis": "inferred",
+      "source_field": "shared block"
+    },
+    {
+      "from": "gaps:G33",
+      "to": "software:ehrbase",
+      "type": "gap.candidate_software",
+      "basis": "inferred",
+      "source_field": "shared block"
+    },
+    {
+      "from": "gaps:G33",
+      "to": "software:ferrobridge",
+      "type": "gap.candidate_software",
+      "basis": "inferred",
+      "source_field": "shared block"
+    },
+    {
+      "from": "gaps:G33",
+      "to": "software:ferroehr",
+      "type": "gap.candidate_software",
+      "basis": "inferred",
+      "source_field": "shared block"
+    },
+    {
+      "from": "gaps:G33",
+      "to": "software:flowable",
+      "type": "gap.candidate_software",
+      "basis": "inferred",
+      "source_field": "shared block"
+    },
+    {
+      "from": "gaps:G33",
+      "to": "software:hapi-fhir",
+      "type": "gap.candidate_software",
+      "basis": "inferred",
+      "source_field": "shared block"
+    },
+    {
+      "from": "gaps:G33",
+      "to": "software:hl7apy",
+      "type": "gap.candidate_software",
+      "basis": "inferred",
+      "source_field": "shared block"
+    },
+    {
+      "from": "gaps:G33",
+      "to": "software:inferno",
+      "type": "gap.candidate_software",
+      "basis": "inferred",
+      "source_field": "shared block"
+    },
+    {
+      "from": "gaps:G33",
+      "to": "software:medblocks-ehr-analytics-dlt",
+      "type": "gap.candidate_software",
+      "basis": "inferred",
+      "source_field": "shared block"
+    },
+    {
+      "from": "gaps:G33",
+      "to": "software:medblocks-ehrbase-vitals",
+      "type": "gap.candidate_software",
+      "basis": "inferred",
+      "source_field": "shared block"
+    },
+    {
+      "from": "gaps:G33",
+      "to": "software:medblocks-epic-integration-course",
+      "type": "gap.candidate_software",
+      "basis": "inferred",
+      "source_field": "shared block"
+    },
+    {
+      "from": "gaps:G33",
+      "to": "software:medblocks-fhir-benchmarking",
+      "type": "gap.candidate_software",
+      "basis": "inferred",
+      "source_field": "shared block"
+    },
+    {
+      "from": "gaps:G33",
+      "to": "software:medblocks-fhir-facade-python",
+      "type": "gap.candidate_software",
+      "basis": "inferred",
+      "source_field": "shared block"
+    },
+    {
+      "from": "gaps:G33",
+      "to": "software:medblocks-smart-on-fhir",
+      "type": "gap.candidate_software",
+      "basis": "inferred",
+      "source_field": "shared block"
+    },
+    {
+      "from": "gaps:G33",
+      "to": "software:medblocks-sync-service",
+      "type": "gap.candidate_software",
+      "basis": "inferred",
+      "source_field": "shared block"
+    },
+    {
+      "from": "gaps:G33",
+      "to": "software:medplum",
+      "type": "gap.candidate_software",
+      "basis": "inferred",
+      "source_field": "shared block"
+    },
+    {
+      "from": "gaps:G33",
+      "to": "software:ohdsi-data-quality-dashboard",
+      "type": "gap.candidate_software",
+      "basis": "inferred",
+      "source_field": "shared block"
+    },
+    {
+      "from": "gaps:G33",
+      "to": "software:open-integration-engine",
+      "type": "gap.candidate_software",
+      "basis": "inferred",
+      "source_field": "shared block"
+    },
+    {
+      "from": "gaps:G33",
+      "to": "software:openehrtool-v2",
+      "type": "gap.candidate_software",
+      "basis": "inferred",
+      "source_field": "shared block"
+    },
+    {
+      "from": "gaps:G33",
+      "to": "software:openhim",
+      "type": "gap.candidate_software",
+      "basis": "inferred",
+      "source_field": "shared block"
+    },
+    {
+      "from": "gaps:G33",
+      "to": "software:sormas",
+      "type": "gap.candidate_software",
+      "basis": "inferred",
+      "source_field": "shared block"
+    },
+    {
+      "from": "gaps:G33",
+      "to": "software:synthea",
       "type": "gap.candidate_software",
       "basis": "inferred",
       "source_field": "shared block"
@@ -48519,6 +48802,13 @@
     },
     {
       "from": "software:apache-nifi",
+      "to": "gaps:G33",
+      "type": "software.candidate_for_gap",
+      "basis": "inferred",
+      "source_field": "shared block"
+    },
+    {
+      "from": "software:apache-nifi",
       "to": "limitation:apache-nifi:1",
       "type": "software.has_limitation",
       "basis": "explicit"
@@ -48998,6 +49288,13 @@
     },
     {
       "from": "software:cabolabs-ehrserver",
+      "to": "gaps:G33",
+      "type": "software.candidate_for_gap",
+      "basis": "inferred",
+      "source_field": "shared block"
+    },
+    {
+      "from": "software:cabolabs-ehrserver",
       "to": "capability:openehr-clinical-data-repository",
       "type": "software.has_capability",
       "basis": "explicit"
@@ -49172,6 +49469,13 @@
     {
       "from": "software:care-ohc",
       "to": "gaps:G29",
+      "type": "software.candidate_for_gap",
+      "basis": "inferred",
+      "source_field": "shared block"
+    },
+    {
+      "from": "software:care-ohc",
+      "to": "gaps:G33",
       "type": "software.candidate_for_gap",
       "basis": "inferred",
       "source_field": "shared block"
@@ -49497,6 +49801,13 @@
     },
     {
       "from": "software:cql-engine",
+      "to": "gaps:G33",
+      "type": "software.candidate_for_gap",
+      "basis": "inferred",
+      "source_field": "shared block"
+    },
+    {
+      "from": "software:cql-engine",
       "to": "limitation:cql-engine:1",
       "type": "software.has_limitation",
       "basis": "explicit"
@@ -49677,6 +49988,13 @@
     },
     {
       "from": "software:datashield",
+      "to": "gaps:G33",
+      "type": "software.candidate_for_gap",
+      "basis": "inferred",
+      "source_field": "shared block"
+    },
+    {
+      "from": "software:datashield",
       "to": "limitation:datashield:1",
       "type": "software.has_limitation",
       "basis": "explicit"
@@ -49792,6 +50110,13 @@
     },
     {
       "from": "software:debezium",
+      "to": "gaps:G33",
+      "type": "software.candidate_for_gap",
+      "basis": "inferred",
+      "source_field": "shared block"
+    },
+    {
+      "from": "software:debezium",
       "to": "transitions:change_data_capture",
       "type": "software.candidate_for_pattern",
       "basis": "explicit"
@@ -49879,6 +50204,13 @@
     {
       "from": "software:dhis2",
       "to": "gaps:G22",
+      "type": "software.candidate_for_gap",
+      "basis": "inferred",
+      "source_field": "shared block"
+    },
+    {
+      "from": "software:dhis2",
+      "to": "gaps:G33",
       "type": "software.candidate_for_gap",
       "basis": "inferred",
       "source_field": "shared block"
@@ -50040,6 +50372,13 @@
     {
       "from": "software:dlt",
       "to": "gaps:G22",
+      "type": "software.candidate_for_gap",
+      "basis": "inferred",
+      "source_field": "shared block"
+    },
+    {
+      "from": "software:dlt",
+      "to": "gaps:G33",
       "type": "software.candidate_for_gap",
       "basis": "inferred",
       "source_field": "shared block"
@@ -50219,6 +50558,13 @@
     {
       "from": "software:ehrbase",
       "to": "gaps:G32",
+      "type": "software.candidate_for_gap",
+      "basis": "inferred",
+      "source_field": "shared block"
+    },
+    {
+      "from": "software:ehrbase",
+      "to": "gaps:G33",
       "type": "software.candidate_for_gap",
       "basis": "inferred",
       "source_field": "shared block"
@@ -50480,6 +50826,13 @@
     },
     {
       "from": "software:ferrobridge",
+      "to": "gaps:G33",
+      "type": "software.candidate_for_gap",
+      "basis": "inferred",
+      "source_field": "shared block"
+    },
+    {
+      "from": "software:ferrobridge",
       "to": "organizations:cadasto",
       "type": "software.copyright_held_by",
       "basis": "explicit"
@@ -50731,6 +51084,13 @@
     {
       "from": "software:ferroehr",
       "to": "gaps:G32",
+      "type": "software.candidate_for_gap",
+      "basis": "inferred",
+      "source_field": "shared block"
+    },
+    {
+      "from": "software:ferroehr",
+      "to": "gaps:G33",
       "type": "software.candidate_for_gap",
       "basis": "inferred",
       "source_field": "shared block"
@@ -51389,6 +51749,13 @@
     },
     {
       "from": "software:flowable",
+      "to": "gaps:G33",
+      "type": "software.candidate_for_gap",
+      "basis": "inferred",
+      "source_field": "shared block"
+    },
+    {
+      "from": "software:flowable",
       "to": "limitation:flowable:1",
       "type": "software.has_limitation",
       "basis": "explicit"
@@ -51625,6 +51992,13 @@
     },
     {
       "from": "software:hapi-fhir",
+      "to": "gaps:G33",
+      "type": "software.candidate_for_gap",
+      "basis": "inferred",
+      "source_field": "shared block"
+    },
+    {
+      "from": "software:hapi-fhir",
       "to": "capability:fhir-resource-persistence",
       "type": "software.has_capability",
       "basis": "explicit"
@@ -51830,6 +52204,13 @@
     {
       "from": "software:hl7apy",
       "to": "gaps:G31",
+      "type": "software.candidate_for_gap",
+      "basis": "inferred",
+      "source_field": "shared block"
+    },
+    {
+      "from": "software:hl7apy",
+      "to": "gaps:G33",
       "type": "software.candidate_for_gap",
       "basis": "inferred",
       "source_field": "shared block"
@@ -52229,6 +52610,13 @@
     {
       "from": "software:inferno",
       "to": "gaps:G31",
+      "type": "software.candidate_for_gap",
+      "basis": "inferred",
+      "source_field": "shared block"
+    },
+    {
+      "from": "software:inferno",
+      "to": "gaps:G33",
       "type": "software.candidate_for_gap",
       "basis": "inferred",
       "source_field": "shared block"
@@ -52913,6 +53301,13 @@
     },
     {
       "from": "software:medblocks-ehr-analytics-dlt",
+      "to": "gaps:G33",
+      "type": "software.candidate_for_gap",
+      "basis": "inferred",
+      "source_field": "shared block"
+    },
+    {
+      "from": "software:medblocks-ehr-analytics-dlt",
       "to": "limitation:medblocks-ehr-analytics-dlt:1",
       "type": "software.has_limitation",
       "basis": "explicit"
@@ -53110,6 +53505,13 @@
     },
     {
       "from": "software:medblocks-ehrbase-vitals",
+      "to": "gaps:G33",
+      "type": "software.candidate_for_gap",
+      "basis": "inferred",
+      "source_field": "shared block"
+    },
+    {
+      "from": "software:medblocks-ehrbase-vitals",
       "to": "limitation:medblocks-ehrbase-vitals:1",
       "type": "software.has_limitation",
       "basis": "explicit"
@@ -53243,6 +53645,13 @@
     {
       "from": "software:medblocks-epic-integration-course",
       "to": "gaps:G31",
+      "type": "software.candidate_for_gap",
+      "basis": "inferred",
+      "source_field": "shared block"
+    },
+    {
+      "from": "software:medblocks-epic-integration-course",
+      "to": "gaps:G33",
       "type": "software.candidate_for_gap",
       "basis": "inferred",
       "source_field": "shared block"
@@ -53400,6 +53809,13 @@
     {
       "from": "software:medblocks-fhir-benchmarking",
       "to": "gaps:G31",
+      "type": "software.candidate_for_gap",
+      "basis": "inferred",
+      "source_field": "shared block"
+    },
+    {
+      "from": "software:medblocks-fhir-benchmarking",
+      "to": "gaps:G33",
       "type": "software.candidate_for_gap",
       "basis": "inferred",
       "source_field": "shared block"
@@ -53571,6 +53987,13 @@
     {
       "from": "software:medblocks-fhir-facade-python",
       "to": "gaps:G31",
+      "type": "software.candidate_for_gap",
+      "basis": "inferred",
+      "source_field": "shared block"
+    },
+    {
+      "from": "software:medblocks-fhir-facade-python",
+      "to": "gaps:G33",
       "type": "software.candidate_for_gap",
       "basis": "inferred",
       "source_field": "shared block"
@@ -54027,6 +54450,13 @@
     },
     {
       "from": "software:medblocks-smart-on-fhir",
+      "to": "gaps:G33",
+      "type": "software.candidate_for_gap",
+      "basis": "inferred",
+      "source_field": "shared block"
+    },
+    {
+      "from": "software:medblocks-smart-on-fhir",
       "to": "transitions:ui_composition",
       "type": "software.candidate_for_pattern",
       "basis": "explicit"
@@ -54202,6 +54632,13 @@
     {
       "from": "software:medblocks-sync-service",
       "to": "gaps:G31",
+      "type": "software.candidate_for_gap",
+      "basis": "inferred",
+      "source_field": "shared block"
+    },
+    {
+      "from": "software:medblocks-sync-service",
+      "to": "gaps:G33",
       "type": "software.candidate_for_gap",
       "basis": "inferred",
       "source_field": "shared block"
@@ -54512,6 +54949,13 @@
     },
     {
       "from": "software:medplum",
+      "to": "gaps:G33",
+      "type": "software.candidate_for_gap",
+      "basis": "inferred",
+      "source_field": "shared block"
+    },
+    {
+      "from": "software:medplum",
       "to": "capability:access-control-policies",
       "type": "software.has_capability",
       "basis": "explicit"
@@ -54709,6 +55153,13 @@
     {
       "from": "software:ohdsi-data-quality-dashboard",
       "to": "gaps:G22",
+      "type": "software.candidate_for_gap",
+      "basis": "inferred",
+      "source_field": "shared block"
+    },
+    {
+      "from": "software:ohdsi-data-quality-dashboard",
+      "to": "gaps:G33",
       "type": "software.candidate_for_gap",
       "basis": "inferred",
       "source_field": "shared block"
@@ -55910,6 +56361,13 @@
     },
     {
       "from": "software:open-integration-engine",
+      "to": "gaps:G33",
+      "type": "software.candidate_for_gap",
+      "basis": "inferred",
+      "source_field": "shared block"
+    },
+    {
+      "from": "software:open-integration-engine",
       "to": "capability:channel-and-code-template-history",
       "type": "software.has_capability",
       "basis": "explicit"
@@ -56605,6 +57063,13 @@
     },
     {
       "from": "software:openehrtool-v2",
+      "to": "gaps:G33",
+      "type": "software.candidate_for_gap",
+      "basis": "inferred",
+      "source_field": "shared block"
+    },
+    {
+      "from": "software:openehrtool-v2",
       "to": "capability:explicit-unsupported-operation-errors",
       "type": "software.has_capability",
       "basis": "explicit"
@@ -57077,6 +57542,13 @@
     {
       "from": "software:openhim",
       "to": "gaps:G31",
+      "type": "software.candidate_for_gap",
+      "basis": "inferred",
+      "source_field": "shared block"
+    },
+    {
+      "from": "software:openhim",
+      "to": "gaps:G33",
       "type": "software.candidate_for_gap",
       "basis": "inferred",
       "source_field": "shared block"
@@ -57861,6 +58333,13 @@
     },
     {
       "from": "software:sormas",
+      "to": "gaps:G33",
+      "type": "software.candidate_for_gap",
+      "basis": "inferred",
+      "source_field": "shared block"
+    },
+    {
+      "from": "software:sormas",
       "to": "dpg:sormas",
       "type": "software.has_dpg",
       "basis": "explicit"
@@ -58049,6 +58528,13 @@
     {
       "from": "software:synthea",
       "to": "gaps:G31",
+      "type": "software.candidate_for_gap",
+      "basis": "inferred",
+      "source_field": "shared block"
+    },
+    {
+      "from": "software:synthea",
+      "to": "gaps:G33",
       "type": "software.candidate_for_gap",
       "basis": "inferred",
       "source_field": "shared block"

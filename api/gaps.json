@@ -514,6 +514,22 @@
         "id": "G32",
         "record_id": "gaps:G32"
       }
+    },
+    {
+      "id": "gaps:G33",
+      "key": "G33",
+      "collection": "gaps",
+      "title": "Health platform community coverage",
+      "url": "gaps.html#G33",
+      "fields": {
+        "why": "OCC has no software record for several widely used health platforms found in the DPI map, including OpenMRS, OpenELIS Global, Bahmni, CommCare and OpenSRP. The gap concerns evidence about their fit, maintenance and boundaries, not a claim that the projects are absent from the sector.",
+        "deliverable": "A reviewed intake note and, where warranted, pending OCC software records beginning with the five candidates in docs/reviews/2026-12-19-health-community-intake.md.",
+        "proof": "Each candidate has a confirmed canonical repository, primary documentation, license and block fit checked; Community Health data comes from OCC's own snapshot; no map score is copied as an OCC finding.",
+        "priority": "Early extension",
+        "blocks": "lhr workflow exchange population",
+        "id": "G33",
+        "record_id": "gaps:G33"
+      }
     }
   ]
 }

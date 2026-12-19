@@ -21,6 +21,8 @@ class GitHubClient:
         self.opener = opener
         self.sleep = sleep
         self.jitter = jitter
+        # Count issued requests for the snapshot diagnostics. A conditional 304 is still a request.
+        self.request_count = 0
 
     def _headers(self):
         headers = {'Accept': 'application/vnd.github+json', 'X-GitHub-Api-Version': '2022-11-28'}
@@ -39,6 +41,7 @@ class GitHubClient:
         return result
 
     def _request(self, path, url=None):
+        self.request_count += 1
         kwargs = {'headers': self._headers(), 'cache': self.cache}
         if self.opener is not None:
             kwargs['opener'] = self.opener
