@@ -1,7 +1,7 @@
 # Handover: ANC EHRbase startup wait
 
 Date: 2026-12-19. Scope: fix the preflight startup race seen when `docker compose up -d` is followed
-immediately by the check. Status: in review. PR: pending.
+immediately by the check. Status: in review. PR: [#155](https://github.com/mgifford/occ/pull/155).
 
 ## What changed
 
