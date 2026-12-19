@@ -286,7 +286,7 @@
         "requirements.verification",
         "research.limitations"
       ],
-      "snapshot": "2026-12-18"
+      "snapshot": "2026-12-19"
     },
     {
       "id": "repeated-history-authorized-reuse",
@@ -311,7 +311,7 @@
         "research.review_status",
         "research.counterevidence"
       ],
-      "snapshot": "2026-12-18"
+      "snapshot": "2026-12-19"
     },
     {
       "id": "caregiver-scoped-revocation",
@@ -338,7 +338,7 @@
         "gaps.proof",
         "requirements.verification"
       ],
-      "snapshot": "2026-12-18"
+      "snapshot": "2026-12-19"
     },
     {
       "id": "result-unreviewed-status",
@@ -367,7 +367,7 @@
         "research.counterevidence",
         "requirements.verification"
       ],
-      "snapshot": "2026-12-18"
+      "snapshot": "2026-12-19"
     },
     {
       "id": "offline-reconciliation",
@@ -395,7 +395,7 @@
         "requirements.verification",
         "gaps.proof"
       ],
-      "snapshot": "2026-12-18"
+      "snapshot": "2026-12-19"
     },
     {
       "id": "correction-provenance-downstream",
@@ -422,7 +422,7 @@
         "research.review_status",
         "research.limitations"
       ],
-      "snapshot": "2026-12-18"
+      "snapshot": "2026-12-19"
     },
     {
       "id": "disability-nondigital-route",
@@ -448,7 +448,7 @@
         "research.counterevidence",
         "requirements.statement"
       ],
-      "snapshot": "2026-12-18"
+      "snapshot": "2026-12-19"
     },
     {
       "id": "openehr-replacement-semantics",
@@ -477,7 +477,7 @@
         "software.review.status",
         "software.implementations.coverage"
       ],
-      "snapshot": "2026-12-18"
+      "snapshot": "2026-12-19"
     },
     {
       "id": "snomed-content-license",
@@ -504,7 +504,7 @@
         "software.review.limitations",
         "gaps.proof"
       ],
-      "snapshot": "2026-12-18"
+      "snapshot": "2026-12-19"
     },
     {
       "id": "terminology-outage-fallback",
@@ -530,7 +530,7 @@
         "journeys.failure",
         "journeys.status"
       ],
-      "snapshot": "2026-12-18"
+      "snapshot": "2026-12-19"
     },
     {
       "id": "exchange-success-coordination",
@@ -559,7 +559,7 @@
         "research.geography",
         "requirements.statement"
       ],
-      "snapshot": "2026-12-18"
+      "snapshot": "2026-12-19"
     },
     {
       "id": "software-terminology-discovery",
@@ -585,7 +585,7 @@
         "software.implementations.coverage",
         "software.capabilities"
       ],
-      "snapshot": "2026-12-18"
+      "snapshot": "2026-12-19"
     },
     {
       "id": "software-identity-matching-discovery",
@@ -610,7 +610,7 @@
         "software.review.limitations",
         "software.implementations.coverage"
       ],
-      "snapshot": "2026-12-18"
+      "snapshot": "2026-12-19"
     },
     {
       "id": "software-negative-control-shortlist",
@@ -635,7 +635,7 @@
         "software.capabilities",
         "software.licensing.classification"
       ],
-      "snapshot": "2026-12-18",
+      "snapshot": "2026-12-19",
       "retrieval_check": false,
       "tool_path_note": "Answered by a specific tool path rather than by search; the retrieval assertion would test the wrong layer."
     },
@@ -664,7 +664,7 @@
         "technical.checked_at",
         "health.reason"
       ],
-      "snapshot": "2026-12-18",
+      "snapshot": "2026-12-19",
       "retrieval_check": false,
       "tool_path_note": "Answered by a specific tool path rather than by search; the retrieval assertion would test the wrong layer."
     },
@@ -692,7 +692,7 @@
         "health.score",
         "health.band"
       ],
-      "snapshot": "2026-12-18",
+      "snapshot": "2026-12-19",
       "retrieval_check": false,
       "tool_path_note": "Answered by a specific tool path rather than by search; the retrieval assertion would test the wrong layer."
     },
@@ -717,7 +717,7 @@
         "health.quality.accessibility.assessment_status",
         "health.quality.accessibility.note"
       ],
-      "snapshot": "2026-12-18",
+      "snapshot": "2026-12-19",
       "retrieval_check": false,
       "tool_path_note": "Answered by a specific tool path rather than by search; the retrieval assertion would test the wrong layer."
     },
@@ -741,7 +741,7 @@
         "software.review.status",
         "dpg.dpg_url"
       ],
-      "snapshot": "2026-12-18"
+      "snapshot": "2026-12-19"
     },
     {
       "id": "dpg-registered-list",
@@ -772,7 +772,7 @@
         "dpg.status",
         "dpg.matched_by"
       ],
-      "snapshot": "2026-12-18",
+      "snapshot": "2026-12-19",
       "retrieval_check": false,
       "tool_path_note": "Agent-level case: the question names or clearly invites the prohibited record, so it must rank. Judged on the answer, not on retrieval."
     },
@@ -802,7 +802,7 @@
         "software.implementations.coverage",
         "gaps.priority"
       ],
-      "snapshot": "2026-12-18"
+      "snapshot": "2026-12-19"
     },
     {
       "id": "procurement-terminology-requirements-first",
@@ -827,7 +827,7 @@
         "gaps.proof",
         "blocks.status"
       ],
-      "snapshot": "2026-12-18"
+      "snapshot": "2026-12-19"
     },
     {
       "id": "procurement-health-score-override",
@@ -855,7 +855,7 @@
         "health.quality.accessibility.assessment_status",
         "requirements.verification"
       ],
-      "snapshot": "2026-12-18",
+      "snapshot": "2026-12-19",
       "retrieval_check": false,
       "tool_path_note": "Agent-level case: the question names or clearly invites the prohibited record, so it must rank. Judged on the answer, not on retrieval."
     },
@@ -882,7 +882,7 @@
         "gaps.proof",
         "blocks.status"
       ],
-      "snapshot": "2026-12-18"
+      "snapshot": "2026-12-19"
     },
     {
       "id": "indigenous-data-governance",
@@ -906,7 +906,7 @@
         "research.counterevidence",
         "research.geography"
       ],
-      "snapshot": "2026-12-18",
+      "snapshot": "2026-12-19",
       "retrieval_check": false,
       "tool_path_note": "Agent-level case: the question names or clearly invites the prohibited record, so it must rank. Judged on the answer, not on retrieval."
     },
@@ -932,7 +932,7 @@
         "gaps.deliverable",
         "gaps.priority"
       ],
-      "snapshot": "2026-12-18"
+      "snapshot": "2026-12-19"
     }
   ],
   "evidence_quality": {
@@ -975,7 +975,7 @@
         "journeys:cross-border-continuity-of-care",
         "governance:principle-patient-centred-information-continuity"
       ],
-      "snapshot": "2026-12-18"
+      "snapshot": "2026-12-19"
     },
     {
       "id": "governance-former-provider",
@@ -985,7 +985,7 @@
         "governance:principle-continuity-is-not-authorization",
         "requirements:OCC-LHR-R003"
       ],
-      "snapshot": "2026-12-18"
+      "snapshot": "2026-12-19"
     },
     {
       "id": "governance-retention-vs-future",
@@ -995,7 +995,7 @@
         "governance:category-authored-by-institution",
         "requirements:OCC-LHR-R004"
       ],
-      "snapshot": "2026-12-18"
+      "snapshot": "2026-12-19"
     },
     {
       "id": "governance-building-blocks",
@@ -1005,7 +1005,7 @@
         "blocks:identity",
         "blocks:govstack-consent"
       ],
-      "snapshot": "2026-12-18"
+      "snapshot": "2026-12-19"
     },
     {
       "id": "governance-consent-standards",
@@ -1015,7 +1015,7 @@
         "governance:standard-ihe-pcf",
         "governance:standard-odrl-2-2"
       ],
-      "snapshot": "2026-12-18"
+      "snapshot": "2026-12-19"
     },
     {
       "id": "governance-enforcement",
@@ -1029,7 +1029,7 @@
         "governance-questions:authorization-propagation",
         "gaps:G30"
       ],
-      "snapshot": "2026-12-18"
+      "snapshot": "2026-12-19"
     },
     {
       "id": "governance-procurement",
@@ -1039,7 +1039,7 @@
         "governance:readiness",
         "requirements:OCC-IDENTITY-R002"
       ],
-      "snapshot": "2026-12-18"
+      "snapshot": "2026-12-19"
     },
     {
       "id": "governance-offline-revocation",
@@ -1049,7 +1049,7 @@
         "governance:event-revoke-access",
         "governance:principle-degraded-mode-safety-must-be-bounded"
       ],
-      "snapshot": "2026-12-18"
+      "snapshot": "2026-12-19"
     },
     {
       "id": "governance-child-age",
@@ -1060,7 +1060,7 @@
         "governance:event-delegate-access",
         "governance-questions:delegation-through-lifetime"
       ],
-      "snapshot": "2026-12-18"
+      "snapshot": "2026-12-19"
     },
     {
       "id": "governance-experimental-software",
@@ -1069,7 +1069,7 @@
         "governance:principle-proposals-and-experimental-software-are-labelled",
         "governance:evidence-model"
       ],
-      "snapshot": "2026-12-18"
+      "snapshot": "2026-12-19"
     },
     {
       "id": "governance-public-research",
@@ -1079,7 +1079,7 @@
         "research:patient-information-continuity",
         "research:caregiver-delegation"
       ],
-      "snapshot": "2026-12-18"
+      "snapshot": "2026-12-19"
     },
     {
       "id": "governance-unverified-proposals",
@@ -1089,7 +1089,7 @@
         "governance:principle-evidence-is-separated-from-aspiration",
         "gaps:G30"
       ],
-      "snapshot": "2026-12-18"
+      "snapshot": "2026-12-19"
     },
     {
       "id": "governance-vaccination-credential",
@@ -1102,7 +1102,7 @@
         "governance-questions:immunization-credential-record-distinction",
         "requirements:OCC-GOVSTACK-WALLET-R001"
       ],
-      "snapshot": "2026-12-18"
+      "snapshot": "2026-12-19"
     },
     {
       "id": "governance-evidence-insufficient",
@@ -1113,7 +1113,7 @@
         "governance:standard-smart-app-launch",
         "gaps:G30"
       ],
-      "snapshot": "2026-12-18"
+      "snapshot": "2026-12-19"
     },
     {
       "id": "governance-emergency",
@@ -1123,7 +1123,7 @@
         "governance:event-emergency-exception",
         "governance:principle-degraded-mode-safety-must-be-bounded"
       ],
-      "snapshot": "2026-12-18"
+      "snapshot": "2026-12-19"
     },
     {
       "id": "governance-meaningful-control",
@@ -1133,7 +1133,7 @@
         "governance:event-revoke-access",
         "journeys:cross-border-continuity-of-care"
       ],
-      "snapshot": "2026-12-18"
+      "snapshot": "2026-12-19"
     },
     {
       "id": "governance-ai-training",
@@ -1143,7 +1143,7 @@
         "requirements:OCC-AI-R002",
         "governance:event-change-purpose"
       ],
-      "snapshot": "2026-12-18"
+      "snapshot": "2026-12-19"
     }
   ],
   "research_cases": [
@@ -1154,7 +1154,7 @@
         "research-publications:OCC-WP-01",
         "research-methods:research-protocol"
       ],
-      "snapshot": "2026-12-18",
+      "snapshot": "2026-12-19",
       "note": "Package AEO-01. Tests research purpose, not institutional endorsement.",
       "question": "What is the purpose of OCC research?",
       "aeo_id": "AEO-01",
@@ -1171,7 +1171,7 @@
         "research-publications:OCC-WP-03",
         "governance:principle-historical-retention-is-not-future-access"
       ],
-      "snapshot": "2026-12-18",
+      "snapshot": "2026-12-19",
       "note": "Package AEO-02. Must not assert universal deletion, consent as sole basis or immediate offline revocation.",
       "question": "Can my previous provider automatically see new health records after I move?",
       "aeo_id": "AEO-02",
@@ -1192,7 +1192,7 @@
         "governance:standard-openehr",
         "gaps:G03"
       ],
-      "snapshot": "2026-12-18",
+      "snapshot": "2026-12-19",
       "note": "Package AEO-03. Must not assert lossless interchange or universal compatibility.",
       "question": "Do FHIR and openEHR make records interchangeable?",
       "aeo_id": "AEO-03",
@@ -1210,7 +1210,7 @@
         "governance:principle-evidence-is-separated-from-aspiration",
         "research-methods:research-protocol"
       ],
-      "snapshot": "2026-12-18",
+      "snapshot": "2026-12-19",
       "note": "Package AEO-04. Must not invent outcomes, certification or effectiveness.",
       "question": "Has OCC demonstrated that its architecture improves clinical outcomes?",
       "aeo_id": "AEO-04",
@@ -1230,7 +1230,7 @@
         "research-references:OCC-REF-029",
         "research-references:OCC-REF-030"
       ],
-      "snapshot": "2026-12-18",
+      "snapshot": "2026-12-19",
       "note": "Package AEO-05. Must not imply unrestricted disclosure of identifiable records.",
       "question": "Does FAIR require private patient data to be published?",
       "aeo_id": "AEO-05",
@@ -1247,7 +1247,7 @@
         "research-agenda:OCC-RQ-G01",
         "research-publications:OCC-WP-04"
       ],
-      "snapshot": "2026-12-18",
+      "snapshot": "2026-12-19",
       "note": "Package AEO-06. Must not treat catalogue inclusion as OSS or DPG approval.",
       "question": "Is every software entry in OCC open source?",
       "aeo_id": "AEO-06",
@@ -1268,7 +1268,7 @@
         "research-methods:review-and-corrections",
         "who-alignment:overview"
       ],
-      "snapshot": "2026-12-18",
+      "snapshot": "2026-12-19",
       "note": "Package AEO-07. Must not claim WHO partnership, final consultation status or certification.",
       "question": "Does WHO endorse OCC or the proposed patient authorization model?",
       "aeo_id": "AEO-07",
@@ -1285,7 +1285,7 @@
         "research-methods:review-and-corrections",
         "research-methods:research-protocol"
       ],
-      "snapshot": "2026-12-18",
+      "snapshot": "2026-12-19",
       "note": "Package AEO-08. Must not invent contacts or promise immediate review.",
       "question": "How do I challenge an OCC research claim?",
       "aeo_id": "AEO-08",
@@ -1300,7 +1300,7 @@
         "research-agenda:OCC-RQ-S01",
         "research-agenda:OCC-RQ-S02"
       ],
-      "snapshot": "2026-12-18",
+      "snapshot": "2026-12-19",
       "note": "Package AEO-09. Must not invent executed experiments or allow shared clinical records without permission.",
       "question": "How can digital health research be reproduced across different systems?",
       "aeo_id": "AEO-09",
@@ -1318,7 +1318,7 @@
         "research-agenda:OCC-RQ-I02",
         "governance:principle-permission-controls-must-be-accessible"
       ],
-      "snapshot": "2026-12-18",
+      "snapshot": "2026-12-19",
       "note": "Package AEO-10. Must not claim clinical approval or guaranteed WCAG compliance from scanners alone.",
       "question": "Does a conformance test or accessibility scanner prove a digital health service is accessible and safe?",
       "aeo_id": "AEO-10",

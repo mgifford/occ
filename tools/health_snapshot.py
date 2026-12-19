@@ -374,8 +374,9 @@ def main():
     ap.add_argument('--refresh-stale', action='store_true',
                     help=f'refresh records older than {STALE_AFTER_DAYS} days or marked stale')
     ap.add_argument('--graphql', action='store_true',
-                    help='pilot: read metadata, latest commit, releases and file listings with one GraphQL query; requires GITHUB_TOKEN and falls back to REST')
+                    help='pilot: read metadata, latest commit, releases, file listings and the issue sample with one GraphQL query; requires GITHUB_TOKEN and falls back to REST')
     args = ap.parse_args()
+    global CLIENT
     if args.rescore:
         rescore()
         return 0

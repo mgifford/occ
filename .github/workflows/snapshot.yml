@@ -30,7 +30,7 @@ jobs:
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
-          python3 tools/health_snapshot.py
+          python3 tools/health_snapshot.py --graphql
           python3 tools/technical_snapshot.py
           python3 tools/dpg_snapshot.py
           python3 tools/ohs_snapshot.py

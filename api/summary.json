@@ -4,8 +4,8 @@
   "mcp": "https://occ-mcp.mike-gifford.workers.dev/mcp",
   "manifest": {
     "schema_version": "1.0",
-    "snapshot": "2026-12-18",
-    "data_fingerprint": "f8de640c3809",
+    "snapshot": "2026-12-19",
+    "data_fingerprint": "52c341c1c167",
     "generated_from": [
       "data/blocks.json",
       "data/journeys.json",
