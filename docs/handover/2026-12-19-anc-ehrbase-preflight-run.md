@@ -91,6 +91,7 @@ The durable lessons are recorded in [docs/lessons/2026-12.md](../lessons/2026-12
 
 ## Related records
 
+- [EHRbase startup-wait fix](2026-12-19-anc-ehrbase-startup-wait.md)
 - [ANC EHRbase preflight README](../../demo/anc-pilot/ehrbase/README.md)
 - [EHRbase preflight evidence](../../demo/anc-pilot/evidence/ehrbase-run.json)
 - [EHRbase preflight staging handover](2026-12-19-anc-ehrbase-preflight-staging.md)

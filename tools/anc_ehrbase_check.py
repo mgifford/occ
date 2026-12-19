@@ -184,6 +184,30 @@ class Ehrbase:
         return _request('DELETE', self.base + path, None, auth=self.auth)
 
 
+def wait_for_ehrbase(client, wait, sleep=time.sleep):
+    """Wait until the EHRbase REST API answers before any other request.
+
+    `docker compose up -d` returns when the container starts; the Spring app
+    may still refuse or reset connections for several seconds.
+    """
+    started = time.time()
+    deadline = started + max(0, wait)
+    attempts = 0
+    while True:
+        attempts += 1
+        status = None
+        try:
+            status, _, _ = client.get('/definition/template/adl1.4')
+        except (urllib.error.URLError, OSError, TimeoutError):
+            pass
+        if status is not None and status < 500:
+            return {'status': status, 'attempts': attempts,
+                    'waited_seconds': round(time.time() - started, 1)}
+        if time.time() >= deadline:
+            raise TimeoutError(f'EHRbase did not become ready within {wait}s (last status {status})')
+        sleep(1)
+
+
 def _ehr_status():
     return {
         '_type': 'EHR_STATUS',
@@ -265,8 +289,13 @@ def execute(ehrbase=DEFAULT_EHRBASE, auth=DEFAULT_AUTH, dry_run=False, out=None,
     run['started_at'] = datetime.now(timezone.utc).isoformat(timespec='seconds')
     steps = {}
 
-    status, body, _ = client.delete(f'/definition/template/adl1.4/{template_id}')
-    steps['template_delete'] = {'status': status}
+    steps['readiness'] = wait_for_ehrbase(client, wait)
+
+    try:
+        status, body, _ = client.delete(f'/definition/template/adl1.4/{template_id}')
+        steps['template_delete'] = {'status': status}
+    except (urllib.error.URLError, OSError, TimeoutError) as error:
+        steps['template_delete'] = {'status': None, 'error': str(error)[:200]}
 
     deadline = time.time() + max(0, wait)
     while True:
@@ -410,7 +439,7 @@ def main(argv=None):
         out = str(DEFAULT_OUT)
     try:
         run = execute(args.ehrbase, args.auth, args.dry_run, out, args.wait)
-    except urllib.error.URLError as error:
+    except (urllib.error.URLError, OSError, TimeoutError) as error:
         print(f'Could not reach EHRbase at {args.ehrbase}: {error}', file=sys.stderr)
         return 2
     if args.dry_run:

@@ -114,6 +114,33 @@ class AncEhrbaseCheckTests(unittest.TestCase):
             self.assertEqual(written['plan']['compositions'][0]['flat'][
                 f"{check.TEMPLATE_ID}/blood_pressure/systolic|unit"], 'mm[Hg]')
 
+    def test_wait_for_ehrbase_retries_connection_resets(self):
+        class FakeClient:
+            def __init__(self):
+                self.calls = 0
+
+            def get(self, path):
+                self.calls += 1
+                if self.calls == 1:
+                    raise ConnectionResetError(54, 'Connection reset by peer')
+                return 200, b'[]', {}
+
+        sleeps = []
+        client = FakeClient()
+        result = check.wait_for_ehrbase(client, 5, sleep=sleeps.append)
+        self.assertEqual(client.calls, 2)
+        self.assertEqual(result['status'], 200)
+        self.assertEqual(result['attempts'], 2)
+        self.assertEqual(len(sleeps), 1)
+
+    def test_wait_for_ehrbase_times_out_instead_of_crashing(self):
+        class FailingClient:
+            def get(self, path):
+                raise ConnectionResetError(54, 'Connection reset by peer')
+
+        with self.assertRaises(TimeoutError):
+            check.wait_for_ehrbase(FailingClient(), 0, sleep=lambda _: None)
+
     def test_template_id_in_file_matches_the_constant(self):
         self.assertEqual(check.template_id_from_opt(), check.TEMPLATE_ID)
         self.assertIn(check.TEMPLATE_ID, check.TEMPLATE_PATH.name)
