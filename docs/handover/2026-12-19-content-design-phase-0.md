@@ -1,8 +1,8 @@
 # Handover: content-design Phase 0 baseline
 
 Date: 2026-12-19. Scope: Open Care Commons content-design preparation. Status: **in
-review, not merged or deployed**. Branch: `content-design/phase-0`. PR: to be opened
-as a draft once the committed branch is pushed.
+review, not merged or deployed**. Branch: `content-design/phase-0`.
+PR: [#160](https://github.com/mgifford/occ/pull/160), draft.
 
 ## What changed
 
