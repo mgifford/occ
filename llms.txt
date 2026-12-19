@@ -76,7 +76,7 @@ JSON:
 - [Software catalogue](software.html): Independently identified software records with licensing and limitations.
 - [Requirements JSON](data/requirements.json) and [block specification template](docs/block-specification-template.md): Stable requirement IDs and the twenty-section authoring format.
 - [WHO DPI-H alignment](who-dpi-h.html): How OCC interprets WHO and ITU DPI-H Draft V1.0: seven goals, twelve candidate component mappings, OCC choices, first-pass Appendix C functional requirement comparison (63 proposed rows for LHR, terminology and LIMR), evidence limits and sources. The draft is jointly WHO/ITU; OCC is independent and no endorsement is claimed.
-- [WHO DPI-H components JSON](data/who-dpi-h.json), [goals JSON](data/who-dpi-h-goals.json), [Appendix C review register](data/who-dpi-h-review.json), [source register](data/who-dpi-h-sources.json): candidate mappings, local ids, dates and unreviewed scope.
+- [WHO DPI-H components JSON](data/who-dpi-h.json), [goals JSON](data/who-dpi-h-goals.json), [Appendix C review register](data/who-dpi-h-review.json), [coverage decisions](data/who-dpi-h-adjudication.json), [source register](data/who-dpi-h-sources.json): candidate mappings, local ids, dates, proposed decisions and unreviewed scope.
 - [Blocks JSON](data/blocks.json), [software JSON](data/software.json): Canonical machine-readable records.
 - [WHO DPI-H API](api/who-dpi-h.json): generated snapshot of the alignment records.
 - [Consolidated catalogue](data/catalogue.json): Generated export of blocks, software and WHO mappings.
