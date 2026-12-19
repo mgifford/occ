@@ -1,6 +1,6 @@
 # Handover: health-community GraphQL snapshot and map repairs
 
-Date: 2026-12-19. Scope: the health-community intake, GitHub GraphQL snapshot, OpenMRS candidate, map repository corrections and the first full GraphQL snapshot. Status: in review. PR: [#156](https://github.com/mgifford/occ/pull/156).
+Date: 2026-12-19. Scope: the health-community intake, GitHub GraphQL snapshot, OpenMRS candidate, map repository corrections and the first full GraphQL snapshot. Status: merged (PR [#156](https://github.com/mgifford/occ/pull/156)); cleaned up after merge.
 
 ## What changed
 
@@ -27,12 +27,18 @@ Date: 2026-12-19. Scope: the health-community intake, GitHub GraphQL snapshot, O
 
 ## Outstanding
 
-- Review and merge this snapshot PR. Its `data/software-health.json` and diagnostics are the first full GraphQL-path snapshot; review the four score changes and the unchanged three unscored records.
-- After merge, review the first scheduled snapshot run that uses `--graphql`; confirm `github_requests`, completeness and any fallback or rate-limit state before making the CLI flag the default.
+- PR #156 is merged. Its `data/software-health.json` and diagnostics are the first full GraphQL-path snapshot; the four score changes and three unchanged unscored records still need human review.
+- The first scheduled snapshot run that uses `--graphql` has not yet run; review its `github_requests`, completeness and fallback or rate-limit state before making the CLI flag the default.
 - OpenMRS remains `review.status: pending`: block fit, FHIR resource coverage, accessibility, security and conformance are unverified.
 - The next health candidate is **OpenELIS Global**, whose map repository and licence are now corrected; then CommCare, OpenSRP and Bahmni.
 - Merge map PR #66 before the next monthly refresh so the role fix and restored server repository are included.
 - No change to the Community Health method, weights, block requirements or software review status beyond OpenMRS being pending.
+
+## Cleanup
+
+After PR #156 merged, all nine merged topic branches from this work were removed locally and on origin (PRs #142–#146, #149, #150, #154 and #156): `feat/who-dpi-h-alignment`, `feat/who-dpi-h-adjudication`, `fix/who-attribution`, `research/health-community-intake`, `feat/github-graphql-pilot`, `feat/graphql-e2e-verification`, `feat/openmrs-candidate`, `feat/graphql-issue-sampling` and `chore/graphql-snapshot-wrapup`. Only `main` remains in OCC. Each branch was matched to a merged PR before deletion because squash merges do not make the branch commit an ancestor of `main`.
+
+Map PRs #62–#65 merged; their local branches were removed from the temporary clone. Map PR #66 (role inference and restored OpenSRP server) is still open, so its `fix/core-role-suffix` branch was kept. The temporary map clone at `/tmp/dpg-map-review` was kept only until that PR can be merged. No tracked working-tree files were left behind.
 
 ## Lessons learned
 
@@ -44,6 +50,7 @@ The durable lessons are recorded in [docs/lessons/2026-12.md](../lessons/2026-12
 - GraphQL errors can arrive with HTTP 200; fall back per field and keep an absent directory measured empty.
 - Verify repository leads and roles from primary sources before trusting their metrics.
 - A software record is a bundle: add its health and technical snapshot rows in the same change.
+- A squash merge does not make a branch an ancestor of main; verify each branch's merged PR before cleanup.
 
 ## Related records
 
