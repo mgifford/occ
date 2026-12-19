@@ -22,6 +22,12 @@
         "version": {"type": ["string", "null"]}
       }
     },
+    "derived_from": {
+      "type": "array",
+      "items": {"type": "string", "minLength": 1},
+      "uniqueItems": true,
+      "description": "WHO/ITU DPI-H Appendix C functional requirement review row IDs this OCC requirement answers. A candidate trace, not an adoption claim or a change of source."
+    },
     "why_occ_specific": {"type": "string"},
     "verification": {"type": "string", "minLength": 1}
   }

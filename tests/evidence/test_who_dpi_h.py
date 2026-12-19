@@ -172,6 +172,40 @@ class WhoDpiHValidation(unittest.TestCase):
                                        self.components, self.catalogue)
         self.assertEqual(errors, [])
 
+    def test_requirement_derived_from_traces_coverage_rows_bidirectionally(self):
+        traced = {
+            d['proposed_requirement_id']: set(d['requirement_review_ids'])
+            for d in self.adjudication['decisions']
+            if d['outcome'] == 'add-requirement'
+        }
+        reqs = {r['id']: r for r in self.requirements}
+        actual = {rid: set(reqs[rid].get('derived_from', [])) for rid in traced}
+        self.assertEqual(actual, traced)
+        self.assertEqual(len(set().union(*actual.values())), 15)
+        self.assertEqual(validate_adjudication(self.adjudication, self.review, self.requirements,
+                                               self.components, self.catalogue), [])
+
+    def test_requirement_derived_from_must_be_known_rows_and_match_decision(self):
+        requirements = copy.deepcopy(self.requirements)
+        target = next(r for r in requirements if r['id'] == 'OCC-LHR-R006')
+        target['derived_from'].append('OCC-WHO-AC-LHR-FR99')
+        errors = validate_alignment(self.components, self.goals, self.review, self.sources,
+                                    self.blocks, requirements, self.journey_ids,
+                                    self.research_ids, self.gap_ids)
+        self.assertTrue(any('unknown derived_from WHO review row' in e for e in errors))
+
+        requirements = copy.deepcopy(self.requirements)
+        target = next(r for r in requirements if r['id'] == 'OCC-LHR-R006')
+        target['derived_from'] = []
+        errors = validate_adjudication(self.adjudication, self.review, requirements, self.components)
+        self.assertTrue(any('derived_from is missing' in e for e in errors))
+
+        requirements = copy.deepcopy(self.requirements)
+        target = next(r for r in requirements if r['id'] == 'OCC-LHR-R006')
+        target['derived_from'].append('OCC-WHO-AC-LHR-FR04')
+        errors = validate_adjudication(self.adjudication, self.review, requirements, self.components)
+        self.assertTrue(any('is not linked to this decision' in e for e in errors))
+
     def test_accepted_decision_needs_reviewer_and_date(self):
         adjudication = copy.deepcopy(self.adjudication)
         adjudication['decisions'][0]['state'] = 'accepted'
