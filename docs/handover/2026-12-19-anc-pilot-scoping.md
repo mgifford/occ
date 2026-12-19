@@ -1,7 +1,7 @@
 # Handover: ANC logical-model pilot scoping
 
 Date: 2026-12-19. Scope: the source check before the bounded ANC logical-model to openEHR template
-experiment proposed in issue #139. Status: in review. PR: pending.
+experiment proposed in issue #139. Status: in review. PR: [#148](https://github.com/mgifford/occ/pull/148).
 
 ## What changed
 
