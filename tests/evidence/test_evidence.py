@@ -264,6 +264,14 @@ class KafkaFixtureTests(unittest.TestCase):
         self.assertEqual(issues['value']['response_proportion'], 0.5)
         self.assertEqual(issues['value']['bots_excluded'], 2)
 
+    def test_pending_statistics_retry_uses_the_clock(self):
+        opener = RouteOpener({'/stats/contributors': [FakeResponse(202, {}),
+                                                       FakeResponse(200, [])]})
+        client = GitHubClient(opener=opener, cache=ConditionalCache(), sleep=lambda seconds: None)
+        result = client.contributor_stats(self.identity)
+        self.assertEqual(result['state'], MEASURED)
+        self.assertEqual(len(opener.calls), 2)
+
     def test_contributors_and_languages(self):
         contributors = self.client.contributors(self.identity)
         self.assertEqual(contributors['value'], 3)

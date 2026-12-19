@@ -215,6 +215,7 @@ formally; a future version should adopt the relevant metric definitions and docu
 `python3 tools/health_snapshot.py --graphql` uses one GitHub GraphQL query per repository for repository metadata, the latest commit, the ten most recent releases with asset downloads, and the root and `.github` file names. Contributor requests, participation, issue samples and pull-request review samples remain on REST.
 
 The query is enabled only with `GITHUB_TOKEN`; without a token the CLI prints a note and uses REST. If a field has a GraphQL error path, only that field falls back to REST. If the query itself fails, every overridden field falls back. `github_requests` in the diagnostics counts the GraphQL POST plus any REST fallback requests. This is a fetch-layer pilot: it does not change the Community Health method or scoring weights.
+ On 2026-12-19 token-backed end-to-end `collect()` comparisons for `apache/kafka` (21 REST vs 17 GraphQL-path requests) and `archie` (32 vs 28, with 10 sampled issues) produced the same metrics and observation states. This is a two-repository sample; run a broader cross-section before enabling the path by default.
 
 ## Scheduled refresh
 
