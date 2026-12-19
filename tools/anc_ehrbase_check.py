@@ -24,6 +24,7 @@ import json
 import sys
 import time
 import urllib.error
+import urllib.parse
 import urllib.request
 import xml.etree.ElementTree as ET
 from datetime import datetime, timezone
@@ -42,6 +43,7 @@ DRAFT_AQL_PATH = DEMO / 'indicator-ind7.aql'
 DEFAULT_OUT = DEMO / 'evidence' / 'ehrbase-run.json'
 DEFAULT_EHRBASE = 'http://127.0.0.1:8080'
 DEFAULT_AUTH = 'ehrbase-user:SuperSecretPassword'
+FLAT_MEDIA = 'application/openehr.wt.flat.schema+json'
 
 
 def _write(path: Path, value):
@@ -144,6 +146,11 @@ def queries(template_id=TEMPLATE_ID):
     return {'row_query': row_query, 'draft_aql': load_draft_aql()}
 
 
+def composition_path(ehr_id, template_id=TEMPLATE_ID):
+    """EHRbase needs templateId as a query parameter for flat-JSON POSTs."""
+    return f'/ehr/{ehr_id}/composition?templateId={urllib.parse.quote(template_id)}'
+
+
 def _request(method, url, data=None, ctype='application/json', auth=None,
              headers=None, accept='application/json', timeout=120):
     body = data if isinstance(data, (bytes, type(None))) else json.dumps(data).encode()
@@ -199,11 +206,12 @@ def _composition_uid(body, headers, template_id):
     try:
         parsed = json.loads(body)
         if isinstance(parsed, dict):
-            raw = parsed.get(f'{template_id}/_uid')
-            if isinstance(raw, dict):
-                raw = raw.get('value')
-            if raw:
-                return raw
+            for key, raw in parsed.items():
+                if key.endswith('/_uid'):
+                    if isinstance(raw, dict):
+                        raw = raw.get('value')
+                    if raw:
+                        return raw
     except Exception:
         pass
     etag = _header(headers, 'ETag')
@@ -266,7 +274,7 @@ def execute(ehrbase=DEFAULT_EHRBASE, auth=DEFAULT_AUTH, dry_run=False, out=None,
             status, body, headers = client.post('/definition/template/adl1.4', template_bytes,
                                                 'application/xml', accept='application/xml')
             break
-        except urllib.error.URLError as error:
+        except (urllib.error.URLError, OSError, TimeoutError):
             if time.time() >= deadline:
                 raise
             time.sleep(2)
@@ -277,6 +285,15 @@ def execute(ehrbase=DEFAULT_EHRBASE, auth=DEFAULT_AUTH, dry_run=False, out=None,
         if out:
             _write(Path(out), run)
         return run
+
+    wt_status, wt_body, _ = client.get(f'/definition/template/adl1.4/{template_id}')
+    tree_id = None
+    try:
+        tree_id = json.loads(wt_body)['tree']['id']
+    except Exception:
+        pass
+    steps['web_template'] = {'status': wt_status, 'tree_id': tree_id,
+                             'matches_template_id': tree_id == template_id}
 
     ehrs = {}
     ehr_results = []
@@ -304,14 +321,17 @@ def execute(ehrbase=DEFAULT_EHRBASE, auth=DEFAULT_AUTH, dry_run=False, out=None,
                                         'status': None, 'error': 'no EHR'})
             continue
         status, body, headers = client.post(
-            f'/ehr/{ehr_id}/composition', comp['flat'],
-            headers={'Prefer': 'return=representation'})
-        composition_results.append({
+            composition_path(ehr_id, template_id), comp['flat'], FLAT_MEDIA,
+            headers={'Prefer': 'return=representation'}, accept=FLAT_MEDIA)
+        result = {
             'woman_id': comp['woman_id'],
             'contact_id': comp['contact_id'],
             'status': status,
             'uid': _composition_uid(body, headers, template_id),
-        })
+        }
+        if not (200 <= status < 300):
+            result['body_excerpt'] = body.decode(errors='replace')[:400]
+        composition_results.append(result)
     steps['composition_create'] = {
         'results': composition_results,
         'created': sum(1 for r in composition_results if r.get('status') and 200 <= r['status'] < 300),
@@ -355,6 +375,7 @@ def execute(ehrbase=DEFAULT_EHRBASE, auth=DEFAULT_AUTH, dry_run=False, out=None,
     expected = plan['expected']
     passed = (
         200 <= steps['template_upload']['status'] < 300
+        and steps.get('web_template', {}).get('matches_template_id') is True
         and steps['ehr_create']['created'] == expected['ehrs_created']
         and steps['composition_create']['created'] == expected['compositions_created']
         and 200 <= status < 300
