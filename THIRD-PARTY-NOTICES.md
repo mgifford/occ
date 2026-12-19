@@ -46,6 +46,20 @@ result of the MCP evaluation work. The entries below are references and method a
   attributes to this project; OCC did not read or copy the repository. See
   [docs/attribution.md](docs/attribution.md) entry A4.
 
+## Included: ANC EHRbase preflight template — deak.ai
+
+- Project: <https://github.com/deak-ai/openehr-mcp-server> (`resources/vital_signs_basic.opt`)
+- Revision: `8ead786f9486426beb5ede1f57fe139c32f89e83` (2025-06-07)
+- Licence: MIT, Copyright (c) 2025 deak.ai. The upstream licence text is included at
+  [`demo/anc-pilot/ehrbase/template/LICENSE-UPSTREAM-vital_signs_basic.txt`](demo/anc-pilot/ehrbase/template/LICENSE-UPSTREAM-vital_signs_basic.txt).
+- Status in OCC: **included as a modified derived template.**
+  [`demo/anc-pilot/ehrbase/template/occ-anc-blood-pressure.v0.1.0.opt`](demo/anc-pilot/ehrbase/template/occ-anc-blood-pressure.v0.1.0.opt)
+  removes the non-blood-pressure observation children, renames the template ID and UID and adds
+  derivation metadata. It is an unexecuted preflight harness, not clinical guidance or an ANC
+  template. See [`demo/anc-pilot/ehrbase/README.md`](demo/anc-pilot/ehrbase/README.md).
+- Upstream SHA-256 of `vital_signs_basic.opt`: `2c8cebd75e361f132ab3d25ed22e79fc5e799f137679a14159ba82c020e715`.
+- No endorsement: deak.ai has not reviewed, approved or endorsed OCC or this derivative.
+
 ## Referenced standards, registries and projects
 
 OCC cites specifications and project pages (GovStack, openEHR, HL7 FHIR, SNOMED CT, LOINC, WHO, DHIS2,

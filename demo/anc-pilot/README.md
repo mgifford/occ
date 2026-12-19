@@ -118,7 +118,8 @@ Result on 2026-12-19 (committed in [`evidence/report.json`](evidence/report.json
 - No openEHR operational template was generated; the template contract is hand-authored and
   illustrative only. No openEHR tooling validation was run.
 - No EHRbase or other CDR was available (Docker daemon not running), so no composition was imported
-  and no AQL was executed.
+  and no AQL was executed. A bounded preflight is staged in [`ehrbase/`](ehrbase/README.md) and has
+  not been run.
 - No FHIR validation or terminology-server validation was run.
 - No clinical review, terminology review or data-protection review was performed.
 - No WHO conformance, equivalence or endorsement claim is made.
@@ -134,6 +135,15 @@ Result on 2026-12-19 (committed in [`evidence/report.json`](evidence/report.json
 4. How are the ANC contact, pregnancy episode and woman identity represented, and which record
    closure data supplies the ANC.IND.7 denominator?
 5. Do repeat readings affect ANC.IND.7 ("at least one blood pressure measure") or only ANC.IND.8?
+
+## EHRbase preflight (staged)
+
+The Docker run is staged in [`ehrbase/`](ehrbase/README.md): a derived preflight OPT with the
+encounter and `blood_pressure.v2` archetypes, a runner and dry-run
+(`tools/anc_ehrbase_check.py`), the planned flat compositions and expected AQL results. It has not
+been executed yet. The preflight uses a trimmed MIT-licensed vital-signs template, not the final ANC
+template, and tests only the measured-pair happy path: 6 EHRs, 5 compositions, 3 distinct EHRs with
+blood pressure, draft AQL count 3. A pass would not change the clinical or conformance limits above.
 
 ## Related records
 
