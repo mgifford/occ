@@ -1,7 +1,7 @@
 # Handover: ANC blood-pressure candidate mapping and synthetic check
 
 Date: 2026-12-19. Scope: the bounded ANC logical-model to openEHR experiment from issue #139 and
-ADR 0010. Status: in review. PR: pending.
+ADR 0010. Status: in review. PR: [#151](https://github.com/mgifford/occ/pull/151).
 
 ## What changed
 
