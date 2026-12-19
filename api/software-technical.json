@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0",
-  "snapshot": "2026-12-18",
+  "snapshot": "2026-12-19",
   "generated_from": [
     "data/software.json",
     "data/software-repositories.json",
@@ -30590,16 +30590,314 @@
     {
       "software_id": "openmrs",
       "schema_version": "1.0",
-      "checked_at": null,
-      "repositories": [],
-      "technologies": [],
+      "checked_at": "2026-12-19",
+      "repositories": [
+        {
+          "repository_id": "github:openmrs/openmrs-core",
+          "role": "deployment",
+          "primary": true,
+          "revision": null,
+          "languages": {
+            "state": "measured",
+            "bytes": {
+              "Java": 10946245,
+              "JavaScript": 41203,
+              "Shell": 35394,
+              "XSLT": 32167,
+              "CSS": 24072,
+              "HTML": 12112,
+              "Dockerfile": 9741,
+              "Batchfile": 2078
+            },
+            "total": 11103012,
+            "source": "https://api.github.com/repos/openmrs/openmrs-core/languages",
+            "observed_at": "2026-12-19T19:33:43+00:00"
+          },
+          "technologies": [
+            {
+              "id": "maven",
+              "label": "Maven",
+              "category": "build",
+              "technical_role": "build",
+              "version": null,
+              "scope": {
+                "software_id": "openmrs",
+                "repository_id": "github:openmrs/openmrs-core"
+              },
+              "evidence": {
+                "source": "https://api.github.com/repos/openmrs/openmrs-core/contents/pom.xml",
+                "method": "manifest:pom.xml",
+                "state": "measured",
+                "observed_at": "2026-12-19"
+              },
+              "evidence_status": "observed-manifest"
+            },
+            {
+              "id": "docker",
+              "label": "Docker",
+              "category": "deployment",
+              "technical_role": "deployment",
+              "version": null,
+              "scope": {
+                "software_id": "openmrs",
+                "repository_id": "github:openmrs/openmrs-core"
+              },
+              "evidence": {
+                "source": "https://api.github.com/repos/openmrs/openmrs-core/contents/Dockerfile",
+                "method": "manifest:Dockerfile",
+                "state": "measured",
+                "observed_at": "2026-12-19"
+              },
+              "evidence_status": "observed-manifest"
+            },
+            {
+              "id": "docker-compose",
+              "label": "Docker Compose",
+              "category": "deployment",
+              "technical_role": "deployment",
+              "version": null,
+              "scope": {
+                "software_id": "openmrs",
+                "repository_id": "github:openmrs/openmrs-core"
+              },
+              "evidence": {
+                "source": "https://api.github.com/repos/openmrs/openmrs-core/contents/docker-compose.yml",
+                "method": "manifest:docker-compose.yml",
+                "state": "measured",
+                "observed_at": "2026-12-19"
+              },
+              "evidence_status": "observed-manifest"
+            },
+            {
+              "id": "github-actions",
+              "label": "GitHub Actions",
+              "category": "deployment",
+              "technical_role": "deployment",
+              "version": null,
+              "scope": {
+                "software_id": "openmrs",
+                "repository_id": "github:openmrs/openmrs-core"
+              },
+              "evidence": {
+                "source": "https://api.github.com/repos/openmrs/openmrs-core/contents/.github/workflows",
+                "method": "contents:.github/workflows",
+                "state": "measured",
+                "observed_at": "2026-12-19"
+              },
+              "evidence_status": "observed-manifest"
+            },
+            {
+              "id": "java",
+              "label": "Java",
+              "category": "language",
+              "technical_role": "runtime",
+              "version": null,
+              "scope": {
+                "software_id": "openmrs",
+                "repository_id": "github:openmrs/openmrs-core"
+              },
+              "evidence": {
+                "source": "https://api.github.com/repos/openmrs/openmrs-core/languages",
+                "method": "GET /languages",
+                "state": "measured",
+                "observed_at": "2026-12-19"
+              },
+              "evidence_status": "observed",
+              "bytes": 10946245,
+              "percent": 98.6
+            }
+          ],
+          "manifests": [
+            {
+              "path": "package.json",
+              "state": "not-found"
+            },
+            {
+              "path": "composer.json",
+              "state": "not-found"
+            },
+            {
+              "path": "pyproject.toml",
+              "state": "not-found"
+            },
+            {
+              "path": "requirements.txt",
+              "state": "not-found"
+            },
+            {
+              "path": "pom.xml",
+              "state": "measured"
+            },
+            {
+              "path": "build.gradle",
+              "state": "not-found"
+            },
+            {
+              "path": "build.gradle.kts",
+              "state": "not-found"
+            },
+            {
+              "path": "gradle.properties",
+              "state": "not-found"
+            },
+            {
+              "path": "go.mod",
+              "state": "not-found"
+            },
+            {
+              "path": "Cargo.toml",
+              "state": "not-found"
+            },
+            {
+              "path": "Gemfile",
+              "state": "not-found"
+            },
+            {
+              "path": "pubspec.yaml",
+              "state": "not-found"
+            },
+            {
+              "path": "Dockerfile",
+              "state": "measured"
+            },
+            {
+              "path": "docker-compose.yml",
+              "state": "measured"
+            },
+            {
+              "path": "compose.yaml",
+              "state": "not-found"
+            },
+            {
+              "path": "Chart.yaml",
+              "state": "not-found"
+            }
+          ],
+          "deployment": [
+            "docker",
+            "docker-compose",
+            "github-actions"
+          ],
+          "coverage": {
+            "state": "partial"
+          }
+        }
+      ],
+      "technologies": [
+        {
+          "id": "maven",
+          "label": "Maven",
+          "category": "build",
+          "technical_role": "build",
+          "version": null,
+          "scope": {
+            "software_id": "openmrs",
+            "repository_id": "github:openmrs/openmrs-core"
+          },
+          "evidence": {
+            "source": "https://api.github.com/repos/openmrs/openmrs-core/contents/pom.xml",
+            "method": "manifest:pom.xml",
+            "state": "measured",
+            "observed_at": "2026-12-19"
+          },
+          "evidence_status": "observed-manifest"
+        },
+        {
+          "id": "docker",
+          "label": "Docker",
+          "category": "deployment",
+          "technical_role": "deployment",
+          "version": null,
+          "scope": {
+            "software_id": "openmrs",
+            "repository_id": "github:openmrs/openmrs-core"
+          },
+          "evidence": {
+            "source": "https://api.github.com/repos/openmrs/openmrs-core/contents/Dockerfile",
+            "method": "manifest:Dockerfile",
+            "state": "measured",
+            "observed_at": "2026-12-19"
+          },
+          "evidence_status": "observed-manifest"
+        },
+        {
+          "id": "docker-compose",
+          "label": "Docker Compose",
+          "category": "deployment",
+          "technical_role": "deployment",
+          "version": null,
+          "scope": {
+            "software_id": "openmrs",
+            "repository_id": "github:openmrs/openmrs-core"
+          },
+          "evidence": {
+            "source": "https://api.github.com/repos/openmrs/openmrs-core/contents/docker-compose.yml",
+            "method": "manifest:docker-compose.yml",
+            "state": "measured",
+            "observed_at": "2026-12-19"
+          },
+          "evidence_status": "observed-manifest"
+        },
+        {
+          "id": "github-actions",
+          "label": "GitHub Actions",
+          "category": "deployment",
+          "technical_role": "deployment",
+          "version": null,
+          "scope": {
+            "software_id": "openmrs",
+            "repository_id": "github:openmrs/openmrs-core"
+          },
+          "evidence": {
+            "source": "https://api.github.com/repos/openmrs/openmrs-core/contents/.github/workflows",
+            "method": "contents:.github/workflows",
+            "state": "measured",
+            "observed_at": "2026-12-19"
+          },
+          "evidence_status": "observed-manifest"
+        },
+        {
+          "id": "java",
+          "label": "Java",
+          "category": "language",
+          "technical_role": "runtime",
+          "version": null,
+          "scope": {
+            "software_id": "openmrs",
+            "repository_id": "github:openmrs/openmrs-core"
+          },
+          "evidence": {
+            "source": "https://api.github.com/repos/openmrs/openmrs-core/languages",
+            "method": "GET /languages",
+            "state": "measured",
+            "observed_at": "2026-12-19"
+          },
+          "evidence_status": "observed",
+          "bytes": 10946245,
+          "percent": 98.6
+        }
+      ],
       "deployment": {
-        "state": "not-measured"
+        "state": "measured",
+        "methods": [
+          "docker",
+          "docker-compose",
+          "github-actions"
+        ]
       },
-      "health_standards": [],
+      "health_standards": [
+        {
+          "id": "hl7-fhir",
+          "label": "HL7 FHIR",
+          "url": "https://hl7.org/fhir/R4/"
+        }
+      ],
       "external_services": [],
       "coverage": {
-        "state": "not-measured"
+        "state": "partial",
+        "languages": "measured",
+        "manifests": "partial",
+        "technologies": 5
       },
       "limitations": [
         "Language percentages are GitHub byte estimates, not build or runtime dependency evidence.",

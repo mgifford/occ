@@ -6225,12 +6225,14 @@
       "url": "software.html#openmrs",
       "fields": {
         "summary": "Open-source medical record application for patient-centred digital health systems. A candidate clinical-workspace platform; it is not an openEHR repository or an OCC lifelong health record.",
-        "limitations": "Candidate lead from the DPI map. OCC has not reviewed block fit, interoperability, accessibility, security or conformance.",
+        "limitations": "Candidate lead from the DPI map. OCC has reviewed the project repository, licence file and FHIR documentation only; block fit, accessibility, security and conformance have not been assessed.",
         "licensing": "open-source MPL-2.0 https://github.com/openmrs/openmrs-core/blob/master/LICENSE openmrs-core repository 2026-12-19 The LICENSE file starts “Mozilla Public License, version 2.0”. GitHub licence detection reports NOASSERTION, so SPDX identification was read from the source file. Distribution of modules and ecosystem repositories may differ.",
+        "standards": "HL7 FHIR",
         "kind": "application",
         "repositories": "https://github.com/openmrs/openmrs-core primary-source",
-        "sources": "https://openmrs.org/ project-homepage https://github.com/openmrs/openmrs-core upstream-repository https://openmrs.atlassian.net/wiki/spaces/docs/overview documentation",
+        "sources": "https://openmrs.org/ project-homepage https://github.com/openmrs/openmrs-core upstream-repository https://openmrs.atlassian.net/wiki/spaces/docs/overview documentation https://openmrs.atlassian.net/wiki/spaces/docs/pages/26935684 standards-documentation",
         "status": "pending",
+        "languages": "Java",
         "blocks": "Configurable clinical workspaces",
         "id": "openmrs",
         "record_id": "software:openmrs"

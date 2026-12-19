@@ -2,7 +2,7 @@
   "manifest": {
     "schema_version": "1.0",
     "snapshot": "2026-12-18",
-    "data_fingerprint": "1fdd24e748bb",
+    "data_fingerprint": "f8de640c3809",
     "generated_from": [
       "data/blocks.json",
       "data/journeys.json",
@@ -44,7 +44,7 @@
       "research-methods": 3,
       "who-alignment": 1
     },
-    "relationships": 5380,
+    "relationships": 5384,
     "review_status": {
       "proposed": 14
     },
@@ -6281,12 +6281,14 @@
       "url": "software.html#openmrs",
       "fields": {
         "summary": "Open-source medical record application for patient-centred digital health systems. A candidate clinical-workspace platform; it is not an openEHR repository or an OCC lifelong health record.",
-        "limitations": "Candidate lead from the DPI map. OCC has not reviewed block fit, interoperability, accessibility, security or conformance.",
+        "limitations": "Candidate lead from the DPI map. OCC has reviewed the project repository, licence file and FHIR documentation only; block fit, accessibility, security and conformance have not been assessed.",
         "licensing": "open-source MPL-2.0 https://github.com/openmrs/openmrs-core/blob/master/LICENSE openmrs-core repository 2026-12-19 The LICENSE file starts “Mozilla Public License, version 2.0”. GitHub licence detection reports NOASSERTION, so SPDX identification was read from the source file. Distribution of modules and ecosystem repositories may differ.",
+        "standards": "HL7 FHIR",
         "kind": "application",
         "repositories": "https://github.com/openmrs/openmrs-core primary-source",
-        "sources": "https://openmrs.org/ project-homepage https://github.com/openmrs/openmrs-core upstream-repository https://openmrs.atlassian.net/wiki/spaces/docs/overview documentation",
+        "sources": "https://openmrs.org/ project-homepage https://github.com/openmrs/openmrs-core upstream-repository https://openmrs.atlassian.net/wiki/spaces/docs/overview documentation https://openmrs.atlassian.net/wiki/spaces/docs/pages/26935684 standards-documentation",
         "status": "pending",
+        "languages": "Java",
         "blocks": "Configurable clinical workspaces",
         "id": "openmrs",
         "record_id": "software:openmrs"
@@ -18549,10 +18551,10 @@
       "id": "limitation:openmrs:1",
       "collection": "limitations",
       "key": "1",
-      "title": "Candidate lead from the DPI map. OCC has not reviewed block fit, interoperability, accessibility, security or conformance.",
+      "title": "Candidate lead from the DPI map. OCC has reviewed the project repository, licence file and FHIR documentation only; block fit, accessibility, security and conformance have not been assessed.",
       "url": "software.html#openmrs",
       "fields": {
-        "text": "Candidate lead from the DPI map. OCC has not reviewed block fit, interoperability, accessibility, security or conformance."
+        "text": "Candidate lead from the DPI map. OCC has reviewed the project repository, licence file and FHIR documentation only; block fit, accessibility, security and conformance have not been assessed."
       }
     },
     {
@@ -25658,12 +25660,14 @@
       "url": "software.html#openmrs",
       "fields": {
         "summary": "Open-source medical record application for patient-centred digital health systems. A candidate clinical-workspace platform; it is not an openEHR repository or an OCC lifelong health record.",
-        "limitations": "Candidate lead from the DPI map. OCC has not reviewed block fit, interoperability, accessibility, security or conformance.",
+        "limitations": "Candidate lead from the DPI map. OCC has reviewed the project repository, licence file and FHIR documentation only; block fit, accessibility, security and conformance have not been assessed.",
         "licensing": "open-source MPL-2.0 https://github.com/openmrs/openmrs-core/blob/master/LICENSE openmrs-core repository 2026-12-19 The LICENSE file starts “Mozilla Public License, version 2.0”. GitHub licence detection reports NOASSERTION, so SPDX identification was read from the source file. Distribution of modules and ecosystem repositories may differ.",
+        "standards": "HL7 FHIR",
         "kind": "application",
         "repositories": "https://github.com/openmrs/openmrs-core primary-source",
-        "sources": "https://openmrs.org/ project-homepage https://github.com/openmrs/openmrs-core upstream-repository https://openmrs.atlassian.net/wiki/spaces/docs/overview documentation",
+        "sources": "https://openmrs.org/ project-homepage https://github.com/openmrs/openmrs-core upstream-repository https://openmrs.atlassian.net/wiki/spaces/docs/overview documentation https://openmrs.atlassian.net/wiki/spaces/docs/pages/26935684 standards-documentation",
         "status": "pending",
+        "languages": "Java",
         "blocks": "Configurable clinical workspaces",
         "id": "openmrs",
         "record_id": "software:openmrs"
@@ -38251,6 +38255,12 @@
     {
       "from": "language:java",
       "to": "software:openfhir",
+      "type": "language.used_by_software",
+      "basis": "explicit"
+    },
+    {
+      "from": "language:java",
+      "to": "software:openmrs",
       "type": "language.used_by_software",
       "basis": "explicit"
     },
@@ -58045,6 +58055,18 @@
       "basis": "explicit"
     },
     {
+      "from": "software:openmrs",
+      "to": "standard:hl7-fhir",
+      "type": "software.implements_standard",
+      "basis": "explicit"
+    },
+    {
+      "from": "software:openmrs",
+      "to": "language:java",
+      "type": "software.uses_language",
+      "basis": "explicit"
+    },
+    {
       "from": "software:openrefine",
       "to": "gaps:G03",
       "type": "software.candidate_for_gap",
@@ -59087,6 +59109,12 @@
     {
       "from": "standard:hl7-fhir",
       "to": "software:openfhir",
+      "type": "standard.implemented_by",
+      "basis": "explicit"
+    },
+    {
+      "from": "standard:hl7-fhir",
+      "to": "software:openmrs",
       "type": "standard.implemented_by",
       "basis": "explicit"
     },

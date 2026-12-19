@@ -5,7 +5,7 @@
   "manifest": {
     "schema_version": "1.0",
     "snapshot": "2026-12-18",
-    "data_fingerprint": "1fdd24e748bb",
+    "data_fingerprint": "f8de640c3809",
     "generated_from": [
       "data/blocks.json",
       "data/journeys.json",
@@ -47,7 +47,7 @@
       "research-methods": 3,
       "who-alignment": 1
     },
-    "relationships": 5380,
+    "relationships": 5384,
     "review_status": {
       "proposed": 14
     },

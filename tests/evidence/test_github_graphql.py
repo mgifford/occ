@@ -1,4 +1,5 @@
 """Tests for the opt-in GitHub GraphQL snapshot pilot."""
+import copy
 import sys
 import unittest
 from pathlib import Path
@@ -57,6 +58,63 @@ class GraphQLSnapshotTests(unittest.TestCase):
         payload = {'data': {'repository': {**PAYLOAD['data']['repository'], 'dotGithub': None}}}
         out = normalize_snapshot(payload, '2025-12-07T00:00:00Z', as_of='2026-12-07')
         self.assertEqual(out['github_contents']['value'], [])
+
+    def test_issue_sample_matches_rest_rules(self):
+        payload = copy.deepcopy(PAYLOAD)
+        repo = payload['data']['repository']
+        repo['sample'] = {'nodes': [{
+            'number': 1, 'createdAt': '2026-12-01T00:00:00Z',
+            'updatedAt': '2026-12-08T00:00:00Z', 'state': 'CLOSED',
+            'author': {'login': 'alice', '__typename': 'User'},
+            'comments': {'nodes': [
+                {'createdAt': '2026-12-01T01:00:00Z', 'author': {'login': 'alice', '__typename': 'User'}},
+                {'createdAt': '2026-12-01T02:00:00Z', 'author': {'login': 'botty', '__typename': 'Bot'}},
+                {'createdAt': '2026-12-01T03:00:00Z', 'author': {'login': 'bob', '__typename': 'User'}},
+            ]},
+        }, {
+            'number': 2, 'createdAt': '2026-12-02T00:00:00Z',
+            'updatedAt': '2026-12-07T00:00:00Z', 'state': 'OPEN',
+            'author': {'login': 'carol', '__typename': 'User'},
+            'comments': {'nodes': []},
+        }]}
+        repo['recentPulls'] = {'nodes': [{'updatedAt': '2026-12-09T00:00:00Z'}]}
+        value = normalize_snapshot(payload, '2025-12-19T00:00:00Z', as_of='2026-12-19')['issues']['value']
+        self.assertEqual(value['sampled'], 2)
+        self.assertEqual(value['candidate_issues'], 2)
+        self.assertFalse(value['capped'])
+        self.assertEqual(value['responded'], 1)
+        self.assertEqual(value['unanswered'], 1)
+        self.assertEqual(value['response_proportion'], 0.5)
+        self.assertEqual(value['median_first_response_hours'], 3.0)
+        self.assertEqual(value['closed'], 1)
+        self.assertEqual(value['closure_proportion'], 0.5)
+        self.assertEqual(value['bots_excluded'], 1)
+        self.assertEqual(value['window_start'], '2025-12-19')
+
+    def test_issue_page_merge_counts_pull_requests_like_rest(self):
+        payload = copy.deepcopy(PAYLOAD)
+        repo = payload['data']['repository']
+        nodes = []
+        for number in range(1, 21):
+            nodes.append({
+                'number': number, 'createdAt': '2026-11-01T00:00:00Z',
+                'updatedAt': f'2026-12-{number:02d}T00:00:00Z', 'state': 'OPEN',
+                'author': {'login': 'alice', '__typename': 'User'},
+                'comments': {'nodes': []},
+            })
+        repo['sample'] = {'nodes': nodes}
+        repo['recentPulls'] = {'nodes': [{'updatedAt': '2026-12-21T00:00:00Z'}]}
+        value = normalize_snapshot(payload, '2025-12-19T00:00:00Z', as_of='2026-12-19')['issues']['value']
+        self.assertEqual(value['candidate_issues'], 19)
+        self.assertTrue(value['capped'])
+        self.assertEqual(value['sampled'], 10)
+        self.assertEqual(value['unanswered'], 10)
+
+    def test_issue_error_path_falls_back_without_partial_values(self):
+        payload = copy.deepcopy(PAYLOAD)
+        payload['errors'] = [{'message': 'timeout', 'path': ['repository', 'sample']}]
+        out = normalize_snapshot(payload, '2025-12-19T00:00:00Z', as_of='2026-12-19')
+        self.assertNotIn('issues', out)
 
     def test_query_uses_no_search_and_includes_download_counts(self):
         self.assertNotIn('search(', SNAPSHOT_QUERY)

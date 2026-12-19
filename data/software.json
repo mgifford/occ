@@ -8819,7 +8819,14 @@
       "contribution_url": "https://github.com/openmrs/openmrs-core/blob/master/CONTRIBUTING.md",
       "security_policy_url": null
     },
-    "standards": [],
+    "standards": [
+      {
+        "name": "HL7 FHIR",
+        "url": "https://hl7.org/fhir/R4/",
+        "version": "R4",
+        "support_status": "OpenMRS primary documentation describes its community FHIR2 module as a two-way translation layer supporting R4 and DSTU3. OCC has not verified resource coverage, terminology binding or exchange conformance."
+      }
+    ],
     "implementations": [
       {
         "block_id": "workspace",
@@ -8849,13 +8856,17 @@
       {
         "url": "https://openmrs.atlassian.net/wiki/spaces/docs/overview",
         "role": "documentation"
+      },
+      {
+        "url": "https://openmrs.atlassian.net/wiki/spaces/docs/pages/26935684",
+        "role": "standards-documentation"
       }
     ],
     "review": {
       "status": "pending",
       "reviewed_at": "2026-12-19",
       "limitations": [
-        "Candidate lead from the DPI map. OCC has not reviewed block fit, interoperability, accessibility, security or conformance."
+        "Candidate lead from the DPI map. OCC has reviewed the project repository, licence file and FHIR documentation only; block fit, accessibility, security and conformance have not been assessed."
       ]
     },
     "capabilities": []
