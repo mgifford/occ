@@ -1,7 +1,7 @@
 # Handover: ANC EHRbase preflight staging
 
 Date: 2026-12-19. Scope: prepare the bounded EHRbase run for the ANC blood-pressure pilot without
-starting Docker. Status: in review. PR: pending.
+starting Docker. Status: in review. PR: [#152](https://github.com/mgifford/occ/pull/152).
 
 ## What changed
 
