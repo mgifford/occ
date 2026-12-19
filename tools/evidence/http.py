@@ -124,17 +124,20 @@ def _default_opener(request, timeout):
 
 def request_json(url, headers=None, timeout=DEFAULT_TIMEOUT, retries=DEFAULT_RETRIES,
                  cache=None, opener=None, sleep=time.sleep, jitter=None,
-                 method='GET'):
+                 method='GET', data=None):
     """Fetch JSON with explicit state, conditional headers and bounded retries."""
     opener = opener or _default_opener
     jitter = jitter or (lambda: random.uniform(0, 0.35))
     request_headers = {'Accept': 'application/json', 'User-Agent': USER_AGENT}
     request_headers.update(headers or {})
+    if data is not None and 'Content-Type' not in request_headers:
+        request_headers['Content-Type'] = 'application/json'
     if cache is not None:
         request_headers.update(cache.headers(url))
     last = None
     for attempt in range(retries + 1):
-        request = urllib.request.Request(url, headers=request_headers, method=method)
+        request = urllib.request.Request(url, headers=request_headers, method=method,
+                                         data=json.dumps(data).encode('utf-8') if data is not None else None)
         try:
             with opener(request, timeout) as response:
                 status = getattr(response, 'status', None) or response.getcode()
