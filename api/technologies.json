@@ -70,6 +70,7 @@
         "open-concept-lab",
         "open-hospital",
         "openfhir",
+        "openmrs",
         "openrefine",
         "snowstorm"
       ]
@@ -112,6 +113,7 @@
         "openfhir",
         "openhim",
         "openimis",
+        "openmrs",
         "snowstorm"
       ]
     },
@@ -141,6 +143,7 @@
         "openfhir",
         "openimis",
         "openlmis",
+        "openmrs",
         "snowstorm"
       ]
     },
@@ -198,6 +201,7 @@
         "openfhir",
         "openhim",
         "openimis",
+        "openmrs",
         "openrefine",
         "openspp",
         "qgis",
@@ -634,6 +638,7 @@
         "open-concept-lab",
         "open-hospital",
         "openfhir",
+        "openmrs",
         "openrefine",
         "snowstorm",
         "sormas",

@@ -3829,7 +3829,7 @@
           "github_release_downloads": 0
         }
       },
-      "technical_coverage": "not-measured",
+      "technical_coverage": "partial",
       "coverage": {
         "measured": 10,
         "total": 13,

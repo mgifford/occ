@@ -49,6 +49,7 @@ OpenMRS was selected first because its repository is active and OCC's transition
 
 - Added `openmrs` to `data/software.json` with `review.status: pending` and a `workspace` candidate mapping at `coverage: unknown`.
 - A token-backed Community Health collection on 2026-12-19 measured 12 observation types and produced score 75; this is a Community Health snapshot, not an OCC assessment.
-- The technical snapshot record is explicitly `not-measured`; no technology profile has been collected yet.
+- A technical snapshot on 2026-12-19 is `partial`: Java runtime, Maven build, Docker, Docker Compose and GitHub Actions were observed from repository files. It is not a security or conformance review.
 - The legal record reads MPL-2.0 from the repository's `LICENSE` file because GitHub's licence detector reports NOASSERTION.
+- Added one source-backed standard: HL7 FHIR R4, based on OpenMRS's documentation of its two-way FHIR2 module (also describes DSTU3). OCC has not verified resource coverage, terminology binding or exchange conformance.
 - The record remains pending. Block fit, interoperability, accessibility, security and conformance have not been reviewed.

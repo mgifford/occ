@@ -1,8 +1,8 @@
 """Opt-in GitHub GraphQL snapshot, modelled on dpg-dpi-govstack-map PR #59.
 
 One POST reads repository metadata, the latest commit, ten recent releases with
-asset downloads, and the root and .github file names. Contributor data, issue
-sampling and pull-request review sampling stay on REST in this pilot. If a
+asset downloads, the root and .github file names, and the 10-issue response
+sample. Contributor and pull-request review sampling stay on REST. If a
 field is absent because of a GraphQL error, the caller falls back to REST for
 that field. If the query fails as a whole, every overridden method falls back.
 
@@ -23,7 +23,7 @@ MEASURED = 'measured'
 # These are exactly the repository fields OCC consumes for metadata, latest
 # commit, releases and the two file listings. They match the map query's
 # validated fields, plus licenseInfo, homepageUrl and defaultBranchRef.name.
-SNAPSHOT_QUERY = '''query RepositorySnapshot($owner: String!, $name: String!, $since: GitTimestamp!) {
+SNAPSHOT_QUERY = '''query RepositorySnapshot($owner: String!, $name: String!, $since: GitTimestamp!, $issuesSince: DateTime!) {
   repository(owner: $owner, name: $name) {
     stargazerCount
     forkCount
@@ -50,6 +50,19 @@ SNAPSHOT_QUERY = '''query RepositorySnapshot($owner: String!, $name: String!, $s
     }
     root: object(expression: "HEAD:") { ... on Tree { entries { name } } }
     dotGithub: object(expression: "HEAD:.github") { ... on Tree { entries { name } } }
+    sample: issues(first: 20, states: [OPEN, CLOSED], orderBy: {field: UPDATED_AT, direction: DESC}, filterBy: {since: $issuesSince}) {
+      nodes {
+        number
+        createdAt
+        updatedAt
+        state
+        author { login __typename }
+        comments(first: 100) { nodes { createdAt author { login __typename } } }
+      }
+    }
+    recentPulls: pullRequests(first: 20, orderBy: {field: UPDATED_AT, direction: DESC}) {
+      nodes { updatedAt }
+    }
   }
 }'''
 
@@ -79,6 +92,109 @@ def error_fields(payload):
         elif path:
             blocked.add(str(path[0]))
     return blocked
+
+
+def _author(author):
+    """Convert a GraphQL author union into the REST user shape OCC summarises."""
+    if not isinstance(author, dict):
+        return None
+    kind = author.get('__typename') or 'User'
+    return {'login': author.get('login') or '', 'type': 'Bot' if kind == 'Bot' else kind}
+
+
+def _issue_sample_value(repository, blocked, since):
+    """Summarise the issue sample with the same rules as GitHubClient.issues_sample.
+
+    REST reads a mixed updated-desc page of 20 issues and pull requests, removes
+    pull requests, then takes 10 issues. GitHub's GraphQL ``issues`` connection
+    already excludes pull requests, so it is merged with the 20 most recently
+    updated pull requests to reproduce the REST page before sampling.
+    """
+    if 'sample' in blocked or 'recentPulls' in blocked:
+        return None
+    sample = repository.get('sample')
+    if not isinstance(sample, dict):
+        return None
+    issue_nodes = sample.get('nodes') or []
+    pull_nodes = (repository.get('recentPulls') or {}).get('nodes') or []
+    page = []
+    for index, node in enumerate(issue_nodes):
+        page.append(('issue', node.get('updatedAt') or '', index, node))
+    for index, node in enumerate(pull_nodes):
+        page.append(('pull', node.get('updatedAt') or '', index, node))
+    page.sort(key=lambda item: item[1], reverse=True)
+    page = page[:20]
+    issues = []
+    candidate_issues = 0
+    for kind, _, _, node in page:
+        if kind == 'pull':
+            continue
+        candidate_issues += 1
+        if len(issues) >= 10:
+            continue
+        comments = ((node.get('comments') or {}).get('nodes') or [])
+        issues.append({
+            'number': node.get('number'),
+            'state': str(node.get('state') or '').lower(),
+            'created_at': node.get('createdAt'),
+            'user': _author(node.get('author')),
+            'comments': [{'created_at': comment.get('createdAt'),
+                          'user': _author(comment.get('author'))}
+                         for comment in comments],
+        })
+    response_hours = []
+    responded = closed = unanswered = bots = 0
+    comments_capped = False
+    for issue in issues:
+        if issue['state'] == 'closed':
+            closed += 1
+        comments = issue.get('comments') or []
+        if len(comments) >= 100:
+            comments_capped = True
+        author = ((issue.get('user') or {}).get('login') or '').lower()
+        first = None
+        for comment in comments:
+            user = comment.get('user') or {}
+            login = (user.get('login') or '').lower()
+            if login == author:
+                continue
+            if user.get('type') == 'Bot' or login.endswith('[bot]') or login in {
+                    'dependabot', 'renovate', 'github-actions', 'codecov', 'sonarcloud'}:
+                bots += 1
+                continue
+            first = comment.get('created_at')
+            break
+        if first and issue.get('created_at'):
+            try:
+                start = datetime.fromisoformat(issue['created_at'].replace('Z', '+00:00'))
+                end = datetime.fromisoformat(first.replace('Z', '+00:00'))
+                response_hours.append(max(0, (end - start).total_seconds() / 3600))
+                responded += 1
+            except ValueError:
+                pass
+        if not first:
+            unanswered += 1
+    response_hours.sort()
+    median = None
+    if response_hours:
+        middle = len(response_hours) // 2
+        median = round(response_hours[middle], 2) if len(response_hours) % 2 else round(
+            (response_hours[middle - 1] + response_hours[middle]) / 2, 2)
+    return {
+        'sampled': len(issues),
+        'candidate_issues': candidate_issues,
+        'capped': candidate_issues >= 10,
+        'responded': responded,
+        'unanswered': unanswered,
+        'response_proportion': round(responded / len(issues), 3) if issues else None,
+        'median_first_response_hours': median,
+        'closed': closed,
+        'closure_proportion': round(closed / len(issues), 3) if issues else None,
+        'bots_excluded': bots,
+        'comment_errors': 0,
+        'comments_capped': comments_capped,
+        'window_start': str(since)[:10],
+    }
 
 
 def normalize_snapshot(payload, since, as_of=None):
@@ -134,6 +250,9 @@ def normalize_snapshot(payload, since, as_of=None):
         dot = repository.get('dotGithub')
         out['github_contents'] = _obs(sorted(entry.get('name') for entry in
                                               ((dot or {}).get('entries') or []) if entry.get('name')), when)
+    issue_value = _issue_sample_value(repository, blocked, since)
+    if issue_value is not None:
+        out['issues'] = _obs(issue_value, when)
     return out
 
 
@@ -160,7 +279,8 @@ class GitHubGraphQLClient(GitHubClient):
         anchor = date.fromisoformat(str(self.as_of or date.today())[:10])
         since = (anchor - timedelta(days=365)).isoformat() + 'T00:00:00Z'
         payload = {'query': SNAPSHOT_QUERY, 'variables': {
-            'owner': identity['owner'], 'name': identity['name'], 'since': since}}
+            'owner': identity['owner'], 'name': identity['name'], 'since': since,
+            'issuesSince': since}}
         self.request_count += 1
         try:
             result = request_json(GRAPHQL_URL, headers=self._headers(), timeout=45,
@@ -188,6 +308,11 @@ class GitHubGraphQLClient(GitHubClient):
         if 'releases' in self._snapshot(identity) and count == 10:
             return self._snapshot(identity)['releases']
         return super().releases(identity, count=count, as_of=as_of)
+
+    def issues_sample(self, identity, since, sample=10):
+        if 'issues' in self._snapshot(identity) and sample == 10:
+            return self._snapshot(identity)['issues']
+        return super().issues_sample(identity, since, sample=sample)
 
     def root_and_github_files(self, identity):
         snapshot = self._snapshot(identity)
