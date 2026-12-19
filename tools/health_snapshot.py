@@ -373,6 +373,7 @@ def main():
     ap.add_argument('--refresh-stale', action='store_true',
                     help=f'refresh records older than {STALE_AFTER_DAYS} days or marked stale')
     args = ap.parse_args()
+    request_start = getattr(CLIENT, 'request_count', 0)
     if args.rescore:
         rescore()
         return 0
@@ -505,6 +506,7 @@ def main():
         'rate_limited': RATE_LIMITED,
         'workers': args.workers,
         'complete': len(items) == len(software),
+        'github_requests': (getattr(CLIENT, 'request_count', 0) - request_start) if hasattr(CLIENT, 'request_count') else None,
     }
     write_json_atomic(ROOT / 'data/software-health-diagnostics.json', diagnostics)
     print(f'Wrote {len(items)} of {len(software)} records; {checked_n} checked; complete={complete}.')

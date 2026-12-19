@@ -168,6 +168,8 @@ are). Requests go through the shared evidence client: each metric is a named obs
 state, observation date, latest attempt, source URL and HTTP status. A failed metric keeps its previous
 measured value and records the failure in `last_attempt`; it is not converted to a measured negative.
 The collector writes `data/software-health.json` and `data/software-health-diagnostics.json`.
+`software-health-diagnostics.json` now reports `github_requests`, the number of requests issued during that
+invocation (including retries and conditional requests). This is a rate-limit measurement, not a quality metric.
 The site build reads that file only; **no network call happens during the build**.
 
 A previous scored record is retained when a metadata refresh fails, with the failure in `last_attempt`

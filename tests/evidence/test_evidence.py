@@ -226,6 +226,11 @@ class KafkaFixtureTests(unittest.TestCase):
         self.client = GitHubClient(opener=kafka_opener(), cache=ConditionalCache(),
                                    jitter=lambda: 0)
 
+    def test_request_count_counts_issued_requests(self):
+        before = self.client.request_count
+        self.client.repository(self.identity)
+        self.assertGreater(self.client.request_count, before)
+
     def test_repository_and_release_channels(self):
         repository = self.client.repository(self.identity)
         self.assertEqual(repository['state'], MEASURED)

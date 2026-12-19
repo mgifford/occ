@@ -719,6 +719,20 @@
       "why": "The first-pass comparison of the Lifelong Health Record, Terminology Service and Logical Information Model Repository Appendix C functional requirements finds many obligations with no proposed OCC requirement or test. Without an owner, these gaps can be mistaken for coverage or silently omitted.",
       "deliverable": "A reviewed requirement-level crosswalk with accepted or rejected mappings, owners for uncovered obligations, and a test for each high-risk requirement.",
       "proof": "A named reviewer records decisions; every WHO functional requirement has a reviewed status and owner; unmapped items have a proposed requirement or an explicit out-of-scope decision; tests link to OCC evidence."
+    },
+    {
+      "id": "G33",
+      "name": "Health platform community coverage",
+      "priority": "Early extension",
+      "blocks": [
+        "lhr",
+        "workflow",
+        "exchange",
+        "population"
+      ],
+      "why": "OCC has no software record for several widely used health platforms found in the DPI map, including OpenMRS, OpenELIS Global, Bahmni, CommCare and OpenSRP. The gap concerns evidence about their fit, maintenance and boundaries, not a claim that the projects are absent from the sector.",
+      "deliverable": "A reviewed intake note and, where warranted, pending OCC software records beginning with the five candidates in docs/reviews/2026-12-19-health-community-intake.md.",
+      "proof": "Each candidate has a confirmed canonical repository, primary documentation, license and block fit checked; Community Health data comes from OCC's own snapshot; no map score is copied as an OCC finding."
     }
   ]
 }
