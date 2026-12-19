@@ -2911,8 +2911,8 @@
       "title": "Health platform community coverage",
       "url": "gaps.html#G33",
       "fields": {
-        "why": "OCC has no software record for several widely used health platforms found in the DPI map, including OpenMRS, OpenELIS Global, Bahmni, CommCare and OpenSRP. The gap concerns evidence about their fit, maintenance and boundaries, not a claim that the projects are absent from the sector.",
-        "deliverable": "A reviewed intake note and, where warranted, pending OCC software records beginning with the five candidates in docs/reviews/2026-12-19-health-community-intake.md.",
+        "why": "OCC has a pending software record for only one of the five preferred health-platform candidates from the DPI map, OpenMRS. OpenELIS Global, Bahmni, CommCare and OpenSRP still have no OCC software record. The gap concerns evidence about their fit, maintenance and boundaries, not a claim that the projects are absent from the sector.",
+        "deliverable": "Reviewed intake notes and, where warranted, pending OCC software records beginning with the five candidates in docs/reviews/2026-12-19-health-community-intake.md. OpenMRS is the first pending record; its block fit is unverified.",
         "proof": "Each candidate has a confirmed canonical repository, primary documentation, license and block fit checked; Community Health data comes from OCC's own snapshot; no map score is copied as an OCC finding.",
         "priority": "Early extension",
         "blocks": "lhr workflow exchange population",
@@ -7801,6 +7801,16 @@
       "url": "software.html#openlmis",
       "fields": {
         "text": "OCC conformance has not been evaluated."
+      }
+    },
+    {
+      "id": "limitation:openmrs:1",
+      "collection": "limitations",
+      "key": "1",
+      "title": "Candidate lead from the DPI map. OCC has not reviewed block fit, interoperability, accessibility, security or conformance.",
+      "url": "software.html#openmrs",
+      "fields": {
+        "text": "Candidate lead from the DPI map. OCC has not reviewed block fit, interoperability, accessibility, security or conformance."
       }
     },
     {
@@ -14899,6 +14909,32 @@
       }
     },
     {
+      "id": "software:openmrs",
+      "key": "openmrs",
+      "collection": "software",
+      "title": "OpenMRS",
+      "url": "software.html#openmrs",
+      "fields": {
+        "summary": "Open-source medical record application for patient-centred digital health systems. A candidate clinical-workspace platform; it is not an openEHR repository or an OCC lifelong health record.",
+        "limitations": "Candidate lead from the DPI map. OCC has not reviewed block fit, interoperability, accessibility, security or conformance.",
+        "licensing": "open-source MPL-2.0 https://github.com/openmrs/openmrs-core/blob/master/LICENSE openmrs-core repository 2026-12-19 The LICENSE file starts “Mozilla Public License, version 2.0”. GitHub licence detection reports NOASSERTION, so SPDX identification was read from the source file. Distribution of modules and ecosystem repositories may differ.",
+        "kind": "application",
+        "repositories": "https://github.com/openmrs/openmrs-core primary-source",
+        "sources": "https://openmrs.org/ project-homepage https://github.com/openmrs/openmrs-core upstream-repository https://openmrs.atlassian.net/wiki/spaces/docs/overview documentation",
+        "status": "pending",
+        "blocks": "Configurable clinical workspaces",
+        "id": "openmrs",
+        "record_id": "software:openmrs"
+      },
+      "status": "pending",
+      "health": {
+        "score": 75,
+        "band": "strong",
+        "checked_at": "2026-12-19",
+        "reason": null
+      }
+    },
+    {
       "id": "software:openrefine",
       "key": "openrefine",
       "collection": "software",
@@ -18594,6 +18630,12 @@
     },
     {
       "from": "blocks:workspace",
+      "to": "software:openmrs",
+      "type": "block.has_software",
+      "basis": "explicit"
+    },
+    {
+      "from": "blocks:workspace",
       "to": "research:burden-of-treatment-theory",
       "type": "block.researched_by",
       "basis": "explicit"
@@ -19984,6 +20026,13 @@
     },
     {
       "from": "gaps:G01",
+      "to": "software:openmrs",
+      "type": "gap.candidate_software",
+      "basis": "inferred",
+      "source_field": "shared block"
+    },
+    {
+      "from": "gaps:G01",
       "to": "research-agenda:OCC-RQ-A03",
       "type": "gap.researched_by_agenda",
       "basis": "explicit"
@@ -20638,6 +20687,13 @@
     },
     {
       "from": "gaps:G05",
+      "to": "software:openmrs",
+      "type": "gap.candidate_software",
+      "basis": "inferred",
+      "source_field": "shared block"
+    },
+    {
+      "from": "gaps:G05",
       "to": "software:snowstorm",
       "type": "gap.candidate_software",
       "basis": "inferred",
@@ -20979,6 +21035,13 @@
     },
     {
       "from": "gaps:G07",
+      "to": "software:openmrs",
+      "type": "gap.candidate_software",
+      "basis": "inferred",
+      "source_field": "shared block"
+    },
+    {
+      "from": "gaps:G07",
       "to": "software:synthea",
       "type": "gap.candidate_software",
       "basis": "inferred",
@@ -21289,6 +21352,13 @@
     {
       "from": "gaps:G09",
       "to": "software:openhim",
+      "type": "gap.candidate_software",
+      "basis": "inferred",
+      "source_field": "shared block"
+    },
+    {
+      "from": "gaps:G09",
+      "to": "software:openmrs",
       "type": "gap.candidate_software",
       "basis": "inferred",
       "source_field": "shared block"
@@ -22465,6 +22535,13 @@
     },
     {
       "from": "gaps:G16",
+      "to": "software:openmrs",
+      "type": "gap.candidate_software",
+      "basis": "inferred",
+      "source_field": "shared block"
+    },
+    {
+      "from": "gaps:G16",
       "to": "software:snowstorm",
       "type": "gap.candidate_software",
       "basis": "inferred",
@@ -22732,6 +22809,13 @@
     {
       "from": "gaps:G18",
       "to": "software:openhim",
+      "type": "gap.candidate_software",
+      "basis": "inferred",
+      "source_field": "shared block"
+    },
+    {
+      "from": "gaps:G18",
+      "to": "software:openmrs",
       "type": "gap.candidate_software",
       "basis": "inferred",
       "source_field": "shared block"
@@ -23011,6 +23095,13 @@
     {
       "from": "gaps:G20",
       "to": "software:openehrtool-v2",
+      "type": "gap.candidate_software",
+      "basis": "inferred",
+      "source_field": "shared block"
+    },
+    {
+      "from": "gaps:G20",
+      "to": "software:openmrs",
       "type": "gap.candidate_software",
       "basis": "inferred",
       "source_field": "shared block"
@@ -24226,6 +24317,13 @@
     },
     {
       "from": "gaps:G27",
+      "to": "software:openmrs",
+      "type": "gap.candidate_software",
+      "basis": "inferred",
+      "source_field": "shared block"
+    },
+    {
+      "from": "gaps:G27",
       "to": "governance-questions:delegation-through-lifetime",
       "type": "gap.researched_by_question",
       "basis": "explicit"
@@ -24321,6 +24419,13 @@
     {
       "from": "gaps:G28",
       "to": "software:openfga",
+      "type": "gap.candidate_software",
+      "basis": "inferred",
+      "source_field": "shared block"
+    },
+    {
+      "from": "gaps:G28",
+      "to": "software:openmrs",
       "type": "gap.candidate_software",
       "basis": "inferred",
       "source_field": "shared block"
@@ -29696,6 +29801,12 @@
     {
       "from": "limitation:openlmis:1",
       "to": "software:openlmis",
+      "type": "limitation.of_software",
+      "basis": "explicit"
+    },
+    {
+      "from": "limitation:openmrs:1",
+      "to": "software:openmrs",
       "type": "limitation.of_software",
       "basis": "explicit"
     },
@@ -47114,6 +47225,81 @@
       "from": "software:openlmis",
       "to": "language:shell",
       "type": "software.uses_language",
+      "basis": "explicit"
+    },
+    {
+      "from": "software:openmrs",
+      "to": "gaps:G01",
+      "type": "software.candidate_for_gap",
+      "basis": "inferred",
+      "source_field": "shared block"
+    },
+    {
+      "from": "software:openmrs",
+      "to": "gaps:G05",
+      "type": "software.candidate_for_gap",
+      "basis": "inferred",
+      "source_field": "shared block"
+    },
+    {
+      "from": "software:openmrs",
+      "to": "gaps:G07",
+      "type": "software.candidate_for_gap",
+      "basis": "inferred",
+      "source_field": "shared block"
+    },
+    {
+      "from": "software:openmrs",
+      "to": "gaps:G09",
+      "type": "software.candidate_for_gap",
+      "basis": "inferred",
+      "source_field": "shared block"
+    },
+    {
+      "from": "software:openmrs",
+      "to": "gaps:G16",
+      "type": "software.candidate_for_gap",
+      "basis": "inferred",
+      "source_field": "shared block"
+    },
+    {
+      "from": "software:openmrs",
+      "to": "gaps:G18",
+      "type": "software.candidate_for_gap",
+      "basis": "inferred",
+      "source_field": "shared block"
+    },
+    {
+      "from": "software:openmrs",
+      "to": "gaps:G20",
+      "type": "software.candidate_for_gap",
+      "basis": "inferred",
+      "source_field": "shared block"
+    },
+    {
+      "from": "software:openmrs",
+      "to": "gaps:G27",
+      "type": "software.candidate_for_gap",
+      "basis": "inferred",
+      "source_field": "shared block"
+    },
+    {
+      "from": "software:openmrs",
+      "to": "gaps:G28",
+      "type": "software.candidate_for_gap",
+      "basis": "inferred",
+      "source_field": "shared block"
+    },
+    {
+      "from": "software:openmrs",
+      "to": "limitation:openmrs:1",
+      "type": "software.has_limitation",
+      "basis": "explicit"
+    },
+    {
+      "from": "software:openmrs",
+      "to": "blocks:workspace",
+      "type": "software.implements_block",
       "basis": "explicit"
     },
     {

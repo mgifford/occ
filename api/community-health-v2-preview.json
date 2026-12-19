@@ -3793,6 +3793,53 @@
           "accessibility_assessment"
         ]
       }
+    },
+    {
+      "software_id": "openmrs",
+      "name": "OpenMRS",
+      "dimensions": {
+        "activity": {
+          "commits_12m": null,
+          "active_weeks_12m": 51,
+          "last_commit": "2026-12-19T00:27:39Z"
+        },
+        "contributors": {
+          "lifetime_reported": 517,
+          "active_12m": 47,
+          "top_contributor_share": 0.381,
+          "concentration_hhi": 0.196
+        },
+        "responsiveness": {
+          "issue_closure": null,
+          "median_issue_response_hours": null,
+          "issue_response_proportion": null,
+          "pr_review_proportion": 0.9,
+          "median_pr_review_hours": 23.62,
+          "pr_merge_proportion": 0.0
+        },
+        "governance": {
+          "code_of_conduct": false,
+          "security": true,
+          "documentation": true,
+          "accessibility_file": false
+        },
+        "adoption_context": {
+          "stars": 2029,
+          "forks": 4549,
+          "github_release_downloads": 0
+        }
+      },
+      "technical_coverage": "not-measured",
+      "coverage": {
+        "measured": 10,
+        "total": 13,
+        "state": "partial",
+        "unmeasured": [
+          "issue_closure_rate",
+          "median_response_hours",
+          "accessibility_assessment"
+        ]
+      }
     }
   ]
 }
