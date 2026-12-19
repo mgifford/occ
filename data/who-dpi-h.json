@@ -7,18 +7,32 @@
       "registry"
     ],
     "source": {
-      "url": "https://worldhealthorganization.github.io/smart-ra/en/dpi-h-ra/index.html",
-      "organization": "WHO",
-      "version": null,
-      "note": "WHO DPI-H reference architecture; publication version not verified at snapshot."
+      "url": "https://cdn.who.int/media/docs/default-source/digital-health-documents/draft-for-public-comments_-reference-architecture-for-digital-public-infrastructure-for-health-guidance.pdf",
+      "organization": "World Health Organization and International Telecommunication Union (WHO/ITU)",
+      "version": "Draft V1.0",
+      "edition": "Draft V1.0",
+      "section": "3.5.3.1",
+      "note": "Reviewed against the WHO/ITU Draft V1.0 PDF on 2026-12-18. The online folio remains separately recorded in data/who-dpi-h-sources.json; its edition is not verified.",
+      "online_url": "https://worldhealthorganization.github.io/smart-ra/en/dpi-h-ra/index.html"
     },
     "review": {
       "status": "draft",
       "reviewed_at": "2026-12-04",
       "limitations": [
-        "Mapping is a candidate for investigation, not a verified equivalence claim."
-      ]
-    }
+        "Mapping is a candidate for investigation, not a verified equivalence claim.",
+        "No component-level test has been executed. Requirement and assessment links are discovery references."
+      ],
+      "reviewer_status": "not-reviewed",
+      "source_checked_on": "2026-12-18",
+      "evidence": []
+    },
+    "section": "3.5.3.1",
+    "layer": "foundational-shared-data",
+    "layer_name": "Foundational shared data layer",
+    "mapping_rationale": "OCC's patient identity and client registry block covers unique identity, matching, corrections and duplicate resolution. Identifier authority still needs separate review; this is a candidate mapping, not equivalence.",
+    "mapping_status": "candidate",
+    "source_name": "Client Registry for Health",
+    "proposed_check": "Reverse a false match without exposing unrelated histories. Test registration without national ID."
   },
   {
     "id": "health-facility-registry",
@@ -28,18 +42,31 @@
       "facility"
     ],
     "source": {
-      "url": "https://worldhealthorganization.github.io/smart-ra/en/dpi-h-ra/index.html",
-      "organization": "WHO",
-      "version": null,
-      "note": "WHO DPI-H reference architecture; publication version not verified at snapshot."
+      "url": "https://cdn.who.int/media/docs/default-source/digital-health-documents/draft-for-public-comments_-reference-architecture-for-digital-public-infrastructure-for-health-guidance.pdf",
+      "organization": "World Health Organization and International Telecommunication Union (WHO/ITU)",
+      "version": "Draft V1.0",
+      "edition": "Draft V1.0",
+      "section": "3.5.3.1",
+      "note": "Reviewed against the WHO/ITU Draft V1.0 PDF on 2026-12-18. The online folio remains separately recorded in data/who-dpi-h-sources.json; its edition is not verified.",
+      "online_url": "https://worldhealthorganization.github.io/smart-ra/en/dpi-h-ra/index.html"
     },
     "review": {
       "status": "draft",
       "reviewed_at": "2026-12-04",
       "limitations": [
-        "Mapping is a candidate for investigation, not a verified equivalence claim."
-      ]
-    }
+        "Mapping is a candidate for investigation, not a verified equivalence claim.",
+        "No component-level test has been executed. Requirement and assessment links are discovery references."
+      ],
+      "reviewer_status": "not-reviewed",
+      "source_checked_on": "2026-12-18",
+      "evidence": []
+    },
+    "section": "3.5.3.1",
+    "layer": "foundational-shared-data",
+    "layer_name": "Foundational shared data layer",
+    "mapping_rationale": "OCC's combined facility and workforce registry block includes the facility authority, identifiers and locations. Facility status, hierarchy and historical identifiers need requirement-level review.",
+    "mapping_status": "candidate",
+    "proposed_check": "Rename or merge a facility and resolve historical referrals to the correct facility."
   },
   {
     "id": "health-workforce-registry",
@@ -49,18 +76,31 @@
       "facility"
     ],
     "source": {
-      "url": "https://worldhealthorganization.github.io/smart-ra/en/dpi-h-ra/index.html",
-      "organization": "WHO",
-      "version": null,
-      "note": "WHO DPI-H reference architecture; publication version not verified at snapshot."
+      "url": "https://cdn.who.int/media/docs/default-source/digital-health-documents/draft-for-public-comments_-reference-architecture-for-digital-public-infrastructure-for-health-guidance.pdf",
+      "organization": "World Health Organization and International Telecommunication Union (WHO/ITU)",
+      "version": "Draft V1.0",
+      "edition": "Draft V1.0",
+      "section": "3.5.3.1",
+      "note": "Reviewed against the WHO/ITU Draft V1.0 PDF on 2026-12-18. The online folio remains separately recorded in data/who-dpi-h-sources.json; its edition is not verified.",
+      "online_url": "https://worldhealthorganization.github.io/smart-ra/en/dpi-h-ra/index.html"
     },
     "review": {
       "status": "draft",
       "reviewed_at": "2026-12-04",
       "limitations": [
-        "Mapping is a candidate for investigation, not a verified equivalence claim."
-      ]
-    }
+        "Mapping is a candidate for investigation, not a verified equivalence claim.",
+        "No component-level test has been executed. Requirement and assessment links are discovery references."
+      ],
+      "reviewer_status": "not-reviewed",
+      "source_checked_on": "2026-12-18",
+      "evidence": []
+    },
+    "section": "3.5.3.1",
+    "layer": "foundational-shared-data",
+    "layer_name": "Foundational shared data layer",
+    "mapping_rationale": "The same OCC block includes distinct workforce responsibilities. Employment, licensure, credentials, clinical privileges and payroll need separate authorities and tests.",
+    "mapping_status": "candidate",
+    "proposed_check": "Withdraw a credential and test stale sessions, current privileges and payroll separately."
   },
   {
     "id": "product-registry",
@@ -70,18 +110,31 @@
       "products"
     ],
     "source": {
-      "url": "https://worldhealthorganization.github.io/smart-ra/en/dpi-h-ra/index.html",
-      "organization": "WHO",
-      "version": null,
-      "note": "WHO DPI-H reference architecture; publication version not verified at snapshot."
+      "url": "https://cdn.who.int/media/docs/default-source/digital-health-documents/draft-for-public-comments_-reference-architecture-for-digital-public-infrastructure-for-health-guidance.pdf",
+      "organization": "World Health Organization and International Telecommunication Union (WHO/ITU)",
+      "version": "Draft V1.0",
+      "edition": "Draft V1.0",
+      "section": "3.5.3.1",
+      "note": "Reviewed against the WHO/ITU Draft V1.0 PDF on 2026-12-18. The online folio remains separately recorded in data/who-dpi-h-sources.json; its edition is not verified.",
+      "online_url": "https://worldhealthorganization.github.io/smart-ra/en/dpi-h-ra/index.html"
     },
     "review": {
       "status": "draft",
       "reviewed_at": "2026-12-04",
       "limitations": [
-        "Mapping is a candidate for investigation, not a verified equivalence claim."
-      ]
-    }
+        "Mapping is a candidate for investigation, not a verified equivalence claim.",
+        "No component-level test has been executed. Requirement and assessment links are discovery references."
+      ],
+      "reviewer_status": "not-reviewed",
+      "source_checked_on": "2026-12-18",
+      "evidence": []
+    },
+    "section": "3.5.3.1",
+    "layer": "foundational-shared-data",
+    "layer_name": "Foundational shared data layer",
+    "mapping_rationale": "OCC's products, suppliers and supply chain block covers product identity, recalls and traceability. Product identity remains distinct from supplier status.",
+    "mapping_status": "candidate",
+    "proposed_check": "Trace a recalled lot across two facilities while retaining product identity."
   },
   {
     "id": "lifelong-health-record",
@@ -91,18 +144,31 @@
       "lhr"
     ],
     "source": {
-      "url": "https://worldhealthorganization.github.io/smart-ra/en/dpi-h-ra/index.html",
-      "organization": "WHO",
-      "version": null,
-      "note": "WHO DPI-H reference architecture; publication version not verified at snapshot."
+      "url": "https://cdn.who.int/media/docs/default-source/digital-health-documents/draft-for-public-comments_-reference-architecture-for-digital-public-infrastructure-for-health-guidance.pdf",
+      "organization": "World Health Organization and International Telecommunication Union (WHO/ITU)",
+      "version": "Draft V1.0",
+      "edition": "Draft V1.0",
+      "section": "3.5.3.1",
+      "note": "Reviewed against the WHO/ITU Draft V1.0 PDF on 2026-12-18. The online folio remains separately recorded in data/who-dpi-h-sources.json; its edition is not verified.",
+      "online_url": "https://worldhealthorganization.github.io/smart-ra/en/dpi-h-ra/index.html"
     },
     "review": {
       "status": "draft",
       "reviewed_at": "2026-12-04",
       "limitations": [
-        "Mapping is a candidate for investigation, not a verified equivalence claim."
-      ]
-    }
+        "Mapping is a candidate for investigation, not a verified equivalence claim.",
+        "No component-level test has been executed. Requirement and assessment links are discovery references."
+      ],
+      "reviewer_status": "not-reviewed",
+      "source_checked_on": "2026-12-18",
+      "evidence": []
+    },
+    "section": "3.5.3.1",
+    "layer": "foundational-shared-data",
+    "layer_name": "Foundational shared data layer",
+    "mapping_rationale": "OCC's lifelong health record block is the closest match. OCC specializes the WHO outcome with an openEHR representation and versioned corrections; WHO leaves centralized, federated and hybrid implementation open.",
+    "mapping_status": "candidate",
+    "proposed_check": "Move a corrected record between repositories and compare history, authorship, access and query results."
   },
   {
     "id": "terminology-service",
@@ -112,18 +178,31 @@
       "terminology"
     ],
     "source": {
-      "url": "https://worldhealthorganization.github.io/smart-ra/en/dpi-h-ra/index.html",
-      "organization": "WHO",
-      "version": null,
-      "note": "WHO DPI-H reference architecture; publication version not verified at snapshot."
+      "url": "https://cdn.who.int/media/docs/default-source/digital-health-documents/draft-for-public-comments_-reference-architecture-for-digital-public-infrastructure-for-health-guidance.pdf",
+      "organization": "World Health Organization and International Telecommunication Union (WHO/ITU)",
+      "version": "Draft V1.0",
+      "edition": "Draft V1.0",
+      "section": "3.5.3.1",
+      "note": "Reviewed against the WHO/ITU Draft V1.0 PDF on 2026-12-18. The online folio remains separately recorded in data/who-dpi-h-sources.json; its edition is not verified.",
+      "online_url": "https://worldhealthorganization.github.io/smart-ra/en/dpi-h-ra/index.html"
     },
     "review": {
       "status": "draft",
       "reviewed_at": "2026-12-04",
       "limitations": [
-        "Mapping is a candidate for investigation, not a verified equivalence claim."
-      ]
-    }
+        "Mapping is a candidate for investigation, not a verified equivalence claim.",
+        "No component-level test has been executed. Requirement and assessment links are discovery references."
+      ],
+      "reviewer_status": "not-reviewed",
+      "source_checked_on": "2026-12-18",
+      "evidence": []
+    },
+    "section": "3.5.3.1",
+    "layer": "foundational-shared-data",
+    "layer_name": "Foundational shared data layer",
+    "mapping_rationale": "OCC's terminology services block is a candidate for the terminology service capability. WHO's national semantic-governance role, content rights, lifecycle and change management need separate review.",
+    "mapping_status": "candidate",
+    "proposed_check": "Repeat expansion with pinned versions and test unavailable terminology services."
   },
   {
     "id": "logical-information-model-repository",
@@ -133,18 +212,31 @@
       "models"
     ],
     "source": {
-      "url": "https://worldhealthorganization.github.io/smart-ra/en/dpi-h-ra/index.html",
-      "organization": "WHO",
-      "version": null,
-      "note": "WHO DPI-H reference architecture; publication version not verified at snapshot."
+      "url": "https://cdn.who.int/media/docs/default-source/digital-health-documents/draft-for-public-comments_-reference-architecture-for-digital-public-infrastructure-for-health-guidance.pdf",
+      "organization": "World Health Organization and International Telecommunication Union (WHO/ITU)",
+      "version": "Draft V1.0",
+      "edition": "Draft V1.0",
+      "section": "3.5.3.1",
+      "note": "Reviewed against the WHO/ITU Draft V1.0 PDF on 2026-12-18. The online folio remains separately recorded in data/who-dpi-h-sources.json; its edition is not verified.",
+      "online_url": "https://worldhealthorganization.github.io/smart-ra/en/dpi-h-ra/index.html"
     },
     "review": {
       "status": "draft",
       "reviewed_at": "2026-12-04",
       "limitations": [
-        "Mapping is a candidate for investigation, not a verified equivalence claim."
-      ]
-    }
+        "Mapping is a candidate for investigation, not a verified equivalence claim.",
+        "No component-level test has been executed. Requirement and assessment links are discovery references."
+      ],
+      "reviewer_status": "not-reviewed",
+      "source_checked_on": "2026-12-18",
+      "evidence": []
+    },
+    "section": "3.5.3.1",
+    "layer": "foundational-shared-data",
+    "layer_name": "Foundational shared data layer",
+    "mapping_rationale": "OCC's clinical knowledge and models block covers reusable archetypes, templates, terminology bindings and guidelines. WHO's LIMR focuses on logical information models; the overlap needs requirement-level review.",
+    "mapping_status": "candidate",
+    "proposed_check": "Export and reconstruct a translated model release with dependencies and terminology bindings."
   },
   {
     "id": "computable-decision-support-engine",
@@ -154,18 +246,31 @@
       "workflow"
     ],
     "source": {
-      "url": "https://worldhealthorganization.github.io/smart-ra/en/dpi-h-ra/index.html",
-      "organization": "WHO",
-      "version": null,
-      "note": "WHO DPI-H reference architecture; publication version not verified at snapshot."
+      "url": "https://cdn.who.int/media/docs/default-source/digital-health-documents/draft-for-public-comments_-reference-architecture-for-digital-public-infrastructure-for-health-guidance.pdf",
+      "organization": "World Health Organization and International Telecommunication Union (WHO/ITU)",
+      "version": "Draft V1.0",
+      "edition": "Draft V1.0",
+      "section": "3.5.3.2",
+      "note": "Reviewed against the WHO/ITU Draft V1.0 PDF on 2026-12-18. The online folio remains separately recorded in data/who-dpi-h-sources.json; its edition is not verified.",
+      "online_url": "https://worldhealthorganization.github.io/smart-ra/en/dpi-h-ra/index.html"
     },
     "review": {
       "status": "draft",
       "reviewed_at": "2026-12-04",
       "limitations": [
-        "Mapping is a candidate for investigation, not a verified equivalence claim."
-      ]
-    }
+        "Mapping is a candidate for investigation, not a verified equivalence claim.",
+        "No component-level test has been executed. Requirement and assessment links are discovery references."
+      ],
+      "reviewer_status": "not-reviewed",
+      "source_checked_on": "2026-12-18",
+      "evidence": []
+    },
+    "section": "3.5.3.2",
+    "layer": "business-services",
+    "layer_name": "Business services layer",
+    "mapping_rationale": "OCC's care coordination and decision support block covers computable guidance, task planning and clinical sign-off. Guideline provenance, override and safety need separate tests.",
+    "mapping_status": "candidate",
+    "proposed_check": "Replay a changed guideline with provenance, clinical sign-off and a documented override."
   },
   {
     "id": "supplier-registry",
@@ -175,18 +280,31 @@
       "products"
     ],
     "source": {
-      "url": "https://worldhealthorganization.github.io/smart-ra/en/dpi-h-ra/index.html",
-      "organization": "WHO",
-      "version": null,
-      "note": "WHO DPI-H reference architecture; publication version not verified at snapshot."
+      "url": "https://cdn.who.int/media/docs/default-source/digital-health-documents/draft-for-public-comments_-reference-architecture-for-digital-public-infrastructure-for-health-guidance.pdf",
+      "organization": "World Health Organization and International Telecommunication Union (WHO/ITU)",
+      "version": "Draft V1.0",
+      "edition": "Draft V1.0",
+      "section": "3.5.3.2",
+      "note": "Reviewed against the WHO/ITU Draft V1.0 PDF on 2026-12-18. The online folio remains separately recorded in data/who-dpi-h-sources.json; its edition is not verified.",
+      "online_url": "https://worldhealthorganization.github.io/smart-ra/en/dpi-h-ra/index.html"
     },
     "review": {
       "status": "draft",
       "reviewed_at": "2026-12-04",
       "limitations": [
-        "Mapping is a candidate for investigation, not a verified equivalence claim."
-      ]
-    }
+        "Mapping is a candidate for investigation, not a verified equivalence claim.",
+        "No component-level test has been executed. Requirement and assessment links are discovery references."
+      ],
+      "reviewer_status": "not-reviewed",
+      "source_checked_on": "2026-12-18",
+      "evidence": []
+    },
+    "section": "3.5.3.2",
+    "layer": "business-services",
+    "layer_name": "Business services layer",
+    "mapping_rationale": "OCC's shared products block also contains supplier identity and regulatory status. Supplier suspension is distinct from product identity and historical contracts.",
+    "mapping_status": "candidate",
+    "proposed_check": "Suspend a supplier and verify procurement restrictions without rewriting historical contracts."
   },
   {
     "id": "benefits-package-registry",
@@ -196,18 +314,31 @@
       "benefits"
     ],
     "source": {
-      "url": "https://worldhealthorganization.github.io/smart-ra/en/dpi-h-ra/index.html",
-      "organization": "WHO",
-      "version": null,
-      "note": "WHO DPI-H reference architecture; publication version not verified at snapshot."
+      "url": "https://cdn.who.int/media/docs/default-source/digital-health-documents/draft-for-public-comments_-reference-architecture-for-digital-public-infrastructure-for-health-guidance.pdf",
+      "organization": "World Health Organization and International Telecommunication Union (WHO/ITU)",
+      "version": "Draft V1.0",
+      "edition": "Draft V1.0",
+      "section": "3.5.3.2",
+      "note": "Reviewed against the WHO/ITU Draft V1.0 PDF on 2026-12-18. The online folio remains separately recorded in data/who-dpi-h-sources.json; its edition is not verified.",
+      "online_url": "https://worldhealthorganization.github.io/smart-ra/en/dpi-h-ra/index.html"
     },
     "review": {
       "status": "draft",
       "reviewed_at": "2026-12-04",
       "limitations": [
-        "Mapping is a candidate for investigation, not a verified equivalence claim."
-      ]
-    }
+        "Mapping is a candidate for investigation, not a verified equivalence claim.",
+        "No component-level test has been executed. Requirement and assessment links are discovery references."
+      ],
+      "reviewer_status": "not-reviewed",
+      "source_checked_on": "2026-12-18",
+      "evidence": []
+    },
+    "section": "3.5.3.2",
+    "layer": "business-services",
+    "layer_name": "Business services layer",
+    "mapping_rationale": "OCC's health benefits and financing block covers benefit policy and entitlement. Claims processing, appeal, reconciliation and payment need separate evidence.",
+    "mapping_status": "candidate",
+    "proposed_check": "Replay a disputed claim under the original benefit policy and record an appeal."
   },
   {
     "id": "health-management-information-system",
@@ -217,18 +348,31 @@
       "population"
     ],
     "source": {
-      "url": "https://worldhealthorganization.github.io/smart-ra/en/dpi-h-ra/index.html",
-      "organization": "WHO",
-      "version": null,
-      "note": "WHO DPI-H reference architecture; publication version not verified at snapshot."
+      "url": "https://cdn.who.int/media/docs/default-source/digital-health-documents/draft-for-public-comments_-reference-architecture-for-digital-public-infrastructure-for-health-guidance.pdf",
+      "organization": "World Health Organization and International Telecommunication Union (WHO/ITU)",
+      "version": "Draft V1.0",
+      "edition": "Draft V1.0",
+      "section": "3.5.3.2",
+      "note": "Reviewed against the WHO/ITU Draft V1.0 PDF on 2026-12-18. The online folio remains separately recorded in data/who-dpi-h-sources.json; its edition is not verified.",
+      "online_url": "https://worldhealthorganization.github.io/smart-ra/en/dpi-h-ra/index.html"
     },
     "review": {
       "status": "draft",
       "reviewed_at": "2026-12-04",
       "limitations": [
-        "Mapping is a candidate for investigation, not a verified equivalence claim."
-      ]
-    }
+        "Mapping is a candidate for investigation, not a verified equivalence claim.",
+        "No component-level test has been executed. Requirement and assessment links are discovery references."
+      ],
+      "reviewer_status": "not-reviewed",
+      "source_checked_on": "2026-12-18",
+      "evidence": []
+    },
+    "section": "3.5.3.2",
+    "layer": "business-services",
+    "layer_name": "Business services layer",
+    "mapping_rationale": "OCC's public health and secondary use block covers aggregate reporting, indicators and small-cell suppression. WHO's HMIS is a specifically aggregate-reporting capability.",
+    "mapping_status": "candidate",
+    "proposed_check": "Reproduce a postpartum indicator from synthetic records and suppress small cells."
   },
   {
     "id": "public-health-surveillance-platform",
@@ -238,17 +382,30 @@
       "population"
     ],
     "source": {
-      "url": "https://worldhealthorganization.github.io/smart-ra/en/dpi-h-ra/index.html",
-      "organization": "WHO",
-      "version": null,
-      "note": "WHO DPI-H reference architecture; publication version not verified at snapshot."
+      "url": "https://cdn.who.int/media/docs/default-source/digital-health-documents/draft-for-public-comments_-reference-architecture-for-digital-public-infrastructure-for-health-guidance.pdf",
+      "organization": "World Health Organization and International Telecommunication Union (WHO/ITU)",
+      "version": "Draft V1.0",
+      "edition": "Draft V1.0",
+      "section": "3.5.3.2",
+      "note": "Reviewed against the WHO/ITU Draft V1.0 PDF on 2026-12-18. The online folio remains separately recorded in data/who-dpi-h-sources.json; its edition is not verified.",
+      "online_url": "https://worldhealthorganization.github.io/smart-ra/en/dpi-h-ra/index.html"
     },
     "review": {
       "status": "draft",
       "reviewed_at": "2026-12-04",
       "limitations": [
-        "Mapping is a candidate for investigation, not a verified equivalence claim."
-      ]
-    }
+        "Mapping is a candidate for investigation, not a verified equivalence claim.",
+        "No component-level test has been executed. Requirement and assessment links are discovery references."
+      ],
+      "reviewer_status": "not-reviewed",
+      "source_checked_on": "2026-12-18",
+      "evidence": []
+    },
+    "section": "3.5.3.2",
+    "layer": "business-services",
+    "layer_name": "Business services layer",
+    "mapping_rationale": "The same OCC block also covers public health surveillance. Detection, investigation, escalation and closure need separate authority and evidence from aggregate reporting.",
+    "mapping_status": "candidate",
+    "proposed_check": "Detect a synthetic cluster, escalate it, record action and close the investigation."
   }
 ]

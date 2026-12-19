@@ -99,6 +99,18 @@ const research = bundle.nodes.find(n => n.id === 'research:caregiver-delegation'
 const edges = bundle.edges.filter(e => e.from === research.id || e.to === research.id);
 if (!edges.some(e => e.type === 'research.supports_journey')) failures.push('caregiver research has no journey edge');
 if (!edges.some(e => e.type === 'research.addresses_gap')) failures.push('caregiver research has no gap edge');
+// WHO DPI-H discovery: these terms must reach the alignment page or its mapped records.
+const whoQueries = ['WHO', 'DPIH', 'DPI-H', 'REDDHI', 'LHR', 'LIMR', 'semantic governance', 'climate', 'funding', 'conformance', 'federation', 'does WHO endorse OCC'];
+for (const q of whoQueries) {
+  const results = engine.search(q, { limit: 10 });
+  if (!results.length) failures.push(`WHO query ${q}: no results`);
+  if (q !== 'LHR' && !results.some(r => r.record_id === 'who-alignment:overview')) failures.push(`WHO query ${q}: alignment overview not in top 10`);
+  if (q === 'LHR' && !results.some(r => r.record_id === 'blocks:lhr')) failures.push('WHO query LHR: maps block not in top 10');
+}
+const whoOverview = bundle.documents.find(d => d.id === 'who-alignment:overview');
+if (!whoOverview) failures.push('WHO alignment overview missing from search index');
+if (bundle.documents.some(d => d.collection === 'who-goals')) failures.push('WHO goals should stay in the API, not alter the calibrated search corpus');
+
 if (failures.length) {
   console.error('Knowledge search regression failures:');
   for (const f of failures) console.error(' -', f);

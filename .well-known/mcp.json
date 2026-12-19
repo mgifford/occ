@@ -20,7 +20,7 @@
     {
       "name": "search",
       "title": "Search OCC knowledge",
-      "description": "Search all OCC knowledge collections (journeys, research, blocks, requirements, gaps and software) with ranked lexical matching, synonyms, spelling variants and phrase boosts. Use this first; then use get_* or get_related for detail."
+      "description": "Search all OCC knowledge collections (journeys, research, blocks, requirements, gaps, software and the WHO DPI-H alignment) with ranked lexical matching, synonyms, spelling variants and phrase boosts. Use this first; then use get_* or get_related for detail."
     },
     {
       "name": "get_block",
@@ -118,6 +118,11 @@
       "description": "Get OCC patient-centred information-governance principles, standards assessments, authorization model, lifecycle events, revocation classes, evidence model, procurement acceptance evidence, readiness dimensions and research questions. Proposed architectural interpretation, not a consent standard, legal advice or clinical validation. Call without an id for an index; call with principle-<id>, standard-<id>, event-<id>, category-<id>, a governance research question id, or an OCC requirement id for detail."
     },
     {
+      "name": "get_who_dpi_h",
+      "title": "Get WHO/ITU DPI-H alignment",
+      "description": "Get OCC’s provisional alignment with WHO/ITU DPI-H Draft V1.0. With no id, return seven goal summaries, twelve component summaries, review status and sources. With id, return one local goal (G1-G7), component id, Appendix C review id, functional-requirement review id or source id. Includes dates, limitations and stable ids; no WHO endorsement or conformance claim."
+    },
+    {
       "name": "get_collection_status",
       "title": "Get collection status",
       "description": "Get coverage, snapshot dates and last collection attempt for the health, technical and repository datasets."
@@ -168,6 +173,11 @@
       "uri": "occ://research-programme",
       "name": "Research programme",
       "description": "Proposed research agenda questions, working-paper metadata, cited contextual references and research methods."
+    },
+    {
+      "uri": "occ://who-dpi-h",
+      "name": "WHO DPI-H alignment",
+      "description": "WHO/ITU DPI-H Draft V1.0 alignment: local goals, candidate component mappings, proposed Appendix C review entries and source observations. Provisional; no endorsement or conformance claim."
     },
     {
       "uri": "occ://journeys",

@@ -1,0 +1,50 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://mgifford.github.io/occ/schemas/who-goals.schema.json",
+  "title": "OCC reading of the WHO/ITU DPI-H Draft V1.0 health goals",
+  "description": "Local goal ids, paraphrased labels, editorial assessments, proposed indicators and links to existing OCC records. Not an official WHO assessment or indicator set.",
+  "type": "object",
+  "required": ["schema_version", "status", "source_edition", "source_section", "source_url", "reviewed_on", "note", "expected_counts", "goals"],
+  "properties": {
+    "schema_version": {"type": "string"},
+    "status": {"enum": ["draft", "reviewed", "superseded"]},
+    "source_edition": {"type": "string", "minLength": 1},
+    "source_section": {"type": "string", "minLength": 1},
+    "source_url": {"type": "string", "format": "uri"},
+    "reviewed_on": {"type": "string", "format": "date"},
+    "note": {"type": "string", "minLength": 1},
+    "expected_counts": {
+      "type": "object",
+      "required": ["goals", "components", "layers"],
+      "properties": {
+        "goals": {"type": "integer", "minimum": 1},
+        "components": {"type": "integer", "minimum": 1},
+        "layers": {"type": "integer", "minimum": 1}
+      },
+      "additionalProperties": false
+    },
+    "goals": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": ["id", "title", "source_phrase", "assessment", "components", "scenario", "gap", "indicator", "journey_ids", "research_question_ids", "gap_ids"],
+        "properties": {
+          "id": {"type": "string", "pattern": "^G[0-9]+$"},
+          "title": {"type": "string", "minLength": 1},
+          "source_phrase": {"type": "string", "minLength": 1},
+          "assessment": {"enum": ["Strong", "Partial", "Limited"]},
+          "components": {"type": "array", "minItems": 1, "items": {"type": "string"}},
+          "scenario": {"type": "string", "minLength": 1},
+          "gap": {"type": "string", "minLength": 1},
+          "indicator": {"type": "string", "minLength": 1},
+          "journey_ids": {"type": "array", "items": {"type": "string"}},
+          "research_question_ids": {"type": "array", "items": {"type": "string"}},
+          "gap_ids": {"type": "array", "items": {"type": "string"}}
+        },
+        "additionalProperties": false
+      }
+    }
+  },
+  "additionalProperties": false
+}

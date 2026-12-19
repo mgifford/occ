@@ -3,6 +3,8 @@
 Status: draft, 2026-12-16. This is technical guidance for interoperable procurement. It is not legal
 advice and does not claim compliance with any jurisdiction's procurement rules.
 
+For the connection between these procurement questions and the WHO/ITU DPI-H goals and components, see the [WHO DPI-H alignment](../../who-dpi-h.html) and its [provisional component mappings](../../who-dpi-h.html#components).
+
 ## Procure capabilities, not a monolith
 
 Buy independently replaceable services that share contracts, not one platform that owns the clinical

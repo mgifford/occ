@@ -1,0 +1,68 @@
+{
+  "schema_version": "1.0.0",
+  "status": "draft",
+  "note": "Source observations made on 2026-12-18. Retrieval is not verification of every claim. The PDF and online edition are recorded separately and must not share an edition label without evidence.",
+  "sources": [
+    {
+      "id": "who-itu-dpi-h-draft-v1",
+      "kind": "architecture-pdf",
+      "publisher": "World Health Organization and International Telecommunication Union",
+      "title": "Reference Architecture and Guidance for Digital Public Infrastructure for the Health Sector: A Digital Transformation Handbook for Digital Public Infrastructure for Health (DPI-H)",
+      "url": "https://cdn.who.int/media/docs/default-source/digital-health-documents/draft-for-public-comments_-reference-architecture-for-digital-public-infrastructure-for-health-guidance.pdf",
+      "edition": "Draft V1.0",
+      "document_status": "Draft for public comment",
+      "pages": 254,
+      "retrieved_at": "2026-12-18",
+      "verified_on": "2026-12-18",
+      "http_last_modified": "Wed, 02 Sep 2026 04:29:53 GMT",
+      "metadata_created_at": "2026-07-08T17:06:40Z",
+      "digest": {
+        "algorithm": "sha256",
+        "value": "3bc9943fdaf76c465326ed2181858a6aa3b441ee818770f35e29cd1f621f7da8"
+      },
+      "verification_scope": "Downloaded. Page count, seven goal headings, two component layers and twelve component names read against the draft. The component catalogue is not an Appendix C review.",
+      "licence": "Not established from the reviewed PDF text. The PDF is not redistributed in this repository.",
+      "supersession": "No later WHO/ITU edition was established during this check. Recheck before publication.",
+      "attribution_note": "The executive summary and the online folio identify the guidance as developed jointly by WHO and ITU. Cite both organizations."
+    },
+    {
+      "id": "who-dpi-h-online-folio",
+      "kind": "architecture-online",
+      "publisher": "World Health Organization and International Telecommunication Union",
+      "title": "Reference Architecture and Guidance for Digital Public Infrastructure for the Health Sector",
+      "url": "https://worldhealthorganization.github.io/smart-ra/en/dpi-h-ra/index.html",
+      "edition": null,
+      "document_status": "Draft for public comment described by the page",
+      "retrieved_at": "2026-12-18",
+      "verified_on": "2026-12-18",
+      "http_last_modified": "Sat, 21 Nov 2026 23:31:52 GMT",
+      "digest": null,
+      "verification_scope": "Reachable. This remains OCC's existing source for candidate component links. Its edition was not verified and no Draft V1.0 label is assigned to it.",
+      "supersession": "Its relationship to any later WHO/ITU edition is unknown. Compare before reusing later-edition counts.",
+      "attribution_note": "The page identifies the guidance as WHO/ITU. It also describes a frozen review version and public-comment adjudication record; those were not reviewed."
+    },
+    {
+      "id": "who-itu-dpi-h-public-comment",
+      "kind": "consultation",
+      "publisher": "World Health Organization",
+      "title": "Call for public comments and invitation to review: Draft Reference Architecture Guidance for Digital Public Infrastructure for Health (DPI-H)",
+      "url": "https://www.who.int/news-room/articles-detail/call-for-public-comments-and-invitation-to-review",
+      "edition": null,
+      "retrieved_at": "2026-12-18",
+      "verified_on": "2026-12-18",
+      "verification_scope": "Reachable. The page describes the WHO/ITU call for comments on the draft. No comment submission, endorsement or response has been made by OCC."
+    },
+    {
+      "id": "openehr-ceo-announcement",
+      "kind": "origin-attribution",
+      "publisher": "openEHR International",
+      "title": "NEWS: Our new CEO: Dr Jordi Piera-Jiménez",
+      "url": "https://openehr.org/news-our-new-ceo-dr-jordi-piera-jimenez/",
+      "edition": null,
+      "published": "2026-04-01",
+      "retrieved_at": "2026-12-18",
+      "verified_on": "2026-12-18",
+      "verification_scope": "Reachable. Supports the CEO title and the description 'a core architect of the WHO's Digital Public Infrastructure for Health initiative'. The title is time-sensitive. The claim that discussions informed OCC comes from the OCC creator and has not been independently verified."
+    }
+  ]
+}

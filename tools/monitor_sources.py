@@ -20,6 +20,9 @@ def urls():
     for b in json.loads((ROOT/'data/blocks.json').read_text()):
         for s in b.get('specifications', []): take(s.get('url'))
         for s in b.get('sources', []): take(s.get('url'))
+    who_sources = ROOT/'data/who-dpi-h-sources.json'
+    if who_sources.exists():
+        for s in json.loads(who_sources.read_text()).get('sources', []): take(s.get('url'))
     for s in json.loads((ROOT/'data/software.json').read_text()):
         take(s.get('homepage'))
         for r in s.get('repositories', []): take(r.get('url'))

@@ -44,11 +44,11 @@ export const INSTRUCTIONS =
 const READ_ONLY = { readOnlyHint: true, destructiveHint: false, idempotentHint: true, openWorldHint: false };
 export const TOOLS = [
   { name: 'search', title: 'Search OCC knowledge',
-    description: 'Search all OCC knowledge collections (journeys, research, blocks, requirements, gaps and software) with ranked lexical matching, synonyms, spelling variants and phrase boosts. Use this first; then use get_* or get_related for detail.',
+    description: 'Search all OCC knowledge collections (journeys, research, blocks, requirements, gaps, software and the WHO DPI-H alignment) with ranked lexical matching, synonyms, spelling variants and phrase boosts. Use this first; then use get_* or get_related for detail.',
     annotations: READ_ONLY,
     inputSchema: { type: 'object', properties: {
       query: { type: 'string', description: 'Natural-language words or a phrase.' },
-      kind: { type: 'string', enum: ['journeys', 'research', 'research-agenda', 'research-publications', 'research-references', 'research-methods', 'blocks', 'requirements', 'gaps', 'software', 'transitions', 'migration-questions', 'governance', 'governance-questions', 'organizations'], description: 'Optional collection filter.' },
+      kind: { type: 'string', enum: ['journeys', 'research', 'research-agenda', 'research-publications', 'research-references', 'research-methods', 'blocks', 'requirements', 'gaps', 'software', 'transitions', 'migration-questions', 'governance', 'governance-questions', 'organizations', 'who-alignment'], description: 'Optional collection filter.' },
       filters: { type: 'object', description: 'Optional field filters combined with AND. Supported keys: organization, language, standard, block, maturity, lifecycle, capability.',
         properties: { organization: { type: 'string' }, language: { type: 'string' }, standard: { type: 'string' },
           block: { type: 'string' }, maturity: { type: 'string' }, lifecycle: { type: 'string' },
@@ -137,6 +137,10 @@ export const TOOLS = [
     description: 'Get OCC patient-centred information-governance principles, standards assessments, authorization model, lifecycle events, revocation classes, evidence model, procurement acceptance evidence, readiness dimensions and research questions. Proposed architectural interpretation, not a consent standard, legal advice or clinical validation. Call without an id for an index; call with principle-<id>, standard-<id>, event-<id>, category-<id>, a governance research question id, or an OCC requirement id for detail.',
     annotations: READ_ONLY,
     inputSchema: { type: 'object', properties: { id: { type: 'string', description: 'Optional governance record id, research question id, or OCC requirement id.' } } } },
+  { name: 'get_who_dpi_h', title: 'Get WHO/ITU DPI-H alignment',
+    description: 'Get OCC’s provisional alignment with WHO/ITU DPI-H Draft V1.0. With no id, return seven goal summaries, twelve component summaries, review status and sources. With id, return one local goal (G1-G7), component id, Appendix C review id, functional-requirement review id or source id. Includes dates, limitations and stable ids; no WHO endorsement or conformance claim.',
+    annotations: READ_ONLY,
+    inputSchema: { type: 'object', properties: { id: { type: 'string', description: 'Optional local goal id (G1-G7), WHO/ITU component id, local Appendix C review id or source id.' } } } },
   { name: 'get_collection_status', title: 'Get collection status',
     description: 'Get coverage, snapshot dates and last collection attempt for the health, technical and repository datasets.',
     annotations: READ_ONLY,
@@ -153,6 +157,7 @@ export const RESOURCES = {
   'occ://organizations': { path: 'data/organizations.json', name: 'Organizations', description: 'Organizations associated with software records, with roles, evidence and limits.', url: BASE + 'data/organizations.json' },
   'occ://research': { path: 'data/research.json', name: 'Patient-experience research', description: 'Research records with findings, limitations and counterevidence.', url: BASE + 'data/research.json' },
   'occ://research-programme': { path: 'data/research-programme.json', name: 'Research programme', description: 'Proposed research agenda questions, working-paper metadata, cited contextual references and research methods.', url: BASE + 'data/research-programme.json' },
+  'occ://who-dpi-h': { path: 'api/who-dpi-h.json', name: 'WHO DPI-H alignment', description: 'WHO/ITU DPI-H Draft V1.0 alignment: local goals, candidate component mappings, proposed Appendix C review entries and source observations. Provisional; no endorsement or conformance claim.', url: BASE + 'api/who-dpi-h.json' },
   'occ://journeys': { path: 'api/journeys.json', name: 'Journeys', description: 'Design-scenario journeys and their explicit relationships.', url: BASE + 'api/journeys.json' },
   'occ://relationships': { path: 'api/related.json', name: 'Knowledge relationships', description: 'Typed graph nodes and edges, explicit and inferred.', url: BASE + 'api/related.json' },
   'occ://manifest': { path: 'api/summary.json', name: 'Knowledge manifest', description: 'Snapshot, counts, review status and known limitations.', url: BASE + 'api/summary.json' },
@@ -442,6 +447,45 @@ export function createService({ load, loadPath, knowledge }) {
         return { type: 'requirement', requirement: requirement || null, acceptance_evidence: acceptance || null, note };
       }
       throw new Error('unknown governance id');
+    }
+    if (name === 'get_who_dpi_h') {
+      const who = await loadPath('api/who-dpi-h.json');
+      const note = 'Provisional OCC interpretation of WHO/ITU DPI-H Draft V1.0. Candidate mappings only; Appendix C is not reviewed. No WHO or ITU endorsement, conformance or certification claim.';
+      const id = args.id ? String(args.id) : '';
+      if (!id) {
+        return {
+          source_edition: who.source_edition,
+          counts: { goals: who.goals.goals.length, components: who.components.length,
+            layers: new Set(who.components.map(c => c.layer)).size,
+            appendix_c_entries: who.appendix_c_review.items.length,
+            functional_requirement_reviews: (who.appendix_c_review.functional_requirement_reviews || []).length },
+          goals: who.goals.goals.map(g => ({ id: g.id, title: g.title, assessment: g.assessment })),
+          components: who.components.map(c => ({ id: c.id, name: c.name, section: c.section,
+            layer: c.layer, reviewer_status: c.review.reviewer_status, block_ids: c.block_ids })),
+          appendix_c_review: { items: who.appendix_c_review.items.map(i => ({ id: i.id,
+            component_id: i.component_id, reviewer_status: i.reviewer_status })),
+            unreviewed_components: who.appendix_c_review.unreviewed_components,
+            unreviewed_sections: who.appendix_c_review.unreviewed_sections },
+          sources: (who.sources.sources || []).map(s => ({ id: s.id, title: s.title,
+            publisher: s.publisher, edition: s.edition || null, url: s.url,
+            retrieved_at: s.retrieved_at, verified_on: s.verified_on })),
+          note
+        };
+      }
+      const goal = who.goals.goals.find(g => g.id === id);
+      if (goal) return { type: 'goal', record: goal, note };
+      const component = who.components.find(c => c.id === id);
+      if (component) return { type: 'component', record: component,
+        appendix_c_review: who.appendix_c_review.items.filter(i => i.component_id === id),
+        functional_requirement_reviews: (who.appendix_c_review.functional_requirement_reviews || []).filter(r => r.component_id === id),
+        note };
+      const review = who.appendix_c_review.items.find(i => i.id === id);
+      if (review) return { type: 'appendix-c-review', record: review, note };
+      const fr = (who.appendix_c_review.functional_requirement_reviews || []).find(r => r.id === id);
+      if (fr) return { type: 'appendix-c-functional-requirement-review', record: fr, note };
+      const source = (who.sources.sources || []).find(s => s.id === id);
+      if (source) return { type: 'source', record: source, note };
+      throw new Error('unknown WHO DPI-H id');
     }
     if (name === 'get_collection_status') {
       return loadPath('api/collection-status.json');

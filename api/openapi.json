@@ -286,6 +286,23 @@
         }
       }
     },
+    "/api/who-dpi-h.json": {
+      "get": {
+        "summary": "WHO/ITU DPI-H alignment: goals, candidate component mappings, Appendix C review register and source observations",
+        "responses": {
+          "200": {
+            "description": "JSON document",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/api/search-index.json": {
       "get": {
         "summary": "Documents and vocabulary for client-side lexical search",

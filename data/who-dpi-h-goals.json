@@ -1,0 +1,211 @@
+{
+  "schema_version": "1.0.0",
+  "status": "draft",
+  "source_edition": "WHO/ITU DPI-H Draft V1.0",
+  "source_section": "1.5 The Seven Priority Health Sector Goals",
+  "source_url": "https://cdn.who.int/media/docs/default-source/digital-health-documents/draft-for-public-comments_-reference-architecture-for-digital-public-infrastructure-for-health-guidance.pdf",
+  "reviewed_on": "2026-12-18",
+  "note": "Local OCC goal IDs and short labels. The titles are paraphrases of the WHO/ITU goal statements, not official labels. Assessments, scenarios, indicators and links are OCC editorial proposals, not WHO conclusions or assessment results. Goal-to-component links are discovery relationships only.",
+  "expected_counts": {
+    "goals": 7,
+    "components": 12,
+    "layers": 2
+  },
+  "goals": [
+    {
+      "id": "G1",
+      "title": "Trusted data foundations",
+      "source_phrase": "building trusted data foundations",
+      "assessment": "Strong",
+      "components": [
+        "client-registry",
+        "health-facility-registry",
+        "health-workforce-registry",
+        "product-registry",
+        "lifelong-health-record",
+        "terminology-service",
+        "logical-information-model-repository",
+        "health-management-information-system"
+      ],
+      "scenario": "Reuse validated clinical data for postpartum monitoring.",
+      "gap": "Reconcile denominators, provenance and missing data across sites.",
+      "indicator": "Duplicate entries per encounter",
+      "journey_ids": [
+        "a-public-health-indicator-is-reported",
+        "the-same-clinical-meaning-across-institutions",
+        "a-laboratory-result-becomes-available"
+      ],
+      "research_question_ids": [
+        "OCC-RQ-A02",
+        "OCC-RQ-A04",
+        "OCC-RQ-S02"
+      ],
+      "gap_ids": [
+        "G01",
+        "G03",
+        "G22"
+      ]
+    },
+    {
+      "id": "G2",
+      "title": "A capable, well-distributed workforce",
+      "source_phrase": "supporting a capable, well-distributed health workforce",
+      "assessment": "Partial",
+      "components": [
+        "health-facility-registry",
+        "health-workforce-registry"
+      ],
+      "scenario": "Verify credentials when a clinician transfers.",
+      "gap": "Connect licensing, payroll, retention and distribution without conflating employment and clinical access.",
+      "indicator": "Time to withdraw obsolete privileges",
+      "journey_ids": [],
+      "research_question_ids": [
+        "OCC-RQ-G01",
+        "OCC-RQ-I02"
+      ],
+      "gap_ids": [
+        "G05",
+        "G09"
+      ]
+    },
+    {
+      "id": "G3",
+      "title": "Quality and continuity of care",
+      "source_phrase": "ensuring quality and continuity of care",
+      "assessment": "Strong",
+      "components": [
+        "client-registry",
+        "health-facility-registry",
+        "health-workforce-registry",
+        "lifelong-health-record",
+        "terminology-service",
+        "logical-information-model-repository",
+        "computable-decision-support-engine"
+      ],
+      "scenario": "Deliver a referral with its clinical context and a named recipient.",
+      "gap": "Test closed-loop referrals, decision support safety and clinical outcomes.",
+      "indicator": "Proportion of referrals acknowledged within the agreed interval",
+      "journey_ids": [
+        "a-referral-to-another-provider",
+        "managing-a-referral",
+        "receiving-results",
+        "the-same-clinical-meaning-across-institutions"
+      ],
+      "research_question_ids": [
+        "OCC-RQ-A01",
+        "OCC-RQ-A03",
+        "OCC-RQ-S03"
+      ],
+      "gap_ids": [
+        "G02",
+        "G15",
+        "G16",
+        "G21"
+      ]
+    },
+    {
+      "id": "G4",
+      "title": "Trusted personal health records",
+      "source_phrase": "establishing trusted personal health records with every person having a right to their own health record",
+      "assessment": "Strong",
+      "components": [
+        "client-registry",
+        "lifelong-health-record",
+        "terminology-service",
+        "logical-information-model-repository"
+      ],
+      "scenario": "Let people see who can read a record, correct it and transfer care.",
+      "gap": "Prove that access changes reach previous providers, including offline devices.",
+      "indicator": "Time between revocation and enforcement across systems",
+      "journey_ids": [
+        "a-patient-accesses-their-own-information",
+        "access-history-and-a-correction-request",
+        "cross-border-continuity-of-care",
+        "living-with-chronic-conditions"
+      ],
+      "research_question_ids": [
+        "OCC-RQ-P01",
+        "OCC-RQ-P02",
+        "OCC-RQ-P04",
+        "OCC-RQ-I02"
+      ],
+      "gap_ids": [
+        "G04",
+        "G19",
+        "G25",
+        "G28"
+      ]
+    },
+    {
+      "id": "G5",
+      "title": "Supply chain management",
+      "source_phrase": "optimising supply chain management",
+      "assessment": "Partial",
+      "components": [
+        "health-facility-registry",
+        "product-registry",
+        "supplier-registry"
+      ],
+      "scenario": "Trace a recalled product to affected facilities.",
+      "gap": "Test stock visibility, shortage escalation and substitution.",
+      "indicator": "Days without essential stock per facility",
+      "journey_ids": [],
+      "research_question_ids": [],
+      "gap_ids": [
+        "G14"
+      ]
+    },
+    {
+      "id": "G6",
+      "title": "Efficient and equitable financing",
+      "source_phrase": "advancing efficient and equitable health financing",
+      "assessment": "Partial",
+      "components": [
+        "client-registry",
+        "health-facility-registry",
+        "health-workforce-registry",
+        "supplier-registry",
+        "benefits-package-registry"
+      ],
+      "scenario": "Explain an eligibility decision using the policy in force at the time.",
+      "gap": "Follow a claim through appeal, reconciliation and reimbursement. Assess financial protection separately.",
+      "indicator": "Median time to resolve a disputed claim",
+      "journey_ids": [],
+      "research_question_ids": [
+        "OCC-RQ-G02"
+      ],
+      "gap_ids": [
+        "G10"
+      ]
+    },
+    {
+      "id": "G7",
+      "title": "Climate and epidemic resilience",
+      "source_phrase": "strengthening climate and epidemic resilience",
+      "assessment": "Limited",
+      "components": [
+        "health-facility-registry",
+        "lifelong-health-record",
+        "health-management-information-system",
+        "public-health-surveillance-platform"
+      ],
+      "scenario": "Use a heat alert to coordinate local outreach during a connectivity outage.",
+      "gap": "Connect environmental and disease signals to accountable response and recovery.",
+      "indicator": "Time from validated signal to acknowledged response",
+      "journey_ids": [
+        "a-public-health-indicator-is-reported",
+        "care-with-limited-connectivity"
+      ],
+      "research_question_ids": [
+        "OCC-RQ-P04",
+        "OCC-RQ-I03",
+        "OCC-RQ-S02"
+      ],
+      "gap_ids": [
+        "G06",
+        "G24",
+        "G29"
+      ]
+    }
+  ]
+}

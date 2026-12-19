@@ -22,6 +22,10 @@ except ImportError:
 # (schema, data, mode). mode=items validates each item; mode=document validates the whole file.
 TARGETS = [
     ('schemas/block.schema.json', 'data/blocks.json', 'items'),
+    ('schemas/who-component.schema.json', 'data/who-dpi-h.json', 'items'),
+    ('schemas/who-goals.schema.json', 'data/who-dpi-h-goals.json', 'document'),
+    ('schemas/who-review.schema.json', 'data/who-dpi-h-review.json', 'document'),
+    ('schemas/who-sources.schema.json', 'data/who-dpi-h-sources.json', 'document'),
     ('schemas/software.schema.json', 'data/software.json', 'items'),
     ('schemas/organization.schema.json', 'data/organizations.json', 'document'),
     ('schemas/assessment.schema.json', 'data/assessments.json', 'items'),

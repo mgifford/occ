@@ -28,7 +28,7 @@ const init = await rpc({ jsonrpc: '2.0', id: 1, method: 'initialize', params: { 
 if (!init.json.result?.serverInfo?.name) throw new Error('initialize failed');
 const session = init.res.headers.get('Mcp-Session-Id');
 const tools = await rpc({ jsonrpc: '2.0', id: 2, method: 'tools/list' }, session);
-if (tools.json.result.tools.length !== 21) throw new Error('tools/list must return exactly 21 tools');
+if (tools.json.result.tools.length !== 22) throw new Error('tools/list must return exactly 22 tools');
 if (!tools.json.result.tools.every(t => t.annotations?.readOnlyHint === true && t.title)) throw new Error('tool annotations/titles missing');
 const card = JSON.parse(fs.readFileSync(path.join(ROOT, '.well-known/mcp.json'), 'utf8'));
 
@@ -69,6 +69,10 @@ const governance = await rpc({ jsonrpc: '2.0', id: 18, method: 'tools/call', par
 if (!governance.json.result.structuredContent?.record?.statement) throw new Error('get_governance failed');
 const governanceIndex = await rpc({ jsonrpc: '2.0', id: 19, method: 'tools/call', params: { name: 'get_governance', arguments: {} } }, session);
 if (!governanceIndex.json.result.structuredContent?.standards?.length) throw new Error('get_governance index failed');
+const whoIndex = await rpc({ jsonrpc: '2.0', id: 23, method: 'tools/call', params: { name: 'get_who_dpi_h', arguments: {} } }, session);
+if (whoIndex.json.result.structuredContent?.counts?.goals !== 7 || whoIndex.json.result.structuredContent?.counts?.components !== 12) throw new Error('get_who_dpi_h index failed');
+const whoGoal = await rpc({ jsonrpc: '2.0', id: 24, method: 'tools/call', params: { name: 'get_who_dpi_h', arguments: { id: 'G1' } } }, session);
+if (whoGoal.json.result.structuredContent?.type !== 'goal') throw new Error('get_who_dpi_h goal failed');
 const agenda = await rpc({ jsonrpc: '2.0', id: 20, method: 'tools/call', params: { name: 'get_research', arguments: { id: 'OCC-RQ-P01' } } }, session);
 if (!agenda.json.result.structuredContent?.question) throw new Error('get_research agenda failed');
 const publication = await rpc({ jsonrpc: '2.0', id: 21, method: 'tools/call', params: { name: 'get_research', arguments: { id: 'OCC-WP-03' } } }, session);

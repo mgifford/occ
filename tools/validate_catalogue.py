@@ -2,6 +2,7 @@
 """Validate the normalized catalogue. Standard library only; runs offline."""
 import json, re, sys
 from pathlib import Path
+from who_dpi_h import validate_alignment
 
 ROOT = Path(__file__).resolve().parents[1]
 BLOCK_CATEGORIES = {'shared-public-infrastructure', 'healthcare-specific-infrastructure', 'proposed-occ-capability'}
@@ -668,6 +669,14 @@ def validate():
         errors.append('data/catalogue.json assessments are stale; run tools/build.py')
     if [r['id'] for r in exported.get('research', [])] != [r['id'] for r in research]:
         errors.append('data/catalogue.json research is stale; run tools/build.py')
+
+    who_goals = load('who-dpi-h-goals.json')
+    who_review = load('who-dpi-h-review.json')
+    who_sources = load('who-dpi-h-sources.json')
+    programme_question_ids = {q['id'] for q in programme.get('questions', [])}
+    errors += validate_alignment(
+        who, who_goals, who_review, who_sources, blocks, requirements, journey_ids,
+        programme_question_ids, {g.get('id') for g in gaps.get('items', [])}, exported)
 
     if errors:
         print(f'Catalogue validation FAILED with {len(errors)} error(s):')

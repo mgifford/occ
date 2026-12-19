@@ -1,0 +1,1638 @@
+{
+  "schema_version": "1.0.0",
+  "status": "draft",
+  "source_edition": "WHO/ITU DPI-H Draft V1.0",
+  "source_section": "Appendix C: DPI-H Application Component Descriptions",
+  "started_on": "2026-12-18",
+  "note": "Local, proposed review register. Paraphrases are OCC summaries, not quotations or official requirement IDs. No independent reviewer has approved any entry. Component and requirement links are proposed candidate mappings, not verified matches. Functional requirement rows cover the three starting components only; other Appendix C sections remain unreviewed.",
+  "relationship_types": [
+    "direct",
+    "partial",
+    "specialization",
+    "extension",
+    "alternative",
+    "potential-conflict",
+    "unmapped",
+    "outside-scope"
+  ],
+  "reviewer_statuses": [
+    "not-reviewed",
+    "in-review",
+    "reviewed"
+  ],
+  "items": [
+    {
+      "id": "OCC-WHO-AC-LHR-01",
+      "id_authority": "local OCC identifier; WHO supplies no requirement ID here",
+      "component_id": "lifelong-health-record",
+      "source_edition": "WHO/ITU DPI-H Draft V1.0",
+      "locator": "Appendix C, Lifelong Health Record, printed pp. 155-163; 'What it is' and 'Functional requirements'",
+      "paraphrase": "One or more governed repositories, centralized, federated, hybrid or virtual, maintain a longitudinal, person-centered record in computable, standards-based form. The capability is defined by its outcomes, not by an implementation model.",
+      "relationships": [
+        {
+          "relationship": "specialization",
+          "block_id": "lhr",
+          "requirement_ids": [
+            "OCC-LHR-R001",
+            "OCC-LHR-R002"
+          ],
+          "rationale": "OCC specializes the WHO outcome by selecting openEHR for clinical persistence and requiring corrections to create a new version. WHO explicitly leaves the implementation model open.",
+          "evidence": [],
+          "uncovered_parts": [
+            "Requirement-by-requirement comparison",
+            "consent and permission enforcement",
+            "centralized, hybrid and virtual record variants",
+            "provenance and audit detail",
+            "governance requirements"
+          ]
+        }
+      ],
+      "reviewer_status": "not-reviewed",
+      "reviewer": null,
+      "reviewed_on": null,
+      "next_step": "A named clinical and technical reviewer should verify the 21 proposed requirement comparisons and record accepted, rejected and corrected mappings."
+    },
+    {
+      "id": "OCC-WHO-AC-TS-01",
+      "id_authority": "local OCC identifier; WHO supplies no requirement ID here",
+      "component_id": "terminology-service",
+      "source_edition": "WHO/ITU DPI-H Draft V1.0",
+      "locator": "Appendix C, Terminology Service, printed pp. 164-171; 'What it is' and 'Functional requirements'",
+      "paraphrase": "A governed, publicly accessible national service for standard and local code systems, value sets and concept maps. It exposes standards-based validation, expansion, lookup and translation, and governs terminology lifecycle and change.",
+      "relationships": [
+        {
+          "relationship": "partial",
+          "block_id": "terminology",
+          "requirement_ids": [
+            "OCC-TERMINOLOGY-R001",
+            "OCC-TERMINOLOGY-R002",
+            "OCC-TERMINOLOGY-R003"
+          ],
+          "rationale": "OCC's terminology services block is a candidate for the service capability. WHO adds a national semantic-governance role that OCC's block alone does not establish. Exact coverage is not yet reviewed.",
+          "evidence": [],
+          "uncovered_parts": [
+            "All Appendix C functional requirements",
+            "terminology lifecycle and change governance",
+            "national versus local scope",
+            "licensing and content rights",
+            "operations and failure behavior"
+          ]
+        }
+      ],
+      "reviewer_status": "not-reviewed",
+      "reviewer": null,
+      "reviewed_on": null,
+      "next_step": "A named terminology and clinical reviewer should verify the 25 proposed requirement comparisons and record accepted, rejected and corrected mappings."
+    },
+    {
+      "id": "OCC-WHO-AC-LIMR-01",
+      "id_authority": "local OCC identifier; WHO supplies no requirement ID here",
+      "component_id": "logical-information-model-repository",
+      "source_edition": "WHO/ITU DPI-H Draft V1.0",
+      "locator": "Appendix C, Logical Information Model Repository, printed pp. 172-179; 'What it is' and 'Functional requirements'",
+      "paraphrase": "A governed, publicly accessible repository for computable clinical and administrative logical information models: their structure, constraints, cardinality and terminology bindings, independent of implementation technology. It may also hold computable guideline content.",
+      "relationships": [
+        {
+          "relationship": "partial",
+          "block_id": "models",
+          "requirement_ids": [
+            "OCC-MODELS-R001"
+          ],
+          "rationale": "OCC's clinical knowledge and models block covers the LIMR responsibility but also archetypes, templates, terminology bindings and guidelines. WHO defines a broader logical-model governance role; the overlap is a proposal for further review.",
+          "evidence": [],
+          "uncovered_parts": [
+            "All Appendix C functional requirements",
+            "logical-model authoring and governance",
+            "versioning and publication",
+            "SMART guideline content",
+            "terminology binding responsibilities"
+          ]
+        }
+      ],
+      "reviewer_status": "not-reviewed",
+      "reviewer": null,
+      "reviewed_on": null,
+      "next_step": "A named clinical informatics and terminology reviewer should verify the 17 proposed requirement comparisons and record accepted, rejected and corrected mappings."
+    }
+  ],
+  "unreviewed_components": [
+    "client-registry",
+    "health-facility-registry",
+    "health-workforce-registry",
+    "product-registry",
+    "computable-decision-support-engine",
+    "supplier-registry",
+    "benefits-package-registry",
+    "health-management-information-system",
+    "public-health-surveillance-platform"
+  ],
+  "unreviewed_sections": [
+    "Appendix C: Client Registry",
+    "Appendix C: Health Facility Registry",
+    "Appendix C: Health Workforce Registry",
+    "Appendix C: Product Registry",
+    "Appendix C: Computable Decision Support Engine",
+    "Appendix C: Supplier Registry",
+    "Appendix C: Benefits Package Registry",
+    "Appendix C: Health Management Information System",
+    "Appendix C: Public Health Surveillance Platform",
+    "Governance narratives, background definitional prose and remaining non-functional text for the three partly reviewed components are context only and are not covered by the requirement-level comparison."
+  ],
+  "functional_requirement_reviews": [
+    {
+      "id": "OCC-WHO-AC-LHR-FR01",
+      "component_id": "lifelong-health-record",
+      "source_edition": "WHO/ITU DPI-H Draft V1.0",
+      "source_number": 1,
+      "source_external_ids": [
+        "SHRF-1"
+      ],
+      "business_process": "Care continuity",
+      "title": "Longitudinal data aggregation",
+      "source_status": "Required",
+      "locator": "Appendix C: Lifelong Health Record, Functional requirements row 1",
+      "paraphrase": "Aggregate health data from multiple sources into a coherent, person-centered lifetime record, regardless of where it was captured.",
+      "relationship": "partial",
+      "occ_requirement_ids": [
+        "OCC-LHR-R001"
+      ],
+      "rationale": "OCC requires an authoritative longitudinal record in openEHR but does not state the full multi-source aggregation obligation.",
+      "uncovered_parts": [
+        "Only this OCC requirement relationship is proposed; full acceptance criteria and test evidence are outstanding."
+      ],
+      "reviewer_status": "not-reviewed",
+      "reviewer": null,
+      "reviewed_on": null,
+      "evidence": []
+    },
+    {
+      "id": "OCC-WHO-AC-LHR-FR02",
+      "component_id": "lifelong-health-record",
+      "source_edition": "WHO/ITU DPI-H Draft V1.0",
+      "source_number": 2,
+      "source_external_ids": [
+        "SHRF-6"
+      ],
+      "business_process": "Record management",
+      "title": "Provenance and context maintenance",
+      "source_status": "Required",
+      "locator": "Appendix C: Lifelong Health Record, Functional requirements row 2",
+      "paraphrase": "Keep the source system, author, originating facility and contribution time for every submitted item.",
+      "relationship": "partial",
+      "occ_requirement_ids": [
+        "OCC-LHR-R005"
+      ],
+      "rationale": "OCC's identity-reconciliation requirement preserves authorship and provenance but does not enumerate all source context fields.",
+      "uncovered_parts": [
+        "Only this OCC requirement relationship is proposed; full acceptance criteria and test evidence are outstanding."
+      ],
+      "reviewer_status": "not-reviewed",
+      "reviewer": null,
+      "reviewed_on": null,
+      "evidence": []
+    },
+    {
+      "id": "OCC-WHO-AC-LHR-FR03",
+      "component_id": "lifelong-health-record",
+      "source_edition": "WHO/ITU DPI-H Draft V1.0",
+      "source_number": 3,
+      "source_external_ids": [
+        "SHRF-7",
+        "SHRF-7b"
+      ],
+      "business_process": "Record management",
+      "title": "Data immutability and versioning",
+      "source_status": "Required",
+      "locator": "Appendix C: Lifelong Health Record, Functional requirements row 3",
+      "paraphrase": "Version every update; never delete or overwrite prior versions and keep all versions retrievable.",
+      "relationship": "partial",
+      "occ_requirement_ids": [
+        "OCC-LHR-R002"
+      ],
+      "rationale": "OCC requires versioned corrections and retrievable prior versions with an audit trail; WHO also requires no deletion of any update.",
+      "uncovered_parts": [
+        "Only this OCC requirement relationship is proposed; full acceptance criteria and test evidence are outstanding."
+      ],
+      "reviewer_status": "not-reviewed",
+      "reviewer": null,
+      "reviewed_on": null,
+      "evidence": []
+    },
+    {
+      "id": "OCC-WHO-AC-LHR-FR04",
+      "component_id": "lifelong-health-record",
+      "source_edition": "WHO/ITU DPI-H Draft V1.0",
+      "source_number": 4,
+      "source_external_ids": [],
+      "business_process": "Data quality",
+      "title": "Data quality and reconciliation",
+      "source_status": "Required",
+      "locator": "Appendix C: Lifelong Health Record, Functional requirements row 4",
+      "paraphrase": "Detect and flag duplicate, conflicting or incomplete records and support audited reconciliation.",
+      "relationship": "unmapped",
+      "occ_requirement_ids": [],
+      "rationale": "OCC has no requirement for systematic detection, flagging or reconciliation of duplicate, conflicting or incomplete records.",
+      "uncovered_parts": [
+        "No OCC requirement or test currently pairs with this obligation."
+      ],
+      "reviewer_status": "not-reviewed",
+      "reviewer": null,
+      "reviewed_on": null,
+      "evidence": []
+    },
+    {
+      "id": "OCC-WHO-AC-LHR-FR05",
+      "component_id": "lifelong-health-record",
+      "source_edition": "WHO/ITU DPI-H Draft V1.0",
+      "source_number": 5,
+      "source_external_ids": [
+        "SHRF-2"
+      ],
+      "business_process": "Data contribution",
+      "title": "Unstructured clinical data",
+      "source_status": "Recommended",
+      "locator": "Appendix C: Lifelong Health Record, Functional requirements row 5",
+      "paraphrase": "Accept and store unstructured clinical data such as PDFs, narrative text and images with patient, provider and encounter metadata.",
+      "relationship": "unmapped",
+      "occ_requirement_ids": [],
+      "rationale": "OCC requirements do not cover storage of unstructured clinical documents and images.",
+      "uncovered_parts": [
+        "No OCC requirement or test currently pairs with this obligation."
+      ],
+      "reviewer_status": "not-reviewed",
+      "reviewer": null,
+      "reviewed_on": null,
+      "evidence": []
+    },
+    {
+      "id": "OCC-WHO-AC-LHR-FR06",
+      "component_id": "lifelong-health-record",
+      "source_edition": "WHO/ITU DPI-H Draft V1.0",
+      "source_number": 6,
+      "source_external_ids": [
+        "SHRF-3"
+      ],
+      "business_process": "Data contribution",
+      "title": "Structured clinical data",
+      "source_status": "Required",
+      "locator": "Appendix C: Lifelong Health Record, Functional requirements row 6",
+      "paraphrase": "Accept and store structured clinical data, including coded observations compatible with governed models and terminology.",
+      "relationship": "specialization",
+      "occ_requirement_ids": [
+        "OCC-LHR-R001"
+      ],
+      "rationale": "OCC adopts openEHR for the authoritative structured record; WHO permits multiple structured formats.",
+      "uncovered_parts": [
+        "Only the openEHR specialization is proposed; the remainder of the WHO obligation and its acceptance criteria are not reviewed."
+      ],
+      "reviewer_status": "not-reviewed",
+      "reviewer": null,
+      "reviewed_on": null,
+      "evidence": []
+    },
+    {
+      "id": "OCC-WHO-AC-LHR-FR07",
+      "component_id": "lifelong-health-record",
+      "source_edition": "WHO/ITU DPI-H Draft V1.0",
+      "source_number": 7,
+      "source_external_ids": [
+        "SHRF-4"
+      ],
+      "business_process": "Data contribution",
+      "title": "Mixed structured and unstructured data",
+      "source_status": "Recommended",
+      "locator": "Appendix C: Lifelong Health Record, Functional requirements row 7",
+      "paraphrase": "Accept and store mixed structured and unstructured clinical data at different levels of granularity.",
+      "relationship": "unmapped",
+      "occ_requirement_ids": [],
+      "rationale": "OCC requirements do not address mixed-format storage or variable granularity.",
+      "uncovered_parts": [
+        "No OCC requirement or test currently pairs with this obligation."
+      ],
+      "reviewer_status": "not-reviewed",
+      "reviewer": null,
+      "reviewed_on": null,
+      "evidence": []
+    },
+    {
+      "id": "OCC-WHO-AC-LHR-FR08",
+      "component_id": "lifelong-health-record",
+      "source_edition": "WHO/ITU DPI-H Draft V1.0",
+      "source_number": 8,
+      "source_external_ids": [],
+      "business_process": "Data storage",
+      "title": "Standards-based validation",
+      "source_status": "Required",
+      "locator": "Appendix C: Lifelong Health Record, Functional requirements row 8",
+      "paraphrase": "Validate incoming contributions against governed logical models and terminologies at the point of contribution.",
+      "relationship": "unmapped",
+      "occ_requirement_ids": [],
+      "rationale": "No OCC requirement assigns point-of-contribution validation against LIMR and terminology services.",
+      "uncovered_parts": [
+        "No OCC requirement or test currently pairs with this obligation."
+      ],
+      "reviewer_status": "not-reviewed",
+      "reviewer": null,
+      "reviewed_on": null,
+      "evidence": []
+    },
+    {
+      "id": "OCC-WHO-AC-LHR-FR09",
+      "component_id": "lifelong-health-record",
+      "source_edition": "WHO/ITU DPI-H Draft V1.0",
+      "source_number": 9,
+      "source_external_ids": [
+        "SHRF-5"
+      ],
+      "business_process": "Clinical decision support",
+      "title": "Query and retrieval services",
+      "source_status": "Required",
+      "locator": "Appendix C: Lifelong Health Record, Functional requirements row 9",
+      "paraphrase": "Expose standardized query and retrieval interfaces, including FHIR APIs, by patient, time, category, facility, encounter or document.",
+      "relationship": "partial",
+      "occ_requirement_ids": [
+        "OCC-LHR-R001"
+      ],
+      "rationale": "OCC requires an openEHR record foundation but does not define this set of query interfaces or accessing actors.",
+      "uncovered_parts": [
+        "Only this OCC requirement relationship is proposed; full acceptance criteria and test evidence are outstanding."
+      ],
+      "reviewer_status": "not-reviewed",
+      "reviewer": null,
+      "reviewed_on": null,
+      "evidence": []
+    },
+    {
+      "id": "OCC-WHO-AC-LHR-FR10",
+      "component_id": "lifelong-health-record",
+      "source_edition": "WHO/ITU DPI-H Draft V1.0",
+      "source_number": 10,
+      "source_external_ids": [
+        "SHRF-5d"
+      ],
+      "business_process": "Care coordination",
+      "title": "Patient summary",
+      "source_status": "Required",
+      "locator": "Appendix C: Lifelong Health Record, Functional requirements row 10",
+      "paraphrase": "Provide a structured patient summary with links to the underlying record items.",
+      "relationship": "unmapped",
+      "occ_requirement_ids": [],
+      "rationale": "OCC has no requirement for a patient-summary view.",
+      "uncovered_parts": [
+        "No OCC requirement or test currently pairs with this obligation."
+      ],
+      "reviewer_status": "not-reviewed",
+      "reviewer": null,
+      "reviewed_on": null,
+      "evidence": []
+    },
+    {
+      "id": "OCC-WHO-AC-LHR-FR11",
+      "component_id": "lifelong-health-record",
+      "source_edition": "WHO/ITU DPI-H Draft V1.0",
+      "source_number": 11,
+      "source_external_ids": [],
+      "business_process": "Care coordination",
+      "title": "Subscription and notification",
+      "source_status": "Recommended",
+      "locator": "Appendix C: Lifelong Health Record, Functional requirements row 11",
+      "paraphrase": "Allow authorized subscriptions and notifications when a person's record changes.",
+      "relationship": "unmapped",
+      "occ_requirement_ids": [],
+      "rationale": "OCC has no requirement for record-change subscriptions or notifications.",
+      "uncovered_parts": [
+        "No OCC requirement or test currently pairs with this obligation."
+      ],
+      "reviewer_status": "not-reviewed",
+      "reviewer": null,
+      "reviewed_on": null,
+      "evidence": []
+    },
+    {
+      "id": "OCC-WHO-AC-LHR-FR12",
+      "component_id": "lifelong-health-record",
+      "source_edition": "WHO/ITU DPI-H Draft V1.0",
+      "source_number": 12,
+      "source_external_ids": [],
+      "business_process": "Identity linkage",
+      "title": "Unique person linkage",
+      "source_status": "Required",
+      "locator": "Appendix C: Lifelong Health Record, Functional requirements row 12",
+      "paraphrase": "Link every record to the identity held in the Client Registry and do not create a parallel identity register.",
+      "relationship": "partial",
+      "occ_requirement_ids": [
+        "OCC-LHR-R005"
+      ],
+      "rationale": "OCC requires identity reconciliation and linkage to preserve authorship and provenance, but does not make the Client Registry the sole identity source.",
+      "uncovered_parts": [
+        "Only this OCC requirement relationship is proposed; full acceptance criteria and test evidence are outstanding."
+      ],
+      "reviewer_status": "not-reviewed",
+      "reviewer": null,
+      "reviewed_on": null,
+      "evidence": []
+    },
+    {
+      "id": "OCC-WHO-AC-LHR-FR13",
+      "component_id": "lifelong-health-record",
+      "source_edition": "WHO/ITU DPI-H Draft V1.0",
+      "source_number": 13,
+      "source_external_ids": [],
+      "business_process": "Access control",
+      "title": "Secure, role-based access",
+      "source_status": "Required",
+      "locator": "Appendix C: Lifelong Health Record, Functional requirements row 13",
+      "paraphrase": "Enforce authenticated, role-based access using law, consent and professional credentials, with audited emergency access.",
+      "relationship": "partial",
+      "occ_requirement_ids": [
+        "OCC-LHR-R003",
+        "OCC-PATIENT-R012"
+      ],
+      "rationale": "OCC addresses care-relationship authorization and withdrawal of former-provider access, not the full credential, role and break-glass regime.",
+      "uncovered_parts": [
+        "Only this OCC requirement relationship is proposed; full acceptance criteria and test evidence are outstanding."
+      ],
+      "reviewer_status": "not-reviewed",
+      "reviewer": null,
+      "reviewed_on": null,
+      "evidence": []
+    },
+    {
+      "id": "OCC-WHO-AC-LHR-FR14",
+      "component_id": "lifelong-health-record",
+      "source_edition": "WHO/ITU DPI-H Draft V1.0",
+      "source_number": 14,
+      "source_external_ids": [],
+      "business_process": "Consent governance",
+      "title": "Consent management integration",
+      "source_status": "Required",
+      "locator": "Appendix C: Lifelong Health Record, Functional requirements row 14",
+      "paraphrase": "Integrate consent services so access decisions enforce the person's preferences across every access route.",
+      "relationship": "partial",
+      "occ_requirement_ids": [
+        "OCC-LHR-R003",
+        "OCC-LHR-R004"
+      ],
+      "rationale": "OCC requires that continuity and retention not become continuing authorization; consent-service integration is not specified.",
+      "uncovered_parts": [
+        "Only this OCC requirement relationship is proposed; full acceptance criteria and test evidence are outstanding."
+      ],
+      "reviewer_status": "not-reviewed",
+      "reviewer": null,
+      "reviewed_on": null,
+      "evidence": []
+    },
+    {
+      "id": "OCC-WHO-AC-LHR-FR15",
+      "component_id": "lifelong-health-record",
+      "source_edition": "WHO/ITU DPI-H Draft V1.0",
+      "source_number": 15,
+      "source_external_ids": [
+        "SHRF-9"
+      ],
+      "business_process": "Individual rights",
+      "title": "Individual access and data portability",
+      "source_status": "Required",
+      "locator": "Appendix C: Lifelong Health Record, Functional requirements row 15",
+      "paraphrase": "Let people view their record through an accessible interface and obtain a portable, machine-readable export.",
+      "relationship": "unmapped",
+      "occ_requirement_ids": [],
+      "rationale": "OCC has no requirement for individual access and portable export.",
+      "uncovered_parts": [
+        "No OCC requirement or test currently pairs with this obligation."
+      ],
+      "reviewer_status": "not-reviewed",
+      "reviewer": null,
+      "reviewed_on": null,
+      "evidence": []
+    },
+    {
+      "id": "OCC-WHO-AC-LHR-FR16",
+      "component_id": "lifelong-health-record",
+      "source_edition": "WHO/ITU DPI-H Draft V1.0",
+      "source_number": 16,
+      "source_external_ids": [
+        "SHRF-8"
+      ],
+      "business_process": "Secondary data use",
+      "title": "Secondary use data export",
+      "source_status": "Recommended",
+      "locator": "Appendix C: Lifelong Health Record, Functional requirements row 16",
+      "paraphrase": "Export data for secondary uses under agreed formats and access governance without duplicate data collection.",
+      "relationship": "unmapped",
+      "occ_requirement_ids": [],
+      "rationale": "OCC requirements do not cover secondary-use export.",
+      "uncovered_parts": [
+        "No OCC requirement or test currently pairs with this obligation."
+      ],
+      "reviewer_status": "not-reviewed",
+      "reviewer": null,
+      "reviewed_on": null,
+      "evidence": []
+    },
+    {
+      "id": "OCC-WHO-AC-LHR-FR17",
+      "component_id": "lifelong-health-record",
+      "source_edition": "WHO/ITU DPI-H Draft V1.0",
+      "source_number": 17,
+      "source_external_ids": [],
+      "business_process": "System integration",
+      "title": "Interoperability and data exchange",
+      "source_status": "Required",
+      "locator": "Appendix C: Lifelong Health Record, Functional requirements row 17",
+      "paraphrase": "Exchange data with HMIS, surveillance, decision support and other systems through agreed standards and profiles.",
+      "relationship": "partial",
+      "occ_requirement_ids": [
+        "OCC-EXCHANGE-R001"
+      ],
+      "rationale": "OCC requires versioned FHIR profiles and declared mapping limitations for exchange; this is not the full set of WHO integration obligations.",
+      "uncovered_parts": [
+        "Only this OCC requirement relationship is proposed; full acceptance criteria and test evidence are outstanding."
+      ],
+      "reviewer_status": "not-reviewed",
+      "reviewer": null,
+      "reviewed_on": null,
+      "evidence": []
+    },
+    {
+      "id": "OCC-WHO-AC-LHR-FR18",
+      "component_id": "lifelong-health-record",
+      "source_edition": "WHO/ITU DPI-H Draft V1.0",
+      "source_number": 18,
+      "source_external_ids": [],
+      "business_process": "Architecture flexibility",
+      "title": "Federated and distributed architecture support",
+      "source_status": "Required",
+      "locator": "Appendix C: Lifelong Health Record, Functional requirements row 18",
+      "paraphrase": "Support centralized, federated, hybrid or virtual records while meeting all functional requirements.",
+      "relationship": "unmapped",
+      "occ_requirement_ids": [],
+      "rationale": "OCC narrative favors federation but has no normative requirement covering all four topology options.",
+      "uncovered_parts": [
+        "No OCC requirement or test currently pairs with this obligation."
+      ],
+      "reviewer_status": "not-reviewed",
+      "reviewer": null,
+      "reviewed_on": null,
+      "evidence": []
+    },
+    {
+      "id": "OCC-WHO-AC-LHR-FR19",
+      "component_id": "lifelong-health-record",
+      "source_edition": "WHO/ITU DPI-H Draft V1.0",
+      "source_number": 19,
+      "source_external_ids": [],
+      "business_process": "Low-resource settings",
+      "title": "Offline and low-connectivity operation",
+      "source_status": "Recommended",
+      "locator": "Appendix C: Lifelong Health Record, Functional requirements row 19",
+      "paraphrase": "Support contribution and retrieval with low connectivity or offline, with reliable synchronization on reconnection.",
+      "relationship": "partial",
+      "occ_requirement_ids": [
+        "OCC-PATIENT-R008"
+      ],
+      "rationale": "OCC requires a documented fallback and reconciliation when digital systems are unavailable, not full offline LHR synchronization semantics.",
+      "uncovered_parts": [
+        "Only this OCC requirement relationship is proposed; full acceptance criteria and test evidence are outstanding."
+      ],
+      "reviewer_status": "not-reviewed",
+      "reviewer": null,
+      "reviewed_on": null,
+      "evidence": []
+    },
+    {
+      "id": "OCC-WHO-AC-LHR-FR20",
+      "component_id": "lifelong-health-record",
+      "source_edition": "WHO/ITU DPI-H Draft V1.0",
+      "source_number": 20,
+      "source_external_ids": [
+        "SHRF-7a"
+      ],
+      "business_process": "Governance",
+      "title": "Audit logging",
+      "source_status": "Required",
+      "locator": "Appendix C: Lifelong Health Record, Functional requirements row 20",
+      "paraphrase": "Maintain a tamper-evident audit log of access, contribution, modification, deletion and reconciliation events.",
+      "relationship": "partial",
+      "occ_requirement_ids": [
+        "OCC-LHR-R002"
+      ],
+      "rationale": "OCC requires an audit trail for corrections; WHO adds tamper-evidence and coverage of all access and reconciliation events.",
+      "uncovered_parts": [
+        "Only this OCC requirement relationship is proposed; full acceptance criteria and test evidence are outstanding."
+      ],
+      "reviewer_status": "not-reviewed",
+      "reviewer": null,
+      "reviewed_on": null,
+      "evidence": []
+    },
+    {
+      "id": "OCC-WHO-AC-LHR-FR21",
+      "component_id": "lifelong-health-record",
+      "source_edition": "WHO/ITU DPI-H Draft V1.0",
+      "source_number": 21,
+      "source_external_ids": [],
+      "business_process": "Performance and availability",
+      "title": "Availability and resilience",
+      "source_status": "Required",
+      "locator": "Appendix C: Lifelong Health Record, Functional requirements row 21",
+      "paraphrase": "Design for high availability and recovery, including intermittent connectivity and partial system failure.",
+      "relationship": "partial",
+      "occ_requirement_ids": [
+        "OCC-PATIENT-R008"
+      ],
+      "rationale": "OCC's fallback requirement overlaps continuity under outage but sets no availability, recovery-time or recovery-point objectives.",
+      "uncovered_parts": [
+        "Only this OCC requirement relationship is proposed; full acceptance criteria and test evidence are outstanding."
+      ],
+      "reviewer_status": "not-reviewed",
+      "reviewer": null,
+      "reviewed_on": null,
+      "evidence": []
+    },
+    {
+      "id": "OCC-WHO-AC-TS-FR01",
+      "component_id": "terminology-service",
+      "source_edition": "WHO/ITU DPI-H Draft V1.0",
+      "source_number": 1,
+      "source_external_ids": [
+        "TSF-1"
+      ],
+      "business_process": "Code system management",
+      "title": "Code system import",
+      "source_status": "Required",
+      "locator": "Appendix C: Terminology Service, Functional requirements row 1",
+      "paraphrase": "Import local and international code systems from structured text or FHIR CodeSystem resources in XML or JSON.",
+      "relationship": "unmapped",
+      "occ_requirement_ids": [],
+      "rationale": "OCC has no requirement for code-system import.",
+      "uncovered_parts": [
+        "No OCC requirement or test currently pairs with this obligation."
+      ],
+      "reviewer_status": "not-reviewed",
+      "reviewer": null,
+      "reviewed_on": null,
+      "evidence": []
+    },
+    {
+      "id": "OCC-WHO-AC-TS-FR02",
+      "component_id": "terminology-service",
+      "source_edition": "WHO/ITU DPI-H Draft V1.0",
+      "source_number": 2,
+      "source_external_ids": [
+        "TSF-2"
+      ],
+      "business_process": "Code system management",
+      "title": "Code system export",
+      "source_status": "Required",
+      "locator": "Appendix C: Terminology Service, Functional requirements row 2",
+      "paraphrase": "Export local and standard code systems in text or FHIR CodeSystem XML/JSON formats.",
+      "relationship": "unmapped",
+      "occ_requirement_ids": [],
+      "rationale": "OCC has no requirement for code-system export.",
+      "uncovered_parts": [
+        "No OCC requirement or test currently pairs with this obligation."
+      ],
+      "reviewer_status": "not-reviewed",
+      "reviewer": null,
+      "reviewed_on": null,
+      "evidence": []
+    },
+    {
+      "id": "OCC-WHO-AC-TS-FR03",
+      "component_id": "terminology-service",
+      "source_edition": "WHO/ITU DPI-H Draft V1.0",
+      "source_number": 3,
+      "source_external_ids": [
+        "TSF-3"
+      ],
+      "business_process": "Code system management",
+      "title": "Code system versioning",
+      "source_status": "Required",
+      "locator": "Appendix C: Terminology Service, Functional requirements row 3",
+      "paraphrase": "Maintain full code-system version history with concurrent versions, lifecycle states and consumer-specified versions.",
+      "relationship": "partial",
+      "occ_requirement_ids": [
+        "OCC-TERMINOLOGY-R002"
+      ],
+      "rationale": "OCC requires retention of the recorded identifier, code-system version and meaning; it does not require full version history or lifecycle states.",
+      "uncovered_parts": [
+        "Only this OCC requirement relationship is proposed; full acceptance criteria and test evidence are outstanding."
+      ],
+      "reviewer_status": "not-reviewed",
+      "reviewer": null,
+      "reviewed_on": null,
+      "evidence": []
+    },
+    {
+      "id": "OCC-WHO-AC-TS-FR04",
+      "component_id": "terminology-service",
+      "source_edition": "WHO/ITU DPI-H Draft V1.0",
+      "source_number": 4,
+      "source_external_ids": [
+        "TSF-5"
+      ],
+      "business_process": "Value set management",
+      "title": "Value set definition import",
+      "source_status": "Required",
+      "locator": "Appendix C: Terminology Service, Functional requirements row 4",
+      "paraphrase": "Import intensional or extensional value-set definitions from text or FHIR ValueSet in a standards-neutral way.",
+      "relationship": "unmapped",
+      "occ_requirement_ids": [],
+      "rationale": "OCC has no requirement for value-set definition import.",
+      "uncovered_parts": [
+        "No OCC requirement or test currently pairs with this obligation."
+      ],
+      "reviewer_status": "not-reviewed",
+      "reviewer": null,
+      "reviewed_on": null,
+      "evidence": []
+    },
+    {
+      "id": "OCC-WHO-AC-TS-FR05",
+      "component_id": "terminology-service",
+      "source_edition": "WHO/ITU DPI-H Draft V1.0",
+      "source_number": 5,
+      "source_external_ids": [
+        "TSF-6"
+      ],
+      "business_process": "Value set management",
+      "title": "Value set definition export",
+      "source_status": "Required",
+      "locator": "Appendix C: Terminology Service, Functional requirements row 5",
+      "paraphrase": "Export value-set definitions in text or FHIR ValueSet XML/JSON formats.",
+      "relationship": "unmapped",
+      "occ_requirement_ids": [],
+      "rationale": "OCC has no requirement for value-set definition export.",
+      "uncovered_parts": [
+        "No OCC requirement or test currently pairs with this obligation."
+      ],
+      "reviewer_status": "not-reviewed",
+      "reviewer": null,
+      "reviewed_on": null,
+      "evidence": []
+    },
+    {
+      "id": "OCC-WHO-AC-TS-FR06",
+      "component_id": "terminology-service",
+      "source_edition": "WHO/ITU DPI-H Draft V1.0",
+      "source_number": 6,
+      "source_external_ids": [
+        "TSF-7"
+      ],
+      "business_process": "Value set management",
+      "title": "Value set expansion import",
+      "source_status": "Required",
+      "locator": "Appendix C: Terminology Service, Functional requirements row 6",
+      "paraphrase": "Import value-set expansions from simple code lists to FHIR ValueSet resources.",
+      "relationship": "unmapped",
+      "occ_requirement_ids": [],
+      "rationale": "OCC has no requirement for value-set expansion import.",
+      "uncovered_parts": [
+        "No OCC requirement or test currently pairs with this obligation."
+      ],
+      "reviewer_status": "not-reviewed",
+      "reviewer": null,
+      "reviewed_on": null,
+      "evidence": []
+    },
+    {
+      "id": "OCC-WHO-AC-TS-FR07",
+      "component_id": "terminology-service",
+      "source_edition": "WHO/ITU DPI-H Draft V1.0",
+      "source_number": 7,
+      "source_external_ids": [
+        "TSF-8"
+      ],
+      "business_process": "Value set management",
+      "title": "Value set expansion export",
+      "source_status": "Required",
+      "locator": "Appendix C: Terminology Service, Functional requirements row 7",
+      "paraphrase": "Export value-set expansions from simple code lists to FHIR ValueSet resources.",
+      "relationship": "unmapped",
+      "occ_requirement_ids": [],
+      "rationale": "OCC has no requirement for value-set expansion export.",
+      "uncovered_parts": [
+        "No OCC requirement or test currently pairs with this obligation."
+      ],
+      "reviewer_status": "not-reviewed",
+      "reviewer": null,
+      "reviewed_on": null,
+      "evidence": []
+    },
+    {
+      "id": "OCC-WHO-AC-TS-FR08",
+      "component_id": "terminology-service",
+      "source_edition": "WHO/ITU DPI-H Draft V1.0",
+      "source_number": 8,
+      "source_external_ids": [
+        "TSF-4"
+      ],
+      "business_process": "Value set management",
+      "title": "Value set versioning",
+      "source_status": "Required",
+      "locator": "Appendix C: Terminology Service, Functional requirements row 8",
+      "paraphrase": "Maintain full value-set version history, concurrent versions, lifecycle states and consumer-specified versions.",
+      "relationship": "partial",
+      "occ_requirement_ids": [
+        "OCC-TERMINOLOGY-R002"
+      ],
+      "rationale": "OCC requires retention of the recorded version and meaning; it does not require full value-set version history or lifecycle states.",
+      "uncovered_parts": [
+        "Only this OCC requirement relationship is proposed; full acceptance criteria and test evidence are outstanding."
+      ],
+      "reviewer_status": "not-reviewed",
+      "reviewer": null,
+      "reviewed_on": null,
+      "evidence": []
+    },
+    {
+      "id": "OCC-WHO-AC-TS-FR09",
+      "component_id": "terminology-service",
+      "source_edition": "WHO/ITU DPI-H Draft V1.0",
+      "source_number": 9,
+      "source_external_ids": [
+        "TSF-9"
+      ],
+      "business_process": "Concept map management",
+      "title": "Concept map import",
+      "source_status": "Required",
+      "locator": "Appendix C: Terminology Service, Functional requirements row 9",
+      "paraphrase": "Import concept maps between code systems from source-target lists or FHIR ConceptMap resources.",
+      "relationship": "unmapped",
+      "occ_requirement_ids": [],
+      "rationale": "OCC has no requirement for concept-map import.",
+      "uncovered_parts": [
+        "No OCC requirement or test currently pairs with this obligation."
+      ],
+      "reviewer_status": "not-reviewed",
+      "reviewer": null,
+      "reviewed_on": null,
+      "evidence": []
+    },
+    {
+      "id": "OCC-WHO-AC-TS-FR10",
+      "component_id": "terminology-service",
+      "source_edition": "WHO/ITU DPI-H Draft V1.0",
+      "source_number": 10,
+      "source_external_ids": [
+        "TSF-10"
+      ],
+      "business_process": "Concept map management",
+      "title": "Concept map export",
+      "source_status": "Required",
+      "locator": "Appendix C: Terminology Service, Functional requirements row 10",
+      "paraphrase": "Export concept maps in source-target or FHIR ConceptMap XML/JSON formats.",
+      "relationship": "unmapped",
+      "occ_requirement_ids": [],
+      "rationale": "OCC has no requirement for concept-map export.",
+      "uncovered_parts": [
+        "No OCC requirement or test currently pairs with this obligation."
+      ],
+      "reviewer_status": "not-reviewed",
+      "reviewer": null,
+      "reviewed_on": null,
+      "evidence": []
+    },
+    {
+      "id": "OCC-WHO-AC-TS-FR11",
+      "component_id": "terminology-service",
+      "source_edition": "WHO/ITU DPI-H Draft V1.0",
+      "source_number": 11,
+      "source_external_ids": [
+        "TSF-12",
+        "TSWF-1"
+      ],
+      "business_process": "Clinical data validation",
+      "title": "Code validation",
+      "source_status": "Required",
+      "locator": "Appendix C: Terminology Service, Functional requirements row 11",
+      "paraphrase": "Validate whether a code exists in a specified code system or value set, optionally at a named version.",
+      "relationship": "unmapped",
+      "occ_requirement_ids": [],
+      "rationale": "OCC has no requirement for code validation operations.",
+      "uncovered_parts": [
+        "No OCC requirement or test currently pairs with this obligation."
+      ],
+      "reviewer_status": "not-reviewed",
+      "reviewer": null,
+      "reviewed_on": null,
+      "evidence": []
+    },
+    {
+      "id": "OCC-WHO-AC-TS-FR12",
+      "component_id": "terminology-service",
+      "source_edition": "WHO/ITU DPI-H Draft V1.0",
+      "source_number": 12,
+      "source_external_ids": [
+        "TSF-11",
+        "TSWF-7"
+      ],
+      "business_process": "Clinical data access",
+      "title": "Concept lookup and properties",
+      "source_status": "Required",
+      "locator": "Appendix C: Terminology Service, Functional requirements row 12",
+      "paraphrase": "Return concept details including terms, definitions, designations, properties and hierarchy for lookup.",
+      "relationship": "unmapped",
+      "occ_requirement_ids": [],
+      "rationale": "OCC has no requirement for concept lookup and properties.",
+      "uncovered_parts": [
+        "No OCC requirement or test currently pairs with this obligation."
+      ],
+      "reviewer_status": "not-reviewed",
+      "reviewer": null,
+      "reviewed_on": null,
+      "evidence": []
+    },
+    {
+      "id": "OCC-WHO-AC-TS-FR13",
+      "component_id": "terminology-service",
+      "source_edition": "WHO/ITU DPI-H Draft V1.0",
+      "source_number": 13,
+      "source_external_ids": [
+        "TSWF-3"
+      ],
+      "business_process": "Value set access",
+      "title": "Value set expansion",
+      "source_status": "Required",
+      "locator": "Appendix C: Terminology Service, Functional requirements row 13",
+      "paraphrase": "Expand a value set at a point in time for specified code-system versions and expansion parameters.",
+      "relationship": "unmapped",
+      "occ_requirement_ids": [],
+      "rationale": "OCC has no requirement for value-set expansion at runtime.",
+      "uncovered_parts": [
+        "No OCC requirement or test currently pairs with this obligation."
+      ],
+      "reviewer_status": "not-reviewed",
+      "reviewer": null,
+      "reviewed_on": null,
+      "evidence": []
+    },
+    {
+      "id": "OCC-WHO-AC-TS-FR14",
+      "component_id": "terminology-service",
+      "source_edition": "WHO/ITU DPI-H Draft V1.0",
+      "source_number": 14,
+      "source_external_ids": [
+        "TSF-13",
+        "TSWF-8"
+      ],
+      "business_process": "Code translation",
+      "title": "Code translation using concept maps",
+      "source_status": "Required",
+      "locator": "Appendix C: Terminology Service, Functional requirements row 14",
+      "paraphrase": "Translate codes using published concept maps, returning target code, equivalence and context.",
+      "relationship": "unmapped",
+      "occ_requirement_ids": [],
+      "rationale": "OCC has no requirement for code translation.",
+      "uncovered_parts": [
+        "No OCC requirement or test currently pairs with this obligation."
+      ],
+      "reviewer_status": "not-reviewed",
+      "reviewer": null,
+      "reviewed_on": null,
+      "evidence": []
+    },
+    {
+      "id": "OCC-WHO-AC-TS-FR15",
+      "component_id": "terminology-service",
+      "source_edition": "WHO/ITU DPI-H Draft V1.0",
+      "source_number": 15,
+      "source_external_ids": [
+        "TSWF-5"
+      ],
+      "business_process": "Terminology querying",
+      "title": "Code system query",
+      "source_status": "Required",
+      "locator": "Appendix C: Terminology Service, Functional requirements row 15",
+      "paraphrase": "Expose code-system queries for metadata, hierarchy browsing and concept search.",
+      "relationship": "unmapped",
+      "occ_requirement_ids": [],
+      "rationale": "OCC has no requirement for code-system query interfaces.",
+      "uncovered_parts": [
+        "No OCC requirement or test currently pairs with this obligation."
+      ],
+      "reviewer_status": "not-reviewed",
+      "reviewer": null,
+      "reviewed_on": null,
+      "evidence": []
+    },
+    {
+      "id": "OCC-WHO-AC-TS-FR16",
+      "component_id": "terminology-service",
+      "source_edition": "WHO/ITU DPI-H Draft V1.0",
+      "source_number": 16,
+      "source_external_ids": [
+        "TSWF-4",
+        "TSWF-6"
+      ],
+      "business_process": "Value set querying",
+      "title": "Value set and concept map query",
+      "source_status": "Required",
+      "locator": "Appendix C: Terminology Service, Functional requirements row 16",
+      "paraphrase": "Expose value-set and concept-map queries for metadata, contents and relationships.",
+      "relationship": "unmapped",
+      "occ_requirement_ids": [],
+      "rationale": "OCC has no requirement for value-set or concept-map query interfaces.",
+      "uncovered_parts": [
+        "No OCC requirement or test currently pairs with this obligation."
+      ],
+      "reviewer_status": "not-reviewed",
+      "reviewer": null,
+      "reviewed_on": null,
+      "evidence": []
+    },
+    {
+      "id": "OCC-WHO-AC-TS-FR17",
+      "component_id": "terminology-service",
+      "source_edition": "WHO/ITU DPI-H Draft V1.0",
+      "source_number": 17,
+      "source_external_ids": [],
+      "business_process": "Clinical data access",
+      "title": "Multilingual concept display",
+      "source_status": "Recommended",
+      "locator": "Appendix C: Terminology Service, Functional requirements row 17",
+      "paraphrase": "Support multilingual concept designations and add national translations where available.",
+      "relationship": "unmapped",
+      "occ_requirement_ids": [],
+      "rationale": "OCC requirements do not cover multilingual concept display.",
+      "uncovered_parts": [
+        "No OCC requirement or test currently pairs with this obligation."
+      ],
+      "reviewer_status": "not-reviewed",
+      "reviewer": null,
+      "reviewed_on": null,
+      "evidence": []
+    },
+    {
+      "id": "OCC-WHO-AC-TS-FR18",
+      "component_id": "terminology-service",
+      "source_edition": "WHO/ITU DPI-H Draft V1.0",
+      "source_number": 18,
+      "source_external_ids": [],
+      "business_process": "Terminology governance",
+      "title": "Governance workflow and access control",
+      "source_status": "Required",
+      "locator": "Appendix C: Terminology Service, Functional requirements row 18",
+      "paraphrase": "Enforce role-based authoring, review, approval, publication, deprecation and retirement with authorized clinical stewardship.",
+      "relationship": "unmapped",
+      "occ_requirement_ids": [],
+      "rationale": "OCC has no requirement for terminology authoring and publication workflows.",
+      "uncovered_parts": [
+        "No OCC requirement or test currently pairs with this obligation."
+      ],
+      "reviewer_status": "not-reviewed",
+      "reviewer": null,
+      "reviewed_on": null,
+      "evidence": []
+    },
+    {
+      "id": "OCC-WHO-AC-TS-FR19",
+      "component_id": "terminology-service",
+      "source_edition": "WHO/ITU DPI-H Draft V1.0",
+      "source_number": 19,
+      "source_external_ids": [],
+      "business_process": "Terminology governance",
+      "title": "Search and discovery",
+      "source_status": "Required",
+      "locator": "Appendix C: Terminology Service, Functional requirements row 19",
+      "paraphrase": "Provide search and browsing for code systems, value sets, concept maps and concepts by name, keyword, domain or standard.",
+      "relationship": "unmapped",
+      "occ_requirement_ids": [],
+      "rationale": "OCC has no requirement for terminology search and discovery.",
+      "uncovered_parts": [
+        "No OCC requirement or test currently pairs with this obligation."
+      ],
+      "reviewer_status": "not-reviewed",
+      "reviewer": null,
+      "reviewed_on": null,
+      "evidence": []
+    },
+    {
+      "id": "OCC-WHO-AC-TS-FR20",
+      "component_id": "terminology-service",
+      "source_edition": "WHO/ITU DPI-H Draft V1.0",
+      "source_number": 20,
+      "source_external_ids": [],
+      "business_process": "Terminology governance",
+      "title": "Licensing enforcement",
+      "source_status": "Required",
+      "locator": "Appendix C: Terminology Service, Functional requirements row 20",
+      "paraphrase": "Enforce licensed content access, authentication and restrictions for proprietary terminologies.",
+      "relationship": "partial",
+      "occ_requirement_ids": [
+        "OCC-TERMINOLOGY-R001"
+      ],
+      "rationale": "OCC requires license verification per edition and no redistribution without rights; WHO adds access-control enforcement.",
+      "uncovered_parts": [
+        "Only this OCC requirement relationship is proposed; full acceptance criteria and test evidence are outstanding."
+      ],
+      "reviewer_status": "not-reviewed",
+      "reviewer": null,
+      "reviewed_on": null,
+      "evidence": []
+    },
+    {
+      "id": "OCC-WHO-AC-TS-FR21",
+      "component_id": "terminology-service",
+      "source_edition": "WHO/ITU DPI-H Draft V1.0",
+      "source_number": 21,
+      "source_external_ids": [],
+      "business_process": "Terminology governance",
+      "title": "Subscription and notification",
+      "source_status": "Recommended",
+      "locator": "Appendix C: Terminology Service, Functional requirements row 21",
+      "paraphrase": "Let systems subscribe to changes in code systems, value sets or concept maps and receive notifications.",
+      "relationship": "unmapped",
+      "occ_requirement_ids": [],
+      "rationale": "OCC has no requirement for terminology change subscriptions or notifications.",
+      "uncovered_parts": [
+        "No OCC requirement or test currently pairs with this obligation."
+      ],
+      "reviewer_status": "not-reviewed",
+      "reviewer": null,
+      "reviewed_on": null,
+      "evidence": []
+    },
+    {
+      "id": "OCC-WHO-AC-TS-FR22",
+      "component_id": "terminology-service",
+      "source_edition": "WHO/ITU DPI-H Draft V1.0",
+      "source_number": 22,
+      "source_external_ids": [],
+      "business_process": "Semantic governance",
+      "title": "LIMR integration",
+      "source_status": "Recommended",
+      "locator": "Appendix C: Terminology Service, Functional requirements row 22",
+      "paraphrase": "Where a LIMR exists, resolve its value-set bindings and notify it when terminology changes affect its models.",
+      "relationship": "unmapped",
+      "occ_requirement_ids": [],
+      "rationale": "OCC has no requirement for terminology-to-model value-set binding resolution or change notification.",
+      "uncovered_parts": [
+        "No OCC requirement or test currently pairs with this obligation."
+      ],
+      "reviewer_status": "not-reviewed",
+      "reviewer": null,
+      "reviewed_on": null,
+      "evidence": []
+    },
+    {
+      "id": "OCC-WHO-AC-TS-FR23",
+      "component_id": "terminology-service",
+      "source_edition": "WHO/ITU DPI-H Draft V1.0",
+      "source_number": 23,
+      "source_external_ids": [],
+      "business_process": "Terminology governance",
+      "title": "Federation with international sources",
+      "source_status": "Recommended",
+      "locator": "Appendix C: Terminology Service, Functional requirements row 23",
+      "paraphrase": "Synchronize with or reference international terminology sources, support local extensions and submit change requests.",
+      "relationship": "unmapped",
+      "occ_requirement_ids": [],
+      "rationale": "OCC has no requirement for federation with international terminology sources.",
+      "uncovered_parts": [
+        "No OCC requirement or test currently pairs with this obligation."
+      ],
+      "reviewer_status": "not-reviewed",
+      "reviewer": null,
+      "reviewed_on": null,
+      "evidence": []
+    },
+    {
+      "id": "OCC-WHO-AC-TS-FR24",
+      "component_id": "terminology-service",
+      "source_edition": "WHO/ITU DPI-H Draft V1.0",
+      "source_number": 24,
+      "source_external_ids": [],
+      "business_process": "Performance and availability",
+      "title": "Performance and availability",
+      "source_status": "Required",
+      "locator": "Appendix C: Terminology Service, Functional requirements row 24",
+      "paraphrase": "Provide highly available, low-latency runtime terminology services.",
+      "relationship": "partial",
+      "occ_requirement_ids": [
+        "OCC-TERMINOLOGY-R003"
+      ],
+      "rationale": "OCC requires safe degradation when the terminology service is unavailable; WHO also sets high availability and low latency.",
+      "uncovered_parts": [
+        "Only this OCC requirement relationship is proposed; full acceptance criteria and test evidence are outstanding."
+      ],
+      "reviewer_status": "not-reviewed",
+      "reviewer": null,
+      "reviewed_on": null,
+      "evidence": []
+    },
+    {
+      "id": "OCC-WHO-AC-TS-FR25",
+      "component_id": "terminology-service",
+      "source_edition": "WHO/ITU DPI-H Draft V1.0",
+      "source_number": 25,
+      "source_external_ids": [],
+      "business_process": "Governance",
+      "title": "Audit logging",
+      "source_status": "Required",
+      "locator": "Appendix C: Terminology Service, Functional requirements row 25",
+      "paraphrase": "Audit authoring actions, publication, licensed-content access and configuration changes.",
+      "relationship": "unmapped",
+      "occ_requirement_ids": [],
+      "rationale": "OCC has no requirement for terminology audit logging.",
+      "uncovered_parts": [
+        "No OCC requirement or test currently pairs with this obligation."
+      ],
+      "reviewer_status": "not-reviewed",
+      "reviewer": null,
+      "reviewed_on": null,
+      "evidence": []
+    },
+    {
+      "id": "OCC-WHO-AC-LIMR-FR01",
+      "component_id": "logical-information-model-repository",
+      "source_edition": "WHO/ITU DPI-H Draft V1.0",
+      "source_number": 1,
+      "source_external_ids": [],
+      "business_process": "Model governance",
+      "title": "Model storage and versioning",
+      "source_status": "Required",
+      "locator": "Appendix C: Logical Information Model Repository, Functional requirements row 1",
+      "paraphrase": "Store logical information models with full version history, lifecycle states and traceable authors, time and reasons.",
+      "relationship": "partial",
+      "occ_requirement_ids": [
+        "OCC-MODELS-R001"
+      ],
+      "rationale": "OCC requires governed, versioned clinical models under clinical authority; it does not specify this storage lifecycle in full.",
+      "uncovered_parts": [
+        "Only this OCC requirement relationship is proposed; full acceptance criteria and test evidence are outstanding."
+      ],
+      "reviewer_status": "not-reviewed",
+      "reviewer": null,
+      "reviewed_on": null,
+      "evidence": []
+    },
+    {
+      "id": "OCC-WHO-AC-LIMR-FR02",
+      "component_id": "logical-information-model-repository",
+      "source_edition": "WHO/ITU DPI-H Draft V1.0",
+      "source_number": 2,
+      "source_external_ids": [],
+      "business_process": "Model governance",
+      "title": "Standards alignment",
+      "source_status": "Required",
+      "locator": "Appendix C: Logical Information Model Repository, Functional requirements row 2",
+      "paraphrase": "Represent models in recognized standards including FHIR StructureDefinitions and Implementation Guides, openEHR archetypes and templates, and WHO SMART Guidelines data dictionaries.",
+      "relationship": "partial",
+      "occ_requirement_ids": [
+        "OCC-MODELS-R001"
+      ],
+      "rationale": "OCC requires governed clinical models but does not require coexistence of multiple model formalisms.",
+      "uncovered_parts": [
+        "Only this OCC requirement relationship is proposed; full acceptance criteria and test evidence are outstanding."
+      ],
+      "reviewer_status": "not-reviewed",
+      "reviewer": null,
+      "reviewed_on": null,
+      "evidence": []
+    },
+    {
+      "id": "OCC-WHO-AC-LIMR-FR03",
+      "component_id": "logical-information-model-repository",
+      "source_edition": "WHO/ITU DPI-H Draft V1.0",
+      "source_number": 3,
+      "source_external_ids": [],
+      "business_process": "Model governance",
+      "title": "Computable guideline storage",
+      "source_status": "Required",
+      "locator": "Appendix C: Logical Information Model Repository, Functional requirements row 3",
+      "paraphrase": "Store, version and publish computable guidelines and decision-support artefacts within the same governed lifecycle as models.",
+      "relationship": "partial",
+      "occ_requirement_ids": [
+        "OCC-MODELS-R001"
+      ],
+      "rationale": "OCC requires clinical model governance and versioning but does not specify computable guideline storage.",
+      "uncovered_parts": [
+        "Only this OCC requirement relationship is proposed; full acceptance criteria and test evidence are outstanding."
+      ],
+      "reviewer_status": "not-reviewed",
+      "reviewer": null,
+      "reviewed_on": null,
+      "evidence": []
+    },
+    {
+      "id": "OCC-WHO-AC-LIMR-FR04",
+      "component_id": "logical-information-model-repository",
+      "source_edition": "WHO/ITU DPI-H Draft V1.0",
+      "source_number": 4,
+      "source_external_ids": [],
+      "business_process": "Semantic governance",
+      "title": "Canonical data element registry",
+      "source_status": "Required",
+      "locator": "Appendix C: Logical Information Model Repository, Functional requirements row 4",
+      "paraphrase": "Maintain a canonical registry of data elements with names, definitions, data types, cardinalities and terminology bindings.",
+      "relationship": "partial",
+      "occ_requirement_ids": [
+        "OCC-MODELS-R001"
+      ],
+      "rationale": "OCC's models block covers reusable archetypes, templates and bindings but does not define a canonical data-element registry.",
+      "uncovered_parts": [
+        "Only this OCC requirement relationship is proposed; full acceptance criteria and test evidence are outstanding."
+      ],
+      "reviewer_status": "not-reviewed",
+      "reviewer": null,
+      "reviewed_on": null,
+      "evidence": []
+    },
+    {
+      "id": "OCC-WHO-AC-LIMR-FR05",
+      "component_id": "logical-information-model-repository",
+      "source_edition": "WHO/ITU DPI-H Draft V1.0",
+      "source_number": 5,
+      "source_external_ids": [],
+      "business_process": "Semantic governance",
+      "title": "Value set binding declaration",
+      "source_status": "Required",
+      "locator": "Appendix C: Logical Information Model Repository, Functional requirements row 5",
+      "paraphrase": "Declare version-specific value-set bindings for coded data elements.",
+      "relationship": "partial",
+      "occ_requirement_ids": [
+        "OCC-MODELS-R001"
+      ],
+      "rationale": "OCC requires governed terminology bindings in models but does not state the same version-specific binding obligation.",
+      "uncovered_parts": [
+        "Only this OCC requirement relationship is proposed; full acceptance criteria and test evidence are outstanding."
+      ],
+      "reviewer_status": "not-reviewed",
+      "reviewer": null,
+      "reviewed_on": null,
+      "evidence": []
+    },
+    {
+      "id": "OCC-WHO-AC-LIMR-FR06",
+      "component_id": "logical-information-model-repository",
+      "source_edition": "WHO/ITU DPI-H Draft V1.0",
+      "source_number": 6,
+      "source_external_ids": [],
+      "business_process": "Semantic governance",
+      "title": "Dependency and impact tracking",
+      "source_status": "Required",
+      "locator": "Appendix C: Logical Information Model Repository, Functional requirements row 6",
+      "paraphrase": "Record dependencies between models, profiles, value sets and guidelines and support impact analysis for proposed changes.",
+      "relationship": "partial",
+      "occ_requirement_ids": [
+        "OCC-MODELS-R001"
+      ],
+      "rationale": "OCC requires governed model change under clinical authority but does not require formal dependency recording or impact analysis.",
+      "uncovered_parts": [
+        "Only this OCC requirement relationship is proposed; full acceptance criteria and test evidence are outstanding."
+      ],
+      "reviewer_status": "not-reviewed",
+      "reviewer": null,
+      "reviewed_on": null,
+      "evidence": []
+    },
+    {
+      "id": "OCC-WHO-AC-LIMR-FR07",
+      "component_id": "logical-information-model-repository",
+      "source_edition": "WHO/ITU DPI-H Draft V1.0",
+      "source_number": 7,
+      "source_external_ids": [],
+      "business_process": "Semantic governance",
+      "title": "TS change notification handling",
+      "source_status": "Required",
+      "locator": "Appendix C: Logical Information Model Repository, Functional requirements row 7",
+      "paraphrase": "Subscribe to terminology change notifications and start impact analysis when referenced terminologies change.",
+      "relationship": "unmapped",
+      "occ_requirement_ids": [],
+      "rationale": "OCC has no requirement for terminology change notifications or impact-analysis workflows.",
+      "uncovered_parts": [
+        "No OCC requirement or test currently pairs with this obligation."
+      ],
+      "reviewer_status": "not-reviewed",
+      "reviewer": null,
+      "reviewed_on": null,
+      "evidence": []
+    },
+    {
+      "id": "OCC-WHO-AC-LIMR-FR08",
+      "component_id": "logical-information-model-repository",
+      "source_edition": "WHO/ITU DPI-H Draft V1.0",
+      "source_number": 8,
+      "source_external_ids": [],
+      "business_process": "Implementation support",
+      "title": "Discovery and search",
+      "source_status": "Required",
+      "locator": "Appendix C: Logical Information Model Repository, Functional requirements row 8",
+      "paraphrase": "Expose public search and browsing for models, elements and definitions by name, domain, version, status or standard.",
+      "relationship": "unmapped",
+      "occ_requirement_ids": [],
+      "rationale": "OCC has no requirement for model discovery and search.",
+      "uncovered_parts": [
+        "No OCC requirement or test currently pairs with this obligation."
+      ],
+      "reviewer_status": "not-reviewed",
+      "reviewer": null,
+      "reviewed_on": null,
+      "evidence": []
+    },
+    {
+      "id": "OCC-WHO-AC-LIMR-FR09",
+      "component_id": "logical-information-model-repository",
+      "source_edition": "WHO/ITU DPI-H Draft V1.0",
+      "source_number": 9,
+      "source_external_ids": [],
+      "business_process": "Implementation support",
+      "title": "Programmatic access",
+      "source_status": "Required",
+      "locator": "Appendix C: Logical Information Model Repository, Functional requirements row 9",
+      "paraphrase": "Provide machine-readable APIs, including FHIR endpoints where applicable, for design-time retrieval and runtime validation.",
+      "relationship": "unmapped",
+      "occ_requirement_ids": [],
+      "rationale": "OCC has no requirement for programmatic access APIs from the model repository.",
+      "uncovered_parts": [
+        "No OCC requirement or test currently pairs with this obligation."
+      ],
+      "reviewer_status": "not-reviewed",
+      "reviewer": null,
+      "reviewed_on": null,
+      "evidence": []
+    },
+    {
+      "id": "OCC-WHO-AC-LIMR-FR10",
+      "component_id": "logical-information-model-repository",
+      "source_edition": "WHO/ITU DPI-H Draft V1.0",
+      "source_number": 10,
+      "source_external_ids": [],
+      "business_process": "Implementation support",
+      "title": "Conformance and validation support",
+      "source_status": "Recommended",
+      "locator": "Appendix C: Logical Information Model Repository, Functional requirements row 10",
+      "paraphrase": "Allow consuming systems to validate data instances against published models through downloadable artefacts or a validation service.",
+      "relationship": "unmapped",
+      "occ_requirement_ids": [],
+      "rationale": "OCC has no requirement for standalone model-based validation services.",
+      "uncovered_parts": [
+        "No OCC requirement or test currently pairs with this obligation."
+      ],
+      "reviewer_status": "not-reviewed",
+      "reviewer": null,
+      "reviewed_on": null,
+      "evidence": []
+    },
+    {
+      "id": "OCC-WHO-AC-LIMR-FR11",
+      "component_id": "logical-information-model-repository",
+      "source_edition": "WHO/ITU DPI-H Draft V1.0",
+      "source_number": 11,
+      "source_external_ids": [],
+      "business_process": "Implementation support",
+      "title": "Computable artefact generation",
+      "source_status": "Recommended",
+      "locator": "Appendix C: Logical Information Model Repository, Functional requirements row 11",
+      "paraphrase": "Generate implementation-ready artefacts such as FHIR profiles, schemas and API specifications from logical models.",
+      "relationship": "unmapped",
+      "occ_requirement_ids": [],
+      "rationale": "OCC has no requirement for computable artefact generation.",
+      "uncovered_parts": [
+        "No OCC requirement or test currently pairs with this obligation."
+      ],
+      "reviewer_status": "not-reviewed",
+      "reviewer": null,
+      "reviewed_on": null,
+      "evidence": []
+    },
+    {
+      "id": "OCC-WHO-AC-LIMR-FR12",
+      "component_id": "logical-information-model-repository",
+      "source_edition": "WHO/ITU DPI-H Draft V1.0",
+      "source_number": 12,
+      "source_external_ids": [],
+      "business_process": "Interoperability",
+      "title": "Mapping and crosswalk management",
+      "source_status": "Required",
+      "locator": "Appendix C: Logical Information Model Repository, Functional requirements row 12",
+      "paraphrase": "Store and publish mappings between models, formalisms and national and international standards.",
+      "relationship": "unmapped",
+      "occ_requirement_ids": [],
+      "rationale": "OCC has no requirement for a model crosswalk repository.",
+      "uncovered_parts": [
+        "No OCC requirement or test currently pairs with this obligation."
+      ],
+      "reviewer_status": "not-reviewed",
+      "reviewer": null,
+      "reviewed_on": null,
+      "evidence": []
+    },
+    {
+      "id": "OCC-WHO-AC-LIMR-FR13",
+      "component_id": "logical-information-model-repository",
+      "source_edition": "WHO/ITU DPI-H Draft V1.0",
+      "source_number": 13,
+      "source_external_ids": [],
+      "business_process": "International alignment",
+      "title": "Federation with international repositories",
+      "source_status": "Recommended",
+      "locator": "Appendix C: Logical Information Model Repository, Functional requirements row 13",
+      "paraphrase": "Synchronize with or reference international repositories, including the openEHR Clinical Knowledge Manager and HL7 FHIR registries.",
+      "relationship": "unmapped",
+      "occ_requirement_ids": [],
+      "rationale": "OCC has no requirement for federation with international model repositories.",
+      "uncovered_parts": [
+        "No OCC requirement or test currently pairs with this obligation."
+      ],
+      "reviewer_status": "not-reviewed",
+      "reviewer": null,
+      "reviewed_on": null,
+      "evidence": []
+    },
+    {
+      "id": "OCC-WHO-AC-LIMR-FR14",
+      "component_id": "logical-information-model-repository",
+      "source_edition": "WHO/ITU DPI-H Draft V1.0",
+      "source_number": 14,
+      "source_external_ids": [],
+      "business_process": "Model governance",
+      "title": "Access control and governance workflow",
+      "source_status": "Required",
+      "locator": "Appendix C: Logical Information Model Repository, Functional requirements row 14",
+      "paraphrase": "Enforce role-based access and a governance workflow with clinical and technical review before model activation.",
+      "relationship": "partial",
+      "occ_requirement_ids": [
+        "OCC-MODELS-R001"
+      ],
+      "rationale": "OCC requires clinical authority over models but does not specify role-based access, stages and approval workflow.",
+      "uncovered_parts": [
+        "Only this OCC requirement relationship is proposed; full acceptance criteria and test evidence are outstanding."
+      ],
+      "reviewer_status": "not-reviewed",
+      "reviewer": null,
+      "reviewed_on": null,
+      "evidence": []
+    },
+    {
+      "id": "OCC-WHO-AC-LIMR-FR15",
+      "component_id": "logical-information-model-repository",
+      "source_edition": "WHO/ITU DPI-H Draft V1.0",
+      "source_number": 15,
+      "source_external_ids": [],
+      "business_process": "Model governance",
+      "title": "Notification and subscription",
+      "source_status": "Required",
+      "locator": "Appendix C: Logical Information Model Repository, Functional requirements row 15",
+      "paraphrase": "Provide subscription and notifications when models, elements or guidelines change.",
+      "relationship": "unmapped",
+      "occ_requirement_ids": [],
+      "rationale": "OCC has no requirement for model change notification and subscription.",
+      "uncovered_parts": [
+        "No OCC requirement or test currently pairs with this obligation."
+      ],
+      "reviewer_status": "not-reviewed",
+      "reviewer": null,
+      "reviewed_on": null,
+      "evidence": []
+    },
+    {
+      "id": "OCC-WHO-AC-LIMR-FR16",
+      "component_id": "logical-information-model-repository",
+      "source_edition": "WHO/ITU DPI-H Draft V1.0",
+      "source_number": 16,
+      "source_external_ids": [],
+      "business_process": "Governance",
+      "title": "Audit logging",
+      "source_status": "Required",
+      "locator": "Appendix C: Logical Information Model Repository, Functional requirements row 16",
+      "paraphrase": "Audit authoring, review and approval, publication and configuration changes with actor, artefact, version and time.",
+      "relationship": "unmapped",
+      "occ_requirement_ids": [],
+      "rationale": "OCC has no requirement for model governance audit logging.",
+      "uncovered_parts": [
+        "No OCC requirement or test currently pairs with this obligation."
+      ],
+      "reviewer_status": "not-reviewed",
+      "reviewer": null,
+      "reviewed_on": null,
+      "evidence": []
+    },
+    {
+      "id": "OCC-WHO-AC-LIMR-FR17",
+      "component_id": "logical-information-model-repository",
+      "source_edition": "WHO/ITU DPI-H Draft V1.0",
+      "source_number": 17,
+      "source_external_ids": [],
+      "business_process": "Performance and availability",
+      "title": "Availability and performance",
+      "source_status": "Required",
+      "locator": "Appendix C: Logical Information Model Repository, Functional requirements row 17",
+      "paraphrase": "Provide reliable availability and performance for design-time retrieval and runtime validation.",
+      "relationship": "unmapped",
+      "occ_requirement_ids": [],
+      "rationale": "OCC has no requirement for LIMR availability or performance.",
+      "uncovered_parts": [
+        "No OCC requirement or test currently pairs with this obligation."
+      ],
+      "reviewer_status": "not-reviewed",
+      "reviewer": null,
+      "reviewed_on": null,
+      "evidence": []
+    }
+  ],
+  "functional_requirement_review_note": "First-pass OCC documentary comparison of Draft V1.0 Appendix C functional requirements for the three components named in items. Paraphrases and proposed relationships are analyst work; no independent reviewer has approved them. Unmapped means no OCC requirement is currently proposed, not that no implementation can exist.",
+  "functional_requirement_reviews_on": "2026-12-18"
+}
