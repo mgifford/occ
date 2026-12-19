@@ -120,7 +120,7 @@ JSON:
 - [Community Health methodology v2 draft](docs/software/community-health-methodology-v2.md): Draft measures, evidence states and publication thresholds; no v2 score is published.
 - [Technical profile](docs/software/technical-profile.md): Bounded language, manifest and deployment observations with provenance, filters and limits.
 - [Health snapshot](docs/software/health-snapshot.md): Contributors, last commit, code of conduct and docs, with coverage, provenance, scoring method and limits; licence is recorded in the software record, not scored.
-- [Licence backlog](docs/software/licence-backlog.md): Dated evidence for the seven records still unknown.
+- [Licence backlog](docs/software/licence-backlog.md): Dated evidence for the 16 records still unknown.
 - [Diagram plan](docs/plans/diagrams.md): Sixteen accessible SVG diagrams in `assets/diagrams`, plus one plan item covered by an illustration.
 - [Kill the Clipboard research](docs/research/kill-the-clipboard.md): CMS QR/SMART Health Link sharing, hazards and OCC requirements.
 - [Research records](data/research.json): Canonical patient-experience evidence with methods, limits and OCC relevance.

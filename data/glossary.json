@@ -742,12 +742,30 @@
       ]
     },
     {
+      "id": "smart-guidelines",
+      "term": "SMART Guidelines",
+      "expansion": "Standards-based, Machine-readable, Adaptive, Requirements-based and Testable",
+      "category": "WHO",
+      "auto": true,
+      "definition": "The World Health Organization's approach to turning recommendations into computable guidance, digital adaptation kits and implementation guides. It is distinct from the SMART on FHIR application platform.",
+      "senses": [
+        {
+          "name": "Standards-based, Machine-readable, Adaptive, Requirements-based and Testable Guidelines",
+          "context": "WHO",
+          "definition": "A WHO guidance approach; individual guides have their own publication status and license."
+        }
+      ]
+    },
+    {
       "id": "smart",
       "term": "SMART",
       "expansion": "Substitutable Medical Applications, Reusable Technologies",
       "category": "health IT",
       "auto": true,
-      "definition": "A family of health-application launch and authorization specifications, often used with FHIR.",
+      "do_not_expand_before": [
+        "Guidelines"
+      ],
+      "definition": "A family of health-application launch and authorization specifications, often used with FHIR. This is the SMART on FHIR sense, not the WHO SMART Guidelines program.",
       "senses": [
         {
           "name": "Substitutable Medical Applications, Reusable Technologies",

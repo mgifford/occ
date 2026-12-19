@@ -8,7 +8,7 @@ The brief covers several phases. This roadmap keeps work reviewable: each item i
 
 **In review:** none. PR #83 merged the review fixes; all merged work is on `main`; automated confidence-gate evidence is recorded below.
 
-**Known blockers:** DHIS2 execution (Docker Desktop cannot start); GovStack versions/maturity have no machine-readable manifest; seven software licences remain parked; manual accessibility and patient participation need people.
+**Known blockers:** DHIS2 execution (Docker Desktop cannot start); GovStack versions/maturity have no machine-readable manifest; 16 software licences remain parked; manual accessibility and patient participation need people.
 
 ## Priority order
 

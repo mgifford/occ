@@ -1705,7 +1705,7 @@
       "revocation": "Versioned records and access settings can change; distributed and cached effects are outside the architecture.",
       "offline_limitations": "Offline capture is implementation-specific; no distributed offline authorization model.",
       "relationship_to_other_standards": "Clinical foundation; FHIR for exchange; SNOMED CT for terminology; external authorization can reference it.",
-      "independent_implementation_evidence": "OCC's EHRbase experiment covered a limited clinical flow; no authorization experiment was run before this work.",
+      "independent_implementation_evidence": "OCC's EHRbase experiment covered a limited clinical flow. OCC's separate synthetic authorization-continuity experiment tests a local deterministic policy model; it does not exercise openEHR access control or establish authorization interoperability.",
       "gaps": [
         "Cross-repository authorization and revocation propagation are unresolved.",
         "No formal shared access-control model is published."

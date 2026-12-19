@@ -435,6 +435,26 @@ def validate():
         if mig and not mig.get('evidence_requirements'):
             errors.append(f'gap {g["id"]}: migration extension without evidence_requirements')
 
+    # G14 is the register's single view of every software record whose license is
+    # still unknown. Derive the expected membership from the canonical software
+    # records so a new unknown cannot silently leave the gap stale.
+    unknown_licence_ids = sorted(
+        s['id'] for s in software
+        if s.get('licensing', {}).get('classification') == 'unknown'
+    )
+    g14 = next((g for g in gaps.get('items', []) if g.get('id') == 'G14'), None)
+    if g14 is None:
+        errors.append('gap G14: unresolved licensing register missing')
+    else:
+        if sorted(g14.get('software_ids', [])) != unknown_licence_ids:
+            errors.append(
+                'gap G14: software_ids must match all software records with unknown licensing '
+                f'({len(unknown_licence_ids)} records)'
+            )
+        expected_name = f'Unresolved licensing evidence parked for {len(unknown_licence_ids)} records'
+        if g14.get('name') != expected_name:
+            errors.append(f'gap G14: name must state the current count: {expected_name!r}')
+
     health = load('software-health.json').get('items', [])
     health_ids = set()
     for h in health:

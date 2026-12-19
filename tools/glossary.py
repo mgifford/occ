@@ -39,7 +39,16 @@ def _replace_in_segment(text, entry, base):
                 start = m.start(0) + m.group(0).lower().rfind(acr.lower())
                 return text[:start] + _link(acr, entry['id'], base) + text[start+len(acr):]
     # Otherwise expand and link the first bare occurrence.
-    m = re.search(r'(?<![A-Za-z0-9])(' + term + r')(s?)(?![A-Za-z0-9-])', text)
+    pattern = re.compile(r'(?<![A-Za-z0-9])(' + term + r')(s?)(?![A-Za-z0-9-])')
+    protected_next = entry.get('do_not_expand_before') or []
+    m = None
+    for candidate in pattern.finditer(text):
+        following = text[candidate.end():]
+        if any(re.match(r'\s+' + re.escape(word) + r'\b', following, re.I)
+               for word in protected_next):
+            continue
+        m = candidate
+        break
     if not m:
         return None
     acr = m.group(1) + m.group(2)

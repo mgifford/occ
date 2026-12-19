@@ -43,7 +43,7 @@
       "group": "Care delivery",
       "role": "Computable Decision Support Engine; point-of-service applications",
       "purpose": "Support multidisciplinary care plans, reminders and clinically governed decision support without embedding care pathways in one application.",
-      "capability_contract": "openEHR Task Planning, FHIR CarePlan/Task, WHO SMART assets, CQL and/or CDS Hooks as appropriate; operational workflow contract.",
+      "capability_contract": "openEHR Task Planning, FHIR CarePlan/Task, WHO SMART Guidelines assets, CQL and/or CDS Hooks as appropriate; operational workflow contract.",
       "acceptance_tests": [
         "Execute approved care-pathway scenarios, preserve clinical rationale and responsible professional sign-off; compare rule results with clinical fixtures."
       ],
@@ -13413,7 +13413,7 @@
               "All Appendix C functional requirements",
               "logical-model authoring and governance",
               "versioning and publication",
-              "SMART guideline content",
+              "SMART Guidelines content",
               "terminology binding responsibilities"
             ]
           }
