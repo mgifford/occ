@@ -1,0 +1,156 @@
+{
+  "schema_version": "1.0",
+  "ehrbase": "http://127.0.0.1:8080",
+  "template": {
+    "id": "occ-anc-blood-pressure.v0.1.0",
+    "file": "demo/anc-pilot/ehrbase/template/occ-anc-blood-pressure.v0.1.0.opt",
+    "sha256": "a711ccafb22669be580cdec8f2bcbc318db19d00bf224b772057cbb28c03975f"
+  },
+  "expected": {
+    "ehrs_created": 6,
+    "compositions_created": 5,
+    "woman_ehrs_with_composition": 3,
+    "aql_row_count": 5,
+    "aql_distinct_ehrs": 3,
+    "draft_aql_count": 3
+  },
+  "queries": {
+    "row_query": "SELECT e/ehr_id/value AS ehr_id, c/uid/value AS composition_uid FROM EHR e CONTAINS COMPOSITION c[openEHR-EHR-COMPOSITION.encounter.v1] CONTAINS OBSERVATION bp[openEHR-EHR-OBSERVATION.blood_pressure.v2] WHERE c/archetype_details/template_id/value = 'occ-anc-blood-pressure.v0.1.0'",
+    "draft_aql": "SELECT count(DISTINCT e/ehr_id/value) AS women_with_blood_pressure_measured\nFROM EHR e\n  CONTAINS COMPOSITION c[openEHR-EHR-COMPOSITION.encounter.v1]\n  CONTAINS OBSERVATION bp[openEHR-EHR-OBSERVATION.blood_pressure.v2]"
+  },
+  "notes": [
+    "Synthetic fixtures only; no real patient data.",
+    "The fixture has 6 women, of whom 3 have a valid BP measurement and 2 are closed in the period.",
+    "This preflight counts EHRs with a BP composition (3), not the cohort-restricted ANC.IND.7 numerator (2); the denominator/cohort is not modelled.",
+    "Only initial readings are emitted in the flat compositions; repeat-event AQL semantics remain untested."
+  ],
+  "started_at": "2026-12-19T19:34:36+00:00",
+  "status": "executed-preflight",
+  "finished_at": "2026-12-19T19:34:38+00:00",
+  "passed": true,
+  "steps": {
+    "template_delete": {
+      "status": 405
+    },
+    "template_upload": {
+      "status": 201,
+      "body_excerpt": ""
+    },
+    "web_template": {
+      "status": 200,
+      "tree_id": "occ-anc-blood-pressure.v0.1.0",
+      "matches_template_id": true
+    },
+    "ehr_create": {
+      "results": [
+        {
+          "woman_id": "SYN-ANC-01",
+          "status": 201,
+          "ehr_id": "88fde93f-2d7e-4fed-8bda-1ee82bde9346"
+        },
+        {
+          "woman_id": "SYN-ANC-02",
+          "status": 201,
+          "ehr_id": "893610e3-30e7-418e-bd3c-e9d8f07419e5"
+        },
+        {
+          "woman_id": "SYN-ANC-03",
+          "status": 201,
+          "ehr_id": "7f220243-e7ed-4b48-a98b-53fac375de43"
+        },
+        {
+          "woman_id": "SYN-ANC-04",
+          "status": 201,
+          "ehr_id": "b269091b-7170-4235-9025-348f88e1aed6"
+        },
+        {
+          "woman_id": "SYN-ANC-05",
+          "status": 201,
+          "ehr_id": "c1359278-9dbb-4872-8647-2098a685bf5a"
+        },
+        {
+          "woman_id": "SYN-ANC-06",
+          "status": 201,
+          "ehr_id": "39953e7f-ef7f-4ccc-aba8-0ad1334cb69b"
+        }
+      ],
+      "created": 6,
+      "expected": 6
+    },
+    "composition_create": {
+      "results": [
+        {
+          "woman_id": "SYN-ANC-01",
+          "contact_id": "SYN-ANC-01-C1",
+          "status": 201,
+          "uid": "9b5619db-8780-4c1a-ac1c-86f37dda961e::local.ehrbase.org::1"
+        },
+        {
+          "woman_id": "SYN-ANC-01",
+          "contact_id": "SYN-ANC-01-C2",
+          "status": 201,
+          "uid": "44c0ac52-e59d-4942-839b-3da501a0be62::local.ehrbase.org::1"
+        },
+        {
+          "woman_id": "SYN-ANC-02",
+          "contact_id": "SYN-ANC-02-C1",
+          "status": 201,
+          "uid": "5feb13c0-43f9-4f23-a27c-21a4cecf42cd::local.ehrbase.org::1"
+        },
+        {
+          "woman_id": "SYN-ANC-02",
+          "contact_id": "SYN-ANC-02-C2",
+          "status": 201,
+          "uid": "e6ac7c59-4253-42b4-b43d-8eaef95b318d::local.ehrbase.org::1"
+        },
+        {
+          "woman_id": "SYN-ANC-05",
+          "contact_id": "SYN-ANC-05-C1",
+          "status": 201,
+          "uid": "9ff0f0ca-c620-4721-9441-d94e59518c1f::local.ehrbase.org::1"
+        }
+      ],
+      "created": 5,
+      "expected": 5
+    },
+    "row_query": {
+      "status": 200,
+      "q": "SELECT e/ehr_id/value AS ehr_id, c/uid/value AS composition_uid FROM EHR e CONTAINS COMPOSITION c[openEHR-EHR-COMPOSITION.encounter.v1] CONTAINS OBSERVATION bp[openEHR-EHR-OBSERVATION.blood_pressure.v2] WHERE c/archetype_details/template_id/value = 'occ-anc-blood-pressure.v0.1.0'",
+      "rows": [
+        [
+          "88fde93f-2d7e-4fed-8bda-1ee82bde9346",
+          "9b5619db-8780-4c1a-ac1c-86f37dda961e::local.ehrbase.org::1"
+        ],
+        [
+          "88fde93f-2d7e-4fed-8bda-1ee82bde9346",
+          "44c0ac52-e59d-4942-839b-3da501a0be62::local.ehrbase.org::1"
+        ],
+        [
+          "893610e3-30e7-418e-bd3c-e9d8f07419e5",
+          "5feb13c0-43f9-4f23-a27c-21a4cecf42cd::local.ehrbase.org::1"
+        ],
+        [
+          "893610e3-30e7-418e-bd3c-e9d8f07419e5",
+          "e6ac7c59-4253-42b4-b43d-8eaef95b318d::local.ehrbase.org::1"
+        ],
+        [
+          "c1359278-9dbb-4872-8647-2098a685bf5a",
+          "9ff0f0ca-c620-4721-9441-d94e59518c1f::local.ehrbase.org::1"
+        ]
+      ],
+      "row_count": 5,
+      "distinct_ehrs": 3,
+      "error": null
+    },
+    "draft_aql": {
+      "status": 200,
+      "rows": [
+        [
+          3
+        ]
+      ],
+      "count": 3,
+      "error": null
+    }
+  }
+}

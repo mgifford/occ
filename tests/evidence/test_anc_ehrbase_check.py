@@ -59,10 +59,17 @@ class AncEhrbaseCheckTests(unittest.TestCase):
         self.assertIn(f"template_id/value = '{check.TEMPLATE_ID}'", row_q)
         self.assertIn('openEHR-EHR-COMPOSITION.encounter.v1', row_q)
         self.assertIn('openEHR-EHR-OBSERVATION.blood_pressure.v2', row_q)
+        self.assertEqual(check.FLAT_MEDIA, 'application/openehr.wt.flat.schema+json')
         draft = self.queries['draft_aql']
         self.assertNotIn('--', draft)
         self.assertIn('openEHR-EHR-OBSERVATION.blood_pressure.v2', draft)
         self.assertIn('count(DISTINCT', draft)
+        self.assertNotIn('IS NOT NULL', draft)
+
+    def test_flat_composition_path_supplies_the_template_id(self):
+        path = check.composition_path('ehr-123')
+        self.assertIn('/ehr/ehr-123/composition?templateId=', path)
+        self.assertTrue(path.endswith(check.TEMPLATE_ID))
 
     def test_derived_template_is_trimmed_and_attributed(self):
         ns = '{http://schemas.openehr.org/v1}'
@@ -83,6 +90,10 @@ class AncEhrbaseCheckTests(unittest.TestCase):
                          'openEHR-EHR-OBSERVATION.blood_pressure.v2')
         root_aid = definition.findtext(ns + 'archetype_id/' + ns + 'value')
         self.assertEqual(root_aid, 'openEHR-EHR-COMPOSITION.encounter.v1')
+        root_terms = [t for t in definition.findall(ns + 'term_definitions') if t.get('code') == 'at0000']
+        self.assertEqual(len(root_terms), 1)
+        texts = [i.text for i in root_terms[0].findall(ns + 'items') if i.get('id') == 'text']
+        self.assertEqual(texts, [check.TEMPLATE_ID])
         metadata = ' '.join((e.text or '') for e in root.iter(ns + 'other_details'))
         self.assertIn('8ead786f9486426beb5ede1f57fe139c32f89e83', metadata)
         self.assertIn('MIT', metadata)

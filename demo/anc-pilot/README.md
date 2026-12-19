@@ -85,8 +85,9 @@ The denominator **definition and computation disagree**. Both are recorded in
 [`mapping.json`](mapping.json); the synthetic check uses the computation. A reviewer must settle this
 before the indicator is computed on any real data.
 
-[`indicator-ind7.aql`](indicator-ind7.aql) is a draft AQL shape for the numerator only. It was not
-executed and not syntax-checked against an AQL engine.
+[`indicator-ind7.aql`](indicator-ind7.aql) is the numerator query for the preflight. It was
+syntax-checked and executed against EHRbase 2.39.0 on 2026-12-19; an earlier `IS NOT NULL` form was
+rejected by that version's AQL parser and was removed.
 
 ## Synthetic check
 
@@ -115,11 +116,12 @@ Result on 2026-12-19 (committed in [`evidence/report.json`](evidence/report.json
 
 ## What was not done
 
-- No openEHR operational template was generated; the template contract is hand-authored and
-  illustrative only. No openEHR tooling validation was run.
-- No EHRbase or other CDR was available (Docker daemon not running), so no composition was imported
-  and no AQL was executed. A bounded preflight is staged in [`ehrbase/`](ehrbase/README.md) and has
-  not been run.
+- No ANC-specific openEHR operational template was generated; the template contract is hand-authored
+  and illustrative only. The executed preflight uses a derived vital-signs OPT (see
+  [`ehrbase/`](ehrbase/README.md)), not the ANC-specific contract.
+- The synthetic check itself does not use a CDR. The separate EHRbase preflight was executed on
+  2026-12-19 and passed; see [`ehrbase/README.md`](ehrbase/README.md) and
+  [`evidence/ehrbase-run.json`](evidence/ehrbase-run.json).
 - No FHIR validation or terminology-server validation was run.
 - No clinical review, terminology review or data-protection review was performed.
 - No WHO conformance, equivalence or endorsement claim is made.
@@ -136,14 +138,14 @@ Result on 2026-12-19 (committed in [`evidence/report.json`](evidence/report.json
    closure data supplies the ANC.IND.7 denominator?
 5. Do repeat readings affect ANC.IND.7 ("at least one blood pressure measure") or only ANC.IND.8?
 
-## EHRbase preflight (staged)
+## EHRbase preflight (executed 2026-12-19)
 
-The Docker run is staged in [`ehrbase/`](ehrbase/README.md): a derived preflight OPT with the
-encounter and `blood_pressure.v2` archetypes, a runner and dry-run
-(`tools/anc_ehrbase_check.py`), the planned flat compositions and expected AQL results. It has not
-been executed yet. The preflight uses a trimmed MIT-licensed vital-signs template, not the final ANC
-template, and tests only the measured-pair happy path: 6 EHRs, 5 compositions, 3 distinct EHRs with
-blood pressure, draft AQL count 3. A pass would not change the clinical or conformance limits above.
+The preflight passed in EHRbase 2.39.0: 6 EHRs, 5 flat compositions, a row query with 5 rows over 3
+distinct EHRs, and draft ANC.IND.7 numerator count 3. The template is a trimmed MIT-licensed
+vital-signs OPT with the encounter and `blood_pressure.v2` archetypes, not the final ANC template;
+the run tests only the measured-pair happy path. It does not change the clinical or conformance
+limits above. Details, gotchas and the runbook are in [`ehrbase/README.md`](ehrbase/README.md); the
+raw result is [`evidence/ehrbase-run.json`](evidence/ehrbase-run.json).
 
 ## Related records
 

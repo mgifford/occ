@@ -83,6 +83,7 @@ The durable lessons are recorded in [docs/lessons/2026-12.md](../lessons/2026-12
 
 ## Related records
 
+- [EHRbase preflight execution and fixes](2026-12-19-anc-ehrbase-preflight-run.md) — the follow-up run
 - [EHRbase preflight README](../../demo/anc-pilot/ehrbase/README.md)
 - [ANC blood-pressure pilot handover](2026-12-19-anc-blood-pressure-pilot.md)
 - [ANC pilot demo](../../demo/anc-pilot/README.md)

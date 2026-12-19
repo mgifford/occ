@@ -55,8 +55,9 @@ result of the MCP evaluation work. The entries below are references and method a
 - Status in OCC: **included as a modified derived template.**
   [`demo/anc-pilot/ehrbase/template/occ-anc-blood-pressure.v0.1.0.opt`](demo/anc-pilot/ehrbase/template/occ-anc-blood-pressure.v0.1.0.opt)
   removes the non-blood-pressure observation children, renames the template ID and UID and adds
-  derivation metadata. It is an unexecuted preflight harness, not clinical guidance or an ANC
-  template. See [`demo/anc-pilot/ehrbase/README.md`](demo/anc-pilot/ehrbase/README.md).
+  derivation metadata. It is a preflight harness executed in EHRbase 2.39.0 on 2026-12-19, not
+  clinical guidance or an ANC template. See
+  [`demo/anc-pilot/ehrbase/README.md`](demo/anc-pilot/ehrbase/README.md).
 - Upstream SHA-256 of `vital_signs_basic.opt`: `2c8cebd75e361f132ab3d25ed22e79fc5e799f137679a14159ba82c020e715`.
 - No endorsement: deak.ai has not reviewed, approved or endorsed OCC or this derivative.
 

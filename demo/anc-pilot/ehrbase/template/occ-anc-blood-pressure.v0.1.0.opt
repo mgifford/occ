@@ -975,7 +975,7 @@
             <value>occ-anc-blood-pressure.v0.1.0</value>
         </template_id>
         <term_definitions code="at0000">
-            <items id="text">vital_signs_basic.v1</items>
+            <items id="text">occ-anc-blood-pressure.v0.1.0</items>
             <items id="description">Interaction, contact or care event between a subject of care and healthcare provider(s).</items>
         </term_definitions>
         <term_definitions code="at0001">
