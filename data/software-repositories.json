@@ -8,8 +8,8 @@
   ],
   "note": "Repository identity, roles and component membership only. Not a repository score or conformance claim.",
   "counts": {
-    "software": 80,
-    "repositories": 100,
+    "software": 81,
+    "repositories": 101,
     "components": 10,
     "unresolved": 0
   },
@@ -1300,6 +1300,20 @@
       "community_health": "separate"
     },
     {
+      "id": "github:openmrs/openmrs-core",
+      "url": "https://github.com/openmrs/openmrs-core",
+      "state": "github",
+      "software_ids": [
+        "openmrs"
+      ],
+      "roles": [
+        "core"
+      ],
+      "components": [],
+      "assessment_state": "not-measured",
+      "community_health": "separate"
+    },
+    {
       "id": "github:openrefine/openrefine",
       "url": "https://github.com/OpenRefine/OpenRefine",
       "state": "github",
@@ -2571,6 +2585,18 @@
           "role": "documentation",
           "raw_role": "documentation",
           "primary": false
+        }
+      ],
+      "components": []
+    },
+    {
+      "software_id": "openmrs",
+      "repositories": [
+        {
+          "repository_id": "github:openmrs/openmrs-core",
+          "role": "core",
+          "raw_role": "primary-source",
+          "primary": true
         }
       ],
       "components": []

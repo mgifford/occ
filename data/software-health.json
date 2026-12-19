@@ -23228,6 +23228,317 @@
         "forks": 5,
         "downloads": 5
       }
+    },
+    {
+      "software_id": "openmrs",
+      "repo": "openmrs/openmrs-core",
+      "checked_at": "2026-12-19",
+      "metrics": {
+        "contributors": 517,
+        "last_commit": "2026-12-19T00:27:39Z",
+        "license": "MPL-2.0",
+        "code_of_conduct": false,
+        "has_accessibility": false,
+        "has_security": true,
+        "stars": 2029,
+        "forks": 4549,
+        "release_downloads": 0,
+        "release_assets": 0,
+        "releases_12m": 1,
+        "issue_closure_rate": null,
+        "median_response_hours": null,
+        "issue_response_proportion": null,
+        "active_contributors_12m": 47,
+        "top_contributor_share": 0.381,
+        "contributor_concentration_hhi": 0.196,
+        "pr_review_proportion": 0.9,
+        "median_review_hours": 23.62,
+        "pr_merge_proportion": 0.0,
+        "has_docs": true,
+        "docs_url": "https://openmrs.atlassian.net/wiki/spaces/docs/overview",
+        "homepage": "https://openmrs.org/",
+        "archived": false,
+        "default_branch": "master"
+      },
+      "score": 75,
+      "band": "strong",
+      "repository_id": "github:openmrs/openmrs-core",
+      "observations": {
+        "commits_12m": {
+          "value": {
+            "commits_12m": 588,
+            "active_weeks": 51,
+            "weeks": 52
+          },
+          "state": "measured",
+          "observed_at": "2026-12-19T17:04:06+00:00",
+          "attempted_at": "2026-12-19T17:04:06+00:00",
+          "source_url": "https://api.github.com/repos/openmrs/openmrs-core/stats/participation",
+          "method": "GET stats/participation",
+          "http_status": 200,
+          "error_code": null,
+          "repository_id": "github:openmrs/openmrs-core"
+        },
+        "community_profile": {
+          "value": false,
+          "state": "measured",
+          "observed_at": "2026-12-19T17:04:04+00:00",
+          "attempted_at": "2026-12-19T17:04:04+00:00",
+          "source_url": "https://api.github.com/repos/openmrs/openmrs-core/community/profile",
+          "method": "GET community/profile",
+          "http_status": 200,
+          "error_code": null,
+          "repository_id": "github:openmrs/openmrs-core"
+        },
+        "contributor_stats": {
+          "value": {
+            "contributors_with_commits": 47,
+            "total_commits": 687,
+            "top_contributor_share": 0.381,
+            "concentration_hhi": 0.196,
+            "weeks": 52,
+            "window_start": "2025-12-19"
+          },
+          "state": "measured",
+          "observed_at": "2026-12-19T17:04:11+00:00",
+          "attempted_at": "2026-12-19T17:04:11+00:00",
+          "source_url": "https://api.github.com/repos/openmrs/openmrs-core/stats/contributors",
+          "method": "GET stats/contributors",
+          "http_status": 200,
+          "error_code": null,
+          "repository_id": "github:openmrs/openmrs-core"
+        },
+        "contributors": {
+          "value": 517,
+          "state": "measured",
+          "observed_at": "2026-12-19T17:04:03+00:00",
+          "attempted_at": "2026-12-19T17:04:03+00:00",
+          "source_url": "https://api.github.com/repos/openmrs/openmrs-core/contributors?per_page=1&anon=1",
+          "method": "GET contributors?per_page=1&anon=1",
+          "http_status": 200,
+          "error_code": null,
+          "repository_id": "github:openmrs/openmrs-core"
+        },
+        "github_contents": {
+          "value": [
+            "PULL_REQUEST_TEMPLATE.md",
+            "dependabot.yml",
+            "workflows"
+          ],
+          "state": "measured",
+          "observed_at": "2026-12-19T17:04:02+00:00",
+          "attempted_at": "2026-12-19T17:04:02+00:00",
+          "source_url": "https://api.github.com/graphql",
+          "method": "POST GraphQL repository snapshot",
+          "http_status": 200,
+          "error_code": null,
+          "repository_id": "github:openmrs/openmrs-core"
+        },
+        "issues": {
+          "value": {
+            "sampled": 0,
+            "candidate_issues": 0,
+            "capped": false,
+            "responded": 0,
+            "unanswered": 0,
+            "response_proportion": null,
+            "median_first_response_hours": null,
+            "closed": 0,
+            "closure_proportion": null,
+            "bots_excluded": 0,
+            "comment_errors": 0,
+            "comments_capped": false,
+            "window_start": "2025-12-19"
+          },
+          "state": "measured",
+          "observed_at": "2026-12-19T17:04:12+00:00",
+          "attempted_at": "2026-12-19T17:04:12+00:00",
+          "source_url": "https://api.github.com/repos/openmrs/openmrs-core/issues?state=all&sort=updated&direction=desc&since=2025-12-19T00:00:00Z&per_page=20",
+          "method": "GET issues + comments",
+          "http_status": 200,
+          "error_code": null,
+          "repository_id": "github:openmrs/openmrs-core"
+        },
+        "last_commit": {
+          "value": "2026-12-19T00:27:39Z",
+          "state": "measured",
+          "observed_at": "2026-12-19T17:04:02+00:00",
+          "attempted_at": "2026-12-19T17:04:02+00:00",
+          "source_url": "https://api.github.com/graphql",
+          "method": "POST GraphQL repository snapshot",
+          "http_status": 200,
+          "error_code": null,
+          "repository_id": "github:openmrs/openmrs-core"
+        },
+        "participation": {
+          "value": {
+            "commits_12m": 588,
+            "active_weeks": 51,
+            "weeks": 52
+          },
+          "state": "measured",
+          "observed_at": "2026-12-19T17:04:06+00:00",
+          "attempted_at": "2026-12-19T17:04:06+00:00",
+          "source_url": "https://api.github.com/repos/openmrs/openmrs-core/stats/participation",
+          "method": "GET stats/participation",
+          "http_status": 200,
+          "error_code": null,
+          "repository_id": "github:openmrs/openmrs-core"
+        },
+        "pull_requests": {
+          "value": {
+            "sampled": 10,
+            "candidate_pulls": 20,
+            "capped": true,
+            "reviewed": 9,
+            "reviewed_proportion": 0.9,
+            "median_first_review_hours": 23.62,
+            "merged": 0,
+            "merged_proportion": 0.0,
+            "review_errors": 0,
+            "bots_excluded": 7,
+            "window_start": "2025-12-19"
+          },
+          "state": "measured",
+          "observed_at": "2026-12-19T17:04:14+00:00",
+          "attempted_at": "2026-12-19T17:04:14+00:00",
+          "source_url": "https://api.github.com/repos/openmrs/openmrs-core/pulls?state=all&sort=updated&direction=desc&per_page=20",
+          "method": "GET pulls + reviews",
+          "http_status": 200,
+          "error_code": null,
+          "repository_id": "github:openmrs/openmrs-core"
+        },
+        "releases": {
+          "value": {
+            "downloads": 0,
+            "assets": 0,
+            "releases": 4,
+            "count_12m": 1,
+            "latest_published": "2026-10-06T14:17:51Z"
+          },
+          "state": "measured",
+          "observed_at": "2026-12-19T17:04:02+00:00",
+          "attempted_at": "2026-12-19T17:04:02+00:00",
+          "source_url": "https://api.github.com/graphql",
+          "method": "POST GraphQL repository snapshot",
+          "http_status": 200,
+          "error_code": null,
+          "repository_id": "github:openmrs/openmrs-core"
+        },
+        "repository": {
+          "value": {
+            "default_branch": "master",
+            "archived": false,
+            "stargazers_count": 2029,
+            "forks_count": 4549,
+            "homepage": "http://openmrs.org",
+            "license": {
+              "spdx_id": "NOASSERTION"
+            },
+            "pushed_at": "2026-12-19T00:54:28Z"
+          },
+          "state": "measured",
+          "observed_at": "2026-12-19T17:04:02+00:00",
+          "attempted_at": "2026-12-19T17:04:02+00:00",
+          "source_url": "https://api.github.com/graphql",
+          "method": "POST GraphQL repository snapshot",
+          "http_status": 200,
+          "error_code": null,
+          "repository_id": "github:openmrs/openmrs-core"
+        },
+        "root_contents": {
+          "value": [
+            ".coderabbit.yaml",
+            ".editorconfig",
+            ".gitattributes",
+            ".github",
+            ".gitignore",
+            ".mvn",
+            ".tx",
+            "CONTRIBUTING.md",
+            "Dockerfile",
+            "LICENSE",
+            "NOTICE.md",
+            "README.md",
+            "SECURITY.md",
+            "api",
+            "bom",
+            "checkstyle-suppressions.xml",
+            "checkstyle.xml",
+            "dependency-check-suppressions.xml",
+            "doc",
+            "docker-compose.es.yml",
+            "docker-compose.grafana.yml",
+            "docker-compose.override.yml",
+            "docker-compose.yml",
+            "docker-pom.xml",
+            "initial_test_db.sql",
+            "license-header.txt",
+            "liquibase",
+            "monitoring",
+            "mvnw",
+            "mvnw.cmd",
+            "mvnwDebug",
+            "mvnwDebug.cmd",
+            "pom.xml",
+            "ruleset.xml",
+            "spotbugs-exclude.xml",
+            "startup-dev.sh",
+            "startup-init.sh",
+            "startup.sh",
+            "test",
+            "test-suite",
+            "tools",
+            "wait-for-it.sh",
+            "web",
+            "webapp"
+          ],
+          "state": "measured",
+          "observed_at": "2026-12-19T17:04:02+00:00",
+          "attempted_at": "2026-12-19T17:04:02+00:00",
+          "source_url": "https://api.github.com/graphql",
+          "method": "POST GraphQL repository snapshot",
+          "http_status": 200,
+          "error_code": null,
+          "repository_id": "github:openmrs/openmrs-core"
+        }
+      },
+      "quality": {
+        "coverage": {
+          "measured": 10,
+          "total": 13,
+          "state": "partial",
+          "unmeasured": [
+            "issue_closure_rate",
+            "median_response_hours",
+            "accessibility_assessment"
+          ]
+        },
+        "provenance": {
+          "source": "GitHub REST API",
+          "retrieved_at": "2026-12-19",
+          "method": "Repository metadata, not an audit or a measure of clinical suitability.",
+          "confidence": "medium"
+        },
+        "accessibility": {
+          "assessment_status": "not-assessed",
+          "wcag_target": null,
+          "evidence_url": null,
+          "assessed_at": null,
+          "note": "A repository ACCESSIBILITY.md file is not evidence of WCAG conformance."
+        }
+      },
+      "score_parts": {
+        "contributors": 20,
+        "recency": 20,
+        "accessibility": 0,
+        "security": 15,
+        "docs": 10,
+        "code_of_conduct": 0,
+        "stars": 5,
+        "forks": 5,
+        "downloads": 0
+      }
     }
   ]
 }

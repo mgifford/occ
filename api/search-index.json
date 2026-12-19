@@ -3917,8 +3917,8 @@
       "title": "Health platform community coverage",
       "url": "gaps.html#G33",
       "fields": {
-        "why": "OCC has no software record for several widely used health platforms found in the DPI map, including OpenMRS, OpenELIS Global, Bahmni, CommCare and OpenSRP. The gap concerns evidence about their fit, maintenance and boundaries, not a claim that the projects are absent from the sector.",
-        "deliverable": "A reviewed intake note and, where warranted, pending OCC software records beginning with the five candidates in docs/reviews/2026-12-19-health-community-intake.md.",
+        "why": "OCC has a pending software record for only one of the five preferred health-platform candidates from the DPI map, OpenMRS. OpenELIS Global, Bahmni, CommCare and OpenSRP still have no OCC software record. The gap concerns evidence about their fit, maintenance and boundaries, not a claim that the projects are absent from the sector.",
+        "deliverable": "Reviewed intake notes and, where warranted, pending OCC software records beginning with the five candidates in docs/reviews/2026-12-19-health-community-intake.md. OpenMRS is the first pending record; its block fit is unverified.",
         "proof": "Each candidate has a confirmed canonical repository, primary documentation, license and block fit checked; Community Health data comes from OCC's own snapshot; no map score is copied as an OCC finding.",
         "priority": "Early extension",
         "blocks": "lhr workflow exchange population",
@@ -6214,6 +6214,32 @@
         "score": 57,
         "band": "moderate",
         "checked_at": "2026-12-18",
+        "reason": null
+      }
+    },
+    {
+      "id": "software:openmrs",
+      "key": "openmrs",
+      "collection": "software",
+      "title": "OpenMRS",
+      "url": "software.html#openmrs",
+      "fields": {
+        "summary": "Open-source medical record application for patient-centred digital health systems. A candidate clinical-workspace platform; it is not an openEHR repository or an OCC lifelong health record.",
+        "limitations": "Candidate lead from the DPI map. OCC has not reviewed block fit, interoperability, accessibility, security or conformance.",
+        "licensing": "open-source MPL-2.0 https://github.com/openmrs/openmrs-core/blob/master/LICENSE openmrs-core repository 2026-12-19 The LICENSE file starts “Mozilla Public License, version 2.0”. GitHub licence detection reports NOASSERTION, so SPDX identification was read from the source file. Distribution of modules and ecosystem repositories may differ.",
+        "kind": "application",
+        "repositories": "https://github.com/openmrs/openmrs-core primary-source",
+        "sources": "https://openmrs.org/ project-homepage https://github.com/openmrs/openmrs-core upstream-repository https://openmrs.atlassian.net/wiki/spaces/docs/overview documentation",
+        "status": "pending",
+        "blocks": "Configurable clinical workspaces",
+        "id": "openmrs",
+        "record_id": "software:openmrs"
+      },
+      "status": "pending",
+      "health": {
+        "score": 75,
+        "band": "strong",
+        "checked_at": "2026-12-19",
         "reason": null
       }
     },
@@ -10991,7 +11017,7 @@
     "research": 14,
     "requirements": 67,
     "gaps": 33,
-    "software": 80,
+    "software": 81,
     "organizations": 6,
     "transitions": 13,
     "migration-questions": 12,

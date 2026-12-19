@@ -220,7 +220,8 @@
       "medblocks-smart-on-fhir",
       "medblocks-ui",
       "ohs-player",
-      "open-hospital"
+      "open-hospital",
+      "openmrs"
     ],
     "classification": "extension"
   },

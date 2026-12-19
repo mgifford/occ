@@ -8790,6 +8790,78 @@
           "note": "Both are candidate EMR/HIS applications. OCC has not compared feature coverage or tested substitution."
         }
       ]
+    },
+    {
+      "schema_version": "1.0",
+      "id": "openmrs",
+      "name": "OpenMRS",
+      "kind": "application",
+      "summary": "Open-source medical record application for patient-centred digital health systems. A candidate clinical-workspace platform; it is not an openEHR repository or an OCC lifelong health record.",
+      "homepage": "https://openmrs.org/",
+      "repositories": [
+        {
+          "url": "https://github.com/openmrs/openmrs-core",
+          "role": "primary-source"
+        }
+      ],
+      "licensing": {
+        "classification": "open-source",
+        "spdx_expression": "MPL-2.0",
+        "licence_url": "https://github.com/openmrs/openmrs-core/blob/master/LICENSE",
+        "applies_to": "openmrs-core repository",
+        "verified_at": "2026-12-19",
+        "limitations": [
+          "The LICENSE file starts “Mozilla Public License, version 2.0”. GitHub licence detection reports NOASSERTION, so SPDX identification was read from the source file. Distribution of modules and ecosystem repositories may differ."
+        ]
+      },
+      "governance": {
+        "maintaining_organizations": [
+          "OpenMRS Inc."
+        ],
+        "governance_url": null,
+        "contribution_url": "https://github.com/openmrs/openmrs-core/blob/master/CONTRIBUTING.md",
+        "security_policy_url": null
+      },
+      "standards": [],
+      "implementations": [
+        {
+          "block_id": "workspace",
+          "role": "candidate-emr-workspace",
+          "coverage": "unknown",
+          "software_version": null,
+          "specification_version": null,
+          "evidence_ids": []
+        }
+      ],
+      "external_registries": [],
+      "deployment": {
+        "documentation_url": "https://openmrs.atlassian.net/wiki/spaces/docs/overview",
+        "container_images": [],
+        "deployment_methods": [],
+        "dependencies": []
+      },
+      "sources": [
+        {
+          "url": "https://openmrs.org/",
+          "role": "project-homepage"
+        },
+        {
+          "url": "https://github.com/openmrs/openmrs-core",
+          "role": "upstream-repository"
+        },
+        {
+          "url": "https://openmrs.atlassian.net/wiki/spaces/docs/overview",
+          "role": "documentation"
+        }
+      ],
+      "review": {
+        "status": "pending",
+        "reviewed_at": "2026-12-19",
+        "limitations": [
+          "Candidate lead from the DPI map. OCC has not reviewed block fit, interoperability, accessibility, security or conformance."
+        ]
+      },
+      "capabilities": []
     }
   ]
 }

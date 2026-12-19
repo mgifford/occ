@@ -5,8 +5,8 @@
   "datasets": {
     "software_health": {
       "snapshot": "2026-12-18",
-      "items": 80,
-      "scored": 77,
+      "items": 81,
+      "scored": 78,
       "retained_after_failure": 1,
       "retained_metrics": 0,
       "failed": 3,
@@ -33,14 +33,14 @@
     },
     "software_technical": {
       "snapshot": "2026-12-18",
-      "items": 80,
+      "items": 81,
       "measured_or_partial": 73,
-      "not_measured": 7
+      "not_measured": 8
     },
     "software_repositories": {
       "snapshot": "2026-12-18",
-      "software": 80,
-      "repositories": 100,
+      "software": 81,
+      "repositories": 101,
       "components": 10
     }
   }
