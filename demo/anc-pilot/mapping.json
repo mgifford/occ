@@ -1,0 +1,222 @@
+{
+  "schema_version": "1.0",
+  "status": "proposed-not-tested",
+  "mapping_id": "OCC-ANC-BP-MAP-001",
+  "mapping_version": "0.1.0",
+  "created_on": "2026-12-19",
+  "note": "Candidate mapping from a bounded ANC blood-pressure slice of the WHO ANC Digital Adaptation Kit to one openEHR archetype. It is not an official openEHR operational template, not a WHO-endorsed crosswalk, and has not been reviewed clinically, terminology-reviewed or executed in a CDR. Target paths come from the CKM archetype; validation ranges are transcribed from the DAK and need clinical review.",
+  "sources": {
+    "dak": {
+      "title": "Digital Adaptation Kit for Antenatal Care: Operational requirements for implementing WHO recommendations in digital systems",
+      "publisher": "World Health Organization",
+      "edition": "18 February 2021",
+      "licence": "CC BY-NC-SA 3.0 IGO",
+      "licence_url": "https://creativecommons.org/licenses/by-nc-sa/3.0/igo/",
+      "retrieved_on": "2026-12-19",
+      "workbooks": [
+        {
+          "annex": "A",
+          "role": "core data dictionary",
+          "file": "WHO-SRH-21.1-eng.xlsx",
+          "handle": "https://iris.who.int/handle/10665/339740",
+          "bytes": 514986,
+          "sha256": "eceb5d3594536c7010bfc7cc3894265701638f23f6dd27fca606bf1cbbe0d95f",
+          "read": true
+        },
+        {
+          "annex": "C",
+          "role": "indicators table",
+          "file": "WHO-SRH-21.3-eng.xlsx",
+          "handle": "https://iris.who.int/handle/10665/339742",
+          "bytes": 112208,
+          "sha256": "c0e4de9ee0c593b641e7b1b6933322a70e6ad83cf22ce067aa3e35798ca5a96a",
+          "read": true
+        }
+      ],
+      "not_read": [
+        {
+          "annex": "B",
+          "role": "decision support logic",
+          "file": "WHO-SRH-21.2-eng.xlsx",
+          "handle": "https://iris.who.int/handle/10665/339741",
+          "sha256": "741fc1502daf00ecdea4053dba27c4230c31fa278a24f01c164412c9d6f5b493"
+        },
+        {
+          "annex": "D",
+          "role": "functional and non-functional requirements",
+          "file": "WHO-SRH-21.4-eng.xlsx",
+          "handle": "https://iris.who.int/handle/10665/339744",
+          "sha256": "8bca30aff68a07e343ab3ff4c143d08f1f7993e7ffec3810933695bf98fdf5a1"
+        }
+      ],
+      "licence_note": "The DAK workbooks are CC BY-NC-SA 3.0 IGO. They are not redistributed in OCC; only short paraphrases, identifiers and mappings are recorded."
+    },
+    "fhir_ig": {
+      "title": "WHO Antenatal Care Guideline Implementation Guide",
+      "version": "0.3.0",
+      "fhir_version": "4.0.1",
+      "canonical": "http://smart.who.int/anc",
+      "licence": "CC0-1.0",
+      "repository": "https://github.com/WorldHealthOrganization/smart-anc",
+      "commit": "30ed87369075b7173810fd88188c0ef76bd282b0",
+      "commit_date": "2026-11-19",
+      "retrieved_on": "2026-12-19"
+    }
+  },
+  "indicator": {
+    "code": "ANC.IND.7",
+    "name": "Percentage of pregnant women with at least one blood pressure measure during ANC",
+    "source": "WHO-SRH-21.3-eng.xlsx, Indicator table, row ANC.IND.7",
+    "numerator_definition": "Number of antenatal clients with blood pressure measured",
+    "numerator_computation": "COUNT of all women who had their blood pressure measured at least once during pregnancy",
+    "denominator_definition": "Total number of antenatal clients with a first contact",
+    "denominator_computation": "COUNT of all women whose records were closed (ANC close form) in the last reporting period due to any of the reasons below: live birth; stillbirth; miscarriage; abortion; woman died; lost to follow-up; moved away",
+    "closure_reasons": [
+      "live_birth",
+      "stillbirth",
+      "miscarriage",
+      "abortion",
+      "woman_died",
+      "lost_to_follow_up",
+      "moved_away"
+    ],
+    "disaggregation": [
+      "Age (10-14, 15-19, 20+)",
+      "Education level (none, don't know, primary, secondary, higher)",
+      "Trimester categories: 1st (GA <= 12 weeks); 2nd (GA > 12 weeks to <= 28 weeks); 3rd (GA > 28 weeks)"
+    ],
+    "linked_data_elements": [
+      "ANC.B8.DE17",
+      "ANC.B8.DE19"
+    ],
+    "ambiguity": "The denominator definition says clients with a first contact, while the denominator computation says records closed in the reporting period. This mapping records both and the synthetic check uses the computation; a reviewer must resolve the difference.",
+    "status": "definition-read-not-computed-on-real-data"
+  },
+  "target": {
+    "archetype_id": "openEHR-EHR-OBSERVATION.blood_pressure.v2",
+    "archetype_revision": "2.0.17",
+    "source": "https://github.com/openEHR/CKM-mirror",
+    "source_commit": "c93bac96e1176c2d63f7645e54d0ee0313d790bb",
+    "source_commit_date": "2026-12-15",
+    "licence": "CC BY-SA 4.0",
+    "status": "candidate; CKM publication status not checked; the mirror tracks the authoring trunk and may include unpublished revisions",
+    "data_paths": {
+      "history": "/data[at0001]",
+      "event_any": "/data[at0001]/events[at0006]",
+      "systolic": "/data[at0001]/events[at0006]/data[at0003]/items[at0004]",
+      "diastolic": "/data[at0001]/events[at0006]/data[at0003]/items[at0005]"
+    }
+  },
+  "elements": [
+    {
+      "dak_id": "ANC.B8.DE17",
+      "label": "Systolic blood pressure",
+      "activity": "ANC.B8. Conduct physical exam",
+      "data_type": "Quantity (integer)",
+      "required": "C",
+      "validation_condition": "60 mmHg <= Systolic blood pressure <= 260 mmHg",
+      "loinc": "8480-6",
+      "loinc_version": "2.68",
+      "snomed_ct": "271649006",
+      "fhir_profile": "anc-b8-de17",
+      "fhir_code": "http://smart.who.int/anc/CodeSystem/anc-custom-codes#ANC.B8.DE17",
+      "target_path": "/data[at0001]/events[at0006]/data[at0003]/items[at0004]/value",
+      "target_units": "mm[Hg]",
+      "measurement_role": "initial",
+      "status": "proposed"
+    },
+    {
+      "dak_id": "ANC.B8.DE19",
+      "label": "Diastolic blood pressure",
+      "activity": "ANC.B8. Conduct physical exam",
+      "data_type": "Quantity (integer)",
+      "required": "C",
+      "validation_condition": "60 mmHg <= Diastolic blood pressure <= 260 mmHg",
+      "loinc": "8462-4",
+      "loinc_version": "2.68",
+      "snomed_ct": "271650006",
+      "fhir_profile": "anc-b8-de19",
+      "fhir_code": "http://smart.who.int/anc/CodeSystem/anc-custom-codes#ANC.B8.DE19",
+      "target_path": "/data[at0001]/events[at0006]/data[at0003]/items[at0005]/value",
+      "target_units": "mm[Hg]",
+      "measurement_role": "initial",
+      "status": "proposed"
+    },
+    {
+      "dak_id": "ANC.B8.DE20",
+      "label": "Repeat systolic blood pressure",
+      "activity": "ANC.B8. Conduct physical exam",
+      "data_type": "Quantity (integer)",
+      "required": "R",
+      "validation_condition": "60 mmHg <= Repeat systolic blood pressure <= 260 mmHg",
+      "loinc": "8480-6",
+      "loinc_version": "2.68",
+      "snomed_ct": "271649006",
+      "fhir_profile": "anc-b8-de20",
+      "fhir_code": "http://smart.who.int/anc/CodeSystem/anc-custom-codes#ANC.B8.DE20",
+      "target_path": "/data[at0001]/events[at0006]/data[at0003]/items[at0004]/value",
+      "target_units": "mm[Hg]",
+      "measurement_role": "repeat",
+      "notes": "Measured after 10-15 minutes rest. The DAK row links no aggregate indicator; a second event of the same archetype is the candidate representation.",
+      "status": "proposed"
+    },
+    {
+      "dak_id": "ANC.B8.DE21",
+      "label": "Repeat diastolic blood pressure",
+      "activity": "ANC.B8. Conduct physical exam",
+      "data_type": "Quantity (integer)",
+      "required": "R",
+      "validation_condition": "60 mmHg <= Repeat diastolic blood pressure <= 260 mmHg",
+      "loinc": "8462-4",
+      "loinc_version": "2.68",
+      "snomed_ct": "271650006",
+      "fhir_profile": "anc-b8-de21",
+      "fhir_code": "http://smart.who.int/anc/CodeSystem/anc-custom-codes#ANC.B8.DE21",
+      "target_path": "/data[at0001]/events[at0006]/data[at0003]/items[at0005]/value",
+      "target_units": "mm[Hg]",
+      "measurement_role": "repeat",
+      "notes": "Measured after 10-15 minutes rest. The DAK row links no aggregate indicator; a second event of the same archetype is the candidate representation.",
+      "status": "proposed"
+    }
+  ],
+  "unresolved_elements": [
+    {
+      "dak_ids": [
+        "ANC.B8.DE22"
+      ],
+      "label": "Blood pressure cannot be taken",
+      "data_type": "Boolean",
+      "required": "C",
+      "skip_logic": "Required if Systolic blood pressure AND Diastolic blood pressure IS EMPTY",
+      "issue": "The blood_pressure archetype has no explicit path for a not-taken boolean, and the DAK says LOINC cannot classify it. A separate model decision is needed so missing data is not confused with a measurement that was not taken.",
+      "status": "unresolved"
+    },
+    {
+      "dak_ids": [
+        "ANC.B8.DE23",
+        "ANC.B8.DE24",
+        "ANC.B8.DE25",
+        "ANC.B8.DE26"
+      ],
+      "label": "Reason blood pressure cannot be taken",
+      "issue": "A coded reason set (cuff not available; cuff broken; other). The target archetype and terminology binding are not chosen.",
+      "status": "unresolved"
+    }
+  ],
+  "gaps": [
+    "No openEHR operational template exists. Target paths are read from the CKM archetype and are not validated against a built template or a CDR.",
+    "The DAK validation condition gives 60-260 mmHg for diastolic as well as systolic. The source value is retained and flagged for clinical review; the archetype itself allows 0 to under 1000 mm[Hg].",
+    "The DAK maps these rows to LOINC and SNOMED CT codes, while the smart-anc FHIR profiles use the ANC custom code system. The openEHR term-binding mechanism for the LOINC concepts has not been tested.",
+    "The DAK requires a 'cannot be taken' flag when both blood-pressure fields are empty. Until that is modelled, absence of a measurement cannot be distinguished from missing data.",
+    "The encounter/contact, pregnancy episode, performer, body position, cuff size and method are not modelled in this slice.",
+    "ANC.IND.7's denominator definition and computation disagree; the reporting cohort also requires closed ANC records, which BP observations alone cannot supply.",
+    "The DAK license is CC BY-NC-SA 3.0 IGO; the workbooks are not redistributed and re-use needs a licence review.",
+    "No EHRbase instance was available (Docker daemon not running), so no AQL was executed."
+  ],
+  "not_done": [
+    "No clinical review or terminology review was performed.",
+    "No openEHR operational template was generated or validated with openEHR tooling.",
+    "No CDR import, AQL execution or FHIR validation was performed.",
+    "No statement about WHO conformance, clinical safety or equivalence is made."
+  ]
+}
