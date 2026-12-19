@@ -281,7 +281,7 @@ class GitHubGraphQLClient(GitHubClient):
         payload = {'query': SNAPSHOT_QUERY, 'variables': {
             'owner': identity['owner'], 'name': identity['name'], 'since': since,
             'issuesSince': since}}
-        self.request_count += 1
+        self._record_request()
         try:
             result = request_json(GRAPHQL_URL, headers=self._headers(), timeout=45,
                                   retries=1, opener=self.opener, sleep=self.sleep,

@@ -1,5 +1,6 @@
 """GitHub API adapter that returns explicit observations."""
 import re
+import threading
 import time
 from datetime import date, datetime, time as dt_time, timedelta
 
@@ -23,6 +24,7 @@ class GitHubClient:
         self.jitter = jitter
         # Count issued requests for the snapshot diagnostics. A conditional 304 is still a request.
         self.request_count = 0
+        self._request_lock = threading.Lock()
 
     def _headers(self):
         headers = {'Accept': 'application/vnd.github+json', 'X-GitHub-Api-Version': '2022-11-28'}
@@ -40,8 +42,12 @@ class GitHubClient:
                 (self.sleep or time.sleep)(2)
         return result
 
+    def _record_request(self):
+        with self._request_lock:
+            self.request_count += 1
+
     def _request(self, path, url=None):
-        self.request_count += 1
+        self._record_request()
         kwargs = {'headers': self._headers(), 'cache': self.cache}
         if self.opener is not None:
             kwargs['opener'] = self.opener

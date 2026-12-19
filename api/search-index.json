@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0",
-  "snapshot": "2026-12-18",
+  "snapshot": "2026-12-19",
   "documents": [
     {
       "id": "blocks:workflow",
@@ -3951,7 +3951,7 @@
       "health": {
         "score": 70,
         "band": "moderate",
-        "checked_at": "2026-12-09",
+        "checked_at": "2026-12-19",
         "reason": null
       }
     },
@@ -3979,7 +3979,7 @@
       "health": {
         "score": 80,
         "band": "strong",
-        "checked_at": "2026-12-08",
+        "checked_at": "2026-12-19",
         "reason": null
       }
     },
@@ -4008,7 +4008,7 @@
       "health": {
         "score": 56,
         "band": "moderate",
-        "checked_at": "2026-12-09",
+        "checked_at": "2026-12-19",
         "reason": null
       }
     },
@@ -4036,7 +4036,7 @@
       "health": {
         "score": 75,
         "band": "strong",
-        "checked_at": "2026-12-09",
+        "checked_at": "2026-12-19",
         "reason": null
       }
     },
@@ -4063,7 +4063,7 @@
       "health": {
         "score": 75,
         "band": "strong",
-        "checked_at": "2026-12-09",
+        "checked_at": "2026-12-19",
         "reason": null
       }
     },
@@ -4093,7 +4093,7 @@
       "health": {
         "score": 34,
         "band": "limited",
-        "checked_at": "2026-12-05",
+        "checked_at": "2026-12-19",
         "reason": null
       }
     },
@@ -4122,7 +4122,7 @@
       "health": {
         "score": 70,
         "band": "moderate",
-        "checked_at": "2026-12-05",
+        "checked_at": "2026-12-19",
         "reason": null
       }
     },
@@ -4150,7 +4150,7 @@
       "health": {
         "score": 63,
         "band": "moderate",
-        "checked_at": "2026-12-09",
+        "checked_at": "2026-12-19",
         "reason": null
       }
     },
@@ -4175,9 +4175,9 @@
       },
       "status": "pending",
       "health": {
-        "score": 46,
-        "band": "limited",
-        "checked_at": "2026-12-05",
+        "score": 54,
+        "band": "moderate",
+        "checked_at": "2026-12-19",
         "reason": null
       }
     },
@@ -4205,7 +4205,7 @@
       "health": {
         "score": 68,
         "band": "moderate",
-        "checked_at": "2026-12-09",
+        "checked_at": "2026-12-19",
         "reason": null
       }
     },
@@ -4232,7 +4232,7 @@
       "health": {
         "score": null,
         "band": "unknown",
-        "checked_at": "2026-12-08",
+        "checked_at": "2026-12-19",
         "reason": "no-public-repository"
       }
     },
@@ -4263,7 +4263,7 @@
       "health": {
         "score": 68,
         "band": "moderate",
-        "checked_at": "2026-12-09",
+        "checked_at": "2026-12-19",
         "reason": null
       }
     },
@@ -4296,7 +4296,7 @@
       "health": {
         "score": 69,
         "band": "moderate",
-        "checked_at": "2026-12-05",
+        "checked_at": "2026-12-19",
         "reason": null
       }
     },
@@ -4353,7 +4353,7 @@
       "health": {
         "score": 81,
         "band": "strong",
-        "checked_at": "2026-12-05",
+        "checked_at": "2026-12-19",
         "reason": null
       }
     },
@@ -4381,7 +4381,7 @@
       "health": {
         "score": 65,
         "band": "moderate",
-        "checked_at": "2026-12-05",
+        "checked_at": "2026-12-19",
         "reason": null
       }
     },
@@ -4409,7 +4409,7 @@
       "health": {
         "score": 70,
         "band": "moderate",
-        "checked_at": "2026-12-05",
+        "checked_at": "2026-12-19",
         "reason": null
       }
     },
@@ -4436,7 +4436,7 @@
       "health": {
         "score": 30,
         "band": "limited",
-        "checked_at": "2026-12-05",
+        "checked_at": "2026-12-19",
         "reason": null
       }
     },
@@ -4466,7 +4466,7 @@
       "health": {
         "score": 55,
         "band": "moderate",
-        "checked_at": "2026-12-08",
+        "checked_at": "2026-12-19",
         "reason": null
       }
     },
@@ -4494,7 +4494,7 @@
       "health": {
         "score": 35,
         "band": "limited",
-        "checked_at": "2026-12-05",
+        "checked_at": "2026-12-19",
         "reason": null
       }
     },
@@ -4522,7 +4522,7 @@
       "health": {
         "score": 44,
         "band": "limited",
-        "checked_at": "2026-12-05",
+        "checked_at": "2026-12-19",
         "reason": null
       }
     },
@@ -4549,7 +4549,7 @@
       "health": {
         "score": 50,
         "band": "moderate",
-        "checked_at": "2026-12-05",
+        "checked_at": "2026-12-19",
         "reason": null
       }
     },
@@ -4577,7 +4577,7 @@
       "health": {
         "score": 85,
         "band": "strong",
-        "checked_at": "2026-12-05",
+        "checked_at": "2026-12-19",
         "reason": null
       }
     },
@@ -4605,7 +4605,7 @@
       "health": {
         "score": 61,
         "band": "moderate",
-        "checked_at": "2026-12-05",
+        "checked_at": "2026-12-19",
         "reason": null
       }
     },
@@ -4632,7 +4632,7 @@
       "health": {
         "score": 80,
         "band": "strong",
-        "checked_at": "2026-12-05",
+        "checked_at": "2026-12-19",
         "reason": null
       }
     },
@@ -4660,7 +4660,7 @@
       "health": {
         "score": 80,
         "band": "strong",
-        "checked_at": "2026-12-05",
+        "checked_at": "2026-12-19",
         "reason": null
       }
     },
@@ -4689,7 +4689,7 @@
       "health": {
         "score": 32,
         "band": "limited",
-        "checked_at": "2026-12-09",
+        "checked_at": "2026-12-19",
         "reason": null
       }
     },
@@ -4716,9 +4716,9 @@
       },
       "status": "pending",
       "health": {
-        "score": 68,
+        "score": 70,
         "band": "moderate",
-        "checked_at": "2026-12-09",
+        "checked_at": "2026-12-19",
         "reason": null
       }
     },
@@ -4745,7 +4745,7 @@
       "health": {
         "score": 38,
         "band": "limited",
-        "checked_at": "2026-12-05",
+        "checked_at": "2026-12-19",
         "reason": null
       }
     },
@@ -4772,7 +4772,7 @@
       "health": {
         "score": 72,
         "band": "moderate",
-        "checked_at": "2026-12-05",
+        "checked_at": "2026-12-19",
         "reason": null
       }
     },
@@ -4798,7 +4798,7 @@
       "health": {
         "score": null,
         "band": "unknown",
-        "checked_at": "2026-12-08",
+        "checked_at": "2026-12-19",
         "reason": "no-public-repository"
       }
     },
@@ -4827,7 +4827,7 @@
       "health": {
         "score": 30,
         "band": "limited",
-        "checked_at": "2026-12-05",
+        "checked_at": "2026-12-19",
         "reason": null
       }
     },
@@ -4857,7 +4857,7 @@
       "health": {
         "score": 69,
         "band": "moderate",
-        "checked_at": "2026-12-09",
+        "checked_at": "2026-12-19",
         "reason": null
       }
     },
@@ -4885,7 +4885,7 @@
       "health": {
         "score": 85,
         "band": "strong",
-        "checked_at": "2026-12-05",
+        "checked_at": "2026-12-19",
         "reason": null
       }
     },
@@ -4913,7 +4913,7 @@
       "health": {
         "score": 38,
         "band": "limited",
-        "checked_at": "2026-12-05",
+        "checked_at": "2026-12-19",
         "reason": null
       }
     },
@@ -4940,7 +4940,7 @@
       "health": {
         "score": 46,
         "band": "limited",
-        "checked_at": "2026-12-05",
+        "checked_at": "2026-12-19",
         "reason": null
       }
     },
@@ -4971,7 +4971,7 @@
       "health": {
         "score": 60,
         "band": "moderate",
-        "checked_at": "2026-12-09",
+        "checked_at": "2026-12-19",
         "reason": null
       }
     },
@@ -5000,7 +5000,7 @@
       "health": {
         "score": 44,
         "band": "limited",
-        "checked_at": "2026-12-09",
+        "checked_at": "2026-12-19",
         "reason": null
       }
     },
@@ -5028,7 +5028,7 @@
       "health": {
         "score": 56,
         "band": "moderate",
-        "checked_at": "2026-12-09",
+        "checked_at": "2026-12-19",
         "reason": null
       }
     },
@@ -5056,7 +5056,7 @@
       "health": {
         "score": 56,
         "band": "moderate",
-        "checked_at": "2026-12-05",
+        "checked_at": "2026-12-19",
         "reason": null
       }
     },
@@ -5083,7 +5083,7 @@
       "health": {
         "score": 35,
         "band": "limited",
-        "checked_at": "2026-12-05",
+        "checked_at": "2026-12-19",
         "reason": null
       }
     },
@@ -5111,7 +5111,7 @@
       "health": {
         "score": 60,
         "band": "moderate",
-        "checked_at": "2026-12-05",
+        "checked_at": "2026-12-19",
         "reason": null
       }
     },
@@ -5141,7 +5141,7 @@
       "health": {
         "score": 78,
         "band": "strong",
-        "checked_at": "2026-12-05",
+        "checked_at": "2026-12-19",
         "reason": null
       }
     },
@@ -5168,7 +5168,7 @@
       "health": {
         "score": 66,
         "band": "moderate",
-        "checked_at": "2026-12-05",
+        "checked_at": "2026-12-19",
         "reason": null
       }
     },
@@ -5193,9 +5193,9 @@
       },
       "status": "pending",
       "health": {
-        "score": 49,
-        "band": "limited",
-        "checked_at": "2026-12-09",
+        "score": 51,
+        "band": "moderate",
+        "checked_at": "2026-12-19",
         "reason": null
       }
     },
@@ -5223,7 +5223,7 @@
       "health": {
         "score": 85,
         "band": "strong",
-        "checked_at": "2026-12-05",
+        "checked_at": "2026-12-19",
         "reason": null
       }
     },
@@ -5251,7 +5251,7 @@
       "health": {
         "score": 70,
         "band": "moderate",
-        "checked_at": "2026-12-05",
+        "checked_at": "2026-12-19",
         "reason": null
       }
     },
@@ -5285,7 +5285,7 @@
       "health": {
         "score": 35,
         "band": "limited",
-        "checked_at": "2026-12-15",
+        "checked_at": "2026-12-19",
         "reason": null
       }
     },
@@ -5312,9 +5312,9 @@
       },
       "status": "pending",
       "health": {
-        "score": 24,
+        "score": 16,
         "band": "weak",
-        "checked_at": "2026-12-15",
+        "checked_at": "2026-12-19",
         "reason": null
       }
     },
@@ -5344,7 +5344,7 @@
       "health": {
         "score": 10,
         "band": "weak",
-        "checked_at": "2026-12-15",
+        "checked_at": "2026-12-19",
         "reason": null
       }
     },
@@ -5371,7 +5371,7 @@
       "health": {
         "score": 9,
         "band": "weak",
-        "checked_at": "2026-12-15",
+        "checked_at": "2026-12-19",
         "reason": null
       }
     },
@@ -5401,7 +5401,7 @@
       "health": {
         "score": 18,
         "band": "weak",
-        "checked_at": "2026-12-15",
+        "checked_at": "2026-12-19",
         "reason": null
       }
     },
@@ -5429,7 +5429,7 @@
       "health": {
         "score": 25,
         "band": "limited",
-        "checked_at": "2026-12-15",
+        "checked_at": "2026-12-19",
         "reason": null
       }
     },
@@ -5457,7 +5457,7 @@
       "health": {
         "score": 17,
         "band": "weak",
-        "checked_at": "2026-12-15",
+        "checked_at": "2026-12-19",
         "reason": null
       }
     },
@@ -5485,7 +5485,7 @@
       "health": {
         "score": 9,
         "band": "weak",
-        "checked_at": "2026-12-15",
+        "checked_at": "2026-12-19",
         "reason": null
       }
     },
@@ -5514,7 +5514,7 @@
       "health": {
         "score": 9,
         "band": "weak",
-        "checked_at": "2026-12-15",
+        "checked_at": "2026-12-19",
         "reason": null
       }
     },
@@ -5542,7 +5542,7 @@
       "health": {
         "score": 11,
         "band": "weak",
-        "checked_at": "2026-12-15",
+        "checked_at": "2026-12-19",
         "reason": null
       }
     },
@@ -5569,7 +5569,7 @@
       "health": {
         "score": 18,
         "band": "weak",
-        "checked_at": "2026-12-15",
+        "checked_at": "2026-12-19",
         "reason": null
       }
     },
@@ -5597,7 +5597,7 @@
       "health": {
         "score": 63,
         "band": "moderate",
-        "checked_at": "2026-12-15",
+        "checked_at": "2026-12-19",
         "reason": null
       }
     },
@@ -5625,7 +5625,7 @@
       "health": {
         "score": 37,
         "band": "limited",
-        "checked_at": "2026-12-15",
+        "checked_at": "2026-12-19",
         "reason": null
       }
     },
@@ -5652,7 +5652,7 @@
       "health": {
         "score": 58,
         "band": "moderate",
-        "checked_at": "2026-12-15",
+        "checked_at": "2026-12-19",
         "reason": null
       }
     },
@@ -5679,7 +5679,7 @@
       "health": {
         "score": 70,
         "band": "moderate",
-        "checked_at": "2026-12-15",
+        "checked_at": "2026-12-19",
         "reason": null
       }
     },
@@ -5707,7 +5707,7 @@
       "health": {
         "score": 65,
         "band": "moderate",
-        "checked_at": "2026-12-15",
+        "checked_at": "2026-12-19",
         "reason": null
       }
     },
@@ -5735,7 +5735,7 @@
       "health": {
         "score": 75,
         "band": "strong",
-        "checked_at": "2026-12-15",
+        "checked_at": "2026-12-19",
         "reason": null
       }
     },
@@ -5763,7 +5763,7 @@
       "health": {
         "score": 60,
         "band": "moderate",
-        "checked_at": "2026-12-15",
+        "checked_at": "2026-12-19",
         "reason": null
       }
     },
@@ -5790,7 +5790,7 @@
       "health": {
         "score": 60,
         "band": "moderate",
-        "checked_at": "2026-12-15",
+        "checked_at": "2026-12-19",
         "reason": null
       }
     },
@@ -5818,7 +5818,7 @@
       "health": {
         "score": 80,
         "band": "strong",
-        "checked_at": "2026-12-15",
+        "checked_at": "2026-12-19",
         "reason": null
       }
     },
@@ -5846,7 +5846,7 @@
       "health": {
         "score": 78,
         "band": "strong",
-        "checked_at": "2026-12-15",
+        "checked_at": "2026-12-19",
         "reason": null
       }
     },
@@ -5874,7 +5874,7 @@
       "health": {
         "score": 38,
         "band": "limited",
-        "checked_at": "2026-12-15",
+        "checked_at": "2026-12-19",
         "reason": null
       }
     },
@@ -5902,7 +5902,7 @@
       "health": {
         "score": 60,
         "band": "moderate",
-        "checked_at": "2026-12-15",
+        "checked_at": "2026-12-19",
         "reason": null
       }
     },
@@ -5930,7 +5930,7 @@
       "health": {
         "score": 54,
         "band": "moderate",
-        "checked_at": "2026-12-15",
+        "checked_at": "2026-12-19",
         "reason": null
       }
     },
@@ -5963,7 +5963,7 @@
       "health": {
         "score": 27,
         "band": "limited",
-        "checked_at": "2026-12-15",
+        "checked_at": "2026-12-19",
         "reason": null
       }
     },
@@ -5995,7 +5995,7 @@
       "health": {
         "score": 73,
         "band": "moderate",
-        "checked_at": "2026-12-15",
+        "checked_at": "2026-12-19",
         "reason": null
       }
     },
@@ -6027,7 +6027,7 @@
       "health": {
         "score": 29,
         "band": "limited",
-        "checked_at": "2026-12-15",
+        "checked_at": "2026-12-19",
         "reason": null
       }
     },
@@ -6059,7 +6059,7 @@
       "health": {
         "score": 58,
         "band": "moderate",
-        "checked_at": "2026-12-15",
+        "checked_at": "2026-12-19",
         "reason": null
       }
     },
@@ -6091,7 +6091,7 @@
       "health": {
         "score": 66,
         "band": "moderate",
-        "checked_at": "2026-12-15",
+        "checked_at": "2026-12-19",
         "reason": null
       }
     },
@@ -6120,7 +6120,7 @@
       "health": {
         "score": 85,
         "band": "strong",
-        "checked_at": "2026-12-16",
+        "checked_at": "2026-12-19",
         "reason": null
       }
     },
@@ -6149,7 +6149,7 @@
       "health": {
         "score": 76,
         "band": "strong",
-        "checked_at": "2026-12-16",
+        "checked_at": "2026-12-19",
         "reason": null
       }
     },
@@ -6182,7 +6182,7 @@
       "health": {
         "score": 78,
         "band": "strong",
-        "checked_at": "2026-12-18",
+        "checked_at": "2026-12-19",
         "reason": null
       }
     },
@@ -6213,7 +6213,7 @@
       "health": {
         "score": 57,
         "band": "moderate",
-        "checked_at": "2026-12-18",
+        "checked_at": "2026-12-19",
         "reason": null
       }
     },

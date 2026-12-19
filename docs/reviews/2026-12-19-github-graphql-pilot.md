@@ -27,6 +27,18 @@ OCC's REST issue sampling reads a mixed updated-desc page of 20 issues and pull 
 
 Verification of the first pilot exposed a pre-existing REST bug: `from datetime import time` shadowed the `time` module, so a GitHub 202 response crashed on `time.sleep`. Fixed in PR #149 with a regression test; the pending retry now uses the clock.
 
+## Full snapshot run
+
+A token-backed full run on 2026-12-19 used `--graphql --workers 4` across 81 records (78 with a repository):
+
+- 1,134 requests were issued; the REST-equivalent shape is about 1,816 requests, estimated from ten base calls per repository plus measured issue-comment and PR-review sample sizes. This is an estimate, not a logged REST run.
+- 81 of 81 records were written; 78 were scored, with no rate limiting. `diia-engine`, `fhir-bridge` and `ohs-fhir-foundations` remained unscored, unchanged from the prior snapshot.
+- GraphQL supplied each covered observation for all 78 repository records (repository, latest commit, releases, root contents, .github contents); no per-field fallback was needed. The issue sample was collected for 75 of the 78; observation states were 931 measured, 6 not-measured and 2 not-found.
+- Score changes: `datashield` 46 → 54, `medplum` 68 → 70, `sovereign-cloud-stack` 49 → 51, `medblocks-sync-service` 24 → 16. These are live data changes, not scoring-model changes.
+- The scheduled workflow now passes `--graphql` to the health snapshot.
+
+This run found and fixed a CLI wiring bug: `main()` assigned `CLIENT` locally without `global CLIENT`, so `--graphql` had been exercising REST and reported zero GraphQL requests. A regression test now runs `main()` with a fake GraphQL client and checks the recorded request count.
+
 ## Next
 
-The opt-in flag still has to be exercised in the scheduled snapshot workflow. One repository from each tested category (large/external tracker, small with issue sampling, issue-heavy) passed. Before making `--graphql` the CLI default, run the monthly snapshot with it via reviewed PR and check `github_requests` and the resulting health diff. This pilot does not change the Community Health method or scoring weights.
+The scheduled workflow passes `--graphql`; review its first automated snapshot PR. Keep the CLI flag opt-in until that run is reviewed. This pilot does not change the Community Health method or scoring weights.

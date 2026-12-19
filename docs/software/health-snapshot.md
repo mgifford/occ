@@ -210,19 +210,22 @@ uses a small subset — contributors and commit recency — and adds code of con
 `ACCESSIBILITY.md` and `SECURITY.md` because they affect adoption and governance. It does not implement CHAOSS metrics
 formally; a future version should adopt the relevant metric definitions and document deviations.
 
-## Opt-in GraphQL pilot
+## GraphQL snapshot path
 
 `python3 tools/health_snapshot.py --graphql` uses one GitHub GraphQL query per repository for repository metadata, the latest commit, the ten most recent releases with asset downloads, the root and `.github` file names, and the 10-issue response sample. Contributor requests, participation and pull-request review samples remain on REST.
 
 The query is enabled only with `GITHUB_TOKEN`; without a token the CLI prints a note and uses REST. If a field has a GraphQL error path, only that field falls back to REST. If the query itself fails, every overridden field falls back. `github_requests` in the diagnostics counts the GraphQL POST plus any REST fallback requests. This is a fetch-layer pilot: it does not change the Community Health method or scoring weights.
- On 2026-12-19 token-backed end-to-end `collect()` comparisons for `apache/kafka` (21 REST vs 17 GraphQL-path requests), `archie` (32 vs 17, 10 sampled issues) and `ohdsi-data-quality-dashboard` (32 vs 17, issue-heavy sample) produced the same metrics and observation states. The issue sample also matched value-for-value in the two repos that used it. Keep the option opt-in until a scheduled-workflow run is reviewed.
+
+On 2026-12-19 token-backed end-to-end `collect()` comparisons for `apache/kafka` (21 REST vs 17 GraphQL-path requests), `archie` (32 vs 17, 10 sampled issues) and `ohdsi-data-quality-dashboard` (32 vs 17, issue-heavy sample) produced the same metrics and observation states. The issue sample also matched value-for-value in the two repos that used it. Keep the CLI option opt-in until the first scheduled-workflow run is reviewed.
+
+The first full token-backed run on 2026-12-19 covered 81 records (78 with a repository) in 1,134 requests. The REST-equivalent shape is about 1,816 requests (estimated from ten base calls per repository plus measured issue-comment and PR-review sample sizes). Three records remain unscored (diia-engine, fhir-bridge, ohs-fhir-foundations), unchanged from the prior snapshot. The scheduled workflow now passes `--graphql`.
 
 ## Scheduled refresh
 
 `.github/workflows/snapshot.yml` runs on the first day of each month and can be started manually.
-It uses the workflow `GITHUB_TOKEN` (higher rate limit, no personal token), runs both snapshot scripts,
-rebuilds the site, validates the catalogue and runs the local checks. If data changed it opens a PR
-against `main`; it never pushes directly.
+It uses the workflow `GITHUB_TOKEN` (higher rate limit, no personal token), runs the health snapshot with
+`--graphql` and then the technical snapshot, rebuilds the site, validates the catalogue and runs the
+local checks. If data changed it opens a PR against `main`; it never pushes directly.
 
 The repository must allow GitHub Actions to create pull requests (Settings → Actions → General → Workflow permissions). If that setting is disabled, the job stops after pushing a branch and reports it.
 
