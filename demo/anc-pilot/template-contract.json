@@ -1,0 +1,71 @@
+{
+  "schema_version": "1.0",
+  "status": "illustrative-not-an-official-openEHR-template",
+  "note": "Hand-authored candidate data contract for the synthetic ANC blood-pressure check. It is not an openEHR operational template, has not been validated with openEHR tooling or a CDR, and is not clinically reviewed.",
+  "template_id": "occ-anc-blood-pressure",
+  "template_version": "0.1.0",
+  "created_on": "2026-12-19",
+  "composition_archetype": "openEHR-EHR-COMPOSITION.encounter.v1",
+  "observation_archetype": "openEHR-EHR-OBSERVATION.blood_pressure.v2",
+  "archetype_revision": "2.0.17",
+  "context": {
+    "category": "event",
+    "setting": "synthetic-anc",
+    "note": "An ANC contact and its pregnancy episode are not modelled; the composition is a synthetic container only."
+  },
+  "events": [
+    {
+      "role": "initial",
+      "data_element_ids": ["ANC.B8.DE17", "ANC.B8.DE19"],
+      "time": "contact date/time (synthetic)",
+      "required": "conditional on the DAK skip logic; recorded as the first event"
+    },
+    {
+      "role": "repeat",
+      "data_element_ids": ["ANC.B8.DE20", "ANC.B8.DE21"],
+      "time": "after 10-15 minutes rest (synthetic)",
+      "required": "required when recorded; a second event of the same archetype"
+    }
+  ],
+  "elements": [
+    {
+      "name": "Systolic",
+      "path": "/data[at0001]/events[at0006]/data[at0003]/items[at0004]/value",
+      "type": "DV_QUANTITY",
+      "units": ["mm[Hg]"],
+      "range": {
+        "min": 60,
+        "max": 260,
+        "source": "DAK validation condition for ANC.B8.DE17 and ANC.B8.DE20",
+        "review": "not clinically reviewed"
+      },
+      "required": "conditional"
+    },
+    {
+      "name": "Diastolic",
+      "path": "/data[at0001]/events[at0006]/data[at0003]/items[at0005]/value",
+      "type": "DV_QUANTITY",
+      "units": ["mm[Hg]"],
+      "range": {
+        "min": 60,
+        "max": 260,
+        "source": "DAK validation condition for ANC.B8.DE19 and ANC.B8.DE21; retained as written and flagged for review",
+        "review": "not clinically reviewed"
+      },
+      "required": "conditional"
+    }
+  ],
+  "not_included": [
+    "Representation of ANC.B8.DE22-DE26 (blood pressure cannot be taken and reasons)",
+    "Encounter, pregnancy episode, woman identity and reporting-period cohort",
+    "Performer, body position, cuff size and measurement method",
+    "OpenEHR versioning, audit, access control and terminology bindings",
+    "A generated operational template (OPT) or template validation"
+  ],
+  "not_claimed": [
+    "OpenEHR conformance or template validity",
+    "WHO endorsement or conformance",
+    "Clinical safety, clinical accuracy or equivalence to the DAK",
+    "Production readiness or CDR execution"
+  ]
+}

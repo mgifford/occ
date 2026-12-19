@@ -1,0 +1,253 @@
+{
+  "schema_version": "1.0",
+  "status": "synthetic-check-only",
+  "generated_on": "2026-12-19",
+  "tool": "tools/anc_pilot.py",
+  "tool_version": "1.0.0",
+  "note": "Deterministic synthetic check of the proposed ANC blood-pressure mapping. It is not an EHRbase or AQL run, not a clinical assessment and not a population estimate.",
+  "mapping": {
+    "mapping_id": "OCC-ANC-BP-MAP-001",
+    "mapping_version": "0.1.0",
+    "status": "proposed-not-tested"
+  },
+  "reporting_period": {
+    "from": "2026-01-01",
+    "to": "2026-03-31"
+  },
+  "summary": {
+    "women": 6,
+    "contacts": 8,
+    "valid_measurement_contacts": 5,
+    "valid_measurement_events": 6,
+    "not_measured_contacts": 1,
+    "rejected_contacts": 2,
+    "women_with_valid_measurement": 3,
+    "denominator_women": 5,
+    "numerator_women": 2,
+    "synthetic_proportion_percent": 40.0
+  },
+  "indicator_interpretation": {
+    "code": "ANC.IND.7",
+    "name": "Percentage of pregnant women with at least one blood pressure measure during ANC",
+    "denominator_basis": "computation",
+    "definition_ambiguity": "The denominator definition says clients with a first contact, while the denominator computation says records closed in the reporting period. This mapping records both and the synthetic check uses the computation; a reviewer must resolve the difference.",
+    "note": "The synthetic proportion is a fixture check, not an ANC.IND.7 estimate."
+  },
+  "women": [
+    {
+      "woman_id": "SYN-ANC-01",
+      "record_status": "closed",
+      "close_reason": "live_birth",
+      "closed_on": "2026-03-10",
+      "in_denominator": true,
+      "exclusion_reason": null,
+      "has_valid_measurement": true,
+      "in_numerator": true,
+      "contact_ids": [
+        "SYN-ANC-01-C1",
+        "SYN-ANC-01-C2"
+      ]
+    },
+    {
+      "woman_id": "SYN-ANC-02",
+      "record_status": "closed",
+      "close_reason": "live_birth",
+      "closed_on": "2026-03-20",
+      "in_denominator": true,
+      "exclusion_reason": null,
+      "has_valid_measurement": true,
+      "in_numerator": true,
+      "contact_ids": [
+        "SYN-ANC-02-C1",
+        "SYN-ANC-02-C2"
+      ]
+    },
+    {
+      "woman_id": "SYN-ANC-03",
+      "record_status": "closed",
+      "close_reason": "miscarriage",
+      "closed_on": "2026-02-15",
+      "in_denominator": true,
+      "exclusion_reason": null,
+      "has_valid_measurement": false,
+      "in_numerator": false,
+      "contact_ids": [
+        "SYN-ANC-03-C1"
+      ]
+    },
+    {
+      "woman_id": "SYN-ANC-04",
+      "record_status": "closed",
+      "close_reason": "moved_away",
+      "closed_on": "2026-02-28",
+      "in_denominator": true,
+      "exclusion_reason": null,
+      "has_valid_measurement": false,
+      "in_numerator": false,
+      "contact_ids": [
+        "SYN-ANC-04-C1"
+      ]
+    },
+    {
+      "woman_id": "SYN-ANC-05",
+      "record_status": "open",
+      "close_reason": null,
+      "closed_on": null,
+      "in_denominator": false,
+      "exclusion_reason": "record_not_closed",
+      "has_valid_measurement": true,
+      "in_numerator": false,
+      "contact_ids": [
+        "SYN-ANC-05-C1"
+      ]
+    },
+    {
+      "woman_id": "SYN-ANC-06",
+      "record_status": "closed",
+      "close_reason": "lost_to_follow_up",
+      "closed_on": "2026-03-05",
+      "in_denominator": true,
+      "exclusion_reason": null,
+      "has_valid_measurement": false,
+      "in_numerator": false,
+      "contact_ids": [
+        "SYN-ANC-06-C1"
+      ]
+    }
+  ],
+  "contacts": [
+    {
+      "contact_id": "SYN-ANC-01-C1",
+      "contact_date": "2026-01-12",
+      "trimester": 1,
+      "outcome": "valid-measurement",
+      "measurements": [
+        {
+          "role": "initial",
+          "systolic_mmhg": 118,
+          "diastolic_mmhg": 76,
+          "units": "mm[Hg]"
+        }
+      ],
+      "reasons": [],
+      "not_taken_reason": null,
+      "woman_id": "SYN-ANC-01"
+    },
+    {
+      "contact_id": "SYN-ANC-01-C2",
+      "contact_date": "2026-01-26",
+      "trimester": 1,
+      "outcome": "valid-measurement",
+      "measurements": [
+        {
+          "role": "initial",
+          "systolic_mmhg": 120,
+          "diastolic_mmhg": 78,
+          "units": "mm[Hg]"
+        }
+      ],
+      "reasons": [],
+      "not_taken_reason": null,
+      "woman_id": "SYN-ANC-01"
+    },
+    {
+      "contact_id": "SYN-ANC-02-C1",
+      "contact_date": "2026-02-02",
+      "trimester": 2,
+      "outcome": "valid-measurement",
+      "measurements": [
+        {
+          "role": "initial",
+          "systolic_mmhg": 132,
+          "diastolic_mmhg": 86,
+          "units": "mm[Hg]"
+        }
+      ],
+      "reasons": [],
+      "not_taken_reason": null,
+      "woman_id": "SYN-ANC-02"
+    },
+    {
+      "contact_id": "SYN-ANC-02-C2",
+      "contact_date": "2026-03-02",
+      "trimester": 3,
+      "outcome": "valid-measurement",
+      "measurements": [
+        {
+          "role": "initial",
+          "systolic_mmhg": 148,
+          "diastolic_mmhg": 94,
+          "units": "mm[Hg]"
+        },
+        {
+          "role": "repeat",
+          "systolic_mmhg": 138,
+          "diastolic_mmhg": 88,
+          "units": "mm[Hg]"
+        }
+      ],
+      "reasons": [],
+      "not_taken_reason": null,
+      "woman_id": "SYN-ANC-02"
+    },
+    {
+      "contact_id": "SYN-ANC-03-C1",
+      "contact_date": "2026-01-20",
+      "trimester": 1,
+      "outcome": "not-measured",
+      "measurements": [],
+      "reasons": [],
+      "not_taken_reason": "cuff_not_available",
+      "woman_id": "SYN-ANC-03"
+    },
+    {
+      "contact_id": "SYN-ANC-04-C1",
+      "contact_date": "2026-01-15",
+      "trimester": 1,
+      "outcome": "rejected",
+      "measurements": [],
+      "reasons": [
+        "initial_systolic_outside_dak_range"
+      ],
+      "not_taken_reason": null,
+      "woman_id": "SYN-ANC-04"
+    },
+    {
+      "contact_id": "SYN-ANC-05-C1",
+      "contact_date": "2026-03-01",
+      "trimester": 2,
+      "outcome": "valid-measurement",
+      "measurements": [
+        {
+          "role": "initial",
+          "systolic_mmhg": 122,
+          "diastolic_mmhg": 78,
+          "units": "mm[Hg]"
+        }
+      ],
+      "reasons": [],
+      "not_taken_reason": null,
+      "woman_id": "SYN-ANC-05"
+    },
+    {
+      "contact_id": "SYN-ANC-06-C1",
+      "contact_date": "2026-02-10",
+      "trimester": 2,
+      "outcome": "rejected",
+      "measurements": [],
+      "reasons": [
+        "no_measurement_and_no_not_taken_flag"
+      ],
+      "not_taken_reason": null,
+      "woman_id": "SYN-ANC-06"
+    }
+  ],
+  "limits": [
+    "Synthetic fixtures only; no real person is represented.",
+    "No EHRbase or other CDR was available; no AQL was executed.",
+    "The DAK validation range and the denominator computation are transcribed, not clinically reviewed.",
+    "The denominator definition and computation disagree in the source table.",
+    "The not-taken flag and reasons (ANC.B8.DE22-DE26) have no mapped target and are not exported.",
+    "One EHR per synthetic woman is assumed; identity linkage and pregnancy episodes are not modelled."
+  ]
+}

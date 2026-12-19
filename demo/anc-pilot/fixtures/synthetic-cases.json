@@ -1,0 +1,161 @@
+{
+  "schema_version": "1.0",
+  "status": "synthetic-fixtures",
+  "note": "Fictional antenatal-care contacts for a deterministic mapping check only. No real person, facility or clinical encounter is represented. Values are constructed to exercise acceptance, rejection, repeat readings and the not-taken case.",
+  "reporting_period": {
+    "from": "2026-01-01",
+    "to": "2026-03-31"
+  },
+  "women": [
+    {
+      "woman_id": "SYN-ANC-01",
+      "case_note": "Two visits with uncomplicated readings.",
+      "record_status": "closed",
+      "close_reason": "live_birth",
+      "closed_on": "2026-03-10",
+      "contacts": [
+        {
+          "contact_id": "SYN-ANC-01-C1",
+          "contact_date": "2026-01-12",
+          "trimester": 1,
+          "systolic_mmhg": 118,
+          "diastolic_mmhg": 76,
+          "repeat_systolic_mmhg": null,
+          "repeat_diastolic_mmhg": null,
+          "bp_cannot_be_taken": false,
+          "reason_bp_not_taken": null,
+          "bp_units": "mm[Hg]"
+        },
+        {
+          "contact_id": "SYN-ANC-01-C2",
+          "contact_date": "2026-01-26",
+          "trimester": 1,
+          "systolic_mmhg": 120,
+          "diastolic_mmhg": 78,
+          "repeat_systolic_mmhg": null,
+          "repeat_diastolic_mmhg": null,
+          "bp_cannot_be_taken": false,
+          "reason_bp_not_taken": null,
+          "bp_units": "mm[Hg]"
+        }
+      ]
+    },
+    {
+      "woman_id": "SYN-ANC-02",
+      "case_note": "Second visit includes an initial reading and a repeat after rest.",
+      "record_status": "closed",
+      "close_reason": "live_birth",
+      "closed_on": "2026-03-20",
+      "contacts": [
+        {
+          "contact_id": "SYN-ANC-02-C1",
+          "contact_date": "2026-02-02",
+          "trimester": 2,
+          "systolic_mmhg": 132,
+          "diastolic_mmhg": 86,
+          "repeat_systolic_mmhg": null,
+          "repeat_diastolic_mmhg": null,
+          "bp_cannot_be_taken": false,
+          "reason_bp_not_taken": null,
+          "bp_units": "mm[Hg]"
+        },
+        {
+          "contact_id": "SYN-ANC-02-C2",
+          "contact_date": "2026-03-02",
+          "trimester": 3,
+          "systolic_mmhg": 148,
+          "diastolic_mmhg": 94,
+          "repeat_systolic_mmhg": 138,
+          "repeat_diastolic_mmhg": 88,
+          "bp_cannot_be_taken": false,
+          "reason_bp_not_taken": null,
+          "bp_units": "mm[Hg]"
+        }
+      ]
+    },
+    {
+      "woman_id": "SYN-ANC-03",
+      "case_note": "Blood pressure could not be taken because the cuff was unavailable.",
+      "record_status": "closed",
+      "close_reason": "miscarriage",
+      "closed_on": "2026-02-15",
+      "contacts": [
+        {
+          "contact_id": "SYN-ANC-03-C1",
+          "contact_date": "2026-01-20",
+          "trimester": 1,
+          "systolic_mmhg": null,
+          "diastolic_mmhg": null,
+          "repeat_systolic_mmhg": null,
+          "repeat_diastolic_mmhg": null,
+          "bp_cannot_be_taken": true,
+          "reason_bp_not_taken": "cuff_not_available",
+          "bp_units": "mm[Hg]"
+        }
+      ]
+    },
+    {
+      "woman_id": "SYN-ANC-04",
+      "case_note": "Out-of-range reading; expected rejection.",
+      "record_status": "closed",
+      "close_reason": "moved_away",
+      "closed_on": "2026-02-28",
+      "contacts": [
+        {
+          "contact_id": "SYN-ANC-04-C1",
+          "contact_date": "2026-01-15",
+          "trimester": 1,
+          "systolic_mmhg": 300,
+          "diastolic_mmhg": 180,
+          "repeat_systolic_mmhg": null,
+          "repeat_diastolic_mmhg": null,
+          "bp_cannot_be_taken": false,
+          "reason_bp_not_taken": null,
+          "bp_units": "mm[Hg]"
+        }
+      ]
+    },
+    {
+      "woman_id": "SYN-ANC-05",
+      "case_note": "Still open at period end; expected exclusion from the denominator.",
+      "record_status": "open",
+      "close_reason": null,
+      "closed_on": null,
+      "contacts": [
+        {
+          "contact_id": "SYN-ANC-05-C1",
+          "contact_date": "2026-03-01",
+          "trimester": 2,
+          "systolic_mmhg": 122,
+          "diastolic_mmhg": 78,
+          "repeat_systolic_mmhg": null,
+          "repeat_diastolic_mmhg": null,
+          "bp_cannot_be_taken": false,
+          "reason_bp_not_taken": null,
+          "bp_units": "mm[Hg]"
+        }
+      ]
+    },
+    {
+      "woman_id": "SYN-ANC-06",
+      "case_note": "Neither a measurement nor a not-taken flag was recorded; expected rejection for review.",
+      "record_status": "closed",
+      "close_reason": "lost_to_follow_up",
+      "closed_on": "2026-03-05",
+      "contacts": [
+        {
+          "contact_id": "SYN-ANC-06-C1",
+          "contact_date": "2026-02-10",
+          "trimester": 2,
+          "systolic_mmhg": null,
+          "diastolic_mmhg": null,
+          "repeat_systolic_mmhg": null,
+          "repeat_diastolic_mmhg": null,
+          "bp_cannot_be_taken": null,
+          "reason_bp_not_taken": null,
+          "bp_units": "mm[Hg]"
+        }
+      ]
+    }
+  ]
+}

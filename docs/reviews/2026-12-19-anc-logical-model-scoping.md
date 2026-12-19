@@ -53,6 +53,15 @@ A bounded candidate is the ANC physical-exam blood-pressure pair:
 - No FHIR validation, clinical review or terminology review was performed.
 - Licence statements above are summaries of the repository licence files, not legal advice.
 
+## Update later on 2026-12-19
+
+After this scoping pass, the DAK workbooks were retrieved through the IRIS DSpace API using the WHO
+handles (for example [10665/339740](https://iris.who.int/handle/10665/339740) and
+[10665/339742](https://iris.who.int/handle/10665/339742)) and the core data dictionary and indicator
+table were read. The result is the bounded candidate mapping and synthetic check in
+[demo/anc-pilot](../../demo/anc-pilot/README.md). This note's "not done" list describes the earlier
+scoping pass only; the legacy `apps.who.int` links remain unreliable.
+
 ## Sources checked on 2026-12-19
 
 - [WHO SMART Guidelines publications](https://smart.who.int/)

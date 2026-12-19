@@ -1,0 +1,26 @@
+-- OCC ANC pilot: DRAFT AQL for the numerator side of WHO ANC.IND.7.
+-- Status: draft. Not executed and not syntax-checked against an AQL engine.
+-- No EHRbase or other CDR was available in this run (Docker daemon not running).
+--
+-- Assumptions and limits:
+--   * Assumes the illustrative template occ-anc-blood-pressure v0.1.0 with
+--     openEHR-EHR-COMPOSITION.encounter.v1 and
+--     openEHR-EHR-OBSERVATION.blood_pressure.v2.
+--   * Counts EHRs, not women. One EHR per woman is assumed; identity linkage
+--     and pregnancy episodes are not modelled.
+--   * Counts any systolic/diastolic pair in the requested unit, including a
+--     repeat reading. The DAK does not specify how a repeat-only reading
+--     affects the indicator.
+--   * The ANC.IND.7 denominator is not represented here: it needs closed ANC
+--     records in the reporting period, not only blood-pressure observations.
+--   * The DAK "blood pressure cannot be taken" flag has no mapped target.
+--   * The two statements below are a single draft query; the WHERE clause is
+--     deliberately limited to the mapped paths.
+SELECT count(DISTINCT e/ehr_id/value) AS women_with_blood_pressure_measured
+FROM EHR e
+  CONTAINS COMPOSITION c[openEHR-EHR-COMPOSITION.encounter.v1]
+  CONTAINS OBSERVATION bp[openEHR-EHR-OBSERVATION.blood_pressure.v2]
+WHERE bp/data[at0001]/events[at0006]/data[at0003]/items[at0004]/value/magnitude IS NOT NULL
+  AND bp/data[at0001]/events[at0006]/data[at0003]/items[at0005]/value/magnitude IS NOT NULL
+  AND bp/data[at0001]/events[at0006]/data[at0003]/items[at0004]/value/units = 'mm[Hg]'
+  AND bp/data[at0001]/events[at0006]/data[at0003]/items[at0005]/value/units = 'mm[Hg]'
