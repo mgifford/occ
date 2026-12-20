@@ -1,14 +1,15 @@
 # Content design workstream
 
-Status: **Phase 0 preparation for review**, 2026-12-19. This is not a redesign brief,
+Status: **Phase 0.1 preparation for review**, 2026-12-20. This is not a redesign brief,
 an approved information architecture or authorisation for Phase 1.
 
 This folder is the durable home for the Open Care Commons content-design workstream.
 It records what the public site contains now, what must be preserved, what users appear
 to need, and the questions that need human decisions before any restructuring begins.
 
-The [Phase 0 handover](../handover/2026-12-19-content-design-phase-0.md) is the
-point-in-time summary. The [documentation map](../README.md) links here.
+The [Phase 0.1 handover](../handover/2026-12-20-content-design-phase-0-1.md) is the
+current point-in-time summary; the [Phase 0 handover](../handover/2026-12-19-content-design-phase-0.md)
+remains the earlier record. The [documentation map](../README.md) links here.
 
 ## Read in this order
 
@@ -16,7 +17,7 @@ point-in-time summary. The [documentation map](../README.md) links here.
 | --- | --- |
 | [Baseline](baseline.md) | What was measured, when, against which commit and snapshot, with which commands and limits. |
 | [Content inventory](content-inventory.md) | Which pages and structured records exist, what they are for, where they live and how the counts are produced. |
-| [Content preservation](content-preservation.md) | What must not disappear, how the manifest works and how deliberate changes are handled. |
+| [Content preservation](content-preservation.md) | Which substantive content is protected, how the baseline differs from a current observation, and how review decisions and baseline approvals work. |
 | [Usability baseline](usability-baseline.md) | What the current layout and task-position measurements show across desktop, tablet, mobile and 320 CSS pixels. |
 | [Initial user needs](user-needs.md) | Six provisional audience groups and the jobs they may need OCC to support. These are not research findings. |
 | [Editorial issues](editorial-issues.md) | Verified inconsistencies, terminology findings, date and attribution risks, and small confirmed corrections. |
@@ -40,8 +41,12 @@ The canonical content remains the existing data, source generator and templates:
   API output. Do not hand-edit generated HTML.
 - `api/knowledge.json`, `api/search-index.json` and `api/related.json` are derived
   views. A derived view never becomes a second content database.
-- The [preservation manifest](preservation-manifest.json) is a reviewed baseline
-  snapshot. It is not an editable catalogue.
+- The [approved preservation baseline](preservation-baseline.json) is a historical
+  snapshot. It is not an editable catalogue and normal inventory regeneration does
+  not rewrite it.
+- The [preservation observation](preservation-observation.json) and
+  [comparison](preservation-comparison.json) are current derived views. Their hashes
+  cover content, not Git commit identity.
 
 ## Reproduce the baseline
 
@@ -50,31 +55,39 @@ From the repository root:
 ```zsh
 python3 tools/build.py
 python3 tools/content_inventory.py
+python3 tools/build_site_search.py
 python3 tools/check.py
 python3 tools/validate_catalogue.py
 python3 tools/validate_schemas.py
 python3 -m unittest discover -s tests/evidence -p 'test_*.py'
 ```
 
-The inventory and usability commands are documented in
+The Pagefind rebuild uses the existing Node/npx development path introduced on main;
+it is not a runtime dependency. The inventory, preservation and usability commands are documented in
 [baseline.md](baseline.md#environment-and-commands). Playwright is development
 only; the published site still needs no package manager or runtime dependency.
 
 ## Changing the baseline later
 
-Ordinary additions are allowed. A removed page, anchor, record ID, API operation,
-MCP resource, evidence limitation or relationship fails the preservation tests.
-That is deliberate.
+Ordinary additions and formatting changes are allowed. A removed page, anchor, record
+ID, prose block, table row, evidence qualification, source reference, license detail,
+linked resource, API contract, MCP destination or relationship is reported for
+review. Tests require a documented review decision for each changed observation
+digest; they do not silently overwrite the baseline.
 
-When a reviewed change intentionally removes or renames something, update the
-baseline in the same pull request and explain the change in the handover. Use a
-valid compatibility or redirect mechanism where a URL is retained. Do not waive a
-failure by deleting a test.
+When a reviewed change intentionally removes or renames something, add a decision to
+[`preservation-review-decisions.json`](preservation-review-decisions.json) that
+names the exact baseline and observation, and explain the justification in the
+handover. Keep a valid compatibility or redirect mechanism where a URL is retained.
+Do not waive a failure by deleting a test.
 
-Run `python3 tools/content_inventory.py` after a deliberate change and review the
-diff to both JSON files. Do not freeze volatile observation data such as contributor
-counts or snapshot scores; those remain in their source snapshots and are not copied
-into the preservation manifest.
+Run `python3 tools/content_inventory.py` to refresh the inventory, observation and
+comparison. It never changes `preservation-baseline.json`. Promoting a new baseline
+is a separate, explicit command with a documented approval file; see
+[content-preservation.md](content-preservation.md#review-decisions-and-deliberate-changes).
+Do not freeze volatile observation data such as contributor counts or snapshot
+scores; those remain in their source snapshots and are not copied into the
+preservation observation.
 
 ## Working vocabulary
 
@@ -115,6 +128,6 @@ They are not a mandate to rewrite the site now.
 
 ## Stop point
 
-Phase 0 ends with this reviewable change set. The next phase must be selected after
-the baseline and its open questions are reviewed. Do not merge or deploy without the
-maintainer's approval.
+Phase 0.1 ends with this reviewable change set. The next phase must be selected
+after the baseline, the initial main-branch comparison and the remaining open
+questions are reviewed. Do not merge or deploy without the maintainer's approval.

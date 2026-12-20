@@ -21,10 +21,8 @@ import difflib
 import hashlib
 import html
 import json
-import os
 import posixpath
 import re
-import tempfile
 import unicodedata
 import xml.etree.ElementTree as ET
 from collections import Counter, defaultdict
@@ -34,27 +32,21 @@ from urllib.parse import unquote, urlsplit
 
 try:
     from content_inventory import (
-        NON_CONTENT_ANCHOR_TAGS,
         ROOT,
         SKIP_TEXT_TAGS,
         VOID_TAGS,
         WORD_RE,
         PageParser,
-        _all_html_pages,
         _resolve_link,
-        _sitemap_pages,
     )
 except ImportError:  # pragma: no cover - package-style import from a test
     from tools.content_inventory import (  # type: ignore
-        NON_CONTENT_ANCHOR_TAGS,
         ROOT,
         SKIP_TEXT_TAGS,
         VOID_TAGS,
         WORD_RE,
         PageParser,
-        _all_html_pages,
         _resolve_link,
-        _sitemap_pages,
     )
 
 
@@ -169,6 +161,14 @@ def _field_descriptors(value, prefix: str) -> dict:
         path: _descriptor(leaf)
         for path, leaf in _flatten(value, prefix)
         if path
+    }
+
+
+def _without_excerpt(descriptors: dict) -> dict:
+    """Keep structured-field hashes compact; qualifications retain excerpts."""
+    return {
+        path: {key: value for key, value in descriptor.items() if key != "excerpt"}
+        for path, descriptor in descriptors.items()
     }
 
 
@@ -667,7 +667,7 @@ def collect_observation(root: Path = ROOT) -> dict:
         }
         flattened = _field_descriptors(record_value, "")
         flattened.update(_field_descriptors(document.get("fields") or {}, "fields"))
-        structured_fields[record_id] = flattened
+        structured_fields[record_id] = _without_excerpt(flattened)
         source_references[record_id] = _record_source_references(document)
 
         q = {}
@@ -679,7 +679,7 @@ def collect_observation(root: Path = ROOT) -> dict:
 
     for record_id, item in _extra_structured_records(root):
         flattened = _field_descriptors(item, "")
-        structured_fields[record_id] = flattened
+        structured_fields[record_id] = _without_excerpt(flattened)
         source_references[record_id] = _record_source_references(item)
         q = {
             path: value for path, value in flattened.items()
@@ -874,10 +874,14 @@ def finalise_observation(observation: dict) -> dict:
     return observation
 
 
-def write_json(path: Path, value) -> None:
+def write_json(path: Path, value, *, compact: bool = False) -> None:
     path.parent.mkdir(parents=True, exist_ok=True)
+    if compact:
+        text = json.dumps(value, ensure_ascii=False, separators=(",", ":"), sort_keys=True)
+    else:
+        text = json.dumps(value, ensure_ascii=False, indent=2, sort_keys=True)
     path.write_text(
-        json.dumps(value, ensure_ascii=False, indent=2, sort_keys=True) + "\n",
+        text + "\n",
         encoding="utf-8",
     )
 
@@ -886,9 +890,14 @@ def write_observation(root: Path = ROOT, output_dir: Path | None = None):
     """Write the current observation and comparison; never write the baseline."""
     output_dir = Path(output_dir or (Path(root) / "docs" / "content-design"))
     observation = finalise_observation(collect_observation(root))
-    write_json(output_dir / "preservation-observation.json", observation)
+    write_json(output_dir / "preservation-observation.json", observation, compact=True)
     baseline = load_json(output_dir / "preservation-baseline.json")
     if baseline is not None:
+        errors = validate_base_identity(baseline)
+        if errors:
+            raise ValueError(
+                "The approved baseline failed its identity checks: " + "; ".join(errors)
+            )
         comparison = compare_observations(baseline, observation)
         write_json(output_dir / "preservation-comparison.json", comparison)
         (output_dir / "preservation-comparison.md").write_text(
@@ -1365,9 +1374,9 @@ def render_comparison_markdown(comparison: dict) -> str:
     lines = [
         "# Preservation comparison",
         "",
-        f"Baseline: `{comparison.get('baseline_id')}`  ",
-        f"Observation: `{comparison.get('observation_sha256')}`  ",
-        f"Baseline observation digest: `{comparison.get('baseline_observation_sha256')}`",
+        f"- Baseline: `{comparison.get('baseline_id')}`",
+        f"- Observation: `{comparison.get('observation_sha256')}`",
+        f"- Baseline observation digest: `{comparison.get('baseline_observation_sha256')}`",
         "",
         "This is a change report for review, not an automatic statement that the",
         "change was approved. Removals, modifications and relocations need a",
@@ -1421,7 +1430,10 @@ def review_gate(comparison: dict, decisions: list[dict] | None) -> dict:
     for decision in decisions or []:
         if decision.get("decision") != "accepted":
             continue
-        if not decision.get("approved_by") or not decision.get("justification"):
+        if (not decision.get("approved_by") or not decision.get("justification")
+                or not decision.get("approved_on")):
+            continue
+        if decision.get("baseline_id") != comparison.get("baseline_id"):
             continue
         if decision.get("observation_sha256") != comparison.get("observation_sha256"):
             continue
@@ -1506,7 +1518,7 @@ def approve_baseline(root: Path = ROOT, approval_path: Path | None = None,
             raise ValueError("Current baseline failed identity checks: " + "; ".join(errors))
         history = output_dir / "preservation-baselines"
         history.mkdir(parents=True, exist_ok=True)
-        write_json(history / f"{previous['baseline_id']}.json", previous)
+        write_json(history / f"{previous['baseline_id']}.json", previous, compact=True)
     new_baseline = _approved_baseline_snapshot(
         observation,
         baseline_id=approval["baseline_id"],
@@ -1515,7 +1527,7 @@ def approve_baseline(root: Path = ROOT, approval_path: Path | None = None,
         approved_by=str(approval["approved_by"]),
         justification=str(approval["justification"]),
     )
-    write_json(output_dir / "preservation-baseline.json", new_baseline)
+    write_json(output_dir / "preservation-baseline.json", new_baseline, compact=True)
     return new_baseline
 
 
@@ -1529,7 +1541,7 @@ def validate_redirects(root: Path, redirects: dict[str, str]) -> list[str]:
             errors.append(f"{old}: redirect HTML file does not exist")
             continue
         target = root / new.lstrip("/")
-        if not target.exists():
+        if not target.is_file():
             errors.append(f"{old}: redirect target {new} does not exist")
             continue
         dom = parse_dom(old_path.read_text(encoding="utf-8"))
@@ -1569,7 +1581,9 @@ def _same_site_target(source_page: str, href: str, expected_path: str) -> bool:
         if path.startswith("occ/"):
             path = path[len("occ/"):]
     else:
-        path = unquote(parts.path)
+        path = unquote(parts.path).lstrip("/")
+        if path.startswith("occ/"):
+            path = path[len("occ/"):]
     resolved = posixpath.normpath(
         posixpath.join(posixpath.dirname(source_page), path)
     ) if path else source_page
@@ -1581,7 +1595,9 @@ def load_decisions(path: Path | None = None) -> list[dict]:
     if not path.exists():
         return []
     data = json.loads(path.read_text(encoding="utf-8"))
-    return list(data.get("decisions") or data if isinstance(data, list) else [])
+    if isinstance(data, list):
+        return list(data)
+    return list(data.get("decisions") or [])
 
 
 def main(argv=None) -> int:

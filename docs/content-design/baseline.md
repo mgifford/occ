@@ -1,8 +1,10 @@
 # Phase 0 baseline
 
-Captured: **2026-12-19** (America/Toronto).
+Captured: **2026-12-19** (America/Toronto); updated for the merged-main observation
+on **2026-12-20**.
 Base commit: **`7dce0ce0c691e1ae302b3128c9180cc3263d55e8`**.
 Work branch: **`content-design/phase-0`**.
+Current main merged into the branch: **`e5cd3db`** (via merge commit `5412630`).
 
 The count and measurement baseline was taken on this branch's working tree, after
 the small confirmed corrections listed in [confirmed-corrections.md](confirmed-corrections.md).
@@ -37,19 +39,23 @@ deployed state.
 ## Environment and commands
 
 Baseline environment: Python 3.14.5, Node.js 22.23.5 and Playwright Chromium
-159.0.8154.6. The site generator itself uses the Python standard library; Playwright
-and axe-core are development dependencies under `tests/`.
+159.0.8154.6. The site generator itself uses the Python standard library; Playwright,
+axe-core and the Pagefind rebuild path introduced on main are development tools.
 
 ### Build and reproduce
 
 ```zsh
 python3 tools/build.py
+python3 tools/build_site_search.py
 python3 tools/content_inventory.py
 ```
 
-`build.py` regenerates the HTML, API files and consolidated catalogue.
-`content_inventory.py` derives the inventory and preservation manifest from those
-generated outputs and the public knowledge index. It does not edit canonical content.
+`build.py` regenerates the HTML, API files and consolidated catalogue. The
+`build_site_search.py` step is required after generated pages change; it uses the
+existing Node/npx development path and pins Pagefind 1.4.0. `content_inventory.py`
+derives the inventory, current observation and comparison from the generated outputs
+and the public knowledge index. It does not edit canonical content or the approved
+historical baseline.
 
 The generator is deterministic: running `build.py` again should leave no tracked
 generated files changed. CI enforces that with a git diff after rebuilding.
@@ -131,12 +137,20 @@ Do not count text inserted by browser JavaScript, image alt attributes or SVG
 `<title>`/`<desc>` duplicates. Hyphenated and apostrophe-joined words count once.
 The full definition is in `counting_method` in the inventory JSON.
 
-| Measure | Historical observation in the brief | Current Phase 0 measurement |
+| Measure | Historical observation in the brief | Phase 0 approved measurement |
 | --- | ---: | ---: |
 | Top-level indexable page content | About 138,907 words across 17 pages | **137,576 words across 17 pages** |
 | Software catalogue page | About 48,905 words | **47,624 words** |
 | All indexable pages, including journey details | Not stated | **146,024 words across 31 pages** |
 | Details/disclosure text included above | Not stated | **17,862 words in `software.html`**; per-page values are in the inventory |
+
+On 2026-12-20 the branch was merged with current main (including the whole-site
+search change in PR #161). The current observation then records **137,590** words
+on the 17 top-level pages, **146,038** words across the 31 indexable pages and 124
+words on `search.html` (previously 110). The approved baseline word measure stays at
+the historical values above; that small change is part of the documented
+baseline-to-main comparison in
+[content-preservation.md](content-preservation.md#initial-comparison-with-current-main).
 
 The historical figures are observations supplied in the Phase 0 brief, not a stored
 repository assertion. They are not targets and are not used as pass/fail thresholds.
@@ -156,8 +170,9 @@ recalculation was performed.
 - No manual screen-reader, keyboard-only, forced-colors, print or reflow review was
   completed by this Phase 0 work. The existing automated suite remains the source
   for its own narrower claims.
-- The preservation manifest is a reviewed snapshot. A deliberate correction or
-  approved deprecation must update it in the same pull request; it is not a
+- The approved preservation baseline is a historical snapshot and normal inventory
+  regeneration never writes it. Review decisions accept an exact observation;
+  promoting a new baseline is a separate, explicitly approved command. Neither is a
   permanent prohibition on maintenance.
 - `ACCESSIBILITY.md` and `SUSTAINABILITY.md` are still starter templates containing
   instructions and TODOs rather than a completed project statement. That is
@@ -170,6 +185,9 @@ recalculation was performed.
 ## Related records
 
 - [Content inventory and counting method](content-inventory.md)
-- [Content preservation manifest](preservation-manifest.json)
+- [Preservation baseline](preservation-baseline.json),
+  [current observation](preservation-observation.json) and
+  [comparison](preservation-comparison.md)
 - [Usability baseline](usability-baseline.md)
+- [Phase 0.1 handover](../handover/2026-12-20-content-design-phase-0-1.md)
 - [Original content-design brief decisions and handover](../handover/2026-12-19-content-design-phase-0.md)

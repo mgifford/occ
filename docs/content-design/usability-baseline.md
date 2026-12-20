@@ -1,8 +1,10 @@
 # Usability baseline
 
-Captured: **2026-12-19**. This is a lightweight diagnostic, not a WCAG conformance
+Captured: **2026-12-20**. This is a lightweight diagnostic, not a WCAG conformance
 test, assistive-technology review, readability test or substitute for user research.
 The raw measurements are in [usability-baseline.json](usability-baseline.json).
+The measurements were refreshed after merging current main (`e5cd3db`, the
+whole-site search change) and supersede the 2026-12-19 draft values.
 
 ## Method
 
@@ -49,16 +51,16 @@ closer to the top. The table is a diagnosis of the current layout, not a target.
 | Home knowledge-search link | 10.91 | 8.95 | 9.39 | 16.52 | 20.60 |
 | Adoption starting points | 3.55 | 2.91 | 2.30 | 3.56 | 4.27 |
 | Strangler Fig guidance | 9.58 | 7.86 | 7.35 | 11.45 | 14.24 |
-| Software search field | 10.28 | 8.43 | 9.92 | 9.63 | 11.41 |
-| Software search-and-filter container | 10.21 | 8.38 | 9.86 | 9.57 | 11.35 |
-| Knowledge search field on `search.html` | 1.17 | 0.96 | 0.88 | 1.36 | 1.59 |
+| Software search field | 10.70 | 8.78 | 10.30 | 9.63 | 11.41 |
+| Software search-and-filter container | 10.63 | 8.72 | 10.25 | 9.57 | 11.35 |
+| Knowledge search field on `search.html` | 1.07 | 0.88 | 0.84 | 1.31 | 1.52 |
 
 The historical observations in the brief were approximately 1.05 viewport heights
 for the home primary actions, 3.04 for adoption starting points, 8.05 for Strangler
 Fig guidance, 8.49 for software search and 9.46 for home knowledge search. They are
 indicative, not assertions; the previous counting method and exact viewport are not
 recorded in the repository. The closest current viewport is 1363 × 936, where the
-measurements are 1.02, 2.91, 7.86, 8.43 and 8.95 respectively. The purpose is a
+measurements are 1.02, 2.91, 7.86, 8.78 and 8.95 respectively. The purpose is a
 repeatable current baseline, not to prove a particular difference from that audit.
 
 The “home knowledge-search link” is the first main-content link to `search.html`
@@ -108,8 +110,8 @@ Page length and section count vary substantially:
 | `journeys.html` | 27 | 30,407 px | 38,925 px | 44,195 px |
 | `adoption.html` | 21 | 34,517 px | 57,293 px | 67,150 px |
 | `architecture.html` | 18 | 30,945 px | 46,029 px | 53,486 px |
-| `software.html` | 5 | 135,902 px | 234,274 px | 294,119 px |
-| `search.html` | 1 | 1,588 px | 2,351 px | 2,560 px |
+| `software.html` | 5 | 136,226 px | 234,274 px | 294,119 px |
+| `search.html` | 3 | 1,556 px | 2,389 px | 2,609 px |
 
 The software length is dominated by the 81 software cards and their disclosure
 content; it is why the page-height figure is much larger than the word count alone

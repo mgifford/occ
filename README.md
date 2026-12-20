@@ -111,7 +111,7 @@ It runs axe-core on every page in closed and expanded states, checks reflow at 3
 
 - [AGENTS.md](AGENTS.md): working notes for AI agents — macOS/zsh command rules, Docker preflight and checkout checks, plus links to the authoritative docs.
 - [docs/README.md](docs/README.md): documentation map — where handovers, durable lessons, reviews, assurance plans, ADRs and implementation plans belong.
-- [docs/content-design/README.md](docs/content-design/README.md): Phase 0 content-design baseline — inventory, preservation manifest, usability measurements, provisional needs, editorial findings and a prioritized, review-gated roadmap.
+- [docs/content-design/README.md](docs/content-design/README.md): Phase 0 and 0.1 content-design baseline — content inventory, versioned preservation baseline and observation, usability measurements, provisional needs, editorial findings and a prioritized, review-gated roadmap.
 - `index.html`: vision and guiding principles.
 - `journeys.html`: patient-centred journeys with building blocks, standards, failure modes and evidence status.
 - `architecture.html`: Existing standards, clinical modelling, federation, localization, AI.

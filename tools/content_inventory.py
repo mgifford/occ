@@ -25,7 +25,6 @@ import argparse
 import json
 import posixpath
 import re
-import subprocess
 from html.parser import HTMLParser
 from pathlib import Path
 from urllib.parse import unquote, urlsplit
@@ -52,19 +51,6 @@ def _reading(rel_path: str) -> str:
 
 def _json(rel_path: str):
     return json.loads(_reading(rel_path))
-
-
-def _git_commit() -> str | None:
-    try:
-        return subprocess.run(
-            ["git", "rev-parse", "--short=12", "HEAD"],
-            cwd=ROOT,
-            check=True,
-            capture_output=True,
-            text=True,
-        ).stdout.strip()
-    except (OSError, subprocess.CalledProcessError):
-        return None
 
 
 class PageParser(HTMLParser):
@@ -957,7 +943,6 @@ def build_inventory() -> dict:
         ),
         "generated_by": "tools/content_inventory.py",
         "date": knowledge["manifest"]["snapshot"],
-        "git_commit": _git_commit(),
         "site": SITE,
         "knowledge_snapshot": knowledge["manifest"]["snapshot"],
         "data_fingerprint": knowledge["manifest"]["data_fingerprint"],

@@ -1,8 +1,8 @@
 {
   "schema_version": "1.0",
   "generated_by": "tests/usability.mjs",
-  "captured": "2026-12-19",
-  "base_url": "http://127.0.0.1:8137",
+  "captured": "2026-12-20",
+  "base_url": "http://127.0.0.1:8142",
   "browser": {
     "engine": "Chromium",
     "version": "159.0.8154.6"
@@ -1040,8 +1040,8 @@
         "primary_navigation_items": 14,
         "primary_navigation_rows": 2,
         "navigation_wrapping": true,
-        "page_scroll_height_px": 135902,
-        "viewport_page_heights": 176.96,
+        "page_scroll_height_px": 136226,
+        "viewport_page_heights": 177.38,
         "major_sections": 5,
         "major_section_headings": [
           "Community Health labels",
@@ -1058,8 +1058,8 @@
             "tag": "input",
             "id": "search-software",
             "href": null,
-            "top_px": 7894,
-            "top_viewport_heights": 10.28,
+            "top_px": 8218,
+            "top_viewport_heights": 10.7,
             "within_initial_viewport": false,
             "height_px": 50
           },
@@ -1068,8 +1068,8 @@
             "tag": "div",
             "id": "software-filters",
             "href": null,
-            "top_px": 7841,
-            "top_viewport_heights": 10.21,
+            "top_px": 8165,
+            "top_viewport_heights": 10.63,
             "within_initial_viewport": false,
             "height_px": 258
           }
@@ -1081,8 +1081,8 @@
         "primary_navigation_items": 14,
         "primary_navigation_rows": 2,
         "navigation_wrapping": true,
-        "page_scroll_height_px": 135901,
-        "viewport_page_heights": 145.19,
+        "page_scroll_height_px": 136224,
+        "viewport_page_heights": 145.54,
         "major_sections": 5,
         "major_section_headings": [
           "Community Health labels",
@@ -1099,8 +1099,8 @@
             "tag": "input",
             "id": "search-software",
             "href": null,
-            "top_px": 7894,
-            "top_viewport_heights": 8.43,
+            "top_px": 8217,
+            "top_viewport_heights": 8.78,
             "within_initial_viewport": false,
             "height_px": 50
           },
@@ -1109,8 +1109,8 @@
             "tag": "div",
             "id": "software-filters",
             "href": null,
-            "top_px": 7841,
-            "top_viewport_heights": 8.38,
+            "top_px": 8164,
+            "top_viewport_heights": 8.72,
             "within_initial_viewport": false,
             "height_px": 258
           }
@@ -1122,8 +1122,8 @@
         "primary_navigation_items": 14,
         "primary_navigation_rows": 3,
         "navigation_wrapping": true,
-        "page_scroll_height_px": 157208,
-        "viewport_page_heights": 153.52,
+        "page_scroll_height_px": 157849,
+        "viewport_page_heights": 154.15,
         "major_sections": 5,
         "major_section_headings": [
           "Community Health labels",
@@ -1140,8 +1140,8 @@
             "tag": "input",
             "id": "search-software",
             "href": null,
-            "top_px": 10153,
-            "top_viewport_heights": 9.92,
+            "top_px": 10550,
+            "top_viewport_heights": 10.3,
             "within_initial_viewport": false,
             "height_px": 50
           },
@@ -1150,8 +1150,8 @@
             "tag": "div",
             "id": "software-filters",
             "href": null,
-            "top_px": 10100,
-            "top_viewport_heights": 9.86,
+            "top_px": 10497,
+            "top_viewport_heights": 10.25,
             "within_initial_viewport": false,
             "height_px": 437
           }
@@ -1248,11 +1248,13 @@
         "primary_navigation_items": 14,
         "primary_navigation_rows": 2,
         "navigation_wrapping": true,
-        "page_scroll_height_px": 1588,
-        "viewport_page_heights": 2.07,
-        "major_sections": 1,
+        "page_scroll_height_px": 1556,
+        "viewport_page_heights": 2.03,
+        "major_sections": 3,
         "major_section_headings": [
-          "Search"
+          "Search the site",
+          "Pages",
+          "Knowledge records"
         ],
         "horizontal_overflow_px": 0,
         "has_horizontal_overflow": false,
@@ -1260,10 +1262,10 @@
           "knowledge_query": {
             "text": "",
             "tag": "input",
-            "id": "knowledge-query",
+            "id": "site-query",
             "href": null,
-            "top_px": 896,
-            "top_viewport_heights": 1.17,
+            "top_px": 824,
+            "top_viewport_heights": 1.07,
             "within_initial_viewport": false,
             "height_px": 50
           }
@@ -1275,11 +1277,13 @@
         "primary_navigation_items": 14,
         "primary_navigation_rows": 2,
         "navigation_wrapping": true,
-        "page_scroll_height_px": 1587,
-        "viewport_page_heights": 1.7,
-        "major_sections": 1,
+        "page_scroll_height_px": 1555,
+        "viewport_page_heights": 1.66,
+        "major_sections": 3,
         "major_section_headings": [
-          "Search"
+          "Search the site",
+          "Pages",
+          "Knowledge records"
         ],
         "horizontal_overflow_px": 0,
         "has_horizontal_overflow": false,
@@ -1287,10 +1291,10 @@
           "knowledge_query": {
             "text": "",
             "tag": "input",
-            "id": "knowledge-query",
+            "id": "site-query",
             "href": null,
-            "top_px": 896,
-            "top_viewport_heights": 0.96,
+            "top_px": 823,
+            "top_viewport_heights": 0.88,
             "within_initial_viewport": true,
             "height_px": 50
           }
@@ -1302,11 +1306,13 @@
         "primary_navigation_items": 14,
         "primary_navigation_rows": 3,
         "navigation_wrapping": true,
-        "page_scroll_height_px": 1564,
-        "viewport_page_heights": 1.53,
-        "major_sections": 1,
+        "page_scroll_height_px": 1559,
+        "viewport_page_heights": 1.52,
+        "major_sections": 3,
         "major_section_headings": [
-          "Search"
+          "Search the site",
+          "Pages",
+          "Knowledge records"
         ],
         "horizontal_overflow_px": 0,
         "has_horizontal_overflow": false,
@@ -1314,10 +1320,10 @@
           "knowledge_query": {
             "text": "",
             "tag": "input",
-            "id": "knowledge-query",
+            "id": "site-query",
             "href": null,
-            "top_px": 902,
-            "top_viewport_heights": 0.88,
+            "top_px": 857,
+            "top_viewport_heights": 0.84,
             "within_initial_viewport": true,
             "height_px": 50
           }
@@ -1329,11 +1335,13 @@
         "primary_navigation_items": 14,
         "primary_navigation_rows": 5,
         "navigation_wrapping": true,
-        "page_scroll_height_px": 2351,
-        "viewport_page_heights": 2.79,
-        "major_sections": 1,
+        "page_scroll_height_px": 2389,
+        "viewport_page_heights": 2.83,
+        "major_sections": 3,
         "major_section_headings": [
-          "Search"
+          "Search the site",
+          "Pages",
+          "Knowledge records"
         ],
         "horizontal_overflow_px": 0,
         "has_horizontal_overflow": false,
@@ -1341,10 +1349,10 @@
           "knowledge_query": {
             "text": "",
             "tag": "input",
-            "id": "knowledge-query",
+            "id": "site-query",
             "href": null,
-            "top_px": 1151,
-            "top_viewport_heights": 1.36,
+            "top_px": 1106,
+            "top_viewport_heights": 1.31,
             "within_initial_viewport": false,
             "height_px": 50
           }
@@ -1356,11 +1364,13 @@
         "primary_navigation_items": 14,
         "primary_navigation_rows": 5,
         "navigation_wrapping": true,
-        "page_scroll_height_px": 2560,
-        "viewport_page_heights": 3.2,
-        "major_sections": 1,
+        "page_scroll_height_px": 2609,
+        "viewport_page_heights": 3.26,
+        "major_sections": 3,
         "major_section_headings": [
-          "Search"
+          "Search the site",
+          "Pages",
+          "Knowledge records"
         ],
         "horizontal_overflow_px": 0,
         "has_horizontal_overflow": false,
@@ -1368,10 +1378,10 @@
           "knowledge_query": {
             "text": "",
             "tag": "input",
-            "id": "knowledge-query",
+            "id": "site-query",
             "href": null,
-            "top_px": 1269,
-            "top_viewport_heights": 1.59,
+            "top_px": 1214,
+            "top_viewport_heights": 1.52,
             "within_initial_viewport": false,
             "height_px": 50
           }

@@ -1,0 +1,23 @@
+{
+  "schema_version": "1.0",
+  "kind": "content-preservation-review-decisions",
+  "baseline_id": "occ-preservation-2026-12-19",
+  "note": "Explicit decisions cover the exact comparison named below. A later content change gets a new observation digest and needs a new decision; it does not inherit this acceptance.",
+  "decisions": [
+    {
+      "id": "main-site-search-pr-161",
+      "decision": "accepted",
+      "baseline_id": "occ-preservation-2026-12-19",
+      "approved_by": "OCC main branch merge of PR #161 (maintainer-approved)",
+      "approved_on": "2026-12-20",
+      "justification": "Current main includes the already-merged whole-site Pagefind search change (commit e5cd3dbb, PR #161). This revision replaces the old search-page copy, adds the new search controls and Pagefind-linked resources, and updates the search contract. It changes no evidence or clinical claim and is not a Phase 0 content relocation.",
+      "evidence": [
+        "https://github.com/mgifford/occ/pull/161",
+        "docs/site-search.md",
+        "docs/handover/2026-12-19-site-search.md"
+      ],
+      "observation_sha256": "e5c2603d6a36a3f7582ac6378abba019065466cb92b3563c0c43afa784bcb9ab",
+      "comparison_sha256": "f089dd7833e0c299d3de7ee5886c3026107364915a8fc5792c92b54d149598f1"
+    }
+  ]
+}

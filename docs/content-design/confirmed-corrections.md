@@ -123,4 +123,4 @@ are recorded elsewhere.
 
 The complete generated output and protection baseline are recorded in
 [baseline.md](baseline.md), [content-inventory.json](content-inventory.json) and
-[preservation-manifest.json](preservation-manifest.json).
+[the preservation baseline and observation](content-preservation.md).

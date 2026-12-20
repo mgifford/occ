@@ -5,6 +5,7 @@ published site and canonical data are never modified by these tests.
 """
 import copy
 import json
+import shutil
 import sys
 import tempfile
 import unittest
@@ -144,6 +145,11 @@ class NegativeControlTests(unittest.TestCase):
         replaced["artifact"] = "observation"
         replaced.pop("baseline_id", None)
         self.assertTrue(cp.validate_base_identity(replaced))
+        with tempfile.TemporaryDirectory() as temporary:
+            output = Path(temporary)
+            cp.write_json(output / "preservation-baseline.json", replaced, compact=True)
+            with self.assertRaises(ValueError):
+                cp.write_observation(ROOT, output)
 
     def test_normal_observation_write_does_not_touch_the_baseline(self):
         with tempfile.TemporaryDirectory() as temporary:
@@ -155,6 +161,43 @@ class NegativeControlTests(unittest.TestCase):
             self.assertEqual(baseline_copy.read_bytes(), before)
             self.assertTrue((output / "preservation-observation.json").exists())
             self.assertTrue((output / "preservation-comparison.json").exists())
+
+    def test_baseline_promotion_requires_a_matching_explicit_approval(self):
+        with tempfile.TemporaryDirectory() as temporary:
+            output = Path(temporary)
+            shutil.copyfile(BASELINE_PATH, output / "preservation-baseline.json")
+            shutil.copyfile(
+                ROOT / "docs" / "content-design" / "preservation-observation.json",
+                output / "preservation-observation.json",
+            )
+            before = (output / "preservation-baseline.json").read_bytes()
+            with self.assertRaises(ValueError):
+                cp.approve_baseline(ROOT, None, output)
+            self.assertEqual((output / "preservation-baseline.json").read_bytes(), before)
+            approval = {
+                "baseline_id": "fixture-approved-baseline-2",
+                "previous_baseline_id": self.baseline["baseline_id"],
+                "approved_by": "Fixture reviewer",
+                "approved_on": "2026-12-20",
+                "justification": "A reviewed fixture change.",
+                "observation_sha256": "0" * 64,
+            }
+            approval_path = output / "approval.json"
+            approval_path.write_text(json.dumps(approval), encoding="utf-8")
+            with self.assertRaises(ValueError):
+                cp.approve_baseline(ROOT, approval_path, output)
+            self.assertEqual((output / "preservation-baseline.json").read_bytes(), before)
+            observation = json.loads(
+                (output / "preservation-observation.json").read_text(encoding="utf-8")
+            )
+            approval["observation_sha256"] = cp.observation_digest(observation)
+            approval_path.write_text(json.dumps(approval), encoding="utf-8")
+            new_baseline = cp.approve_baseline(ROOT, approval_path, output)
+            self.assertEqual(new_baseline["baseline_id"], "fixture-approved-baseline-2")
+            self.assertEqual(new_baseline["artifact"], "baseline")
+            self.assertTrue(
+                (output / "preservation-baselines" / f"{self.baseline['baseline_id']}.json").exists()
+            )
 
     def test_added_prose_is_an_addition_not_a_gate_failure(self):
         current = self.mutated()
@@ -170,6 +213,60 @@ class NegativeControlTests(unittest.TestCase):
         self.assertTrue(any(item["change"] == "added" and item["category"] == "prose"
                             for item in comparison["changes"]))
         self.assertFalse(any(item["requires_review"] for item in comparison["changes"]))
+
+    def test_exact_prose_moved_to_another_section_is_a_relocation(self):
+        current = self.mutated()
+        source = next(
+            section for section in current["content_sections"]
+            if section["key"] == "adoption.html#starting-points"
+        )
+        destination = next(
+            section for section in current["content_sections"]
+            if section["key"] == "adoption.html#data-first"
+        )
+        moved = source["blocks"].pop()
+        destination["blocks"].append(moved)
+        comparison = self.compare(current)
+        self.assertTrue(any(
+            item["change"] == "relocated" and item["category"] == "prose"
+            and item.get("sha256") == moved["sha256"]
+            for item in comparison["changes"]
+        ))
+        self.assertTrue(any(
+            item["change"] == "relocated" and item["requires_review"]
+            for item in comparison["changes"]
+        ))
+
+    def test_changed_licensing_evidence_is_detected(self):
+        current = self.mutated()
+        current["licensing"]["fhir-bridge"]["classification"] = "open-source"
+        comparison = self.compare(current)
+        self.assertTrue(any(
+            item["change"] == "modified" and item["category"] == "licensing"
+            and item["key"] == "fhir-bridge"
+            for item in comparison["changes"]
+        ))
+
+    def test_changed_assessment_result_is_detected(self):
+        current = self.mutated()
+        current["assessment_results"]["starter-ehrbase-lhr"]["result"] = "pass"
+        comparison = self.compare(current)
+        self.assertTrue(any(
+            item["change"] == "modified" and item["category"] == "assessment-result"
+            and item["key"] == "starter-ehrbase-lhr"
+            for item in comparison["changes"]
+        ))
+
+    def test_changed_or_removed_diagram_alternative_is_detected(self):
+        current = self.mutated()
+        image = current["image_alternatives"][0]
+        image["alt"] = ""
+        comparison = self.compare(current)
+        self.assertTrue(any(
+            item["change"] == "modified" and item["category"] == "image-alternative"
+            and item["key"] == image["key"]
+            for item in comparison["changes"]
+        ))
 
     def test_markup_formatting_change_does_not_change_observation(self):
         before = (
@@ -204,6 +301,7 @@ class NegativeControlTests(unittest.TestCase):
         decision = {
             "id": "fixture-editorial-correction",
             "decision": "accepted",
+            "baseline_id": self.baseline["baseline_id"],
             "approved_by": "Fixture reviewer",
             "approved_on": "2026-12-20",
             "justification": "A documented editorial correction with review.",

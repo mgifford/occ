@@ -40,7 +40,7 @@ Summary of the top-level indexable pages:
 | [requirements.html](../../requirements.html) | Requirements register | Requirements with stable identifiers | directory | 5,362 | 2 |
 | [research.html](../../research.html) | Research programme | Research programme | reference | 7,528 | 8 |
 | [sandbox.html](../../sandbox.html) | Sandbox and use cases | What would a real swap look like? | experiment | 5,082 | 9 |
-| [search.html](../../search.html) | Search OCC knowledge | Search the Open Care Commons (OCC) knowledge base | directory | 110 | 1 |
+| [search.html](../../search.html) | Search the site | Search Open Care Commons | directory | 124 | 3 |
 | [software.html](../../software.html) | Software catalogue | Software is separate from the capability | directory | 47,624 | 5 |
 | [who-dpi-h.html](../../who-dpi-h.html) | From reference architecture to implementation | From reference architecture to implementation | reference | 12,411 | 15 |
 

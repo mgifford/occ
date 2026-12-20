@@ -39,7 +39,8 @@ Added three derived data artefacts:
 - [`content-inventory.json`](../content-design/content-inventory.json) — 32 page
   records, 16 structured collections, 432 record summaries and eight experiment
   summaries;
-- [`preservation-manifest.json`](../content-design/preservation-manifest.json) —
+- the Phase 0 preservation manifest (now retained at
+  [`preservation-baselines/phase-0-2026-12-19-manifest-v1.json`](../content-design/preservation-baselines/phase-0-2026-12-19-manifest-v1.json)) —
   pages, URLs, fragments, record/search IDs, relationship edges, qualifications,
   public JSON/API operations and MCP resources/tools;
 - [`usability-baseline.json`](../content-design/usability-baseline.json) — 30
