@@ -1,7 +1,8 @@
 # Handover: Phase 1A and 1B content design
 
 Date: 2026-12-20. Status: **draft for maintainer review; not merged and not
-deployed**. Branch: `content-design/phase-1a-1b` from main `3bfa8a8`. Scope:
+deployed**. Branch: `content-design/phase-1a-1b` from main `3bfa8a8` (also
+merged with the docs-only main update `8f72e52` before push). Scope:
 the approved home-page introduction (1A) and existing-institution adoption
 pathway (1B). No navigation, search, catalogue or broader information
 architecture redesign is included.

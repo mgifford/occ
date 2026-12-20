@@ -2,7 +2,9 @@
 
 Status: **draft for maintainer review**, 2026-12-20. Branch:
 `content-design/phase-1a-1b`. Starting main: `3bfa8a8`
-(`Merge pull request #160 from mgifford/content-design/phase-0`).
+(`Merge pull request #160 from mgifford/content-design/phase-0`). The branch was
+also merged with the later docs-only main update `8f72e52` (PR #167); that did
+not change the generated observation.
 
 This is the bounded Phase 1A home-page introduction and Phase 1B
 existing-institution adoption pathway. It is not a site-wide rewrite, navigation
