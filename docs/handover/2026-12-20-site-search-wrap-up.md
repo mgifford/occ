@@ -6,6 +6,7 @@ Date: 2026-12-20. Repository: `mgifford/occ`. Status: merged and verified live.
   knowledge-record search; merged as `e5cd3db` on 2026-12-20.
 - [PR #164](https://github.com/mgifford/occ/pull/164) — Search in the primary header navigation;
   merged as `42f3395` on 2026-12-20.
+- [PR #165](https://github.com/mgifford/occ/pull/165) — this post-merge close-out record.
 
 ## Current state
 
