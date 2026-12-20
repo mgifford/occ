@@ -483,3 +483,7 @@ html { scroll-padding-block-start: 1.5rem; }
   .hero-home .eyebrow { font-size: .76rem; }
   .hero-home .hero-secondary-link { font-size: 1rem; }
 }
+
+/* New nested step lists must fit the narrow column on every platform font. */
+.steps { grid-template-columns: minmax(0, 1fr); }
+.steps li { min-width: 0; }

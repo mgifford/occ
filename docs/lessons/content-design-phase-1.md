@@ -25,3 +25,7 @@ and [usability report](../content-design/phase-1a-1b/usability-report.md).
    comparison had 32 review items. The gate failed as designed; the correct
    action was to return the comparison and the content change register to the
    maintainer, not to approve the baseline or weaken a test.
+6. **Check reflow on the CI font metrics, not only a local macOS pass.** The new
+   nested step list looked fine locally but was 8 px wider than 320 px on the
+   GitHub Linux runner. A grid track needs `minmax(0, 1fr)` and its items need
+   `min-width: 0`; use CI as another rendering environment, not noise.

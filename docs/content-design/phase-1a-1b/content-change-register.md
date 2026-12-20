@@ -2,7 +2,7 @@
 
 Status: **pending maintainer review**, 2026-12-20. Baseline:
 `occ-preservation-2026-12-20-main-166`. Observed state:
-`ccc6ec3b0df58566d75406ba994330d2e8061628d8a0f43ec09602c3f08034a5`.
+`76ac3f743568cb44c90cd66219632456b2d2efc4088e0dc1a1ac55f9d693874d`.
 The full block-level comparison is
 [`preservation-comparison.md`](../preservation-comparison.md); the machine
 records are [`preservation-comparison.json`](../preservation-comparison.json).
@@ -72,8 +72,8 @@ qualification or source citation was removed.
 
 The maintainer needs to accept the exact comparison and review the wording in
 this register. Record any accepted wording in a decision bound to observation
-digest `ccc6ec3b0df58566d75406ba994330d2e8061628d8a0f43ec09602c3f08034a5`
+digest `76ac3f743568cb44c90cd66219632456b2d2efc4088e0dc1a1ac55f9d693874d`
 and comparison digest
-`498ac8ec49075969c068156d9991f30b87796e7cfd8caa7c5b623330ccd45834`.
+`3da849b07ba82d2939234768807cf9cd412b3dfb9ea59bf0f034482f56593413`.
 Do **not** promote the baseline. If wording changes, regenerate and review a new
 observation; the old decision will not cover it.

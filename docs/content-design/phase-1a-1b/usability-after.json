@@ -1691,8 +1691,8 @@
         "primary_navigation_items": 15,
         "primary_navigation_rows": 5,
         "navigation_wrapping": true,
-        "page_scroll_height_px": 77743,
-        "viewport_page_heights": 97.18,
+        "page_scroll_height_px": 77906,
+        "viewport_page_heights": 97.38,
         "major_sections": 25,
         "major_section_headings": [
           "Find a useful place to begin",
@@ -1824,7 +1824,7 @@
             "top_px": 4276,
             "top_viewport_heights": 5.34,
             "within_initial_viewport": false,
-            "height_px": 5202
+            "height_px": 5365
           },
           "adoption_starting_points": {
             "text": "Three ways to begin#Permalink to Three ways to beginChoose the entry point that matches your current infrastructure and clinical priorities.",
@@ -1841,8 +1841,8 @@
             "tag": "section",
             "id": "transition",
             "href": null,
-            "top_px": 22160,
-            "top_viewport_heights": 27.7,
+            "top_px": 22323,
+            "top_viewport_heights": 27.9,
             "within_initial_viewport": false,
             "height_px": 3710
           },
@@ -1851,8 +1851,8 @@
             "tag": "section",
             "id": "strangler-fig-overview",
             "href": null,
-            "top_px": 9479,
-            "top_viewport_heights": 11.85,
+            "top_px": 9642,
+            "top_viewport_heights": 12.05,
             "within_initial_viewport": false,
             "height_px": 3723
           },
@@ -1861,8 +1861,8 @@
             "tag": "section",
             "id": "data-first",
             "href": null,
-            "top_px": 13201,
-            "top_viewport_heights": 16.5,
+            "top_px": 13364,
+            "top_viewport_heights": 16.7,
             "within_initial_viewport": false,
             "height_px": 5159
           }

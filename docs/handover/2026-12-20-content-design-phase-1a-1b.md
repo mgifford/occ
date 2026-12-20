@@ -40,9 +40,9 @@ Starting main `3bfa8a8` had baseline
 `occ-preservation-2026-12-20-main-166` and observation
 `715c73e855fd23b134b350173bcd048d500a731138fade1dc22ed60a803c4937`.
 The final observation is
-`ccc6ec3b0df58566d75406ba994330d2e8061628d8a0f43ec09602c3f08034a5`;
+`76ac3f743568cb44c90cd66219632456b2d2efc4088e0dc1a1ac55f9d693874d`;
 the comparison digest is
-`498ac8ec49075969c068156d9991f30b87796e7cfd8caa7c5b623330ccd45834`.
+`3da849b07ba82d2939234768807cf9cd412b3dfb9ea59bf0f034482f56593413`.
 
 The comparison is 226 additions, 23 modifications, 9 removals and 0 relocations.
 The nine removals are page-link label changes and first-use glossary links moved
@@ -83,6 +83,12 @@ Port 8137 was already in use by an older local process; the worktree server used
 port 8347. The before and after runs used the same browser, viewport set and
 script. This computer has no physical mobile browser, screen reader, forced-colors
 or zoom user test.
+
+The first GitHub Actions accessibility run found 8 px of horizontal overflow at
+320 px on adoption in the new nested step list under the runner's font metrics.
+The local macOS Chromium did not reproduce it. A CSS guard makes `.steps` use a
+`minmax(0, 1fr)` grid and its `li` items allow shrinking; local a11y and reflow
+then pass again. A fresh CI run is required after pushing that fix.
 
 ## Review and open questions
 

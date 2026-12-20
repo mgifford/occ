@@ -1749,7 +1749,7 @@
       "requires_review": false
     },
     {
-      "after_sha256": "4dc4feebfb54d6309112e567638ac4b165674ce28bffd02c10e31e13f6a8de7c",
+      "after_sha256": "ff7c7bc2f33b6893783fad4b5ca9953315f8585773736b4cd8a8982b758c0797",
       "before_sha256": "e18f0f27b40dcfba62b3bb1eaa325be3e8224c8d923201a66586b37d85b56316",
       "category": "linked-resource",
       "change": "modified",
@@ -2271,7 +2271,7 @@
   ],
   "generated_by": "tools/content_preservation.py",
   "kind": "content-preservation-comparison",
-  "observation_sha256": "ccc6ec3b0df58566d75406ba994330d2e8061628d8a0f43ec09602c3f08034a5",
+  "observation_sha256": "76ac3f743568cb44c90cd66219632456b2d2efc4088e0dc1a1ac55f9d693874d",
   "requires_review": [
     {
       "after": "WHO DPI-H alignment: Compare World Health Organization (WHO)/International Telecommunication Union (ITU) Digital Public Infrastructure for Health (DPI-H) goals and components with ",
@@ -2568,7 +2568,7 @@
       "section": "index.html#six-commitments"
     },
     {
-      "after_sha256": "4dc4feebfb54d6309112e567638ac4b165674ce28bffd02c10e31e13f6a8de7c",
+      "after_sha256": "ff7c7bc2f33b6893783fad4b5ca9953315f8585773736b4cd8a8982b758c0797",
       "before_sha256": "e18f0f27b40dcfba62b3bb1eaa325be3e8224c8d923201a66586b37d85b56316",
       "category": "linked-resource",
       "change": "modified",
