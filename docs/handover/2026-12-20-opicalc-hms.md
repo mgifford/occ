@@ -1,7 +1,7 @@
 # Handover: OpiCalc HMS pending software record
 
 Date: 2026-12-20. Scope: software submission in [issue #163](https://github.com/mgifford/occ/issues/163).
-Status: in review on branch `feat/opicalc-hms-record`. PR: pending.
+Status: in review on branch `feat/opicalc-hms-record`. PR: [#166](https://github.com/mgifford/occ/pull/166).
 
 ## What changed
 
