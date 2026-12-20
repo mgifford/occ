@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0",
-  "snapshot": "2026-12-19",
+  "snapshot": "2026-12-20",
   "generated_from": [
     "data/software.json",
     "data/ohs-status.json",
@@ -8,7 +8,7 @@
   ],
   "note": "Repository identity, roles and component membership only. Not a repository score or conformance claim.",
   "counts": {
-    "software": 81,
+    "software": 82,
     "repositories": 101,
     "components": 10,
     "unresolved": 0
@@ -2599,6 +2599,11 @@
           "primary": true
         }
       ],
+      "components": []
+    },
+    {
+      "software_id": "opicalc-hms",
+      "repositories": [],
       "components": []
     }
   ]

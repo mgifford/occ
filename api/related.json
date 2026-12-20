@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0",
-  "snapshot": "2026-12-19",
+  "snapshot": "2026-12-20",
   "nodes": [
     {
       "id": "blocks:ai",
@@ -803,6 +803,16 @@
       }
     },
     {
+      "id": "capability:billing-and-facility-operations",
+      "collection": "capabilities",
+      "key": "billing-and-facility-operations",
+      "title": "Billing and facility operations",
+      "url": "software.html#opicalc-hms",
+      "fields": {
+        "text": "Billing and facility operations The public HMS page lists billing and finance, wards and admissions, stock, staff and facility operations."
+      }
+    },
+    {
       "id": "capability:case-based-tracker-data",
       "collection": "capabilities",
       "key": "case-based-tracker-data",
@@ -840,6 +850,16 @@
       "url": "software.html#openimis",
       "fields": {
         "text": "Claims processing Supports submission, review and processing of insurance claims."
+      }
+    },
+    {
+      "id": "capability:clinical-records-and-orders",
+      "collection": "capabilities",
+      "key": "clinical-records-and-orders",
+      "title": "Clinical records and orders",
+      "url": "software.html#opicalc-hms",
+      "fields": {
+        "text": "Clinical records and orders The public HMS page lists patient history, clinical encounters, and laboratory and radiology workspaces and orders."
       }
     },
     {
@@ -1710,6 +1730,26 @@
       "url": "software.html#open-hospital",
       "fields": {
         "text": "Patient registration and visits Registers patients and records internal and external visits, with digital and photographic documentation."
+      }
+    },
+    {
+      "id": "capability:patient-registration-triage-and-visits",
+      "collection": "capabilities",
+      "key": "patient-registration-triage-and-visits",
+      "title": "Patient registration, triage and visits",
+      "url": "software.html#opicalc-hms",
+      "fields": {
+        "text": "Patient registration, triage and visits The public HMS page lists patient registration, appointments, triage, and outpatient and inpatient workflows."
+      }
+    },
+    {
+      "id": "capability:pharmacy-and-diagnostics",
+      "collection": "capabilities",
+      "key": "pharmacy-and-diagnostics",
+      "title": "Pharmacy and diagnostics",
+      "url": "software.html#opicalc-hms",
+      "fields": {
+        "text": "Pharmacy and diagnostics The public HMS page lists pharmacy dispensing and inventory, laboratory and radiology, pathology, blood bank and microbiology modules."
       }
     },
     {
@@ -7871,6 +7911,56 @@
       "url": "software.html#openspp",
       "fields": {
         "text": "OCC conformance has not been evaluated."
+      }
+    },
+    {
+      "id": "limitation:opicalc-hms:1",
+      "collection": "limitations",
+      "key": "1",
+      "title": "Submitted by the product developer, who disclosed a commercial interest. Pending status is not an approval; an independent reviewer must recuse any direct commercial interest in the decision.",
+      "url": "software.html#opicalc-hms",
+      "fields": {
+        "text": "Submitted by the product developer, who disclosed a commercial interest. Pending status is not an approval; an independent reviewer must recuse any direct commercial interest in the decision."
+      }
+    },
+    {
+      "id": "limitation:opicalc-hms:2",
+      "collection": "limitations",
+      "key": "2",
+      "title": "OCC has not installed, executed or independently reviewed the service. Clinical safety, security, privacy, accessibility, deployment readiness and jurisdiction-specific compliance are unassessed; the site recommends a larger desktop screen.",
+      "url": "software.html#opicalc-hms",
+      "fields": {
+        "text": "OCC has not installed, executed or independently reviewed the service. Clinical safety, security, privacy, accessibility, deployment readiness and jurisdiction-specific compliance are unassessed; the site recommends a larger desktop screen."
+      }
+    },
+    {
+      "id": "limitation:opicalc-hms:3",
+      "collection": "limitations",
+      "key": "3",
+      "title": "The public product page is the only substantive source. Its feature list does not establish implemented functionality, interoperability, conformance, independent deployment or clinical validation.",
+      "url": "software.html#opicalc-hms",
+      "fields": {
+        "text": "The public product page is the only substantive source. Its feature list does not establish implemented functionality, interoperability, conformance, independent deployment or clinical validation."
+      }
+    },
+    {
+      "id": "limitation:opicalc-hms:4",
+      "collection": "limitations",
+      "key": "4",
+      "title": "No public OpiCalc HMS source repository was found on 2026-12-20. Source visibility may change; the product is not open source and is not counted as verified open source.",
+      "url": "software.html#opicalc-hms",
+      "fields": {
+        "text": "No public OpiCalc HMS source repository was found on 2026-12-20. Source visibility may change; the product is not open source and is not counted as verified open source."
+      }
+    },
+    {
+      "id": "limitation:opicalc-hms:5",
+      "collection": "limitations",
+      "key": "5",
+      "title": "Only workspace is retained as a candidate block at coverage unknown. OCC found no evidence supporting lhr, registry, benefits, workflow, products or facility at the scope those blocks require.",
+      "url": "software.html#opicalc-hms",
+      "fields": {
+        "text": "Only workspace is retained as a candidate block at coverage unknown. OCC found no evidence supporting lhr, registry, benefits, workflow, products or facility at the scope those blocks require."
       }
     },
     {
@@ -14993,6 +15083,32 @@
       }
     },
     {
+      "id": "software:opicalc-hms",
+      "key": "opicalc-hms",
+      "collection": "software",
+      "title": "OpiCalc HMS",
+      "url": "software.html#opicalc-hms",
+      "fields": {
+        "summary": "Proprietary hosted hospital management workspace offered by OpiCalc. The public product page describes patient registration, triage, outpatient and inpatient workflows, clinical encounters, diagnostics, pharmacy, billing and facility operations. It is not an open-source product, an openEHR repository or the OCC lifelong health record.",
+        "limitations": "Submitted by the product developer, who disclosed a commercial interest. Pending status is not an approval; an independent reviewer must recuse any direct commercial interest in the decision. OCC has not installed, executed or independently reviewed the service. Clinical safety, security, privacy, accessibility, deployment readiness and jurisdiction-specific compliance are unassessed; the site recommends a larger desktop screen. The public product page is the only substantive source. Its feature list does not establish implemented functionality, interoperability, conformance, independent deployment or clinical validation. No public OpiCalc HMS source repository was found on 2026-12-20. Source visibility may change; the product is not open source and is not counted as verified open source. Only workspace is retained as a candidate block at coverage unknown. OCC found no evidence supporting lhr, registry, benefits, workflow, products or facility at the scope those blocks require.",
+        "licensing": "proprietary  https://www.opicalc.com/terms OpiCalc public website and hosted HMS service; customer organisation agreements may differ 2026-12-20 No OSI-approved source licence or public OpiCalc HMS source repository was found on 2026-12-20. The product is classified as proprietary and is not counted as verified open source. The public OpiCalc terms are effective 1 February 2026 and state that they do not apply to users inside a customer organisation with an executed service agreement. Customer-specific terms were not available for review. The public HMS page says all features are free for now and that no payment is connected. That does not grant an open-source licence or establish future pricing. Public source visibility, if added later, would be recorded separately from licensing. Repository availability alone would not change the proprietary classification.",
+        "kind": "application",
+        "sources": "https://www.opicalc.com/hms/ project-homepage https://www.opicalc.com/terms licence-evidence",
+        "capabilities": "Patient registration, triage and visits: The public HMS page lists patient registration, appointments, triage, and outpatient and inpatient workflows. Clinical records and orders: The public HMS page lists patient history, clinical encounters, and laboratory and radiology workspaces and orders. Pharmacy and diagnostics: The public HMS page lists pharmacy dispensing and inventory, laboratory and radiology, pathology, blood bank and microbiology modules. Billing and facility operations: The public HMS page lists billing and finance, wards and admissions, stock, staff and facility operations.",
+        "status": "pending",
+        "blocks": "Configurable clinical workspaces",
+        "id": "opicalc-hms",
+        "record_id": "software:opicalc-hms"
+      },
+      "status": "pending",
+      "health": {
+        "score": null,
+        "band": "unknown",
+        "checked_at": "2026-12-20",
+        "reason": "no-public-repository"
+      }
+    },
+    {
       "id": "software:prozorro-sale",
       "key": "prozorro-sale",
       "collection": "software",
@@ -18638,6 +18754,12 @@
     },
     {
       "from": "blocks:workspace",
+      "to": "software:opicalc-hms",
+      "type": "block.has_software",
+      "basis": "explicit"
+    },
+    {
+      "from": "blocks:workspace",
       "to": "research:burden-of-treatment-theory",
       "type": "block.researched_by",
       "basis": "explicit"
@@ -18865,6 +18987,12 @@
       "basis": "explicit"
     },
     {
+      "from": "capability:billing-and-facility-operations",
+      "to": "software:opicalc-hms",
+      "type": "capability.used_by_software",
+      "basis": "explicit"
+    },
+    {
       "from": "capability:case-based-tracker-data",
       "to": "software:dhis2",
       "type": "capability.used_by_software",
@@ -18885,6 +19013,12 @@
     {
       "from": "capability:claims-processing",
       "to": "software:openimis",
+      "type": "capability.used_by_software",
+      "basis": "explicit"
+    },
+    {
+      "from": "capability:clinical-records-and-orders",
+      "to": "software:opicalc-hms",
       "type": "capability.used_by_software",
       "basis": "explicit"
     },
@@ -19425,6 +19559,18 @@
     {
       "from": "capability:patient-registration-and-visits",
       "to": "software:open-hospital",
+      "type": "capability.used_by_software",
+      "basis": "explicit"
+    },
+    {
+      "from": "capability:patient-registration-triage-and-visits",
+      "to": "software:opicalc-hms",
+      "type": "capability.used_by_software",
+      "basis": "explicit"
+    },
+    {
+      "from": "capability:pharmacy-and-diagnostics",
+      "to": "software:opicalc-hms",
       "type": "capability.used_by_software",
       "basis": "explicit"
     },
@@ -20029,6 +20175,13 @@
     {
       "from": "gaps:G01",
       "to": "software:openmrs",
+      "type": "gap.candidate_software",
+      "basis": "inferred",
+      "source_field": "shared block"
+    },
+    {
+      "from": "gaps:G01",
+      "to": "software:opicalc-hms",
       "type": "gap.candidate_software",
       "basis": "inferred",
       "source_field": "shared block"
@@ -20696,6 +20849,13 @@
     },
     {
       "from": "gaps:G05",
+      "to": "software:opicalc-hms",
+      "type": "gap.candidate_software",
+      "basis": "inferred",
+      "source_field": "shared block"
+    },
+    {
+      "from": "gaps:G05",
       "to": "software:snowstorm",
       "type": "gap.candidate_software",
       "basis": "inferred",
@@ -21044,6 +21204,13 @@
     },
     {
       "from": "gaps:G07",
+      "to": "software:opicalc-hms",
+      "type": "gap.candidate_software",
+      "basis": "inferred",
+      "source_field": "shared block"
+    },
+    {
+      "from": "gaps:G07",
       "to": "software:synthea",
       "type": "gap.candidate_software",
       "basis": "inferred",
@@ -21361,6 +21528,13 @@
     {
       "from": "gaps:G09",
       "to": "software:openmrs",
+      "type": "gap.candidate_software",
+      "basis": "inferred",
+      "source_field": "shared block"
+    },
+    {
+      "from": "gaps:G09",
+      "to": "software:opicalc-hms",
       "type": "gap.candidate_software",
       "basis": "inferred",
       "source_field": "shared block"
@@ -22544,6 +22718,13 @@
     },
     {
       "from": "gaps:G16",
+      "to": "software:opicalc-hms",
+      "type": "gap.candidate_software",
+      "basis": "inferred",
+      "source_field": "shared block"
+    },
+    {
+      "from": "gaps:G16",
       "to": "software:snowstorm",
       "type": "gap.candidate_software",
       "basis": "inferred",
@@ -22818,6 +22999,13 @@
     {
       "from": "gaps:G18",
       "to": "software:openmrs",
+      "type": "gap.candidate_software",
+      "basis": "inferred",
+      "source_field": "shared block"
+    },
+    {
+      "from": "gaps:G18",
+      "to": "software:opicalc-hms",
       "type": "gap.candidate_software",
       "basis": "inferred",
       "source_field": "shared block"
@@ -23104,6 +23292,13 @@
     {
       "from": "gaps:G20",
       "to": "software:openmrs",
+      "type": "gap.candidate_software",
+      "basis": "inferred",
+      "source_field": "shared block"
+    },
+    {
+      "from": "gaps:G20",
+      "to": "software:opicalc-hms",
       "type": "gap.candidate_software",
       "basis": "inferred",
       "source_field": "shared block"
@@ -24326,6 +24521,13 @@
     },
     {
       "from": "gaps:G27",
+      "to": "software:opicalc-hms",
+      "type": "gap.candidate_software",
+      "basis": "inferred",
+      "source_field": "shared block"
+    },
+    {
+      "from": "gaps:G27",
       "to": "governance-questions:delegation-through-lifetime",
       "type": "gap.researched_by_question",
       "basis": "explicit"
@@ -24428,6 +24630,13 @@
     {
       "from": "gaps:G28",
       "to": "software:openmrs",
+      "type": "gap.candidate_software",
+      "basis": "inferred",
+      "source_field": "shared block"
+    },
+    {
+      "from": "gaps:G28",
+      "to": "software:opicalc-hms",
       "type": "gap.candidate_software",
       "basis": "inferred",
       "source_field": "shared block"
@@ -29851,6 +30060,36 @@
     {
       "from": "limitation:openspp:1",
       "to": "software:openspp",
+      "type": "limitation.of_software",
+      "basis": "explicit"
+    },
+    {
+      "from": "limitation:opicalc-hms:1",
+      "to": "software:opicalc-hms",
+      "type": "limitation.of_software",
+      "basis": "explicit"
+    },
+    {
+      "from": "limitation:opicalc-hms:2",
+      "to": "software:opicalc-hms",
+      "type": "limitation.of_software",
+      "basis": "explicit"
+    },
+    {
+      "from": "limitation:opicalc-hms:3",
+      "to": "software:opicalc-hms",
+      "type": "limitation.of_software",
+      "basis": "explicit"
+    },
+    {
+      "from": "limitation:opicalc-hms:4",
+      "to": "software:opicalc-hms",
+      "type": "limitation.of_software",
+      "basis": "explicit"
+    },
+    {
+      "from": "limitation:opicalc-hms:5",
+      "to": "software:opicalc-hms",
       "type": "limitation.of_software",
       "basis": "explicit"
     },
@@ -47456,6 +47695,129 @@
       "from": "software:openspp",
       "to": "language:python",
       "type": "software.uses_language",
+      "basis": "explicit"
+    },
+    {
+      "from": "software:opicalc-hms",
+      "to": "gaps:G01",
+      "type": "software.candidate_for_gap",
+      "basis": "inferred",
+      "source_field": "shared block"
+    },
+    {
+      "from": "software:opicalc-hms",
+      "to": "gaps:G05",
+      "type": "software.candidate_for_gap",
+      "basis": "inferred",
+      "source_field": "shared block"
+    },
+    {
+      "from": "software:opicalc-hms",
+      "to": "gaps:G07",
+      "type": "software.candidate_for_gap",
+      "basis": "inferred",
+      "source_field": "shared block"
+    },
+    {
+      "from": "software:opicalc-hms",
+      "to": "gaps:G09",
+      "type": "software.candidate_for_gap",
+      "basis": "inferred",
+      "source_field": "shared block"
+    },
+    {
+      "from": "software:opicalc-hms",
+      "to": "gaps:G16",
+      "type": "software.candidate_for_gap",
+      "basis": "inferred",
+      "source_field": "shared block"
+    },
+    {
+      "from": "software:opicalc-hms",
+      "to": "gaps:G18",
+      "type": "software.candidate_for_gap",
+      "basis": "inferred",
+      "source_field": "shared block"
+    },
+    {
+      "from": "software:opicalc-hms",
+      "to": "gaps:G20",
+      "type": "software.candidate_for_gap",
+      "basis": "inferred",
+      "source_field": "shared block"
+    },
+    {
+      "from": "software:opicalc-hms",
+      "to": "gaps:G27",
+      "type": "software.candidate_for_gap",
+      "basis": "inferred",
+      "source_field": "shared block"
+    },
+    {
+      "from": "software:opicalc-hms",
+      "to": "gaps:G28",
+      "type": "software.candidate_for_gap",
+      "basis": "inferred",
+      "source_field": "shared block"
+    },
+    {
+      "from": "software:opicalc-hms",
+      "to": "capability:billing-and-facility-operations",
+      "type": "software.has_capability",
+      "basis": "explicit"
+    },
+    {
+      "from": "software:opicalc-hms",
+      "to": "capability:clinical-records-and-orders",
+      "type": "software.has_capability",
+      "basis": "explicit"
+    },
+    {
+      "from": "software:opicalc-hms",
+      "to": "capability:patient-registration-triage-and-visits",
+      "type": "software.has_capability",
+      "basis": "explicit"
+    },
+    {
+      "from": "software:opicalc-hms",
+      "to": "capability:pharmacy-and-diagnostics",
+      "type": "software.has_capability",
+      "basis": "explicit"
+    },
+    {
+      "from": "software:opicalc-hms",
+      "to": "limitation:opicalc-hms:1",
+      "type": "software.has_limitation",
+      "basis": "explicit"
+    },
+    {
+      "from": "software:opicalc-hms",
+      "to": "limitation:opicalc-hms:2",
+      "type": "software.has_limitation",
+      "basis": "explicit"
+    },
+    {
+      "from": "software:opicalc-hms",
+      "to": "limitation:opicalc-hms:3",
+      "type": "software.has_limitation",
+      "basis": "explicit"
+    },
+    {
+      "from": "software:opicalc-hms",
+      "to": "limitation:opicalc-hms:4",
+      "type": "software.has_limitation",
+      "basis": "explicit"
+    },
+    {
+      "from": "software:opicalc-hms",
+      "to": "limitation:opicalc-hms:5",
+      "type": "software.has_limitation",
+      "basis": "explicit"
+    },
+    {
+      "from": "software:opicalc-hms",
+      "to": "blocks:workspace",
+      "type": "software.implements_block",
       "basis": "explicit"
     },
     {

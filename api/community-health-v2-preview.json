@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0",
-  "snapshot": "2026-12-19",
+  "snapshot": "2026-12-20",
   "methodology_version": "2.0-draft",
   "status": "preview-not-scored",
   "note": "Evidence dimensions only. No v2 composite score or ranking is published; legacy scores are unchanged.",
@@ -3753,6 +3753,63 @@
         "total": 13,
         "state": "partial",
         "unmeasured": [
+          "issue_closure_rate",
+          "median_response_hours",
+          "accessibility_assessment"
+        ]
+      }
+    },
+    {
+      "software_id": "opicalc-hms",
+      "name": "OpiCalc HMS",
+      "dimensions": {
+        "activity": {
+          "commits_12m": null,
+          "active_weeks_12m": null,
+          "last_commit": null
+        },
+        "contributors": {
+          "lifetime_reported": null,
+          "active_12m": null,
+          "top_contributor_share": null,
+          "concentration_hhi": null
+        },
+        "responsiveness": {
+          "issue_closure": null,
+          "median_issue_response_hours": null,
+          "issue_response_proportion": null,
+          "pr_review_proportion": null,
+          "median_pr_review_hours": null,
+          "pr_merge_proportion": null
+        },
+        "governance": {
+          "code_of_conduct": null,
+          "security": null,
+          "documentation": null,
+          "accessibility_file": null
+        },
+        "adoption_context": {
+          "stars": null,
+          "forks": null,
+          "github_release_downloads": null
+        }
+      },
+      "technical_coverage": "not-measured",
+      "coverage": {
+        "measured": 0,
+        "total": 13,
+        "state": "not-applicable",
+        "unmeasured": [
+          "contributors",
+          "last_commit",
+          "stars",
+          "forks",
+          "code_of_conduct",
+          "has_security",
+          "has_accessibility",
+          "has_docs",
+          "release_downloads",
+          "releases_12m",
           "issue_closure_rate",
           "median_response_hours",
           "accessibility_assessment"
