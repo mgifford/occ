@@ -1,6 +1,7 @@
 # Wrap-up: OpiCalc HMS pending software record
 
 Date: 2026-12-20. Repository: `mgifford/occ`. Status: merged, deployed and verified live.
+Wrap-up PR: [#167](https://github.com/mgifford/occ/pull/167).
 
 [PR #166](https://github.com/mgifford/occ/pull/166) added the record and was merged as
 `c8713565e10bbfaaa5d587fb9bd8c310aa998006` on 2026-12-20. The
