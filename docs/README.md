@@ -18,6 +18,7 @@ Last reviewed: 2026-12-19. This is the routing guide for the documentation in th
 | MCP contract and operations | [`mcp/`](mcp/) | The shared read-only contract, deployment history and evaluation. Lessons from that work are in [lessons/mcp-contract.md](lessons/mcp-contract.md). |
 | Profiles, procurement and adoption guidance | [`profiles/`](profiles/), [`procurement/`](procurement/), [`adoption/`](adoption/) | Domain guidance, not assurance evidence. |
 | Software method and evidence notes | [`software/`](software/) | Method, limits and dated snapshots for software records. |
+| Included third-party licence texts | [`licenses/`](licenses/) | Upstream licence text for included third-party code; notices and attribution stay in [`THIRD-PARTY-NOTICES.md`](../THIRD-PARTY-NOTICES.md) and [`attribution.md`](attribution.md). |
 
 ## Close-out rule
 

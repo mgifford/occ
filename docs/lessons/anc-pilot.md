@@ -99,6 +99,17 @@ stale checkout, run-specific evidence) and the boundary where the engineering wo
   and the handover's Outstanding section, and do not fill the gap with more unreviewed content.
   "All checks pass" does not move a `proposed` or `candidate` record to reviewed.
 
+## Recording the lesson
+
+- **Write durable lessons in `docs/lessons/` in the same PR as the change** — not only in an issue,
+  an issue comment or a handover. Issues and comments are status and discussion; they are not
+  reviewed with the change and may close.
+- **Cross-project practice goes in the user-level `~/.ai` reflection record.** That record is
+  written from the template and consolidated later; its `lessons.md` is owner-curated and must not
+  be edited by agents.
+- **Point to the lesson; do not copy it into the issue.** An issue or PR can link to the indexed
+  lessons entry for context.
+
 ## Detailed records
 
 - [Requirements provenance and WHO alignment](2026-12.md#requirements-provenance-and-who-alignment-2026-12-19)

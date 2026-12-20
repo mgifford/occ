@@ -84,6 +84,16 @@ python3 -m unittest discover -s tests/evidence -p 'test_*.py'
 
 Visit `http://localhost:8000/`. Stop the server with Ctrl-C. Python 3.10+ is recommended. The generator uses only the standard library. Edit the data and/or source generator, then regenerate and commit all affected files. CI runs the build and fails if any generated HTML, API file or `data/catalogue.json` is stale.
 
+The whole-site page search index in `pagefind/` is generated HTML-derived output. After changing
+any generated page, refresh and commit it too:
+
+```zsh
+python3 tools/build_site_search.py
+```
+
+That step needs Node and `npx`; the ordinary Python build and the hosted site do not. CI also
+checks that the committed bundle matches the pages. See [docs/site-search.md](docs/site-search.md).
+
 The browser accessibility suite is development-only and is not needed to host the site:
 
 ```zsh
@@ -163,6 +173,7 @@ It runs axe-core on every page in closed and expanded states, checks reflow at 3
 - `docs/glossary.md`: First-use definitions, glossary data and exclusions.
 - `docs/anchor-links.md`: Stable heading fragments, permalink behaviour and reduced-motion handling.
 - `docs/knowledge-search.md`: Shared lexical search, controlled vocabulary, typed relationships and static API endpoints.
+- `docs/site-search.md`: Whole-site Pagefind page search, its result grouping, rebuild step, scope and limits.
 - `docs/research/ai-ecosystem-fit.md`: OHS, AI Commons, Calibrate, Isaree and Indigenous AI Commons fit, limits and red lines.
 - `docs/research/`: research notes, including CMS “Kill the Clipboard”, QR/SMART Health Link sharing, the patient-experience evidence base, migration research guidance and clinically led design. `data/research.json`: canonical one-source empirical research records with method, limits and review status. The proposed research agenda, working papers, cited references and methods are in `data/research-programme.json` and `docs/research/`; see `research.html`. `docs/adr/`: architecture decision records. `docs/upstream/`: technical proposals, provenance, corpus map and questions for upstream communities. `docs/roadmap.md`: phased plan with dependencies and acceptance evidence.
 - `404.html`, `sitemap.xml` and `robots.txt`: GitHub Pages error page and discovery files. The 404 page uses absolute production URLs because it is served from arbitrary paths.

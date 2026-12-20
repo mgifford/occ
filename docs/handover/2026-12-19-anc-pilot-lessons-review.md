@@ -83,3 +83,11 @@ The reviewed durable lessons are in [`docs/lessons/anc-pilot.md`](../lessons/anc
 - [EHRbase startup-wait handover](2026-12-19-anc-ehrbase-startup-wait.md)
 - [ADR 0010: requirements provenance](../adr/0010-requirements-provenance.md)
 - [Issue #139](https://github.com/mgifford/occ/issues/139)
+
+## Addendum (same day): lesson placement
+
+A user correction after this PR made the placement rule explicit: durable lessons belong in
+`docs/lessons/` in the same PR, not in issue bodies or issue comments. `docs/lessons/README.md`,
+`AGENTS.md` and `docs/lessons/anc-pilot.md` now say this. The lessons record remains
+`docs/lessons/anc-pilot.md` and the dated sections in `docs/lessons/2026-12.md`; the issue comments
+are status and links only.

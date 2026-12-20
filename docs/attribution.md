@@ -19,11 +19,11 @@ independent.
 |---|---|---|
 | `idea` | OCC learned a concept or evaluation shape and implemented it in OCC's own vocabulary. | Credit the origin, name what was taken, state that no text or code was copied. |
 | `methodology-adapted` | OCC adapted a documented procedure to its own corpus and review rules. | Credit the origin, name the differences, and keep the adaptation reviewable. |
-| `code-reused` | OCC copied code. | Retain the copyright notice, the licence text and the upstream revision; record the files. |
+| `code-reused` | OCC includes third-party code, whether copied or generated into the published site. | Retain the copyright notice, the licence text and the upstream revision; record the files. |
 | `independent` | OCC reached a similar result without using the other project. | Say so plainly, so the comparison is not over read as influence. |
 
-**None of the entries below is `code-reused`.** No third-party source code, schema, test, fixture or
-frontend component was copied into OCC in this work.
+Entries A1–A5 are not `code-reused`. A6 records the generated Pagefind bundle included under its
+MIT licence.
 
 ## Register
 
@@ -83,6 +83,19 @@ OCC's own method: GovStack, openEHR, HL7 FHIR, SNOMED CT, LOINC, WHO, DHIS2, Ope
 registry and the DPI Ecosystem Atlas. Their treatment is governed by
 `docs/software/evidence-exchange.md`, `docs/software/govstack-compliance.md` and the licences recorded
 per software record.
+
+### A6 — Pagefind: whole-site page search
+
+| Field | Value |
+|---|---|
+| Upstream | Pagefind — <https://github.com/Pagefind/pagefind> |
+| Revision | npm `pagefind@1.4.0`; upstream tag `v1.4.0` at `8c3de15a6b5ab603985d98062e748463daf42d65`; npm integrity `sha512-z2kY1mQlL4J8q5EIsQkLzQjilovKzfNVhX8De6oyE6uHpfFtyBaqUpcl/XzJC/4fjD8vBDyh1zolimIcVrCn9g==` |
+| Licence | MIT, Copyright (c) Pagefind. Upstream texts: [`licenses/pagefind-LICENSE.txt`](licenses/pagefind-LICENSE.txt) and [`licenses/pagefind-LICENSE-vscode-ripgrep.txt`](licenses/pagefind-LICENSE-vscode-ripgrep.txt). |
+| Category | `code-reused` (generated inclusion) |
+| What OCC included | The generated Pagefind 1.4.0 search bundle in [`pagefind/`](../pagefind/): JavaScript, WebAssembly, CSS and index fragments. `tools/build_site_search.py` invokes the pinned CLI over generated OCC HTML and [`assets/search-ui.js`](../assets/search-ui.js) calls its browser API. |
+| What OCC did not take | No Pagefind source was forked or hand-edited. Pagefind's own UI assets remain part of the generated bundle, but the OCC search page renders its own result markup with the core search API. |
+| Where it shows in OCC | [`search.html`](../search.html), [`docs/site-search.md`](site-search.md), [`tests/a11y.mjs`](../tests/a11y.mjs), [`THIRD-PARTY-NOTICES.md`](../THIRD-PARTY-NOTICES.md). |
+| Earlier examples reviewed | The maintainer's [ACCESSIBILITY.md](https://mgifford.github.io/ACCESSIBILITY.md/) site and [dpg-dpi-govstack-map](https://mgifford.github.io/dpg-dpi-govstack-map/) use Lunr.js. OCC kept its tested record-search engine and used Pagefind for rendered page text instead; see the reason in `docs/site-search.md`. |
 
 ## Independence and no-endorsement
 

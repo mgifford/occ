@@ -18,5 +18,6 @@ This is the canonical home for durable lessons: what changed our practice, what 
 - Each lesson points to its evidence or the handover that prompted it. Write the practice that should change, not only what happened.
 - A dated handover or wrap-up must include `## Lessons learned` and link here, or state `No new durable lessons.` See [the handover guide](../handover/README.md).
 - Put the lesson and the wrap-up in the same pull request as the change. Do not leave lessons only in a handover or commit message.
+- Do not put durable lessons only in an issue or issue comment. An issue is not reviewed with the change and may close. If an issue needs the context, link to the lessons file.
 - `docs/reviews/` holds point-in-time audits and `docs/assurance/` holds proposed assurance methods. Neither is the durable lessons archive.
 - Earlier records were moved to this folder on 2026-12-18 from `docs/reviews/lessons-learned.md` and `docs/mcp/lessons-learned.md`; all current links use the paths above.
