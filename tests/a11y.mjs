@@ -270,6 +270,11 @@ const siteSearch = { ok: false, errors: [] };
   page.on('pageerror', e => siteSearch.errors.push(`pageerror: ${e.message}`));
   await page.emulateMedia({ colorScheme: 'light' });
   await page.goto(`${BASE}/search.html`, { waitUntil: 'load' });
+  const headerSearch = page.getByRole('navigation', { name: 'Main navigation' })
+    .getByRole('link', { name: 'Search', exact: true });
+  siteSearch.headerSearchVisible = await headerSearch.isVisible();
+  siteSearch.headerSearchHref = await headerSearch.getAttribute('href');
+  siteSearch.headerSearchCurrent = await headerSearch.getAttribute('aria-current');
   await page.fill('#site-query', 'four freedoms');
   await page.click('.search-form button[type=submit]');
   await page.waitForSelector('#page-results:not([hidden])', { timeout: 15000 });
@@ -315,7 +320,9 @@ const siteSearch = { ok: false, errors: [] };
     siteSearch.groupHeadings.join('|') === 'Pages|Knowledge records' &&
     siteSearch.sectionVisible && siteSearch.axeLight.length === 0 && siteSearch.axeDark.length === 0 &&
     siteSearch.overflow320 <= 1 && siteSearch.emptyStatus.includes('No matches') &&
-    siteSearch.emptyHidden && siteSearch.cleared && siteSearch.errors.length === 0;
+    siteSearch.emptyHidden && siteSearch.cleared && siteSearch.headerSearchVisible &&
+    siteSearch.headerSearchHref === 'search.html' && siteSearch.headerSearchCurrent === 'page' &&
+    siteSearch.errors.length === 0;
   report.siteSearch = siteSearch;
   if (!siteSearch.ok) failures += 1;
   console.log(`site search ${siteSearch.ok ? 'ok' : 'FAIL'} · pages ${siteSearch.pageCount} · records ${siteSearch.knowledgeCount} · axe ${siteSearch.axeLight.length}/${siteSearch.axeDark.length} · reflow ${siteSearch.overflow320}px · empty ${siteSearch.emptyHidden} · clear ${siteSearch.cleared}`);

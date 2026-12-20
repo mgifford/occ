@@ -22,6 +22,10 @@ Search runs in the browser against static files on the same site. It calls no ex
 service or model, sets no analytics and makes no network request outside the site. The query is
 stored in the page URL's `q` parameter so a search can be bookmarked or shared.
 
+**Search is linked from the shared primary header navigation on every generated page.** On
+`search.html` the link has `aria-current="page"`. The footer keeps its "Search the site" link as a
+secondary entry point.
+
 ## Query behaviour
 
 - Plain words search both indexes. Pagefind applies its own matching and ranking to Pages.
