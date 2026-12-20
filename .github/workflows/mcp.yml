@@ -23,6 +23,8 @@ jobs:
             echo "::error::Generated files are stale. Run python3 tools/build.py and commit the result."
             exit 1
           fi
+      - name: Check generated site and Pagefind source manifest
+        run: python3 tools/check.py
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'

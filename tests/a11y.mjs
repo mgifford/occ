@@ -262,6 +262,67 @@ const discovery = { ok: false, errors: [] };
   await page.close();
 }
 
+// Whole-site search: Pagefind page/section results are grouped with the existing
+// structured knowledge search. Check the populated state, not only the empty page.
+const siteSearch = { ok: false, errors: [] };
+{
+  const page = await context.newPage();
+  page.on('pageerror', e => siteSearch.errors.push(`pageerror: ${e.message}`));
+  await page.emulateMedia({ colorScheme: 'light' });
+  await page.goto(`${BASE}/search.html`, { waitUntil: 'load' });
+  await page.fill('#site-query', 'four freedoms');
+  await page.click('.search-form button[type=submit]');
+  await page.waitForSelector('#page-results:not([hidden])', { timeout: 15000 });
+
+  siteSearch.url = page.url();
+  siteSearch.status = (await page.locator('#search-status').textContent()) || '';
+  siteSearch.pageCount = await page.locator('#page-results-list > li').count();
+  siteSearch.knowledgeCount = await page.locator('#knowledge-results-list > li').count();
+  siteSearch.firstTitle = (await page.locator('#page-results-list h3 a').first().textContent()) || '';
+  siteSearch.firstPath = await page.locator('#page-results-list h3 a').first()
+    .evaluate(a => new URL(a.href).pathname);
+  siteSearch.sectionHrefs = await page.locator('#page-results-list .search-subresults a')
+    .evaluateAll(as => as.map(a => a.getAttribute('href')));
+  siteSearch.groupHeadings = await page.locator('#search-results h2').allTextContents();
+
+  await page.locator('#page-results-list details summary').first().click();
+  siteSearch.sectionVisible = await page.locator('#page-results-list details a').first().isVisible();
+  await page.$$eval('details', ds => ds.forEach(d => { d.open = true; }));
+  siteSearch.axeLight = (await axeScan(page)).violations.map(v => v.id);
+  await page.emulateMedia({ colorScheme: 'dark' });
+  siteSearch.axeDark = (await axeScan(page)).violations.map(v => v.id);
+  await page.emulateMedia({ colorScheme: 'light' });
+
+  await page.setViewportSize({ width: 320, height: 800 });
+  await page.waitForTimeout(100);
+  siteSearch.overflow320 = await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);
+  await page.setViewportSize({ width: 1280, height: 900 });
+
+  await page.fill('#site-query', 'zzzzunlikely');
+  await page.click('.search-form button[type=submit]');
+  await page.waitForFunction(() => document.querySelector('#search-status')?.textContent?.startsWith('No matches'), null, { timeout: 15000 });
+  siteSearch.emptyStatus = (await page.locator('#search-status').textContent()) || '';
+  siteSearch.emptyHidden = await page.locator('#page-results').isHidden() && await page.locator('#knowledge-results').isHidden();
+  await page.fill('#site-query', '');
+  await page.waitForFunction(() => document.querySelector('#search-status')?.textContent === 'Enter a query to search.');
+  siteSearch.cleared = !new URL(page.url()).searchParams.has('q');
+
+  siteSearch.ok = siteSearch.url.includes('q=four+freedoms') &&
+    siteSearch.status.includes('page results') && siteSearch.status.includes('knowledge records') &&
+    siteSearch.pageCount >= 1 && siteSearch.knowledgeCount >= 1 &&
+    siteSearch.firstTitle.includes('Care first. Choice always.') && siteSearch.firstPath === '/' &&
+    siteSearch.sectionHrefs.some(href => href?.endsWith('#freedom-for-the-person')) &&
+    siteSearch.groupHeadings.join('|') === 'Pages|Knowledge records' &&
+    siteSearch.sectionVisible && siteSearch.axeLight.length === 0 && siteSearch.axeDark.length === 0 &&
+    siteSearch.overflow320 <= 1 && siteSearch.emptyStatus.includes('No matches') &&
+    siteSearch.emptyHidden && siteSearch.cleared && siteSearch.errors.length === 0;
+  report.siteSearch = siteSearch;
+  if (!siteSearch.ok) failures += 1;
+  console.log(`site search ${siteSearch.ok ? 'ok' : 'FAIL'} · pages ${siteSearch.pageCount} · records ${siteSearch.knowledgeCount} · axe ${siteSearch.axeLight.length}/${siteSearch.axeDark.length} · reflow ${siteSearch.overflow320}px · empty ${siteSearch.emptyHidden} · clear ${siteSearch.cleared}`);
+  for (const e of siteSearch.errors) console.log(`   ${e}`);
+  await page.close();
+}
+
 await browser.close();
 fs.writeFileSync(path.join(OUT, 'a11y.json'), JSON.stringify(report, null, 2));
 console.log(`\n${PAGES.length} pages · ${failures} with failures · axe-core ${report.axe} · details written to tests/results/a11y.json`);

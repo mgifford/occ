@@ -112,6 +112,7 @@ JSON:
 - [Glossary method](docs/glossary.md): How first-use expansions, skips and alternative senses work.
 - [Heading anchors](docs/anchor-links.md): Stable section fragments and accessible permalinks.
 - [Knowledge search, relationships and API](docs/knowledge-search.md): Shared lexical search, controlled vocabulary, typed graph and static API.
+- [Site search](search.html): Whole-page and section search (Pagefind) plus the structured knowledge-record search. [Site search method](docs/site-search.md) records the rebuild step, ordering and limits.
 - [OCC MCP server](workers/occ-mcp/README.md): Read-only Cloudflare Worker (Streamable HTTP) over the public JSON; deploy and Inspector instructions.
 - [Evidence fixture matrix](docs/reviews/fixture-matrix.md): HTTP, pagination, retention, sampling, Atlas and published-contract test coverage.
 - [Atlas evidence exchange](docs/software/evidence-exchange.md): Import schema, canonical identity and conservative merge rules for shared repository observations.

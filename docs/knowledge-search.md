@@ -2,6 +2,10 @@
 
 Status: implemented 2026-12-05. Lexical and deterministic; not clinical validation.
 
+This page covers the structured knowledge-record search shared with the MCP Worker and API.
+The site also searches rendered page text with Pagefind; see [site-search.md](site-search.md) for
+the separate page index and how `search.html` shows the two result groups together.
+
 ## Confirmed baseline failure
 
 The previous MCP `search` lowercased the whole query and used one substring test over
@@ -45,8 +49,9 @@ python3 -m http.server 8199
 # http://127.0.0.1:8199/search.html
 ```
 
-The page loads `api/search-index.json`; no server-side process is required. You can also query the
-deployed Worker directly:
+`search.html` loads `api/search-index.json` for the knowledge-record group (and the Pagefind page
+index for the Pages group); no server-side process is required. You can also query the deployed
+Worker directly:
 
 ```zsh
 curl -G 'https://occ-mcp.mike-gifford.workers.dev/api/search' \
