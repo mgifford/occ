@@ -1,15 +1,20 @@
 # Content design workstream
 
-Status: **Phase 0.1 preparation for review**, 2026-12-20. This is not a redesign brief,
-an approved information architecture or authorisation for Phase 1.
+Status: **Phase 0.1 complete; Phase 1A/1B draft for review**, 2026-12-20. The
+maintainer has authorised this bounded Phase 1A/1B content-design change. It is
+not a site-wide redesign, navigation restructure or authorisation for Phase 1C.
 
 This folder is the durable home for the Open Care Commons content-design workstream.
 It records what the public site contains now, what must be preserved, what users appear
 to need, and the questions that need human decisions before any restructuring begins.
 
-The [Phase 0.1 handover](../handover/2026-12-20-content-design-phase-0-1.md) is the
-current point-in-time summary; the [Phase 0 handover](../handover/2026-12-19-content-design-phase-0.md)
-remains the earlier record. The [documentation map](../README.md) links here.
+The [Phase 1A/1B handover](../handover/2026-12-20-content-design-phase-1a-1b.md) is
+the current point-in-time summary and the
+[Phase 1A/1B report](phase-1a-1b/README.md) holds the proposed changes,
+usability evidence, walkthrough and review materials. The
+[Phase 0.1 handover](../handover/2026-12-20-content-design-phase-0-1.md) and
+[Phase 0 handover](../handover/2026-12-19-content-design-phase-0.md) remain the
+earlier records. The [documentation map](../README.md) links here.
 
 ## Read in this order
 
@@ -26,6 +31,7 @@ remains the earlier record. The [documentation map](../README.md) links here.
 | [Modernization workstream](modernization-workstream.md) | Existing material for incremental, Strangler Fig-informed adoption and the case studies still to research. |
 | [Implementation roadmap](implementation-roadmap.md) | A prioritized, review-gated sequence for later phases. No item is authorised merely by appearing there. |
 | [Confirmed corrections](confirmed-corrections.md) | The small factual corrections made separately from the baseline, with their source evidence. |
+| [Phase 1A/1B report](phase-1a-1b/README.md) | The proposed home-page introduction and existing-institution adoption route, with before/after usability, search findings, screenshots and the pending review register. |
 
 ## Scope and guardrails
 
@@ -130,6 +136,8 @@ They are not a mandate to rewrite the site now.
 
 ## Stop point
 
-Phase 0.1 ends with this reviewable change set. The next phase must be selected
-after the baseline, the initial main-branch comparison and the remaining open
-questions are reviewed. Do not merge or deploy without the maintainer's approval.
+Phase 1A/1B stops at the bounded changes recorded in its
+[report](phase-1a-1b/README.md). Its preservation gate has unresolved review
+items and the active baseline has not been promoted. Phase 1C, navigation,
+search redesign and broader consolidation remain out of scope until a later
+maintainer decision. Do not merge or deploy without the maintainer's approval.
