@@ -23,13 +23,8 @@ jobs:
             echo "::error::Generated files are stale. Run python3 tools/build.py and commit the result."
             exit 1
           fi
-      - name: Verify the Pagefind site-search index
-        run: |
-          python3 tools/build_site_search.py
-          if ! git diff --exit-code -- pagefind; then
-            echo "::error::Pagefind site-search index is stale. Run python3 tools/build_site_search.py and commit pagefind/."
-            exit 1
-          fi
+      - name: Check generated site and Pagefind source manifest
+        run: python3 tools/check.py
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'

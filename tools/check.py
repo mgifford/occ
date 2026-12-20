@@ -2,7 +2,7 @@
 from pathlib import Path
 from html.parser import HTMLParser
 from urllib.parse import urlsplit, unquote
-import json, re
+import hashlib, json, re
 ROOT = Path(__file__).resolve().parents[1]
 class Check(HTMLParser):
     def __init__(self):
@@ -175,5 +175,13 @@ assert (ROOT/'pagefind/pagefind.js').exists()
 _indexable=sum(1 for p in pages if 'data-pagefind-body' in p.read_text())
 assert _pagefind_entry['languages']['en']['page_count']==_indexable, (
     _pagefind_entry['languages']['en']['page_count'], _indexable)
+_manifest=json.loads((ROOT/'pagefind/source-manifest.json').read_text())
+_manifest_files=_manifest.get('files', {})
+assert _manifest.get('pagefind_version')=='1.4.0'
+assert set(_manifest_files)=={p.relative_to(ROOT).as_posix() for p in pages if 'data-pagefind-body' in p.read_text()}, (
+    'Pagefind source manifest must list exactly the indexable generated pages')
+for _rel,_digest in _manifest_files.items():
+    assert hashlib.sha256((ROOT/_rel).read_bytes()).hexdigest()==_digest, (
+        _rel, 'Pagefind source manifest is stale; run python3 tools/build_site_search.py')
 
 print(f'{len(pages)} pages checked; {len(ids)} unique capabilities; {len(gaps["items"])} linked gaps; {len(art)} illustrations in {len(used_list)} placements; {len(svg_assets)} SVG assets themed; {_indexable} Pagefind pages indexed. All local targets resolve.')

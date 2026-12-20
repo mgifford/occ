@@ -3,9 +3,12 @@
 
 Run this after tools/build.py. It needs Node/npx but is not part of the
 standard-library build: the committed pagefind/ bundle is what GitHub Pages
-serves. The Pagefind CLI version is pinned so a rebuild is reproducible.
+serves. The Pagefind CLI version is pinned for predictable rebuilds; its
+compiled output can differ by platform, which is why source-manifest.json
+records the hashes of the indexed HTML instead.
 """
 from pathlib import Path
+import hashlib
 import json
 import shutil
 import subprocess
@@ -44,7 +47,21 @@ def main():
     if not pages:
         print('Pagefind indexed no English pages. Run tools/build.py first.', file=sys.stderr)
         return 1
-    print(f'Pagefind {PAGEFIND_VERSION}: indexed {pages} pages into pagefind/.')
+    manifest = {}
+    for html_file in sorted([*ROOT.glob('*.html'), *(ROOT / 'journeys').glob('*.html')]):
+        rendered = html_file.read_text()
+        if 'data-pagefind-body' not in rendered:
+            continue
+        manifest[html_file.relative_to(ROOT).as_posix()] = hashlib.sha256(rendered.encode('utf-8')).hexdigest()
+    if len(manifest) != pages:
+        print(f'Pagefind indexed {pages} pages but {len(manifest)} carry data-pagefind-body.', file=sys.stderr)
+        return 1
+    (OUTPUT / 'source-manifest.json').write_text(json.dumps({
+        'pagefind_version': PAGEFIND_VERSION,
+        'algorithm': 'sha256',
+        'files': manifest,
+    }, indent=2, sort_keys=True) + '\n')
+    print(f'Pagefind {PAGEFIND_VERSION}: indexed {pages} pages into pagefind/; wrote {len(manifest)} source hashes.')
     return 0
 
 

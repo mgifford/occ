@@ -50,8 +50,16 @@ output directory, then runs the pinned CLI:
 npx --yes pagefind@1.4.0 --site . --output-subdir pagefind --force-language en --quiet
 ```
 
-Commit the regenerated `pagefind/` directory. `.github/workflows/mcp.yml` and
-`.github/workflows/pages.yml` rebuild it and fail if the committed bundle differs.
+The script also writes `pagefind/source-manifest.json`, the SHA-256 of every generated HTML page
+that carries `data-pagefind-body`. Commit the regenerated directory. `tools/check.py` compares the
+manifest with the current generated HTML and fails when the page index was not rebuilt after a
+content change.
+
+Pagefind's compiled output is not byte-identical across operating systems: the same HTML produced
+different WebAssembly and index-chunk hashes on macOS and Linux in CI on 2026-12-19. CI therefore
+checks the platform-neutral source manifest plus the browser search behaviour, not a byte diff of
+the bundle. Rebuild the whole bundle on one machine; do not mix files from different
+generations or platforms.
 
 ## How the index is scoped
 
