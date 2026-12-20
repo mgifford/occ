@@ -1,7 +1,7 @@
 # Handover: header navigation link for site search
 
 Date: 2026-12-20. Scope: discoverability of the merged whole-site search. Status: unmerged
-on branch `feat/search-navigation`. PR: pending.
+on branch `feat/search-navigation`. PR: [#164](https://github.com/mgifford/occ/pull/164).
 
 ## What changed
 
