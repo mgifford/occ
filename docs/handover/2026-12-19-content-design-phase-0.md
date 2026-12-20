@@ -118,10 +118,14 @@ existing local environment that has it (`local/venv/bin/python`).
 | `node tests/mcp/parity_test.mjs` | Passed: 22 tools, 20 resources, 56 tool calls, 8 check groups; local stdio and Worker responses identical. |
 | `node workers/occ-mcp/test.mjs` | Passed: 22 tools, technical/search/related/API checks. |
 
-The local server was already running on port 8137 for the browser suites. No MCP
-Worker deployment, GitHub Actions workflow, merge or public-site deployment was
-triggered. Reading the existing Pages run and live `api/summary.json` was read-only
-and is recorded in [baseline.md](../content-design/baseline.md#deployment-and-snapshot-identity).
+The local server was already running on port 8137 for the browser suites. Local
+verification did not dispatch remote workflows. Opening draft PR #160 triggered the
+normal pull-request CI: Accessibility tests, the test checks and the existing
+Deploy Worker workflow. That workflow uploaded a preview Worker version (version
+`62d2f4e5-4235-44ec-a7aa-3e2d6fef51ec`); it did not deploy to production. No merge
+or public-site deployment occurred. Reading the existing Pages run and live
+`api/summary.json` was read-only and is recorded in
+[baseline.md](../content-design/baseline.md#deployment-and-snapshot-identity).
 
 ## Outstanding
 
