@@ -41,9 +41,10 @@ The canonical content remains the existing data, source generator and templates:
   API output. Do not hand-edit generated HTML.
 - `api/knowledge.json`, `api/search-index.json` and `api/related.json` are derived
   views. A derived view never becomes a second content database.
-- The [approved preservation baseline](preservation-baseline.json) is a historical
-  snapshot. It is not an editable catalogue and normal inventory regeneration does
-  not rewrite it.
+- The [active preservation baseline](preservation-baseline.json)
+  (`occ-preservation-2026-12-20`) is the approved comparison target. The earlier
+  Phase 0 snapshot is retained under `preservation-baselines/`. Neither is an
+  editable catalogue, and normal inventory regeneration does not rewrite them.
 - The [preservation observation](preservation-observation.json) and
   [comparison](preservation-comparison.json) are current derived views. Their hashes
   cover content, not Git commit identity.
@@ -54,8 +55,8 @@ From the repository root:
 
 ```zsh
 python3 tools/build.py
-python3 tools/content_inventory.py
 python3 tools/build_site_search.py
+python3 tools/content_inventory.py
 python3 tools/check.py
 python3 tools/validate_catalogue.py
 python3 tools/validate_schemas.py

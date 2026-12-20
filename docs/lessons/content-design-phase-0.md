@@ -73,3 +73,26 @@ Recorded: 2026-12-20. The detailed record is the
    fail in a copy or temporary fixture, not in the real site. Also test additions,
    formatting-only changes and documented corrections so the safeguard does not
    become a ban on maintenance.
+
+## Phase 0.1 follow-up lessons: routine maintenance
+
+Recorded: 2026-12-20 after the Phase 0.1 review.
+
+1. **A baseline that never advances stops protecting accumulated work.** Keep the
+   historical snapshot, but promote a reviewed current observation through the
+   explicit approval workflow when accepted changes become the new normal.
+   Otherwise content added after the old snapshot can later be removed without
+   showing as a loss.
+2. **Protect volatile destinations without freezing volatile content.** An MCP
+   resource ID and destination path are contractual; a monthly software-health
+   snapshot is not. Compare stable resource contents, but let declared volatile
+   snapshot bytes refresh without failing the preservation gate.
+3. **Every scheduled rebuild must rebuild the derived artefacts its checks
+   require.** When Pagefind is part of `tools/check.py`, the snapshot workflow
+   must run `build_site_search.py` after `build.py`, then refresh the preservation
+   observation/comparison, before checking. The workflow should include the
+   comparison in review, never approve it.
+4. **A compatibility anchor needs a real public target.** Keeping a link to a
+   removed ID in a report is not enough. Restore the public element (here
+   `search.html#knowledge-query`) so the deep link resolves, even if the old
+   control itself is gone.

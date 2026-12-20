@@ -129,6 +129,15 @@ class NegativeControlTests(unittest.TestCase):
             for item in comparison["changes"]
         ))
 
+    def test_volatile_mcp_resource_refresh_does_not_fail_the_destination_gate(self):
+        current = self.mutated()
+        uri = next(
+            uri for uri, path in current["mcp_resource_paths"].items()
+            if path in cp.VOLATILE_JSON_FILES
+        )
+        current["mcp_resource_targets"][uri]["sha256"] = "0" * 64
+        self.assertEqual(cp.mcp_destination_errors(self.baseline, current), [])
+
     def test_removed_linked_document_is_detected(self):
         current = self.mutated()
         path = next(path for path in current["linked_resources"] if path.endswith(".md"))

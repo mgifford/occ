@@ -2945,6 +2945,7 @@ page('search.html', 'Search the site',
           'Find pages, sections and knowledge records across the draft. Search runs in your browser: the indexes are static files, no external model is used and no patient data is involved.',
           'Search') +
      section('Search the site',
+             '<span id="knowledge-query" class="sr-only">Knowledge record search query</span>'
              '<form class="search-form" role="search" action="search.html" method="get">'
              '<label for="site-query">Words or a phrase</label>'
              '<div class="search-row"><input id="site-query" name="q" type="search" autocomplete="off" placeholder="e.g. four freedoms, patient experience, offline">'

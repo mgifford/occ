@@ -14,8 +14,8 @@
     "top_level_html_pages": 18,
     "top_level_indexable_html_pages": 17,
     "journey_detail_pages": 14,
-    "top_level_main_content_words": 137590,
-    "all_sitemap_main_content_words": 146038,
+    "top_level_main_content_words": 137594,
+    "all_sitemap_main_content_words": 146042,
     "software_main_content_words": 47624,
     "knowledge_documents": 432,
     "knowledge_relationships": 5384,
@@ -2724,8 +2724,8 @@
         "Knowledge records"
       ],
       "headings_h2_count": 3,
-      "main_content_words": 124,
-      "main_content_words_excluding_details": 124,
+      "main_content_words": 128,
+      "main_content_words_excluding_details": 128,
       "details_content_words": 0,
       "content_type": "directory",
       "audiences": [
@@ -2751,6 +2751,7 @@
         "community.html"
       ],
       "anchors": [
+        "knowledge-query",
         "knowledge-results",
         "knowledge-results-heading",
         "knowledge-results-list",

@@ -4,7 +4,10 @@ Captured: **2026-12-19** (America/Toronto); updated for the merged-main observat
 on **2026-12-20**.
 Base commit: **`7dce0ce0c691e1ae302b3128c9180cc3263d55e8`**.
 Work branch: **`content-design/phase-0`**.
-Current main merged into the branch: **`42f3395`** (after PR #161 and PR #164).
+Current main merged into the branch: through **`1c4c73e`** (after PR #161, PR #164
+and the docs-only PR #165).
+Active approved baseline: **`occ-preservation-2026-12-20`**, superseding the
+archived Phase 0 baseline `occ-preservation-2026-12-19`.
 
 The count and measurement baseline was taken on this branch's working tree, after
 the small confirmed corrections listed in [confirmed-corrections.md](confirmed-corrections.md).
@@ -145,11 +148,12 @@ The full definition is in `counting_method` in the inventory JSON.
 | Details/disclosure text included above | Not stated | **17,862 words in `software.html`**; per-page values are in the inventory |
 
 On 2026-12-20 the branch was merged with current main (including the whole-site
-search change in PR #161). The current observation then records **137,590** words
-on the 17 top-level pages, **146,038** words across the 31 indexable pages and 124
-words on `search.html` (previously 110). The approved baseline word measure stays at
-the historical values above; that small change is part of the documented
-baseline-to-main comparison in
+search change in PR #161). The historical Phase 0 table above stays at its
+original values. The current observation records **137,594** words on the 17
+top-level pages, **146,042** words across the 31 indexable pages and 128 words on
+`search.html` (previously 110, including the restored compatibility target). The
+current active baseline is `occ-preservation-2026-12-20`; the original Phase 0
+baseline remains archived. The initial comparison is recorded in
 [content-preservation.md](content-preservation.md#initial-comparison-with-current-main).
 
 The historical figures are observations supplied in the Phase 0 brief, not a stored

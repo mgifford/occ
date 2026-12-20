@@ -1451,6 +1451,37 @@ def review_gate(comparison: dict, decisions: list[dict] | None) -> dict:
     }
 
 
+def mcp_destination_errors(baseline: dict, current: dict) -> list[str]:
+    """Protect MCP destinations without freezing volatile snapshot contents.
+
+    The resource identifier and destination path are contractual. A content
+    hash is protected for ordinary content files, but not for declared volatile
+    snapshot files (for example software-health data refreshed monthly).
+    """
+    errors = []
+    before_ids = set(baseline.get("mcp_resources") or [])
+    after_ids = set(current.get("mcp_resources") or [])
+    for uri in sorted(before_ids - after_ids):
+        errors.append(f"{uri}: resource identifier removed")
+    before_paths = baseline.get("mcp_resource_paths") or {}
+    after_paths = current.get("mcp_resource_paths") or {}
+    for uri in sorted(set(before_paths) | set(after_paths)):
+        if before_paths.get(uri) != after_paths.get(uri):
+            errors.append(
+                f"{uri}: destination changed from {before_paths.get(uri)!r} "
+                f"to {after_paths.get(uri)!r}"
+            )
+    before_targets = baseline.get("mcp_resource_targets") or {}
+    after_targets = current.get("mcp_resource_targets") or {}
+    for uri in sorted(set(before_targets) & set(after_targets)):
+        path = before_targets[uri].get("path")
+        before_hash = before_targets[uri].get("sha256")
+        after_hash = after_targets[uri].get("sha256")
+        if path not in VOLATILE_JSON_FILES and before_hash != after_hash:
+            errors.append(f"{uri}: destination content changed for {path}")
+    return errors
+
+
 def validate_no_unreviewed_changes(comparison: dict, decisions: list[dict] | None = None) -> bool:
     return not review_gate(comparison, decisions)["review_required"]
 

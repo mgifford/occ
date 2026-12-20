@@ -30,10 +30,9 @@ class ContentPreservationTests(unittest.TestCase):
     def test_approved_baseline_has_a_valid_identity_and_digest(self):
         self.assertEqual(cp.validate_base_identity(self.baseline), [])
         self.assertEqual(self.baseline.get("artifact"), "baseline")
-        self.assertEqual(
-            self.baseline.get("baseline_id"),
-            "occ-preservation-2026-12-19",
-        )
+        # The active baseline can be promoted after explicit review. Do not pin
+        # the test to one historical baseline identifier.
+        self.assertTrue(self.baseline.get("baseline_id"))
         self.assertTrue(self.baseline.get("approved_on"))
         self.assertTrue(self.baseline.get("approved_by"))
         self.assertTrue(self.baseline.get("approval_basis"))
@@ -72,13 +71,31 @@ class ContentPreservationTests(unittest.TestCase):
 
     def test_mcp_resource_destinations_are_protected(self):
         self.assertEqual(
-            self.baseline.get("mcp_resource_paths"),
-            self.current.get("mcp_resource_paths"),
+            cp.mcp_destination_errors(self.baseline, self.current),
+            [],
         )
-        self.assertEqual(
-            self.baseline.get("mcp_resource_targets"),
-            self.current.get("mcp_resource_targets"),
+
+    def test_historical_search_fragment_has_a_compatible_target(self):
+        self.assertIn(
+            "knowledge-query",
+            self.current["fragment_targets_by_page"].get("search.html", []),
         )
+
+    def test_monthly_snapshot_workflow_rebuilds_search_and_preservation(self):
+        workflow = (ROOT / ".github" / "workflows" / "snapshot.yml").read_text(
+            encoding="utf-8"
+        )
+        self.assertIn("actions/setup-node@v4", workflow)
+        commands = [
+            "python3 tools/build.py",
+            "python3 tools/build_site_search.py",
+            "python3 tools/content_inventory.py",
+            "python3 tools/check.py",
+        ]
+        positions = [workflow.index(command) for command in commands]
+        self.assertEqual(positions, sorted(positions))
+        self.assertIn("preservation-comparison.md", workflow)
+        self.assertIn("does not approve substantive changes", workflow)
 
     def test_source_references_and_licensing_are_in_the_observation(self):
         self.assertIn("fields.offline_limitations",
