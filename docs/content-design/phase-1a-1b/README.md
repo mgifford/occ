@@ -1,6 +1,7 @@
 # Phase 1A/1B: a clearer entrance to Open Care Commons
 
-Status: **draft for maintainer review**, 2026-12-20. Branch:
+Status: **draft for maintainer review**, 2026-12-20. Draft PR:
+[#168](https://github.com/mgifford/occ/pull/168). Branch:
 `content-design/phase-1a-1b`. Starting main: `3bfa8a8`
 (`Merge pull request #160 from mgifford/content-design/phase-0`). The branch was
 also merged with the later docs-only main update `8f72e52` (PR #167); that did

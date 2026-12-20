@@ -6,6 +6,7 @@ merged with the docs-only main update `8f72e52` before push). Scope:
 the approved home-page introduction (1A) and existing-institution adoption
 pathway (1B). No navigation, search, catalogue or broader information
 architecture redesign is included.
+PR: [#168](https://github.com/mgifford/occ/pull/168), draft.
 
 ## What changed
 
