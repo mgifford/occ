@@ -3,8 +3,9 @@
 Captured: **2026-12-20**. This is a lightweight diagnostic, not a WCAG conformance
 test, assistive-technology review, readability test or substitute for user research.
 The raw measurements are in [usability-baseline.json](usability-baseline.json).
-The measurements were refreshed after merging current main (`e5cd3db`, the
-whole-site search change) and supersede the 2026-12-19 draft values.
+The measurements were refreshed after merging current main through `42f3395`
+(whole-site search and the subsequent header Search link) and supersede the
+2026-12-19 draft values.
 
 ## Method
 
@@ -85,9 +86,9 @@ that a control is inaccessible or that a page is nonconforming.
 
 ## Layout measurements
 
-The six pages share the same header and primary navigation. There are **14 primary
-navigation items** at every width. The navigation wraps to more than one row at every
-tested width:
+The six pages share the same header and primary navigation. There are **15 primary
+navigation items** at every width (the extra item is the header Search link added
+on main). The navigation wraps to more than one row at every tested width:
 
 | Viewport | Header height | Navigation rows | Horizontal overflow |
 | --- | ---: | ---: | ---: |

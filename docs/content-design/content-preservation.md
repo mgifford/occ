@@ -145,11 +145,12 @@ baseline, use the separate approval workflow after review.
 ## Initial comparison with current main
 
 The retained baseline was captured on 2026-12-19 before current main received two
-later commits. The branch was then merged with `origin/main`
-`e5cd3dbb1963adf16ba40215d91b8c46956e4ce5` (PR #161, the merged whole-site
-Pagefind search) and `0a5751b` (the documentation-close-out note). The first
-reported comparison is therefore explicitly **baseline → current main**, and its
-14 review items are all accepted by the `main-site-search-pr-161` decision.
+later search changes: PR #161 (whole-site Pagefind search, `e5cd3db`) and PR #164
+(header Search link, `42f3395`), plus the documentation-close-out commit
+`0a5751b`. The branch is merged with current main through `42f3395`. The first
+reported content comparison is therefore explicitly **baseline → current main**,
+and its 14 review items are all accepted by the `main-site-search-pr-161`
+decision.
 
 The initial comparison has 17 additions, 6 removals, 8 modifications and 0
 relocations. The changes are limited to the already-merged search work: the
@@ -159,6 +160,13 @@ loss of evidence or other content. The exact changes are in
 [`preservation-comparison.md`](preservation-comparison.md) and the digest-bound
 decision above. This is an acknowledgement of a known upstream change, not a
 claim that every future change is approved.
+
+PR #164 adds the Search link to the shared header outside `<main>`. Because the
+preservation observation is scoped to the substantive main content and declared
+resources, it does not change the observation digest or the content comparison.
+The separate `main-header-search-navigation-pr-164` decision records that already
+merged header-navigation change explicitly; it is not treated as a main-content
+change.
 
 ## Redirect declarations
 

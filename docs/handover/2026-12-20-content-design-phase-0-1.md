@@ -68,11 +68,10 @@ no second content database.
 
 ### Explicit comparison with current main
 
-The branch merges current main through
-`e5cd3dbb1963adf16ba40215d91b8c46956e4ce5` (PR #161, whole-site Pagefind search)
-and `0a5751b` (the documentation close-out). The first comparison is therefore
-**approved Phase 0 baseline → current main**, not a comparison with a rewritten
-baseline.
+The branch merges current main through `42f3395` after PR #161 (whole-site
+Pagefind search, `e5cd3db`), the documentation close-out `0a5751b`, and PR #164
+(the header Search link). The first comparison is therefore **approved Phase 0
+baseline → current main**, not a comparison with a rewritten baseline.
 
 It reports 17 additions, 6 removals, 8 modifications and 0 relocations. The 14
 review items are confined to the already-merged search work: old search-page copy
@@ -83,7 +82,10 @@ are recorded in [preservation-comparison.md](../content-design/preservation-comp
 the decision `main-site-search-pr-161` in
 [preservation-review-decisions.json](../content-design/preservation-review-decisions.json)
 accepts those exact digests and records PR #161 as the approval basis. It is not
-a general approval for future changes.
+a general approval for future changes. PR #164 adds a Search link to the shared
+header outside `<main>`; it leaves the observation digest and content comparison
+unchanged and is recorded separately by the
+`main-header-search-navigation-pr-164` decision.
 
 ### Isolated negative controls
 

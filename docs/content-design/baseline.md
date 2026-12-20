@@ -4,7 +4,7 @@ Captured: **2026-12-19** (America/Toronto); updated for the merged-main observat
 on **2026-12-20**.
 Base commit: **`7dce0ce0c691e1ae302b3128c9180cc3263d55e8`**.
 Work branch: **`content-design/phase-0`**.
-Current main merged into the branch: **`e5cd3db`** (via merge commit `5412630`).
+Current main merged into the branch: **`42f3395`** (after PR #161 and PR #164).
 
 The count and measurement baseline was taken on this branch's working tree, after
 the small confirmed corrections listed in [confirmed-corrections.md](confirmed-corrections.md).
