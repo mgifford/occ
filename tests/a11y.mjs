@@ -315,7 +315,7 @@ const siteSearch = { ok: false, errors: [] };
   siteSearch.ok = siteSearch.url.includes('q=four+freedoms') &&
     siteSearch.status.includes('page results') && siteSearch.status.includes('knowledge records') &&
     siteSearch.pageCount >= 1 && siteSearch.knowledgeCount >= 1 &&
-    siteSearch.firstTitle.includes('Care first. Choice always.') && siteSearch.firstPath === '/' &&
+    siteSearch.firstTitle.includes('Better connected care. More choice for everyone.') && siteSearch.firstPath === '/' &&
     siteSearch.sectionHrefs.some(href => href?.endsWith('#freedom-for-the-person')) &&
     siteSearch.groupHeadings.join('|') === 'Pages|Knowledge records' &&
     siteSearch.sectionVisible && siteSearch.axeLight.length === 0 && siteSearch.axeDark.length === 0 &&

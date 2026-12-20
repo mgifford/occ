@@ -243,7 +243,7 @@ class WhoDpiHPage(unittest.TestCase):
     def test_homepage_links_the_alignment_and_states_independence(self):
         index = (ROOT / 'index.html').read_text()
         self.assertIn('href="who-dpi-h.html"', index)
-        self.assertIn('explores how the World Health Organization and International Telecommunication Union', index)
+        self.assertIn('helped shape Open Care Commons from the start', index)
         self.assertIn('OCC is an independent proposal.', index)
         self.assertNotIn('Jordi', index)
         self.assertNotIn('CEO of openEHR', index)
