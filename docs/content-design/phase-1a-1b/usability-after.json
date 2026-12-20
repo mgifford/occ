@@ -1,0 +1,2398 @@
+{
+  "schema_version": "1.0",
+  "generated_by": "tests/usability.mjs",
+  "captured": "2026-12-20",
+  "base_url": "http://127.0.0.1:8347",
+  "browser": {
+    "engine": "Chromium",
+    "version": "159.0.8154.6"
+  },
+  "assumptions": {
+    "device_scale_factor": 1,
+    "browser_zoom_percent": 100,
+    "color_scheme": "light",
+    "javascript_enabled": true,
+    "touch": false,
+    "mobile_user_agent": false,
+    "viewport_heights_are_initial_window_innerHeight_not_page_height": true,
+    "server": "local static file server; no network requests needed for these pages"
+  },
+  "metric_definitions": {
+    "header_height_px": "Bounding-box height of the first <header> (the masthead).",
+    "primary_navigation_items": "Links inside nav[aria-label=\"Main navigation\"].",
+    "navigation_wrapping": "True when primary-nav links occupy more than one visual row.",
+    "page_scroll_height_px": "document.documentElement.scrollHeight after load.",
+    "major_sections": "Number of h2 headings inside main; h1 is the page heading, not a section.",
+    "horizontal_overflow_px": "document.documentElement.scrollWidth - window.innerWidth.",
+    "position_ratio": "Top edge measured from the document top, divided by window.innerHeight.",
+    "within_initial_viewport": "Top edge of the measured element is above the bottom of the initial viewport.",
+    "targets": "Semantic roles and links were used for actions; stable section IDs were used for existing structural landmarks."
+  },
+  "viewports": [
+    {
+      "id": "desktop-1366x768",
+      "label": "Desktop 1366 × 768",
+      "width": 1366,
+      "height": 768
+    },
+    {
+      "id": "laptop-1363x936",
+      "label": "Laptop 1363 × 936",
+      "width": 1363,
+      "height": 936
+    },
+    {
+      "id": "tablet-768x1024",
+      "label": "Tablet 768 × 1024",
+      "width": 768,
+      "height": 1024
+    },
+    {
+      "id": "mobile-390x844",
+      "label": "Mobile 390 × 844",
+      "width": 390,
+      "height": 844
+    },
+    {
+      "id": "reflow-320x800",
+      "label": "Reflow 320 × 800",
+      "width": 320,
+      "height": 800
+    }
+  ],
+  "pages": {
+    "index.html": {
+      "path": "index.html",
+      "desktop-1366x768": {
+        "header_height_px": 246.7,
+        "primary_navigation_items": 15,
+        "primary_navigation_rows": 2,
+        "navigation_wrapping": true,
+        "page_scroll_height_px": 13957,
+        "viewport_page_heights": 18.17,
+        "major_sections": 17,
+        "major_section_headings": [
+          "Build healthcare infrastructure around the lifetime of the patient, not the lifetime of the software",
+          "Start with the systems you have",
+          "What institutions could work towards",
+          "Open source can widen choice, with limits",
+          "Responsible AI needs reliable clinical information",
+          "Your care should not fragment because the software does",
+          "What makes care feel fragmented",
+          "Four questions this project tries to answer",
+          "Four freedoms, one goal",
+          "A different kind of health infrastructure",
+          "Building on the World Health Organization (WHO)/International Telecommunication Union (ITU) reference architecture",
+          "Start where you are",
+          "Explore the proposed ecosystem",
+          "Six commitments",
+          "Use this with an AI agent",
+          "Built on existing foundations",
+          "Help shape the next iteration"
+        ],
+        "horizontal_overflow_px": 0,
+        "has_horizontal_overflow": false,
+        "targets": {
+          "primary_calls_to_action": [
+            {
+              "text": "Find your institution's starting point",
+              "tag": "a",
+              "id": null,
+              "href": "adoption.html#starting-points",
+              "top_px": 648,
+              "top_viewport_heights": 0.84,
+              "within_initial_viewport": true,
+              "height_px": 50
+            },
+            {
+              "text": "Explore what better care could look like",
+              "tag": "a",
+              "id": null,
+              "href": "journeys.html",
+              "top_px": 648,
+              "top_viewport_heights": 0.84,
+              "within_initial_viewport": true,
+              "height_px": 50
+            }
+          ],
+          "home_headline": {
+            "text": "Better connected care.More choice for everyone.",
+            "tag": "h1",
+            "id": null,
+            "href": null,
+            "top_px": 382,
+            "top_viewport_heights": 0.5,
+            "within_initial_viewport": true,
+            "height_px": 163
+          },
+          "home_lifelong_information": {
+            "text": "Build healthcare infrastructure around the lifetime of the patient, not the lifetime of the software#Permalink to Build healthcare infrastru",
+            "tag": "section",
+            "id": "lifelong-information",
+            "href": null,
+            "top_px": 1473,
+            "top_viewport_heights": 1.92,
+            "within_initial_viewport": false,
+            "height_px": 605
+          },
+          "home_institutional_starting_points": {
+            "text": "Start with the systems you have#Permalink to Start with the systems you haveHealth institutions start from different systems, responsibiliti",
+            "tag": "section",
+            "id": "institutional-starting-points",
+            "href": null,
+            "top_px": 2078,
+            "top_viewport_heights": 2.71,
+            "within_initial_viewport": false,
+            "height_px": 677
+          },
+          "home_objectives": {
+            "text": "What institutions could work towards#Permalink to What institutions could work towardsThese are objectives, not established or guaranteed ou",
+            "tag": "section",
+            "id": "what-institutions-can-work-towards",
+            "href": null,
+            "top_px": 2755,
+            "top_viewport_heights": 3.59,
+            "within_initial_viewport": false,
+            "height_px": 888
+          },
+          "home_responsible_ai": {
+            "text": "Responsible AI needs reliable clinical information#Permalink to Responsible AI needs reliable clinical informationAI may become more useful ",
+            "tag": "section",
+            "id": "responsible-ai",
+            "href": null,
+            "top_px": 4334,
+            "top_viewport_heights": 5.64,
+            "within_initial_viewport": false,
+            "height_px": 911
+          },
+          "home_architecture_link": {
+            "text": "Explore the technical architecture",
+            "tag": "a",
+            "id": null,
+            "href": "architecture.html",
+            "top_px": 808,
+            "top_viewport_heights": 1.05,
+            "within_initial_viewport": false,
+            "height_px": 22
+          },
+          "knowledge_search": {
+            "text": "Search OCC",
+            "tag": "a",
+            "id": null,
+            "href": "search.html",
+            "top_px": 12505,
+            "top_viewport_heights": 16.28,
+            "within_initial_viewport": false,
+            "height_px": 19
+          },
+          "header_search": {
+            "text": "Search",
+            "tag": "a",
+            "id": null,
+            "href": "search.html",
+            "top_px": 159,
+            "top_viewport_heights": 0.21,
+            "within_initial_viewport": true,
+            "height_px": 43
+          }
+        },
+        "errors": []
+      },
+      "laptop-1363x936": {
+        "header_height_px": 246.7,
+        "primary_navigation_items": 15,
+        "primary_navigation_rows": 2,
+        "navigation_wrapping": true,
+        "page_scroll_height_px": 13951,
+        "viewport_page_heights": 14.9,
+        "major_sections": 17,
+        "major_section_headings": [
+          "Build healthcare infrastructure around the lifetime of the patient, not the lifetime of the software",
+          "Start with the systems you have",
+          "What institutions could work towards",
+          "Open source can widen choice, with limits",
+          "Responsible AI needs reliable clinical information",
+          "Your care should not fragment because the software does",
+          "What makes care feel fragmented",
+          "Four questions this project tries to answer",
+          "Four freedoms, one goal",
+          "A different kind of health infrastructure",
+          "Building on the World Health Organization (WHO)/International Telecommunication Union (ITU) reference architecture",
+          "Start where you are",
+          "Explore the proposed ecosystem",
+          "Six commitments",
+          "Use this with an AI agent",
+          "Built on existing foundations",
+          "Help shape the next iteration"
+        ],
+        "horizontal_overflow_px": 0,
+        "has_horizontal_overflow": false,
+        "targets": {
+          "primary_calls_to_action": [
+            {
+              "text": "Find your institution's starting point",
+              "tag": "a",
+              "id": null,
+              "href": "adoption.html#starting-points",
+              "top_px": 647,
+              "top_viewport_heights": 0.69,
+              "within_initial_viewport": true,
+              "height_px": 50
+            },
+            {
+              "text": "Explore what better care could look like",
+              "tag": "a",
+              "id": null,
+              "href": "journeys.html",
+              "top_px": 647,
+              "top_viewport_heights": 0.69,
+              "within_initial_viewport": true,
+              "height_px": 50
+            }
+          ],
+          "home_headline": {
+            "text": "Better connected care.More choice for everyone.",
+            "tag": "h1",
+            "id": null,
+            "href": null,
+            "top_px": 382,
+            "top_viewport_heights": 0.41,
+            "within_initial_viewport": true,
+            "height_px": 163
+          },
+          "home_lifelong_information": {
+            "text": "Build healthcare infrastructure around the lifetime of the patient, not the lifetime of the software#Permalink to Build healthcare infrastru",
+            "tag": "section",
+            "id": "lifelong-information",
+            "href": null,
+            "top_px": 1472,
+            "top_viewport_heights": 1.57,
+            "within_initial_viewport": false,
+            "height_px": 605
+          },
+          "home_institutional_starting_points": {
+            "text": "Start with the systems you have#Permalink to Start with the systems you haveHealth institutions start from different systems, responsibiliti",
+            "tag": "section",
+            "id": "institutional-starting-points",
+            "href": null,
+            "top_px": 2077,
+            "top_viewport_heights": 2.22,
+            "within_initial_viewport": false,
+            "height_px": 677
+          },
+          "home_objectives": {
+            "text": "What institutions could work towards#Permalink to What institutions could work towardsThese are objectives, not established or guaranteed ou",
+            "tag": "section",
+            "id": "what-institutions-can-work-towards",
+            "href": null,
+            "top_px": 2753,
+            "top_viewport_heights": 2.94,
+            "within_initial_viewport": false,
+            "height_px": 888
+          },
+          "home_responsible_ai": {
+            "text": "Responsible AI needs reliable clinical information#Permalink to Responsible AI needs reliable clinical informationAI may become more useful ",
+            "tag": "section",
+            "id": "responsible-ai",
+            "href": null,
+            "top_px": 4333,
+            "top_viewport_heights": 4.63,
+            "within_initial_viewport": false,
+            "height_px": 911
+          },
+          "home_architecture_link": {
+            "text": "Explore the technical architecture",
+            "tag": "a",
+            "id": null,
+            "href": "architecture.html",
+            "top_px": 808,
+            "top_viewport_heights": 0.86,
+            "within_initial_viewport": true,
+            "height_px": 22
+          },
+          "knowledge_search": {
+            "text": "Search OCC",
+            "tag": "a",
+            "id": null,
+            "href": "search.html",
+            "top_px": 12500,
+            "top_viewport_heights": 13.35,
+            "within_initial_viewport": false,
+            "height_px": 19
+          },
+          "header_search": {
+            "text": "Search",
+            "tag": "a",
+            "id": null,
+            "href": "search.html",
+            "top_px": 159,
+            "top_viewport_heights": 0.17,
+            "within_initial_viewport": true,
+            "height_px": 43
+          }
+        },
+        "errors": []
+      },
+      "tablet-768x1024": {
+        "header_height_px": 292.9,
+        "primary_navigation_items": 15,
+        "primary_navigation_rows": 3,
+        "navigation_wrapping": true,
+        "page_scroll_height_px": 14914,
+        "viewport_page_heights": 14.56,
+        "major_sections": 17,
+        "major_section_headings": [
+          "Build healthcare infrastructure around the lifetime of the patient, not the lifetime of the software",
+          "Start with the systems you have",
+          "What institutions could work towards",
+          "Open source can widen choice, with limits",
+          "Responsible AI needs reliable clinical information",
+          "Your care should not fragment because the software does",
+          "What makes care feel fragmented",
+          "Four questions this project tries to answer",
+          "Four freedoms, one goal",
+          "A different kind of health infrastructure",
+          "Building on the World Health Organization (WHO)/International Telecommunication Union (ITU) reference architecture",
+          "Start where you are",
+          "Explore the proposed ecosystem",
+          "Six commitments",
+          "Use this with an AI agent",
+          "Built on existing foundations",
+          "Help shape the next iteration"
+        ],
+        "horizontal_overflow_px": 0,
+        "has_horizontal_overflow": false,
+        "targets": {
+          "primary_calls_to_action": [
+            {
+              "text": "Find your institution's starting point",
+              "tag": "a",
+              "id": null,
+              "href": "adoption.html#starting-points",
+              "top_px": 600,
+              "top_viewport_heights": 0.59,
+              "within_initial_viewport": true,
+              "height_px": 50
+            },
+            {
+              "text": "Explore what better care could look like",
+              "tag": "a",
+              "id": null,
+              "href": "journeys.html",
+              "top_px": 600,
+              "top_viewport_heights": 0.59,
+              "within_initial_viewport": true,
+              "height_px": 50
+            }
+          ],
+          "home_headline": {
+            "text": "Better connected care.More choice for everyone.",
+            "tag": "h1",
+            "id": null,
+            "href": null,
+            "top_px": 406,
+            "top_viewport_heights": 0.4,
+            "within_initial_viewport": true,
+            "height_px": 92
+          },
+          "home_lifelong_information": {
+            "text": "Build healthcare infrastructure around the lifetime of the patient, not the lifetime of the software#Permalink to Build healthcare infrastru",
+            "tag": "section",
+            "id": "lifelong-information",
+            "href": null,
+            "top_px": 1443,
+            "top_viewport_heights": 1.41,
+            "within_initial_viewport": false,
+            "height_px": 496
+          },
+          "home_institutional_starting_points": {
+            "text": "Start with the systems you have#Permalink to Start with the systems you haveHealth institutions start from different systems, responsibiliti",
+            "tag": "section",
+            "id": "institutional-starting-points",
+            "href": null,
+            "top_px": 1939,
+            "top_viewport_heights": 1.89,
+            "within_initial_viewport": false,
+            "height_px": 715
+          },
+          "home_objectives": {
+            "text": "What institutions could work towards#Permalink to What institutions could work towardsThese are objectives, not established or guaranteed ou",
+            "tag": "section",
+            "id": "what-institutions-can-work-towards",
+            "href": null,
+            "top_px": 2654,
+            "top_viewport_heights": 2.59,
+            "within_initial_viewport": false,
+            "height_px": 930
+          },
+          "home_responsible_ai": {
+            "text": "Responsible AI needs reliable clinical information#Permalink to Responsible AI needs reliable clinical informationAI may become more useful ",
+            "tag": "section",
+            "id": "responsible-ai",
+            "href": null,
+            "top_px": 4267,
+            "top_viewport_heights": 4.17,
+            "within_initial_viewport": false,
+            "height_px": 955
+          },
+          "home_architecture_link": {
+            "text": "Explore the technical architecture",
+            "tag": "a",
+            "id": null,
+            "href": "architecture.html",
+            "top_px": 761,
+            "top_viewport_heights": 0.74,
+            "within_initial_viewport": true,
+            "height_px": 22
+          },
+          "knowledge_search": {
+            "text": "Search OCC",
+            "tag": "a",
+            "id": null,
+            "href": "search.html",
+            "top_px": 13324,
+            "top_viewport_heights": 13.01,
+            "within_initial_viewport": false,
+            "height_px": 19
+          },
+          "header_search": {
+            "text": "Search",
+            "tag": "a",
+            "id": null,
+            "href": "search.html",
+            "top_px": 205,
+            "top_viewport_heights": 0.2,
+            "within_initial_viewport": true,
+            "height_px": 43
+          }
+        },
+        "errors": []
+      },
+      "mobile-390x844": {
+        "header_height_px": 379,
+        "primary_navigation_items": 15,
+        "primary_navigation_rows": 5,
+        "navigation_wrapping": true,
+        "page_scroll_height_px": 22405,
+        "viewport_page_heights": 26.55,
+        "major_sections": 17,
+        "major_section_headings": [
+          "Build healthcare infrastructure around the lifetime of the patient, not the lifetime of the software",
+          "Start with the systems you have",
+          "What institutions could work towards",
+          "Open source can widen choice, with limits",
+          "Responsible AI needs reliable clinical information",
+          "Your care should not fragment because the software does",
+          "What makes care feel fragmented",
+          "Four questions this project tries to answer",
+          "Four freedoms, one goal",
+          "A different kind of health infrastructure",
+          "Building on the World Health Organization (WHO)/International Telecommunication Union (ITU) reference architecture",
+          "Start where you are",
+          "Explore the proposed ecosystem",
+          "Six commitments",
+          "Use this with an AI agent",
+          "Built on existing foundations",
+          "Help shape the next iteration"
+        ],
+        "horizontal_overflow_px": 0,
+        "has_horizontal_overflow": false,
+        "targets": {
+          "primary_calls_to_action": [
+            {
+              "text": "Find your institution's starting point",
+              "tag": "a",
+              "id": null,
+              "href": "adoption.html#starting-points",
+              "top_px": 760,
+              "top_viewport_heights": 0.9,
+              "within_initial_viewport": true,
+              "height_px": 50
+            },
+            {
+              "text": "Explore what better care could look like",
+              "tag": "a",
+              "id": null,
+              "href": "journeys.html",
+              "top_px": 821,
+              "top_viewport_heights": 0.97,
+              "within_initial_viewport": true,
+              "height_px": 50
+            }
+          ],
+          "home_headline": {
+            "text": "Better connected care.More choice for everyone.",
+            "tag": "h1",
+            "id": null,
+            "href": null,
+            "top_px": 499,
+            "top_viewport_heights": 0.59,
+            "within_initial_viewport": true,
+            "height_px": 113
+          },
+          "home_lifelong_information": {
+            "text": "Build healthcare infrastructure around the lifetime of the patient, not the lifetime of the software#Permalink to Build healthcare infrastru",
+            "tag": "section",
+            "id": "lifelong-information",
+            "href": null,
+            "top_px": 2033,
+            "top_viewport_heights": 2.41,
+            "within_initial_viewport": false,
+            "height_px": 812
+          },
+          "home_institutional_starting_points": {
+            "text": "Start with the systems you have#Permalink to Start with the systems you haveHealth institutions start from different systems, responsibiliti",
+            "tag": "section",
+            "id": "institutional-starting-points",
+            "href": null,
+            "top_px": 2845,
+            "top_viewport_heights": 3.37,
+            "within_initial_viewport": false,
+            "height_px": 1295
+          },
+          "home_objectives": {
+            "text": "What institutions could work towards#Permalink to What institutions could work towardsThese are objectives, not established or guaranteed ou",
+            "tag": "section",
+            "id": "what-institutions-can-work-towards",
+            "href": null,
+            "top_px": 4140,
+            "top_viewport_heights": 4.91,
+            "within_initial_viewport": false,
+            "height_px": 1513
+          },
+          "home_responsible_ai": {
+            "text": "Responsible AI needs reliable clinical information#Permalink to Responsible AI needs reliable clinical informationAI may become more useful ",
+            "tag": "section",
+            "id": "responsible-ai",
+            "href": null,
+            "top_px": 6728,
+            "top_viewport_heights": 7.97,
+            "within_initial_viewport": false,
+            "height_px": 1430
+          },
+          "home_architecture_link": {
+            "text": "Explore the technical architecture",
+            "tag": "a",
+            "id": null,
+            "href": "architecture.html",
+            "top_px": 1022,
+            "top_viewport_heights": 1.21,
+            "within_initial_viewport": false,
+            "height_px": 18
+          },
+          "knowledge_search": {
+            "text": "Search OCC",
+            "tag": "a",
+            "id": null,
+            "href": "search.html",
+            "top_px": 19915,
+            "top_viewport_heights": 23.6,
+            "within_initial_viewport": false,
+            "height_px": 19
+          },
+          "header_search": {
+            "text": "Search",
+            "tag": "a",
+            "id": null,
+            "href": "search.html",
+            "top_px": 321,
+            "top_viewport_heights": 0.38,
+            "within_initial_viewport": true,
+            "height_px": 43
+          }
+        },
+        "errors": []
+      },
+      "reflow-320x800": {
+        "header_height_px": 379,
+        "primary_navigation_items": 15,
+        "primary_navigation_rows": 5,
+        "navigation_wrapping": true,
+        "page_scroll_height_px": 26356,
+        "viewport_page_heights": 32.95,
+        "major_sections": 17,
+        "major_section_headings": [
+          "Build healthcare infrastructure around the lifetime of the patient, not the lifetime of the software",
+          "Start with the systems you have",
+          "What institutions could work towards",
+          "Open source can widen choice, with limits",
+          "Responsible AI needs reliable clinical information",
+          "Your care should not fragment because the software does",
+          "What makes care feel fragmented",
+          "Four questions this project tries to answer",
+          "Four freedoms, one goal",
+          "A different kind of health infrastructure",
+          "Building on the World Health Organization (WHO)/International Telecommunication Union (ITU) reference architecture",
+          "Start where you are",
+          "Explore the proposed ecosystem",
+          "Six commitments",
+          "Use this with an AI agent",
+          "Built on existing foundations",
+          "Help shape the next iteration"
+        ],
+        "horizontal_overflow_px": 0,
+        "has_horizontal_overflow": false,
+        "targets": {
+          "primary_calls_to_action": [
+            {
+              "text": "Find your institution's starting point",
+              "tag": "a",
+              "id": null,
+              "href": "adoption.html#starting-points",
+              "top_px": 846,
+              "top_viewport_heights": 1.06,
+              "within_initial_viewport": false,
+              "height_px": 71
+            },
+            {
+              "text": "Explore what better care could look like",
+              "tag": "a",
+              "id": null,
+              "href": "journeys.html",
+              "top_px": 928,
+              "top_viewport_heights": 1.16,
+              "within_initial_viewport": false,
+              "height_px": 71
+            }
+          ],
+          "home_headline": {
+            "text": "Better connected care.More choice for everyone.",
+            "tag": "h1",
+            "id": null,
+            "href": null,
+            "top_px": 522,
+            "top_viewport_heights": 0.65,
+            "within_initial_viewport": true,
+            "height_px": 151
+          },
+          "home_lifelong_information": {
+            "text": "Build healthcare infrastructure around the lifetime of the patient, not the lifetime of the software#Permalink to Build healthcare infrastru",
+            "tag": "section",
+            "id": "lifelong-information",
+            "href": null,
+            "top_px": 2311,
+            "top_viewport_heights": 2.89,
+            "within_initial_viewport": false,
+            "height_px": 952
+          },
+          "home_institutional_starting_points": {
+            "text": "Start with the systems you have#Permalink to Start with the systems you haveHealth institutions start from different systems, responsibiliti",
+            "tag": "section",
+            "id": "institutional-starting-points",
+            "href": null,
+            "top_px": 3263,
+            "top_viewport_heights": 4.08,
+            "within_initial_viewport": false,
+            "height_px": 1514
+          },
+          "home_objectives": {
+            "text": "What institutions could work towards#Permalink to What institutions could work towardsThese are objectives, not established or guaranteed ou",
+            "tag": "section",
+            "id": "what-institutions-can-work-towards",
+            "href": null,
+            "top_px": 4777,
+            "top_viewport_heights": 5.97,
+            "within_initial_viewport": false,
+            "height_px": 1733
+          },
+          "home_responsible_ai": {
+            "text": "Responsible AI needs reliable clinical information#Permalink to Responsible AI needs reliable clinical informationAI may become more useful ",
+            "tag": "section",
+            "id": "responsible-ai",
+            "href": null,
+            "top_px": 7749,
+            "top_viewport_heights": 9.69,
+            "within_initial_viewport": false,
+            "height_px": 1761
+          },
+          "home_architecture_link": {
+            "text": "Explore the technical architecture",
+            "tag": "a",
+            "id": null,
+            "href": "architecture.html",
+            "top_px": 1204,
+            "top_viewport_heights": 1.5,
+            "within_initial_viewport": false,
+            "height_px": 18
+          },
+          "knowledge_search": {
+            "text": "Search OCC",
+            "tag": "a",
+            "id": null,
+            "href": "search.html",
+            "top_px": 23539,
+            "top_viewport_heights": 29.42,
+            "within_initial_viewport": false,
+            "height_px": 19
+          },
+          "header_search": {
+            "text": "Search",
+            "tag": "a",
+            "id": null,
+            "href": "search.html",
+            "top_px": 344,
+            "top_viewport_heights": 0.43,
+            "within_initial_viewport": true,
+            "height_px": 43
+          }
+        },
+        "errors": []
+      }
+    },
+    "journeys.html": {
+      "path": "journeys.html",
+      "desktop-1366x768": {
+        "header_height_px": 246.7,
+        "primary_navigation_items": 15,
+        "primary_navigation_rows": 2,
+        "navigation_wrapping": true,
+        "page_scroll_height_px": 30407,
+        "viewport_page_heights": 39.59,
+        "major_sections": 27,
+        "major_section_headings": [
+          "The patient should not be the interoperability layer",
+          "The person in the ecosystem",
+          "Why journeys come first",
+          "A community health clinic visit",
+          "A patient accesses their own information",
+          "A referral to another provider",
+          "A laboratory result becomes available",
+          "A public health indicator is reported",
+          "Access history and a correction request",
+          "Care with limited connectivity",
+          "An existing system exchanges information",
+          "A patient shares their history at check-in",
+          "Living with several long-term conditions",
+          "Waiting to hear about a referral",
+          "Receiving a test result",
+          "Care where the connection drops",
+          "The same clinical meaning across institutions",
+          "Continuity of care across three countries",
+          "A childhood immunization record crosses borders",
+          "Permission management has to be usable",
+          "Delegated authority changes across a lifetime",
+          "The work has to fit the person",
+          "Correcting a record without erasing history",
+          "Closed-loop care: delivery is not follow-up",
+          "One record, several ways in",
+          "Where accessibility meets clinical risk",
+          "What these journeys do not show"
+        ],
+        "horizontal_overflow_px": 0,
+        "has_horizontal_overflow": false,
+        "targets": {},
+        "errors": []
+      },
+      "laptop-1363x936": {
+        "header_height_px": 246.7,
+        "primary_navigation_items": 15,
+        "primary_navigation_rows": 2,
+        "navigation_wrapping": true,
+        "page_scroll_height_px": 30399,
+        "viewport_page_heights": 32.48,
+        "major_sections": 27,
+        "major_section_headings": [
+          "The patient should not be the interoperability layer",
+          "The person in the ecosystem",
+          "Why journeys come first",
+          "A community health clinic visit",
+          "A patient accesses their own information",
+          "A referral to another provider",
+          "A laboratory result becomes available",
+          "A public health indicator is reported",
+          "Access history and a correction request",
+          "Care with limited connectivity",
+          "An existing system exchanges information",
+          "A patient shares their history at check-in",
+          "Living with several long-term conditions",
+          "Waiting to hear about a referral",
+          "Receiving a test result",
+          "Care where the connection drops",
+          "The same clinical meaning across institutions",
+          "Continuity of care across three countries",
+          "A childhood immunization record crosses borders",
+          "Permission management has to be usable",
+          "Delegated authority changes across a lifetime",
+          "The work has to fit the person",
+          "Correcting a record without erasing history",
+          "Closed-loop care: delivery is not follow-up",
+          "One record, several ways in",
+          "Where accessibility meets clinical risk",
+          "What these journeys do not show"
+        ],
+        "horizontal_overflow_px": 0,
+        "has_horizontal_overflow": false,
+        "targets": {},
+        "errors": []
+      },
+      "tablet-768x1024": {
+        "header_height_px": 292.9,
+        "primary_navigation_items": 15,
+        "primary_navigation_rows": 3,
+        "navigation_wrapping": true,
+        "page_scroll_height_px": 29193,
+        "viewport_page_heights": 28.51,
+        "major_sections": 27,
+        "major_section_headings": [
+          "The patient should not be the interoperability layer",
+          "The person in the ecosystem",
+          "Why journeys come first",
+          "A community health clinic visit",
+          "A patient accesses their own information",
+          "A referral to another provider",
+          "A laboratory result becomes available",
+          "A public health indicator is reported",
+          "Access history and a correction request",
+          "Care with limited connectivity",
+          "An existing system exchanges information",
+          "A patient shares their history at check-in",
+          "Living with several long-term conditions",
+          "Waiting to hear about a referral",
+          "Receiving a test result",
+          "Care where the connection drops",
+          "The same clinical meaning across institutions",
+          "Continuity of care across three countries",
+          "A childhood immunization record crosses borders",
+          "Permission management has to be usable",
+          "Delegated authority changes across a lifetime",
+          "The work has to fit the person",
+          "Correcting a record without erasing history",
+          "Closed-loop care: delivery is not follow-up",
+          "One record, several ways in",
+          "Where accessibility meets clinical risk",
+          "What these journeys do not show"
+        ],
+        "horizontal_overflow_px": 0,
+        "has_horizontal_overflow": false,
+        "targets": {},
+        "errors": []
+      },
+      "mobile-390x844": {
+        "header_height_px": 379,
+        "primary_navigation_items": 15,
+        "primary_navigation_rows": 5,
+        "navigation_wrapping": true,
+        "page_scroll_height_px": 38925,
+        "viewport_page_heights": 46.12,
+        "major_sections": 27,
+        "major_section_headings": [
+          "The patient should not be the interoperability layer",
+          "The person in the ecosystem",
+          "Why journeys come first",
+          "A community health clinic visit",
+          "A patient accesses their own information",
+          "A referral to another provider",
+          "A laboratory result becomes available",
+          "A public health indicator is reported",
+          "Access history and a correction request",
+          "Care with limited connectivity",
+          "An existing system exchanges information",
+          "A patient shares their history at check-in",
+          "Living with several long-term conditions",
+          "Waiting to hear about a referral",
+          "Receiving a test result",
+          "Care where the connection drops",
+          "The same clinical meaning across institutions",
+          "Continuity of care across three countries",
+          "A childhood immunization record crosses borders",
+          "Permission management has to be usable",
+          "Delegated authority changes across a lifetime",
+          "The work has to fit the person",
+          "Correcting a record without erasing history",
+          "Closed-loop care: delivery is not follow-up",
+          "One record, several ways in",
+          "Where accessibility meets clinical risk",
+          "What these journeys do not show"
+        ],
+        "horizontal_overflow_px": 0,
+        "has_horizontal_overflow": false,
+        "targets": {},
+        "errors": []
+      },
+      "reflow-320x800": {
+        "header_height_px": 379,
+        "primary_navigation_items": 15,
+        "primary_navigation_rows": 5,
+        "navigation_wrapping": true,
+        "page_scroll_height_px": 44195,
+        "viewport_page_heights": 55.24,
+        "major_sections": 27,
+        "major_section_headings": [
+          "The patient should not be the interoperability layer",
+          "The person in the ecosystem",
+          "Why journeys come first",
+          "A community health clinic visit",
+          "A patient accesses their own information",
+          "A referral to another provider",
+          "A laboratory result becomes available",
+          "A public health indicator is reported",
+          "Access history and a correction request",
+          "Care with limited connectivity",
+          "An existing system exchanges information",
+          "A patient shares their history at check-in",
+          "Living with several long-term conditions",
+          "Waiting to hear about a referral",
+          "Receiving a test result",
+          "Care where the connection drops",
+          "The same clinical meaning across institutions",
+          "Continuity of care across three countries",
+          "A childhood immunization record crosses borders",
+          "Permission management has to be usable",
+          "Delegated authority changes across a lifetime",
+          "The work has to fit the person",
+          "Correcting a record without erasing history",
+          "Closed-loop care: delivery is not follow-up",
+          "One record, several ways in",
+          "Where accessibility meets clinical risk",
+          "What these journeys do not show"
+        ],
+        "horizontal_overflow_px": 0,
+        "has_horizontal_overflow": false,
+        "targets": {},
+        "errors": []
+      }
+    },
+    "adoption.html": {
+      "path": "adoption.html",
+      "desktop-1366x768": {
+        "header_height_px": 246.7,
+        "primary_navigation_items": 15,
+        "primary_navigation_rows": 2,
+        "navigation_wrapping": true,
+        "page_scroll_height_px": 39504,
+        "viewport_page_heights": 51.44,
+        "major_sections": 25,
+        "major_section_headings": [
+          "Find a useful place to begin",
+          "Three ways to begin",
+          "A practical first-step pathway",
+          "Keep what works, and replace only what needs to change",
+          "Data-first modernization: another entry point",
+          "What a first increment could look like",
+          "What should our organization investigate first?",
+          "A practical transition alongside existing systems",
+          "Transition principles",
+          "Terminology adoption pathways",
+          "Five programme pathways",
+          "Transition pattern library",
+          "Migration readiness is an institutional capability",
+          "Institutional readiness for patient-centred authorization",
+          "Reusable migration assets as shared infrastructure",
+          "Institutional stewardship and the Digital Health Commons Forum",
+          "Organize before selecting software",
+          "Modular acquisition packages",
+          "Migration procurement packages",
+          "Procurement requirements for patient-centred authorization",
+          "An incremental implementation playbook",
+          "Clinical leadership and the national strategy",
+          "Require patient experience evidence",
+          "Supplier stewardship: require continuing evidence",
+          "Further procurement resources"
+        ],
+        "horizontal_overflow_px": 0,
+        "has_horizontal_overflow": false,
+        "targets": {
+          "adoption_entry": {
+            "text": "Find a useful place to begin#Permalink to Find a useful place to begin Your organization does not need to replace every existing electronic ",
+            "tag": "section",
+            "id": "adoption-entry",
+            "href": null,
+            "top_px": 679,
+            "top_viewport_heights": 0.88,
+            "within_initial_viewport": true,
+            "height_px": 521
+          },
+          "adoption_entry_actions": [
+            {
+              "text": "Find a starting point",
+              "tag": "a",
+              "id": null,
+              "href": "#starting-points",
+              "top_px": 984,
+              "top_viewport_heights": 1.28,
+              "within_initial_viewport": false,
+              "height_px": 50
+            },
+            {
+              "text": "See an incremental transition",
+              "tag": "a",
+              "id": null,
+              "href": "#transition",
+              "top_px": 984,
+              "top_viewport_heights": 1.28,
+              "within_initial_viewport": false,
+              "height_px": 50
+            },
+            {
+              "text": "Explore the Strangler Fig approach",
+              "tag": "a",
+              "id": null,
+              "href": "#strangler-fig-overview",
+              "top_px": 984,
+              "top_viewport_heights": 1.28,
+              "within_initial_viewport": false,
+              "height_px": 50
+            },
+            {
+              "text": "Explore data-first modernization",
+              "tag": "a",
+              "id": null,
+              "href": "#data-first",
+              "top_px": 1045,
+              "top_viewport_heights": 1.36,
+              "within_initial_viewport": false,
+              "height_px": 50
+            }
+          ],
+          "adoption_entry_starting_point": {
+            "text": "Find a starting point",
+            "tag": "a",
+            "id": null,
+            "href": "#starting-points",
+            "top_px": 984,
+            "top_viewport_heights": 1.28,
+            "within_initial_viewport": false,
+            "height_px": 50
+          },
+          "adoption_entry_transition": {
+            "text": "See an incremental transition",
+            "tag": "a",
+            "id": null,
+            "href": "#transition",
+            "top_px": 984,
+            "top_viewport_heights": 1.28,
+            "within_initial_viewport": false,
+            "height_px": 50
+          },
+          "adoption_entry_strangler": {
+            "text": "Explore the Strangler Fig approach",
+            "tag": "a",
+            "id": null,
+            "href": "#strangler-fig-overview",
+            "top_px": 984,
+            "top_viewport_heights": 1.28,
+            "within_initial_viewport": false,
+            "height_px": 50
+          },
+          "adoption_entry_data_first": {
+            "text": "Explore data-first modernization",
+            "tag": "a",
+            "id": null,
+            "href": "#data-first",
+            "top_px": 1045,
+            "top_viewport_heights": 1.36,
+            "within_initial_viewport": false,
+            "height_px": 50
+          },
+          "adoption_first_steps": {
+            "text": "A practical first-step pathway#Permalink to A practical first-step pathwayThis is a summary and navigation aid, not a replacement for the de",
+            "tag": "section",
+            "id": "first-step-pathway",
+            "href": null,
+            "top_px": 2040,
+            "top_viewport_heights": 2.66,
+            "within_initial_viewport": false,
+            "height_px": 2323
+          },
+          "adoption_starting_points": {
+            "text": "Three ways to begin#Permalink to Three ways to beginChoose the entry point that matches your current infrastructure and clinical priorities.",
+            "tag": "section",
+            "id": "starting-points",
+            "href": null,
+            "top_px": 1200,
+            "top_viewport_heights": 1.56,
+            "within_initial_viewport": false,
+            "height_px": 840
+          },
+          "adoption_transition_guidance": {
+            "text": "A practical transition alongside existing systems#Permalink to A practical transition alongside existing systemsEach increment should create",
+            "tag": "section",
+            "id": "transition",
+            "href": null,
+            "top_px": 11751,
+            "top_viewport_heights": 15.3,
+            "within_initial_viewport": false,
+            "height_px": 2662
+          },
+          "strangler_fig_guidance": {
+            "text": "Keep what works, and replace only what needs to change#Permalink to Keep what works, and replace only what needs to changeRetain what works.",
+            "tag": "section",
+            "id": "strangler-fig-overview",
+            "href": null,
+            "top_px": 4363,
+            "top_viewport_heights": 5.68,
+            "within_initial_viewport": false,
+            "height_px": 2834
+          },
+          "data_first_guidance": {
+            "text": "Data-first modernization: another entry point#Permalink to Data-first modernization: another entry pointData-first work can improve informat",
+            "tag": "section",
+            "id": "data-first",
+            "href": null,
+            "top_px": 7196,
+            "top_viewport_heights": 9.37,
+            "within_initial_viewport": false,
+            "height_px": 2697
+          }
+        },
+        "errors": []
+      },
+      "laptop-1363x936": {
+        "header_height_px": 246.7,
+        "primary_navigation_items": 15,
+        "primary_navigation_rows": 2,
+        "navigation_wrapping": true,
+        "page_scroll_height_px": 39496,
+        "viewport_page_heights": 42.2,
+        "major_sections": 25,
+        "major_section_headings": [
+          "Find a useful place to begin",
+          "Three ways to begin",
+          "A practical first-step pathway",
+          "Keep what works, and replace only what needs to change",
+          "Data-first modernization: another entry point",
+          "What a first increment could look like",
+          "What should our organization investigate first?",
+          "A practical transition alongside existing systems",
+          "Transition principles",
+          "Terminology adoption pathways",
+          "Five programme pathways",
+          "Transition pattern library",
+          "Migration readiness is an institutional capability",
+          "Institutional readiness for patient-centred authorization",
+          "Reusable migration assets as shared infrastructure",
+          "Institutional stewardship and the Digital Health Commons Forum",
+          "Organize before selecting software",
+          "Modular acquisition packages",
+          "Migration procurement packages",
+          "Procurement requirements for patient-centred authorization",
+          "An incremental implementation playbook",
+          "Clinical leadership and the national strategy",
+          "Require patient experience evidence",
+          "Supplier stewardship: require continuing evidence",
+          "Further procurement resources"
+        ],
+        "horizontal_overflow_px": 0,
+        "has_horizontal_overflow": false,
+        "targets": {
+          "adoption_entry": {
+            "text": "Find a useful place to begin#Permalink to Find a useful place to begin Your organization does not need to replace every existing electronic ",
+            "tag": "section",
+            "id": "adoption-entry",
+            "href": null,
+            "top_px": 679,
+            "top_viewport_heights": 0.73,
+            "within_initial_viewport": true,
+            "height_px": 521
+          },
+          "adoption_entry_actions": [
+            {
+              "text": "Find a starting point",
+              "tag": "a",
+              "id": null,
+              "href": "#starting-points",
+              "top_px": 984,
+              "top_viewport_heights": 1.05,
+              "within_initial_viewport": false,
+              "height_px": 50
+            },
+            {
+              "text": "See an incremental transition",
+              "tag": "a",
+              "id": null,
+              "href": "#transition",
+              "top_px": 984,
+              "top_viewport_heights": 1.05,
+              "within_initial_viewport": false,
+              "height_px": 50
+            },
+            {
+              "text": "Explore the Strangler Fig approach",
+              "tag": "a",
+              "id": null,
+              "href": "#strangler-fig-overview",
+              "top_px": 984,
+              "top_viewport_heights": 1.05,
+              "within_initial_viewport": false,
+              "height_px": 50
+            },
+            {
+              "text": "Explore data-first modernization",
+              "tag": "a",
+              "id": null,
+              "href": "#data-first",
+              "top_px": 1045,
+              "top_viewport_heights": 1.12,
+              "within_initial_viewport": false,
+              "height_px": 50
+            }
+          ],
+          "adoption_entry_starting_point": {
+            "text": "Find a starting point",
+            "tag": "a",
+            "id": null,
+            "href": "#starting-points",
+            "top_px": 984,
+            "top_viewport_heights": 1.05,
+            "within_initial_viewport": false,
+            "height_px": 50
+          },
+          "adoption_entry_transition": {
+            "text": "See an incremental transition",
+            "tag": "a",
+            "id": null,
+            "href": "#transition",
+            "top_px": 984,
+            "top_viewport_heights": 1.05,
+            "within_initial_viewport": false,
+            "height_px": 50
+          },
+          "adoption_entry_strangler": {
+            "text": "Explore the Strangler Fig approach",
+            "tag": "a",
+            "id": null,
+            "href": "#strangler-fig-overview",
+            "top_px": 984,
+            "top_viewport_heights": 1.05,
+            "within_initial_viewport": false,
+            "height_px": 50
+          },
+          "adoption_entry_data_first": {
+            "text": "Explore data-first modernization",
+            "tag": "a",
+            "id": null,
+            "href": "#data-first",
+            "top_px": 1045,
+            "top_viewport_heights": 1.12,
+            "within_initial_viewport": false,
+            "height_px": 50
+          },
+          "adoption_first_steps": {
+            "text": "A practical first-step pathway#Permalink to A practical first-step pathwayThis is a summary and navigation aid, not a replacement for the de",
+            "tag": "section",
+            "id": "first-step-pathway",
+            "href": null,
+            "top_px": 2039,
+            "top_viewport_heights": 2.18,
+            "within_initial_viewport": false,
+            "height_px": 2323
+          },
+          "adoption_starting_points": {
+            "text": "Three ways to begin#Permalink to Three ways to beginChoose the entry point that matches your current infrastructure and clinical priorities.",
+            "tag": "section",
+            "id": "starting-points",
+            "href": null,
+            "top_px": 1200,
+            "top_viewport_heights": 1.28,
+            "within_initial_viewport": false,
+            "height_px": 839
+          },
+          "adoption_transition_guidance": {
+            "text": "A practical transition alongside existing systems#Permalink to A practical transition alongside existing systemsEach increment should create",
+            "tag": "section",
+            "id": "transition",
+            "href": null,
+            "top_px": 11749,
+            "top_viewport_heights": 12.55,
+            "within_initial_viewport": false,
+            "height_px": 2661
+          },
+          "strangler_fig_guidance": {
+            "text": "Keep what works, and replace only what needs to change#Permalink to Keep what works, and replace only what needs to changeRetain what works.",
+            "tag": "section",
+            "id": "strangler-fig-overview",
+            "href": null,
+            "top_px": 4362,
+            "top_viewport_heights": 4.66,
+            "within_initial_viewport": false,
+            "height_px": 2833
+          },
+          "data_first_guidance": {
+            "text": "Data-first modernization: another entry point#Permalink to Data-first modernization: another entry pointData-first work can improve informat",
+            "tag": "section",
+            "id": "data-first",
+            "href": null,
+            "top_px": 7195,
+            "top_viewport_heights": 7.69,
+            "within_initial_viewport": false,
+            "height_px": 2697
+          }
+        },
+        "errors": []
+      },
+      "tablet-768x1024": {
+        "header_height_px": 292.9,
+        "primary_navigation_items": 15,
+        "primary_navigation_rows": 3,
+        "navigation_wrapping": true,
+        "page_scroll_height_px": 42960,
+        "viewport_page_heights": 41.95,
+        "major_sections": 25,
+        "major_section_headings": [
+          "Find a useful place to begin",
+          "Three ways to begin",
+          "A practical first-step pathway",
+          "Keep what works, and replace only what needs to change",
+          "Data-first modernization: another entry point",
+          "What a first increment could look like",
+          "What should our organization investigate first?",
+          "A practical transition alongside existing systems",
+          "Transition principles",
+          "Terminology adoption pathways",
+          "Five programme pathways",
+          "Transition pattern library",
+          "Migration readiness is an institutional capability",
+          "Institutional readiness for patient-centred authorization",
+          "Reusable migration assets as shared infrastructure",
+          "Institutional stewardship and the Digital Health Commons Forum",
+          "Organize before selecting software",
+          "Modular acquisition packages",
+          "Migration procurement packages",
+          "Procurement requirements for patient-centred authorization",
+          "An incremental implementation playbook",
+          "Clinical leadership and the national strategy",
+          "Require patient experience evidence",
+          "Supplier stewardship: require continuing evidence",
+          "Further procurement resources"
+        ],
+        "horizontal_overflow_px": 0,
+        "has_horizontal_overflow": false,
+        "targets": {
+          "adoption_entry": {
+            "text": "Find a useful place to begin#Permalink to Find a useful place to begin Your organization does not need to replace every existing electronic ",
+            "tag": "section",
+            "id": "adoption-entry",
+            "href": null,
+            "top_px": 702,
+            "top_viewport_heights": 0.69,
+            "within_initial_viewport": true,
+            "height_px": 468
+          },
+          "adoption_entry_actions": [
+            {
+              "text": "Find a starting point",
+              "tag": "a",
+              "id": null,
+              "href": "#starting-points",
+              "top_px": 963,
+              "top_viewport_heights": 0.94,
+              "within_initial_viewport": true,
+              "height_px": 50
+            },
+            {
+              "text": "See an incremental transition",
+              "tag": "a",
+              "id": null,
+              "href": "#transition",
+              "top_px": 963,
+              "top_viewport_heights": 0.94,
+              "within_initial_viewport": true,
+              "height_px": 50
+            },
+            {
+              "text": "Explore the Strangler Fig approach",
+              "tag": "a",
+              "id": null,
+              "href": "#strangler-fig-overview",
+              "top_px": 1024,
+              "top_viewport_heights": 1,
+              "within_initial_viewport": false,
+              "height_px": 50
+            },
+            {
+              "text": "Explore data-first modernization",
+              "tag": "a",
+              "id": null,
+              "href": "#data-first",
+              "top_px": 1024,
+              "top_viewport_heights": 1,
+              "within_initial_viewport": false,
+              "height_px": 50
+            }
+          ],
+          "adoption_entry_starting_point": {
+            "text": "Find a starting point",
+            "tag": "a",
+            "id": null,
+            "href": "#starting-points",
+            "top_px": 963,
+            "top_viewport_heights": 0.94,
+            "within_initial_viewport": true,
+            "height_px": 50
+          },
+          "adoption_entry_transition": {
+            "text": "See an incremental transition",
+            "tag": "a",
+            "id": null,
+            "href": "#transition",
+            "top_px": 963,
+            "top_viewport_heights": 0.94,
+            "within_initial_viewport": true,
+            "height_px": 50
+          },
+          "adoption_entry_strangler": {
+            "text": "Explore the Strangler Fig approach",
+            "tag": "a",
+            "id": null,
+            "href": "#strangler-fig-overview",
+            "top_px": 1024,
+            "top_viewport_heights": 1,
+            "within_initial_viewport": false,
+            "height_px": 50
+          },
+          "adoption_entry_data_first": {
+            "text": "Explore data-first modernization",
+            "tag": "a",
+            "id": null,
+            "href": "#data-first",
+            "top_px": 1024,
+            "top_viewport_heights": 1,
+            "within_initial_viewport": false,
+            "height_px": 50
+          },
+          "adoption_first_steps": {
+            "text": "A practical first-step pathway#Permalink to A practical first-step pathwayThis is a summary and navigation aid, not a replacement for the de",
+            "tag": "section",
+            "id": "first-step-pathway",
+            "href": null,
+            "top_px": 2538,
+            "top_viewport_heights": 2.48,
+            "within_initial_viewport": false,
+            "height_px": 2467
+          },
+          "adoption_starting_points": {
+            "text": "Three ways to begin#Permalink to Three ways to beginChoose the entry point that matches your current infrastructure and clinical priorities.",
+            "tag": "section",
+            "id": "starting-points",
+            "href": null,
+            "top_px": 1170,
+            "top_viewport_heights": 1.14,
+            "within_initial_viewport": false,
+            "height_px": 1369
+          },
+          "adoption_transition_guidance": {
+            "text": "A practical transition alongside existing systems#Permalink to A practical transition alongside existing systemsEach increment should create",
+            "tag": "section",
+            "id": "transition",
+            "href": null,
+            "top_px": 12215,
+            "top_viewport_heights": 11.93,
+            "within_initial_viewport": false,
+            "height_px": 2642
+          },
+          "strangler_fig_guidance": {
+            "text": "Keep what works, and replace only what needs to change#Permalink to Keep what works, and replace only what needs to changeRetain what works.",
+            "tag": "section",
+            "id": "strangler-fig-overview",
+            "href": null,
+            "top_px": 5005,
+            "top_viewport_heights": 4.89,
+            "within_initial_viewport": false,
+            "height_px": 2456
+          },
+          "data_first_guidance": {
+            "text": "Data-first modernization: another entry point#Permalink to Data-first modernization: another entry pointData-first work can improve informat",
+            "tag": "section",
+            "id": "data-first",
+            "href": null,
+            "top_px": 7461,
+            "top_viewport_heights": 7.29,
+            "within_initial_viewport": false,
+            "height_px": 2796
+          }
+        },
+        "errors": []
+      },
+      "mobile-390x844": {
+        "header_height_px": 379,
+        "primary_navigation_items": 15,
+        "primary_navigation_rows": 5,
+        "navigation_wrapping": true,
+        "page_scroll_height_px": 65627,
+        "viewport_page_heights": 77.76,
+        "major_sections": 25,
+        "major_section_headings": [
+          "Find a useful place to begin",
+          "Three ways to begin",
+          "A practical first-step pathway",
+          "Keep what works, and replace only what needs to change",
+          "Data-first modernization: another entry point",
+          "What a first increment could look like",
+          "What should our organization investigate first?",
+          "A practical transition alongside existing systems",
+          "Transition principles",
+          "Terminology adoption pathways",
+          "Five programme pathways",
+          "Transition pattern library",
+          "Migration readiness is an institutional capability",
+          "Institutional readiness for patient-centred authorization",
+          "Reusable migration assets as shared infrastructure",
+          "Institutional stewardship and the Digital Health Commons Forum",
+          "Organize before selecting software",
+          "Modular acquisition packages",
+          "Migration procurement packages",
+          "Procurement requirements for patient-centred authorization",
+          "An incremental implementation playbook",
+          "Clinical leadership and the national strategy",
+          "Require patient experience evidence",
+          "Supplier stewardship: require continuing evidence",
+          "Further procurement resources"
+        ],
+        "horizontal_overflow_px": 0,
+        "has_horizontal_overflow": false,
+        "targets": {
+          "adoption_entry": {
+            "text": "Find a useful place to begin#Permalink to Find a useful place to begin Your organization does not need to replace every existing electronic ",
+            "tag": "section",
+            "id": "adoption-entry",
+            "href": null,
+            "top_px": 921,
+            "top_viewport_heights": 1.09,
+            "within_initial_viewport": false,
+            "height_px": 787
+          },
+          "adoption_entry_actions": [
+            {
+              "text": "Find a starting point",
+              "tag": "a",
+              "id": null,
+              "href": "#starting-points",
+              "top_px": 1361,
+              "top_viewport_heights": 1.61,
+              "within_initial_viewport": false,
+              "height_px": 50
+            },
+            {
+              "text": "See an incremental transition",
+              "tag": "a",
+              "id": null,
+              "href": "#transition",
+              "top_px": 1422,
+              "top_viewport_heights": 1.68,
+              "within_initial_viewport": false,
+              "height_px": 50
+            },
+            {
+              "text": "Explore the Strangler Fig approach",
+              "tag": "a",
+              "id": null,
+              "href": "#strangler-fig-overview",
+              "top_px": 1483,
+              "top_viewport_heights": 1.76,
+              "within_initial_viewport": false,
+              "height_px": 50
+            },
+            {
+              "text": "Explore data-first modernization",
+              "tag": "a",
+              "id": null,
+              "href": "#data-first",
+              "top_px": 1544,
+              "top_viewport_heights": 1.83,
+              "within_initial_viewport": false,
+              "height_px": 50
+            }
+          ],
+          "adoption_entry_starting_point": {
+            "text": "Find a starting point",
+            "tag": "a",
+            "id": null,
+            "href": "#starting-points",
+            "top_px": 1361,
+            "top_viewport_heights": 1.61,
+            "within_initial_viewport": false,
+            "height_px": 50
+          },
+          "adoption_entry_transition": {
+            "text": "See an incremental transition",
+            "tag": "a",
+            "id": null,
+            "href": "#transition",
+            "top_px": 1422,
+            "top_viewport_heights": 1.68,
+            "within_initial_viewport": false,
+            "height_px": 50
+          },
+          "adoption_entry_strangler": {
+            "text": "Explore the Strangler Fig approach",
+            "tag": "a",
+            "id": null,
+            "href": "#strangler-fig-overview",
+            "top_px": 1483,
+            "top_viewport_heights": 1.76,
+            "within_initial_viewport": false,
+            "height_px": 50
+          },
+          "adoption_entry_data_first": {
+            "text": "Explore data-first modernization",
+            "tag": "a",
+            "id": null,
+            "href": "#data-first",
+            "top_px": 1544,
+            "top_viewport_heights": 1.83,
+            "within_initial_viewport": false,
+            "height_px": 50
+          },
+          "adoption_first_steps": {
+            "text": "A practical first-step pathway#Permalink to A practical first-step pathwayThis is a summary and navigation aid, not a replacement for the de",
+            "tag": "section",
+            "id": "first-step-pathway",
+            "href": null,
+            "top_px": 3509,
+            "top_viewport_heights": 4.16,
+            "within_initial_viewport": false,
+            "height_px": 4002
+          },
+          "adoption_starting_points": {
+            "text": "Three ways to begin#Permalink to Three ways to beginChoose the entry point that matches your current infrastructure and clinical priorities.",
+            "tag": "section",
+            "id": "starting-points",
+            "href": null,
+            "top_px": 1708,
+            "top_viewport_heights": 2.02,
+            "within_initial_viewport": false,
+            "height_px": 1800
+          },
+          "adoption_transition_guidance": {
+            "text": "A practical transition alongside existing systems#Permalink to A practical transition alongside existing systemsEach increment should create",
+            "tag": "section",
+            "id": "transition",
+            "href": null,
+            "top_px": 17967,
+            "top_viewport_heights": 21.29,
+            "within_initial_viewport": false,
+            "height_px": 3212
+          },
+          "strangler_fig_guidance": {
+            "text": "Keep what works, and replace only what needs to change#Permalink to Keep what works, and replace only what needs to changeRetain what works.",
+            "tag": "section",
+            "id": "strangler-fig-overview",
+            "href": null,
+            "top_px": 7511,
+            "top_viewport_heights": 8.9,
+            "within_initial_viewport": false,
+            "height_px": 3196
+          },
+          "data_first_guidance": {
+            "text": "Data-first modernization: another entry point#Permalink to Data-first modernization: another entry pointData-first work can improve informat",
+            "tag": "section",
+            "id": "data-first",
+            "href": null,
+            "top_px": 10707,
+            "top_viewport_heights": 12.69,
+            "within_initial_viewport": false,
+            "height_px": 4165
+          }
+        },
+        "errors": []
+      },
+      "reflow-320x800": {
+        "header_height_px": 379,
+        "primary_navigation_items": 15,
+        "primary_navigation_rows": 5,
+        "navigation_wrapping": true,
+        "page_scroll_height_px": 77743,
+        "viewport_page_heights": 97.18,
+        "major_sections": 25,
+        "major_section_headings": [
+          "Find a useful place to begin",
+          "Three ways to begin",
+          "A practical first-step pathway",
+          "Keep what works, and replace only what needs to change",
+          "Data-first modernization: another entry point",
+          "What a first increment could look like",
+          "What should our organization investigate first?",
+          "A practical transition alongside existing systems",
+          "Transition principles",
+          "Terminology adoption pathways",
+          "Five programme pathways",
+          "Transition pattern library",
+          "Migration readiness is an institutional capability",
+          "Institutional readiness for patient-centred authorization",
+          "Reusable migration assets as shared infrastructure",
+          "Institutional stewardship and the Digital Health Commons Forum",
+          "Organize before selecting software",
+          "Modular acquisition packages",
+          "Migration procurement packages",
+          "Procurement requirements for patient-centred authorization",
+          "An incremental implementation playbook",
+          "Clinical leadership and the national strategy",
+          "Require patient experience evidence",
+          "Supplier stewardship: require continuing evidence",
+          "Further procurement resources"
+        ],
+        "horizontal_overflow_px": 0,
+        "has_horizontal_overflow": false,
+        "targets": {
+          "adoption_entry": {
+            "text": "Find a useful place to begin#Permalink to Find a useful place to begin Your organization does not need to replace every existing electronic ",
+            "tag": "section",
+            "id": "adoption-entry",
+            "href": null,
+            "top_px": 1043,
+            "top_viewport_heights": 1.3,
+            "within_initial_viewport": false,
+            "height_px": 909
+          },
+          "adoption_entry_actions": [
+            {
+              "text": "Find a starting point",
+              "tag": "a",
+              "id": null,
+              "href": "#starting-points",
+              "top_px": 1542,
+              "top_viewport_heights": 1.93,
+              "within_initial_viewport": false,
+              "height_px": 50
+            },
+            {
+              "text": "See an incremental transition",
+              "tag": "a",
+              "id": null,
+              "href": "#transition",
+              "top_px": 1603,
+              "top_viewport_heights": 2,
+              "within_initial_viewport": false,
+              "height_px": 50
+            },
+            {
+              "text": "Explore the Strangler Fig approach",
+              "tag": "a",
+              "id": null,
+              "href": "#strangler-fig-overview",
+              "top_px": 1664,
+              "top_viewport_heights": 2.08,
+              "within_initial_viewport": false,
+              "height_px": 71
+            },
+            {
+              "text": "Explore data-first modernization",
+              "tag": "a",
+              "id": null,
+              "href": "#data-first",
+              "top_px": 1746,
+              "top_viewport_heights": 2.18,
+              "within_initial_viewport": false,
+              "height_px": 71
+            }
+          ],
+          "adoption_entry_starting_point": {
+            "text": "Find a starting point",
+            "tag": "a",
+            "id": null,
+            "href": "#starting-points",
+            "top_px": 1542,
+            "top_viewport_heights": 1.93,
+            "within_initial_viewport": false,
+            "height_px": 50
+          },
+          "adoption_entry_transition": {
+            "text": "See an incremental transition",
+            "tag": "a",
+            "id": null,
+            "href": "#transition",
+            "top_px": 1603,
+            "top_viewport_heights": 2,
+            "within_initial_viewport": false,
+            "height_px": 50
+          },
+          "adoption_entry_strangler": {
+            "text": "Explore the Strangler Fig approach",
+            "tag": "a",
+            "id": null,
+            "href": "#strangler-fig-overview",
+            "top_px": 1664,
+            "top_viewport_heights": 2.08,
+            "within_initial_viewport": false,
+            "height_px": 71
+          },
+          "adoption_entry_data_first": {
+            "text": "Explore data-first modernization",
+            "tag": "a",
+            "id": null,
+            "href": "#data-first",
+            "top_px": 1746,
+            "top_viewport_heights": 2.18,
+            "within_initial_viewport": false,
+            "height_px": 71
+          },
+          "adoption_first_steps": {
+            "text": "A practical first-step pathway#Permalink to A practical first-step pathwayThis is a summary and navigation aid, not a replacement for the de",
+            "tag": "section",
+            "id": "first-step-pathway",
+            "href": null,
+            "top_px": 4276,
+            "top_viewport_heights": 5.34,
+            "within_initial_viewport": false,
+            "height_px": 5202
+          },
+          "adoption_starting_points": {
+            "text": "Three ways to begin#Permalink to Three ways to beginChoose the entry point that matches your current infrastructure and clinical priorities.",
+            "tag": "section",
+            "id": "starting-points",
+            "href": null,
+            "top_px": 1953,
+            "top_viewport_heights": 2.44,
+            "within_initial_viewport": false,
+            "height_px": 2324
+          },
+          "adoption_transition_guidance": {
+            "text": "A practical transition alongside existing systems#Permalink to A practical transition alongside existing systemsEach increment should create",
+            "tag": "section",
+            "id": "transition",
+            "href": null,
+            "top_px": 22160,
+            "top_viewport_heights": 27.7,
+            "within_initial_viewport": false,
+            "height_px": 3710
+          },
+          "strangler_fig_guidance": {
+            "text": "Keep what works, and replace only what needs to change#Permalink to Keep what works, and replace only what needs to changeRetain what works.",
+            "tag": "section",
+            "id": "strangler-fig-overview",
+            "href": null,
+            "top_px": 9479,
+            "top_viewport_heights": 11.85,
+            "within_initial_viewport": false,
+            "height_px": 3723
+          },
+          "data_first_guidance": {
+            "text": "Data-first modernization: another entry point#Permalink to Data-first modernization: another entry pointData-first work can improve informat",
+            "tag": "section",
+            "id": "data-first",
+            "href": null,
+            "top_px": 13201,
+            "top_viewport_heights": 16.5,
+            "within_initial_viewport": false,
+            "height_px": 5159
+          }
+        },
+        "errors": []
+      }
+    },
+    "architecture.html": {
+      "path": "architecture.html",
+      "desktop-1366x768": {
+        "header_height_px": 246.7,
+        "primary_navigation_items": 15,
+        "primary_navigation_rows": 2,
+        "navigation_wrapping": true,
+        "page_scroll_height_px": 30945,
+        "viewport_page_heights": 40.29,
+        "major_sections": 18,
+        "major_section_headings": [
+          "Architecture at a glance",
+          "Standards and their responsibilities",
+          "Coexistence with existing systems",
+          "Build on what already exists",
+          "Clinically led design",
+          "Structural and semantic interoperability",
+          "The same meaning across applications",
+          "The clinical model belongs to the care community",
+          "What stays fixed, what can change",
+          "Trust boundaries",
+          "Federate authority and information",
+          "Local adaptations must remain possible",
+          "Intelligence is an optional service",
+          "Cross-cutting requirements",
+          "Patient-centred information governance",
+          "Information follows the person; permission follows current circumstances",
+          "Dynamic authorization model",
+          "Authorization lifecycle events and revocation limits"
+        ],
+        "horizontal_overflow_px": 0,
+        "has_horizontal_overflow": false,
+        "targets": {},
+        "errors": []
+      },
+      "laptop-1363x936": {
+        "header_height_px": 246.7,
+        "primary_navigation_items": 15,
+        "primary_navigation_rows": 2,
+        "navigation_wrapping": true,
+        "page_scroll_height_px": 30939,
+        "viewport_page_heights": 33.05,
+        "major_sections": 18,
+        "major_section_headings": [
+          "Architecture at a glance",
+          "Standards and their responsibilities",
+          "Coexistence with existing systems",
+          "Build on what already exists",
+          "Clinically led design",
+          "Structural and semantic interoperability",
+          "The same meaning across applications",
+          "The clinical model belongs to the care community",
+          "What stays fixed, what can change",
+          "Trust boundaries",
+          "Federate authority and information",
+          "Local adaptations must remain possible",
+          "Intelligence is an optional service",
+          "Cross-cutting requirements",
+          "Patient-centred information governance",
+          "Information follows the person; permission follows current circumstances",
+          "Dynamic authorization model",
+          "Authorization lifecycle events and revocation limits"
+        ],
+        "horizontal_overflow_px": 0,
+        "has_horizontal_overflow": false,
+        "targets": {},
+        "errors": []
+      },
+      "tablet-768x1024": {
+        "header_height_px": 292.9,
+        "primary_navigation_items": 15,
+        "primary_navigation_rows": 3,
+        "navigation_wrapping": true,
+        "page_scroll_height_px": 32896,
+        "viewport_page_heights": 32.13,
+        "major_sections": 18,
+        "major_section_headings": [
+          "Architecture at a glance",
+          "Standards and their responsibilities",
+          "Coexistence with existing systems",
+          "Build on what already exists",
+          "Clinically led design",
+          "Structural and semantic interoperability",
+          "The same meaning across applications",
+          "The clinical model belongs to the care community",
+          "What stays fixed, what can change",
+          "Trust boundaries",
+          "Federate authority and information",
+          "Local adaptations must remain possible",
+          "Intelligence is an optional service",
+          "Cross-cutting requirements",
+          "Patient-centred information governance",
+          "Information follows the person; permission follows current circumstances",
+          "Dynamic authorization model",
+          "Authorization lifecycle events and revocation limits"
+        ],
+        "horizontal_overflow_px": 0,
+        "has_horizontal_overflow": false,
+        "targets": {},
+        "errors": []
+      },
+      "mobile-390x844": {
+        "header_height_px": 379,
+        "primary_navigation_items": 15,
+        "primary_navigation_rows": 5,
+        "navigation_wrapping": true,
+        "page_scroll_height_px": 46029,
+        "viewport_page_heights": 54.54,
+        "major_sections": 18,
+        "major_section_headings": [
+          "Architecture at a glance",
+          "Standards and their responsibilities",
+          "Coexistence with existing systems",
+          "Build on what already exists",
+          "Clinically led design",
+          "Structural and semantic interoperability",
+          "The same meaning across applications",
+          "The clinical model belongs to the care community",
+          "What stays fixed, what can change",
+          "Trust boundaries",
+          "Federate authority and information",
+          "Local adaptations must remain possible",
+          "Intelligence is an optional service",
+          "Cross-cutting requirements",
+          "Patient-centred information governance",
+          "Information follows the person; permission follows current circumstances",
+          "Dynamic authorization model",
+          "Authorization lifecycle events and revocation limits"
+        ],
+        "horizontal_overflow_px": 0,
+        "has_horizontal_overflow": false,
+        "targets": {},
+        "errors": []
+      },
+      "reflow-320x800": {
+        "header_height_px": 379,
+        "primary_navigation_items": 15,
+        "primary_navigation_rows": 5,
+        "navigation_wrapping": true,
+        "page_scroll_height_px": 53486,
+        "viewport_page_heights": 66.86,
+        "major_sections": 18,
+        "major_section_headings": [
+          "Architecture at a glance",
+          "Standards and their responsibilities",
+          "Coexistence with existing systems",
+          "Build on what already exists",
+          "Clinically led design",
+          "Structural and semantic interoperability",
+          "The same meaning across applications",
+          "The clinical model belongs to the care community",
+          "What stays fixed, what can change",
+          "Trust boundaries",
+          "Federate authority and information",
+          "Local adaptations must remain possible",
+          "Intelligence is an optional service",
+          "Cross-cutting requirements",
+          "Patient-centred information governance",
+          "Information follows the person; permission follows current circumstances",
+          "Dynamic authorization model",
+          "Authorization lifecycle events and revocation limits"
+        ],
+        "horizontal_overflow_px": 0,
+        "has_horizontal_overflow": false,
+        "targets": {},
+        "errors": []
+      }
+    },
+    "software.html": {
+      "path": "software.html",
+      "desktop-1366x768": {
+        "header_height_px": 246.7,
+        "primary_navigation_items": 15,
+        "primary_navigation_rows": 2,
+        "navigation_wrapping": true,
+        "page_scroll_height_px": 137869,
+        "viewport_page_heights": 179.52,
+        "major_sections": 5,
+        "major_section_headings": [
+          "Community Health labels",
+          "Open software catalogue",
+          "Compare software",
+          "How records are classified",
+          "Submit or correct a record"
+        ],
+        "horizontal_overflow_px": 0,
+        "has_horizontal_overflow": false,
+        "targets": {
+          "software_search": {
+            "text": "",
+            "tag": "input",
+            "id": "search-software",
+            "href": null,
+            "top_px": 8292,
+            "top_viewport_heights": 10.8,
+            "within_initial_viewport": false,
+            "height_px": 50
+          },
+          "software_filters": {
+            "text": "Search software, standards, organizations or blocksMaturity stageAll maturity stagesNot assessed (75)Individual experimentation (0)Organizat",
+            "tag": "div",
+            "id": "software-filters",
+            "href": null,
+            "top_px": 8239,
+            "top_viewport_heights": 10.73,
+            "within_initial_viewport": false,
+            "height_px": 258
+          }
+        },
+        "errors": []
+      },
+      "laptop-1363x936": {
+        "header_height_px": 246.7,
+        "primary_navigation_items": 15,
+        "primary_navigation_rows": 2,
+        "navigation_wrapping": true,
+        "page_scroll_height_px": 137868,
+        "viewport_page_heights": 147.29,
+        "major_sections": 5,
+        "major_section_headings": [
+          "Community Health labels",
+          "Open software catalogue",
+          "Compare software",
+          "How records are classified",
+          "Submit or correct a record"
+        ],
+        "horizontal_overflow_px": 0,
+        "has_horizontal_overflow": false,
+        "targets": {
+          "software_search": {
+            "text": "",
+            "tag": "input",
+            "id": "search-software",
+            "href": null,
+            "top_px": 8292,
+            "top_viewport_heights": 8.86,
+            "within_initial_viewport": false,
+            "height_px": 50
+          },
+          "software_filters": {
+            "text": "Search software, standards, organizations or blocksMaturity stageAll maturity stagesNot assessed (75)Individual experimentation (0)Organizat",
+            "tag": "div",
+            "id": "software-filters",
+            "href": null,
+            "top_px": 8239,
+            "top_viewport_heights": 8.8,
+            "within_initial_viewport": false,
+            "height_px": 258
+          }
+        },
+        "errors": []
+      },
+      "tablet-768x1024": {
+        "header_height_px": 292.9,
+        "primary_navigation_items": 15,
+        "primary_navigation_rows": 3,
+        "navigation_wrapping": true,
+        "page_scroll_height_px": 159760,
+        "viewport_page_heights": 156.02,
+        "major_sections": 5,
+        "major_section_headings": [
+          "Community Health labels",
+          "Open software catalogue",
+          "Compare software",
+          "How records are classified",
+          "Submit or correct a record"
+        ],
+        "horizontal_overflow_px": 0,
+        "has_horizontal_overflow": false,
+        "targets": {
+          "software_search": {
+            "text": "",
+            "tag": "input",
+            "id": "search-software",
+            "href": null,
+            "top_px": 10652,
+            "top_viewport_heights": 10.4,
+            "within_initial_viewport": false,
+            "height_px": 50
+          },
+          "software_filters": {
+            "text": "Search software, standards, organizations or blocksMaturity stageAll maturity stagesNot assessed (75)Individual experimentation (0)Organizat",
+            "tag": "div",
+            "id": "software-filters",
+            "href": null,
+            "top_px": 10598,
+            "top_viewport_heights": 10.35,
+            "within_initial_viewport": false,
+            "height_px": 437
+          }
+        },
+        "errors": []
+      },
+      "mobile-390x844": {
+        "header_height_px": 379,
+        "primary_navigation_items": 15,
+        "primary_navigation_rows": 5,
+        "navigation_wrapping": true,
+        "page_scroll_height_px": 236636,
+        "viewport_page_heights": 280.37,
+        "major_sections": 5,
+        "major_section_headings": [
+          "Community Health labels",
+          "Open software catalogue",
+          "Compare software",
+          "How records are classified",
+          "Submit or correct a record"
+        ],
+        "horizontal_overflow_px": 0,
+        "has_horizontal_overflow": false,
+        "targets": {
+          "software_search": {
+            "text": "",
+            "tag": "input",
+            "id": "search-software",
+            "href": null,
+            "top_px": 8220,
+            "top_viewport_heights": 9.74,
+            "within_initial_viewport": false,
+            "height_px": 50
+          },
+          "software_filters": {
+            "text": "Search software, standards, organizations or blocksMaturity stageAll maturity stagesNot assessed (75)Individual experimentation (0)Organizat",
+            "tag": "div",
+            "id": "software-filters",
+            "href": null,
+            "top_px": 8166,
+            "top_viewport_heights": 9.68,
+            "within_initial_viewport": false,
+            "height_px": 794
+          }
+        },
+        "errors": []
+      },
+      "reflow-320x800": {
+        "header_height_px": 379,
+        "primary_navigation_items": 15,
+        "primary_navigation_rows": 5,
+        "navigation_wrapping": true,
+        "page_scroll_height_px": 296853,
+        "viewport_page_heights": 371.07,
+        "major_sections": 5,
+        "major_section_headings": [
+          "Community Health labels",
+          "Open software catalogue",
+          "Compare software",
+          "How records are classified",
+          "Submit or correct a record"
+        ],
+        "horizontal_overflow_px": 0,
+        "has_horizontal_overflow": false,
+        "targets": {
+          "software_search": {
+            "text": "",
+            "tag": "input",
+            "id": "search-software",
+            "href": null,
+            "top_px": 9197,
+            "top_viewport_heights": 11.5,
+            "within_initial_viewport": false,
+            "height_px": 50
+          },
+          "software_filters": {
+            "text": "Search software, standards, organizations or blocksMaturity stageAll maturity stagesNot assessed (75)Individual experimentation (0)Organizat",
+            "tag": "div",
+            "id": "software-filters",
+            "href": null,
+            "top_px": 9144,
+            "top_viewport_heights": 11.43,
+            "within_initial_viewport": false,
+            "height_px": 838
+          }
+        },
+        "errors": []
+      }
+    },
+    "search.html": {
+      "path": "search.html",
+      "desktop-1366x768": {
+        "header_height_px": 246.7,
+        "primary_navigation_items": 15,
+        "primary_navigation_rows": 2,
+        "navigation_wrapping": true,
+        "page_scroll_height_px": 1556,
+        "viewport_page_heights": 2.03,
+        "major_sections": 3,
+        "major_section_headings": [
+          "Search the site",
+          "Pages",
+          "Knowledge records"
+        ],
+        "horizontal_overflow_px": 0,
+        "has_horizontal_overflow": false,
+        "targets": {
+          "knowledge_query": {
+            "text": "",
+            "tag": "input",
+            "id": "site-query",
+            "href": null,
+            "top_px": 824,
+            "top_viewport_heights": 1.07,
+            "within_initial_viewport": false,
+            "height_px": 50
+          }
+        },
+        "errors": []
+      },
+      "laptop-1363x936": {
+        "header_height_px": 246.7,
+        "primary_navigation_items": 15,
+        "primary_navigation_rows": 2,
+        "navigation_wrapping": true,
+        "page_scroll_height_px": 1555,
+        "viewport_page_heights": 1.66,
+        "major_sections": 3,
+        "major_section_headings": [
+          "Search the site",
+          "Pages",
+          "Knowledge records"
+        ],
+        "horizontal_overflow_px": 0,
+        "has_horizontal_overflow": false,
+        "targets": {
+          "knowledge_query": {
+            "text": "",
+            "tag": "input",
+            "id": "site-query",
+            "href": null,
+            "top_px": 823,
+            "top_viewport_heights": 0.88,
+            "within_initial_viewport": true,
+            "height_px": 50
+          }
+        },
+        "errors": []
+      },
+      "tablet-768x1024": {
+        "header_height_px": 292.9,
+        "primary_navigation_items": 15,
+        "primary_navigation_rows": 3,
+        "navigation_wrapping": true,
+        "page_scroll_height_px": 1559,
+        "viewport_page_heights": 1.52,
+        "major_sections": 3,
+        "major_section_headings": [
+          "Search the site",
+          "Pages",
+          "Knowledge records"
+        ],
+        "horizontal_overflow_px": 0,
+        "has_horizontal_overflow": false,
+        "targets": {
+          "knowledge_query": {
+            "text": "",
+            "tag": "input",
+            "id": "site-query",
+            "href": null,
+            "top_px": 857,
+            "top_viewport_heights": 0.84,
+            "within_initial_viewport": true,
+            "height_px": 50
+          }
+        },
+        "errors": []
+      },
+      "mobile-390x844": {
+        "header_height_px": 379,
+        "primary_navigation_items": 15,
+        "primary_navigation_rows": 5,
+        "navigation_wrapping": true,
+        "page_scroll_height_px": 2389,
+        "viewport_page_heights": 2.83,
+        "major_sections": 3,
+        "major_section_headings": [
+          "Search the site",
+          "Pages",
+          "Knowledge records"
+        ],
+        "horizontal_overflow_px": 0,
+        "has_horizontal_overflow": false,
+        "targets": {
+          "knowledge_query": {
+            "text": "",
+            "tag": "input",
+            "id": "site-query",
+            "href": null,
+            "top_px": 1106,
+            "top_viewport_heights": 1.31,
+            "within_initial_viewport": false,
+            "height_px": 50
+          }
+        },
+        "errors": []
+      },
+      "reflow-320x800": {
+        "header_height_px": 379,
+        "primary_navigation_items": 15,
+        "primary_navigation_rows": 5,
+        "navigation_wrapping": true,
+        "page_scroll_height_px": 2609,
+        "viewport_page_heights": 3.26,
+        "major_sections": 3,
+        "major_section_headings": [
+          "Search the site",
+          "Pages",
+          "Knowledge records"
+        ],
+        "horizontal_overflow_px": 0,
+        "has_horizontal_overflow": false,
+        "targets": {
+          "knowledge_query": {
+            "text": "",
+            "tag": "input",
+            "id": "site-query",
+            "href": null,
+            "top_px": 1214,
+            "top_viewport_heights": 1.52,
+            "within_initial_viewport": false,
+            "height_px": 50
+          }
+        },
+        "errors": []
+      }
+    }
+  }
+}
