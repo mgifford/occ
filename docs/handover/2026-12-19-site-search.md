@@ -2,7 +2,7 @@
 
 Date: 2026-12-19. Scope: whole-site page search for the static OCC site, the existing
 knowledge-record search page and its browser coverage. Status: unmerged on branch
-`feat/site-search`. Draft PR: pending.
+`feat/site-search`; draft PR [#161](https://github.com/mgifford/occ/pull/161).
 
 ## What changed
 
@@ -57,7 +57,7 @@ knowledge API, MCP contract, data sources and static hosting model are unchanged
 
 ## Outstanding
 
-- Open the draft PR and review the copy, the grouped result presentation and the licence wording.
+- Draft PR #161 is open. Review the copy, the grouped result presentation and the licence wording.
 - Human review is still needed for a real screen-reader pass and another browser engine.
 - The live `/occ/search.html` result URLs should be confirmed once the branch deploys.
 - No navigation restructure was attempted: the footer label changed, but the 14-item main
