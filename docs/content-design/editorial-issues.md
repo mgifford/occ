@@ -242,7 +242,7 @@ the automated axe suite.
 [`docs/roadmap.md`](../roadmap.md) is a long-lived progress record. Its status
 paragraph still includes counts from earlier snapshots (for example 47 software
 records, 19 MCP tools / 15 resources and 61 evidence tests). The current inventory
-counts 81 software records, 22 tools and 20 resources, and the evidence suite is
+counts 82 software records, 22 tools and 20 resources, and the evidence suite is
 larger after this change. Other dated progress entries are correctly historical.
 
 This was recorded rather than broadly rewriting the roadmap. **Recommendation:**

@@ -4,21 +4,21 @@
   "authoritative": false,
   "note": "Derived snapshot of the generated public site, knowledge index and canonical records. It is not a content database; edit the canonical sources and rebuild.",
   "generated_by": "tools/content_inventory.py",
-  "date": "2026-12-19",
+  "date": "2026-12-20",
   "site": "https://mgifford.github.io/occ/",
-  "knowledge_snapshot": "2026-12-19",
-  "data_fingerprint": "d9d61e3cd9a7",
+  "knowledge_snapshot": "2026-12-20",
+  "data_fingerprint": "35949868d9bd",
   "counts": {
     "html_pages": 32,
     "indexable_html_pages": 31,
     "top_level_html_pages": 18,
     "top_level_indexable_html_pages": 17,
     "journey_detail_pages": 14,
-    "top_level_main_content_words": 137594,
-    "all_sitemap_main_content_words": 146042,
-    "software_main_content_words": 47624,
-    "knowledge_documents": 432,
-    "knowledge_relationships": 5384,
+    "top_level_main_content_words": 138047,
+    "all_sitemap_main_content_words": 146495,
+    "software_main_content_words": 48074,
+    "knowledge_documents": 433,
+    "knowledge_relationships": 5422,
     "collections": 16
   },
   "counting_method": {
@@ -565,8 +565,8 @@
         "WHO DPI-H components"
       ],
       "headings_h2_count": 4,
-      "main_content_words": 5957,
-      "main_content_words_excluding_details": 5787,
+      "main_content_words": 5960,
+      "main_content_words_excluding_details": 5790,
       "details_content_words": 170,
       "content_type": "directory",
       "audiences": [
@@ -2787,9 +2787,9 @@
         "Submit or correct a record"
       ],
       "headings_h2_count": 5,
-      "main_content_words": 47624,
-      "main_content_words_excluding_details": 29762,
-      "details_content_words": 17862,
+      "main_content_words": 48074,
+      "main_content_words_excluding_details": 30100,
+      "details_content_words": 17974,
       "content_type": "directory",
       "audiences": [
         "technical-architects",
@@ -2912,6 +2912,7 @@
         "community-health-openmrs",
         "community-health-openrefine",
         "community-health-openspp",
+        "community-health-opicalc-hms",
         "community-health-prozorro-sale",
         "community-health-qgis",
         "community-health-snowstorm",
@@ -3039,6 +3040,7 @@
         "health-openmrs",
         "health-openrefine",
         "health-openspp",
+        "health-opicalc-hms",
         "health-prozorro-sale",
         "health-qgis",
         "health-snowstorm",
@@ -3145,6 +3147,8 @@
         "openrefine-2",
         "openspp",
         "openspp-2",
+        "opicalc-hms",
+        "opicalc-hms-2",
         "organization-filter",
         "prozorro-sale",
         "prozorro-sale-2",
@@ -8897,9 +8901,9 @@
       "canonical_sources": [
         "data/software.json"
       ],
-      "count": 81,
+      "count": 82,
       "status_counts": {
-        "pending": 78,
+        "pending": 79,
         "reviewed": 3
       },
       "records": [
@@ -10252,6 +10256,25 @@
           ],
           "source_notes": [
             "https://github.com/OpenSPP/openspp-modules candidate-source"
+          ]
+        },
+        {
+          "id": "software:opicalc-hms",
+          "public_id": "opicalc-hms",
+          "title": "OpiCalc HMS",
+          "type": "software-record",
+          "subtype": null,
+          "status": "pending",
+          "published_location": "software.html#opicalc-hms",
+          "canonical_sources": [
+            "data/software.json"
+          ],
+          "source_urls": [
+            "https://www.opicalc.com/hms/",
+            "https://www.opicalc.com/terms"
+          ],
+          "source_notes": [
+            "https://www.opicalc.com/hms/ project-homepage https://www.opicalc.com/terms licence-evidence"
           ]
         },
         {

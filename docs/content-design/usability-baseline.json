@@ -1040,8 +1040,8 @@
         "primary_navigation_items": 15,
         "primary_navigation_rows": 2,
         "navigation_wrapping": true,
-        "page_scroll_height_px": 136226,
-        "viewport_page_heights": 177.38,
+        "page_scroll_height_px": 137869,
+        "viewport_page_heights": 179.52,
         "major_sections": 5,
         "major_section_headings": [
           "Community Health labels",
@@ -1058,18 +1058,18 @@
             "tag": "input",
             "id": "search-software",
             "href": null,
-            "top_px": 8218,
-            "top_viewport_heights": 10.7,
+            "top_px": 8292,
+            "top_viewport_heights": 10.8,
             "within_initial_viewport": false,
             "height_px": 50
           },
           "software_filters": {
-            "text": "Search software, standards, organizations or blocksMaturity stageAll maturity stagesNot assessed (74)Individual experimentation (0)Organizat",
+            "text": "Search software, standards, organizations or blocksMaturity stageAll maturity stagesNot assessed (75)Individual experimentation (0)Organizat",
             "tag": "div",
             "id": "software-filters",
             "href": null,
-            "top_px": 8165,
-            "top_viewport_heights": 10.63,
+            "top_px": 8239,
+            "top_viewport_heights": 10.73,
             "within_initial_viewport": false,
             "height_px": 258
           }
@@ -1081,8 +1081,8 @@
         "primary_navigation_items": 15,
         "primary_navigation_rows": 2,
         "navigation_wrapping": true,
-        "page_scroll_height_px": 136224,
-        "viewport_page_heights": 145.54,
+        "page_scroll_height_px": 137868,
+        "viewport_page_heights": 147.29,
         "major_sections": 5,
         "major_section_headings": [
           "Community Health labels",
@@ -1099,18 +1099,18 @@
             "tag": "input",
             "id": "search-software",
             "href": null,
-            "top_px": 8217,
-            "top_viewport_heights": 8.78,
+            "top_px": 8292,
+            "top_viewport_heights": 8.86,
             "within_initial_viewport": false,
             "height_px": 50
           },
           "software_filters": {
-            "text": "Search software, standards, organizations or blocksMaturity stageAll maturity stagesNot assessed (74)Individual experimentation (0)Organizat",
+            "text": "Search software, standards, organizations or blocksMaturity stageAll maturity stagesNot assessed (75)Individual experimentation (0)Organizat",
             "tag": "div",
             "id": "software-filters",
             "href": null,
-            "top_px": 8164,
-            "top_viewport_heights": 8.72,
+            "top_px": 8239,
+            "top_viewport_heights": 8.8,
             "within_initial_viewport": false,
             "height_px": 258
           }
@@ -1122,8 +1122,8 @@
         "primary_navigation_items": 15,
         "primary_navigation_rows": 3,
         "navigation_wrapping": true,
-        "page_scroll_height_px": 157849,
-        "viewport_page_heights": 154.15,
+        "page_scroll_height_px": 159760,
+        "viewport_page_heights": 156.02,
         "major_sections": 5,
         "major_section_headings": [
           "Community Health labels",
@@ -1140,18 +1140,18 @@
             "tag": "input",
             "id": "search-software",
             "href": null,
-            "top_px": 10550,
-            "top_viewport_heights": 10.3,
+            "top_px": 10652,
+            "top_viewport_heights": 10.4,
             "within_initial_viewport": false,
             "height_px": 50
           },
           "software_filters": {
-            "text": "Search software, standards, organizations or blocksMaturity stageAll maturity stagesNot assessed (74)Individual experimentation (0)Organizat",
+            "text": "Search software, standards, organizations or blocksMaturity stageAll maturity stagesNot assessed (75)Individual experimentation (0)Organizat",
             "tag": "div",
             "id": "software-filters",
             "href": null,
-            "top_px": 10497,
-            "top_viewport_heights": 10.25,
+            "top_px": 10598,
+            "top_viewport_heights": 10.35,
             "within_initial_viewport": false,
             "height_px": 437
           }
@@ -1163,8 +1163,8 @@
         "primary_navigation_items": 15,
         "primary_navigation_rows": 5,
         "navigation_wrapping": true,
-        "page_scroll_height_px": 234274,
-        "viewport_page_heights": 277.58,
+        "page_scroll_height_px": 236636,
+        "viewport_page_heights": 280.37,
         "major_sections": 5,
         "major_section_headings": [
           "Community Health labels",
@@ -1181,18 +1181,18 @@
             "tag": "input",
             "id": "search-software",
             "href": null,
-            "top_px": 8127,
-            "top_viewport_heights": 9.63,
+            "top_px": 8220,
+            "top_viewport_heights": 9.74,
             "within_initial_viewport": false,
             "height_px": 50
           },
           "software_filters": {
-            "text": "Search software, standards, organizations or blocksMaturity stageAll maturity stagesNot assessed (74)Individual experimentation (0)Organizat",
+            "text": "Search software, standards, organizations or blocksMaturity stageAll maturity stagesNot assessed (75)Individual experimentation (0)Organizat",
             "tag": "div",
             "id": "software-filters",
             "href": null,
-            "top_px": 8074,
-            "top_viewport_heights": 9.57,
+            "top_px": 8166,
+            "top_viewport_heights": 9.68,
             "within_initial_viewport": false,
             "height_px": 794
           }
@@ -1204,8 +1204,8 @@
         "primary_navigation_items": 15,
         "primary_navigation_rows": 5,
         "navigation_wrapping": true,
-        "page_scroll_height_px": 294119,
-        "viewport_page_heights": 367.65,
+        "page_scroll_height_px": 296853,
+        "viewport_page_heights": 371.07,
         "major_sections": 5,
         "major_section_headings": [
           "Community Health labels",
@@ -1222,18 +1222,18 @@
             "tag": "input",
             "id": "search-software",
             "href": null,
-            "top_px": 9132,
-            "top_viewport_heights": 11.41,
+            "top_px": 9197,
+            "top_viewport_heights": 11.5,
             "within_initial_viewport": false,
             "height_px": 50
           },
           "software_filters": {
-            "text": "Search software, standards, organizations or blocksMaturity stageAll maturity stagesNot assessed (74)Individual experimentation (0)Organizat",
+            "text": "Search software, standards, organizations or blocksMaturity stageAll maturity stagesNot assessed (75)Individual experimentation (0)Organizat",
             "tag": "div",
             "id": "software-filters",
             "href": null,
-            "top_px": 9079,
-            "top_viewport_heights": 11.35,
+            "top_px": 9144,
+            "top_viewport_heights": 11.43,
             "within_initial_viewport": false,
             "height_px": 838
           }

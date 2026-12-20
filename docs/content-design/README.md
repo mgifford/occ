@@ -42,9 +42,10 @@ The canonical content remains the existing data, source generator and templates:
 - `api/knowledge.json`, `api/search-index.json` and `api/related.json` are derived
   views. A derived view never becomes a second content database.
 - The [active preservation baseline](preservation-baseline.json)
-  (`occ-preservation-2026-12-20`) is the approved comparison target. The earlier
-  Phase 0 snapshot is retained under `preservation-baselines/`. Neither is an
-  editable catalogue, and normal inventory regeneration does not rewrite them.
+  (`occ-preservation-2026-12-20-main-166`) is the approved comparison target.
+  Earlier snapshots, including the Phase 0 baseline, are retained under
+  `preservation-baselines/`. Neither is an editable catalogue, and normal
+  inventory regeneration does not rewrite them.
 - The [preservation observation](preservation-observation.json) and
   [comparison](preservation-comparison.json) are current derived views. Their hashes
   cover content, not Git commit identity.

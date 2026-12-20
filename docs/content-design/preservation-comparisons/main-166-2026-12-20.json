@@ -1,0 +1,2096 @@
+{
+  "baseline_id": "occ-preservation-2026-12-20",
+  "baseline_observation_sha256": "bc1d6358cdca23a8895e91df3482a3b8f7454d2c069d9ee21a46b4532e91fc95",
+  "changes": [
+    {
+      "category": "record-id",
+      "change": "added",
+      "key": "record:software:opicalc-hms",
+      "requires_review": false
+    },
+    {
+      "category": "search-record",
+      "change": "added",
+      "key": "search:software:opicalc-hms",
+      "requires_review": false
+    },
+    {
+      "category": "relationship",
+      "change": "added",
+      "key": "edge:blocks:workspace|block.has_software|software:opicalc-hms",
+      "requires_review": false
+    },
+    {
+      "category": "relationship",
+      "change": "added",
+      "key": "edge:capability:billing-and-facility-operations|capability.used_by_software|software:opicalc-hms",
+      "requires_review": false
+    },
+    {
+      "category": "relationship",
+      "change": "added",
+      "key": "edge:capability:clinical-records-and-orders|capability.used_by_software|software:opicalc-hms",
+      "requires_review": false
+    },
+    {
+      "category": "relationship",
+      "change": "added",
+      "key": "edge:capability:patient-registration-triage-and-visits|capability.used_by_software|software:opicalc-hms",
+      "requires_review": false
+    },
+    {
+      "category": "relationship",
+      "change": "added",
+      "key": "edge:capability:pharmacy-and-diagnostics|capability.used_by_software|software:opicalc-hms",
+      "requires_review": false
+    },
+    {
+      "category": "relationship",
+      "change": "added",
+      "key": "edge:gaps:G01|gap.candidate_software|software:opicalc-hms",
+      "requires_review": false
+    },
+    {
+      "category": "relationship",
+      "change": "added",
+      "key": "edge:gaps:G05|gap.candidate_software|software:opicalc-hms",
+      "requires_review": false
+    },
+    {
+      "category": "relationship",
+      "change": "added",
+      "key": "edge:gaps:G07|gap.candidate_software|software:opicalc-hms",
+      "requires_review": false
+    },
+    {
+      "category": "relationship",
+      "change": "added",
+      "key": "edge:gaps:G09|gap.candidate_software|software:opicalc-hms",
+      "requires_review": false
+    },
+    {
+      "category": "relationship",
+      "change": "added",
+      "key": "edge:gaps:G16|gap.candidate_software|software:opicalc-hms",
+      "requires_review": false
+    },
+    {
+      "category": "relationship",
+      "change": "added",
+      "key": "edge:gaps:G18|gap.candidate_software|software:opicalc-hms",
+      "requires_review": false
+    },
+    {
+      "category": "relationship",
+      "change": "added",
+      "key": "edge:gaps:G20|gap.candidate_software|software:opicalc-hms",
+      "requires_review": false
+    },
+    {
+      "category": "relationship",
+      "change": "added",
+      "key": "edge:gaps:G27|gap.candidate_software|software:opicalc-hms",
+      "requires_review": false
+    },
+    {
+      "category": "relationship",
+      "change": "added",
+      "key": "edge:gaps:G28|gap.candidate_software|software:opicalc-hms",
+      "requires_review": false
+    },
+    {
+      "category": "relationship",
+      "change": "added",
+      "key": "edge:limitation:opicalc-hms:1|limitation.of_software|software:opicalc-hms",
+      "requires_review": false
+    },
+    {
+      "category": "relationship",
+      "change": "added",
+      "key": "edge:limitation:opicalc-hms:2|limitation.of_software|software:opicalc-hms",
+      "requires_review": false
+    },
+    {
+      "category": "relationship",
+      "change": "added",
+      "key": "edge:limitation:opicalc-hms:3|limitation.of_software|software:opicalc-hms",
+      "requires_review": false
+    },
+    {
+      "category": "relationship",
+      "change": "added",
+      "key": "edge:limitation:opicalc-hms:4|limitation.of_software|software:opicalc-hms",
+      "requires_review": false
+    },
+    {
+      "category": "relationship",
+      "change": "added",
+      "key": "edge:limitation:opicalc-hms:5|limitation.of_software|software:opicalc-hms",
+      "requires_review": false
+    },
+    {
+      "category": "relationship",
+      "change": "added",
+      "key": "edge:software:opicalc-hms|software.candidate_for_gap|gaps:G01",
+      "requires_review": false
+    },
+    {
+      "category": "relationship",
+      "change": "added",
+      "key": "edge:software:opicalc-hms|software.candidate_for_gap|gaps:G05",
+      "requires_review": false
+    },
+    {
+      "category": "relationship",
+      "change": "added",
+      "key": "edge:software:opicalc-hms|software.candidate_for_gap|gaps:G07",
+      "requires_review": false
+    },
+    {
+      "category": "relationship",
+      "change": "added",
+      "key": "edge:software:opicalc-hms|software.candidate_for_gap|gaps:G09",
+      "requires_review": false
+    },
+    {
+      "category": "relationship",
+      "change": "added",
+      "key": "edge:software:opicalc-hms|software.candidate_for_gap|gaps:G16",
+      "requires_review": false
+    },
+    {
+      "category": "relationship",
+      "change": "added",
+      "key": "edge:software:opicalc-hms|software.candidate_for_gap|gaps:G18",
+      "requires_review": false
+    },
+    {
+      "category": "relationship",
+      "change": "added",
+      "key": "edge:software:opicalc-hms|software.candidate_for_gap|gaps:G20",
+      "requires_review": false
+    },
+    {
+      "category": "relationship",
+      "change": "added",
+      "key": "edge:software:opicalc-hms|software.candidate_for_gap|gaps:G27",
+      "requires_review": false
+    },
+    {
+      "category": "relationship",
+      "change": "added",
+      "key": "edge:software:opicalc-hms|software.candidate_for_gap|gaps:G28",
+      "requires_review": false
+    },
+    {
+      "category": "relationship",
+      "change": "added",
+      "key": "edge:software:opicalc-hms|software.has_capability|capability:billing-and-facility-operations",
+      "requires_review": false
+    },
+    {
+      "category": "relationship",
+      "change": "added",
+      "key": "edge:software:opicalc-hms|software.has_capability|capability:clinical-records-and-orders",
+      "requires_review": false
+    },
+    {
+      "category": "relationship",
+      "change": "added",
+      "key": "edge:software:opicalc-hms|software.has_capability|capability:patient-registration-triage-and-visits",
+      "requires_review": false
+    },
+    {
+      "category": "relationship",
+      "change": "added",
+      "key": "edge:software:opicalc-hms|software.has_capability|capability:pharmacy-and-diagnostics",
+      "requires_review": false
+    },
+    {
+      "category": "relationship",
+      "change": "added",
+      "key": "edge:software:opicalc-hms|software.has_limitation|limitation:opicalc-hms:1",
+      "requires_review": false
+    },
+    {
+      "category": "relationship",
+      "change": "added",
+      "key": "edge:software:opicalc-hms|software.has_limitation|limitation:opicalc-hms:2",
+      "requires_review": false
+    },
+    {
+      "category": "relationship",
+      "change": "added",
+      "key": "edge:software:opicalc-hms|software.has_limitation|limitation:opicalc-hms:3",
+      "requires_review": false
+    },
+    {
+      "category": "relationship",
+      "change": "added",
+      "key": "edge:software:opicalc-hms|software.has_limitation|limitation:opicalc-hms:4",
+      "requires_review": false
+    },
+    {
+      "category": "relationship",
+      "change": "added",
+      "key": "edge:software:opicalc-hms|software.has_limitation|limitation:opicalc-hms:5",
+      "requires_review": false
+    },
+    {
+      "category": "relationship",
+      "change": "added",
+      "key": "edge:software:opicalc-hms|software.implements_block|blocks:workspace",
+      "requires_review": false
+    },
+    {
+      "category": "linked-record",
+      "change": "added",
+      "key": "degree:software:opicalc-hms",
+      "requires_review": false
+    },
+    {
+      "category": "fragment-reference",
+      "change": "added",
+      "key": "reference:api/knowledge.json -> software.html#opicalc-hms",
+      "requires_review": false
+    },
+    {
+      "category": "fragment-reference",
+      "change": "added",
+      "key": "reference:building-blocks.html -> software.html#opicalc-hms",
+      "requires_review": false
+    },
+    {
+      "category": "fragment-reference",
+      "change": "added",
+      "key": "reference:software.html -> software.html#opicalc-hms",
+      "requires_review": false
+    },
+    {
+      "category": "anchor",
+      "change": "added",
+      "key": "software.html:community-health-opicalc-hms",
+      "requires_review": false
+    },
+    {
+      "category": "anchor",
+      "change": "added",
+      "key": "software.html:health-opicalc-hms",
+      "requires_review": false
+    },
+    {
+      "category": "anchor",
+      "change": "added",
+      "key": "software.html:opicalc-hms",
+      "requires_review": false
+    },
+    {
+      "category": "anchor",
+      "change": "added",
+      "key": "software.html:opicalc-hms-2",
+      "requires_review": false
+    },
+    {
+      "after": "software.html#opicalc-hms",
+      "before": null,
+      "category": "record-url",
+      "change": "modified",
+      "key": "software:opicalc-hms",
+      "requires_review": true
+    },
+    {
+      "after": null,
+      "after_sha256": "35390f5453e810b6248028c63e5860ce4b2ec6401d3849a7f4f871c0d183c22b",
+      "after_words": 1,
+      "category": "structured-field",
+      "change": "added",
+      "key": "software:opicalc-hms:collection",
+      "record": "software:opicalc-hms",
+      "requires_review": false
+    },
+    {
+      "after": null,
+      "after_sha256": "c0efc84b32cb18bbcddcbd2b7fe9092cbc7a2e055442af75f1d7b802182db515",
+      "after_words": 3,
+      "category": "structured-field",
+      "change": "added",
+      "key": "software:opicalc-hms:fields.blocks",
+      "record": "software:opicalc-hms",
+      "requires_review": false
+    },
+    {
+      "after": null,
+      "after_sha256": "cecea3186ac6e8902d2b55cdfd5eb633fc7bdfeb9763ec0d876ac1e362cf41de",
+      "after_words": 80,
+      "category": "structured-field",
+      "change": "added",
+      "key": "software:opicalc-hms:fields.capabilities",
+      "record": "software:opicalc-hms",
+      "requires_review": false
+    },
+    {
+      "after": null,
+      "after_sha256": "f4f52cc9989e87572f38ed2669bc857aee64eac515af3f3ed659bc3c849d5556",
+      "after_words": 1,
+      "category": "structured-field",
+      "change": "added",
+      "key": "software:opicalc-hms:fields.id",
+      "record": "software:opicalc-hms",
+      "requires_review": false
+    },
+    {
+      "after": null,
+      "after_sha256": "1fe289205936c3fdb61158223892c7a8bee6ff4dfa085ea1c094ce0294e32114",
+      "after_words": 1,
+      "category": "structured-field",
+      "change": "added",
+      "key": "software:opicalc-hms:fields.kind",
+      "record": "software:opicalc-hms",
+      "requires_review": false
+    },
+    {
+      "after": null,
+      "after_sha256": "f00855c806ddedec9f014aeb232349ff23bb99d86e3d39a8f3f8a37e042dcd71",
+      "after_words": 130,
+      "category": "structured-field",
+      "change": "added",
+      "key": "software:opicalc-hms:fields.licensing",
+      "record": "software:opicalc-hms",
+      "requires_review": false
+    },
+    {
+      "after": null,
+      "after_sha256": "87b55a8a210f71db82eb051412505edc462d87a7f1382ae8286843f12b859388",
+      "after_words": 138,
+      "category": "structured-field",
+      "change": "added",
+      "key": "software:opicalc-hms:fields.limitations",
+      "record": "software:opicalc-hms",
+      "requires_review": false
+    },
+    {
+      "after": null,
+      "after_sha256": "21b1bbc2f8d5316342421d54cb07b3d3d5610919c7588d8832904c8e987dd7e7",
+      "after_words": 2,
+      "category": "structured-field",
+      "change": "added",
+      "key": "software:opicalc-hms:fields.record_id",
+      "record": "software:opicalc-hms",
+      "requires_review": false
+    },
+    {
+      "after": null,
+      "after_sha256": "fb518393a8d73afeb14b9ae131c422044e22bb32effaf131c3a8fb6380e911e7",
+      "after_words": 12,
+      "category": "structured-field",
+      "change": "added",
+      "key": "software:opicalc-hms:fields.sources",
+      "record": "software:opicalc-hms",
+      "requires_review": false
+    },
+    {
+      "after": null,
+      "after_sha256": "62a2fed3d6e08c44835fce71f02210b1ddabfb066e39edf1e6c261988f824dd3",
+      "after_words": 1,
+      "category": "structured-field",
+      "change": "added",
+      "key": "software:opicalc-hms:fields.status",
+      "record": "software:opicalc-hms",
+      "requires_review": false
+    },
+    {
+      "after": null,
+      "after_sha256": "e792704381f9cc76ae6cd36a863981af635b2c0d340f2e328b61745aa5e1747a",
+      "after_words": 43,
+      "category": "structured-field",
+      "change": "added",
+      "key": "software:opicalc-hms:fields.summary",
+      "record": "software:opicalc-hms",
+      "requires_review": false
+    },
+    {
+      "after": null,
+      "after_sha256": "21b1bbc2f8d5316342421d54cb07b3d3d5610919c7588d8832904c8e987dd7e7",
+      "after_words": 2,
+      "category": "structured-field",
+      "change": "added",
+      "key": "software:opicalc-hms:id",
+      "record": "software:opicalc-hms",
+      "requires_review": false
+    },
+    {
+      "after": null,
+      "after_sha256": "f4f52cc9989e87572f38ed2669bc857aee64eac515af3f3ed659bc3c849d5556",
+      "after_words": 1,
+      "category": "structured-field",
+      "change": "added",
+      "key": "software:opicalc-hms:key",
+      "record": "software:opicalc-hms",
+      "requires_review": false
+    },
+    {
+      "after": null,
+      "after_sha256": "62a2fed3d6e08c44835fce71f02210b1ddabfb066e39edf1e6c261988f824dd3",
+      "after_words": 1,
+      "category": "structured-field",
+      "change": "added",
+      "key": "software:opicalc-hms:status",
+      "record": "software:opicalc-hms",
+      "requires_review": false
+    },
+    {
+      "after": null,
+      "after_sha256": "9e5f8052be3de32f0c49caede789e41aac423216d400e5a45c8617e549597212",
+      "after_words": 2,
+      "category": "structured-field",
+      "change": "added",
+      "key": "software:opicalc-hms:title",
+      "record": "software:opicalc-hms",
+      "requires_review": false
+    },
+    {
+      "after": null,
+      "after_sha256": "1485b387e37a0c7d5c3dee612d62853c1bb5058bf6560463395bbd5d7c02883f",
+      "after_words": 3,
+      "category": "structured-field",
+      "change": "added",
+      "key": "software:opicalc-hms:url",
+      "record": "software:opicalc-hms",
+      "requires_review": false
+    },
+    {
+      "after": "proprietary https://www.opicalc.com/terms OpiCalc public website and hosted HMS service; customer organisation agreements may differ 2026-12-20 No OSI-approved source licence or pu",
+      "after_sha256": "f00855c806ddedec9f014aeb232349ff23bb99d86e3d39a8f3f8a37e042dcd71",
+      "after_words": 130,
+      "category": "qualification",
+      "change": "added",
+      "key": "software:opicalc-hms:fields.licensing",
+      "record": "software:opicalc-hms",
+      "requires_review": false
+    },
+    {
+      "after": "Submitted by the product developer, who disclosed a commercial interest. Pending status is not an approval; an independent reviewer must recuse any direct commercial interest in th",
+      "after_sha256": "87b55a8a210f71db82eb051412505edc462d87a7f1382ae8286843f12b859388",
+      "after_words": 138,
+      "category": "qualification",
+      "change": "added",
+      "key": "software:opicalc-hms:fields.limitations",
+      "record": "software:opicalc-hms",
+      "requires_review": false
+    },
+    {
+      "after": "https://www.opicalc.com/hms/ project-homepage https://www.opicalc.com/terms licence-evidence",
+      "after_sha256": "fb518393a8d73afeb14b9ae131c422044e22bb32effaf131c3a8fb6380e911e7",
+      "after_words": 12,
+      "category": "qualification",
+      "change": "added",
+      "key": "software:opicalc-hms:fields.sources",
+      "record": "software:opicalc-hms",
+      "requires_review": false
+    },
+    {
+      "after": "pending",
+      "after_sha256": "62a2fed3d6e08c44835fce71f02210b1ddabfb066e39edf1e6c261988f824dd3",
+      "after_words": 1,
+      "category": "qualification",
+      "change": "added",
+      "key": "software:opicalc-hms:fields.status",
+      "record": "software:opicalc-hms",
+      "requires_review": false
+    },
+    {
+      "after": "pending",
+      "after_sha256": "62a2fed3d6e08c44835fce71f02210b1ddabfb066e39edf1e6c261988f824dd3",
+      "after_words": 1,
+      "category": "qualification",
+      "change": "added",
+      "key": "software:opicalc-hms:status",
+      "record": "software:opicalc-hms",
+      "requires_review": false
+    },
+    {
+      "after": {
+        "applies_to": "OpiCalc public website and hosted HMS service; customer organisation agreements may differ",
+        "classification": "proprietary",
+        "licence_url": "https://www.opicalc.com/terms",
+        "limitations": [
+          "No OSI-approved source licence or public OpiCalc HMS source repository was found on 2026-12-20. The product is classified as proprietary and is not counted as verified open source.",
+          "The public OpiCalc terms are effective 1 February 2026 and state that they do not apply to users inside a customer organisation with an executed service agreement. Customer-specific terms were not available for review.",
+          "The public HMS page says all features are free for now and that no payment is connected. That does not grant an open-source licence or establish future pricing.",
+          "Public source visibility, if added later, would be recorded separately from licensing. Repository availability alone would not change the proprietary classification."
+        ],
+        "spdx_expression": null,
+        "verified_at": "2026-12-20"
+      },
+      "before": null,
+      "category": "licensing",
+      "change": "modified",
+      "key": "opicalc-hms",
+      "requires_review": true
+    },
+    {
+      "category": "source-reference",
+      "change": "added",
+      "key": "software:opicalc-hms:https://www.opicalc.com/hms/",
+      "record": "software:opicalc-hms",
+      "requires_review": false
+    },
+    {
+      "category": "source-reference",
+      "change": "added",
+      "key": "software:opicalc-hms:https://www.opicalc.com/hms/ project-homepage https://www.opicalc.com/terms licence-evidence",
+      "record": "software:opicalc-hms",
+      "requires_review": false
+    },
+    {
+      "category": "source-reference",
+      "change": "added",
+      "key": "software:opicalc-hms:https://www.opicalc.com/terms",
+      "record": "software:opicalc-hms",
+      "requires_review": false
+    },
+    {
+      "after": "78 of 82 health-snapshot records scored; 82 software records are catalogued. Not scored in the snapshot: Diia.engine (no public repository), Fast Healthcare Interoperability Resour",
+      "after_sha256": "c44a2ace13d2a39354e9028d764290fdd85056d0c22d43783942574faac6452b",
+      "after_words": 69,
+      "before": "78 of 81 health-snapshot records scored; 81 software records are catalogued. Not scored in the snapshot: Diia.engine (no public repository), Fast Healthcare Interoperability Resour",
+      "before_sha256": "25ae8f758f5217c69d853f081167f85344b46b1d5b189abc4932cae741cbf401",
+      "before_words": 64,
+      "category": "prose",
+      "change": "modified",
+      "key": "software.html#community-health-labels::p#2",
+      "kind": "p",
+      "requires_review": true,
+      "section": "software.html#community-health-labels"
+    },
+    {
+      "after": "82 software records. Only records marked open-source are treated as verified open source. Filters combine with AND; each facet takes one selection. Unknown values remain discoverab",
+      "after_sha256": "8c87dd8d7e7a8fc7180b7f7ff0eadf3fd87713b0c646c7aaa74ddb27d67a0352",
+      "after_words": 35,
+      "before": "81 software records. Only records marked open-source are treated as verified open source. Filters combine with AND; each facet takes one selection. Unknown values remain discoverab",
+      "before_sha256": "c9ff65f887bd829620851351daa6db60e02028921895540060ef431365b87bf3",
+      "before_words": 35,
+      "category": "prose",
+      "change": "modified",
+      "key": "software.html#open-software-catalogue::p#3",
+      "kind": "p",
+      "requires_review": true,
+      "section": "software.html#open-software-catalogue"
+    },
+    {
+      "after": "Licence: open-core · Review: pending",
+      "after_sha256": "cb19091d02c0ac5cec947094f34f387dfe17ecfec9bf29706a5de3c983695462",
+      "after_words": 4,
+      "before": "Licence: licence not verified · Review: pending",
+      "before_sha256": "26a50c765b45a7bd69362b275bcbbc69798d5973c926c9963c05927c1d29f712",
+      "before_words": 6,
+      "category": "prose",
+      "change": "modified",
+      "key": "software.html#open-software-catalogue::p#1660",
+      "kind": "p",
+      "requires_review": true,
+      "section": "software.html#open-software-catalogue"
+    },
+    {
+      "after": "Licence: source-available · Review: pending",
+      "after_sha256": "51512a8808781141a4102b4ef73c7a345f02790ec0a1ca719e64197a9be8956d",
+      "after_words": 4,
+      "before": "Licence: licence not verified · Review: pending",
+      "before_sha256": "26a50c765b45a7bd69362b275bcbbc69798d5973c926c9963c05927c1d29f712",
+      "before_words": 6,
+      "category": "prose",
+      "change": "modified",
+      "key": "software.html#open-software-catalogue::p#2329",
+      "kind": "p",
+      "requires_review": true,
+      "section": "software.html#open-software-catalogue"
+    },
+    {
+      "after": "Licence: source-available · Review: pending",
+      "after_sha256": "51512a8808781141a4102b4ef73c7a345f02790ec0a1ca719e64197a9be8956d",
+      "after_words": 4,
+      "before": "Licence: licence not verified · Review: pending",
+      "before_sha256": "26a50c765b45a7bd69362b275bcbbc69798d5973c926c9963c05927c1d29f712",
+      "before_words": 6,
+      "category": "prose",
+      "change": "modified",
+      "key": "software.html#open-software-catalogue::p#5426",
+      "kind": "p",
+      "requires_review": true,
+      "section": "software.html#open-software-catalogue"
+    },
+    {
+      "before": "Apache NiFi — uses a shared language",
+      "category": "prose",
+      "change": "removed",
+      "key": "software.html#open-software-catalogue::li::76ec6179bda0",
+      "kind": "li",
+      "requires_review": true,
+      "section": "software.html#open-software-catalogue",
+      "sha256": "76ec6179bda0adffb70e6e16f88f955b7f9bbbe202cce6a6bc0fe2585f0a5613",
+      "words": 6
+    },
+    {
+      "before": "Apache Kafka — uses a shared language",
+      "category": "prose",
+      "change": "removed",
+      "key": "software.html#open-software-catalogue::li::6a7fcf68509f",
+      "kind": "li",
+      "requires_review": true,
+      "section": "software.html#open-software-catalogue",
+      "sha256": "6a7fcf68509f0bd78a4210bfb8b8af38495d14914f7c84a75eeefbbf352a5d7c",
+      "words": 6
+    },
+    {
+      "before": "Apache Kafka — uses a shared language",
+      "category": "prose",
+      "change": "removed",
+      "key": "software.html#open-software-catalogue::li::6a7fcf68509f",
+      "kind": "li",
+      "requires_review": true,
+      "section": "software.html#open-software-catalogue",
+      "sha256": "6a7fcf68509f0bd78a4210bfb8b8af38495d14914f7c84a75eeefbbf352a5d7c",
+      "words": 6
+    },
+    {
+      "before": "FHIR IG Publisher — shares a standard; uses a shared language",
+      "category": "prose",
+      "change": "removed",
+      "key": "software.html#open-software-catalogue::li::63d19a56cab6",
+      "kind": "li",
+      "requires_review": true,
+      "section": "software.html#open-software-catalogue",
+      "sha256": "63d19a56cab6222df99506fd7329bd1b0a04670a2312a694af9b1e25b96bb55b",
+      "words": 10
+    },
+    {
+      "after": "OpiCalc HMS proprietary",
+      "category": "prose",
+      "change": "added",
+      "key": "building-blocks.html#capability-catalogue::li::84f7e8086a9e",
+      "kind": "li",
+      "requires_review": false,
+      "section": "building-blocks.html#capability-catalogue",
+      "sha256": "84f7e8086a9e15c4bad806e69ce4068d190eb97ce90603cd38bd16f85e6ddcab",
+      "words": 3
+    },
+    {
+      "after": "OpiCalc HMS — supports the same building block",
+      "category": "prose",
+      "change": "added",
+      "key": "software.html#open-software-catalogue::li::a81c470e8e8b",
+      "kind": "li",
+      "requires_review": false,
+      "section": "software.html#open-software-catalogue",
+      "sha256": "a81c470e8e8b77ec8680df77368b5ee36a1b17c9038c98b51e1aeec8c954768a",
+      "words": 7
+    },
+    {
+      "after": "OpiCalc HMS — supports the same building block",
+      "category": "prose",
+      "change": "added",
+      "key": "software.html#open-software-catalogue::li::a81c470e8e8b",
+      "kind": "li",
+      "requires_review": false,
+      "section": "software.html#open-software-catalogue",
+      "sha256": "a81c470e8e8b77ec8680df77368b5ee36a1b17c9038c98b51e1aeec8c954768a",
+      "words": 7
+    },
+    {
+      "after": "OpiCalc HMS — supports the same building block",
+      "category": "prose",
+      "change": "added",
+      "key": "software.html#open-software-catalogue::li::a81c470e8e8b",
+      "kind": "li",
+      "requires_review": false,
+      "section": "software.html#open-software-catalogue",
+      "sha256": "a81c470e8e8b77ec8680df77368b5ee36a1b17c9038c98b51e1aeec8c954768a",
+      "words": 7
+    },
+    {
+      "after": "OpiCalc HMS — supports the same building block",
+      "category": "prose",
+      "change": "added",
+      "key": "software.html#open-software-catalogue::li::a81c470e8e8b",
+      "kind": "li",
+      "requires_review": false,
+      "section": "software.html#open-software-catalogue",
+      "sha256": "a81c470e8e8b77ec8680df77368b5ee36a1b17c9038c98b51e1aeec8c954768a",
+      "words": 7
+    },
+    {
+      "after": "Built from a few facts that are easy to read on GitHub. It cannot tell you whether a lively community stands behind the project.",
+      "category": "prose",
+      "change": "added",
+      "key": "software.html#open-software-catalogue::p::3c9b2ca5d8d6",
+      "kind": "p",
+      "requires_review": false,
+      "section": "software.html#open-software-catalogue",
+      "sha256": "3c9b2ca5d8d67e0b669e50139098794a4fd092ce80d4b4a447c677a0df435588",
+      "words": 24
+    },
+    {
+      "after": "How this is scored",
+      "category": "prose",
+      "change": "added",
+      "key": "software.html#open-software-catalogue::p::b8ab1d3d636b",
+      "kind": "p",
+      "requires_review": false,
+      "section": "software.html#open-software-catalogue",
+      "sha256": "b8ab1d3d636bfd887d163cef592c0dfaf93c405a33094986a18df8c1537f9c8e",
+      "words": 4
+    },
+    {
+      "after": "OpiCalc HMS",
+      "category": "prose",
+      "change": "added",
+      "key": "software.html#open-software-catalogue::h3::9e5f8052be3d",
+      "kind": "h3",
+      "requires_review": false,
+      "section": "software.html#open-software-catalogue",
+      "sha256": "9e5f8052be3de32f0c49caede789e41aac423216d400e5a45c8617e549597212",
+      "words": 2
+    },
+    {
+      "after": "Proprietary hosted hospital management workspace offered by OpiCalc. The public product page describes patient registration, triage, outpatient and inpatient workflows, clinical en",
+      "category": "prose",
+      "change": "added",
+      "key": "software.html#open-software-catalogue::p::e792704381f9",
+      "kind": "p",
+      "requires_review": false,
+      "section": "software.html#open-software-catalogue",
+      "sha256": "e792704381f9cc76ae6cd36a863981af635b2c0d340f2e328b61745aa5e1747a",
+      "words": 43
+    },
+    {
+      "after": "Licence: proprietary · Review: pending",
+      "category": "prose",
+      "change": "added",
+      "key": "software.html#open-software-catalogue::p::22000bebb392",
+      "kind": "p",
+      "requires_review": false,
+      "section": "software.html#open-software-catalogue",
+      "sha256": "22000bebb392389885d1141d2410fe31066ce3c69e01a0e15ed078ba63ef8436",
+      "words": 4
+    },
+    {
+      "after": "Capabilities",
+      "category": "prose",
+      "change": "added",
+      "key": "software.html#open-software-catalogue::h4::9460f16ac9b5",
+      "kind": "h4",
+      "requires_review": false,
+      "section": "software.html#open-software-catalogue",
+      "sha256": "9460f16ac9b5171e7f3d3f2336ec66b547231be8996ea9a0ad25079f84641be4",
+      "words": 1
+    },
+    {
+      "after": "Patient registration, triage and visits",
+      "category": "prose",
+      "change": "added",
+      "key": "software.html#open-software-catalogue::li::5da0623b3313",
+      "kind": "li",
+      "requires_review": false,
+      "section": "software.html#open-software-catalogue",
+      "sha256": "5da0623b331325ec5a3211a002e12e94afa87c28be70955e0b3ce00033e0f891",
+      "words": 5
+    },
+    {
+      "after": "Clinical records and orders",
+      "category": "prose",
+      "change": "added",
+      "key": "software.html#open-software-catalogue::li::11f8239fb61f",
+      "kind": "li",
+      "requires_review": false,
+      "section": "software.html#open-software-catalogue",
+      "sha256": "11f8239fb61f02f0420777f185aa3b73add3ae3b37701d18beb9886fd3e8a1e4",
+      "words": 4
+    },
+    {
+      "after": "Pharmacy and diagnostics",
+      "category": "prose",
+      "change": "added",
+      "key": "software.html#open-software-catalogue::li::b27c743f6727",
+      "kind": "li",
+      "requires_review": false,
+      "section": "software.html#open-software-catalogue",
+      "sha256": "b27c743f67274fdb01fdfa29b7988060d1fe70bbce30c6aaf6b026e75911956e",
+      "words": 3
+    },
+    {
+      "after": "Billing and facility operations",
+      "category": "prose",
+      "change": "added",
+      "key": "software.html#open-software-catalogue::li::6e39a479fc6e",
+      "kind": "li",
+      "requires_review": false,
+      "section": "software.html#open-software-catalogue",
+      "sha256": "6e39a479fc6eae246cb3755940ea487d9bc2de1deb3d0236fe73d79850f842e7",
+      "words": 4
+    },
+    {
+      "after": "Capability evidence and sources",
+      "category": "prose",
+      "change": "added",
+      "key": "software.html#open-software-catalogue::summary::9467c541e61a",
+      "kind": "summary",
+      "requires_review": false,
+      "section": "software.html#open-software-catalogue",
+      "sha256": "9467c541e61ab3ffbe8379c79cbaab2a4ee6e4337b71fc5450ec3a0b3550bc72",
+      "words": 4
+    },
+    {
+      "after": "Patient registration, triage and visits Upstream documentedThe public HMS page lists patient registration, appointments, triage, and outpatient and inpatient workflows.https://www.",
+      "category": "prose",
+      "change": "added",
+      "key": "software.html#open-software-catalogue::li::043c2b45525f",
+      "kind": "li",
+      "requires_review": false,
+      "section": "software.html#open-software-catalogue",
+      "sha256": "043c2b45525fcc02b92b0fcdeee6a84e49c58178505cc052507c0132de3d5736",
+      "words": 25
+    },
+    {
+      "after": "Clinical records and orders Upstream documentedThe public HMS page lists patient history, clinical encounters, and laboratory and radiology workspaces and orders.https://www.opical",
+      "category": "prose",
+      "change": "added",
+      "key": "software.html#open-software-catalogue::li::ea73613d068c",
+      "kind": "li",
+      "requires_review": false,
+      "section": "software.html#open-software-catalogue",
+      "sha256": "ea73613d068cfa8a02c87086aa5d50e903d02c57a6c518192900ff2790ebdd16",
+      "words": 26
+    },
+    {
+      "after": "Pharmacy and diagnostics Upstream documentedThe public HMS page lists pharmacy dispensing and inventory, laboratory and radiology, pathology, blood bank and microbiology modules.ht",
+      "category": "prose",
+      "change": "added",
+      "key": "software.html#open-software-catalogue::li::4594bde66319",
+      "kind": "li",
+      "requires_review": false,
+      "section": "software.html#open-software-catalogue",
+      "sha256": "4594bde6631928072ceefc4148087bf55181aa83a7bbbd6ff7588e997ef22bc9",
+      "words": 27
+    },
+    {
+      "after": "Billing and facility operations Upstream documentedThe public HMS page lists billing and finance, wards and admissions, stock, staff and facility operations.https://www.opicalc.com",
+      "category": "prose",
+      "change": "added",
+      "key": "software.html#open-software-catalogue::li::90b563e7d0ba",
+      "kind": "li",
+      "requires_review": false,
+      "section": "software.html#open-software-catalogue",
+      "sha256": "90b563e7d0bad4910f0281090e6c35344ffd3d104e794c0434cc162df63a1ccd",
+      "words": 26
+    },
+    {
+      "after": "Building blocks supported",
+      "category": "prose",
+      "change": "added",
+      "key": "software.html#open-software-catalogue::h4::696013b913a8",
+      "kind": "h4",
+      "requires_review": false,
+      "section": "software.html#open-software-catalogue",
+      "sha256": "696013b913a8e6215e0a1af006fdff6feef7459a09b8f050670ecd89eae9a694",
+      "words": 3
+    },
+    {
+      "after": "Configurable clinical workspaces candidate-hospital-workspace, coverage unknown",
+      "category": "prose",
+      "change": "added",
+      "key": "software.html#open-software-catalogue::li::d34b0f2030a3",
+      "kind": "li",
+      "requires_review": false,
+      "section": "software.html#open-software-catalogue",
+      "sha256": "d34b0f2030a32208b298b20767252e934067d06c85652bb8dea694d66ecfb6cb",
+      "words": 6
+    },
+    {
+      "after": "Limitations",
+      "category": "prose",
+      "change": "added",
+      "key": "software.html#open-software-catalogue::h4::69b1b67de5ef",
+      "kind": "h4",
+      "requires_review": false,
+      "section": "software.html#open-software-catalogue",
+      "sha256": "69b1b67de5ef98bea519f7c33bf6a1acc7b8d3693331dfd93488dffd794b6844",
+      "words": 1
+    },
+    {
+      "after": "Submitted by the product developer, who disclosed a commercial interest. Pending status is not an approval; an independent reviewer must recuse any direct commercial interest in th",
+      "category": "prose",
+      "change": "added",
+      "key": "software.html#open-software-catalogue::li::47978948da44",
+      "kind": "li",
+      "requires_review": false,
+      "section": "software.html#open-software-catalogue",
+      "sha256": "47978948da44dc2741a7750af6dbb555103ad3c974802d03ae562aba8f201963",
+      "words": 28
+    },
+    {
+      "after": "OCC has not installed, executed or independently reviewed the service. Clinical safety, security, privacy, accessibility, deployment readiness and jurisdiction-specific compliance ",
+      "category": "prose",
+      "change": "added",
+      "key": "software.html#open-software-catalogue::li::44d9c4a5317c",
+      "kind": "li",
+      "requires_review": false,
+      "section": "software.html#open-software-catalogue",
+      "sha256": "44d9c4a5317ce43c5099e0ad4d430f644714109367b37f3cca7167d92be354eb",
+      "words": 29
+    },
+    {
+      "after": "The public product page is the only substantive source. Its feature list does not establish implemented functionality, interoperability, conformance, independent deployment or clin",
+      "category": "prose",
+      "change": "added",
+      "key": "software.html#open-software-catalogue::li::83fd5cff8999",
+      "kind": "li",
+      "requires_review": false,
+      "section": "software.html#open-software-catalogue",
+      "sha256": "83fd5cff89997aabef0217bef11af078e7a3b421bfd12adedcc5009ef8e6fd71",
+      "words": 24
+    },
+    {
+      "after": "No public OpiCalc HMS source repository was found on 2026-12-20. Source visibility may change; the product is not open source and is not counted as verified open source.",
+      "category": "prose",
+      "change": "added",
+      "key": "software.html#open-software-catalogue::li::10dd20d7c7d6",
+      "kind": "li",
+      "requires_review": false,
+      "section": "software.html#open-software-catalogue",
+      "sha256": "10dd20d7c7d60ee5025dcfdf71a9154f9dbb26bedac34985ef7128dcd5e209bd",
+      "words": 28
+    },
+    {
+      "after": "Only workspace is retained as a candidate block at coverage unknown. OCC found no evidence supporting lhr, registry, benefits, workflow, products or facility at the scope those blo",
+      "category": "prose",
+      "change": "added",
+      "key": "software.html#open-software-catalogue::li::86e101bc8007",
+      "kind": "li",
+      "requires_review": false,
+      "section": "software.html#open-software-catalogue",
+      "sha256": "86e101bc80076d92d77c0b0c9c18ecf99bc11ec282deece434072c4230953356",
+      "words": 29
+    },
+    {
+      "after": "Maturity: not assessed. Community Health is a separate signal.",
+      "category": "prose",
+      "change": "added",
+      "key": "software.html#open-software-catalogue::p::3654b3bbdbec",
+      "kind": "p",
+      "requires_review": false,
+      "section": "software.html#open-software-catalogue",
+      "sha256": "3654b3bbdbec04b9dc4fd58c1addedb15e96b0fb612684c43b2238f43c037506",
+      "words": 9
+    },
+    {
+      "after": "Related software",
+      "category": "prose",
+      "change": "added",
+      "key": "software.html#open-software-catalogue::h4::9fc1a3f42fce",
+      "kind": "h4",
+      "requires_review": false,
+      "section": "software.html#open-software-catalogue",
+      "sha256": "9fc1a3f42fce732d9c1d741ce65eed64d5c54d4b3c116f22d682edefbb1e89cf",
+      "words": 2
+    },
+    {
+      "after": "CARE (Open Healthcare Network) — supports the same building block",
+      "category": "prose",
+      "change": "added",
+      "key": "software.html#open-software-catalogue::li::f524705149f9",
+      "kind": "li",
+      "requires_review": false,
+      "section": "software.html#open-software-catalogue",
+      "sha256": "f524705149f9f84e5d0d1e01d5519499fbda738e3a221ca272a4ac853b3dd6ce",
+      "words": 9
+    },
+    {
+      "after": "LHC Forms — supports the same building block",
+      "category": "prose",
+      "change": "added",
+      "key": "software.html#open-software-catalogue::li::e1fae1e6a923",
+      "kind": "li",
+      "requires_review": false,
+      "section": "software.html#open-software-catalogue",
+      "sha256": "e1fae1e6a9237b0005cc34e594da7ad3dc7b5224d49d507da829a7fc9eb314e6",
+      "words": 7
+    },
+    {
+      "after": "Medblocks UI — supports the same building block",
+      "category": "prose",
+      "change": "added",
+      "key": "software.html#open-software-catalogue::li::f69241f390aa",
+      "kind": "li",
+      "requires_review": false,
+      "section": "software.html#open-software-catalogue",
+      "sha256": "f69241f390aa4c07179f98aa0058216d466f8ea3f2ac550793513e03a42b1d5d",
+      "words": 7
+    },
+    {
+      "after": "OHS Player — supports the same building block",
+      "category": "prose",
+      "change": "added",
+      "key": "software.html#open-software-catalogue::li::4e7b94b47b6a",
+      "kind": "li",
+      "requires_review": false,
+      "section": "software.html#open-software-catalogue",
+      "sha256": "4e7b94b47b6af77c35a932667a251fbfb2d2d05cbd236dd06a512e7aeb1170cc",
+      "words": 7
+    },
+    {
+      "after": "Open Hospital — supports the same building block",
+      "category": "prose",
+      "change": "added",
+      "key": "software.html#open-software-catalogue::li::f5c64517d2d7",
+      "kind": "li",
+      "requires_review": false,
+      "section": "software.html#open-software-catalogue",
+      "sha256": "f5c64517d2d7ec83ad6f119d2a582a3f6b72d726349bc861235ef683b9a914b9",
+      "words": 7
+    },
+    {
+      "after": "OpenMRS — supports the same building block",
+      "category": "prose",
+      "change": "added",
+      "key": "software.html#open-software-catalogue::li::23240a5c1703",
+      "kind": "li",
+      "requires_review": false,
+      "section": "software.html#open-software-catalogue",
+      "sha256": "23240a5c17039656df780c0654ab1e6f969d7d6ba1fbf74c178b5547f07143d8",
+      "words": 6
+    },
+    {
+      "after": "SMART on FHIR example — supports the same building block",
+      "category": "prose",
+      "change": "added",
+      "key": "software.html#open-software-catalogue::li::9036a6175006",
+      "kind": "li",
+      "requires_review": false,
+      "section": "software.html#open-software-catalogue",
+      "sha256": "9036a6175006216e45c0e0f588e58a373c0a50fb376f5a246395b70b228da0c4",
+      "words": 9
+    },
+    {
+      "after": "DPG status: unknown",
+      "category": "prose",
+      "change": "added",
+      "key": "software.html#open-software-catalogue::p::ec5f3618c653",
+      "kind": "p",
+      "requires_review": false,
+      "section": "software.html#open-software-catalogue",
+      "sha256": "ec5f3618c653e2a7da718edfd43ec62ec3d9083aa8f0ffef9a04cbb8ca1571b4",
+      "words": 3
+    },
+    {
+      "after": "Homepage",
+      "category": "prose",
+      "change": "added",
+      "key": "software.html#open-software-catalogue::h4::9e3391e9bf07",
+      "kind": "h4",
+      "requires_review": false,
+      "section": "software.html#open-software-catalogue",
+      "sha256": "9e3391e9bf072ad367ce500f37f9b9c4bada031bebf7ffd6d08339d1e7117308",
+      "words": 1
+    },
+    {
+      "after": "https://www.opicalc.com/hms/",
+      "category": "prose",
+      "change": "added",
+      "key": "software.html#open-software-catalogue::p::4bb99a817b03",
+      "kind": "p",
+      "requires_review": false,
+      "section": "software.html#open-software-catalogue",
+      "sha256": "4bb99a817b03efa99ecab9ade0f2955c368e78aa6d102cc7dc4a2a36f74f460a",
+      "words": 5
+    },
+    {
+      "after": "Community Health",
+      "category": "prose",
+      "change": "added",
+      "key": "software.html#open-software-catalogue::h4::b139315da6fb",
+      "kind": "h4",
+      "requires_review": false,
+      "section": "software.html#open-software-catalogue",
+      "sha256": "b139315da6fbae0822514a3304521ae5470cf0ecce0064499d3ec317559639a5",
+      "words": 2
+    },
+    {
+      "after": "Not scored: no public repository identified.",
+      "category": "prose",
+      "change": "added",
+      "key": "software.html#open-software-catalogue::p::3b85ef578d9a",
+      "kind": "p",
+      "requires_review": false,
+      "section": "software.html#open-software-catalogue",
+      "sha256": "3b85ef578d9afe8e05adfbfc913a214622f71ff5e9d5cc74c31fe74ee770daa9",
+      "words": 6
+    },
+    {
+      "after": "OpiCalc HMS | No public repo | — | — | — | — | — | Unknown | Visit",
+      "category": "table-row",
+      "change": "added",
+      "key": "software.html#community-health-labels::health-table::dcf3bcab3d47",
+      "requires_review": false,
+      "table": "software.html#community-health-labels::health-table"
+    },
+    {
+      "after_sha256": "061cb06eeef173e9088ab52077a6015a6a5a6c644a7c1431422e0effa2b48d78",
+      "before_sha256": "bd7686aad2dc5f763032bf0494b1c8a65eb63c6e576fb33cb3c9fc061ee390d0",
+      "category": "linked-resource",
+      "change": "modified",
+      "key": "api/search-index.json",
+      "requires_review": true
+    },
+    {
+      "after_sha256": "cac98e3d6b7b59a785dce4ae2ffea50ab86dc8347b698f6a82e3eabd4466ab58",
+      "before_sha256": "517e413df668433bd8d86d67dfb07840295c8d15614813f7d785bcaa32326189",
+      "category": "linked-resource",
+      "change": "modified",
+      "key": "api/summary.json",
+      "requires_review": true
+    },
+    {
+      "after_sha256": "fdc5bb41a3175d22bb101f85ccd87196575f32ce7f9c5a494ec896f263724334",
+      "before_sha256": "055c02ba5b867da2e373cfc042deb97efbfa35b38bc9604f951c42a8981e8bd0",
+      "category": "linked-resource",
+      "change": "modified",
+      "key": "data/catalogue.json",
+      "requires_review": true
+    },
+    {
+      "after_sha256": "398b9f8df3e62bb238d4eeb27fc2cdddf85cb4aeb7a703c6d1d3365ad8e7c9c9",
+      "before_sha256": "b73f712546f5ea57e8f009dfc8ddc40237959011079934eea373a3929746ceed",
+      "category": "linked-resource",
+      "change": "modified",
+      "key": "data/software-health.json",
+      "requires_review": true
+    },
+    {
+      "after_sha256": "b9a3a115f88b0ee04eb769f7abea2f94b9950fe3aea256aad1f571cd62e549de",
+      "before_sha256": "6a332692f6a8ba419c4b9c56cbe6c6128e63ada48329c3e6dd2149ba82a430df",
+      "category": "linked-resource",
+      "change": "modified",
+      "key": "data/software-technical.json",
+      "requires_review": true
+    },
+    {
+      "after_sha256": "c597de5683a4509bd76f28efa01cf6a996e4a9ddc187d712158dbf4e5e75f0dd",
+      "before_sha256": "f0e6e621a7c44b341f81f6ca1e4506efcb5cc2edee174bf996943a03e1ccfd7a",
+      "category": "linked-resource",
+      "change": "modified",
+      "key": "data/software.json",
+      "requires_review": true
+    },
+    {
+      "after_sha256": "9bb151143083ee5e997eda9f3575502a4284c01125f576301ca771a7169261ab",
+      "before_sha256": "4dca4f6a7d141190eb81d108d52cf6877c6a46cac01cb232ec3c15c51fc1771c",
+      "category": "linked-resource",
+      "change": "modified",
+      "key": "llms.txt",
+      "requires_review": true
+    },
+    {
+      "after_sha256": "b7e6ab1908ea78ff1650652c182fed637207a8966619b08c019b261520e75a0f",
+      "before_sha256": "0b934c85f2118adffb612ada07771f58a5c80866e6a2b73df342fce2584c08fc",
+      "category": "linked-resource",
+      "change": "modified",
+      "key": "pagefind/pagefind-entry.json",
+      "requires_review": true
+    },
+    {
+      "after_sha256": "e9fb980a3d6cfc08a853e4e5f905c8cb37ec31b26a6857ee7518675cc69b069d",
+      "before_sha256": "b9043cc908e7029421fc4f99909eaec624b7fd40aad47b5b04d8924d4824a6e4",
+      "category": "public-json-hash",
+      "change": "modified",
+      "key": "api/gaps.json",
+      "requires_review": true
+    },
+    {
+      "after_sha256": "630f38e5439fc8a7a468beaa27cd11a11812448d4b8f2993ddc371b48bf98381",
+      "before_sha256": "bbf984d8c9a4588ad8fe3a7b854911de65c8639f83bc4bd9cecc1be76762a6e4",
+      "category": "public-json-hash",
+      "change": "modified",
+      "key": "api/governance.json",
+      "requires_review": true
+    },
+    {
+      "after_sha256": "a1a4ed7d3c5ff444b6e64fba64887ee44f6a575b4fe0255cee960b6f503c3dd9",
+      "before_sha256": "c70f85817b4ba1f14ef197d75a5ec855fa6828d61951a8164928fd7bda68038c",
+      "category": "public-json-hash",
+      "change": "modified",
+      "key": "api/journeys.json",
+      "requires_review": true
+    },
+    {
+      "after_sha256": "3359b776cabf0637106877e2488a2e24127c092a9934a2304b2717f3e72482a8",
+      "before_sha256": "3b406824dd2cd2bff10b7887324dabb54a92b26a17e74b8e6b073177a07be829",
+      "category": "public-json-hash",
+      "change": "modified",
+      "key": "api/knowledge.json",
+      "requires_review": true
+    },
+    {
+      "after_sha256": "f373332c55ee72f7c7e909a1bcd56c7d860059773e364c496fbb85b5b20457d5",
+      "before_sha256": "1adebe4dc5d6003b3750036aa993bb49a2da5af74da3cf9869001f3e1e4507c0",
+      "category": "public-json-hash",
+      "change": "modified",
+      "key": "api/organizations.json",
+      "requires_review": true
+    },
+    {
+      "after_sha256": "c714131466f6b3cfce57eff247444997eb8a4e33076f839948077891fe2f202d",
+      "before_sha256": "2bcfb9f52d3e7a8bc4297fda776d122c29c288533de912d9f576b34596e5ed3d",
+      "category": "public-json-hash",
+      "change": "modified",
+      "key": "api/related.json",
+      "requires_review": true
+    },
+    {
+      "after_sha256": "7da756466f892e46d99acc1b07e77ea9281a2c93be6482fc754972886c9059af",
+      "before_sha256": "e4092f0b3633dfd5fbfe7a1771960ee1ef5f3d9f56f0a433b81ceeb3153ffb3b",
+      "category": "public-json-hash",
+      "change": "modified",
+      "key": "api/requirements.json",
+      "requires_review": true
+    },
+    {
+      "after_sha256": "1219cdc8911be1135cb9b2195cec7240ecab8d508243f1a54ba3d4fe0d62cf23",
+      "before_sha256": "cfe0a1e8d4ed14480d4a8994c80973daddb5be354f406f6c1d8c3c13d4402632",
+      "category": "public-json-hash",
+      "change": "modified",
+      "key": "api/research-programme.json",
+      "requires_review": true
+    },
+    {
+      "after_sha256": "ed932b1485b22a433f86eaee5f320f237523d341bf2aa3f0b3d715aa0e369ddd",
+      "before_sha256": "2f726b3281b2de57f9af5e01b0684d03a9d7255488901a0dd98da5c4669cefb1",
+      "category": "public-json-hash",
+      "change": "modified",
+      "key": "api/research.json",
+      "requires_review": true
+    },
+    {
+      "after_sha256": "061cb06eeef173e9088ab52077a6015a6a5a6c644a7c1431422e0effa2b48d78",
+      "before_sha256": "bd7686aad2dc5f763032bf0494b1c8a65eb63c6e576fb33cb3c9fc061ee390d0",
+      "category": "public-json-hash",
+      "change": "modified",
+      "key": "api/search-index.json",
+      "requires_review": true
+    },
+    {
+      "after_sha256": "db47f724fa8010f366e522cb20df386cafe9bb27ad35a47b2667526e4423883b",
+      "before_sha256": "2e312105103d2031c5e48a1af0546d3039ce1014df6fb2e6bd9730d883a7795b",
+      "category": "public-json-hash",
+      "change": "modified",
+      "key": "api/software.json",
+      "requires_review": true
+    },
+    {
+      "after_sha256": "cac98e3d6b7b59a785dce4ae2ffea50ab86dc8347b698f6a82e3eabd4466ab58",
+      "before_sha256": "517e413df668433bd8d86d67dfb07840295c8d15614813f7d785bcaa32326189",
+      "category": "public-json-hash",
+      "change": "modified",
+      "key": "api/summary.json",
+      "requires_review": true
+    },
+    {
+      "after_sha256": "33f1a10ed198efc1bbd2c2c4c5cd7dc2cd16b2ffbb9b913a7901e539f151ce2f",
+      "before_sha256": "0fa1b39c77f66e595ffb7fad9dac9ce940642f49f98585c415d5991de00096af",
+      "category": "public-json-hash",
+      "change": "modified",
+      "key": "api/technologies.json",
+      "requires_review": true
+    },
+    {
+      "after_sha256": "6e6aea0d2b6c9c7c85f6feff5070d106ec122a9005292d6e58455d0977215247",
+      "before_sha256": "954d2ec569a9d20946bba5122f27f07e8ebba0765979d30293dd5c8127d01b32",
+      "category": "public-json-hash",
+      "change": "modified",
+      "key": "api/tools.json",
+      "requires_review": true
+    },
+    {
+      "after_sha256": "2aa3fad65357157f7227f9cfb8885c20fca1a8a21224b3ca44e425e022a8d7cc",
+      "before_sha256": "3c5cc41035e93490ae549115f13931c846bfb6ca47a87348162014a94d377b96",
+      "category": "public-json-hash",
+      "change": "modified",
+      "key": "api/transitions.json",
+      "requires_review": true
+    },
+    {
+      "after_sha256": "959e9dd115ebbbc76332e19b9bdf3b1ce9e96d7dc89a495ee20502dc67b60a34",
+      "before_sha256": "aa8538a159807f18d332dcce01286308adfde455c11387de9d4115741e3550c8",
+      "category": "public-json-hash",
+      "change": "modified",
+      "key": "api/who-dpi-h.json",
+      "requires_review": true
+    },
+    {
+      "after_sha256": "eb9360dd8c927f60f768a9b92f4ae4b522ca4ce8f005f102ab4ecf66ba6af41f",
+      "before_sha256": "a11488f583a21dc386dc03a09dfe3e1209d46f2ffa2babfc556e119af87a919f",
+      "category": "public-json-hash",
+      "change": "modified",
+      "key": "data/blocks.json",
+      "requires_review": true
+    },
+    {
+      "after_sha256": "fdc5bb41a3175d22bb101f85ccd87196575f32ce7f9c5a494ec896f263724334",
+      "before_sha256": "055c02ba5b867da2e373cfc042deb97efbfa35b38bc9604f951c42a8981e8bd0",
+      "category": "public-json-hash",
+      "change": "modified",
+      "key": "data/catalogue.json",
+      "requires_review": true
+    },
+    {
+      "after_sha256": "c597de5683a4509bd76f28efa01cf6a996e4a9ddc187d712158dbf4e5e75f0dd",
+      "before_sha256": "f0e6e621a7c44b341f81f6ca1e4506efcb5cc2edee174bf996943a03e1ccfd7a",
+      "category": "public-json-hash",
+      "change": "modified",
+      "key": "data/software.json",
+      "requires_review": true
+    },
+    {
+      "after_sha256": "6e6aea0d2b6c9c7c85f6feff5070d106ec122a9005292d6e58455d0977215247",
+      "before_sha256": "954d2ec569a9d20946bba5122f27f07e8ebba0765979d30293dd5c8127d01b32",
+      "category": "contract",
+      "change": "modified",
+      "key": "api/tools.json",
+      "requires_review": true
+    },
+    {
+      "after": {
+        "counts": {
+          "assessments": 5,
+          "blocks": 30,
+          "gaps": 33,
+          "governance": 62,
+          "governance-questions": 13,
+          "journeys": 16,
+          "migration-questions": 12,
+          "organizations": 6,
+          "requirements": 67,
+          "research": 14,
+          "research-agenda": 22,
+          "research-methods": 3,
+          "research-publications": 6,
+          "research-references": 53,
+          "software": 82,
+          "transitions": 13,
+          "who-alignment": 1
+        },
+        "document_count": 433,
+        "schema_version": "1.0",
+        "snapshot": "2026-12-20"
+      },
+      "before": {
+        "counts": {
+          "assessments": 5,
+          "blocks": 30,
+          "gaps": 33,
+          "governance": 62,
+          "governance-questions": 13,
+          "journeys": 16,
+          "migration-questions": 12,
+          "organizations": 6,
+          "requirements": 67,
+          "research": 14,
+          "research-agenda": 22,
+          "research-methods": 3,
+          "research-publications": 6,
+          "research-references": 53,
+          "software": 81,
+          "transitions": 13,
+          "who-alignment": 1
+        },
+        "document_count": 432,
+        "schema_version": "1.0",
+        "snapshot": "2026-12-19"
+      },
+      "category": "search-contract",
+      "change": "modified",
+      "key": "search-index-metadata",
+      "requires_review": true
+    },
+    {
+      "before": "software.html#apache-kafka",
+      "category": "page-link",
+      "change": "removed",
+      "key": "software.html::open-software-catalogue::24: Apache Kafka -> software.html#apache-kafka",
+      "requires_review": true
+    },
+    {
+      "before": "software.html#apache-kafka",
+      "category": "page-link",
+      "change": "removed",
+      "key": "software.html::open-software-catalogue::25: Apache Kafka -> software.html#apache-kafka",
+      "requires_review": true
+    },
+    {
+      "before": "software.html#apache-nifi",
+      "category": "page-link",
+      "change": "removed",
+      "key": "software.html::open-software-catalogue::33: Apache NiFi -> software.html#apache-nifi",
+      "requires_review": true
+    },
+    {
+      "before": "software.html#fhir-ig-publisher",
+      "category": "page-link",
+      "change": "removed",
+      "key": "software.html::open-software-catalogue::4: FHIR IG Publisher -> software.html#fhir-ig-publisher",
+      "requires_review": true
+    },
+    {
+      "after": "software.html#opicalc-hms",
+      "category": "page-link",
+      "change": "added",
+      "key": "building-blocks.html::capability-catalogue::1: OpiCalc HMS -> software.html#opicalc-hms",
+      "requires_review": false
+    },
+    {
+      "after": "software.html#medblocks-ui",
+      "category": "page-link",
+      "change": "added",
+      "key": "software.html::open-software-catalogue::14: Medblocks UI -> software.html#medblocks-ui",
+      "requires_review": false
+    },
+    {
+      "after": "software.html#medblocks-smart-on-fhir",
+      "category": "page-link",
+      "change": "added",
+      "key": "software.html::open-software-catalogue::16: SMART on FHIR example -> software.html#medblocks-smart-on-fhir",
+      "requires_review": false
+    },
+    {
+      "after": "software.html#care-ohc",
+      "category": "page-link",
+      "change": "added",
+      "key": "software.html::open-software-catalogue::18: CARE (Open Healthcare Network) -> software.html#care-ohc",
+      "requires_review": false
+    },
+    {
+      "after": "software.html#opicalc-hms",
+      "category": "page-link",
+      "change": "added",
+      "key": "software.html::open-software-catalogue::1: OpiCalc HMS -> software.html#opicalc-hms",
+      "requires_review": false
+    },
+    {
+      "after": "https://www.opicalc.com/hms/",
+      "category": "page-link",
+      "change": "added",
+      "key": "software.html::open-software-catalogue::1: https://www.opicalc.com/hms/ -> https://www.opicalc.com/hms/",
+      "requires_review": false
+    },
+    {
+      "after": "software.html#opicalc-hms",
+      "category": "page-link",
+      "change": "added",
+      "key": "software.html::open-software-catalogue::2: OpiCalc HMS -> software.html#opicalc-hms",
+      "requires_review": false
+    },
+    {
+      "after": "https://www.opicalc.com/hms/",
+      "category": "page-link",
+      "change": "added",
+      "key": "software.html::open-software-catalogue::2: https://www.opicalc.com/hms/ -> https://www.opicalc.com/hms/",
+      "requires_review": false
+    },
+    {
+      "after": "software.html#opicalc-hms",
+      "category": "page-link",
+      "change": "added",
+      "key": "software.html::open-software-catalogue::3: OpiCalc HMS -> software.html#opicalc-hms",
+      "requires_review": false
+    },
+    {
+      "after": "https://www.opicalc.com/hms/",
+      "category": "page-link",
+      "change": "added",
+      "key": "software.html::open-software-catalogue::3: https://www.opicalc.com/hms/ -> https://www.opicalc.com/hms/",
+      "requires_review": false
+    },
+    {
+      "after": "software.html#opicalc-hms",
+      "category": "page-link",
+      "change": "added",
+      "key": "software.html::open-software-catalogue::4: OpiCalc HMS -> software.html#opicalc-hms",
+      "requires_review": false
+    },
+    {
+      "after": "https://www.opicalc.com/hms/",
+      "category": "page-link",
+      "change": "added",
+      "key": "software.html::open-software-catalogue::4: https://www.opicalc.com/hms/ -> https://www.opicalc.com/hms/",
+      "requires_review": false
+    },
+    {
+      "after": "software.html#lhc-forms",
+      "category": "page-link",
+      "change": "added",
+      "key": "software.html::open-software-catalogue::5: LHC Forms -> software.html#lhc-forms",
+      "requires_review": false
+    },
+    {
+      "after": "software.html#ohs-player",
+      "category": "page-link",
+      "change": "added",
+      "key": "software.html::open-software-catalogue::5: OHS Player -> software.html#ohs-player",
+      "requires_review": false
+    },
+    {
+      "after": "software.html#open-hospital",
+      "category": "page-link",
+      "change": "added",
+      "key": "software.html::open-software-catalogue::5: Open Hospital -> software.html#open-hospital",
+      "requires_review": false
+    },
+    {
+      "after": "software.html#openmrs",
+      "category": "page-link",
+      "change": "added",
+      "key": "software.html::open-software-catalogue::5: OpenMRS -> software.html#openmrs",
+      "requires_review": false
+    },
+    {
+      "after": "https://www.opicalc.com/hms/",
+      "category": "page-link",
+      "change": "added",
+      "key": "software.html::open-software-catalogue::5: https://www.opicalc.com/hms/ -> https://www.opicalc.com/hms/",
+      "requires_review": false
+    },
+    {
+      "after": "software.html#health-method",
+      "category": "page-link",
+      "change": "added",
+      "key": "software.html::open-software-catalogue::82: How this is scored -> software.html#health-method",
+      "requires_review": false
+    },
+    {
+      "after": "building-blocks.html#workspace",
+      "category": "page-link",
+      "change": "added",
+      "key": "software.html::open-software-catalogue::8: Configurable clinical workspaces -> building-blocks.html#workspace",
+      "requires_review": false
+    }
+  ],
+  "generated_by": "tools/content_preservation.py",
+  "kind": "content-preservation-comparison",
+  "observation_sha256": "715c73e855fd23b134b350173bcd048d500a731138fade1dc22ed60a803c4937",
+  "requires_review": [
+    {
+      "after": "software.html#opicalc-hms",
+      "before": null,
+      "category": "record-url",
+      "change": "modified",
+      "key": "software:opicalc-hms",
+      "requires_review": true
+    },
+    {
+      "after": {
+        "applies_to": "OpiCalc public website and hosted HMS service; customer organisation agreements may differ",
+        "classification": "proprietary",
+        "licence_url": "https://www.opicalc.com/terms",
+        "limitations": [
+          "No OSI-approved source licence or public OpiCalc HMS source repository was found on 2026-12-20. The product is classified as proprietary and is not counted as verified open source.",
+          "The public OpiCalc terms are effective 1 February 2026 and state that they do not apply to users inside a customer organisation with an executed service agreement. Customer-specific terms were not available for review.",
+          "The public HMS page says all features are free for now and that no payment is connected. That does not grant an open-source licence or establish future pricing.",
+          "Public source visibility, if added later, would be recorded separately from licensing. Repository availability alone would not change the proprietary classification."
+        ],
+        "spdx_expression": null,
+        "verified_at": "2026-12-20"
+      },
+      "before": null,
+      "category": "licensing",
+      "change": "modified",
+      "key": "opicalc-hms",
+      "requires_review": true
+    },
+    {
+      "after": "78 of 82 health-snapshot records scored; 82 software records are catalogued. Not scored in the snapshot: Diia.engine (no public repository), Fast Healthcare Interoperability Resour",
+      "after_sha256": "c44a2ace13d2a39354e9028d764290fdd85056d0c22d43783942574faac6452b",
+      "after_words": 69,
+      "before": "78 of 81 health-snapshot records scored; 81 software records are catalogued. Not scored in the snapshot: Diia.engine (no public repository), Fast Healthcare Interoperability Resour",
+      "before_sha256": "25ae8f758f5217c69d853f081167f85344b46b1d5b189abc4932cae741cbf401",
+      "before_words": 64,
+      "category": "prose",
+      "change": "modified",
+      "key": "software.html#community-health-labels::p#2",
+      "kind": "p",
+      "requires_review": true,
+      "section": "software.html#community-health-labels"
+    },
+    {
+      "after": "82 software records. Only records marked open-source are treated as verified open source. Filters combine with AND; each facet takes one selection. Unknown values remain discoverab",
+      "after_sha256": "8c87dd8d7e7a8fc7180b7f7ff0eadf3fd87713b0c646c7aaa74ddb27d67a0352",
+      "after_words": 35,
+      "before": "81 software records. Only records marked open-source are treated as verified open source. Filters combine with AND; each facet takes one selection. Unknown values remain discoverab",
+      "before_sha256": "c9ff65f887bd829620851351daa6db60e02028921895540060ef431365b87bf3",
+      "before_words": 35,
+      "category": "prose",
+      "change": "modified",
+      "key": "software.html#open-software-catalogue::p#3",
+      "kind": "p",
+      "requires_review": true,
+      "section": "software.html#open-software-catalogue"
+    },
+    {
+      "after": "Licence: open-core · Review: pending",
+      "after_sha256": "cb19091d02c0ac5cec947094f34f387dfe17ecfec9bf29706a5de3c983695462",
+      "after_words": 4,
+      "before": "Licence: licence not verified · Review: pending",
+      "before_sha256": "26a50c765b45a7bd69362b275bcbbc69798d5973c926c9963c05927c1d29f712",
+      "before_words": 6,
+      "category": "prose",
+      "change": "modified",
+      "key": "software.html#open-software-catalogue::p#1660",
+      "kind": "p",
+      "requires_review": true,
+      "section": "software.html#open-software-catalogue"
+    },
+    {
+      "after": "Licence: source-available · Review: pending",
+      "after_sha256": "51512a8808781141a4102b4ef73c7a345f02790ec0a1ca719e64197a9be8956d",
+      "after_words": 4,
+      "before": "Licence: licence not verified · Review: pending",
+      "before_sha256": "26a50c765b45a7bd69362b275bcbbc69798d5973c926c9963c05927c1d29f712",
+      "before_words": 6,
+      "category": "prose",
+      "change": "modified",
+      "key": "software.html#open-software-catalogue::p#2329",
+      "kind": "p",
+      "requires_review": true,
+      "section": "software.html#open-software-catalogue"
+    },
+    {
+      "after": "Licence: source-available · Review: pending",
+      "after_sha256": "51512a8808781141a4102b4ef73c7a345f02790ec0a1ca719e64197a9be8956d",
+      "after_words": 4,
+      "before": "Licence: licence not verified · Review: pending",
+      "before_sha256": "26a50c765b45a7bd69362b275bcbbc69798d5973c926c9963c05927c1d29f712",
+      "before_words": 6,
+      "category": "prose",
+      "change": "modified",
+      "key": "software.html#open-software-catalogue::p#5426",
+      "kind": "p",
+      "requires_review": true,
+      "section": "software.html#open-software-catalogue"
+    },
+    {
+      "before": "Apache NiFi — uses a shared language",
+      "category": "prose",
+      "change": "removed",
+      "key": "software.html#open-software-catalogue::li::76ec6179bda0",
+      "kind": "li",
+      "requires_review": true,
+      "section": "software.html#open-software-catalogue",
+      "sha256": "76ec6179bda0adffb70e6e16f88f955b7f9bbbe202cce6a6bc0fe2585f0a5613",
+      "words": 6
+    },
+    {
+      "before": "Apache Kafka — uses a shared language",
+      "category": "prose",
+      "change": "removed",
+      "key": "software.html#open-software-catalogue::li::6a7fcf68509f",
+      "kind": "li",
+      "requires_review": true,
+      "section": "software.html#open-software-catalogue",
+      "sha256": "6a7fcf68509f0bd78a4210bfb8b8af38495d14914f7c84a75eeefbbf352a5d7c",
+      "words": 6
+    },
+    {
+      "before": "Apache Kafka — uses a shared language",
+      "category": "prose",
+      "change": "removed",
+      "key": "software.html#open-software-catalogue::li::6a7fcf68509f",
+      "kind": "li",
+      "requires_review": true,
+      "section": "software.html#open-software-catalogue",
+      "sha256": "6a7fcf68509f0bd78a4210bfb8b8af38495d14914f7c84a75eeefbbf352a5d7c",
+      "words": 6
+    },
+    {
+      "before": "FHIR IG Publisher — shares a standard; uses a shared language",
+      "category": "prose",
+      "change": "removed",
+      "key": "software.html#open-software-catalogue::li::63d19a56cab6",
+      "kind": "li",
+      "requires_review": true,
+      "section": "software.html#open-software-catalogue",
+      "sha256": "63d19a56cab6222df99506fd7329bd1b0a04670a2312a694af9b1e25b96bb55b",
+      "words": 10
+    },
+    {
+      "after_sha256": "061cb06eeef173e9088ab52077a6015a6a5a6c644a7c1431422e0effa2b48d78",
+      "before_sha256": "bd7686aad2dc5f763032bf0494b1c8a65eb63c6e576fb33cb3c9fc061ee390d0",
+      "category": "linked-resource",
+      "change": "modified",
+      "key": "api/search-index.json",
+      "requires_review": true
+    },
+    {
+      "after_sha256": "cac98e3d6b7b59a785dce4ae2ffea50ab86dc8347b698f6a82e3eabd4466ab58",
+      "before_sha256": "517e413df668433bd8d86d67dfb07840295c8d15614813f7d785bcaa32326189",
+      "category": "linked-resource",
+      "change": "modified",
+      "key": "api/summary.json",
+      "requires_review": true
+    },
+    {
+      "after_sha256": "fdc5bb41a3175d22bb101f85ccd87196575f32ce7f9c5a494ec896f263724334",
+      "before_sha256": "055c02ba5b867da2e373cfc042deb97efbfa35b38bc9604f951c42a8981e8bd0",
+      "category": "linked-resource",
+      "change": "modified",
+      "key": "data/catalogue.json",
+      "requires_review": true
+    },
+    {
+      "after_sha256": "398b9f8df3e62bb238d4eeb27fc2cdddf85cb4aeb7a703c6d1d3365ad8e7c9c9",
+      "before_sha256": "b73f712546f5ea57e8f009dfc8ddc40237959011079934eea373a3929746ceed",
+      "category": "linked-resource",
+      "change": "modified",
+      "key": "data/software-health.json",
+      "requires_review": true
+    },
+    {
+      "after_sha256": "b9a3a115f88b0ee04eb769f7abea2f94b9950fe3aea256aad1f571cd62e549de",
+      "before_sha256": "6a332692f6a8ba419c4b9c56cbe6c6128e63ada48329c3e6dd2149ba82a430df",
+      "category": "linked-resource",
+      "change": "modified",
+      "key": "data/software-technical.json",
+      "requires_review": true
+    },
+    {
+      "after_sha256": "c597de5683a4509bd76f28efa01cf6a996e4a9ddc187d712158dbf4e5e75f0dd",
+      "before_sha256": "f0e6e621a7c44b341f81f6ca1e4506efcb5cc2edee174bf996943a03e1ccfd7a",
+      "category": "linked-resource",
+      "change": "modified",
+      "key": "data/software.json",
+      "requires_review": true
+    },
+    {
+      "after_sha256": "9bb151143083ee5e997eda9f3575502a4284c01125f576301ca771a7169261ab",
+      "before_sha256": "4dca4f6a7d141190eb81d108d52cf6877c6a46cac01cb232ec3c15c51fc1771c",
+      "category": "linked-resource",
+      "change": "modified",
+      "key": "llms.txt",
+      "requires_review": true
+    },
+    {
+      "after_sha256": "b7e6ab1908ea78ff1650652c182fed637207a8966619b08c019b261520e75a0f",
+      "before_sha256": "0b934c85f2118adffb612ada07771f58a5c80866e6a2b73df342fce2584c08fc",
+      "category": "linked-resource",
+      "change": "modified",
+      "key": "pagefind/pagefind-entry.json",
+      "requires_review": true
+    },
+    {
+      "after_sha256": "e9fb980a3d6cfc08a853e4e5f905c8cb37ec31b26a6857ee7518675cc69b069d",
+      "before_sha256": "b9043cc908e7029421fc4f99909eaec624b7fd40aad47b5b04d8924d4824a6e4",
+      "category": "public-json-hash",
+      "change": "modified",
+      "key": "api/gaps.json",
+      "requires_review": true
+    },
+    {
+      "after_sha256": "630f38e5439fc8a7a468beaa27cd11a11812448d4b8f2993ddc371b48bf98381",
+      "before_sha256": "bbf984d8c9a4588ad8fe3a7b854911de65c8639f83bc4bd9cecc1be76762a6e4",
+      "category": "public-json-hash",
+      "change": "modified",
+      "key": "api/governance.json",
+      "requires_review": true
+    },
+    {
+      "after_sha256": "a1a4ed7d3c5ff444b6e64fba64887ee44f6a575b4fe0255cee960b6f503c3dd9",
+      "before_sha256": "c70f85817b4ba1f14ef197d75a5ec855fa6828d61951a8164928fd7bda68038c",
+      "category": "public-json-hash",
+      "change": "modified",
+      "key": "api/journeys.json",
+      "requires_review": true
+    },
+    {
+      "after_sha256": "3359b776cabf0637106877e2488a2e24127c092a9934a2304b2717f3e72482a8",
+      "before_sha256": "3b406824dd2cd2bff10b7887324dabb54a92b26a17e74b8e6b073177a07be829",
+      "category": "public-json-hash",
+      "change": "modified",
+      "key": "api/knowledge.json",
+      "requires_review": true
+    },
+    {
+      "after_sha256": "f373332c55ee72f7c7e909a1bcd56c7d860059773e364c496fbb85b5b20457d5",
+      "before_sha256": "1adebe4dc5d6003b3750036aa993bb49a2da5af74da3cf9869001f3e1e4507c0",
+      "category": "public-json-hash",
+      "change": "modified",
+      "key": "api/organizations.json",
+      "requires_review": true
+    },
+    {
+      "after_sha256": "c714131466f6b3cfce57eff247444997eb8a4e33076f839948077891fe2f202d",
+      "before_sha256": "2bcfb9f52d3e7a8bc4297fda776d122c29c288533de912d9f576b34596e5ed3d",
+      "category": "public-json-hash",
+      "change": "modified",
+      "key": "api/related.json",
+      "requires_review": true
+    },
+    {
+      "after_sha256": "7da756466f892e46d99acc1b07e77ea9281a2c93be6482fc754972886c9059af",
+      "before_sha256": "e4092f0b3633dfd5fbfe7a1771960ee1ef5f3d9f56f0a433b81ceeb3153ffb3b",
+      "category": "public-json-hash",
+      "change": "modified",
+      "key": "api/requirements.json",
+      "requires_review": true
+    },
+    {
+      "after_sha256": "1219cdc8911be1135cb9b2195cec7240ecab8d508243f1a54ba3d4fe0d62cf23",
+      "before_sha256": "cfe0a1e8d4ed14480d4a8994c80973daddb5be354f406f6c1d8c3c13d4402632",
+      "category": "public-json-hash",
+      "change": "modified",
+      "key": "api/research-programme.json",
+      "requires_review": true
+    },
+    {
+      "after_sha256": "ed932b1485b22a433f86eaee5f320f237523d341bf2aa3f0b3d715aa0e369ddd",
+      "before_sha256": "2f726b3281b2de57f9af5e01b0684d03a9d7255488901a0dd98da5c4669cefb1",
+      "category": "public-json-hash",
+      "change": "modified",
+      "key": "api/research.json",
+      "requires_review": true
+    },
+    {
+      "after_sha256": "061cb06eeef173e9088ab52077a6015a6a5a6c644a7c1431422e0effa2b48d78",
+      "before_sha256": "bd7686aad2dc5f763032bf0494b1c8a65eb63c6e576fb33cb3c9fc061ee390d0",
+      "category": "public-json-hash",
+      "change": "modified",
+      "key": "api/search-index.json",
+      "requires_review": true
+    },
+    {
+      "after_sha256": "db47f724fa8010f366e522cb20df386cafe9bb27ad35a47b2667526e4423883b",
+      "before_sha256": "2e312105103d2031c5e48a1af0546d3039ce1014df6fb2e6bd9730d883a7795b",
+      "category": "public-json-hash",
+      "change": "modified",
+      "key": "api/software.json",
+      "requires_review": true
+    },
+    {
+      "after_sha256": "cac98e3d6b7b59a785dce4ae2ffea50ab86dc8347b698f6a82e3eabd4466ab58",
+      "before_sha256": "517e413df668433bd8d86d67dfb07840295c8d15614813f7d785bcaa32326189",
+      "category": "public-json-hash",
+      "change": "modified",
+      "key": "api/summary.json",
+      "requires_review": true
+    },
+    {
+      "after_sha256": "33f1a10ed198efc1bbd2c2c4c5cd7dc2cd16b2ffbb9b913a7901e539f151ce2f",
+      "before_sha256": "0fa1b39c77f66e595ffb7fad9dac9ce940642f49f98585c415d5991de00096af",
+      "category": "public-json-hash",
+      "change": "modified",
+      "key": "api/technologies.json",
+      "requires_review": true
+    },
+    {
+      "after_sha256": "6e6aea0d2b6c9c7c85f6feff5070d106ec122a9005292d6e58455d0977215247",
+      "before_sha256": "954d2ec569a9d20946bba5122f27f07e8ebba0765979d30293dd5c8127d01b32",
+      "category": "public-json-hash",
+      "change": "modified",
+      "key": "api/tools.json",
+      "requires_review": true
+    },
+    {
+      "after_sha256": "2aa3fad65357157f7227f9cfb8885c20fca1a8a21224b3ca44e425e022a8d7cc",
+      "before_sha256": "3c5cc41035e93490ae549115f13931c846bfb6ca47a87348162014a94d377b96",
+      "category": "public-json-hash",
+      "change": "modified",
+      "key": "api/transitions.json",
+      "requires_review": true
+    },
+    {
+      "after_sha256": "959e9dd115ebbbc76332e19b9bdf3b1ce9e96d7dc89a495ee20502dc67b60a34",
+      "before_sha256": "aa8538a159807f18d332dcce01286308adfde455c11387de9d4115741e3550c8",
+      "category": "public-json-hash",
+      "change": "modified",
+      "key": "api/who-dpi-h.json",
+      "requires_review": true
+    },
+    {
+      "after_sha256": "eb9360dd8c927f60f768a9b92f4ae4b522ca4ce8f005f102ab4ecf66ba6af41f",
+      "before_sha256": "a11488f583a21dc386dc03a09dfe3e1209d46f2ffa2babfc556e119af87a919f",
+      "category": "public-json-hash",
+      "change": "modified",
+      "key": "data/blocks.json",
+      "requires_review": true
+    },
+    {
+      "after_sha256": "fdc5bb41a3175d22bb101f85ccd87196575f32ce7f9c5a494ec896f263724334",
+      "before_sha256": "055c02ba5b867da2e373cfc042deb97efbfa35b38bc9604f951c42a8981e8bd0",
+      "category": "public-json-hash",
+      "change": "modified",
+      "key": "data/catalogue.json",
+      "requires_review": true
+    },
+    {
+      "after_sha256": "c597de5683a4509bd76f28efa01cf6a996e4a9ddc187d712158dbf4e5e75f0dd",
+      "before_sha256": "f0e6e621a7c44b341f81f6ca1e4506efcb5cc2edee174bf996943a03e1ccfd7a",
+      "category": "public-json-hash",
+      "change": "modified",
+      "key": "data/software.json",
+      "requires_review": true
+    },
+    {
+      "after_sha256": "6e6aea0d2b6c9c7c85f6feff5070d106ec122a9005292d6e58455d0977215247",
+      "before_sha256": "954d2ec569a9d20946bba5122f27f07e8ebba0765979d30293dd5c8127d01b32",
+      "category": "contract",
+      "change": "modified",
+      "key": "api/tools.json",
+      "requires_review": true
+    },
+    {
+      "after": {
+        "counts": {
+          "assessments": 5,
+          "blocks": 30,
+          "gaps": 33,
+          "governance": 62,
+          "governance-questions": 13,
+          "journeys": 16,
+          "migration-questions": 12,
+          "organizations": 6,
+          "requirements": 67,
+          "research": 14,
+          "research-agenda": 22,
+          "research-methods": 3,
+          "research-publications": 6,
+          "research-references": 53,
+          "software": 82,
+          "transitions": 13,
+          "who-alignment": 1
+        },
+        "document_count": 433,
+        "schema_version": "1.0",
+        "snapshot": "2026-12-20"
+      },
+      "before": {
+        "counts": {
+          "assessments": 5,
+          "blocks": 30,
+          "gaps": 33,
+          "governance": 62,
+          "governance-questions": 13,
+          "journeys": 16,
+          "migration-questions": 12,
+          "organizations": 6,
+          "requirements": 67,
+          "research": 14,
+          "research-agenda": 22,
+          "research-methods": 3,
+          "research-publications": 6,
+          "research-references": 53,
+          "software": 81,
+          "transitions": 13,
+          "who-alignment": 1
+        },
+        "document_count": 432,
+        "schema_version": "1.0",
+        "snapshot": "2026-12-19"
+      },
+      "category": "search-contract",
+      "change": "modified",
+      "key": "search-index-metadata",
+      "requires_review": true
+    },
+    {
+      "before": "software.html#apache-kafka",
+      "category": "page-link",
+      "change": "removed",
+      "key": "software.html::open-software-catalogue::24: Apache Kafka -> software.html#apache-kafka",
+      "requires_review": true
+    },
+    {
+      "before": "software.html#apache-kafka",
+      "category": "page-link",
+      "change": "removed",
+      "key": "software.html::open-software-catalogue::25: Apache Kafka -> software.html#apache-kafka",
+      "requires_review": true
+    },
+    {
+      "before": "software.html#apache-nifi",
+      "category": "page-link",
+      "change": "removed",
+      "key": "software.html::open-software-catalogue::33: Apache NiFi -> software.html#apache-nifi",
+      "requires_review": true
+    },
+    {
+      "before": "software.html#fhir-ig-publisher",
+      "category": "page-link",
+      "change": "removed",
+      "key": "software.html::open-software-catalogue::4: FHIR IG Publisher -> software.html#fhir-ig-publisher",
+      "requires_review": true
+    }
+  ],
+  "schema_version": "2.0",
+  "summary": {
+    "added": 134,
+    "by_category": {
+      "anchor": {
+        "added": 4
+      },
+      "contract": {
+        "modified": 1
+      },
+      "fragment-reference": {
+        "added": 3
+      },
+      "licensing": {
+        "modified": 1
+      },
+      "linked-record": {
+        "added": 1
+      },
+      "linked-resource": {
+        "modified": 8
+      },
+      "page-link": {
+        "added": 19,
+        "removed": 4
+      },
+      "prose": {
+        "added": 42,
+        "modified": 5,
+        "removed": 4
+      },
+      "public-json-hash": {
+        "modified": 19
+      },
+      "qualification": {
+        "added": 5
+      },
+      "record-id": {
+        "added": 1
+      },
+      "record-url": {
+        "modified": 1
+      },
+      "relationship": {
+        "added": 38
+      },
+      "search-contract": {
+        "modified": 1
+      },
+      "search-record": {
+        "added": 1
+      },
+      "source-reference": {
+        "added": 3
+      },
+      "structured-field": {
+        "added": 16
+      },
+      "table-row": {
+        "added": 1
+      }
+    },
+    "modified": 36,
+    "relocated": 0,
+    "removed": 8,
+    "requires_review": 44
+  }
+}

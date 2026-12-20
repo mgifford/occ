@@ -4,8 +4,8 @@
   "mcp": "https://occ-mcp.mike-gifford.workers.dev/mcp",
   "manifest": {
     "schema_version": "1.0",
-    "snapshot": "2026-12-19",
-    "data_fingerprint": "d9d61e3cd9a7",
+    "snapshot": "2026-12-20",
+    "data_fingerprint": "35949868d9bd",
     "generated_from": [
       "data/blocks.json",
       "data/journeys.json",
@@ -35,7 +35,7 @@
       "research": 14,
       "requirements": 67,
       "gaps": 33,
-      "software": 81,
+      "software": 82,
       "organizations": 6,
       "transitions": 13,
       "migration-questions": 12,
@@ -47,7 +47,7 @@
       "research-methods": 3,
       "who-alignment": 1
     },
-    "relationships": 5384,
+    "relationships": 5422,
     "review_status": {
       "proposed": 14
     },

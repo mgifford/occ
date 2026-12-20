@@ -96,3 +96,8 @@ Recorded: 2026-12-20 after the Phase 0.1 review.
    removed ID in a report is not enough. Restore the public element (here
    `search.html#knowledge-query`) so the deep link resolves, even if the old
    control itself is gone.
+5. **A reviewed branch can still fall behind main.** After PR #160 was reviewed,
+   main gained PR #166 (OpiCalc HMS), which also changed generated files. Merge
+   current main before the final check, review the new comparison as its own
+   upstream change, and promote the refreshed state so accepted additions are
+   protected. Do not hand-edit a conflicted generated file to make CI green.

@@ -221,7 +221,8 @@
       "medblocks-ui",
       "ohs-player",
       "open-hospital",
-      "openmrs"
+      "openmrs",
+      "opicalc-hms"
     ],
     "classification": "extension"
   },

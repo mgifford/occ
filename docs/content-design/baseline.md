@@ -4,10 +4,11 @@ Captured: **2026-12-19** (America/Toronto); updated for the merged-main observat
 on **2026-12-20**.
 Base commit: **`7dce0ce0c691e1ae302b3128c9180cc3263d55e8`**.
 Work branch: **`content-design/phase-0`**.
-Current main merged into the branch: through **`1c4c73e`** (after PR #161, PR #164
-and the docs-only PR #165).
-Active approved baseline: **`occ-preservation-2026-12-20`**, superseding the
-archived Phase 0 baseline `occ-preservation-2026-12-19`.
+Current main merged into the branch: through **`c871356`** (after PR #161, PR
+#164, the docs-only PR #165 and PR #166).
+Active approved baseline: **`occ-preservation-2026-12-20-main-166`**, superseding
+the archived baselines `occ-preservation-2026-12-20` and
+`occ-preservation-2026-12-19`.
 
 The count and measurement baseline was taken on this branch's working tree, after
 the small confirmed corrections listed in [confirmed-corrections.md](confirmed-corrections.md).
@@ -28,16 +29,16 @@ recent editorial review.
 
 | Identity | Value |
 | --- | --- |
-| Observed live data snapshot | `2026-12-19` |
-| Observed live data fingerprint | `52c341c1c167` |
-| Current repository data snapshot | `2026-12-19` |
-| Current local build fingerprint after the Phase 0 corrections | `d9d61e3cd9a7` |
+| Observed live data snapshot at the Phase 0 capture | `2026-12-19` |
+| Observed live data fingerprint at the Phase 0 capture | `52c341c1c167` |
+| Current repository data snapshot | `2026-12-20` |
+| Current local build fingerprint after the Phase 0.1 refresh | `35949868d9bd` |
 | Live `api/summary.json` | `https://mgifford.github.io/occ/api/summary.json` |
 
-The live fingerprint differs because this change contains confirmed factual
-corrections to canonical data. Nothing in this Phase 0 change was deployed or merged
-while preparing the baseline. The live observation was read only to identify the
-deployed state.
+At the Phase 0 capture, the live fingerprint differed because the branch contained
+confirmed factual corrections to canonical data. That observation was read only to
+identify the deployed state at the time. The current repository snapshot and
+fingerprint above reflect the refreshed active baseline after main's PR #166.
 
 ## Environment and commands
 
@@ -105,10 +106,10 @@ baseline. Its counts and the public `api/knowledge.json` snapshot agree.
 | Indexable HTML pages in the sitemap | 31 | `sitemap.xml`; 404 is excluded |
 | Top-level indexable pages | 17 | Excludes the 404 utility page |
 | Journey detail pages | 14 | `journeys/*.html`, generated from `data/journeys.json` |
-| Knowledge/search documents | 432 | `api/knowledge.json`; same IDs in `api/search-index.json` |
-| Typed knowledge relationships | 5,384 | `api/knowledge.json` edges |
+| Knowledge/search documents | 433 | `api/knowledge.json`; same IDs in `api/search-index.json` |
+| Typed knowledge relationships | 5,422 | `api/knowledge.json` edges |
 | Building blocks | 30 | `data/blocks.json` |
-| Software records | 81 | `data/software.json` |
+| Software records | 82 | `data/software.json` |
 | Requirements | 67 | `data/requirements.json` |
 | Patient journeys | 16 | `data/journeys.json`; 14 have illustrated detail pages |
 | Gaps | 33 | `data/gaps.json` |
@@ -125,7 +126,7 @@ baseline. Its counts and the public `api/knowledge.json` snapshot agree.
 | MCP tools | 22 | `api/tools.json` and the shared contract |
 | MCP resources | 20 | resource identifiers in `workers/occ-mcp/src/service.js` |
 
-The knowledge index has 16 collections. Its collection counts and all 432 record IDs
+The knowledge index has 16 collections. Its collection counts and all 433 record IDs
 are in [content-inventory.json](content-inventory.json). The assessment plans,
 synthetic experiments and their evidence are separate records; see
 [content-inventory.md](content-inventory.md#assessments-and-experiments).
@@ -147,13 +148,14 @@ The full definition is in `counting_method` in the inventory JSON.
 | All indexable pages, including journey details | Not stated | **146,024 words across 31 pages** |
 | Details/disclosure text included above | Not stated | **17,862 words in `software.html`**; per-page values are in the inventory |
 
-On 2026-12-20 the branch was merged with current main (including the whole-site
-search change in PR #161). The historical Phase 0 table above stays at its
-original values. The current observation records **137,594** words on the 17
-top-level pages, **146,042** words across the 31 indexable pages and 128 words on
-`search.html` (previously 110, including the restored compatibility target). The
-current active baseline is `occ-preservation-2026-12-20`; the original Phase 0
-baseline remains archived. The initial comparison is recorded in
+On 2026-12-20 the branch was merged with current main, including the whole-site
+search change in PR #161 and the pending OpiCalc HMS record in PR #166. The
+historical Phase 0 table above stays at its original values. The current
+observation records **138,047** words on the 17 top-level pages, **146,495**
+words across the 31 indexable pages, **48,074** words on `software.html`, and 128
+words on `search.html` (previously 110, including the restored compatibility
+target). The active baseline is `occ-preservation-2026-12-20-main-166`; earlier
+baselines remain archived. The initial comparison is recorded in
 [content-preservation.md](content-preservation.md#initial-comparison-with-current-main).
 
 The historical figures are observations supplied in the Phase 0 brief, not a stored

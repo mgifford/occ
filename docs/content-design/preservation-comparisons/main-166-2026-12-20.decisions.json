@@ -1,0 +1,23 @@
+{
+  "schema_version": "1.0",
+  "kind": "content-preservation-review-decisions",
+  "baseline_id": "occ-preservation-2026-12-20",
+  "note": "Decisions cover only the exact comparison named by their baseline and observation digests. Earlier decisions are archived under preservation-comparisons/ because the active baseline was promoted after review.",
+  "decisions": [
+    {
+      "id": "main-opicalc-hms-pr-166",
+      "decision": "accepted",
+      "baseline_id": "occ-preservation-2026-12-20",
+      "approved_by": "OCC main branch merge of PR #166 (maintainer-approved)",
+      "approved_on": "2026-12-20",
+      "justification": "PR #160 was refreshed to current main after the already-merged OpiCalc HMS change (PR #166, commit c871356). The comparison is the new pending, proprietary, source-visible-only software record plus its catalogue, API, search and Pagefind regeneration. It also updates 4 incidental related-software ranking links because the top-eight list changed. No prior evidence or other content loss was identified, and the record remains pending and not open source. This accepts the upstream state for review gating and promotion; it does not promote the software record or make a clinical or quality claim.",
+      "evidence": [
+        "https://github.com/mgifford/occ/pull/166",
+        "docs/handover/2026-12-20-opicalc-hms.md",
+        "docs/reviews/2026-12-20-opicalc-hms.md"
+      ],
+      "observation_sha256": "715c73e855fd23b134b350173bcd048d500a731138fade1dc22ed60a803c4937",
+      "comparison_sha256": "93be3eac3ddc87639cc0f8d7a3e6489328e677f255c62bfeb7415c8c1e06610c"
+    }
+  ]
+}

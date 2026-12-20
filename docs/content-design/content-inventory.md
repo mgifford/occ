@@ -29,7 +29,7 @@ Summary of the top-level indexable pages:
 | [adoption.html](../../adoption.html) | Government adoption | Start small. Keep your options open. | implementation-guide | 11,219 | 21 |
 | [architecture.html](../../architecture.html) | The architecture | Clinical information before software | reference | 8,995 | 18 |
 | [assurance.html](../../assurance.html) | Assurance and evidence | Interoperability is a claim. Evidence makes it credible. | reference | 12,664 | 10 |
-| [building-blocks.html](../../building-blocks.html) | Building blocks | Choose capabilities, not products | directory | 5,957 | 4 |
+| [building-blocks.html](../../building-blocks.html) | Building blocks | Choose capabilities, not products | directory | 5,960 | 4 |
 | [community.html](../../community.html) | Community and references | Help shape Open Care Commons | policy | 839 | 6 |
 | [compare.html](../../compare.html) | Two views of one concept | Two views of one concept | reference | 633 | 6 |
 | [gaps.html](../../gaps.html) | Gaps and roadmap | Where investment could make a difference | directory | 6,082 | 6 |
@@ -41,7 +41,7 @@ Summary of the top-level indexable pages:
 | [research.html](../../research.html) | Research programme | Research programme | reference | 7,528 | 8 |
 | [sandbox.html](../../sandbox.html) | Sandbox and use cases | What would a real swap look like? | experiment | 5,082 | 9 |
 | [search.html](../../search.html) | Search the site | Search Open Care Commons | directory | 128 | 3 |
-| [software.html](../../software.html) | Software catalogue | Software is separate from the capability | directory | 47,624 | 5 |
+| [software.html](../../software.html) | Software catalogue | Software is separate from the capability | directory | 48,074 | 5 |
 | [who-dpi-h.html](../../who-dpi-h.html) | From reference architecture to implementation | From reference architecture to implementation | reference | 12,411 | 15 |
 
 The 14 illustrated journey detail pages are a common template. Each has seven H2
@@ -72,10 +72,10 @@ change cannot accidentally break the error path.
 
 ## Structured collections
 
-The knowledge index contains 432 documents in 16 collections. The inventory records
+The knowledge index contains 433 documents in 16 collections. The inventory records
 each document's stable global ID, public key, type, status, canonical source files,
 published URL and source references. `api/knowledge.json` and
-`api/search-index.json` currently have the same 432 document IDs. The canonical
+`api/search-index.json` currently have the same 433 document IDs. The canonical
 files, not the JSON inventory, remain authoritative.
 
 | Collection | Count | Canonical source(s) | Published on |
@@ -93,21 +93,21 @@ files, not the JSON inventory, remain authoritative.
 | Research methods | 3 | `data/research-programme.json` | `research.html` |
 | Working papers and publications | 6 | `data/research-programme.json` | `research.html` |
 | Research references | 53 | `data/research-programme.json` | `research.html` |
-| Software | 81 | `data/software.json` | `software.html` |
+| Software | 82 | `data/software.json` | `software.html` |
 | Transition patterns | 13 | `data/transitions.json` | `adoption.html#pattern-*` |
 | WHO DPI-H alignment | 1 | the five `data/who-dpi-h*.json` files | `who-dpi-h.html` |
 
 The inventory preserves the actual status values, not a new taxonomy. For example,
-all 67 requirements are `proposed`, 78 of 81 software records are `pending` review
+all 67 requirements are `proposed`, 79 of 82 software records are `pending` review
 and three are `reviewed`, and all 33 gaps have no single review status field. Journey
 records use descriptive evidence statuses such as “Designed only; no field or
 usability test has been run.” Their complete strings are in the JSON.
 
-The 30 building blocks include 14 GovStack-derived blocks. The 81 software entries
+The 30 building blocks include 14 GovStack-derived blocks. The 82 software entries
 retain their license classification (`open-source`: 57, `unknown`: 16,
-`source-available`: 5, `open-core`: 3), kind, candidate implementations, limitations
-and review state. Inventory records do not add a claim that a software record is
-clinically suitable.
+`source-available`: 5, `open-core`: 3, `proprietary`: 1), kind, candidate
+implementations, limitations and review state. Inventory records do not add a
+claim that a software record is clinically suitable.
 
 ## Assessments and experiments
 

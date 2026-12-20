@@ -30905,6 +30905,27 @@
         "Dependencies are detected from manifests, not executed or resolved.",
         "This is not a security, conformance or clinical assessment."
       ]
+    },
+    {
+      "software_id": "opicalc-hms",
+      "schema_version": "1.0",
+      "checked_at": null,
+      "repositories": [],
+      "technologies": [],
+      "deployment": {
+        "state": "not-measured"
+      },
+      "health_standards": [],
+      "external_services": [],
+      "coverage": {
+        "state": "not-measured"
+      },
+      "limitations": [
+        "Language percentages are GitHub byte estimates, not build or runtime dependency evidence.",
+        "Manifests are a bounded set; absence is not proof that a technology is unused.",
+        "Dependencies are detected from manifests, not executed or resolved.",
+        "This is not a security, conformance or clinical assessment."
+      ]
     }
   ]
 }

@@ -9,7 +9,7 @@ An approval is a small JSON document, not an observation copy. It must name:
 ```json
 {
   "baseline_id": "occ-preservation-YYYY-MM-DD",
-  "previous_baseline_id": "occ-preservation-2026-12-20",
+  "previous_baseline_id": "occ-preservation-2026-12-20-main-166",
   "approved_by": "Named accountable reviewer",
   "approved_on": "YYYY-MM-DD",
   "decision": "approved",

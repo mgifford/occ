@@ -10,7 +10,12 @@ disappear when the active baseline is promoted.
   current main at that time (PR #161 search changes).
 - [`initial-main-2026-12-20.decisions.json`](initial-main-2026-12-20.decisions.json):
   the digest-bound decisions used to review that comparison before promotion.
+- [`main-166-2026-12-20.md`](main-166-2026-12-20.md) and
+  [`main-166-2026-12-20.json`](main-166-2026-12-20.json): the comparison after
+  current main gained PR #166 (the pending OpiCalc HMS record).
+- [`main-166-2026-12-20.decisions.json`](main-166-2026-12-20.decisions.json):
+  the decision that accepted that upstream change before the next promotion.
 
 Those decisions apply only to the archived observation. The active
-`occ-preservation-2026-12-20` baseline includes the reviewed result, so the
-current comparison is empty.
+`occ-preservation-2026-12-20-main-166` baseline includes both reviewed results,
+so the current comparison is empty.
