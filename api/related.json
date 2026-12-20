@@ -607,7 +607,7 @@
         "role": "Computable Decision Support Engine; point-of-service applications",
         "classification": "healthcare-profile",
         "group": "Care delivery",
-        "contract": "openEHR Task Planning, FHIR CarePlan/Task, WHO SMART assets, CQL and/or CDS Hooks as appropriate; operational workflow contract.",
+        "contract": "openEHR Task Planning, FHIR CarePlan/Task, WHO SMART Guidelines assets, CQL and/or CDS Hooks as appropriate; operational workflow contract.",
         "gaps": "Portable execution of clinical workflows and care plans with safety review and auditable exceptions.",
         "sources": "https://specifications.openehr.org/releases/PROC/latest/task_planning.html legacy-occ-reference",
         "specifications": "OCC https://specifications.openehr.org/releases/PROC/latest/task_planning.html  draft 2026-12-04 Legacy OCC source reference; upstream version not re-verified.",
@@ -2644,7 +2644,7 @@
       "id": "gaps:G14",
       "key": "G14",
       "collection": "gaps",
-      "title": "Unresolved licensing evidence parked for seven records",
+      "title": "Unresolved licensing evidence parked for 16 records",
       "url": "gaps.html#G14",
       "fields": {
         "why": "Unknown licensing prevents open-source classification and may hide commercial editions, content restrictions or source-available terms.",
@@ -4391,7 +4391,7 @@
         "revocation": "Versioned records and access settings can change; distributed and cached effects are outside the architecture.",
         "offline_limitations": "Offline capture is implementation-specific; no distributed offline authorization model.",
         "relationship_to_other_standards": "Clinical foundation; FHIR for exchange; SNOMED CT for terminology; external authorization can reference it.",
-        "independent_implementation_evidence": "OCC's EHRbase experiment covered a limited clinical flow; no authorization experiment was run before this work.",
+        "independent_implementation_evidence": "OCC's EHRbase experiment covered a limited clinical flow. OCC's separate synthetic authorization-continuity experiment tests a local deterministic policy model; it does not exercise openEHR access control or establish authorization interoperability.",
         "gaps": "Cross-repository authorization and revocation propagation are unresolved. No formal shared access-control model is published.",
         "id": "standard-openehr",
         "record_id": "governance:standard-openehr"

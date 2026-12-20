@@ -1,0 +1,9 @@
+{
+  "schema_version": "1.0",
+  "kind": "moved-artifact-pointer",
+  "note": "The Phase 0 identifier-only manifest is retained unchanged as a historical snapshot. It was not overwritten. The approved active baseline is now preservation-baseline.json, with a regenerated observation and comparison.",
+  "archived_manifest": "preservation-baselines/phase-0-2026-12-19-manifest-v1.json",
+  "active_baseline": "preservation-baseline.json",
+  "current_observation": "preservation-observation.json",
+  "comparison": "preservation-comparison.json"
+}

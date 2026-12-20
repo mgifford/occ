@@ -1,0 +1,6 @@
+{
+  "schema_version": "1.0",
+  "kind": "content-preservation-redirects",
+  "note": "No compatibility redirects were declared for Phase 0. A future entry must point to an existing page and be implemented by the public HTML document at the old path, not by this JSON alone.",
+  "redirects": {}
+}

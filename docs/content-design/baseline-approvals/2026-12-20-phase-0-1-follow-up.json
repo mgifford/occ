@@ -1,0 +1,10 @@
+{
+  "baseline_id": "occ-preservation-2026-12-20",
+  "previous_baseline_id": "occ-preservation-2026-12-19",
+  "approved_by": "OCC maintainer review of PR #160, Phase 0.1 follow-up",
+  "approved_on": "2026-12-20",
+  "decision": "approved",
+  "justification": "The Phase 0.1 review accepted the preservation safeguards and requested only the routine-maintenance follow-up. This baseline incorporates the already-merged main search/navigation changes, the restored historical search.html#knowledge-query target and the previous accepted comparison. The 2026-12-19 baseline remains archived; no substantive content removal, new clinical claim or Phase 1 change is promoted.",
+  "observation_sha256": "bc1d6358cdca23a8895e91df3482a3b8f7454d2c069d9ee21a46b4532e91fc95",
+  "comparison_sha256": "ac149ecf1dd955e9225b0736173e053c7ef230bd1555923e1b001063fe0aef6f"
+}

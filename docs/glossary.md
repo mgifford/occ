@@ -31,3 +31,10 @@ Each entry has:
 
 Adding a term to `data/glossary.json` makes it available to the glossary page and the first-use
 processor. Do not use the glossary to imply product conformance or certification.
+
+For an acronym with a distinct programme sense, add the longer specific term (for example
+`SMART Guidelines`) before the generic abbreviation. A generic entry may also set
+`do_not_expand_before` to a list of following words that must block its automatic expansion.
+The current `SMART` entry uses this for “Guidelines”, preventing the SMART on FHIR expansion from
+being applied to the separate WHO programme. The longer term still expands and links to its own
+glossary anchor.

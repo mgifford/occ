@@ -1,0 +1,10 @@
+{
+  "baseline_id": "occ-preservation-2026-12-20-main-166",
+  "previous_baseline_id": "occ-preservation-2026-12-20",
+  "approved_by": "OCC maintainer request to refresh PR #160 with current main and close Phase 0",
+  "approved_on": "2026-12-20",
+  "decision": "approved",
+  "justification": "PR #160 merged the already-approved current main commit c871356 (PR #166, OpiCalc HMS). The reviewed comparison contains the new pending proprietary software record and its regenerated catalogue, API, search, resource and Pagefind outputs, including four incidental related-software ranking changes; no prior evidence or other content loss was identified. This promotion makes that accumulated main content part of the protected baseline. It does not promote the pending record, assert open source, or begin Phase 1.",
+  "observation_sha256": "715c73e855fd23b134b350173bcd048d500a731138fade1dc22ed60a803c4937",
+  "comparison_sha256": "93be3eac3ddc87639cc0f8d7a3e6489328e677f255c62bfeb7415c8c1e06610c"
+}

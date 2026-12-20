@@ -13,7 +13,7 @@ The catalogue is a set of canonical JSON records plus generated views. It is des
 | `data/who-dpi-h-review.json` | Proposed Appendix C review register: local IDs, locators, paraphrases, relationships, reviewer status and explicit unreviewed scope. |
 | `data/who-dpi-h-sources.json` | Dated source register: publisher, URL, edition, retrieval and verification dates, PDF digest and limits. |
 | `data/who-dpi-h-adjudication.json` | First-batch proposed coverage decisions for unmapped Appendix C requirement rows: proposed outcome, proposed new requirement ID, rationale, proposed test and reviewer state. |
-| `data/assessments.json` | Versioned evidence records. Currently empty: OCC has executed no assessments. |
+| `data/assessments.json` | Versioned evidence records. Five proposed test plans exist; all are not tested and OCC has executed no assessment. |
 | `data/requirements.json` | Normative and informative requirements with stable `OCC-<BLOCK>-R<NNN>` identifiers. |
 | `data/gaps.json` | Prioritized gaps, referencing block identifiers and, where relevant, software identifiers. G01–G11 optionally carry a `migration` extension. G23–G31 record governance gaps and link `related_governance` principle identifiers and `research_question_ids` in `data/governance.json`. G32 records uncovered WHO/ITU Appendix C requirement coverage. |
 | `data/transitions.json` | Canonical transition principles, pattern library, planner rules, migration assurance dimensions, procurement packages, readiness dimensions and research questions. |
@@ -175,7 +175,8 @@ Assessments separate what is claimed from what is established. Each record carri
 Records reference stable `requirement_ids` and keep the result (`pass`, `fail`, `partial`,
 `not-tested`, `not-applicable`, `inconclusive`) separate from the evidence tier. Independent
 verification requires an assessor, date and method; a failed result requires limitations. The
-collection is empty because OCC has executed no assessment.
+collection contains five proposed test plans, all marked `not-tested`; OCC has executed no
+assessment.
 
 Schema: [`schemas/assessment.schema.json`](../schemas/assessment.schema.json). The tiers are
 explained on the assurance page.

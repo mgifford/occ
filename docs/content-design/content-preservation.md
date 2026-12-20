@@ -1,0 +1,222 @@
+# Content preservation baseline and comparison
+
+Phase 0.1 separates three things that the original manifest combined:
+
+| Artifact | Role | Normal regeneration |
+| --- | --- | --- |
+| [`preservation-baseline.json`](preservation-baseline.json) | The active approved snapshot (`occ-preservation-2026-12-20-main-166`), which supersedes the earlier archived baselines. | **Never rewritten** by the inventory command. |
+| [`preservation-observation.json`](preservation-observation.json) | The content observed in the current checkout. | Rewritten by `tools/content_inventory.py`. |
+| [`preservation-comparison.json`](preservation-comparison.json) and [`.md`](preservation-comparison.md) | Added, removed, modified and relocated content, with review flags. | Rewritten from baseline and observation. |
+
+The original identifier-only manifest remains archived at
+[`preservation-baselines/phase-0-2026-12-19-manifest-v1.json`](preservation-baselines/phase-0-2026-12-19-manifest-v1.json).
+After the Phase 0.1 review, the richer `occ-preservation-2026-12-19` baseline was
+retained at
+[`preservation-baselines/occ-preservation-2026-12-19.json`](preservation-baselines/occ-preservation-2026-12-19.json).
+The next snapshot, `occ-preservation-2026-12-20`, was promoted through the
+explicit approval in
+[`baseline-approvals/2026-12-20-phase-0-1-follow-up.json`](baseline-approvals/2026-12-20-phase-0-1-follow-up.json).
+It incorporated the already-reviewed main search changes and the restored
+historical search anchor. After PR #166 (OpiCalc HMS) merged to main and PR #160
+was refreshed, the active `occ-preservation-2026-12-20-main-166` baseline was
+promoted through the explicit approval in
+[`baseline-approvals/2026-12-20-main-166.json`](baseline-approvals/2026-12-20-main-166.json).
+Both earlier snapshots remain under `preservation-baselines/`.
+
+```zsh
+python3 tools/build.py
+python3 tools/content_inventory.py
+python3 -m unittest tests.evidence.test_content_preservation \
+  tests.evidence.test_content_preservation_negative_controls -v
+```
+
+The inventory command writes the inventory, observation and comparison. It does
+**not** write the baseline. The observation has no Git commit field, no wall-clock
+timestamp and no absolute checkout path. Running it on another checkout with the
+same generated content produces the same observation digest.
+
+## Updated coverage matrix
+
+The active baseline and current observation are now identical. The counts below
+are coverage signals, not quality scores.
+
+| Content surface | Baseline → current | What is now inventoried and compared |
+| --- | ---: | --- |
+| HTML pages / sitemap pages | 32 → 32 / 31 → 31 | Paths, indexability and canonical URLs |
+| Actual HTML anchor targets | 1,820 | IDs observed in the HTML, separately from link destinations |
+| Fragment references | 4,524 | Every local link/knowledge URL that points to an ID, plus newly broken references |
+| Content sections | 323 | Page/anchor identity and ordered prose blocks |
+| Prose/heading/list/caption blocks | 15,422 | Kind, normalized text hash, word count and short excerpt; sequence comparison |
+| Tables / table rows | 108 / 1,039 | Table caption and row-cell hashes; added/removed rows are explicit findings |
+| Image text alternatives | 44 | Main-content image source and exact `alt` value |
+| SVG title/description metadata | 41 | Title, description, `aria-label` and role for the base illustration/diagram/journey SVGs |
+| Structured records / fields | 618 / 11,022 | Knowledge records plus assessments, glossary, illustrations and expanded WHO records |
+| Evidence-qualified records / fields | 513 / 2,976 | Evidence, review, source, limitation, licensing, risk, maturity, result and related fields |
+| Source-reference values | 949 | Refs extracted from source/reference/citation-style fields and URLs in records |
+| Licensing records | 82 | Classification, SPDX expression, license URL, scope, verification date and limitations |
+| Assessment result records | 5 | Type, result, evidence type, assessor, date, limitations and acceptance criteria |
+| Linked resource files | 100 | Repository-relative path and exact SHA-256 for linked documents, downloads, styles, scripts and assets |
+| Linked JSON files | 23 | Linked machine-readable resources |
+| Public JSON content hashes | 40 | Non-volatile public JSON files; snapshot-score files remain referenced but not frozen |
+| Local page links | 4,068 | Section, link text and href in main content |
+| Public API operations | 26 | OpenAPI operation names and a hash of each operation contract |
+| MCP resources | 20 | Resource IDs and declared destination paths; stable destination content hashes are checked separately from volatile snapshots |
+| MCP tools | 22 | Tool names and hashes of the complete public tool definitions |
+| Contract source files | 6 | MCP service, server card, OpenAPI, tool card and both search scripts |
+| Stable record IDs / search IDs | 433 / 433 | All records remain indexed; record URLs are compared separately |
+| Typed relationships | 5,422 | Every `from|type|to` edge |
+
+The prose word signal is about 121,900 words across blocks; it deliberately excludes
+form controls, table cells (tracked separately) and other non-prose UI text. The
+inventory's 138,047-word main-content measure uses its own documented, broader
+tokenisation. These are different measures and should not be compared as one
+number. The generated `content-inventory.json` remains the descriptive snapshot;
+the preservation observation is a comparison instrument.
+
+### What the automation can detect
+
+- a paragraph, list item, heading, caption or other text block removed from a
+  section even when the section ID and heading remain;
+- a block changed in place, or the same normalized block appearing in a new
+  section (reported as relocated);
+- a table, table caption or table row removed or edited;
+- an image `alt` change, SVG title/description change, or linked asset content
+  change;
+- a structured field, source reference, license field, assessment result,
+  limitation, review note, scope or other evidence-qualified field removed or
+  materially changed;
+- a removed page, anchor, record ID, record URL, canonical URL, search record,
+  typed relationship, public JSON file, API operation or local link;
+- a broken fragment reference that is not backed by an actual HTML ID;
+- an MCP resource that changes its destination file, a stable destination file
+  whose bytes change, a tool signature change or a changed contract source. The
+  destination path and resource ID stay protected for volatile snapshot
+  resources, while their declared volatile bytes may refresh without failing
+  the gate;
+- a linked document, download or other linked resource removed or edited;
+- a new observation being passed off as the baseline, or a baseline whose
+  identity/digest no longer matches.
+
+White space and inline markup formatting do not create a change: text is
+normalized before hashing and malformed direct text is normalized as a block.
+Additions are reported but do not require a review decision.
+
+### What still requires human editorial review
+
+The comparison cannot decide whether a revised sentence preserves the intended
+meaning, whether a limitation is still strong enough, whether a source supports
+the claim it is attached to, or whether a moved paragraph belongs in its new
+context. It does not fetch external URLs, validate clinical accuracy, judge plain
+language, readability or accessibility, or prove that a license permits an
+intended use. A paraphrase is generally a modified block, not an automatically
+recognised relocation; only identical normalized content matches as relocated.
+It also cannot tell whether a new or rewritten statement is editorially better
+than the old one. Those decisions remain with the named human reviewers.
+
+## Review decisions and deliberate changes
+
+A comparison needing review is still a report, not a merge gate by itself.
+`review_gate()` accepts a change set only when
+[`preservation-review-decisions.json`](preservation-review-decisions.json) has a
+matching decision with:
+
+- `decision: "accepted"`;
+- the same `baseline_id` and `observation_sha256`;
+- the matching `comparison_sha256` (when supplied);
+- non-empty `approved_by`, `approved_on` and `justification`.
+
+A decision is tied to that exact observation. Any later content edit produces a
+different observation digest, so the old acceptance does not silently cover it.
+The decisions for the initial comparison are archived in
+[`preservation-comparisons/initial-main-2026-12-20.decisions.json`](preservation-comparisons/initial-main-2026-12-20.decisions.json);
+they bind to the archived `occ-preservation-2026-12-19` baseline. The decisions
+for the subsequent PR #166 refresh are archived in
+[`preservation-comparisons/main-166-2026-12-20.decisions.json`](preservation-comparisons/main-166-2026-12-20.decisions.json).
+The active baseline has no open comparison, so the current decisions file
+contains no active decisions.
+
+Changing the baseline is deliberately a separate, explicit operation. A human
+reviewer writes a JSON approval containing a new baseline ID, previous baseline
+ID, approver, date, justification and the current `observation_sha256`, then
+runs the command described in
+[`baseline-approvals/README.md`](baseline-approvals/README.md):
+
+```zsh
+python3 tools/content_preservation.py \
+  --approve-baseline docs/content-design/baseline-approvals/<approval>.json
+```
+
+The command rejects a missing/empty approval, an approval for a different
+observation and a baseline that fails its identity check. It archives the prior
+baseline under `preservation-baselines/` before writing the next one. On
+2026-12-20 it promoted `occ-preservation-2026-12-20` using
+[`baseline-approvals/2026-12-20-phase-0-1-follow-up.json`](baseline-approvals/2026-12-20-phase-0-1-follow-up.json);
+then it promoted `occ-preservation-2026-12-20-main-166` using
+[`baseline-approvals/2026-12-20-main-166.json`](baseline-approvals/2026-12-20-main-166.json).
+`occ-preservation-2026-12-19` and `occ-preservation-2026-12-20` remain available
+under `preservation-baselines/`. The mechanism is covered by isolated
+negative-control and promotion tests.
+
+For a normal editorial correction, add an accepted decision with a specific
+justification (and update the relevant source/canonical data as appropriate).
+Additions and formatting changes need no decision. To intentionally replace the
+baseline, use the separate approval workflow after review.
+
+## Initial comparison with current main
+
+The historical `occ-preservation-2026-12-19` baseline was captured before current
+main received PR #161 (whole-site Pagefind search, `e5cd3db`), PR #164 (the
+header Search link, `42f3395`), the documentation close-out `0a5751b` and PR #165
+(`1c4c73e`). Its first comparison against current main was kept while the
+changes were reviewed. That report is archived at
+[`preservation-comparisons/initial-main-2026-12-20.md`](preservation-comparisons/initial-main-2026-12-20.md)
+and [`.json`](preservation-comparisons/initial-main-2026-12-20.json). It recorded
+17 additions, 6 removals, 8 modifications and 0 relocations.
+
+The changes were limited to the already-merged search work: the search-page copy
+and identifiers, the new Pagefind link, CSS/search-client contract updates and
+related link metadata. No substantive evidence loss was identified. After that
+review, the historical `search.html#knowledge-query` target was restored and the
+reviewed state was promoted with explicit approval to the intermediate
+`occ-preservation-2026-12-20` baseline. The initial comparison's decisions are
+archived alongside the report; the current comparison is empty because the
+active baseline and observation match.
+
+PR #164 adds the Search link to the shared header outside `<main>`. Because the
+preservation observation is scoped to substantive main content and declared
+resources, it does not change the observation digest. The archived initial
+decisions record that already-merged header-navigation change explicitly; it is
+not treated as a main-content change.
+
+### PR #166 refresh
+
+After the Phase 0.1 review, main gained `c871356` (PR #166, the pending OpiCalc
+HMS record). The branch merged it, rebuilt the derived outputs, and compared the
+result with the then-active `occ-preservation-2026-12-20` baseline. The review
+recorded 134 additions, 36 modifications, 8 removals and 0 relocations: the new
+record and its generated catalogue, API, search and Pagefind changes, plus four
+incidental related-software ranking links. No prior evidence or other content
+loss was identified. The report and decision are archived at
+[`preservation-comparisons/main-166-2026-12-20.md`](preservation-comparisons/main-166-2026-12-20.md)
+and [`.json`](preservation-comparisons/main-166-2026-12-20.json). That accepted
+state was promoted to `occ-preservation-2026-12-20-main-166`, and the current
+comparison is empty again.
+
+## Redirect declarations
+
+[`preservation-redirects.json`](preservation-redirects.json) currently declares
+no redirects. A future declaration is accepted only when the old path exists as
+an actual public HTML document with a meta-refresh target and a canonical URL
+pointing to the existing destination page. A JSON entry alone, a missing old
+file, a missing destination or an HTML stub without the redirect mechanism fails
+`validate_redirects`. The tests exercise valid and invalid examples in temporary
+directories.
+
+## Relationship to the earlier checks
+
+These checks complement, rather than replace, `tools/check.py`,
+`tools/validate_catalogue.py` and the knowledge/MCP contract tests. Those cover
+generated local links, headings/alt attributes, catalogue references, schema
+consistency, search indexing and MCP parity. The preservation observation protects
+the substantive text, structured fields, evidence qualifications, resources and
+contracts those ID-oriented checks did not compare.
