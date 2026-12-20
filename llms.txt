@@ -96,6 +96,7 @@ JSON:
 - [Documentation map](docs/README.md): where handovers, durable lessons, reviews, assurance plans, ADRs and implementation plans belong.
 - [Lessons learned](docs/lessons/2026-12.md): December 2026 retrospective, practices to keep and FOSDEM review lessons; [lessons index](docs/lessons/README.md).
 - [WHO DPI-H handoff review](docs/reviews/2026-12-18-who-dpi-h-handoff-review.md): Source corrections, reconciliation decisions, limits and outstanding review for the WHO/ITU alignment work.
+- [OpiCalc HMS submission review](docs/reviews/2026-12-20-opicalc-hms.md): Pending proprietary hosted application; no public HMS source repository found; `workspace` is the only candidate block mapping.
 - [Patient-centred governance handover](docs/handover/2026-12-16-patient-governance.md): what was added, reused, not duplicated, tested and still requires human review.
 - [Research programme reconciliation](docs/research/research-package-reconciliation.md): what was integrated, reused, not duplicated and deliberately left unpublished from the 2026-12-16 research package.
 - [Research integration handover](docs/handover/2026-12-16-research-programme.md): added/reused material, tests, limits and deployment steps.

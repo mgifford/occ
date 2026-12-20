@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0",
-  "generated_at": "2026-12-19",
+  "generated_at": "2026-12-20",
   "complete": true,
   "method": "Community signals read from GitHub: contributors, last commit, ACCESSIBILITY.md, SECURITY.md, code of conduct, docs, stars, forks and downloads of files attached to the latest GitHub releases. Score 0-100 from those signals only; licence and homepage are recorded but not scored, and archived repositories are not scored. A heuristic from easily read facts: not a measure of how lively, welcoming or well run a community is, and not quality or security certification. Coverage, source and accessibility assessment state are recorded separately. The four signals not read are not scored; an unknown repository fact is shown as unknown and scores zero.",
   "signals": [
@@ -23444,6 +23444,51 @@
         "stars": 5,
         "forks": 5,
         "downloads": 0
+      }
+    },
+    {
+      "software_id": "opicalc-hms",
+      "repo": null,
+      "checked_at": "2026-12-20",
+      "metrics": {},
+      "score": null,
+      "band": "unknown",
+      "repository_id": null,
+      "reason": "no-public-repository",
+      "quality": {
+        "coverage": {
+          "measured": 0,
+          "total": 13,
+          "state": "not-applicable",
+          "unmeasured": [
+            "contributors",
+            "last_commit",
+            "stars",
+            "forks",
+            "code_of_conduct",
+            "has_security",
+            "has_accessibility",
+            "has_docs",
+            "release_downloads",
+            "releases_12m",
+            "issue_closure_rate",
+            "median_response_hours",
+            "accessibility_assessment"
+          ]
+        },
+        "provenance": {
+          "source": "No public repository",
+          "retrieved_at": "2026-12-20",
+          "method": "Repository metadata, not an audit or a measure of clinical suitability.",
+          "confidence": "low"
+        },
+        "accessibility": {
+          "assessment_status": "not-assessed",
+          "wcag_target": null,
+          "evidence_url": null,
+          "assessed_at": null,
+          "note": "A repository ACCESSIBILITY.md file is not evidence of WCAG conformance."
+        }
       }
     }
   ]

@@ -1833,11 +1833,15 @@ def render_community_health(software_id, health):
             + '<dl class="community-health-metrics">' + ''.join(rows) + '</dl>'
             + source_html + HEALTH_FOOTER + '</div>')
 
-def licence_text(spdx):
+def licence_text(spdx, classification=None):
     # SPDX's NOASSERTION means no single licence could be stated for the project.
     if spdx == 'NOASSERTION':
         return 'No single licence identified'
-    return spdx or 'licence not verified'
+    if spdx:
+        return spdx
+    if classification and classification != 'unknown':
+        return classification
+    return 'licence not verified'
 
 def technical_profile_html(s):
     profile = TECHNICAL_BY_ID.get(s['id']) or {}
@@ -1978,15 +1982,16 @@ def software_migration_html(s):
 
 def software_card(s):
     lic = s['licensing']
-    spdx = licence_text(lic['spdx_expression'])
+    spdx = licence_text(lic.get('spdx_expression'), lic.get('classification'))
     impl = ''.join(
         f'<li>{link("building-blocks.html#" + i["block_id"], BLOCKS_BY_ID[i["block_id"]]["name"])} '
         f'<small>{e(i["role"])}, coverage {e(i["coverage"])}</small></li>' for i in s['implementations'])
-    repos = ''.join(f'<li>{link(r["url"], r["url"].replace("https://github.com/", "github.com/"))}</li>' for r in s['repositories'])
-    std = ''.join(f'<li>{link(x["url"], x["name"])}</li>' for x in s['standards'])
+    repositories = s.get('repositories') or []
+    repos = ''.join(f'<li>{link(r["url"], r["url"].replace("https://github.com/", "github.com/"))}</li>' for r in repositories)
+    std = ''.join(f'<li>{link(x["url"], x["name"])}</li>' for x in (s.get('standards') or []))
     limits = ''.join(f'<li>{e(x)}</li>' for x in s['review']['limitations'])
     std_html = f'<h4>Standards</h4><ul class="candidates">{std}</ul>' if std else ''
-    repos_html = (f'<h4>Source {"repositories" if len(s["repositories"]) > 1 else "repository"}</h4>'
+    repos_html = (f'<h4>Source {"repositories" if len(repositories) > 1 else "repository"}</h4>'
                   f'<ul class="candidates">{repos}</ul>') if repos else ''
     external = ''
     for x in s.get('external_registries') or []:

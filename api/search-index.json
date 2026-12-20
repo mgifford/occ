@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0",
-  "snapshot": "2026-12-19",
+  "snapshot": "2026-12-20",
   "documents": [
     {
       "id": "blocks:workflow",
@@ -6246,6 +6246,32 @@
       }
     },
     {
+      "id": "software:opicalc-hms",
+      "key": "opicalc-hms",
+      "collection": "software",
+      "title": "OpiCalc HMS",
+      "url": "software.html#opicalc-hms",
+      "fields": {
+        "summary": "Proprietary hosted hospital management workspace offered by OpiCalc. The public product page describes patient registration, triage, outpatient and inpatient workflows, clinical encounters, diagnostics, pharmacy, billing and facility operations. It is not an open-source product, an openEHR repository or the OCC lifelong health record.",
+        "limitations": "Submitted by the product developer, who disclosed a commercial interest. Pending status is not an approval; an independent reviewer must recuse any direct commercial interest in the decision. OCC has not installed, executed or independently reviewed the service. Clinical safety, security, privacy, accessibility, deployment readiness and jurisdiction-specific compliance are unassessed; the site recommends a larger desktop screen. The public product page is the only substantive source. Its feature list does not establish implemented functionality, interoperability, conformance, independent deployment or clinical validation. No public OpiCalc HMS source repository was found on 2026-12-20. Source visibility may change; the product is not open source and is not counted as verified open source. Only workspace is retained as a candidate block at coverage unknown. OCC found no evidence supporting lhr, registry, benefits, workflow, products or facility at the scope those blocks require.",
+        "licensing": "proprietary  https://www.opicalc.com/terms OpiCalc public website and hosted HMS service; customer organisation agreements may differ 2026-12-20 No OSI-approved source licence or public OpiCalc HMS source repository was found on 2026-12-20. The product is classified as proprietary and is not counted as verified open source. The public OpiCalc terms are effective 1 February 2026 and state that they do not apply to users inside a customer organisation with an executed service agreement. Customer-specific terms were not available for review. The public HMS page says all features are free for now and that no payment is connected. That does not grant an open-source licence or establish future pricing. Public source visibility, if added later, would be recorded separately from licensing. Repository availability alone would not change the proprietary classification.",
+        "kind": "application",
+        "sources": "https://www.opicalc.com/hms/ project-homepage https://www.opicalc.com/terms licence-evidence",
+        "capabilities": "Patient registration, triage and visits: The public HMS page lists patient registration, appointments, triage, and outpatient and inpatient workflows. Clinical records and orders: The public HMS page lists patient history, clinical encounters, and laboratory and radiology workspaces and orders. Pharmacy and diagnostics: The public HMS page lists pharmacy dispensing and inventory, laboratory and radiology, pathology, blood bank and microbiology modules. Billing and facility operations: The public HMS page lists billing and finance, wards and admissions, stock, staff and facility operations.",
+        "status": "pending",
+        "blocks": "Configurable clinical workspaces",
+        "id": "opicalc-hms",
+        "record_id": "software:opicalc-hms"
+      },
+      "status": "pending",
+      "health": {
+        "score": null,
+        "band": "unknown",
+        "checked_at": "2026-12-20",
+        "reason": "no-public-repository"
+      }
+    },
+    {
       "id": "organizations:medblocks",
       "key": "medblocks",
       "collection": "organizations",
@@ -11019,7 +11045,7 @@
     "research": 14,
     "requirements": 67,
     "gaps": 33,
-    "software": 81,
+    "software": 82,
     "organizations": 6,
     "transitions": 13,
     "migration-questions": 12,
