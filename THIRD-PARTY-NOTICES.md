@@ -61,6 +61,21 @@ result of the MCP evaluation work. The entries below are references and method a
 - Upstream SHA-256 of `vital_signs_basic.opt`: `2c8cebd75e361f132ab3d25ed22e79fc5e799f137679a14159ba82c020e715`.
 - No endorsement: deak.ai has not reviewed, approved or endorsed OCC or this derivative.
 
+## Included: Pagefind site search — Pagefind
+
+- Project: <https://github.com/Pagefind/pagefind>; npm package `pagefind@1.4.0`; upstream tag `v1.4.0`
+  at commit `8c3de15a6b5ab603985d98062e748463daf42d65`; npm integrity
+  `sha512-z2kY1mQlL4J8q5EIsQkLzQjilovKzfNVhX8De6oyE6uHpfFtyBaqUpcl/XzJC/4fjD8vBDyh1zolimIcVrCn9g==`.
+- Licence: MIT, Copyright (c) Pagefind. The upstream licence texts are included at
+  [`docs/licenses/pagefind-LICENSE.txt`](docs/licenses/pagefind-LICENSE.txt) and
+  [`docs/licenses/pagefind-LICENSE-vscode-ripgrep.txt`](docs/licenses/pagefind-LICENSE-vscode-ripgrep.txt).
+- Status in OCC: **included as a generated search bundle.** `tools/build_site_search.py` runs the
+  pinned Pagefind 1.4.0 CLI over generated OCC HTML and writes the unmodified JavaScript,
+  WebAssembly, CSS and index files to [`pagefind/`](pagefind/). `assets/search-ui.js` calls the
+  Pagefind browser API. The files are regenerated rather than hand-edited. No Pagefind source is
+  forked, and no Pagefind UI is copied into OCC-authored components.
+- No endorsement: Pagefind has not reviewed, approved or endorsed OCC.
+
 ## Referenced standards, registries and projects
 
 OCC cites specifications and project pages (GovStack, openEHR, HL7 FHIR, SNOMED CT, LOINC, WHO, DHIS2,
@@ -72,9 +87,10 @@ see `docs/research/terminology-licensing.md`.
 
 ## Repository dependencies
 
-The static site and the Python tooling declare no runtime third-party Python packages; the build uses
-the standard library. The optional Worker's dependencies and their licences are in
-`workers/occ-mcp/package.json`; the evaluation tooling uses Node's standard library only. No dependency
-is bundled into the published site.
+The Python tooling declares no third-party Python packages; the build uses the standard library.
+The published site includes the generated Pagefind 1.4.0 search bundle described above (MIT).
+Regenerating that bundle needs Node and `npx`; it is a separate, optional post-build step. The
+optional Worker's dependencies and their licences are in `workers/occ-mcp/package.json`; the
+evaluation tooling uses Node's standard library only.
 
 If a notice is missing or wrong, open an issue rather than editing another project's repository.

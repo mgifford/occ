@@ -19,11 +19,14 @@ class Check(HTMLParser):
 pages={}
 GENERATED = sorted(ROOT.glob('*.html')) + sorted((ROOT/'journeys').glob('*.html'))
 for p in GENERATED:
-    parser=Check(); parser.feed(p.read_text()); pages[p]=parser
+    text=p.read_text()
+    parser=Check(); parser.feed(text); pages[p]=parser
     assert parser.count.get('h1')==1, p
     assert parser.count.get('main')==1, p
     assert 'main-content' in parser.ids, p
     assert not parser.duplicates, (p,parser.duplicates)
+    assert ('data-pagefind-body' in text) == (p.name not in ('search.html','404.html')), (
+        p, 'only generated content pages should carry data-pagefind-body (search and 404 are excluded)')
     for img in parser.images:
         assert 'alt' in img, (p.name,img.get('src'))
         # The brand mark sits beside the visible wordmark, so it is decorative.
@@ -166,4 +169,11 @@ for _rid, _record in _research_source.items():
         if _record.get('review_status') != 'reviewed':
             assert 'quantitative' not in _generated['fields'], (_rid, 'quantitative leaked into generated output')
 
-print(f'{len(pages)} pages checked; {len(ids)} unique capabilities; {len(gaps["items"])} linked gaps; {len(art)} illustrations in {len(used_list)} placements; {len(svg_assets)} SVG assets themed. All local targets resolve.')
+_pagefind_entry=json.loads((ROOT/'pagefind/pagefind-entry.json').read_text())
+assert _pagefind_entry.get('version')=='1.4.0', _pagefind_entry.get('version')
+assert (ROOT/'pagefind/pagefind.js').exists()
+_indexable=sum(1 for p in pages if 'data-pagefind-body' in p.read_text())
+assert _pagefind_entry['languages']['en']['page_count']==_indexable, (
+    _pagefind_entry['languages']['en']['page_count'], _indexable)
+
+print(f'{len(pages)} pages checked; {len(ids)} unique capabilities; {len(gaps["items"])} linked gaps; {len(art)} illustrations in {len(used_list)} placements; {len(svg_assets)} SVG assets themed; {_indexable} Pagefind pages indexed. All local targets resolve.')

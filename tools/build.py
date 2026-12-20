@@ -342,7 +342,7 @@ def add_h3_permalinks(body):
             if article:
                 target = article
         return (f'<div class="heading-row heading-row-h3"><h3{attrs}>{inner}</h3>'
-                f'<a class="heading-permalink heading-permalink-h3" href="#{e(target, quote=True)}">'
+                f'<a class="heading-permalink heading-permalink-h3" data-pagefind-ignore href="#{e(target, quote=True)}">'
                 f'<span aria-hidden="true">#</span><span class="sr-only">Permalink to {e(label)}</span></a></div>')
     return re.sub(r'<h3([^>]*)>(.*?)</h3>', repl, body, flags=re.S)
 
@@ -353,7 +353,7 @@ def section(title, body, intro='', cls='', ident=''):
         permalink = ''
         if section_id:
             label = re.sub(r'<[^>]+>', '', title)
-            permalink = (f'<a class="heading-permalink" href="#{e(section_id, quote=True)}">'
+            permalink = (f'<a class="heading-permalink" data-pagefind-ignore href="#{e(section_id, quote=True)}">'
                          f'<span aria-hidden="true">#</span><span class="sr-only">Permalink to {e(label)}</span></a>')
         heading = f'<div class="heading-row"><h2>{title}</h2>{permalink}</div>'
     return f'<section class="section {cls}" {f"id={e(section_id, quote=True)}" if section_id else ""}><div class="wrap">{heading}{f"<p class=section-intro>{intro}</p>" if intro else ""}{body}</div></section>'
@@ -497,7 +497,7 @@ THEME_SELECTOR = """<div id="theme-selector" role="group" aria-label="Colour the
 <button type="button" class="theme-mode-btn" data-theme-value="dark" aria-pressed="false">Dark</button>
 </div>"""
 
-def page(file,title,desc,body,js=False,extra_ld=None):
+def page(file,title,desc,body,js=False,extra_ld=None,indexable=True):
     base = '../' * file.count('/')
     body = define_first_use(body, base, GLOSSARY['entries'], skip=(file == 'glossary.html'))
     body = add_h3_permalinks(body)
@@ -523,8 +523,9 @@ def page(file,title,desc,body,js=False,extra_ld=None):
           f'<meta property="og:url" content="{e(canonical, quote=True)}">'
           '<meta property="og:image" content="https://mgifford.github.io/occ/brand/social.png"><meta property="og:image:type" content="image/png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="Open Care Commons. Better connected care. Built around people’s needs."><meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="https://mgifford.github.io/occ/brand/social.png"><meta name="twitter:image:alt" content="Open Care Commons. Better connected care. Built around people’s needs.">')
     nav=''.join(f'<a href="{base}{f}"'+(' aria-current="page"' if f==file else ' aria-current="true"' if f=='journeys.html' and file.startswith('journeys/') else '')+f'>{t}</a>' for t,f in NAV)
-    footer=f'''<footer class="footer"><div class="wrap"><div class="grid"><div><h2>Open Care Commons</h2><p>Independent draft concept for person-centred, interoperable digital public infrastructure for health. Shared knowledge. Local authority. Continuing choice.</p><p>{link(ISSUES,'Discuss on GitHub')}</p></div><div><h3>Explore</h3><ul><li><a href="{base}building-blocks.html">Capability catalogue</a></li><li><a href="{base}search.html">Search knowledge</a></li><li><a href="{base}who-dpi-h.html">WHO DPI-H alignment</a></li><li><a href="{base}research.html">Research agenda</a></li><li><a href="{base}gaps.html">Open questions and gaps</a></li><li><a href="{base}requirements.html">Requirements register</a></li><li><a href="{base}adoption.html">Government implementation</a></li><li><a href="{base}community.html#sources">Research and references</a></li><li><a href="{base}glossary.html">Glossary and acronyms</a></li></ul></div><div><h3>Independent proposal</h3><p>An independent proposal. References to standards, software and organizations do not imply affiliation, endorsement or conformance.</p><p><a href="{base}data/catalogue.json">Catalogue JSON</a> · <a href="{base}data/gaps.json">Gap register JSON</a></p><p class="small">Code <a href="https://spdx.org/licenses/AGPL-3.0-only.html">AGPL-3.0</a> · Content <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a></p></div></div><p class="bottom">Draft v0.3 · 4 December 2026 · Candidate examples are not procurement recommendations or clinical advice.</p></div></footer>'''
-    html=f'''<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="{e(desc,quote=True)}"><meta name="theme-color" content="#112f3b"><link rel="canonical" href="{e(canonical, quote=True)}">{og}<title>{e(full_title)}</title>{ld}<link rel="icon" href="https://mgifford.github.io/occ/brand/favicon.ico" sizes="any"><link rel="icon" href="https://mgifford.github.io/occ/brand/favicon-96.png" type="image/png" sizes="96x96"><link rel="icon" href="https://mgifford.github.io/occ/brand/favicon.svg" type="image/svg+xml" sizes="any"><link rel="apple-touch-icon" href="https://mgifford.github.io/occ/brand/apple-touch-icon.png" sizes="180x180"><link rel="license" href="https://creativecommons.org/licenses/by-sa/4.0/">{THEME_BOOT}<link rel="stylesheet" href="{base}assets/site.css"><script src="{base}assets/theme.js" defer></script>{ f'<script src="{base}assets/site.js" defer></script>' if js else ''}</head><body><a class="skip" href="#main-content">Skip to main content</a><div class="draftbar" role="region" aria-label="Draft notice"><div class="wrap"><span>DISCUSSION DRAFT · Not a product or certification</span>{link(ISSUES,'Feedback via GitHub issues')}</div></div><header class="masthead"><div class="wrap"><a class="brand" href="{base}index.html"><img src="{base}assets/mark.svg" width="40" height="40" alt=""><span>Open Care Commons<small>Care first. Choice always.</small></span></a><nav class="nav" aria-label="Main navigation">{nav}</nav>{THEME_SELECTOR}</div></header><main id="main-content" tabindex="-1">{body}</main>{footer}</body></html>'''
+    footer=f'''<footer class="footer"><div class="wrap"><div class="grid"><div><h2>Open Care Commons</h2><p>Independent draft concept for person-centred, interoperable digital public infrastructure for health. Shared knowledge. Local authority. Continuing choice.</p><p>{link(ISSUES,'Discuss on GitHub')}</p></div><div><h3>Explore</h3><ul><li><a href="{base}building-blocks.html">Capability catalogue</a></li><li><a href="{base}search.html">Search the site</a></li><li><a href="{base}who-dpi-h.html">WHO DPI-H alignment</a></li><li><a href="{base}research.html">Research agenda</a></li><li><a href="{base}gaps.html">Open questions and gaps</a></li><li><a href="{base}requirements.html">Requirements register</a></li><li><a href="{base}adoption.html">Government implementation</a></li><li><a href="{base}community.html#sources">Research and references</a></li><li><a href="{base}glossary.html">Glossary and acronyms</a></li></ul></div><div><h3>Independent proposal</h3><p>An independent proposal. References to standards, software and organizations do not imply affiliation, endorsement or conformance.</p><p><a href="{base}data/catalogue.json">Catalogue JSON</a> · <a href="{base}data/gaps.json">Gap register JSON</a></p><p class="small">Code <a href="https://spdx.org/licenses/AGPL-3.0-only.html">AGPL-3.0</a> · Content <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a></p></div></div><p class="bottom">Draft v0.3 · 4 December 2026 · Candidate examples are not procurement recommendations or clinical advice.</p></div></footer>'''
+    main_attr = ' data-pagefind-body' if indexable else ''
+    html=f'''<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="{e(desc,quote=True)}"><meta name="theme-color" content="#112f3b"><link rel="canonical" href="{e(canonical, quote=True)}">{og}<title>{e(full_title)}</title>{ld}<link rel="icon" href="https://mgifford.github.io/occ/brand/favicon.ico" sizes="any"><link rel="icon" href="https://mgifford.github.io/occ/brand/favicon-96.png" type="image/png" sizes="96x96"><link rel="icon" href="https://mgifford.github.io/occ/brand/favicon.svg" type="image/svg+xml" sizes="any"><link rel="apple-touch-icon" href="https://mgifford.github.io/occ/brand/apple-touch-icon.png" sizes="180x180"><link rel="license" href="https://creativecommons.org/licenses/by-sa/4.0/">{THEME_BOOT}<link rel="stylesheet" href="{base}assets/site.css"><script src="{base}assets/theme.js" defer></script>{ f'<script src="{base}assets/site.js" defer></script>' if js else ''}</head><body><a class="skip" href="#main-content">Skip to main content</a><div class="draftbar" role="region" aria-label="Draft notice"><div class="wrap"><span>DISCUSSION DRAFT · Not a product or certification</span>{link(ISSUES,'Feedback via GitHub issues')}</div></div><header class="masthead"><div class="wrap"><a class="brand" href="{base}index.html"><img src="{base}assets/mark.svg" width="40" height="40" alt=""><span>Open Care Commons<small>Care first. Choice always.</small></span></a><nav class="nav" aria-label="Main navigation">{nav}</nav>{THEME_SELECTOR}</div></header><main id="main-content" tabindex="-1"{main_attr}>{body}</main>{footer}</body></html>'''
     (ROOT/file).parent.mkdir(parents=True, exist_ok=True)
     (ROOT/file).write_text(html+'\n')
 
@@ -2937,21 +2938,41 @@ def requirement_card(r):
             f'<p class="small"><strong>Block:</strong> <a href="building-blocks.html#{e(r.get("block_id", ""))}">{e(block.get("name", r.get("block_id", "")))}</a></p>'
             f'<p class="small"><strong>Verification:</strong> {e(r.get("verification", ""))}</p>{source}{trace_html}</article>')
 
-page('search.html', 'Search OCC knowledge',
-     'Search OCC journeys, research, building blocks, requirements, gaps and software.',
-     head('Search the OCC knowledge base',
-          'Search across the draft using the same deterministic lexical index used by the MCP server and public API. Results explain which fields matched; no patient data or external model is involved.',
+page('search.html', 'Search the site',
+     'Search every Open Care Commons page and the structured knowledge records behind the API.',
+     head('Search Open Care Commons',
+          'Find pages, sections and knowledge records across the draft. Search runs in your browser: the indexes are static files, no external model is used and no patient data is involved.',
           'Search') +
-     section('Search', '<form class="search-form" role="search" action="search.html" method="get">'
-             '<label for="knowledge-query">Words or a phrase</label>'
-             '<div class="search-row"><input id="knowledge-query" name="q" type="search" autocomplete="off" placeholder="e.g. patient experience, caregiver access, offline">'
+     section('Search the site',
+             '<form class="search-form" role="search" action="search.html" method="get">'
+             '<label for="site-query">Words or a phrase</label>'
+             '<div class="search-row"><input id="site-query" name="q" type="search" autocomplete="off" placeholder="e.g. four freedoms, patient experience, offline">'
              '<button class="btn" type="submit">Search</button></div>'
-             '<p class="small">Plain words are ranked. Use <code>"exact phrase"</code>, <code>&amp;</code> for AND, <code>|</code> for OR, or <code>-term</code> to exclude. Results are lexical matches, not clinical advice; empty results are reported rather than filled with unrelated records.</p></form>'
-             '<p id="search-status" role="status" aria-live="polite">Enter a query to search.</p>'
-             '<div id="search-results"></div>'
-             '<noscript><p class="no-js">JavaScript is needed for interactive search. The same knowledge is available as <a href="api/search-index.json">a static search index</a> and through the <a href="api/summary.json">API</a>.</p></noscript>',
-             'The search index covers every knowledge collection and preserves research limitations and counterevidence.', cls='white') +
-     '<script type="module" src="assets/search-ui.js"></script>')
+             '<p class="small" id="search-hint">Both indexes are searched together, and results are grouped because they rank differently. '
+             'The knowledge-record search supports <code>"exact phrase"</code>, <code>&amp;</code> for AND, <code>|</code> for OR, '
+             '<code>-term</code> to exclude and stable record IDs.</p></form>'
+             '<p id="search-status" role="status" aria-live="polite" aria-atomic="true">Enter a query to search.</p>'
+             '<div id="search-results">'
+             '<section class="search-group" id="page-results" aria-labelledby="page-results-heading" hidden>'
+             '<h2 id="page-results-heading">Pages</h2>'
+             '<p class="small" id="page-results-note" hidden></p>'
+             '<ol class="search-results" id="page-results-list"></ol>'
+             '</section>'
+             '<section class="search-group" id="knowledge-results" aria-labelledby="knowledge-results-heading" hidden>'
+             '<h2 id="knowledge-results-heading">Knowledge records</h2>'
+             '<p class="small" id="knowledge-results-note" hidden></p>'
+             '<ol class="search-results" id="knowledge-results-list"></ol>'
+             '</section>'
+             '</div>'
+             '<p class="small search-index-links"><a href="api/search-index.json">Knowledge search index (JSON)</a> · '
+             '<a href="api/summary.json">Knowledge API</a> · <a href="pagefind/pagefind-entry.json">Page search index metadata</a></p>'
+             '<noscript><p class="no-js">JavaScript is needed for interactive search. The '
+             '<a href="api/search-index.json">static knowledge search index</a> and '
+             '<a href="api/summary.json">API summary</a> remain available.</p></noscript>',
+             'Page search covers the text of the site. Knowledge-record search covers the structured fields, '
+             'including synonyms, limitations and counterevidence, used by the API.', cls='white', ident='search') +
+     '<script type="module" src="assets/search-ui.js"></script>',
+     indexable=False)
 
 page('requirements.html', 'Requirements register',
      'Stable identifiers and verification expectations for OCC requirements.',
