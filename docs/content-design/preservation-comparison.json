@@ -1,0 +1,18 @@
+{
+  "baseline_id": "occ-preservation-2026-12-19",
+  "baseline_observation_sha256": "27d3afcd67477c9918b64f226601d4d3363afaa8904bee18eac1e74ce20610eb",
+  "changes": [],
+  "generated_by": "tools/content_preservation.py",
+  "kind": "content-preservation-comparison",
+  "observation_sha256": "27d3afcd67477c9918b64f226601d4d3363afaa8904bee18eac1e74ce20610eb",
+  "requires_review": [],
+  "schema_version": "2.0",
+  "summary": {
+    "added": 0,
+    "by_category": {},
+    "modified": 0,
+    "relocated": 0,
+    "removed": 0,
+    "requires_review": 0
+  }
+}

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Build the Phase 0 content inventory and preservation manifest.
+"""Build the Phase 0 content inventory and a non-destructive observation.
 
 The inventory is a derived snapshot, not a content database. Edit the canonical
 sources under ``data/``, ``tools/build.py`` and the templates, then rebuild.
@@ -12,12 +12,12 @@ Run from the repository root:
 The output files are:
 
 * docs/content-design/content-inventory.json
-* docs/content-design/preservation-manifest.json
+* docs/content-design/preservation-observation.json
+* docs/content-design/preservation-comparison.json and .md
 
-The preservation manifest is a deliberate freeze of the public content at a
-point in time. When a reviewed change intentionally removes or renames
-something, update the manifest in the same pull request and explain why in the
-handover. The regression tests intentionally fail on unapproved removals.
+The approved ``preservation-baseline.json`` is never written here. It is a
+historical snapshot and can only be replaced by the explicit approval command
+in ``content_preservation.py``. See docs/content-design/content-preservation.md.
 """
 from __future__ import annotations
 
@@ -733,18 +733,35 @@ EXPERIMENTS = [
 
 
 def _qualification_snapshot(document: dict) -> dict:
-    """Capture the explicit evidence qualifications that must not disappear."""
+    """Capture explicit evidence qualifications that must not disappear.
+
+    The original Phase 0 keys remain. An extended scan covers evidence,
+    licensing, source, limitation, maturity, risk and review fields in every
+    collection rather than a short fixed allow-list.
+    """
     fields = document.get("fields") or {}
     result = {}
-    for key in (
-        "status", "review_status", "retrieval", "verified_at", "published",
-        "synthetic_only", "claim_scope", "limitation", "limitations",
-        "counterevidence", "review_note",
-    ):
-        if document.get(key) not in (None, "", []):
-            result[key] = document[key]
-        elif fields.get(key) not in (None, "", []):
-            result[key] = fields[key]
+    words = (
+        "limitation", "counterevidence", "evidence", "review", "scope",
+        "retrieval", "verified", "synthetic", "assessment", "result",
+        "acceptance", "independen", "assessor", "status", "risk", "assumption",
+        "boundary", "gap", "unresolved", "safety", "accessib", "licens",
+        "licence", "license", "source", "reference", "citation", "provenance",
+        "checked", "authority", "maturity", "lifecycle", "readiness",
+        "requirement", "condition", "constraint", "caution", "warning",
+        "fallback", "failure", "depend", "outage", "offline",
+    )
+
+    def wanted(key: str) -> bool:
+        lowered = key.lower()
+        return any(word in lowered for word in words)
+
+    for container in (document, fields):
+        for key, value in container.items():
+            if key in ("fields", "health") or value in (None, "", []):
+                continue
+            if wanted(key) and key not in result:
+                result[key] = value
     return result
 
 
@@ -801,24 +818,11 @@ def _read_site():
     return pages, parsed
 
 
-def _fragment_map(pages, parsed, knowledge):
+def _fragment_map(pages, parsed, knowledge=None):
+    """Return actual HTML IDs only; a link is not evidence that an ID exists."""
     fragments: dict[str, set[str]] = {page: set() for page in pages}
     for page, parser in parsed.items():
-        for href in parser.links:
-            resolved = _resolve_link(page, href)
-            if not resolved:
-                continue
-            target, fragment = resolved
-            if target in fragments and fragment:
-                fragments[target].add(fragment)
-    for document in knowledge["documents"]:
-        target, fragment = _resolve_link("index.html", document["url"])
-        if target in fragments and fragment:
-            fragments[target].add(fragment)
-    for page, parser in parsed.items():
-        for tag, ident in parser.ids:
-            if tag not in NON_CONTENT_ANCHOR_TAGS:
-                fragments[page].add(ident)
+        fragments[page].update(ident for _, ident in parser.ids)
     return {page: sorted(ids) for page, ids in fragments.items()}
 
 
@@ -1016,118 +1020,35 @@ def _counts(values) -> dict:
 
 
 def build_preservation_manifest() -> dict:
-    pages, parsed = _read_site()
-    knowledge = _json("api/knowledge.json")
-    documents = knowledge["documents"]
-    search = _json("api/search-index.json")
-    openapi = _json("api/openapi.json")
-    tools = _json("api/tools.json")
-    fragments = _fragment_map(pages, parsed, knowledge)
-    sitemap = set(_sitemap_pages())
-    mcp_uris, mcp_paths = _mcp_resources()
+    """Backward-compatible name for the current observation.
 
-    record_urls = {document["id"]: document["url"] for document in documents}
-    edge_signatures = sorted({
-        f"{edge['from']}|{edge['type']}|{edge['to']}"
-        for edge in knowledge["edges"]
-    })
-    degree: dict[str, int] = {}
-    for edge in knowledge["edges"]:
-        degree[edge["from"]] = degree.get(edge["from"], 0) + 1
-        degree[edge["to"]] = degree.get(edge["to"], 0) + 1
-
-    public_json_files = sorted({
-        path.relative_to(ROOT).as_posix()
-        for pattern in ("api/*.json", "data/*.json", ".well-known/mcp.json")
-        for path in ROOT.glob(pattern)
-        if path.is_file()
-    })
-    linked_json = set()
-    for page, parser in parsed.items():
-        for href in parser.links:
-            resolved = _resolve_link(page, href)
-            if not resolved:
-                continue
-            target, _ = resolved
-            candidate = ROOT / target
-            if candidate.is_file() and candidate.suffix == ".json":
-                linked_json.add(target)
-    api_operations = sorted(
-        f"{method.upper()} {path}"
-        for path, methods in openapi.get("paths", {}).items()
-        for method in methods
-    )
-    qualifications = {
-        document["id"]: _qualification_snapshot(document)
-        for document in documents
-        if _qualification_snapshot(document)
-    }
-    return {
-        "schema_version": "1.0",
-        "kind": "content-preservation-manifest",
-        "note": (
-            "Generated baseline of public content and interfaces. The regression tests allow additions "
-            "and changes to existing values only when this manifest is deliberately updated or an "
-            "explicit removal is recorded."
-        ),
-        "generated_by": "tools/content_inventory.py",
-        "date": knowledge["manifest"]["snapshot"],
-        "git_commit": _git_commit(),
-        "site": SITE,
-        "knowledge_snapshot": knowledge["manifest"]["snapshot"],
-        "data_fingerprint": knowledge["manifest"]["data_fingerprint"],
-        "html_files": pages,
-        "indexable_html_files": sorted(sitemap),
-        "canonical_urls": {
-            page: parsed[page].canonical for page in pages if parsed[page].canonical
-        },
-        "fragments_by_page": fragments,
-        "record_ids": sorted(record_urls),
-        "record_urls": dict(sorted(record_urls.items())),
-        "search_document_ids": sorted(document["id"] for document in search["documents"]),
-        "relationship_edges": edge_signatures,
-        "linked_record_ids": sorted(record for record in record_urls if degree.get(record, 0)),
-        "qualifications": qualifications,
-        "api_files": public_json_files,
-        "linked_json_files": sorted(linked_json),
-        "openapi_operations": api_operations,
-        "mcp_resources": mcp_uris,
-        "mcp_resource_paths": mcp_paths,
-        "mcp_tools": sorted(tool["name"] for tool in tools["tools"]),
-        "approved_removals": {
-            "html_files": [],
-            "fragments": [],
-            "record_ids": [],
-            "search_document_ids": [],
-            "relationship_edges": [],
-            "linked_record_ids": [],
-            "api_files": [],
-            "linked_json_files": [],
-            "openapi_operations": [],
-            "mcp_resources": [],
-            "mcp_tools": [],
-        },
-        "redirects": {},
-    }
+    It never reads or writes the approved baseline.
+    """
+    try:
+        from content_preservation import collect_observation, finalise_observation
+    except ImportError:  # package-style import
+        from tools.content_preservation import collect_observation, finalise_observation
+    return finalise_observation(collect_observation(ROOT))
 
 
 def write_outputs() -> tuple[Path, Path]:
     OUT.mkdir(parents=True, exist_ok=True)
     inventory_path = OUT / "content-inventory.json"
-    manifest_path = OUT / "preservation-manifest.json"
     inventory_path.write_text(
         json.dumps(build_inventory(), ensure_ascii=False, indent=2) + "\n",
         encoding="utf-8",
     )
-    manifest_path.write_text(
-        json.dumps(build_preservation_manifest(), ensure_ascii=False, indent=2) + "\n",
-        encoding="utf-8",
-    )
-    return inventory_path, manifest_path
+    try:
+        from content_preservation import write_observation
+    except ImportError:  # package-style import
+        from tools.content_preservation import write_observation
+    write_observation(ROOT)
+    observation_path = OUT / "preservation-observation.json"
+    return inventory_path, observation_path
 
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.parse_args()
-    inventory_path, manifest_path = write_outputs()
-    print(f"Wrote {inventory_path.relative_to(ROOT)} and {manifest_path.relative_to(ROOT)}")
+    inventory_path, observation_path = write_outputs()
+    print(f"Wrote {inventory_path.relative_to(ROOT)} and {observation_path.relative_to(ROOT)}")
