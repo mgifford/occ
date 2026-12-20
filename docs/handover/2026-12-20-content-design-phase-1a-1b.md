@@ -88,7 +88,10 @@ The first GitHub Actions accessibility run found 8 px of horizontal overflow at
 320 px on adoption in the new nested step list under the runner's font metrics.
 The local macOS Chromium did not reproduce it. A CSS guard makes `.steps` use a
 `minmax(0, 1fr)` grid and its `li` items allow shrinking; local a11y and reflow
-then pass again. A fresh CI run is required after pushing that fix.
+then pass again, and the GitHub Actions accessibility workflow passed after the
+fix. Both test workflows now report 251 tests with exactly the expected
+`test_no_unreviewed_content_changes` failure. The preview deployment and
+AccessLint checks pass.
 
 ## Review and open questions
 

@@ -136,7 +136,10 @@ min-content width eight pixels wider than the grid column under the runner's
 font metrics. The local macOS Chromium had not shown it. The shared CSS now
 sets `.steps { grid-template-columns: minmax(0, 1fr); }` and
 `.steps li { min-width: 0; }`. Local reflows and the 31-page accessibility suite
-pass after that change; the fixed branch is pending a fresh CI run.
+pass after that change. The GitHub Actions accessibility workflow also passed
+after the fix. Both `test` workflows still fail only on the expected
+`test_no_unreviewed_content_changes` gate; the preview deployment and AccessLint
+checks pass.
 
 ## Verification
 
