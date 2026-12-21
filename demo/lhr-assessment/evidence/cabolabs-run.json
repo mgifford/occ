@@ -1,0 +1,247 @@
+{
+  "schema_version": "1.0",
+  "kit_id": "occ-lhr-r001",
+  "report_type": "assessment-kit-run",
+  "status": "completed-with-findings",
+  "requirement_ids": [
+    "OCC-LHR-R001"
+  ],
+  "software": {
+    "name": "CaboLabs EHRServer",
+    "version": "2.3+source.ca4088c6",
+    "base_url": "http://127.0.0.1:8888"
+  },
+  "fixture": {
+    "protocol": "demo/lhr-assessment/protocol.json",
+    "canonical_content": "demo/lhr-assessment/fixtures/composition-content.canonical.json",
+    "canonical_content_sha256": "bc391967f63488546fbfaf772640f458cde2d2daf95bad25f8c83189f7095211",
+    "template": "demo/lhr-assessment/fixtures/occ-anc-blood-pressure.v0.1.0.cabolabs.opt",
+    "template_sha256": "86ff5f9d6b5971e45e5b4bb68c02f35aca17776fbf6d08a66358bfd6c09582e5",
+    "template_original_sha256": "a711ccafb22669be580cdec8f2bcbc318db19d00bf224b772057cbb28c03975f"
+  },
+  "started_at": "2026-12-21T13:17:58.548826+00:00",
+  "checks": [
+    {
+      "id": "canonical_content_sha256",
+      "result": "pass",
+      "expected": "bc391967f63488546fbfaf772640f458cde2d2daf95bad25f8c83189f7095211",
+      "observed": "bc391967f63488546fbfaf772640f458cde2d2daf95bad25f8c83189f7095211",
+      "detail": ""
+    },
+    {
+      "id": "cabolabs_template_sha256",
+      "result": "pass",
+      "expected": "86ff5f9d6b5971e45e5b4bb68c02f35aca17776fbf6d08a66358bfd6c09582e5",
+      "observed": "86ff5f9d6b5971e45e5b4bb68c02f35aca17776fbf6d08a66358bfd6c09582e5",
+      "detail": ""
+    },
+    {
+      "id": "template_original_sha256",
+      "result": "pass",
+      "expected": "a711ccafb22669be580cdec8f2bcbc318db19d00bf224b772057cbb28c03975f",
+      "observed": "a711ccafb22669be580cdec8f2bcbc318db19d00bf224b772057cbb28c03975f",
+      "detail": ""
+    },
+    {
+      "id": "authentication",
+      "result": "pass",
+      "expected": "200 with token",
+      "observed": {
+        "status": 200,
+        "token_present": true
+      },
+      "detail": ""
+    },
+    {
+      "id": "template_available",
+      "result": "pass",
+      "expected": "occ-anc-blood-pressure.v0.1.0",
+      "observed": {
+        "status": 200,
+        "template_ids": [
+          "occ-anc-blood-pressure.v0.1.0"
+        ]
+      },
+      "detail": ""
+    },
+    {
+      "id": "ehr_create",
+      "result": "pass",
+      "expected": "201 with uid",
+      "observed": {
+        "status": 201,
+        "uid": "079f1927-eb0c-4ed1-900a-dac130133bbc"
+      },
+      "detail": "{\"uid\":\"079f1927-eb0c-4ed1-900a-dac130133bbc\",\"dateCreated\":\"2026-12-21 13:18:28\",\"subjectUid\":\"5e6f4e92-698d-4146-9f31-fb29c960c58a\",\"systemId\":\"CABOLABS_EHR_SERVER\"}"
+    },
+    {
+      "id": "composition_create",
+      "result": "pass",
+      "expected": "201 with version 1 and composition uid",
+      "observed": {
+        "status": 201,
+        "version_uid": "120f8765-dae2-4ed4-a07d-591cabd5beb8::OCC_ASSESSMENT::1",
+        "composition_uid": "e864ecc9-6ae3-4b5f-997a-e44abac9fb67"
+      },
+      "detail": "{\"type\":\"AA\",\"message\":\"Versions successfully committed to EHR 079f1927-eb0c-4ed1-900a-dac130133bbc\",\"versions\":[{\"uid\":\"120f8765-dae2-4ed4-a07d-591cabd5beb8::OCC_ASSESSMENT::1\",\"precedingVersionUid\":null,\"lifecycleState\":\"532\",\"commitAudit\":{\"timeCommitted\":\"2026-12-21 13:18:28\",\"committer\":{\"names"
+    },
+    {
+      "id": "read_back_content",
+      "result": "pass",
+      "expected": {
+        "status": 200,
+        "uid": "120f8765-dae2-4ed4-a07d-591cabd5beb8::OCC_ASSESSMENT::1",
+        "systolic": 118.0,
+        "diastolic": 76.0,
+        "composer": "OCC synthetic ANC pilot"
+      },
+      "observed": {
+        "status": 200,
+        "uid": "120f8765-dae2-4ed4-a07d-591cabd5beb8::OCC_ASSESSMENT::1",
+        "systolic": 118.0,
+        "diastolic": 76.0,
+        "composer": "OCC synthetic ANC pilot"
+      },
+      "detail": ""
+    },
+    {
+      "id": "provenance_and_audit_present",
+      "result": "pass",
+      "expected": "version 1 has creation audit time, system, committer and contribution",
+      "observed": {
+        "uid": "120f8765-dae2-4ed4-a07d-591cabd5beb8::OCC_ASSESSMENT::1",
+        "system_id": "OCC_ASSESSMENT",
+        "time_committed": "2026-12-21T13:18:28.628Z",
+        "change_type": "creation",
+        "committer_name": "OCC synthetic assessment",
+        "contribution_id": "1531f49e-8e26-461b-aa6f-102d8d3dc657"
+      },
+      "detail": ""
+    },
+    {
+      "id": "correction_creates_new_version",
+      "result": "pass",
+      "expected": {
+        "status": 201,
+        "new_uid": "a different version 2 UID",
+        "preceding_uid": "120f8765-dae2-4ed4-a07d-591cabd5beb8::OCC_ASSESSMENT::1",
+        "last_version": true,
+        "change_type": "MODIFICATION"
+      },
+      "observed": {
+        "status": 201,
+        "uid": "120f8765-dae2-4ed4-a07d-591cabd5beb8::OCC_ASSESSMENT::2",
+        "preceding_uid": "120f8765-dae2-4ed4-a07d-591cabd5beb8::OCC_ASSESSMENT::1",
+        "last_version": true,
+        "change_type": "MODIFICATION"
+      },
+      "detail": "{\"type\":\"AA\",\"message\":\"Versions successfully committed to EHR 079f1927-eb0c-4ed1-900a-dac130133bbc\",\"versions\":[{\"uid\":\"120f8765-dae2-4ed4-a07d-591cabd5beb8::OCC_ASSESSMENT::2\",\"precedingVersionUid\":\"120f8765-dae2-4ed4-a07d-591cabd5beb8::OCC_ASSESSMENT::1\",\"lifecycleState\":\"532\",\"commitAudit\":{\"tim"
+    },
+    {
+      "id": "prior_version_retrievable",
+      "result": "pass",
+      "expected": {
+        "status": 200,
+        "version_uid": "120f8765-dae2-4ed4-a07d-591cabd5beb8::OCC_ASSESSMENT::1",
+        "systolic": 118.0
+      },
+      "observed": {
+        "status": 200,
+        "version_uid": "120f8765-dae2-4ed4-a07d-591cabd5beb8::OCC_ASSESSMENT::1",
+        "systolic": 118.0
+      },
+      "detail": ""
+    },
+    {
+      "id": "corrected_version_retrievable",
+      "result": "fail",
+      "expected": {
+        "status": 200,
+        "version_uid": "120f8765-dae2-4ed4-a07d-591cabd5beb8::OCC_ASSESSMENT::2",
+        "systolic": 120.0
+      },
+      "observed": {
+        "status": 200,
+        "version_uid": "120f8765-dae2-4ed4-a07d-591cabd5beb8::OCC_ASSESSMENT::1",
+        "systolic": 118.0
+      },
+      "detail": "The composition endpoint by composition UID still returns version 1 after version 2 was accepted."
+    },
+    {
+      "id": "version_index_reports_latest",
+      "result": "pass",
+      "expected": {
+        "last_version": true,
+        "parent": "120f8765-dae2-4ed4-a07d-591cabd5beb8::OCC_ASSESSMENT::2"
+      },
+      "observed": {
+        "status": 200,
+        "last_version": true,
+        "parent": "120f8765-dae2-4ed4-a07d-591cabd5beb8::OCC_ASSESSMENT::2"
+      },
+      "detail": ""
+    },
+    {
+      "id": "version_history_lists_both_versions",
+      "result": "pass",
+      "expected": {
+        "version_1_uid": "120f8765-dae2-4ed4-a07d-591cabd5beb8::OCC_ASSESSMENT::1",
+        "version_2_uid": "120f8765-dae2-4ed4-a07d-591cabd5beb8::OCC_ASSESSMENT::2",
+        "contributions": 2
+      },
+      "observed": {
+        "status": 200,
+        "versions": [
+          "120f8765-dae2-4ed4-a07d-591cabd5beb8::OCC_ASSESSMENT::1",
+          "120f8765-dae2-4ed4-a07d-591cabd5beb8::OCC_ASSESSMENT::2"
+        ],
+        "contributions": 2
+      },
+      "detail": ""
+    }
+  ],
+  "limitations": [
+    "A bounded local automated API test. It does not establish clinical safety, full OCC conformance, security, accessibility or production readiness.",
+    "The run is not independent verification unless a person or party independent of the software supplier reproduces it.",
+    "Only OCC-LHR-R001 is scoped here; the report does not assert every LHR requirement.",
+    "The CaboLabs adapter uses the same synthetic content and OPT with an added xmlns:xs declaration required by its XSD validator.",
+    "The fixture is synthetic and not patient data."
+  ],
+  "readiness": {
+    "status": 200,
+    "attempts": 30,
+    "waited_seconds": 29.7
+  },
+  "ehr_id": "079f1927-eb0c-4ed1-900a-dac130133bbc",
+  "version_1_uid": "120f8765-dae2-4ed4-a07d-591cabd5beb8::OCC_ASSESSMENT::1",
+  "composition_uid": "e864ecc9-6ae3-4b5f-997a-e44abac9fb67",
+  "version_2_uid": "120f8765-dae2-4ed4-a07d-591cabd5beb8::OCC_ASSESSMENT::2",
+  "after_v2_read": {
+    "status": 200,
+    "version_uid": "120f8765-dae2-4ed4-a07d-591cabd5beb8::OCC_ASSESSMENT::1",
+    "systolic": 118.0
+  },
+  "audit_excerpts": {
+    "version_1": {
+      "uid": "120f8765-dae2-4ed4-a07d-591cabd5beb8::OCC_ASSESSMENT::1",
+      "system_id": "OCC_ASSESSMENT",
+      "time_committed": "2026-12-21T13:18:28.628Z",
+      "change_type": "creation",
+      "committer_name": "OCC synthetic assessment",
+      "contribution_id": "1531f49e-8e26-461b-aa6f-102d8d3dc657"
+    },
+    "version_2": {
+      "uid": "120f8765-dae2-4ed4-a07d-591cabd5beb8::OCC_ASSESSMENT::2",
+      "system_id": "OCC_ASSESSMENT",
+      "time_committed": "2026-12-21 13:18:29",
+      "change_type": "MODIFICATION",
+      "committer_name": "OCC synthetic assessment",
+      "contribution_id": null
+    }
+  },
+  "finished_at": "2026-12-21T13:18:29.295382+00:00",
+  "passed": false,
+  "findings": [
+    "corrected_version_retrievable: expected {'status': 200, 'version_uid': '120f8765-dae2-4ed4-a07d-591cabd5beb8::OCC_ASSESSMENT::2', 'systolic': 120.0}; observed {'status': 200, 'version_uid': '120f8765-dae2-4ed4-a07d-591cabd5beb8::OCC_ASSESSMENT::1', 'systolic': 118.0}"
+  ]
+}

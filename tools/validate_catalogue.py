@@ -401,6 +401,18 @@ def validate():
                 if not a.get(field): errors.append(f'assessment {a.get("id")}: independent evidence needs {field}')
         if a.get('result') not in ASSESSMENT_RESULTS:
             errors.append(f'assessment {a.get("id")}: bad result')
+        if a.get('result') not in ('not-tested', 'not-applicable'):
+            for field in ('assessor', 'assessment_date', 'test_method'):
+                if not a.get(field):
+                    errors.append(f'assessment {a.get("id")}: recorded result needs {field}')
+            if not a.get('artifacts'):
+                errors.append(f'assessment {a.get("id")}: recorded result needs artifacts')
+            if a.get('evidence_type') == 'unknown':
+                errors.append(f'assessment {a.get("id")}: recorded result cannot use evidence_type unknown')
+            if not a.get('limitations'):
+                errors.append(f'assessment {a.get("id")}: recorded result needs limitations')
+        if a.get('assessment_date') and not DATE_ONLY.match(str(a.get('assessment_date'))):
+            errors.append(f'assessment {a.get("id")}: assessment_date is not an ISO date')
         if a.get('assessment_type') == 'proposed-test' and a.get('result') != 'not-tested':
             errors.append(f'assessment {a.get("id")}: proposed test must be not-tested')
         if a.get('assessment_type') == 'proposed-test' and not a.get('acceptance_criteria'):

@@ -958,7 +958,7 @@
       "failed",
       "retained_after_failure"
     ],
-    "assessments_must_not_claim_a_result": true,
+    "assessments_results_require_evidence": true,
     "dpg_not_found_requires_checked_at": false,
     "technical_not_measured_requires_no_technologies": true,
     "dpg_status_allowed": [

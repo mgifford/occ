@@ -30,5 +30,19 @@
     "No clinical validation or product conformance.",
     "The record content is a synthetic blood-pressure observation, not a full personal health record.",
     "A separate run in a second repository product is needed before claiming substitution or interoperability."
-  ]
+  ],
+  "canonical_content": {
+    "path": "demo/lhr-assessment/fixtures/composition-content.canonical.json",
+    "sha256": "bc391967f63488546fbfaf772640f458cde2d2daf95bad25f8c83189f7095211",
+    "note": "The same synthetic contact in openEHR canonical JSON, with the ephemeral per-run uid removed. It was captured from EHRbase 2.39.0."
+  },
+  "cabolabs": {
+    "template": {
+      "path": "demo/lhr-assessment/fixtures/occ-anc-blood-pressure.v0.1.0.cabolabs.opt",
+      "sha256": "86ff5f9d6b5971e45e5b4bb68c02f35aca17776fbf6d08a66358bfd6c09582e5",
+      "derived_from": "demo/anc-pilot/ehrbase/template/occ-anc-blood-pressure.v0.1.0.opt",
+      "derived_from_sha256": "a711ccafb22669be580cdec8f2bcbc318db19d00bf224b772057cbb28c03975f",
+      "change": "Added xmlns:xs=\"http://www.w3.org/2001/XMLSchema\" to the template root so the XML Schema validator accepts the existing xsi:type=\"xs:string\" nodes. No model, term or value changed."
+    }
+  }
 }

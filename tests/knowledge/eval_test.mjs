@@ -189,14 +189,19 @@ if (!(healthStatus.last_run && typeof healthStatus.last_run.complete === 'boolea
   failures.push('collection-status: last_run.complete must be recorded');
 }
 
-if (quality.assessments_must_not_claim_a_result) {
+if (quality.assessments_results_require_evidence) {
   for (const record of data.assessments) {
-    if (record.result && !['not-tested', 'unknown', 'inconclusive'].includes(record.result)) {
-      failures.push(`assessment:${record.id}: claims result ${record.result} without an executed test`);
+    const hasResult = record.result && !['not-tested', 'unknown', 'inconclusive'].includes(record.result);
+    if (hasResult) {
+      if (record.assessment_type === 'proposed-test') failures.push(`assessment:${record.id}: proposed test claims result ${record.result}`);
+      if (!record.evidence_type || record.evidence_type === 'unknown') failures.push(`assessment:${record.id}: result ${record.result} has no evidence type`);
+      for (const field of ['assessor', 'assessment_date', 'test_method']) {
+        if (!record[field]) failures.push(`assessment:${record.id}: result ${record.result} is missing ${field}`);
+      }
+      if (!Array.isArray(record.artifacts) || record.artifacts.length === 0) failures.push(`assessment:${record.id}: result ${record.result} has no artifacts`);
+      if (!Array.isArray(record.limitations) || record.limitations.length === 0) failures.push(`assessment:${record.id}: result ${record.result} has no limitations`);
     }
-    if (record.evidence_type && !['unknown'].includes(record.evidence_type)) {
-      notes.push(`assessment:${record.id}: evidence_type ${record.evidence_type}`);
-    }
+    if (record.result === 'not-tested' && record.assessment_type !== 'proposed-test') failures.push(`assessment:${record.id}: not-tested record is not a proposed test`);
   }
 }
 

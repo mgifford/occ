@@ -13,7 +13,8 @@ The catalogue is a set of canonical JSON records plus generated views. It is des
 | `data/who-dpi-h-review.json` | Proposed Appendix C review register: local IDs, locators, paraphrases, relationships, reviewer status and explicit unreviewed scope. |
 | `data/who-dpi-h-sources.json` | Dated source register: publisher, URL, edition, retrieval and verification dates, PDF digest and limits. |
 | `data/who-dpi-h-adjudication.json` | First-batch proposed coverage decisions for unmapped Appendix C requirement rows: proposed outcome, proposed new requirement ID, rationale, proposed test and reviewer state. |
-| `data/assessments.json` | Versioned evidence records. Five proposed test plans exist; all are not tested and OCC has executed no assessment. |
+| `data/assessments.json` | Versioned assessment records: two local automated API-test results (EHRbase pass, CaboLabs partial) and four proposed tests not tested. Results are scoped and not independent verification. |
+| `data/assessment-triage.json` | Planning route for every software record: requirement test, component test, document review or OCC requirements first. Not an assessment result. |
 | `data/requirements.json` | Normative and informative requirements with stable `OCC-<BLOCK>-R<NNN>` identifiers. |
 | `data/gaps.json` | Prioritized gaps, referencing block identifiers and, where relevant, software identifiers. G01–G11 optionally carry a `migration` extension. G23–G31 record governance gaps and link `related_governance` principle identifiers and `research_question_ids` in `data/governance.json`. G32 records uncovered WHO/ITU Appendix C requirement coverage. |
 | `data/transitions.json` | Canonical transition principles, pattern library, planner rules, migration assurance dimensions, procurement packages, readiness dimensions and research questions. |
@@ -23,7 +24,7 @@ The catalogue is a set of canonical JSON records plus generated views. It is des
 | `data/catalogue.json` | **Generated** consolidated export. Do not edit. |
 | `data/legacy/catalogue-0.3.0.json` | Frozen input used by `tools/migrate_catalogue.py`. |
 
-Schemas: [`schemas/who-component.schema.json`](../schemas/who-component.schema.json), [`schemas/who-goals.schema.json`](../schemas/who-goals.schema.json), [`schemas/who-review.schema.json`](../schemas/who-review.schema.json), [`schemas/who-sources.schema.json`](../schemas/who-sources.schema.json), [`schemas/who-adjudication.schema.json`](../schemas/who-adjudication.schema.json), [`schemas/block.schema.json`](../schemas/block.schema.json), [`schemas/software.schema.json`](../schemas/software.schema.json), [`schemas/assessment.schema.json`](../schemas/assessment.schema.json), [`schemas/software-repositories.schema.json`](../schemas/software-repositories.schema.json), [`schemas/transition.schema.json`](../schemas/transition.schema.json), [`schemas/transition-plan.schema.json`](../schemas/transition-plan.schema.json), [`schemas/migration-evidence.schema.json`](../schemas/migration-evidence.schema.json), [`schemas/governance.schema.json`](../schemas/governance.schema.json), [`schemas/authorization-evidence.schema.json`](../schemas/authorization-evidence.schema.json), [`schemas/research-programme.schema.json`](../schemas/research-programme.schema.json).
+Schemas: [`schemas/who-component.schema.json`](../schemas/who-component.schema.json), [`schemas/who-goals.schema.json`](../schemas/who-goals.schema.json), [`schemas/who-review.schema.json`](../schemas/who-review.schema.json), [`schemas/who-sources.schema.json`](../schemas/who-sources.schema.json), [`schemas/who-adjudication.schema.json`](../schemas/who-adjudication.schema.json), [`schemas/block.schema.json`](../schemas/block.schema.json), [`schemas/software.schema.json`](../schemas/software.schema.json), [`schemas/assessment.schema.json`](../schemas/assessment.schema.json), [`schemas/assessment-triage.schema.json`](../schemas/assessment-triage.schema.json), [`schemas/software-repositories.schema.json`](../schemas/software-repositories.schema.json), [`schemas/transition.schema.json`](../schemas/transition.schema.json), [`schemas/transition-plan.schema.json`](../schemas/transition-plan.schema.json), [`schemas/migration-evidence.schema.json`](../schemas/migration-evidence.schema.json), [`schemas/governance.schema.json`](../schemas/governance.schema.json), [`schemas/authorization-evidence.schema.json`](../schemas/authorization-evidence.schema.json), [`schemas/research-programme.schema.json`](../schemas/research-programme.schema.json).
 
 ## Identifiers
 
@@ -174,9 +175,10 @@ Assessments separate what is claimed from what is established. Each record carri
 `manual-assessment`, `independent-verification`, `production-deployment`, `unknown` or `failed`.
 Records reference stable `requirement_ids` and keep the result (`pass`, `fail`, `partial`,
 `not-tested`, `not-applicable`, `inconclusive`) separate from the evidence tier. Independent
-verification requires an assessor, date and method; a failed result requires limitations. The
-collection contains five proposed test plans, all marked `not-tested`; OCC has executed no
-assessment.
+verification requires an assessor, date and method; a recorded result requires an assessor, date,
+method, artifacts and limitations. The collection contains six assessment records: two local
+automated API-test results (EHRbase pass, CaboLabs partial) and four proposed test plans marked
+`not-tested`. No independent verification has been completed.
 
 Schema: [`schemas/assessment.schema.json`](../schemas/assessment.schema.json). The tiers are
 explained on the assurance page.
