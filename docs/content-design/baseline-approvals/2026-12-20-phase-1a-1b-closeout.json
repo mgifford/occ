@@ -1,0 +1,10 @@
+{
+  "baseline_id": "occ-preservation-2026-12-20-main-168",
+  "previous_baseline_id": "occ-preservation-2026-12-20-main-166",
+  "approved_by": "Mike Gifford",
+  "approved_on": "2026-12-20",
+  "decision": "approved",
+  "justification": "Maintainer Mike Gifford explicitly approved the exact final Phase 1A/1B close-out observation and comparison on 2026-12-20 for PR #169. The review accepted the 234 added, 21 modified and 10 removed entries across 31 review items, including the four duplicate-label removals and the CSS nested-step numbering repair. No public anchor or substantive prose was removed. The close-out delta was 6 modified entries from the archived PR #168 observation: four step list-item text blocks, assets/site.css and the generated Pagefind entry. This approval promotes the completed close-out state and archives the previous occ-preservation-2026-12-20-main-166 baseline; it does not begin Phase 1C.",
+  "observation_sha256": "b8f95c0461903d15460ea93f0299623329a6f1d2fc8386f1c50ca97b05f14ef4",
+  "comparison_sha256": "603744dab85062b26211195c1306b6e5dd6a59a01416b86acd485d2df6290dbf"
+}

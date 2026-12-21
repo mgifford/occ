@@ -3266,16 +3266,16 @@ adoption_entry_html = section(
 adoption_first_steps_html = section(
     'A practical first-step pathway',
     '''<ol class="steps">
-<li><strong>Step 1: Identify one useful problem</strong>
+<li><strong>Identify one useful problem</strong>
 <ul class="candidates"><li>What is the clinical or operational problem?</li><li>Who experiences it?</li><li>Why does it matter?</li><li>How would an improvement be recognized?</li></ul>
 <p>Examples might include community follow-up assessments, referral coordination or access to a particular category of clinical information. Reuse OCC's existing patient journeys as illustrative scenarios; they are not validated case studies.</p></li>
-<li><strong>Step 2: Understand current systems and clinical information</strong>
+<li><strong>Understand current systems and clinical information</strong>
 <ul class="candidates"><li>Identify the existing applications, repositories and interfaces.</li><li>Determine which systems and care teams are authoritative for particular information.</li><li>Identify data quality, mapping and terminology challenges.</li><li>Establish existing access and governance arrangements.</li><li>Understand constraints imposed by incumbent technology, contracts and available expertise.</li></ul>
 <p>Do not assume that the institution can immediately access or export every record.</p></li>
-<li><strong>Step 3: Evaluate one bounded service</strong>
+<li><strong>Evaluate one bounded service</strong>
 <ul class="candidates"><li>Select an independently useful capability.</li><li>Establish appropriate clinical models and interfaces.</li><li>Evaluate software against explicit requirements.</li><li>Determine what information is exchanged, retained and updated.</li><li>Test using synthetic or otherwise appropriately governed test information.</li></ul>
 <p>Do not transfer authoritative clinical responsibilities merely because a technical demonstration works.</p></li>
-<li><strong>Step 4: Validate before expanding</strong>
+<li><strong>Validate before expanding</strong>
 <ul class="candidates"><li>Clinical meaning and fidelity.</li><li>Patient safety and continuity.</li><li>Identity linkage and authorization.</li><li>Data quality, reconciliation and provenance.</li><li>Security and privacy.</li><li>Accessibility and language needs.</li><li>Workflow suitability.</li><li>Operational readiness and training.</li><li>Maintenance and whole-life costs.</li><li>Recovery, rollback and supplier exit.</li></ul>
 <p>Expansion, replacement or retirement of existing components is conditional on appropriate evidence and approval. If the conditions are not met, retain the existing service and address the identified gaps.</p></li>
 </ol>

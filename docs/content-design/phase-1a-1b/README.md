@@ -1,6 +1,11 @@
 # Phase 1A/1B: a clearer entrance to Open Care Commons
 
-Status: **draft for maintainer review**, 2026-12-20. Draft PR:
+> **Historical PR #168 review record.** This report and its observation
+> (`0777a732…`) were merged as part of PR #168 (`6fb00e6a`) without a recorded
+> preservation decision. Its comparison remains archived; for the current
+> proposed state see the [Phase 1A/1B close-out](../phase-1a-1b-closeout/README.md).
+
+Status: **historical record, merged and published**, 2026-12-20. PR:
 [#168](https://github.com/mgifford/occ/pull/168). Branch:
 `content-design/phase-1a-1b`. Starting main: `3bfa8a8`
 (`Merge pull request #160 from mgifford/content-design/phase-0`). The branch was
@@ -9,8 +14,8 @@ not change the generated observation.
 
 This is the bounded Phase 1A home-page introduction and Phase 1B
 existing-institution adoption pathway. It is not a site-wide rewrite, navigation
-redesign, search redesign or Phase 1C work. No merge, deployment or baseline
-promotion is part of this change.
+redesign, search redesign or Phase 1C work. This page records the review state
+before the later close-out repair; no baseline was promoted with PR #168.
 
 ## Result in one page
 

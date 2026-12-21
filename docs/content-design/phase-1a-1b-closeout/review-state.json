@@ -1,0 +1,47 @@
+{
+  "schema_version": "1.0",
+  "phase": "1A-1B-closeout",
+  "status": "complete-approved-baseline-promoted",
+  "baseline_id": "occ-preservation-2026-12-20-main-166",
+  "baseline_observation_sha256": "715c73e855fd23b134b350173bcd048d500a731138fade1dc22ed60a803c4937",
+  "observation_sha256": "b8f95c0461903d15460ea93f0299623329a6f1d2fc8386f1c50ca97b05f14ef4",
+  "comparison_sha256": "603744dab85062b26211195c1306b6e5dd6a59a01416b86acd485d2df6290dbf",
+  "comparison_summary": {
+    "added": 234,
+    "modified": 21,
+    "removed": 10,
+    "relocated": 0,
+    "requires_review": 31
+  },
+  "reviewed_phase_1_comparison": {
+    "observation_sha256": "0777a7324d396c7dc8555ff8f1de2e7b6df118feaf45f1e0ab94529cc1b35dff",
+    "comparison_sha256": "0ef0a9571907fb197c07baee9999c745f4673f43f5ec3c442729003e2f9f2477",
+    "summary": {
+      "added": 234,
+      "modified": 21,
+      "removed": 10,
+      "relocated": 0,
+      "requires_review": 31
+    },
+    "decision_recorded": false
+  },
+  "closeout_delta": {
+    "added": 0,
+    "modified": 6,
+    "removed": 0,
+    "relocated": 0,
+    "requires_review": 6
+  },
+  "comparison_snapshot": "preservation-comparisons/phase-1a-1b-closeout-2026-12-20.json",
+  "delta_snapshot": "phase-1a-1b-closeout/closeout-delta.json",
+  "proposed_baseline_id": "occ-preservation-2026-12-20-main-168",
+  "review_decision_recorded": true,
+  "baseline_promoted": true,
+  "review_decision_id": "phase-1a-1b-closeout-2026-12-20",
+  "approved_by": "Mike Gifford",
+  "approved_on": "2026-12-20",
+  "promoted_baseline_id": "occ-preservation-2026-12-20-main-168",
+  "previous_baseline_id": "occ-preservation-2026-12-20-main-166",
+  "decision_archive": "preservation-comparisons/phase-1a-1b-closeout-2026-12-20.decisions.json",
+  "baseline_approval_record": "baseline-approvals/2026-12-20-phase-1a-1b-closeout.json"
+}

@@ -1,7 +1,7 @@
 {
   "schema_version": "1.0",
   "kind": "content-preservation-review-decisions",
-  "baseline_id": "occ-preservation-2026-12-20-main-166",
-  "note": "Decisions cover only the exact comparison named by their baseline and observation digests. Earlier decisions are archived under preservation-comparisons/ because the active baseline was promoted after review.",
+  "baseline_id": "occ-preservation-2026-12-20-main-168",
+  "note": "Decisions cover only the exact comparison named by their baseline and observation digests. The Phase 1A/1B decision is archived under preservation-comparisons/ because the active baseline was promoted after review.",
   "decisions": []
 }

@@ -1,0 +1,913 @@
+{
+  "schema_version": "1.0",
+  "purpose": "Detect descendant .steps li counters and duplicated authored labels on the four-step pathway.",
+  "browser": "Chromium 159.0.8154.6",
+  "base": "http://127.0.0.1:8352",
+  "cases": [
+    {
+      "id": "desktop-light",
+      "viewport": {
+        "width": 1366,
+        "height": 768
+      },
+      "colorScheme": "light",
+      "forcedColors": "none",
+      "problems": [],
+      "data": {
+        "rootFound": true,
+        "media": {
+          "colorSchemeDark": false,
+          "forcedColors": false
+        },
+        "rootListStyle": "none",
+        "topCount": 4,
+        "nestedCount": 24,
+        "top": [
+          {
+            "text": "Identify one useful problem",
+            "counterIncrement": "step 1",
+            "beforeContent": "counter(step, decimal-leading-zero)",
+            "paddingLeft": "64px",
+            "background": "rgb(255, 255, 255)"
+          },
+          {
+            "text": "Understand current systems and clinical information",
+            "counterIncrement": "step 1",
+            "beforeContent": "counter(step, decimal-leading-zero)",
+            "paddingLeft": "64px",
+            "background": "rgb(255, 255, 255)"
+          },
+          {
+            "text": "Evaluate one bounded service",
+            "counterIncrement": "step 1",
+            "beforeContent": "counter(step, decimal-leading-zero)",
+            "paddingLeft": "64px",
+            "background": "rgb(255, 255, 255)"
+          },
+          {
+            "text": "Validate before expanding",
+            "counterIncrement": "step 1",
+            "beforeContent": "counter(step, decimal-leading-zero)",
+            "paddingLeft": "64px",
+            "background": "rgb(255, 255, 255)"
+          }
+        ],
+        "nested": [
+          {
+            "text": "What is the clinical or operational problem?",
+            "counterIncrement": "none",
+            "beforeContent": "none",
+            "paddingLeft": "0px",
+            "background": "rgba(0, 0, 0, 0)"
+          },
+          {
+            "text": "Who experiences it?",
+            "counterIncrement": "none",
+            "beforeContent": "none",
+            "paddingLeft": "0px",
+            "background": "rgba(0, 0, 0, 0)"
+          },
+          {
+            "text": "Why does it matter?",
+            "counterIncrement": "none",
+            "beforeContent": "none",
+            "paddingLeft": "0px",
+            "background": "rgba(0, 0, 0, 0)"
+          },
+          {
+            "text": "How would an improvement be recognized?",
+            "counterIncrement": "none",
+            "beforeContent": "none",
+            "paddingLeft": "0px",
+            "background": "rgba(0, 0, 0, 0)"
+          },
+          {
+            "text": "Identify the existing applications, repositories and interfaces.",
+            "counterIncrement": "none",
+            "beforeContent": "none",
+            "paddingLeft": "0px",
+            "background": "rgba(0, 0, 0, 0)"
+          },
+          {
+            "text": "Determine which systems and care teams are authoritative for particular information.",
+            "counterIncrement": "none",
+            "beforeContent": "none",
+            "paddingLeft": "0px",
+            "background": "rgba(0, 0, 0, 0)"
+          },
+          {
+            "text": "Identify data quality, mapping and terminology challenges.",
+            "counterIncrement": "none",
+            "beforeContent": "none",
+            "paddingLeft": "0px",
+            "background": "rgba(0, 0, 0, 0)"
+          },
+          {
+            "text": "Establish existing access and governance arrangements.",
+            "counterIncrement": "none",
+            "beforeContent": "none",
+            "paddingLeft": "0px",
+            "background": "rgba(0, 0, 0, 0)"
+          },
+          {
+            "text": "Understand constraints imposed by incumbent technology, contracts and available expertise.",
+            "counterIncrement": "none",
+            "beforeContent": "none",
+            "paddingLeft": "0px",
+            "background": "rgba(0, 0, 0, 0)"
+          },
+          {
+            "text": "Select an independently useful capability.",
+            "counterIncrement": "none",
+            "beforeContent": "none",
+            "paddingLeft": "0px",
+            "background": "rgba(0, 0, 0, 0)"
+          },
+          {
+            "text": "Establish appropriate clinical models and interfaces.",
+            "counterIncrement": "none",
+            "beforeContent": "none",
+            "paddingLeft": "0px",
+            "background": "rgba(0, 0, 0, 0)"
+          },
+          {
+            "text": "Evaluate software against explicit requirements.",
+            "counterIncrement": "none",
+            "beforeContent": "none",
+            "paddingLeft": "0px",
+            "background": "rgba(0, 0, 0, 0)"
+          },
+          {
+            "text": "Determine what information is exchanged, retained and updated.",
+            "counterIncrement": "none",
+            "beforeContent": "none",
+            "paddingLeft": "0px",
+            "background": "rgba(0, 0, 0, 0)"
+          },
+          {
+            "text": "Test using synthetic or otherwise appropriately governed test information.",
+            "counterIncrement": "none",
+            "beforeContent": "none",
+            "paddingLeft": "0px",
+            "background": "rgba(0, 0, 0, 0)"
+          },
+          {
+            "text": "Clinical meaning and fidelity.",
+            "counterIncrement": "none",
+            "beforeContent": "none",
+            "paddingLeft": "0px",
+            "background": "rgba(0, 0, 0, 0)"
+          },
+          {
+            "text": "Patient safety and continuity.",
+            "counterIncrement": "none",
+            "beforeContent": "none",
+            "paddingLeft": "0px",
+            "background": "rgba(0, 0, 0, 0)"
+          },
+          {
+            "text": "Identity linkage and authorization.",
+            "counterIncrement": "none",
+            "beforeContent": "none",
+            "paddingLeft": "0px",
+            "background": "rgba(0, 0, 0, 0)"
+          },
+          {
+            "text": "Data quality, reconciliation and provenance.",
+            "counterIncrement": "none",
+            "beforeContent": "none",
+            "paddingLeft": "0px",
+            "background": "rgba(0, 0, 0, 0)"
+          },
+          {
+            "text": "Security and privacy.",
+            "counterIncrement": "none",
+            "beforeContent": "none",
+            "paddingLeft": "0px",
+            "background": "rgba(0, 0, 0, 0)"
+          },
+          {
+            "text": "Accessibility and language needs.",
+            "counterIncrement": "none",
+            "beforeContent": "none",
+            "paddingLeft": "0px",
+            "background": "rgba(0, 0, 0, 0)"
+          },
+          {
+            "text": "Workflow suitability.",
+            "counterIncrement": "none",
+            "beforeContent": "none",
+            "paddingLeft": "0px",
+            "background": "rgba(0, 0, 0, 0)"
+          },
+          {
+            "text": "Operational readiness and training.",
+            "counterIncrement": "none",
+            "beforeContent": "none",
+            "paddingLeft": "0px",
+            "background": "rgba(0, 0, 0, 0)"
+          },
+          {
+            "text": "Maintenance and whole-life costs.",
+            "counterIncrement": "none",
+            "beforeContent": "none",
+            "paddingLeft": "0px",
+            "background": "rgba(0, 0, 0, 0)"
+          },
+          {
+            "text": "Recovery, rollback and supplier exit.",
+            "counterIncrement": "none",
+            "beforeContent": "none",
+            "paddingLeft": "0px",
+            "background": "rgba(0, 0, 0, 0)"
+          }
+        ],
+        "nestedLists": [
+          "circle",
+          "circle",
+          "circle",
+          "circle"
+        ]
+      }
+    },
+    {
+      "id": "mobile-light",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "colorScheme": "light",
+      "forcedColors": "none",
+      "problems": [],
+      "data": {
+        "rootFound": true,
+        "media": {
+          "colorSchemeDark": false,
+          "forcedColors": false
+        },
+        "rootListStyle": "none",
+        "topCount": 4,
+        "nestedCount": 24,
+        "top": [
+          {
+            "text": "Identify one useful problem",
+            "counterIncrement": "step 1",
+            "beforeContent": "counter(step, decimal-leading-zero)",
+            "paddingLeft": "64px",
+            "background": "rgb(255, 255, 255)"
+          },
+          {
+            "text": "Understand current systems and clinical information",
+            "counterIncrement": "step 1",
+            "beforeContent": "counter(step, decimal-leading-zero)",
+            "paddingLeft": "64px",
+            "background": "rgb(255, 255, 255)"
+          },
+          {
+            "text": "Evaluate one bounded service",
+            "counterIncrement": "step 1",
+            "beforeContent": "counter(step, decimal-leading-zero)",
+            "paddingLeft": "64px",
+            "background": "rgb(255, 255, 255)"
+          },
+          {
+            "text": "Validate before expanding",
+            "counterIncrement": "step 1",
+            "beforeContent": "counter(step, decimal-leading-zero)",
+            "paddingLeft": "64px",
+            "background": "rgb(255, 255, 255)"
+          }
+        ],
+        "nested": [
+          {
+            "text": "What is the clinical or operational problem?",
+            "counterIncrement": "none",
+            "beforeContent": "none",
+            "paddingLeft": "0px",
+            "background": "rgba(0, 0, 0, 0)"
+          },
+          {
+            "text": "Who experiences it?",
+            "counterIncrement": "none",
+            "beforeContent": "none",
+            "paddingLeft": "0px",
+            "background": "rgba(0, 0, 0, 0)"
+          },
+          {
+            "text": "Why does it matter?",
+            "counterIncrement": "none",
+            "beforeContent": "none",
+            "paddingLeft": "0px",
+            "background": "rgba(0, 0, 0, 0)"
+          },
+          {
+            "text": "How would an improvement be recognized?",
+            "counterIncrement": "none",
+            "beforeContent": "none",
+            "paddingLeft": "0px",
+            "background": "rgba(0, 0, 0, 0)"
+          },
+          {
+            "text": "Identify the existing applications, repositories and interfaces.",
+            "counterIncrement": "none",
+            "beforeContent": "none",
+            "paddingLeft": "0px",
+            "background": "rgba(0, 0, 0, 0)"
+          },
+          {
+            "text": "Determine which systems and care teams are authoritative for particular information.",
+            "counterIncrement": "none",
+            "beforeContent": "none",
+            "paddingLeft": "0px",
+            "background": "rgba(0, 0, 0, 0)"
+          },
+          {
+            "text": "Identify data quality, mapping and terminology challenges.",
+            "counterIncrement": "none",
+            "beforeContent": "none",
+            "paddingLeft": "0px",
+            "background": "rgba(0, 0, 0, 0)"
+          },
+          {
+            "text": "Establish existing access and governance arrangements.",
+            "counterIncrement": "none",
+            "beforeContent": "none",
+            "paddingLeft": "0px",
+            "background": "rgba(0, 0, 0, 0)"
+          },
+          {
+            "text": "Understand constraints imposed by incumbent technology, contracts and available expertise.",
+            "counterIncrement": "none",
+            "beforeContent": "none",
+            "paddingLeft": "0px",
+            "background": "rgba(0, 0, 0, 0)"
+          },
+          {
+            "text": "Select an independently useful capability.",
+            "counterIncrement": "none",
+            "beforeContent": "none",
+            "paddingLeft": "0px",
+            "background": "rgba(0, 0, 0, 0)"
+          },
+          {
+            "text": "Establish appropriate clinical models and interfaces.",
+            "counterIncrement": "none",
+            "beforeContent": "none",
+            "paddingLeft": "0px",
+            "background": "rgba(0, 0, 0, 0)"
+          },
+          {
+            "text": "Evaluate software against explicit requirements.",
+            "counterIncrement": "none",
+            "beforeContent": "none",
+            "paddingLeft": "0px",
+            "background": "rgba(0, 0, 0, 0)"
+          },
+          {
+            "text": "Determine what information is exchanged, retained and updated.",
+            "counterIncrement": "none",
+            "beforeContent": "none",
+            "paddingLeft": "0px",
+            "background": "rgba(0, 0, 0, 0)"
+          },
+          {
+            "text": "Test using synthetic or otherwise appropriately governed test information.",
+            "counterIncrement": "none",
+            "beforeContent": "none",
+            "paddingLeft": "0px",
+            "background": "rgba(0, 0, 0, 0)"
+          },
+          {
+            "text": "Clinical meaning and fidelity.",
+            "counterIncrement": "none",
+            "beforeContent": "none",
+            "paddingLeft": "0px",
+            "background": "rgba(0, 0, 0, 0)"
+          },
+          {
+            "text": "Patient safety and continuity.",
+            "counterIncrement": "none",
+            "beforeContent": "none",
+            "paddingLeft": "0px",
+            "background": "rgba(0, 0, 0, 0)"
+          },
+          {
+            "text": "Identity linkage and authorization.",
+            "counterIncrement": "none",
+            "beforeContent": "none",
+            "paddingLeft": "0px",
+            "background": "rgba(0, 0, 0, 0)"
+          },
+          {
+            "text": "Data quality, reconciliation and provenance.",
+            "counterIncrement": "none",
+            "beforeContent": "none",
+            "paddingLeft": "0px",
+            "background": "rgba(0, 0, 0, 0)"
+          },
+          {
+            "text": "Security and privacy.",
+            "counterIncrement": "none",
+            "beforeContent": "none",
+            "paddingLeft": "0px",
+            "background": "rgba(0, 0, 0, 0)"
+          },
+          {
+            "text": "Accessibility and language needs.",
+            "counterIncrement": "none",
+            "beforeContent": "none",
+            "paddingLeft": "0px",
+            "background": "rgba(0, 0, 0, 0)"
+          },
+          {
+            "text": "Workflow suitability.",
+            "counterIncrement": "none",
+            "beforeContent": "none",
+            "paddingLeft": "0px",
+            "background": "rgba(0, 0, 0, 0)"
+          },
+          {
+            "text": "Operational readiness and training.",
+            "counterIncrement": "none",
+            "beforeContent": "none",
+            "paddingLeft": "0px",
+            "background": "rgba(0, 0, 0, 0)"
+          },
+          {
+            "text": "Maintenance and whole-life costs.",
+            "counterIncrement": "none",
+            "beforeContent": "none",
+            "paddingLeft": "0px",
+            "background": "rgba(0, 0, 0, 0)"
+          },
+          {
+            "text": "Recovery, rollback and supplier exit.",
+            "counterIncrement": "none",
+            "beforeContent": "none",
+            "paddingLeft": "0px",
+            "background": "rgba(0, 0, 0, 0)"
+          }
+        ],
+        "nestedLists": [
+          "circle",
+          "circle",
+          "circle",
+          "circle"
+        ]
+      }
+    },
+    {
+      "id": "desktop-dark",
+      "viewport": {
+        "width": 1366,
+        "height": 768
+      },
+      "colorScheme": "dark",
+      "forcedColors": "none",
+      "problems": [],
+      "data": {
+        "rootFound": true,
+        "media": {
+          "colorSchemeDark": true,
+          "forcedColors": false
+        },
+        "rootListStyle": "none",
+        "topCount": 4,
+        "nestedCount": 24,
+        "top": [
+          {
+            "text": "Identify one useful problem",
+            "counterIncrement": "step 1",
+            "beforeContent": "counter(step, decimal-leading-zero)",
+            "paddingLeft": "64px",
+            "background": "rgb(24, 35, 39)"
+          },
+          {
+            "text": "Understand current systems and clinical information",
+            "counterIncrement": "step 1",
+            "beforeContent": "counter(step, decimal-leading-zero)",
+            "paddingLeft": "64px",
+            "background": "rgb(24, 35, 39)"
+          },
+          {
+            "text": "Evaluate one bounded service",
+            "counterIncrement": "step 1",
+            "beforeContent": "counter(step, decimal-leading-zero)",
+            "paddingLeft": "64px",
+            "background": "rgb(24, 35, 39)"
+          },
+          {
+            "text": "Validate before expanding",
+            "counterIncrement": "step 1",
+            "beforeContent": "counter(step, decimal-leading-zero)",
+            "paddingLeft": "64px",
+            "background": "rgb(24, 35, 39)"
+          }
+        ],
+        "nested": [
+          {
+            "text": "What is the clinical or operational problem?",
+            "counterIncrement": "none",
+            "beforeContent": "none",
+            "paddingLeft": "0px",
+            "background": "rgba(0, 0, 0, 0)"
+          },
+          {
+            "text": "Who experiences it?",
+            "counterIncrement": "none",
+            "beforeContent": "none",
+            "paddingLeft": "0px",
+            "background": "rgba(0, 0, 0, 0)"
+          },
+          {
+            "text": "Why does it matter?",
+            "counterIncrement": "none",
+            "beforeContent": "none",
+            "paddingLeft": "0px",
+            "background": "rgba(0, 0, 0, 0)"
+          },
+          {
+            "text": "How would an improvement be recognized?",
+            "counterIncrement": "none",
+            "beforeContent": "none",
+            "paddingLeft": "0px",
+            "background": "rgba(0, 0, 0, 0)"
+          },
+          {
+            "text": "Identify the existing applications, repositories and interfaces.",
+            "counterIncrement": "none",
+            "beforeContent": "none",
+            "paddingLeft": "0px",
+            "background": "rgba(0, 0, 0, 0)"
+          },
+          {
+            "text": "Determine which systems and care teams are authoritative for particular information.",
+            "counterIncrement": "none",
+            "beforeContent": "none",
+            "paddingLeft": "0px",
+            "background": "rgba(0, 0, 0, 0)"
+          },
+          {
+            "text": "Identify data quality, mapping and terminology challenges.",
+            "counterIncrement": "none",
+            "beforeContent": "none",
+            "paddingLeft": "0px",
+            "background": "rgba(0, 0, 0, 0)"
+          },
+          {
+            "text": "Establish existing access and governance arrangements.",
+            "counterIncrement": "none",
+            "beforeContent": "none",
+            "paddingLeft": "0px",
+            "background": "rgba(0, 0, 0, 0)"
+          },
+          {
+            "text": "Understand constraints imposed by incumbent technology, contracts and available expertise.",
+            "counterIncrement": "none",
+            "beforeContent": "none",
+            "paddingLeft": "0px",
+            "background": "rgba(0, 0, 0, 0)"
+          },
+          {
+            "text": "Select an independently useful capability.",
+            "counterIncrement": "none",
+            "beforeContent": "none",
+            "paddingLeft": "0px",
+            "background": "rgba(0, 0, 0, 0)"
+          },
+          {
+            "text": "Establish appropriate clinical models and interfaces.",
+            "counterIncrement": "none",
+            "beforeContent": "none",
+            "paddingLeft": "0px",
+            "background": "rgba(0, 0, 0, 0)"
+          },
+          {
+            "text": "Evaluate software against explicit requirements.",
+            "counterIncrement": "none",
+            "beforeContent": "none",
+            "paddingLeft": "0px",
+            "background": "rgba(0, 0, 0, 0)"
+          },
+          {
+            "text": "Determine what information is exchanged, retained and updated.",
+            "counterIncrement": "none",
+            "beforeContent": "none",
+            "paddingLeft": "0px",
+            "background": "rgba(0, 0, 0, 0)"
+          },
+          {
+            "text": "Test using synthetic or otherwise appropriately governed test information.",
+            "counterIncrement": "none",
+            "beforeContent": "none",
+            "paddingLeft": "0px",
+            "background": "rgba(0, 0, 0, 0)"
+          },
+          {
+            "text": "Clinical meaning and fidelity.",
+            "counterIncrement": "none",
+            "beforeContent": "none",
+            "paddingLeft": "0px",
+            "background": "rgba(0, 0, 0, 0)"
+          },
+          {
+            "text": "Patient safety and continuity.",
+            "counterIncrement": "none",
+            "beforeContent": "none",
+            "paddingLeft": "0px",
+            "background": "rgba(0, 0, 0, 0)"
+          },
+          {
+            "text": "Identity linkage and authorization.",
+            "counterIncrement": "none",
+            "beforeContent": "none",
+            "paddingLeft": "0px",
+            "background": "rgba(0, 0, 0, 0)"
+          },
+          {
+            "text": "Data quality, reconciliation and provenance.",
+            "counterIncrement": "none",
+            "beforeContent": "none",
+            "paddingLeft": "0px",
+            "background": "rgba(0, 0, 0, 0)"
+          },
+          {
+            "text": "Security and privacy.",
+            "counterIncrement": "none",
+            "beforeContent": "none",
+            "paddingLeft": "0px",
+            "background": "rgba(0, 0, 0, 0)"
+          },
+          {
+            "text": "Accessibility and language needs.",
+            "counterIncrement": "none",
+            "beforeContent": "none",
+            "paddingLeft": "0px",
+            "background": "rgba(0, 0, 0, 0)"
+          },
+          {
+            "text": "Workflow suitability.",
+            "counterIncrement": "none",
+            "beforeContent": "none",
+            "paddingLeft": "0px",
+            "background": "rgba(0, 0, 0, 0)"
+          },
+          {
+            "text": "Operational readiness and training.",
+            "counterIncrement": "none",
+            "beforeContent": "none",
+            "paddingLeft": "0px",
+            "background": "rgba(0, 0, 0, 0)"
+          },
+          {
+            "text": "Maintenance and whole-life costs.",
+            "counterIncrement": "none",
+            "beforeContent": "none",
+            "paddingLeft": "0px",
+            "background": "rgba(0, 0, 0, 0)"
+          },
+          {
+            "text": "Recovery, rollback and supplier exit.",
+            "counterIncrement": "none",
+            "beforeContent": "none",
+            "paddingLeft": "0px",
+            "background": "rgba(0, 0, 0, 0)"
+          }
+        ],
+        "nestedLists": [
+          "circle",
+          "circle",
+          "circle",
+          "circle"
+        ]
+      }
+    },
+    {
+      "id": "mobile-forced-colors",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "colorScheme": "light",
+      "forcedColors": "active",
+      "problems": [],
+      "data": {
+        "rootFound": true,
+        "media": {
+          "colorSchemeDark": false,
+          "forcedColors": true
+        },
+        "rootListStyle": "none",
+        "topCount": 4,
+        "nestedCount": 24,
+        "top": [
+          {
+            "text": "Identify one useful problem",
+            "counterIncrement": "step 1",
+            "beforeContent": "counter(step, decimal-leading-zero)",
+            "paddingLeft": "64px",
+            "background": "rgb(255, 255, 255)"
+          },
+          {
+            "text": "Understand current systems and clinical information",
+            "counterIncrement": "step 1",
+            "beforeContent": "counter(step, decimal-leading-zero)",
+            "paddingLeft": "64px",
+            "background": "rgb(255, 255, 255)"
+          },
+          {
+            "text": "Evaluate one bounded service",
+            "counterIncrement": "step 1",
+            "beforeContent": "counter(step, decimal-leading-zero)",
+            "paddingLeft": "64px",
+            "background": "rgb(255, 255, 255)"
+          },
+          {
+            "text": "Validate before expanding",
+            "counterIncrement": "step 1",
+            "beforeContent": "counter(step, decimal-leading-zero)",
+            "paddingLeft": "64px",
+            "background": "rgb(255, 255, 255)"
+          }
+        ],
+        "nested": [
+          {
+            "text": "What is the clinical or operational problem?",
+            "counterIncrement": "none",
+            "beforeContent": "none",
+            "paddingLeft": "0px",
+            "background": "rgba(255, 255, 255, 0)"
+          },
+          {
+            "text": "Who experiences it?",
+            "counterIncrement": "none",
+            "beforeContent": "none",
+            "paddingLeft": "0px",
+            "background": "rgba(255, 255, 255, 0)"
+          },
+          {
+            "text": "Why does it matter?",
+            "counterIncrement": "none",
+            "beforeContent": "none",
+            "paddingLeft": "0px",
+            "background": "rgba(255, 255, 255, 0)"
+          },
+          {
+            "text": "How would an improvement be recognized?",
+            "counterIncrement": "none",
+            "beforeContent": "none",
+            "paddingLeft": "0px",
+            "background": "rgba(255, 255, 255, 0)"
+          },
+          {
+            "text": "Identify the existing applications, repositories and interfaces.",
+            "counterIncrement": "none",
+            "beforeContent": "none",
+            "paddingLeft": "0px",
+            "background": "rgba(255, 255, 255, 0)"
+          },
+          {
+            "text": "Determine which systems and care teams are authoritative for particular information.",
+            "counterIncrement": "none",
+            "beforeContent": "none",
+            "paddingLeft": "0px",
+            "background": "rgba(255, 255, 255, 0)"
+          },
+          {
+            "text": "Identify data quality, mapping and terminology challenges.",
+            "counterIncrement": "none",
+            "beforeContent": "none",
+            "paddingLeft": "0px",
+            "background": "rgba(255, 255, 255, 0)"
+          },
+          {
+            "text": "Establish existing access and governance arrangements.",
+            "counterIncrement": "none",
+            "beforeContent": "none",
+            "paddingLeft": "0px",
+            "background": "rgba(255, 255, 255, 0)"
+          },
+          {
+            "text": "Understand constraints imposed by incumbent technology, contracts and available expertise.",
+            "counterIncrement": "none",
+            "beforeContent": "none",
+            "paddingLeft": "0px",
+            "background": "rgba(255, 255, 255, 0)"
+          },
+          {
+            "text": "Select an independently useful capability.",
+            "counterIncrement": "none",
+            "beforeContent": "none",
+            "paddingLeft": "0px",
+            "background": "rgba(255, 255, 255, 0)"
+          },
+          {
+            "text": "Establish appropriate clinical models and interfaces.",
+            "counterIncrement": "none",
+            "beforeContent": "none",
+            "paddingLeft": "0px",
+            "background": "rgba(255, 255, 255, 0)"
+          },
+          {
+            "text": "Evaluate software against explicit requirements.",
+            "counterIncrement": "none",
+            "beforeContent": "none",
+            "paddingLeft": "0px",
+            "background": "rgba(255, 255, 255, 0)"
+          },
+          {
+            "text": "Determine what information is exchanged, retained and updated.",
+            "counterIncrement": "none",
+            "beforeContent": "none",
+            "paddingLeft": "0px",
+            "background": "rgba(255, 255, 255, 0)"
+          },
+          {
+            "text": "Test using synthetic or otherwise appropriately governed test information.",
+            "counterIncrement": "none",
+            "beforeContent": "none",
+            "paddingLeft": "0px",
+            "background": "rgba(255, 255, 255, 0)"
+          },
+          {
+            "text": "Clinical meaning and fidelity.",
+            "counterIncrement": "none",
+            "beforeContent": "none",
+            "paddingLeft": "0px",
+            "background": "rgba(255, 255, 255, 0)"
+          },
+          {
+            "text": "Patient safety and continuity.",
+            "counterIncrement": "none",
+            "beforeContent": "none",
+            "paddingLeft": "0px",
+            "background": "rgba(255, 255, 255, 0)"
+          },
+          {
+            "text": "Identity linkage and authorization.",
+            "counterIncrement": "none",
+            "beforeContent": "none",
+            "paddingLeft": "0px",
+            "background": "rgba(255, 255, 255, 0)"
+          },
+          {
+            "text": "Data quality, reconciliation and provenance.",
+            "counterIncrement": "none",
+            "beforeContent": "none",
+            "paddingLeft": "0px",
+            "background": "rgba(255, 255, 255, 0)"
+          },
+          {
+            "text": "Security and privacy.",
+            "counterIncrement": "none",
+            "beforeContent": "none",
+            "paddingLeft": "0px",
+            "background": "rgba(255, 255, 255, 0)"
+          },
+          {
+            "text": "Accessibility and language needs.",
+            "counterIncrement": "none",
+            "beforeContent": "none",
+            "paddingLeft": "0px",
+            "background": "rgba(255, 255, 255, 0)"
+          },
+          {
+            "text": "Workflow suitability.",
+            "counterIncrement": "none",
+            "beforeContent": "none",
+            "paddingLeft": "0px",
+            "background": "rgba(255, 255, 255, 0)"
+          },
+          {
+            "text": "Operational readiness and training.",
+            "counterIncrement": "none",
+            "beforeContent": "none",
+            "paddingLeft": "0px",
+            "background": "rgba(255, 255, 255, 0)"
+          },
+          {
+            "text": "Maintenance and whole-life costs.",
+            "counterIncrement": "none",
+            "beforeContent": "none",
+            "paddingLeft": "0px",
+            "background": "rgba(255, 255, 255, 0)"
+          },
+          {
+            "text": "Recovery, rollback and supplier exit.",
+            "counterIncrement": "none",
+            "beforeContent": "none",
+            "paddingLeft": "0px",
+            "background": "rgba(255, 255, 255, 0)"
+          }
+        ],
+        "nestedLists": [
+          "circle",
+          "circle",
+          "circle",
+          "circle"
+        ]
+      }
+    }
+  ],
+  "failures": 0
+}

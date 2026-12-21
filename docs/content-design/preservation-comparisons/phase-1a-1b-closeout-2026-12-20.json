@@ -1,0 +1,2701 @@
+{
+  "baseline_id": "occ-preservation-2026-12-20-main-166",
+  "baseline_observation_sha256": "715c73e855fd23b134b350173bcd048d500a731138fade1dc22ed60a803c4937",
+  "changes": [
+    {
+      "category": "fragment-reference",
+      "change": "added",
+      "key": "reference:adoption.html -> adoption.html#adoption-entry",
+      "requires_review": false
+    },
+    {
+      "category": "fragment-reference",
+      "change": "added",
+      "key": "reference:adoption.html -> adoption.html#first-step-pathway",
+      "requires_review": false
+    },
+    {
+      "category": "fragment-reference",
+      "change": "added",
+      "key": "reference:adoption.html -> adoption.html#illustrative-starting-point",
+      "requires_review": false
+    },
+    {
+      "category": "fragment-reference",
+      "change": "added",
+      "key": "reference:adoption.html -> adoption.html#what-to-investigate-first",
+      "requires_review": false
+    },
+    {
+      "category": "fragment-reference",
+      "change": "added",
+      "key": "reference:adoption.html -> architecture.html#authorization-model",
+      "requires_review": false
+    },
+    {
+      "category": "fragment-reference",
+      "change": "added",
+      "key": "reference:adoption.html -> architecture.html#patient-governance",
+      "requires_review": false
+    },
+    {
+      "category": "fragment-reference",
+      "change": "added",
+      "key": "reference:adoption.html -> architecture.html#standards-and-their-responsibilities",
+      "requires_review": false
+    },
+    {
+      "category": "fragment-reference",
+      "change": "added",
+      "key": "reference:adoption.html -> assurance.html#evidence-strength",
+      "requires_review": false
+    },
+    {
+      "category": "fragment-reference",
+      "change": "added",
+      "key": "reference:adoption.html -> assurance.html#migration-assurance",
+      "requires_review": false
+    },
+    {
+      "category": "fragment-reference",
+      "change": "added",
+      "key": "reference:adoption.html -> research.html#paper-OCC-WP-05",
+      "requires_review": false
+    },
+    {
+      "category": "fragment-reference",
+      "change": "added",
+      "key": "reference:adoption.html -> software.html#open-software-catalogue",
+      "requires_review": false
+    },
+    {
+      "category": "fragment-reference",
+      "change": "added",
+      "key": "reference:index.html -> adoption.html#adoption-entry",
+      "requires_review": false
+    },
+    {
+      "category": "fragment-reference",
+      "change": "added",
+      "key": "reference:index.html -> adoption.html#modular-acquisition-packages",
+      "requires_review": false
+    },
+    {
+      "category": "fragment-reference",
+      "change": "added",
+      "key": "reference:index.html -> adoption.html#starting-points",
+      "requires_review": false
+    },
+    {
+      "category": "fragment-reference",
+      "change": "added",
+      "key": "reference:index.html -> architecture.html#authorization-model",
+      "requires_review": false
+    },
+    {
+      "category": "fragment-reference",
+      "change": "added",
+      "key": "reference:index.html -> architecture.html#federate-authority-and-information",
+      "requires_review": false
+    },
+    {
+      "category": "fragment-reference",
+      "change": "added",
+      "key": "reference:index.html -> architecture.html#information-continuity",
+      "requires_review": false
+    },
+    {
+      "category": "fragment-reference",
+      "change": "added",
+      "key": "reference:index.html -> architecture.html#intelligence-is-an-optional-service",
+      "requires_review": false
+    },
+    {
+      "category": "fragment-reference",
+      "change": "added",
+      "key": "reference:index.html -> architecture.html#local-adaptations-must-remain-possible",
+      "requires_review": false
+    },
+    {
+      "category": "fragment-reference",
+      "change": "added",
+      "key": "reference:index.html -> architecture.html#structural-and-semantic-interoperability",
+      "requires_review": false
+    },
+    {
+      "category": "fragment-reference",
+      "change": "added",
+      "key": "reference:index.html -> assurance.html#evidence-strength",
+      "requires_review": false
+    },
+    {
+      "category": "fragment-reference",
+      "change": "added",
+      "key": "reference:index.html -> assurance.html#operational-resilience",
+      "requires_review": false
+    },
+    {
+      "category": "fragment-reference",
+      "change": "added",
+      "key": "reference:index.html -> assurance.html#security-and-sovereignty",
+      "requires_review": false
+    },
+    {
+      "category": "fragment-reference",
+      "change": "added",
+      "key": "reference:index.html -> index.html#continuity-of-care",
+      "requires_review": false
+    },
+    {
+      "category": "fragment-reference",
+      "change": "added",
+      "key": "reference:index.html -> index.html#digital-sovereignty",
+      "requires_review": false
+    },
+    {
+      "category": "fragment-reference",
+      "change": "added",
+      "key": "reference:index.html -> index.html#future-readiness",
+      "requires_review": false
+    },
+    {
+      "category": "fragment-reference",
+      "change": "added",
+      "key": "reference:index.html -> index.html#health-ministries-and-public-healthcare-networks",
+      "requires_review": false
+    },
+    {
+      "category": "fragment-reference",
+      "change": "added",
+      "key": "reference:index.html -> index.html#hospitals-and-clinics",
+      "requires_review": false
+    },
+    {
+      "category": "fragment-reference",
+      "change": "added",
+      "key": "reference:index.html -> index.html#indigenous-nations-and-communities",
+      "requires_review": false
+    },
+    {
+      "category": "fragment-reference",
+      "change": "added",
+      "key": "reference:index.html -> index.html#institutional-starting-points",
+      "requires_review": false
+    },
+    {
+      "category": "fragment-reference",
+      "change": "added",
+      "key": "reference:index.html -> index.html#interoperability",
+      "requires_review": false
+    },
+    {
+      "category": "fragment-reference",
+      "change": "added",
+      "key": "reference:index.html -> index.html#lifelong-information",
+      "requires_review": false
+    },
+    {
+      "category": "fragment-reference",
+      "change": "added",
+      "key": "reference:index.html -> index.html#open-source-limits",
+      "requires_review": false
+    },
+    {
+      "category": "fragment-reference",
+      "change": "added",
+      "key": "reference:index.html -> index.html#regional-health-authorities",
+      "requires_review": false
+    },
+    {
+      "category": "fragment-reference",
+      "change": "added",
+      "key": "reference:index.html -> index.html#responsible-ai",
+      "requires_review": false
+    },
+    {
+      "category": "fragment-reference",
+      "change": "added",
+      "key": "reference:index.html -> index.html#security-and-resilience",
+      "requires_review": false
+    },
+    {
+      "category": "fragment-reference",
+      "change": "added",
+      "key": "reference:index.html -> index.html#sustainability-and-accessibility",
+      "requires_review": false
+    },
+    {
+      "category": "fragment-reference",
+      "change": "added",
+      "key": "reference:index.html -> index.html#what-institutions-can-work-towards",
+      "requires_review": false
+    },
+    {
+      "category": "fragment-reference",
+      "change": "added",
+      "key": "reference:index.html -> research.html#paper-OCC-WP-05",
+      "requires_review": false
+    },
+    {
+      "category": "fragment-reference",
+      "change": "added",
+      "key": "reference:index.html -> software.html#community-health-labels",
+      "requires_review": false
+    },
+    {
+      "category": "fragment-reference",
+      "change": "added",
+      "key": "reference:index.html -> software.html#open-software-catalogue",
+      "requires_review": false
+    },
+    {
+      "category": "fragment-reference",
+      "change": "added",
+      "key": "reference:index.html -> who-dpi-h.html#accessibility",
+      "requires_review": false
+    },
+    {
+      "category": "anchor",
+      "change": "added",
+      "key": "adoption.html:adoption-entry",
+      "requires_review": false
+    },
+    {
+      "category": "anchor",
+      "change": "added",
+      "key": "adoption.html:first-step-pathway",
+      "requires_review": false
+    },
+    {
+      "category": "anchor",
+      "change": "added",
+      "key": "adoption.html:illustrative-starting-point",
+      "requires_review": false
+    },
+    {
+      "category": "anchor",
+      "change": "added",
+      "key": "adoption.html:what-to-investigate-first",
+      "requires_review": false
+    },
+    {
+      "category": "anchor",
+      "change": "added",
+      "key": "index.html:continuity-of-care",
+      "requires_review": false
+    },
+    {
+      "category": "anchor",
+      "change": "added",
+      "key": "index.html:digital-sovereignty",
+      "requires_review": false
+    },
+    {
+      "category": "anchor",
+      "change": "added",
+      "key": "index.html:future-readiness",
+      "requires_review": false
+    },
+    {
+      "category": "anchor",
+      "change": "added",
+      "key": "index.html:health-ministries-and-public-healthcare-networks",
+      "requires_review": false
+    },
+    {
+      "category": "anchor",
+      "change": "added",
+      "key": "index.html:hospitals-and-clinics",
+      "requires_review": false
+    },
+    {
+      "category": "anchor",
+      "change": "added",
+      "key": "index.html:indigenous-nations-and-communities",
+      "requires_review": false
+    },
+    {
+      "category": "anchor",
+      "change": "added",
+      "key": "index.html:institutional-starting-points",
+      "requires_review": false
+    },
+    {
+      "category": "anchor",
+      "change": "added",
+      "key": "index.html:interoperability",
+      "requires_review": false
+    },
+    {
+      "category": "anchor",
+      "change": "added",
+      "key": "index.html:lifelong-information",
+      "requires_review": false
+    },
+    {
+      "category": "anchor",
+      "change": "added",
+      "key": "index.html:open-source-limits",
+      "requires_review": false
+    },
+    {
+      "category": "anchor",
+      "change": "added",
+      "key": "index.html:regional-health-authorities",
+      "requires_review": false
+    },
+    {
+      "category": "anchor",
+      "change": "added",
+      "key": "index.html:responsible-ai",
+      "requires_review": false
+    },
+    {
+      "category": "anchor",
+      "change": "added",
+      "key": "index.html:security-and-resilience",
+      "requires_review": false
+    },
+    {
+      "category": "anchor",
+      "change": "added",
+      "key": "index.html:sustainability-and-accessibility",
+      "requires_review": false
+    },
+    {
+      "category": "anchor",
+      "change": "added",
+      "key": "index.html:what-institutions-can-work-towards",
+      "requires_review": false
+    },
+    {
+      "after": "WHO DPI-H alignment: Compare World Health Organization (WHO)/International Telecommunication Union (ITU) Digital Public Infrastructure for Health (DPI-H) goals and components with ",
+      "after_sha256": "1dce4f87aed3bc31e0f35139c6e87b055c4a8aac75e38ad925249d866f092db6",
+      "after_words": 28,
+      "before": "WHO DPI-H alignment: Compare World Health Organization (WHO)/International Telecommunication Union (ITU) Digital Public Infrastructure for Health (DPI-H) goals and components with ",
+      "before_sha256": "c38269d08efd95e8f5b535672e5979153572005294a2e7068d655e76d4ef2b36",
+      "before_words": 31,
+      "category": "prose",
+      "change": "modified",
+      "key": "adoption.html#__document::p#0",
+      "kind": "p",
+      "requires_review": true,
+      "section": "adoption.html#__document"
+    },
+    {
+      "after": "Modernize one useful service at a time.",
+      "after_sha256": "bb8d859b359733c825370d71711d371d02dedccc536c05252c0f8a1af5ecee01",
+      "after_words": 7,
+      "before": "Start small. Keep your options open.",
+      "before_sha256": "4f1bd416c3d20da1e7f973bd228c3086a00e40621a9e42937eeffdcff6210819",
+      "before_words": 6,
+      "category": "prose",
+      "change": "modified",
+      "key": "adoption.html#__pagehead::h1#2",
+      "kind": "h1",
+      "requires_review": true,
+      "section": "adoption.html#__pagehead"
+    },
+    {
+      "after": "Start small. Keep your options open. A practical route for an existing hospital, clinic or health organization to modernize one useful service at a time.",
+      "after_sha256": "0dd573c459046e5727c25f52484674a278835f96f2affadad7ee42af4e960607",
+      "after_words": 25,
+      "before": "You do not have to replace your existing Electronic health record (EHR) or implement every building block to get started. Adopt an openEHR-based clinical foundation for a bounded s",
+      "before_sha256": "397ee9d78827dd6e7dce5de0d8474ced018a99c6fab5c9808e7ce852c5219254",
+      "before_words": 43,
+      "category": "prose",
+      "change": "modified",
+      "key": "adoption.html#__pagehead::p#3",
+      "kind": "p",
+      "requires_review": true,
+      "section": "adoption.html#__pagehead"
+    },
+    {
+      "after": "Terminology can be introduced in stages. Full SNOMED CT capabilities are not a prerequisite for a safe first deployment.",
+      "after_sha256": "81beb2175c9d32d3199875f25b44c2428350db8f7c0f1ae9d97870201f2f5bb2",
+      "after_words": 19,
+      "before": "Terminology can be introduced in stages. Full Systematized Nomenclature of Medicine Clinical Terms (SNOMED CT) capabilities are not a prerequisite for a safe first deployment.",
+      "before_sha256": "5c7d86da926ce7e4e6c1ef04bebd2113637260299c4c337178326971ad01fc77",
+      "before_words": 25,
+      "category": "prose",
+      "change": "modified",
+      "key": "adoption.html#terminology-adoption-pathways::p#1",
+      "kind": "p",
+      "requires_review": true,
+      "section": "adoption.html#terminology-adoption-pathways"
+    },
+    {
+      "after": "Collaborative. Several institutions share dictionaries, local concepts, reviewed mappings and value sets. Open Concept Lab is a candidate for this layer; its FHIR service is docume",
+      "after_sha256": "b491cd94c0c8f82b96e5afc6636996842996e17e99601249759d4f6f25dd20f4",
+      "after_words": 28,
+      "before": "Collaborative. Several institutions share dictionaries, local concepts, reviewed mappings and value sets. Open Concept Lab is a candidate for this layer; its Fast Healthcare Intero",
+      "before_sha256": "f6a7c51180d2657a611a0f098281c7ed751355b235e7cfc7dc45d95cb3f5bce5",
+      "before_words": 32,
+      "category": "prose",
+      "change": "modified",
+      "key": "adoption.html#terminology-adoption-pathways::p#3",
+      "kind": "p",
+      "requires_review": true,
+      "section": "adoption.html#terminology-adoption-pathways"
+    },
+    {
+      "after": "The three practical starting points above sit inside these five programme pathways. A pathway describes the wider change; a starting point describes the first increment.",
+      "after_sha256": "35d797765b5c36b6d90db7f720d10c8b01dc31a217c81e8b4d3ba0f0cb75a144",
+      "after_words": 25,
+      "before": "The three practical starting points below sit inside these five programme pathways. A pathway describes the wider change; a starting point describes the first increment.",
+      "before_sha256": "a62e53ba465f8247967b6bbd35c71cd7559e445ce5885673c0d6ed89bf66ad9b",
+      "before_words": 25,
+      "category": "prose",
+      "change": "modified",
+      "key": "adoption.html#five-programme-pathways::p#1",
+      "kind": "p",
+      "requires_review": true,
+      "section": "adoption.html#five-programme-pathways"
+    },
+    {
+      "after": "Pathway A improves population health reporting through District Health Information Software 2 (DHIS2) aggregates while keeping existing clinical applications. Pathway B introduces ",
+      "after_sha256": "fcd68ef4bef38c694992e263747b217d758599ef86c3f4e69c4039c01ce0289e",
+      "after_words": 117,
+      "before": "Pathway A improves population health reporting through District Health Information Software 2 (DHIS2) aggregates while keeping existing clinical applications. Pathway B introduces ",
+      "before_sha256": "76c3a60bc81bf4836f2d382ddb0363044c6baf4c9567f592dd96f4b7bebcb2e8",
+      "before_words": 120,
+      "category": "prose",
+      "change": "modified",
+      "key": "adoption.html#five-programme-pathways::p#4",
+      "kind": "p",
+      "requires_review": true,
+      "section": "adoption.html#five-programme-pathways"
+    },
+    {
+      "after": "Keep what works, and replace only what needs to change",
+      "after_sha256": "f91d1d24a7ba86f9a24eb51530271ec6117288802a23f10c623fd347129c09f2",
+      "after_words": 10,
+      "before": "Strangler Fig: replace selected capabilities, not everything",
+      "before_sha256": "0eb512ddd5ef427cc528b70267b7ee7680abef035a632e912c31746ccd6e6751",
+      "before_words": 7,
+      "category": "prose",
+      "change": "modified",
+      "key": "adoption.html#strangler-fig-overview::h2#0",
+      "kind": "h2",
+      "requires_review": true,
+      "section": "adoption.html#strangler-fig-overview"
+    },
+    {
+      "after": "Retain what works. Replace only bounded capabilities, with explicit authority and evidence. This approach is commonly called the Strangler Fig pattern: replace selected capabilitie",
+      "after_sha256": "b44acf311ab3890b58b7e470eb6fc7311344a705abda64110f8dc852ca2a1dca",
+      "after_words": 26,
+      "before": "Retain what works. Replace only bounded capabilities, with explicit authority and evidence.",
+      "before_sha256": "22d689ba9042cc47425ffe78b0dbca9e172310e8964f800c3492dc97daa583de",
+      "before_words": 12,
+      "category": "prose",
+      "change": "modified",
+      "key": "adoption.html#strangler-fig-overview::p#1",
+      "kind": "p",
+      "requires_review": true,
+      "section": "adoption.html#strangler-fig-overview"
+    },
+    {
+      "after": "Data-first work can improve information before an application decision. It is not always cheaper, safer or more appropriate than application-first migration. An institution can als",
+      "after_sha256": "c2bc3a5541ff73e3d10a85cad8dd934f5078ede5ec8c3be1b395be5b7a36f02d",
+      "after_words": 55,
+      "before": "Data-first work can improve information before an application decision. It is not always cheaper, safer or more appropriate than application-first migration.",
+      "before_sha256": "51eca6c599b06452a91f87097cd516f4c74938f514aa93e500148477cc9f2ac9",
+      "before_words": 21,
+      "category": "prose",
+      "change": "modified",
+      "key": "adoption.html#data-first::p#1",
+      "kind": "p",
+      "requires_review": true,
+      "section": "adoption.html#data-first"
+    },
+    {
+      "after": "Clinical modelling can start before a repository decision: an institution can agree shared archetypes and templates, compile contracts, map and validate data, and export selected i",
+      "after_sha256": "ca7c70375e24c7f796c10915ddcad13b8bc495999f218730f93bb201f770f501",
+      "after_words": 107,
+      "before": "Clinical modelling can start before a repository decision: an institution can agree shared archetypes and templates, compile contracts, map and validate data, and export selected i",
+      "before_sha256": "cfdcd9853e04a3284b93ac2d7fc5d38562cfa80bfd6da58203be6f602155ccf0",
+      "before_words": 104,
+      "category": "prose",
+      "change": "modified",
+      "key": "adoption.html#data-first::p#40",
+      "kind": "p",
+      "requires_review": true,
+      "section": "adoption.html#data-first"
+    },
+    {
+      "after": "Care first. Choice always.",
+      "after_sha256": "d9c532a7012cb39913cb53971ea410c6926bf5585d0bb6b5b14073414e7ebda2",
+      "after_words": 4,
+      "before": "A practical vision for digital health",
+      "before_sha256": "0bd3cc3029b3ba1f57a9fe165ea5b7d4adf6c811f34958905d48f42f2da2a6e5",
+      "before_words": 6,
+      "category": "prose",
+      "change": "modified",
+      "key": "index.html#__section-1::p#0",
+      "kind": "p",
+      "requires_review": true,
+      "section": "index.html#__section-1"
+    },
+    {
+      "after": "Better connected care. More choice for everyone.",
+      "after_sha256": "6a4559462569bd3176bc2f76cb6be3cf7d6fb96689c37a177eccf1407318d5c8",
+      "after_words": 7,
+      "before": "Care first. Choice always.",
+      "before_sha256": "d9c532a7012cb39913cb53971ea410c6926bf5585d0bb6b5b14073414e7ebda2",
+      "before_words": 4,
+      "category": "prose",
+      "change": "modified",
+      "key": "index.html#__section-1::h1#1",
+      "kind": "h1",
+      "requires_review": true,
+      "section": "index.html#__section-1"
+    },
+    {
+      "after": "Open Care Commons explores how hospitals, health authorities and communities can gradually modernize their technology using open standards and community-supported software, while p",
+      "after_sha256": "d872b82d342ed3f8b772a6432b85eb78f7e9a9a13c734b8d64d69e1bee209c11",
+      "after_words": 32,
+      "before": "Digital health infrastructure should adapt to people and healthcare teams, not force them to adapt to a software vendor.",
+      "before_sha256": "f135db7e593fcd585fbe09dcb9994dcfc8372b38c808b05788cbc6984c984bc6",
+      "before_words": 19,
+      "category": "prose",
+      "change": "modified",
+      "key": "index.html#__section-1::p#2",
+      "kind": "p",
+      "requires_review": true,
+      "section": "index.html#__section-1"
+    },
+    {
+      "after": "Find your institution's starting point",
+      "after_sha256": "cefdcfc5218ee0f088fb3b4e2a07b05229edcc8e61609aa8787b0806027d2b67",
+      "after_words": 5,
+      "before": "Open Care Commons (OCC) explores how the World Health Organization and International Telecommunication Union’s draft reference architecture for Digital Public Infrastructure for He",
+      "before_sha256": "0c806ca1ceeaba49a8b93b7615067ab39d798a3cc4efaee46a1f3156473d2898",
+      "before_words": 44,
+      "category": "prose",
+      "change": "modified",
+      "key": "index.html#__section-1::p#3",
+      "kind": "p",
+      "requires_review": true,
+      "section": "index.html#__section-1"
+    },
+    {
+      "after": "Explore what better care could look like",
+      "after_sha256": "5844c55561a939042d22164bb8037244afaec23a408171c4a673f811f96ab659",
+      "after_words": 7,
+      "before": "Find your starting point",
+      "before_sha256": "327bb918da130ac07d98e53ece097f16ce37e3041ef11d779239f754ebc5869e",
+      "before_words": 4,
+      "category": "prose",
+      "change": "modified",
+      "key": "index.html#__section-1::text#4",
+      "kind": "text",
+      "requires_review": true,
+      "section": "index.html#__section-1"
+    },
+    {
+      "after": "Explore the technical architecture",
+      "after_sha256": "0ba714dde491073e538be1eb6ffee9ae3524b44749b678e7756f20f4522125d1",
+      "after_words": 4,
+      "before": "Explore the architecture",
+      "before_sha256": "ad03a9a23e37539d2acacd31f1f9ab854b830cad3e92b1d547713a1e10e58313",
+      "before_words": 3,
+      "category": "prose",
+      "change": "modified",
+      "key": "index.html#__section-1::text#5",
+      "kind": "text",
+      "requires_review": true,
+      "section": "index.html#__section-1"
+    },
+    {
+      "after": "The WHO and ITU draft reference architecture for Digital Public Infrastructure for Health helped shape Open Care Commons from the start. The project’s origin account says that disc",
+      "after_sha256": "9d49d9fc158001d6779a75cc0aff7bdee99be7c1bc50112de945cbdc7a13d3f1",
+      "after_words": 46,
+      "before": "The WHO and ITU draft reference architecture for Digital Public Infrastructure for Health helped shape Open Care Commons from the start. The project’s origin account says that disc",
+      "before_sha256": "4dcc81c2124d50e1818e4f0c5d158f273d4a223b5ed807b248341db1ce002b09",
+      "before_words": 41,
+      "category": "prose",
+      "change": "modified",
+      "key": "index.html#who-reference-architecture::p#2",
+      "kind": "p",
+      "requires_review": true,
+      "section": "index.html#who-reference-architecture"
+    },
+    {
+      "after": "Local or distributed models use scoped APIs and MCP tools. Authoritative records and validated care remain usable without AI.",
+      "after_sha256": "c4d35d36833387cf34772999235fbde5ec36959a1ac58390ae3f87ccb0910cc4",
+      "after_words": 19,
+      "before": "Local or distributed models use scoped APIs and Model Context Protocol (MCP) tools. Authoritative records and validated care remain usable without AI.",
+      "before_sha256": "6912c2d536346a12e1a21edae7d7dbc396e321291c662807b53c222bddbfb871",
+      "before_words": 22,
+      "category": "prose",
+      "change": "modified",
+      "key": "index.html#six-commitments::p#10",
+      "kind": "p",
+      "requires_review": true,
+      "section": "index.html#six-commitments"
+    },
+    {
+      "after": "Find a useful place to begin",
+      "category": "section",
+      "change": "added",
+      "key": "adoption.html#adoption-entry",
+      "requires_review": false
+    },
+    {
+      "after": "A practical first-step pathway",
+      "category": "section",
+      "change": "added",
+      "key": "adoption.html#first-step-pathway",
+      "requires_review": false
+    },
+    {
+      "after": "What a first increment could look like",
+      "category": "section",
+      "change": "added",
+      "key": "adoption.html#illustrative-starting-point",
+      "requires_review": false
+    },
+    {
+      "after": "What should our organization investigate first?",
+      "category": "section",
+      "change": "added",
+      "key": "adoption.html#what-to-investigate-first",
+      "requires_review": false
+    },
+    {
+      "after": "Build healthcare infrastructure around the lifetime of the patient, not the lifetime of the software",
+      "category": "section",
+      "change": "added",
+      "key": "index.html#lifelong-information",
+      "requires_review": false
+    },
+    {
+      "after": "Start with the systems you have",
+      "category": "section",
+      "change": "added",
+      "key": "index.html#institutional-starting-points",
+      "requires_review": false
+    },
+    {
+      "after": "What institutions could work towards",
+      "category": "section",
+      "change": "added",
+      "key": "index.html#what-institutions-can-work-towards",
+      "requires_review": false
+    },
+    {
+      "after": "Open source can widen choice, with limits",
+      "category": "section",
+      "change": "added",
+      "key": "index.html#open-source-limits",
+      "requires_review": false
+    },
+    {
+      "after": "Responsible AI needs reliable clinical information",
+      "category": "section",
+      "change": "added",
+      "key": "index.html#responsible-ai",
+      "requires_review": false
+    },
+    {
+      "after": "Keep the systems that work. Introduce new capabilities gradually, and replace existing components only when the evidence supports it.",
+      "category": "prose",
+      "change": "added",
+      "key": "adoption.html#strangler-fig-overview::p::4581ba05431a",
+      "kind": "p",
+      "requires_review": false,
+      "section": "adoption.html#strangler-fig-overview",
+      "sha256": "4581ba05431a9a48a171517cdbb8da1cce62fb5c4bcb9bb821a3cb26f4f34add",
+      "words": 19
+    },
+    {
+      "after": "Existing and new systems can operate alongside one another, allowing institutions to change selected capabilities without replacing everything at once.",
+      "category": "prose",
+      "change": "added",
+      "key": "adoption.html#strangler-fig-overview::p::1120b2d97dc4",
+      "kind": "p",
+      "requires_review": false,
+      "section": "adoption.html#strangler-fig-overview",
+      "sha256": "1120b2d97dc46002266f187986c8c62ed9ae485006ef1117887239accd84b12c",
+      "words": 20
+    },
+    {
+      "after": "Find a useful place to begin",
+      "category": "prose",
+      "change": "added",
+      "key": "adoption.html#adoption-entry::h2::2033f899db1e",
+      "kind": "h2",
+      "requires_review": false,
+      "section": "adoption.html#adoption-entry",
+      "sha256": "2033f899db1eb2e7c6cdb5350ed5e4e95bc85c2cec57a9fd2e483a1c92fa6a2a",
+      "words": 6
+    },
+    {
+      "after": "Your organization does not need to replace every existing healthcare system to begin moving towards open standards. Start with a clearly defined problem that matters to patients or",
+      "category": "prose",
+      "change": "added",
+      "key": "adoption.html#adoption-entry::p::7ff6af0e28e2",
+      "kind": "p",
+      "requires_review": false,
+      "section": "adoption.html#adoption-entry",
+      "sha256": "7ff6af0e28e2e3e3f1fe6757becb196f2996d1cb82a564124247abff34b8db97",
+      "words": 52
+    },
+    {
+      "after": "New to the terminology? Open Care Commons (OCC) proposes openEHR as its clinical information foundation, Fast Healthcare Interoperability Resources (FHIR) for exchange and Systemat",
+      "category": "prose",
+      "change": "added",
+      "key": "adoption.html#adoption-entry::p::201710bddc75",
+      "kind": "p",
+      "requires_review": false,
+      "section": "adoption.html#adoption-entry",
+      "sha256": "201710bddc75e858995e53cc766cf31813a4f6fc02e2561f40cd617920d549ed",
+      "words": 42
+    },
+    {
+      "after": "You do not have to replace your existing electronic health record (EHR) system or implement every building block to get started. Adopt an openEHR-based clinical foundation for a bo",
+      "category": "prose",
+      "change": "added",
+      "key": "adoption.html#adoption-entry::p::e514c9a6ca61",
+      "kind": "p",
+      "requires_review": false,
+      "section": "adoption.html#adoption-entry",
+      "sha256": "e514c9a6ca6145925436f38f7cf60042d23af87a265068fc62f3e110db5f80ae",
+      "words": 44
+    },
+    {
+      "after": "Find a starting point",
+      "category": "prose",
+      "change": "added",
+      "key": "adoption.html#adoption-entry::text::5a626cda39bc",
+      "kind": "text",
+      "requires_review": false,
+      "section": "adoption.html#adoption-entry",
+      "sha256": "5a626cda39bcf844b89ce0248b5fc842be465739a51ff96b93ff33a875c63e7e",
+      "words": 4
+    },
+    {
+      "after": "Follow the four-step pathway",
+      "category": "prose",
+      "change": "added",
+      "key": "adoption.html#adoption-entry::text::d4b96f35d9ed",
+      "kind": "text",
+      "requires_review": false,
+      "section": "adoption.html#adoption-entry",
+      "sha256": "d4b96f35d9edc84507e56a715eeca22c2a6fbccaf1ef4b8886fbec2982645576",
+      "words": 4
+    },
+    {
+      "after": "See an incremental transition",
+      "category": "prose",
+      "change": "added",
+      "key": "adoption.html#adoption-entry::text::eaa8f2e8335c",
+      "kind": "text",
+      "requires_review": false,
+      "section": "adoption.html#adoption-entry",
+      "sha256": "eaa8f2e8335c446f8d9486b5eec5c6f16cde6484dcbd0a4a7415a94cd33fce62",
+      "words": 4
+    },
+    {
+      "after": "Explore the Strangler Fig approach",
+      "category": "prose",
+      "change": "added",
+      "key": "adoption.html#adoption-entry::text::610c30795438",
+      "kind": "text",
+      "requires_review": false,
+      "section": "adoption.html#adoption-entry",
+      "sha256": "610c3079543869f29a3990a1e99099afdd866a838f8200b45023998ae8868b23",
+      "words": 5
+    },
+    {
+      "after": "Explore data-first modernization",
+      "category": "prose",
+      "change": "added",
+      "key": "adoption.html#adoption-entry::text::551c4d04e42e",
+      "kind": "text",
+      "requires_review": false,
+      "section": "adoption.html#adoption-entry",
+      "sha256": "551c4d04e42efd116446ede2d57fde59082ee683a3a8ced11d3817305c3989dd",
+      "words": 3
+    },
+    {
+      "after": "These routes summarise the detailed guidance below. Reading this page does not establish institutional readiness or a decision to proceed.",
+      "category": "prose",
+      "change": "added",
+      "key": "adoption.html#adoption-entry::p::84fa954d2d1c",
+      "kind": "p",
+      "requires_review": false,
+      "section": "adoption.html#adoption-entry",
+      "sha256": "84fa954d2d1c3432378eee399d6fa161e7216185d848985943535fc78cddc3cb",
+      "words": 20
+    },
+    {
+      "after": "A practical first-step pathway",
+      "category": "prose",
+      "change": "added",
+      "key": "adoption.html#first-step-pathway::h2::7ba0d0b34cdd",
+      "kind": "h2",
+      "requires_review": false,
+      "section": "adoption.html#first-step-pathway",
+      "sha256": "7ba0d0b34cdd3578044872fcfbf154a8ad21f04ace8f35836f554af4f63e5b4b",
+      "words": 4
+    },
+    {
+      "after": "This is a summary and navigation aid, not a replacement for the detailed implementation guidance below.",
+      "category": "prose",
+      "change": "added",
+      "key": "adoption.html#first-step-pathway::p::54df25799c9e",
+      "kind": "p",
+      "requires_review": false,
+      "section": "adoption.html#first-step-pathway",
+      "sha256": "54df25799c9e6caf656ba508f40f25c303ba53c1fbf5382b25eadf9e24193ac3",
+      "words": 16
+    },
+    {
+      "after": "Identify one useful problem What is the clinical or operational problem?Who experiences it?Why does it matter?How would an improvement be recognized? Examples might include communi",
+      "category": "prose",
+      "change": "added",
+      "key": "adoption.html#first-step-pathway::li::bd7b57c3a4ce",
+      "kind": "li",
+      "requires_review": false,
+      "section": "adoption.html#first-step-pathway",
+      "sha256": "bd7b57c3a4ce20a05ee7aadc96c9c24d7883bd5dcb2368583c80d756c6e1da85",
+      "words": 55
+    },
+    {
+      "after": "Understand current systems and clinical information Identify the existing applications, repositories and interfaces.Determine which systems and care teams are authoritative for par",
+      "category": "prose",
+      "change": "added",
+      "key": "adoption.html#first-step-pathway::li::533b81f9daea",
+      "kind": "li",
+      "requires_review": false,
+      "section": "adoption.html#first-step-pathway",
+      "sha256": "533b81f9daea65eac90d95bcdafb72cd8746c7bb1e77cabf82ec4157de8a05e0",
+      "words": 60
+    },
+    {
+      "after": "Evaluate one bounded service Select an independently useful capability.Establish appropriate clinical models and interfaces.Evaluate software against explicit requirements.Determin",
+      "category": "prose",
+      "change": "added",
+      "key": "adoption.html#first-step-pathway::li::6c0e92ad98d5",
+      "kind": "li",
+      "requires_review": false,
+      "section": "adoption.html#first-step-pathway",
+      "sha256": "6c0e92ad98d50cf25e4aa794958b57283d517fea440952d7e4de79fe3a13cb8e",
+      "words": 49
+    },
+    {
+      "after": "Validate before expanding Clinical meaning and fidelity.Patient safety and continuity.Identity linkage and authorization.Data quality, reconciliation and provenance.Security and pr",
+      "category": "prose",
+      "change": "added",
+      "key": "adoption.html#first-step-pathway::li::54a579dbbce4",
+      "kind": "li",
+      "requires_review": false,
+      "section": "adoption.html#first-step-pathway",
+      "sha256": "54a579dbbce43c7937f992181af56f307de064446c12e4ee1ce2f90844aaf1fb",
+      "words": 71
+    },
+    {
+      "after": "Detailed transition guidance · Migration readiness · Authorization readiness · Incremental implementation playbook",
+      "category": "prose",
+      "change": "added",
+      "key": "adoption.html#first-step-pathway::p::881de70b4775",
+      "kind": "p",
+      "requires_review": false,
+      "section": "adoption.html#first-step-pathway",
+      "sha256": "881de70b477523c47d864c9f320687b09107a485a7de986241327707039d734a",
+      "words": 10
+    },
+    {
+      "after": "What a first increment could look like",
+      "category": "prose",
+      "change": "added",
+      "key": "adoption.html#illustrative-starting-point::h2::de124b93ab46",
+      "kind": "h2",
+      "requires_review": false,
+      "section": "adoption.html#illustrative-starting-point",
+      "sha256": "de124b93ab462a9de4ef43dd84d5b285a019084dddfcaa516eb287269e7ff22a",
+      "words": 7
+    },
+    {
+      "after": "An existing hospital could introduce a community follow-up assessment alongside its current electronic health record system. This is an illustrative possibility, not a completed or",
+      "category": "prose",
+      "change": "added",
+      "key": "adoption.html#illustrative-starting-point::p::0e5b67dcb2fc",
+      "kind": "p",
+      "requires_review": false,
+      "section": "adoption.html#illustrative-starting-point",
+      "sha256": "0e5b67dcb2fc669caeaa37d77b75b52a6d78a05bd739ec4784ad6592415c28b9",
+      "words": 27
+    },
+    {
+      "after": "Identify a bounded clinical workflow. Start with a defined follow-up need, not a whole-system replacement.",
+      "category": "prose",
+      "change": "added",
+      "key": "adoption.html#illustrative-starting-point::li::bcfe3f3d0484",
+      "kind": "li",
+      "requires_review": false,
+      "section": "adoption.html#illustrative-starting-point",
+      "sha256": "bcfe3f3d04840917ddaa3233385a0a89fdd76c1a3d0721c093ecf2c0105ad9f1",
+      "words": 15
+    },
+    {
+      "after": "Establish suitable governed clinical models. Agree the clinical information needed and who is accountable for its meaning.",
+      "category": "prose",
+      "change": "added",
+      "key": "adoption.html#illustrative-starting-point::li::bde8b0eb36f1",
+      "kind": "li",
+      "requires_review": false,
+      "section": "adoption.html#illustrative-starting-point",
+      "sha256": "bde8b0eb36f151708496b1caae53e4ce3b1f68768e5232d9aba5353fd904e8c7",
+      "words": 17
+    },
+    {
+      "after": "Evaluate an appropriate application and repository. Compare candidates against explicit clinical, technical and operational requirements.",
+      "category": "prose",
+      "change": "added",
+      "key": "adoption.html#illustrative-starting-point::li::30f7a57e22c8",
+      "kind": "li",
+      "requires_review": false,
+      "section": "adoption.html#illustrative-starting-point",
+      "sha256": "30f7a57e22c8c0ab8032a0d3cc4ab6adc7145b6876a7c774915c75e213ab9de4",
+      "words": 15
+    },
+    {
+      "after": "Establish validated interfaces with the incumbent system. Use explicit exchange profiles or an evaluated adapter and agree who owns each record.",
+      "category": "prose",
+      "change": "added",
+      "key": "adoption.html#illustrative-starting-point::li::8b61be5d1f41",
+      "kind": "li",
+      "requires_review": false,
+      "section": "adoption.html#illustrative-starting-point",
+      "sha256": "8b61be5d1f41a5505236779071c3790d9a85ef8bc5c158f1ea80ca9198d2a6ee",
+      "words": 21
+    },
+    {
+      "after": "Define authoritative information sources and reconciliation. Record which system is authoritative for each type of information and how corrections, identity and terminology are han",
+      "category": "prose",
+      "change": "added",
+      "key": "adoption.html#illustrative-starting-point::li::7dd36cf4baa5",
+      "kind": "li",
+      "requires_review": false,
+      "section": "adoption.html#illustrative-starting-point",
+      "sha256": "7dd36cf4baa527f889dccf7d298b0ebb6731a3cf081734363874a6ddfa35819d",
+      "words": 24
+    },
+    {
+      "after": "Validate the workflow and operational responsibilities. Review clinical safety, privacy, accessibility, language, training, support and fallback.",
+      "category": "prose",
+      "change": "added",
+      "key": "adoption.html#illustrative-starting-point::li::74045559ac1f",
+      "kind": "li",
+      "requires_review": false,
+      "section": "adoption.html#illustrative-starting-point",
+      "sha256": "74045559ac1f49a3afa9d0f74387032643f823435e3af0f7bc39ea5ff906737f",
+      "words": 16
+    },
+    {
+      "after": "Decide whether to retain, expand or discontinue the increment. Base the decision on evidence and appropriate approval. Retain the existing service if the conditions are not met.",
+      "category": "prose",
+      "change": "added",
+      "key": "adoption.html#illustrative-starting-point::li::7799b80fc0e9",
+      "kind": "li",
+      "requires_review": false,
+      "section": "adoption.html#illustrative-starting-point",
+      "sha256": "7799b80fc0e91ecc6e12089bfde63a5384c88dc404544ba6ad7f7f2c4f2a067e",
+      "words": 27
+    },
+    {
+      "after": "This is an illustrative institutional possibility, not a claim that the proposed workflow is clinically validated. The synthetic migration experiment and the ANC EHRbase preflight ",
+      "category": "prose",
+      "change": "added",
+      "key": "adoption.html#illustrative-starting-point::p::c35513890d3d",
+      "kind": "p",
+      "requires_review": false,
+      "section": "adoption.html#illustrative-starting-point",
+      "sha256": "c35513890d3df2cb458e490325c85f3de1506e00eb10dc4e11c506421fc870ed",
+      "words": 43
+    },
+    {
+      "after": "Community clinic patient journey · Transition planner · Synthetic migration experiment · ANC EHRbase preflight",
+      "category": "prose",
+      "change": "added",
+      "key": "adoption.html#illustrative-starting-point::p::85415e7ecde9",
+      "kind": "p",
+      "requires_review": false,
+      "section": "adoption.html#illustrative-starting-point",
+      "sha256": "85415e7ecde979e4f6c7ffa71712fe342765ae94babefbdd414e9f0a2d05890f",
+      "words": 12
+    },
+    {
+      "after": "What should our organization investigate first?",
+      "category": "prose",
+      "change": "added",
+      "key": "adoption.html#what-to-investigate-first::h2::79be01590e5f",
+      "kind": "h2",
+      "requires_review": false,
+      "section": "adoption.html#what-to-investigate-first",
+      "sha256": "79be01590e5ff4b154f5aaba266978a7be1f91d9744e2f42feabe1e047f91e92",
+      "words": 6
+    },
+    {
+      "after": "Institutional readiness: migration readiness and institutional readiness for patient-centred authorization.",
+      "category": "prose",
+      "change": "added",
+      "key": "adoption.html#what-to-investigate-first::li::ab1000c1f29e",
+      "kind": "li",
+      "requires_review": false,
+      "section": "adoption.html#what-to-investigate-first",
+      "sha256": "ab1000c1f29ecca1985c899c89aeb8f3489b2e04460bc5746a7d4ac665ea51f0",
+      "words": 10
+    },
+    {
+      "after": "Clinical leadership: clinical leadership and the national strategy.",
+      "category": "prose",
+      "change": "added",
+      "key": "adoption.html#what-to-investigate-first::li::d26835e229a4",
+      "kind": "li",
+      "requires_review": false,
+      "section": "adoption.html#what-to-investigate-first",
+      "sha256": "d26835e229a4574a70fade2fdf47612b0875c664fce1e30bf1cb81578aaf3256",
+      "words": 8
+    },
+    {
+      "after": "Patient and community participation: the patient experience design charter and the patient burden worksheet.",
+      "category": "prose",
+      "change": "added",
+      "key": "adoption.html#what-to-investigate-first::li::276be3b5839f",
+      "kind": "li",
+      "requires_review": false,
+      "section": "adoption.html#what-to-investigate-first",
+      "sha256": "276be3b5839f54945635fbf17e5c4693e91990ed452649bbe5b1992c70226838",
+      "words": 14
+    },
+    {
+      "after": "Software discovery: the open software catalogue and organize before selecting software.",
+      "category": "prose",
+      "change": "added",
+      "key": "adoption.html#what-to-investigate-first::li::d7da732455b1",
+      "kind": "li",
+      "requires_review": false,
+      "section": "adoption.html#what-to-investigate-first",
+      "sha256": "d7da732455b12ef4c8589c50e3d67e45f464a937a26403b9e21b59338ac0789b",
+      "words": 11
+    },
+    {
+      "after": "Procurement and supplier stewardship: modular acquisition packages and continuing supplier evidence.",
+      "category": "prose",
+      "change": "added",
+      "key": "adoption.html#what-to-investigate-first::li::90c7d58ae297",
+      "kind": "li",
+      "requires_review": false,
+      "section": "adoption.html#what-to-investigate-first",
+      "sha256": "90c7d58ae297c3838156760339819e6f5356e80ea40e388197e54d14d99971c4",
+      "words": 11
+    },
+    {
+      "after": "Migration assurance: migration assurance.",
+      "category": "prose",
+      "change": "added",
+      "key": "adoption.html#what-to-investigate-first::li::b93dfbb7ea62",
+      "kind": "li",
+      "requires_review": false,
+      "section": "adoption.html#what-to-investigate-first",
+      "sha256": "b93dfbb7ea626fa8d8255e5ecd7b6c1f907543f85165f2921ed1b34cdb871634",
+      "words": 4
+    },
+    {
+      "after": "Authorization and patient rights: authorization readiness and the authorization model.",
+      "category": "prose",
+      "change": "added",
+      "key": "adoption.html#what-to-investigate-first::li::ce8b2a2cbd71",
+      "kind": "li",
+      "requires_review": false,
+      "section": "adoption.html#what-to-investigate-first",
+      "sha256": "ce8b2a2cbd719f244739e0a1fd3d1dd20fded3651a8beaa81fc2dc4b7f0aac31",
+      "words": 10
+    },
+    {
+      "after": "Governance: patient-centred information governance and institutional stewardship.",
+      "category": "prose",
+      "change": "added",
+      "key": "adoption.html#what-to-investigate-first::li::6503455591b9",
+      "kind": "li",
+      "requires_review": false,
+      "section": "adoption.html#what-to-investigate-first",
+      "sha256": "6503455591b99c525895199b5c5599d6206ad370343851878fe4654dd57faf17",
+      "words": 7
+    },
+    {
+      "after": "Sustainability: long-term costs, maintenance and supplier exit in modular acquisition packages, and open research on accessibility, equity and environmental sustainability.",
+      "category": "prose",
+      "change": "added",
+      "key": "adoption.html#what-to-investigate-first::li::f38520cd504d",
+      "kind": "li",
+      "requires_review": false,
+      "section": "adoption.html#what-to-investigate-first",
+      "sha256": "f38520cd504d3c91115c15a5665dc7e1499983a1cf7a9f0a52e5331381190675",
+      "words": 20
+    },
+    {
+      "after": "Implementation evidence: how OCC weighs evidence and the incremental implementation playbook.",
+      "category": "prose",
+      "change": "added",
+      "key": "adoption.html#what-to-investigate-first::li::56e14073ac6b",
+      "kind": "li",
+      "requires_review": false,
+      "section": "adoption.html#what-to-investigate-first",
+      "sha256": "56e14073ac6b11c4530b8e38e8b0c6efebe92d36cde3b1fde05d94318be920a8",
+      "words": 11
+    },
+    {
+      "after": "These links point to existing guidance and prompts, not a new checklist. They do not establish readiness, approval or an assurance result.",
+      "category": "prose",
+      "change": "added",
+      "key": "adoption.html#what-to-investigate-first::p::151db8557510",
+      "kind": "p",
+      "requires_review": false,
+      "section": "adoption.html#what-to-investigate-first",
+      "sha256": "151db8557510aeb7751d7a1aa2db57e1c29f762fadb5dff32174c7f6d37b3ada",
+      "words": 22
+    },
+    {
+      "after": "Build healthcare infrastructure around the lifetime of the patient, not the lifetime of the software",
+      "category": "prose",
+      "change": "added",
+      "key": "index.html#lifelong-information::h2::d2915100dff6",
+      "kind": "h2",
+      "requires_review": false,
+      "section": "index.html#lifelong-information",
+      "sha256": "d2915100dff6f5231c32151086bd275262a035adf7f62edabc449c1e9ae47844",
+      "words": 15
+    },
+    {
+      "after": "Healthcare organizations should be able to modernize their technology without losing the information, clinical knowledge or continuity of care that patients depend on.",
+      "category": "prose",
+      "change": "added",
+      "key": "index.html#lifelong-information::p::812562792abc",
+      "kind": "p",
+      "requires_review": false,
+      "section": "index.html#lifelong-information",
+      "sha256": "812562792abc261c170938ff09def61d85cf863796e0f30f1e96858f5d1591d9",
+      "words": 23
+    },
+    {
+      "after": "A person’s health information may need to remain meaningful throughout their life, even as the organizations, applications and technologies involved in their care change.",
+      "category": "prose",
+      "change": "added",
+      "key": "index.html#lifelong-information::p::e15c25df6fbd",
+      "kind": "p",
+      "requires_review": false,
+      "section": "index.html#lifelong-information",
+      "sha256": "e15c25df6fbdf83cb0775ced44c22666ed73ffcd6378d2c18a320dbf20171e43",
+      "words": 24
+    },
+    {
+      "after": "Healthcare infrastructure should help institutions preserve that information, maintain appropriate access and adopt new technologies without unnecessarily losing clinical history.",
+      "category": "prose",
+      "change": "added",
+      "key": "index.html#lifelong-information::p::78dd42485c17",
+      "kind": "p",
+      "requires_review": false,
+      "section": "index.html#lifelong-information",
+      "sha256": "78dd42485c17b54c00fb455526ca3e69b504221164669a8a2d973aef88e0e72b",
+      "words": 20
+    },
+    {
+      "after": "Patient-centred information does not require one central database. Federated, independently governed services can share information using common standards. Access remains subject t",
+      "category": "prose",
+      "change": "added",
+      "key": "index.html#lifelong-information::p::c5733b4c78ca",
+      "kind": "p",
+      "requires_review": false,
+      "section": "index.html#lifelong-information",
+      "sha256": "c5733b4c78caa6273763b7bfee45df4acec656d4b339dde5cbaa052ae375a7f9",
+      "words": 37
+    },
+    {
+      "after": "How OCC approaches information continuity · How access is authorized",
+      "category": "prose",
+      "change": "added",
+      "key": "index.html#lifelong-information::p::ee81fbf397ea",
+      "kind": "p",
+      "requires_review": false,
+      "section": "index.html#lifelong-information",
+      "sha256": "ee81fbf397eacf4c7e113e04218757f491c54b5ce63b51fb239c60f0b6ea3dbb",
+      "words": 9
+    },
+    {
+      "after": "Start with the systems you have",
+      "category": "prose",
+      "change": "added",
+      "key": "index.html#institutional-starting-points::h2::d1321ec07774",
+      "kind": "h2",
+      "requires_review": false,
+      "section": "index.html#institutional-starting-points",
+      "sha256": "d1321ec0777452dc1ef182fb5400a8d7cfc7b798239cdb2b9ab0ab3c7a8d94e0",
+      "words": 6
+    },
+    {
+      "after": "Health institutions start from different systems, responsibilities and priorities. These are four common contexts, not four separate architectures.",
+      "category": "prose",
+      "change": "added",
+      "key": "index.html#institutional-starting-points::p::d529eadea26a",
+      "kind": "p",
+      "requires_review": false,
+      "section": "index.html#institutional-starting-points",
+      "sha256": "d529eadea26affb2b3ae936e5798a1d765bbecab26721bcf1778c0b443727341",
+      "words": 18
+    },
+    {
+      "after": "Hospitals and clinics",
+      "category": "prose",
+      "change": "added",
+      "key": "index.html#institutional-starting-points::h3::8949196fce14",
+      "kind": "h3",
+      "requires_review": false,
+      "section": "index.html#institutional-starting-points",
+      "sha256": "8949196fce14b281a945d5f139255e603b942b12939977a55fb01d1aab82c9d1",
+      "words": 3
+    },
+    {
+      "after": "Modernize one service or clinical workflow at a time while preserving continuity of care.",
+      "category": "prose",
+      "change": "added",
+      "key": "index.html#institutional-starting-points::p::68938d2115be",
+      "kind": "p",
+      "requires_review": false,
+      "section": "index.html#institutional-starting-points",
+      "sha256": "68938d2115bef6a3e5f29bc87c5d2e68026196932bd6af530d7fe533aba64786",
+      "words": 14
+    },
+    {
+      "after": "Regional health authorities",
+      "category": "prose",
+      "change": "added",
+      "key": "index.html#institutional-starting-points::h3::52e2020924b8",
+      "kind": "h3",
+      "requires_review": false,
+      "section": "index.html#institutional-starting-points",
+      "sha256": "52e2020924b87b9244236bd30e98af3c05e3a123cdb5d3c71b501081a495bf3c",
+      "words": 3
+    },
+    {
+      "after": "Connect services across independent healthcare organizations using shared standards and evaluated interfaces.",
+      "category": "prose",
+      "change": "added",
+      "key": "index.html#institutional-starting-points::p::5be7bec295a3",
+      "kind": "p",
+      "requires_review": false,
+      "section": "index.html#institutional-starting-points",
+      "sha256": "5be7bec295a379d8678baa95f776d53f3384ef5e407abfe2f08013372b67eb5d",
+      "words": 12
+    },
+    {
+      "after": "Indigenous nations and communities",
+      "category": "prose",
+      "change": "added",
+      "key": "index.html#institutional-starting-points::h3::127b936462e4",
+      "kind": "h3",
+      "requires_review": false,
+      "section": "index.html#institutional-starting-points",
+      "sha256": "127b936462e41b4457d04fe0962bc94994e7934ce8c587d84c8a01b9c98f7c23",
+      "words": 4
+    },
+    {
+      "after": "Support locally determined health priorities, data sovereignty, appropriate governance and culturally relevant care.",
+      "category": "prose",
+      "change": "added",
+      "key": "index.html#institutional-starting-points::p::1f62c80c75f3",
+      "kind": "p",
+      "requires_review": false,
+      "section": "index.html#institutional-starting-points",
+      "sha256": "1f62c80c75f3be906e13d2d48c8b1b7697ffa240d9e1a4ccfb2b51f3aa503ae8",
+      "words": 13
+    },
+    {
+      "after": "Health ministries and public healthcare networks",
+      "category": "prose",
+      "change": "added",
+      "key": "index.html#institutional-starting-points::h3::b87416ab7cd8",
+      "kind": "h3",
+      "requires_review": false,
+      "section": "index.html#institutional-starting-points",
+      "sha256": "b87416ab7cd89777d6e40c77f9d0cfee11862477262289e2c1e9c902fb426d92",
+      "words": 6
+    },
+    {
+      "after": "Develop shared infrastructure while preserving institutional choice, local needs and long-term interoperability.",
+      "category": "prose",
+      "change": "added",
+      "key": "index.html#institutional-starting-points::p::b93f5e9a21fb",
+      "kind": "p",
+      "requires_review": false,
+      "section": "index.html#institutional-starting-points",
+      "sha256": "b93f5e9a21fb56c3f7dba5ff171e777a04f2340171a4de713277c01a060c2d90",
+      "words": 12
+    },
+    {
+      "after": "Indigenous nations and communities have distinct governance arrangements and rights. These entry points do not imply consultation with, or endorsement by, any Indigenous community.",
+      "category": "prose",
+      "change": "added",
+      "key": "index.html#institutional-starting-points::p::6836388ff15e",
+      "kind": "p",
+      "requires_review": false,
+      "section": "index.html#institutional-starting-points",
+      "sha256": "6836388ff15ecc7622214ac26f0562748c7bc6922b0ec82054e8c0416cb17fbc",
+      "words": 24
+    },
+    {
+      "after": "See three practical starting points for health institutions · Explore the patient journeys",
+      "category": "prose",
+      "change": "added",
+      "key": "index.html#institutional-starting-points::p::3498c26254df",
+      "kind": "p",
+      "requires_review": false,
+      "section": "index.html#institutional-starting-points",
+      "sha256": "3498c26254dfa537505ee6fb997fb93d516692ac17ef054e504b2f4525b887ab",
+      "words": 12
+    },
+    {
+      "after": "What institutions could work towards",
+      "category": "prose",
+      "change": "added",
+      "key": "index.html#what-institutions-can-work-towards::h2::07de82894e61",
+      "kind": "h2",
+      "requires_review": false,
+      "section": "index.html#what-institutions-can-work-towards",
+      "sha256": "07de82894e61cdf15d46826468f789a8e1655003641683cd60699bc7e6f975cb",
+      "words": 5
+    },
+    {
+      "after": "These are objectives, not established or guaranteed outcomes. Each theme links to the more detailed work behind it.",
+      "category": "prose",
+      "change": "added",
+      "key": "index.html#what-institutions-can-work-towards::p::046f22288564",
+      "kind": "p",
+      "requires_review": false,
+      "section": "index.html#what-institutions-can-work-towards",
+      "sha256": "046f222885642d032ba5bf18f6a6cbc104028342d550af9f1d7a263572bf8097",
+      "words": 18
+    },
+    {
+      "after": "Continuity of care",
+      "category": "prose",
+      "change": "added",
+      "key": "index.html#what-institutions-can-work-towards::h3::4580a21e75f5",
+      "kind": "h3",
+      "requires_review": false,
+      "section": "index.html#what-institutions-can-work-towards",
+      "sha256": "4580a21e75f5b1b995f4214caec4dfdbd360f1bf925b59f31fad8c52391bd6e9",
+      "words": 3
+    },
+    {
+      "after": "Preserve clinically meaningful health information as systems and care arrangements change.",
+      "category": "prose",
+      "change": "added",
+      "key": "index.html#what-institutions-can-work-towards::p::1cb4565d61a2",
+      "kind": "p",
+      "requires_review": false,
+      "section": "index.html#what-institutions-can-work-towards",
+      "sha256": "1cb4565d61a2e1573db5bd4c0f916f99610dc2bb48e50dddb477a33ac2befe1c",
+      "words": 11
+    },
+    {
+      "after": "Interoperability",
+      "category": "prose",
+      "change": "added",
+      "key": "index.html#what-institutions-can-work-towards::h3::07d034e7c48f",
+      "kind": "h3",
+      "requires_review": false,
+      "section": "index.html#what-institutions-can-work-towards",
+      "sha256": "07d034e7c48fe2787a02b6552c844b6b09919d77408ac9b8a2fd21d83c405329",
+      "words": 1
+    },
+    {
+      "after": "Enable independently managed services to exchange and use information through shared standards.",
+      "category": "prose",
+      "change": "added",
+      "key": "index.html#what-institutions-can-work-towards::p::68bb79023128",
+      "kind": "p",
+      "requires_review": false,
+      "section": "index.html#what-institutions-can-work-towards",
+      "sha256": "68bb790231286170d2a121d81f4875ea0942ac81d08e4f7030ae02ebd4cebe5f",
+      "words": 12
+    },
+    {
+      "after": "Digital sovereignty",
+      "category": "prose",
+      "change": "added",
+      "key": "index.html#what-institutions-can-work-towards::h3::850027150379",
+      "kind": "h3",
+      "requires_review": false,
+      "section": "index.html#what-institutions-can-work-towards",
+      "sha256": "850027150379cc6fdc6f90d1f971b29ccd46ab14899cecb7e50845c7c0b96eb2",
+      "words": 2
+    },
+    {
+      "after": "Retain meaningful control over data, clinical models, governance and technology decisions.",
+      "category": "prose",
+      "change": "added",
+      "key": "index.html#what-institutions-can-work-towards::p::0ab41e4f2f4f",
+      "kind": "p",
+      "requires_review": false,
+      "section": "index.html#what-institutions-can-work-towards",
+      "sha256": "0ab41e4f2f4ff6baf4d06b47fc2bac92427a47c5952da4ed8dce29edbfce412b",
+      "words": 11
+    },
+    {
+      "after": "Security and resilience",
+      "category": "prose",
+      "change": "added",
+      "key": "index.html#what-institutions-can-work-towards::h3::2fbbe6b235f9",
+      "kind": "h3",
+      "requires_review": false,
+      "section": "index.html#what-institutions-can-work-towards",
+      "sha256": "2fbbe6b235f9f244ee0086bd633aa52406cec8b2698cce7ee3587bd6c59b75d3",
+      "words": 3
+    },
+    {
+      "after": "Support accountable maintenance, security evaluation, recovery and management of dependencies.",
+      "category": "prose",
+      "change": "added",
+      "key": "index.html#what-institutions-can-work-towards::p::d82712208d9f",
+      "kind": "p",
+      "requires_review": false,
+      "section": "index.html#what-institutions-can-work-towards",
+      "sha256": "d82712208d9f482b21697ba06f5be3a2cda367793d9696c5577c99f15a45c6d1",
+      "words": 10
+    },
+    {
+      "after": "Operational resilience",
+      "category": "prose",
+      "change": "added",
+      "key": "index.html#what-institutions-can-work-towards::p::562ad6699fab",
+      "kind": "p",
+      "requires_review": false,
+      "section": "index.html#what-institutions-can-work-towards",
+      "sha256": "562ad6699fabae6fccbb65bee42e815d1ed223ea40a6ddf25818141eb6e1b929",
+      "words": 2
+    },
+    {
+      "after": "Future readiness",
+      "category": "prose",
+      "change": "added",
+      "key": "index.html#what-institutions-can-work-towards::h3::9e67dd985adc",
+      "kind": "h3",
+      "requires_review": false,
+      "section": "index.html#what-institutions-can-work-towards",
+      "sha256": "9e67dd985adca83be96a48a7498968ef51fe86ac7f8bf1ed09eeadfe33073074",
+      "words": 2
+    },
+    {
+      "after": "Establish well-governed information that can support new services, research and responsible AI.",
+      "category": "prose",
+      "change": "added",
+      "key": "index.html#what-institutions-can-work-towards::p::29ad2ab4a030",
+      "kind": "p",
+      "requires_review": false,
+      "section": "index.html#what-institutions-can-work-towards",
+      "sha256": "29ad2ab4a030252c5e4b19d84197a1d023fbbbaf69665e126d8ac4f87e068fb7",
+      "words": 12
+    },
+    {
+      "after": "Sustainability and accessibility",
+      "category": "prose",
+      "change": "added",
+      "key": "index.html#what-institutions-can-work-towards::h3::31e6ba5f0abc",
+      "kind": "h3",
+      "requires_review": false,
+      "section": "index.html#what-institutions-can-work-towards",
+      "sha256": "31e6ba5f0abc7410e5fa2213501b6ae886e79fa2b79516ff5af5c9f4e3dcef0b",
+      "words": 3
+    },
+    {
+      "after": "Consider long-term costs, maintainability, environmental impacts and inclusion from the beginning.",
+      "category": "prose",
+      "change": "added",
+      "key": "index.html#what-institutions-can-work-towards::p::c84e3ab66126",
+      "kind": "p",
+      "requires_review": false,
+      "section": "index.html#what-institutions-can-work-towards",
+      "sha256": "c84e3ab66126e4ac278abaa3c4b752f04c95c336e9ac0e424181f3d621020cb6",
+      "words": 11
+    },
+    {
+      "after": "Open research on accessibility, equity and environmental sustainability",
+      "category": "prose",
+      "change": "added",
+      "key": "index.html#what-institutions-can-work-towards::p::a19dfb94effe",
+      "kind": "p",
+      "requires_review": false,
+      "section": "index.html#what-institutions-can-work-towards",
+      "sha256": "a19dfb94effe46c5942052c525edc156ad60957952a014c95ef9829905858b01",
+      "words": 8
+    },
+    {
+      "after": "Read the six OCC commitments in full · See what better care could look like",
+      "category": "prose",
+      "change": "added",
+      "key": "index.html#what-institutions-can-work-towards::p::a409099b716a",
+      "kind": "p",
+      "requires_review": false,
+      "section": "index.html#what-institutions-can-work-towards",
+      "sha256": "a409099b716a80c75b25c8b3acfca08f62c6ecbcb084d9a93d2f1f3033431f05",
+      "words": 14
+    },
+    {
+      "after": "Open source can widen choice, with limits",
+      "category": "prose",
+      "change": "added",
+      "key": "index.html#open-source-limits::h2::30120a4c898d",
+      "kind": "h2",
+      "requires_review": false,
+      "section": "index.html#open-source-limits",
+      "sha256": "30120a4c898dc754c2d656f1e3cf16ad1831cda2cf56853c16d9e7bc2407db6d",
+      "words": 7
+    },
+    {
+      "after": "A licence is a starting point, not a guarantee of security, accessibility, sustainability or clinical suitability.",
+      "category": "prose",
+      "change": "added",
+      "key": "index.html#open-source-limits::p::47d077b30336",
+      "kind": "p",
+      "requires_review": false,
+      "section": "index.html#open-source-limits",
+      "sha256": "47d077b30336feaacb83694dcf1aa1767f63c6a4822008654a5aaef874787c79",
+      "words": 16
+    },
+    {
+      "after": "Community-supported open-source software can give healthcare institutions more options for maintaining, adapting and replacing technology. Shared investment in software, integratio",
+      "category": "prose",
+      "change": "added",
+      "key": "index.html#open-source-limits::p::7e40ff735459",
+      "kind": "p",
+      "requires_review": false,
+      "section": "index.html#open-source-limits",
+      "sha256": "7e40ff73545941837d502864693221bf701511a3aeb64d5c0cf15e3fbf30bfdb",
+      "words": 30
+    },
+    {
+      "after": "Open source alone does not establish security. An open-source licence does not guarantee a healthy community. Accessibility and sustainability require evaluation, and standards com",
+      "category": "prose",
+      "change": "added",
+      "key": "index.html#open-source-limits::p::9f72339a3f25",
+      "kind": "p",
+      "requires_review": false,
+      "section": "index.html#open-source-limits",
+      "sha256": "9f72339a3f25cf320efef6357fd9d17dfc6194962c6f00f699b9aba34c43b19e",
+      "words": 48
+    },
+    {
+      "after": "Open Care Commons (OCC)’s software catalogue records licensing, community health observations, capabilities and limitations separately. A catalogue entry is not a recommendation: n",
+      "category": "prose",
+      "change": "added",
+      "key": "index.html#open-source-limits::p::84b310a9e31a",
+      "kind": "p",
+      "requires_review": false,
+      "section": "index.html#open-source-limits",
+      "sha256": "84b310a9e31a3583776803af4f61a76984d0499b8da7c95c6a67239a1d991e29",
+      "words": 38
+    },
+    {
+      "after": "Explore the software catalogue · How OCC labels community health · How OCC weighs evidence",
+      "category": "prose",
+      "change": "added",
+      "key": "index.html#open-source-limits::p::81c047a954ee",
+      "kind": "p",
+      "requires_review": false,
+      "section": "index.html#open-source-limits",
+      "sha256": "81c047a954ee4d5cd0342587daf7a1916d6335eaea79bed7f16b60483eecbed3",
+      "words": 13
+    },
+    {
+      "after": "Responsible AI needs reliable clinical information",
+      "category": "prose",
+      "change": "added",
+      "key": "index.html#responsible-ai::h2::45a40b6411aa",
+      "kind": "h2",
+      "requires_review": false,
+      "section": "index.html#responsible-ai",
+      "sha256": "45a40b6411aa6b6ec072b7b9a9327848934995d3b58176f5ce1ee67959cabebc",
+      "words": 6
+    },
+    {
+      "after": "AI may become more useful when information is reliable. It should not dominate the purpose of the infrastructure.",
+      "category": "prose",
+      "change": "added",
+      "key": "index.html#responsible-ai::p::164a5f36e2d3",
+      "kind": "p",
+      "requires_review": false,
+      "section": "index.html#responsible-ai",
+      "sha256": "164a5f36e2d339897e4c0acec37956d712f3b1bff0ec66418b659f73dec6e7b6",
+      "words": 18
+    },
+    {
+      "after": "Future healthcare technologies, including AI, depend on reliable information. When historical records are incomplete, inconsistent or difficult to interpret, both conventional soft",
+      "category": "prose",
+      "change": "added",
+      "key": "index.html#responsible-ai::p::750c44865a9d",
+      "kind": "p",
+      "requires_review": false,
+      "section": "index.html#responsible-ai",
+      "sha256": "750c44865a9d81e637920f3c9ce2f019c445bf642478417dbb72b7fd33aa6842",
+      "words": 28
+    },
+    {
+      "after": "Shared clinical models, structured information, provenance and appropriate access controls can provide a stronger foundation for responsible innovation.",
+      "category": "prose",
+      "change": "added",
+      "key": "index.html#responsible-ai::p::0cfeb30d62eb",
+      "kind": "p",
+      "requires_review": false,
+      "section": "index.html#responsible-ai",
+      "sha256": "0cfeb30d62ebde44bcaa84ce7cb02e3781e5525f6a1874ab045ee32209d52bb8",
+      "words": 18
+    },
+    {
+      "after": "Structure: data can be stored in a structured format without retaining its full clinical meaning.",
+      "category": "prose",
+      "change": "added",
+      "key": "index.html#responsible-ai::li::a4ee7b2d45da",
+      "kind": "li",
+      "requires_review": false,
+      "section": "index.html#responsible-ai",
+      "sha256": "a4ee7b2d45da5e432b36952b209237f5df2c7fded196c42565a167d50fd8fc11",
+      "words": 15
+    },
+    {
+      "after": "Meaning: shared clinical models and terminology help care teams interpret information the same way across settings.",
+      "category": "prose",
+      "change": "added",
+      "key": "index.html#responsible-ai::li::4f35619d860a",
+      "kind": "li",
+      "requires_review": false,
+      "section": "index.html#responsible-ai",
+      "sha256": "4f35619d860ab21ca39c86e970132c4551b24b0c477f36673a8d55d812e83bb5",
+      "words": 16
+    },
+    {
+      "after": "Accuracy and currency: the information must be correct, complete and up to date for the purpose in question.",
+      "category": "prose",
+      "change": "added",
+      "key": "index.html#responsible-ai::li::8d3e55ebfc37",
+      "kind": "li",
+      "requires_review": false,
+      "section": "index.html#responsible-ai",
+      "sha256": "8d3e55ebfc37fb6540e128238d4f256a121c3b7116cd1a6499c72040938e83d6",
+      "words": 18
+    },
+    {
+      "after": "Authorized access: an appropriately authorized service must be able to use the information for an approved purpose.",
+      "category": "prose",
+      "change": "added",
+      "key": "index.html#responsible-ai::li::7d3b64e9f6e3",
+      "kind": "li",
+      "requires_review": false,
+      "section": "index.html#responsible-ai",
+      "sha256": "7d3b64e9f6e3fae86fefc0d7698edf26662554958aa30695e4c7434f7b034b2d",
+      "words": 17
+    },
+    {
+      "after": "Independent evaluation: an AI application still needs assessment for its intended use before it can be relied on.",
+      "category": "prose",
+      "change": "added",
+      "key": "index.html#responsible-ai::li::9aa151dea7c3",
+      "kind": "li",
+      "requires_review": false,
+      "section": "index.html#responsible-ai",
+      "sha256": "9aa151dea7c3684629cec5d3b971747a53a6e447c3aa08fc2bc558083913486f",
+      "words": 18
+    },
+    {
+      "after": "Structured information alone does not guarantee safe or effective AI. Clinical narratives, documents and other less structured information may remain important; not all healthcare ",
+      "category": "prose",
+      "change": "added",
+      "key": "index.html#responsible-ai::p::34d6de3f535f",
+      "kind": "p",
+      "requires_review": false,
+      "section": "index.html#responsible-ai",
+      "sha256": "34d6de3f535fcb07cea3ec01ec3e942f7d3988f9003d70bb4b13716e204481a1",
+      "words": 31
+    },
+    {
+      "after": "AI is optional and separately governed in OCC. Care and authoritative clinical records must remain usable without it. The public OCC Model Context Protocol (MCP) server exposes the",
+      "category": "prose",
+      "change": "added",
+      "key": "index.html#responsible-ai::p::851e958b21e8",
+      "kind": "p",
+      "requires_review": false,
+      "section": "index.html#responsible-ai",
+      "sha256": "851e958b21e836c4dfc1475d8cbc027da8c3c4b12a591f3a3fd54c7120edc5f5",
+      "words": 33
+    },
+    {
+      "after": "OCC’s optional, governed AI approach · Use the public knowledge API with an AI agent",
+      "category": "prose",
+      "change": "added",
+      "key": "index.html#responsible-ai::p::2aa9dee04a4a",
+      "kind": "p",
+      "requires_review": false,
+      "section": "index.html#responsible-ai",
+      "sha256": "2aa9dee04a4a5a5017f4564a5831a9b135948eb8715ba0a048693d95a6744fa9",
+      "words": 14
+    },
+    {
+      "category": "linked-resource",
+      "change": "added",
+      "key": "demo/anc-pilot/ehrbase/README.md",
+      "requires_review": false
+    },
+    {
+      "category": "linked-resource",
+      "change": "added",
+      "key": "docs/adoption/patient-charter.md",
+      "requires_review": false
+    },
+    {
+      "after_sha256": "80540041ba47237eb2e2db3f4c5b2d22282989cce19449b9f5208cf24b394ccf",
+      "before_sha256": "e18f0f27b40dcfba62b3bb1eaa325be3e8224c8d923201a66586b37d85b56316",
+      "category": "linked-resource",
+      "change": "modified",
+      "key": "assets/site.css",
+      "requires_review": true
+    },
+    {
+      "after_sha256": "981ce5bd43435c1b9d9f8b5b25e8658ce652223d965950cdf6781e8cbb67627e",
+      "before_sha256": "b7e6ab1908ea78ff1650652c182fed637207a8966619b08c019b261520e75a0f",
+      "category": "linked-resource",
+      "change": "modified",
+      "key": "pagefind/pagefind-entry.json",
+      "requires_review": true
+    },
+    {
+      "before": "glossary.html#occ",
+      "category": "page-link",
+      "change": "removed",
+      "key": "adoption.html::__document::1: OCC -> glossary.html#occ",
+      "requires_review": true
+    },
+    {
+      "before": "glossary.html#ehr",
+      "category": "page-link",
+      "change": "removed",
+      "key": "adoption.html::__pagehead::1: EHR -> glossary.html#ehr",
+      "requires_review": true
+    },
+    {
+      "before": "glossary.html#api",
+      "category": "page-link",
+      "change": "removed",
+      "key": "adoption.html::five-programme-pathways::1: APIs -> glossary.html#api",
+      "requires_review": true
+    },
+    {
+      "before": "glossary.html#fhir",
+      "category": "page-link",
+      "change": "removed",
+      "key": "adoption.html::terminology-adoption-pathways::1: FHIR -> glossary.html#fhir",
+      "requires_review": true
+    },
+    {
+      "before": "glossary.html#snomed",
+      "category": "page-link",
+      "change": "removed",
+      "key": "adoption.html::terminology-adoption-pathways::1: SNOMED CT -> glossary.html#snomed",
+      "requires_review": true
+    },
+    {
+      "before": "glossary.html#dpi-h",
+      "category": "page-link",
+      "change": "removed",
+      "key": "index.html::__section-1::1: DPI-H -> glossary.html#dpi-h",
+      "requires_review": true
+    },
+    {
+      "before": "architecture.html",
+      "category": "page-link",
+      "change": "removed",
+      "key": "index.html::__section-1::1: Explore the architecture -> architecture.html",
+      "requires_review": true
+    },
+    {
+      "before": "adoption.html",
+      "category": "page-link",
+      "change": "removed",
+      "key": "index.html::__section-1::1: Find your starting point -> adoption.html",
+      "requires_review": true
+    },
+    {
+      "before": "glossary.html#occ",
+      "category": "page-link",
+      "change": "removed",
+      "key": "index.html::__section-1::1: OCC -> glossary.html#occ",
+      "requires_review": true
+    },
+    {
+      "before": "glossary.html#mcp",
+      "category": "page-link",
+      "change": "removed",
+      "key": "index.html::six-commitments::1: MCP -> glossary.html#mcp",
+      "requires_review": true
+    },
+    {
+      "after": "glossary.html#ehr",
+      "category": "page-link",
+      "change": "added",
+      "key": "adoption.html::adoption-entry::1: EHR -> glossary.html#ehr",
+      "requires_review": false
+    },
+    {
+      "after": "#data-first",
+      "category": "page-link",
+      "change": "added",
+      "key": "adoption.html::adoption-entry::1: Explore data-first modernization -> #data-first",
+      "requires_review": false
+    },
+    {
+      "after": "#strangler-fig-overview",
+      "category": "page-link",
+      "change": "added",
+      "key": "adoption.html::adoption-entry::1: Explore the Strangler Fig approach -> #strangler-fig-overview",
+      "requires_review": false
+    },
+    {
+      "after": "glossary.html#fhir",
+      "category": "page-link",
+      "change": "added",
+      "key": "adoption.html::adoption-entry::1: FHIR -> glossary.html#fhir",
+      "requires_review": false
+    },
+    {
+      "after": "#starting-points",
+      "category": "page-link",
+      "change": "added",
+      "key": "adoption.html::adoption-entry::1: Find a starting point -> #starting-points",
+      "requires_review": false
+    },
+    {
+      "after": "#first-step-pathway",
+      "category": "page-link",
+      "change": "added",
+      "key": "adoption.html::adoption-entry::1: Follow the four-step pathway -> #first-step-pathway",
+      "requires_review": false
+    },
+    {
+      "after": "architecture.html#standards-and-their-responsibilities",
+      "category": "page-link",
+      "change": "added",
+      "key": "adoption.html::adoption-entry::1: How these standards fit together -> architecture.html#standards-and-their-responsibilities",
+      "requires_review": false
+    },
+    {
+      "after": "glossary.html#occ",
+      "category": "page-link",
+      "change": "added",
+      "key": "adoption.html::adoption-entry::1: OCC -> glossary.html#occ",
+      "requires_review": false
+    },
+    {
+      "after": "glossary.html",
+      "category": "page-link",
+      "change": "added",
+      "key": "adoption.html::adoption-entry::1: Read the glossary -> glossary.html",
+      "requires_review": false
+    },
+    {
+      "after": "glossary.html#snomed",
+      "category": "page-link",
+      "change": "added",
+      "key": "adoption.html::adoption-entry::1: SNOMED CT -> glossary.html#snomed",
+      "requires_review": false
+    },
+    {
+      "after": "#transition",
+      "category": "page-link",
+      "change": "added",
+      "key": "adoption.html::adoption-entry::1: See an incremental transition -> #transition",
+      "requires_review": false
+    },
+    {
+      "after": "glossary.html#api",
+      "category": "page-link",
+      "change": "added",
+      "key": "adoption.html::data-first::1: APIs -> glossary.html#api",
+      "requires_review": false
+    },
+    {
+      "after": "#authorization-readiness",
+      "category": "page-link",
+      "change": "added",
+      "key": "adoption.html::first-step-pathway::1: Authorization readiness -> #authorization-readiness",
+      "requires_review": false
+    },
+    {
+      "after": "#transition",
+      "category": "page-link",
+      "change": "added",
+      "key": "adoption.html::first-step-pathway::1: Detailed transition guidance -> #transition",
+      "requires_review": false
+    },
+    {
+      "after": "#an-incremental-implementation-playbook",
+      "category": "page-link",
+      "change": "added",
+      "key": "adoption.html::first-step-pathway::1: Incremental implementation playbook -> #an-incremental-implementation-playbook",
+      "requires_review": false
+    },
+    {
+      "after": "#migration-readiness",
+      "category": "page-link",
+      "change": "added",
+      "key": "adoption.html::first-step-pathway::1: Migration readiness -> #migration-readiness",
+      "requires_review": false
+    },
+    {
+      "after": "demo/anc-pilot/ehrbase/README.md",
+      "category": "page-link",
+      "change": "added",
+      "key": "adoption.html::illustrative-starting-point::1: ANC EHRbase preflight -> demo/anc-pilot/ehrbase/README.md",
+      "requires_review": false
+    },
+    {
+      "after": "journeys/community-clinic.html",
+      "category": "page-link",
+      "change": "added",
+      "key": "adoption.html::illustrative-starting-point::1: Community clinic patient journey -> journeys/community-clinic.html",
+      "requires_review": false
+    },
+    {
+      "after": "demo/migration/README.md",
+      "category": "page-link",
+      "change": "added",
+      "key": "adoption.html::illustrative-starting-point::1: Synthetic migration experiment -> demo/migration/README.md",
+      "requires_review": false
+    },
+    {
+      "after": "sandbox.html#transition-planner",
+      "category": "page-link",
+      "change": "added",
+      "key": "adoption.html::illustrative-starting-point::1: Transition planner -> sandbox.html#transition-planner",
+      "requires_review": false
+    },
+    {
+      "after": "architecture.html#authorization-model",
+      "category": "page-link",
+      "change": "added",
+      "key": "adoption.html::what-to-investigate-first::1: authorization model -> architecture.html#authorization-model",
+      "requires_review": false
+    },
+    {
+      "after": "#authorization-readiness",
+      "category": "page-link",
+      "change": "added",
+      "key": "adoption.html::what-to-investigate-first::1: authorization readiness -> #authorization-readiness",
+      "requires_review": false
+    },
+    {
+      "after": "#clinical-leadership-and-the-national-strategy",
+      "category": "page-link",
+      "change": "added",
+      "key": "adoption.html::what-to-investigate-first::1: clinical leadership and the national strategy -> #clinical-leadership-and-the-national-strategy",
+      "requires_review": false
+    },
+    {
+      "after": "#supplier-stewardship-require-continuing-evidence",
+      "category": "page-link",
+      "change": "added",
+      "key": "adoption.html::what-to-investigate-first::1: continuing supplier evidence -> #supplier-stewardship-require-continuing-evidence",
+      "requires_review": false
+    },
+    {
+      "after": "assurance.html#evidence-strength",
+      "category": "page-link",
+      "change": "added",
+      "key": "adoption.html::what-to-investigate-first::1: how OCC weighs evidence -> assurance.html#evidence-strength",
+      "requires_review": false
+    },
+    {
+      "after": "#an-incremental-implementation-playbook",
+      "category": "page-link",
+      "change": "added",
+      "key": "adoption.html::what-to-investigate-first::1: incremental implementation playbook -> #an-incremental-implementation-playbook",
+      "requires_review": false
+    },
+    {
+      "after": "#authorization-readiness",
+      "category": "page-link",
+      "change": "added",
+      "key": "adoption.html::what-to-investigate-first::1: institutional readiness for patient-centred authorization -> #authorization-readiness",
+      "requires_review": false
+    },
+    {
+      "after": "#dhcf",
+      "category": "page-link",
+      "change": "added",
+      "key": "adoption.html::what-to-investigate-first::1: institutional stewardship -> #dhcf",
+      "requires_review": false
+    },
+    {
+      "after": "assurance.html#migration-assurance",
+      "category": "page-link",
+      "change": "added",
+      "key": "adoption.html::what-to-investigate-first::1: migration assurance -> assurance.html#migration-assurance",
+      "requires_review": false
+    },
+    {
+      "after": "#migration-readiness",
+      "category": "page-link",
+      "change": "added",
+      "key": "adoption.html::what-to-investigate-first::1: migration readiness -> #migration-readiness",
+      "requires_review": false
+    },
+    {
+      "after": "#modular-acquisition-packages",
+      "category": "page-link",
+      "change": "added",
+      "key": "adoption.html::what-to-investigate-first::1: modular acquisition packages -> #modular-acquisition-packages",
+      "requires_review": false
+    },
+    {
+      "after": "research.html#paper-OCC-WP-05",
+      "category": "page-link",
+      "change": "added",
+      "key": "adoption.html::what-to-investigate-first::1: open research on accessibility, equity and environmental sustainability -> research.html#paper-OCC-WP-05",
+      "requires_review": false
+    },
+    {
+      "after": "software.html#open-software-catalogue",
+      "category": "page-link",
+      "change": "added",
+      "key": "adoption.html::what-to-investigate-first::1: open software catalogue -> software.html#open-software-catalogue",
+      "requires_review": false
+    },
+    {
+      "after": "#organize-before-selecting-software",
+      "category": "page-link",
+      "change": "added",
+      "key": "adoption.html::what-to-investigate-first::1: organize before selecting software -> #organize-before-selecting-software",
+      "requires_review": false
+    },
+    {
+      "after": "docs/adoption/patient-burden.md",
+      "category": "page-link",
+      "change": "added",
+      "key": "adoption.html::what-to-investigate-first::1: patient burden worksheet -> docs/adoption/patient-burden.md",
+      "requires_review": false
+    },
+    {
+      "after": "docs/adoption/patient-charter.md",
+      "category": "page-link",
+      "change": "added",
+      "key": "adoption.html::what-to-investigate-first::1: patient experience design charter -> docs/adoption/patient-charter.md",
+      "requires_review": false
+    },
+    {
+      "after": "architecture.html#patient-governance",
+      "category": "page-link",
+      "change": "added",
+      "key": "adoption.html::what-to-investigate-first::1: patient-centred information governance -> architecture.html#patient-governance",
+      "requires_review": false
+    },
+    {
+      "after": "#modular-acquisition-packages",
+      "category": "page-link",
+      "change": "added",
+      "key": "adoption.html::what-to-investigate-first::2: modular acquisition packages -> #modular-acquisition-packages",
+      "requires_review": false
+    },
+    {
+      "after": "architecture.html",
+      "category": "page-link",
+      "change": "added",
+      "key": "index.html::__section-1::1: Explore the technical architecture -> architecture.html",
+      "requires_review": false
+    },
+    {
+      "after": "journeys.html",
+      "category": "page-link",
+      "change": "added",
+      "key": "index.html::__section-1::1: Explore what better care could look like -> journeys.html",
+      "requires_review": false
+    },
+    {
+      "after": "adoption.html#adoption-entry",
+      "category": "page-link",
+      "change": "added",
+      "key": "index.html::__section-1::1: Find your institution's starting point -> adoption.html#adoption-entry",
+      "requires_review": false
+    },
+    {
+      "after": "journeys.html",
+      "category": "page-link",
+      "change": "added",
+      "key": "index.html::institutional-starting-points::1: Explore the patient journeys -> journeys.html",
+      "requires_review": false
+    },
+    {
+      "after": "adoption.html#modular-acquisition-packages",
+      "category": "page-link",
+      "change": "added",
+      "key": "index.html::institutional-starting-points::1: Health ministries and public healthcare networks -> adoption.html#modular-acquisition-packages",
+      "requires_review": false
+    },
+    {
+      "after": "adoption.html#starting-points",
+      "category": "page-link",
+      "change": "added",
+      "key": "index.html::institutional-starting-points::1: Hospitals and clinics -> adoption.html#starting-points",
+      "requires_review": false
+    },
+    {
+      "after": "architecture.html#local-adaptations-must-remain-possible",
+      "category": "page-link",
+      "change": "added",
+      "key": "index.html::institutional-starting-points::1: Indigenous nations and communities -> architecture.html#local-adaptations-must-remain-possible",
+      "requires_review": false
+    },
+    {
+      "after": "architecture.html#federate-authority-and-information",
+      "category": "page-link",
+      "change": "added",
+      "key": "index.html::institutional-starting-points::1: Regional health authorities -> architecture.html#federate-authority-and-information",
+      "requires_review": false
+    },
+    {
+      "after": "adoption.html#starting-points",
+      "category": "page-link",
+      "change": "added",
+      "key": "index.html::institutional-starting-points::1: See three practical starting points for health institutions -> adoption.html#starting-points",
+      "requires_review": false
+    },
+    {
+      "after": "architecture.html#information-continuity",
+      "category": "page-link",
+      "change": "added",
+      "key": "index.html::lifelong-information::1: How OCC approaches information continuity -> architecture.html#information-continuity",
+      "requires_review": false
+    },
+    {
+      "after": "architecture.html#authorization-model",
+      "category": "page-link",
+      "change": "added",
+      "key": "index.html::lifelong-information::1: How access is authorized -> architecture.html#authorization-model",
+      "requires_review": false
+    },
+    {
+      "after": "software.html#open-software-catalogue",
+      "category": "page-link",
+      "change": "added",
+      "key": "index.html::open-source-limits::1: Explore the software catalogue -> software.html#open-software-catalogue",
+      "requires_review": false
+    },
+    {
+      "after": "software.html#community-health-labels",
+      "category": "page-link",
+      "change": "added",
+      "key": "index.html::open-source-limits::1: How OCC labels community health -> software.html#community-health-labels",
+      "requires_review": false
+    },
+    {
+      "after": "assurance.html#evidence-strength",
+      "category": "page-link",
+      "change": "added",
+      "key": "index.html::open-source-limits::1: How OCC weighs evidence -> assurance.html#evidence-strength",
+      "requires_review": false
+    },
+    {
+      "after": "glossary.html#occ",
+      "category": "page-link",
+      "change": "added",
+      "key": "index.html::open-source-limits::1: OCC -> glossary.html#occ",
+      "requires_review": false
+    },
+    {
+      "after": "glossary.html#mcp",
+      "category": "page-link",
+      "change": "added",
+      "key": "index.html::responsible-ai::1: MCP -> glossary.html#mcp",
+      "requires_review": false
+    },
+    {
+      "after": "architecture.html#intelligence-is-an-optional-service",
+      "category": "page-link",
+      "change": "added",
+      "key": "index.html::responsible-ai::1: OCC’s optional, governed AI approach -> architecture.html#intelligence-is-an-optional-service",
+      "requires_review": false
+    },
+    {
+      "after": "#use-this-with-an-ai-agent",
+      "category": "page-link",
+      "change": "added",
+      "key": "index.html::responsible-ai::1: Use the public knowledge API with an AI agent -> #use-this-with-an-ai-agent",
+      "requires_review": false
+    },
+    {
+      "after": "architecture.html#information-continuity",
+      "category": "page-link",
+      "change": "added",
+      "key": "index.html::what-institutions-can-work-towards::1: Continuity of care -> architecture.html#information-continuity",
+      "requires_review": false
+    },
+    {
+      "after": "architecture.html#federate-authority-and-information",
+      "category": "page-link",
+      "change": "added",
+      "key": "index.html::what-institutions-can-work-towards::1: Digital sovereignty -> architecture.html#federate-authority-and-information",
+      "requires_review": false
+    },
+    {
+      "after": "architecture.html#intelligence-is-an-optional-service",
+      "category": "page-link",
+      "change": "added",
+      "key": "index.html::what-institutions-can-work-towards::1: Future readiness -> architecture.html#intelligence-is-an-optional-service",
+      "requires_review": false
+    },
+    {
+      "after": "architecture.html#structural-and-semantic-interoperability",
+      "category": "page-link",
+      "change": "added",
+      "key": "index.html::what-institutions-can-work-towards::1: Interoperability -> architecture.html#structural-and-semantic-interoperability",
+      "requires_review": false
+    },
+    {
+      "after": "research.html#paper-OCC-WP-05",
+      "category": "page-link",
+      "change": "added",
+      "key": "index.html::what-institutions-can-work-towards::1: Open research on accessibility, equity and environmental sustainability -> research.html#paper-OCC-WP-05",
+      "requires_review": false
+    },
+    {
+      "after": "assurance.html#operational-resilience",
+      "category": "page-link",
+      "change": "added",
+      "key": "index.html::what-institutions-can-work-towards::1: Operational resilience -> assurance.html#operational-resilience",
+      "requires_review": false
+    },
+    {
+      "after": "#six-commitments",
+      "category": "page-link",
+      "change": "added",
+      "key": "index.html::what-institutions-can-work-towards::1: Read the six OCC commitments in full -> #six-commitments",
+      "requires_review": false
+    },
+    {
+      "after": "assurance.html#security-and-sovereignty",
+      "category": "page-link",
+      "change": "added",
+      "key": "index.html::what-institutions-can-work-towards::1: Security and resilience -> assurance.html#security-and-sovereignty",
+      "requires_review": false
+    },
+    {
+      "after": "journeys.html",
+      "category": "page-link",
+      "change": "added",
+      "key": "index.html::what-institutions-can-work-towards::1: See what better care could look like -> journeys.html",
+      "requires_review": false
+    },
+    {
+      "after": "who-dpi-h.html#accessibility",
+      "category": "page-link",
+      "change": "added",
+      "key": "index.html::what-institutions-can-work-towards::1: Sustainability and accessibility -> who-dpi-h.html#accessibility",
+      "requires_review": false
+    },
+    {
+      "after": "glossary.html#dpi-h",
+      "category": "page-link",
+      "change": "added",
+      "key": "index.html::who-reference-architecture::1: DPI-H -> glossary.html#dpi-h",
+      "requires_review": false
+    }
+  ],
+  "generated_by": "tools/content_preservation.py",
+  "kind": "content-preservation-comparison",
+  "observation_sha256": "b8f95c0461903d15460ea93f0299623329a6f1d2fc8386f1c50ca97b05f14ef4",
+  "requires_review": [
+    {
+      "after": "WHO DPI-H alignment: Compare World Health Organization (WHO)/International Telecommunication Union (ITU) Digital Public Infrastructure for Health (DPI-H) goals and components with ",
+      "after_sha256": "1dce4f87aed3bc31e0f35139c6e87b055c4a8aac75e38ad925249d866f092db6",
+      "after_words": 28,
+      "before": "WHO DPI-H alignment: Compare World Health Organization (WHO)/International Telecommunication Union (ITU) Digital Public Infrastructure for Health (DPI-H) goals and components with ",
+      "before_sha256": "c38269d08efd95e8f5b535672e5979153572005294a2e7068d655e76d4ef2b36",
+      "before_words": 31,
+      "category": "prose",
+      "change": "modified",
+      "key": "adoption.html#__document::p#0",
+      "kind": "p",
+      "requires_review": true,
+      "section": "adoption.html#__document"
+    },
+    {
+      "after": "Modernize one useful service at a time.",
+      "after_sha256": "bb8d859b359733c825370d71711d371d02dedccc536c05252c0f8a1af5ecee01",
+      "after_words": 7,
+      "before": "Start small. Keep your options open.",
+      "before_sha256": "4f1bd416c3d20da1e7f973bd228c3086a00e40621a9e42937eeffdcff6210819",
+      "before_words": 6,
+      "category": "prose",
+      "change": "modified",
+      "key": "adoption.html#__pagehead::h1#2",
+      "kind": "h1",
+      "requires_review": true,
+      "section": "adoption.html#__pagehead"
+    },
+    {
+      "after": "Start small. Keep your options open. A practical route for an existing hospital, clinic or health organization to modernize one useful service at a time.",
+      "after_sha256": "0dd573c459046e5727c25f52484674a278835f96f2affadad7ee42af4e960607",
+      "after_words": 25,
+      "before": "You do not have to replace your existing Electronic health record (EHR) or implement every building block to get started. Adopt an openEHR-based clinical foundation for a bounded s",
+      "before_sha256": "397ee9d78827dd6e7dce5de0d8474ced018a99c6fab5c9808e7ce852c5219254",
+      "before_words": 43,
+      "category": "prose",
+      "change": "modified",
+      "key": "adoption.html#__pagehead::p#3",
+      "kind": "p",
+      "requires_review": true,
+      "section": "adoption.html#__pagehead"
+    },
+    {
+      "after": "Terminology can be introduced in stages. Full SNOMED CT capabilities are not a prerequisite for a safe first deployment.",
+      "after_sha256": "81beb2175c9d32d3199875f25b44c2428350db8f7c0f1ae9d97870201f2f5bb2",
+      "after_words": 19,
+      "before": "Terminology can be introduced in stages. Full Systematized Nomenclature of Medicine Clinical Terms (SNOMED CT) capabilities are not a prerequisite for a safe first deployment.",
+      "before_sha256": "5c7d86da926ce7e4e6c1ef04bebd2113637260299c4c337178326971ad01fc77",
+      "before_words": 25,
+      "category": "prose",
+      "change": "modified",
+      "key": "adoption.html#terminology-adoption-pathways::p#1",
+      "kind": "p",
+      "requires_review": true,
+      "section": "adoption.html#terminology-adoption-pathways"
+    },
+    {
+      "after": "Collaborative. Several institutions share dictionaries, local concepts, reviewed mappings and value sets. Open Concept Lab is a candidate for this layer; its FHIR service is docume",
+      "after_sha256": "b491cd94c0c8f82b96e5afc6636996842996e17e99601249759d4f6f25dd20f4",
+      "after_words": 28,
+      "before": "Collaborative. Several institutions share dictionaries, local concepts, reviewed mappings and value sets. Open Concept Lab is a candidate for this layer; its Fast Healthcare Intero",
+      "before_sha256": "f6a7c51180d2657a611a0f098281c7ed751355b235e7cfc7dc45d95cb3f5bce5",
+      "before_words": 32,
+      "category": "prose",
+      "change": "modified",
+      "key": "adoption.html#terminology-adoption-pathways::p#3",
+      "kind": "p",
+      "requires_review": true,
+      "section": "adoption.html#terminology-adoption-pathways"
+    },
+    {
+      "after": "The three practical starting points above sit inside these five programme pathways. A pathway describes the wider change; a starting point describes the first increment.",
+      "after_sha256": "35d797765b5c36b6d90db7f720d10c8b01dc31a217c81e8b4d3ba0f0cb75a144",
+      "after_words": 25,
+      "before": "The three practical starting points below sit inside these five programme pathways. A pathway describes the wider change; a starting point describes the first increment.",
+      "before_sha256": "a62e53ba465f8247967b6bbd35c71cd7559e445ce5885673c0d6ed89bf66ad9b",
+      "before_words": 25,
+      "category": "prose",
+      "change": "modified",
+      "key": "adoption.html#five-programme-pathways::p#1",
+      "kind": "p",
+      "requires_review": true,
+      "section": "adoption.html#five-programme-pathways"
+    },
+    {
+      "after": "Pathway A improves population health reporting through District Health Information Software 2 (DHIS2) aggregates while keeping existing clinical applications. Pathway B introduces ",
+      "after_sha256": "fcd68ef4bef38c694992e263747b217d758599ef86c3f4e69c4039c01ce0289e",
+      "after_words": 117,
+      "before": "Pathway A improves population health reporting through District Health Information Software 2 (DHIS2) aggregates while keeping existing clinical applications. Pathway B introduces ",
+      "before_sha256": "76c3a60bc81bf4836f2d382ddb0363044c6baf4c9567f592dd96f4b7bebcb2e8",
+      "before_words": 120,
+      "category": "prose",
+      "change": "modified",
+      "key": "adoption.html#five-programme-pathways::p#4",
+      "kind": "p",
+      "requires_review": true,
+      "section": "adoption.html#five-programme-pathways"
+    },
+    {
+      "after": "Keep what works, and replace only what needs to change",
+      "after_sha256": "f91d1d24a7ba86f9a24eb51530271ec6117288802a23f10c623fd347129c09f2",
+      "after_words": 10,
+      "before": "Strangler Fig: replace selected capabilities, not everything",
+      "before_sha256": "0eb512ddd5ef427cc528b70267b7ee7680abef035a632e912c31746ccd6e6751",
+      "before_words": 7,
+      "category": "prose",
+      "change": "modified",
+      "key": "adoption.html#strangler-fig-overview::h2#0",
+      "kind": "h2",
+      "requires_review": true,
+      "section": "adoption.html#strangler-fig-overview"
+    },
+    {
+      "after": "Retain what works. Replace only bounded capabilities, with explicit authority and evidence. This approach is commonly called the Strangler Fig pattern: replace selected capabilitie",
+      "after_sha256": "b44acf311ab3890b58b7e470eb6fc7311344a705abda64110f8dc852ca2a1dca",
+      "after_words": 26,
+      "before": "Retain what works. Replace only bounded capabilities, with explicit authority and evidence.",
+      "before_sha256": "22d689ba9042cc47425ffe78b0dbca9e172310e8964f800c3492dc97daa583de",
+      "before_words": 12,
+      "category": "prose",
+      "change": "modified",
+      "key": "adoption.html#strangler-fig-overview::p#1",
+      "kind": "p",
+      "requires_review": true,
+      "section": "adoption.html#strangler-fig-overview"
+    },
+    {
+      "after": "Data-first work can improve information before an application decision. It is not always cheaper, safer or more appropriate than application-first migration. An institution can als",
+      "after_sha256": "c2bc3a5541ff73e3d10a85cad8dd934f5078ede5ec8c3be1b395be5b7a36f02d",
+      "after_words": 55,
+      "before": "Data-first work can improve information before an application decision. It is not always cheaper, safer or more appropriate than application-first migration.",
+      "before_sha256": "51eca6c599b06452a91f87097cd516f4c74938f514aa93e500148477cc9f2ac9",
+      "before_words": 21,
+      "category": "prose",
+      "change": "modified",
+      "key": "adoption.html#data-first::p#1",
+      "kind": "p",
+      "requires_review": true,
+      "section": "adoption.html#data-first"
+    },
+    {
+      "after": "Clinical modelling can start before a repository decision: an institution can agree shared archetypes and templates, compile contracts, map and validate data, and export selected i",
+      "after_sha256": "ca7c70375e24c7f796c10915ddcad13b8bc495999f218730f93bb201f770f501",
+      "after_words": 107,
+      "before": "Clinical modelling can start before a repository decision: an institution can agree shared archetypes and templates, compile contracts, map and validate data, and export selected i",
+      "before_sha256": "cfdcd9853e04a3284b93ac2d7fc5d38562cfa80bfd6da58203be6f602155ccf0",
+      "before_words": 104,
+      "category": "prose",
+      "change": "modified",
+      "key": "adoption.html#data-first::p#40",
+      "kind": "p",
+      "requires_review": true,
+      "section": "adoption.html#data-first"
+    },
+    {
+      "after": "Care first. Choice always.",
+      "after_sha256": "d9c532a7012cb39913cb53971ea410c6926bf5585d0bb6b5b14073414e7ebda2",
+      "after_words": 4,
+      "before": "A practical vision for digital health",
+      "before_sha256": "0bd3cc3029b3ba1f57a9fe165ea5b7d4adf6c811f34958905d48f42f2da2a6e5",
+      "before_words": 6,
+      "category": "prose",
+      "change": "modified",
+      "key": "index.html#__section-1::p#0",
+      "kind": "p",
+      "requires_review": true,
+      "section": "index.html#__section-1"
+    },
+    {
+      "after": "Better connected care. More choice for everyone.",
+      "after_sha256": "6a4559462569bd3176bc2f76cb6be3cf7d6fb96689c37a177eccf1407318d5c8",
+      "after_words": 7,
+      "before": "Care first. Choice always.",
+      "before_sha256": "d9c532a7012cb39913cb53971ea410c6926bf5585d0bb6b5b14073414e7ebda2",
+      "before_words": 4,
+      "category": "prose",
+      "change": "modified",
+      "key": "index.html#__section-1::h1#1",
+      "kind": "h1",
+      "requires_review": true,
+      "section": "index.html#__section-1"
+    },
+    {
+      "after": "Open Care Commons explores how hospitals, health authorities and communities can gradually modernize their technology using open standards and community-supported software, while p",
+      "after_sha256": "d872b82d342ed3f8b772a6432b85eb78f7e9a9a13c734b8d64d69e1bee209c11",
+      "after_words": 32,
+      "before": "Digital health infrastructure should adapt to people and healthcare teams, not force them to adapt to a software vendor.",
+      "before_sha256": "f135db7e593fcd585fbe09dcb9994dcfc8372b38c808b05788cbc6984c984bc6",
+      "before_words": 19,
+      "category": "prose",
+      "change": "modified",
+      "key": "index.html#__section-1::p#2",
+      "kind": "p",
+      "requires_review": true,
+      "section": "index.html#__section-1"
+    },
+    {
+      "after": "Find your institution's starting point",
+      "after_sha256": "cefdcfc5218ee0f088fb3b4e2a07b05229edcc8e61609aa8787b0806027d2b67",
+      "after_words": 5,
+      "before": "Open Care Commons (OCC) explores how the World Health Organization and International Telecommunication Union’s draft reference architecture for Digital Public Infrastructure for He",
+      "before_sha256": "0c806ca1ceeaba49a8b93b7615067ab39d798a3cc4efaee46a1f3156473d2898",
+      "before_words": 44,
+      "category": "prose",
+      "change": "modified",
+      "key": "index.html#__section-1::p#3",
+      "kind": "p",
+      "requires_review": true,
+      "section": "index.html#__section-1"
+    },
+    {
+      "after": "Explore what better care could look like",
+      "after_sha256": "5844c55561a939042d22164bb8037244afaec23a408171c4a673f811f96ab659",
+      "after_words": 7,
+      "before": "Find your starting point",
+      "before_sha256": "327bb918da130ac07d98e53ece097f16ce37e3041ef11d779239f754ebc5869e",
+      "before_words": 4,
+      "category": "prose",
+      "change": "modified",
+      "key": "index.html#__section-1::text#4",
+      "kind": "text",
+      "requires_review": true,
+      "section": "index.html#__section-1"
+    },
+    {
+      "after": "Explore the technical architecture",
+      "after_sha256": "0ba714dde491073e538be1eb6ffee9ae3524b44749b678e7756f20f4522125d1",
+      "after_words": 4,
+      "before": "Explore the architecture",
+      "before_sha256": "ad03a9a23e37539d2acacd31f1f9ab854b830cad3e92b1d547713a1e10e58313",
+      "before_words": 3,
+      "category": "prose",
+      "change": "modified",
+      "key": "index.html#__section-1::text#5",
+      "kind": "text",
+      "requires_review": true,
+      "section": "index.html#__section-1"
+    },
+    {
+      "after": "The WHO and ITU draft reference architecture for Digital Public Infrastructure for Health helped shape Open Care Commons from the start. The project’s origin account says that disc",
+      "after_sha256": "9d49d9fc158001d6779a75cc0aff7bdee99be7c1bc50112de945cbdc7a13d3f1",
+      "after_words": 46,
+      "before": "The WHO and ITU draft reference architecture for Digital Public Infrastructure for Health helped shape Open Care Commons from the start. The project’s origin account says that disc",
+      "before_sha256": "4dcc81c2124d50e1818e4f0c5d158f273d4a223b5ed807b248341db1ce002b09",
+      "before_words": 41,
+      "category": "prose",
+      "change": "modified",
+      "key": "index.html#who-reference-architecture::p#2",
+      "kind": "p",
+      "requires_review": true,
+      "section": "index.html#who-reference-architecture"
+    },
+    {
+      "after": "Local or distributed models use scoped APIs and MCP tools. Authoritative records and validated care remain usable without AI.",
+      "after_sha256": "c4d35d36833387cf34772999235fbde5ec36959a1ac58390ae3f87ccb0910cc4",
+      "after_words": 19,
+      "before": "Local or distributed models use scoped APIs and Model Context Protocol (MCP) tools. Authoritative records and validated care remain usable without AI.",
+      "before_sha256": "6912c2d536346a12e1a21edae7d7dbc396e321291c662807b53c222bddbfb871",
+      "before_words": 22,
+      "category": "prose",
+      "change": "modified",
+      "key": "index.html#six-commitments::p#10",
+      "kind": "p",
+      "requires_review": true,
+      "section": "index.html#six-commitments"
+    },
+    {
+      "after_sha256": "80540041ba47237eb2e2db3f4c5b2d22282989cce19449b9f5208cf24b394ccf",
+      "before_sha256": "e18f0f27b40dcfba62b3bb1eaa325be3e8224c8d923201a66586b37d85b56316",
+      "category": "linked-resource",
+      "change": "modified",
+      "key": "assets/site.css",
+      "requires_review": true
+    },
+    {
+      "after_sha256": "981ce5bd43435c1b9d9f8b5b25e8658ce652223d965950cdf6781e8cbb67627e",
+      "before_sha256": "b7e6ab1908ea78ff1650652c182fed637207a8966619b08c019b261520e75a0f",
+      "category": "linked-resource",
+      "change": "modified",
+      "key": "pagefind/pagefind-entry.json",
+      "requires_review": true
+    },
+    {
+      "before": "glossary.html#occ",
+      "category": "page-link",
+      "change": "removed",
+      "key": "adoption.html::__document::1: OCC -> glossary.html#occ",
+      "requires_review": true
+    },
+    {
+      "before": "glossary.html#ehr",
+      "category": "page-link",
+      "change": "removed",
+      "key": "adoption.html::__pagehead::1: EHR -> glossary.html#ehr",
+      "requires_review": true
+    },
+    {
+      "before": "glossary.html#api",
+      "category": "page-link",
+      "change": "removed",
+      "key": "adoption.html::five-programme-pathways::1: APIs -> glossary.html#api",
+      "requires_review": true
+    },
+    {
+      "before": "glossary.html#fhir",
+      "category": "page-link",
+      "change": "removed",
+      "key": "adoption.html::terminology-adoption-pathways::1: FHIR -> glossary.html#fhir",
+      "requires_review": true
+    },
+    {
+      "before": "glossary.html#snomed",
+      "category": "page-link",
+      "change": "removed",
+      "key": "adoption.html::terminology-adoption-pathways::1: SNOMED CT -> glossary.html#snomed",
+      "requires_review": true
+    },
+    {
+      "before": "glossary.html#dpi-h",
+      "category": "page-link",
+      "change": "removed",
+      "key": "index.html::__section-1::1: DPI-H -> glossary.html#dpi-h",
+      "requires_review": true
+    },
+    {
+      "before": "architecture.html",
+      "category": "page-link",
+      "change": "removed",
+      "key": "index.html::__section-1::1: Explore the architecture -> architecture.html",
+      "requires_review": true
+    },
+    {
+      "before": "adoption.html",
+      "category": "page-link",
+      "change": "removed",
+      "key": "index.html::__section-1::1: Find your starting point -> adoption.html",
+      "requires_review": true
+    },
+    {
+      "before": "glossary.html#occ",
+      "category": "page-link",
+      "change": "removed",
+      "key": "index.html::__section-1::1: OCC -> glossary.html#occ",
+      "requires_review": true
+    },
+    {
+      "before": "glossary.html#mcp",
+      "category": "page-link",
+      "change": "removed",
+      "key": "index.html::six-commitments::1: MCP -> glossary.html#mcp",
+      "requires_review": true
+    }
+  ],
+  "schema_version": "2.0",
+  "summary": {
+    "added": 234,
+    "by_category": {
+      "anchor": {
+        "added": 19
+      },
+      "fragment-reference": {
+        "added": 42
+      },
+      "linked-resource": {
+        "added": 2,
+        "modified": 2
+      },
+      "page-link": {
+        "added": 67,
+        "removed": 10
+      },
+      "prose": {
+        "added": 95,
+        "modified": 19
+      },
+      "section": {
+        "added": 9
+      }
+    },
+    "modified": 21,
+    "relocated": 0,
+    "removed": 10,
+    "requires_review": 31
+  }
+}
