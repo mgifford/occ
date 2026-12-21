@@ -30,7 +30,8 @@ PR #168 archive and its earlier Phase 0, Phase 0.1 and PR #166 comparison
 artifacts are retained under
 [`preservation-comparisons/`](../preservation-comparisons/) and
 [`preservation-baselines/`](../preservation-baselines/). Main's merged head is
-`6fb00e6a`.
+`6fb00e6a`. On inspection at that merged head, its live observation and
+comparison matched the archived PR #168 snapshot exactly (both digests above).
 
 The decision file has an empty `decisions` list. Consequently the MCP smoke-test
 run on merged main (`50711893692`) stopped at
