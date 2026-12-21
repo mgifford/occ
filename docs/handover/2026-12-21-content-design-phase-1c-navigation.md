@@ -125,21 +125,19 @@ comparison. The PR is not merged.
 After merging main, the fresh digest-bound decision clears the updated
 comparison and the evidence suite passes all 307 tests.
 
-At the conflict-resolved CaboLabs head `a0bb5faa`, the pull-request
-Accessibility tests and Deploy Worker workflows pass. The push and
-pull-request MCP smoke-test workflows stop only at
-`test_no_unreviewed_content_changes` after **307 tests**, because the fresh
-decision for the updated comparison is not yet recorded. Their later MCP,
-search and planner steps therefore remain skipped. GitHub reports the PR
-mergeable but its checks `UNSTABLE` for that reason.
+At the approved CaboLabs head `6812d51d`, all push and pull-request workflows
+pass: Accessibility tests, Deploy Worker, and the push and pull-request MCP
+smoke-test workflows. The latter ran the full evidence, MCP Worker/card,
+parity, knowledge search, software discovery, evaluation and transition
+planner checks that were skipped while the decision was pending. AccessLint
+also passes.
 
 ## Outstanding
 
-- The prior pre-merge approval is recorded, but the post-main-merge comparison
-  above needs a fresh digest-bound maintainer decision. The conflict is
-  resolved and the PR is mergeable; CI is pending that decision. Do not merge
-  without final maintainer authorisation or silently regrade the observation.
-  No baseline promotion or publication has occurred.
+- The fresh post-merge approval is recorded and all push and pull-request
+  checks pass. The PR is returned for final maintainer merge review. Do not
+  merge without that final maintainer authorisation; no baseline promotion or
+  publication has occurred.
 - Complete the manual checks that were not available: VoiceOver/Safari,
   VoiceOver/iOS, NVDA, TalkBack, physical touch and real 200%/400% browser
   zoom. Automated text-spacing and 200% root-text checks passed at 320, 390 and

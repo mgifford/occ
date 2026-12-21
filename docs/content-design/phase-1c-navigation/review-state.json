@@ -79,5 +79,15 @@
   "approved_by": "Mike Gifford",
   "approved_on": "2026-12-21",
   "approved_commit": "b2d3ad86aefbfeaee281e78bf74ea49586abd110",
-  "review_decision_file": "preservation-review-decisions.json"
+  "review_decision_file": "preservation-review-decisions.json",
+  "merge_review_status": "ready-for-final-maintainer-merge-review",
+  "ci_at_approved_head": {
+    "head": "6812d51df6a7660ce11188b6458de1674e47392f",
+    "push_mcp_smoke_test": "success",
+    "pull_request_accessibility_tests": "success",
+    "pull_request_deploy_worker": "success",
+    "pull_request_mcp_smoke_test": "success",
+    "accesslint": "pass",
+    "previously_skipped_checks": "all ran and passed"
+  }
 }

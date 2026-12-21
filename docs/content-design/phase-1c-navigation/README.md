@@ -212,13 +212,12 @@ accessibility suite covers 31 pages ([raw report](a11y-after.json)). The
 evidence suite passes all **307 tests**; the fresh decision clears the
 preservation gate for the updated observation and comparison.
 
-At the conflict-resolved CaboLabs head `a0bb5faa`, the pull-request
-Accessibility tests and Deploy Worker workflows pass. The push and
-pull-request MCP smoke-test workflows stop only at
-`test_no_unreviewed_content_changes` after **307 tests**, because the fresh
-decision for the updated comparison is not yet recorded. Their later MCP,
-search and planner steps therefore remain skipped. GitHub reports the PR
-mergeable but its checks `UNSTABLE` for that reason.
+At the approved CaboLabs head `6812d51d`, all push and pull-request workflows
+pass: Accessibility tests, Deploy Worker, and the push and pull-request MCP
+smoke-test workflows. The latter ran the full evidence, MCP Worker/card,
+parity, knowledge search, software discovery, evaluation and transition
+planner checks that were skipped while the decision was pending. AccessLint
+also passes.
 
 ## Manual review and limits
 
