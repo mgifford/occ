@@ -33,10 +33,14 @@ disappear when the active baseline is promoted.
   with it. No decision was recorded.
 - [`phase-1c-navigation-refined-final-2026-12-21.md`](phase-1c-navigation-refined-final-2026-12-21.md)
   and [`phase-1c-navigation-refined-final-2026-12-21.json`](phase-1c-navigation-refined-final-2026-12-21.json):
-  the current review candidate after the navigation refinement (157 added
+  the approved review candidate after the navigation refinement (157 added
   anchors, one modified stylesheet). Its exact
   [observation](phase-1c-navigation-refined-final-2026-12-21.observation.json) is
-  archived. No decision is recorded.
+  archived. Mike Gifford accepted this comparison on 2026-12-21; the accepted
+  decision is active in
+  [`preservation-review-decisions.json`](../preservation-review-decisions.json)
+  (id `phase-1c-navigation-refined-final-2026-12-21`). The baseline is not
+  promoted.
 - [`phase-1c-navigation-refined-2026-12-21.md`](phase-1c-navigation-refined-2026-12-21.md)
   and [`phase-1c-navigation-refined-2026-12-21.json`](phase-1c-navigation-refined-2026-12-21.json):
   the superseded first refinement candidate (157 added anchors), retained
@@ -47,5 +51,6 @@ Those decisions apply only to their archived observations. Mike Gifford
 approved the final close-out comparison on 2026-12-20 and the explicit
 `occ-preservation-2026-12-20-main-168` baseline was promoted; the previous
 `occ-preservation-2026-12-20-main-166` baseline remains archived.
-The refined Phase 1C navigation comparison remains pending that same baseline
-and is not an approval; the earlier Phase 1C draft snapshot is superseded.
+The refined Phase 1C navigation comparison is approved for merge review against
+that same baseline. The earlier Phase 1C draft snapshot is superseded; no
+baseline has been promoted.

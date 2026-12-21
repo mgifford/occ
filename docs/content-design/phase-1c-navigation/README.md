@@ -1,11 +1,15 @@
 # Phase 1C: hierarchical global navigation
 
-Date: 2026-12-21. Status: **implemented for maintainer review; not approved for
-publication, merge or baseline promotion**. Starting main: `b917b278`.
-Draft PR: [#171](https://github.com/mgifford/occ/pull/171).
+Date: 2026-12-21. Status: **approved by Mike Gifford on 2026-12-21 for merge
+review at commit 0f04c7e5**; not merged and the active preservation baseline
+was not promoted. Starting main: `b917b278`.
+PR: [#171](https://github.com/mgifford/occ/pull/171) (ready for final merge
+review, no longer draft).
 Implementation commit: `b05d262effe819eca8c5c14e09a9f5407adc0a55`.
+Approval record: [`preservation-review-decisions.json`](../preservation-review-decisions.json),
+decision id `phase-1c-navigation-refined-final-2026-12-21`.
 
-This is the refined review submission. It supersedes the initial draft state but
+This is the approved review state. It supersedes the initial draft state but
 does not supersede the approved baseline. Its additional work is limited to the
 review findings: mobile control order, focus management, terminology, explicit
 page relationships and stronger regression evidence.
@@ -125,10 +129,18 @@ hover-only actions or icon-only controls.
   preserved. Theme controls are hidden while the mobile menu is closed (reducing
   header height) and appear inside the expanded area, not removed.
 
-## Preservation review — pending maintainer approval
+## Preservation review — approved for merge review
 
 The active approved baseline is still
 `occ-preservation-2026-12-20-main-168`. It was not changed.
+
+Mike Gifford approved this exact comparison on 2026-12-21, as reviewed at
+commit `0f04c7e51acd331edacf460e01af35cb6fc37c18`, and accepted the 157
+additive anchors and the `assets/site.css` modification. The decision is
+recorded in
+[`preservation-review-decisions.json`](../preservation-review-decisions.json)
+with id `phase-1c-navigation-refined-final-2026-12-21`. The baseline has not
+been promoted.
 
 The new comparison is:
 
@@ -165,8 +177,8 @@ The exact artifacts are under
 [`.json`](../preservation-comparisons/phase-1c-navigation-refined-final-2026-12-21.json) and
 [`.md`](../preservation-comparisons/phase-1c-navigation-refined-final-2026-12-21.md), with
 [`review-state.json`](review-state.json). The change register is
-[`change-register.md`](change-register.md). **No decision has been recorded and
-no baseline has been promoted.**
+[`change-register.md`](change-register.md). The decision is recorded; no
+baseline has been promoted.
 
 ## Usability evidence
 
@@ -189,11 +201,11 @@ research.
 
 See the dated [handover](../../handover/2026-12-21-content-design-phase-1c-navigation.md)
 for commands and results. The browser navigation suite performs 689 contract,
-interaction, Keyboard/resize/text-stress/responsive and axe checks
+interaction, keyboard/resize/text-stress/responsive and axe checks
 ([raw report](navigation-test.json)); the
 accessibility suite covers 31 pages ([raw report](a11y-after.json)). The
-preservation test intentionally fails on the one pending CSS review item: no
-approval is recorded.
+evidence suite passes all **287 tests**; the recorded decision clears the
+preservation gate for the approved observation and comparison.
 
 In GitHub Actions at `386cfedb`, the Accessibility workflow passes the 31-page
 suite and the wired 689-check navigation suite; AccessLint and the preview
@@ -209,14 +221,15 @@ checks, including actual Tab-order walks, every disclosure group, the
 no-JavaScript/script-failure paths and the /occ/ base path. It explicitly
 separates partially completed checks and leaves VoiceOver, NVDA, TalkBack,
 physical touch and real 200%/400% browser zoom unperformed. No screen-reader or
-representative-user research is claimed.
+representative-user research is claimed. No additional manual accessibility
+testing was performed for this approval; the outstanding checks are tracked in
+[issue #173](https://github.com/mgifford/occ/issues/173).
 
-## Review asked
+## Review outcome
 
-Please review the navigation UX, the exact 157-added/1-modified comparison and
-the refined 6.0 kB local script. If accepted, a maintainer decision must be bound
-to the observation/comparison digests above before the CSS review gate can
-clear. This PR is deliberately not merged and does not promote a new baseline.
-The proposed exploration boundary after this PR remains: contextual links,
-breadcrumbs and page-level contents can be audited separately; no next phase is
-authorised here.
+Mike Gifford accepted the navigation UX, the exact 157-added/1-modified
+comparison and the refined 6.0 kB local script at the digests above. The PR is
+ready for final merge review; it is not merged and does not promote a new
+baseline. The proposed exploration boundary after this PR remains: contextual
+links, breadcrumbs and page-level contents can be audited separately; no next
+phase is authorised here.

@@ -4,6 +4,12 @@ Date: 2026-12-21. This record separates automated browser evidence, partially
 completed checks and unavailable checks. It does not claim WCAG 2.2
 conformance, screen-reader support or representative-user research.
 
+The approval recorded on 2026-12-21 did not add any new manual
+accessibility testing. No additional screen-reader, physical-touch, real-zoom
+or real high-contrast result was obtained in this pass. The outstanding checks
+are tracked in [issue #173](https://github.com/mgifford/occ/issues/173); they
+are not recorded as passed.
+
 ## Environment recorded
 
 - macOS 27.3, Node.js 22.23.5, Python 3.14.5.
@@ -79,7 +85,8 @@ These checks were unavailable and are **not tested**, not passed:
 ## Follow-up
 
 The maintainer should arrange the outstanding assistive-technology and real
-zoom checks before publication. This PR is deliberately conservative about
-those claims: actual keyboard, axe and Playwright state checks are stronger than
-markup inspection but are not a substitute for a screen-reader, magnification
-or expanded-text manual review.
+zoom checks before publication; [issue #173](https://github.com/mgifford/occ/issues/173)
+tracks the list. This PR is deliberately conservative about those claims:
+actual keyboard, axe and Playwright state checks are stronger than markup
+inspection but are not a substitute for a screen-reader, magnification or
+expanded-text manual review.

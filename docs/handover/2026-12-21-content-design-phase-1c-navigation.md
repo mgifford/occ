@@ -1,11 +1,11 @@
 # Handover: Phase 1C hierarchical navigation
 
-Date: 2026-12-21. Status: **implemented for maintainer review; not approved for
-publication, merge or baseline promotion**. Branch:
-`content-design/phase-1c-navigation`. Starting main: `b917b278`. Draft PR:
-[#171](https://github.com/mgifford/occ/pull/171).
+Date: 2026-12-21. Status: **approved by Mike Gifford for merge review; not
+merged and no baseline promotion**. Branch: `content-design/phase-1c-navigation`.
+Starting main: `b917b278`. PR: [#171](https://github.com/mgifford/occ/pull/171)
+(ready for final merge review, no longer draft).
 
-This is the refined review submission. It keeps the same Phase 1C information
+This is the approved review submission. It keeps the same Phase 1C information
 architecture and all five primary choices; it does not start Phase 1D.
 
 ## What changed
@@ -50,7 +50,7 @@ architecture and all five primary choices; it does not start Phase 1D.
   manual-review checklist, review state, preserved snapshots and before/after
   screenshots under `docs/content-design/phase-1c-navigation/`.
 - Updated the current content-design README, roadmap and preservation guide to
-  say Phase 1C is implemented for review, not approved for publication.
+  record the Phase 1C approval for merge review without a baseline promotion.
   Historical Phase 0/0.1/1A/1B records were not rewritten.
 
 The only embedded content edit is the shared navigation. No page copy, URL,
@@ -58,7 +58,7 @@ anchor, table, record, qualification, citation, illustration, API, MCP resource,
 search ranking or footer link was removed or reorganised. The home H1 and the
 primary action to `adoption.html#adoption-entry` remain.
 
-## Candidate submitted for approval
+## Approved candidate
 
 Implementation commit:
 `b05d262effe819eca8c5c14e09a9f5407adc0a55` (before the documentation-only
@@ -67,8 +67,11 @@ update that records this section). Its implementation and test files are:
 `.github/workflows/a11y.yml`, `tests/navigation_test.mjs`,
 `tests/navigation_screenshots.mjs`, `tests/usability.mjs` and
 `tests/evidence/test_phase1c_navigation.py`. The generated HTML pages and
-`pagefind/source-manifest.json` were regenerated from that source. This commit
-is in draft PR #171; it is not approved or merged.
+`pagefind/source-manifest.json` were regenerated from that source. Mike Gifford
+approved the implementation and exact comparison at reviewed commit
+`0f04c7e5` on 2026-12-21; the decision is recorded in
+[`preservation-review-decisions.json`](../content-design/preservation-review-decisions.json).
+The PR is not merged.
 
 ## Verification
 
@@ -80,7 +83,7 @@ is in draft PR #171; it is not approved or merged.
 | `python3 tools/check.py` | Passed; 32 pages, 30 Pagefind pages, all local targets resolve. |
 | `python3 tools/validate_catalogue.py` | Passed; 30 blocks, 12 WHO components, 82 software records, 5 assessments. |
 | `python3 tools/validate_schemas.py` | Passed; 226 records across 22 schemas. |
-| `python3 -m unittest discover -s tests/evidence -p 'test_*.py'` | **287 tests: 286 passed, 0 skipped, 1 expected pending-review failure** (`test_no_unreviewed_content_changes`, the one modified stylesheet). |
+| `python3 -m unittest discover -s tests/evidence -p 'test_*.py'` | **287 tests: 287 passed, 0 skipped**. The recorded decision clears `test_no_unreviewed_content_changes`. |
 | `node tests/navigation_test.mjs` | **689 checks, 0 failures**, axe-core 0 violations in light/dark/mobile states; forced-colours usability separately confirmed. Includes real Tab order, all four groups, 1198–1201 breakpoints, text-stress and `/occ/`. |
 | `node tests/a11y.mjs` | 31 pages, 0 failures, axe-core 4.14.1 0 violations; reflow, skip, focus and site-search checks pass. |
 | `node tests/usability.mjs` | 30 page/viewport measurements; closed and expanded navigation measured; 0 page errors, 0 horizontal overflow. |
@@ -88,11 +91,10 @@ is in draft PR #171; it is not approved or merged.
 | MCP Worker, MCP card, parity, knowledge search, software discovery, knowledge evaluation, transition planner and shim | All passed. |
 | `phase1_search_eval.mjs` | 12 queries recorded; 11 expected destinations in the top eight; “Avoid vendor lock-in” remains the known miss. |
 
-The evidence suite's single failure is the **expected preservation gate**, not
-an implementation failure. The review gate sees 157 additive anchor entries and
-one modified stylesheet; it requires a named decision for the stylesheet before
-it will pass. No decision has been written. The report records the pending
-comparison digests and change register; the PR remains draft until review.
+The evidence suite now passes. The review gate accepts the decision bound to the
+approved observation and comparison (`phase-1c-navigation-refined-final-2026-12-21`).
+It accepts the 157 additive anchor entries and the modified stylesheet, without
+changing the active baseline.
 
 GitHub Actions at `386cfedb`: the Accessibility workflow passes both the
 31-page axe/reflow suite and the wired 689-check navigation suite; AccessLint
@@ -103,14 +105,16 @@ locally.
 
 ## Outstanding
 
-- Maintainer review of the hierarchy, labels, disclosure behaviour and the exact
-  Phase 1C observation/comparison (see the review state and change register).
-  If intended, record a digest-bound decision through the existing mechanism;
-  do not infer approval from this handover or from a green browser test.
+- Mike Gifford's digest-bound approval is recorded. The PR is returned for final
+  merge review; do not merge without that final maintainer authorisation. No
+  baseline promotion or publication has occurred.
 - Complete the manual checks that were not available: VoiceOver/Safari,
   VoiceOver/iOS, NVDA, TalkBack, physical touch and real 200%/400% browser
   zoom. Automated text-spacing and 200% root-text checks passed at 320, 390 and
-  768 px, but are partial proxies, not a WCAG conformance claim.
+  768 px, but are partial proxies, not a WCAG conformance claim. Issue
+  [#173](https://github.com/mgifford/occ/issues/173) tracks the outstanding
+  manual checks; no additional manual accessibility testing was performed in
+  this approval pass.
 - No baseline promotion, merge or publication. Contextual links, breadcrumbs
   and page-level contents remain future audit candidates, not this phase's
   implementation.

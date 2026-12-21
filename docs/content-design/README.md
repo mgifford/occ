@@ -1,12 +1,13 @@
 # Content design workstream
 
 Status: **Phase 0, 0.1, 1A and 1B complete and Phase 1A/1B close-out approved;
-Phase 1C hierarchical navigation implemented for review**, 2026-12-21. Phase
+Phase 1C hierarchical navigation approved for merge review**, 2026-12-21. Phase
 1A/1B was published through
 [PR #168](https://github.com/mgifford/occ/pull/168). The close-out numbering
 correction and final preservation decision were approved, and baseline
-`occ-preservation-2026-12-20-main-168` was promoted. The Phase 1C navigation
-implementation is **not approved for publication, merge or baseline promotion**.
+`occ-preservation-2026-12-20-main-168` was promoted. Mike Gifford approved the
+Phase 1C navigation and exact preservation comparison for merge review at commit
+`0f04c7e5`; the PR is not merged and the baseline was not promoted.
 
 This folder is the durable home for the Open Care Commons content-design workstream.
 It records what the public site contains now, what must be preserved, what users appear
@@ -33,7 +34,7 @@ earlier records. The [documentation map](../README.md) links here.
 | Phase 1A | Implemented and published — home-page introduction. |
 | Phase 1B | Implemented and published — existing-institution adoption pathway. |
 | Phase 1A/1B preservation close-out | **Complete** — approved by Mike Gifford on 2026-12-20; baseline `occ-preservation-2026-12-20-main-168` promoted. |
-| Phase 1C | **Implemented for review — not approved for publication** — hierarchical global navigation and supporting evidence. |
+| Phase 1C | **Approved for merge review — not merged; active baseline unchanged** — hierarchical global navigation and supporting evidence, approved by Mike Gifford on 2026-12-21 at commit `0f04c7e5`. |
 
 ## Read in this order
 
@@ -162,8 +163,9 @@ They are not a mandate to rewrite the site now.
 ## Stop point
 
 Phase 1A/1B is published and its close-out is approved and promoted. Phase 1C
-navigation is implemented on a review branch and is **not approved for
-publication or merge**. Its preservation comparison has one pending review item;
-no decision or new baseline is recorded. Search redesign and broader content
-consolidation remain out of scope until a later explicit decision. No further
-design phase is authorised.
+navigation is approved for merge review at commit `0f04c7e5`; its exact
+preservation decision is recorded in
+[`preservation-review-decisions.json`](preservation-review-decisions.json).
+The PR is not merged and no new baseline is recorded. Search redesign and
+broader content consolidation remain out of scope until a later explicit
+decision. No further design phase is authorised.

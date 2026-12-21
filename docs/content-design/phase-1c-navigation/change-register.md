@@ -1,6 +1,7 @@
 # Phase 1C navigation change register
 
-Date: 2026-12-21. Status: **pending maintainer review; not an approval**.
+Date: 2026-12-21. Status: **approved by Mike Gifford for merge review; active
+baseline not promoted**.
 
 ## Review state
 
@@ -21,14 +22,17 @@ Date: 2026-12-21. Status: **pending maintainer review; not an approval**.
   inherits from `body`, and the local plus CI checks are repeated. The earlier
   snapshot remains archived as `phase-1c-navigation-refined-2026-12-21.*` and
   was never approved.
-- Decision file: no Phase 1C decision is recorded. The baseline was not promoted.
+- Decision file: accepted decision `phase-1c-navigation-refined-final-2026-12-21`
+  is recorded in [`preservation-review-decisions.json`](../preservation-review-decisions.json)
+  by Mike Gifford, 2026-12-21, at reviewed commit `0f04c7e5`. The baseline was
+  not promoted.
 
 ## Intentional changes
 
 | ID | Change | Evidence | Explanation | Needs review? |
 | --- | --- | --- | --- | --- |
 | N-01 | 157 added anchor targets | 31 sitemap pages × 5 (`primary-navigation` and four `nav-group-*` ids), plus one `nav-related-page-note` each on `requirements.html` and `compare.html` | Stable IDs make every `aria-controls`/`aria-describedby` reference valid and unique within its page. These are additions inside the shared header, not replacements for existing content anchors. | Additions only; no decision required by the current gate |
-| N-02 | `assets/site.css` modified | linked-resource hash | New scoped navigation rules, disclosure styling, 1199 px mobile breakpoint, compact header spacing, the shared `.nav-controls` row, related-page emphasis and wrapping for enlarged text. It preserves the earlier `.steps` direct-child rule and reflow guard. | **Yes — the one pending gate item** |
+| N-02 | `assets/site.css` modified | linked-resource hash | New scoped navigation rules, disclosure styling, 1199 px mobile breakpoint, compact header spacing, the shared `.nav-controls` row, related-page emphasis and wrapping for enlarged text. It preserves the earlier `.steps` direct-child rule and reflow guard. | **Yes — accepted by Mike Gifford, 2026-12-21** |
 | N-03 | Shared navigation markup in all generated pages | generated HTML; `tools/build.py` `NAVIGATION`, `navigation_html()` | Replaces flat list with nested disclosure groups, one direct Get started link, one persistent Search link, a `.nav-controls` wrapper before `.nav-list`, page/section/related context data, current-section class and current-page state. Navigation is outside `<main>`; no prose, page URL, canonical metadata or main page link changed. | Covered by review of the navigation contract and the one CSS entry |
 | N-04 | `assets/navigation.js` added and refined | source review + `tests/navigation_test.mjs` | Local progressive-enhancement script. It preserves focus only where a breakpoint or close would hide it, keeps unrelated Search/theme focus, and describes related-page context. No dependency, no tracking, no client-generated destination set. Without JS or on script failure all links are visible in the fallback markup. | Reviewed in source and browser tests |
 | N-05 | `pagefind/source-manifest.json` regenerated | generated artifact | Index source hashes follow the generated HTML; page search content/URLs/ranking did not change because the shared header is outside indexed main content. | Generated only |
@@ -44,18 +48,18 @@ result URL was removed. No content was moved. The home H1
 **Better connected care. More choice for everyone.** and the primary action to
 `adoption.html#adoption-entry` remain unchanged.
 
-## Comparison boundary and decision requested
+## Comparison boundary and decision recorded
 
 The baseline is the approved Phase 1A/1B close-out state, not an assumed old
 baseline. The comparison adds only the five per-page control IDs, two related
 page-note IDs and modifies the stylesheet. I did not alter the comparison
 algorithm or the review gate.
 
-A fully identified maintainer decision bound to the observation and comparison
-digests above is required before any change to the baseline. This PR is a draft
-and does not merge or promote it. If the state is accepted, a separate explicit
+Mike Gifford reviewed the exact observation and comparison digests above at
+commit `0f04c7e5` and recorded an acceptance bound to them. That clears the
+review gate but does not itself change the baseline. A separate explicit
 baseline approval may follow using the documented workflow; no such approval
-has been written.
+has been written, and this PR is not merged.
 
 ## Navigation contract
 

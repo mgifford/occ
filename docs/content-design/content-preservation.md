@@ -41,9 +41,9 @@ same generated content produces the same observation digest.
 ## Updated coverage matrix
 
 After the approved Phase 1A/1B close-out promotion, the active baseline and
-observation matched again. The Phase 1C navigation review is now open, so they
-differ by 157 new navigation anchors (including two related-page descriptions)
-and one stylesheet entry.
+observation matched again. The Phase 1C navigation comparison is approved for
+merge review, so they differ by 157 new navigation anchors (including two
+related-page descriptions) and one stylesheet entry.
 The counts below describe the coverage model and its Phase 0.1 scale; they are
 coverage signals, not quality scores. Current generated counts are in the
 inventory and observation files.
@@ -165,8 +165,12 @@ and its [observation](preservation-comparisons/phase-1c-navigation-refined-final
 are archived. The earlier [initial draft snapshot](preservation-comparisons/phase-1c-navigation-2026-12-21.json)
 and the [first refinement attempt](preservation-comparisons/phase-1c-navigation-refined-2026-12-21.json)
 are superseded (the latter after a CI Linux-font-width overflow check).
-No decision is recorded and the baseline has not been promoted;
-see the [navigation change register](phase-1c-navigation/change-register.md).
+Mike Gifford accepted this exact comparison on 2026-12-21 as reviewed at
+commit `0f04c7e5`; the active
+[`preservation-review-decisions.json`](preservation-review-decisions.json)
+contains decision `phase-1c-navigation-refined-final-2026-12-21`. The baseline
+has not been promoted; see the
+[navigation change register](phase-1c-navigation/change-register.md).
 
 ## Review decisions and deliberate changes
 
@@ -187,9 +191,10 @@ The decisions for the initial comparison are archived in
 they bind to the archived `occ-preservation-2026-12-19` baseline. The decisions
 for the subsequent PR #166 refresh are archived in
 [`preservation-comparisons/main-166-2026-12-20.decisions.json`](preservation-comparisons/main-166-2026-12-20.decisions.json).
-The approved Phase 1A/1B decision is archived after promotion, so the active
-decisions file again contains no decisions. No decision is bound to the archived
-PR #168 snapshot itself; the decision was bound to the final observation.
+The approved Phase 1A/1B decision is archived after promotion. The active
+decisions file now contains the accepted Phase 1C decision, bound to the exact
+observation and comparison above. No decision is bound to the archived PR #168
+snapshot itself; the Phase 1A/1B decision was bound to the final observation.
 
 Changing the baseline is deliberately a separate, explicit operation. A human
 reviewer writes a JSON approval containing a new baseline ID, previous baseline

@@ -1,11 +1,11 @@
 # Prioritized implementation roadmap
 
-Status: **working roadmap updated for Phase 1C review**, 2026-12-21.
+Status: **working roadmap updated for Phase 1C merge review**, 2026-12-21.
 Nothing below is authorised by being listed. Phase 1A and 1B were implemented
 and published through PR #168; their preservation close-out and baseline
-promotion are approved. The Phase 1C hierarchical navigation is implemented for
-maintainer review, but is not approved for publication, merge or baseline
-promotion.
+promotion are approved. The Phase 1C hierarchical navigation is approved by
+Mike Gifford for merge review at commit `0f04c7e5`; it is not merged and the
+active preservation baseline is unchanged.
 
 ## Phase status
 
@@ -16,7 +16,7 @@ promotion.
 | Phase 1A | Implemented and published — home-page introduction. |
 | Phase 1B | Implemented and published — existing-institution adoption pathway. |
 | Phase 1A/1B preservation close-out | **Complete** — approved by Mike Gifford on 2026-12-20; baseline `occ-preservation-2026-12-20-main-168` promoted. |
-| Phase 1C | **Implemented for review — not approved for publication** — hierarchical global navigation and supporting evidence. |
+| Phase 1C | **Approved for merge review — not merged; active baseline unchanged** — hierarchical global navigation and supporting evidence. |
 
 The sequence starts with decisions and small, reversible improvements. It delays
 navigation, page relocation, case-study publication and broad copy changes until
@@ -25,8 +25,10 @@ accessibility are release conditions, not follow-up tasks.
 
 Phase 1A/1B delivered the P2 terminology and practical-entry wording and the P5
 bounded Adoption entry. Those rows remain below as the historical priority
-sequence. P4 is now implemented for review as Phase 1C; it is not approved for
-publication or merge.
+sequence. P4 is now implemented and approved for merge review as Phase 1C; the
+PR has not been merged. Mike Gifford approved the implementation and
+preservation comparison for merge review at commit `0f04c7e5`; the baseline is
+unchanged.
 
 ## Priority order
 
@@ -49,10 +51,11 @@ publication or merge.
 ## After the Phase 1 close-out
 
 The historical first increment in **P2** was delivered by Phase 1A/1B, along with
-the bounded practical-entry route in **P5**. **P4** is now implemented for review
-as Phase 1C: a hierarchical global navigation and its before/after evidence. It
-is not approved for publication or merge; the preservation comparison has a
-pending decision. P3, P6 and the other rows are also unapproved.
+the bounded practical-entry route in **P5**. **P4** is now implemented and
+approved for merge review as Phase 1C: a hierarchical global navigation and its
+before/after evidence. The exact preservation comparison is approved by Mike
+Gifford; the PR is not merged, the baseline is unchanged, and P3, P6 and the
+other rows are still unapproved.
 
 The next phase should not start by moving navigation, rewriting top-level pages or
 deleting repeated summaries. Those depend on P1, evidence and design review, and
