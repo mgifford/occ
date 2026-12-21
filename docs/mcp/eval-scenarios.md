@@ -32,7 +32,7 @@ Read directly from the pinned revision:
 | `data/dpg-status.json` | Third-party DPG registry match status, `checked_at` 2026-12-05, `registry_count` 165. |
 | `data/ohs-status.json` | Open Health Stack affiliation flags, `checked_at` 2026-12-07. |
 | `api/collection-status.json` | Per-dataset snapshot dates, coverage counts and the last collection attempt. |
-| `data/assessments.json` | Six assessment records: three local automated API tests (EHRbase pass, CaboLabs partial, HAPI FHIR pass) and three proposed tests with `result: not-tested`. |
+| `data/assessments.json` | Seven assessment records: four local automated API tests (EHRbase pass, CaboLabs partial, HAPI FHIR pass, FerroEHR pass) and three proposed tests with `result: not-tested`. |
 | `assets/knowledge-search.js` | The ranking function: lexical, BM25-style weights, spelling normalization, vocabulary concept and acronym expansion, optional Boolean syntax. |
 | `data/vocabulary.json` | 13 concepts (including `indigenous-data-governance`) and 12 acronyms used for query expansion. |
 

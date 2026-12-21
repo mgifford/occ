@@ -1,0 +1,204 @@
+{
+  "schema_version": "1.0",
+  "kit_id": "occ-lhr-r001",
+  "adapter": "ferroehr",
+  "report_type": "assessment-kit-run",
+  "status": "passed",
+  "requirement_ids": [
+    "OCC-LHR-R001"
+  ],
+  "software": {
+    "name": "FerroEHR",
+    "version": "5.7.0",
+    "base_url": "http://127.0.0.1:8082/ferroehr/rest/openehr/v1"
+  },
+  "fixture": {
+    "protocol": "demo/lhr-assessment/protocol.json",
+    "initial_fixture": "demo/lhr-assessment/fixtures/composition-v1.ferroehr.flat.json",
+    "initial_fixture_sha256": "bf574445b364320f7c194baa8eaaa1ef6b72876144ec2d7acd01eacba0526a22",
+    "template": "demo/anc-pilot/ehrbase/template/occ-anc-blood-pressure.v0.1.0.opt",
+    "template_sha256": "a711ccafb22669be580cdec8f2bcbc318db19d00bf224b772057cbb28c03975f"
+  },
+  "started_at": "2026-12-21T15:04:19.803392+00:00",
+  "checks": [
+    {
+      "id": "fixture_sha256",
+      "result": "pass",
+      "expected": "bf574445b364320f7c194baa8eaaa1ef6b72876144ec2d7acd01eacba0526a22",
+      "observed": "bf574445b364320f7c194baa8eaaa1ef6b72876144ec2d7acd01eacba0526a22",
+      "detail": ""
+    },
+    {
+      "id": "template_sha256",
+      "result": "pass",
+      "expected": "a711ccafb22669be580cdec8f2bcbc318db19d00bf224b772057cbb28c03975f",
+      "observed": "a711ccafb22669be580cdec8f2bcbc318db19d00bf224b772057cbb28c03975f",
+      "detail": ""
+    },
+    {
+      "id": "template_upload",
+      "result": "pass",
+      "expected": "2xx",
+      "observed": 201,
+      "detail": ""
+    },
+    {
+      "id": "ehr_create",
+      "result": "pass",
+      "expected": "2xx with ehr_id",
+      "observed": {
+        "status": 201,
+        "ehr_id": "01a29921-d0d7-73aa-aab3-8900e99a3728"
+      },
+      "detail": "{\"_type\":\"EHR\",\"system_id\":{\"_type\":\"HIER_OBJECT_ID\",\"value\":\"ferroehr.local\"},\"ehr_id\":{\"_type\":\"HIER_OBJECT_ID\",\"value\":\"01a29921-d0d7-73aa-aab3-8900e99a3728\"},\"ehr_status\":{\"_type\":\"OBJECT_REF\",\"namespace\":\"local\",\"type\":\"VERSIONED_EHR_STATUS\",\"id\":{\"_type\":\"HIER_OBJECT_ID\",\"value\":\"01a29921-d0dd"
+    },
+    {
+      "id": "composition_create",
+      "result": "pass",
+      "expected": "2xx with a versioned UID",
+      "observed": {
+        "status": 201,
+        "uid": "01a29921-d0ed-7112-867e-9845b6806344::ferroehr.local::1"
+      },
+      "detail": "{\"ctx/language\":\"en\",\"ctx/territory\":\"US\",\"ctx/composer_name\":\"OCC synthetic ANC pilot\",\"ctx/time\":\"2026-01-12T09:00:00Z\",\"ctx/setting\":\"225\",\"occ-anc-blood-pressure.v0.1.0/_uid\":\"01a29921-d0ed-7112-867e-9845b6806344::ferroehr.local::1\",\"occ-anc-blood-pressure.v0.1.0/blood_pressure/systolic|magnitud"
+    },
+    {
+      "id": "read_back_content",
+      "result": "pass",
+      "expected": {
+        "uid": "01a29921-d0ed-7112-867e-9845b6806344::ferroehr.local::1",
+        "systolic": 118.0,
+        "diastolic": 76.0,
+        "composer": "OCC synthetic ANC pilot"
+      },
+      "observed": {
+        "status": 200,
+        "uid": "01a29921-d0ed-7112-867e-9845b6806344::ferroehr.local::1",
+        "systolic": 118.0,
+        "diastolic": 76.0,
+        "composer": "OCC synthetic ANC pilot"
+      },
+      "detail": ""
+    },
+    {
+      "id": "provenance_and_audit_present",
+      "result": "pass",
+      "expected": "the VERSION wrapper has time, system and contribution audit data",
+      "observed": {
+        "status": 200,
+        "audit": {
+          "version_type": "ORIGINAL_VERSION",
+          "version_uid": "01a29921-d0ed-7112-867e-9845b6806344::ferroehr.local::1",
+          "system_id": "ferroehr.local",
+          "time_committed": "2026-12-21T15:04:19.949274Z",
+          "change_type": "creation",
+          "committer_name": null,
+          "contribution_id": "01a29921-d0ed-7112-867e-98465f566344"
+        }
+      },
+      "detail": ""
+    },
+    {
+      "id": "correction_creates_new_version",
+      "result": "pass",
+      "expected": {
+        "status": "2xx",
+        "new_uid": "a different version 2 UID"
+      },
+      "observed": {
+        "status": 200,
+        "new_uid": "01a29921-d0ed-7112-867e-9845b6806344::ferroehr.local::2"
+      },
+      "detail": "{\"_type\":\"COMPOSITION\",\"name\":{\"_type\":\"DV_TEXT\",\"value\":\"occ-anc-blood-pressure.v0.1.0\"},\"archetype_node_id\":\"openEHR-EHR-COMPOSITION.encounter.v1\",\"uid\":{\"_type\":\"OBJECT_VERSION_ID\",\"value\":\"01a29921-d0ed-7112-867e-9845b6806344::ferroehr.local::2\"},\"archetype_details\":{\"_type\":\"ARCHETYPED\",\"archet"
+    },
+    {
+      "id": "prior_version_retrievable",
+      "result": "pass",
+      "expected": {
+        "status": 200,
+        "systolic": 118.0
+      },
+      "observed": {
+        "status": 200,
+        "systolic": 118.0
+      },
+      "detail": ""
+    },
+    {
+      "id": "corrected_version_retrievable",
+      "result": "pass",
+      "expected": {
+        "status": 200,
+        "systolic": 120.0
+      },
+      "observed": {
+        "status": 200,
+        "systolic": 120.0
+      },
+      "detail": ""
+    },
+    {
+      "id": "audit_retained_on_both_versions",
+      "result": "pass",
+      "expected": "audit metadata on both versions; the correction is recorded as a modification",
+      "observed": {
+        "version_1": {
+          "version_type": "ORIGINAL_VERSION",
+          "version_uid": "01a29921-d0ed-7112-867e-9845b6806344::ferroehr.local::1",
+          "system_id": "ferroehr.local",
+          "time_committed": "2026-12-21T15:04:19.949274Z",
+          "change_type": "creation",
+          "committer_name": null,
+          "contribution_id": "01a29921-d0ed-7112-867e-98465f566344"
+        },
+        "version_2": {
+          "version_type": "ORIGINAL_VERSION",
+          "version_uid": "01a29921-d0ed-7112-867e-9845b6806344::ferroehr.local::2",
+          "system_id": "ferroehr.local",
+          "time_committed": "2026-12-21T15:04:19.985314Z",
+          "change_type": "modification",
+          "committer_name": null,
+          "contribution_id": "01a29921-d113-7281-87fd-cb8136364793"
+        }
+      },
+      "detail": ""
+    }
+  ],
+  "limitations": [
+    "A bounded technical test only. It does not establish clinical safety, full OCC conformance, security, accessibility or production readiness.",
+    "The run is not independent verification unless a person or party independent of the software supplier reproduces it.",
+    "Only OCC-LHR-R001 is scoped here; the report does not assert every LHR requirement.",
+    "The fixture is synthetic and not patient data."
+  ],
+  "readiness": {
+    "status": 200,
+    "attempts": 1,
+    "waited_seconds": 0.1
+  },
+  "ehr_id": "01a29921-d0d7-73aa-aab3-8900e99a3728",
+  "version_1_uid": "01a29921-d0ed-7112-867e-9845b6806344::ferroehr.local::1",
+  "version_1_canonical_sha256": "9b45362d72137518cdfe094adb6018c817d034a36e09e206e7e0708faa39591f",
+  "version_2_uid": "01a29921-d0ed-7112-867e-9845b6806344::ferroehr.local::2",
+  "audit_excerpts": {
+    "version_1": {
+      "version_type": "ORIGINAL_VERSION",
+      "version_uid": "01a29921-d0ed-7112-867e-9845b6806344::ferroehr.local::1",
+      "system_id": "ferroehr.local",
+      "time_committed": "2026-12-21T15:04:19.949274Z",
+      "change_type": "creation",
+      "committer_name": null,
+      "contribution_id": "01a29921-d0ed-7112-867e-98465f566344"
+    },
+    "version_2": {
+      "version_type": "ORIGINAL_VERSION",
+      "version_uid": "01a29921-d0ed-7112-867e-9845b6806344::ferroehr.local::2",
+      "system_id": "ferroehr.local",
+      "time_committed": "2026-12-21T15:04:19.985314Z",
+      "change_type": "modification",
+      "committer_name": null,
+      "contribution_id": "01a29921-d113-7281-87fd-cb8136364793"
+    }
+  },
+  "finished_at": "2026-12-21T15:04:20.000175+00:00",
+  "passed": true
+}
