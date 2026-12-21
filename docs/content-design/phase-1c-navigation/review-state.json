@@ -87,5 +87,13 @@
     "decision_archive": "preservation-comparisons/phase-1c-navigation-cabolabs-final-2026-12-21.decisions.json",
     "status": "historical-only; bound to the CaboLabs baseline before the HAPI FHIR main update"
   },
-  "approval_scope_note": "The prior approvals are historical for earlier baselines. The HAPI-baseline comparison awaits a fresh digest-bound decision. No baseline was promoted by this work."
+  "approval_scope_note": "The prior approvals are historical for earlier baselines. The HAPI-baseline comparison awaits a fresh digest-bound decision. No baseline was promoted by this work.",
+  "ci_at_candidate_head": {
+    "head": "d93b087b9c28eab3e9ef813ab040947500e39195",
+    "pull_request_accessibility_tests": "success",
+    "pull_request_deploy_worker": "success",
+    "push_mcp_smoke_test": "failure at expected pending-decision preservation gate",
+    "pull_request_mcp_smoke_test": "failure at expected pending-decision preservation gate",
+    "evidence_tests": "314 total, 313 passed, 1 expected pending-review failure"
+  }
 }

@@ -199,10 +199,15 @@ evidence suite has **314 tests: 313 passed, 0 skipped, 1 expected
 pending-review failure**; the prior approvals do not clear the preservation
 gate for the HAPI-baseline observation and comparison.
 
+At the conflict-resolved HAPI head `d93b087b`, the pull-request Accessibility
+tests and Deploy Worker workflows pass. The push and pull-request MCP smoke-test
+workflows stop only at `test_no_unreviewed_content_changes` after **314 tests**,
+because the fresh decision for the HAPI-baseline comparison is not yet
+recorded. The later MCP, search and planner steps therefore remain skipped.
+GitHub reports the PR mergeable but its checks `UNSTABLE` for that reason.
+
 Before the HAPI main update, the approved CaboLabs head `6812d51d` passed all
-push and pull-request workflows. The HAPI-baseline candidate now awaits its
-fresh digest-bound decision; CI results for this head are recorded after the
-review update.
+push and pull-request workflows.
 
 ## Manual review and limits
 

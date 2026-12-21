@@ -126,9 +126,15 @@ After merging HAPI main, the evidence suite has one failure: the preservation
 gate correctly does not apply the earlier decisions to the HAPI-baseline
 comparison. All other 313 tests pass. A fresh digest-bound decision is required.
 
+At the conflict-resolved HAPI head `d93b087b`, the pull-request Accessibility
+tests and Deploy Worker workflows pass. The push and pull-request MCP smoke-test
+workflows stop only at `test_no_unreviewed_content_changes` after **314 tests**,
+because the fresh decision for the HAPI-baseline comparison is not yet
+recorded. The later MCP, search and planner steps therefore remain skipped.
+GitHub reports the PR mergeable but its checks `UNSTABLE` for that reason.
+
 Before the HAPI main update, the approved CaboLabs head `6812d51d` passed all
-push and pull-request workflows. The HAPI-baseline candidate awaits a fresh
-decision; current-head CI results are recorded after the review update.
+push and pull-request workflows.
 
 ## Outstanding
 
