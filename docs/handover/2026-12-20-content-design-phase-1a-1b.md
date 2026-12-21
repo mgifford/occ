@@ -13,13 +13,18 @@ PR: [#168](https://github.com/mgifford/occ/pull/168), draft.
 - Home page: new H1 **Better connected care. More choice for everyone.**, retained
   **Care first. Choice always.** statement, one consolidated plain-language
   purpose paragraph before the actions, primary action to
-  `adoption.html#starting-points`, secondary action to `journeys.html` and a
+  `adoption.html#adoption-entry`, secondary action to `journeys.html` and a
   text link to `architecture.html`.
 - Home page: new `#lifelong-information`, `#institutional-starting-points`,
   `#what-institutions-can-work-towards`, `#open-source-limits` and
   `#responsible-ai` sections. They link to existing detail, qualify outcomes and
   name the limits of open source and AI. The architecture diagram is after the
   introduction and primary action.
+- Primary-action assessment: the home primary action now lands on
+  `adoption.html#adoption-entry` so newcomers see the plain-language purpose,
+  terminology orientation and visible four-step pathway link. Both
+  `#adoption-entry` and `#starting-points` remain, and other home links still
+  reach `#starting-points`.
 - Adoption page: new H1 **Modernize one useful service at a time.** with the
   retained "Start small. Keep your options open." sentiment and a plain-language
   lede. The old EHR/openEHR lede moved into the intro.
@@ -48,11 +53,11 @@ Starting main `3bfa8a8` had baseline
 `occ-preservation-2026-12-20-main-166` and observation
 `715c73e855fd23b134b350173bcd048d500a731138fade1dc22ed60a803c4937`.
 The final observation is
-`719aefdf7d12ea95d0c080b9a6cc4efb6564264d45c74855f932f63dc5a73beb`;
+`0777a7324d396c7dc8555ff8f1de2e7b6df118feaf45f1e0ab94529cc1b35dff`;
 the comparison digest is
-`0d698741544a7923805a1fe7517a6915e87a6154e943a9e7a5b190c733a9ac16`.
+`0ef0a9571907fb197c07baee9999c745f4673f43f5ec3c442729003e2f9f2477`.
 
-The comparison is 233 additions, 21 modifications, 10 removals and 0 relocations.
+The comparison is 234 additions, 21 modifications, 10 removals and 0 relocations.
 The ten removals are page-link label changes and first-use glossary links moved
 to their new first occurrence; there are no removed anchors or prose blocks.
 The [content change register](../content-design/phase-1a-1b/content-change-register.md)
@@ -84,6 +89,8 @@ not promote the baseline in this change.
 | `node tests/knowledge/transition_planner_test.mjs` | 8 example patterns, 24 rules; output matches the published plan. |
 | `node tests/mcp/parity_test.mjs` | 22 tools, 20 resources, 56 tool calls, 8 check groups; local/Worker parity. |
 | `node workers/occ-mcp/test.mjs` | Passed; 22 tools and technical/search/related/API checks. |
+| `node tools/mcp_card.mjs --check` | Passed; discovery card matches the tool contract. |
+| `node tests/agent/shim_test.mjs` | Passed; 8 tools, 3 known-bad arguments handled as documented. |
 | `BASE_URL=http://127.0.0.1:8347 node tests/a11y.mjs` | 31 pages, 0 failures; axe-core 4.14.1 0 violations; reflow, skip, focus and site-search checks. Automated only. |
 | `BASE_URL=http://127.0.0.1:8347 node tests/usability.mjs` | 30 page/viewport measurements; 0 page errors; 0 horizontal overflow. Before/after values in the usability report. |
 | `BASE_URL=http://127.0.0.1:8347 node tests/phase1_search_eval.mjs` | 12 ordinary-language queries recorded; 11 expected pages in top eight, 1 miss recorded. |
@@ -92,6 +99,12 @@ Port 8137 was already in use by an older local process; the worktree server used
 port 8347. The before and after runs used the same browser, viewport set and
 script. This computer has no physical mobile browser, screen reader, forced-colors
 or zoom user test.
+
+The two GitHub Actions test jobs stop at the expected evidence-gate failure, so
+the later MCP Worker, discovery-card, parity, knowledge search, planner,
+discovery, evaluation and shim steps are skipped in CI until a maintainer
+decision clears the gate. All of those local equivalents passed; no skipped CI
+step is counted as a pass.
 
 The first GitHub Actions accessibility run found 8 px of horizontal overflow at
 320 px on adoption in the new nested step list under the runner's font metrics.
@@ -107,7 +120,11 @@ assertion (it required an unapproved comparison and pinned the baseline). New
 isolated workflow tests cover pending review, valid acceptance, invalid and
 stale decisions, the current comparison's acceptability without writing an
 approval, and explicit baseline promotion. The real gate still requires the
-maintainer's actual decision.
+maintainer's actual decision. The review-state digest check now reads the
+immutable archived snapshot
+[`phase-1a-1b-review-2026-12-20.json`](../content-design/preservation-comparisons/phase-1a-1b-review-2026-12-20.json),
+not the evolving live comparison, so later legitimate approval or promotion
+cannot turn this historical record into a test failure.
 
 ## Review and open questions
 

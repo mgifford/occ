@@ -85,14 +85,18 @@ class ReviewWorkflowTests(unittest.TestCase):
         }
         self.assertFalse(cp.review_gate(comparison, [decision])["review_required"])
 
-    def test_review_state_hashes_match_the_machine_artifacts(self):
-        comparison = json.loads((CONTENT_DIR / "preservation-comparison.json").read_text())
+    def test_review_state_hashes_match_the_immutable_review_snapshot(self):
         state = json.loads(
             (CONTENT_DIR / "phase-1a-1b" / "review-state.json").read_text()
         )
-        self.assertEqual(state["baseline_id"], comparison["baseline_id"])
-        self.assertEqual(state["observation_sha256"], comparison["observation_sha256"])
-        self.assertEqual(state["comparison_sha256"], cp._sha256_object(comparison))
+        snapshot = json.loads((CONTENT_DIR / state["comparison_snapshot"]).read_text())
+        self.assertEqual(state["baseline_id"], snapshot["baseline_id"])
+        self.assertEqual(state["observation_sha256"], snapshot["observation_sha256"])
+        self.assertEqual(state["comparison_sha256"], cp._sha256_object(snapshot))
+        self.assertEqual(state["comparison_summary"], {
+            key: snapshot["summary"][key]
+            for key in ("added", "modified", "removed", "relocated", "requires_review")
+        })
 
     def test_explicit_baseline_promotion_is_a_separate_validated_operation(self):
         with tempfile.TemporaryDirectory() as temporary:

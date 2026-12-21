@@ -75,6 +75,11 @@ not replace the long existing guidance.
 - At 1366 × 768 the home primary action moved 274 px higher; its whole 50 px
   button now fits in the initial viewport (678–728 of 768). At 390 × 844 it
   moved 290 px higher and the whole button fits (789–839 of 844).
+- After the landing assessment, the home primary action's `href` is
+  `adoption.html#adoption-entry`; `#starting-points` remains in place and is
+  still linked from the home institutional context. The entry target itself
+  begins at 647 px (0.84 viewports) on desktop and its four-step pathway link
+  is visible another 379 px down.
 - At 320 × 800 the home primary action moved from 1223 px to 902 px but its
   bottom is 973 px, beyond the 800 px viewport. The unchanged 379 px header is
   the main constraint. The same mobile header remains 45–47% of the initial

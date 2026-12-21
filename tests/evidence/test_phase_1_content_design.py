@@ -30,7 +30,7 @@ class PhaseOneContentDesignTests(unittest.TestCase):
         self.assertIn("<title>Better connected care. More choice for everyone. | Open Care Commons</title>", self.index)
         self.assertIn('<p class="eyebrow">Care first. Choice always.</p>', self.index)
         self.assertIn("Find your institution&#x27;s starting point", self.index)
-        self.assertIn('class="btn" href="adoption.html#starting-points"', self.index)
+        self.assertIn('class="btn" href="adoption.html#adoption-entry"', self.index)
         self.assertIn('class="btn secondary" href="journeys.html"', self.index)
         self.assertIn('<p class="hero-secondary-link"><a href="architecture.html">Explore the technical architecture</a></p>', self.index)
         intro = (
@@ -39,7 +39,12 @@ class PhaseOneContentDesignTests(unittest.TestCase):
             "preserving the health information patients depend on throughout their lives."
         )
         self.assertIn(intro, self.index)
-        self.assertLess(self.index.index(intro), self.index.index('class="btn" href="adoption.html#starting-points"'))
+        self.assertLess(self.index.index(intro), self.index.index('class="btn" href="adoption.html#adoption-entry"'))
+        self.assertIn('href="adoption.html#starting-points"', self.index)
+        self.assertEqual(
+            self.observation["fragment_targets_by_page"]["adoption.html"].count("adoption-entry"),
+            1,
+        )
 
     def test_home_order_puts_purpose_behind_the_headline_before_old_detail(self):
         second = self.sections["index.html#__section-1"]
@@ -165,7 +170,7 @@ class PhaseOneContentDesignTests(unittest.TestCase):
     def test_every_named_public_anchor_still_exists(self):
         required = {
             "index.html": "your-care-should-not-fragment-because-the-software-does who-reference-architecture four-freedoms-one-goal what-makes-care-feel-fragmented four-questions-this-project-tries-to-answer a-different-kind-of-health-infrastructure start explore-the-proposed-ecosystem six-commitments use-this-with-an-ai-agent built-on-existing-foundations help-shape-the-next-iteration".split(),
-            "adoption.html": "terminology-adoption-pathways five-programme-pathways starting-points transition transition-principles strangler-fig-overview data-first pattern-library migration-readiness authorization-readiness migration-assets dhcf organize-before-selecting-software modular-acquisition-packages migration-procurement authorization-procurement an-incremental-implementation-playbook".split(),
+            "adoption.html": "adoption-entry starting-points terminology-adoption-pathways five-programme-pathways transition transition-principles strangler-fig-overview data-first pattern-library migration-readiness authorization-readiness migration-assets dhcf organize-before-selecting-software modular-acquisition-packages migration-procurement authorization-procurement an-incremental-implementation-playbook".split(),
         }
         for page, anchors in required.items():
             targets = self.observation["fragment_targets_by_page"][page]

@@ -16,7 +16,7 @@ promotion is part of this change.
 
 The home page now opens with **Better connected care. More choice for everyone.**,
 plain-language purpose text, the primary action to
-[`adoption.html#starting-points`](../../../adoption.html#starting-points), a
+[`adoption.html#adoption-entry`](../../../adoption.html#adoption-entry), a
 secondary journey link and a visible architecture text link. The technical
 diagram that used to fill the hero remains in place **after** that introduction
 and action.
@@ -41,9 +41,9 @@ The existing technical guidance is retained below.
 | Starting commit | `3bfa8a8f9ff00d8e477b3d8496b5de263a4cba35` |
 | Active baseline (unchanged) | `occ-preservation-2026-12-20-main-166` |
 | Baseline observation digest | `715c73e855fd23b134b350173bcd048d500a731138fade1dc22ed60a803c4937` |
-| Final observation digest | `719aefdf7d12ea95d0c080b9a6cc4efb6564264d45c74855f932f63dc5a73beb` |
-| Final comparison digest | `0d698741544a7923805a1fe7517a6915e87a6154e943a9e7a5b190c733a9ac16` |
-| Final comparison | 233 added, 21 modified, 10 removed, 0 relocated; **31 require review** |
+| Final observation digest | `0777a7324d396c7dc8555ff8f1de2e7b6df118feaf45f1e0ab94529cc1b35dff` |
+| Final comparison digest | `0ef0a9571907fb197c07baee9999c745f4673f43f5ec3c442729003e2f9f2477` |
+| Final comparison | 234 added, 21 modified, 10 removed, 0 relocated; **31 require review** |
 
 The baseline file and its approval history were not edited. No decision was
 added to `preservation-review-decisions.json`, and no baseline approval was
@@ -54,7 +54,10 @@ not a successful gate and not something to bypass. The workflow tests no longer
 pin the active baseline or require the live comparison to stay unapproved:
 isolated fixtures exercise pending review, a valid decision, invalid/stale
 decisions, promotion and a legitimately accepted current comparison. A real
-maintainer decision can therefore clear the gate without editing a test.
+maintainer decision can therefore clear the gate without editing a test. The
+review-state digest check reads the archived
+[Phase 1 comparison snapshot](../preservation-comparisons/phase-1a-1b-review-2026-12-20.json),
+not the evolving live comparison.
 
 The removed items are all `page-link` entries: two old hero link labels were
 replaced by the approved calls to action, and eight glossary links moved to the
@@ -75,7 +78,7 @@ review.
   be able to..." qualification is retained in the
   `#lifelong-information` section. The primary and secondary actions are now
   **Find your institution's starting point**
-  → `adoption.html#starting-points` and **Explore what better care could look
+  → `adoption.html#adoption-entry` and **Explore what better care could look
   like** → `journeys.html`; a text link goes to `architecture.html`.
 - Added, in the reviewed order: `#lifelong-information`,
   `#institutional-starting-points`, `#what-institutions-can-work-towards`,
@@ -91,6 +94,17 @@ review.
   Open source is presented with its limits; AI is connected to structured,
   meaningful, accurate, accessible information and independent evaluation. The
   public MCP knowledge API is explicitly not a source of patient records.
+
+### Primary-action landing assessment
+
+The primary action previously jumped straight to `#starting-points`; the new
+`#adoption-entry` was above it and most newcomers would never see it. The home
+primary action now targets `adoption.html#adoption-entry`. That landing starts
+with the plain-language purpose, the short terminology orientation and a
+visible **Follow the four-step pathway** action before the existing three
+starting points. Both `#adoption-entry` and `#starting-points` remain, and the
+home institutional card and "See three practical starting points" link still
+reach `#starting-points` directly. No anchor was removed or renamed.
 
 ## Phase 1B: adoption route
 
@@ -175,7 +189,14 @@ checks pass.
 - `tests/usability.mjs`: 30 page/viewport measurements, no page errors, zero
   horizontal overflow.
 - Knowledge search/discovery/evaluation/transition-planner and MCP parity/Worker
-  checks: passed (the post-change command results are recorded in the handover).
+  checks: passed locally (the post-change command results are recorded in the
+  handover). `node tools/mcp_card.mjs --check` and
+  `node tests/agent/shim_test.mjs` also passed.
+- **CI sequencing:** both GitHub Actions test jobs stop at the expected evidence
+  gate, so their later MCP Worker, discovery-card, parity, knowledge
+  search/transition/discovery/evaluation and shim steps are skipped until a
+  maintainer decision clears the gate. Their local equivalents all passed; this
+  is separately stated so a skipped CI step is not counted as a pass.
 
 ## Files and review material
 
@@ -187,6 +208,7 @@ checks pass.
 - [Before measurements](usability-before.json) and [after measurements](usability-after.json)
 - [Before screenshots](screenshots/before/) and [after screenshots](screenshots/after/)
 - [Preservation comparison](../../../docs/content-design/preservation-comparison.md)
+- [Immutable Phase 1A/1B comparison snapshot](../preservation-comparisons/phase-1a-1b-review-2026-12-20.md)
 - [Handover](../../handover/2026-12-20-content-design-phase-1a-1b.md)
 
 ## Open questions for the next iteration

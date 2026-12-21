@@ -71,6 +71,12 @@
     {
       "category": "fragment-reference",
       "change": "added",
+      "key": "reference:index.html -> adoption.html#adoption-entry",
+      "requires_review": false
+    },
+    {
+      "category": "fragment-reference",
+      "change": "added",
       "key": "reference:index.html -> adoption.html#modular-acquisition-packages",
       "requires_review": false
     },
@@ -2115,10 +2121,10 @@
       "requires_review": false
     },
     {
-      "after": "adoption.html#starting-points",
+      "after": "adoption.html#adoption-entry",
       "category": "page-link",
       "change": "added",
-      "key": "index.html::__section-1::1: Find your institution's starting point -> adoption.html#starting-points",
+      "key": "index.html::__section-1::1: Find your institution's starting point -> adoption.html#adoption-entry",
       "requires_review": false
     },
     {
@@ -2306,7 +2312,7 @@
   ],
   "generated_by": "tools/content_preservation.py",
   "kind": "content-preservation-comparison",
-  "observation_sha256": "719aefdf7d12ea95d0c080b9a6cc4efb6564264d45c74855f932f63dc5a73beb",
+  "observation_sha256": "0777a7324d396c7dc8555ff8f1de2e7b6df118feaf45f1e0ab94529cc1b35dff",
   "requires_review": [
     {
       "after": "WHO DPI-H alignment: Compare World Health Organization (WHO)/International Telecommunication Union (ITU) Digital Public Infrastructure for Health (DPI-H) goals and components with ",
@@ -2663,13 +2669,13 @@
   ],
   "schema_version": "2.0",
   "summary": {
-    "added": 233,
+    "added": 234,
     "by_category": {
       "anchor": {
         "added": 19
       },
       "fragment-reference": {
-        "added": 41
+        "added": 42
       },
       "linked-resource": {
         "added": 2,

@@ -9,9 +9,10 @@ pages; the clarity judgments are provisional.
 ## Hospital technology or clinical leader
 
 **Click path:** Home → primary action "Find your institution's starting point" →
-`adoption.html#starting-points` → "Extend your existing EHR" card and its
-"Before clinical use" line → `#first-step-pathway` → "Incremental implementation
-playbook".
+`adoption.html#adoption-entry` (plain-language orientation and a visible
+four-step pathway link) → `#first-step-pathway` → "Incremental implementation
+playbook" (or, for the three starting points, `#starting-points` → "Extend your
+existing EHR" card and its "Before clinical use" line).
 
 - **What is OCC trying to achieve?** The home headline and first paragraph name
   continuity, clinical knowledge, modernization and control of technology before

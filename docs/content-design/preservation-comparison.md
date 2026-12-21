@@ -1,7 +1,7 @@
 # Preservation comparison
 
 - Baseline: `occ-preservation-2026-12-20-main-166`
-- Observation: `719aefdf7d12ea95d0c080b9a6cc4efb6564264d45c74855f932f63dc5a73beb`
+- Observation: `0777a7324d396c7dc8555ff8f1de2e7b6df118feaf45f1e0ab94529cc1b35dff`
 - Baseline observation digest: `715c73e855fd23b134b350173bcd048d500a731138fade1dc22ed60a803c4937`
 
 This is a change report for review, not an automatic statement that the
@@ -10,7 +10,7 @@ review decision; additions do not.
 
 | Change | Count |
 | --- | ---: |
-| Added | 233 |
+| Added | 234 |
 | Removed | 10 |
 | Modified | 21 |
 | Relocated | 0 |
@@ -21,7 +21,7 @@ review decision; additions do not.
 | Category | Added | Removed | Modified | Relocated |
 | --- | ---: | ---: | ---: | ---: |
 | anchor | 19 | 0 | 0 | 0 |
-| fragment-reference | 41 | 0 | 0 | 0 |
+| fragment-reference | 42 | 0 | 0 | 0 |
 | linked-resource | 2 | 0 | 2 | 0 |
 | page-link | 67 | 10 | 0 | 0 |
 | prose | 95 | 0 | 19 | 0 |
@@ -40,6 +40,7 @@ review decision; additions do not.
 - **added / fragment-reference** — `reference:adoption.html -> assurance.html#migration-assurance`.
 - **added / fragment-reference** — `reference:adoption.html -> research.html#paper-OCC-WP-05`.
 - **added / fragment-reference** — `reference:adoption.html -> software.html#open-software-catalogue`.
+- **added / fragment-reference** — `reference:index.html -> adoption.html#adoption-entry`.
 - **added / fragment-reference** — `reference:index.html -> adoption.html#modular-acquisition-packages`.
 - **added / fragment-reference** — `reference:index.html -> adoption.html#starting-points`.
 - **added / fragment-reference** — `reference:index.html -> architecture.html#authorization-model`.
@@ -266,7 +267,7 @@ review decision; additions do not.
 - **added / page-link** — `adoption.html::what-to-investigate-first::2: modular acquisition packages -> #modular-acquisition-packages`. After: #modular-acquisition-packages
 - **added / page-link** — `index.html::__section-1::1: Explore the technical architecture -> architecture.html`. After: architecture.html
 - **added / page-link** — `index.html::__section-1::1: Explore what better care could look like -> journeys.html`. After: journeys.html
-- **added / page-link** — `index.html::__section-1::1: Find your institution's starting point -> adoption.html#starting-points`. After: adoption.html#starting-points
+- **added / page-link** — `index.html::__section-1::1: Find your institution's starting point -> adoption.html#adoption-entry`. After: adoption.html#adoption-entry
 - **added / page-link** — `index.html::institutional-starting-points::1: Explore the patient journeys -> journeys.html`. After: journeys.html
 - **added / page-link** — `index.html::institutional-starting-points::1: Health ministries and public healthcare networks -> adoption.html#modular-acquisition-packages`. After: adoption.html#modular-acquisition-packages
 - **added / page-link** — `index.html::institutional-starting-points::1: Hospitals and clinics -> adoption.html#starting-points`. After: adoption.html#starting-points

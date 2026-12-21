@@ -2,12 +2,12 @@
 
 Status: **pending maintainer review**, 2026-12-20. Baseline:
 `occ-preservation-2026-12-20-main-166`. Observed state:
-`719aefdf7d12ea95d0c080b9a6cc4efb6564264d45c74855f932f63dc5a73beb`.
+`0777a7324d396c7dc8555ff8f1de2e7b6df118feaf45f1e0ab94529cc1b35dff`.
 The full block-level comparison is
 [`preservation-comparison.md`](../preservation-comparison.md); the machine
 records are [`preservation-comparison.json`](../preservation-comparison.json).
 
-The comparison reports **233 additions, 21 modifications, 10 removals and 0
+The comparison reports **234 additions, 21 modifications, 10 removals and 0
 relocations; 31 entries require review**. The gate is intentionally unresolved
 at this revision:
 this PR adds no review decision and does not change the baseline.
@@ -22,7 +22,7 @@ occurrence counts are unchanged.
 
 | ID | Original page and anchor | Original excerpt / fingerprint | Change type | Updated page and anchor | Explanation | All substantive information retained? | Qualification or citation changed? | Needs human review? |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| H-01 | `index.html#__section-1` | eyebrow `0bd3cc3029b3`; H1 `d9c532a7012c`; paragraphs `f135db7e593f`, `0c806ca1ceea`; CTA labels `327bb918da13`, `ad03a9a23e37` | editorial revision | `index.html#__section-1` | Approved headline, one consolidated purpose paragraph before the actions, and the revised CTA labels. "Care first. Choice always." remains the eyebrow and brand. WHO/ITU and openEHR context remains in its existing sections; the old "Healthcare organizations..." qualification moved to H-02. | Yes — moved/context material retained, no WHO citation removed | No | Yes |
+| H-01 | `index.html#__section-1` | eyebrow `0bd3cc3029b3`; H1 `d9c532a7012c`; paragraphs `f135db7e593f`, `0c806ca1ceea`; CTA labels `327bb918da13`, `ad03a9a23e37` | editorial revision | `index.html#__section-1` | Approved headline, one consolidated purpose paragraph before the actions, and the revised CTA labels. The primary action now targets `adoption.html#adoption-entry`; `#starting-points` remains and is still linked from the institutional context and another home link. "Care first. Choice always." remains the eyebrow and brand. WHO/ITU and openEHR context remains in its existing sections; the old "Healthcare organizations..." qualification moved to H-02. | Yes — moved/context material retained, no WHO citation removed | No | Yes |
 | H-02 | not present | new section, no prior fingerprint | addition | `index.html#lifelong-information` | States the lifelong-information principle, retains the previous "Healthcare organizations should be able to..." qualification, and says federation does not imply open access or one central database. | New explanatory summary; underlying detail retained | No | Yes |
 | H-03 | not present | new section | addition | `index.html#institutional-starting-points` | Four institutional contexts, each linking to existing material. The Indigenous context states distinct rights and no implied consultation/endorsement. | New explanatory summary; no separate architecture page | No | Yes |
 | H-04 | not present | new section | addition | `index.html#what-institutions-can-work-towards` | Six objectives link to existing continuity, interoperability, sovereignty, assurance, AI and accessibility material. Labeled objectives, not guarantees. | New explanatory summary; existing six commitments retained | No | Yes |
@@ -48,7 +48,7 @@ entry). They are implementation output, not editorial claims.
 
 ## Additions and structural notes
 
-The comparison counts 95 added prose blocks, 67 added page links, 41 added
+The comparison counts 95 added prose blocks, 67 added page links, 42 added
 fragment references, 19 added anchor targets and nine added sections. The nine
 new section anchors are:
 
@@ -73,8 +73,8 @@ qualification or source citation was removed.
 
 The maintainer needs to accept the exact comparison and review the wording in
 this register. Record any accepted wording in a decision bound to observation
-digest `719aefdf7d12ea95d0c080b9a6cc4efb6564264d45c74855f932f63dc5a73beb`
+digest `0777a7324d396c7dc8555ff8f1de2e7b6df118feaf45f1e0ab94529cc1b35dff`
 and comparison digest
-`0d698741544a7923805a1fe7517a6915e87a6154e943a9e7a5b190c733a9ac16`.
+`0ef0a9571907fb197c07baee9999c745f4673f43f5ec3c442729003e2f9f2477`.
 Do **not** promote the baseline. If wording changes, regenerate and review a new
 observation; the old decision will not cover it.
