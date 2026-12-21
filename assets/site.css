@@ -562,5 +562,6 @@ html { scroll-padding-block-start: 1.5rem; }
 }
 
 /* Keep enlarged text and the WCAG text-spacing override inside the reading
-   column. This changes wrapping only; no type size or content is reduced. */
-h1, h2, h3, h4, h5, h6, p, li, dt, dd, strong, a, button, summary { overflow-wrap: anywhere; }
+   column on every platform font. This changes wrapping only; no type size or
+   content is reduced. */
+body { overflow-wrap: anywhere; }

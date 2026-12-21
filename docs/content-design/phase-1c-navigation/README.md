@@ -132,8 +132,8 @@ The active approved baseline is still
 
 The new comparison is:
 
-- observation `32a05caf1cd3499eebb61bc7da7a26a3e4a5f32e607ed3737f6eb88caa98d454`
-- comparison `46cedd58e776fcc2dbb6db3ce1498605ad06198ddbdb8b1e3c508a7c67911dad`
+- observation `1845a073a62b709be6c3b4d810ff0ab73d766dccccc3b965c52d7e58bedb384d`
+- comparison `0323fb8b75d863bdf408d52d3b12a57e5769bfe869c406bc68710a119b459593`
 - **157 added entries, 1 modified entry, 0 removed, 0 relocated; 1 requires
   review**
 
@@ -144,7 +144,12 @@ anchor targets: the menu list and four group lists. Those are 155 additive
 review item is `assets/site.css` (the new navigation rules, the compact header
 overrides, and wrapping for enlarged text). The previous unresolved snapshot
 `b4320cf4…` and `9ebd3a4c…` is retained as the initial-draft record; it was
-never an approval and is not the current review candidate.
+never an approval and is not the current review candidate. A first refined
+attempt (`32a05caf…`, `46cedd58…`) was also superseded after CI exposed a
+GitHub Actions Linux font-width overflow at 320 px in the combined text-stress
+state. That attempt's observation and comparison remain archived; the
+body-inherited wrapping rule fixed the finding and produced the candidate
+digests above.
 There are no changed page links, prose blocks, tables, records, qualifications,
 citations, APIs, MCP resources or canonical URLs. The shared navigation sits
 outside `<main>` and therefore is not part of indexed main content.
@@ -156,9 +161,9 @@ tests. Pagefind's source manifest was regenerated, but page content and hashes
 used for search are unchanged.
 
 The exact artifacts are under
-[`preservation-comparisons/phase-1c-navigation-refined-2026-12-21.observation.json`](../preservation-comparisons/phase-1c-navigation-refined-2026-12-21.observation.json),
-[`.json`](../preservation-comparisons/phase-1c-navigation-refined-2026-12-21.json) and
-[`.md`](../preservation-comparisons/phase-1c-navigation-refined-2026-12-21.md), with
+[`preservation-comparisons/phase-1c-navigation-refined-final-2026-12-21.observation.json`](../preservation-comparisons/phase-1c-navigation-refined-final-2026-12-21.observation.json),
+[`.json`](../preservation-comparisons/phase-1c-navigation-refined-final-2026-12-21.json) and
+[`.md`](../preservation-comparisons/phase-1c-navigation-refined-final-2026-12-21.md), with
 [`review-state.json`](review-state.json). The change register is
 [`change-register.md`](change-register.md). **No decision has been recorded and
 no baseline has been promoted.**

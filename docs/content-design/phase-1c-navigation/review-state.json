@@ -4,8 +4,8 @@
   "status": "pending-maintainer-review",
   "baseline_id": "occ-preservation-2026-12-20-main-168",
   "baseline_observation_sha256": "b8f95c0461903d15460ea93f0299623329a6f1d2fc8386f1c50ca97b05f14ef4",
-  "observation_sha256": "32a05caf1cd3499eebb61bc7da7a26a3e4a5f32e607ed3737f6eb88caa98d454",
-  "comparison_sha256": "46cedd58e776fcc2dbb6db3ce1498605ad06198ddbdb8b1e3c508a7c67911dad",
+  "observation_sha256": "1845a073a62b709be6c3b4d810ff0ab73d766dccccc3b965c52d7e58bedb384d",
+  "comparison_sha256": "0323fb8b75d863bdf408d52d3b12a57e5769bfe869c406bc68710a119b459593",
   "comparison_summary": {
     "added": 157,
     "modified": 1,
@@ -13,8 +13,8 @@
     "relocated": 0,
     "requires_review": 1
   },
-  "comparison_snapshot": "preservation-comparisons/phase-1c-navigation-refined-2026-12-21.json",
-  "observation_snapshot": "preservation-comparisons/phase-1c-navigation-refined-2026-12-21.observation.json",
+  "comparison_snapshot": "preservation-comparisons/phase-1c-navigation-refined-final-2026-12-21.json",
+  "observation_snapshot": "preservation-comparisons/phase-1c-navigation-refined-final-2026-12-21.observation.json",
   "supersedes": {
     "observation_sha256": "b4320cf458f28dd70897ef4c4ece0e7b34b1426b5dece19f31b52d6c796868b2",
     "comparison_sha256": "9ebd3a4c28085773ef9734c5cd8163ab6c1fe95d1725bbcd0b0c9f84bf7bf28b",
@@ -49,5 +49,12 @@
     "change-register.md"
   ],
   "publish_base_path_checked": "/occ/",
-  "not_approved_notes": "Draft only. No decision or baseline promotion is recorded."
+  "not_approved_notes": "Draft only. No decision or baseline promotion is recorded.",
+  "supersedes_refined_attempt": {
+    "observation_sha256": "32a05caf1cd3499eebb61bc7da7a26a3e4a5f32e607ed3737f6eb88caa98d454",
+    "comparison_sha256": "46cedd58e776fcc2dbb6db3ce1498605ad06198ddbdb8b1e3c508a7c67911dad",
+    "comparison_snapshot": "preservation-comparisons/phase-1c-navigation-refined-2026-12-21.json",
+    "status": "superseded-after-ci-text-metric-check",
+    "reason": "GitHub Actions Linux font metrics produced 19px document overflow at 320px with combined text spacing and 200% root text; fixed by making text wrapping inherit from body."
+  }
 }

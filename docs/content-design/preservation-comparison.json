@@ -945,7 +945,7 @@
       "requires_review": false
     },
     {
-      "after_sha256": "9aad2824d47d6d5a89822ea6c307af8ec895a1ef18a12576a1794df34abedb6b",
+      "after_sha256": "cec3c9b28ccc3ac27440e0e621fb3ca20c9e8420e36889b114eb2d0df3d52e95",
       "before_sha256": "80540041ba47237eb2e2db3f4c5b2d22282989cce19449b9f5208cf24b394ccf",
       "category": "linked-resource",
       "change": "modified",
@@ -955,10 +955,10 @@
   ],
   "generated_by": "tools/content_preservation.py",
   "kind": "content-preservation-comparison",
-  "observation_sha256": "32a05caf1cd3499eebb61bc7da7a26a3e4a5f32e607ed3737f6eb88caa98d454",
+  "observation_sha256": "1845a073a62b709be6c3b4d810ff0ab73d766dccccc3b965c52d7e58bedb384d",
   "requires_review": [
     {
-      "after_sha256": "9aad2824d47d6d5a89822ea6c307af8ec895a1ef18a12576a1794df34abedb6b",
+      "after_sha256": "cec3c9b28ccc3ac27440e0e621fb3ca20c9e8420e36889b114eb2d0df3d52e95",
       "before_sha256": "80540041ba47237eb2e2db3f4c5b2d22282989cce19449b9f5208cf24b394ccf",
       "category": "linked-resource",
       "change": "modified",

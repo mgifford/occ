@@ -5,16 +5,22 @@ Date: 2026-12-21. Status: **pending maintainer review; not an approval**.
 ## Review state
 
 - Active approved baseline: `occ-preservation-2026-12-20-main-168`
-- Review-candidate observation: `32a05caf1cd3499eebb61bc7da7a26a3e4a5f32e607ed3737f6eb88caa98d454`
-- Review-candidate comparison: `46cedd58e776fcc2dbb6db3ce1498605ad06198ddbdb8b1e3c508a7c67911dad`
+- Review-candidate observation: `1845a073a62b709be6c3b4d810ff0ab73d766dccccc3b965c52d7e58bedb384d`
+- Review-candidate comparison: `0323fb8b75d863bdf408d52d3b12a57e5769bfe869c406bc68710a119b459593`
 - Summary: **157 added, 1 modified, 0 removed, 0 relocated; 1 requires review**
 - Immutable observation/comparison:
-  [`phase-1c-navigation-refined-2026-12-21.observation.json`](../preservation-comparisons/phase-1c-navigation-refined-2026-12-21.observation.json),
-  [`.json`](../preservation-comparisons/phase-1c-navigation-refined-2026-12-21.json) and
-  [`.md`](../preservation-comparisons/phase-1c-navigation-refined-2026-12-21.md)
+  [`phase-1c-navigation-refined-final-2026-12-21.observation.json`](../preservation-comparisons/phase-1c-navigation-refined-final-2026-12-21.observation.json),
+  [`.json`](../preservation-comparisons/phase-1c-navigation-refined-final-2026-12-21.json) and
+  [`.md`](../preservation-comparisons/phase-1c-navigation-refined-final-2026-12-21.md)
 - The initial-draft snapshots (`b4320cf4…`, `9ebd3a4c…`) remain archived
   under `phase-1c-navigation-2026-12-21.*`; they are superseded as review
   candidates, were never approved and never changed the baseline.
+- The first refined attempt (`32a05caf…`, `46cedd58…`) is superseded by this
+  CI-fixed snapshot. GitHub Actions found a 19 px document overflow at 320 px
+  with both text spacing and 200% root text on Linux font metrics. Wrapping now
+  inherits from `body`, and the local plus CI checks are repeated. The earlier
+  snapshot remains archived as `phase-1c-navigation-refined-2026-12-21.*` and
+  was never approved.
 - Decision file: no Phase 1C decision is recorded. The baseline was not promoted.
 
 ## Intentional changes

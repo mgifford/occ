@@ -1,7 +1,7 @@
 # Preservation comparison
 
 - Baseline: `occ-preservation-2026-12-20-main-168`
-- Observation: `32a05caf1cd3499eebb61bc7da7a26a3e4a5f32e607ed3737f6eb88caa98d454`
+- Observation: `1845a073a62b709be6c3b4d810ff0ab73d766dccccc3b965c52d7e58bedb384d`
 - Baseline observation digest: `b8f95c0461903d15460ea93f0299623329a6f1d2fc8386f1c50ca97b05f14ef4`
 
 This is a change report for review, not an automatic statement that the

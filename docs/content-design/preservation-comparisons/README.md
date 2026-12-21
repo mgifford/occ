@@ -31,12 +31,17 @@ disappear when the active baseline is promoted.
   anchors, one modified stylesheet). The exact
   [observation](phase-1c-navigation-2026-12-21.observation.json) is archived
   with it. No decision was recorded.
-- [`phase-1c-navigation-refined-2026-12-21.md`](phase-1c-navigation-refined-2026-12-21.md)
-  and [`phase-1c-navigation-refined-2026-12-21.json`](phase-1c-navigation-refined-2026-12-21.json):
+- [`phase-1c-navigation-refined-final-2026-12-21.md`](phase-1c-navigation-refined-final-2026-12-21.md)
+  and [`phase-1c-navigation-refined-final-2026-12-21.json`](phase-1c-navigation-refined-final-2026-12-21.json):
   the current review candidate after the navigation refinement (157 added
   anchors, one modified stylesheet). Its exact
-  [observation](phase-1c-navigation-refined-2026-12-21.observation.json) is
+  [observation](phase-1c-navigation-refined-final-2026-12-21.observation.json) is
   archived. No decision is recorded.
+- [`phase-1c-navigation-refined-2026-12-21.md`](phase-1c-navigation-refined-2026-12-21.md)
+  and [`phase-1c-navigation-refined-2026-12-21.json`](phase-1c-navigation-refined-2026-12-21.json):
+  the superseded first refinement candidate (157 added anchors), retained
+  after CI exposed a Linux-font-width overflow in the combined 320 px text
+  stress state. It was never approved.
 
 Those decisions apply only to their archived observations. Mike Gifford
 approved the final close-out comparison on 2026-12-20 and the explicit

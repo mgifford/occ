@@ -156,14 +156,16 @@ comparison is empty.
 
 The active baseline remains `occ-preservation-2026-12-20-main-168`. The refined
 Phase 1C observation is
-`32a05caf1cd3499eebb61bc7da7a26a3e4a5f32e607ed3737f6eb88caa98d454`
+`1845a073a62b709be6c3b4d810ff0ab73d766dccccc3b965c52d7e58bedb384d`
 with comparison
-`46cedd58e776fcc2dbb6db3ce1498605ad06198ddbdb8b1e3c508a7c67911dad`
+`0323fb8b75d863bdf408d52d3b12a57e5769bfe869c406bc68710a119b459593`
 (157 added anchors, 1 modified stylesheet, 0 removed, 0 relocated; 1 requires
-review). The immutable [refined snapshot](preservation-comparisons/phase-1c-navigation-refined-2026-12-21.json)
-and its [observation](preservation-comparisons/phase-1c-navigation-refined-2026-12-21.observation.json)
+review). The immutable [refined snapshot](preservation-comparisons/phase-1c-navigation-refined-final-2026-12-21.json)
+and its [observation](preservation-comparisons/phase-1c-navigation-refined-final-2026-12-21.observation.json)
 are archived. The earlier [initial draft snapshot](preservation-comparisons/phase-1c-navigation-2026-12-21.json)
-is superseded. No decision is recorded and the baseline has not been promoted;
+and the [first refinement attempt](preservation-comparisons/phase-1c-navigation-refined-2026-12-21.json)
+are superseded (the latter after a CI Linux-font-width overflow check).
+No decision is recorded and the baseline has not been promoted;
 see the [navigation change register](phase-1c-navigation/change-register.md).
 
 ## Review decisions and deliberate changes
