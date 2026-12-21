@@ -76,6 +76,22 @@
       "state": "entry-collapsed"
     },
     {
+      "file": "desktop-1366x768-collapsed.png",
+      "url": "adoption.html",
+      "viewport": "1366x768",
+      "viewport_width": 1366,
+      "viewport_height": 768,
+      "state": "shortcut-navigation-collapsed"
+    },
+    {
+      "file": "mobile-390x844-collapsed.png",
+      "url": "adoption.html",
+      "viewport": "390x844",
+      "viewport_width": 390,
+      "viewport_height": 844,
+      "state": "shortcut-navigation-collapsed"
+    },
+    {
       "file": "desktop-1366x768-deep-link.png",
       "url": "adoption.html#require-patient-experience-evidence",
       "viewport": "1366x768",

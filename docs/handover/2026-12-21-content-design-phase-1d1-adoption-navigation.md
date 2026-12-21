@@ -2,10 +2,10 @@
 
 Date: 2026-12-21. Status: **implemented for maintainer review in a draft pull
 request; not approved, merged or published, and no preservation baseline has
-been promoted.** PR: DRAFT_PR_PLACEHOLDER. Branch:
+been promoted.** PR: [#188](https://github.com/mgifford/occ/pull/188) (draft). Branch:
 `content-design/phase-1d1-adoption-navigation`. Starting main:
 `9efa24a1e65a7fe66a2f4ef30241c2369b06859a`. Candidate commit:
-`CANDIDATE_COMMIT`.
+`8b84ec395cfa2d5c2458fa22d09989a84b0756cb`.
 
 ## What changed
 

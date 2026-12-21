@@ -23,6 +23,22 @@ const browser = await chromium.launch();
 const records = [];
 const after = STATE === 'after';
 
+async function waitForScrollSettled(page) {
+  await page.evaluate(() => new Promise(resolve => {
+    let last = -1;
+    let stable = 0;
+    const started = performance.now();
+    function tick() {
+      const current = window.scrollY;
+      stable = current === last ? stable + 1 : 0;
+      last = current;
+      if (stable >= 8 || performance.now() - started > 5000) resolve();
+      else requestAnimationFrame(tick);
+    }
+    requestAnimationFrame(tick);
+  }));
+}
+
 async function capture(name, viewport, { url = 'adoption.html', state = 'default', setup } = {}) {
   const context = await browser.newContext({ viewport, colorScheme: 'light' });
   const page = await context.newPage();
@@ -31,6 +47,7 @@ async function capture(name, viewport, { url = 'adoption.html', state = 'default
   await page.waitForTimeout(100);
   if (setup) await setup(page);
   await page.waitForTimeout(100);
+  await waitForScrollSettled(page);
   const file = `${name}.png`;
   await page.screenshot({ path: path.join(OUT, file), fullPage: false });
   records.push({
@@ -46,6 +63,17 @@ async function capture(name, viewport, { url = 'adoption.html', state = 'default
 
 for (const viewport of VIEWPORTS) {
   await capture(`${viewport.id}-entry`, viewport, { state: 'entry-collapsed' });
+}
+for (const viewport of [
+  { id: 'desktop-1366x768', width: 1366, height: 768 },
+  { id: 'mobile-390x844', width: 390, height: 844 },
+]) {
+  await capture(`${viewport.id}-collapsed`, viewport, {
+    state: 'shortcut-navigation-collapsed',
+    async setup(page) {
+      await page.locator(after ? 'nav.page-contents' : '#adoption-entry .actions').first().scrollIntoViewIfNeeded();
+    },
+  });
 }
 await capture('desktop-1366x768-deep-link', { width: 1366, height: 768 }, {
   url: 'adoption.html#require-patient-experience-evidence',

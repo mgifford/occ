@@ -2,7 +2,7 @@
   "schema_version": "1.0",
   "generated_by": "tests/page_navigation_metrics.mjs",
   "captured": "2026-12-21",
-  "source_commit": "candidate-working-tree",
+  "source_commit": "8b84ec395cfa2d5c2458fa22d09989a84b0756cb",
   "base_url": "http://127.0.0.1:52685",
   "browser": {
     "engine": "Chromium",
