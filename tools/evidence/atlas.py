@@ -190,7 +190,7 @@ def merge_import_batch(local_by_repository, payload, imported_at=None):
     errors = validate_payload(payload)
     if errors:
         raise ValueError('invalid Atlas import: ' + '; '.join(errors))
-    local = local_by_repository or {}
+    local = {} if local_by_repository is None else local_by_repository
     scope_errors = _local_scope_errors(local)
     if scope_errors:
         raise ValueError('invalid repository-scoped observations: ' + '; '.join(scope_errors))

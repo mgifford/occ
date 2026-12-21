@@ -311,6 +311,8 @@ class AtlasBatchImportTests(unittest.TestCase):
 
     def test_batch_rejects_misscoped_or_malformed_local_collection(self):
         with self.assertRaisesRegex(ValueError, 'repository-scoped observations'):
+            merge_import_batch([], payload(observation()))
+        with self.assertRaisesRegex(ValueError, 'repository-scoped observations'):
             merge_import_batch({'not-a-forge': {}}, payload(observation()))
         with self.assertRaisesRegex(ValueError, 'repository-scoped observations'):
             merge_import_batch({REPO_A: []}, payload(observation()))

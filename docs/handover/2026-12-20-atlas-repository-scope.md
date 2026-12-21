@@ -2,7 +2,8 @@
 
 Date: 2026-12-20. Status: **in review** for issue
 [#162](https://github.com/mgifford/occ/issues/162). Branch:
-`fix/issue-162-atlas-observation-scope`. PR: pending draft link.
+`fix/issue-162-atlas-observation-scope`. Draft PR:
+[#170](https://github.com/mgifford/occ/pull/170).
 
 ## What changed and root cause
 
