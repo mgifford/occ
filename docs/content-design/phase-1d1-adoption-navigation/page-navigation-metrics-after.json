@@ -2,7 +2,7 @@
   "schema_version": "1.0",
   "generated_by": "tests/page_navigation_metrics.mjs",
   "captured": "2026-12-21",
-  "source_commit": "merged-candidate-working-tree",
+  "source_commit": "65430ae99d840f2aa3d280a366d13e7475895bd2",
   "base_url": "http://127.0.0.1:52685",
   "browser": {
     "engine": "Chromium",
@@ -60,7 +60,7 @@
     }
   ],
   "page_weight": {
-    "adoption_html_bytes": 173281,
+    "adoption_html_bytes": 173386,
     "site_css_bytes": 58488,
     "navigation_js_bytes": 6008
   },

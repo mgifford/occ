@@ -59,5 +59,7 @@
     "comparison_sha256": "c56e5b944ce8eb48efe09e47059ee4ccdbe0935fc910099c4a4d8039c4862a5c",
     "comparison_snapshot": "preservation-comparisons/phase-1d1-adoption-navigation-2026-12-21.json",
     "status": "superseded by merge of main 2c2c29af and refreshed Snowstorm/X-Road baseline comparison"
-  }
+  },
+  "merge_commit": "65430ae99d840f2aa3d280a366d13e7475895bd2",
+  "merged_main_commit_full": "2c2c29af5492d7f911aaa1d3cd9fe84b6aefc8cd"
 }

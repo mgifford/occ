@@ -5,11 +5,15 @@ not user research, a comprehension study or a WCAG conformance claim.
 
 ## Compared states and method
 
-- **Before:** main `9efa24a1e65a7fe66a2f4ef30241c2369b06859a`, served from an
-  isolated checkout at `/tmp/occ-phase1d1-before`. The active baseline then was
-  `occ-preservation-2026-12-21-opencr-registry`.
-- **After:** branch `content-design/phase-1d1-adoption-navigation`, candidate
-  commit recorded in [review-state.json](review-state.json).
+- **Before, refreshed with main:** main `2c2c29af` (PR #189), served from the
+  isolated checkout at `/tmp/occ-phase1d1-before`; the active baseline is
+  `occ-preservation-2026-12-21-snowstorm-xroad`. The initial comparison was
+  measured on `9efa24a1`; the Adoption before values below are unchanged from
+  that initial run. Main's new Snowstorm/X-Road content changed another page's
+  measurements, so the before files were refreshed from merged main.
+- **After:** the merged Phase 1D.1 branch. Measurements were recorded from the
+  merge commit `65430ae9`; the candidate identity is recorded in
+  [review-state.json](review-state.json).
 - Browser: Playwright Chromium 159.0.8154.6, 100% device scale and browser
   zoom, light colour scheme, JavaScript enabled, desktop UA at the five
   established viewports.
