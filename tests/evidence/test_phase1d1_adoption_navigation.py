@@ -214,7 +214,7 @@ class PhaseOneD1AdoptionNavigationTests(unittest.TestCase):
         crumb = next(node for node in walk(self.doc) if node.tag == "p" and "crumb" in classes(node))
         self.assertEqual(" ".join(text(crumb).split()), "Home / Adoption")
 
-    def test_review_state_points_to_the_exact_approved_comparison(self):
+    def test_review_state_points_to_the_exact_promoted_approved_comparison(self):
         review = json.loads((ROOT / "docs/content-design/phase-1d1-adoption-navigation/review-state.json").read_text())
         snapshot = json.loads((ROOT / "docs/content-design" / review["comparison_snapshot"]).read_text())
         observation = json.loads((ROOT / "docs/content-design" / review["observation_snapshot"]).read_text())
@@ -224,10 +224,16 @@ class PhaseOneD1AdoptionNavigationTests(unittest.TestCase):
             key: snapshot["summary"][key]
             for key in ("added", "modified", "removed", "relocated", "requires_review")
         })
-        decisions = json.loads((ROOT / "docs/content-design/preservation-review-decisions.json").read_text())["decisions"]
+        decisions = json.loads((ROOT / "docs/content-design" / review["decision_archive"]).read_text())["decisions"]
         accepted = [item for item in decisions if item.get("decision") == "accepted"]
         self.assertTrue(review["review_decision_recorded"])
-        self.assertFalse(review["baseline_promoted"])
+        self.assertTrue(review["baseline_promoted"])
+        self.assertEqual(review["promoted_baseline_id"], "occ-preservation-2026-12-21-phase-1d1-adoption-navigation")
+        self.assertEqual(review["promoted_baseline_id"], json.loads(
+            (ROOT / "docs/content-design/preservation-baseline.json").read_text()
+        )["baseline_id"])
+        active = json.loads((ROOT / "docs/content-design/preservation-review-decisions.json").read_text())
+        self.assertEqual(active["decisions"], [])
         self.assertEqual(review["review_decision"]["id"], accepted[0]["id"])
         self.assertEqual(accepted[0]["observation_sha256"], review["observation_sha256"])
         self.assertEqual(accepted[0]["comparison_sha256"], review["comparison_sha256"])

@@ -1,7 +1,8 @@
 # Handover: Phase 1D.1 Adoption page-navigation pilot
 
-Date: 2026-12-21. Status: **reviewed and approved for merge; not yet merged or
-published, and no preservation baseline has been promoted.**
+Date: 2026-12-21. Status: **complete — approved, merged as `18543da7` in PR
+#188, and the reviewed observation promoted as
+`occ-preservation-2026-12-21-phase-1d1-adoption-navigation`**.
 PR: [#188](https://github.com/mgifford/occ/pull/188). Branch:
 `content-design/phase-1d1-adoption-navigation`. Starting main:
 `9efa24a1e65a7fe66a2f4ef30241c2369b06859a`. Candidate commit:
@@ -64,6 +65,10 @@ dependency or JavaScript was added. Phase 1D.2 and 1D.3 were not started.
 - Usability: five established viewports, 0 horizontal overflow before and after;
   actual positions and the visible-choice/expanded-height comparison are in
   [the usability report](../content-design/phase-1d1-adoption-navigation/usability-report.md).
+- CI on approved head `b0cad297`: all checks pass — Accessibility tests
+  (including the page-navigation suite), both MCP smoke tests, Deploy Worker
+  and AccessLint. After merge, main `18543da7` passed MCP smoke, Accessibility,
+  Deploy Worker and Deploy to GitHub Pages.
 - `tests/page_navigation_walkthrough.mjs`: 10/10 expert tasks reached from both
   the home page and direct arrival; 10/10 without search; all ten task queries
   returned `adoption.html` in Pagefind page results.
@@ -74,15 +79,18 @@ unperformed and are still tracked in [issue #173](https://github.com/mgifford/oc
 
 ## Preservation state
 
-- Current baseline after merging main: `occ-preservation-2026-12-21-snowstorm-xroad`
+- Reviewed baseline: `occ-preservation-2026-12-21-snowstorm-xroad`
+- Promoted active baseline: `occ-preservation-2026-12-21-phase-1d1-adoption-navigation`
 - Baseline observation: `48726cdf58ab0e0ee45e0b9be4a9d1cbe0708811cfedf724bc6b3b5118edaa91`
 - Candidate observation: `dfd87b8fd28ec628d74905cc3fdb64e697274339ddb8edc001de2a5443f7c652`
 - Candidate comparison: `4d2c77694c63e296c2fed4d5ec177512cc28635fd11c9d7ac057615848b167a9`
 - **79 added, 7 modified, 0 removed, 0 relocated; 7 review items accepted**
 
 Mike Gifford explicitly accepted this exact observation/comparison on
-2026-12-21 (`phase-1d1-adoption-navigation-snowstorm-final-2026-12-21`). The 7
-review items are five link-label blocks whose semantic kind changed from
+2026-12-21. The accepted decision is
+`phase-1d1-adoption-navigation-snowstorm-final-2026-12-21`, archived at
+[`preservation-comparisons/phase-1d1-adoption-navigation-2026-12-21.decisions.json`](../content-design/preservation-comparisons/phase-1d1-adoption-navigation-2026-12-21.decisions.json).
+The 7 review items are five link-label blocks whose semantic kind changed from
 `text` to `li` (same words, order and hrefs), the scoped stylesheet, and the
 rebuilt Pagefind entry. No anchor, record ID, source link or substantive
 paragraph was removed or relocated. The exact refreshed
@@ -93,9 +101,9 @@ approval candidate.
 
 ## Outstanding
 
-- The exact comparison is approved and the gate is closed. The PR is not
-  merged or published and no baseline has been promoted; do not merge or
-  promote without the normal follow-through.
+- The exact comparison is approved, PR #188 merged as `18543da7`, and the
+  baseline promotion is complete. The merge is recorded in
+  [`baseline-approvals/2026-12-21-phase-1d1-adoption-navigation.json`](../content-design/baseline-approvals/2026-12-21-phase-1d1-adoption-navigation.json).
 - Keep the measured placement trade-off on record: the local navigation is after the
   existing introduction; the first primary shortcut is 55 px later at page top
   than the old action row at 1366×768 (still no above-fold fit there), but the
@@ -108,8 +116,7 @@ approval candidate.
   complete list.
 - Arrange the remaining manual accessibility checks; no automated result is a
   WCAG conformance claim.
-- This PR is approved for merge but not merged or published. Do not start
-  1D.2/1D.3 without a new maintainer decision.
+- Do not start 1D.2/1D.3 without a new maintainer decision.
 
 ## Lessons learned
 
