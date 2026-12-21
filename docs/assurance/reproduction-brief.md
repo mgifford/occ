@@ -1,6 +1,7 @@
 # Independent reproduction brief: OCC assessment kits
 
-Status: open request, 2026-12-21. No independent reproduction has been accepted. The four results
+Status: open request, 2026-12-21 ([issue #178](https://github.com/mgifford/occ/issues/178)).
+No independent reproduction has been accepted. The four results
 below are local automated runs by OCC and are not independent verification.
 
 OCC seeks people or organisations independent of the named software suppliers to repeat one or

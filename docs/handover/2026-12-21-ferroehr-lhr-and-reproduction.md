@@ -1,7 +1,9 @@
 # Handover: FerroEHR LHR pass and independent reproduction request
 
 Date: 2026-12-21. Branch: `assessment/ferroehr-lhr-and-reproduction`, based on `origin/main` at
-`0af9981d` (PR #175 merged). Worktree: `/private/tmp/occ-assessment-ferroehr`.
+`0af9981d` (PR #175 merged). PR: [#177](https://github.com/mgifford/occ/pull/177); public
+independent-reproduction request: [#178](https://github.com/mgifford/occ/issues/178).
+Worktree: `/private/tmp/occ-assessment-ferroehr`.
 
 ## What changed
 
@@ -26,9 +28,10 @@ Date: 2026-12-21. Branch: `assessment/ferroehr-lhr-and-reproduction`, based on `
   port 8082. The compose manifest SHA-256 and upstream URL are recorded in the protocol's
   `ferroehr` block. FerroEHR is source-available under BUSL-1.1; this was an evaluation
   deployment with the documented development credentials, not production use.
-- Added the [independent reproduction brief](../assurance/reproduction-brief.md) and linked it
-  from assurance documentation: four existing reports, what an independent reviewer should do,
-  what to submit and the conflict-of-interest rule. No independent reproduction has been accepted.
+- Added the [independent reproduction brief](../assurance/reproduction-brief.md), linked it from
+  assurance documentation, and published issue [#178](https://github.com/mgifford/occ/issues/178).
+  The brief lists the four reports, what an independent reviewer should do, what to submit and
+  the conflict-of-interest rule. No independent reproduction has been accepted.
 - Updated the LHR method, runbook, programme counts, data-format, README, llms and knowledge
   summaries. The session did not run Snowstorm because no licensed SNOMED CT edition was supplied.
 
