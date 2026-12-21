@@ -1,7 +1,8 @@
 # Handover: OpenCR registry kit, partial result and MIT licence correction
 
 Date: 2026-12-21. Branch: `assessment/opencr-registry-kit`, based on `origin/main` at `892c159f`
-(PR #177 merged). Worktree: `/private/tmp/occ-assessment-opencr`.
+(PR #177 merged). PR: [#187](https://github.com/mgifford/occ/pull/187).
+Worktree: `/private/tmp/occ-assessment-opencr`.
 
 ## What changed
 
