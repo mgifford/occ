@@ -1,0 +1,23 @@
+{
+  "schema_version": "1.0",
+  "kind": "content-preservation-review-decisions",
+  "baseline_id": "occ-preservation-2026-12-21-cabolabs-lhr-results",
+  "note": "Archived decision for the exact HAPI FHIR exchange result comparison. The accepted state was promoted to baseline occ-preservation-2026-12-21-hapi-fhir-exchange.",
+  "decisions": [
+    {
+      "id": "hapi-fhir-exchange-2026-12-21",
+      "decision": "accepted",
+      "baseline_id": "occ-preservation-2026-12-21-cabolabs-lhr-results",
+      "approved_by": "Mike Gifford",
+      "approved_on": "2026-12-21",
+      "justification": "Reviewed the 2026-12-21 HAPI FHIR OCC-EXCHANGE-R001 comparison: 43 additions, 43 modifications, 3 removals and no relocations. The starter-hapi-fhir-exchange record changes from not-tested to a scoped automated API-test pass for HAPI FHIR 9.0.0 with profile, fixture, date, assessor, independence, artifacts and limitations. Summary counts become 2 pass, 1 partial, 3 not tested. New exchange-kit links, run report and mapping limits are added. The three removals are the old empty artifacts list (replaced by six artifacts) and two LHR kit link labels updated from \"Open the test kit\" to \"Open the LHR test kit\" for the same target. No page or anchor was removed; the accidental HL7 glossary first-use anchor move was corrected before this review. The result is not independent verification. Maintainer Mike Gifford merged PR #174 and instructed \"proceed\" for the HAPI FHIR exchange kit in the 2026-12-21 session.",
+      "observation_sha256": "6c15307832bcc4bfc65589631c853cfa21ae2bda44ba58497be57cdc3f5cec13",
+      "comparison_sha256": "e5b3a785290653957b18675fc8218e9c3ca822865b22b5dbb08978416e3c60a2",
+      "evidence": [
+        "docs/handover/2026-12-21-hapi-fhir-exchange.md",
+        "docs/assurance/occ-exchange-r001-test-kit.md",
+        "demo/exchange-assessment/evidence/hapi-run.json"
+      ]
+    }
+  ]
+}

@@ -107,6 +107,8 @@ class ContentPreservationTests(unittest.TestCase):
                          "pass")
         self.assertEqual(self.current["assessment_results"]["starter-cabolabs-ehrserver-lhr"]["result"],
                          "partial")
+        self.assertEqual(self.current["assessment_results"]["starter-hapi-fhir-exchange"]["result"],
+                         "pass")
         self.assertTrue(self.current["source_references"]["assessment:starter-ehrbase-lhr"])
         self.assertEqual(self.current["licensing"]["fhir-bridge"]["classification"], "unknown")
 

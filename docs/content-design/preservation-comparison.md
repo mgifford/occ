@@ -1,8 +1,8 @@
 # Preservation comparison
 
-- Baseline: `occ-preservation-2026-12-21-cabolabs-lhr-results`
-- Observation: `6a1b0152e6abca4aaac2837dcfb3d052b42426192ef34f36ae92c2272f871443`
-- Baseline observation digest: `a9207a964c09c0b761eb836658a7a6c190a7cab6056cdb84920661412d942201`
+- Baseline: `occ-preservation-2026-12-21-hapi-fhir-exchange`
+- Observation: `4c02289b6f46972713e044e2d94fdca1b955043ca7f8819c011a1b02e9903589`
+- Baseline observation digest: `6c15307832bcc4bfc65589631c853cfa21ae2bda44ba58497be57cdc3f5cec13`
 
 This is a change report for review, not an automatic statement that the
 change was approved. Removals, modifications and relocations need a
@@ -24,5 +24,5 @@ review decision; additions do not.
 
 ## Changes
 
-- **modified / linked-resource** — `llms.txt`.
+- **modified / linked-resource** — `pagefind/pagefind-entry.json`.
 

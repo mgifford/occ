@@ -1,0 +1,72 @@
+{
+  "schema_version": "1.0",
+  "kit_id": "occ-exchange-r001",
+  "status": "proposed-test",
+  "requirement_ids": [
+    "OCC-EXCHANGE-R001"
+  ],
+  "title": "Validate and reject a synthetic FHIR R4 transaction Bundle against a versioned profile",
+  "synthetic": true,
+  "fhir_version": "4.0.1",
+  "profile": {
+    "canonical": "http://hl7.org/fhir/StructureDefinition/bp",
+    "version": "4.0.1",
+    "name": "observation-bp",
+    "source": "https://hl7.org/fhir/R4/bp.profile.json",
+    "retrieved_at": "2026-12-21",
+    "path": "demo/exchange-assessment/fixtures/observation-bp.profile.json",
+    "sha256": "d4e8a936457662013a6941baf18a2b395f0e2f40a9c8079ce179d3073d0a8324",
+    "status": "draft",
+    "limitations": "HL7 R4 blood pressure profile. It is a draft standard profile, not a national or OCC conformance profile."
+  },
+  "fixtures": {
+    "valid_bundle": {
+      "path": "demo/exchange-assessment/fixtures/bundle-valid.json",
+      "sha256": "a3d4a8470dc64f92c02ddba5f29973cd319eda63c572b9963c47a1e702f6fa45"
+    },
+    "invalid_bundle": {
+      "path": "demo/exchange-assessment/fixtures/bundle-invalid.json",
+      "sha256": "70743a3a13f55c4c3f0e3c03e33d5fc0d14c2ad58aef4b4ecc33d2b23c63363e"
+    }
+  },
+  "expected_invalid_error": {
+    "resource": "Observation/occ-exchange-bp-invalid",
+    "path": "Observation.effective[x]",
+    "diagnostic_contains": "minimum required = 1",
+    "profile": "http://hl7.org/fhir/StructureDefinition/bp|4.0.1"
+  },
+  "source_fixture": {
+    "path": "demo/lhr-assessment/fixtures/composition-content.canonical.json",
+    "identity": "SYN-ANC-01"
+  },
+  "mapping": {
+    "source": "Synthetic openEHR blood-pressure composition from the OCC-LHR-R001 fixture",
+    "target": "One FHIR R4 Observation with a Patient reference, declared against the HL7 R4 blood-pressure profile",
+    "field_map": [
+      {
+        "from": "systolic value 118 mm[Hg]",
+        "to": "Observation.component[code LOINC 8480-6].valueQuantity"
+      },
+      {
+        "from": "diastolic value 76 mm[Hg]",
+        "to": "Observation.component[code LOINC 8462-4].valueQuantity"
+      },
+      {
+        "from": "context.start_time 2026-01-12T09:00:00Z",
+        "to": "Observation.effectiveDateTime"
+      },
+      {
+        "from": "synthetic subject identity SYN-ANC-01",
+        "to": "Patient/occ-exchange-patient-1 via the Bundle fullUrl urn:uuid:00000000-0000-4000-8000-000000000011, referenced by Observation.subject"
+      }
+    ],
+    "limitations": [
+      "One-way partial projection only. No inverse or round-trip mapping was tested.",
+      "The FHIR Observation does not carry the openEHR template or archetype identifiers, composition name, versioned composition UID, audit trail, language, territory or setting. These source elements are not represented in this exchange fixture.",
+      "The mapping is an exchange view, not a replacement for the authoritative longitudinal record. Passing validation does not establish lossless equivalence, clinical correctness or semantic equivalence.",
+      "The HL7 R4 Blood Pressure profile is a draft standard profile (version 4.0.1). It is not a national FHIR profile and validation against it does not establish OCC conformance.",
+      "No external terminology server was configured. Validation reports unknown LOINC code-system warnings; structural validation does not prove code meaning or currency."
+    ],
+    "rejected_resources": "The invalid bundle removes Observation.effectiveDateTime. Its validation error and non-persistence are recorded in the run report."
+  }
+}

@@ -1,26 +1,26 @@
 {
-  "baseline_id": "occ-preservation-2026-12-21-cabolabs-lhr-results",
-  "baseline_observation_sha256": "a9207a964c09c0b761eb836658a7a6c190a7cab6056cdb84920661412d942201",
+  "baseline_id": "occ-preservation-2026-12-21-hapi-fhir-exchange",
+  "baseline_observation_sha256": "6c15307832bcc4bfc65589631c853cfa21ae2bda44ba58497be57cdc3f5cec13",
   "changes": [
     {
-      "after_sha256": "094986efd89912bd85b26f22410866c91d5adc229f562a79246dbc02a71fd1ac",
-      "before_sha256": "9bb151143083ee5e997eda9f3575502a4284c01125f576301ca771a7169261ab",
+      "after_sha256": "9765391f9e2eccb0c749100cc0018dbae00eea4bc7ea5389d4861d67edb73bf3",
+      "before_sha256": "abdbac276e8065a094e87fc74170069d0d68c7a6343c22b50c38ebbd69000b72",
       "category": "linked-resource",
       "change": "modified",
-      "key": "llms.txt",
+      "key": "pagefind/pagefind-entry.json",
       "requires_review": true
     }
   ],
   "generated_by": "tools/content_preservation.py",
   "kind": "content-preservation-comparison",
-  "observation_sha256": "6a1b0152e6abca4aaac2837dcfb3d052b42426192ef34f36ae92c2272f871443",
+  "observation_sha256": "4c02289b6f46972713e044e2d94fdca1b955043ca7f8819c011a1b02e9903589",
   "requires_review": [
     {
-      "after_sha256": "094986efd89912bd85b26f22410866c91d5adc229f562a79246dbc02a71fd1ac",
-      "before_sha256": "9bb151143083ee5e997eda9f3575502a4284c01125f576301ca771a7169261ab",
+      "after_sha256": "9765391f9e2eccb0c749100cc0018dbae00eea4bc7ea5389d4861d67edb73bf3",
+      "before_sha256": "abdbac276e8065a094e87fc74170069d0d68c7a6343c22b50c38ebbd69000b72",
       "category": "linked-resource",
       "change": "modified",
-      "key": "llms.txt",
+      "key": "pagefind/pagefind-entry.json",
       "requires_review": true
     }
   ],

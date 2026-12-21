@@ -65,6 +65,10 @@ ASSESSMENT_TYPE_LABELS = {
     'manual-technical-review': 'manual technical review',
     'independent-conformance-testing': 'independent conformance testing',
 }
+ASSESSMENT_KIT_LINKS = {
+    'occ-lhr-r001': ('docs/assurance/occ-lhr-r001-test-kit.md', 'Open the LHR test kit'),
+    'occ-exchange-r001': ('docs/assurance/occ-exchange-r001-test-kit.md', 'Open the exchange test kit'),
+}
 
 
 def assessment_result_label(assessment):
@@ -156,7 +160,7 @@ FOUNDATION = {
     'schema_version': '1.0.0',
     'status': 'draft',
     'reviewed': '2026-12-04',
-    'evidence_note': 'Two local automated API-test results are recorded: EHRbase pass and CaboLabs partial; neither is independent verification. Four assessment records remain proposed tests with no result. External specifications and assessments are referenced, not reproduced.',
+    'evidence_note': f'Assessment records: {assessment_result_summary()}. Recorded pass and partial results are local automated API tests, not independent verification. External specifications and assessments are referenced, not reproduced.',
     'foundation': FOUNDATION,
     'counts': {
         'blocks': len(BLOCKS),
@@ -2546,7 +2550,7 @@ page('software.html', 'Software catalogue',
              grid([card('Open-source', '<p>An OSI-approved licence verified against the upstream project. This is the primary discovery filter, not a claim of clinical fitness.</p>'),
                    card('Open-core and source-available', '<p>Some components are open while editions, modules or production use are restricted. They remain visible but are excluded from the verified open-source filter.</p>'),
                    card('Unknown', '<p>The licence or upstream repository could not be verified at the research snapshot. Treat the record as a lead, not a recommendation.</p>')]) +
-             '<p>OCC assessment is tracked separately from these catalogue labels. Independent verification is still outstanding; two local automated API-test results are recorded and say what they cover. Every record shows its assessment route; '
+             f'<p>OCC assessment is tracked separately from these catalogue labels. Independent verification is still outstanding; assessment records: {assessment_result_summary()}. Every record shows its assessment route; '
              + link('docs/assurance/assessment-programme.md', 'read the assessment programme') +
              '. A missing assessment is OCC work still to do, not a limitation of the project.</p>',
              cls='tinted') +
@@ -2938,8 +2942,8 @@ def assessment_card(a):
     block = BLOCKS_BY_ID.get(a['block_id'], {})
     reqs = ' · '.join(link('requirements.html#' + rid, rid) for rid in a.get('requirement_ids', []))
     result = a.get('result', 'unknown')
-    kit_link = (link('docs/assurance/occ-lhr-r001-test-kit.md', 'Open the test kit')
-                if a.get('kit_id') == 'occ-lhr-r001' else '')
+    kit_doc = ASSESSMENT_KIT_LINKS.get(a.get('kit_id'))
+    kit_link = link(kit_doc[0], kit_doc[1]) if kit_doc else ''
     if result == 'not-tested':
         result_status = (
             '<span class="tag neutral">' + e(assessment_type_label(a)) + '</span>'
@@ -3137,11 +3141,12 @@ _first_wave_links = ' · '.join(
 assessment_programme_section = section(
     'Software assessment programme',
     '<div class="prose"><p><strong>Assessment status describes OCC’s work, not the quality of a project.</strong> '
-    'Independent verification is still outstanding. Two local automated API-test results are recorded: EHRbase '
-    'passed its LHR checks; CaboLabs EHRServer passed 13 of 14 and the remaining check found a corrected '
-    'composition was not returned by the documented endpoint. A missing assessment is work OCC has not done, '
-    'not a finding against the project. The software catalogue shows that neutral status and the assessment route '
-    'for every record.</p>'
+    f'Independent verification is still outstanding. Assessment records: {assessment_result_summary()}. '
+    'Recorded pass and partial results are local automated API tests. EHRbase passed its LHR checks; '
+    'CaboLabs EHRServer was partial after a corrected composition was not returned by the documented endpoint; '
+    'HAPI FHIR passed its exchange checks, including rejection of a profile-invalid Bundle. A missing assessment '
+    'is work OCC has not done, not a finding against the project. The software catalogue shows that neutral status '
+    'and the assessment route for every record.</p>'
     '<p>The programme tests one named requirement at a time. It does not produce a single “OCC conformant” '
     'label. A result applies only to the recorded software version, specification version, fixture and method. '
     + link('docs/assurance/assessment-programme.md', 'Read the assessment programme and triage method') + '.</p></div>'
@@ -3153,13 +3158,15 @@ assessment_programme_section = section(
     + _assessment_track_rows + '</tbody></table></div>'
     '<p><strong>First wave:</strong> ' + _first_wave_links + '. '
     + str(len(ASSESSMENTS)) + ' assessment records exist: ' + assessment_result_summary() + '. '
-    + 'The first executable method is the '
+    + 'The first executable methods are the '
     + link('docs/assurance/occ-lhr-r001-test-kit.md', 'OCC-LHR-R001 longitudinal-record test kit')
-    + ', starting with EHRbase and CaboLabs EHRServer. Local runs on 2026-12-21 recorded an EHRbase 2.39.0 pass '
-    + '(11 checks) and a CaboLabs EHRServer 2.3 partial (13 of 14). '
+    + ' and the ' + link('docs/assurance/occ-exchange-r001-test-kit.md', 'OCC-EXCHANGE-R001 exchange test kit') + '. '
+    + 'Local runs on 2026-12-21 recorded an EHRbase 2.39.0 pass (11 checks), a CaboLabs EHRServer 2.3 partial '
+    + '(13 of 14) and a HAPI FHIR 9.0.0 pass (14 checks, including rejection of an invalid Bundle). '
     + link('demo/lhr-assessment/evidence/ehrbase-run.json', 'EHRbase run') + ' · '
     + link('demo/lhr-assessment/evidence/cabolabs-run.json', 'CaboLabs run') + ' · '
-    + link('docs/reviews/2026-12-21-cabolabs-lhr-retrieval.md', 'CaboLabs finding') +
+    + link('docs/reviews/2026-12-21-cabolabs-lhr-retrieval.md', 'CaboLabs finding') + ' · '
+    + link('demo/exchange-assessment/evidence/hapi-run.json', 'HAPI FHIR exchange run') +
     '. These are not independent verification or product-wide conformance. '
     + link('data/assessment-triage.json', 'Assessment triage data (JSON)') + ' · '
     + link('docs/assurance/assessment-programme.md', 'Assessment programme') + '.</p>'
@@ -3170,7 +3177,7 @@ assessment_programme_section = section(
     'Not yet assessed is a statement about OCC’s work, not a result for the project.',
     cls='white', ident='assessment-programme')
 
-page('assurance.html','Assurance and evidence','Test the capability, the integration and the institution separately.',head('Interoperability is a claim. Evidence makes it credible.','OCC proposes independent verification with explicit scope and version. A product label, licence or registry entry cannot substitute for a safe and usable clinical service.','Assurance')+who_alignment_note('See proposed checks and the evidence limits for the WHO/ITU DPI-H alignment.') +section('Patient experience and research evidence','<div class="prose"><p>These records summarise research that shapes OCC requirements. They are not evidence that OCC works. Each record states its method, geography, limits and what it does not show; unverified figures are labelled as reported claims.</p><p><a href="docs/research/patient-experience.md">Patient experience evidence note</a> · <a href="data/research.json">Research records (JSON)</a> · <a href="docs/reviews/research-integration-fit.md">How this research maps to phases</a> · <a href="research.html">Research agenda and working papers</a></p></div>'+research_legend_html+grid([research_card(r) for r in RESEARCH],'two'),'Read the limits before the numbers. A study about fragmented care is not evidence that a particular implementation fixes it.',cls='tinted')+section('What to verify',grid([card(e(t),f'<p>{e(d)}</p>') for t,d in assurance],'two')+illus('05-repository-independence.svg'))+migration_assurance_html+assessment_programme_section+section('A requirement should lead to a test',figure(block('Clinical or service requirement','What outcome must the health system provide?','shared')+arrow()+block('Versioned implementation profile','Existing specifications · versions · required behaviour')+arrow()+f'<div class="diagram-grid two">{block("Observable evidence","API and workflow tests")}{block("Auditable evidence","Governance, code and operational review")}</div>'+arrow()+block('Versioned evidence bundle','Implementation versions · test fixtures · results · limitations','accent')+arrow()+block('Procurement and clinical acceptance','Independent assessment and accountable decision','shared'),'Proposed traceability mechanism informed by GovSpecs 2.0. Requirements and tests should have stable IDs.')+'<p>'+link('https://govstack.global/news/govstack-2-0-0-core-specifications-are-live-heres-the-rollout-and-alignment-plan/','GovSpecs 2.0 framework')+' · '+link('https://developer.openehr.org/conformance/','openEHR conformance resources')+' · '+link('https://inferno-framework.github.io/','Inferno FHIR testing')+'</p><p>Veredictum is an independent openEHR testing instrument. Its reports are not official openEHR certification; assess tool version, test independence, scope and results. Two local automated API-test results are recorded for the LHR kit: an EHRbase pass and a CaboLabs partial. Neither is independent verification; the partial finding is recorded.</p>',cls='white')+section('Separate decisions, separate evidence',grid([card('Product maturity and DPG recognition','<p>Assess the core solution’s licence, governance, roadmap, maintenance and applicable DPG criteria. Recognition is not local clinical approval.</p>'),card('Supplier stewardship','<p>Assess funded maintainers, actual contributions, maintenance capability, knowledge transfer and ability to support the relevant projects. Avoid raw commit-count incentives.</p>'),card('Institutional readiness','<p>Assess architecture ownership, legal authority, community governance, clinical assurance, procurement capacity and sustainable budgets.</p>')]),cls='tinted')+section('Proposed evidence record','<div class="tablewrap" tabindex="0" role="region" aria-label="Evidence record fields"><table><caption>Illustrative evidence schema</caption><thead><tr><th scope="col">Field</th><th scope="col">Meaning</th></tr></thead><tbody>'+''.join(f'<tr><th scope="row">{e(a)}</th><td>{e(b)}</td></tr>' for a,b in [('Requirement ID and version','The exact requirement evaluated.'),('Component / profile / version','Implementation and applicable normative references.'),('Test method and fixtures','Reproducible inputs; synthetic data only for public test artifacts.'),('Result','Pass, fail, not tested or not applicable with justification.'),('Assessor and date','Evidence origin and independence.'),('Exceptions and limitations','Unsupported operations, deviations, unresolved risks.'),('Artifact references','Logs, configuration, test scripts and review records; protect sensitive information.')])+'</tbody></table></div><p>Do not publish patient data, credentials, confidential security details or community-restricted knowledge as test evidence.</p>') + assessment_section + evidence_section + standards_evidence_html + governance_trace_html)
+page('assurance.html','Assurance and evidence','Test the capability, the integration and the institution separately.',head('Interoperability is a claim. Evidence makes it credible.','OCC proposes independent verification with explicit scope and version. A product label, licence or registry entry cannot substitute for a safe and usable clinical service.','Assurance')+who_alignment_note('See proposed checks and the evidence limits for the WHO/ITU DPI-H alignment.') +section('Patient experience and research evidence','<div class="prose"><p>These records summarise research that shapes OCC requirements. They are not evidence that OCC works. Each record states its method, geography, limits and what it does not show; unverified figures are labelled as reported claims.</p><p><a href="docs/research/patient-experience.md">Patient experience evidence note</a> · <a href="data/research.json">Research records (JSON)</a> · <a href="docs/reviews/research-integration-fit.md">How this research maps to phases</a> · <a href="research.html">Research agenda and working papers</a></p></div>'+research_legend_html+grid([research_card(r) for r in RESEARCH],'two'),'Read the limits before the numbers. A study about fragmented care is not evidence that a particular implementation fixes it.',cls='tinted')+section('What to verify',grid([card(e(t),f'<p>{e(d)}</p>') for t,d in assurance],'two')+illus('05-repository-independence.svg'))+migration_assurance_html+assessment_programme_section+section('A requirement should lead to a test',figure(block('Clinical or service requirement','What outcome must the health system provide?','shared')+arrow()+block('Versioned implementation profile','Existing specifications · versions · required behaviour')+arrow()+f'<div class="diagram-grid two">{block("Observable evidence","API and workflow tests")}{block("Auditable evidence","Governance, code and operational review")}</div>'+arrow()+block('Versioned evidence bundle','Implementation versions · test fixtures · results · limitations','accent')+arrow()+block('Procurement and clinical acceptance','Independent assessment and accountable decision','shared'),'Proposed traceability mechanism informed by GovSpecs 2.0. Requirements and tests should have stable IDs.')+'<p>'+link('https://govstack.global/news/govstack-2-0-0-core-specifications-are-live-heres-the-rollout-and-alignment-plan/','GovSpecs 2.0 framework')+' · '+link('https://developer.openehr.org/conformance/','openEHR conformance resources')+' · '+link('https://inferno-framework.github.io/','Inferno FHIR testing')+'</p><p>Veredictum is an independent openEHR testing instrument. Its reports are not official openEHR certification; assess tool version, test independence, scope and results. Three local automated API-test results are recorded: an EHRbase pass, a CaboLabs partial and a HAPI FHIR pass. None is independent verification; the CaboLabs finding is recorded.</p>',cls='white')+section('Separate decisions, separate evidence',grid([card('Product maturity and DPG recognition','<p>Assess the core solution’s licence, governance, roadmap, maintenance and applicable DPG criteria. Recognition is not local clinical approval.</p>'),card('Supplier stewardship','<p>Assess funded maintainers, actual contributions, maintenance capability, knowledge transfer and ability to support the relevant projects. Avoid raw commit-count incentives.</p>'),card('Institutional readiness','<p>Assess architecture ownership, legal authority, community governance, clinical assurance, procurement capacity and sustainable budgets.</p>')]),cls='tinted')+section('Proposed evidence record','<div class="tablewrap" tabindex="0" role="region" aria-label="Evidence record fields"><table><caption>Illustrative evidence schema</caption><thead><tr><th scope="col">Field</th><th scope="col">Meaning</th></tr></thead><tbody>'+''.join(f'<tr><th scope="row">{e(a)}</th><td>{e(b)}</td></tr>' for a,b in [('Requirement ID and version','The exact requirement evaluated.'),('Component / profile / version','Implementation and applicable normative references.'),('Test method and fixtures','Reproducible inputs; synthetic data only for public test artifacts.'),('Result','Pass, fail, not tested or not applicable with justification.'),('Assessor and date','Evidence origin and independence.'),('Exceptions and limitations','Unsupported operations, deviations, unresolved risks.'),('Artifact references','Logs, configuration, test scripts and review records; protect sensitive information.')])+'</tbody></table></div><p>Do not publish patient data, credentials, confidential security details or community-restricted knowledge as test evidence.</p>') + assessment_section + evidence_section + standards_evidence_html + governance_trace_html)
 
 # Gaps
 blocks_by_id=BLOCKS_BY_ID
