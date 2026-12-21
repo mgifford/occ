@@ -62,6 +62,10 @@ dependency or JavaScript was added. Phase 1D.2 and 1D.3 were not started.
 - Usability: five established viewports, 0 horizontal overflow before and after;
   actual positions and the visible-choice/expanded-height comparison are in
   [the usability report](../content-design/phase-1d1-adoption-navigation/usability-report.md).
+- CI on review head `67bb28ce`: `Accessibility tests` (including the new
+  page-navigation step) passes; `Deploy Worker` and AccessLint pass. The push
+  and pull-request MCP smoke tests stop only at the expected preservation gate
+  after 333 tests; later steps are skipped until a decision exists.
 - `tests/page_navigation_walkthrough.mjs`: 10/10 expert tasks reached from both
   the home page and direct arrival; 10/10 without search; all ten task queries
   returned `adoption.html` in Pagefind page results.

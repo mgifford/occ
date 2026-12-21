@@ -48,5 +48,14 @@
     "docs/content-design/phase-1d1-adoption-navigation/change-register.md",
     "docs/content-design/phase-1d1-adoption-navigation/page-navigation-test.json",
     "docs/content-design/phase-1d1-adoption-navigation/task-walkthrough.json"
-  ]
+  ],
+  "ci_at_review_head": {
+    "head": "67bb28cec9142a8131e05a348b56e8b44457b873",
+    "accessibility_tests": "success (includes new page-navigation suite)",
+    "deploy_worker": "success",
+    "accesslint": "pass",
+    "pull_request_mcp_smoke_test": "failure only at expected pending-review preservation gate after 333 tests",
+    "push_mcp_smoke_test": "failure only at expected pending-review preservation gate after 333 tests",
+    "later_mcp_search_planner_steps": "skipped pending review decision"
+  }
 }

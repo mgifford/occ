@@ -119,6 +119,11 @@ Snapshot: [comparison](../preservation-comparisons/phase-1d1-adoption-navigation
 - Existing `tests/navigation_test.mjs`: **689 checks, 0 failures**;
   `tests/a11y.mjs`: 31 pages, 0 failures; existing `tests/usability.mjs` and
   `tests/phase1_search_eval.mjs` rerun before and after.
+- CI on review head `67bb28ce`: the `Accessibility tests` workflow (including
+  the new page-navigation step) passes, as do `Deploy Worker` and AccessLint.
+  The push and pull-request `MCP smoke test` workflows stop only at the
+  expected preservation gate after **333 tests**; their later steps are
+  skipped until a decision exists.
 - Detailed measurements: [usability report](usability-report.md),
   [task walkthrough](task-walkthrough.md), [manual review](manual-review.md),
   [design decisions](design-decisions.md) and [change register](change-register.md).
