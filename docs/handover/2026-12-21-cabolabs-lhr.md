@@ -1,8 +1,8 @@
 # Handover: CaboLabs EHRServer LHR adapter and first partial result
 
 Date: 2026-12-21. Status: in review on branch `assessment/cabolabs-first-wave`, based on
-`origin/main` at `1a04c2e7` (PR #172 merged). Work is in the isolated worktree
-`/private/tmp/occ-assessment-cabolabs`.
+`origin/main` at `1a04c2e7` (PR #172 merged). PR: [#174](https://github.com/mgifford/occ/pull/174).
+Work is in the isolated worktree `/private/tmp/occ-assessment-cabolabs`.
 
 ## What changed
 
