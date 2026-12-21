@@ -1,7 +1,7 @@
 # Preservation comparison
 
 - Baseline: `occ-preservation-2026-12-20-main-166`
-- Observation: `0777a7324d396c7dc8555ff8f1de2e7b6df118feaf45f1e0ab94529cc1b35dff`
+- Observation: `b8f95c0461903d15460ea93f0299623329a6f1d2fc8386f1c50ca97b05f14ef4`
 - Baseline observation digest: `715c73e855fd23b134b350173bcd048d500a731138fade1dc22ed60a803c4937`
 
 This is a change report for review, not an automatic statement that the
@@ -132,10 +132,10 @@ review decision; additions do not.
 - **added / prose** — `adoption.html#adoption-entry::p::84fa954d2d1c`. After: These routes summarise the detailed guidance below. Reading this page does not establish institutional readiness or a decision to proceed.
 - **added / prose** — `adoption.html#first-step-pathway::h2::7ba0d0b34cdd`. After: A practical first-step pathway
 - **added / prose** — `adoption.html#first-step-pathway::p::54df25799c9e`. After: This is a summary and navigation aid, not a replacement for the detailed implementation guidance below.
-- **added / prose** — `adoption.html#first-step-pathway::li::d89fc9e1b1b2`. After: Step 1: Identify one useful problem What is the clinical or operational problem?Who experiences it?Why does it matter?How would an improvement be recognized? Ex
-- **added / prose** — `adoption.html#first-step-pathway::li::3fd7d9f0d1ef`. After: Step 2: Understand current systems and clinical information Identify the existing applications, repositories and interfaces.Determine which systems and care tea
-- **added / prose** — `adoption.html#first-step-pathway::li::d9100f5083f7`. After: Step 3: Evaluate one bounded service Select an independently useful capability.Establish appropriate clinical models and interfaces.Evaluate software against ex
-- **added / prose** — `adoption.html#first-step-pathway::li::618a91fe5acf`. After: Step 4: Validate before expanding Clinical meaning and fidelity.Patient safety and continuity.Identity linkage and authorization.Data quality, reconciliation an
+- **added / prose** — `adoption.html#first-step-pathway::li::bd7b57c3a4ce`. After: Identify one useful problem What is the clinical or operational problem?Who experiences it?Why does it matter?How would an improvement be recognized? Examples m
+- **added / prose** — `adoption.html#first-step-pathway::li::533b81f9daea`. After: Understand current systems and clinical information Identify the existing applications, repositories and interfaces.Determine which systems and care teams are a
+- **added / prose** — `adoption.html#first-step-pathway::li::6c0e92ad98d5`. After: Evaluate one bounded service Select an independently useful capability.Establish appropriate clinical models and interfaces.Evaluate software against explicit r
+- **added / prose** — `adoption.html#first-step-pathway::li::54a579dbbce4`. After: Validate before expanding Clinical meaning and fidelity.Patient safety and continuity.Identity linkage and authorization.Data quality, reconciliation and proven
 - **added / prose** — `adoption.html#first-step-pathway::p::881de70b4775`. After: Detailed transition guidance · Migration readiness · Authorization readiness · Incremental implementation playbook
 - **added / prose** — `adoption.html#illustrative-starting-point::h2::de124b93ab46`. After: What a first increment could look like
 - **added / prose** — `adoption.html#illustrative-starting-point::p::0e5b67dcb2fc`. After: An existing hospital could introduce a community follow-up assessment alongside its current electronic health record system. This is an illustrative possibility

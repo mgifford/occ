@@ -1,6 +1,7 @@
 # Content-design Phase 1A/1B lessons
 
-Date: 2026-12-20. Evidence: [Phase 1A/1B handover](../handover/2026-12-20-content-design-phase-1a-1b.md),
+Date: 2026-12-20. Evidence: [Phase 1A/1B close-out handover](../handover/2026-12-20-content-design-phase-1a-1b-closeout.md),
+[Phase 1A/1B handover](../handover/2026-12-20-content-design-phase-1a-1b.md),
 [content change register](../content-design/phase-1a-1b/content-change-register.md)
 and [usability report](../content-design/phase-1a-1b/usability-report.md).
 
@@ -34,3 +35,13 @@ and [usability report](../content-design/phase-1a-1b/usability-report.md).
    baseline ID, makes a legitimate future approval look like a regression. Test
    pending, valid, stale/invalid and promotion behavior on isolated inputs so a
    real maintainer decision can clear the normal gate.
+8. **Scope component counters to direct children and inspect nested computed
+   styles.** A `.steps li` descendant selector leaks step cards and counters into
+   nested candidate questions, turning Step 2 into 06; axe may not flag the
+   visual and semantic noise. Scope the counter/card rules to `.steps > li`,
+   remove duplicate authored numbers and test the rendered computed markers at
+   desktop, mobile, dark and forced-colours settings.
+9. **A merge is not a preservation decision.** Check the decision file and
+   post-merge CI after a PR lands, keep the reviewed snapshot immutable and
+   report later changes as a separate delta. A legitimate decision and baseline
+   promotion remain explicit, named human actions.

@@ -1,13 +1,30 @@
 # Prioritized implementation roadmap
 
-Status: **proposal for review**, 2026-12-19. Nothing below is authorised by being
-listed. Phase 0 stops after this baseline; the maintainer selects the next phase
-after reviewing the findings and open questions.
+Status: **working roadmap updated for the Phase 1 close-out**, 2026-12-20.
+Nothing below is authorised by being listed. Phase 1A and 1B were implemented
+and published through PR #168; their preservation close-out is in review.
+Phase 1C navigation and information-architecture exploration is not approved for
+implementation.
+
+## Phase status
+
+| Phase | Status |
+| --- | --- |
+| Phase 0 | Complete — inventory, baseline, provisional needs and ownership work. |
+| Phase 0.1 | Complete — preservation model, review decisions and explicit baseline approval. |
+| Phase 1A | Implemented and published — home-page introduction. |
+| Phase 1B | Implemented and published — existing-institution adoption pathway. |
+| Phase 1A/1B preservation close-out | **In review** — complete only after maintainer decision, verification and baseline approval. |
+| Phase 1C | **Not approved for implementation** — proposed navigation and information-architecture exploration. |
 
 The sequence starts with decisions and small, reversible improvements. It delays
 navigation, page relocation, case-study publication and broad copy changes until
 there is evidence and human review. Evidence qualifications, stable URLs and
 accessibility are release conditions, not follow-up tasks.
+
+Phase 1A/1B delivered the P2 terminology and practical-entry wording and the P5
+bounded Adoption entry. Those rows remain below as the historical priority
+sequence. P4 is the proposed Phase 1C exploration; it is not authorised.
 
 ## Priority order
 
@@ -27,12 +44,14 @@ accessibility are release conditions, not follow-up tasks.
 | P10 | Canonical ownership cleanup | After the earlier work, shorten only verified duplication and add contextual links to the owner in [canonical-ownership.md](canonical-ownership.md). Resolve the Community Health ambiguity first. | Duplication should be reduced with editorial judgement, not by a bulk delete. The current site has useful contextual repetition. | P1; P2; content review; Community Health naming decision | Reviewed change proposal; canonical ownership documented; no removed unique facts or qualifications. |
 | P11 | Modernization case studies | Recruit consenting partners and write bounded cases using the six-decision distinction and migration evidence discipline. | There is no real institution case evidence yet; synthetic fixtures cannot substitute for it. | Partner consent; local clinical/technical ownership; approved workstream | Partner-approved facts, dates, scope, limits, costs, accessibility and evaluation; no implied endorsement or validated strategy. |
 
-## First decision after review
+## After the Phase 1 close-out
 
-The recommended first content increment is **P2**, followed by **P3** and a bounded
-prototype for **P4**. These are small enough to learn from without a redesign. If
-the maintainer wants a narrower step, P2's terminology and practical-entry wording
-is independently useful.
+The historical first increment in **P2** was delivered by Phase 1A/1B, along with
+the bounded practical-entry route in **P5**. The next possible exploration is
+**P4**, now proposed as Phase 1C: navigation and information-architecture
+research only. It is not approved for implementation; any prototype or public
+navigation change needs a separate maintainer decision and accessibility
+evidence. P3, P6 and the remaining rows are also unapproved.
 
 The next phase should not start by moving navigation, rewriting top-level pages or
 deleting repeated summaries. Those depend on P1, evidence and design review, and

@@ -37,8 +37,10 @@ same generated content produces the same observation digest.
 
 ## Updated coverage matrix
 
-The active baseline and current observation are now identical. The counts below
-are coverage signals, not quality scores.
+The active baseline and current observation are **not identical while the Phase
+1A/1B close-out is pending**: the final comparison has 31 review items. The
+counts below describe the coverage model and its Phase 0.1 scale; they are
+coverage signals, not quality scores.
 
 | Content surface | Baseline → current | What is now inventoried and compared |
 | --- | ---: | --- |
@@ -113,6 +115,32 @@ recognised relocation; only identical normalized content matches as relocated.
 It also cannot tell whether a new or rewritten statement is editorially better
 than the old one. Those decisions remain with the named human reviewers.
 
+### Phase 1A/1B review and close-out state
+
+PR #168 was merged as `6fb00e6a` without recording a decision. The archived
+comparison reviewed for that PR has observation
+`0777a7324d396c7dc8555ff8f1de2e7b6df118feaf45f1e0ab94529cc1b35dff` and
+comparison
+`0ef0a9571907fb197c07baee9999c745f4673f43f5ec3c442729003e2f9f2477`
+(234 added, 21 modified, 10 removed, 0 relocated, 31 reviewed items). Its
+immutable records remain in
+[`preservation-comparisons/phase-1a-1b-review-2026-12-20.json`](preservation-comparisons/phase-1a-1b-review-2026-12-20.json).
+
+The [Phase 1A/1B close-out report](phase-1a-1b-closeout/README.md) repairs the
+four duplicate authored step labels and the leaked nested-list CSS counters.
+The delta from the archive is 0 added, 0 removed, 6 modified and 0 relocated.
+The final proposed observation is
+`b8f95c0461903d15460ea93f0299623329a6f1d2fc8386f1c50ca97b05f14ef4`
+with comparison
+`603744dab85062b26211195c1306b6e5dd6a59a01416b86acd485d2df6290dbf`;
+the full item list is in the [close-out change register](phase-1a-1b-closeout/change-register.md).
+Its immutable proposed-state snapshot is
+[`preservation-comparisons/phase-1a-1b-closeout-2026-12-20.json`](preservation-comparisons/phase-1a-1b-closeout-2026-12-20.json).
+
+The active baseline is still `occ-preservation-2026-12-20-main-166`; no decision
+exists for either the archived or final comparison and no baseline has been
+promoted. The proposed next ID is `occ-preservation-2026-12-20-main-168`.
+
 ## Review decisions and deliberate changes
 
 A comparison needing review is still a report, not a merge gate by itself.
@@ -132,8 +160,9 @@ The decisions for the initial comparison are archived in
 they bind to the archived `occ-preservation-2026-12-19` baseline. The decisions
 for the subsequent PR #166 refresh are archived in
 [`preservation-comparisons/main-166-2026-12-20.decisions.json`](preservation-comparisons/main-166-2026-12-20.decisions.json).
-The active baseline has no open comparison, so the current decisions file
-contains no active decisions.
+No decision is recorded for the open Phase 1A/1B comparison (nor was one recorded
+for the archived PR #168 snapshot), so the current decisions file contains no
+active decisions.
 
 Changing the baseline is deliberately a separate, explicit operation. A human
 reviewer writes a JSON approval containing a new baseline ID, previous baseline
@@ -179,8 +208,9 @@ related link metadata. No substantive evidence loss was identified. After that
 review, the historical `search.html#knowledge-query` target was restored and the
 reviewed state was promoted with explicit approval to the intermediate
 `occ-preservation-2026-12-20` baseline. The initial comparison's decisions are
-archived alongside the report; the current comparison is empty because the
-active baseline and observation match.
+archived alongside the report. At that point the comparison was empty because
+the active baseline and observation matched. This describes that historical
+promotion only; the Phase 1A/1B comparison is open.
 
 PR #164 adds the Search link to the shared header outside `<main>`. Because the
 preservation observation is scoped to substantive main content and declared

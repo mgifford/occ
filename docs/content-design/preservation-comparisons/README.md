@@ -19,8 +19,13 @@ disappear when the active baseline is promoted.
   [`phase-1a-1b-review-2026-12-20.json`](phase-1a-1b-review-2026-12-20.json):
   the immutable Phase 1A/1B review snapshot, with **31** items awaiting the
   maintainer's decision. This snapshot is not an approval.
+- [`phase-1a-1b-closeout-2026-12-20.md`](phase-1a-1b-closeout-2026-12-20.md) and
+  [`phase-1a-1b-closeout-2026-12-20.json`](phase-1a-1b-closeout-2026-12-20.json):
+  the final proposed Phase 1A/1B close-out comparison, also with **31** items
+  pending review. It includes the numbering repair and is not an approval.
 
-Those decisions apply only to the archived observation. On main, the active
-`occ-preservation-2026-12-20-main-166` baseline includes both reviewed results.
-The Phase 1A/1B branch creates a new pending comparison; its immutable snapshot
-is above and is not yet an approval.
+Those earlier decisions apply only to their archived observations. The active
+baseline remains `occ-preservation-2026-12-20-main-166`; neither the PR #168
+snapshot nor the close-out snapshot has a recorded decision. The close-out
+proposes `occ-preservation-2026-12-20-main-168` as the next baseline but has not
+promoted it.

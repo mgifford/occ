@@ -1,11 +1,17 @@
 # Phase 1A/1B content change register
 
-Status: **pending maintainer review**, 2026-12-20. Baseline:
+Status: **historical PR #168 review record; decision not recorded**, 2026-12-20. Baseline:
 `occ-preservation-2026-12-20-main-166`. Observed state:
 `0777a7324d396c7dc8555ff8f1de2e7b6df118feaf45f1e0ab94529cc1b35dff`.
+
+> This is the **historical PR #168 review record**. The current proposed state
+> is documented in the [Phase 1A/1B close-out](../phase-1a-1b-closeout/README.md)
+> and its [change register](../phase-1a-1b-closeout/change-register.md).
+
 The full block-level comparison is
-[`preservation-comparison.md`](../preservation-comparison.md); the machine
-records are [`preservation-comparison.json`](../preservation-comparison.json).
+[`phase-1a-1b-review-2026-12-20.md`](../preservation-comparisons/phase-1a-1b-review-2026-12-20.md);
+the machine record is
+[`phase-1a-1b-review-2026-12-20.json`](../preservation-comparisons/phase-1a-1b-review-2026-12-20.json).
 
 The comparison reports **234 additions, 21 modifications, 10 removals and 0
 relocations; 31 entries require review**. The gate is intentionally unresolved

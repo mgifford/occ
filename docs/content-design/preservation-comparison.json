@@ -852,48 +852,48 @@
       "words": 16
     },
     {
-      "after": "Step 1: Identify one useful problem What is the clinical or operational problem?Who experiences it?Why does it matter?How would an improvement be recognized? Examples might include",
+      "after": "Identify one useful problem What is the clinical or operational problem?Who experiences it?Why does it matter?How would an improvement be recognized? Examples might include communi",
       "category": "prose",
       "change": "added",
-      "key": "adoption.html#first-step-pathway::li::d89fc9e1b1b2",
+      "key": "adoption.html#first-step-pathway::li::bd7b57c3a4ce",
       "kind": "li",
       "requires_review": false,
       "section": "adoption.html#first-step-pathway",
-      "sha256": "d89fc9e1b1b28c3b7e33aff930687c21a4ad45e2fe54f08c9a2250741f0830d9",
-      "words": 57
+      "sha256": "bd7b57c3a4ce20a05ee7aadc96c9c24d7883bd5dcb2368583c80d756c6e1da85",
+      "words": 55
     },
     {
-      "after": "Step 2: Understand current systems and clinical information Identify the existing applications, repositories and interfaces.Determine which systems and care teams are authoritative",
+      "after": "Understand current systems and clinical information Identify the existing applications, repositories and interfaces.Determine which systems and care teams are authoritative for par",
       "category": "prose",
       "change": "added",
-      "key": "adoption.html#first-step-pathway::li::3fd7d9f0d1ef",
+      "key": "adoption.html#first-step-pathway::li::533b81f9daea",
       "kind": "li",
       "requires_review": false,
       "section": "adoption.html#first-step-pathway",
-      "sha256": "3fd7d9f0d1ef8e6a0a9e38e0e3bc20ea2b6332de4f69db14135bc6f469596c2f",
-      "words": 62
+      "sha256": "533b81f9daea65eac90d95bcdafb72cd8746c7bb1e77cabf82ec4157de8a05e0",
+      "words": 60
     },
     {
-      "after": "Step 3: Evaluate one bounded service Select an independently useful capability.Establish appropriate clinical models and interfaces.Evaluate software against explicit requirements.",
+      "after": "Evaluate one bounded service Select an independently useful capability.Establish appropriate clinical models and interfaces.Evaluate software against explicit requirements.Determin",
       "category": "prose",
       "change": "added",
-      "key": "adoption.html#first-step-pathway::li::d9100f5083f7",
+      "key": "adoption.html#first-step-pathway::li::6c0e92ad98d5",
       "kind": "li",
       "requires_review": false,
       "section": "adoption.html#first-step-pathway",
-      "sha256": "d9100f5083f7566b3e1aeda48989731660351c055d4de9fbef08107d2cb0f9e7",
-      "words": 51
+      "sha256": "6c0e92ad98d50cf25e4aa794958b57283d517fea440952d7e4de79fe3a13cb8e",
+      "words": 49
     },
     {
-      "after": "Step 4: Validate before expanding Clinical meaning and fidelity.Patient safety and continuity.Identity linkage and authorization.Data quality, reconciliation and provenance.Securit",
+      "after": "Validate before expanding Clinical meaning and fidelity.Patient safety and continuity.Identity linkage and authorization.Data quality, reconciliation and provenance.Security and pr",
       "category": "prose",
       "change": "added",
-      "key": "adoption.html#first-step-pathway::li::618a91fe5acf",
+      "key": "adoption.html#first-step-pathway::li::54a579dbbce4",
       "kind": "li",
       "requires_review": false,
       "section": "adoption.html#first-step-pathway",
-      "sha256": "618a91fe5acf46fa712a881cd3a86c469a23592402481e05822e45b8c8a4a845",
-      "words": 73
+      "sha256": "54a579dbbce43c7937f992181af56f307de064446c12e4ee1ce2f90844aaf1fb",
+      "words": 71
     },
     {
       "after": "Detailed transition guidance · Migration readiness · Authorization readiness · Incremental implementation playbook",
@@ -1755,7 +1755,7 @@
       "requires_review": false
     },
     {
-      "after_sha256": "11dce02523439ce6204fa80a1729acca19c4264b715f4a290bc765c6118d8db1",
+      "after_sha256": "80540041ba47237eb2e2db3f4c5b2d22282989cce19449b9f5208cf24b394ccf",
       "before_sha256": "e18f0f27b40dcfba62b3bb1eaa325be3e8224c8d923201a66586b37d85b56316",
       "category": "linked-resource",
       "change": "modified",
@@ -1763,7 +1763,7 @@
       "requires_review": true
     },
     {
-      "after_sha256": "ab3909925df593524742dff3061cebf29021d9fad5b913ac54a95087e756873e",
+      "after_sha256": "981ce5bd43435c1b9d9f8b5b25e8658ce652223d965950cdf6781e8cbb67627e",
       "before_sha256": "b7e6ab1908ea78ff1650652c182fed637207a8966619b08c019b261520e75a0f",
       "category": "linked-resource",
       "change": "modified",
@@ -2312,7 +2312,7 @@
   ],
   "generated_by": "tools/content_preservation.py",
   "kind": "content-preservation-comparison",
-  "observation_sha256": "0777a7324d396c7dc8555ff8f1de2e7b6df118feaf45f1e0ab94529cc1b35dff",
+  "observation_sha256": "b8f95c0461903d15460ea93f0299623329a6f1d2fc8386f1c50ca97b05f14ef4",
   "requires_review": [
     {
       "after": "WHO DPI-H alignment: Compare World Health Organization (WHO)/International Telecommunication Union (ITU) Digital Public Infrastructure for Health (DPI-H) goals and components with ",
@@ -2581,7 +2581,7 @@
       "section": "index.html#six-commitments"
     },
     {
-      "after_sha256": "11dce02523439ce6204fa80a1729acca19c4264b715f4a290bc765c6118d8db1",
+      "after_sha256": "80540041ba47237eb2e2db3f4c5b2d22282989cce19449b9f5208cf24b394ccf",
       "before_sha256": "e18f0f27b40dcfba62b3bb1eaa325be3e8224c8d923201a66586b37d85b56316",
       "category": "linked-resource",
       "change": "modified",
@@ -2589,7 +2589,7 @@
       "requires_review": true
     },
     {
-      "after_sha256": "ab3909925df593524742dff3061cebf29021d9fad5b913ac54a95087e756873e",
+      "after_sha256": "981ce5bd43435c1b9d9f8b5b25e8658ce652223d965950cdf6781e8cbb67627e",
       "before_sha256": "b7e6ab1908ea78ff1650652c182fed637207a8966619b08c019b261520e75a0f",
       "category": "linked-resource",
       "change": "modified",
