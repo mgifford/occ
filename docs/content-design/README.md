@@ -1,9 +1,10 @@
 # Content design workstream
 
-Status: **Phase 0, 0.1, 1A and 1B implemented; Phase 1A/1B preservation
-close-out in review**, 2026-12-20. Phase 1A/1B was published through
-[PR #168](https://github.com/mgifford/occ/pull/168). The close-out is verifying
-the required numbering correction and final preservation decision; Phase 1C
+Status: **Phase 0, 0.1, 1A and 1B complete and Phase 1A/1B close-out approved**,
+2026-12-20. Phase 1A/1B was published through
+[PR #168](https://github.com/mgifford/occ/pull/168). The close-out numbering
+correction and final preservation decision were approved, and baseline
+`occ-preservation-2026-12-20-main-168` was promoted. Phase 1C
 navigation and information-architecture exploration is **not approved for
 implementation**.
 
@@ -29,7 +30,7 @@ earlier records. The [documentation map](../README.md) links here.
 | Phase 0.1 | Complete — preservation model, decisions and explicit baseline approval. |
 | Phase 1A | Implemented and published — home-page introduction. |
 | Phase 1B | Implemented and published — existing-institution adoption pathway. |
-| Phase 1A/1B preservation close-out | **In review** — complete only after the required maintainer decision, verification and explicit baseline promotion succeed. |
+| Phase 1A/1B preservation close-out | **Complete** — approved by Mike Gifford on 2026-12-20; baseline `occ-preservation-2026-12-20-main-168` promoted. |
 | Phase 1C | **Not approved for implementation** — navigation and information-architecture exploration only. |
 
 ## Read in this order
@@ -65,13 +66,14 @@ The canonical content remains the existing data, source generator and templates:
 - `api/knowledge.json`, `api/search-index.json` and `api/related.json` are derived
   views. A derived view never becomes a second content database.
 - The [active preservation baseline](preservation-baseline.json)
-  (`occ-preservation-2026-12-20-main-166`) is the approved comparison target.
+  (`occ-preservation-2026-12-20-main-168`) is the approved comparison target.
   Earlier snapshots, including the Phase 0 baseline, are retained under
   `preservation-baselines/`. Neither is an editable catalogue, and normal
   inventory regeneration does not rewrite them.
-- The close-out review proposes `occ-preservation-2026-12-20-main-168` as the
-  next baseline. It is **not active or approved**; the current baseline above
-  remains in force until the maintainer decides the exact comparison.
+- The close-out decision is archived at
+  [`preservation-comparisons/phase-1a-1b-closeout-2026-12-20.decisions.json`](preservation-comparisons/phase-1a-1b-closeout-2026-12-20.decisions.json)
+  and its baseline approval at
+  [`baseline-approvals/2026-12-20-phase-1a-1b-closeout.json`](baseline-approvals/2026-12-20-phase-1a-1b-closeout.json).
 - The [preservation observation](preservation-observation.json) and
   [comparison](preservation-comparison.json) are current derived views. Their hashes
   cover content, not Git commit identity.
@@ -156,10 +158,9 @@ They are not a mandate to rewrite the site now.
 
 ## Stop point
 
-Phase 1A/1B is published. Its close-out remains in review until the maintainer
-decides the final 31-item comparison and authorises any baseline promotion.
-Phase 1C is limited to proposed navigation and information-architecture
+Phase 1A/1B is published and its close-out is approved and promoted. Phase 1C is
+limited to proposed navigation and information-architecture
 exploration; it is not approved for implementation. Navigation changes,
 search redesign and broader consolidation remain out of scope until a later
-explicit decision. Do not merge or deploy this close-out without the
-maintainer's approval.
+explicit decision. The close-out PR still needs normal review and merge; it has
+not been merged automatically.

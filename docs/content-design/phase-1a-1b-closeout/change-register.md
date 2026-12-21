@@ -1,9 +1,10 @@
 # Phase 1A/1B close-out change register
 
-Date: 2026-12-20. Status: **pending maintainer review**.
+Date: 2026-12-20. Status: **approved and baseline promoted by Mike Gifford**.
 
 This register distinguishes the archived comparison reviewed for PR #168 from
-the further changes in this close-out PR. It is not an approval.
+the further changes in this close-out PR. The approval and baseline promotion
+are recorded separately below.
 
 ## 1. Archived PR #168 review snapshot
 
@@ -14,10 +15,10 @@ the further changes in this close-out PR. It is not an approval.
 - Immutable snapshot:
   [`phase-1a-1b-review-2026-12-20.json`](../preservation-comparisons/phase-1a-1b-review-2026-12-20.json)
   and [`.md`](../preservation-comparisons/phase-1a-1b-review-2026-12-20.md)
-- Recorded decision for this exact comparison: **none**. The live
-  [`preservation-review-decisions.json`](../preservation-review-decisions.json)
-  has an empty `decisions` list. The merged main-branch MCP smoke test therefore
-  stopped at `test_no_unreviewed_content_changes`.
+- At review time no decision was bound to this exact snapshot; the merged
+  main-branch MCP smoke test therefore stopped at
+  `test_no_unreviewed_content_changes`. The later decision is bound only to the
+  final observation below. The archived snapshot remains unchanged.
 
 ## 2. Close-out delta
 
@@ -38,18 +39,26 @@ No page, public anchor, substantive section, citation, evidence qualification,
 record, API contract or MCP resource was removed. The four step headings and all
 nested questions remain; only the duplicated authored numbering changed.
 
-## 3. Final proposed preservation state
+## 3. Final approved preservation state
 
-- Active baseline: `occ-preservation-2026-12-20-main-166` (not promoted)
+- Active baseline: `occ-preservation-2026-12-20-main-168` (approved and
+  promoted; previous baseline archived)
 - Final observation: `b8f95c0461903d15460ea93f0299623329a6f1d2fc8386f1c50ca97b05f14ef4`
 - Final comparison: `603744dab85062b26211195c1306b6e5dd6a59a01416b86acd485d2df6290dbf`
 - Summary: 234 added, 21 modified, 10 removed, 0 relocated; 31 require review
 - Immutable proposed-state snapshot:
   [`phase-1a-1b-closeout-2026-12-20.json`](../preservation-comparisons/phase-1a-1b-closeout-2026-12-20.json)
   and [`.md`](../preservation-comparisons/phase-1a-1b-closeout-2026-12-20.md)
-- Proposed next baseline: `occ-preservation-2026-12-20-main-168`
+- Decision: `phase-1a-1b-closeout-2026-12-20`, approved by Mike Gifford on
+  2026-12-20 and archived at
+  [`phase-1a-1b-closeout-2026-12-20.decisions.json`](../preservation-comparisons/phase-1a-1b-closeout-2026-12-20.decisions.json)
+- Baseline approval:
+  [`2026-12-20-phase-1a-1b-closeout.json`](../baseline-approvals/2026-12-20-phase-1a-1b-closeout.json),
+  applied with `tools/content_preservation.py --approve-baseline`
 
 The 31 review-item identities are unchanged from the archived PR #168
 comparison; four of their text hashes changed, and the CSS and generated
-Pagefind entry hashes changed. The final comparison does not inherit a decision
-from the archived snapshot. No decision or baseline approval exists yet.
+Pagefind entry hashes changed. The final comparison did not inherit a decision
+from the archived snapshot: Mike Gifford approved the exact final comparison,
+after which the previous baseline was archived and the new baseline became
+active. The regenerated active comparison is empty.

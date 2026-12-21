@@ -4,7 +4,7 @@ Phase 0.1 separates three things that the original manifest combined:
 
 | Artifact | Role | Normal regeneration |
 | --- | --- | --- |
-| [`preservation-baseline.json`](preservation-baseline.json) | The active approved snapshot (`occ-preservation-2026-12-20-main-166`), which supersedes the earlier archived baselines. | **Never rewritten** by the inventory command. |
+| [`preservation-baseline.json`](preservation-baseline.json) | The active approved snapshot (`occ-preservation-2026-12-20-main-168`), which supersedes the earlier archived baselines. | **Never rewritten** by the inventory command. |
 | [`preservation-observation.json`](preservation-observation.json) | The content observed in the current checkout. | Rewritten by `tools/content_inventory.py`. |
 | [`preservation-comparison.json`](preservation-comparison.json) and [`.md`](preservation-comparison.md) | Added, removed, modified and relocated content, with review flags. | Rewritten from baseline and observation. |
 
@@ -18,10 +18,13 @@ explicit approval in
 [`baseline-approvals/2026-12-20-phase-0-1-follow-up.json`](baseline-approvals/2026-12-20-phase-0-1-follow-up.json).
 It incorporated the already-reviewed main search changes and the restored
 historical search anchor. After PR #166 (OpiCalc HMS) merged to main and PR #160
-was refreshed, the active `occ-preservation-2026-12-20-main-166` baseline was
-promoted through the explicit approval in
+was refreshed, `occ-preservation-2026-12-20-main-166` was promoted through the
+explicit approval in
 [`baseline-approvals/2026-12-20-main-166.json`](baseline-approvals/2026-12-20-main-166.json).
-Both earlier snapshots remain under `preservation-baselines/`.
+After the Phase 1A/1B close-out review, the active
+`occ-preservation-2026-12-20-main-168` baseline was promoted through
+[`baseline-approvals/2026-12-20-phase-1a-1b-closeout.json`](baseline-approvals/2026-12-20-phase-1a-1b-closeout.json).
+All earlier snapshots remain under `preservation-baselines/`.
 
 ```zsh
 python3 tools/build.py
@@ -37,10 +40,10 @@ same generated content produces the same observation digest.
 
 ## Updated coverage matrix
 
-The active baseline and current observation are **not identical while the Phase
-1A/1B close-out is pending**: the final comparison has 31 review items. The
-counts below describe the coverage model and its Phase 0.1 scale; they are
-coverage signals, not quality scores.
+After the approved Phase 1A/1B close-out promotion, the active baseline and
+current observation are identical again. The counts below describe the coverage
+model and its Phase 0.1 scale; they are coverage signals, not quality scores.
+Current generated counts are in the inventory and observation files.
 
 | Content surface | Baseline → current | What is now inventoried and compared |
 | --- | ---: | --- |
@@ -117,8 +120,8 @@ than the old one. Those decisions remain with the named human reviewers.
 
 ### Phase 1A/1B review and close-out state
 
-PR #168 was merged as `6fb00e6a` without recording a decision. The archived
-comparison reviewed for that PR has observation
+PR #168 was merged as `6fb00e6a` without recording a decision at that time. The
+archived comparison reviewed for that PR has observation
 `0777a7324d396c7dc8555ff8f1de2e7b6df118feaf45f1e0ab94529cc1b35dff` and
 comparison
 `0ef0a9571907fb197c07baee9999c745f4673f43f5ec3c442729003e2f9f2477`
@@ -129,17 +132,22 @@ immutable records remain in
 The [Phase 1A/1B close-out report](phase-1a-1b-closeout/README.md) repairs the
 four duplicate authored step labels and the leaked nested-list CSS counters.
 The delta from the archive is 0 added, 0 removed, 6 modified and 0 relocated.
-The final proposed observation is
+The final approved observation is
 `b8f95c0461903d15460ea93f0299623329a6f1d2fc8386f1c50ca97b05f14ef4`
 with comparison
 `603744dab85062b26211195c1306b6e5dd6a59a01416b86acd485d2df6290dbf`;
 the full item list is in the [close-out change register](phase-1a-1b-closeout/change-register.md).
-Its immutable proposed-state snapshot is
+Its immutable approved-state snapshot is
 [`preservation-comparisons/phase-1a-1b-closeout-2026-12-20.json`](preservation-comparisons/phase-1a-1b-closeout-2026-12-20.json).
 
-The active baseline is still `occ-preservation-2026-12-20-main-166`; no decision
-exists for either the archived or final comparison and no baseline has been
-promoted. The proposed next ID is `occ-preservation-2026-12-20-main-168`.
+Mike Gifford explicitly approved this final comparison on 2026-12-20. The
+accepted decision is archived at
+[`preservation-comparisons/phase-1a-1b-closeout-2026-12-20.decisions.json`](preservation-comparisons/phase-1a-1b-closeout-2026-12-20.decisions.json);
+the documented baseline approval is
+[`baseline-approvals/2026-12-20-phase-1a-1b-closeout.json`](baseline-approvals/2026-12-20-phase-1a-1b-closeout.json).
+The active baseline is now `occ-preservation-2026-12-20-main-168`; the previous
+`occ-preservation-2026-12-20-main-166` was archived and the regenerated
+comparison is empty.
 
 ## Review decisions and deliberate changes
 
@@ -160,9 +168,9 @@ The decisions for the initial comparison are archived in
 they bind to the archived `occ-preservation-2026-12-19` baseline. The decisions
 for the subsequent PR #166 refresh are archived in
 [`preservation-comparisons/main-166-2026-12-20.decisions.json`](preservation-comparisons/main-166-2026-12-20.decisions.json).
-No decision is recorded for the open Phase 1A/1B comparison (nor was one recorded
-for the archived PR #168 snapshot), so the current decisions file contains no
-active decisions.
+The approved Phase 1A/1B decision is archived after promotion, so the active
+decisions file again contains no decisions. No decision is bound to the archived
+PR #168 snapshot itself; the decision was bound to the final observation.
 
 Changing the baseline is deliberately a separate, explicit operation. A human
 reviewer writes a JSON approval containing a new baseline ID, previous baseline
@@ -182,9 +190,11 @@ baseline under `preservation-baselines/` before writing the next one. On
 [`baseline-approvals/2026-12-20-phase-0-1-follow-up.json`](baseline-approvals/2026-12-20-phase-0-1-follow-up.json);
 then it promoted `occ-preservation-2026-12-20-main-166` using
 [`baseline-approvals/2026-12-20-main-166.json`](baseline-approvals/2026-12-20-main-166.json).
-`occ-preservation-2026-12-19` and `occ-preservation-2026-12-20` remain available
-under `preservation-baselines/`. The mechanism is covered by isolated
-negative-control and promotion tests.
+It then promoted `occ-preservation-2026-12-20-main-168` after the Phase 1A/1B
+close-out using
+[`baseline-approvals/2026-12-20-phase-1a-1b-closeout.json`](baseline-approvals/2026-12-20-phase-1a-1b-closeout.json).
+The earlier snapshots remain available under `preservation-baselines/`. The
+mechanism is covered by isolated negative-control and promotion tests.
 
 For a normal editorial correction, add an accepted decision with a specific
 justification (and update the relevant source/canonical data as appropriate).

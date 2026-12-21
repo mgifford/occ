@@ -2,9 +2,9 @@
 
 Status: **working roadmap updated for the Phase 1 close-out**, 2026-12-20.
 Nothing below is authorised by being listed. Phase 1A and 1B were implemented
-and published through PR #168; their preservation close-out is in review.
-Phase 1C navigation and information-architecture exploration is not approved for
-implementation.
+and published through PR #168; their preservation close-out and baseline
+promotion are approved. Phase 1C navigation and information-architecture
+exploration is not approved for implementation.
 
 ## Phase status
 
@@ -14,7 +14,7 @@ implementation.
 | Phase 0.1 | Complete — preservation model, review decisions and explicit baseline approval. |
 | Phase 1A | Implemented and published — home-page introduction. |
 | Phase 1B | Implemented and published — existing-institution adoption pathway. |
-| Phase 1A/1B preservation close-out | **In review** — complete only after maintainer decision, verification and baseline approval. |
+| Phase 1A/1B preservation close-out | **Complete** — approved by Mike Gifford on 2026-12-20; baseline `occ-preservation-2026-12-20-main-168` promoted. |
 | Phase 1C | **Not approved for implementation** — proposed navigation and information-architecture exploration. |
 
 The sequence starts with decisions and small, reversible improvements. It delays

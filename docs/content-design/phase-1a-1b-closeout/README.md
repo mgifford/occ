@@ -1,31 +1,34 @@
 # Phase 1A/1B close-out
 
-Date: 2026-12-20. Status: **close-out in review; preservation decision outstanding**.
-Draft PR: [#169](https://github.com/mgifford/occ/pull/169).
+Date: 2026-12-20. Status: **complete — approved by Mike Gifford and baseline
+promoted**. PR: [#169](https://github.com/mgifford/occ/pull/169).
 
 Phase 1A and Phase 1B are implemented and published through
 [PR #168](https://github.com/mgifford/occ/pull/168), merged as `6fb00e6a`.
 This close-out repairs the nested-list numbering defect, repeats verification
-and prepares the final preservation decision. It does not change the header
+and records the final preservation approval and baseline promotion. It does not change the header
 navigation, rewrite the accepted introductory content or begin Phase 1C.
 
 ## 1. The three preservation states
 
 | State | Observation | Comparison | Summary | Review status |
 | --- | --- | --- | --- | --- |
-| Archived PR #168 review snapshot | `0777a7324d396c7dc8555ff8f1de2e7b6df118feaf45f1e0ab94529cc1b35dff` | `0ef0a9571907fb197c07baee9999c745f4673f43f5ec3c442729003e2f9f2477` | 234 added, 21 modified, 10 removed, 0 relocated; 31 need review | **No decision recorded.** File is [the archived snapshot](../preservation-comparisons/phase-1a-1b-review-2026-12-20.json), not an approval. |
+| Archived PR #168 review snapshot | `0777a7324d396c7dc8555ff8f1de2e7b6df118feaf45f1e0ab94529cc1b35dff` | `0ef0a9571907fb197c07baee9999c745f4673f43f5ec3c442729003e2f9f2477` | 234 added, 21 modified, 10 removed, 0 relocated; 31 need review | **No decision is bound to this snapshot.** It remains the unchanged PR #168 review record; the later decision is bound to the final observation. |
 | Changes introduced by this close-out | Delta from the archived observation; see [change register](change-register.md) and [delta JSON](closeout-delta.json) | 0 added, 0 removed, 6 modified, 0 relocated; 6 need review | Four `li` text blocks in `#first-step-pathway`, `assets/site.css`, generated `pagefind/pagefind-entry.json` | New changes, not covered by the archived snapshot. |
-| Final proposed state | `b8f95c0461903d15460ea93f0299623329a6f1d2fc8386f1c50ca97b05f14ef4` | `603744dab85062b26211195c1306b6e5dd6a59a01416b86acd485d2df6290dbf` | 234 added, 21 modified, 10 removed, 0 relocated; 31 need review | **Pending maintainer approval.** Immutable snapshot: [JSON](../preservation-comparisons/phase-1a-1b-closeout-2026-12-20.json), [Markdown](../preservation-comparisons/phase-1a-1b-closeout-2026-12-20.md). |
+| Final approved state, promoted as `occ-preservation-2026-12-20-main-168` | `b8f95c0461903d15460ea93f0299623329a6f1d2fc8386f1c50ca97b05f14ef4` | `603744dab85062b26211195c1306b6e5dd6a59a01416b86acd485d2df6290dbf` | 234 added, 21 modified, 10 removed, 0 relocated; 31 need review | **Approved by Mike Gifford on 2026-12-20; promoted.** Immutable snapshot: [JSON](../preservation-comparisons/phase-1a-1b-closeout-2026-12-20.json), [Markdown](../preservation-comparisons/phase-1a-1b-closeout-2026-12-20.md). |
 
 The 31 review-item identities are unchanged from the archived comparison, but
 the final observation and comparison have different digests because the four
 list-item hashes and the CSS/Pagefind linked-resource hashes changed.
-[`review-state.json`](review-state.json) and [`preservation-review-decisions.json`](../preservation-review-decisions.json)
-confirm that no decision is recorded and the baseline is unchanged.
+[`review-state.json`](review-state.json) records the approval and promotion;
+the approved decision is archived at
+[`phase-1a-1b-closeout-2026-12-20.decisions.json`](../preservation-comparisons/phase-1a-1b-closeout-2026-12-20.decisions.json).
+The active decision list was cleared after promotion, following the earlier
+baseline workflow.
 
-### Current main baseline and CI
+### Baseline history and the original main CI
 
-The active baseline remains `occ-preservation-2026-12-20-main-166`. The
+At intake, the active baseline was `occ-preservation-2026-12-20-main-166`. The
 PR #168 archive and its earlier Phase 0, Phase 0.1 and PR #166 comparison
 artifacts are retained under
 [`preservation-comparisons/`](../preservation-comparisons/) and
@@ -33,11 +36,18 @@ artifacts are retained under
 `6fb00e6a`. On inspection at that merged head, its live observation and
 comparison matched the archived PR #168 snapshot exactly (both digests above).
 
-The decision file has an empty `decisions` list. Consequently the MCP smoke-test
+The decision file was empty at intake. Consequently the MCP smoke-test
 run on merged main (`50711893692`) stopped at
 `test_no_unreviewed_content_changes`; the Accessibility, Pages deployment and
-Worker deployment runs passed. No approval was added by the merge. This is a
-pending review record, not a content defect or an approval failure.
+Worker deployment runs passed. No approval was added by the merge. That was an
+open review record, not a content defect or an approval failure.
+
+After this close-out was reviewed, Mike Gifford explicitly approved the final
+observation and comparison. The decision was recorded and the previous baseline
+was archived at
+[`preservation-baselines/occ-preservation-2026-12-20-main-166.json`](../preservation-baselines/occ-preservation-2026-12-20-main-166.json).
+`occ-preservation-2026-12-20-main-168` is now the active baseline; the
+regenerated comparison is empty.
 
 ## 2. Nested-list repair and regression coverage
 
@@ -129,43 +139,39 @@ violations. The dark-theme and 320 px reflow scans are included. This remains
 automated evidence only; no physical mobile, screen-reader, zoom or forced-colors
 manual test was run.
 
-## 4. Production verification and pending state
+## 4. Production verification after approval
 
 - Site build: 433 knowledge documents, 5,422 relationships.
 - Pagefind: 30 pages and 30 source hashes.
-- Content inventory/observation/comparison regenerated (baseline untouched).
+- Content inventory/observation regenerated; after the approved promotion the
+  comparison is empty and the previous baseline is archived.
 - Internal links: 32 pages, 30 Pagefind pages, all local targets resolve.
 - Catalogue: 30 blocks, 12 WHO components, 82 software records, 5 assessments.
 - Schemas: 226 records across 22 schemas.
-- Evidence suite: **259 tests — 258 passed, 0 skipped, 1 expected pending-review
-  failure**, `test_no_unreviewed_content_changes`, for the 31 final review items.
-  No other failure.
+- Evidence suite: **259 tests — all passed, 0 skipped, 0 failures.**
 - MCP Worker, discovery card, local/remote parity, knowledge search, software
   discovery, knowledge evaluation, transition planner and evaluation shim all
   pass. Search evaluation remains 11/12 expected pages in the top eight; "Avoid
   vendor lock-in" remains the recorded miss.
 
-The CI gate is intentionally still red until the maintainer records a decision.
-The CI test job stops at that gate; steps after it remain skipped in CI, while
-their local equivalents above pass. No automated or local pass is being used
-to invent approval.
+The approval is a named maintainer decision, not an inference from a test pass.
+The full CI suite is rerun on the approval record; the expected gate is now
+cleared.
 
-## 5. Baseline management after authorization
+## 5. Recorded approval and baseline history
 
-The proposed next baseline is `occ-preservation-2026-12-20-main-168`. The current
-`occ-preservation-2026-12-20-main-166` baseline and its earlier archived
-predecessors have not been rewritten. After an explicit decision on the final
-comparison, the documented sequence is:
-
-1. append an accepted decision bound to the final observation and comparison
-   digests, using the existing decision format and the maintainer's actual name,
-   date and justification;
-2. run the explicit `tools/content_preservation.py --approve-baseline` command
-   with a named approval file for the final observation digest;
-3. verify that the previous baseline was archived under `preservation-baselines/`
-   and the new baseline validates, then rerun the complete CI suite.
-
-No decision, approval file or baseline promotion is present in this draft.
+On 2026-12-20, Mike Gifford explicitly approved the exact final observation and
+comparison for PR #169 in the maintainer response. The accepted decision
+`phase-1a-1b-closeout-2026-12-20` was recorded and archived at
+[`phase-1a-1b-closeout-2026-12-20.decisions.json`](../preservation-comparisons/phase-1a-1b-closeout-2026-12-20.decisions.json).
+The named approval is
+[`baseline-approvals/2026-12-20-phase-1a-1b-closeout.json`](../baseline-approvals/2026-12-20-phase-1a-1b-closeout.json).
+The documented `--approve-baseline` command archived
+`occ-preservation-2026-12-20-main-166` and made
+`occ-preservation-2026-12-20-main-168` the active validated baseline. Earlier
+`occ-preservation-2026-12-19` and `occ-preservation-2026-12-20` snapshots were
+not rewritten. The prior and earlier baselines remain in
+`preservation-baselines/`.
 
 ## 6. Remaining limitations and proposed Phase 1C scope
 
