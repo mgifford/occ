@@ -1421,7 +1421,7 @@ def render_comparison_markdown(comparison: dict) -> str:
                 f"- **{item['change']} / {item['category']}** — `{item['key']}`.{extra}"
             )
         lines.append("")
-    return "\n".join(lines) + "\n"
+    return "\n".join(line.rstrip() for line in lines) + "\n"
 
 
 def review_gate(comparison: dict, decisions: list[dict] | None) -> dict:

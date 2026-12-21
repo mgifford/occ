@@ -7,8 +7,12 @@ import { fileURLToPath } from 'node:url';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const BASE = (process.env.BASE_URL || 'http://127.0.0.1:8137').replace(/\/$/, '');
-const OUTPUT = path.join(ROOT, 'docs/content-design/usability-baseline.json');
-const SCREENSHOT_DIR = path.join(ROOT, 'tests/results/usability');
+const OUTPUT = process.env.USABILITY_JSON
+  ? path.resolve(process.env.USABILITY_JSON)
+  : path.join(ROOT, 'docs/content-design/usability-baseline.json');
+const SCREENSHOT_DIR = process.env.USABILITY_SCREENSHOT_DIR
+  ? path.resolve(process.env.USABILITY_SCREENSHOT_DIR)
+  : path.join(ROOT, 'tests/results/usability');
 const CAPTURE_DATE = process.env.BASELINE_DATE || new Date().toISOString().slice(0, 10);
 
 const VIEWPORTS = [
@@ -33,12 +37,16 @@ async function measureTarget(page, target, viewportHeight) {
     href: el.getAttribute('href'),
   }));
   const top = Math.round(box.y + (await page.evaluate(() => window.scrollY)));
+  const height = Math.round(box.height);
   return {
     ...details,
     top_px: top,
     top_viewport_heights: Number((top / viewportHeight).toFixed(2)),
     within_initial_viewport: top < viewportHeight,
-    height_px: Math.round(box.height),
+    bottom_px: top + height,
+    bottom_viewport_heights: Number(((top + height) / viewportHeight).toFixed(2)),
+    fully_within_initial_viewport: top >= 0 && top + height <= viewportHeight,
+    height_px: height,
   };
 }
 
@@ -52,17 +60,49 @@ async function taskTargets(page, pagePath, viewportHeight) {
     }
     return {
       primary_calls_to_action: measured,
+      home_headline: await measureTarget(page, page.locator('.hero h1'), viewportHeight),
+      home_lifelong_information: await measureTarget(page, page.locator('#lifelong-information'), viewportHeight),
+      home_institutional_starting_points: await measureTarget(
+        page, page.locator('#institutional-starting-points'), viewportHeight
+      ),
+      home_objectives: await measureTarget(page, page.locator('#what-institutions-can-work-towards'), viewportHeight),
+      home_responsible_ai: await measureTarget(page, page.locator('#responsible-ai'), viewportHeight),
+      home_architecture_link: await measureTarget(page, page.locator('.hero-secondary-link a'), viewportHeight),
       knowledge_search: await measureTarget(
         page,
         page.locator('main').getByRole('link', { name: 'Search OCC', exact: true }),
         viewportHeight,
       ),
+      header_search: await measureTarget(
+        page,
+        page.locator('nav[aria-label="Main navigation"] a[href="search.html"]'),
+        viewportHeight,
+      ),
     };
   }
   if (pagePath === 'adoption.html') {
+    const actions = await page.locator('#adoption-entry .actions a').all();
+    const actionTargets = [];
+    for (const action of actions) {
+      const result = await measureTarget(page, action, viewportHeight);
+      if (result) actionTargets.push(result);
+    }
+    const actionByHref = Object.fromEntries(
+      actionTargets.map(action => [action.href, action]),
+    );
     return {
+      adoption_entry: await measureTarget(page, page.locator('#adoption-entry'), viewportHeight),
+      adoption_entry_actions: actionTargets,
+      adoption_entry_starting_point: actionByHref['#starting-points'] || null,
+      adoption_entry_first_step: actionByHref['#first-step-pathway'] || null,
+      adoption_entry_transition: actionByHref['#transition'] || null,
+      adoption_entry_strangler: actionByHref['#strangler-fig-overview'] || null,
+      adoption_entry_data_first: actionByHref['#data-first'] || null,
+      adoption_first_steps: await measureTarget(page, page.locator('#first-step-pathway'), viewportHeight),
       adoption_starting_points: await measureTarget(page, page.locator('#starting-points'), viewportHeight),
+      adoption_transition_guidance: await measureTarget(page, page.locator('#transition'), viewportHeight),
       strangler_fig_guidance: await measureTarget(page, page.locator('#strangler-fig-overview'), viewportHeight),
+      data_first_guidance: await measureTarget(page, page.locator('#data-first'), viewportHeight),
     };
   }
   if (pagePath === 'software.html') {
@@ -175,8 +215,7 @@ for (const viewport of VIEWPORTS) {
     report.pages[pagePath] = entry;
 
     if (
-      (pagePath === 'index.html' && ['desktop-1366x768', 'mobile-390x844'].includes(viewport.id)) ||
-      (pagePath === 'adoption.html' && viewport.id === 'desktop-1366x768') ||
+      ['index.html', 'adoption.html'].includes(pagePath) ||
       (pagePath === 'software.html' && viewport.id === 'mobile-390x844')
     ) {
       const screenshot = path.join(SCREENSHOT_DIR, `${pagePath.replace('.html', '')}-${viewport.id}.png`);

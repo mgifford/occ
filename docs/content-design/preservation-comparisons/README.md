@@ -15,7 +15,12 @@ disappear when the active baseline is promoted.
   current main gained PR #166 (the pending OpiCalc HMS record).
 - [`main-166-2026-12-20.decisions.json`](main-166-2026-12-20.decisions.json):
   the decision that accepted that upstream change before the next promotion.
+- [`phase-1a-1b-review-2026-12-20.md`](phase-1a-1b-review-2026-12-20.md) and
+  [`phase-1a-1b-review-2026-12-20.json`](phase-1a-1b-review-2026-12-20.json):
+  the immutable Phase 1A/1B review snapshot, with **31** items awaiting the
+  maintainer's decision. This snapshot is not an approval.
 
-Those decisions apply only to the archived observation. The active
-`occ-preservation-2026-12-20-main-166` baseline includes both reviewed results,
-so the current comparison is empty.
+Those decisions apply only to the archived observation. On main, the active
+`occ-preservation-2026-12-20-main-166` baseline includes both reviewed results.
+The Phase 1A/1B branch creates a new pending comparison; its immutable snapshot
+is above and is not yet an approval.

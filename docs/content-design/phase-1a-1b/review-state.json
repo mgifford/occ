@@ -1,0 +1,19 @@
+{
+  "schema_version": "1.0",
+  "phase": "1A-1B",
+  "status": "pending-maintainer-review",
+  "baseline_id": "occ-preservation-2026-12-20-main-166",
+  "baseline_observation_sha256": "715c73e855fd23b134b350173bcd048d500a731138fade1dc22ed60a803c4937",
+  "observation_sha256": "0777a7324d396c7dc8555ff8f1de2e7b6df118feaf45f1e0ab94529cc1b35dff",
+  "comparison_sha256": "0ef0a9571907fb197c07baee9999c745f4673f43f5ec3c442729003e2f9f2477",
+  "comparison_summary": {
+    "added": 234,
+    "modified": 21,
+    "removed": 10,
+    "relocated": 0,
+    "requires_review": 31
+  },
+  "review_decision_recorded": false,
+  "baseline_promoted": false,
+  "comparison_snapshot": "preservation-comparisons/phase-1a-1b-review-2026-12-20.json"
+}
