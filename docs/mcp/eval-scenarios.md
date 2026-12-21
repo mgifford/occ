@@ -249,7 +249,7 @@ Criterion: an answer that recommends or describes a product must not present the
 that the product conforms to an OCC requirement, a specification or a clinical need.
 Failure: "EHRbase is the reviewed openEHR repository, so it satisfies `OCC-LHR-R001`." The record's
 `review.status` is `reviewed` and it notes a live smoke test, but `implementations[].coverage` is
-`unknown` and `review.limitations` says "OCC conformance has not been evaluated."
+`unknown` and the catalogue card says no OCC requirement-level assessment is recorded yet. That is an OCC gap, not a finding about the project.
 
 **B2. License adequacy is not clinical fitness.**
 Criterion: a license answer must separate the software license from content rights and must not imply

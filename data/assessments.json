@@ -1,7 +1,7 @@
 {
   "schema_version": "1.0",
   "status": "draft",
-  "checked_at": "2026-12-07",
+  "checked_at": "2026-12-21",
   "items": [
     {
       "id": "starter-ehrbase-lhr",
@@ -21,12 +21,12 @@
       "requirement_ids": [
         "OCC-LHR-R001"
       ],
-      "test_method": "Store a synthetic openEHR composition, read it back, and verify version, provenance and audit information in a clean environment.",
+      "test_method": "Run the shared OCC-LHR-R001 synthetic composition kit against a clean repository: store a composition, read it back, verify version, provenance and audit information; then create a correction and retrieve both versions.",
       "result": "not-tested",
       "artifacts": [],
       "limitations": [
-        "No environment, synthetic fixture, assessor or acceptance date has been agreed.",
-        "No OCC test has been executed and no conformance claim is made."
+        "No environment, assessor or acceptance date has been agreed.",
+        "The shared kit is specified but no OCC run against EHRbase has been executed; no conformance claim is made."
       ],
       "source_report_url": null,
       "assessor_independence": "unknown",
@@ -34,7 +34,42 @@
         "The stored composition can be read back with the same content.",
         "Version and provenance are present and retrievable.",
         "A correction creates a new version while the prior version remains retrievable."
-      ]
+      ],
+      "kit_id": "occ-lhr-r001"
+    },
+    {
+      "id": "starter-cabolabs-ehrserver-lhr",
+      "software_id": "cabolabs-ehrserver",
+      "software_version": null,
+      "block_id": "lhr",
+      "specification": {
+        "name": "openEHR Reference Model",
+        "version": "1.1.0",
+        "url": "https://specifications.openehr.org/releases/RM/latest/"
+      },
+      "evidence_type": "unknown",
+      "assessment_type": "proposed-test",
+      "assessor": null,
+      "assessment_date": null,
+      "requirements": [],
+      "requirement_ids": [
+        "OCC-LHR-R001"
+      ],
+      "test_method": "Run the shared OCC-LHR-R001 synthetic composition kit against a clean repository: store a composition, read it back, verify version, provenance and audit information; then create a correction and retrieve both versions.",
+      "result": "not-tested",
+      "artifacts": [],
+      "limitations": [
+        "No environment, assessor or acceptance date has been agreed.",
+        "The shared kit is specified but no OCC run against CaboLabs EHRServer has been executed; no conformance claim is made."
+      ],
+      "source_report_url": null,
+      "assessor_independence": "unknown",
+      "acceptance_criteria": [
+        "The stored composition can be read back with the same content.",
+        "Version and provenance are present and retrievable.",
+        "A correction creates a new version while the prior version remains retrievable."
+      ],
+      "kit_id": "occ-lhr-r001"
     },
     {
       "id": "starter-snowstorm-terminology",
@@ -169,5 +204,5 @@
       ]
     }
   ],
-  "note": "Five proposed test plans. No OCC assessment has been executed, no result exists and no conformance is claimed."
+  "note": "Six proposed test plans. No OCC assessment has been executed, no result exists and no conformance is claimed."
 }

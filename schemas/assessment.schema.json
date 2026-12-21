@@ -73,6 +73,13 @@
         "proposed-test"
       ]
     },
+    "kit_id": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "pattern": "^[a-z0-9][a-z0-9-]*$"
+    },
     "assessor": {
       "type": [
         "string",

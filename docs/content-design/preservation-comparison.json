@@ -1,10 +1,10 @@
 {
-  "baseline_id": "occ-preservation-2026-12-20-main-168",
-  "baseline_observation_sha256": "b8f95c0461903d15460ea93f0299623329a6f1d2fc8386f1c50ca97b05f14ef4",
+  "baseline_id": "occ-preservation-2026-12-21-assessment-programme",
+  "baseline_observation_sha256": "2dc87a716c9ffb1cd3ae1d6895c4b4d9c9b41c9494d6869b49ba5b10a66b725a",
   "changes": [],
   "generated_by": "tools/content_preservation.py",
   "kind": "content-preservation-comparison",
-  "observation_sha256": "b8f95c0461903d15460ea93f0299623329a6f1d2fc8386f1c50ca97b05f14ef4",
+  "observation_sha256": "2dc87a716c9ffb1cd3ae1d6895c4b4d9c9b41c9494d6869b49ba5b10a66b725a",
   "requires_review": [],
   "schema_version": "2.0",
   "summary": {

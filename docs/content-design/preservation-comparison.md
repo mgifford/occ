@@ -1,8 +1,8 @@
 # Preservation comparison
 
-- Baseline: `occ-preservation-2026-12-20-main-168`
-- Observation: `b8f95c0461903d15460ea93f0299623329a6f1d2fc8386f1c50ca97b05f14ef4`
-- Baseline observation digest: `b8f95c0461903d15460ea93f0299623329a6f1d2fc8386f1c50ca97b05f14ef4`
+- Baseline: `occ-preservation-2026-12-21-assessment-programme`
+- Observation: `2dc87a716c9ffb1cd3ae1d6895c4b4d9c9b41c9494d6869b49ba5b10a66b725a`
+- Baseline observation digest: `2dc87a716c9ffb1cd3ae1d6895c4b4d9c9b41c9494d6869b49ba5b10a66b725a`
 
 This is a change report for review, not an automatic statement that the
 change was approved. Removals, modifications and relocations need a

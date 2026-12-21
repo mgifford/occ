@@ -1,0 +1,523 @@
+{
+  "schema_version": "1.0",
+  "status": "draft",
+  "checked_at": "2026-12-21",
+  "method": "docs/assurance/assessment-programme.md",
+  "note": "This is a planning triage, not an assessment result. A missing assessment describes OCC work still to do, not a problem with the project. Queue order is not a quality ranking.",
+  "tracks": [
+    {
+      "id": "requirement-test",
+      "label": "Requirement test",
+      "description": "A runnable implementation or service can be assessed against a named OCC requirement using a shared, reproducible fixture and acceptance criteria."
+    },
+    {
+      "id": "component-test",
+      "label": "Component test",
+      "description": "The software supplies a supporting component or a narrow capability. Assess it in a defined integration context rather than as a standalone OCC implementation."
+    },
+    {
+      "id": "document-review",
+      "label": "Document review",
+      "description": "The record is a specification, model asset or training resource. Review its provenance, claims and applicable requirement coverage; a runtime test does not apply."
+    },
+    {
+      "id": "requirements-gap",
+      "label": "OCC requirements first",
+      "description": "The software maps only to OCC blocks with no testable requirement yet. OCC must write and review the requirement before it can run an assessment; this is not a finding about the project."
+    }
+  ],
+  "items": [
+    {
+      "software_id": "apache-fineract",
+      "track": "requirements-gap",
+      "queue": "waiting-on-requirements",
+      "note": "Mapped only to Payments, which has no OCC requirement yet."
+    },
+    {
+      "software_id": "apache-kafka",
+      "track": "component-test",
+      "queue": "queued",
+      "note": "Event-streaming substrate: test within an exchange or mediator integration, not as a standalone OCC implementation."
+    },
+    {
+      "software_id": "archie",
+      "track": "component-test",
+      "queue": "queued",
+      "note": "openEHR model parsing and validation library: test the model-validation contract as a component."
+    },
+    {
+      "software_id": "authentik",
+      "track": "requirement-test",
+      "queue": "queued",
+      "note": "Identity provider candidate; run the OCC identity requirement test in a clean test environment."
+    },
+    {
+      "software_id": "baserow",
+      "track": "requirement-test",
+      "queue": "queued",
+      "note": "Generic registry-style database; run a registry requirement test only with the required health fields and configuration."
+    },
+    {
+      "software_id": "cabolabs-ehrserver",
+      "track": "requirement-test",
+      "queue": "first-wave",
+      "note": "First-wave OCC-LHR-R001 run: same longitudinal-record kit and fixture as EHRbase."
+    },
+    {
+      "software_id": "community-health-toolkit",
+      "track": "requirement-test",
+      "queue": "queued",
+      "note": "Offline-first community-health application; test the offline block requirement in a bounded fixture."
+    },
+    {
+      "software_id": "cql-engine",
+      "track": "component-test",
+      "queue": "queued",
+      "note": "CQL library: test computable-knowledge behaviour within a workflow fixture."
+    },
+    {
+      "software_id": "datashield",
+      "track": "component-test",
+      "queue": "queued",
+      "note": "Federated analysis tool: test the population-analysis claim in a controlled study context."
+    },
+    {
+      "software_id": "dhis2",
+      "track": "requirement-test",
+      "queue": "queued",
+      "note": "Aggregate reporting reference; test the population requirement with synthetic data and no patient identifiers."
+    },
+    {
+      "software_id": "diia-engine",
+      "track": "requirement-test",
+      "queue": "queued",
+      "note": "Government registry and workflow platform; test the applicable GovStack requirements and keep the third-party fit-gap evidence separate."
+    },
+    {
+      "software_id": "ehrbase",
+      "track": "requirement-test",
+      "queue": "first-wave",
+      "note": "First-wave OCC-LHR-R001 run: shared longitudinal-record kit against EHRbase, paired with CaboLabs EHRServer."
+    },
+    {
+      "software_id": "ferroehr",
+      "track": "requirement-test",
+      "queue": "queued",
+      "note": "openEHR clinical data repository; run the shared LHR requirement kit and keep upstream self-test evidence separate."
+    },
+    {
+      "software_id": "fhir-bridge",
+      "track": "component-test",
+      "queue": "queued",
+      "note": "Mapping adapter: test mapping fidelity in a paired openEHR/FHIR context; licence provenance is unresolved."
+    },
+    {
+      "software_id": "fhir-ig-publisher",
+      "track": "component-test",
+      "queue": "queued",
+      "note": "Implementation-guide build tool: test guide publication and validation as a component for the models block."
+    },
+    {
+      "software_id": "flowable",
+      "track": "requirement-test",
+      "queue": "queued",
+      "note": "Workflow engine; test the workflow requirement in a clinical coordination fixture."
+    },
+    {
+      "software_id": "geoserver",
+      "track": "requirements-gap",
+      "queue": "waiting-on-requirements",
+      "note": "Mapped only to GIS, which has no OCC requirement yet."
+    },
+    {
+      "software_id": "gofr",
+      "track": "requirement-test",
+      "queue": "queued",
+      "note": "Facility registry candidate; run the facility requirement test."
+    },
+    {
+      "software_id": "hapi-fhir",
+      "track": "requirement-test",
+      "queue": "first-wave",
+      "note": "First-wave OCC-EXCHANGE-R001 run: synthetic bundle against a declared versioned FHIR profile."
+    },
+    {
+      "software_id": "igrant-io",
+      "track": "requirement-test",
+      "queue": "queued",
+      "note": "Consent and data-exchange tooling; test the consent requirement after an assessed release and repository are identified."
+    },
+    {
+      "software_id": "ihris",
+      "track": "requirement-test",
+      "queue": "queued",
+      "note": "Health workforce software; run the facility and workforce requirement test."
+    },
+    {
+      "software_id": "joget",
+      "track": "requirement-test",
+      "queue": "queued",
+      "note": "Low-code workflow platform; test the workflow requirement with a controlled clinical process fixture."
+    },
+    {
+      "software_id": "keycloak",
+      "track": "requirement-test",
+      "queue": "queued",
+      "note": "Identity provider; test the OCC identity requirement in a clean test environment."
+    },
+    {
+      "software_id": "lhc-forms",
+      "track": "component-test",
+      "queue": "queued",
+      "note": "Questionnaire renderer: test form rendering and completion in a workspace fixture."
+    },
+    {
+      "software_id": "llama-cpp",
+      "track": "component-test",
+      "queue": "queued",
+      "note": "Inference runtime: test the bounded AI runtime contract inside a defined application context."
+    },
+    {
+      "software_id": "localai",
+      "track": "component-test",
+      "queue": "queued",
+      "note": "Inference gateway: test the bounded AI runtime contract inside a defined application context."
+    },
+    {
+      "software_id": "medblocks-ui",
+      "track": "component-test",
+      "queue": "queued",
+      "note": "Clinical web components: test the components in a workspace application context."
+    },
+    {
+      "software_id": "medplum",
+      "track": "requirement-test",
+      "queue": "queued",
+      "note": "FHIR platform/server; run the exchange requirement test against a pinned self-hosted version."
+    },
+    {
+      "software_id": "mosip",
+      "track": "requirement-test",
+      "queue": "queued",
+      "note": "Identity platform; test the GovStack identity requirement in a controlled fixture."
+    },
+    {
+      "software_id": "msupply",
+      "track": "requirement-test",
+      "queue": "queued",
+      "note": "Supply-chain application; test the products requirement with a synthetic product and stock scenario."
+    },
+    {
+      "software_id": "ohs-fhir-foundations",
+      "track": "document-review",
+      "queue": "queued",
+      "note": "Specification resource: review the published guidance; no standalone runnable implementation is identified."
+    },
+    {
+      "software_id": "ohs-player",
+      "track": "requirement-test",
+      "queue": "queued",
+      "note": "FHIR-oriented workspace toolkit; test the workspace requirement with a synthetic patient flow."
+    },
+    {
+      "software_id": "open-concept-lab",
+      "track": "requirement-test",
+      "queue": "queued",
+      "note": "Terminology and mapping service; run the terminology requirement test with licensed content and an unknown concept."
+    },
+    {
+      "software_id": "open-policy-agent",
+      "track": "component-test",
+      "queue": "queued",
+      "note": "Policy engine: test policy decisions in a defined identity and authorization integration."
+    },
+    {
+      "software_id": "opencr",
+      "track": "requirement-test",
+      "queue": "first-wave",
+      "note": "First-wave OCC-REGISTRY-R001 run: duplicate and conflicting synthetic clients, auditable merge and reversal."
+    },
+    {
+      "software_id": "openehr-ckm-mirror",
+      "track": "document-review",
+      "queue": "queued",
+      "note": "Model assets: review provenance, licensing and versioning; not a repository runtime test."
+    },
+    {
+      "software_id": "openfhir",
+      "track": "component-test",
+      "queue": "queued",
+      "note": "Mapping adapter: test mapping fidelity in a paired openEHR/FHIR context."
+    },
+    {
+      "software_id": "openimis",
+      "track": "requirement-test",
+      "queue": "queued",
+      "note": "Health financing application; test the benefits requirement with a synthetic claim and appeal."
+    },
+    {
+      "software_id": "openlmis",
+      "track": "requirement-test",
+      "queue": "queued",
+      "note": "Supply-chain information system; test the products requirement with a synthetic product and stock scenario."
+    },
+    {
+      "software_id": "openspp",
+      "track": "requirement-test",
+      "queue": "queued",
+      "note": "Social-protection registry; test the applicable GovStack registry requirement; do not treat it as a patient registry."
+    },
+    {
+      "software_id": "prozorro-sale",
+      "track": "requirements-gap",
+      "queue": "waiting-on-requirements",
+      "note": "Mapped only to E-Marketplace, which has no OCC requirement yet."
+    },
+    {
+      "software_id": "qgis",
+      "track": "requirements-gap",
+      "queue": "waiting-on-requirements",
+      "note": "Mapped only to GIS, which has no OCC requirement yet."
+    },
+    {
+      "software_id": "snowstorm",
+      "track": "requirement-test",
+      "queue": "first-wave",
+      "note": "First-wave OCC-TERMINOLOGY-R002 run: licensed-edition resolution, unknown concept and display retention."
+    },
+    {
+      "software_id": "sormas",
+      "track": "requirement-test",
+      "queue": "queued",
+      "note": "Surveillance application; test the population requirement with synthetic outbreak data."
+    },
+    {
+      "software_id": "sovereign-cloud-stack",
+      "track": "requirements-gap",
+      "queue": "waiting-on-requirements",
+      "note": "Mapped only to Cloud Infrastructure, which has no OCC requirement yet; the linked repository is a standards repository, not a deployable OCC target."
+    },
+    {
+      "software_id": "vllm",
+      "track": "component-test",
+      "queue": "queued",
+      "note": "Inference server: test the bounded AI runtime contract inside a defined application context."
+    },
+    {
+      "software_id": "x-road",
+      "track": "requirement-test",
+      "queue": "first-wave",
+      "note": "First-wave OCC-GOVSTACK-INFORMATION-MEDIATOR-R001 run: authorised exchange, rejected out-of-purpose request and audit."
+    },
+    {
+      "software_id": "openehr-on-sql",
+      "track": "requirement-test",
+      "queue": "queued",
+      "note": "openEHR-to-relational tooling; test the mapping requirement and record its one-way, lossy limits."
+    },
+    {
+      "software_id": "medblocks-sync-service",
+      "track": "requirement-test",
+      "queue": "queued",
+      "note": "Repository synchronization service; test the exchange requirement with conflict and recovery cases."
+    },
+    {
+      "software_id": "medblocks-fhir-facade-python",
+      "track": "component-test",
+      "queue": "queued",
+      "note": "Educational adapter example: test the facade in a bounded exchange fixture; do not treat it as a production system."
+    },
+    {
+      "software_id": "medblocks-ehrbase-vitals",
+      "track": "component-test",
+      "queue": "queued",
+      "note": "Example repository configuration: test the example flow in a controlled environment as a component."
+    },
+    {
+      "software_id": "medblocks-smart-on-fhir",
+      "track": "component-test",
+      "queue": "queued",
+      "note": "Educational SMART on FHIR demonstration: test the launch and retrieval flow in a bounded fixture."
+    },
+    {
+      "software_id": "medblocks-epic-integration-course",
+      "track": "document-review",
+      "queue": "queued",
+      "note": "Course material: review the published exercise against exchange evidence criteria; no runnable product claim."
+    },
+    {
+      "software_id": "medblocks-fhir-benchmarking",
+      "track": "component-test",
+      "queue": "queued",
+      "note": "Benchmarking scripts: review and run the method in a controlled exchange benchmark."
+    },
+    {
+      "software_id": "medblocks-openfhir-plugin",
+      "track": "component-test",
+      "queue": "queued",
+      "note": "Example mapping plugin: test the plugin against a pinned openFHIR version."
+    },
+    {
+      "software_id": "medblocks-ehr-analytics-dlt",
+      "track": "component-test",
+      "queue": "queued",
+      "note": "Educational analytics pipeline: test the pipeline in a synthetic data context."
+    },
+    {
+      "software_id": "medblocks-openehr-bootcamp",
+      "track": "document-review",
+      "queue": "queued",
+      "note": "Training material: review its modelling guidance; no runnable product claim."
+    },
+    {
+      "software_id": "medblocks-skills",
+      "track": "component-test",
+      "queue": "queued",
+      "note": "Agent skills: test bounded task behaviour, prompt-injection resistance and evidence limits."
+    },
+    {
+      "software_id": "ohdsi-whiterabbit",
+      "track": "component-test",
+      "queue": "queued",
+      "note": "Database profiling tool: test source profiling in a synthetic migration fixture."
+    },
+    {
+      "software_id": "ohdsi-usagi",
+      "track": "component-test",
+      "queue": "queued",
+      "note": "Mapping suggestion tool: test candidate mappings with named clinical review; suggestions are not equivalence."
+    },
+    {
+      "software_id": "ohdsi-data-quality-dashboard",
+      "track": "component-test",
+      "queue": "queued",
+      "note": "Data-quality dashboard: test the checks on a synthetic dataset and record its assumptions."
+    },
+    {
+      "software_id": "apache-nifi",
+      "track": "component-test",
+      "queue": "queued",
+      "note": "Data-flow infrastructure: test routing, transformation and provenance within an exchange fixture."
+    },
+    {
+      "software_id": "debezium",
+      "track": "component-test",
+      "queue": "queued",
+      "note": "Change-data-capture infrastructure: test change events and access controls within a controlled exchange fixture."
+    },
+    {
+      "software_id": "openrefine",
+      "track": "component-test",
+      "queue": "queued",
+      "note": "Desktop data tool: test the cleaning and reconciliation steps in a synthetic mapping exercise."
+    },
+    {
+      "software_id": "dlt",
+      "track": "component-test",
+      "queue": "queued",
+      "note": "Data-loading library: test the loading pipeline in a synthetic population-data fixture."
+    },
+    {
+      "software_id": "soda-core",
+      "track": "component-test",
+      "queue": "queued",
+      "note": "Data-quality engine: test checks derived from reviewed clinical constraints in a synthetic fixture."
+    },
+    {
+      "software_id": "open-data-contract-standard",
+      "track": "document-review",
+      "queue": "queued",
+      "note": "Specification: review the contract format against mapping requirements; there is no runtime to test."
+    },
+    {
+      "software_id": "data-contract-cli",
+      "track": "component-test",
+      "queue": "queued",
+      "note": "Contract validation tool: test contract validation in the openEHR-to-relational mapping fixture."
+    },
+    {
+      "software_id": "openhim",
+      "track": "requirement-test",
+      "queue": "queued",
+      "note": "Health information mediator; test the exchange and mediator requirements with synthetic clinical payloads."
+    },
+    {
+      "software_id": "synthea",
+      "track": "component-test",
+      "queue": "queued",
+      "note": "Synthetic population simulator: verify the generated fixture shape and limits for exchange tests."
+    },
+    {
+      "software_id": "inferno",
+      "track": "component-test",
+      "queue": "queued",
+      "note": "FHIR test framework: review and reuse its suites as supporting evidence; it is not an OCC assessor."
+    },
+    {
+      "software_id": "openehrtool-v2",
+      "track": "component-test",
+      "queue": "queued",
+      "note": "Repository administration and testing client: test the client in a controlled repository workflow."
+    },
+    {
+      "software_id": "hl7apy",
+      "track": "component-test",
+      "queue": "queued",
+      "note": "HL7 v2 parsing library: test message parsing and validation as a component of an exchange flow."
+    },
+    {
+      "software_id": "flatehr",
+      "track": "requirement-test",
+      "queue": "queued",
+      "note": "Mapping tool: test the mapping requirement with a pinned openEHR web template."
+    },
+    {
+      "software_id": "ferrobridge",
+      "track": "requirement-test",
+      "queue": "queued",
+      "note": "openEHR-to-FHIR bridge; run the exchange and mapping requirements within its documented scope."
+    },
+    {
+      "software_id": "ferroterm",
+      "track": "requirement-test",
+      "queue": "queued",
+      "note": "FHIR terminology server; run the terminology requirement test with licensed content."
+    },
+    {
+      "software_id": "openfga",
+      "track": "component-test",
+      "queue": "queued",
+      "note": "Authorization engine: test a defined health-specific authorization model as a component; it is not a consent service."
+    },
+    {
+      "software_id": "open-integration-engine",
+      "track": "requirement-test",
+      "queue": "queued",
+      "note": "Healthcare integration engine; test the exchange requirement with a synthetic routed message."
+    },
+    {
+      "software_id": "care-ohc",
+      "track": "requirement-test",
+      "queue": "queued",
+      "note": "EMR and hospital platform; test the workspace and workflow requirements with synthetic data."
+    },
+    {
+      "software_id": "open-hospital",
+      "track": "requirement-test",
+      "queue": "queued",
+      "note": "Hospital information application; test the workspace requirement with synthetic data."
+    },
+    {
+      "software_id": "openmrs",
+      "track": "requirement-test",
+      "queue": "queued",
+      "note": "Medical record application; test the workspace requirement with synthetic data."
+    },
+    {
+      "software_id": "opicalc-hms",
+      "track": "requirement-test",
+      "queue": "queued",
+      "note": "Hosted proprietary hospital workspace; test the workspace requirement only after access, environment and independence are agreed."
+    }
+  ]
+}
