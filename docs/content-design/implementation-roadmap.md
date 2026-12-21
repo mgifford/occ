@@ -5,7 +5,8 @@ Nothing below is authorised by being listed. Phase 1A and 1B were implemented
 and published through PR #168; their preservation close-out and baseline
 promotion are approved. The Phase 1C hierarchical navigation is approved by
 Mike Gifford for merge review at commit `0f04c7e5`; it is not merged and the
-active preservation baseline is unchanged.
+active preservation baseline is unchanged. The PR is currently `CONFLICTING`
+after main advanced to the assessment programme baseline.
 
 ## Phase status
 

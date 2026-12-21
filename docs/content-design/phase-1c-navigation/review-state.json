@@ -61,5 +61,8 @@
   "approved_on": "2026-12-21",
   "approved_commit": "0f04c7e51acd331edacf460e01af35cb6fc37c18",
   "review_decision_file": "preservation-review-decisions.json",
-  "approval_scope_note": "Approved for merge review only. The active preservation baseline was not promoted and the PR was not merged."
+  "approval_scope_note": "Approved for merge review only. The active preservation baseline was not promoted and the PR was not merged.",
+  "merge_review_status": "blocked-conflicting-base",
+  "merge_review_blocker": "Main advanced after approval to 1a04c2e7 (PR #172, assessment programme) and a new baseline occ-preservation-2026-12-21-assessment-programme. The approved PR branch now conflicts in five files: docs/content-design/README.md, preservation-comparison.{json,md}, preservation-observation.json and pagefind/source-manifest.json. Do not reconcile by silently replacing the approved observation; a fresh maintainer decision would be needed if the base is updated.",
+  "push_ci_at_approval_head": "MCP smoke test 50807030315 passed including the previously skipped steps; pull_request workflows did not run because GitHub reports mergeable=CONFLICTING."
 }

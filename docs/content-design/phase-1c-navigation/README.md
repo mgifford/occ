@@ -1,10 +1,11 @@
 # Phase 1C: hierarchical global navigation
 
 Date: 2026-12-21. Status: **approved by Mike Gifford on 2026-12-21 for merge
-review at commit 0f04c7e5**; not merged and the active preservation baseline
-was not promoted. Starting main: `b917b278`.
-PR: [#171](https://github.com/mgifford/occ/pull/171) (ready for final merge
-review, no longer draft).
+review at commit 0f04c7e5**; merge is currently blocked by a conflicting
+updated main, not merged, and the active preservation baseline was not promoted.
+Starting main: `b917b278`.
+PR: [#171](https://github.com/mgifford/occ/pull/171) (no longer draft; approval
+recorded, but GitHub reports merge conflict after main advanced).
 Implementation commit: `b05d262effe819eca8c5c14e09a9f5407adc0a55`.
 Approval record: [`preservation-review-decisions.json`](../preservation-review-decisions.json),
 decision id `phase-1c-navigation-refined-final-2026-12-21`.
@@ -207,11 +208,15 @@ accessibility suite covers 31 pages ([raw report](a11y-after.json)). The
 evidence suite passes all **287 tests**; the recorded decision clears the
 preservation gate for the approved observation and comparison.
 
-In GitHub Actions at `386cfedb`, the Accessibility workflow passes the 31-page
-suite and the wired 689-check navigation suite; AccessLint and the preview
-deployment pass. Both MCP smoke-test jobs stop at the expected
-preservation-gate failure after **287 tests**, so their later
-MCP/search/planner steps remain skipped in CI; the same checks passed locally.
+At approval head `744fb609`, the push-triggered `MCP smoke test` passed its full
+job, including the previously skipped MCP, knowledge search, transition
+planner, software discovery, evaluation and shim steps. The pull_request
+workflows did not run for that head: main advanced to `1a04c2e7` (PR #172,
+assessment programme and a new baseline) after the approved commit. GitHub
+reports the PR `CONFLICTING`, with conflicts in the content-design README and
+the preservation/Pagefind records. Resolving those conflicts by replacing the
+approved observation would need a fresh maintainer decision; this approval
+does not cover that new state.
 
 ## Manual review and limits
 
@@ -228,8 +233,10 @@ testing was performed for this approval; the outstanding checks are tracked in
 ## Review outcome
 
 Mike Gifford accepted the navigation UX, the exact 157-added/1-modified
-comparison and the refined 6.0 kB local script at the digests above. The PR is
-ready for final merge review; it is not merged and does not promote a new
-baseline. The proposed exploration boundary after this PR remains: contextual
-links, breadcrumbs and page-level contents can be audited separately; no next
-phase is authorised here.
+comparison and the refined 6.0 kB local script at the digests above. The
+approval is recorded and the PR is returned for final merge review; it is not
+merged and does not promote a new baseline. Merge is currently blocked by the
+updated-main conflict described above; resolving that conflict must not silently
+replace the approved observation. The proposed exploration boundary after this
+PR remains: contextual links, breadcrumbs and page-level contents can be
+audited separately; no next phase is authorised here.

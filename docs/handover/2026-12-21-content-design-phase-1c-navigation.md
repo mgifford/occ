@@ -1,9 +1,11 @@
 # Handover: Phase 1C hierarchical navigation
 
 Date: 2026-12-21. Status: **approved by Mike Gifford for merge review; not
-merged and no baseline promotion**. Branch: `content-design/phase-1c-navigation`.
+merged, no baseline promotion, and merge blocked by a conflicting updated
+main**. Branch: `content-design/phase-1c-navigation`.
 Starting main: `b917b278`. PR: [#171](https://github.com/mgifford/occ/pull/171)
-(ready for final merge review, no longer draft).
+(no longer draft; approval recorded, but GitHub reports `CONFLICTING` after main
+advanced).
 
 This is the approved review submission. It keeps the same Phase 1C information
 architecture and all five primary choices; it does not start Phase 1D.
@@ -96,18 +98,23 @@ approved observation and comparison (`phase-1c-navigation-refined-final-2026-12-
 It accepts the 157 additive anchor entries and the modified stylesheet, without
 changing the active baseline.
 
-GitHub Actions at `386cfedb`: the Accessibility workflow passes both the
-31-page axe/reflow suite and the wired 689-check navigation suite; AccessLint
-and the preview deployment pass. Both MCP smoke-test jobs stop at the expected
-`test_no_unreviewed_content_changes` gate after **287 tests**. Their later
-MCP/search/planner steps remain skipped in CI; the identical checks passed
-locally.
+At approval head `744fb609`, the push-triggered `MCP smoke test` passed its
+full job, including the previously skipped MCP, knowledge search, transition
+planner, software discovery, evaluation and shim checks. The pull_request
+workflows did not run for that head because main advanced to `1a04c2e7`
+(PR #172, assessment programme and new baseline `occ-preservation-2026-12-21-assessment-programme`).
+GitHub reports the PR `CONFLICTING`, with conflicts in the content-design README
+and the preservation/Pagefind records. This approval remains bound to the old
+baseline and exact 0f04 digests; updating the base would require a fresh
+maintainer decision.
 
 ## Outstanding
 
 - Mike Gifford's digest-bound approval is recorded. The PR is returned for final
-  merge review; do not merge without that final maintainer authorisation. No
-  baseline promotion or publication has occurred.
+  merge review but GitHub currently blocks it as `CONFLICTING` with updated
+  main. Do not merge without that final maintainer authorisation or silently
+  regrade the observation against the new baseline. No baseline promotion or
+  publication has occurred.
 - Complete the manual checks that were not available: VoiceOver/Safari,
   VoiceOver/iOS, NVDA, TalkBack, physical touch and real 200%/400% browser
   zoom. Automated text-spacing and 200% root-text checks passed at 320, 390 and

@@ -7,7 +7,10 @@ Phase 1C hierarchical navigation approved for merge review**, 2026-12-21. Phase
 correction and final preservation decision were approved, and baseline
 `occ-preservation-2026-12-20-main-168` was promoted. Mike Gifford approved the
 Phase 1C navigation and exact preservation comparison for merge review at commit
-`0f04c7e5`; the PR is not merged and the baseline was not promoted.
+`0f04c7e5`; the PR is not merged and the baseline was not promoted. GitHub
+currently reports it `CONFLICTING` because main advanced to the assessment
+programme baseline after that approval; reconciling that change requires a
+fresh maintainer decision.
 
 This folder is the durable home for the Open Care Commons content-design workstream.
 It records what the public site contains now, what must be preserved, what users appear
@@ -166,6 +169,8 @@ Phase 1A/1B is published and its close-out is approved and promoted. Phase 1C
 navigation is approved for merge review at commit `0f04c7e5`; its exact
 preservation decision is recorded in
 [`preservation-review-decisions.json`](preservation-review-decisions.json).
-The PR is not merged and no new baseline is recorded. Search redesign and
-broader content consolidation remain out of scope until a later explicit
+The PR is not merged and no new baseline is recorded. Its merge is blocked by
+the updated-main conflict described in the
+[Phase 1C report](phase-1c-navigation/README.md#verification). Search redesign
+and broader content consolidation remain out of scope until a later explicit
 decision. No further design phase is authorised.
