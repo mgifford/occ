@@ -1,10 +1,13 @@
 # Prioritized implementation roadmap
 
-Status: **working roadmap updated for the Phase 1 close-out**, 2026-12-20.
+Status: **working roadmap updated for the completed Phase 1C navigation close-out**, 2026-12-21.
 Nothing below is authorised by being listed. Phase 1A and 1B were implemented
 and published through PR #168; their preservation close-out and baseline
-promotion are approved. Phase 1C navigation and information-architecture
-exploration is not approved for implementation.
+promotion are approved. Main's 2026-12-21 assessment-programme, CaboLabs LHR
+results, HAPI FHIR exchange and FerroEHR LHR reviews promoted their respective
+baselines. Phase 1C navigation was merged as `b8e2b4c5` in PR #171 and its
+reviewed observation is now the active baseline
+`occ-preservation-2026-12-21-phase-1c-navigation`.
 
 ## Phase status
 
@@ -15,7 +18,7 @@ exploration is not approved for implementation.
 | Phase 1A | Implemented and published — home-page introduction. |
 | Phase 1B | Implemented and published — existing-institution adoption pathway. |
 | Phase 1A/1B preservation close-out | **Complete** — approved by Mike Gifford on 2026-12-20; baseline `occ-preservation-2026-12-20-main-168` promoted. |
-| Phase 1C | **Not approved for implementation** — proposed navigation and information-architecture exploration. |
+| Phase 1C | **Complete — merged as `b8e2b4c5` in PR #171 and baseline `occ-preservation-2026-12-21-phase-1c-navigation` promoted** — hierarchical global navigation and supporting evidence. |
 
 The sequence starts with decisions and small, reversible improvements. It delays
 navigation, page relocation, case-study publication and broad copy changes until
@@ -24,7 +27,8 @@ accessibility are release conditions, not follow-up tasks.
 
 Phase 1A/1B delivered the P2 terminology and practical-entry wording and the P5
 bounded Adoption entry. Those rows remain below as the historical priority
-sequence. P4 is the proposed Phase 1C exploration; it is not authorised.
+sequence. P4 is now complete as Phase 1C: the navigation was merged as
+`b8e2b4c5` and its reviewed preservation comparison became the active baseline.
 
 ## Priority order
 
@@ -47,11 +51,11 @@ sequence. P4 is the proposed Phase 1C exploration; it is not authorised.
 ## After the Phase 1 close-out
 
 The historical first increment in **P2** was delivered by Phase 1A/1B, along with
-the bounded practical-entry route in **P5**. The next possible exploration is
-**P4**, now proposed as Phase 1C: navigation and information-architecture
-research only. It is not approved for implementation; any prototype or public
-navigation change needs a separate maintainer decision and accessibility
-evidence. P3, P6 and the remaining rows are also unapproved.
+the bounded practical-entry route in **P5**. **P4** is now implemented as Phase
+1C: a hierarchical global navigation and its before/after evidence. The
+implementation is intact; the reviewed comparison was promoted after the merge.
+No later phase is authorised, and P3, P6 and the other rows are still
+unapproved.
 
 The next phase should not start by moving navigation, rewriting top-level pages or
 deleting repeated summaries. Those depend on P1, evidence and design review, and

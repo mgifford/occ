@@ -1,0 +1,10 @@
+{
+  "baseline_id": "occ-preservation-2026-12-21-phase-1c-navigation",
+  "previous_baseline_id": "occ-preservation-2026-12-21-ferroehr-lhr",
+  "approved_by": "Mike Gifford",
+  "approved_on": "2026-12-21",
+  "decision": "approved",
+  "justification": "After the reviewed FerroEHR-baseline comparison was approved and PR #171 was merged as b8e2b4c5, Mike Gifford said \"merged, proceed\", authorising this post-merge close-out and baseline promotion. The accepted decision phase-1c-navigation-ferroehr-final-2026-12-21 covers observation 0e285fdd2872bab346552428b12269b87bf93f8bb44d707074592bb1bdccefec and comparison 4873f09915f50fe78ac92e786d522a4a856399447d43eeb3c645c566a8076d27: 157 additive navigation anchors and the reviewed assets/site.css modification, with no removed or relocated content. The merged main reproduces the approved observation. This promotion protects the merged Phase 1C navigation; it does not begin a later phase.",
+  "observation_sha256": "0e285fdd2872bab346552428b12269b87bf93f8bb44d707074592bb1bdccefec",
+  "comparison_sha256": "4873f09915f50fe78ac92e786d522a4a856399447d43eeb3c645c566a8076d27"
+}

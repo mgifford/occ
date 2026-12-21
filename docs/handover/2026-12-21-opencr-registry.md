@@ -1,7 +1,8 @@
 # Handover: OpenCR registry kit, partial result and MIT licence correction
 
-Date: 2026-12-21. Branch: `assessment/opencr-registry-kit`, based on `origin/main` at `892c159f`
-(PR #177 merged). PR: [#187](https://github.com/mgifford/occ/pull/187).
+Date: 2026-12-21. Branch: `assessment/opencr-registry-kit`, opened from `origin/main` at `892c159f`
+(PR #177 merged); merged `origin/main` at `223c9d56` (PR #186, Phase 1C navigation) and rebuilt.
+PR: [#187](https://github.com/mgifford/occ/pull/187).
 Worktree: `/private/tmp/occ-assessment-opencr`.
 
 ## What changed
@@ -53,9 +54,12 @@ Worktree: `/private/tmp/occ-assessment-opencr`.
   The run started from 0 patients and 0 audit events, and every identifier stayed unchanged.
 - `python3 tools/build.py`, `python3 tools/validate_catalogue.py`, `python3 tools/check.py` — pass.
 - Schema validation — 229 records across 23 schemas; catalogue has 7 assessments.
-- `python3 -m unittest discover -s tests/evidence -p 'test_*.py'` — 314 tests pass.
+- `python3 -m unittest discover -s tests/evidence -p 'test_*.py'` — 323 tests pass after the merge.
 - Node knowledge evaluation, discovery, search, planner, MCP worker/parity and server card — pass.
 - The loopback OpenCR stack (HAPI, OpenSearch and OpenCR) was removed after the run.
+- After merging Phase 1C (`223c9d56`), `tools/build.py`, Pagefind, catalogue, schema, checks and
+  Node suites pass; the evidence suite is 323 tests. The OpenCR comparison was re-run against
+  main's Phase 1C baseline and re-promoted before the merge commit.
 - Not run: independent reproduction, Snowstorm, X-Road, browser accessibility suite or any
   production deployment. No upstream contact was made.
 

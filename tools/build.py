@@ -133,7 +133,47 @@ RESEARCH_QUESTIONS = {q['id']: q for q in RESEARCH_PROGRAMME['questions']}
 RESEARCH_PUBLICATIONS = {pub['id']: pub for pub in RESEARCH_PROGRAMME['publications']}
 RESEARCH_REFERENCES = {ref['id']: ref for ref in RESEARCH_PROGRAMME['references']}
 RESEARCH_METHODS = {m['id']: m for m in RESEARCH_PROGRAMME['methods']}
-NAV = [('Vision','index.html'),('Journeys','journeys.html'),('Adoption','adoption.html'),('Architecture','architecture.html'),('WHO DPI-H alignment','who-dpi-h.html'),('Research','research.html'),('Building blocks','building-blocks.html'),('Software','software.html'),('Organizations','organizations.html'),('Sandbox','sandbox.html'),('Assurance','assurance.html'),('Gaps','gaps.html'),('Community','community.html'),('Glossary','glossary.html'),('Search','search.html')]
+NAVIGATION = [
+    {
+        'id': 'understand',
+        'label': 'Understand OCC',
+        'children': [
+            {'label': 'What is OCC?', 'path': 'index.html'},
+            {'label': 'Patient journeys', 'path': 'journeys.html', 'section_prefixes': ('journeys/',)},
+            {'label': 'Glossary', 'path': 'glossary.html'},
+            {'label': 'Community', 'path': 'community.html'},
+        ],
+    },
+    {'id': 'get-started', 'label': 'Get started', 'path': 'adoption.html'},
+    {
+        'id': 'architecture',
+        'label': 'Architecture',
+        'children': [
+            {'label': 'Architecture overview', 'path': 'architecture.html', 'related_pages': ('compare.html',)},
+            {'label': 'Building blocks', 'path': 'building-blocks.html', 'related_pages': ('requirements.html',)},
+            {'label': 'WHO health infrastructure alignment', 'path': 'who-dpi-h.html'},
+        ],
+    },
+    {
+        'id': 'software-tools',
+        'label': 'Software & tools',
+        'children': [
+            {'label': 'Software catalogue', 'path': 'software.html'},
+            {'label': 'Software organizations', 'path': 'organizations.html'},
+            {'label': 'Explore scenarios', 'path': 'sandbox.html'},
+        ],
+    },
+    {
+        'id': 'research-evidence',
+        'label': 'Research & evidence',
+        'children': [
+            {'label': 'Research questions and evidence', 'path': 'research.html'},
+            {'label': 'Assurance and evidence', 'path': 'assurance.html'},
+            {'label': 'Gaps and opportunities', 'path': 'gaps.html'},
+        ],
+    },
+    {'id': 'search', 'label': 'Search', 'path': 'search.html', 'search': True},
+]
 ISSUES = 'https://github.com/mgifford/occ/issues'
 SITE = 'https://mgifford.github.io/occ/'
 SITE_NAME = 'Open Care Commons'
@@ -552,6 +592,114 @@ THEME_SELECTOR = """<div id="theme-selector" role="group" aria-label="Colour the
 <button type="button" class="theme-mode-btn" data-theme-value="dark" aria-pressed="false">Dark</button>
 </div>"""
 
+def _navigation_current(item, file):
+    if item.get('path') == file:
+        return 'page'
+    if any(file.startswith(prefix) for prefix in item.get('section_prefixes', ())):
+        return 'true'
+    if file in item.get('related_pages', ()):
+        return 'related'
+    return ''
+
+
+def _navigation_context(file):
+    """Return the page's relationship to a navigation destination.
+
+    ``page`` is an exact destination, ``section`` is a page within a
+    destination's section, and ``related`` is a subordinate page that is not
+    itself a global-navigation destination. The relationship is data, not an
+    invented ``aria-current="page"`` link.
+    """
+    for item in NAVIGATION:
+        state = _navigation_current(item, file)
+        if state:
+            return {'kind': 'section' if state == 'true' else state, 'group': None, 'entry': item['id']}
+        for child in item.get('children', ()):
+            state = _navigation_current(child, file)
+            if state:
+                return {
+                    'kind': 'section' if state == 'true' else state,
+                    'group': item['id'],
+                    'entry': child['path'],
+                }
+    return {'kind': 'none', 'group': None, 'entry': None}
+
+
+def navigation_html(file, base):
+    """Render the one structured navigation definition for the current page."""
+    items = []
+    search_item = None
+    for item in NAVIGATION:
+        if item.get('search'):
+            search_item = item
+            continue
+        if item.get('children'):
+            group_id = f'nav-group-{item["id"]}'
+            links = []
+            current_section = False
+            related_section = False
+            for child in item['children']:
+                state = _navigation_current(child, file)
+                current_section = current_section or state in ('page', 'true')
+                related_section = related_section or state == 'related'
+                aria = f' aria-current="{state}"' if state in ('page', 'true') else ''
+                relation = ''
+                if state == 'related':
+                    relation = (' data-nav-relation="related" '
+                                'aria-describedby="nav-related-page-note"')
+                note = ''
+                if state == 'related':
+                    note = ('<span class="sr-only" id="nav-related-page-note">'
+                            'This page is related to a main section, but it is not itself '
+                            'a main navigation destination.</span>')
+                links.append(
+                    f'<li><a href="{base}{child["path"]}"{aria}{relation} '
+                    f'data-nav-label="{e(child["label"], quote=True)}">{e(child["label"])}</a>{note}</li>'
+                )
+            if current_section:
+                marker = ' <span class="sr-only">(current section)</span>'
+            elif related_section:
+                marker = ' <span class="sr-only">(related section)</span>'
+            else:
+                marker = ''
+            group_classes = ['nav-group']
+            if current_section or related_section:
+                group_classes.append('nav-group--current')
+            if related_section:
+                group_classes.append('nav-group--related')
+            group_class = ' '.join(group_classes)
+            items.append(
+                f'<li class="{group_class}">'
+                f'<span class="nav-group-label">{e(item["label"])}{marker}</span>'
+                f'<button type="button" class="nav-toggle" aria-expanded="false" '
+                f'aria-controls="{group_id}" data-nav-label="{e(item["label"], quote=True)}" hidden>'
+                f'{e(item["label"])}{marker}'
+                f'<span class="nav-toggle-indicator" aria-hidden="true">▾</span></button>'
+                f'<ul class="nav-submenu" id="{group_id}">{"".join(links)}</ul></li>'
+            )
+        else:
+            state = _navigation_current(item, file)
+            aria = f' aria-current="{state}"' if state else ''
+            items.append(
+                f'<li><a class="nav-top-link" href="{base}{item["path"]}"{aria} '
+                f'data-nav-label="{e(item["label"], quote=True)}">{e(item["label"])}</a></li>'
+            )
+    if search_item is None:
+        raise ValueError('NAVIGATION must contain one item with search=True')
+    search_state = _navigation_current(search_item, file)
+    search_aria = f' aria-current="{search_state}"' if search_state else ''
+    return (
+        '<div class="nav-controls">'
+        '<button type="button" class="nav-menu-toggle" aria-expanded="false" '
+        'aria-controls="primary-navigation" hidden>Menu</button>'
+        f'<a class="nav-search" href="{base}{search_item["path"]}"{search_aria} '
+        f'data-nav-label="{e(search_item["label"], quote=True)}">'
+        f'{e(search_item["label"])}</a>'
+        '</div>'
+        '<ul class="nav-list" id="primary-navigation">' + ''.join(items) + '</ul>'
+    )
+
+
 def page(file,title,desc,body,js=False,extra_ld=None,indexable=True):
     base = '../' * file.count('/')
     body = define_first_use(body, base, GLOSSARY['entries'], skip=(file == 'glossary.html'))
@@ -577,10 +725,16 @@ def page(file,title,desc,body,js=False,extra_ld=None,indexable=True):
           f'<meta property="og:description" content="{e(desc, quote=True)}">'
           f'<meta property="og:url" content="{e(canonical, quote=True)}">'
           '<meta property="og:image" content="https://mgifford.github.io/occ/brand/social.png"><meta property="og:image:type" content="image/png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="Open Care Commons. Better connected care. Built around people’s needs."><meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="https://mgifford.github.io/occ/brand/social.png"><meta name="twitter:image:alt" content="Open Care Commons. Better connected care. Built around people’s needs.">')
-    nav=''.join(f'<a href="{base}{f}"'+(' aria-current="page"' if f==file else ' aria-current="true"' if f=='journeys.html' and file.startswith('journeys/') else '')+f'>{t}</a>' for t,f in NAV)
+    nav=navigation_html(file, base)
+    nav_context = _navigation_context(file)
+    nav_context_attr = f' data-nav-context="{nav_context["kind"]}"'
+    if nav_context['group']:
+        nav_context_attr += f' data-nav-group="{nav_context["group"]}"'
+    if nav_context['kind'] in ('section', 'related'):
+        nav_context_attr += f' data-nav-parent="{nav_context["entry"]}"'
     footer=f'''<footer class="footer"><div class="wrap"><div class="grid"><div><h2>Open Care Commons</h2><p>Independent draft concept for person-centred, interoperable digital public infrastructure for health. Shared knowledge. Local authority. Continuing choice.</p><p>{link(ISSUES,'Discuss on GitHub')}</p></div><div><h3>Explore</h3><ul><li><a href="{base}building-blocks.html">Capability catalogue</a></li><li><a href="{base}search.html">Search the site</a></li><li><a href="{base}who-dpi-h.html">WHO DPI-H alignment</a></li><li><a href="{base}research.html">Research agenda</a></li><li><a href="{base}gaps.html">Open questions and gaps</a></li><li><a href="{base}requirements.html">Requirements register</a></li><li><a href="{base}adoption.html">Government implementation</a></li><li><a href="{base}community.html#sources">Research and references</a></li><li><a href="{base}glossary.html">Glossary and acronyms</a></li></ul></div><div><h3>Independent proposal</h3><p>An independent proposal. References to standards, software and organizations do not imply affiliation, endorsement or conformance.</p><p><a href="{base}data/catalogue.json">Catalogue JSON</a> · <a href="{base}data/gaps.json">Gap register JSON</a></p><p class="small">Code <a href="https://spdx.org/licenses/AGPL-3.0-only.html">AGPL-3.0</a> · Content <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a></p></div></div><p class="bottom">Draft v0.3 · 4 December 2026 · Candidate examples are not procurement recommendations or clinical advice.</p></div></footer>'''
     main_attr = ' data-pagefind-body' if indexable else ''
-    html=f'''<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="{e(desc,quote=True)}"><meta name="theme-color" content="#112f3b"><link rel="canonical" href="{e(canonical, quote=True)}">{og}<title>{e(full_title)}</title>{ld}<link rel="icon" href="https://mgifford.github.io/occ/brand/favicon.ico" sizes="any"><link rel="icon" href="https://mgifford.github.io/occ/brand/favicon-96.png" type="image/png" sizes="96x96"><link rel="icon" href="https://mgifford.github.io/occ/brand/favicon.svg" type="image/svg+xml" sizes="any"><link rel="apple-touch-icon" href="https://mgifford.github.io/occ/brand/apple-touch-icon.png" sizes="180x180"><link rel="license" href="https://creativecommons.org/licenses/by-sa/4.0/">{THEME_BOOT}<link rel="stylesheet" href="{base}assets/site.css"><script src="{base}assets/theme.js" defer></script>{ f'<script src="{base}assets/site.js" defer></script>' if js else ''}</head><body><a class="skip" href="#main-content">Skip to main content</a><div class="draftbar" role="region" aria-label="Draft notice"><div class="wrap"><span>DISCUSSION DRAFT · Not a product or certification</span>{link(ISSUES,'Feedback via GitHub issues')}</div></div><header class="masthead"><div class="wrap"><a class="brand" href="{base}index.html"><img src="{base}assets/mark.svg" width="40" height="40" alt=""><span>Open Care Commons<small>Care first. Choice always.</small></span></a><nav class="nav" aria-label="Main navigation">{nav}</nav>{THEME_SELECTOR}</div></header><main id="main-content" tabindex="-1"{main_attr}>{body}</main>{footer}</body></html>'''
+    html=f'''<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="{e(desc,quote=True)}"><meta name="theme-color" content="#112f3b"><link rel="canonical" href="{e(canonical, quote=True)}">{og}<title>{e(full_title)}</title>{ld}<link rel="icon" href="https://mgifford.github.io/occ/brand/favicon.ico" sizes="any"><link rel="icon" href="https://mgifford.github.io/occ/brand/favicon-96.png" type="image/png" sizes="96x96"><link rel="icon" href="https://mgifford.github.io/occ/brand/favicon.svg" type="image/svg+xml" sizes="any"><link rel="apple-touch-icon" href="https://mgifford.github.io/occ/brand/apple-touch-icon.png" sizes="180x180"><link rel="license" href="https://creativecommons.org/licenses/by-sa/4.0/">{THEME_BOOT}<link rel="stylesheet" href="{base}assets/site.css"><script src="{base}assets/theme.js" defer></script><script src="{base}assets/navigation.js" defer></script>{ f'<script src="{base}assets/site.js" defer></script>' if js else ''}</head><body><a class="skip" href="#main-content">Skip to main content</a><div class="draftbar" role="region" aria-label="Draft notice"><div class="wrap"><span>DISCUSSION DRAFT · Not a product or certification</span>{link(ISSUES,'Feedback via GitHub issues')}</div></div><header class="masthead"><div class="wrap"><a class="brand" href="{base}index.html"><img src="{base}assets/mark.svg" width="40" height="40" alt=""><span>Open Care Commons<small>Care first. Choice always.</small></span></a><nav class="nav" aria-label="Main navigation"{nav_context_attr}>{nav}</nav>{THEME_SELECTOR}</div></header><main id="main-content" tabindex="-1"{main_attr}>{body}</main>{footer}</body></html>'''
     (ROOT/file).parent.mkdir(parents=True, exist_ok=True)
     (ROOT/file).write_text(html+'\n')
 

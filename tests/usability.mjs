@@ -127,6 +127,84 @@ async function taskTargets(page, pagePath, viewportHeight) {
   return {};
 }
 
+async function navigationSnapshot(page) {
+  return page.evaluate(() => {
+    const nav = document.querySelector('nav[aria-label="Main navigation"]');
+    if (!nav) return null;
+    const visible = element => {
+      const style = getComputedStyle(element);
+      const rect = element.getBoundingClientRect();
+      return style.display !== 'none' && style.visibility !== 'hidden' && rect.width > 0 && rect.height > 0;
+    };
+    const links = Array.from(nav.querySelectorAll('a'));
+    const structuredTop = Array.from(nav.querySelectorAll(
+      '.nav-list > li > .nav-toggle, .nav-list > li > .nav-top-link'
+    ));
+    const topLevel = structuredTop.length ? structuredTop : links;
+    const visibleTop = topLevel.filter(visible);
+    const visibleLinks = links.filter(visible);
+    const menu = nav.querySelector('.nav-menu-toggle');
+    const search = nav.querySelector('.nav-search') ||
+      links.find(link => /(^|\/)search\.html$/.test(link.getAttribute('href') || ''));
+    const list = document.getElementById('primary-navigation');
+    const listVisible = !!list && visible(list);
+    const searchBox = search ? search.getBoundingClientRect() : null;
+    const menuBox = menu ? menu.getBoundingClientRect() : null;
+    const listBox = list ? list.getBoundingClientRect() : null;
+    const expanded = Array.from(nav.querySelectorAll('.nav-toggle[aria-expanded="true"]'));
+    const expandedSubmenus = Array.from(nav.querySelectorAll('.nav-submenu')).filter(visible);
+    const viewportWidth = window.innerWidth;
+    const submenuOffsets = expandedSubmenus.map(menuNode => {
+      const rect = menuNode.getBoundingClientRect();
+      return Math.max(0, Math.ceil(rect.left * -1), Math.ceil(rect.right - viewportWidth));
+    });
+    return {
+      enhanced: nav.classList.contains('nav--enhanced'),
+      menu_button_visible: !!menu && visible(menu),
+      menu_button_expanded: !!menu && menu.getAttribute('aria-expanded') === 'true',
+      menu_button_label: menu ? menu.textContent.trim() : null,
+      primary_choices_total: topLevel.length,
+      primary_choices_visible: visibleTop.length,
+      primary_choices_visible_labels: visibleTop.map(node => node.textContent.trim().replace(/\s+/g, ' ')),
+      destination_links_total: links.length,
+      destination_links_visible: visibleLinks.length,
+      visible_destination_labels: visibleLinks.map(link => link.textContent.trim().replace(/\s+/g, ' ')),
+      search_visible: !!search && visible(search),
+      search_top_px: searchBox ? Math.round(searchBox.top * 10) / 10 : null,
+      search_above_navigation_list: listVisible && searchBox
+        ? searchBox.bottom <= listBox.top + 1
+        : null,
+      search_menu_same_row: menuBox && searchBox && visible(menu) && visible(search)
+        ? Math.abs(((menuBox.top + menuBox.bottom) / 2) - ((searchBox.top + searchBox.bottom) / 2)) <= 3
+        : null,
+      theme_controls_visible: !!document.querySelector('#theme-selector') && visible(document.querySelector('#theme-selector')),
+      expanded_groups: expanded.length,
+      expanded_group_labels: expanded.map(button => button.textContent.trim().replace(/\s+/g, ' ')),
+      current_page_links: nav.querySelectorAll('a[aria-current="page"]').length,
+      current_section_links: nav.querySelectorAll('a[aria-current="true"]').length,
+      navigation_horizontal_overflow_px: document.documentElement.scrollWidth - window.innerWidth,
+      expanded_submenu_overflow_px: submenuOffsets.length ? Math.max(...submenuOffsets) : 0,
+    };
+  });
+}
+
+async function expandNavigation(page) {
+  if (!(await page.locator('.nav--enhanced').count())) {
+    return { available: false, reason: 'starting state had no JavaScript disclosure controls' };
+  }
+  const menuButton = page.locator('.nav-menu-toggle:visible');
+  if (await menuButton.count()) {
+    await menuButton.first().click();
+    await page.waitForTimeout(60);
+  }
+  const firstToggle = page.locator('.nav-toggle:visible').first();
+  if (await firstToggle.count()) {
+    await firstToggle.click();
+    await page.waitForTimeout(60);
+  }
+  return { available: true, ...(await navigationSnapshot(page)) };
+}
+
 const browser = await chromium.launch();
 const report = {
   schema_version: '1.0',
@@ -149,9 +227,15 @@ const report = {
   },
   metric_definitions: {
     header_height_px: 'Bounding-box height of the first <header> (the masthead).',
-    primary_navigation_items: 'Links inside nav[aria-label="Main navigation"].',
-    navigation_wrapping: 'True when primary-nav links occupy more than one visual row.',
+    primary_navigation_items: 'All destination links inside nav[aria-label="Main navigation"].',
+    navigation_wrapping: 'True when visible navigation links or controls occupy more than one visual row.',
     page_scroll_height_px: 'document.documentElement.scrollHeight after load.',
+    preceding_main_height_px: 'Absolute top edge of main, including the draft notice and masthead before it.',
+    primary_choices_visible: 'Visible top-level navigation choices excluding Search and the mobile Menu button; falls back to the old flat links for before measurements.',
+    destination_links_visible: 'Destination links currently visible without opening a further disclosure.',
+    destination_links_total: 'All destination links in the navigation, including descendants of closed groups.',
+    search_above_navigation_list: 'True when the visible Search link ends above the visible navigation list; null when the list is closed.',
+    search_menu_same_row: 'True when the Menu button and Search link share a vertical centre within 3 px; null when either is hidden.',
     major_sections: 'Number of h2 headings inside main; h1 is the page heading, not a section.',
     horizontal_overflow_px: 'document.documentElement.scrollWidth - window.innerWidth.',
     position_ratio: 'Top edge measured from the document top, divided by window.innerHeight.',
@@ -189,13 +273,26 @@ for (const viewport of VIEWPORTS) {
       const header = document.querySelector('header');
       const nav = document.querySelector('nav[aria-label="Main navigation"]');
       const navLinks = nav ? Array.from(nav.querySelectorAll('a')) : [];
-      const navRowTops = [...new Set(navLinks.map(link => Math.round(link.getBoundingClientRect().top)))];
+      const visible = element => {
+        const style = getComputedStyle(element);
+        const rect = element.getBoundingClientRect();
+        return style.display !== 'none' && style.visibility !== 'hidden' && rect.width > 0 && rect.height > 0;
+      };
+      const visibleControls = nav ? Array.from(nav.querySelectorAll('a, button')).filter(visible) : [];
+      const visibleTops = visibleControls
+        .map(control => Math.round(control.getBoundingClientRect().top))
+        .sort((a, b) => a - b);
+      const navRowTops = [];
+      for (const top of visibleTops) {
+        if (!navRowTops.length || top - navRowTops[navRowTops.length - 1] > 12) navRowTops.push(top);
+      }
       const headings2 = main ? Array.from(main.querySelectorAll('h2')) : [];
       return {
         header_height_px: header ? Math.round(header.getBoundingClientRect().height * 10) / 10 : null,
         primary_navigation_items: navLinks.length,
         primary_navigation_rows: navRowTops.length,
         navigation_wrapping: navRowTops.length > 1,
+        preceding_main_height_px: main ? Math.round(main.getBoundingClientRect().top + window.scrollY) : null,
         page_scroll_height_px: document.documentElement.scrollHeight,
         viewport_page_heights: Number((document.documentElement.scrollHeight / window.innerHeight).toFixed(2)),
         major_sections: headings2.length,
@@ -206,10 +303,12 @@ for (const viewport of VIEWPORTS) {
     });
 
     const targets = await taskTargets(page, pagePath, viewport.height);
+    const navigationClosed = await navigationSnapshot(page);
     const entry = report.pages[pagePath] || { path: pagePath };
     entry[viewport.id] = {
       ...general,
       targets,
+      navigation_closed: navigationClosed,
       errors,
     };
     report.pages[pagePath] = entry;
@@ -221,6 +320,7 @@ for (const viewport of VIEWPORTS) {
       const screenshot = path.join(SCREENSHOT_DIR, `${pagePath.replace('.html', '')}-${viewport.id}.png`);
       await page.screenshot({ path: screenshot, fullPage: false });
     }
+    entry[viewport.id].navigation_expanded = await expandNavigation(page);
     await context.close();
   }
 }

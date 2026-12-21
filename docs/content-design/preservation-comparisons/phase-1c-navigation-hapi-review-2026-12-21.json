@@ -1,0 +1,1001 @@
+{
+  "baseline_id": "occ-preservation-2026-12-21-hapi-fhir-exchange",
+  "baseline_observation_sha256": "6c15307832bcc4bfc65589631c853cfa21ae2bda44ba58497be57cdc3f5cec13",
+  "changes": [
+    {
+      "category": "anchor",
+      "change": "added",
+      "key": "adoption.html:nav-group-architecture",
+      "requires_review": false
+    },
+    {
+      "category": "anchor",
+      "change": "added",
+      "key": "adoption.html:nav-group-research-evidence",
+      "requires_review": false
+    },
+    {
+      "category": "anchor",
+      "change": "added",
+      "key": "adoption.html:nav-group-software-tools",
+      "requires_review": false
+    },
+    {
+      "category": "anchor",
+      "change": "added",
+      "key": "adoption.html:nav-group-understand",
+      "requires_review": false
+    },
+    {
+      "category": "anchor",
+      "change": "added",
+      "key": "adoption.html:primary-navigation",
+      "requires_review": false
+    },
+    {
+      "category": "anchor",
+      "change": "added",
+      "key": "architecture.html:nav-group-architecture",
+      "requires_review": false
+    },
+    {
+      "category": "anchor",
+      "change": "added",
+      "key": "architecture.html:nav-group-research-evidence",
+      "requires_review": false
+    },
+    {
+      "category": "anchor",
+      "change": "added",
+      "key": "architecture.html:nav-group-software-tools",
+      "requires_review": false
+    },
+    {
+      "category": "anchor",
+      "change": "added",
+      "key": "architecture.html:nav-group-understand",
+      "requires_review": false
+    },
+    {
+      "category": "anchor",
+      "change": "added",
+      "key": "architecture.html:primary-navigation",
+      "requires_review": false
+    },
+    {
+      "category": "anchor",
+      "change": "added",
+      "key": "assurance.html:nav-group-architecture",
+      "requires_review": false
+    },
+    {
+      "category": "anchor",
+      "change": "added",
+      "key": "assurance.html:nav-group-research-evidence",
+      "requires_review": false
+    },
+    {
+      "category": "anchor",
+      "change": "added",
+      "key": "assurance.html:nav-group-software-tools",
+      "requires_review": false
+    },
+    {
+      "category": "anchor",
+      "change": "added",
+      "key": "assurance.html:nav-group-understand",
+      "requires_review": false
+    },
+    {
+      "category": "anchor",
+      "change": "added",
+      "key": "assurance.html:primary-navigation",
+      "requires_review": false
+    },
+    {
+      "category": "anchor",
+      "change": "added",
+      "key": "building-blocks.html:nav-group-architecture",
+      "requires_review": false
+    },
+    {
+      "category": "anchor",
+      "change": "added",
+      "key": "building-blocks.html:nav-group-research-evidence",
+      "requires_review": false
+    },
+    {
+      "category": "anchor",
+      "change": "added",
+      "key": "building-blocks.html:nav-group-software-tools",
+      "requires_review": false
+    },
+    {
+      "category": "anchor",
+      "change": "added",
+      "key": "building-blocks.html:nav-group-understand",
+      "requires_review": false
+    },
+    {
+      "category": "anchor",
+      "change": "added",
+      "key": "building-blocks.html:primary-navigation",
+      "requires_review": false
+    },
+    {
+      "category": "anchor",
+      "change": "added",
+      "key": "community.html:nav-group-architecture",
+      "requires_review": false
+    },
+    {
+      "category": "anchor",
+      "change": "added",
+      "key": "community.html:nav-group-research-evidence",
+      "requires_review": false
+    },
+    {
+      "category": "anchor",
+      "change": "added",
+      "key": "community.html:nav-group-software-tools",
+      "requires_review": false
+    },
+    {
+      "category": "anchor",
+      "change": "added",
+      "key": "community.html:nav-group-understand",
+      "requires_review": false
+    },
+    {
+      "category": "anchor",
+      "change": "added",
+      "key": "community.html:primary-navigation",
+      "requires_review": false
+    },
+    {
+      "category": "anchor",
+      "change": "added",
+      "key": "compare.html:nav-group-architecture",
+      "requires_review": false
+    },
+    {
+      "category": "anchor",
+      "change": "added",
+      "key": "compare.html:nav-group-research-evidence",
+      "requires_review": false
+    },
+    {
+      "category": "anchor",
+      "change": "added",
+      "key": "compare.html:nav-group-software-tools",
+      "requires_review": false
+    },
+    {
+      "category": "anchor",
+      "change": "added",
+      "key": "compare.html:nav-group-understand",
+      "requires_review": false
+    },
+    {
+      "category": "anchor",
+      "change": "added",
+      "key": "compare.html:nav-related-page-note",
+      "requires_review": false
+    },
+    {
+      "category": "anchor",
+      "change": "added",
+      "key": "compare.html:primary-navigation",
+      "requires_review": false
+    },
+    {
+      "category": "anchor",
+      "change": "added",
+      "key": "gaps.html:nav-group-architecture",
+      "requires_review": false
+    },
+    {
+      "category": "anchor",
+      "change": "added",
+      "key": "gaps.html:nav-group-research-evidence",
+      "requires_review": false
+    },
+    {
+      "category": "anchor",
+      "change": "added",
+      "key": "gaps.html:nav-group-software-tools",
+      "requires_review": false
+    },
+    {
+      "category": "anchor",
+      "change": "added",
+      "key": "gaps.html:nav-group-understand",
+      "requires_review": false
+    },
+    {
+      "category": "anchor",
+      "change": "added",
+      "key": "gaps.html:primary-navigation",
+      "requires_review": false
+    },
+    {
+      "category": "anchor",
+      "change": "added",
+      "key": "glossary.html:nav-group-architecture",
+      "requires_review": false
+    },
+    {
+      "category": "anchor",
+      "change": "added",
+      "key": "glossary.html:nav-group-research-evidence",
+      "requires_review": false
+    },
+    {
+      "category": "anchor",
+      "change": "added",
+      "key": "glossary.html:nav-group-software-tools",
+      "requires_review": false
+    },
+    {
+      "category": "anchor",
+      "change": "added",
+      "key": "glossary.html:nav-group-understand",
+      "requires_review": false
+    },
+    {
+      "category": "anchor",
+      "change": "added",
+      "key": "glossary.html:primary-navigation",
+      "requires_review": false
+    },
+    {
+      "category": "anchor",
+      "change": "added",
+      "key": "index.html:nav-group-architecture",
+      "requires_review": false
+    },
+    {
+      "category": "anchor",
+      "change": "added",
+      "key": "index.html:nav-group-research-evidence",
+      "requires_review": false
+    },
+    {
+      "category": "anchor",
+      "change": "added",
+      "key": "index.html:nav-group-software-tools",
+      "requires_review": false
+    },
+    {
+      "category": "anchor",
+      "change": "added",
+      "key": "index.html:nav-group-understand",
+      "requires_review": false
+    },
+    {
+      "category": "anchor",
+      "change": "added",
+      "key": "index.html:primary-navigation",
+      "requires_review": false
+    },
+    {
+      "category": "anchor",
+      "change": "added",
+      "key": "journeys.html:nav-group-architecture",
+      "requires_review": false
+    },
+    {
+      "category": "anchor",
+      "change": "added",
+      "key": "journeys.html:nav-group-research-evidence",
+      "requires_review": false
+    },
+    {
+      "category": "anchor",
+      "change": "added",
+      "key": "journeys.html:nav-group-software-tools",
+      "requires_review": false
+    },
+    {
+      "category": "anchor",
+      "change": "added",
+      "key": "journeys.html:nav-group-understand",
+      "requires_review": false
+    },
+    {
+      "category": "anchor",
+      "change": "added",
+      "key": "journeys.html:primary-navigation",
+      "requires_review": false
+    },
+    {
+      "category": "anchor",
+      "change": "added",
+      "key": "journeys/access-history-correction.html:nav-group-architecture",
+      "requires_review": false
+    },
+    {
+      "category": "anchor",
+      "change": "added",
+      "key": "journeys/access-history-correction.html:nav-group-research-evidence",
+      "requires_review": false
+    },
+    {
+      "category": "anchor",
+      "change": "added",
+      "key": "journeys/access-history-correction.html:nav-group-software-tools",
+      "requires_review": false
+    },
+    {
+      "category": "anchor",
+      "change": "added",
+      "key": "journeys/access-history-correction.html:nav-group-understand",
+      "requires_review": false
+    },
+    {
+      "category": "anchor",
+      "change": "added",
+      "key": "journeys/access-history-correction.html:primary-navigation",
+      "requires_review": false
+    },
+    {
+      "category": "anchor",
+      "change": "added",
+      "key": "journeys/clinic-connectivity.html:nav-group-architecture",
+      "requires_review": false
+    },
+    {
+      "category": "anchor",
+      "change": "added",
+      "key": "journeys/clinic-connectivity.html:nav-group-research-evidence",
+      "requires_review": false
+    },
+    {
+      "category": "anchor",
+      "change": "added",
+      "key": "journeys/clinic-connectivity.html:nav-group-software-tools",
+      "requires_review": false
+    },
+    {
+      "category": "anchor",
+      "change": "added",
+      "key": "journeys/clinic-connectivity.html:nav-group-understand",
+      "requires_review": false
+    },
+    {
+      "category": "anchor",
+      "change": "added",
+      "key": "journeys/clinic-connectivity.html:primary-navigation",
+      "requires_review": false
+    },
+    {
+      "category": "anchor",
+      "change": "added",
+      "key": "journeys/clinical-meaning.html:nav-group-architecture",
+      "requires_review": false
+    },
+    {
+      "category": "anchor",
+      "change": "added",
+      "key": "journeys/clinical-meaning.html:nav-group-research-evidence",
+      "requires_review": false
+    },
+    {
+      "category": "anchor",
+      "change": "added",
+      "key": "journeys/clinical-meaning.html:nav-group-software-tools",
+      "requires_review": false
+    },
+    {
+      "category": "anchor",
+      "change": "added",
+      "key": "journeys/clinical-meaning.html:nav-group-understand",
+      "requires_review": false
+    },
+    {
+      "category": "anchor",
+      "change": "added",
+      "key": "journeys/clinical-meaning.html:primary-navigation",
+      "requires_review": false
+    },
+    {
+      "category": "anchor",
+      "change": "added",
+      "key": "journeys/community-clinic.html:nav-group-architecture",
+      "requires_review": false
+    },
+    {
+      "category": "anchor",
+      "change": "added",
+      "key": "journeys/community-clinic.html:nav-group-research-evidence",
+      "requires_review": false
+    },
+    {
+      "category": "anchor",
+      "change": "added",
+      "key": "journeys/community-clinic.html:nav-group-software-tools",
+      "requires_review": false
+    },
+    {
+      "category": "anchor",
+      "change": "added",
+      "key": "journeys/community-clinic.html:nav-group-understand",
+      "requires_review": false
+    },
+    {
+      "category": "anchor",
+      "change": "added",
+      "key": "journeys/community-clinic.html:primary-navigation",
+      "requires_review": false
+    },
+    {
+      "category": "anchor",
+      "change": "added",
+      "key": "journeys/connection-drops.html:nav-group-architecture",
+      "requires_review": false
+    },
+    {
+      "category": "anchor",
+      "change": "added",
+      "key": "journeys/connection-drops.html:nav-group-research-evidence",
+      "requires_review": false
+    },
+    {
+      "category": "anchor",
+      "change": "added",
+      "key": "journeys/connection-drops.html:nav-group-software-tools",
+      "requires_review": false
+    },
+    {
+      "category": "anchor",
+      "change": "added",
+      "key": "journeys/connection-drops.html:nav-group-understand",
+      "requires_review": false
+    },
+    {
+      "category": "anchor",
+      "change": "added",
+      "key": "journeys/connection-drops.html:primary-navigation",
+      "requires_review": false
+    },
+    {
+      "category": "anchor",
+      "change": "added",
+      "key": "journeys/existing-system-exchange.html:nav-group-architecture",
+      "requires_review": false
+    },
+    {
+      "category": "anchor",
+      "change": "added",
+      "key": "journeys/existing-system-exchange.html:nav-group-research-evidence",
+      "requires_review": false
+    },
+    {
+      "category": "anchor",
+      "change": "added",
+      "key": "journeys/existing-system-exchange.html:nav-group-software-tools",
+      "requires_review": false
+    },
+    {
+      "category": "anchor",
+      "change": "added",
+      "key": "journeys/existing-system-exchange.html:nav-group-understand",
+      "requires_review": false
+    },
+    {
+      "category": "anchor",
+      "change": "added",
+      "key": "journeys/existing-system-exchange.html:primary-navigation",
+      "requires_review": false
+    },
+    {
+      "category": "anchor",
+      "change": "added",
+      "key": "journeys/history-at-checkin.html:nav-group-architecture",
+      "requires_review": false
+    },
+    {
+      "category": "anchor",
+      "change": "added",
+      "key": "journeys/history-at-checkin.html:nav-group-research-evidence",
+      "requires_review": false
+    },
+    {
+      "category": "anchor",
+      "change": "added",
+      "key": "journeys/history-at-checkin.html:nav-group-software-tools",
+      "requires_review": false
+    },
+    {
+      "category": "anchor",
+      "change": "added",
+      "key": "journeys/history-at-checkin.html:nav-group-understand",
+      "requires_review": false
+    },
+    {
+      "category": "anchor",
+      "change": "added",
+      "key": "journeys/history-at-checkin.html:primary-navigation",
+      "requires_review": false
+    },
+    {
+      "category": "anchor",
+      "change": "added",
+      "key": "journeys/laboratory-result.html:nav-group-architecture",
+      "requires_review": false
+    },
+    {
+      "category": "anchor",
+      "change": "added",
+      "key": "journeys/laboratory-result.html:nav-group-research-evidence",
+      "requires_review": false
+    },
+    {
+      "category": "anchor",
+      "change": "added",
+      "key": "journeys/laboratory-result.html:nav-group-software-tools",
+      "requires_review": false
+    },
+    {
+      "category": "anchor",
+      "change": "added",
+      "key": "journeys/laboratory-result.html:nav-group-understand",
+      "requires_review": false
+    },
+    {
+      "category": "anchor",
+      "change": "added",
+      "key": "journeys/laboratory-result.html:primary-navigation",
+      "requires_review": false
+    },
+    {
+      "category": "anchor",
+      "change": "added",
+      "key": "journeys/multiple-conditions.html:nav-group-architecture",
+      "requires_review": false
+    },
+    {
+      "category": "anchor",
+      "change": "added",
+      "key": "journeys/multiple-conditions.html:nav-group-research-evidence",
+      "requires_review": false
+    },
+    {
+      "category": "anchor",
+      "change": "added",
+      "key": "journeys/multiple-conditions.html:nav-group-software-tools",
+      "requires_review": false
+    },
+    {
+      "category": "anchor",
+      "change": "added",
+      "key": "journeys/multiple-conditions.html:nav-group-understand",
+      "requires_review": false
+    },
+    {
+      "category": "anchor",
+      "change": "added",
+      "key": "journeys/multiple-conditions.html:primary-navigation",
+      "requires_review": false
+    },
+    {
+      "category": "anchor",
+      "change": "added",
+      "key": "journeys/personal-record-access.html:nav-group-architecture",
+      "requires_review": false
+    },
+    {
+      "category": "anchor",
+      "change": "added",
+      "key": "journeys/personal-record-access.html:nav-group-research-evidence",
+      "requires_review": false
+    },
+    {
+      "category": "anchor",
+      "change": "added",
+      "key": "journeys/personal-record-access.html:nav-group-software-tools",
+      "requires_review": false
+    },
+    {
+      "category": "anchor",
+      "change": "added",
+      "key": "journeys/personal-record-access.html:nav-group-understand",
+      "requires_review": false
+    },
+    {
+      "category": "anchor",
+      "change": "added",
+      "key": "journeys/personal-record-access.html:primary-navigation",
+      "requires_review": false
+    },
+    {
+      "category": "anchor",
+      "change": "added",
+      "key": "journeys/public-health-reporting.html:nav-group-architecture",
+      "requires_review": false
+    },
+    {
+      "category": "anchor",
+      "change": "added",
+      "key": "journeys/public-health-reporting.html:nav-group-research-evidence",
+      "requires_review": false
+    },
+    {
+      "category": "anchor",
+      "change": "added",
+      "key": "journeys/public-health-reporting.html:nav-group-software-tools",
+      "requires_review": false
+    },
+    {
+      "category": "anchor",
+      "change": "added",
+      "key": "journeys/public-health-reporting.html:nav-group-understand",
+      "requires_review": false
+    },
+    {
+      "category": "anchor",
+      "change": "added",
+      "key": "journeys/public-health-reporting.html:primary-navigation",
+      "requires_review": false
+    },
+    {
+      "category": "anchor",
+      "change": "added",
+      "key": "journeys/receiving-test-result.html:nav-group-architecture",
+      "requires_review": false
+    },
+    {
+      "category": "anchor",
+      "change": "added",
+      "key": "journeys/receiving-test-result.html:nav-group-research-evidence",
+      "requires_review": false
+    },
+    {
+      "category": "anchor",
+      "change": "added",
+      "key": "journeys/receiving-test-result.html:nav-group-software-tools",
+      "requires_review": false
+    },
+    {
+      "category": "anchor",
+      "change": "added",
+      "key": "journeys/receiving-test-result.html:nav-group-understand",
+      "requires_review": false
+    },
+    {
+      "category": "anchor",
+      "change": "added",
+      "key": "journeys/receiving-test-result.html:primary-navigation",
+      "requires_review": false
+    },
+    {
+      "category": "anchor",
+      "change": "added",
+      "key": "journeys/referral-transfer.html:nav-group-architecture",
+      "requires_review": false
+    },
+    {
+      "category": "anchor",
+      "change": "added",
+      "key": "journeys/referral-transfer.html:nav-group-research-evidence",
+      "requires_review": false
+    },
+    {
+      "category": "anchor",
+      "change": "added",
+      "key": "journeys/referral-transfer.html:nav-group-software-tools",
+      "requires_review": false
+    },
+    {
+      "category": "anchor",
+      "change": "added",
+      "key": "journeys/referral-transfer.html:nav-group-understand",
+      "requires_review": false
+    },
+    {
+      "category": "anchor",
+      "change": "added",
+      "key": "journeys/referral-transfer.html:primary-navigation",
+      "requires_review": false
+    },
+    {
+      "category": "anchor",
+      "change": "added",
+      "key": "journeys/waiting-for-referral.html:nav-group-architecture",
+      "requires_review": false
+    },
+    {
+      "category": "anchor",
+      "change": "added",
+      "key": "journeys/waiting-for-referral.html:nav-group-research-evidence",
+      "requires_review": false
+    },
+    {
+      "category": "anchor",
+      "change": "added",
+      "key": "journeys/waiting-for-referral.html:nav-group-software-tools",
+      "requires_review": false
+    },
+    {
+      "category": "anchor",
+      "change": "added",
+      "key": "journeys/waiting-for-referral.html:nav-group-understand",
+      "requires_review": false
+    },
+    {
+      "category": "anchor",
+      "change": "added",
+      "key": "journeys/waiting-for-referral.html:primary-navigation",
+      "requires_review": false
+    },
+    {
+      "category": "anchor",
+      "change": "added",
+      "key": "organizations.html:nav-group-architecture",
+      "requires_review": false
+    },
+    {
+      "category": "anchor",
+      "change": "added",
+      "key": "organizations.html:nav-group-research-evidence",
+      "requires_review": false
+    },
+    {
+      "category": "anchor",
+      "change": "added",
+      "key": "organizations.html:nav-group-software-tools",
+      "requires_review": false
+    },
+    {
+      "category": "anchor",
+      "change": "added",
+      "key": "organizations.html:nav-group-understand",
+      "requires_review": false
+    },
+    {
+      "category": "anchor",
+      "change": "added",
+      "key": "organizations.html:primary-navigation",
+      "requires_review": false
+    },
+    {
+      "category": "anchor",
+      "change": "added",
+      "key": "requirements.html:nav-group-architecture",
+      "requires_review": false
+    },
+    {
+      "category": "anchor",
+      "change": "added",
+      "key": "requirements.html:nav-group-research-evidence",
+      "requires_review": false
+    },
+    {
+      "category": "anchor",
+      "change": "added",
+      "key": "requirements.html:nav-group-software-tools",
+      "requires_review": false
+    },
+    {
+      "category": "anchor",
+      "change": "added",
+      "key": "requirements.html:nav-group-understand",
+      "requires_review": false
+    },
+    {
+      "category": "anchor",
+      "change": "added",
+      "key": "requirements.html:nav-related-page-note",
+      "requires_review": false
+    },
+    {
+      "category": "anchor",
+      "change": "added",
+      "key": "requirements.html:primary-navigation",
+      "requires_review": false
+    },
+    {
+      "category": "anchor",
+      "change": "added",
+      "key": "research.html:nav-group-architecture",
+      "requires_review": false
+    },
+    {
+      "category": "anchor",
+      "change": "added",
+      "key": "research.html:nav-group-research-evidence",
+      "requires_review": false
+    },
+    {
+      "category": "anchor",
+      "change": "added",
+      "key": "research.html:nav-group-software-tools",
+      "requires_review": false
+    },
+    {
+      "category": "anchor",
+      "change": "added",
+      "key": "research.html:nav-group-understand",
+      "requires_review": false
+    },
+    {
+      "category": "anchor",
+      "change": "added",
+      "key": "research.html:primary-navigation",
+      "requires_review": false
+    },
+    {
+      "category": "anchor",
+      "change": "added",
+      "key": "sandbox.html:nav-group-architecture",
+      "requires_review": false
+    },
+    {
+      "category": "anchor",
+      "change": "added",
+      "key": "sandbox.html:nav-group-research-evidence",
+      "requires_review": false
+    },
+    {
+      "category": "anchor",
+      "change": "added",
+      "key": "sandbox.html:nav-group-software-tools",
+      "requires_review": false
+    },
+    {
+      "category": "anchor",
+      "change": "added",
+      "key": "sandbox.html:nav-group-understand",
+      "requires_review": false
+    },
+    {
+      "category": "anchor",
+      "change": "added",
+      "key": "sandbox.html:primary-navigation",
+      "requires_review": false
+    },
+    {
+      "category": "anchor",
+      "change": "added",
+      "key": "search.html:nav-group-architecture",
+      "requires_review": false
+    },
+    {
+      "category": "anchor",
+      "change": "added",
+      "key": "search.html:nav-group-research-evidence",
+      "requires_review": false
+    },
+    {
+      "category": "anchor",
+      "change": "added",
+      "key": "search.html:nav-group-software-tools",
+      "requires_review": false
+    },
+    {
+      "category": "anchor",
+      "change": "added",
+      "key": "search.html:nav-group-understand",
+      "requires_review": false
+    },
+    {
+      "category": "anchor",
+      "change": "added",
+      "key": "search.html:primary-navigation",
+      "requires_review": false
+    },
+    {
+      "category": "anchor",
+      "change": "added",
+      "key": "software.html:nav-group-architecture",
+      "requires_review": false
+    },
+    {
+      "category": "anchor",
+      "change": "added",
+      "key": "software.html:nav-group-research-evidence",
+      "requires_review": false
+    },
+    {
+      "category": "anchor",
+      "change": "added",
+      "key": "software.html:nav-group-software-tools",
+      "requires_review": false
+    },
+    {
+      "category": "anchor",
+      "change": "added",
+      "key": "software.html:nav-group-understand",
+      "requires_review": false
+    },
+    {
+      "category": "anchor",
+      "change": "added",
+      "key": "software.html:primary-navigation",
+      "requires_review": false
+    },
+    {
+      "category": "anchor",
+      "change": "added",
+      "key": "who-dpi-h.html:nav-group-architecture",
+      "requires_review": false
+    },
+    {
+      "category": "anchor",
+      "change": "added",
+      "key": "who-dpi-h.html:nav-group-research-evidence",
+      "requires_review": false
+    },
+    {
+      "category": "anchor",
+      "change": "added",
+      "key": "who-dpi-h.html:nav-group-software-tools",
+      "requires_review": false
+    },
+    {
+      "category": "anchor",
+      "change": "added",
+      "key": "who-dpi-h.html:nav-group-understand",
+      "requires_review": false
+    },
+    {
+      "category": "anchor",
+      "change": "added",
+      "key": "who-dpi-h.html:primary-navigation",
+      "requires_review": false
+    },
+    {
+      "after_sha256": "cec3c9b28ccc3ac27440e0e621fb3ca20c9e8420e36889b114eb2d0df3d52e95",
+      "before_sha256": "80540041ba47237eb2e2db3f4c5b2d22282989cce19449b9f5208cf24b394ccf",
+      "category": "linked-resource",
+      "change": "modified",
+      "key": "assets/site.css",
+      "requires_review": true
+    },
+    {
+      "after_sha256": "9765391f9e2eccb0c749100cc0018dbae00eea4bc7ea5389d4861d67edb73bf3",
+      "before_sha256": "abdbac276e8065a094e87fc74170069d0d68c7a6343c22b50c38ebbd69000b72",
+      "category": "linked-resource",
+      "change": "modified",
+      "key": "pagefind/pagefind-entry.json",
+      "requires_review": true
+    }
+  ],
+  "generated_by": "tools/content_preservation.py",
+  "kind": "content-preservation-comparison",
+  "observation_sha256": "bb9fbd19ae5900c28a4e7e1690a6f756a96d32961ca30ac167950b0ccd7db0f9",
+  "requires_review": [
+    {
+      "after_sha256": "cec3c9b28ccc3ac27440e0e621fb3ca20c9e8420e36889b114eb2d0df3d52e95",
+      "before_sha256": "80540041ba47237eb2e2db3f4c5b2d22282989cce19449b9f5208cf24b394ccf",
+      "category": "linked-resource",
+      "change": "modified",
+      "key": "assets/site.css",
+      "requires_review": true
+    },
+    {
+      "after_sha256": "9765391f9e2eccb0c749100cc0018dbae00eea4bc7ea5389d4861d67edb73bf3",
+      "before_sha256": "abdbac276e8065a094e87fc74170069d0d68c7a6343c22b50c38ebbd69000b72",
+      "category": "linked-resource",
+      "change": "modified",
+      "key": "pagefind/pagefind-entry.json",
+      "requires_review": true
+    }
+  ],
+  "schema_version": "2.0",
+  "summary": {
+    "added": 157,
+    "by_category": {
+      "anchor": {
+        "added": 157
+      },
+      "linked-resource": {
+        "modified": 2
+      }
+    },
+    "modified": 2,
+    "relocated": 0,
+    "removed": 0,
+    "requires_review": 2
+  }
+}

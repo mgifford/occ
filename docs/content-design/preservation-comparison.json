@@ -1,10 +1,10 @@
 {
   "baseline_id": "occ-preservation-2026-12-21-opencr-registry",
-  "baseline_observation_sha256": "2fb5198780eb4de91c76994d8ba7a559bbd64921cce8808b9c0287c20c880ff7",
+  "baseline_observation_sha256": "ca55ecbdd157469caec8309733d1e6cf5980301b960f57b0af250e84a286403b",
   "changes": [],
   "generated_by": "tools/content_preservation.py",
   "kind": "content-preservation-comparison",
-  "observation_sha256": "2fb5198780eb4de91c76994d8ba7a559bbd64921cce8808b9c0287c20c880ff7",
+  "observation_sha256": "ca55ecbdd157469caec8309733d1e6cf5980301b960f57b0af250e84a286403b",
   "requires_review": [],
   "schema_version": "2.0",
   "summary": {

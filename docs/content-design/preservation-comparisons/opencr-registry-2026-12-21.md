@@ -1,8 +1,8 @@
 # Preservation comparison
 
-- Baseline: `occ-preservation-2026-12-21-ferroehr-lhr`
-- Observation: `2fb5198780eb4de91c76994d8ba7a559bbd64921cce8808b9c0287c20c880ff7`
-- Baseline observation digest: `51ef5ff96610d9d54677123d4e869f5090d4598e61024daadbf9a2088bb5b0e3`
+- Baseline: `occ-preservation-2026-12-21-phase-1c-navigation`
+- Observation: `ca55ecbdd157469caec8309733d1e6cf5980301b960f57b0af250e84a286403b`
+- Baseline observation digest: `0e285fdd2872bab346552428b12269b87bf93f8bb44d707074592bb1bdccefec`
 
 This is a change report for review, not an automatic statement that the
 change was approved. Removals, modifications and relocations need a
