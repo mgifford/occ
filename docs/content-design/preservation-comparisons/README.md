@@ -97,11 +97,13 @@ disappear when the active baseline is promoted.
   It applies to the HAPI comparison, not the current FerroEHR baseline.
 - [`phase-1c-navigation-ferroehr-review-2026-12-21.md`](phase-1c-navigation-ferroehr-review-2026-12-21.md)
   and [`phase-1c-navigation-ferroehr-review-2026-12-21.json`](phase-1c-navigation-ferroehr-review-2026-12-21.json):
-  the current comparison after merging main through `892c159f` (PR #177) against
+  the approved comparison after merging main through `892c159f` (PR #177) against
   the FerroEHR baseline; **157 added anchors, one modified linked resource**
   (`assets/site.css`), no removed or relocated content. Its exact
   [observation](phase-1c-navigation-ferroehr-review-2026-12-21.observation.json)
-  is archived. No decision is recorded for this comparison.
+  is archived. The fresh decision is active in
+  [`preservation-review-decisions.json`](../preservation-review-decisions.json)
+  as `phase-1c-navigation-ferroehr-final-2026-12-21`; the baseline is not promoted.
 
 Those decisions apply only to their archived observations. Mike Gifford
 approved the final close-out comparison on 2026-12-20 and the explicit
@@ -109,5 +111,5 @@ approved the final close-out comparison on 2026-12-20 and the explicit
 `occ-preservation-2026-12-20-main-166` baseline remains archived.
 The pre-merge, CaboLabs and HAPI Phase 1C decisions and main's earlier baseline
 decisions apply only to their archived observations. The current FerroEHR
-comparison needs a fresh digest-bound decision; no baseline was promoted by
-this work.
+comparison has its own fresh digest-bound decision; no baseline was promoted
+by this work.

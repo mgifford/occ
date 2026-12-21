@@ -1,13 +1,13 @@
 # Prioritized implementation roadmap
 
-Status: **working roadmap updated for the Phase 1C FerroEHR-baseline review**, 2026-12-21.
+Status: **working roadmap updated for the approved Phase 1C FerroEHR-baseline review**, 2026-12-21.
 Nothing below is authorised by being listed. Phase 1A and 1B were implemented
 and published through PR #168; their preservation close-out and baseline
 promotion are approved. Main's 2026-12-21 assessment-programme, CaboLabs LHR
 results, HAPI FHIR exchange and FerroEHR LHR reviews promoted their respective
 baselines; the current active baseline is `occ-preservation-2026-12-21-ferroehr-lhr`.
-The updated Phase 1C comparison after merging that main awaits a fresh
-maintainer decision and is not merged.
+Mike Gifford approved the updated Phase 1C comparison after merging that main;
+the PR is not merged.
 
 ## Phase status
 
@@ -18,7 +18,7 @@ maintainer decision and is not merged.
 | Phase 1A | Implemented and published — home-page introduction. |
 | Phase 1B | Implemented and published — existing-institution adoption pathway. |
 | Phase 1A/1B preservation close-out | **Complete** — approved by Mike Gifford on 2026-12-20; baseline `occ-preservation-2026-12-20-main-168` promoted. |
-| Phase 1C | **Updated comparison prepared for fresh review — prior approvals covered earlier baselines** — hierarchical global navigation and supporting evidence. |
+| Phase 1C | **Approved for merge review after merging main — not merged; active baseline unchanged** — hierarchical global navigation and supporting evidence. |
 
 The sequence starts with decisions and small, reversible improvements. It delays
 navigation, page relocation, case-study publication and broad copy changes until
@@ -28,8 +28,8 @@ accessibility are release conditions, not follow-up tasks.
 Phase 1A/1B delivered the P2 terminology and practical-entry wording and the P5
 bounded Adoption entry. Those rows remain below as the historical priority
 sequence. P4 is now implemented as Phase 1C; after main advanced to the
-FerroEHR LHR baseline, the updated preservation comparison awaits a fresh
-maintainer decision. The PR has not been merged.
+FerroEHR LHR baseline, Mike Gifford approved the updated preservation
+comparison. The PR has not been merged.
 
 ## Priority order
 
@@ -55,8 +55,8 @@ The historical first increment in **P2** was delivered by Phase 1A/1B, along wit
 the bounded practical-entry route in **P5**. **P4** is now implemented as Phase
 1C: a hierarchical global navigation and its before/after evidence. The
 implementation is intact; after main advanced to the FerroEHR LHR baseline,
-the updated comparison awaits a fresh digest-bound maintainer decision. The PR
-is not merged, and P3, P6 and the other rows are still unapproved.
+the updated comparison was approved for merge review. The PR is not merged,
+and P3, P6 and the other rows are still unapproved.
 
 The next phase should not start by moving navigation, rewriting top-level pages or
 deleting repeated summaries. Those depend on P1, evidence and design review, and

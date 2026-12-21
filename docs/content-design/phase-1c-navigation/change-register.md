@@ -1,14 +1,15 @@
 # Phase 1C navigation change register
 
-Date: 2026-12-21. Status: **updated comparison prepared for fresh maintainer
-review after merging FerroEHR main; prior approvals cover earlier baselines**.
+Date: 2026-12-21. Status: **approved by Mike Gifford on 2026-12-21 for merge
+review after merging FerroEHR main; not merged and no baseline promotion by
+this work**.
 
 ## Review state
 
 - Active baseline after merging main: `occ-preservation-2026-12-21-ferroehr-lhr`
 - Post-merge review-candidate observation: `0e285fdd2872bab346552428b12269b87bf93f8bb44d707074592bb1bdccefec`
 - Post-merge review-candidate comparison: `4873f09915f50fe78ac92e786d522a4a856399447d43eeb3c645c566a8076d27`
-- Summary: **157 added, 1 modified, 0 removed, 0 relocated; 1 requires review**
+- Summary: **157 added, 1 modified, 0 removed, 0 relocated; the review item is accepted**
 - Immutable observation/comparison:
   [`phase-1c-navigation-ferroehr-review-2026-12-21.observation.json`](../preservation-comparisons/phase-1c-navigation-ferroehr-review-2026-12-21.observation.json),
   [`.json`](../preservation-comparisons/phase-1c-navigation-ferroehr-review-2026-12-21.json) and
@@ -40,15 +41,16 @@ review after merging FerroEHR main; prior approvals cover earlier baselines**.
   was never approved.
 - Decision file: the active
   [`preservation-review-decisions.json`](../preservation-review-decisions.json)
-  contains no decision for this comparison. The earlier decisions are archived
-  separately. The baseline was not promoted by this work.
+  contains the fresh accepted decision `phase-1c-navigation-ferroehr-final-2026-12-21`,
+  bound to the exact observation and comparison above. The earlier decisions
+  are archived separately. The baseline was not promoted by this work.
 
 ## Intentional changes
 
 | ID | Change | Evidence | Explanation | Needs review? |
 | --- | --- | --- | --- | --- |
 | N-01 | 157 added anchor targets | 31 sitemap pages × 5 (`primary-navigation` and four `nav-group-*` ids), plus one `nav-related-page-note` each on `requirements.html` and `compare.html` | Stable IDs make every `aria-controls`/`aria-describedby` reference valid and unique within its page. These are additions inside the shared header, not replacements for existing content anchors. | Additions only; no decision required by the current gate |
-| N-02 | `assets/site.css` modified | linked-resource hash | New scoped navigation rules, disclosure styling, 1199 px mobile breakpoint, compact header spacing, the shared `.nav-controls` row, related-page emphasis and wrapping for enlarged text. It preserves the earlier `.steps` direct-child rule and reflow guard. | **Yes — requires a fresh decision against the FerroEHR baseline** |
+| N-02 | `assets/site.css` modified | linked-resource hash | New scoped navigation rules, disclosure styling, 1199 px mobile breakpoint, compact header spacing, the shared `.nav-controls` row, related-page emphasis and wrapping for enlarged text. It preserves the earlier `.steps` direct-child rule and reflow guard. | **Yes — accepted by Mike Gifford, 2026-12-21, for the FerroEHR-baseline comparison** |
 | N-03 | Shared navigation markup in all generated pages | generated HTML; `tools/build.py` `NAVIGATION`, `navigation_html()` | Replaces flat list with nested disclosure groups, one direct Get started link, one persistent Search link, a `.nav-controls` wrapper before `.nav-list`, page/section/related context data, current-section class and current-page state. Navigation is outside `<main>`; no prose, page URL, canonical metadata or main page link changed. | Covered by review of the navigation contract and the one CSS entry |
 | N-04 | `assets/navigation.js` added and refined | source review + `tests/navigation_test.mjs` | Local progressive-enhancement script. It preserves focus only where a breakpoint or close would hide it, keeps unrelated Search/theme focus, and describes related-page context. No dependency, no tracking, no client-generated destination set. Without JS or on script failure all links are visible in the fallback markup. | Reviewed in source and browser tests |
 | N-05 | `pagefind/source-manifest.json` regenerated | generated artifact | Index source hashes follow the generated HTML; page search content/URLs/ranking did not change because the shared header is outside indexed main content. | Generated only |
@@ -73,10 +75,10 @@ matches the FerroEHR baseline. I did not alter the
 comparison algorithm or the review gate.
 
 Mike Gifford reviewed the pre-merge digests at commit `0f04c7e5`, later
-approved the CaboLabs-baseline and HAPI-baseline comparisons. Those decisions
-do not clear the review gate for this FerroEHR-baseline comparison. A fresh
-decision is required. This PR is not merged and no baseline has been promoted
-by this work.
+approved the CaboLabs-baseline and HAPI-baseline comparisons, and approved this
+FerroEHR-baseline comparison as `phase-1c-navigation-ferroehr-final-2026-12-21`.
+The fresh decision clears the review gate. This PR is not merged and no
+baseline has been promoted by this work.
 
 ## Navigation contract
 
