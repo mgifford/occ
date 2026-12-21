@@ -22,5 +22,32 @@
     "status": "superseded-initial-draft"
   },
   "review_decision_recorded": false,
-  "baseline_promoted": false
+  "baseline_promoted": false,
+  "candidate_commit": "d98031640c70eec415661a56da817a59bc7fb50a",
+  "candidate_commit_role": "Implementation and evidence commit before the docs-only commit that adds this field.",
+  "implementation_files": [
+    "tools/build.py",
+    "tools/check.py",
+    "assets/site.css",
+    "assets/navigation.js",
+    ".github/workflows/a11y.yml",
+    "tests/navigation_test.mjs",
+    "tests/navigation_screenshots.mjs",
+    "tests/usability.mjs",
+    "tests/evidence/test_phase1c_navigation.py"
+  ],
+  "generated_outputs": [
+    "generated *.html pages",
+    "pagefind/source-manifest.json"
+  ],
+  "review_evidence": [
+    "docs/content-design/phase-1c-navigation/README.md",
+    "terminology-review.md",
+    "navigation-map.md",
+    "usability-report.md",
+    "manual-review.md",
+    "change-register.md"
+  ],
+  "publish_base_path_checked": "/occ/",
+  "not_approved_notes": "Draft only. No decision or baseline promotion is recorded."
 }

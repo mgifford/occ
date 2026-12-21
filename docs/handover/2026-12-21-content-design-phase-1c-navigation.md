@@ -58,6 +58,18 @@ anchor, table, record, qualification, citation, illustration, API, MCP resource,
 search ranking or footer link was removed or reorganised. The home H1 and the
 primary action to `adoption.html#adoption-entry` remain.
 
+## Candidate submitted for approval
+
+Implementation commit:
+`d98031640c70eec415661a56da817a59bc7fb50a` (before the documentation-only
+update that records this section). Its implementation and test files are:
+`tools/build.py`, `tools/check.py`, `assets/site.css`, `assets/navigation.js`,
+`.github/workflows/a11y.yml`, `tests/navigation_test.mjs`,
+`tests/navigation_screenshots.mjs`, `tests/usability.mjs` and
+`tests/evidence/test_phase1c_navigation.py`. The generated HTML pages and
+`pagefind/source-manifest.json` were regenerated from that source. This commit
+is in draft PR #171; it is not approved or merged.
+
 ## Verification
 
 | Command / check | Result |
