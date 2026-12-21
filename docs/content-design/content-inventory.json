@@ -7,16 +7,16 @@
   "date": "2026-12-21",
   "site": "https://mgifford.github.io/occ/",
   "knowledge_snapshot": "2026-12-21",
-  "data_fingerprint": "6d1a82aafc4c",
+  "data_fingerprint": "3d4cb9ddd187",
   "counts": {
     "html_pages": 32,
     "indexable_html_pages": 31,
     "top_level_html_pages": 18,
     "top_level_indexable_html_pages": 17,
     "journey_detail_pages": 14,
-    "top_level_main_content_words": 143277,
-    "all_sitemap_main_content_words": 151725,
-    "software_main_content_words": 50186,
+    "top_level_main_content_words": 143705,
+    "all_sitemap_main_content_words": 152153,
+    "software_main_content_words": 50181,
     "knowledge_documents": 433,
     "knowledge_relationships": 5268,
     "collections": 16
@@ -430,8 +430,8 @@
         "Evidence traceability for patient-centred authorization"
       ],
       "headings_h2_count": 11,
-      "main_content_words": 14033,
-      "main_content_words_excluding_details": 6038,
+      "main_content_words": 14467,
+      "main_content_words_excluding_details": 6472,
       "details_content_words": 7995,
       "content_type": "reference",
       "audiences": [
@@ -560,7 +560,7 @@
         "x-road-with-information-mediator"
       ],
       "evidence_qualifications": [
-        "Five local automated API-test results are recorded (EHRbase pass, CaboLabs partial, HAPI FHIR pass, FerroEHR pass, OpenCR partial) and two proposed assessment plans remain not tested. No independent verification has been completed.",
+        "Seven local automated API-test results are recorded (EHRbase pass, CaboLabs partial, HAPI FHIR pass, FerroEHR pass, OpenCR partial, Snowstorm pass, X-Road partial) and no proposed assessment plans remain not tested. No independent verification has been completed.",
         "Synthetic experiments and standards assessments are evidence activities, not formal conformance results."
       ],
       "review_status": "pending"
@@ -2821,8 +2821,8 @@
         "Submit or correct a record"
       ],
       "headings_h2_count": 5,
-      "main_content_words": 50186,
-      "main_content_words_excluding_details": 32212,
+      "main_content_words": 50181,
+      "main_content_words_excluding_details": 32207,
       "details_content_words": 17974,
       "content_type": "directory",
       "audiences": [
@@ -3250,9 +3250,9 @@
         "Source and status"
       ],
       "headings_h2_count": 15,
-      "main_content_words": 12413,
+      "main_content_words": 12412,
       "main_content_words_excluding_details": 6929,
-      "details_content_words": 5484,
+      "details_content_words": 5483,
       "content_type": "reference",
       "audiences": [
         "clinic-and-hospital-leaders",
@@ -10776,7 +10776,7 @@
   ],
   "assessment_records": {
     "count": 0,
-    "status": "3 pass, 2 partial, 2 not tested",
+    "status": "4 pass, 3 partial",
     "note": "Results are scoped automated or manual assessments; proposed tests are plans. Synthetic experiments are recorded separately and are not conformance assessments."
   },
   "experiments": [
