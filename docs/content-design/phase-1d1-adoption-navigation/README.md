@@ -4,7 +4,7 @@ Date: 2026-12-21. Status: **reviewed and approved for merge; not yet merged or
 published, and no preservation baseline has been promoted.** Starting main:
 `9efa24a1e65a7fe66a2f4ef30241c2369b06859a`.
 Implementation branch: `content-design/phase-1d1-adoption-navigation`.
-Candidate commit: `8b84ec395cfa2d5c2458fa22d09989a84b0756cb`. Draft PR: [#188](https://github.com/mgifford/occ/pull/188).
+Candidate commit: `8b84ec395cfa2d5c2458fa22d09989a84b0756cb`. PR: [#188](https://github.com/mgifford/occ/pull/188) (ready for review).
 Main merged for the refreshed review: `2c2c29af` (PR [#189](https://github.com/mgifford/occ/pull/189)).
 
 This is a bounded pilot on [the Adoption page](../../../adoption.html), not a
@@ -138,6 +138,10 @@ is superseded and is not an approval candidate.
 - Existing `tests/navigation_test.mjs`: **689 checks, 0 failures**;
   `tests/a11y.mjs`: 31 pages, 0 failures; existing `tests/usability.mjs` and
   `tests/phase1_search_eval.mjs` rerun before and after.
+- CI on approved head `b0cad297`: **all checks pass** — Accessibility tests
+  (including the 105-check page-navigation suite), both MCP smoke tests
+  (push and pull request), Deploy Worker and AccessLint. The PR is ready for
+  review with `mergeStateStatus=CLEAN`.
 - Detailed measurements: [usability report](usability-report.md),
   [task walkthrough](task-walkthrough.md), [manual review](manual-review.md),
   [design decisions](design-decisions.md) and [change register](change-register.md).
