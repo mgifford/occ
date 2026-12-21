@@ -1,7 +1,8 @@
 # Handover: Phase 1A/1B close-out
 
 Date: 2026-12-20. Status: **in review; preservation approval outstanding**.
-Branch: `content-design/phase-1-close-out`. PR: pending draft link.
+Branch: `content-design/phase-1-close-out`. Draft PR:
+[#169](https://github.com/mgifford/occ/pull/169).
 
 This is a new close-out record. The
 [Phase 1A/1B handover](2026-12-20-content-design-phase-1a-1b.md) remains the

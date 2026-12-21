@@ -1,6 +1,7 @@
 # Phase 1A/1B close-out
 
 Date: 2026-12-20. Status: **close-out in review; preservation decision outstanding**.
+Draft PR: [#169](https://github.com/mgifford/occ/pull/169).
 
 Phase 1A and Phase 1B are implemented and published through
 [PR #168](https://github.com/mgifford/occ/pull/168), merged as `6fb00e6a`.
