@@ -123,23 +123,21 @@ After merging main, the evidence suite has one failure: the preservation gate
 correctly does not apply the pre-merge decision to the updated baseline and
 digests. All other 306 tests pass. A fresh digest-bound decision is required.
 
-At approval head `744fb609`, the push-triggered `MCP smoke test` passed its
-full job, including the previously skipped MCP, knowledge search, transition
-planner, software discovery, evaluation and shim checks. The pull_request
-workflows did not run for that head because main advanced to `1a04c2e7`
-(PR #172, assessment programme and new baseline `occ-preservation-2026-12-21-assessment-programme`).
-GitHub reports the PR `CONFLICTING`, with conflicts in the content-design README
-and the preservation/Pagefind records. This approval remains bound to the old
-baseline and exact 0f04 digests; updating the base would require a fresh
-maintainer decision.
+At the conflict-resolved CaboLabs head `a0bb5faa`, the pull-request
+Accessibility tests and Deploy Worker workflows pass. The push and
+pull-request MCP smoke-test workflows stop only at
+`test_no_unreviewed_content_changes` after **307 tests**, because the fresh
+decision for the updated comparison is not yet recorded. Their later MCP,
+search and planner steps therefore remain skipped. GitHub reports the PR
+mergeable but its checks `UNSTABLE` for that reason.
 
 ## Outstanding
 
-- Mike Gifford's digest-bound approval is recorded. The PR is returned for final
-  merge review but GitHub currently blocks it as `CONFLICTING` with updated
-  main. Do not merge without that final maintainer authorisation or silently
-  regrade the observation against the new baseline. No baseline promotion or
-  publication has occurred.
+- The prior pre-merge approval is recorded, but the post-main-merge comparison
+  above needs a fresh digest-bound maintainer decision. The conflict is
+  resolved and the PR is mergeable; CI is pending that decision. Do not merge
+  without final maintainer authorisation or silently regrade the observation.
+  No baseline promotion or publication has occurred.
 - Complete the manual checks that were not available: VoiceOver/Safari,
   VoiceOver/iOS, NVDA, TalkBack, physical touch and real 200%/400% browser
   zoom. Automated text-spacing and 200% root-text checks passed at 320, 390 and

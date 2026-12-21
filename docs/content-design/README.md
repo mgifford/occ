@@ -169,9 +169,9 @@ They are not a mandate to rewrite the site now.
 ## Stop point
 
 Phase 1A/1B is published and its close-out is approved and promoted. The
-2026-12-21 assessment-programme review promoted
-`occ-preservation-2026-12-21-assessment-programme`. The Phase 1C navigation was
-approved against the earlier baseline at commit `0f04c7e5`; after merging the
+2026-12-21 CaboLabs LHR results review promoted
+`occ-preservation-2026-12-21-cabolabs-lhr-results`. The Phase 1C navigation was
+approved against the original baseline at commit `0f04c7e5`; after merging the
 updated main, a fresh comparison now awaits maintainer review in the
 [Phase 1C report](phase-1c-navigation/README.md). The PR is not merged. Search
 redesign and broader content consolidation remain out of scope until a later

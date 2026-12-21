@@ -207,15 +207,13 @@ evidence suite has **307 tests: 306 passed, 0 skipped, 1 expected
 pending-review failure**; the pre-merge decision does not clear the
 preservation gate for the updated observation and comparison.
 
-At approval head `744fb609`, the push-triggered `MCP smoke test` passed its full
-job, including the previously skipped MCP, knowledge search, transition
-planner, software discovery, evaluation and shim steps. The pull_request
-workflows did not run for that head: main advanced to `1a04c2e7` (PR #172,
-assessment programme and a new baseline) after the approved commit. GitHub
-reports the PR `CONFLICTING`, with conflicts in the content-design README and
-the preservation/Pagefind records. Resolving those conflicts by replacing the
-approved observation would need a fresh maintainer decision; this approval
-does not cover that new state.
+At the conflict-resolved CaboLabs head `a0bb5faa`, the pull-request
+Accessibility tests and Deploy Worker workflows pass. The push and
+pull-request MCP smoke-test workflows stop only at
+`test_no_unreviewed_content_changes` after **307 tests**, because the fresh
+decision for the updated comparison is not yet recorded. Their later MCP,
+search and planner steps therefore remain skipped. GitHub reports the PR
+mergeable but its checks `UNSTABLE` for that reason.
 
 ## Manual review and limits
 
