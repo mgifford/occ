@@ -1,8 +1,8 @@
 # Handover: HAPI FHIR exchange kit and OCC-EXCHANGE-R001 pass
 
 Date: 2026-12-21. Status: in review on branch `assessment/hapi-fhir-exchange-kit`, based on
-`origin/main` at `7bb3570b` (PR #174 merged). Work is in the isolated worktree
-`/private/tmp/occ-assessment-hapi`.
+`origin/main` at `7bb3570b` (PR #174 merged). PR: [#175](https://github.com/mgifford/occ/pull/175).
+Work is in the isolated worktree `/private/tmp/occ-assessment-hapi`.
 
 ## What changed
 
