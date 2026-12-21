@@ -565,3 +565,63 @@ html { scroll-padding-block-start: 1.5rem; }
    column on every platform font. This changes wrapping only; no type size or
    content is reduced. */
 body { overflow-wrap: anywhere; }
+
+/* Phase 1D.1: in-page navigation pilot. The HTML carries all links; details
+   only progressively discloses the secondary and complete lists. */
+.page-contents {
+  max-width: 100%;
+  min-width: 0;
+  margin-block: 1rem 1.25rem;
+  padding: clamp(.75rem, 2vw, 1.25rem);
+  border: 1px solid var(--line);
+  border-radius: .5rem;
+  background: var(--paper);
+}
+.page-contents-title,
+.page-contents-label,
+.related-guidance-title {
+  font-weight: 750;
+  margin: 0 0 .5rem;
+}
+.page-contents-title { font-size: 1.08rem; }
+.page-contents-label { color: var(--muted); }
+.page-contents ul { margin-block: .35rem .75rem; padding-inline-start: 1.25rem; }
+.page-contents li + li { margin-block-start: .25rem; }
+.page-contents a,
+.related-guidance a { overflow-wrap: anywhere; }
+.page-contents summary {
+  min-block-size: 44px;
+  padding-block: .65rem;
+  cursor: pointer;
+}
+.page-contents-details { border-top: 1px solid var(--line); margin-block-start: .4rem; }
+.page-contents-details[open] { padding-block-end: .25rem; }
+.page-contents-details[open] > summary { margin-block-end: .5rem; }
+.related-guidance {
+  max-width: 80ch;
+  margin-block: 1.25rem 0;
+  padding: .75rem 1rem;
+  border-inline-start: 4px solid var(--teal);
+  border-radius: 0 .5rem .5rem 0;
+  background: var(--paper);
+}
+.related-guidance-title { margin-bottom: .35rem; }
+.related-guidance ul { margin-block: 0; }
+.related-guidance li + li { margin-block-start: .35rem; }
+
+@media (min-width: 48rem) {
+  .page-contents-primary,
+  .page-contents-topics {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: .25rem 1.5rem;
+  }
+  .page-contents-primary li + li,
+  .page-contents-topics li + li { margin-block-start: 0; }
+}
+
+@media (forced-colors: active) {
+  .page-contents,
+  .related-guidance { border: 1px solid CanvasText; }
+  .related-guidance { border-inline-start-width: 4px; }
+}

@@ -1,0 +1,3929 @@
+{
+  "schema_version": "1.0",
+  "source_commit": "9efa24a1e65a7fe66a2f4ef30241c2369b06859a",
+  "starting_baseline": "occ-preservation-2026-12-21-opencr-registry",
+  "starting_observation_sha256": "ca55ecbdd157469caec8309733d1e6cf5980301b960f57b0af250e84a286403b",
+  "scope": "generated adoption.html main content at the starting main commit",
+  "section_count": 25,
+  "sections": [
+    {
+      "index": 1,
+      "id": "adoption-entry",
+      "label": "Find a useful place to begin"
+    },
+    {
+      "index": 2,
+      "id": "starting-points",
+      "label": "Three ways to begin"
+    },
+    {
+      "index": 3,
+      "id": "first-step-pathway",
+      "label": "A practical first-step pathway"
+    },
+    {
+      "index": 4,
+      "id": "strangler-fig-overview",
+      "label": "Keep what works, and replace only what needs to change"
+    },
+    {
+      "index": 5,
+      "id": "data-first",
+      "label": "Data-first modernization: another entry point"
+    },
+    {
+      "index": 6,
+      "id": "illustrative-starting-point",
+      "label": "What a first increment could look like"
+    },
+    {
+      "index": 7,
+      "id": "what-to-investigate-first",
+      "label": "What should our organization investigate first?"
+    },
+    {
+      "index": 8,
+      "id": "transition",
+      "label": "A practical transition alongside existing systems"
+    },
+    {
+      "index": 9,
+      "id": "transition-principles",
+      "label": "Transition principles"
+    },
+    {
+      "index": 10,
+      "id": "terminology-adoption-pathways",
+      "label": "Terminology adoption pathways"
+    },
+    {
+      "index": 11,
+      "id": "five-programme-pathways",
+      "label": "Five programme pathways"
+    },
+    {
+      "index": 12,
+      "id": "pattern-library",
+      "label": "Transition pattern library"
+    },
+    {
+      "index": 13,
+      "id": "migration-readiness",
+      "label": "Migration readiness is an institutional capability"
+    },
+    {
+      "index": 14,
+      "id": "authorization-readiness",
+      "label": "Institutional readiness for patient-centred authorization"
+    },
+    {
+      "index": 15,
+      "id": "migration-assets",
+      "label": "Reusable migration assets as shared infrastructure"
+    },
+    {
+      "index": 16,
+      "id": "dhcf",
+      "label": "Institutional stewardship and the Digital Health Commons Forum"
+    },
+    {
+      "index": 17,
+      "id": "organize-before-selecting-software",
+      "label": "Organize before selecting software"
+    },
+    {
+      "index": 18,
+      "id": "modular-acquisition-packages",
+      "label": "Modular acquisition packages"
+    },
+    {
+      "index": 19,
+      "id": "migration-procurement",
+      "label": "Migration procurement packages"
+    },
+    {
+      "index": 20,
+      "id": "authorization-procurement",
+      "label": "Procurement requirements for patient-centred authorization"
+    },
+    {
+      "index": 21,
+      "id": "an-incremental-implementation-playbook",
+      "label": "An incremental implementation playbook"
+    },
+    {
+      "index": 22,
+      "id": "clinical-leadership-and-the-national-strategy",
+      "label": "Clinical leadership and the national strategy"
+    },
+    {
+      "index": 23,
+      "id": "require-patient-experience-evidence",
+      "label": "Require patient experience evidence"
+    },
+    {
+      "index": 24,
+      "id": "supplier-stewardship-require-continuing-evidence",
+      "label": "Supplier stewardship: require continuing evidence"
+    },
+    {
+      "index": 25,
+      "id": "further-procurement-resources",
+      "label": "Further procurement resources"
+    }
+  ],
+  "heading_counts": {
+    "1": 1,
+    "2": 25,
+    "3": 67,
+    "4": 260
+  },
+  "headings": [
+    {
+      "level": 1,
+      "id": null,
+      "section_id": null,
+      "text": "Modernize one useful service at a time."
+    },
+    {
+      "level": 2,
+      "id": null,
+      "section_id": "adoption-entry",
+      "text": "Find a useful place to begin"
+    },
+    {
+      "level": 2,
+      "id": null,
+      "section_id": "starting-points",
+      "text": "Three ways to begin"
+    },
+    {
+      "level": 3,
+      "id": "extend-your-existing-ehr",
+      "section_id": "starting-points",
+      "text": "Extend your existing EHR"
+    },
+    {
+      "level": 3,
+      "id": "start-a-new-service",
+      "section_id": "starting-points",
+      "text": "Start a new service"
+    },
+    {
+      "level": 3,
+      "id": "replace-one-dependency",
+      "section_id": "starting-points",
+      "text": "Replace one dependency"
+    },
+    {
+      "level": 2,
+      "id": null,
+      "section_id": "first-step-pathway",
+      "text": "A practical first-step pathway"
+    },
+    {
+      "level": 2,
+      "id": null,
+      "section_id": "strangler-fig-overview",
+      "text": "Keep what works, and replace only what needs to change"
+    },
+    {
+      "level": 2,
+      "id": null,
+      "section_id": "data-first",
+      "text": "Data-first modernization: another entry point"
+    },
+    {
+      "level": 3,
+      "id": "application-first-migration",
+      "section_id": "data-first",
+      "text": "Application-first migration"
+    },
+    {
+      "level": 3,
+      "id": "data-first-modernization",
+      "section_id": "data-first",
+      "text": "Data-first modernization"
+    },
+    {
+      "level": 3,
+      "id": "why-it-can-increase-choice",
+      "section_id": "data-first",
+      "text": "Why it can increase choice"
+    },
+    {
+      "level": 3,
+      "id": "limitations",
+      "section_id": "data-first",
+      "text": "Limitations"
+    },
+    {
+      "level": 3,
+      "id": "cautions",
+      "section_id": "data-first",
+      "text": "Cautions"
+    },
+    {
+      "level": 3,
+      "id": "deployment-contexts-for-data-first-work",
+      "section_id": "data-first",
+      "text": "Deployment contexts for data-first work"
+    },
+    {
+      "level": 2,
+      "id": null,
+      "section_id": "illustrative-starting-point",
+      "text": "What a first increment could look like"
+    },
+    {
+      "level": 2,
+      "id": null,
+      "section_id": "what-to-investigate-first",
+      "text": "What should our organization investigate first?"
+    },
+    {
+      "level": 2,
+      "id": null,
+      "section_id": "transition",
+      "text": "A practical transition alongside existing systems"
+    },
+    {
+      "level": 2,
+      "id": null,
+      "section_id": "transition-principles",
+      "text": "Transition principles"
+    },
+    {
+      "level": 2,
+      "id": null,
+      "section_id": "terminology-adoption-pathways",
+      "text": "Terminology adoption pathways"
+    },
+    {
+      "level": 2,
+      "id": null,
+      "section_id": "five-programme-pathways",
+      "text": "Five programme pathways"
+    },
+    {
+      "level": 2,
+      "id": null,
+      "section_id": "pattern-library",
+      "text": "Transition pattern library"
+    },
+    {
+      "level": 3,
+      "id": "strangler-fig",
+      "section_id": "pattern-library",
+      "text": "Strangler Fig"
+    },
+    {
+      "level": 4,
+      "id": null,
+      "section_id": "pattern-library",
+      "text": "Appropriate starting conditions"
+    },
+    {
+      "level": 4,
+      "id": null,
+      "section_id": "pattern-library",
+      "text": "Expected benefits"
+    },
+    {
+      "level": 4,
+      "id": null,
+      "section_id": "pattern-library",
+      "text": "Prerequisites"
+    },
+    {
+      "level": 4,
+      "id": null,
+      "section_id": "pattern-library",
+      "text": "Clinical and operational risks"
+    },
+    {
+      "level": 4,
+      "id": null,
+      "section_id": "pattern-library",
+      "text": "Accessibility implications"
+    },
+    {
+      "level": 4,
+      "id": null,
+      "section_id": "pattern-library",
+      "text": "Data governance implications"
+    },
+    {
+      "level": 4,
+      "id": null,
+      "section_id": "pattern-library",
+      "text": "Rollback considerations"
+    },
+    {
+      "level": 4,
+      "id": null,
+      "section_id": "pattern-library",
+      "text": "Relevant OCC building blocks"
+    },
+    {
+      "level": 4,
+      "id": null,
+      "section_id": "pattern-library",
+      "text": "Candidate software"
+    },
+    {
+      "level": 4,
+      "id": null,
+      "section_id": "pattern-library",
+      "text": "Required evidence"
+    },
+    {
+      "level": 4,
+      "id": null,
+      "section_id": "pattern-library",
+      "text": "Do not use when"
+    },
+    {
+      "level": 4,
+      "id": null,
+      "section_id": "pattern-library",
+      "text": "References"
+    },
+    {
+      "level": 3,
+      "id": "anti-corruption-layer",
+      "section_id": "pattern-library",
+      "text": "Anti-corruption layer"
+    },
+    {
+      "level": 4,
+      "id": null,
+      "section_id": "pattern-library",
+      "text": "Appropriate starting conditions"
+    },
+    {
+      "level": 4,
+      "id": null,
+      "section_id": "pattern-library",
+      "text": "Expected benefits"
+    },
+    {
+      "level": 4,
+      "id": null,
+      "section_id": "pattern-library",
+      "text": "Prerequisites"
+    },
+    {
+      "level": 4,
+      "id": null,
+      "section_id": "pattern-library",
+      "text": "Clinical and operational risks"
+    },
+    {
+      "level": 4,
+      "id": null,
+      "section_id": "pattern-library",
+      "text": "Accessibility implications"
+    },
+    {
+      "level": 4,
+      "id": null,
+      "section_id": "pattern-library",
+      "text": "Data governance implications"
+    },
+    {
+      "level": 4,
+      "id": null,
+      "section_id": "pattern-library",
+      "text": "Rollback considerations"
+    },
+    {
+      "level": 4,
+      "id": null,
+      "section_id": "pattern-library",
+      "text": "Relevant OCC building blocks"
+    },
+    {
+      "level": 4,
+      "id": null,
+      "section_id": "pattern-library",
+      "text": "Candidate software"
+    },
+    {
+      "level": 4,
+      "id": null,
+      "section_id": "pattern-library",
+      "text": "Required evidence"
+    },
+    {
+      "level": 4,
+      "id": null,
+      "section_id": "pattern-library",
+      "text": "Do not use when"
+    },
+    {
+      "level": 4,
+      "id": null,
+      "section_id": "pattern-library",
+      "text": "References"
+    },
+    {
+      "level": 3,
+      "id": "parallel-run",
+      "section_id": "pattern-library",
+      "text": "Parallel Run"
+    },
+    {
+      "level": 4,
+      "id": null,
+      "section_id": "pattern-library",
+      "text": "Appropriate starting conditions"
+    },
+    {
+      "level": 4,
+      "id": null,
+      "section_id": "pattern-library",
+      "text": "Expected benefits"
+    },
+    {
+      "level": 4,
+      "id": null,
+      "section_id": "pattern-library",
+      "text": "Prerequisites"
+    },
+    {
+      "level": 4,
+      "id": null,
+      "section_id": "pattern-library",
+      "text": "Clinical and operational risks"
+    },
+    {
+      "level": 4,
+      "id": null,
+      "section_id": "pattern-library",
+      "text": "Accessibility implications"
+    },
+    {
+      "level": 4,
+      "id": null,
+      "section_id": "pattern-library",
+      "text": "Data governance implications"
+    },
+    {
+      "level": 4,
+      "id": null,
+      "section_id": "pattern-library",
+      "text": "Rollback considerations"
+    },
+    {
+      "level": 4,
+      "id": null,
+      "section_id": "pattern-library",
+      "text": "Relevant OCC building blocks"
+    },
+    {
+      "level": 4,
+      "id": null,
+      "section_id": "pattern-library",
+      "text": "Candidate software"
+    },
+    {
+      "level": 4,
+      "id": null,
+      "section_id": "pattern-library",
+      "text": "Required evidence"
+    },
+    {
+      "level": 4,
+      "id": null,
+      "section_id": "pattern-library",
+      "text": "Do not use when"
+    },
+    {
+      "level": 4,
+      "id": null,
+      "section_id": "pattern-library",
+      "text": "References"
+    },
+    {
+      "level": 3,
+      "id": "branch-by-abstraction",
+      "section_id": "pattern-library",
+      "text": "Branch by Abstraction"
+    },
+    {
+      "level": 4,
+      "id": null,
+      "section_id": "pattern-library",
+      "text": "Appropriate starting conditions"
+    },
+    {
+      "level": 4,
+      "id": null,
+      "section_id": "pattern-library",
+      "text": "Expected benefits"
+    },
+    {
+      "level": 4,
+      "id": null,
+      "section_id": "pattern-library",
+      "text": "Prerequisites"
+    },
+    {
+      "level": 4,
+      "id": null,
+      "section_id": "pattern-library",
+      "text": "Clinical and operational risks"
+    },
+    {
+      "level": 4,
+      "id": null,
+      "section_id": "pattern-library",
+      "text": "Accessibility implications"
+    },
+    {
+      "level": 4,
+      "id": null,
+      "section_id": "pattern-library",
+      "text": "Data governance implications"
+    },
+    {
+      "level": 4,
+      "id": null,
+      "section_id": "pattern-library",
+      "text": "Rollback considerations"
+    },
+    {
+      "level": 4,
+      "id": null,
+      "section_id": "pattern-library",
+      "text": "Relevant OCC building blocks"
+    },
+    {
+      "level": 4,
+      "id": null,
+      "section_id": "pattern-library",
+      "text": "Candidate software"
+    },
+    {
+      "level": 4,
+      "id": null,
+      "section_id": "pattern-library",
+      "text": "Required evidence"
+    },
+    {
+      "level": 4,
+      "id": null,
+      "section_id": "pattern-library",
+      "text": "Do not use when"
+    },
+    {
+      "level": 4,
+      "id": null,
+      "section_id": "pattern-library",
+      "text": "References"
+    },
+    {
+      "level": 3,
+      "id": "expand-and-contract",
+      "section_id": "pattern-library",
+      "text": "Expand and Contract"
+    },
+    {
+      "level": 4,
+      "id": null,
+      "section_id": "pattern-library",
+      "text": "Appropriate starting conditions"
+    },
+    {
+      "level": 4,
+      "id": null,
+      "section_id": "pattern-library",
+      "text": "Expected benefits"
+    },
+    {
+      "level": 4,
+      "id": null,
+      "section_id": "pattern-library",
+      "text": "Prerequisites"
+    },
+    {
+      "level": 4,
+      "id": null,
+      "section_id": "pattern-library",
+      "text": "Clinical and operational risks"
+    },
+    {
+      "level": 4,
+      "id": null,
+      "section_id": "pattern-library",
+      "text": "Accessibility implications"
+    },
+    {
+      "level": 4,
+      "id": null,
+      "section_id": "pattern-library",
+      "text": "Data governance implications"
+    },
+    {
+      "level": 4,
+      "id": null,
+      "section_id": "pattern-library",
+      "text": "Rollback considerations"
+    },
+    {
+      "level": 4,
+      "id": null,
+      "section_id": "pattern-library",
+      "text": "Relevant OCC building blocks"
+    },
+    {
+      "level": 4,
+      "id": null,
+      "section_id": "pattern-library",
+      "text": "Candidate software"
+    },
+    {
+      "level": 4,
+      "id": null,
+      "section_id": "pattern-library",
+      "text": "Required evidence"
+    },
+    {
+      "level": 4,
+      "id": null,
+      "section_id": "pattern-library",
+      "text": "Do not use when"
+    },
+    {
+      "level": 4,
+      "id": null,
+      "section_id": "pattern-library",
+      "text": "References"
+    },
+    {
+      "level": 3,
+      "id": "change-data-capture",
+      "section_id": "pattern-library",
+      "text": "Change Data Capture"
+    },
+    {
+      "level": 4,
+      "id": null,
+      "section_id": "pattern-library",
+      "text": "Appropriate starting conditions"
+    },
+    {
+      "level": 4,
+      "id": null,
+      "section_id": "pattern-library",
+      "text": "Expected benefits"
+    },
+    {
+      "level": 4,
+      "id": null,
+      "section_id": "pattern-library",
+      "text": "Prerequisites"
+    },
+    {
+      "level": 4,
+      "id": null,
+      "section_id": "pattern-library",
+      "text": "Clinical and operational risks"
+    },
+    {
+      "level": 4,
+      "id": null,
+      "section_id": "pattern-library",
+      "text": "Accessibility implications"
+    },
+    {
+      "level": 4,
+      "id": null,
+      "section_id": "pattern-library",
+      "text": "Data governance implications"
+    },
+    {
+      "level": 4,
+      "id": null,
+      "section_id": "pattern-library",
+      "text": "Rollback considerations"
+    },
+    {
+      "level": 4,
+      "id": null,
+      "section_id": "pattern-library",
+      "text": "Relevant OCC building blocks"
+    },
+    {
+      "level": 4,
+      "id": null,
+      "section_id": "pattern-library",
+      "text": "Candidate software"
+    },
+    {
+      "level": 4,
+      "id": null,
+      "section_id": "pattern-library",
+      "text": "Required evidence"
+    },
+    {
+      "level": 4,
+      "id": null,
+      "section_id": "pattern-library",
+      "text": "Do not use when"
+    },
+    {
+      "level": 4,
+      "id": null,
+      "section_id": "pattern-library",
+      "text": "References"
+    },
+    {
+      "level": 3,
+      "id": "standards-based-facade",
+      "section_id": "pattern-library",
+      "text": "Standards-based facade"
+    },
+    {
+      "level": 4,
+      "id": null,
+      "section_id": "pattern-library",
+      "text": "Appropriate starting conditions"
+    },
+    {
+      "level": 4,
+      "id": null,
+      "section_id": "pattern-library",
+      "text": "Expected benefits"
+    },
+    {
+      "level": 4,
+      "id": null,
+      "section_id": "pattern-library",
+      "text": "Prerequisites"
+    },
+    {
+      "level": 4,
+      "id": null,
+      "section_id": "pattern-library",
+      "text": "Clinical and operational risks"
+    },
+    {
+      "level": 4,
+      "id": null,
+      "section_id": "pattern-library",
+      "text": "Accessibility implications"
+    },
+    {
+      "level": 4,
+      "id": null,
+      "section_id": "pattern-library",
+      "text": "Data governance implications"
+    },
+    {
+      "level": 4,
+      "id": null,
+      "section_id": "pattern-library",
+      "text": "Rollback considerations"
+    },
+    {
+      "level": 4,
+      "id": null,
+      "section_id": "pattern-library",
+      "text": "Relevant OCC building blocks"
+    },
+    {
+      "level": 4,
+      "id": null,
+      "section_id": "pattern-library",
+      "text": "Candidate software"
+    },
+    {
+      "level": 4,
+      "id": null,
+      "section_id": "pattern-library",
+      "text": "Required evidence"
+    },
+    {
+      "level": 4,
+      "id": null,
+      "section_id": "pattern-library",
+      "text": "Do not use when"
+    },
+    {
+      "level": 4,
+      "id": null,
+      "section_id": "pattern-library",
+      "text": "References"
+    },
+    {
+      "level": 3,
+      "id": "ui-composition",
+      "section_id": "pattern-library",
+      "text": "UI Composition"
+    },
+    {
+      "level": 4,
+      "id": null,
+      "section_id": "pattern-library",
+      "text": "Appropriate starting conditions"
+    },
+    {
+      "level": 4,
+      "id": null,
+      "section_id": "pattern-library",
+      "text": "Expected benefits"
+    },
+    {
+      "level": 4,
+      "id": null,
+      "section_id": "pattern-library",
+      "text": "Prerequisites"
+    },
+    {
+      "level": 4,
+      "id": null,
+      "section_id": "pattern-library",
+      "text": "Clinical and operational risks"
+    },
+    {
+      "level": 4,
+      "id": null,
+      "section_id": "pattern-library",
+      "text": "Accessibility implications"
+    },
+    {
+      "level": 4,
+      "id": null,
+      "section_id": "pattern-library",
+      "text": "Data governance implications"
+    },
+    {
+      "level": 4,
+      "id": null,
+      "section_id": "pattern-library",
+      "text": "Rollback considerations"
+    },
+    {
+      "level": 4,
+      "id": null,
+      "section_id": "pattern-library",
+      "text": "Relevant OCC building blocks"
+    },
+    {
+      "level": 4,
+      "id": null,
+      "section_id": "pattern-library",
+      "text": "Candidate software"
+    },
+    {
+      "level": 4,
+      "id": null,
+      "section_id": "pattern-library",
+      "text": "Required evidence"
+    },
+    {
+      "level": 4,
+      "id": null,
+      "section_id": "pattern-library",
+      "text": "Do not use when"
+    },
+    {
+      "level": 4,
+      "id": null,
+      "section_id": "pattern-library",
+      "text": "References"
+    },
+    {
+      "level": 3,
+      "id": "event-driven-integration",
+      "section_id": "pattern-library",
+      "text": "Event-driven integration"
+    },
+    {
+      "level": 4,
+      "id": null,
+      "section_id": "pattern-library",
+      "text": "Appropriate starting conditions"
+    },
+    {
+      "level": 4,
+      "id": null,
+      "section_id": "pattern-library",
+      "text": "Expected benefits"
+    },
+    {
+      "level": 4,
+      "id": null,
+      "section_id": "pattern-library",
+      "text": "Prerequisites"
+    },
+    {
+      "level": 4,
+      "id": null,
+      "section_id": "pattern-library",
+      "text": "Clinical and operational risks"
+    },
+    {
+      "level": 4,
+      "id": null,
+      "section_id": "pattern-library",
+      "text": "Accessibility implications"
+    },
+    {
+      "level": 4,
+      "id": null,
+      "section_id": "pattern-library",
+      "text": "Data governance implications"
+    },
+    {
+      "level": 4,
+      "id": null,
+      "section_id": "pattern-library",
+      "text": "Rollback considerations"
+    },
+    {
+      "level": 4,
+      "id": null,
+      "section_id": "pattern-library",
+      "text": "Relevant OCC building blocks"
+    },
+    {
+      "level": 4,
+      "id": null,
+      "section_id": "pattern-library",
+      "text": "Candidate software"
+    },
+    {
+      "level": 4,
+      "id": null,
+      "section_id": "pattern-library",
+      "text": "Required evidence"
+    },
+    {
+      "level": 4,
+      "id": null,
+      "section_id": "pattern-library",
+      "text": "Do not use when"
+    },
+    {
+      "level": 4,
+      "id": null,
+      "section_id": "pattern-library",
+      "text": "References"
+    },
+    {
+      "level": 3,
+      "id": "canary-deployment",
+      "section_id": "pattern-library",
+      "text": "Canary deployment"
+    },
+    {
+      "level": 4,
+      "id": null,
+      "section_id": "pattern-library",
+      "text": "Appropriate starting conditions"
+    },
+    {
+      "level": 4,
+      "id": null,
+      "section_id": "pattern-library",
+      "text": "Expected benefits"
+    },
+    {
+      "level": 4,
+      "id": null,
+      "section_id": "pattern-library",
+      "text": "Prerequisites"
+    },
+    {
+      "level": 4,
+      "id": null,
+      "section_id": "pattern-library",
+      "text": "Clinical and operational risks"
+    },
+    {
+      "level": 4,
+      "id": null,
+      "section_id": "pattern-library",
+      "text": "Accessibility implications"
+    },
+    {
+      "level": 4,
+      "id": null,
+      "section_id": "pattern-library",
+      "text": "Data governance implications"
+    },
+    {
+      "level": 4,
+      "id": null,
+      "section_id": "pattern-library",
+      "text": "Rollback considerations"
+    },
+    {
+      "level": 4,
+      "id": null,
+      "section_id": "pattern-library",
+      "text": "Relevant OCC building blocks"
+    },
+    {
+      "level": 4,
+      "id": null,
+      "section_id": "pattern-library",
+      "text": "Candidate software"
+    },
+    {
+      "level": 4,
+      "id": null,
+      "section_id": "pattern-library",
+      "text": "Required evidence"
+    },
+    {
+      "level": 4,
+      "id": null,
+      "section_id": "pattern-library",
+      "text": "Do not use when"
+    },
+    {
+      "level": 4,
+      "id": null,
+      "section_id": "pattern-library",
+      "text": "References"
+    },
+    {
+      "level": 3,
+      "id": "replatforming",
+      "section_id": "pattern-library",
+      "text": "Replatforming"
+    },
+    {
+      "level": 4,
+      "id": null,
+      "section_id": "pattern-library",
+      "text": "Appropriate starting conditions"
+    },
+    {
+      "level": 4,
+      "id": null,
+      "section_id": "pattern-library",
+      "text": "Expected benefits"
+    },
+    {
+      "level": 4,
+      "id": null,
+      "section_id": "pattern-library",
+      "text": "Prerequisites"
+    },
+    {
+      "level": 4,
+      "id": null,
+      "section_id": "pattern-library",
+      "text": "Clinical and operational risks"
+    },
+    {
+      "level": 4,
+      "id": null,
+      "section_id": "pattern-library",
+      "text": "Accessibility implications"
+    },
+    {
+      "level": 4,
+      "id": null,
+      "section_id": "pattern-library",
+      "text": "Data governance implications"
+    },
+    {
+      "level": 4,
+      "id": null,
+      "section_id": "pattern-library",
+      "text": "Rollback considerations"
+    },
+    {
+      "level": 4,
+      "id": null,
+      "section_id": "pattern-library",
+      "text": "Relevant OCC building blocks"
+    },
+    {
+      "level": 4,
+      "id": null,
+      "section_id": "pattern-library",
+      "text": "Candidate software"
+    },
+    {
+      "level": 4,
+      "id": null,
+      "section_id": "pattern-library",
+      "text": "Required evidence"
+    },
+    {
+      "level": 4,
+      "id": null,
+      "section_id": "pattern-library",
+      "text": "Do not use when"
+    },
+    {
+      "level": 4,
+      "id": null,
+      "section_id": "pattern-library",
+      "text": "References"
+    },
+    {
+      "level": 3,
+      "id": "historical-archival",
+      "section_id": "pattern-library",
+      "text": "Historical archival"
+    },
+    {
+      "level": 4,
+      "id": null,
+      "section_id": "pattern-library",
+      "text": "Appropriate starting conditions"
+    },
+    {
+      "level": 4,
+      "id": null,
+      "section_id": "pattern-library",
+      "text": "Expected benefits"
+    },
+    {
+      "level": 4,
+      "id": null,
+      "section_id": "pattern-library",
+      "text": "Prerequisites"
+    },
+    {
+      "level": 4,
+      "id": null,
+      "section_id": "pattern-library",
+      "text": "Clinical and operational risks"
+    },
+    {
+      "level": 4,
+      "id": null,
+      "section_id": "pattern-library",
+      "text": "Accessibility implications"
+    },
+    {
+      "level": 4,
+      "id": null,
+      "section_id": "pattern-library",
+      "text": "Data governance implications"
+    },
+    {
+      "level": 4,
+      "id": null,
+      "section_id": "pattern-library",
+      "text": "Rollback considerations"
+    },
+    {
+      "level": 4,
+      "id": null,
+      "section_id": "pattern-library",
+      "text": "Relevant OCC building blocks"
+    },
+    {
+      "level": 4,
+      "id": null,
+      "section_id": "pattern-library",
+      "text": "Candidate software"
+    },
+    {
+      "level": 4,
+      "id": null,
+      "section_id": "pattern-library",
+      "text": "Required evidence"
+    },
+    {
+      "level": 4,
+      "id": null,
+      "section_id": "pattern-library",
+      "text": "Do not use when"
+    },
+    {
+      "level": 4,
+      "id": null,
+      "section_id": "pattern-library",
+      "text": "References"
+    },
+    {
+      "level": 3,
+      "id": "data-first-modernization-2",
+      "section_id": "pattern-library",
+      "text": "Data-first modernization"
+    },
+    {
+      "level": 4,
+      "id": null,
+      "section_id": "pattern-library",
+      "text": "Appropriate starting conditions"
+    },
+    {
+      "level": 4,
+      "id": null,
+      "section_id": "pattern-library",
+      "text": "Expected benefits"
+    },
+    {
+      "level": 4,
+      "id": null,
+      "section_id": "pattern-library",
+      "text": "Prerequisites"
+    },
+    {
+      "level": 4,
+      "id": null,
+      "section_id": "pattern-library",
+      "text": "Clinical and operational risks"
+    },
+    {
+      "level": 4,
+      "id": null,
+      "section_id": "pattern-library",
+      "text": "Accessibility implications"
+    },
+    {
+      "level": 4,
+      "id": null,
+      "section_id": "pattern-library",
+      "text": "Data governance implications"
+    },
+    {
+      "level": 4,
+      "id": null,
+      "section_id": "pattern-library",
+      "text": "Rollback considerations"
+    },
+    {
+      "level": 4,
+      "id": null,
+      "section_id": "pattern-library",
+      "text": "Relevant OCC building blocks"
+    },
+    {
+      "level": 4,
+      "id": null,
+      "section_id": "pattern-library",
+      "text": "Candidate software"
+    },
+    {
+      "level": 4,
+      "id": null,
+      "section_id": "pattern-library",
+      "text": "Required evidence"
+    },
+    {
+      "level": 4,
+      "id": null,
+      "section_id": "pattern-library",
+      "text": "Do not use when"
+    },
+    {
+      "level": 4,
+      "id": null,
+      "section_id": "pattern-library",
+      "text": "References"
+    },
+    {
+      "level": 2,
+      "id": null,
+      "section_id": "migration-readiness",
+      "text": "Migration readiness is an institutional capability"
+    },
+    {
+      "level": 2,
+      "id": null,
+      "section_id": "authorization-readiness",
+      "text": "Institutional readiness for patient-centred authorization"
+    },
+    {
+      "level": 2,
+      "id": null,
+      "section_id": "migration-assets",
+      "text": "Reusable migration assets as shared infrastructure"
+    },
+    {
+      "level": 3,
+      "id": "licensing",
+      "section_id": "migration-assets",
+      "text": "Licensing"
+    },
+    {
+      "level": 3,
+      "id": "governance-and-maintenance",
+      "section_id": "migration-assets",
+      "text": "Governance and maintenance"
+    },
+    {
+      "level": 2,
+      "id": null,
+      "section_id": "dhcf",
+      "text": "Institutional stewardship and the Digital Health Commons Forum"
+    },
+    {
+      "level": 2,
+      "id": null,
+      "section_id": "organize-before-selecting-software",
+      "text": "Organize before selecting software"
+    },
+    {
+      "level": 3,
+      "id": "public-architecture-ownership",
+      "section_id": "organize-before-selecting-software",
+      "text": "Public architecture ownership"
+    },
+    {
+      "level": 3,
+      "id": "readiness-and-local-law",
+      "section_id": "organize-before-selecting-software",
+      "text": "Readiness and local law"
+    },
+    {
+      "level": 3,
+      "id": "market-and-lifecycle",
+      "section_id": "organize-before-selecting-software",
+      "text": "Market and lifecycle"
+    },
+    {
+      "level": 2,
+      "id": null,
+      "section_id": "modular-acquisition-packages",
+      "text": "Modular acquisition packages"
+    },
+    {
+      "level": 3,
+      "id": "clinical-information",
+      "section_id": "modular-acquisition-packages",
+      "text": "Clinical information"
+    },
+    {
+      "level": 3,
+      "id": "federation-and-exchange",
+      "section_id": "modular-acquisition-packages",
+      "text": "Federation and exchange"
+    },
+    {
+      "level": 3,
+      "id": "care-environments",
+      "section_id": "modular-acquisition-packages",
+      "text": "Care environments"
+    },
+    {
+      "level": 3,
+      "id": "trust-and-operations",
+      "section_id": "modular-acquisition-packages",
+      "text": "Trust and operations"
+    },
+    {
+      "level": 3,
+      "id": "assurance-and-optional-artificial-intelligence-ai",
+      "section_id": "modular-acquisition-packages",
+      "text": "Assurance and optional Artificial intelligence (AI)"
+    },
+    {
+      "level": 2,
+      "id": null,
+      "section_id": "migration-procurement",
+      "text": "Migration procurement packages"
+    },
+    {
+      "level": 3,
+      "id": "legacy-infrastructure-discovery",
+      "section_id": "migration-procurement",
+      "text": "Legacy infrastructure discovery"
+    },
+    {
+      "level": 4,
+      "id": null,
+      "section_id": "migration-procurement",
+      "text": "Acceptance criteria"
+    },
+    {
+      "level": 4,
+      "id": null,
+      "section_id": "migration-procurement",
+      "text": "Required evidence"
+    },
+    {
+      "level": 4,
+      "id": null,
+      "section_id": "migration-procurement",
+      "text": "Ownership and licensing"
+    },
+    {
+      "level": 4,
+      "id": null,
+      "section_id": "migration-procurement",
+      "text": "Documentation"
+    },
+    {
+      "level": 4,
+      "id": null,
+      "section_id": "migration-procurement",
+      "text": "Security and privacy"
+    },
+    {
+      "level": 4,
+      "id": null,
+      "section_id": "migration-procurement",
+      "text": "Accessibility"
+    },
+    {
+      "level": 4,
+      "id": null,
+      "section_id": "migration-procurement",
+      "text": "Supplier exit"
+    },
+    {
+      "level": 4,
+      "id": null,
+      "section_id": "migration-procurement",
+      "text": "Upstream contribution"
+    },
+    {
+      "level": 3,
+      "id": "data-access-and-extraction",
+      "section_id": "migration-procurement",
+      "text": "Data access and extraction"
+    },
+    {
+      "level": 4,
+      "id": null,
+      "section_id": "migration-procurement",
+      "text": "Acceptance criteria"
+    },
+    {
+      "level": 4,
+      "id": null,
+      "section_id": "migration-procurement",
+      "text": "Required evidence"
+    },
+    {
+      "level": 4,
+      "id": null,
+      "section_id": "migration-procurement",
+      "text": "Ownership and licensing"
+    },
+    {
+      "level": 4,
+      "id": null,
+      "section_id": "migration-procurement",
+      "text": "Documentation"
+    },
+    {
+      "level": 4,
+      "id": null,
+      "section_id": "migration-procurement",
+      "text": "Security and privacy"
+    },
+    {
+      "level": 4,
+      "id": null,
+      "section_id": "migration-procurement",
+      "text": "Accessibility"
+    },
+    {
+      "level": 4,
+      "id": null,
+      "section_id": "migration-procurement",
+      "text": "Supplier exit"
+    },
+    {
+      "level": 4,
+      "id": null,
+      "section_id": "migration-procurement",
+      "text": "Upstream contribution"
+    },
+    {
+      "level": 3,
+      "id": "clinical-modelling",
+      "section_id": "migration-procurement",
+      "text": "Clinical modelling"
+    },
+    {
+      "level": 4,
+      "id": null,
+      "section_id": "migration-procurement",
+      "text": "Acceptance criteria"
+    },
+    {
+      "level": 4,
+      "id": null,
+      "section_id": "migration-procurement",
+      "text": "Required evidence"
+    },
+    {
+      "level": 4,
+      "id": null,
+      "section_id": "migration-procurement",
+      "text": "Ownership and licensing"
+    },
+    {
+      "level": 4,
+      "id": null,
+      "section_id": "migration-procurement",
+      "text": "Documentation"
+    },
+    {
+      "level": 4,
+      "id": null,
+      "section_id": "migration-procurement",
+      "text": "Security and privacy"
+    },
+    {
+      "level": 4,
+      "id": null,
+      "section_id": "migration-procurement",
+      "text": "Accessibility"
+    },
+    {
+      "level": 4,
+      "id": null,
+      "section_id": "migration-procurement",
+      "text": "Supplier exit"
+    },
+    {
+      "level": 4,
+      "id": null,
+      "section_id": "migration-procurement",
+      "text": "Upstream contribution"
+    },
+    {
+      "level": 3,
+      "id": "terminology-mapping",
+      "section_id": "migration-procurement",
+      "text": "Terminology mapping"
+    },
+    {
+      "level": 4,
+      "id": null,
+      "section_id": "migration-procurement",
+      "text": "Acceptance criteria"
+    },
+    {
+      "level": 4,
+      "id": null,
+      "section_id": "migration-procurement",
+      "text": "Required evidence"
+    },
+    {
+      "level": 4,
+      "id": null,
+      "section_id": "migration-procurement",
+      "text": "Ownership and licensing"
+    },
+    {
+      "level": 4,
+      "id": null,
+      "section_id": "migration-procurement",
+      "text": "Documentation"
+    },
+    {
+      "level": 4,
+      "id": null,
+      "section_id": "migration-procurement",
+      "text": "Security and privacy"
+    },
+    {
+      "level": 4,
+      "id": null,
+      "section_id": "migration-procurement",
+      "text": "Accessibility"
+    },
+    {
+      "level": 4,
+      "id": null,
+      "section_id": "migration-procurement",
+      "text": "Supplier exit"
+    },
+    {
+      "level": 4,
+      "id": null,
+      "section_id": "migration-procurement",
+      "text": "Upstream contribution"
+    },
+    {
+      "level": 3,
+      "id": "data-contract-development",
+      "section_id": "migration-procurement",
+      "text": "Data contract development"
+    },
+    {
+      "level": 4,
+      "id": null,
+      "section_id": "migration-procurement",
+      "text": "Acceptance criteria"
+    },
+    {
+      "level": 4,
+      "id": null,
+      "section_id": "migration-procurement",
+      "text": "Required evidence"
+    },
+    {
+      "level": 4,
+      "id": null,
+      "section_id": "migration-procurement",
+      "text": "Ownership and licensing"
+    },
+    {
+      "level": 4,
+      "id": null,
+      "section_id": "migration-procurement",
+      "text": "Documentation"
+    },
+    {
+      "level": 4,
+      "id": null,
+      "section_id": "migration-procurement",
+      "text": "Security and privacy"
+    },
+    {
+      "level": 4,
+      "id": null,
+      "section_id": "migration-procurement",
+      "text": "Accessibility"
+    },
+    {
+      "level": 4,
+      "id": null,
+      "section_id": "migration-procurement",
+      "text": "Supplier exit"
+    },
+    {
+      "level": 4,
+      "id": null,
+      "section_id": "migration-procurement",
+      "text": "Upstream contribution"
+    },
+    {
+      "level": 3,
+      "id": "transformation-and-validation",
+      "section_id": "migration-procurement",
+      "text": "Transformation and validation"
+    },
+    {
+      "level": 4,
+      "id": null,
+      "section_id": "migration-procurement",
+      "text": "Acceptance criteria"
+    },
+    {
+      "level": 4,
+      "id": null,
+      "section_id": "migration-procurement",
+      "text": "Required evidence"
+    },
+    {
+      "level": 4,
+      "id": null,
+      "section_id": "migration-procurement",
+      "text": "Ownership and licensing"
+    },
+    {
+      "level": 4,
+      "id": null,
+      "section_id": "migration-procurement",
+      "text": "Documentation"
+    },
+    {
+      "level": 4,
+      "id": null,
+      "section_id": "migration-procurement",
+      "text": "Security and privacy"
+    },
+    {
+      "level": 4,
+      "id": null,
+      "section_id": "migration-procurement",
+      "text": "Accessibility"
+    },
+    {
+      "level": 4,
+      "id": null,
+      "section_id": "migration-procurement",
+      "text": "Supplier exit"
+    },
+    {
+      "level": 4,
+      "id": null,
+      "section_id": "migration-procurement",
+      "text": "Upstream contribution"
+    },
+    {
+      "level": 3,
+      "id": "standards-based-interfaces",
+      "section_id": "migration-procurement",
+      "text": "Standards-based interfaces"
+    },
+    {
+      "level": 4,
+      "id": null,
+      "section_id": "migration-procurement",
+      "text": "Acceptance criteria"
+    },
+    {
+      "level": 4,
+      "id": null,
+      "section_id": "migration-procurement",
+      "text": "Required evidence"
+    },
+    {
+      "level": 4,
+      "id": null,
+      "section_id": "migration-procurement",
+      "text": "Ownership and licensing"
+    },
+    {
+      "level": 4,
+      "id": null,
+      "section_id": "migration-procurement",
+      "text": "Documentation"
+    },
+    {
+      "level": 4,
+      "id": null,
+      "section_id": "migration-procurement",
+      "text": "Security and privacy"
+    },
+    {
+      "level": 4,
+      "id": null,
+      "section_id": "migration-procurement",
+      "text": "Accessibility"
+    },
+    {
+      "level": 4,
+      "id": null,
+      "section_id": "migration-procurement",
+      "text": "Supplier exit"
+    },
+    {
+      "level": 4,
+      "id": null,
+      "section_id": "migration-procurement",
+      "text": "Upstream contribution"
+    },
+    {
+      "level": 3,
+      "id": "accessible-application-modernization",
+      "section_id": "migration-procurement",
+      "text": "Accessible application modernization"
+    },
+    {
+      "level": 4,
+      "id": null,
+      "section_id": "migration-procurement",
+      "text": "Acceptance criteria"
+    },
+    {
+      "level": 4,
+      "id": null,
+      "section_id": "migration-procurement",
+      "text": "Required evidence"
+    },
+    {
+      "level": 4,
+      "id": null,
+      "section_id": "migration-procurement",
+      "text": "Ownership and licensing"
+    },
+    {
+      "level": 4,
+      "id": null,
+      "section_id": "migration-procurement",
+      "text": "Documentation"
+    },
+    {
+      "level": 4,
+      "id": null,
+      "section_id": "migration-procurement",
+      "text": "Security and privacy"
+    },
+    {
+      "level": 4,
+      "id": null,
+      "section_id": "migration-procurement",
+      "text": "Accessibility"
+    },
+    {
+      "level": 4,
+      "id": null,
+      "section_id": "migration-procurement",
+      "text": "Supplier exit"
+    },
+    {
+      "level": 4,
+      "id": null,
+      "section_id": "migration-procurement",
+      "text": "Upstream contribution"
+    },
+    {
+      "level": 3,
+      "id": "repository-migration",
+      "section_id": "migration-procurement",
+      "text": "Repository migration"
+    },
+    {
+      "level": 4,
+      "id": null,
+      "section_id": "migration-procurement",
+      "text": "Acceptance criteria"
+    },
+    {
+      "level": 4,
+      "id": null,
+      "section_id": "migration-procurement",
+      "text": "Required evidence"
+    },
+    {
+      "level": 4,
+      "id": null,
+      "section_id": "migration-procurement",
+      "text": "Ownership and licensing"
+    },
+    {
+      "level": 4,
+      "id": null,
+      "section_id": "migration-procurement",
+      "text": "Documentation"
+    },
+    {
+      "level": 4,
+      "id": null,
+      "section_id": "migration-procurement",
+      "text": "Security and privacy"
+    },
+    {
+      "level": 4,
+      "id": null,
+      "section_id": "migration-procurement",
+      "text": "Accessibility"
+    },
+    {
+      "level": 4,
+      "id": null,
+      "section_id": "migration-procurement",
+      "text": "Supplier exit"
+    },
+    {
+      "level": 4,
+      "id": null,
+      "section_id": "migration-procurement",
+      "text": "Upstream contribution"
+    },
+    {
+      "level": 3,
+      "id": "historical-archival-2",
+      "section_id": "migration-procurement",
+      "text": "Historical archival"
+    },
+    {
+      "level": 4,
+      "id": null,
+      "section_id": "migration-procurement",
+      "text": "Acceptance criteria"
+    },
+    {
+      "level": 4,
+      "id": null,
+      "section_id": "migration-procurement",
+      "text": "Required evidence"
+    },
+    {
+      "level": 4,
+      "id": null,
+      "section_id": "migration-procurement",
+      "text": "Ownership and licensing"
+    },
+    {
+      "level": 4,
+      "id": null,
+      "section_id": "migration-procurement",
+      "text": "Documentation"
+    },
+    {
+      "level": 4,
+      "id": null,
+      "section_id": "migration-procurement",
+      "text": "Security and privacy"
+    },
+    {
+      "level": 4,
+      "id": null,
+      "section_id": "migration-procurement",
+      "text": "Accessibility"
+    },
+    {
+      "level": 4,
+      "id": null,
+      "section_id": "migration-procurement",
+      "text": "Supplier exit"
+    },
+    {
+      "level": 4,
+      "id": null,
+      "section_id": "migration-procurement",
+      "text": "Upstream contribution"
+    },
+    {
+      "level": 3,
+      "id": "clinical-reconciliation",
+      "section_id": "migration-procurement",
+      "text": "Clinical reconciliation"
+    },
+    {
+      "level": 4,
+      "id": null,
+      "section_id": "migration-procurement",
+      "text": "Acceptance criteria"
+    },
+    {
+      "level": 4,
+      "id": null,
+      "section_id": "migration-procurement",
+      "text": "Required evidence"
+    },
+    {
+      "level": 4,
+      "id": null,
+      "section_id": "migration-procurement",
+      "text": "Ownership and licensing"
+    },
+    {
+      "level": 4,
+      "id": null,
+      "section_id": "migration-procurement",
+      "text": "Documentation"
+    },
+    {
+      "level": 4,
+      "id": null,
+      "section_id": "migration-procurement",
+      "text": "Security and privacy"
+    },
+    {
+      "level": 4,
+      "id": null,
+      "section_id": "migration-procurement",
+      "text": "Accessibility"
+    },
+    {
+      "level": 4,
+      "id": null,
+      "section_id": "migration-procurement",
+      "text": "Supplier exit"
+    },
+    {
+      "level": 4,
+      "id": null,
+      "section_id": "migration-procurement",
+      "text": "Upstream contribution"
+    },
+    {
+      "level": 3,
+      "id": "workforce-development",
+      "section_id": "migration-procurement",
+      "text": "Workforce development"
+    },
+    {
+      "level": 4,
+      "id": null,
+      "section_id": "migration-procurement",
+      "text": "Acceptance criteria"
+    },
+    {
+      "level": 4,
+      "id": null,
+      "section_id": "migration-procurement",
+      "text": "Required evidence"
+    },
+    {
+      "level": 4,
+      "id": null,
+      "section_id": "migration-procurement",
+      "text": "Ownership and licensing"
+    },
+    {
+      "level": 4,
+      "id": null,
+      "section_id": "migration-procurement",
+      "text": "Documentation"
+    },
+    {
+      "level": 4,
+      "id": null,
+      "section_id": "migration-procurement",
+      "text": "Security and privacy"
+    },
+    {
+      "level": 4,
+      "id": null,
+      "section_id": "migration-procurement",
+      "text": "Accessibility"
+    },
+    {
+      "level": 4,
+      "id": null,
+      "section_id": "migration-procurement",
+      "text": "Supplier exit"
+    },
+    {
+      "level": 4,
+      "id": null,
+      "section_id": "migration-procurement",
+      "text": "Upstream contribution"
+    },
+    {
+      "level": 3,
+      "id": "shared-maintenance",
+      "section_id": "migration-procurement",
+      "text": "Shared maintenance"
+    },
+    {
+      "level": 4,
+      "id": null,
+      "section_id": "migration-procurement",
+      "text": "Acceptance criteria"
+    },
+    {
+      "level": 4,
+      "id": null,
+      "section_id": "migration-procurement",
+      "text": "Required evidence"
+    },
+    {
+      "level": 4,
+      "id": null,
+      "section_id": "migration-procurement",
+      "text": "Ownership and licensing"
+    },
+    {
+      "level": 4,
+      "id": null,
+      "section_id": "migration-procurement",
+      "text": "Documentation"
+    },
+    {
+      "level": 4,
+      "id": null,
+      "section_id": "migration-procurement",
+      "text": "Security and privacy"
+    },
+    {
+      "level": 4,
+      "id": null,
+      "section_id": "migration-procurement",
+      "text": "Accessibility"
+    },
+    {
+      "level": 4,
+      "id": null,
+      "section_id": "migration-procurement",
+      "text": "Supplier exit"
+    },
+    {
+      "level": 4,
+      "id": null,
+      "section_id": "migration-procurement",
+      "text": "Upstream contribution"
+    },
+    {
+      "level": 2,
+      "id": null,
+      "section_id": "authorization-procurement",
+      "text": "Procurement requirements for patient-centred authorization"
+    },
+    {
+      "level": 3,
+      "id": "occ-identity-r002",
+      "section_id": "authorization-procurement",
+      "text": "OCC-IDENTITY-R002"
+    },
+    {
+      "level": 3,
+      "id": "occ-identity-r003",
+      "section_id": "authorization-procurement",
+      "text": "OCC-IDENTITY-R003"
+    },
+    {
+      "level": 3,
+      "id": "occ-govstack-consent-r002",
+      "section_id": "authorization-procurement",
+      "text": "OCC-GOVSTACK-CONSENT-R002"
+    },
+    {
+      "level": 3,
+      "id": "occ-govstack-consent-r003",
+      "section_id": "authorization-procurement",
+      "text": "OCC-GOVSTACK-CONSENT-R003"
+    },
+    {
+      "level": 3,
+      "id": "occ-lhr-r003",
+      "section_id": "authorization-procurement",
+      "text": "OCC-LHR-R003"
+    },
+    {
+      "level": 3,
+      "id": "occ-lhr-r004",
+      "section_id": "authorization-procurement",
+      "text": "OCC-LHR-R004"
+    },
+    {
+      "level": 3,
+      "id": "occ-lhr-r005",
+      "section_id": "authorization-procurement",
+      "text": "OCC-LHR-R005"
+    },
+    {
+      "level": 3,
+      "id": "occ-exchange-r003",
+      "section_id": "authorization-procurement",
+      "text": "OCC-EXCHANGE-R003"
+    },
+    {
+      "level": 3,
+      "id": "occ-exchange-r004",
+      "section_id": "authorization-procurement",
+      "text": "OCC-EXCHANGE-R004"
+    },
+    {
+      "level": 3,
+      "id": "occ-offline-r002",
+      "section_id": "authorization-procurement",
+      "text": "OCC-OFFLINE-R002"
+    },
+    {
+      "level": 3,
+      "id": "occ-workspace-r002",
+      "section_id": "authorization-procurement",
+      "text": "OCC-WORKSPACE-R002"
+    },
+    {
+      "level": 3,
+      "id": "occ-patient-r012",
+      "section_id": "authorization-procurement",
+      "text": "OCC-PATIENT-R012"
+    },
+    {
+      "level": 3,
+      "id": "occ-patient-r013",
+      "section_id": "authorization-procurement",
+      "text": "OCC-PATIENT-R013"
+    },
+    {
+      "level": 3,
+      "id": "occ-ai-r002",
+      "section_id": "authorization-procurement",
+      "text": "OCC-AI-R002"
+    },
+    {
+      "level": 3,
+      "id": "occ-registry-r002",
+      "section_id": "authorization-procurement",
+      "text": "OCC-REGISTRY-R002"
+    },
+    {
+      "level": 3,
+      "id": "occ-govstack-wallet-r001",
+      "section_id": "authorization-procurement",
+      "text": "OCC-GOVSTACK-WALLET-R001"
+    },
+    {
+      "level": 3,
+      "id": "occ-exchange-r005",
+      "section_id": "authorization-procurement",
+      "text": "OCC-EXCHANGE-R005"
+    },
+    {
+      "level": 3,
+      "id": "occ-ai-r003",
+      "section_id": "authorization-procurement",
+      "text": "OCC-AI-R003"
+    },
+    {
+      "level": 3,
+      "id": "occ-ai-r004",
+      "section_id": "authorization-procurement",
+      "text": "OCC-AI-R004"
+    },
+    {
+      "level": 2,
+      "id": null,
+      "section_id": "an-incremental-implementation-playbook",
+      "text": "An incremental implementation playbook"
+    },
+    {
+      "level": 2,
+      "id": null,
+      "section_id": "clinical-leadership-and-the-national-strategy",
+      "text": "Clinical leadership and the national strategy"
+    },
+    {
+      "level": 2,
+      "id": null,
+      "section_id": "require-patient-experience-evidence",
+      "text": "Require patient experience evidence"
+    },
+    {
+      "level": 2,
+      "id": null,
+      "section_id": "supplier-stewardship-require-continuing-evidence",
+      "text": "Supplier stewardship: require continuing evidence"
+    },
+    {
+      "level": 2,
+      "id": null,
+      "section_id": "further-procurement-resources",
+      "text": "Further procurement resources"
+    },
+    {
+      "level": 3,
+      "id": "ditap",
+      "section_id": "further-procurement-resources",
+      "text": "DITAP"
+    },
+    {
+      "level": 3,
+      "id": "digital-public-good-dpg-and-maturity",
+      "section_id": "further-procurement-resources",
+      "text": "Digital Public Good (DPG) and maturity"
+    },
+    {
+      "level": 3,
+      "id": "open-source-contracting",
+      "section_id": "further-procurement-resources",
+      "text": "Open-source contracting"
+    }
+  ],
+  "anchor_id_count": 106,
+  "anchor_ids": [
+    "main-content",
+    "adoption-entry",
+    "starting-points",
+    "extend-your-existing-ehr",
+    "start-a-new-service",
+    "replace-one-dependency",
+    "first-step-pathway",
+    "strangler-fig-overview",
+    "data-first",
+    "application-first-migration",
+    "data-first-modernization",
+    "why-it-can-increase-choice",
+    "limitations",
+    "cautions",
+    "deployment-contexts-for-data-first-work",
+    "illustrative-starting-point",
+    "what-to-investigate-first",
+    "transition",
+    "transition-principles",
+    "terminology-adoption-pathways",
+    "five-programme-pathways",
+    "pattern-library",
+    "pattern-strangler_fig",
+    "strangler-fig",
+    "pattern-anti_corruption_layer",
+    "anti-corruption-layer",
+    "pattern-parallel_run",
+    "parallel-run",
+    "pattern-branch_by_abstraction",
+    "branch-by-abstraction",
+    "pattern-expand_and_contract",
+    "expand-and-contract",
+    "pattern-change_data_capture",
+    "change-data-capture",
+    "pattern-standards_based_facade",
+    "standards-based-facade",
+    "pattern-ui_composition",
+    "ui-composition",
+    "pattern-event_driven_integration",
+    "event-driven-integration",
+    "pattern-canary_deployment",
+    "canary-deployment",
+    "pattern-replatforming",
+    "replatforming",
+    "pattern-historical_archival",
+    "historical-archival",
+    "pattern-data_first_modernization",
+    "data-first-modernization-2",
+    "migration-readiness",
+    "authorization-readiness",
+    "migration-assets",
+    "licensing",
+    "governance-and-maintenance",
+    "dhcf",
+    "organize-before-selecting-software",
+    "public-architecture-ownership",
+    "readiness-and-local-law",
+    "market-and-lifecycle",
+    "modular-acquisition-packages",
+    "clinical-information",
+    "federation-and-exchange",
+    "care-environments",
+    "trust-and-operations",
+    "assurance-and-optional-artificial-intelligence-ai",
+    "migration-procurement",
+    "legacy-infrastructure-discovery",
+    "data-access-and-extraction",
+    "clinical-modelling",
+    "terminology-mapping",
+    "data-contract-development",
+    "transformation-and-validation",
+    "standards-based-interfaces",
+    "accessible-application-modernization",
+    "repository-migration",
+    "historical-archival-2",
+    "clinical-reconciliation",
+    "workforce-development",
+    "shared-maintenance",
+    "authorization-procurement",
+    "occ-identity-r002",
+    "occ-identity-r003",
+    "occ-govstack-consent-r002",
+    "occ-govstack-consent-r003",
+    "occ-lhr-r003",
+    "occ-lhr-r004",
+    "occ-lhr-r005",
+    "occ-exchange-r003",
+    "occ-exchange-r004",
+    "occ-offline-r002",
+    "occ-workspace-r002",
+    "occ-patient-r012",
+    "occ-patient-r013",
+    "occ-ai-r002",
+    "occ-registry-r002",
+    "occ-govstack-wallet-r001",
+    "occ-exchange-r005",
+    "occ-ai-r003",
+    "occ-ai-r004",
+    "an-incremental-implementation-playbook",
+    "clinical-leadership-and-the-national-strategy",
+    "require-patient-experience-evidence",
+    "supplier-stewardship-require-continuing-evidence",
+    "further-procurement-resources",
+    "ditap",
+    "digital-public-good-dpg-and-maturity",
+    "open-source-contracting"
+  ],
+  "link_counts": {
+    "local": 167,
+    "fragment": 111,
+    "external": 31
+  },
+  "links": [
+    {
+      "href": "index.html",
+      "text": "Home",
+      "section_id": null
+    },
+    {
+      "href": "#adoption-entry",
+      "text": "#Permalink to Find a useful place to begin",
+      "section_id": "adoption-entry"
+    },
+    {
+      "href": "glossary.html#occ",
+      "text": "OCC",
+      "section_id": "adoption-entry"
+    },
+    {
+      "href": "glossary.html#fhir",
+      "text": "FHIR",
+      "section_id": "adoption-entry"
+    },
+    {
+      "href": "glossary.html#snomed",
+      "text": "SNOMED CT",
+      "section_id": "adoption-entry"
+    },
+    {
+      "href": "architecture.html#standards-and-their-responsibilities",
+      "text": "How these standards fit together",
+      "section_id": "adoption-entry"
+    },
+    {
+      "href": "glossary.html",
+      "text": "Read the glossary",
+      "section_id": "adoption-entry"
+    },
+    {
+      "href": "glossary.html#ehr",
+      "text": "EHR",
+      "section_id": "adoption-entry"
+    },
+    {
+      "href": "#starting-points",
+      "text": "Find a starting point",
+      "section_id": "adoption-entry"
+    },
+    {
+      "href": "#first-step-pathway",
+      "text": "Follow the four-step pathway",
+      "section_id": "adoption-entry"
+    },
+    {
+      "href": "#transition",
+      "text": "See an incremental transition",
+      "section_id": "adoption-entry"
+    },
+    {
+      "href": "#strangler-fig-overview",
+      "text": "Explore the Strangler Fig approach",
+      "section_id": "adoption-entry"
+    },
+    {
+      "href": "#data-first",
+      "text": "Explore data-first modernization",
+      "section_id": "adoption-entry"
+    },
+    {
+      "href": "#starting-points",
+      "text": "#Permalink to Three ways to begin",
+      "section_id": "starting-points"
+    },
+    {
+      "href": "#extend-your-existing-ehr",
+      "text": "#Permalink to Extend your existing EHR",
+      "section_id": "starting-points"
+    },
+    {
+      "href": "#start-a-new-service",
+      "text": "#Permalink to Start a new service",
+      "section_id": "starting-points"
+    },
+    {
+      "href": "#replace-one-dependency",
+      "text": "#Permalink to Replace one dependency",
+      "section_id": "starting-points"
+    },
+    {
+      "href": "#first-step-pathway",
+      "text": "#Permalink to A practical first-step pathway",
+      "section_id": "first-step-pathway"
+    },
+    {
+      "href": "#transition",
+      "text": "Detailed transition guidance",
+      "section_id": "first-step-pathway"
+    },
+    {
+      "href": "#migration-readiness",
+      "text": "Migration readiness",
+      "section_id": "first-step-pathway"
+    },
+    {
+      "href": "#authorization-readiness",
+      "text": "Authorization readiness",
+      "section_id": "first-step-pathway"
+    },
+    {
+      "href": "#an-incremental-implementation-playbook",
+      "text": "Incremental implementation playbook",
+      "section_id": "first-step-pathway"
+    },
+    {
+      "href": "#strangler-fig-overview",
+      "text": "#Permalink to Keep what works, and replace only what needs to change",
+      "section_id": "strangler-fig-overview"
+    },
+    {
+      "href": "assets/illustrations/10-strangler-fig.svg",
+      "text": "Open the full-size diagram (SVG)",
+      "section_id": "strangler-fig-overview"
+    },
+    {
+      "href": "https://martinfowler.com/bliki/StranglerFigApplication.html",
+      "text": "StranglerFigApplication (Martin Fowler)",
+      "section_id": "strangler-fig-overview"
+    },
+    {
+      "href": "https://martinfowler.com/articles/patterns-legacy-displacement/",
+      "text": "Patterns of Legacy Displacement (Martin Fowler)",
+      "section_id": "strangler-fig-overview"
+    },
+    {
+      "href": "adoption.html#pattern-strangler_fig",
+      "text": "Read the Strangler Fig pattern card",
+      "section_id": "strangler-fig-overview"
+    },
+    {
+      "href": "#data-first",
+      "text": "#Permalink to Data-first modernization: another entry point",
+      "section_id": "data-first"
+    },
+    {
+      "href": "#application-first-migration",
+      "text": "#Permalink to Application-first migration",
+      "section_id": "data-first"
+    },
+    {
+      "href": "#data-first-modernization",
+      "text": "#Permalink to Data-first modernization",
+      "section_id": "data-first"
+    },
+    {
+      "href": "#why-it-can-increase-choice",
+      "text": "#Permalink to Why it can increase choice",
+      "section_id": "data-first"
+    },
+    {
+      "href": "#limitations",
+      "text": "#Permalink to Limitations",
+      "section_id": "data-first"
+    },
+    {
+      "href": "#cautions",
+      "text": "#Permalink to Cautions",
+      "section_id": "data-first"
+    },
+    {
+      "href": "#deployment-contexts-for-data-first-work",
+      "text": "#Permalink to Deployment contexts for data-first work",
+      "section_id": "data-first"
+    },
+    {
+      "href": "glossary.html#cdr",
+      "text": "CDR",
+      "section_id": "data-first"
+    },
+    {
+      "href": "glossary.html#api",
+      "text": "APIs",
+      "section_id": "data-first"
+    },
+    {
+      "href": "docs/research/openehr-on-sql.md",
+      "text": "openEHR on SQL research and limits",
+      "section_id": "data-first"
+    },
+    {
+      "href": "docs/research/healthcare-data-discovery.md",
+      "text": "Data discovery, quality and general infrastructure research",
+      "section_id": "data-first"
+    },
+    {
+      "href": "demo/migration/README.md",
+      "text": "Synthetic legacy migration experiment",
+      "section_id": "data-first"
+    },
+    {
+      "href": "sandbox.html#transition-planner",
+      "text": "Open the transition planner",
+      "section_id": "data-first"
+    },
+    {
+      "href": "#illustrative-starting-point",
+      "text": "#Permalink to What a first increment could look like",
+      "section_id": "illustrative-starting-point"
+    },
+    {
+      "href": "journeys/community-clinic.html",
+      "text": "Community clinic patient journey",
+      "section_id": "illustrative-starting-point"
+    },
+    {
+      "href": "sandbox.html#transition-planner",
+      "text": "Transition planner",
+      "section_id": "illustrative-starting-point"
+    },
+    {
+      "href": "demo/migration/README.md",
+      "text": "Synthetic migration experiment",
+      "section_id": "illustrative-starting-point"
+    },
+    {
+      "href": "demo/anc-pilot/ehrbase/README.md",
+      "text": "ANC EHRbase preflight",
+      "section_id": "illustrative-starting-point"
+    },
+    {
+      "href": "#what-to-investigate-first",
+      "text": "#Permalink to What should our organization investigate first?",
+      "section_id": "what-to-investigate-first"
+    },
+    {
+      "href": "#migration-readiness",
+      "text": "migration readiness",
+      "section_id": "what-to-investigate-first"
+    },
+    {
+      "href": "#authorization-readiness",
+      "text": "institutional readiness for patient-centred authorization",
+      "section_id": "what-to-investigate-first"
+    },
+    {
+      "href": "#clinical-leadership-and-the-national-strategy",
+      "text": "clinical leadership and the national strategy",
+      "section_id": "what-to-investigate-first"
+    },
+    {
+      "href": "docs/adoption/patient-charter.md",
+      "text": "patient experience design charter",
+      "section_id": "what-to-investigate-first"
+    },
+    {
+      "href": "docs/adoption/patient-burden.md",
+      "text": "patient burden worksheet",
+      "section_id": "what-to-investigate-first"
+    },
+    {
+      "href": "software.html#open-software-catalogue",
+      "text": "open software catalogue",
+      "section_id": "what-to-investigate-first"
+    },
+    {
+      "href": "#organize-before-selecting-software",
+      "text": "organize before selecting software",
+      "section_id": "what-to-investigate-first"
+    },
+    {
+      "href": "#modular-acquisition-packages",
+      "text": "modular acquisition packages",
+      "section_id": "what-to-investigate-first"
+    },
+    {
+      "href": "#supplier-stewardship-require-continuing-evidence",
+      "text": "continuing supplier evidence",
+      "section_id": "what-to-investigate-first"
+    },
+    {
+      "href": "assurance.html#migration-assurance",
+      "text": "migration assurance",
+      "section_id": "what-to-investigate-first"
+    },
+    {
+      "href": "#authorization-readiness",
+      "text": "authorization readiness",
+      "section_id": "what-to-investigate-first"
+    },
+    {
+      "href": "architecture.html#authorization-model",
+      "text": "authorization model",
+      "section_id": "what-to-investigate-first"
+    },
+    {
+      "href": "architecture.html#patient-governance",
+      "text": "patient-centred information governance",
+      "section_id": "what-to-investigate-first"
+    },
+    {
+      "href": "#dhcf",
+      "text": "institutional stewardship",
+      "section_id": "what-to-investigate-first"
+    },
+    {
+      "href": "#modular-acquisition-packages",
+      "text": "modular acquisition packages",
+      "section_id": "what-to-investigate-first"
+    },
+    {
+      "href": "research.html#paper-OCC-WP-05",
+      "text": "open research on accessibility, equity and environmental sustainability",
+      "section_id": "what-to-investigate-first"
+    },
+    {
+      "href": "assurance.html#evidence-strength",
+      "text": "how OCC weighs evidence",
+      "section_id": "what-to-investigate-first"
+    },
+    {
+      "href": "#an-incremental-implementation-playbook",
+      "text": "incremental implementation playbook",
+      "section_id": "what-to-investigate-first"
+    },
+    {
+      "href": "#transition",
+      "text": "#Permalink to A practical transition alongside existing systems",
+      "section_id": "transition"
+    },
+    {
+      "href": "assets/illustrations/06-incremental-adoption.svg",
+      "text": "Open the full-size diagram (SVG)",
+      "section_id": "transition"
+    },
+    {
+      "href": "#transition-principles",
+      "text": "#Permalink to Transition principles",
+      "section_id": "transition-principles"
+    },
+    {
+      "href": "#terminology-adoption-pathways",
+      "text": "#Permalink to Terminology adoption pathways",
+      "section_id": "terminology-adoption-pathways"
+    },
+    {
+      "href": "glossary.html#ecl",
+      "text": "ECL",
+      "section_id": "terminology-adoption-pathways"
+    },
+    {
+      "href": "#five-programme-pathways",
+      "text": "#Permalink to Five programme pathways",
+      "section_id": "five-programme-pathways"
+    },
+    {
+      "href": "assets/diagrams/07-adoption-pathways.svg",
+      "text": "Open the full-size diagram (SVG)",
+      "section_id": "five-programme-pathways"
+    },
+    {
+      "href": "glossary.html#dhis2",
+      "text": "DHIS2",
+      "section_id": "five-programme-pathways"
+    },
+    {
+      "href": "who-dpi-h.html",
+      "text": "WHO DPI-H alignment",
+      "section_id": null
+    },
+    {
+      "href": "glossary.html#who",
+      "text": "WHO",
+      "section_id": null
+    },
+    {
+      "href": "glossary.html#itu",
+      "text": "ITU",
+      "section_id": null
+    },
+    {
+      "href": "glossary.html#dpi-h",
+      "text": "DPI-H",
+      "section_id": null
+    },
+    {
+      "href": "#pattern-library",
+      "text": "#Permalink to Transition pattern library",
+      "section_id": "pattern-library"
+    },
+    {
+      "href": "sandbox.html#transition-planner",
+      "text": "Generate a candidate transition plan in the Sandbox",
+      "section_id": "pattern-library"
+    },
+    {
+      "href": "data/transitions.json",
+      "text": "Transition guidance JSON",
+      "section_id": "pattern-library"
+    },
+    {
+      "href": "#strangler-fig",
+      "text": "#Permalink to Strangler Fig",
+      "section_id": "pattern-library"
+    },
+    {
+      "href": "building-blocks.html#lhr",
+      "text": "Lifelong health record",
+      "section_id": "pattern-library"
+    },
+    {
+      "href": "building-blocks.html#models",
+      "text": "Clinical knowledge and models",
+      "section_id": "pattern-library"
+    },
+    {
+      "href": "building-blocks.html#exchange",
+      "text": "Health information exchange",
+      "section_id": "pattern-library"
+    },
+    {
+      "href": "building-blocks.html#workspace",
+      "text": "Configurable clinical workspaces",
+      "section_id": "pattern-library"
+    },
+    {
+      "href": "building-blocks.html#workflow",
+      "text": "Care coordination and decision support",
+      "section_id": "pattern-library"
+    },
+    {
+      "href": "building-blocks.html#identity",
+      "text": "Authentication and authorization",
+      "section_id": "pattern-library"
+    },
+    {
+      "href": "software.html#openhim",
+      "text": "OpenHIM",
+      "section_id": "pattern-library"
+    },
+    {
+      "href": "software.html#openehr-on-sql",
+      "text": "openEHR on SQL",
+      "section_id": "pattern-library"
+    },
+    {
+      "href": "software.html#medblocks-fhir-facade-python",
+      "text": "FHIR Facade Python example",
+      "section_id": "pattern-library"
+    },
+    {
+      "href": "software.html#medblocks-ui",
+      "text": "Medblocks UI",
+      "section_id": "pattern-library"
+    },
+    {
+      "href": "https://martinfowler.com/bliki/StranglerFigApplication.html",
+      "text": "StranglerFigApplication (Martin Fowler)",
+      "section_id": "pattern-library"
+    },
+    {
+      "href": "https://martinfowler.com/articles/patterns-legacy-displacement/",
+      "text": "Patterns of Legacy Displacement (Martin Fowler)",
+      "section_id": "pattern-library"
+    },
+    {
+      "href": "#anti-corruption-layer",
+      "text": "#Permalink to Anti-corruption layer",
+      "section_id": "pattern-library"
+    },
+    {
+      "href": "building-blocks.html#mapping",
+      "text": "Semantic mapping",
+      "section_id": "pattern-library"
+    },
+    {
+      "href": "building-blocks.html#models",
+      "text": "Clinical knowledge and models",
+      "section_id": "pattern-library"
+    },
+    {
+      "href": "building-blocks.html#terminology",
+      "text": "Terminology services",
+      "section_id": "pattern-library"
+    },
+    {
+      "href": "building-blocks.html#exchange",
+      "text": "Health information exchange",
+      "section_id": "pattern-library"
+    },
+    {
+      "href": "software.html#openehr-on-sql",
+      "text": "openEHR on SQL",
+      "section_id": "pattern-library"
+    },
+    {
+      "href": "software.html#medblocks-fhir-facade-python",
+      "text": "FHIR Facade Python example",
+      "section_id": "pattern-library"
+    },
+    {
+      "href": "software.html#openfhir",
+      "text": "openFHIR",
+      "section_id": "pattern-library"
+    },
+    {
+      "href": "https://learn.microsoft.com/en-us/azure/architecture/patterns/anti-corruption-layer",
+      "text": "Anti-corruption layer pattern (Microsoft Azure Architecture Center)",
+      "section_id": "pattern-library"
+    },
+    {
+      "href": "https://martinfowler.com/bliki/BoundedContext.html",
+      "text": "Domain-driven design contextual boundaries",
+      "section_id": "pattern-library"
+    },
+    {
+      "href": "#parallel-run",
+      "text": "#Permalink to Parallel Run",
+      "section_id": "pattern-library"
+    },
+    {
+      "href": "building-blocks.html#lhr",
+      "text": "Lifelong health record",
+      "section_id": "pattern-library"
+    },
+    {
+      "href": "building-blocks.html#exchange",
+      "text": "Health information exchange",
+      "section_id": "pattern-library"
+    },
+    {
+      "href": "building-blocks.html#workflow",
+      "text": "Care coordination and decision support",
+      "section_id": "pattern-library"
+    },
+    {
+      "href": "software.html#openehr-on-sql",
+      "text": "openEHR on SQL",
+      "section_id": "pattern-library"
+    },
+    {
+      "href": "software.html#data-contract-cli",
+      "text": "Data Contract CLI",
+      "section_id": "pattern-library"
+    },
+    {
+      "href": "software.html#synthea",
+      "text": "Synthea",
+      "section_id": "pattern-library"
+    },
+    {
+      "href": "https://martinfowler.com/bliki/ParallelRun.html",
+      "text": "ParallelRun (Martin Fowler)",
+      "section_id": "pattern-library"
+    },
+    {
+      "href": "https://martinfowler.com/articles/patterns-legacy-displacement/",
+      "text": "Patterns of Legacy Displacement (Martin Fowler)",
+      "section_id": "pattern-library"
+    },
+    {
+      "href": "#branch-by-abstraction",
+      "text": "#Permalink to Branch by Abstraction",
+      "section_id": "pattern-library"
+    },
+    {
+      "href": "building-blocks.html#lhr",
+      "text": "Lifelong health record",
+      "section_id": "pattern-library"
+    },
+    {
+      "href": "building-blocks.html#workspace",
+      "text": "Configurable clinical workspaces",
+      "section_id": "pattern-library"
+    },
+    {
+      "href": "building-blocks.html#exchange",
+      "text": "Health information exchange",
+      "section_id": "pattern-library"
+    },
+    {
+      "href": "building-blocks.html#mapping",
+      "text": "Semantic mapping",
+      "section_id": "pattern-library"
+    },
+    {
+      "href": "software.html#openfhir",
+      "text": "openFHIR",
+      "section_id": "pattern-library"
+    },
+    {
+      "href": "software.html#medblocks-ui",
+      "text": "Medblocks UI",
+      "section_id": "pattern-library"
+    },
+    {
+      "href": "software.html#openhim",
+      "text": "OpenHIM",
+      "section_id": "pattern-library"
+    },
+    {
+      "href": "https://martinfowler.com/bliki/BranchByAbstraction.html",
+      "text": "BranchByAbstraction (Martin Fowler)",
+      "section_id": "pattern-library"
+    },
+    {
+      "href": "#expand-and-contract",
+      "text": "#Permalink to Expand and Contract",
+      "section_id": "pattern-library"
+    },
+    {
+      "href": "building-blocks.html#models",
+      "text": "Clinical knowledge and models",
+      "section_id": "pattern-library"
+    },
+    {
+      "href": "building-blocks.html#exchange",
+      "text": "Health information exchange",
+      "section_id": "pattern-library"
+    },
+    {
+      "href": "building-blocks.html#mapping",
+      "text": "Semantic mapping",
+      "section_id": "pattern-library"
+    },
+    {
+      "href": "building-blocks.html#population",
+      "text": "Public health and secondary use",
+      "section_id": "pattern-library"
+    },
+    {
+      "href": "software.html#openehr-on-sql",
+      "text": "openEHR on SQL",
+      "section_id": "pattern-library"
+    },
+    {
+      "href": "software.html#open-data-contract-standard",
+      "text": "Open Data Contract Standard (ODCS)",
+      "section_id": "pattern-library"
+    },
+    {
+      "href": "software.html#data-contract-cli",
+      "text": "Data Contract CLI",
+      "section_id": "pattern-library"
+    },
+    {
+      "href": "https://martinfowler.com/bliki/ExpandAndContract.html",
+      "text": "ExpandAndContract (Martin Fowler)",
+      "section_id": "pattern-library"
+    },
+    {
+      "href": "https://bitol-io.github.io/open-data-contract-standard/",
+      "text": "Open Data Contract Standard (ODCS)",
+      "section_id": "pattern-library"
+    },
+    {
+      "href": "#change-data-capture",
+      "text": "#Permalink to Change Data Capture",
+      "section_id": "pattern-library"
+    },
+    {
+      "href": "building-blocks.html#exchange",
+      "text": "Health information exchange",
+      "section_id": "pattern-library"
+    },
+    {
+      "href": "building-blocks.html#lhr",
+      "text": "Lifelong health record",
+      "section_id": "pattern-library"
+    },
+    {
+      "href": "building-blocks.html#population",
+      "text": "Public health and secondary use",
+      "section_id": "pattern-library"
+    },
+    {
+      "href": "building-blocks.html#mapping",
+      "text": "Semantic mapping",
+      "section_id": "pattern-library"
+    },
+    {
+      "href": "software.html#debezium",
+      "text": "Debezium",
+      "section_id": "pattern-library"
+    },
+    {
+      "href": "software.html#dlt",
+      "text": "dlt (data load tool)",
+      "section_id": "pattern-library"
+    },
+    {
+      "href": "software.html#openhim",
+      "text": "OpenHIM",
+      "section_id": "pattern-library"
+    },
+    {
+      "href": "https://debezium.io/documentation/",
+      "text": "Debezium documentation",
+      "section_id": "pattern-library"
+    },
+    {
+      "href": "https://martinfowler.com/articles/patterns-legacy-displacement/",
+      "text": "Patterns of Legacy Displacement (Martin Fowler)",
+      "section_id": "pattern-library"
+    },
+    {
+      "href": "#standards-based-facade",
+      "text": "#Permalink to Standards-based facade",
+      "section_id": "pattern-library"
+    },
+    {
+      "href": "building-blocks.html#exchange",
+      "text": "Health information exchange",
+      "section_id": "pattern-library"
+    },
+    {
+      "href": "building-blocks.html#mapping",
+      "text": "Semantic mapping",
+      "section_id": "pattern-library"
+    },
+    {
+      "href": "building-blocks.html#terminology",
+      "text": "Terminology services",
+      "section_id": "pattern-library"
+    },
+    {
+      "href": "building-blocks.html#workspace",
+      "text": "Configurable clinical workspaces",
+      "section_id": "pattern-library"
+    },
+    {
+      "href": "software.html#medblocks-fhir-facade-python",
+      "text": "FHIR Facade Python example",
+      "section_id": "pattern-library"
+    },
+    {
+      "href": "software.html#openfhir",
+      "text": "openFHIR",
+      "section_id": "pattern-library"
+    },
+    {
+      "href": "software.html#openhim",
+      "text": "OpenHIM",
+      "section_id": "pattern-library"
+    },
+    {
+      "href": "https://hl7.org/fhir/R4/http.html",
+      "text": "HL7 FHIR RESTful API",
+      "section_id": "pattern-library"
+    },
+    {
+      "href": "https://github.com/medblocks/openehr-on-sql",
+      "text": "openEHR on SQL project",
+      "section_id": "pattern-library"
+    },
+    {
+      "href": "glossary.html#ui",
+      "text": "UI",
+      "section_id": "pattern-library"
+    },
+    {
+      "href": "#ui-composition",
+      "text": "#Permalink to UI Composition",
+      "section_id": "pattern-library"
+    },
+    {
+      "href": "building-blocks.html#workspace",
+      "text": "Configurable clinical workspaces",
+      "section_id": "pattern-library"
+    },
+    {
+      "href": "building-blocks.html#exchange",
+      "text": "Health information exchange",
+      "section_id": "pattern-library"
+    },
+    {
+      "href": "building-blocks.html#identity",
+      "text": "Authentication and authorization",
+      "section_id": "pattern-library"
+    },
+    {
+      "href": "software.html#medblocks-ui",
+      "text": "Medblocks UI",
+      "section_id": "pattern-library"
+    },
+    {
+      "href": "software.html#medblocks-smart-on-fhir",
+      "text": "SMART on FHIR example",
+      "section_id": "pattern-library"
+    },
+    {
+      "href": "https://martinfowler.com/articles/micro-frontends.html",
+      "text": "Micro Frontends (Martin Fowler)",
+      "section_id": "pattern-library"
+    },
+    {
+      "href": "https://www.w3.org/TR/WCAG22/",
+      "text": "WCAG 2.2",
+      "section_id": "pattern-library"
+    },
+    {
+      "href": "#event-driven-integration",
+      "text": "#Permalink to Event-driven integration",
+      "section_id": "pattern-library"
+    },
+    {
+      "href": "building-blocks.html#exchange",
+      "text": "Health information exchange",
+      "section_id": "pattern-library"
+    },
+    {
+      "href": "building-blocks.html#workflow",
+      "text": "Care coordination and decision support",
+      "section_id": "pattern-library"
+    },
+    {
+      "href": "building-blocks.html#population",
+      "text": "Public health and secondary use",
+      "section_id": "pattern-library"
+    },
+    {
+      "href": "software.html#openhim",
+      "text": "OpenHIM",
+      "section_id": "pattern-library"
+    },
+    {
+      "href": "software.html#debezium",
+      "text": "Debezium",
+      "section_id": "pattern-library"
+    },
+    {
+      "href": "software.html#dlt",
+      "text": "dlt (data load tool)",
+      "section_id": "pattern-library"
+    },
+    {
+      "href": "https://martinfowler.com/articles/201701-event-driven.html",
+      "text": "Event-Driven Architecture (Martin Fowler)",
+      "section_id": "pattern-library"
+    },
+    {
+      "href": "https://ohie.org/",
+      "text": "OpenHIE architecture",
+      "section_id": "pattern-library"
+    },
+    {
+      "href": "#canary-deployment",
+      "text": "#Permalink to Canary deployment",
+      "section_id": "pattern-library"
+    },
+    {
+      "href": "building-blocks.html#workflow",
+      "text": "Care coordination and decision support",
+      "section_id": "pattern-library"
+    },
+    {
+      "href": "building-blocks.html#workspace",
+      "text": "Configurable clinical workspaces",
+      "section_id": "pattern-library"
+    },
+    {
+      "href": "building-blocks.html#lhr",
+      "text": "Lifelong health record",
+      "section_id": "pattern-library"
+    },
+    {
+      "href": "software.html#data-contract-cli",
+      "text": "Data Contract CLI",
+      "section_id": "pattern-library"
+    },
+    {
+      "href": "software.html#synthea",
+      "text": "Synthea",
+      "section_id": "pattern-library"
+    },
+    {
+      "href": "https://martinfowler.com/bliki/CanaryRelease.html",
+      "text": "CanaryRelease (Martin Fowler)",
+      "section_id": "pattern-library"
+    },
+    {
+      "href": "#replatforming",
+      "text": "#Permalink to Replatforming",
+      "section_id": "pattern-library"
+    },
+    {
+      "href": "building-blocks.html#lhr",
+      "text": "Lifelong health record",
+      "section_id": "pattern-library"
+    },
+    {
+      "href": "building-blocks.html#exchange",
+      "text": "Health information exchange",
+      "section_id": "pattern-library"
+    },
+    {
+      "href": "building-blocks.html#govstack-cloud-infrastructure",
+      "text": "Cloud Infrastructure",
+      "section_id": "pattern-library"
+    },
+    {
+      "href": "building-blocks.html#offline",
+      "text": "Community and offline care",
+      "section_id": "pattern-library"
+    },
+    {
+      "href": "software.html#ehrbase",
+      "text": "EHRbase",
+      "section_id": "pattern-library"
+    },
+    {
+      "href": "software.html#synthea",
+      "text": "Synthea",
+      "section_id": "pattern-library"
+    },
+    {
+      "href": "https://martinfowler.com/articles/patterns-legacy-displacement/",
+      "text": "Patterns of Legacy Displacement (Martin Fowler)",
+      "section_id": "pattern-library"
+    },
+    {
+      "href": "#historical-archival",
+      "text": "#Permalink to Historical archival",
+      "section_id": "pattern-library"
+    },
+    {
+      "href": "building-blocks.html#lhr",
+      "text": "Lifelong health record",
+      "section_id": "pattern-library"
+    },
+    {
+      "href": "building-blocks.html#population",
+      "text": "Public health and secondary use",
+      "section_id": "pattern-library"
+    },
+    {
+      "href": "building-blocks.html#identity",
+      "text": "Authentication and authorization",
+      "section_id": "pattern-library"
+    },
+    {
+      "href": "software.html#dlt",
+      "text": "dlt (data load tool)",
+      "section_id": "pattern-library"
+    },
+    {
+      "href": "software.html#openrefine",
+      "text": "OpenRefine",
+      "section_id": "pattern-library"
+    },
+    {
+      "href": "https://www.dpconline.org/",
+      "text": "Digital Preservation Coalition",
+      "section_id": "pattern-library"
+    },
+    {
+      "href": "https://public.ccsds.org/Pubs/650x0m2.pdf",
+      "text": "Open archival information system (CCSDS)",
+      "section_id": "pattern-library"
+    },
+    {
+      "href": "#data-first-modernization-2",
+      "text": "#Permalink to Data-first modernization",
+      "section_id": "pattern-library"
+    },
+    {
+      "href": "building-blocks.html#lhr",
+      "text": "Lifelong health record",
+      "section_id": "pattern-library"
+    },
+    {
+      "href": "building-blocks.html#models",
+      "text": "Clinical knowledge and models",
+      "section_id": "pattern-library"
+    },
+    {
+      "href": "building-blocks.html#mapping",
+      "text": "Semantic mapping",
+      "section_id": "pattern-library"
+    },
+    {
+      "href": "building-blocks.html#exchange",
+      "text": "Health information exchange",
+      "section_id": "pattern-library"
+    },
+    {
+      "href": "building-blocks.html#terminology",
+      "text": "Terminology services",
+      "section_id": "pattern-library"
+    },
+    {
+      "href": "software.html#openehr-on-sql",
+      "text": "openEHR on SQL",
+      "section_id": "pattern-library"
+    },
+    {
+      "href": "software.html#data-contract-cli",
+      "text": "Data Contract CLI",
+      "section_id": "pattern-library"
+    },
+    {
+      "href": "software.html#open-data-contract-standard",
+      "text": "Open Data Contract Standard (ODCS)",
+      "section_id": "pattern-library"
+    },
+    {
+      "href": "software.html#ohdsi-whiterabbit",
+      "text": "OHDSI WhiteRabbit",
+      "section_id": "pattern-library"
+    },
+    {
+      "href": "software.html#ohdsi-usagi",
+      "text": "OHDSI Usagi",
+      "section_id": "pattern-library"
+    },
+    {
+      "href": "software.html#synthea",
+      "text": "Synthea",
+      "section_id": "pattern-library"
+    },
+    {
+      "href": "https://bitol-io.github.io/open-data-contract-standard/",
+      "text": "Open Data Contract Standard (ODCS)",
+      "section_id": "pattern-library"
+    },
+    {
+      "href": "https://github.com/medblocks/openehr-on-sql",
+      "text": "OpenEHR on SQL project",
+      "section_id": "pattern-library"
+    },
+    {
+      "href": "#migration-readiness",
+      "text": "#Permalink to Migration readiness is an institutional capability",
+      "section_id": "migration-readiness"
+    },
+    {
+      "href": "docs/adoption/change-plan-template.md",
+      "text": "Transition readiness and change plan template",
+      "section_id": "migration-readiness"
+    },
+    {
+      "href": "data/transitions.json",
+      "text": "Readiness dimensions (JSON)",
+      "section_id": "migration-readiness"
+    },
+    {
+      "href": "#authorization-readiness",
+      "text": "#Permalink to Institutional readiness for patient-centred authorization",
+      "section_id": "authorization-readiness"
+    },
+    {
+      "href": "glossary.html#wcag",
+      "text": "WCAG",
+      "section_id": "authorization-readiness"
+    },
+    {
+      "href": "glossary.html#at",
+      "text": "AT",
+      "section_id": "authorization-readiness"
+    },
+    {
+      "href": "docs/adoption/change-plan-template.md",
+      "text": "Institutional readiness and change plan template",
+      "section_id": "authorization-readiness"
+    },
+    {
+      "href": "data/governance.json",
+      "text": "Readiness dimensions (JSON)",
+      "section_id": "authorization-readiness"
+    },
+    {
+      "href": "#migration-assets",
+      "text": "#Permalink to Reusable migration assets as shared infrastructure",
+      "section_id": "migration-assets"
+    },
+    {
+      "href": "#licensing",
+      "text": "#Permalink to Licensing",
+      "section_id": "migration-assets"
+    },
+    {
+      "href": "#governance-and-maintenance",
+      "text": "#Permalink to Governance and maintenance",
+      "section_id": "migration-assets"
+    },
+    {
+      "href": "#dhcf",
+      "text": "#Permalink to Institutional stewardship and the Digital Health Commons Forum",
+      "section_id": "dhcf"
+    },
+    {
+      "href": "glossary.html#dhcf",
+      "text": "DHCF",
+      "section_id": "dhcf"
+    },
+    {
+      "href": "docs/research/dhcf-alignment.md",
+      "text": "Read the DHCF alignment note and limits",
+      "section_id": "dhcf"
+    },
+    {
+      "href": "https://dhcf.eu/publications/",
+      "text": "DHCF publications",
+      "section_id": "dhcf"
+    },
+    {
+      "href": "#organize-before-selecting-software",
+      "text": "#Permalink to Organize before selecting software",
+      "section_id": "organize-before-selecting-software"
+    },
+    {
+      "href": "#public-architecture-ownership",
+      "text": "#Permalink to Public architecture ownership",
+      "section_id": "organize-before-selecting-software"
+    },
+    {
+      "href": "#readiness-and-local-law",
+      "text": "#Permalink to Readiness and local law",
+      "section_id": "organize-before-selecting-software"
+    },
+    {
+      "href": "#market-and-lifecycle",
+      "text": "#Permalink to Market and lifecycle",
+      "section_id": "organize-before-selecting-software"
+    },
+    {
+      "href": "#modular-acquisition-packages",
+      "text": "#Permalink to Modular acquisition packages",
+      "section_id": "modular-acquisition-packages"
+    },
+    {
+      "href": "#clinical-information",
+      "text": "#Permalink to Clinical information",
+      "section_id": "modular-acquisition-packages"
+    },
+    {
+      "href": "glossary.html#aql",
+      "text": "AQL",
+      "section_id": "modular-acquisition-packages"
+    },
+    {
+      "href": "#federation-and-exchange",
+      "text": "#Permalink to Federation and exchange",
+      "section_id": "modular-acquisition-packages"
+    },
+    {
+      "href": "#care-environments",
+      "text": "#Permalink to Care environments",
+      "section_id": "modular-acquisition-packages"
+    },
+    {
+      "href": "#trust-and-operations",
+      "text": "#Permalink to Trust and operations",
+      "section_id": "modular-acquisition-packages"
+    },
+    {
+      "href": "glossary.html#ai",
+      "text": "AI",
+      "section_id": "modular-acquisition-packages"
+    },
+    {
+      "href": "#assurance-and-optional-artificial-intelligence-ai",
+      "text": "#Permalink to Assurance and optional Artificial intelligence (AI)",
+      "section_id": "modular-acquisition-packages"
+    },
+    {
+      "href": "#migration-procurement",
+      "text": "#Permalink to Migration procurement packages",
+      "section_id": "migration-procurement"
+    },
+    {
+      "href": "#legacy-infrastructure-discovery",
+      "text": "#Permalink to Legacy infrastructure discovery",
+      "section_id": "migration-procurement"
+    },
+    {
+      "href": "#data-access-and-extraction",
+      "text": "#Permalink to Data access and extraction",
+      "section_id": "migration-procurement"
+    },
+    {
+      "href": "#clinical-modelling",
+      "text": "#Permalink to Clinical modelling",
+      "section_id": "migration-procurement"
+    },
+    {
+      "href": "#terminology-mapping",
+      "text": "#Permalink to Terminology mapping",
+      "section_id": "migration-procurement"
+    },
+    {
+      "href": "#data-contract-development",
+      "text": "#Permalink to Data contract development",
+      "section_id": "migration-procurement"
+    },
+    {
+      "href": "#transformation-and-validation",
+      "text": "#Permalink to Transformation and validation",
+      "section_id": "migration-procurement"
+    },
+    {
+      "href": "#standards-based-interfaces",
+      "text": "#Permalink to Standards-based interfaces",
+      "section_id": "migration-procurement"
+    },
+    {
+      "href": "#accessible-application-modernization",
+      "text": "#Permalink to Accessible application modernization",
+      "section_id": "migration-procurement"
+    },
+    {
+      "href": "#repository-migration",
+      "text": "#Permalink to Repository migration",
+      "section_id": "migration-procurement"
+    },
+    {
+      "href": "#historical-archival-2",
+      "text": "#Permalink to Historical archival",
+      "section_id": "migration-procurement"
+    },
+    {
+      "href": "#clinical-reconciliation",
+      "text": "#Permalink to Clinical reconciliation",
+      "section_id": "migration-procurement"
+    },
+    {
+      "href": "#workforce-development",
+      "text": "#Permalink to Workforce development",
+      "section_id": "migration-procurement"
+    },
+    {
+      "href": "#shared-maintenance",
+      "text": "#Permalink to Shared maintenance",
+      "section_id": "migration-procurement"
+    },
+    {
+      "href": "docs/procurement/guidance.md",
+      "text": "Procurement and implementation guidance",
+      "section_id": "migration-procurement"
+    },
+    {
+      "href": "data/transitions.json",
+      "text": "Procurement packages (JSON)",
+      "section_id": "migration-procurement"
+    },
+    {
+      "href": "#authorization-procurement",
+      "text": "#Permalink to Procurement requirements for patient-centred authorization",
+      "section_id": "authorization-procurement"
+    },
+    {
+      "href": "#occ-identity-r002",
+      "text": "#Permalink to OCC-IDENTITY-R002",
+      "section_id": "authorization-procurement"
+    },
+    {
+      "href": "requirements.html#OCC-IDENTITY-R002",
+      "text": "Requirement record",
+      "section_id": "authorization-procurement"
+    },
+    {
+      "href": "#occ-identity-r003",
+      "text": "#Permalink to OCC-IDENTITY-R003",
+      "section_id": "authorization-procurement"
+    },
+    {
+      "href": "requirements.html#OCC-IDENTITY-R003",
+      "text": "Requirement record",
+      "section_id": "authorization-procurement"
+    },
+    {
+      "href": "#occ-govstack-consent-r002",
+      "text": "#Permalink to OCC-GOVSTACK-CONSENT-R002",
+      "section_id": "authorization-procurement"
+    },
+    {
+      "href": "requirements.html#OCC-GOVSTACK-CONSENT-R002",
+      "text": "Requirement record",
+      "section_id": "authorization-procurement"
+    },
+    {
+      "href": "#occ-govstack-consent-r003",
+      "text": "#Permalink to OCC-GOVSTACK-CONSENT-R003",
+      "section_id": "authorization-procurement"
+    },
+    {
+      "href": "requirements.html#OCC-GOVSTACK-CONSENT-R003",
+      "text": "Requirement record",
+      "section_id": "authorization-procurement"
+    },
+    {
+      "href": "#occ-lhr-r003",
+      "text": "#Permalink to OCC-LHR-R003",
+      "section_id": "authorization-procurement"
+    },
+    {
+      "href": "requirements.html#OCC-LHR-R003",
+      "text": "Requirement record",
+      "section_id": "authorization-procurement"
+    },
+    {
+      "href": "#occ-lhr-r004",
+      "text": "#Permalink to OCC-LHR-R004",
+      "section_id": "authorization-procurement"
+    },
+    {
+      "href": "requirements.html#OCC-LHR-R004",
+      "text": "Requirement record",
+      "section_id": "authorization-procurement"
+    },
+    {
+      "href": "#occ-lhr-r005",
+      "text": "#Permalink to OCC-LHR-R005",
+      "section_id": "authorization-procurement"
+    },
+    {
+      "href": "requirements.html#OCC-LHR-R005",
+      "text": "Requirement record",
+      "section_id": "authorization-procurement"
+    },
+    {
+      "href": "#occ-exchange-r003",
+      "text": "#Permalink to OCC-EXCHANGE-R003",
+      "section_id": "authorization-procurement"
+    },
+    {
+      "href": "requirements.html#OCC-EXCHANGE-R003",
+      "text": "Requirement record",
+      "section_id": "authorization-procurement"
+    },
+    {
+      "href": "#occ-exchange-r004",
+      "text": "#Permalink to OCC-EXCHANGE-R004",
+      "section_id": "authorization-procurement"
+    },
+    {
+      "href": "requirements.html#OCC-EXCHANGE-R004",
+      "text": "Requirement record",
+      "section_id": "authorization-procurement"
+    },
+    {
+      "href": "#occ-offline-r002",
+      "text": "#Permalink to OCC-OFFLINE-R002",
+      "section_id": "authorization-procurement"
+    },
+    {
+      "href": "requirements.html#OCC-OFFLINE-R002",
+      "text": "Requirement record",
+      "section_id": "authorization-procurement"
+    },
+    {
+      "href": "#occ-workspace-r002",
+      "text": "#Permalink to OCC-WORKSPACE-R002",
+      "section_id": "authorization-procurement"
+    },
+    {
+      "href": "requirements.html#OCC-WORKSPACE-R002",
+      "text": "Requirement record",
+      "section_id": "authorization-procurement"
+    },
+    {
+      "href": "#occ-patient-r012",
+      "text": "#Permalink to OCC-PATIENT-R012",
+      "section_id": "authorization-procurement"
+    },
+    {
+      "href": "requirements.html#OCC-PATIENT-R012",
+      "text": "Requirement record",
+      "section_id": "authorization-procurement"
+    },
+    {
+      "href": "#occ-patient-r013",
+      "text": "#Permalink to OCC-PATIENT-R013",
+      "section_id": "authorization-procurement"
+    },
+    {
+      "href": "requirements.html#OCC-PATIENT-R013",
+      "text": "Requirement record",
+      "section_id": "authorization-procurement"
+    },
+    {
+      "href": "#occ-ai-r002",
+      "text": "#Permalink to OCC-AI-R002",
+      "section_id": "authorization-procurement"
+    },
+    {
+      "href": "requirements.html#OCC-AI-R002",
+      "text": "Requirement record",
+      "section_id": "authorization-procurement"
+    },
+    {
+      "href": "#occ-registry-r002",
+      "text": "#Permalink to OCC-REGISTRY-R002",
+      "section_id": "authorization-procurement"
+    },
+    {
+      "href": "requirements.html#OCC-REGISTRY-R002",
+      "text": "Requirement record",
+      "section_id": "authorization-procurement"
+    },
+    {
+      "href": "#occ-govstack-wallet-r001",
+      "text": "#Permalink to OCC-GOVSTACK-WALLET-R001",
+      "section_id": "authorization-procurement"
+    },
+    {
+      "href": "requirements.html#OCC-GOVSTACK-WALLET-R001",
+      "text": "Requirement record",
+      "section_id": "authorization-procurement"
+    },
+    {
+      "href": "#occ-exchange-r005",
+      "text": "#Permalink to OCC-EXCHANGE-R005",
+      "section_id": "authorization-procurement"
+    },
+    {
+      "href": "requirements.html#OCC-EXCHANGE-R005",
+      "text": "Requirement record",
+      "section_id": "authorization-procurement"
+    },
+    {
+      "href": "#occ-ai-r003",
+      "text": "#Permalink to OCC-AI-R003",
+      "section_id": "authorization-procurement"
+    },
+    {
+      "href": "requirements.html#OCC-AI-R003",
+      "text": "Requirement record",
+      "section_id": "authorization-procurement"
+    },
+    {
+      "href": "#occ-ai-r004",
+      "text": "#Permalink to OCC-AI-R004",
+      "section_id": "authorization-procurement"
+    },
+    {
+      "href": "requirements.html#OCC-AI-R004",
+      "text": "Requirement record",
+      "section_id": "authorization-procurement"
+    },
+    {
+      "href": "docs/procurement/guidance.md",
+      "text": "Procurement and implementation guidance",
+      "section_id": "authorization-procurement"
+    },
+    {
+      "href": "data/requirements.json",
+      "text": "Requirements (JSON)",
+      "section_id": "authorization-procurement"
+    },
+    {
+      "href": "data/governance.json",
+      "text": "Acceptance evidence map (JSON)",
+      "section_id": "authorization-procurement"
+    },
+    {
+      "href": "#an-incremental-implementation-playbook",
+      "text": "#Permalink to An incremental implementation playbook",
+      "section_id": "an-incremental-implementation-playbook"
+    },
+    {
+      "href": "#clinical-leadership-and-the-national-strategy",
+      "text": "#Permalink to Clinical leadership and the national strategy",
+      "section_id": "clinical-leadership-and-the-national-strategy"
+    },
+    {
+      "href": "docs/research/clinically-led-design.md",
+      "text": "Read the position and evidence limits",
+      "section_id": "clinical-leadership-and-the-national-strategy"
+    },
+    {
+      "href": "#require-patient-experience-evidence",
+      "text": "#Permalink to Require patient experience evidence",
+      "section_id": "require-patient-experience-evidence"
+    },
+    {
+      "href": "docs/procurement/patient-criteria.md",
+      "text": "Patient-experience criteria",
+      "section_id": "require-patient-experience-evidence"
+    },
+    {
+      "href": "docs/adoption/reference-configurations.md",
+      "text": "Reference configurations",
+      "section_id": "require-patient-experience-evidence"
+    },
+    {
+      "href": "docs/adoption/patient-burden.md",
+      "text": "Burden worksheet",
+      "section_id": "require-patient-experience-evidence"
+    },
+    {
+      "href": "#supplier-stewardship-require-continuing-evidence",
+      "text": "#Permalink to Supplier stewardship: require continuing evidence",
+      "section_id": "supplier-stewardship-require-continuing-evidence"
+    },
+    {
+      "href": "assets/illustrations/08-evidence-and-stewardship.svg",
+      "text": "Open the full-size diagram (SVG)",
+      "section_id": "supplier-stewardship-require-continuing-evidence"
+    },
+    {
+      "href": "#further-procurement-resources",
+      "text": "#Permalink to Further procurement resources",
+      "section_id": "further-procurement-resources"
+    },
+    {
+      "href": "#ditap",
+      "text": "#Permalink to DITAP",
+      "section_id": "further-procurement-resources"
+    },
+    {
+      "href": "https://github.com/usds/ditap-curriculum-update",
+      "text": "Open curriculum",
+      "section_id": "further-procurement-resources"
+    },
+    {
+      "href": "glossary.html#dpg",
+      "text": "DPG",
+      "section_id": "further-procurement-resources"
+    },
+    {
+      "href": "#digital-public-good-dpg-and-maturity",
+      "text": "#Permalink to Digital Public Good (DPG) and maturity",
+      "section_id": "further-procurement-resources"
+    },
+    {
+      "href": "https://www.digitalpublicgoods.net/standard",
+      "text": "DPG Standard",
+      "section_id": "further-procurement-resources"
+    },
+    {
+      "href": "https://maturity.digitalpublicgoods.net/",
+      "text": "Maturity tool",
+      "section_id": "further-procurement-resources"
+    },
+    {
+      "href": "#open-source-contracting",
+      "text": "#Permalink to Open-source contracting",
+      "section_id": "further-procurement-resources"
+    },
+    {
+      "href": "https://mgifford.github.io/open-source-contracting/",
+      "text": "Contracting principles",
+      "section_id": "further-procurement-resources"
+    },
+    {
+      "href": "https://unicef.github.io/publicgoods-toolkit/procurement/",
+      "text": "UNICEF toolkit",
+      "section_id": "further-procurement-resources"
+    }
+  ],
+  "pagefind": {
+    "version": "1.4.0",
+    "command": "npx --yes pagefind@1.4.0 --site ROOT --output-subdir pagefind --force-language en --quiet",
+    "indexed_pages": 30,
+    "body": "main[data-pagefind-body]",
+    "existing_ignore": "heading anchors and links marked data-pagefind-ignore"
+  }
+}

@@ -1,0 +1,1282 @@
+{
+  "schema_version": "1.0",
+  "captured": "2026-12-20",
+  "method": "Expert inspection of actual Pagefind results in Chromium at 1366 x 900. Not a user study, relevance benchmark or accessibility test.",
+  "queries": [
+    {
+      "query": "Modernize an existing hospital system",
+      "expected": [
+        "adoption.html"
+      ],
+      "status": "55 results for “Modernize an existing hospital system”: 5 page results and 50 knowledge records.",
+      "page_result_count": 5,
+      "knowledge_result_count": 20,
+      "page_results": [
+        {
+          "title": "Modernize one useful service at a time.",
+          "href": "adoption.html"
+        },
+        {
+          "title": "Better connected care. More choice for everyone.",
+          "href": "index.html"
+        },
+        {
+          "title": "What would a real swap look like?",
+          "href": "sandbox.html"
+        },
+        {
+          "title": "Interoperability is a claim. Evidence makes it credible.",
+          "href": "assurance.html"
+        },
+        {
+          "title": "Software is separate from the capability",
+          "href": "software.html"
+        }
+      ],
+      "knowledge_results": [
+        {
+          "title": "An existing system exchanges information",
+          "href": "journeys/existing-system-exchange.html"
+        },
+        {
+          "title": "Open Hospital",
+          "href": "software.html"
+        },
+        {
+          "title": "Costs of Technological Frictions: Evidence from EHR (Non-)Interoperability",
+          "href": "assurance.html"
+        },
+        {
+          "title": "Informatici Senza Frontiere",
+          "href": "organizations.html"
+        },
+        {
+          "title": "Can openEHR-derived contracts validate existing relational data?",
+          "href": "gaps.html"
+        },
+        {
+          "title": "How can distributed authorization changes be propagated reliably across independently operated systems?",
+          "href": "gaps.html"
+        },
+        {
+          "title": "CARE (Open Healthcare Network)",
+          "href": "software.html"
+        },
+        {
+          "title": "Revocation: Existing subscription or queued transfer",
+          "href": "architecture.html"
+        },
+        {
+          "title": "Living with several long-term conditions",
+          "href": "journeys/multiple-conditions.html"
+        },
+        {
+          "title": "Building people-centred digital health systems: Lessons from PaRIS",
+          "href": "assurance.html"
+        },
+        {
+          "title": "How can parallel systems synchronize reliably?",
+          "href": "gaps.html"
+        },
+        {
+          "title": "Apache NiFi",
+          "href": "software.html"
+        },
+        {
+          "title": "The same clinical meaning across institutions",
+          "href": "journeys/clinical-meaning.html"
+        },
+        {
+          "title": "What revocation guarantees are possible across disconnected systems, tokens, subscriptions and offline devices?",
+          "href": "gaps.html"
+        },
+        {
+          "title": "UI Composition",
+          "href": "adoption.html"
+        },
+        {
+          "title": "How can independent systems verify a current care relationship without creating a central relationship database or excluding people?",
+          "href": "gaps.html"
+        },
+        {
+          "title": "Systems should not either disclose everything during an outage or deny essential care indiscriminately. Offline, emergency and cached authorization need bounded scope, expiry, clear risk documentation, compensating controls and post-event audit.",
+          "href": "architecture.html"
+        },
+        {
+          "title": "OHDSI Usagi",
+          "href": "software.html"
+        },
+        {
+          "title": "FerroTERM",
+          "href": "software.html"
+        },
+        {
+          "title": "openEHR Sync Service",
+          "href": "software.html"
+        }
+      ],
+      "expected_destination_in_top_eight": true
+    },
+    {
+      "query": "Replace part of an EHR",
+      "expected": [
+        "adoption.html"
+      ],
+      "status": "65 results for “Replace part of an EHR”: 15 page results and 50 knowledge records.",
+      "page_result_count": 8,
+      "knowledge_result_count": 20,
+      "page_results": [
+        {
+          "title": "Interoperability is a claim. Evidence makes it credible.",
+          "href": "assurance.html"
+        },
+        {
+          "title": "Research programme",
+          "href": "research.html"
+        },
+        {
+          "title": "What would a real swap look like?",
+          "href": "sandbox.html"
+        },
+        {
+          "title": "From reference architecture to implementation",
+          "href": "who-dpi-h.html"
+        },
+        {
+          "title": "Clinical information before software",
+          "href": "architecture.html"
+        },
+        {
+          "title": "Software is separate from the capability",
+          "href": "software.html"
+        },
+        {
+          "title": "Modernize one useful service at a time.",
+          "href": "adoption.html"
+        },
+        {
+          "title": "Requirements with stable identifiers",
+          "href": "requirements.html"
+        }
+      ],
+      "knowledge_results": [
+        {
+          "title": "openEHR Architecture Overview and EHR_ACCESS",
+          "href": "assurance.html"
+        },
+        {
+          "title": "EHR analytics pipeline with dlt",
+          "href": "software.html"
+        },
+        {
+          "title": "openEHR on SQL",
+          "href": "software.html"
+        },
+        {
+          "title": "EHRbase",
+          "href": "software.html"
+        },
+        {
+          "title": "openEHRTool-v2",
+          "href": "software.html"
+        },
+        {
+          "title": "Archie",
+          "href": "software.html"
+        },
+        {
+          "title": "Lifelong health record",
+          "href": "building-blocks.html"
+        },
+        {
+          "title": "OCC-LHR-R001",
+          "href": "requirements.html"
+        },
+        {
+          "title": "Can a former provider be denied newly created health records after the care relationship ends while legitimate historical retention and current access continue?",
+          "href": "research.html"
+        },
+        {
+          "title": "Clinical knowledge and models",
+          "href": "building-blocks.html"
+        },
+        {
+          "title": "FerroEHR",
+          "href": "software.html"
+        },
+        {
+          "title": "Costs of Technological Frictions: Evidence from EHR (Non-)Interoperability",
+          "href": "assurance.html"
+        },
+        {
+          "title": "Open standards are necessary but do not independently eliminate vendor dependency. Independent implementations, tested exports, documented interfaces and operational evidence are needed for institutions to replace suppliers.",
+          "href": "architecture.html"
+        },
+        {
+          "title": "The longitudinal clinical record belongs to the person's care history across their lifetime, not to any one institution, application or repository. Information should follow the patient across care relationships and jurisdictions.",
+          "href": "architecture.html"
+        },
+        {
+          "title": "CARE (Open Healthcare Network)",
+          "href": "software.html"
+        },
+        {
+          "title": "FLATEHR",
+          "href": "software.html"
+        },
+        {
+          "title": "How do clinical templates evolve during migration?",
+          "href": "gaps.html"
+        },
+        {
+          "title": "Frequency and Types of Patient-Reported Errors in Electronic Health Record Ambulatory Care Notes",
+          "href": "assurance.html"
+        },
+        {
+          "title": "Can a versioned longitudinal clinical record be migrated between independent implementations without losing clinical meaning, history, provenance or ongoing care actions?",
+          "href": "research.html"
+        },
+        {
+          "title": "Patient-facing permission management is part of the clinical system and must give people meaningful control over who can access their information. It must meet WCAG 2.2 AA as the baseline, use plain language, group scopes, support assistive technology and offer assisted, non-smartphone routes. Avoid hundreds of technical settings.",
+          "href": "architecture.html"
+        }
+      ],
+      "expected_destination_in_top_eight": true
+    },
+    {
+      "query": "Open standards for healthcare",
+      "expected": [
+        "architecture.html",
+        "index.html"
+      ],
+      "status": "64 results for “Open standards for healthcare”: 14 page results and 50 knowledge records.",
+      "page_result_count": 8,
+      "knowledge_result_count": 20,
+      "page_results": [
+        {
+          "title": "Software is separate from the capability",
+          "href": "software.html"
+        },
+        {
+          "title": "Choose capabilities, not products",
+          "href": "building-blocks.html"
+        },
+        {
+          "title": "Modernize one useful service at a time.",
+          "href": "adoption.html"
+        },
+        {
+          "title": "Interoperability is a claim. Evidence makes it credible.",
+          "href": "assurance.html"
+        },
+        {
+          "title": "Glossary and acronyms",
+          "href": "glossary.html"
+        },
+        {
+          "title": "Clinical information before software",
+          "href": "architecture.html"
+        },
+        {
+          "title": "Research programme",
+          "href": "research.html"
+        },
+        {
+          "title": "Where investment could make a difference",
+          "href": "gaps.html"
+        }
+      ],
+      "knowledge_results": [
+        {
+          "title": "Open Healthcare Network Foundation",
+          "href": "organizations.html"
+        },
+        {
+          "title": "Open Data Contract Standard (ODCS)",
+          "href": "software.html"
+        },
+        {
+          "title": "Open standards are necessary but do not independently eliminate vendor dependency. Independent implementations, tested exports, documented interfaces and operational evidence are needed for institutions to replace suppliers.",
+          "href": "architecture.html"
+        },
+        {
+          "title": "CARE (Open Healthcare Network)",
+          "href": "software.html"
+        },
+        {
+          "title": "Open Concept Lab",
+          "href": "software.html"
+        },
+        {
+          "title": "What interoperability gaps exist between openEHR, FHIR and external authorization mechanisms, and can they avoid inconsistent decisions?",
+          "href": "gaps.html"
+        },
+        {
+          "title": "Delegated authority must use separate, scoped, revocable access, not shared accounts. It should distinguish viewing, healthcare decision-making, granting access to others, appointment management and emergency action, and should change across a person's lifetime.",
+          "href": "architecture.html"
+        },
+        {
+          "title": "Open Integration Engine",
+          "href": "software.html"
+        },
+        {
+          "title": "Open Policy Agent",
+          "href": "software.html"
+        },
+        {
+          "title": "openEHR CKM mirror",
+          "href": "software.html"
+        },
+        {
+          "title": "openEHR on SQL",
+          "href": "software.html"
+        },
+        {
+          "title": "OpenHIE",
+          "href": "assurance.html"
+        },
+        {
+          "title": "OpenHIM",
+          "href": "software.html"
+        },
+        {
+          "title": "Standards-based facade",
+          "href": "adoption.html"
+        },
+        {
+          "title": "OpenSPP",
+          "href": "software.html"
+        },
+        {
+          "title": "Accessibility of telehealth services",
+          "href": "assurance.html"
+        },
+        {
+          "title": "OpenMRS",
+          "href": "software.html"
+        },
+        {
+          "title": "OpenID Connect Core 1.0",
+          "href": "assurance.html"
+        },
+        {
+          "title": "openEHR Bootcamp",
+          "href": "software.html"
+        },
+        {
+          "title": "Architectural proposals, experimental software and unverified implementations must be labelled as such. A named standard, a catalogue listing or a passing structural test does not establish clinical safety, conformance or production readiness.",
+          "href": "architecture.html"
+        }
+      ],
+      "expected_destination_in_top_eight": true
+    },
+    {
+      "query": "Community-supported healthcare software",
+      "expected": [
+        "index.html",
+        "software.html"
+      ],
+      "status": "51 results for “Community-supported healthcare software”: 1 page result and 50 knowledge records.",
+      "page_result_count": 1,
+      "knowledge_result_count": 20,
+      "page_results": [
+        {
+          "title": "Better connected care. More choice for everyone.",
+          "href": "index.html"
+        }
+      ],
+      "knowledge_results": [
+        {
+          "title": "Community Health Toolkit",
+          "href": "software.html"
+        },
+        {
+          "title": "Open Healthcare Network Foundation",
+          "href": "organizations.html"
+        },
+        {
+          "title": "A community health clinic visit",
+          "href": "journeys/community-clinic.html"
+        },
+        {
+          "title": "Co-creating an Indigenous-led virtual health services model for Indigenous Australians living with chronic disease",
+          "href": "assurance.html"
+        },
+        {
+          "title": "Health platform community coverage",
+          "href": "gaps.html"
+        },
+        {
+          "title": "Offline and community care",
+          "href": "gaps.html"
+        },
+        {
+          "title": "CARE (Open Healthcare Network)",
+          "href": "software.html"
+        },
+        {
+          "title": "Where do international institutions, standards bodies and software communities overlap, and which unfilled roles can OCC legitimately serve?",
+          "href": "research.html"
+        },
+        {
+          "title": "OCC-GOVSTACK-CONSENT-R003",
+          "href": "requirements.html"
+        },
+        {
+          "title": "Delegated authority must use separate, scoped, revocable access, not shared accounts. It should distinguish viewing, healthcare decision-making, granting access to others, appointment management and emergency action, and should change across a person's lifetime.",
+          "href": "architecture.html"
+        },
+        {
+          "title": "Joget",
+          "href": "software.html"
+        },
+        {
+          "title": "Community and offline care",
+          "href": "building-blocks.html"
+        },
+        {
+          "title": "Architectural proposals, experimental software and unverified implementations must be labelled as such. A named standard, a catalogue listing or a passing structural test does not establish clinical safety, conformance or production readiness.",
+          "href": "architecture.html"
+        },
+        {
+          "title": "Snowstorm",
+          "href": "software.html"
+        },
+        {
+          "title": "Open Concept Lab",
+          "href": "software.html"
+        },
+        {
+          "title": "Introducing the FAIR Principles for research software",
+          "href": "research.html"
+        },
+        {
+          "title": "Accessibility of telehealth services",
+          "href": "assurance.html"
+        },
+        {
+          "title": "How can delegated authority change throughout a person's lifetime, including guardianship, capacity and age transitions?",
+          "href": "gaps.html"
+        },
+        {
+          "title": "Open Integration Engine",
+          "href": "software.html"
+        },
+        {
+          "title": "hl7apy",
+          "href": "software.html"
+        }
+      ],
+      "expected_destination_in_top_eight": true
+    },
+    {
+      "query": "Patient-centred health information",
+      "expected": [
+        "index.html",
+        "journeys.html"
+      ],
+      "status": "59 results for “Patient-centred health information”: 9 page results and 50 knowledge records.",
+      "page_result_count": 8,
+      "knowledge_result_count": 20,
+      "page_results": [
+        {
+          "title": "Better connected care. More choice for everyone.",
+          "href": "index.html"
+        },
+        {
+          "title": "Clinical information before software",
+          "href": "architecture.html"
+        },
+        {
+          "title": "Modernize one useful service at a time.",
+          "href": "adoption.html"
+        },
+        {
+          "title": "Where investment could make a difference",
+          "href": "gaps.html"
+        },
+        {
+          "title": "Interoperability is a claim. Evidence makes it credible.",
+          "href": "assurance.html"
+        },
+        {
+          "title": "Start with the patient",
+          "href": "journeys.html"
+        },
+        {
+          "title": "Software is separate from the capability",
+          "href": "software.html"
+        },
+        {
+          "title": "Requirements with stable identifiers",
+          "href": "requirements.html"
+        }
+      ],
+      "knowledge_results": [
+        {
+          "title": "Building people-centred digital health systems: Lessons from PaRIS",
+          "href": "assurance.html"
+        },
+        {
+          "title": "Building people-centred digital health systems: Lessons from PaRIS",
+          "href": "research.html"
+        },
+        {
+          "title": "Patient-centred authorization follows the person's current circumstances and legitimate care relationships: identity, care relationship, role, purpose, time, jurisdiction, delegation and lawful authority. A prior relationship or institutional affiliation alone is not enough.",
+          "href": "architecture.html"
+        },
+        {
+          "title": "What procurement evidence demonstrates that patient-centred authorization actually works in a deployment?",
+          "href": "gaps.html"
+        },
+        {
+          "title": "The longitudinal clinical record belongs to the person's care history across their lifetime, not to any one institution, application or repository. Information should follow the patient across care relationships and jurisdictions.",
+          "href": "architecture.html"
+        },
+        {
+          "title": "Cumulative complexity: a functional, patient-centered model of patient complexity can improve research and practice",
+          "href": "assurance.html"
+        },
+        {
+          "title": "Frequency and Types of Patient-Reported Errors in Electronic Health Record Ambulatory Care Notes",
+          "href": "assurance.html"
+        },
+        {
+          "title": "OCC-PATIENT-R010",
+          "href": "requirements.html"
+        },
+        {
+          "title": "Patient identity and client registry",
+          "href": "building-blocks.html"
+        },
+        {
+          "title": "A 25-Year Retrospective of Health IT Infrastructure Building: The Example of the Catalonia Region",
+          "href": "assurance.html"
+        },
+        {
+          "title": "A patient accesses their own information",
+          "href": "journeys/personal-record-access.html"
+        },
+        {
+          "title": "OCC-PATIENT-R009",
+          "href": "requirements.html"
+        },
+        {
+          "title": "Health information exchange",
+          "href": "building-blocks.html"
+        },
+        {
+          "title": "Evidence traceability for patient-centred authorization and public research",
+          "href": "assurance.html"
+        },
+        {
+          "title": "Government readiness for patient-centred authorization",
+          "href": "adoption.html"
+        },
+        {
+          "title": "OCC-LHR-R003",
+          "href": "requirements.html"
+        },
+        {
+          "title": "OCC research programme: scope, limits and independence",
+          "href": "research.html"
+        },
+        {
+          "title": "OCC-PATIENT-R007",
+          "href": "requirements.html"
+        },
+        {
+          "title": "OCC-PATIENT-R012",
+          "href": "requirements.html"
+        },
+        {
+          "title": "OCC-PATIENT-R002",
+          "href": "requirements.html"
+        }
+      ],
+      "expected_destination_in_top_eight": true
+    },
+    {
+      "query": "Lifelong health records",
+      "expected": [
+        "architecture.html",
+        "who-dpi-h.html"
+      ],
+      "status": "75 results for “Lifelong health records”: 25 page results and 50 knowledge records.",
+      "page_result_count": 8,
+      "knowledge_result_count": 20,
+      "page_results": [
+        {
+          "title": "Clinical information before software",
+          "href": "architecture.html"
+        },
+        {
+          "title": "Where investment could make a difference",
+          "href": "gaps.html"
+        },
+        {
+          "title": "Start with the patient",
+          "href": "journeys.html"
+        },
+        {
+          "title": "Choose capabilities, not products",
+          "href": "building-blocks.html"
+        },
+        {
+          "title": "Interoperability is a claim. Evidence makes it credible.",
+          "href": "assurance.html"
+        },
+        {
+          "title": "From reference architecture to implementation",
+          "href": "who-dpi-h.html"
+        },
+        {
+          "title": "Requirements with stable identifiers",
+          "href": "requirements.html"
+        },
+        {
+          "title": "Modernize one useful service at a time.",
+          "href": "adoption.html"
+        }
+      ],
+      "knowledge_results": [
+        {
+          "title": "openEHR on SQL",
+          "href": "software.html"
+        },
+        {
+          "title": "EHRbase",
+          "href": "software.html"
+        },
+        {
+          "title": "openEHR Architecture Overview and EHR_ACCESS",
+          "href": "assurance.html"
+        },
+        {
+          "title": "Lifelong health record",
+          "href": "building-blocks.html"
+        },
+        {
+          "title": "EHR analytics pipeline with dlt",
+          "href": "software.html"
+        },
+        {
+          "title": "CARE (Open Healthcare Network)",
+          "href": "software.html"
+        },
+        {
+          "title": "openEHRTool-v2",
+          "href": "software.html"
+        },
+        {
+          "title": "Can a former provider be denied newly created health records after the care relationship ends while legitimate historical retention and current access continue?",
+          "href": "research.html"
+        },
+        {
+          "title": "EHRbase Vitals example",
+          "href": "software.html"
+        },
+        {
+          "title": "FerroEHR",
+          "href": "software.html"
+        },
+        {
+          "title": "The longitudinal clinical record belongs to the person's care history across their lifetime, not to any one institution, application or repository. Information should follow the patient across care relationships and jurisdictions.",
+          "href": "architecture.html"
+        },
+        {
+          "title": "WHO DPI-H alignment: from reference architecture to implementation",
+          "href": "who-dpi-h.html"
+        },
+        {
+          "title": "Archie",
+          "href": "software.html"
+        },
+        {
+          "title": "Frequency and Types of Patient-Reported Errors in Electronic Health Record Ambulatory Care Notes",
+          "href": "assurance.html"
+        },
+        {
+          "title": "How can verification of a vaccination credential be separated from retrieval of a clinical summary or the longitudinal record?",
+          "href": "gaps.html"
+        },
+        {
+          "title": "Can a versioned longitudinal clinical record be migrated between independent implementations without losing clinical meaning, history, provenance or ongoing care actions?",
+          "href": "research.html"
+        },
+        {
+          "title": "CaboLabs EHRServer",
+          "href": "software.html"
+        },
+        {
+          "title": "Clinical knowledge and models",
+          "href": "building-blocks.html"
+        },
+        {
+          "title": "OCC-LHR-R001",
+          "href": "requirements.html"
+        },
+        {
+          "title": "A community health clinic visit",
+          "href": "journeys/community-clinic.html"
+        }
+      ],
+      "expected_destination_in_top_eight": true
+    },
+    {
+      "query": "Strangler Fig",
+      "expected": [
+        "adoption.html"
+      ],
+      "status": "7 results for “Strangler Fig”: 2 page results and 5 knowledge records.",
+      "page_result_count": 2,
+      "knowledge_result_count": 5,
+      "page_results": [
+        {
+          "title": "Modernize one useful service at a time.",
+          "href": "adoption.html"
+        },
+        {
+          "title": "What would a real swap look like?",
+          "href": "sandbox.html"
+        }
+      ],
+      "knowledge_results": [
+        {
+          "title": "Strangler Fig",
+          "href": "adoption.html"
+        },
+        {
+          "title": "Medblocks UI",
+          "href": "software.html"
+        },
+        {
+          "title": "FHIR Facade Python example",
+          "href": "software.html"
+        },
+        {
+          "title": "OpenHIM",
+          "href": "software.html"
+        },
+        {
+          "title": "openEHR on SQL",
+          "href": "software.html"
+        }
+      ],
+      "expected_destination_in_top_eight": true
+    },
+    {
+      "query": "Data-first modernization",
+      "expected": [
+        "adoption.html"
+      ],
+      "status": "43 results for “Data-first modernization”: 2 page results and 41 knowledge records.",
+      "page_result_count": 2,
+      "knowledge_result_count": 20,
+      "page_results": [
+        {
+          "title": "Modernize one useful service at a time.",
+          "href": "adoption.html"
+        },
+        {
+          "title": "What would a real swap look like?",
+          "href": "sandbox.html"
+        }
+      ],
+      "knowledge_results": [
+        {
+          "title": "Data-first modernization",
+          "href": "adoption.html"
+        },
+        {
+          "title": "Open Data Contract Standard (ODCS)",
+          "href": "software.html"
+        },
+        {
+          "title": "Data Contract CLI",
+          "href": "software.html"
+        },
+        {
+          "title": "openEHR on SQL",
+          "href": "software.html"
+        },
+        {
+          "title": "Synthea",
+          "href": "software.html"
+        },
+        {
+          "title": "OHDSI Usagi",
+          "href": "software.html"
+        },
+        {
+          "title": "OHDSI WhiteRabbit",
+          "href": "software.html"
+        },
+        {
+          "title": "Community Health Toolkit",
+          "href": "software.html"
+        },
+        {
+          "title": "OCC-CLINICAL-R002",
+          "href": "requirements.html"
+        },
+        {
+          "title": "What minimum data, code, configuration and protocol bundle lets an independent team reproduce an OCC result?",
+          "href": "research.html"
+        },
+        {
+          "title": "Clinically led design and national public-health alignment",
+          "href": "gaps.html"
+        },
+        {
+          "title": "WHO/ITU DPI-H Appendix C requirement coverage",
+          "href": "gaps.html"
+        },
+        {
+          "title": "OCC-EXCHANGE-R005",
+          "href": "requirements.html"
+        },
+        {
+          "title": "Federated authority and clinical access",
+          "href": "gaps.html"
+        },
+        {
+          "title": "Patient-reported information and channel equivalence",
+          "href": "gaps.html"
+        },
+        {
+          "title": "Health platform community coverage",
+          "href": "gaps.html"
+        },
+        {
+          "title": "Portable clinical workspaces",
+          "href": "gaps.html"
+        },
+        {
+          "title": "Cumulative complexity: a functional, patient-centered model of patient complexity can improve research and practice",
+          "href": "assurance.html"
+        },
+        {
+          "title": "Electronic Test Result Communication in the Era of the 21st Century Cures Act",
+          "href": "assurance.html"
+        },
+        {
+          "title": "OCC discoverability plan",
+          "href": "research.html"
+        }
+      ],
+      "expected_destination_in_top_eight": true
+    },
+    {
+      "query": "Clinical data portability",
+      "expected": [
+        "architecture.html",
+        "who-dpi-h.html"
+      ],
+      "status": "59 results for “Clinical data portability”: 9 page results and 50 knowledge records.",
+      "page_result_count": 8,
+      "knowledge_result_count": 20,
+      "page_results": [
+        {
+          "title": "Requirements with stable identifiers",
+          "href": "requirements.html"
+        },
+        {
+          "title": "Where investment could make a difference",
+          "href": "gaps.html"
+        },
+        {
+          "title": "Choose capabilities, not products",
+          "href": "building-blocks.html"
+        },
+        {
+          "title": "Clinical information before software",
+          "href": "architecture.html"
+        },
+        {
+          "title": "Research programme",
+          "href": "research.html"
+        },
+        {
+          "title": "From reference architecture to implementation",
+          "href": "who-dpi-h.html"
+        },
+        {
+          "title": "Modernize one useful service at a time.",
+          "href": "adoption.html"
+        },
+        {
+          "title": "Software is separate from the capability",
+          "href": "software.html"
+        }
+      ],
+      "knowledge_results": [
+        {
+          "title": "How can clinical data remain portable across institutions and borders without requiring one national architecture?",
+          "href": "gaps.html"
+        },
+        {
+          "title": "Open Data Contract Standard (ODCS)",
+          "href": "software.html"
+        },
+        {
+          "title": "Terminology access and portability",
+          "href": "gaps.html"
+        },
+        {
+          "title": "AI in clinical work is optional and governed: it needs clinical validation, human oversight, model and version traceability, data-quality checks, post-deployment monitoring, incident reporting and a withdrawal path. Clinical access is not authorization for model training, secondary research or commercial analytics.",
+          "href": "architecture.html"
+        },
+        {
+          "title": "CARE (Open Healthcare Network)",
+          "href": "software.html"
+        },
+        {
+          "title": "FerroEHR",
+          "href": "software.html"
+        },
+        {
+          "title": "dlt (data load tool)",
+          "href": "software.html"
+        },
+        {
+          "title": "Data Contract CLI",
+          "href": "software.html"
+        },
+        {
+          "title": "openEHR on SQL",
+          "href": "software.html"
+        },
+        {
+          "title": "Digital Public Goods Standard",
+          "href": "research.html"
+        },
+        {
+          "title": "Debezium",
+          "href": "software.html"
+        },
+        {
+          "title": "Open-source software, governance and institutional independence",
+          "href": "research.html"
+        },
+        {
+          "title": "How many genuinely independent suppliers, maintainers, release paths and dependencies support a capability?",
+          "href": "research.html"
+        },
+        {
+          "title": "OpiCalc HMS",
+          "href": "software.html"
+        },
+        {
+          "title": "Synthea",
+          "href": "software.html"
+        },
+        {
+          "title": "Portable clinical information and credentials must not become a general right of access. Export, selective disclosure and verification should be limited to a stated purpose and the minimum information necessary.",
+          "href": "architecture.html"
+        },
+        {
+          "title": "What minimum data, code, configuration and protocol bundle lets an independent team reproduce an OCC result?",
+          "href": "research.html"
+        },
+        {
+          "title": "Can a versioned longitudinal clinical record be migrated between independent implementations without losing clinical meaning, history, provenance or ongoing care actions?",
+          "href": "research.html"
+        },
+        {
+          "title": "Diia.engine",
+          "href": "software.html"
+        },
+        {
+          "title": "FerroBRIDGE",
+          "href": "software.html"
+        }
+      ],
+      "expected_destination_in_top_eight": true
+    },
+    {
+      "query": "Health information for AI",
+      "expected": [
+        "index.html",
+        "architecture.html"
+      ],
+      "status": "65 results for “Health information for AI”: 15 page results and 50 knowledge records.",
+      "page_result_count": 8,
+      "knowledge_result_count": 20,
+      "page_results": [
+        {
+          "title": "Glossary and acronyms",
+          "href": "glossary.html"
+        },
+        {
+          "title": "Clinical information before software",
+          "href": "architecture.html"
+        },
+        {
+          "title": "Modernize one useful service at a time.",
+          "href": "adoption.html"
+        },
+        {
+          "title": "Two views of one concept",
+          "href": "compare.html"
+        },
+        {
+          "title": "Software is separate from the capability",
+          "href": "software.html"
+        },
+        {
+          "title": "Better connected care. More choice for everyone.",
+          "href": "index.html"
+        },
+        {
+          "title": "Research programme",
+          "href": "research.html"
+        },
+        {
+          "title": "Requirements with stable identifiers",
+          "href": "requirements.html"
+        }
+      ],
+      "knowledge_results": [
+        {
+          "title": "OCC-AI-R001",
+          "href": "requirements.html"
+        },
+        {
+          "title": "OCC-AI-R004",
+          "href": "requirements.html"
+        },
+        {
+          "title": "OCC-AI-R002",
+          "href": "requirements.html"
+        },
+        {
+          "title": "OCC-AI-R003",
+          "href": "requirements.html"
+        },
+        {
+          "title": "Sovereign, evidence-grounded AI",
+          "href": "gaps.html"
+        },
+        {
+          "title": "Optional AI and knowledge access",
+          "href": "building-blocks.html"
+        },
+        {
+          "title": "AI in clinical work is optional and governed: it needs clinical validation, human oversight, model and version traceability, data-quality checks, post-deployment monitoring, incident reporting and a withdrawal path. Clinical access is not authorization for model training, secondary research or commercial analytics.",
+          "href": "architecture.html"
+        },
+        {
+          "title": "OCC-PATIENT-R011",
+          "href": "requirements.html"
+        },
+        {
+          "title": "Can AI-assisted clinical or mapping workflows be independently evaluated and turned off without weakening essential care?",
+          "href": "research.html"
+        },
+        {
+          "title": "Guide to optimizing generative AI features",
+          "href": "research.html"
+        },
+        {
+          "title": "Building people-centred digital health systems: Lessons from PaRIS",
+          "href": "assurance.html"
+        },
+        {
+          "title": "Information derived from previously accessed data",
+          "href": "architecture.html"
+        },
+        {
+          "title": "A 25-Year Retrospective of Health IT Infrastructure Building: The Example of the Catalonia Region",
+          "href": "assurance.html"
+        },
+        {
+          "title": "Information Mediator",
+          "href": "building-blocks.html"
+        },
+        {
+          "title": "OCC-GOVSTACK-INFORMATION-MEDIATOR-R001",
+          "href": "requirements.html"
+        },
+        {
+          "title": "Consent is not the only lawful basis for processing clinical information. Applicable law, public-health duties, emergency provisions and retention obligations must be modelled as distinct bases and interpreted by the relevant jurisdiction.",
+          "href": "architecture.html"
+        },
+        {
+          "title": "Public health and secondary use",
+          "href": "building-blocks.html"
+        },
+        {
+          "title": "Portable clinical information and credentials must not become a general right of access. Export, selective disclosure and verification should be limited to a stated purpose and the minimum information necessary.",
+          "href": "architecture.html"
+        },
+        {
+          "title": "Medblocks Skills",
+          "href": "software.html"
+        },
+        {
+          "title": "OpenHIM",
+          "href": "software.html"
+        }
+      ],
+      "expected_destination_in_top_eight": true
+    },
+    {
+      "query": "Indigenous data sovereignty",
+      "expected": [
+        "index.html",
+        "community.html"
+      ],
+      "status": "9 results for “Indigenous data sovereignty”: 3 page results and 6 knowledge records.",
+      "page_result_count": 3,
+      "knowledge_result_count": 6,
+      "page_results": [
+        {
+          "title": "Better connected care. More choice for everyone.",
+          "href": "index.html"
+        },
+        {
+          "title": "Interoperability is a claim. Evidence makes it credible.",
+          "href": "assurance.html"
+        },
+        {
+          "title": "Modernize one useful service at a time.",
+          "href": "adoption.html"
+        }
+      ],
+      "knowledge_results": [
+        {
+          "title": "Co-creating an Indigenous-led virtual health services model for Indigenous Australians living with chronic disease",
+          "href": "assurance.html"
+        },
+        {
+          "title": "CARE principles for Indigenous data governance",
+          "href": "research.html"
+        },
+        {
+          "title": "Consent is not the only lawful basis for processing clinical information. Applicable law, public-health duties, emergency provisions and retention obligations must be modelled as distinct bases and interpreted by the relevant jurisdiction.",
+          "href": "architecture.html"
+        },
+        {
+          "title": "Replatforming",
+          "href": "adoption.html"
+        },
+        {
+          "title": "How can open data and reusable research respect individual and collective authority, jurisdiction and purpose?",
+          "href": "research.html"
+        },
+        {
+          "title": "Authorization decisions, access events, disclosures and changes should be recorded and exposed to the person where lawful and technically available. People need a route to query, correct, limit, delegate and complain.",
+          "href": "architecture.html"
+        }
+      ],
+      "expected_destination_in_top_eight": true
+    },
+    {
+      "query": "Avoid vendor lock-in",
+      "expected": [
+        "index.html",
+        "architecture.html",
+        "software.html"
+      ],
+      "status": "52 results for “Avoid vendor lock-in”: 2 page results and 50 knowledge records.",
+      "page_result_count": 2,
+      "knowledge_result_count": 20,
+      "page_results": [
+        {
+          "title": "What would a real swap look like?",
+          "href": "sandbox.html"
+        },
+        {
+          "title": "Modernize one useful service at a time.",
+          "href": "adoption.html"
+        }
+      ],
+      "knowledge_results": [
+        {
+          "title": "Costs of Technological Frictions: Evidence from EHR (Non-)Interoperability",
+          "href": "assurance.html"
+        },
+        {
+          "title": "What interoperability gaps exist between openEHR, FHIR and external authorization mechanisms, and can they avoid inconsistent decisions?",
+          "href": "gaps.html"
+        },
+        {
+          "title": "Open standards are necessary but do not independently eliminate vendor dependency. Independent implementations, tested exports, documented interfaces and operational evidence are needed for institutions to replace suppliers.",
+          "href": "architecture.html"
+        },
+        {
+          "title": "How can clinical data remain portable across institutions and borders without requiring one national architecture?",
+          "href": "gaps.html"
+        },
+        {
+          "title": "Can a public institution actually operate, fund, secure and replace software after donor or vendor exit?",
+          "href": "research.html"
+        },
+        {
+          "title": "Patient-facing permission management is part of the clinical system and must give people meaningful control over who can access their information. It must meet WCAG 2.2 AA as the baseline, use plain language, group scopes, support assistive technology and offer assisted, non-smartphone routes. Avoid hundreds of technical settings.",
+          "href": "architecture.html"
+        },
+        {
+          "title": "CARE (Open Healthcare Network)",
+          "href": "software.html"
+        },
+        {
+          "title": "Terminology access and portability",
+          "href": "gaps.html"
+        },
+        {
+          "title": "Open-source software, governance and institutional independence",
+          "href": "research.html"
+        },
+        {
+          "title": "Digital Public Goods Standard",
+          "href": "research.html"
+        },
+        {
+          "title": "How many genuinely independent suppliers, maintainers, release paths and dependencies support a capability?",
+          "href": "research.html"
+        },
+        {
+          "title": "openEHR on SQL",
+          "href": "software.html"
+        },
+        {
+          "title": "FerroEHR",
+          "href": "software.html"
+        },
+        {
+          "title": "Diia.engine",
+          "href": "software.html"
+        },
+        {
+          "title": "Open Healthcare Network Foundation",
+          "href": "organizations.html"
+        },
+        {
+          "title": "OpiCalc HMS",
+          "href": "software.html"
+        },
+        {
+          "title": "Medblocks",
+          "href": "organizations.html"
+        },
+        {
+          "title": "Independent evidence for authorization interoperability",
+          "href": "gaps.html"
+        },
+        {
+          "title": "Architectural proposals, experimental software and unverified implementations must be labelled as such. A named standard, a catalogue listing or a passing structural test does not establish clinical safety, conformance or production readiness.",
+          "href": "architecture.html"
+        },
+        {
+          "title": "OCC-EXCHANGE-R001",
+          "href": "requirements.html"
+        }
+      ],
+      "expected_destination_in_top_eight": false
+    }
+  ],
+  "expected_destination_in_top_eight": 11,
+  "errors": []
+}

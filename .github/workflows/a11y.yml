@@ -51,6 +51,11 @@ jobs:
           BASE_URL: http://127.0.0.1:8137
         run: node tests/navigation_test.mjs
 
+      - name: Run Adoption page-navigation pilot suite
+        env:
+          BASE_URL: http://127.0.0.1:8137
+        run: node tests/page_navigation_test.mjs
+
       - name: Upload results
         if: always()
         uses: actions/upload-artifact@v4

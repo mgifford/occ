@@ -1,0 +1,444 @@
+{
+  "schema_version": "1.0",
+  "generated_by": "tests/page_navigation_metrics.mjs",
+  "captured": "2026-12-21",
+  "source_commit": "65430ae99d840f2aa3d280a366d13e7475895bd2",
+  "base_url": "http://127.0.0.1:52685",
+  "browser": {
+    "engine": "Chromium",
+    "version": "159.0.8154.6"
+  },
+  "assumptions": {
+    "device_scale_factor": 1,
+    "browser_zoom_percent": 100,
+    "color_scheme": "light",
+    "javascript_enabled": true,
+    "touch": false,
+    "mobile_user_agent": false,
+    "viewport_heights_are_initial_window_innerHeight_not_page_height": true
+  },
+  "definitions": {
+    "header_height_px": "Bounding-box height of the site masthead.",
+    "main_start_px": "Absolute document top edge of <main>, including the draft notice and masthead.",
+    "page_heading": "The Adoption h1 bounding box.",
+    "page_contents_top_px": "Absolute document top edge of the local On this page navigation; null before the pilot.",
+    "first_primary_shortcut": "First visible task shortcut in the page navigation, or first legacy shortcut action before the pilot.",
+    "immediately_visible_navigation_choices": "Visible task-shortcut links before opening any disclosure: legacy actions before, primary page-contents links after. Closed details links are not counted.",
+    "page_contents_expanded": "After activating the native details summary: navigation height and the number of visible link choices.",
+    "direct_arrival": "After navigating to adoption.html#adoption-entry; viewport-relative positions show what the existing home-page link reaches."
+  },
+  "viewports": [
+    {
+      "id": "desktop-1366x768",
+      "label": "Desktop 1366 × 768",
+      "width": 1366,
+      "height": 768
+    },
+    {
+      "id": "laptop-1363x936",
+      "label": "Laptop 1363 × 936",
+      "width": 1363,
+      "height": 936
+    },
+    {
+      "id": "tablet-768x1024",
+      "label": "Tablet 768 × 1024",
+      "width": 768,
+      "height": 1024
+    },
+    {
+      "id": "mobile-390x844",
+      "label": "Mobile 390 × 844",
+      "width": 390,
+      "height": 844
+    },
+    {
+      "id": "reflow-320x800",
+      "label": "Reflow 320 × 800",
+      "width": 320,
+      "height": 800
+    }
+  ],
+  "page_weight": {
+    "adoption_html_bytes": 173386,
+    "site_css_bytes": 58488,
+    "navigation_js_bytes": 6008
+  },
+  "results": {
+    "desktop-1366x768": {
+      "header_height_px": 73.1,
+      "main_start_px": 110.7,
+      "page_heading": {
+        "top_px": 228.3,
+        "bottom_px": 364.5,
+        "height_px": 136.2,
+        "top_viewport_px": 228.3,
+        "top_viewport_heights": 0.3
+      },
+      "adoption_entry": {
+        "top_px": 473.9,
+        "bottom_px": 1137.8,
+        "height_px": 663.9,
+        "top_viewport_px": 473.9,
+        "top_viewport_heights": 0.62
+      },
+      "page_contents": {
+        "top_px": 845.7,
+        "bottom_px": 1012.4,
+        "height_px": 166.7,
+        "top_viewport_px": 845.7,
+        "top_viewport_heights": 1.1
+      },
+      "page_contents_details": {
+        "open": false,
+        "summary": "More topics and all sections"
+      },
+      "complete_contents_links": 25,
+      "topic_links": 6,
+      "visible_task_choices": [
+        "Find a starting point",
+        "Follow the four-step pathway"
+      ],
+      "immediately_visible_navigation_choices": 2,
+      "first_primary_shortcut": {
+        "top_px": 907.2,
+        "bottom_px": 926.2,
+        "height_px": 19,
+        "top_viewport_px": 907.2,
+        "top_viewport_heights": 1.18
+      },
+      "first_primary_shortcut_fully_within_initial_viewport": false,
+      "horizontal_overflow_px": 0,
+      "document_scroll_height_px": 39172,
+      "viewport_page_heights": 51.01,
+      "script_sources": [
+        "assets/theme.js",
+        "assets/navigation.js"
+      ],
+      "stylesheet_count": 1,
+      "page_contents_expanded": {
+        "details_open": true,
+        "page_contents": {
+          "top_px": 845.7,
+          "bottom_px": 1948.8,
+          "height_px": 1103.1,
+          "top_viewport_px": 274.7,
+          "top_viewport_heights": 1.1
+        },
+        "visible_link_choices": 33,
+        "horizontal_overflow_px": 0
+      },
+      "direct_arrival": {
+        "scroll_y": 426,
+        "target_top_viewport_px": 47.9,
+        "page_contents_top_viewport_px": 419.7,
+        "first_shortcut_viewport_px": {
+          "top": 481.2,
+          "bottom": 500.2,
+          "fully_within_viewport": true
+        }
+      },
+      "errors": []
+    },
+    "laptop-1363x936": {
+      "header_height_px": 73.1,
+      "main_start_px": 110.7,
+      "page_heading": {
+        "top_px": 228.3,
+        "bottom_px": 364.5,
+        "height_px": 136.2,
+        "top_viewport_px": 228.3,
+        "top_viewport_heights": 0.24
+      },
+      "adoption_entry": {
+        "top_px": 473.9,
+        "bottom_px": 1137.5,
+        "height_px": 663.6,
+        "top_viewport_px": 473.9,
+        "top_viewport_heights": 0.51
+      },
+      "page_contents": {
+        "top_px": 845.6,
+        "bottom_px": 1012.2,
+        "height_px": 166.7,
+        "top_viewport_px": 845.6,
+        "top_viewport_heights": 0.9
+      },
+      "page_contents_details": {
+        "open": false,
+        "summary": "More topics and all sections"
+      },
+      "complete_contents_links": 25,
+      "topic_links": 6,
+      "visible_task_choices": [
+        "Find a starting point",
+        "Follow the four-step pathway"
+      ],
+      "immediately_visible_navigation_choices": 2,
+      "first_primary_shortcut": {
+        "top_px": 907.1,
+        "bottom_px": 926.1,
+        "height_px": 19,
+        "top_viewport_px": 907.1,
+        "top_viewport_heights": 0.97
+      },
+      "first_primary_shortcut_fully_within_initial_viewport": true,
+      "horizontal_overflow_px": 0,
+      "document_scroll_height_px": 39164,
+      "viewport_page_heights": 41.84,
+      "script_sources": [
+        "assets/theme.js",
+        "assets/navigation.js"
+      ],
+      "stylesheet_count": 1,
+      "page_contents_expanded": {
+        "details_open": true,
+        "page_contents": {
+          "top_px": 845.6,
+          "bottom_px": 1948.7,
+          "height_px": 1103.1,
+          "top_viewport_px": 358.6,
+          "top_viewport_heights": 0.9
+        },
+        "visible_link_choices": 33,
+        "horizontal_overflow_px": 0
+      },
+      "direct_arrival": {
+        "scroll_y": 426,
+        "target_top_viewport_px": 47.9,
+        "page_contents_top_viewport_px": 419.6,
+        "first_shortcut_viewport_px": {
+          "top": 481.1,
+          "bottom": 500.1,
+          "fully_within_viewport": true
+        }
+      },
+      "errors": []
+    },
+    "tablet-768x1024": {
+      "header_height_px": 113.1,
+      "main_start_px": 150.6,
+      "page_heading": {
+        "top_px": 268.2,
+        "bottom_px": 349.5,
+        "height_px": 81.3,
+        "top_viewport_px": 268.2,
+        "top_viewport_heights": 0.26
+      },
+      "adoption_entry": {
+        "top_px": 458.9,
+        "bottom_px": 1151.3,
+        "height_px": 692.4,
+        "top_viewport_px": 458.9,
+        "top_viewport_heights": 0.45
+      },
+      "page_contents": {
+        "top_px": 877.3,
+        "bottom_px": 1034.7,
+        "height_px": 157.4,
+        "top_viewport_px": 877.3,
+        "top_viewport_heights": 0.86
+      },
+      "page_contents_details": {
+        "open": false,
+        "summary": "More topics and all sections"
+      },
+      "complete_contents_links": 25,
+      "topic_links": 6,
+      "visible_task_choices": [
+        "Find a starting point",
+        "Follow the four-step pathway"
+      ],
+      "immediately_visible_navigation_choices": 2,
+      "first_primary_shortcut": {
+        "top_px": 934.1,
+        "bottom_px": 953.1,
+        "height_px": 19,
+        "top_viewport_px": 934.1,
+        "top_viewport_heights": 0.91
+      },
+      "first_primary_shortcut_fully_within_initial_viewport": true,
+      "horizontal_overflow_px": 0,
+      "document_scroll_height_px": 42539,
+      "viewport_page_heights": 41.54,
+      "script_sources": [
+        "assets/theme.js",
+        "assets/navigation.js"
+      ],
+      "stylesheet_count": 1,
+      "page_contents_expanded": {
+        "details_open": true,
+        "page_contents": {
+          "top_px": 877.3,
+          "bottom_px": 1971.1,
+          "height_px": 1093.8,
+          "top_viewport_px": 877.3,
+          "top_viewport_heights": 0.86
+        },
+        "visible_link_choices": 33,
+        "horizontal_overflow_px": 0
+      },
+      "direct_arrival": {
+        "scroll_y": 411,
+        "target_top_viewport_px": 47.9,
+        "page_contents_top_viewport_px": 466.3,
+        "first_shortcut_viewport_px": {
+          "top": 523.1,
+          "bottom": 542.1,
+          "fully_within_viewport": true
+        }
+      },
+      "errors": []
+    },
+    "mobile-390x844": {
+      "header_height_px": 113.1,
+      "main_start_px": 180.8,
+      "page_heading": {
+        "top_px": 284,
+        "bottom_px": 357.6,
+        "height_px": 73.6,
+        "top_viewport_px": 284,
+        "top_viewport_heights": 0.34
+      },
+      "adoption_entry": {
+        "top_px": 529.9,
+        "bottom_px": 1543,
+        "height_px": 1013.1,
+        "top_viewport_px": 529.9,
+        "top_viewport_heights": 0.63
+      },
+      "page_contents": {
+        "top_px": 1226.6,
+        "bottom_px": 1408.5,
+        "height_px": 181.8,
+        "top_viewport_px": 1226.6,
+        "top_viewport_heights": 1.45
+      },
+      "page_contents_details": {
+        "open": false,
+        "summary": "More topics and all sections"
+      },
+      "complete_contents_links": 25,
+      "topic_links": 6,
+      "visible_task_choices": [
+        "Find a starting point",
+        "Follow the four-step pathway"
+      ],
+      "immediately_visible_navigation_choices": 2,
+      "first_primary_shortcut": {
+        "top_px": 1280.1,
+        "bottom_px": 1299.1,
+        "height_px": 19,
+        "top_viewport_px": 1280.1,
+        "top_viewport_heights": 1.52
+      },
+      "first_primary_shortcut_fully_within_initial_viewport": false,
+      "horizontal_overflow_px": 0,
+      "document_scroll_height_px": 65546,
+      "viewport_page_heights": 77.66,
+      "script_sources": [
+        "assets/theme.js",
+        "assets/navigation.js"
+      ],
+      "stylesheet_count": 1,
+      "page_contents_expanded": {
+        "details_open": true,
+        "page_contents": {
+          "top_px": 1226.6,
+          "bottom_px": 2737.5,
+          "height_px": 1510.9,
+          "top_viewport_px": 288.6,
+          "top_viewport_heights": 1.45
+        },
+        "visible_link_choices": 33,
+        "horizontal_overflow_px": 0
+      },
+      "direct_arrival": {
+        "scroll_y": 482,
+        "target_top_viewport_px": 47.9,
+        "page_contents_top_viewport_px": 744.6,
+        "first_shortcut_viewport_px": {
+          "top": 798.1,
+          "bottom": 817.1,
+          "fully_within_viewport": true
+        }
+      },
+      "errors": []
+    },
+    "reflow-320x800": {
+      "header_height_px": 113.1,
+      "main_start_px": 202.9,
+      "page_heading": {
+        "top_px": 306.2,
+        "bottom_px": 416.6,
+        "height_px": 110.4,
+        "top_viewport_px": 306.2,
+        "top_viewport_heights": 0.38
+      },
+      "adoption_entry": {
+        "top_px": 620.3,
+        "bottom_px": 1776.3,
+        "height_px": 1156,
+        "top_viewport_px": 620.3,
+        "top_viewport_heights": 0.78
+      },
+      "page_contents": {
+        "top_px": 1438.8,
+        "bottom_px": 1620.7,
+        "height_px": 181.8,
+        "top_viewport_px": 1438.8,
+        "top_viewport_heights": 1.8
+      },
+      "page_contents_details": {
+        "open": false,
+        "summary": "More topics and all sections"
+      },
+      "complete_contents_links": 25,
+      "topic_links": 6,
+      "visible_task_choices": [
+        "Find a starting point",
+        "Follow the four-step pathway"
+      ],
+      "immediately_visible_navigation_choices": 2,
+      "first_primary_shortcut": {
+        "top_px": 1492.3,
+        "bottom_px": 1511.3,
+        "height_px": 19,
+        "top_viewport_px": 1492.3,
+        "top_viewport_heights": 1.87
+      },
+      "first_primary_shortcut_fully_within_initial_viewport": false,
+      "horizontal_overflow_px": 0,
+      "document_scroll_height_px": 79442,
+      "viewport_page_heights": 99.3,
+      "script_sources": [
+        "assets/theme.js",
+        "assets/navigation.js"
+      ],
+      "stylesheet_count": 1,
+      "page_contents_expanded": {
+        "details_open": true,
+        "page_contents": {
+          "top_px": 1438.8,
+          "bottom_px": 3112.9,
+          "height_px": 1674,
+          "top_viewport_px": 266.8,
+          "top_viewport_heights": 1.8
+        },
+        "visible_link_choices": 33,
+        "horizontal_overflow_px": 0
+      },
+      "direct_arrival": {
+        "scroll_y": 572,
+        "target_top_viewport_px": 48.3,
+        "page_contents_top_viewport_px": 866.8,
+        "first_shortcut_viewport_px": {
+          "top": 920.3,
+          "bottom": 939.3,
+          "fully_within_viewport": false
+        }
+      },
+      "errors": []
+    }
+  }
+}

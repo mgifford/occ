@@ -225,6 +225,33 @@ The active baseline is now `occ-preservation-2026-12-21-snowstorm-xroad`; the pr
 [`preservation-comparisons/snowstorm-xroad-2026-12-21.json`](preservation-comparisons/snowstorm-xroad-2026-12-21.json);
 the regenerated comparison is empty.
 
+### Phase 1D.1 Adoption page-navigation review — approved
+
+The Phase 1D.1 pilot was initially built on main `9efa24a1` against the then-active
+`occ-preservation-2026-12-21-opencr-registry` baseline. Main later advanced to
+`2c2c29af` (the Snowstorm/X-Road assessment) and promoted
+`occ-preservation-2026-12-21-snowstorm-xroad`. This branch merged that main and
+refreshed its review against the active snowstorm baseline
+(observation `48726cdf58ab0e0ee45e0b9be4a9d1cbe0708811cfedf724bc6b3b5118edaa91`).
+Its candidate observation is
+`dfd87b8fd28ec628d74905cc3fdb64e697274339ddb8edc001de2a5443f7c652`
+with comparison
+`4d2c77694c63e296c2fed4d5ec177512cc28635fd11c9d7ac057615848b167a9`:
+**79 added, 7 modified, 0 removed, 0 relocated; 7 review items accepted**. The seven
+are the five link-label blocks whose structural kind changed from `text` to
+`li`, the scoped `assets/site.css` change and the rebuilt
+`pagefind/pagefind-entry.json`. No anchor, record or ordinary page text was
+removed. The refreshed comparison is archived at
+[`preservation-comparisons/phase-1d1-adoption-navigation-snowstorm-review-2026-12-21.json`](preservation-comparisons/phase-1d1-adoption-navigation-snowstorm-review-2026-12-21.json).
+The earlier OpenCR-baseline snapshot is retained as a superseded record, not an
+approval candidate.
+
+Mike Gifford explicitly approved this exact observation/comparison on
+2026-12-21. The accepted decision is
+`phase-1d1-adoption-navigation-snowstorm-final-2026-12-21` in
+[`preservation-review-decisions.json`](preservation-review-decisions.json).
+The baseline was not promoted and the pilot has not been merged or published.
+
 
 ## Review decisions and deliberate changes
 
