@@ -59,9 +59,14 @@ same generated content produces the same observation digest.
 ## Updated coverage matrix
 
 After the approved Phase 1A/1B close-out promotion, the active baseline and
-current observation are identical again. The counts below describe the coverage
-model and its Phase 0.1 scale; they are coverage signals, not quality scores.
-Current generated counts are in the inventory and observation files.
+observation matched again. After the 2026-12-21 assessment-programme, CaboLabs,
+HAPI FHIR exchange and FerroEHR LHR baseline promotions, the Phase 1C navigation
+was merged with current main and its comparison was approved for merge review. It
+differs by 157 new navigation anchors (including two related-page descriptions)
+and one modified linked resource: `assets/site.css`.
+The counts below describe the coverage model and its Phase 0.1 scale; they are
+coverage signals, not quality scores. Current generated counts are in the
+inventory and observation files.
 
 | Content surface | Baseline → current | What is now inventoried and compared |
 | --- | ---: | --- |
@@ -163,15 +168,37 @@ accepted decision is archived at
 [`preservation-comparisons/phase-1a-1b-closeout-2026-12-20.decisions.json`](preservation-comparisons/phase-1a-1b-closeout-2026-12-20.decisions.json);
 the documented baseline approval is
 [`baseline-approvals/2026-12-20-phase-1a-1b-closeout.json`](baseline-approvals/2026-12-20-phase-1a-1b-closeout.json).
-The active baseline is now `occ-preservation-2026-12-21-ferroehr-lhr`; the previous
-`occ-preservation-2026-12-21-hapi-fhir-exchange` was archived. The FerroEHR comparison is
-archived at
-[`preservation-comparisons/ferroehr-lhr-2026-12-21.json`](preservation-comparisons/ferroehr-lhr-2026-12-21.json);
-the HAPI exchange comparison is archived at
-[`preservation-comparisons/hapi-fhir-exchange-2026-12-21.json`](preservation-comparisons/hapi-fhir-exchange-2026-12-21.json);
-the assessment-programme comparison is archived at
-[`preservation-comparisons/assessment-programme-2026-12-21.json`](preservation-comparisons/assessment-programme-2026-12-21.json);
-the regenerated comparison is empty.
+The active baseline is now `occ-preservation-2026-12-21-ferroehr-lhr`; the
+previous `occ-preservation-2026-12-21-hapi-fhir-exchange` was archived. The
+FerroEHR baseline and earlier baseline history are recorded by main's own
+handover and baseline-approval records.
+
+### Phase 1C FerroEHR-baseline review state
+
+This branch includes current main at `892c159f` (PR #177) and its FerroEHR,
+HAPI FHIR exchange, CaboLabs LHR results and assessment-programme baseline
+history. The Phase 1C work did not promote any baseline.
+
+The post-merge observation is
+`0e285fdd2872bab346552428b12269b87bf93f8bb44d707074592bb1bdccefec`
+with comparison
+`4873f09915f50fe78ac92e786d522a4a856399447d43eeb3c645c566a8076d27`
+(157 added anchors, 1 modified linked resource, 0 removed, 0 relocated; the
+review item is accepted). The immutable
+[FerroEHR-baseline snapshot](preservation-comparisons/phase-1c-navigation-ferroehr-review-2026-12-21.json)
+and its [observation](preservation-comparisons/phase-1c-navigation-ferroehr-review-2026-12-21.observation.json)
+are archived. The [approved HAPI snapshot](preservation-comparisons/phase-1c-navigation-hapi-review-2026-12-21.json)
+and earlier attempts remain archived. The modified resource is `assets/site.css`;
+the regenerated search index matches the FerroEHR baseline.
+
+Mike Gifford accepted the pre-merge, CaboLabs and HAPI-baseline comparisons at
+their own digests. He also approved this FerroEHR-baseline comparison as
+`phase-1c-navigation-ferroehr-final-2026-12-21` in the active
+[`preservation-review-decisions.json`](preservation-review-decisions.json); it
+is bound to the observation and comparison above. The baseline has not been
+promoted by this work. See the
+[navigation change register](phase-1c-navigation/change-register.md).
+
 
 ## Review decisions and deliberate changes
 
@@ -192,9 +219,14 @@ The decisions for the initial comparison are archived in
 they bind to the archived `occ-preservation-2026-12-19` baseline. The decisions
 for the subsequent PR #166 refresh are archived in
 [`preservation-comparisons/main-166-2026-12-20.decisions.json`](preservation-comparisons/main-166-2026-12-20.decisions.json).
-The approved Phase 1A/1B decision is archived after promotion, so the active
-decisions file again contains no decisions. No decision is bound to the archived
-PR #168 snapshot itself; the decision was bound to the final observation.
+The approved Phase 1A/1B decision is archived after promotion. The pre-merge
+Phase 1C decision is archived at
+`preservation-comparisons/phase-1c-navigation-0f04c7e5.decisions.json`. The
+active decisions file contains the fresh decision for this FerroEHR comparison.
+The earlier CaboLabs Phase 1C decision is archived at
+`preservation-comparisons/phase-1c-navigation-cabolabs-final-2026-12-21.decisions.json`.
+No decision is bound to the archived PR #168 snapshot itself; the Phase 1A/1B
+decision was bound to the final observation.
 
 Changing the baseline is deliberately a separate, explicit operation. A human
 reviewer writes a JSON approval containing a new baseline ID, previous baseline

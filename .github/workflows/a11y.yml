@@ -46,6 +46,11 @@ jobs:
           BASE_URL: http://127.0.0.1:8137
         run: node tests/a11y.mjs
 
+      - name: Run navigation regression suite
+        env:
+          BASE_URL: http://127.0.0.1:8137
+        run: node tests/navigation_test.mjs
+
       - name: Upload results
         if: always()
         uses: actions/upload-artifact@v4
