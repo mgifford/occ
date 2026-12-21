@@ -147,6 +147,12 @@ accessibility suite covers 31 pages ([raw report](a11y-after.json)). The
 preservation test intentionally fails on the one pending CSS review item: no
 approval is recorded.
 
+In GitHub Actions the Accessibility workflow passes the 31-page suite and the
+wired 397-check navigation suite; AccessLint and the preview deployment pass.
+Both MCP smoke-test jobs stop at that expected preservation-gate failure (285
+tests), so their later MCP/search/planner steps remain skipped in CI; the same
+checks passed locally.
+
 ## Manual review and limits
 
 [`manual-review.md`](manual-review.md) records the completed automated/browser

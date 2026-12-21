@@ -66,6 +66,13 @@ one modified stylesheet; it requires a named decision for the stylesheet before
 it will pass. No decision has been written. The report records the pending
 comparison digests and change register; the PR remains draft until review.
 
+GitHub Actions at this head: the Accessibility workflow passes both the 31-page
+axe/reflow suite and the wired 397-check navigation suite. AccessLint and the
+preview deployment pass. Both MCP smoke-test jobs stop at the expected
+`test_no_unreviewed_content_changes` failure after **285 tests** (the pending
+CSS review); their later MCP/search/planner steps therefore remain skipped in
+CI. The identical checks passed locally.
+
 ## Outstanding
 
 - Maintainer review of the hierarchy, labels, disclosure behaviour and the exact
