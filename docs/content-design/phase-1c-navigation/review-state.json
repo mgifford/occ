@@ -1,0 +1,20 @@
+{
+  "schema_version": "1.0",
+  "phase": "1C-navigation",
+  "status": "pending-maintainer-review",
+  "baseline_id": "occ-preservation-2026-12-20-main-168",
+  "baseline_observation_sha256": "b8f95c0461903d15460ea93f0299623329a6f1d2fc8386f1c50ca97b05f14ef4",
+  "observation_sha256": "b4320cf458f28dd70897ef4c4ece0e7b34b1426b5dece19f31b52d6c796868b2",
+  "comparison_sha256": "9ebd3a4c28085773ef9734c5cd8163ab6c1fe95d1725bbcd0b0c9f84bf7bf28b",
+  "comparison_summary": {
+    "added": 155,
+    "modified": 1,
+    "removed": 0,
+    "relocated": 0,
+    "requires_review": 1
+  },
+  "comparison_snapshot": "preservation-comparisons/phase-1c-navigation-2026-12-21.json",
+  "observation_snapshot": "preservation-comparisons/phase-1c-navigation-2026-12-21.observation.json",
+  "review_decision_recorded": false,
+  "baseline_promoted": false
+}

@@ -1,0 +1,37 @@
+# Phase 1C navigation lessons
+
+Date: 2026-12-21. Evidence:
+[Phase 1C handover](../handover/2026-12-21-content-design-phase-1c-navigation.md),
+[navigation report](../content-design/phase-1c-navigation/README.md) and
+[navigation test](../../tests/navigation_test.mjs).
+
+1. **Make progressive enhancement the default state.** Render the hierarchical
+   lists and all destination links in HTML. Keep JavaScript-only buttons `hidden`
+   until the script has attached its handlers, then add the enhancement class.
+   This means a missing or failed script leaves a readable, expanded list of
+   real links rather than dead controls or empty navigation.
+2. **Measure a responsive menu as a state and a focus problem.** When CSS hides
+   the list at a breakpoint, a focused link can be removed from layout before
+   the media-query callback runs. Remember the last focused element in the
+   navigation and restore focus to the now-visible Menu button or first toggle;
+   test resizing in both directions with focus inside the menu.
+3. **Keep persistent actions outside the collapsed container.** Search lives
+   beside the Menu control, not inside the list hidden at narrow widths. Opening
+   the menu must not be a prerequisite for the Search destination.
+4. **Do not use desktop centring that lets a flex child overflow to the left.**
+   With `justify-content:flex-end`, a too-wide list starts before the nav's own
+   left edge and overlaps the brand. Measure the actual bounding boxes at
+   1366/1363 px, allow the nav flex item to grow, and keep a wrap fallback.
+5. **A navigation change is not only colour or layout.** Test current-page and
+   current-section state, `aria-expanded`, `aria-controls`, native button
+   activation, tab order, closed-descendant visibility, forced-colours emulation
+   and the no-JavaScript/blocked-script fallback. Axe does not prove any of those
+   interaction states.
+6. **Keep navigation data structural, not duplicated markup.** One ordered
+   definition with ids, labels, paths and section matching feeds both desktop
+   and mobile. Test the old-to-new destination set and resolved URLs on a nested
+   journey page so relative-path regressions are caught.
+7. **An additive navigation change still needs a preservation review.** New
+   control IDs show up as added anchors, and the shared stylesheet is a modified
+   linked resource. Explain those items, archive the exact observation and
+   comparison, and leave the gate pending rather than promoting a baseline.

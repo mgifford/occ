@@ -1,0 +1,101 @@
+# Handover: Phase 1C hierarchical navigation
+
+Date: 2026-12-21. Status: **implemented for maintainer review; not approved for
+publication, merge or baseline promotion**. Branch:
+`content-design/phase-1c-navigation`. Starting main: `b917b278`. Draft PR: to be
+linked when opened.
+
+## What changed
+
+- Replaced the flat `NAV` list with one structured `NAVIGATION` definition in
+  `tools/build.py`: four disclosure groups, one direct **Get started** link and
+  one direct **Search** link, with stable ids, labels, paths and current/current
+  section matching.
+- Generated one nested-list navigation from that definition on every page. The
+  main navigation landmark, the brand/home link, skip link, canonical metadata,
+  footer links and main content are preserved. Nested journey pages keep
+  `aria-current="true"` on **Patient journeys**; pages retain exactly one
+  `aria-current="page"` when represented in the navigation.
+- Added `assets/navigation.js` (about 4.8 kB, local and dependency-free):
+  click/touch/Enter/Space disclosure controls, one open desktop group, Escape
+  and outside-focus closure, mobile Menu state, focus restoration and
+  breakpoint-safe focus handling. Without JavaScript, or if the script fails,
+  all destinations are visible links and the JS-only buttons remain hidden.
+- Added scoped disclosure and responsive styles in `assets/site.css`, with a
+  1199 px breakpoint. At desktop widths the header is one row at 1366/1363 px.
+  On mobile/tablet the closed header shows Menu and Search; opening Menu shows
+  the same hierarchy in normal flow and the theme controls at its end. The
+  header is not fixed or sticky; the mobile menu is not an overlay.
+- Added `tests/navigation_test.mjs` (397 browser/contract/keyboard/focus/axe
+  checks) and wired it into the existing accessibility workflow. Extended
+  `tests/usability.mjs` with visible-choice, destination, disclosure and
+  preceding-main measurements. Added `tests/evidence/test_phase1c_navigation.py`.
+- Added the Phase 1C report, navigation map, usability report, change register,
+  manual-review checklist, review state, preserved snapshots and before/after
+  screenshots under `docs/content-design/phase-1c-navigation/`.
+- Updated the current content-design README, roadmap and preservation guide to
+  say Phase 1C is implemented for review, not approved for publication.
+  Historical Phase 0/0.1/1A/1B records were not rewritten.
+
+The only embedded content edit is the shared navigation. No page copy, URL,
+anchor, table, record, qualification, citation, illustration, API, MCP resource,
+search ranking or footer link was removed or reorganised. The home H1 and the
+primary action to `adoption.html#adoption-entry` remain.
+
+## Verification
+
+| Command / check | Result |
+| --- | --- |
+| `python3 tools/build.py` | Passed; 433 knowledge documents, 5,422 relationships. |
+| `python3 tools/build_site_search.py` | Pagefind 1.4.0; 30 pages and 30 source hashes. |
+| `python3 tools/content_inventory.py` | Wrote observation/comparison; active baseline unchanged. |
+| `python3 tools/check.py` | Passed; 32 pages, 30 Pagefind pages, all local targets resolve. |
+| `python3 tools/validate_catalogue.py` | Passed; 30 blocks, 12 WHO components, 82 software records, 5 assessments. |
+| `python3 tools/validate_schemas.py` | Passed; 226 records across 22 schemas. |
+| `python3 -m unittest discover -s tests/evidence -p 'test_*.py'` | **285 tests: 284 passed, 0 skipped, 1 expected pending-review failure** (`test_no_unreviewed_content_changes`, the one modified stylesheet). |
+| `node tests/navigation_test.mjs` | **397 checks, 0 failures**, axe-core 0 violations in light/dark/mobile states; forced-colours usability separately confirmed. |
+| `node tests/a11y.mjs` | 31 pages, 0 failures, axe-core 4.14.1 0 violations; reflow, skip, focus and site-search checks pass. |
+| `node tests/usability.mjs` | 30 page/viewport measurements; closed and expanded navigation measured; 0 page errors, 0 horizontal overflow. |
+| `node tests/phase1_closeout_test.mjs` | Step numbering still passes in 4 presentation contexts. |
+| MCP Worker, MCP card, parity, knowledge search, software discovery, knowledge evaluation, transition planner and shim | All passed. |
+| `phase1_search_eval.mjs` | 12 queries recorded; 11 expected destinations in the top eight; “Avoid vendor lock-in” remains the known miss. |
+
+The evidence suite's single failure is the **expected preservation gate**, not
+an implementation failure. The review gate sees 155 additive anchor entries and
+one modified stylesheet; it requires a named decision for the stylesheet before
+it will pass. No decision has been written. The report records the pending
+comparison digests and change register; the PR remains draft until review.
+
+## Outstanding
+
+- Maintainer review of the hierarchy, labels, disclosure behaviour and the exact
+  Phase 1C observation/comparison (see the review state and change register).
+  If intended, record a digest-bound decision through the existing mechanism;
+  do not infer approval from this handover or from a green browser test.
+- Complete the manual checks that were not available: VoiceOver/Safari,
+  VoiceOver/iOS, NVDA, TalkBack, physical touch, 200%/400% browser zoom and
+  increased text spacing. The automated results are not a WCAG conformance
+  claim.
+- No baseline promotion, merge or publication. Contextual links, breadcrumbs
+  and page-level contents remain future audit candidates, not this phase's
+  implementation.
+
+## Lessons learned
+
+- Progressive navigation should render usable links before enhancement, and
+  responsive visibility needs explicit focus recovery when crossing its
+  breakpoint.
+
+See the durable entries in
+[`docs/lessons/content-design-phase-1c.md`](../lessons/content-design-phase-1c.md).
+
+## Related records
+
+- [Phase 1C report](../content-design/phase-1c-navigation/README.md)
+- [Navigation map](../content-design/phase-1c-navigation/navigation-map.md)
+- [Usability report](../content-design/phase-1c-navigation/usability-report.md)
+- [Manual review](../content-design/phase-1c-navigation/manual-review.md)
+- [Change register](../content-design/phase-1c-navigation/change-register.md)
+- [Review state](../content-design/phase-1c-navigation/review-state.json)
+- [Content-design status and roadmap](../content-design/README.md)
+- [Durable lessons](../lessons/content-design-phase-1c.md)

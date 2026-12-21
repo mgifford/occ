@@ -1,0 +1,65 @@
+{
+  "state": "after",
+  "records": [
+    {
+      "file": "desktop-closed.png",
+      "url": "index.html",
+      "viewport": "1366x768",
+      "state": "after"
+    },
+    {
+      "file": "tablet-closed.png",
+      "url": "index.html",
+      "viewport": "768x1024",
+      "state": "after"
+    },
+    {
+      "file": "mobile-closed.png",
+      "url": "index.html",
+      "viewport": "390x844",
+      "state": "after"
+    },
+    {
+      "file": "journey-current-section.png",
+      "url": "journeys/community-clinic.html",
+      "viewport": "390x844",
+      "state": "after"
+    },
+    {
+      "file": "desktop-group-open.png",
+      "url": "index.html",
+      "viewport": "1366x768",
+      "state": "after"
+    },
+    {
+      "file": "tablet-group-open.png",
+      "url": "index.html",
+      "viewport": "768x1024",
+      "state": "after"
+    },
+    {
+      "file": "mobile-open.png",
+      "url": "index.html",
+      "viewport": "390x844",
+      "state": "after"
+    },
+    {
+      "file": "mobile-group-open.png",
+      "url": "index.html",
+      "viewport": "390x844",
+      "state": "after"
+    },
+    {
+      "file": "desktop-dark-group-open.png",
+      "url": "index.html",
+      "viewport": "1366x768",
+      "state": "after"
+    },
+    {
+      "file": "mobile-forced-colours-group-open.png",
+      "url": "index.html",
+      "viewport": "390x844",
+      "state": "after"
+    }
+  ]
+}

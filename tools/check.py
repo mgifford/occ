@@ -30,9 +30,12 @@ for p in GENERATED:
     if p.name != '404.html':
         nav_match = re.search(r'<nav class="nav" aria-label="Main navigation">(.*?)</nav>', text, re.S)
         assert nav_match, (p, 'missing main navigation')
-        search_link = re.search(r'<a href="([^"]*search\.html)"([^>]*)>Search</a>', nav_match.group(1))
+        search_link = re.search(
+            r'<a\b[^>]*href="([^"]*search\.html)"[^>]*>Search</a>',
+            nav_match.group(1),
+        )
         assert search_link, (p, 'missing Search link in main navigation')
-        assert ('aria-current="page"' in search_link.group(2)) == (p.name == 'search.html'), (
+        assert ('aria-current="page"' in search_link.group(0)) == (p.name == 'search.html'), (
             p, 'Search navigation item must be aria-current only on search.html')
     for img in parser.images:
         assert 'alt' in img, (p.name,img.get('src'))

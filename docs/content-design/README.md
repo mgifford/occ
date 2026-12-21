@@ -1,12 +1,12 @@
 # Content design workstream
 
-Status: **Phase 0, 0.1, 1A and 1B complete and Phase 1A/1B close-out approved**,
-2026-12-20. Phase 1A/1B was published through
+Status: **Phase 0, 0.1, 1A and 1B complete and Phase 1A/1B close-out approved;
+Phase 1C hierarchical navigation implemented for review**, 2026-12-21. Phase
+1A/1B was published through
 [PR #168](https://github.com/mgifford/occ/pull/168). The close-out numbering
 correction and final preservation decision were approved, and baseline
-`occ-preservation-2026-12-20-main-168` was promoted. Phase 1C
-navigation and information-architecture exploration is **not approved for
-implementation**.
+`occ-preservation-2026-12-20-main-168` was promoted. The Phase 1C navigation
+implementation is **not approved for publication, merge or baseline promotion**.
 
 This folder is the durable home for the Open Care Commons content-design workstream.
 It records what the public site contains now, what must be preserved, what users appear
@@ -14,7 +14,9 @@ to need, and the questions that need human decisions before any restructuring be
 
 The [Phase 1A/1B close-out report](phase-1a-1b-closeout/README.md) and its
 [handover](../handover/2026-12-20-content-design-phase-1a-1b-closeout.md) are
-the current point-in-time summaries. The
+the close-out summary. The [Phase 1C navigation report](phase-1c-navigation/README.md)
+and its [handover](../handover/2026-12-21-content-design-phase-1c-navigation.md)
+are the current proposal. The
 [Phase 1A/1B report](phase-1a-1b/README.md) and
 [handover](../handover/2026-12-20-content-design-phase-1a-1b.md) remain the
 historical PR #168 review record with its original digests. The
@@ -31,7 +33,7 @@ earlier records. The [documentation map](../README.md) links here.
 | Phase 1A | Implemented and published — home-page introduction. |
 | Phase 1B | Implemented and published — existing-institution adoption pathway. |
 | Phase 1A/1B preservation close-out | **Complete** — approved by Mike Gifford on 2026-12-20; baseline `occ-preservation-2026-12-20-main-168` promoted. |
-| Phase 1C | **Not approved for implementation** — navigation and information-architecture exploration only. |
+| Phase 1C | **Implemented for review — not approved for publication** — hierarchical global navigation and supporting evidence. |
 
 ## Read in this order
 
@@ -50,6 +52,7 @@ earlier records. The [documentation map](../README.md) links here.
 | [Confirmed corrections](confirmed-corrections.md) | The small factual corrections made separately from the baseline, with their source evidence. |
 | [Phase 1A/1B report](phase-1a-1b/README.md) | Historical PR #168 review record of the home-page introduction and existing-institution adoption route. |
 | [Phase 1A/1B close-out report](phase-1a-1b-closeout/README.md) | The numbering repair, final verification, three preservation states and proposed Phase 1C scope. |
+| [Phase 1C navigation report](phase-1c-navigation/README.md) | The hierarchical navigation implementation, before/after evidence, preservation comparison and review questions. |
 
 ## Scope and guardrails
 
@@ -158,9 +161,9 @@ They are not a mandate to rewrite the site now.
 
 ## Stop point
 
-Phase 1A/1B is published and its close-out is approved and promoted. Phase 1C is
-limited to proposed navigation and information-architecture
-exploration; it is not approved for implementation. Navigation changes,
-search redesign and broader consolidation remain out of scope until a later
-explicit decision. The close-out PR still needs normal review and merge; it has
-not been merged automatically.
+Phase 1A/1B is published and its close-out is approved and promoted. Phase 1C
+navigation is implemented on a review branch and is **not approved for
+publication or merge**. Its preservation comparison has one pending review item;
+no decision or new baseline is recorded. Search redesign and broader content
+consolidation remain out of scope until a later explicit decision. No further
+design phase is authorised.

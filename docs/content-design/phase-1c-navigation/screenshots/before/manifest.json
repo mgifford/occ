@@ -1,0 +1,41 @@
+{
+  "state": "before",
+  "records": [
+    {
+      "file": "desktop-closed.png",
+      "url": "index.html",
+      "viewport": "1366x768",
+      "state": "before"
+    },
+    {
+      "file": "tablet-closed.png",
+      "url": "index.html",
+      "viewport": "768x1024",
+      "state": "before"
+    },
+    {
+      "file": "mobile-closed.png",
+      "url": "index.html",
+      "viewport": "390x844",
+      "state": "before"
+    },
+    {
+      "file": "journey-current-section.png",
+      "url": "journeys/community-clinic.html",
+      "viewport": "390x844",
+      "state": "before"
+    },
+    {
+      "file": "desktop-dark.png",
+      "url": "index.html",
+      "viewport": "1366x768",
+      "state": "before"
+    },
+    {
+      "file": "mobile-forced-colours.png",
+      "url": "index.html",
+      "viewport": "390x844",
+      "state": "before"
+    }
+  ]
+}
