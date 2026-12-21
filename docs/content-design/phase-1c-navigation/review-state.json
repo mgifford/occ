@@ -98,5 +98,13 @@
     "decision_archive": "preservation-comparisons/phase-1c-navigation-hapi-final-2026-12-21.decisions.json",
     "status": "historical-only; bound to the HAPI baseline before the FerroEHR main update"
   },
-  "approval_scope_note": "The prior approvals are historical for earlier baselines. The FerroEHR-baseline comparison awaits a fresh digest-bound decision. No baseline was promoted by this work."
+  "approval_scope_note": "The prior approvals are historical for earlier baselines. The FerroEHR-baseline comparison awaits a fresh digest-bound decision. No baseline was promoted by this work.",
+  "ci_at_candidate_head": {
+    "head": "8152e8228027afd5c1dbbf225e7fae00b62290c1",
+    "pull_request_accessibility_tests": "success",
+    "pull_request_deploy_worker": "success",
+    "push_mcp_smoke_test": "failure at expected pending-decision preservation gate",
+    "pull_request_mcp_smoke_test": "failure at expected pending-decision preservation gate",
+    "evidence_tests": "316 total, 315 passed, 1 expected pending-review failure"
+  }
 }

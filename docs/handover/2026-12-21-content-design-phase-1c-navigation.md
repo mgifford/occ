@@ -123,12 +123,13 @@ preservation gate correctly does not apply the earlier decisions to the
 FerroEHR-baseline comparison. All other 315 tests pass. A fresh digest-bound
 decision is required.
 
-At the conflict-resolved HAPI head `d93b087b`, the pull-request Accessibility
-tests and Deploy Worker workflows pass. The push and pull-request MCP smoke-test
-workflows stop only at `test_no_unreviewed_content_changes` after **314 tests**,
-because the fresh decision for the HAPI-baseline comparison is not yet
-recorded. The later MCP, search and planner steps therefore remain skipped.
-GitHub reports the PR mergeable but its checks `UNSTABLE` for that reason.
+At the conflict-resolved FerroEHR head `8152e822`, the pull-request
+Accessibility tests and Deploy Worker workflows pass. The push and
+pull-request MCP smoke-test workflows stop only at
+`test_no_unreviewed_content_changes` after **316 tests**, because the fresh
+decision for the FerroEHR-baseline comparison is not yet recorded. The later
+MCP, search and planner steps therefore remain skipped. GitHub reports the PR
+mergeable but its checks `UNSTABLE` for that reason.
 
 Before the HAPI main update, the approved CaboLabs head `6812d51d` passed all
 push and pull-request workflows.
