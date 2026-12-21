@@ -7,6 +7,7 @@ This is the canonical home for durable lessons: what changed our practice, what 
 | Record | Scope |
 | --- | --- |
 | [content-design-phase-1](content-design-phase-1.md) | Content-design Phase 1A/1B: lead with purpose, measure links and destinations separately, protect examples and anchors, and leave the preservation gate for human review. |
+| [atlas-repository-scope](atlas-repository-scope.md) | Atlas observation imports: scope identity by repository and metric, check failure state before no-previous shortcuts, and test the public scoped entry point with synthetic fixtures. |
 | [content-design-phase-0](content-design-phase-0.md) | Content-design Phase 0 and 0.1: measure a reproducible baseline, preserve substantive content as well as identifiers, and require explicit review decisions for change. |
 | [anc-pilot](anc-pilot.md) | Reviewed requirements-provenance and ANC pilot lessons, 2026-12-19; consolidates the dated entries in 2026-12. |
 | [2026-12](2026-12.md) | General December 2026 cycle: catalogue, research, accessibility, deployment, governance and the 2026-12-18 FOSDEM review. |
