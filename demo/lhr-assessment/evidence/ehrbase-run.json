@@ -1,0 +1,203 @@
+{
+  "schema_version": "1.0",
+  "kit_id": "occ-lhr-r001",
+  "report_type": "assessment-kit-run",
+  "status": "passed",
+  "requirement_ids": [
+    "OCC-LHR-R001"
+  ],
+  "software": {
+    "name": "EHRbase",
+    "version": "2.39.0",
+    "base_url": "http://127.0.0.1:8080"
+  },
+  "fixture": {
+    "protocol": "demo/lhr-assessment/protocol.json",
+    "initial_fixture": "demo/lhr-assessment/fixtures/composition-v1.flat.json",
+    "initial_fixture_sha256": "07de540172f4667fa99266229f1d1099e049a60cc8cd49227ca9c607e91c47db",
+    "template": "demo/anc-pilot/ehrbase/template/occ-anc-blood-pressure.v0.1.0.opt",
+    "template_sha256": "a711ccafb22669be580cdec8f2bcbc318db19d00bf224b772057cbb28c03975f"
+  },
+  "started_at": "2026-12-21T12:42:07.757844+00:00",
+  "checks": [
+    {
+      "id": "fixture_sha256",
+      "result": "pass",
+      "expected": "07de540172f4667fa99266229f1d1099e049a60cc8cd49227ca9c607e91c47db",
+      "observed": "07de540172f4667fa99266229f1d1099e049a60cc8cd49227ca9c607e91c47db",
+      "detail": ""
+    },
+    {
+      "id": "template_sha256",
+      "result": "pass",
+      "expected": "a711ccafb22669be580cdec8f2bcbc318db19d00bf224b772057cbb28c03975f",
+      "observed": "a711ccafb22669be580cdec8f2bcbc318db19d00bf224b772057cbb28c03975f",
+      "detail": ""
+    },
+    {
+      "id": "template_upload",
+      "result": "pass",
+      "expected": "2xx",
+      "observed": 201,
+      "detail": ""
+    },
+    {
+      "id": "ehr_create",
+      "result": "pass",
+      "expected": "2xx with ehr_id",
+      "observed": {
+        "status": 201,
+        "ehr_id": "4131c02f-05b8-488c-b955-f355be67f1b7"
+      },
+      "detail": "{\n  \"_type\" : \"EHR\",\n  \"system_id\" : {\n    \"_type\" : \"HIER_OBJECT_ID\",\n    \"value\" : \"local.ehrbase.org\"\n  },\n  \"ehr_id\" : {\n    \"_type\" : \"HIER_OBJECT_ID\",\n    \"value\" : \"4131c02f-05b8-488c-b955-f355be67f1b7\"\n  },\n  \"ehr_status\" : {\n    \"_type\" : \"OBJECT_REF\",\n    \"namespace\" : \"local\",\n    \"type\" "
+    },
+    {
+      "id": "composition_create",
+      "result": "pass",
+      "expected": "2xx with a versioned UID",
+      "observed": {
+        "status": 201,
+        "uid": "7f5c15c7-506f-4625-8581-6be7558d3195::local.ehrbase.org::1"
+      },
+      "detail": "{\n  \"occ-anc-blood-pressure.v0.1.0/category|terminology\" : \"openehr\",\n  \"occ-anc-blood-pressure.v0.1.0/category|code\" : \"433\",\n  \"occ-anc-blood-pressure.v0.1.0/category|value\" : \"event\",\n  \"occ-anc-blood-pressure.v0.1.0/context/start_time\" : \"2026-01-12T09:00:00Z\",\n  \"occ-anc-blood-pressure.v0.1.0/c"
+    },
+    {
+      "id": "read_back_content",
+      "result": "pass",
+      "expected": {
+        "uid": "7f5c15c7-506f-4625-8581-6be7558d3195::local.ehrbase.org::1",
+        "systolic": 118.0,
+        "diastolic": 76.0,
+        "composer": "OCC synthetic ANC pilot"
+      },
+      "observed": {
+        "status": 200,
+        "uid": "7f5c15c7-506f-4625-8581-6be7558d3195::local.ehrbase.org::1",
+        "systolic": 118.0,
+        "diastolic": 76.0,
+        "composer": "OCC synthetic ANC pilot"
+      },
+      "detail": ""
+    },
+    {
+      "id": "provenance_and_audit_present",
+      "result": "pass",
+      "expected": "the VERSION wrapper has time, system and contribution audit data",
+      "observed": {
+        "status": 200,
+        "audit": {
+          "version_type": "ORIGINAL_VERSION",
+          "version_uid": "7f5c15c7-506f-4625-8581-6be7558d3195::local.ehrbase.org::1",
+          "system_id": "local.ehrbase.org",
+          "time_committed": "2026-12-21T12:42:18.114315Z",
+          "change_type": "creation",
+          "committer_name": "EHRbase Internal anonymousUser",
+          "contribution_id": "e6f9ab67-1801-4778-b443-7a342baf1453"
+        }
+      },
+      "detail": ""
+    },
+    {
+      "id": "correction_creates_new_version",
+      "result": "pass",
+      "expected": {
+        "status": "2xx",
+        "new_uid": "a different version 2 UID"
+      },
+      "observed": {
+        "status": 200,
+        "new_uid": "7f5c15c7-506f-4625-8581-6be7558d3195::local.ehrbase.org::2"
+      },
+      "detail": "{\n  \"_type\" : \"COMPOSITION\",\n  \"name\" : {\n    \"_type\" : \"DV_TEXT\",\n    \"value\" : \"occ-anc-blood-pressure.v0.1.0\"\n  },\n  \"archetype_details\" : {\n    \"archetype_id\" : {\n      \"value\" : \"openEHR-EHR-COMPOSITION.encounter.v1\"\n    },\n    \"template_id\" : {\n      \"value\" : \"occ-anc-blood-pressure.v0.1.0\"\n "
+    },
+    {
+      "id": "prior_version_retrievable",
+      "result": "pass",
+      "expected": {
+        "status": 200,
+        "systolic": 118.0
+      },
+      "observed": {
+        "status": 200,
+        "systolic": 118.0
+      },
+      "detail": ""
+    },
+    {
+      "id": "corrected_version_retrievable",
+      "result": "pass",
+      "expected": {
+        "status": 200,
+        "systolic": 120.0
+      },
+      "observed": {
+        "status": 200,
+        "systolic": 120.0
+      },
+      "detail": ""
+    },
+    {
+      "id": "audit_retained_on_both_versions",
+      "result": "pass",
+      "expected": "audit metadata on both versions; the correction is recorded as a modification",
+      "observed": {
+        "version_1": {
+          "version_type": "ORIGINAL_VERSION",
+          "version_uid": "7f5c15c7-506f-4625-8581-6be7558d3195::local.ehrbase.org::1",
+          "system_id": "local.ehrbase.org",
+          "time_committed": "2026-12-21T12:42:18.114315Z",
+          "change_type": "creation",
+          "committer_name": "EHRbase Internal anonymousUser",
+          "contribution_id": "e6f9ab67-1801-4778-b443-7a342baf1453"
+        },
+        "version_2": {
+          "version_type": "ORIGINAL_VERSION",
+          "version_uid": "7f5c15c7-506f-4625-8581-6be7558d3195::local.ehrbase.org::2",
+          "system_id": "local.ehrbase.org",
+          "time_committed": "2026-12-21T12:42:18.452164Z",
+          "change_type": "modification",
+          "committer_name": "EHRbase Internal anonymousUser",
+          "contribution_id": "d624e97c-07fc-4f60-80a0-99647857a6d0"
+        }
+      },
+      "detail": ""
+    }
+  ],
+  "limitations": [
+    "A bounded technical test only. It does not establish clinical safety, full OCC conformance, security, accessibility or production readiness.",
+    "The run is not independent verification unless a person or party independent of the software supplier reproduces it.",
+    "Only OCC-LHR-R001 is scoped here; the report does not assert every LHR requirement.",
+    "The fixture is synthetic and not patient data."
+  ],
+  "readiness": {
+    "status": 200,
+    "attempts": 9,
+    "waited_seconds": 8.4
+  },
+  "ehr_id": "4131c02f-05b8-488c-b955-f355be67f1b7",
+  "version_1_uid": "7f5c15c7-506f-4625-8581-6be7558d3195::local.ehrbase.org::1",
+  "version_1_canonical_sha256": "a264f627522c0dbafa7a841e84d16b5ea0c64a38da7dce1ae78f1370bb061665",
+  "version_2_uid": "7f5c15c7-506f-4625-8581-6be7558d3195::local.ehrbase.org::2",
+  "audit_excerpts": {
+    "version_1": {
+      "version_type": "ORIGINAL_VERSION",
+      "version_uid": "7f5c15c7-506f-4625-8581-6be7558d3195::local.ehrbase.org::1",
+      "system_id": "local.ehrbase.org",
+      "time_committed": "2026-12-21T12:42:18.114315Z",
+      "change_type": "creation",
+      "committer_name": "EHRbase Internal anonymousUser",
+      "contribution_id": "e6f9ab67-1801-4778-b443-7a342baf1453"
+    },
+    "version_2": {
+      "version_type": "ORIGINAL_VERSION",
+      "version_uid": "7f5c15c7-506f-4625-8581-6be7558d3195::local.ehrbase.org::2",
+      "system_id": "local.ehrbase.org",
+      "time_committed": "2026-12-21T12:42:18.452164Z",
+      "change_type": "modification",
+      "committer_name": "EHRbase Internal anonymousUser",
+      "contribution_id": "d624e97c-07fc-4f60-80a0-99647857a6d0"
+    }
+  },
+  "finished_at": "2026-12-21T12:42:18.540717+00:00",
+  "passed": true
+}

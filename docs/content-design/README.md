@@ -1,16 +1,19 @@
 # Content design workstream
 
 Status: **Phase 0, 0.1, 1A and 1B complete and Phase 1A/1B close-out approved;
-Phase 1C hierarchical navigation approved for merge review**, 2026-12-21. Phase
+assessment-programme baseline promoted; Phase 1C navigation has an updated
+comparison awaiting fresh review**, 2026-12-21. Phase
 1A/1B was published through
 [PR #168](https://github.com/mgifford/occ/pull/168). The close-out numbering
 correction and final preservation decision were approved, and baseline
-`occ-preservation-2026-12-20-main-168` was promoted. Mike Gifford approved the
-Phase 1C navigation and exact preservation comparison for merge review at commit
-`0f04c7e5`; the PR is not merged and the baseline was not promoted. GitHub
-currently reports it `CONFLICTING` because main advanced to the assessment
-programme baseline after that approval; reconciling that change requires a
-fresh maintainer decision.
+`occ-preservation-2026-12-20-main-168` was promoted. On 2026-12-21 the
+assessment-programme review promoted
+`occ-preservation-2026-12-21-assessment-programme`. Mike Gifford approved the
+Phase 1C navigation and its comparison against the old baseline on
+2026-12-21 at commit `0f04c7e5`. After merging the updated main, that
+comparison has changed to the assessment-programme baseline and requires a
+fresh digest-bound review. The PR is not merged and this work has not
+promoted a baseline.
 
 This folder is the durable home for the Open Care Commons content-design workstream.
 It records what the public site contains now, what must be preserved, what users appear
@@ -37,7 +40,7 @@ earlier records. The [documentation map](../README.md) links here.
 | Phase 1A | Implemented and published — home-page introduction. |
 | Phase 1B | Implemented and published — existing-institution adoption pathway. |
 | Phase 1A/1B preservation close-out | **Complete** — approved by Mike Gifford on 2026-12-20; baseline `occ-preservation-2026-12-20-main-168` promoted. |
-| Phase 1C | **Approved for merge review — not merged; active baseline unchanged** — hierarchical global navigation and supporting evidence, approved by Mike Gifford on 2026-12-21 at commit `0f04c7e5`. |
+| Phase 1C | **Updated comparison prepared for fresh review — prior approval did not cover the post-merge baseline** — hierarchical global navigation and supporting evidence. |
 
 ## Read in this order
 
@@ -73,7 +76,7 @@ The canonical content remains the existing data, source generator and templates:
 - `api/knowledge.json`, `api/search-index.json` and `api/related.json` are derived
   views. A derived view never becomes a second content database.
 - The [active preservation baseline](preservation-baseline.json)
-  (`occ-preservation-2026-12-20-main-168`) is the approved comparison target.
+  (`occ-preservation-2026-12-21-assessment-programme`) is the approved comparison target.
   Earlier snapshots, including the Phase 0 baseline, are retained under
   `preservation-baselines/`. Neither is an editable catalogue, and normal
   inventory regeneration does not rewrite them.
@@ -165,12 +168,11 @@ They are not a mandate to rewrite the site now.
 
 ## Stop point
 
-Phase 1A/1B is published and its close-out is approved and promoted. Phase 1C
-navigation is approved for merge review at commit `0f04c7e5`; its exact
-preservation decision is recorded in
-[`preservation-review-decisions.json`](preservation-review-decisions.json).
-The PR is not merged and no new baseline is recorded. Its merge is blocked by
-the updated-main conflict described in the
-[Phase 1C report](phase-1c-navigation/README.md#verification). Search redesign
-and broader content consolidation remain out of scope until a later explicit
-decision. No further design phase is authorised.
+Phase 1A/1B is published and its close-out is approved and promoted. The
+2026-12-21 assessment-programme review promoted
+`occ-preservation-2026-12-21-assessment-programme`. The Phase 1C navigation was
+approved against the earlier baseline at commit `0f04c7e5`; after merging the
+updated main, a fresh comparison now awaits maintainer review in the
+[Phase 1C report](phase-1c-navigation/README.md). The PR is not merged. Search
+redesign and broader content consolidation remain out of scope until a later
+explicit decision. No further design phase is authorised.

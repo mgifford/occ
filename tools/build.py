@@ -39,6 +39,12 @@ WHO_ADJUDICATION = WHO_ADJUDICATION_DOC['decisions']
 WHO_LAYERS = [('foundational-shared-data', 'Foundational shared data'), ('business-services', 'Business services')]
 REQUIREMENTS = json.loads((ROOT/'data/requirements.json').read_text())['items']
 ASSESSMENTS = json.loads((ROOT/'data/assessments.json').read_text())['items']
+ASSESSMENT_TRIAGE_DOC = json.loads((ROOT/'data/assessment-triage.json').read_text())
+ASSESSMENT_TRIAGE = {x['software_id']: x for x in ASSESSMENT_TRIAGE_DOC['items']}
+ASSESSMENT_TRACKS = {x['id']: x for x in ASSESSMENT_TRIAGE_DOC['tracks']}
+ASSESSMENTS_BY_SOFTWARE = {}
+for _assessment in ASSESSMENTS:
+    ASSESSMENTS_BY_SOFTWARE.setdefault(_assessment['software_id'], []).append(_assessment)
 HEALTH_DOC = json.loads((ROOT/'data/software-health.json').read_text())
 HEALTH = HEALTH_DOC['items']
 HEALTH_BY_ID = {h['software_id']: h for h in HEALTH}
@@ -146,7 +152,7 @@ FOUNDATION = {
     'schema_version': '1.0.0',
     'status': 'draft',
     'reviewed': '2026-12-04',
-    'evidence_note': 'All OCC combinations are untested. External specifications and assessments are referenced, not reproduced. No OCC assessment has been executed.',
+    'evidence_note': 'No OCC assessment result has been accepted. One local automated LHR kit run is recorded and remains scoped evidence. External specifications and assessments are referenced, not reproduced.',
     'foundation': FOUNDATION,
     'counts': {
         'blocks': len(BLOCKS),
@@ -161,6 +167,7 @@ FOUNDATION = {
     'requirements': REQUIREMENTS,
     'research': [public_research(r) for r in RESEARCH],
     'assessments': ASSESSMENTS,
+    'assessment_triage': ASSESSMENT_TRIAGE_DOC,
     'software': SOFTWARE,
     'who_components': WHO_COMPONENTS,
     'who_goals': json.loads((ROOT/'data/who-dpi-h-goals.json').read_text())['goals'],
@@ -2242,6 +2249,59 @@ def software_migration_html(s):
         f'<p class="small">Sources: {sources or e("not recorded")}</p>'
         '</details>')
 
+ASSESSMENT_QUEUE_LABELS = {
+    'first-wave': 'in the first wave',
+    'queued': 'queued',
+    'waiting-on-requirements': 'waiting on OCC requirements',
+}
+ASSESSMENT_RESULT_LABELS = {
+    'pass': 'pass',
+    'fail': 'fail',
+    'partial': 'partial',
+    'not-tested': 'not tested',
+    'not-applicable': 'not applicable',
+    'inconclusive': 'inconclusive',
+}
+
+
+def software_assessment_html(s):
+    """Show OCC's assessment work without turning an empty record into a verdict."""
+    sid = s['id']
+    records = ASSESSMENTS_BY_SOFTWARE.get(sid, [])
+    triage = ASSESSMENT_TRIAGE.get(sid)
+    bits = ['<div class="software-assessment">']
+    if records:
+        entries = []
+        for a in records:
+            requirements = ' · '.join(
+                link('requirements.html#' + rid, rid) for rid in a.get('requirement_ids', [])
+            ) or 'requirement not specified'
+            result = ASSESSMENT_RESULT_LABELS.get(a.get('result'), a.get('result', 'unknown'))
+            entries.append(
+                '<li>' + link('assurance.html#assessment-' + a['id'], 'OCC assessment record') +
+                f': {requirements} — {e(result)}.</li>'
+            )
+        bits.append('<p class="small"><strong>OCC assessment records:</strong></p>'
+                    '<ul class="candidates small">' + ''.join(entries) + '</ul>')
+    else:
+        bits.append(
+            '<p class="small"><strong>OCC assessment:</strong> No requirement-level assessment is '
+            'recorded yet. This is OCC work still to do, not a finding about this project. '
+            + link('assurance.html#assessment-programme', 'How the assessment programme works') +
+            '.</p>'
+        )
+    if triage:
+        track = ASSESSMENT_TRACKS.get(triage['track'], {})
+        queue = ASSESSMENT_QUEUE_LABELS.get(triage['queue'], triage['queue'])
+        bits.append(
+            '<p class="small"><strong>Assessment route:</strong> '
+            + link('assurance.html#assessment-programme', e(track.get('label', triage['track'])))
+            + ' · ' + e(queue) + '.</p>'
+        )
+    bits.append('</div>')
+    return ''.join(bits)
+
+
 def software_card(s):
     lic = s['licensing']
     spdx = licence_text(lic.get('spdx_expression'), lic.get('classification'))
@@ -2252,6 +2312,8 @@ def software_card(s):
     repos = ''.join(f'<li>{link(r["url"], r["url"].replace("https://github.com/", "github.com/"))}</li>' for r in repositories)
     std = ''.join(f'<li>{link(x["url"], x["name"])}</li>' for x in (s.get('standards') or []))
     limits = ''.join(f'<li>{e(x)}</li>' for x in s['review']['limitations'])
+    limits_html = (f'<h4>Recorded limitations</h4><ul class="candidates">{limits}</ul>'
+                   if limits else '')
     std_html = f'<h4>Standards</h4><ul class="candidates">{std}</ul>' if std else ''
     repos_html = (f'<h4>Source {"repositories" if len(repositories) > 1 else "repository"}</h4>'
                   f'<ul class="candidates">{repos}</ul>') if repos else ''
@@ -2318,13 +2380,14 @@ def software_card(s):
             f'{filter_tag(lifecycle_display, "lifecycle", "lifecycle state")}' + dpg_tag + ohs_tag + archived_tag + '</p>'
             f'<h3 class="card-title">{e(s["name"])}</h3><p class="software-summary">{e(s["summary"])}</p>'
             f'<p class="software-metadata"><strong>Licence:</strong> {e(spdx)} · <strong>Review:</strong> {e(s["review"]["status"])}</p>'
+            + software_assessment_html(s)
             + software_organizations_html(s) +
             f'<label class="compare-check" hidden><input type="checkbox" data-compare-id="{e(s["id"], quote=True)}" aria-label="Compare {e(s["name"], quote=True)}"> Compare</label></div>'
             + software_capabilities_html(s) + technical_profile_html(s) + software_migration_html(s) +
             f'<div class="software-card-body"><div class="software-details details">'
             f'<h4 class="software-section-heading">{software_icon("blocks")}Building blocks supported</h4><ul class="candidates">{impl}</ul>'
             f'{std_html}{inventory_html or repos_html}{ext_html}'
-            f'<h4>Limitations</h4><ul class="candidates">{limits}</ul>{software_maturity_html(s)}{software_related_html(s)}{dpg_html}{ohs_html}'
+            f'{limits_html}{software_maturity_html(s)}{software_related_html(s)}{dpg_html}{ohs_html}'
             f'<h4>Homepage</h4><p class="small">{link(s["homepage"], s["homepage"])}</p></div>'
             + render_community_health(s['id'], health) + '</div></article>')
 
@@ -2597,7 +2660,9 @@ page('software.html', 'Software catalogue',
 + health_headers + '</tr></thead><tbody>'
 + health_rows + '</tbody></table></div><p id="health-sort-status" class="sr-only" role="status" aria-live="polite"></p>'
 + health_method,'Each record has a Community Health panel: a few community facts that are quick to read from GitHub, such as how many people contribute, how recently, and which community files exist. They are clues, not a verdict. Whether a lively community stands behind a project, with people answering questions, reviewing changes and deciding in the open, takes reading its own channels. A low score can mean missing metadata rather than a struggling project, and no score speaks to clinical suitability or security.',cls='tinted')+section('Open software catalogue',
-             callout('<p><strong>Not an endorsement or assessment.</strong> Records combine upstream sources with an OCC review note. An open-source licence does not establish clinical suitability, GovStack compliance or DPG recognition. Unknown values mean the fact was not verified, not that it is absent.</p>', True) +
+             callout('<p><strong>Not an endorsement or assessment.</strong> Records combine upstream sources with an OCC review note. An open-source licence does not establish clinical suitability, GovStack compliance or DPG recognition. Unknown values mean the fact was not verified, not that it is absent.</p>'
+                     '<p><strong>No assessment recorded is not a negative finding.</strong> It means OCC has not done that work yet. Each record shows its assessment route and any proposed test. '
+                     + link('assurance.html#assessment-programme', 'Read how OCC routes every record into assessment') + '.</p>', True) +
              software_filters + grid(software_cards, 'software-catalogue-grid') + archived_html + software_compare_html + '<script type="application/json" id="software-compare-data">' + software_compare_data + '</script>' + '<script type="application/json" id="software-group-labels">' + software_group_labels + '</script>' +
              '<p class="small">' + link('organizations.html', 'Organizations and their software') + ' · ' + link('data/software.json', 'Download software records (JSON)') + ' · ' +
              link('data/catalogue.json', 'Consolidated catalogue (JSON)') + '</p>',
@@ -2606,7 +2671,9 @@ page('software.html', 'Software catalogue',
              grid([card('Open-source', '<p>An OSI-approved licence verified against the upstream project. This is the primary discovery filter, not a claim of clinical fitness.</p>'),
                    card('Open-core and source-available', '<p>Some components are open while editions, modules or production use are restricted. They remain visible but are excluded from the verified open-source filter.</p>'),
                    card('Unknown', '<p>The licence or upstream repository could not be verified at the research snapshot. Treat the record as a lead, not a recommendation.</p>')]) +
-             '<p>Evidence is tracked separately from software descriptions. No assessment has been executed, so no results are shown.</p>',
+             '<p>OCC assessment is tracked separately from these catalogue labels. No OCC assessment result has been accepted yet. Every record shows its assessment route and any proposed test; '
+             + link('docs/assurance/assessment-programme.md', 'read the assessment programme') +
+             '. A missing assessment is OCC work still to do, not a limitation of the project.</p>',
              cls='tinted') +
      section('Submit or correct a record',
              '<p>The catalogue is maintained through GitHub issues and pull requests. Submissions need a name, canonical source, short description, relevant blocks, licensing evidence and known limitations.</p><div class="actions">' +
@@ -2995,6 +3062,8 @@ def assessment_card(a):
     sw = SOFTWARE_BY_ID.get(a['software_id'], {})
     block = BLOCKS_BY_ID.get(a['block_id'], {})
     reqs = ' · '.join(link('requirements.html#' + rid, rid) for rid in a.get('requirement_ids', []))
+    kit_link = (link('docs/assurance/occ-lhr-r001-test-kit.md', 'Open the test kit')
+                if a.get('kit_id') == 'occ-lhr-r001' else '')
     return (f'<article class="card assessment-card" id="assessment-{e(a["id"])}">'
             f'<p class="statusline"><span class="tag neutral">proposed test</span>'
             f'<span class="tag gap">not tested</span></p>'
@@ -3008,14 +3077,18 @@ def assessment_card(a):
             f'<p class="small">No result. No assessor, environment or acceptance date is assigned.</p>'
             f'<h4>Limitations</h4><ul class="candidates">' +
             ''.join(f'<li>{e(x)}</li>' for x in a.get('limitations', [])) + '</ul>'
-            f'<p class="small"><a href="data/assessments.json">Assessment record</a></p></article>')
+            f'<p class="small"><a href="data/assessments.json">Assessment record</a>'
+            + (f' · {kit_link}' if kit_link else '') + '</p></article>')
 
 assessment_cards = [assessment_card(a) for a in ASSESSMENTS]
 assessment_section = section('Assessment starter pack',
     (grid(assessment_cards, 'two') if ASSESSMENTS else '<p>No proposed assessments are recorded.</p>'),
     f'{len(ASSESSMENTS)} proposed tests make the evidence schema reviewable before anyone claims a result. They are schema-valid, '
     'marked not tested and name the missing environment, fixture and assessor. They test the schema and validator, '
-    'not the products, and are not pass results or procurement recommendations. ' + link('docs/reviews/assessment-starter-review.md', 'Read the assessment starter review') + '.', cls='white')
+    'not the products, and are not pass results or procurement recommendations. '
+    + link('docs/reviews/assessment-starter-review.md', 'Read the assessment starter review') + '. '
+    + link('demo/lhr-assessment/evidence/ehrbase-run.json', 'Read the first local automated LHR run') +
+    ' (EHRbase 2.39.0; not independent verification).', cls='white')
 
 evidence_rows = ''.join(
     f'<tr><th scope="row">{e(t)}</th><td>{e(what)}</td><td>{e(fields)}</td></tr>'
@@ -3028,7 +3101,7 @@ evidence_section = section('Evidence strength',
     '<caption>Evidence tiers and minimum fields</caption><thead><tr><th scope="col">Tier</th>'
     '<th scope="col">What it establishes</th><th scope="col">Minimum fields</th></tr></thead><tbody>'
     + evidence_rows + '</tbody></table></div>'
-    + f'<p>{len(ASSESSMENTS)} assessment records exist. All are proposed test plans with result not tested; no OCC assessment has been executed and no result is claimed.</p>'
+    + f'<p>{len(ASSESSMENTS)} assessment records exist. All are proposed test plans with result not tested; no OCC assessment result has been accepted and no conformance claim is made. One local automated LHR run is recorded and is not independent verification.</p>'
     + '<p>' + link('data/assessments.json', 'Download the assessment records (JSON)') + '</p>',
     'This model separates documented capability, claims, automated tests, manual review, independent verification and production evidence.',
     'white')
@@ -3148,7 +3221,51 @@ migration_assurance_html = section(
     'Use the existing evidence tiers and record limitations; do not conflate proposed, documented, implemented, tested, reviewed and production-demonstrated states.',
     cls='white', ident='migration-assurance')
 
-page('assurance.html','Assurance and evidence','Test the capability, the integration and the institution separately.',head('Interoperability is a claim. Evidence makes it credible.','OCC proposes independent verification with explicit scope and version. A product label, licence or registry entry cannot substitute for a safe and usable clinical service.','Assurance')+who_alignment_note('See proposed checks and the evidence limits for the WHO/ITU DPI-H alignment.') +section('Patient experience and research evidence','<div class="prose"><p>These records summarise research that shapes OCC requirements. They are not evidence that OCC works. Each record states its method, geography, limits and what it does not show; unverified figures are labelled as reported claims.</p><p><a href="docs/research/patient-experience.md">Patient experience evidence note</a> · <a href="data/research.json">Research records (JSON)</a> · <a href="docs/reviews/research-integration-fit.md">How this research maps to phases</a> · <a href="research.html">Research agenda and working papers</a></p></div>'+research_legend_html+grid([research_card(r) for r in RESEARCH],'two'),'Read the limits before the numbers. A study about fragmented care is not evidence that a particular implementation fixes it.',cls='tinted')+section('What to verify',grid([card(e(t),f'<p>{e(d)}</p>') for t,d in assurance],'two')+illus('05-repository-independence.svg'))+migration_assurance_html+section('A requirement should lead to a test',figure(block('Clinical or service requirement','What outcome must the health system provide?','shared')+arrow()+block('Versioned implementation profile','Existing specifications · versions · required behaviour')+arrow()+f'<div class="diagram-grid two">{block("Observable evidence","API and workflow tests")}{block("Auditable evidence","Governance, code and operational review")}</div>'+arrow()+block('Versioned evidence bundle','Implementation versions · test fixtures · results · limitations','accent')+arrow()+block('Procurement and clinical acceptance','Independent assessment and accountable decision','shared'),'Proposed traceability mechanism informed by GovSpecs 2.0. Requirements and tests should have stable IDs.')+'<p>'+link('https://govstack.global/news/govstack-2-0-0-core-specifications-are-live-heres-the-rollout-and-alignment-plan/','GovSpecs 2.0 framework')+' · '+link('https://developer.openehr.org/conformance/','openEHR conformance resources')+' · '+link('https://inferno-framework.github.io/','Inferno FHIR testing')+'</p><p>Veredictum is an independent openEHR testing instrument. Its reports are not official openEHR certification; assess tool version, test independence, scope and results. No OCC test results exist yet.</p>',cls='white')+section('Separate decisions, separate evidence',grid([card('Product maturity and DPG recognition','<p>Assess the core solution’s licence, governance, roadmap, maintenance and applicable DPG criteria. Recognition is not local clinical approval.</p>'),card('Supplier stewardship','<p>Assess funded maintainers, actual contributions, maintenance capability, knowledge transfer and ability to support the relevant projects. Avoid raw commit-count incentives.</p>'),card('Institutional readiness','<p>Assess architecture ownership, legal authority, community governance, clinical assurance, procurement capacity and sustainable budgets.</p>')]),cls='tinted')+section('Proposed evidence record','<div class="tablewrap" tabindex="0" role="region" aria-label="Evidence record fields"><table><caption>Illustrative evidence schema</caption><thead><tr><th scope="col">Field</th><th scope="col">Meaning</th></tr></thead><tbody>'+''.join(f'<tr><th scope="row">{e(a)}</th><td>{e(b)}</td></tr>' for a,b in [('Requirement ID and version','The exact requirement evaluated.'),('Component / profile / version','Implementation and applicable normative references.'),('Test method and fixtures','Reproducible inputs; synthetic data only for public test artifacts.'),('Result','Pass, fail, not tested or not applicable with justification.'),('Assessor and date','Evidence origin and independence.'),('Exceptions and limitations','Unsupported operations, deviations, unresolved risks.'),('Artifact references','Logs, configuration, test scripts and review records; protect sensitive information.')])+'</tbody></table></div><p>Do not publish patient data, credentials, confidential security details or community-restricted knowledge as test evidence.</p>') + assessment_section + evidence_section + standards_evidence_html + governance_trace_html)
+_assessment_track_counts = {}
+for _triage_item in ASSESSMENT_TRIAGE_DOC['items']:
+    _assessment_track_counts[_triage_item['track']] = _assessment_track_counts.get(_triage_item['track'], 0) + 1
+_assessment_queue_counts = {}
+for _triage_item in ASSESSMENT_TRIAGE_DOC['items']:
+    _assessment_queue_counts[_triage_item['queue']] = _assessment_queue_counts.get(_triage_item['queue'], 0) + 1
+_assessment_track_rows = ''.join(
+    f'<tr><th scope="row">{e(track["label"])}</th><td>{_assessment_track_counts.get(track["id"], 0)}</td>'
+    f'<td>{e(track["description"])}</td></tr>'
+    for track in ASSESSMENT_TRIAGE_DOC['tracks'])
+_first_wave_links = ' · '.join(
+    link('software.html#' + item['software_id'], SOFTWARE_BY_ID[item['software_id']]['name'])
+    for item in ASSESSMENT_TRIAGE_DOC['items'] if item['queue'] == 'first-wave')
+assessment_programme_section = section(
+    'Software assessment programme',
+    '<div class="prose"><p><strong>Assessment status describes OCC’s work, not the quality of a project.</strong> '
+    'No record has an accepted OCC assessment result yet. A missing assessment is work OCC has not done, not a '
+    'finding against the project. The software catalogue shows that neutral status and the assessment route '
+    'for every record.</p>'
+    '<p>The programme tests one named requirement at a time. It does not produce a single “OCC conformant” '
+    'label. A result applies only to the recorded software version, specification version, fixture and method. '
+    + link('docs/assurance/assessment-programme.md', 'Read the assessment programme and triage method') + '.</p></div>'
+    '<div class="tablewrap" tabindex="0" role="region" aria-label="Software assessment routes">'
+    '<table><caption>Assessment routes for ' + str(len(SOFTWARE)) + ' software records, checked '
+    + e(ASSESSMENT_TRIAGE_DOC['checked_at']) + '</caption>'
+    '<thead><tr><th scope="col">Assessment route</th><th scope="col">Records</th>'
+    '<th scope="col">What the route does</th></tr></thead><tbody>'
+    + _assessment_track_rows + '</tbody></table></div>'
+    '<p><strong>First wave:</strong> ' + _first_wave_links + '. '
+    + str(len(ASSESSMENTS)) + ' proposed assessment records exist; all are not tested. '
+    + 'The first executable method is the '
+    + link('docs/assurance/occ-lhr-r001-test-kit.md', 'OCC-LHR-R001 longitudinal-record test kit')
+    + ', starting with EHRbase and CaboLabs EHRServer. On 2026-12-21 a local EHRbase 2.39.0 run passed 11 checks; '
+    + link('demo/lhr-assessment/evidence/ehrbase-run.json', 'read the automated run') +
+    '. It is not independent verification or an accepted assessment result. '
+    + link('data/assessment-triage.json', 'Assessment triage data (JSON)') + ' · '
+    + link('docs/assurance/assessment-programme.md', 'Assessment programme') + '.</p>'
+    + '<p class="small">Queue: ' + str(_assessment_queue_counts.get('first-wave', 0)) + ' in the first wave, '
+    + str(_assessment_queue_counts.get('queued', 0)) + ' queued and '
+    + str(_assessment_queue_counts.get('waiting-on-requirements', 0))
+    + ' waiting on an OCC requirement. Queue order is not a quality ranking.</p>',
+    'Not yet assessed is a statement about OCC’s work, not a result for the project.',
+    cls='white', ident='assessment-programme')
+
+page('assurance.html','Assurance and evidence','Test the capability, the integration and the institution separately.',head('Interoperability is a claim. Evidence makes it credible.','OCC proposes independent verification with explicit scope and version. A product label, licence or registry entry cannot substitute for a safe and usable clinical service.','Assurance')+who_alignment_note('See proposed checks and the evidence limits for the WHO/ITU DPI-H alignment.') +section('Patient experience and research evidence','<div class="prose"><p>These records summarise research that shapes OCC requirements. They are not evidence that OCC works. Each record states its method, geography, limits and what it does not show; unverified figures are labelled as reported claims.</p><p><a href="docs/research/patient-experience.md">Patient experience evidence note</a> · <a href="data/research.json">Research records (JSON)</a> · <a href="docs/reviews/research-integration-fit.md">How this research maps to phases</a> · <a href="research.html">Research agenda and working papers</a></p></div>'+research_legend_html+grid([research_card(r) for r in RESEARCH],'two'),'Read the limits before the numbers. A study about fragmented care is not evidence that a particular implementation fixes it.',cls='tinted')+section('What to verify',grid([card(e(t),f'<p>{e(d)}</p>') for t,d in assurance],'two')+illus('05-repository-independence.svg'))+migration_assurance_html+assessment_programme_section+section('A requirement should lead to a test',figure(block('Clinical or service requirement','What outcome must the health system provide?','shared')+arrow()+block('Versioned implementation profile','Existing specifications · versions · required behaviour')+arrow()+f'<div class="diagram-grid two">{block("Observable evidence","API and workflow tests")}{block("Auditable evidence","Governance, code and operational review")}</div>'+arrow()+block('Versioned evidence bundle','Implementation versions · test fixtures · results · limitations','accent')+arrow()+block('Procurement and clinical acceptance','Independent assessment and accountable decision','shared'),'Proposed traceability mechanism informed by GovSpecs 2.0. Requirements and tests should have stable IDs.')+'<p>'+link('https://govstack.global/news/govstack-2-0-0-core-specifications-are-live-heres-the-rollout-and-alignment-plan/','GovSpecs 2.0 framework')+' · '+link('https://developer.openehr.org/conformance/','openEHR conformance resources')+' · '+link('https://inferno-framework.github.io/','Inferno FHIR testing')+'</p><p>Veredictum is an independent openEHR testing instrument. Its reports are not official openEHR certification; assess tool version, test independence, scope and results. No OCC assessment result has been accepted yet. A local automated run of the LHR kit is recorded and is not independent verification.</p>',cls='white')+section('Separate decisions, separate evidence',grid([card('Product maturity and DPG recognition','<p>Assess the core solution’s licence, governance, roadmap, maintenance and applicable DPG criteria. Recognition is not local clinical approval.</p>'),card('Supplier stewardship','<p>Assess funded maintainers, actual contributions, maintenance capability, knowledge transfer and ability to support the relevant projects. Avoid raw commit-count incentives.</p>'),card('Institutional readiness','<p>Assess architecture ownership, legal authority, community governance, clinical assurance, procurement capacity and sustainable budgets.</p>')]),cls='tinted')+section('Proposed evidence record','<div class="tablewrap" tabindex="0" role="region" aria-label="Evidence record fields"><table><caption>Illustrative evidence schema</caption><thead><tr><th scope="col">Field</th><th scope="col">Meaning</th></tr></thead><tbody>'+''.join(f'<tr><th scope="row">{e(a)}</th><td>{e(b)}</td></tr>' for a,b in [('Requirement ID and version','The exact requirement evaluated.'),('Component / profile / version','Implementation and applicable normative references.'),('Test method and fixtures','Reproducible inputs; synthetic data only for public test artifacts.'),('Result','Pass, fail, not tested or not applicable with justification.'),('Assessor and date','Evidence origin and independence.'),('Exceptions and limitations','Unsupported operations, deviations, unresolved risks.'),('Artifact references','Logs, configuration, test scripts and review records; protect sensitive information.')])+'</tbody></table></div><p>Do not publish patient data, credentials, confidential security details or community-restricted knowledge as test evidence.</p>') + assessment_section + evidence_section + standards_evidence_html + governance_trace_html)
 
 # Gaps
 blocks_by_id=BLOCKS_BY_ID

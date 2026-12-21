@@ -2,7 +2,7 @@
   "schema_version": "1.0.0",
   "status": "draft",
   "reviewed": "2026-12-04",
-  "evidence_note": "All OCC combinations are untested. External specifications and assessments are referenced, not reproduced. No OCC assessment has been executed.",
+  "evidence_note": "No OCC assessment result has been accepted. One local automated LHR kit run is recorded and remains scoped evidence. External specifications and assessments are referenced, not reproduced.",
   "foundation": {
     "clinical_information": {
       "standard": "openEHR",
@@ -28,7 +28,7 @@
     "govstack_blocks": 14,
     "who_components": 12,
     "software": 82,
-    "assessments": 5,
+    "assessments": 6,
     "requirements": 67,
     "research": 14
   },
@@ -3678,12 +3678,12 @@
       "requirement_ids": [
         "OCC-LHR-R001"
       ],
-      "test_method": "Store a synthetic openEHR composition, read it back, and verify version, provenance and audit information in a clean environment.",
+      "test_method": "Run the shared OCC-LHR-R001 synthetic composition kit against a clean repository: store a composition, read it back, verify version, provenance and audit information; then create a correction and retrieve both versions.",
       "result": "not-tested",
       "artifacts": [],
       "limitations": [
-        "No environment, synthetic fixture, assessor or acceptance date has been agreed.",
-        "No OCC test has been executed and no conformance claim is made."
+        "No environment, assessor or acceptance date has been agreed.",
+        "The shared kit is specified but no OCC run against EHRbase has been executed; no conformance claim is made."
       ],
       "source_report_url": null,
       "assessor_independence": "unknown",
@@ -3691,7 +3691,42 @@
         "The stored composition can be read back with the same content.",
         "Version and provenance are present and retrievable.",
         "A correction creates a new version while the prior version remains retrievable."
-      ]
+      ],
+      "kit_id": "occ-lhr-r001"
+    },
+    {
+      "id": "starter-cabolabs-ehrserver-lhr",
+      "software_id": "cabolabs-ehrserver",
+      "software_version": null,
+      "block_id": "lhr",
+      "specification": {
+        "name": "openEHR Reference Model",
+        "version": "1.1.0",
+        "url": "https://specifications.openehr.org/releases/RM/latest/"
+      },
+      "evidence_type": "unknown",
+      "assessment_type": "proposed-test",
+      "assessor": null,
+      "assessment_date": null,
+      "requirements": [],
+      "requirement_ids": [
+        "OCC-LHR-R001"
+      ],
+      "test_method": "Run the shared OCC-LHR-R001 synthetic composition kit against a clean repository: store a composition, read it back, verify version, provenance and audit information; then create a correction and retrieve both versions.",
+      "result": "not-tested",
+      "artifacts": [],
+      "limitations": [
+        "No environment, assessor or acceptance date has been agreed.",
+        "The shared kit is specified but no OCC run against CaboLabs EHRServer has been executed; no conformance claim is made."
+      ],
+      "source_report_url": null,
+      "assessor_independence": "unknown",
+      "acceptance_criteria": [
+        "The stored composition can be read back with the same content.",
+        "Version and provenance are present and retrievable.",
+        "A correction creates a new version while the prior version remains retrievable."
+      ],
+      "kit_id": "occ-lhr-r001"
     },
     {
       "id": "starter-snowstorm-terminology",
@@ -3826,6 +3861,529 @@
       ]
     }
   ],
+  "assessment_triage": {
+    "schema_version": "1.0",
+    "status": "draft",
+    "checked_at": "2026-12-21",
+    "method": "docs/assurance/assessment-programme.md",
+    "note": "This is a planning triage, not an assessment result. A missing assessment describes OCC work still to do, not a problem with the project. Queue order is not a quality ranking.",
+    "tracks": [
+      {
+        "id": "requirement-test",
+        "label": "Requirement test",
+        "description": "A runnable implementation or service can be assessed against a named OCC requirement using a shared, reproducible fixture and acceptance criteria."
+      },
+      {
+        "id": "component-test",
+        "label": "Component test",
+        "description": "The software supplies a supporting component or a narrow capability. Assess it in a defined integration context rather than as a standalone OCC implementation."
+      },
+      {
+        "id": "document-review",
+        "label": "Document review",
+        "description": "The record is a specification, model asset or training resource. Review its provenance, claims and applicable requirement coverage; a runtime test does not apply."
+      },
+      {
+        "id": "requirements-gap",
+        "label": "OCC requirements first",
+        "description": "The software maps only to OCC blocks with no testable requirement yet. OCC must write and review the requirement before it can run an assessment; this is not a finding about the project."
+      }
+    ],
+    "items": [
+      {
+        "software_id": "apache-fineract",
+        "track": "requirements-gap",
+        "queue": "waiting-on-requirements",
+        "note": "Mapped only to Payments, which has no OCC requirement yet."
+      },
+      {
+        "software_id": "apache-kafka",
+        "track": "component-test",
+        "queue": "queued",
+        "note": "Event-streaming substrate: test within an exchange or mediator integration, not as a standalone OCC implementation."
+      },
+      {
+        "software_id": "archie",
+        "track": "component-test",
+        "queue": "queued",
+        "note": "openEHR model parsing and validation library: test the model-validation contract as a component."
+      },
+      {
+        "software_id": "authentik",
+        "track": "requirement-test",
+        "queue": "queued",
+        "note": "Identity provider candidate; run the OCC identity requirement test in a clean test environment."
+      },
+      {
+        "software_id": "baserow",
+        "track": "requirement-test",
+        "queue": "queued",
+        "note": "Generic registry-style database; run a registry requirement test only with the required health fields and configuration."
+      },
+      {
+        "software_id": "cabolabs-ehrserver",
+        "track": "requirement-test",
+        "queue": "first-wave",
+        "note": "First-wave OCC-LHR-R001 run: same longitudinal-record kit and fixture as EHRbase."
+      },
+      {
+        "software_id": "community-health-toolkit",
+        "track": "requirement-test",
+        "queue": "queued",
+        "note": "Offline-first community-health application; test the offline block requirement in a bounded fixture."
+      },
+      {
+        "software_id": "cql-engine",
+        "track": "component-test",
+        "queue": "queued",
+        "note": "CQL library: test computable-knowledge behaviour within a workflow fixture."
+      },
+      {
+        "software_id": "datashield",
+        "track": "component-test",
+        "queue": "queued",
+        "note": "Federated analysis tool: test the population-analysis claim in a controlled study context."
+      },
+      {
+        "software_id": "dhis2",
+        "track": "requirement-test",
+        "queue": "queued",
+        "note": "Aggregate reporting reference; test the population requirement with synthetic data and no patient identifiers."
+      },
+      {
+        "software_id": "diia-engine",
+        "track": "requirement-test",
+        "queue": "queued",
+        "note": "Government registry and workflow platform; test the applicable GovStack requirements and keep the third-party fit-gap evidence separate."
+      },
+      {
+        "software_id": "ehrbase",
+        "track": "requirement-test",
+        "queue": "first-wave",
+        "note": "First-wave OCC-LHR-R001 run: shared longitudinal-record kit against EHRbase, paired with CaboLabs EHRServer."
+      },
+      {
+        "software_id": "ferroehr",
+        "track": "requirement-test",
+        "queue": "queued",
+        "note": "openEHR clinical data repository; run the shared LHR requirement kit and keep upstream self-test evidence separate."
+      },
+      {
+        "software_id": "fhir-bridge",
+        "track": "component-test",
+        "queue": "queued",
+        "note": "Mapping adapter: test mapping fidelity in a paired openEHR/FHIR context; licence provenance is unresolved."
+      },
+      {
+        "software_id": "fhir-ig-publisher",
+        "track": "component-test",
+        "queue": "queued",
+        "note": "Implementation-guide build tool: test guide publication and validation as a component for the models block."
+      },
+      {
+        "software_id": "flowable",
+        "track": "requirement-test",
+        "queue": "queued",
+        "note": "Workflow engine; test the workflow requirement in a clinical coordination fixture."
+      },
+      {
+        "software_id": "geoserver",
+        "track": "requirements-gap",
+        "queue": "waiting-on-requirements",
+        "note": "Mapped only to GIS, which has no OCC requirement yet."
+      },
+      {
+        "software_id": "gofr",
+        "track": "requirement-test",
+        "queue": "queued",
+        "note": "Facility registry candidate; run the facility requirement test."
+      },
+      {
+        "software_id": "hapi-fhir",
+        "track": "requirement-test",
+        "queue": "first-wave",
+        "note": "First-wave OCC-EXCHANGE-R001 run: synthetic bundle against a declared versioned FHIR profile."
+      },
+      {
+        "software_id": "igrant-io",
+        "track": "requirement-test",
+        "queue": "queued",
+        "note": "Consent and data-exchange tooling; test the consent requirement after an assessed release and repository are identified."
+      },
+      {
+        "software_id": "ihris",
+        "track": "requirement-test",
+        "queue": "queued",
+        "note": "Health workforce software; run the facility and workforce requirement test."
+      },
+      {
+        "software_id": "joget",
+        "track": "requirement-test",
+        "queue": "queued",
+        "note": "Low-code workflow platform; test the workflow requirement with a controlled clinical process fixture."
+      },
+      {
+        "software_id": "keycloak",
+        "track": "requirement-test",
+        "queue": "queued",
+        "note": "Identity provider; test the OCC identity requirement in a clean test environment."
+      },
+      {
+        "software_id": "lhc-forms",
+        "track": "component-test",
+        "queue": "queued",
+        "note": "Questionnaire renderer: test form rendering and completion in a workspace fixture."
+      },
+      {
+        "software_id": "llama-cpp",
+        "track": "component-test",
+        "queue": "queued",
+        "note": "Inference runtime: test the bounded AI runtime contract inside a defined application context."
+      },
+      {
+        "software_id": "localai",
+        "track": "component-test",
+        "queue": "queued",
+        "note": "Inference gateway: test the bounded AI runtime contract inside a defined application context."
+      },
+      {
+        "software_id": "medblocks-ui",
+        "track": "component-test",
+        "queue": "queued",
+        "note": "Clinical web components: test the components in a workspace application context."
+      },
+      {
+        "software_id": "medplum",
+        "track": "requirement-test",
+        "queue": "queued",
+        "note": "FHIR platform/server; run the exchange requirement test against a pinned self-hosted version."
+      },
+      {
+        "software_id": "mosip",
+        "track": "requirement-test",
+        "queue": "queued",
+        "note": "Identity platform; test the GovStack identity requirement in a controlled fixture."
+      },
+      {
+        "software_id": "msupply",
+        "track": "requirement-test",
+        "queue": "queued",
+        "note": "Supply-chain application; test the products requirement with a synthetic product and stock scenario."
+      },
+      {
+        "software_id": "ohs-fhir-foundations",
+        "track": "document-review",
+        "queue": "queued",
+        "note": "Specification resource: review the published guidance; no standalone runnable implementation is identified."
+      },
+      {
+        "software_id": "ohs-player",
+        "track": "requirement-test",
+        "queue": "queued",
+        "note": "FHIR-oriented workspace toolkit; test the workspace requirement with a synthetic patient flow."
+      },
+      {
+        "software_id": "open-concept-lab",
+        "track": "requirement-test",
+        "queue": "queued",
+        "note": "Terminology and mapping service; run the terminology requirement test with licensed content and an unknown concept."
+      },
+      {
+        "software_id": "open-policy-agent",
+        "track": "component-test",
+        "queue": "queued",
+        "note": "Policy engine: test policy decisions in a defined identity and authorization integration."
+      },
+      {
+        "software_id": "opencr",
+        "track": "requirement-test",
+        "queue": "first-wave",
+        "note": "First-wave OCC-REGISTRY-R001 run: duplicate and conflicting synthetic clients, auditable merge and reversal."
+      },
+      {
+        "software_id": "openehr-ckm-mirror",
+        "track": "document-review",
+        "queue": "queued",
+        "note": "Model assets: review provenance, licensing and versioning; not a repository runtime test."
+      },
+      {
+        "software_id": "openfhir",
+        "track": "component-test",
+        "queue": "queued",
+        "note": "Mapping adapter: test mapping fidelity in a paired openEHR/FHIR context."
+      },
+      {
+        "software_id": "openimis",
+        "track": "requirement-test",
+        "queue": "queued",
+        "note": "Health financing application; test the benefits requirement with a synthetic claim and appeal."
+      },
+      {
+        "software_id": "openlmis",
+        "track": "requirement-test",
+        "queue": "queued",
+        "note": "Supply-chain information system; test the products requirement with a synthetic product and stock scenario."
+      },
+      {
+        "software_id": "openspp",
+        "track": "requirement-test",
+        "queue": "queued",
+        "note": "Social-protection registry; test the applicable GovStack registry requirement; do not treat it as a patient registry."
+      },
+      {
+        "software_id": "prozorro-sale",
+        "track": "requirements-gap",
+        "queue": "waiting-on-requirements",
+        "note": "Mapped only to E-Marketplace, which has no OCC requirement yet."
+      },
+      {
+        "software_id": "qgis",
+        "track": "requirements-gap",
+        "queue": "waiting-on-requirements",
+        "note": "Mapped only to GIS, which has no OCC requirement yet."
+      },
+      {
+        "software_id": "snowstorm",
+        "track": "requirement-test",
+        "queue": "first-wave",
+        "note": "First-wave OCC-TERMINOLOGY-R002 run: licensed-edition resolution, unknown concept and display retention."
+      },
+      {
+        "software_id": "sormas",
+        "track": "requirement-test",
+        "queue": "queued",
+        "note": "Surveillance application; test the population requirement with synthetic outbreak data."
+      },
+      {
+        "software_id": "sovereign-cloud-stack",
+        "track": "requirements-gap",
+        "queue": "waiting-on-requirements",
+        "note": "Mapped only to Cloud Infrastructure, which has no OCC requirement yet; the linked repository is a standards repository, not a deployable OCC target."
+      },
+      {
+        "software_id": "vllm",
+        "track": "component-test",
+        "queue": "queued",
+        "note": "Inference server: test the bounded AI runtime contract inside a defined application context."
+      },
+      {
+        "software_id": "x-road",
+        "track": "requirement-test",
+        "queue": "first-wave",
+        "note": "First-wave OCC-GOVSTACK-INFORMATION-MEDIATOR-R001 run: authorised exchange, rejected out-of-purpose request and audit."
+      },
+      {
+        "software_id": "openehr-on-sql",
+        "track": "requirement-test",
+        "queue": "queued",
+        "note": "openEHR-to-relational tooling; test the mapping requirement and record its one-way, lossy limits."
+      },
+      {
+        "software_id": "medblocks-sync-service",
+        "track": "requirement-test",
+        "queue": "queued",
+        "note": "Repository synchronization service; test the exchange requirement with conflict and recovery cases."
+      },
+      {
+        "software_id": "medblocks-fhir-facade-python",
+        "track": "component-test",
+        "queue": "queued",
+        "note": "Educational adapter example: test the facade in a bounded exchange fixture; do not treat it as a production system."
+      },
+      {
+        "software_id": "medblocks-ehrbase-vitals",
+        "track": "component-test",
+        "queue": "queued",
+        "note": "Example repository configuration: test the example flow in a controlled environment as a component."
+      },
+      {
+        "software_id": "medblocks-smart-on-fhir",
+        "track": "component-test",
+        "queue": "queued",
+        "note": "Educational SMART on FHIR demonstration: test the launch and retrieval flow in a bounded fixture."
+      },
+      {
+        "software_id": "medblocks-epic-integration-course",
+        "track": "document-review",
+        "queue": "queued",
+        "note": "Course material: review the published exercise against exchange evidence criteria; no runnable product claim."
+      },
+      {
+        "software_id": "medblocks-fhir-benchmarking",
+        "track": "component-test",
+        "queue": "queued",
+        "note": "Benchmarking scripts: review and run the method in a controlled exchange benchmark."
+      },
+      {
+        "software_id": "medblocks-openfhir-plugin",
+        "track": "component-test",
+        "queue": "queued",
+        "note": "Example mapping plugin: test the plugin against a pinned openFHIR version."
+      },
+      {
+        "software_id": "medblocks-ehr-analytics-dlt",
+        "track": "component-test",
+        "queue": "queued",
+        "note": "Educational analytics pipeline: test the pipeline in a synthetic data context."
+      },
+      {
+        "software_id": "medblocks-openehr-bootcamp",
+        "track": "document-review",
+        "queue": "queued",
+        "note": "Training material: review its modelling guidance; no runnable product claim."
+      },
+      {
+        "software_id": "medblocks-skills",
+        "track": "component-test",
+        "queue": "queued",
+        "note": "Agent skills: test bounded task behaviour, prompt-injection resistance and evidence limits."
+      },
+      {
+        "software_id": "ohdsi-whiterabbit",
+        "track": "component-test",
+        "queue": "queued",
+        "note": "Database profiling tool: test source profiling in a synthetic migration fixture."
+      },
+      {
+        "software_id": "ohdsi-usagi",
+        "track": "component-test",
+        "queue": "queued",
+        "note": "Mapping suggestion tool: test candidate mappings with named clinical review; suggestions are not equivalence."
+      },
+      {
+        "software_id": "ohdsi-data-quality-dashboard",
+        "track": "component-test",
+        "queue": "queued",
+        "note": "Data-quality dashboard: test the checks on a synthetic dataset and record its assumptions."
+      },
+      {
+        "software_id": "apache-nifi",
+        "track": "component-test",
+        "queue": "queued",
+        "note": "Data-flow infrastructure: test routing, transformation and provenance within an exchange fixture."
+      },
+      {
+        "software_id": "debezium",
+        "track": "component-test",
+        "queue": "queued",
+        "note": "Change-data-capture infrastructure: test change events and access controls within a controlled exchange fixture."
+      },
+      {
+        "software_id": "openrefine",
+        "track": "component-test",
+        "queue": "queued",
+        "note": "Desktop data tool: test the cleaning and reconciliation steps in a synthetic mapping exercise."
+      },
+      {
+        "software_id": "dlt",
+        "track": "component-test",
+        "queue": "queued",
+        "note": "Data-loading library: test the loading pipeline in a synthetic population-data fixture."
+      },
+      {
+        "software_id": "soda-core",
+        "track": "component-test",
+        "queue": "queued",
+        "note": "Data-quality engine: test checks derived from reviewed clinical constraints in a synthetic fixture."
+      },
+      {
+        "software_id": "open-data-contract-standard",
+        "track": "document-review",
+        "queue": "queued",
+        "note": "Specification: review the contract format against mapping requirements; there is no runtime to test."
+      },
+      {
+        "software_id": "data-contract-cli",
+        "track": "component-test",
+        "queue": "queued",
+        "note": "Contract validation tool: test contract validation in the openEHR-to-relational mapping fixture."
+      },
+      {
+        "software_id": "openhim",
+        "track": "requirement-test",
+        "queue": "queued",
+        "note": "Health information mediator; test the exchange and mediator requirements with synthetic clinical payloads."
+      },
+      {
+        "software_id": "synthea",
+        "track": "component-test",
+        "queue": "queued",
+        "note": "Synthetic population simulator: verify the generated fixture shape and limits for exchange tests."
+      },
+      {
+        "software_id": "inferno",
+        "track": "component-test",
+        "queue": "queued",
+        "note": "FHIR test framework: review and reuse its suites as supporting evidence; it is not an OCC assessor."
+      },
+      {
+        "software_id": "openehrtool-v2",
+        "track": "component-test",
+        "queue": "queued",
+        "note": "Repository administration and testing client: test the client in a controlled repository workflow."
+      },
+      {
+        "software_id": "hl7apy",
+        "track": "component-test",
+        "queue": "queued",
+        "note": "HL7 v2 parsing library: test message parsing and validation as a component of an exchange flow."
+      },
+      {
+        "software_id": "flatehr",
+        "track": "requirement-test",
+        "queue": "queued",
+        "note": "Mapping tool: test the mapping requirement with a pinned openEHR web template."
+      },
+      {
+        "software_id": "ferrobridge",
+        "track": "requirement-test",
+        "queue": "queued",
+        "note": "openEHR-to-FHIR bridge; run the exchange and mapping requirements within its documented scope."
+      },
+      {
+        "software_id": "ferroterm",
+        "track": "requirement-test",
+        "queue": "queued",
+        "note": "FHIR terminology server; run the terminology requirement test with licensed content."
+      },
+      {
+        "software_id": "openfga",
+        "track": "component-test",
+        "queue": "queued",
+        "note": "Authorization engine: test a defined health-specific authorization model as a component; it is not a consent service."
+      },
+      {
+        "software_id": "open-integration-engine",
+        "track": "requirement-test",
+        "queue": "queued",
+        "note": "Healthcare integration engine; test the exchange requirement with a synthetic routed message."
+      },
+      {
+        "software_id": "care-ohc",
+        "track": "requirement-test",
+        "queue": "queued",
+        "note": "EMR and hospital platform; test the workspace and workflow requirements with synthetic data."
+      },
+      {
+        "software_id": "open-hospital",
+        "track": "requirement-test",
+        "queue": "queued",
+        "note": "Hospital information application; test the workspace requirement with synthetic data."
+      },
+      {
+        "software_id": "openmrs",
+        "track": "requirement-test",
+        "queue": "queued",
+        "note": "Medical record application; test the workspace requirement with synthetic data."
+      },
+      {
+        "software_id": "opicalc-hms",
+        "track": "requirement-test",
+        "queue": "queued",
+        "note": "Hosted proprietary hospital workspace; test the workspace requirement only after access, environment and independence are agreed."
+      }
+    ]
+  },
   "software": [
     {
       "schema_version": "1.0",
@@ -3881,9 +4439,7 @@
       "review": {
         "status": "pending",
         "reviewed_at": "2026-12-04",
-        "limitations": [
-          "OCC conformance has not been evaluated."
-        ]
+        "limitations": []
       },
       "capabilities": [
         {
@@ -3978,9 +4534,7 @@
       "review": {
         "status": "pending",
         "reviewed_at": "2026-12-04",
-        "limitations": [
-          "OCC conformance has not been evaluated."
-        ]
+        "limitations": []
       },
       "capabilities": [
         {
@@ -4094,9 +4648,7 @@
       "review": {
         "status": "pending",
         "reviewed_at": "2026-12-04",
-        "limitations": [
-          "OCC conformance has not been evaluated."
-        ]
+        "limitations": []
       },
       "capabilities": [
         {
@@ -4198,8 +4750,7 @@
         "status": "pending",
         "reviewed_at": "2026-12-04",
         "limitations": [
-          "Not an unrestricted open-source offering; check edition-specific terms.",
-          "OCC conformance has not been evaluated."
+          "Not an unrestricted open-source offering; check edition-specific terms."
         ]
       }
     },
@@ -4260,8 +4811,7 @@
         "status": "pending",
         "reviewed_at": "2026-12-04",
         "limitations": [
-          "Not an unrestricted open-source offering; check edition-specific terms.",
-          "OCC conformance has not been evaluated."
+          "Not an unrestricted open-source offering; check edition-specific terms."
         ]
       }
     },
@@ -4326,9 +4876,7 @@
       "review": {
         "status": "pending",
         "reviewed_at": "2026-12-04",
-        "limitations": [
-          "OCC conformance has not been evaluated."
-        ]
+        "limitations": []
       },
       "capabilities": [
         {
@@ -4436,9 +4984,7 @@
       "review": {
         "status": "pending",
         "reviewed_at": "2026-12-04",
-        "limitations": [
-          "OCC conformance has not been evaluated."
-        ]
+        "limitations": []
       },
       "capabilities": [
         {
@@ -4549,9 +5095,7 @@
       "review": {
         "status": "pending",
         "reviewed_at": "2026-12-04",
-        "limitations": [
-          "OCC conformance has not been evaluated."
-        ]
+        "limitations": []
       }
     },
     {
@@ -4612,9 +5156,7 @@
       "review": {
         "status": "pending",
         "reviewed_at": "2026-12-04",
-        "limitations": [
-          "OCC conformance has not been evaluated."
-        ]
+        "limitations": []
       }
     },
     {
@@ -4680,7 +5222,6 @@
         "status": "pending",
         "reviewed_at": "2026-12-04",
         "limitations": [
-          "OCC conformance has not been evaluated.",
           "Selected as the initial aggregate reporting reference; not executed in the OCC environment."
         ]
       },
@@ -4903,7 +5444,6 @@
         "reviewed_at": "2026-12-04",
         "limitations": [
           "Complete diia-engine distribution and third-party dependency licences remain unverified; some repositories have no detected licence.",
-          "OCC conformance has not been evaluated.",
           "GovStack candidate fit-gap is third-party evidence, not OCC independent verification.",
           "OECD/OGP/EU listings are contextual, not implementation or clinical evidence.",
           "The Diia app (diia-open-source, EUPL-1.2) is a separate codebase and licence.",
@@ -4981,7 +5521,6 @@
         "status": "reviewed",
         "reviewed_at": "2026-12-04",
         "limitations": [
-          "OCC conformance has not been evaluated.",
           "Live smoke test executed 2026-12-04 on EHRbase 2.39.0; no formal conformance assessment."
         ]
       },
@@ -5110,7 +5649,6 @@
         "status": "pending",
         "reviewed_at": "2026-12-15",
         "limitations": [
-          "OCC conformance has not been evaluated.",
           "No independent clinical assurance or production readiness is claimed. Not procurement-ready or clinically assured.",
           "Source-available under BUSL 1.1 (Licensor Cadasto B.V.); production grant is non-commercial and commercial uses need a licence.",
           "Conformance evidence is a self-tested Veredictum 0.4.1 run (2871 passed, 3 failed, 1 errored, 199 skipped of 3074 rows, with four rows described as a deliberate deviation). Veredictum is a separate repository and licence but shares the same maintainer, is 0.x and is not openEHR SEC approved; no independent reproduction or certification was found.",
@@ -5365,7 +5903,6 @@
         "reviewed_at": "2026-12-04",
         "limitations": [
           "Licence not verified from an upstream licence file at snapshot.",
-          "OCC conformance has not been evaluated.",
           "Upstream repository is archived and no licence file was detected on 2026-12-04.",
           "Parked with dated evidence in docs/software/licence-backlog.md (2026-12-04)."
         ]
@@ -5432,9 +5969,7 @@
       "review": {
         "status": "pending",
         "reviewed_at": "2026-12-04",
-        "limitations": [
-          "OCC conformance has not been evaluated."
-        ]
+        "limitations": []
       }
     },
     {
@@ -5495,9 +6030,7 @@
       "review": {
         "status": "pending",
         "reviewed_at": "2026-12-04",
-        "limitations": [
-          "OCC conformance has not been evaluated."
-        ]
+        "limitations": []
       }
     },
     {
@@ -5554,9 +6087,7 @@
       "review": {
         "status": "pending",
         "reviewed_at": "2026-12-04",
-        "limitations": [
-          "OCC conformance has not been evaluated."
-        ]
+        "limitations": []
       },
       "capabilities": [
         {
@@ -5643,9 +6174,7 @@
       "review": {
         "status": "pending",
         "reviewed_at": "2026-12-04",
-        "limitations": [
-          "OCC conformance has not been evaluated."
-        ]
+        "limitations": []
       }
     },
     {
@@ -5713,9 +6242,7 @@
       "review": {
         "status": "pending",
         "reviewed_at": "2026-12-04",
-        "limitations": [
-          "OCC conformance has not been evaluated."
-        ]
+        "limitations": []
       },
       "capabilities": [
         {
@@ -5818,7 +6345,6 @@
         "reviewed_at": "2026-12-04",
         "limitations": [
           "Licence not verified from an upstream licence file at snapshot.",
-          "OCC conformance has not been evaluated.",
           "No authoritative repository was identified on 2026-12-04.",
           "Parked with dated evidence in docs/software/licence-backlog.md (2026-12-04)."
         ]
@@ -5929,9 +6455,7 @@
       "review": {
         "status": "pending",
         "reviewed_at": "2026-12-04",
-        "limitations": [
-          "OCC conformance has not been evaluated."
-        ]
+        "limitations": []
       },
       "capabilities": [
         {
@@ -6029,8 +6553,7 @@
         "status": "pending",
         "reviewed_at": "2026-12-04",
         "limitations": [
-          "Not an unrestricted open-source offering; check edition-specific terms.",
-          "OCC conformance has not been evaluated."
+          "Not an unrestricted open-source offering; check edition-specific terms."
         ]
       }
     },
@@ -6092,9 +6615,7 @@
       "review": {
         "status": "pending",
         "reviewed_at": "2026-12-04",
-        "limitations": [
-          "OCC conformance has not been evaluated."
-        ]
+        "limitations": []
       },
       "capabilities": [
         {
@@ -6193,7 +6714,6 @@
         "reviewed_at": "2026-12-04",
         "limitations": [
           "Licence not verified from an upstream licence file at snapshot.",
-          "OCC conformance has not been evaluated.",
           "Custom NLM/LOINC terms, not an OSI licence; review before redistribution.",
           "Parked with dated evidence in docs/software/licence-backlog.md (2026-12-04)."
         ]
@@ -6253,9 +6773,7 @@
       "review": {
         "status": "pending",
         "reviewed_at": "2026-12-04",
-        "limitations": [
-          "OCC conformance has not been evaluated."
-        ]
+        "limitations": []
       }
     },
     {
@@ -6316,9 +6834,7 @@
       "review": {
         "status": "pending",
         "reviewed_at": "2026-12-04",
-        "limitations": [
-          "OCC conformance has not been evaluated."
-        ]
+        "limitations": []
       },
       "capabilities": [
         {
@@ -6417,7 +6933,6 @@
         "status": "pending",
         "reviewed_at": "2026-12-04",
         "limitations": [
-          "OCC conformance has not been evaluated.",
           "Maintenance requires verification: no release line verified after 2023 and no OCC assessment."
         ]
       },
@@ -6523,9 +7038,7 @@
       "review": {
         "status": "pending",
         "reviewed_at": "2026-12-04",
-        "limitations": [
-          "OCC conformance has not been evaluated."
-        ]
+        "limitations": []
       },
       "capabilities": [
         {
@@ -6629,9 +7142,7 @@
       "review": {
         "status": "pending",
         "reviewed_at": "2026-12-04",
-        "limitations": [
-          "OCC conformance has not been evaluated."
-        ]
+        "limitations": []
       },
       "capabilities": [
         {
@@ -6733,8 +7244,7 @@
         "status": "pending",
         "reviewed_at": "2026-12-04",
         "limitations": [
-          "Not an unrestricted open-source offering; check edition-specific terms.",
-          "OCC conformance has not been evaluated."
+          "Not an unrestricted open-source offering; check edition-specific terms."
         ]
       }
     },
@@ -6791,7 +7301,6 @@
         "reviewed_at": "2026-12-04",
         "limitations": [
           "Licence not verified from an upstream licence file at snapshot.",
-          "OCC conformance has not been evaluated.",
           "Parked with dated evidence in docs/software/licence-backlog.md (2026-12-04)."
         ]
       },
@@ -6909,8 +7418,7 @@
         "status": "pending",
         "reviewed_at": "2026-12-04",
         "limitations": [
-          "The Apache-2.0 expression was recorded for ohs-player. GitHub detects Apache-2.0 for the three reference apps (client app, web portal, backend); their licence files were not read.",
-          "OCC conformance has not been evaluated."
+          "The Apache-2.0 expression was recorded for ohs-player. GitHub detects Apache-2.0 for the three reference apps (client app, web portal, backend); their licence files were not read."
         ]
       },
       "capabilities": [
@@ -7183,9 +7691,7 @@
       "review": {
         "status": "pending",
         "reviewed_at": "2026-12-04",
-        "limitations": [
-          "OCC conformance has not been evaluated."
-        ]
+        "limitations": []
       },
       "capabilities": [
         {
@@ -7288,7 +7794,6 @@
         "reviewed_at": "2026-12-04",
         "limitations": [
           "Licence not verified from an upstream licence file at snapshot.",
-          "OCC conformance has not been evaluated.",
           "No authoritative repository was identified on 2026-12-04.",
           "Parked with dated evidence in docs/software/licence-backlog.md (2026-12-04)."
         ]
@@ -7393,9 +7898,7 @@
       "review": {
         "status": "pending",
         "reviewed_at": "2026-12-04",
-        "limitations": [
-          "OCC conformance has not been evaluated."
-        ]
+        "limitations": []
       }
     },
     {
@@ -7464,7 +7967,6 @@
         "status": "pending",
         "reviewed_at": "2026-12-04",
         "limitations": [
-          "OCC conformance has not been evaluated.",
           "Development moved to the openFHIR organization; the Medblocks openFHIR repository is archived. No OCC mapping-fidelity test has been executed."
         ]
       },
@@ -7591,9 +8093,7 @@
       "review": {
         "status": "pending",
         "reviewed_at": "2026-12-04",
-        "limitations": [
-          "OCC conformance has not been evaluated."
-        ]
+        "limitations": []
       },
       "capabilities": [
         {
@@ -7692,9 +8192,7 @@
       "review": {
         "status": "pending",
         "reviewed_at": "2026-12-04",
-        "limitations": [
-          "OCC conformance has not been evaluated."
-        ]
+        "limitations": []
       },
       "capabilities": [
         {
@@ -7789,9 +8287,7 @@
       "review": {
         "status": "pending",
         "reviewed_at": "2026-12-04",
-        "limitations": [
-          "OCC conformance has not been evaluated."
-        ]
+        "limitations": []
       }
     },
     {
@@ -7856,7 +8352,6 @@
         "reviewed_at": "2026-12-04",
         "limitations": [
           "Licence not verified from an upstream licence file at snapshot.",
-          "OCC conformance has not been evaluated.",
           "No authoritative repository was identified on 2026-12-04.",
           "Parked with dated evidence in docs/software/licence-backlog.md (2026-12-04)."
         ]
@@ -7916,9 +8411,7 @@
       "review": {
         "status": "pending",
         "reviewed_at": "2026-12-04",
-        "limitations": [
-          "OCC conformance has not been evaluated."
-        ]
+        "limitations": []
       },
       "capabilities": [
         {
@@ -8157,9 +8650,7 @@
       "review": {
         "status": "pending",
         "reviewed_at": "2026-12-04",
-        "limitations": [
-          "OCC conformance has not been evaluated."
-        ]
+        "limitations": []
       }
     },
     {
@@ -8220,7 +8711,6 @@
         "reviewed_at": "2026-12-04",
         "limitations": [
           "Licence not verified from an upstream licence file at snapshot.",
-          "OCC conformance has not been evaluated.",
           "The linked repository contains standards documents, not the deployable platform.",
           "Parked with dated evidence in docs/software/licence-backlog.md (2026-12-04)."
         ]
@@ -8280,9 +8770,7 @@
       "review": {
         "status": "pending",
         "reviewed_at": "2026-12-04",
-        "limitations": [
-          "OCC conformance has not been evaluated."
-        ]
+        "limitations": []
       },
       "capabilities": [
         {
@@ -8377,9 +8865,7 @@
       "review": {
         "status": "pending",
         "reviewed_at": "2026-12-04",
-        "limitations": [
-          "OCC conformance has not been evaluated."
-        ]
+        "limitations": []
       },
       "capabilities": [
         {
@@ -8493,7 +8979,6 @@
         "status": "pending",
         "reviewed_at": "2026-12-15",
         "limitations": [
-          "OCC conformance has not been evaluated.",
           "No independent clinical assurance or production readiness is claimed.",
           "The specification is a vendor-maintained proposal under development, not an official openEHR standard.",
           "Relational validation is not a full clinical data repository: versioning, audit, contributions, access control and repository APIs are not provided by design.",
@@ -8688,7 +9173,6 @@
         "status": "pending",
         "reviewed_at": "2026-12-15",
         "limitations": [
-          "OCC conformance has not been evaluated.",
           "No independent clinical assurance or production readiness is claimed.",
           "Licensing is unverified.",
           "Synchronization conflicts, recovery and production suitability have not been tested.",
@@ -8799,7 +9283,6 @@
         "status": "pending",
         "reviewed_at": "2026-12-15",
         "limitations": [
-          "OCC conformance has not been evaluated.",
           "No independent clinical assurance or production readiness is claimed.",
           "Educational example; not a production implementation and not independently tested by OCC.",
           "Outside the existing Community Health snapshot; no Community Health score is assigned."
@@ -8903,7 +9386,6 @@
         "status": "pending",
         "reviewed_at": "2026-12-15",
         "limitations": [
-          "OCC conformance has not been evaluated.",
           "No independent clinical assurance or production readiness is claimed.",
           "Licensing is unverified.",
           "Example configuration, not a validated clinical template or production deployment.",
@@ -9016,7 +9498,6 @@
         "status": "pending",
         "reviewed_at": "2026-12-15",
         "limitations": [
-          "OCC conformance has not been evaluated.",
           "No independent clinical assurance or production readiness is claimed.",
           "Licensing is unverified.",
           "Educational demonstration; accessibility and clinical validation are not established.",
@@ -9121,7 +9602,6 @@
         "status": "pending",
         "reviewed_at": "2026-12-15",
         "limitations": [
-          "OCC conformance has not been evaluated.",
           "No independent clinical assurance or production readiness is claimed.",
           "Licensing is unverified.",
           "Course material, not a maintained product; no clinical or accessibility assurance.",
@@ -9226,7 +9706,6 @@
         "status": "pending",
         "reviewed_at": "2026-12-15",
         "limitations": [
-          "OCC conformance has not been evaluated.",
           "No independent clinical assurance or production readiness is claimed.",
           "Licensing is unverified.",
           "Benchmark methodology and results have not been reviewed; performance measurements cannot be treated as institutional evidence.",
@@ -9329,7 +9808,6 @@
         "status": "pending",
         "reviewed_at": "2026-12-15",
         "limitations": [
-          "OCC conformance has not been evaluated.",
           "No independent clinical assurance or production readiness is claimed.",
           "Example plugin; compatibility with current openFHIR releases has not been verified.",
           "Outside the existing Community Health snapshot; no Community Health score is assigned."
@@ -9441,7 +9919,6 @@
         "status": "pending",
         "reviewed_at": "2026-12-15",
         "limitations": [
-          "OCC conformance has not been evaluated.",
           "No independent clinical assurance or production readiness is claimed.",
           "Licensing is unverified.",
           "Educational pipeline; not evaluated for clinical use or data protection.",
@@ -9544,7 +10021,6 @@
         "status": "pending",
         "reviewed_at": "2026-12-15",
         "limitations": [
-          "OCC conformance has not been evaluated.",
           "No independent clinical assurance or production readiness is claimed.",
           "Educational material; not a production product. No clinical or accessibility assurance.",
           "Outside the existing Community Health snapshot; no Community Health score is assigned."
@@ -9648,7 +10124,6 @@
         "status": "pending",
         "reviewed_at": "2026-12-15",
         "limitations": [
-          "OCC conformance has not been evaluated.",
           "No independent clinical assurance or production readiness is claimed.",
           "Licensing is unverified.",
           "Agent skills are not clinical decision support; prompt-injection, evidence and safety behaviour are untested.",
@@ -9751,7 +10226,6 @@
         "status": "pending",
         "reviewed_at": "2026-12-15",
         "limitations": [
-          "OCC conformance has not been evaluated.",
           "No independent clinical assurance or production readiness is claimed.",
           "Profiling output can contain sensitive values; use approved access and de-identification controls.",
           "OMOP-oriented; not adopted as OCC operational clinical architecture.",
@@ -9850,7 +10324,6 @@
         "status": "pending",
         "reviewed_at": "2026-12-15",
         "limitations": [
-          "OCC conformance has not been evaluated.",
           "No independent clinical assurance or production readiness is claimed.",
           "Licensing is unverified.",
           "Automated mapping suggestions are not equivalence and require clinical review.",
@@ -9941,7 +10414,6 @@
         "status": "pending",
         "reviewed_at": "2026-12-15",
         "limitations": [
-          "OCC conformance has not been evaluated.",
           "No independent clinical assurance or production readiness is claimed.",
           "Licensing is unverified.",
           "Designed for observational data models; does not replace operational clinical governance or OCC assurance.",
@@ -10030,7 +10502,6 @@
         "status": "pending",
         "reviewed_at": "2026-12-15",
         "limitations": [
-          "OCC conformance has not been evaluated.",
           "No independent clinical assurance or production readiness is claimed.",
           "General-purpose infrastructure; requiring it adds deployment complexity. Not required by OCC patterns.",
           "Outside the existing Community Health snapshot; no Community Health score is assigned."
@@ -10118,7 +10589,6 @@
         "status": "pending",
         "reviewed_at": "2026-12-15",
         "limitations": [
-          "OCC conformance has not been evaluated.",
           "No independent clinical assurance or production readiness is claimed.",
           "Operational complexity and connector/database compatibility must be assessed locally.",
           "Change streams contain clinical data and require purpose limitation and access controls.",
@@ -10207,7 +10677,6 @@
         "status": "pending",
         "reviewed_at": "2026-12-15",
         "limitations": [
-          "OCC conformance has not been evaluated.",
           "No independent clinical assurance or production readiness is claimed.",
           "Manual data processing is not a governed migration pipeline; outputs need provenance and review.",
           "Do not use with identifiable patient data outside approved controls.",
@@ -10296,7 +10765,6 @@
         "status": "pending",
         "reviewed_at": "2026-12-15",
         "limitations": [
-          "OCC conformance has not been evaluated.",
           "No independent clinical assurance or production readiness is claimed.",
           "Pipeline code and credentials need governance; not a clinical data repository.",
           "Outside the existing Community Health snapshot; no Community Health score is assigned."
@@ -10386,7 +10854,6 @@
         "status": "pending",
         "reviewed_at": "2026-12-15",
         "limitations": [
-          "OCC conformance has not been evaluated.",
           "No independent clinical assurance or production readiness is claimed.",
           "Elastic License 2.0 restricts some uses; verify licence terms before adoption.",
           "Checks must be derived from reviewed clinical constraints; quality checks are not clinical validation.",
@@ -10476,7 +10943,6 @@
         "status": "pending",
         "reviewed_at": "2026-12-15",
         "limitations": [
-          "OCC conformance has not been evaluated.",
           "No independent clinical assurance or production readiness is claimed.",
           "A data contract does not by itself provide openEHR clinical repository behaviour.",
           "Contract evolution and generated artefacts require version pinning.",
@@ -10565,7 +11031,6 @@
         "status": "pending",
         "reviewed_at": "2026-12-15",
         "limitations": [
-          "OCC conformance has not been evaluated.",
           "No independent clinical assurance or production readiness is claimed.",
           "Known limits reported by upstream include timestamp offset handling in CSV and Parquet type checking; verify before use.",
           "Outside the existing Community Health snapshot; no Community Health score is assigned."
@@ -10662,7 +11127,6 @@
         "status": "pending",
         "reviewed_at": "2026-12-15",
         "limitations": [
-          "OCC conformance has not been evaluated.",
           "No independent clinical assurance or production readiness is claimed.",
           "Deployment and operational support requirements must be assessed locally.",
           "Mediation is not clinical authority or semantic mapping by itself.",
@@ -10751,7 +11215,6 @@
         "status": "pending",
         "reviewed_at": "2026-12-15",
         "limitations": [
-          "OCC conformance has not been evaluated.",
           "No independent clinical assurance or production readiness is claimed.",
           "Synthetic data does not reproduce real clinical complexity, coding inconsistencies or patient safety risks.",
           "Generated data is not patient information and must not be represented as real evidence.",
@@ -10840,7 +11303,6 @@
         "status": "pending",
         "reviewed_at": "2026-12-15",
         "limitations": [
-          "OCC conformance has not been evaluated.",
           "No independent clinical assurance or production readiness is claimed.",
           "FHIR conformance tests do not establish clinical safety, usability, accessibility or openEHR repository fidelity.",
           "Outside the existing Community Health snapshot; no Community Health score is assigned."
@@ -11000,7 +11462,6 @@
         "status": "pending",
         "reviewed_at": "2026-12-15",
         "limitations": [
-          "OCC conformance has not been evaluated.",
           "No independent clinical assurance or production readiness is claimed.",
           "A single contributor is listed on GitHub and no release tags, CI workflow, security policy or governance file were found at the reviewed commit.",
           "Generated clinical forms were not assessed by OCC; the source review found missing label associations and no ARIA attributes.",
@@ -11188,7 +11649,6 @@
         "status": "pending",
         "reviewed_at": "2026-12-15",
         "limitations": [
-          "OCC conformance has not been evaluated.",
           "No independent clinical assurance or production readiness is claimed.",
           "Validation follows bundled HL7 structures rather than runtime XSD validation; supported-version and structure currency should be checked.",
           "The library parses and validates HL7 v2 messages; this does not establish semantic interoperability or a production integration engine.",
@@ -11363,7 +11823,6 @@
         "status": "pending",
         "reviewed_at": "2026-12-15",
         "limitations": [
-          "OCC conformance has not been evaluated.",
           "No independent clinical assurance or production readiness is claimed.",
           "Research-reference status: the last release was 2022-11-03 and the last code commit was 2025-02-20; maintenance continuity is unverified.",
           "Requires an openEHR WebTemplate; terminology transformation is limited to template/value maps and no FHIR value-set validation was found.",
@@ -11597,7 +12056,6 @@
         "status": "pending",
         "reviewed_at": "2026-12-15",
         "limitations": [
-          "OCC conformance has not been evaluated.",
           "No independent clinical assurance or production readiness is claimed.",
           "BUSL 1.1 server licence; production use terms must be checked with the licensor.",
           "Conformance is self-tested and partial. Upstream records FHIRconnect mapping 32/129 passing (97 held upstream) and OMOCL 200/208; badges are not full coverage.",
@@ -11815,7 +12273,6 @@
         "status": "pending",
         "reviewed_at": "2026-12-15",
         "limitations": [
-          "OCC conformance has not been evaluated.",
           "No independent clinical assurance or production readiness is claimed.",
           "BUSL 1.1 server licence and separately licensed code-system content; do not redistribute terminology content without its own licence.",
           "Conformance is self-tested against terminology ecosystem suites; no independent conformance or deployment was found.",
@@ -12292,7 +12749,6 @@
         "status": "pending",
         "reviewed_at": "2026-12-18",
         "limitations": [
-          "OCC conformance has not been evaluated.",
           "CARE is an EMR/hospital application, not an openEHR repository. It does not by itself satisfy OCC's lifelong health record requirement.",
           "FHIR R5, SNOMED CT, LOINC, UCUM, ICD-10 and ABDM support are upstream website and governance claims; no independent implementation, conformance or interoperability test was performed by OCC.",
           "Deployment and coverage figures are self-reported and not independently verified. The FOSDEM 2027 abstract reports 2,900 facilities, 10 states and two countries, while the website reports 3,456 facilities and 193 million people covered, with a source dated 3 December 2026.",
@@ -12497,7 +12953,6 @@
         "status": "pending",
         "reviewed_at": "2026-12-18",
         "limitations": [
-          "OCC conformance has not been evaluated.",
           "Open Hospital is an EMR/HIS application, not an openEHR repository and not a configurable OCC workspace built on governed clinical models.",
           "No FHIR or openEHR support was found in the reviewed project documentation; the REST API is marked work in progress.",
           "Installation, country and patient counts are self-reported and vary across website pages: the homepage reports 23 active installations and 13 countries, while the About page reports 33 installations in 15 countries, checked 2026-12-18.",

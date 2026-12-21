@@ -1,0 +1,23 @@
+{
+  "occ-anc-blood-pressure.v0.1.0/category|code": "433",
+  "occ-anc-blood-pressure.v0.1.0/category|value": "event",
+  "occ-anc-blood-pressure.v0.1.0/category|terminology": "openehr",
+  "occ-anc-blood-pressure.v0.1.0/context/start_time": "2026-01-12T09:00:00Z",
+  "occ-anc-blood-pressure.v0.1.0/context/setting|code": "225",
+  "occ-anc-blood-pressure.v0.1.0/context/setting|value": "home",
+  "occ-anc-blood-pressure.v0.1.0/context/setting|terminology": "openehr",
+  "occ-anc-blood-pressure.v0.1.0/blood_pressure/systolic|magnitude": 118.0,
+  "occ-anc-blood-pressure.v0.1.0/blood_pressure/systolic|unit": "mm[Hg]",
+  "occ-anc-blood-pressure.v0.1.0/blood_pressure/diastolic|magnitude": 76.0,
+  "occ-anc-blood-pressure.v0.1.0/blood_pressure/diastolic|unit": "mm[Hg]",
+  "occ-anc-blood-pressure.v0.1.0/blood_pressure/time": "2026-01-12T09:00:00Z",
+  "occ-anc-blood-pressure.v0.1.0/blood_pressure/language|code": "en",
+  "occ-anc-blood-pressure.v0.1.0/blood_pressure/language|terminology": "ISO_639-1",
+  "occ-anc-blood-pressure.v0.1.0/blood_pressure/encoding|code": "UTF-8",
+  "occ-anc-blood-pressure.v0.1.0/blood_pressure/encoding|terminology": "IANA_character-sets",
+  "occ-anc-blood-pressure.v0.1.0/language|code": "en",
+  "occ-anc-blood-pressure.v0.1.0/language|terminology": "ISO_639-1",
+  "occ-anc-blood-pressure.v0.1.0/territory|code": "US",
+  "occ-anc-blood-pressure.v0.1.0/territory|terminology": "ISO_3166-1",
+  "occ-anc-blood-pressure.v0.1.0/composer|name": "OCC synthetic ANC pilot"
+}

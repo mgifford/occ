@@ -1,14 +1,36 @@
 # Handover: Phase 1C hierarchical navigation
 
-Date: 2026-12-21. Status: **approved by Mike Gifford for merge review; not
-merged, no baseline promotion, and merge blocked by a conflicting updated
-main**. Branch: `content-design/phase-1c-navigation`.
-Starting main: `b917b278`. PR: [#171](https://github.com/mgifford/occ/pull/171)
-(no longer draft; approval recorded, but GitHub reports `CONFLICTING` after main
-advanced).
+Date: 2026-12-21. Status: **updated comparison prepared for fresh maintainer
+review after merging main; previous approval covers only the pre-merge baseline;
+not merged and no baseline promotion by this work**. Branch:
+`content-design/phase-1c-navigation`. Starting main: `b917b278`; merged main:
+`1a04c2e7`. PR: [#171](https://github.com/mgifford/occ/pull/171) (no longer
+draft; conflict resolved; awaited decision is for the updated comparison).
 
-This is the approved review submission. It keeps the same Phase 1C information
-architecture and all five primary choices; it does not start Phase 1D.
+This is the post-main-merge review submission. It keeps the same Phase 1C
+information architecture and all five primary choices; it does not start
+Phase 1D.
+
+## Main update and fresh comparison
+
+After the 0f04c7e5 approval, main advanced to `1a04c2e7` (PR #172). Its
+assessment-programme review promoted
+`occ-preservation-2026-12-21-assessment-programme`. This branch merges that main
+and resolves the conflict; it did not promote a baseline.
+
+The updated comparison is:
+
+- observation `ab1afdbbbf6e31b34298db52b4409afb3d7ccee4fee2c912fc9d4597110d1776`
+- comparison `237b6df580b449e2728c92b1b5849135e6144a0c482dff5b2bbca75b0c1e9e15`
+- **157 added, 1 modified, 0 removed, 0 relocated; 1 requires review**
+
+The navigation delta has the same 157 anchor keys and the same `assets/site.css`
+change as the earlier approved comparison. The baseline and digests changed
+because main now includes the assessment programme. The earlier approval
+(`1845a073…` / `0323fb8b…`, baseline
+`occ-preservation-2026-12-20-main-168`, decision
+`phase-1c-navigation-refined-final-2026-12-21`) remains recorded only for that
+pre-merge state. No decision has been recorded for this updated comparison.
 
 ## What changed
 
@@ -60,7 +82,7 @@ anchor, table, record, qualification, citation, illustration, API, MCP resource,
 search ranking or footer link was removed or reorganised. The home H1 and the
 primary action to `adoption.html#adoption-entry` remain.
 
-## Approved candidate
+## Earlier approved candidate — superseded as a review comparison by the main update
 
 Implementation commit:
 `b05d262effe819eca8c5c14e09a9f5407adc0a55` (before the documentation-only
@@ -70,22 +92,23 @@ update that records this section). Its implementation and test files are:
 `tests/navigation_screenshots.mjs`, `tests/usability.mjs` and
 `tests/evidence/test_phase1c_navigation.py`. The generated HTML pages and
 `pagefind/source-manifest.json` were regenerated from that source. Mike Gifford
-approved the implementation and exact comparison at reviewed commit
+approved the implementation and then-current comparison at reviewed commit
 `0f04c7e5` on 2026-12-21; the decision is recorded in
 [`preservation-review-decisions.json`](../content-design/preservation-review-decisions.json).
-The PR is not merged.
+That approval is bound to the pre-merge baseline and does not cover the updated
+comparison. The PR is not merged.
 
 ## Verification
 
 | Command / check | Result |
 | --- | --- |
-| `python3 tools/build.py` | Passed; 433 knowledge documents, 5,422 relationships. |
+| `python3 tools/build.py` | Passed; 433 knowledge documents, 5,270 relationships. |
 | `python3 tools/build_site_search.py` | Pagefind 1.4.0; 30 pages and 30 source hashes. |
-| `python3 tools/content_inventory.py` | Wrote observation/comparison; active baseline unchanged. |
+| `python3 tools/content_inventory.py` | Wrote the post-main-merge observation/comparison against the active assessment-programme baseline. |
 | `python3 tools/check.py` | Passed; 32 pages, 30 Pagefind pages, all local targets resolve. |
-| `python3 tools/validate_catalogue.py` | Passed; 30 blocks, 12 WHO components, 82 software records, 5 assessments. |
-| `python3 tools/validate_schemas.py` | Passed; 226 records across 22 schemas. |
-| `python3 -m unittest discover -s tests/evidence -p 'test_*.py'` | **287 tests: 287 passed, 0 skipped**. The recorded decision clears `test_no_unreviewed_content_changes`. |
+| `python3 tools/validate_catalogue.py` | Passed; 30 blocks, 12 WHO components, 82 software records, 6 assessments. |
+| `python3 tools/validate_schemas.py` | Passed; 228 records across 23 schemas. |
+| `python3 -m unittest discover -s tests/evidence -p 'test_*.py'` | **300 tests: 299 passed, 0 skipped, 1 expected pending-review failure**. The prior decision is bound to the pre-merge baseline, so the fresh comparison is awaiting a new decision. |
 | `node tests/navigation_test.mjs` | **689 checks, 0 failures**, axe-core 0 violations in light/dark/mobile states; forced-colours usability separately confirmed. Includes real Tab order, all four groups, 1198–1201 breakpoints, text-stress and `/occ/`. |
 | `node tests/a11y.mjs` | 31 pages, 0 failures, axe-core 4.14.1 0 violations; reflow, skip, focus and site-search checks pass. |
 | `node tests/usability.mjs` | 30 page/viewport measurements; closed and expanded navigation measured; 0 page errors, 0 horizontal overflow. |
@@ -93,10 +116,9 @@ The PR is not merged.
 | MCP Worker, MCP card, parity, knowledge search, software discovery, knowledge evaluation, transition planner and shim | All passed. |
 | `phase1_search_eval.mjs` | 12 queries recorded; 11 expected destinations in the top eight; “Avoid vendor lock-in” remains the known miss. |
 
-The evidence suite now passes. The review gate accepts the decision bound to the
-approved observation and comparison (`phase-1c-navigation-refined-final-2026-12-21`).
-It accepts the 157 additive anchor entries and the modified stylesheet, without
-changing the active baseline.
+After merging main, the evidence suite has one failure: the preservation gate
+correctly does not apply the pre-merge decision to the updated baseline and
+digests. All other 299 tests pass. A fresh digest-bound decision is required.
 
 At approval head `744fb609`, the push-triggered `MCP smoke test` passed its
 full job, including the previously skipped MCP, knowledge search, transition

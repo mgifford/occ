@@ -33,24 +33,36 @@ disappear when the active baseline is promoted.
   with it. No decision was recorded.
 - [`phase-1c-navigation-refined-final-2026-12-21.md`](phase-1c-navigation-refined-final-2026-12-21.md)
   and [`phase-1c-navigation-refined-final-2026-12-21.json`](phase-1c-navigation-refined-final-2026-12-21.json):
-  the approved review candidate after the navigation refinement (157 added
-  anchors, one modified stylesheet). Its exact
+  the previously approved pre-merge review candidate after the navigation
+  refinement (157 added anchors, one modified stylesheet). Its exact
   [observation](phase-1c-navigation-refined-final-2026-12-21.observation.json) is
-  archived. Mike Gifford accepted this comparison on 2026-12-21; the accepted
-  decision is active in
+  archived. Mike Gifford accepted this comparison on 2026-12-21 against
+  `occ-preservation-2026-12-20-main-168`; its decision is recorded in
   [`preservation-review-decisions.json`](../preservation-review-decisions.json)
-  (id `phase-1c-navigation-refined-final-2026-12-21`). The baseline is not
-  promoted.
+  (id `phase-1c-navigation-refined-final-2026-12-21`). After main advanced,
+  this approval no longer matches the active baseline.
 - [`phase-1c-navigation-refined-2026-12-21.md`](phase-1c-navigation-refined-2026-12-21.md)
   and [`phase-1c-navigation-refined-2026-12-21.json`](phase-1c-navigation-refined-2026-12-21.json):
   the superseded first refinement candidate (157 added anchors), retained
   after CI exposed a Linux-font-width overflow in the combined 320 px text
   stress state. It was never approved.
+- [`phase-1c-navigation-post-main-merge-2026-12-21.md`](phase-1c-navigation-post-main-merge-2026-12-21.md)
+  and [`phase-1c-navigation-post-main-merge-2026-12-21.json`](phase-1c-navigation-post-main-merge-2026-12-21.json):
+  the fresh comparison after merging main (`1a04c2e7`, PR #172) against the
+  assessment-programme baseline; 157 added anchors, one modified stylesheet.
+  Its exact
+  [observation](phase-1c-navigation-post-main-merge-2026-12-21.observation.json)
+  is archived. No new decision is recorded.
+- [`assessment-programme-2026-12-21.md`](assessment-programme-2026-12-21.md) and
+  [`assessment-programme-2026-12-21.json`](assessment-programme-2026-12-21.json):
+  main's assessment-programme comparison that promoted
+  `occ-preservation-2026-12-21-assessment-programme`; the accepted decision is
+  [`assessment-programme-2026-12-21.decisions.json`](assessment-programme-2026-12-21.decisions.json).
 
 Those decisions apply only to their archived observations. Mike Gifford
 approved the final close-out comparison on 2026-12-20 and the explicit
 `occ-preservation-2026-12-20-main-168` baseline was promoted; the previous
 `occ-preservation-2026-12-20-main-166` baseline remains archived.
-The refined Phase 1C navigation comparison is approved for merge review against
-that same baseline. The earlier Phase 1C draft snapshot is superseded; no
-baseline has been promoted.
+The pre-merge Phase 1C decision was bound to the earlier baseline and does not
+cover the post-main-merge comparison. That fresh comparison awaits a
+digest-bound maintainer decision; no baseline was promoted by this work.

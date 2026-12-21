@@ -149,7 +149,7 @@ def add_software(name, kind, url, block_id, summary):
                                                    'deployment_methods': [], 'dependencies': []},
         'sources': [{'url': url, 'role': 'candidate-source'}],
         'review': {'status': 'pending', 'reviewed_at': CHECKED,
-                   'limitations': limitations + ['OCC conformance has not been evaluated.']},
+                   'limitations': limitations},
     }
     return sid
 

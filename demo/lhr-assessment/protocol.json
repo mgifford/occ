@@ -1,0 +1,34 @@
+{
+  "schema_version": "1.0",
+  "kit_id": "occ-lhr-r001",
+  "status": "proposed-test",
+  "requirement_ids": [
+    "OCC-LHR-R001"
+  ],
+  "title": "Store, read back, correct and retrieve a synthetic openEHR composition",
+  "synthetic": true,
+  "template": {
+    "id": "occ-anc-blood-pressure.v0.1.0",
+    "path": "demo/anc-pilot/ehrbase/template/occ-anc-blood-pressure.v0.1.0.opt",
+    "sha256": "a711ccafb22669be580cdec8f2bcbc318db19d00bf224b772057cbb28c03975f"
+  },
+  "initial_fixture": {
+    "path": "demo/lhr-assessment/fixtures/composition-v1.flat.json",
+    "sha256": "07de540172f4667fa99266229f1d1099e049a60cc8cd49227ca9c607e91c47db",
+    "source": "Synthetic SYN-ANC-01-C1 contact from demo/anc-pilot; not patient data."
+  },
+  "fixture_identity": {
+    "woman_id": "SYN-ANC-01",
+    "contact_id": "SYN-ANC-01-C1"
+  },
+  "correction": {
+    "field_suffix": "/blood_pressure/systolic|magnitude",
+    "from": 118.0,
+    "to": 120.0
+  },
+  "not_established": [
+    "No clinical validation or product conformance.",
+    "The record content is a synthetic blood-pressure observation, not a full personal health record.",
+    "A separate run in a second repository product is needed before claiming substitution or interoperability."
+  ]
+}

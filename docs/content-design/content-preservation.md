@@ -4,7 +4,7 @@ Phase 0.1 separates three things that the original manifest combined:
 
 | Artifact | Role | Normal regeneration |
 | --- | --- | --- |
-| [`preservation-baseline.json`](preservation-baseline.json) | The active approved snapshot (`occ-preservation-2026-12-20-main-168`), which supersedes the earlier archived baselines. | **Never rewritten** by the inventory command. |
+| [`preservation-baseline.json`](preservation-baseline.json) | The active approved snapshot (`occ-preservation-2026-12-21-assessment-programme`), which supersedes the earlier archived baselines. | **Never rewritten** by the inventory command. |
 | [`preservation-observation.json`](preservation-observation.json) | The content observed in the current checkout. | Rewritten by `tools/content_inventory.py`. |
 | [`preservation-comparison.json`](preservation-comparison.json) and [`.md`](preservation-comparison.md) | Added, removed, modified and relocated content, with review flags. | Rewritten from baseline and observation. |
 
@@ -24,7 +24,12 @@ explicit approval in
 After the Phase 1A/1B close-out review, the active
 `occ-preservation-2026-12-20-main-168` baseline was promoted through
 [`baseline-approvals/2026-12-20-phase-1a-1b-closeout.json`](baseline-approvals/2026-12-20-phase-1a-1b-closeout.json).
-All earlier snapshots remain under `preservation-baselines/`.
+All earlier snapshots remain under `preservation-baselines/`. On 2026-12-21 the
+assessment-programme review promoted `occ-preservation-2026-12-21-assessment-programme`
+through
+[`baseline-approvals/2026-12-21-assessment-programme.json`](baseline-approvals/2026-12-21-assessment-programme.json).
+It replaced the blanket unevaluated limitation with neutral assessment state and routes
+for all 82 software records; no public anchor was removed.
 
 ```zsh
 python3 tools/build.py
@@ -41,9 +46,10 @@ same generated content produces the same observation digest.
 ## Updated coverage matrix
 
 After the approved Phase 1A/1B close-out promotion, the active baseline and
-observation matched again. The Phase 1C navigation comparison is approved for
-merge review, so they differ by 157 new navigation anchors (including two
-related-page descriptions) and one stylesheet entry.
+observation matched again. After the 2026-12-21 assessment-programme baseline
+promotion, the Phase 1C navigation was merged with current main and its
+comparison is awaiting a fresh decision. It differs by 157 new navigation
+anchors (including two related-page descriptions) and one stylesheet entry.
 The counts below describe the coverage model and its Phase 0.1 scale; they are
 coverage signals, not quality scores. Current generated counts are in the
 inventory and observation files.
@@ -148,28 +154,36 @@ accepted decision is archived at
 [`preservation-comparisons/phase-1a-1b-closeout-2026-12-20.decisions.json`](preservation-comparisons/phase-1a-1b-closeout-2026-12-20.decisions.json);
 the documented baseline approval is
 [`baseline-approvals/2026-12-20-phase-1a-1b-closeout.json`](baseline-approvals/2026-12-20-phase-1a-1b-closeout.json).
-The active baseline is now `occ-preservation-2026-12-20-main-168`; the previous
-`occ-preservation-2026-12-20-main-166` was archived and the regenerated
-comparison is empty.
+The active baseline is now `occ-preservation-2026-12-21-assessment-programme`; the previous
+`occ-preservation-2026-12-20-main-168` was archived. The assessment-programme comparison is
+archived at
+[`preservation-comparisons/assessment-programme-2026-12-21.json`](preservation-comparisons/assessment-programme-2026-12-21.json);
+the regenerated comparison is empty.
 
-### Phase 1C navigation review state
+### Phase 1C post-main-merge review state
 
-The active baseline remains `occ-preservation-2026-12-20-main-168`. The refined
-Phase 1C observation is
-`1845a073a62b709be6c3b4d810ff0ab73d766dccccc3b965c52d7e58bedb384d`
+The active baseline is `occ-preservation-2026-12-21-assessment-programme` after
+merging main at `1a04c2e7` (PR #172). This Phase 1C work did not promote that
+baseline; it came from main. The previous
+`occ-preservation-2026-12-20-main-168` snapshot remains archived.
+
+The post-merge observation is
+`ab1afdbbbf6e31b34298db52b4409afb3d7ccee4fee2c912fc9d4597110d1776`
 with comparison
-`0323fb8b75d863bdf408d52d3b12a57e5769bfe869c406bc68710a119b459593`
+`237b6df580b449e2728c92b1b5849135e6144a0c482dff5b2bbca75b0c1e9e15`
 (157 added anchors, 1 modified stylesheet, 0 removed, 0 relocated; 1 requires
-review). The immutable [refined snapshot](preservation-comparisons/phase-1c-navigation-refined-final-2026-12-21.json)
-and its [observation](preservation-comparisons/phase-1c-navigation-refined-final-2026-12-21.observation.json)
-are archived. The earlier [initial draft snapshot](preservation-comparisons/phase-1c-navigation-2026-12-21.json)
-and the [first refinement attempt](preservation-comparisons/phase-1c-navigation-refined-2026-12-21.json)
-are superseded (the latter after a CI Linux-font-width overflow check).
-Mike Gifford accepted this exact comparison on 2026-12-21 as reviewed at
+review). The immutable
+[post-merge snapshot](preservation-comparisons/phase-1c-navigation-post-main-merge-2026-12-21.json)
+and its [observation](preservation-comparisons/phase-1c-navigation-post-main-merge-2026-12-21.observation.json)
+are archived. The [approved pre-merge snapshot](preservation-comparisons/phase-1c-navigation-refined-final-2026-12-21.json)
+and the earlier rejected or superseded attempts remain archived.
+
+Mike Gifford accepted the pre-merge comparison on 2026-12-21 as reviewed at
 commit `0f04c7e5`; the active
 [`preservation-review-decisions.json`](preservation-review-decisions.json)
-contains decision `phase-1c-navigation-refined-final-2026-12-21`. The baseline
-has not been promoted; see the
+contains that historic decision, bound to the old baseline and digests. It does
+not match this post-merge observation or comparison. A fresh digest-bound
+decision is required; the baseline has not been promoted by this work. See the
 [navigation change register](phase-1c-navigation/change-register.md).
 
 ## Review decisions and deliberate changes
@@ -192,8 +206,9 @@ they bind to the archived `occ-preservation-2026-12-19` baseline. The decisions
 for the subsequent PR #166 refresh are archived in
 [`preservation-comparisons/main-166-2026-12-20.decisions.json`](preservation-comparisons/main-166-2026-12-20.decisions.json).
 The approved Phase 1A/1B decision is archived after promotion. The active
-decisions file now contains the accepted Phase 1C decision, bound to the exact
-observation and comparison above. No decision is bound to the archived PR #168
+decisions file contains the pre-merge Phase 1C decision, bound to the old
+baseline `occ-preservation-2026-12-20-main-168`; it does not match the
+post-merge comparison above. No decision is bound to the archived PR #168
 snapshot itself; the Phase 1A/1B decision was bound to the final observation.
 
 Changing the baseline is deliberately a separate, explicit operation. A human

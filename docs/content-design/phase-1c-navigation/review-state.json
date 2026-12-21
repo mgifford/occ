@@ -1,11 +1,11 @@
 {
-  "schema_version": "1.1",
+  "schema_version": "1.2",
   "phase": "1C-navigation",
-  "status": "approved-for-merge-review",
-  "baseline_id": "occ-preservation-2026-12-20-main-168",
-  "baseline_observation_sha256": "b8f95c0461903d15460ea93f0299623329a6f1d2fc8386f1c50ca97b05f14ef4",
-  "observation_sha256": "1845a073a62b709be6c3b4d810ff0ab73d766dccccc3b965c52d7e58bedb384d",
-  "comparison_sha256": "0323fb8b75d863bdf408d52d3b12a57e5769bfe869c406bc68710a119b459593",
+  "status": "pending-fresh-maintainer-review",
+  "baseline_id": "occ-preservation-2026-12-21-assessment-programme",
+  "baseline_observation_sha256": "2dc87a716c9ffb1cd3ae1d6895c4b4d9c9b41c9494d6869b49ba5b10a66b725a",
+  "observation_sha256": "ab1afdbbbf6e31b34298db52b4409afb3d7ccee4fee2c912fc9d4597110d1776",
+  "comparison_sha256": "237b6df580b449e2728c92b1b5849135e6144a0c482dff5b2bbca75b0c1e9e15",
   "comparison_summary": {
     "added": 157,
     "modified": 1,
@@ -13,18 +13,18 @@
     "relocated": 0,
     "requires_review": 1
   },
-  "comparison_snapshot": "preservation-comparisons/phase-1c-navigation-refined-final-2026-12-21.json",
-  "observation_snapshot": "preservation-comparisons/phase-1c-navigation-refined-final-2026-12-21.observation.json",
+  "comparison_snapshot": "preservation-comparisons/phase-1c-navigation-post-main-merge-2026-12-21.json",
+  "observation_snapshot": "preservation-comparisons/phase-1c-navigation-post-main-merge-2026-12-21.observation.json",
   "supersedes": {
     "observation_sha256": "b4320cf458f28dd70897ef4c4ece0e7b34b1426b5dece19f31b52d6c796868b2",
     "comparison_sha256": "9ebd3a4c28085773ef9734c5cd8163ab6c1fe95d1725bbcd0b0c9f84bf7bf28b",
     "comparison_snapshot": "preservation-comparisons/phase-1c-navigation-2026-12-21.json",
     "status": "superseded-initial-draft"
   },
-  "review_decision_recorded": true,
+  "review_decision_recorded": false,
   "baseline_promoted": false,
   "candidate_commit": "b05d262effe819eca8c5c14e09a9f5407adc0a55",
-  "candidate_commit_role": "Implementation and evidence commit reviewed as part of approved head 0f04c7e51acd331edacf460e01af35cb6fc37c18.",
+  "candidate_commit_role": "Implementation/evidence commit; after merging main the approval must be reviewed again against the new baseline.",
   "implementation_files": [
     "tools/build.py",
     "tools/check.py",
@@ -56,13 +56,17 @@
     "status": "superseded-after-ci-text-metric-check",
     "reason": "GitHub Actions Linux font metrics produced 19px document overflow at 320px with combined text spacing and 200% root text; fixed by making text wrapping inherit from body."
   },
-  "review_decision_id": "phase-1c-navigation-refined-final-2026-12-21",
-  "approved_by": "Mike Gifford",
-  "approved_on": "2026-12-21",
-  "approved_commit": "0f04c7e51acd331edacf460e01af35cb6fc37c18",
-  "review_decision_file": "preservation-review-decisions.json",
-  "approval_scope_note": "Approved for merge review only. The active preservation baseline was not promoted and the PR was not merged.",
-  "merge_review_status": "blocked-conflicting-base",
-  "merge_review_blocker": "Main advanced after approval to 1a04c2e7 (PR #172, assessment programme) and a new baseline occ-preservation-2026-12-21-assessment-programme. The approved PR branch now conflicts in five files: docs/content-design/README.md, preservation-comparison.{json,md}, preservation-observation.json and pagefind/source-manifest.json. Do not reconcile by silently replacing the approved observation; a fresh maintainer decision would be needed if the base is updated.",
-  "push_ci_at_approval_head": "MCP smoke test 50807030315 passed including the previously skipped steps; pull_request workflows did not run because GitHub reports mergeable=CONFLICTING."
+  "merged_main_commit": "1a04c2e7814b6837b4de7b0b2a0d5adb2a79c8a4",
+  "prior_approval": {
+    "review_decision_id": "phase-1c-navigation-refined-final-2026-12-21",
+    "approved_by": "Mike Gifford",
+    "approved_on": "2026-12-21",
+    "approved_commit": "0f04c7e51acd331edacf460e01af35cb6fc37c18",
+    "baseline_id": "occ-preservation-2026-12-20-main-168",
+    "observation_sha256": "1845a073a62b709be6c3b4d810ff0ab73d766dccccc3b965c52d7e58bedb384d",
+    "comparison_sha256": "0323fb8b75d863bdf408d52d3b12a57e5769bfe869c406bc68710a119b459593",
+    "historical_record": "review-state-0f04-approved.json",
+    "status": "historical-only; bound to the pre-merge baseline and does not cover the post-merge comparison"
+  },
+  "approval_scope_note": "Prior maintainer approval is for the pre-merge baseline and digest only. The post-merge comparison awaits a fresh digest-bound decision. No baseline was promoted by this work."
 }

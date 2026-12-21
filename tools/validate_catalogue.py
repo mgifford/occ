@@ -12,6 +12,8 @@ REQ_TYPES = {'normative', 'informative'}
 REQ_STATUS = {'proposed', 'accepted', 'superseded', 'withdrawn'}
 EVIDENCE_TYPES = {'documented-capability', 'maintainer-claim', 'community-report', 'automated-test', 'manual-assessment', 'independent-verification', 'production-deployment', 'unknown', 'failed'}
 ASSESSMENT_RESULTS = {'pass', 'fail', 'partial', 'not-tested', 'not-applicable', 'inconclusive'}
+ASSESSMENT_TRACKS = {'requirement-test', 'component-test', 'document-review', 'requirements-gap'}
+ASSESSMENT_QUEUES = {'first-wave', 'queued', 'waiting-on-requirements'}
 REQ_ID = re.compile(r'^OCC-[A-Z0-9-]+-R[0-9]{3}$')
 BLOCK_ORIGINS = {'govstack', 'who', 'openEHR', 'HL7', 'SNOMED CT', 'occ'}
 LICENCE_CLASSES = {'open-source', 'open-core', 'source-available', 'proprietary', 'unknown'}
@@ -408,6 +410,55 @@ def validate():
         if a.get('result') == 'failed' and not a.get('limitations'):
             errors.append(f'assessment {a.get("id")}: failed result needs limitations')
 
+    triage = load('assessment-triage.json')
+    triage_track_ids = set()
+    for track in triage.get('tracks', []):
+        tid = track.get('id')
+        if tid not in ASSESSMENT_TRACKS:
+            errors.append(f'assessment triage: unknown track {tid!r}')
+        if tid in triage_track_ids:
+            errors.append(f'assessment triage: duplicate track {tid!r}')
+        triage_track_ids.add(tid)
+    if triage_track_ids != ASSESSMENT_TRACKS:
+        errors.append('assessment triage: must define every assessment track')
+    if not DATE_ONLY.match(str(triage.get('checked_at', ''))):
+        errors.append('assessment triage: checked_at is not an ISO date')
+    blocks_with_requirements = {r.get('block_id') for r in requirements}
+    triage_ids = set()
+    for item in triage.get('items', []):
+        sid = item.get('software_id')
+        if sid not in sw_ids:
+            errors.append(f'assessment triage: software missing {sid}')
+        if sid in triage_ids:
+            errors.append(f'assessment triage: duplicate software {sid}')
+        triage_ids.add(sid)
+        if item.get('track') not in triage_track_ids:
+            errors.append(f'assessment triage {sid}: unknown track {item.get("track")!r}')
+        if item.get('queue') not in ASSESSMENT_QUEUES:
+            errors.append(f'assessment triage {sid}: unknown queue {item.get("queue")!r}')
+        if not str(item.get('note', '')).strip():
+            errors.append(f'assessment triage {sid}: missing reason note')
+        item_blocks = {i.get('block_id') for i in next((s for s in software if s['id'] == sid), {}).get('implementations', [])}
+        if item.get('track') == 'requirement-test' and not (item_blocks & blocks_with_requirements):
+            errors.append(f'assessment triage {sid}: requirement-test route has no block with an OCC requirement')
+        if item.get('track') == 'requirements-gap' and (item_blocks & blocks_with_requirements):
+            errors.append(f'assessment triage {sid}: requirements-gap route has a block with an OCC requirement')
+        if item.get('queue') == 'first-wave' and item.get('track') != 'requirement-test':
+            errors.append(f'assessment triage {sid}: first-wave record must have a requirement-test route')
+    missing_triage = sw_ids - triage_ids
+    extra_triage = triage_ids - sw_ids
+    if missing_triage:
+        errors.append(f'assessment triage: software without a route: {sorted(missing_triage)}')
+    if extra_triage:
+        errors.append(f'assessment triage: routes for unknown software: {sorted(extra_triage)}')
+    assessment_software = {a.get('software_id') for a in assessments.get('items', [])}
+    first_wave_software = {i.get('software_id') for i in triage.get('items', []) if i.get('queue') == 'first-wave'}
+    if first_wave_software != assessment_software:
+        errors.append('assessment triage: first-wave software must match the software with assessment records')
+    for s in software:
+        if 'OCC conformance has not been evaluated.' in (s.get('review', {}).get('limitations') or []):
+            errors.append(f'{s["id"]}: use the neutral requirement-assessment status, not the old blanket conformance wording')
+
     seen_terms = set(); glossary_ids = set()
     for entry in glossary.get('entries', []):
         if not ID.match(entry.get('id', '')) or entry['id'] in glossary_ids:
@@ -687,6 +738,8 @@ def validate():
         errors.append('data/catalogue.json requirements are stale; run tools/build.py')
     if [a['id'] for a in exported.get('assessments', [])] != [a['id'] for a in assessments.get('items', [])]:
         errors.append('data/catalogue.json assessments are stale; run tools/build.py')
+    if exported.get('assessment_triage') != triage:
+        errors.append('data/catalogue.json assessment triage is stale; run tools/build.py')
     if [r['id'] for r in exported.get('research', [])] != [r['id'] for r in research]:
         errors.append('data/catalogue.json research is stale; run tools/build.py')
 

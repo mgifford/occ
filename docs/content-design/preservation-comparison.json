@@ -1,6 +1,6 @@
 {
-  "baseline_id": "occ-preservation-2026-12-20-main-168",
-  "baseline_observation_sha256": "b8f95c0461903d15460ea93f0299623329a6f1d2fc8386f1c50ca97b05f14ef4",
+  "baseline_id": "occ-preservation-2026-12-21-assessment-programme",
+  "baseline_observation_sha256": "2dc87a716c9ffb1cd3ae1d6895c4b4d9c9b41c9494d6869b49ba5b10a66b725a",
   "changes": [
     {
       "category": "anchor",
@@ -955,7 +955,7 @@
   ],
   "generated_by": "tools/content_preservation.py",
   "kind": "content-preservation-comparison",
-  "observation_sha256": "1845a073a62b709be6c3b4d810ff0ab73d766dccccc3b965c52d7e58bedb384d",
+  "observation_sha256": "ab1afdbbbf6e31b34298db52b4409afb3d7ccee4fee2c912fc9d4597110d1776",
   "requires_review": [
     {
       "after_sha256": "cec3c9b28ccc3ac27440e0e621fb3ca20c9e8420e36889b114eb2d0df3d52e95",

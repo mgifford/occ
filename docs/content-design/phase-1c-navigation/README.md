@@ -1,19 +1,21 @@
 # Phase 1C: hierarchical global navigation
 
-Date: 2026-12-21. Status: **approved by Mike Gifford on 2026-12-21 for merge
-review at commit 0f04c7e5**; merge is currently blocked by a conflicting
-updated main, not merged, and the active preservation baseline was not promoted.
-Starting main: `b917b278`.
-PR: [#171](https://github.com/mgifford/occ/pull/171) (no longer draft; approval
-recorded, but GitHub reports merge conflict after main advanced).
+Date: 2026-12-21. Status: **updated comparison prepared for fresh maintainer
+review after merging main**; the earlier approval was bound to the pre-merge
+baseline and digests. The PR is not merged and this work has not promoted the
+active baseline. Starting main: `b917b278`; merged main: `1a04c2e7`.
+PR: [#171](https://github.com/mgifford/occ/pull/171) (no longer draft; awaiting
+a fresh digest-bound decision).
 Implementation commit: `b05d262effe819eca8c5c14e09a9f5407adc0a55`.
-Approval record: [`preservation-review-decisions.json`](../preservation-review-decisions.json),
+Prior approval record: [`preservation-review-decisions.json`](../preservation-review-decisions.json),
 decision id `phase-1c-navigation-refined-final-2026-12-21`.
 
-This is the approved review state. It supersedes the initial draft state but
-does not supersede the approved baseline. Its additional work is limited to the
-review findings: mobile control order, focus management, terminology, explicit
-page relationships and stronger regression evidence.
+This is the post-merge review state. The navigation implementation and the
+identified navigation delta are unchanged, but merging main changed the
+preservation baseline and therefore the observation/comparison digests. The
+prior approval remains historical; this updated comparison needs a fresh
+decision. The review work is limited to mobile control order, focus management,
+terminology, explicit page relationships and stronger regression evidence.
 
 This is the bounded Phase 1C navigation implementation. It replaces the flat
 15-link header with four disclosure groups, one direct **Get started** link and
@@ -130,56 +132,46 @@ hover-only actions or icon-only controls.
   preserved. Theme controls are hidden while the mobile menu is closed (reducing
   header height) and appear inside the expanded area, not removed.
 
-## Preservation review — approved for merge review
+## Preservation review — fresh decision required after the main update
 
-The active approved baseline is still
-`occ-preservation-2026-12-20-main-168`. It was not changed.
+This branch now includes current `main` at `1a04c2e7` (PR #172). Its assessment
+programme promoted `occ-preservation-2026-12-21-assessment-programme`, which is
+now the active baseline; this Phase 1C work did not promote or edit it. The
+prior baseline `occ-preservation-2026-12-20-main-168` remains archived.
 
-Mike Gifford approved this exact comparison on 2026-12-21, as reviewed at
-commit `0f04c7e51acd331edacf460e01af35cb6fc37c18`, and accepted the 157
-additive anchors and the `assets/site.css` modification. The decision is
-recorded in
-[`preservation-review-decisions.json`](../preservation-review-decisions.json)
-with id `phase-1c-navigation-refined-final-2026-12-21`. The baseline has not
-been promoted.
+The comparison against the updated baseline is:
 
-The new comparison is:
-
-- observation `1845a073a62b709be6c3b4d810ff0ab73d766dccccc3b965c52d7e58bedb384d`
-- comparison `0323fb8b75d863bdf408d52d3b12a57e5769bfe869c406bc68710a119b459593`
+- observation `ab1afdbbbf6e31b34298db52b4409afb3d7ccee4fee2c912fc9d4597110d1776`
+- comparison `237b6df580b449e2728c92b1b5849135e6144a0c482dff5b2bbca75b0c1e9e15`
 - **157 added entries, 1 modified entry, 0 removed, 0 relocated; 1 requires
   review**
 
-The explanation is narrow. Each of the 31 sitemap pages gains five new HTML
-anchor targets: the menu list and four group lists. Those are 155 additive
-`anchor` entries, not removed or renamed old anchors. Two related pages add one
-`nav-related-page-note` description target each, making 157 in total. The one
-review item is `assets/site.css` (the new navigation rules, the compact header
-overrides, and wrapping for enlarged text). The previous unresolved snapshot
-`b4320cf4…` and `9ebd3a4c…` is retained as the initial-draft record; it was
-never an approval and is not the current review candidate. A first refined
-attempt (`32a05caf…`, `46cedd58…`) was also superseded after CI exposed a
-GitHub Actions Linux font-width overflow at 320 px in the combined text-stress
-state. That attempt's observation and comparison remain archived; the
-body-inherited wrapping rule fixed the finding and produced the candidate
-digests above.
-There are no changed page links, prose blocks, tables, records, qualifications,
-citations, APIs, MCP resources or canonical URLs. The shared navigation sits
-outside `<main>` and therefore is not part of indexed main content.
+The navigation delta is unchanged in identity from the previously reviewed
+state: the same 157 additive anchors and the same `assets/site.css`
+modification, with no removed or relocated content. Each of the 31 sitemap
+pages gains five navigation-control IDs; two related pages add one
+`nav-related-page-note` description target each. No page link, prose block,
+table, record, qualification, citation, API/MCP contract or canonical URL
+changed.
 
-The new `assets/navigation.js` is not part of the preservation observation's
-resource-hash model (that model hashes the linked stylesheet but not script
-sources); its presence and behaviour are covered by the static and browser
-tests. Pagefind's source manifest was regenerated, but page content and hashes
-used for search are unchanged.
+Mike Gifford previously approved the pre-merge comparison on 2026-12-21 as
+reviewed at commit `0f04c7e5` (decision id
+`phase-1c-navigation-refined-final-2026-12-21`; observation
+`1845a073…`; comparison `0323fb8b…`). That decision remains recorded and is
+bound to the previous baseline. It does **not** cover the updated observation
+or comparison above. The prior approved review state is retained at
+[`review-state-0f04-approved.json`](review-state-0f04-approved.json).
+No new decision has been recorded for this post-merge comparison.
 
-The exact artifacts are under
-[`preservation-comparisons/phase-1c-navigation-refined-final-2026-12-21.observation.json`](../preservation-comparisons/phase-1c-navigation-refined-final-2026-12-21.observation.json),
-[`.json`](../preservation-comparisons/phase-1c-navigation-refined-final-2026-12-21.json) and
-[`.md`](../preservation-comparisons/phase-1c-navigation-refined-final-2026-12-21.md), with
-[`review-state.json`](review-state.json). The change register is
-[`change-register.md`](change-register.md). The decision is recorded; no
-baseline has been promoted.
+The post-merge artifacts are under
+[`preservation-comparisons/phase-1c-navigation-post-main-merge-2026-12-21.observation.json`](../preservation-comparisons/phase-1c-navigation-post-main-merge-2026-12-21.observation.json),
+[`.json`](../preservation-comparisons/phase-1c-navigation-post-main-merge-2026-12-21.json) and
+[`.md`](../preservation-comparisons/phase-1c-navigation-post-main-merge-2026-12-21.md), with
+[`review-state.json`](review-state.json) and
+[`change-register.md`](change-register.md). The previous snapshots remain
+archived under their dated files. **The updated comparison is presented for a
+fresh digest-bound maintainer decision; the baseline has not been promoted and
+the PR has not been merged.**
 
 ## Usability evidence
 
@@ -230,13 +222,13 @@ representative-user research is claimed. No additional manual accessibility
 testing was performed for this approval; the outstanding checks are tracked in
 [issue #173](https://github.com/mgifford/occ/issues/173).
 
-## Review outcome
+## Review status
 
-Mike Gifford accepted the navigation UX, the exact 157-added/1-modified
-comparison and the refined 6.0 kB local script at the digests above. The
-approval is recorded and the PR is returned for final merge review; it is not
-merged and does not promote a new baseline. Merge is currently blocked by the
-updated-main conflict described above; resolving that conflict must not silently
-replace the approved observation. The proposed exploration boundary after this
-PR remains: contextual links, breadcrumbs and page-level contents can be
-audited separately; no next phase is authorised here.
+Mike Gifford previously accepted the navigation UX, the then-current
+157-added/1-modified comparison and the refined 6.0 kB local script. After
+merging current main, that decision no longer matches the active baseline and
+the fresh observation/comparison above. The updated comparison is presented
+for a new digest-bound decision; the PR is not merged and no baseline has been
+promoted by this work. The proposed exploration boundary after this PR remains:
+contextual links, breadcrumbs and page-level contents can be audited
+separately; no next phase is authorised here.

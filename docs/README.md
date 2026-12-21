@@ -9,7 +9,7 @@ Last reviewed: 2026-12-20. This is the routing guide for the documentation in th
 | Agent working notes | [`../AGENTS.md`](../AGENTS.md) | Environment and routing for AI agents (macOS/zsh copy-paste rules, Docker preflight, checkout checks). Read with the authoritative project docs. |
 | Dated handover or session wrap-up | [`handover/`](handover/) | Point-in-time state of a change or session: what changed, verification, outstanding work and **lessons learned**. Never the only home for a durable lesson. |
 | Durable lessons | [`lessons/`](lessons/) | Cross-session lessons, corrections and practices to keep. Canonical index: [lessons/README.md](lessons/README.md). |
-| Content-design baseline and review | [`content-design/`](content-design/) | Phase 0/0.1 baseline, published Phase 1A/1B changes, close-out, and the Phase 1C navigation implementation approved for merge review. Start with [content-design/README.md](content-design/README.md); Phase 1C is not merged and its baseline remains unchanged. |
+| Content-design baseline and review | [`content-design/`](content-design/) | Phase 0/0.1 baseline, published Phase 1A/1B changes, close-out, and the Phase 1C navigation implementation. Its updated comparison is pending a fresh decision after main advanced. Start with [content-design/README.md](content-design/README.md); Phase 1C is not merged. |
 | Point-in-time review or audit | [`reviews/`](reviews/) | Evidence-based assessment with a scope, date and disposition. Do not use this folder as the lessons archive. |
 | Proposed assurance method or manual review plan | [`assurance/`](assurance/) | Design or plan, not evidence that it happened. See [assurance/README.md](assurance/README.md). |
 | Architecture decision | [`adr/`](adr/) | Accepted decision record with status and consequences. Add a new ADR or supersede an old one; do not rewrite history silently. See [adr/README.md](adr/README.md). |
@@ -37,7 +37,7 @@ Put the handover and its lessons entry in the same pull request as the change. D
 - `reviews/` holds **dated reviews and audits**. A review records a disposition about a particular scope; it may produce a lesson, but the durable lesson is filed under `lessons/`.
 - `lessons/` holds **what to do differently next time**, with dates and links to the evidence or handover that prompted it.
 
-At 2026-12-18, `data/assessments.json` contains five proposed assessment plans and no executed OCC assessment result. Do not describe a plan or review as completed assurance.
+At 2026-12-21, `data/assessments.json` contains six proposed assessment plans and one local automated LHR test run. No independent OCC assessment result has been accepted. Do not describe a plan, a local run or a review as completed assurance. See the [software assessment programme](assurance/assessment-programme.md).
 
 ## Architecture decisions
 

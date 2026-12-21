@@ -25,12 +25,12 @@
           "href": "assurance.html"
         },
         {
-          "title": "Software is separate from the capability",
-          "href": "software.html"
-        },
-        {
           "title": "What would a real swap look like?",
           "href": "sandbox.html"
+        },
+        {
+          "title": "Software is separate from the capability",
+          "href": "software.html"
         }
       ],
       "knowledge_results": [
@@ -79,12 +79,12 @@
           "href": "gaps.html"
         },
         {
-          "title": "The same clinical meaning across institutions",
-          "href": "journeys/clinical-meaning.html"
-        },
-        {
           "title": "Apache NiFi",
           "href": "software.html"
+        },
+        {
+          "title": "The same clinical meaning across institutions",
+          "href": "journeys/clinical-meaning.html"
         },
         {
           "title": "What revocation guarantees are possible across disconnected systems, tokens, subscriptions and offline devices?",
@@ -103,16 +103,16 @@
           "href": "architecture.html"
         },
         {
-          "title": "FerroTERM",
-          "href": "software.html"
-        },
-        {
           "title": "OHDSI Usagi",
           "href": "software.html"
         },
         {
-          "title": "Building people-centred digital health systems: Lessons from PaRIS",
-          "href": "research.html"
+          "title": "FerroTERM",
+          "href": "software.html"
+        },
+        {
+          "title": "openEHR Sync Service",
+          "href": "software.html"
         }
       ],
       "expected_destination_in_top_eight": true
@@ -139,12 +139,12 @@
           "href": "sandbox.html"
         },
         {
-          "title": "Software is separate from the capability",
-          "href": "software.html"
-        },
-        {
           "title": "From reference architecture to implementation",
           "href": "who-dpi-h.html"
+        },
+        {
+          "title": "Software is separate from the capability",
+          "href": "software.html"
         },
         {
           "title": "Clinical information before software",
@@ -155,8 +155,8 @@
           "href": "adoption.html"
         },
         {
-          "title": "Start with the patient",
-          "href": "journeys.html"
+          "title": "Requirements with stable identifiers",
+          "href": "requirements.html"
         }
       ],
       "knowledge_results": [
@@ -221,12 +221,12 @@
           "href": "software.html"
         },
         {
-          "title": "How do clinical templates evolve during migration?",
-          "href": "gaps.html"
-        },
-        {
           "title": "FLATEHR",
           "href": "software.html"
+        },
+        {
+          "title": "How do clinical templates evolve during migration?",
+          "href": "gaps.html"
         },
         {
           "title": "Frequency and Types of Patient-Reported Errors in Electronic Health Record Ambulatory Care Notes",
@@ -292,12 +292,12 @@
           "href": "organizations.html"
         },
         {
-          "title": "Open standards are necessary but do not independently eliminate vendor dependency. Independent implementations, tested exports, documented interfaces and operational evidence are needed for institutions to replace suppliers.",
-          "href": "architecture.html"
-        },
-        {
           "title": "Open Data Contract Standard (ODCS)",
           "href": "software.html"
+        },
+        {
+          "title": "Open standards are necessary but do not independently eliminate vendor dependency. Independent implementations, tested exports, documented interfaces and operational evidence are needed for institutions to replace suppliers.",
+          "href": "architecture.html"
         },
         {
           "title": "CARE (Open Healthcare Network)",
@@ -344,6 +344,10 @@
           "href": "adoption.html"
         },
         {
+          "title": "OpenSPP",
+          "href": "software.html"
+        },
+        {
           "title": "Accessibility of telehealth services",
           "href": "assurance.html"
         },
@@ -354,10 +358,6 @@
         {
           "title": "OpenID Connect Core 1.0",
           "href": "assurance.html"
-        },
-        {
-          "title": "OpenSPP",
-          "href": "software.html"
         },
         {
           "title": "openEHR Bootcamp",
@@ -689,12 +689,12 @@
           "href": "who-dpi-h.html"
         },
         {
-          "title": "Frequency and Types of Patient-Reported Errors in Electronic Health Record Ambulatory Care Notes",
-          "href": "assurance.html"
-        },
-        {
           "title": "Archie",
           "href": "software.html"
+        },
+        {
+          "title": "Frequency and Types of Patient-Reported Errors in Electronic Health Record Ambulatory Care Notes",
+          "href": "assurance.html"
         },
         {
           "title": "How can verification of a vaccination credential be separated from retrieval of a clinical summary or the longitudinal record?",
@@ -878,36 +878,36 @@
       "knowledge_result_count": 20,
       "page_results": [
         {
-          "title": "Modernize one useful service at a time.",
-          "href": "adoption.html"
-        },
-        {
           "title": "Clinical information before software",
           "href": "architecture.html"
         },
         {
-          "title": "Choose capabilities, not products",
-          "href": "building-blocks.html"
-        },
-        {
-          "title": "Software is separate from the capability",
-          "href": "software.html"
+          "title": "Modernize one useful service at a time.",
+          "href": "adoption.html"
         },
         {
           "title": "Where investment could make a difference",
           "href": "gaps.html"
         },
         {
-          "title": "Research programme",
-          "href": "research.html"
+          "title": "Software is separate from the capability",
+          "href": "software.html"
+        },
+        {
+          "title": "Requirements with stable identifiers",
+          "href": "requirements.html"
         },
         {
           "title": "From reference architecture to implementation",
           "href": "who-dpi-h.html"
         },
         {
-          "title": "Requirements with stable identifiers",
-          "href": "requirements.html"
+          "title": "Choose capabilities, not products",
+          "href": "building-blocks.html"
+        },
+        {
+          "title": "Research programme",
+          "href": "research.html"
         }
       ],
       "knowledge_results": [
@@ -916,12 +916,12 @@
           "href": "gaps.html"
         },
         {
-          "title": "Terminology access and portability",
-          "href": "gaps.html"
-        },
-        {
           "title": "Open Data Contract Standard (ODCS)",
           "href": "software.html"
+        },
+        {
+          "title": "Terminology access and portability",
+          "href": "gaps.html"
         },
         {
           "title": "AI in clinical work is optional and governed: it needs clinical validation, human oversight, model and version traceability, data-quality checks, post-deployment monitoring, incident reporting and a withdrawal path. Clinical access is not authorization for model training, secondary research or commercial analytics.",
@@ -940,11 +940,11 @@
           "href": "software.html"
         },
         {
-          "title": "openEHR on SQL",
+          "title": "Data Contract CLI",
           "href": "software.html"
         },
         {
-          "title": "Data Contract CLI",
+          "title": "openEHR on SQL",
           "href": "software.html"
         },
         {
@@ -952,16 +952,16 @@
           "href": "research.html"
         },
         {
-          "title": "How many genuinely independent suppliers, maintainers, release paths and dependencies support a capability?",
-          "href": "research.html"
+          "title": "Debezium",
+          "href": "software.html"
         },
         {
           "title": "Open-source software, governance and institutional independence",
           "href": "research.html"
         },
         {
-          "title": "Debezium",
-          "href": "software.html"
+          "title": "How many genuinely independent suppliers, maintainers, release paths and dependencies support a capability?",
+          "href": "research.html"
         },
         {
           "title": "OpiCalc HMS",
@@ -1017,12 +1017,12 @@
           "href": "adoption.html"
         },
         {
-          "title": "Software is separate from the capability",
-          "href": "software.html"
-        },
-        {
           "title": "Two views of one concept",
           "href": "compare.html"
+        },
+        {
+          "title": "Software is separate from the capability",
+          "href": "software.html"
         },
         {
           "title": "Better connected care. More choice for everyone.",
@@ -1115,8 +1115,8 @@
           "href": "software.html"
         },
         {
-          "title": "Lifelong health record",
-          "href": "building-blocks.html"
+          "title": "OpenHIM",
+          "href": "software.html"
         }
       ],
       "expected_destination_in_top_eight": true
