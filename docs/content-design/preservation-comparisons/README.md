@@ -81,18 +81,20 @@ disappear when the active baseline is promoted.
   It applies to the CaboLabs comparison, not the current HAPI baseline.
 - [`phase-1c-navigation-hapi-review-2026-12-21.md`](phase-1c-navigation-hapi-review-2026-12-21.md)
   and [`phase-1c-navigation-hapi-review-2026-12-21.json`](phase-1c-navigation-hapi-review-2026-12-21.json):
-  the current comparison after merging main through `0af9981d` (PR #175)
+  the approved comparison after merging main through `0af9981d` (PR #175)
   against the HAPI FHIR exchange baseline; **157 added anchors, two modified
   linked resources** (`assets/site.css` and `pagefind/pagefind-entry.json`), no
   removed or relocated content. Its exact
   [observation](phase-1c-navigation-hapi-review-2026-12-21.observation.json)
-  is archived. No decision is recorded for this comparison.
+  is archived. The fresh decision is active in
+  [`preservation-review-decisions.json`](../preservation-review-decisions.json)
+  as `phase-1c-navigation-hapi-final-2026-12-21`; the baseline is not promoted.
 
 Those decisions apply only to their archived observations. Mike Gifford
 approved the final close-out comparison on 2026-12-20 and the explicit
 `occ-preservation-2026-12-20-main-168` baseline was promoted; the previous
 `occ-preservation-2026-12-20-main-166` baseline remains archived.
-The pre-merge, CaboLabs Phase 1C decisions and main's earlier baseline
-decisions apply only to their archived observations and do not cover the
-current HAPI comparison. That comparison needs a fresh digest-bound decision;
-no baseline was promoted by this work.
+The pre-merge and CaboLabs Phase 1C decisions and main's earlier baseline
+decisions apply only to their archived observations. The current HAPI
+comparison has its own fresh digest-bound decision; no baseline was promoted by
+this work.

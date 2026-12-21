@@ -13,6 +13,25 @@
       "justification": "The Pagefind 1.4.0 index was rebuilt after the reviewed HAPI FHIR exchange result changes and after restoring the existing HL7 consent heading anchor. This modifies only the generated pagefind/pagefind-entry.json linked resource; the source HTML is already in the reviewed, promoted HAPI exchange baseline and no page or anchor was removed.",
       "observation_sha256": "4c02289b6f46972713e044e2d94fdca1b955043ca7f8819c011a1b02e9903589",
       "comparison_sha256": "7c53656bc9aea5b8f24dddf9bfdc050ad55baa539b99d98e09e3f13ea28eabe5"
+    },
+    {
+      "id": "phase-1c-navigation-hapi-final-2026-12-21",
+      "decision": "accepted",
+      "baseline_id": "occ-preservation-2026-12-21-hapi-fhir-exchange",
+      "approved_by": "Mike Gifford",
+      "approved_on": "2026-12-21",
+      "reviewed_commit": "ad9d81e490cc503e281602e387bc6e1741057488",
+      "justification": "Maintainer Mike Gifford selected \"Approve the updated HAPI comparison\" in the 2026-12-21 review session. This fresh decision covers the Phase 1C navigation and preservation comparison after main was merged through 0af9981d against baseline occ-preservation-2026-12-21-hapi-fhir-exchange: 157 additive anchors, two modified linked resources (assets/site.css and the regenerated pagefind/pagefind-entry.json, 30 pages indexed), and no removed or relocated content. It supersedes the earlier approvals limited to earlier baselines. The decision does not promote a baseline or begin Phase 1D.",
+      "evidence": [
+        "https://github.com/mgifford/occ/pull/171",
+        "docs/content-design/phase-1c-navigation/README.md",
+        "docs/content-design/phase-1c-navigation/change-register.md",
+        "docs/content-design/phase-1c-navigation/review-state.json",
+        "docs/content-design/preservation-comparisons/phase-1c-navigation-hapi-review-2026-12-21.json",
+        "docs/content-design/preservation-comparisons/phase-1c-navigation-hapi-review-2026-12-21.observation.json"
+      ],
+      "observation_sha256": "bb9fbd19ae5900c28a4e7e1690a6f756a96d32961ca30ac167950b0ccd7db0f9",
+      "comparison_sha256": "91fb680bc80fb16ef4bc0e8e9fd440ba4141a47dcaf9662216eebeea0615c2d6"
     }
   ]
 }

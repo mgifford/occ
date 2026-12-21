@@ -1,14 +1,15 @@
 # Phase 1C navigation change register
 
-Date: 2026-12-21. Status: **updated comparison prepared for fresh maintainer
-review after merging HAPI FHIR main; prior approvals cover earlier baselines**.
+Date: 2026-12-21. Status: **approved by Mike Gifford on 2026-12-21 for merge
+review after merging HAPI FHIR main; not merged and no baseline promotion by
+this work**.
 
 ## Review state
 
 - Active baseline after merging main: `occ-preservation-2026-12-21-hapi-fhir-exchange`
 - Post-merge review-candidate observation: `bb9fbd19ae5900c28a4e7e1690a6f756a96d32961ca30ac167950b0ccd7db0f9`
 - Post-merge review-candidate comparison: `91fb680bc80fb16ef4bc0e8e9fd440ba4141a47dcaf9662216eebeea0615c2d6`
-- Summary: **157 added, 2 modified, 0 removed, 0 relocated; 2 require review**
+- Summary: **157 added, 2 modified, 0 removed, 0 relocated; both review items accepted**
 - Immutable observation/comparison:
   [`phase-1c-navigation-hapi-review-2026-12-21.observation.json`](../preservation-comparisons/phase-1c-navigation-hapi-review-2026-12-21.observation.json),
   [`.json`](../preservation-comparisons/phase-1c-navigation-hapi-review-2026-12-21.json) and
@@ -35,21 +36,22 @@ review after merging HAPI FHIR main; prior approvals cover earlier baselines**.
   was never approved.
 - Decision file: the active
   [`preservation-review-decisions.json`](../preservation-review-decisions.json)
-  contains main's `hapi-fhir-exchange-pagefind-2026-12-21` decision, accepted
-  against a different observation. No decision matches this observation and
-  comparison; the earlier decisions are archived separately. The baseline was
-  not promoted by this work.
+  contains the fresh accepted decision `phase-1c-navigation-hapi-final-2026-12-21`,
+  bound to the exact observation and comparison above, in addition to main's
+  `hapi-fhir-exchange-pagefind-2026-12-21` decision. The earlier decisions are
+  archived separately. The baseline was not promoted by this work.
 
 ## Intentional changes
 
 | ID | Change | Evidence | Explanation | Needs review? |
 | --- | --- | --- | --- | --- |
 | N-01 | 157 added anchor targets | 31 sitemap pages × 5 (`primary-navigation` and four `nav-group-*` ids), plus one `nav-related-page-note` each on `requirements.html` and `compare.html` | Stable IDs make every `aria-controls`/`aria-describedby` reference valid and unique within its page. These are additions inside the shared header, not replacements for existing content anchors. | Additions only; no decision required by the current gate |
-| N-02 | `assets/site.css` modified | linked-resource hash | New scoped navigation rules, disclosure styling, 1199 px mobile breakpoint, compact header spacing, the shared `.nav-controls` row, related-page emphasis and wrapping for enlarged text. It preserves the earlier `.steps` direct-child rule and reflow guard. | **Yes — requires a fresh decision against the HAPI baseline** |
+| N-02 | `assets/site.css` modified | linked-resource hash | New scoped navigation rules, disclosure styling, 1199 px mobile breakpoint, compact header spacing, the shared `.nav-controls` row, related-page emphasis and wrapping for enlarged text. It preserves the earlier `.steps` direct-child rule and reflow guard. | **Yes — accepted by Mike Gifford, 2026-12-21, for the HAPI-baseline comparison** |
 | N-03 | Shared navigation markup in all generated pages | generated HTML; `tools/build.py` `NAVIGATION`, `navigation_html()` | Replaces flat list with nested disclosure groups, one direct Get started link, one persistent Search link, a `.nav-controls` wrapper before `.nav-list`, page/section/related context data, current-section class and current-page state. Navigation is outside `<main>`; no prose, page URL, canonical metadata or main page link changed. | Covered by review of the navigation contract and the one CSS entry |
 | N-04 | `assets/navigation.js` added and refined | source review + `tests/navigation_test.mjs` | Local progressive-enhancement script. It preserves focus only where a breakpoint or close would hide it, keeps unrelated Search/theme focus, and describes related-page context. No dependency, no tracking, no client-generated destination set. Without JS or on script failure all links are visible in the fallback markup. | Reviewed in source and browser tests |
 | N-05 | `pagefind/source-manifest.json` regenerated | generated artifact | Index source hashes follow the generated HTML; page search content/URLs/ranking did not change because the shared header is outside indexed main content. | Generated only |
 | N-06 | Navigation labels, Search order and context relationships | `NAVIGATION` in `tools/build.py`; [`terminology-review.md`](terminology-review.md); [`navigation-map.md`](navigation-map.md) | Accepted plain-language labels and rejected over-broad wording; Search is now before the list in DOM/visual/Tab order; requirements and compare gain explicit parents without new primary links. No URL, page title, anchor or technical acronym changed. | Reviewed by page-level navigation tests |
+| N-07 | `pagefind/pagefind-entry.json` modified | linked-resource hash; Pagefind 1.4.0 rebuild | The index-entry language hash was regenerated after the HAPI main merge and navigation markup rebuild; the page count remains 30. | **Yes — accepted by Mike Gifford, 2026-12-21, for the HAPI-baseline comparison** |
 
 The observation intentionally does not hash inline or external script content;
 the new `assets/navigation.js` source is reviewed and exercised by the browser
@@ -61,7 +63,7 @@ result URL was removed. No content was moved. The home H1
 **Better connected care. More choice for everyone.** and the primary action to
 `adoption.html#adoption-entry` remain unchanged.
 
-## Comparison boundary and decision required
+## Comparison boundary and recorded decision
 
 The baseline is now the HAPI FHIR exchange baseline from main. The comparison
 adds the same five per-page control IDs and two related page-note IDs, and
@@ -69,10 +71,11 @@ modifies the same stylesheet plus the regenerated
 `pagefind/pagefind-entry.json` (30 indexed pages). I did not alter the
 comparison algorithm or the review gate.
 
-Mike Gifford reviewed the pre-merge digests at commit `0f04c7e5` and later
-approved the CaboLabs-baseline comparison. Those decisions do not clear the
-review gate for the HAPI-baseline observation/comparison; a fresh decision is
-required. This PR is not merged and no baseline has been promoted by this work.
+Mike Gifford reviewed the pre-merge digests at commit `0f04c7e5`, later
+approved the CaboLabs-baseline comparison, and approved this HAPI-baseline
+comparison as `phase-1c-navigation-hapi-final-2026-12-21`. The fresh decision
+clears the review gate for both accepted items. This PR is not merged and no
+baseline has been promoted by this work.
 
 ## Navigation contract
 

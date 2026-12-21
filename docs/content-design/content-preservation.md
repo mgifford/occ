@@ -56,7 +56,7 @@ same generated content produces the same observation digest.
 After the approved Phase 1A/1B close-out promotion, the active baseline and
 observation matched again. After the 2026-12-21 assessment-programme, CaboLabs
 LHR results and HAPI FHIR exchange baseline promotions, the Phase 1C navigation
-was merged with current main and its comparison awaits a fresh decision. It
+was merged with current main and its comparison was approved for merge review. It
 differs by 157 new navigation anchors (including two related-page descriptions)
 and two modified linked resources: `assets/site.css` and
 `pagefind/pagefind-entry.json`.
@@ -179,25 +179,26 @@ The post-merge observation is
 `bb9fbd19ae5900c28a4e7e1690a6f756a96d32961ca30ac167950b0ccd7db0f9`
 with comparison
 `91fb680bc80fb16ef4bc0e8e9fd440ba4141a47dcaf9662216eebeea0615c2d6`
-(157 added anchors, 2 modified linked resources, 0 removed, 0 relocated; 2
-require review). The immutable
+(157 added anchors, 2 modified linked resources, 0 removed, 0 relocated; both
+review items accepted). The immutable
 [HAPI-baseline snapshot](preservation-comparisons/phase-1c-navigation-hapi-review-2026-12-21.json)
 and its [observation](preservation-comparisons/phase-1c-navigation-hapi-review-2026-12-21.observation.json)
 are archived. The [approved CaboLabs snapshot](preservation-comparisons/phase-1c-navigation-cabolabs-review-2026-12-21.json)
 and earlier attempts remain archived. The two modified resources are
 `assets/site.css` and the regenerated `pagefind/pagefind-entry.json`.
 
-Mike Gifford accepted the pre-merge comparison at commit `0f04c7e5` and then
-approved the CaboLabs post-merge comparison; both historic decisions are
+Mike Gifford accepted the pre-merge comparison at commit `0f04c7e5`, then
+approved the CaboLabs post-merge comparison, and then approved this
+HAPI-baseline comparison as `phase-1c-navigation-hapi-final-2026-12-21` in the
+active [`preservation-review-decisions.json`](preservation-review-decisions.json).
+The earlier decisions are
 archived at
 [`preservation-comparisons/phase-1c-navigation-0f04c7e5.decisions.json`](preservation-comparisons/phase-1c-navigation-0f04c7e5.decisions.json)
 and
 [`preservation-comparisons/phase-1c-navigation-cabolabs-final-2026-12-21.decisions.json`](preservation-comparisons/phase-1c-navigation-cabolabs-final-2026-12-21.decisions.json).
 Each is bound to its earlier baseline and does not match this HAPI observation
-or comparison. The active decisions file contains main's
-`hapi-fhir-exchange-pagefind-2026-12-21` decision for a different observation.
-A fresh digest-bound decision is required. The baseline has not been promoted
-by this work. See the
+or comparison. The fresh decision above is bound to this exact comparison. The
+baseline has not been promoted by this work. See the
 [navigation change register](phase-1c-navigation/change-register.md).
 
 
@@ -224,7 +225,8 @@ The approved Phase 1A/1B decision is archived after promotion. The pre-merge
 Phase 1C decision is archived at
 `preservation-comparisons/phase-1c-navigation-0f04c7e5.decisions.json`. The
 active decisions file contains main's `hapi-fhir-exchange-pagefind-2026-12-21`
-decision for a different observation. The earlier CaboLabs Phase 1C decision
+decision and the fresh `phase-1c-navigation-hapi-final-2026-12-21` decision
+that matches the HAPI comparison above. The earlier CaboLabs Phase 1C decision
 is archived at
 `preservation-comparisons/phase-1c-navigation-cabolabs-final-2026-12-21.decisions.json`.
 No decision is bound to the archived PR #168 snapshot itself; the Phase 1A/1B

@@ -1,7 +1,7 @@
 {
   "schema_version": "1.2",
   "phase": "1C-navigation",
-  "status": "pending-fresh-maintainer-review",
+  "status": "approved-for-merge-review",
   "baseline_id": "occ-preservation-2026-12-21-hapi-fhir-exchange",
   "baseline_observation_sha256": "6c15307832bcc4bfc65589631c853cfa21ae2bda44ba58497be57cdc3f5cec13",
   "observation_sha256": "bb9fbd19ae5900c28a4e7e1690a6f756a96d32961ca30ac167950b0ccd7db0f9",
@@ -21,7 +21,7 @@
     "comparison_snapshot": "preservation-comparisons/phase-1c-navigation-2026-12-21.json",
     "status": "superseded-initial-draft"
   },
-  "review_decision_recorded": false,
+  "review_decision_recorded": true,
   "baseline_promoted": false,
   "candidate_commit": "b05d262effe819eca8c5c14e09a9f5407adc0a55",
   "candidate_commit_role": "Implementation/evidence commit; after merging main the approval must be reviewed again against the new baseline.",
@@ -87,13 +87,10 @@
     "decision_archive": "preservation-comparisons/phase-1c-navigation-cabolabs-final-2026-12-21.decisions.json",
     "status": "historical-only; bound to the CaboLabs baseline before the HAPI FHIR main update"
   },
-  "approval_scope_note": "The prior approvals are historical for earlier baselines. The HAPI-baseline comparison awaits a fresh digest-bound decision. No baseline was promoted by this work.",
-  "ci_at_candidate_head": {
-    "head": "d93b087b9c28eab3e9ef813ab040947500e39195",
-    "pull_request_accessibility_tests": "success",
-    "pull_request_deploy_worker": "success",
-    "push_mcp_smoke_test": "failure at expected pending-decision preservation gate",
-    "pull_request_mcp_smoke_test": "failure at expected pending-decision preservation gate",
-    "evidence_tests": "314 total, 313 passed, 1 expected pending-review failure"
-  }
+  "approval_scope_note": "Approved for merge review after merging HAPI FHIR main; the active baseline was not promoted and the PR was not merged.",
+  "review_decision_id": "phase-1c-navigation-hapi-final-2026-12-21",
+  "approved_by": "Mike Gifford",
+  "approved_on": "2026-12-21",
+  "approved_commit": "ad9d81e490cc503e281602e387bc6e1741057488",
+  "review_decision_file": "preservation-review-decisions.json"
 }
