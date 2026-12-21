@@ -57,11 +57,12 @@ class AssessmentProgrammeTests(unittest.TestCase):
         self.assertEqual(by_software['ehrbase']['result'], 'pass')
         self.assertEqual(by_software['cabolabs-ehrserver']['result'], 'partial')
         self.assertEqual(by_software['hapi-fhir']['result'], 'pass')
+        self.assertEqual(by_software['ferroehr']['result'], 'pass')
         for software_id in ('snowstorm', 'opencr', 'x-road'):
             self.assertEqual(by_software[software_id]['result'], 'not-tested')
             self.assertEqual(by_software[software_id]['assessment_type'], 'proposed-test')
         for a in (by_software['ehrbase'], by_software['cabolabs-ehrserver'],
-                  by_software['hapi-fhir']):
+                  by_software['hapi-fhir'], by_software['ferroehr']):
             self.assertEqual(a['assessment_type'], 'api-test')
             self.assertEqual(a['evidence_type'], 'automated-test')
             self.assertEqual(a['assessor_independence'], 'none')
@@ -83,9 +84,10 @@ class AssessmentProgrammeTests(unittest.TestCase):
             self.assertTrue(set(a['requirement_ids']) <= requirement_ids, a['id'])
             self.assertTrue(a['acceptance_criteria'], a['id'])
 
-    def test_lhr_pair_uses_the_same_protocol(self):
+    def test_lhr_records_use_the_same_protocol(self):
         lhr = [a for a in self.assessments if a.get('kit_id') == 'occ-lhr-r001']
-        self.assertEqual({a['software_id'] for a in lhr}, {'ehrbase', 'cabolabs-ehrserver'})
+        self.assertEqual({a['software_id'] for a in lhr},
+                         {'ehrbase', 'cabolabs-ehrserver', 'ferroehr'})
         for a in lhr:
             self.assertEqual(a['block_id'], 'lhr')
             self.assertEqual(a['requirement_ids'], ['OCC-LHR-R001'])
@@ -112,7 +114,7 @@ class AssessmentProgrammeTests(unittest.TestCase):
         self.assertEqual(cabolabs['status'], 'completed-with-findings')
         self.assertEqual([c['id'] for c in cabolabs['checks'] if c['result'] == 'fail'],
                          ['corrected_version_retrievable'])
-        self.assertIn('three local automated API-test results',
+        self.assertIn('four local automated API-test results',
                       load('data/assessments.json')['note'])
 
 

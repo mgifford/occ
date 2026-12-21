@@ -92,7 +92,7 @@ JSON:
 - [Terminology demonstrator plan](demo/terminology/README.md): Planned synthetic fixtures; no test executed.
 - [DPG registry status](docs/software/dpg-status.md): Which catalogue projects matched the public DPG registry, and the limits of the match.
 - [Software catalogue redesign](docs/software/catalogue-redesign.md): Reusable Community Health and capability components with before/after evidence.
-- [Assessment programme](docs/assurance/assessment-programme.md): Neutral assessment routes for all software, with three local automated API-test results and three remaining proposed tests.
+- [Assessment programme](docs/assurance/assessment-programme.md): Neutral assessment routes for all software, with four local automated API-test results and three remaining proposed tests.
 - [Assessment starter review](docs/reviews/assessment-starter-review.md): Readiness, gaps and acceptance evidence for the first five proposed tests.
 - [Documentation map](docs/README.md): where handovers, durable lessons, reviews, assurance plans, ADRs and implementation plans belong.
 - [Lessons learned](docs/lessons/2026-12.md): December 2026 retrospective, practices to keep and FOSDEM review lessons; [lessons index](docs/lessons/README.md).

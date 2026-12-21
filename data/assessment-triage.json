@@ -102,8 +102,8 @@
     {
       "software_id": "ferroehr",
       "track": "requirement-test",
-      "queue": "queued",
-      "note": "openEHR clinical data repository; run the shared LHR requirement kit and keep upstream self-test evidence separate."
+      "queue": "first-wave",
+      "note": "LHR peer: run the shared OCC-LHR-R001 kit with the FerroEHR fixture; local automated pass recorded."
     },
     {
       "software_id": "fhir-bridge",

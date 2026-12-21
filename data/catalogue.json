@@ -2,7 +2,7 @@
   "schema_version": "1.0.0",
   "status": "draft",
   "reviewed": "2026-12-04",
-  "evidence_note": "Assessment records: 2 pass, 1 partial, 3 not tested. Recorded pass and partial results are local automated API tests, not independent verification. External specifications and assessments are referenced, not reproduced.",
+  "evidence_note": "Assessment records: 3 pass, 1 partial, 3 not tested. Recorded pass and partial results are local automated API tests, not independent verification. External specifications and assessments are referenced, not reproduced.",
   "foundation": {
     "clinical_information": {
       "standard": "openEHR",
@@ -28,7 +28,7 @@
     "govstack_blocks": 14,
     "who_components": 12,
     "software": 82,
-    "assessments": 6,
+    "assessments": 7,
     "requirements": 67,
     "research": 14
   },
@@ -3881,6 +3881,48 @@
         "An out-of-purpose request is rejected with an auditable reason.",
         "No clinical payload or credential is exposed in the audit record."
       ]
+    },
+    {
+      "id": "extended-ferroehr-lhr",
+      "software_id": "ferroehr",
+      "software_version": "5.7.0",
+      "block_id": "lhr",
+      "specification": {
+        "name": "openEHR Reference Model",
+        "version": "1.1.0",
+        "url": "https://specifications.openehr.org/releases/RM/latest/"
+      },
+      "evidence_type": "automated-test",
+      "assessment_type": "api-test",
+      "assessor": "OCC LHR assessment kit (automated local run)",
+      "assessment_date": "2026-12-21",
+      "requirements": [],
+      "requirement_ids": [
+        "OCC-LHR-R001"
+      ],
+      "test_method": "Run the shared OCC-LHR-R001 synthetic composition kit with the FerroEHR fixture against a clean repository: store, read back, check version/provenance/audit, correct, and retrieve both versions.",
+      "result": "pass",
+      "artifacts": [
+        "demo/lhr-assessment/evidence/ferroehr-run.json",
+        "demo/lhr-assessment/protocol.json",
+        "demo/lhr-assessment/fixtures/composition-v1.ferroehr.flat.json",
+        "tools/lhr_assessment.py"
+      ],
+      "limitations": [
+        "Local automated API test only; no independent assessor or external reproduction.",
+        "Scoped to OCC-LHR-R001 and one synthetic composition on FerroEHR 5.7.0; not clinical safety, security, accessibility, production readiness or product-wide conformance.",
+        "FerroEHR is source-available under BUSL-1.1, not unrestricted open source. The local quickstart allowed an evaluation deployment only.",
+        "The fixture omits the shared blood_pressure/time FLAT key because FerroEHR 5.7.0 generates no such WebTemplate node; it derives history_origin from context/start_time. All other fixture values are unchanged.",
+        "The run used the local-index posture; the quickstart identity services were present but not used for this check."
+      ],
+      "source_report_url": null,
+      "assessor_independence": "none",
+      "acceptance_criteria": [
+        "The stored composition can be read back with the same content.",
+        "Version and provenance are present and retrievable.",
+        "A correction creates a new version while the prior version remains retrievable."
+      ],
+      "kit_id": "occ-lhr-r001"
     }
   ],
   "assessment_triage": {
@@ -3987,8 +4029,8 @@
       {
         "software_id": "ferroehr",
         "track": "requirement-test",
-        "queue": "queued",
-        "note": "openEHR clinical data repository; run the shared LHR requirement kit and keep upstream self-test evidence separate."
+        "queue": "first-wave",
+        "note": "LHR peer: run the shared OCC-LHR-R001 kit with the FerroEHR fixture; local automated pass recorded."
       },
       {
         "software_id": "fhir-bridge",

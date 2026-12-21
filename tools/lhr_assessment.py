@@ -75,7 +75,9 @@ class Ehrbase:
     """The small part of the EHRbase openEHR REST API this kit needs."""
 
     def __init__(self, url, auth):
-        self.base = url.rstrip('/') + '/ehrbase/rest/openehr/v1'
+        base = url.rstrip('/')
+        self.base = (base if base.endswith('/rest/openehr/v1')
+                     else base + '/ehrbase/rest/openehr/v1')
         self.auth = auth
 
     def post(self, path, data, ctype='application/json', headers=None, accept='application/json'):
@@ -111,6 +113,10 @@ def ehr_status():
         '_type': 'EHR_STATUS',
         'archetype_node_id': 'openEHR-EHR-EHR_STATUS.generic.v1',
         'name': {'_type': 'DV_TEXT', 'value': 'EHR Status'},
+        'archetype_details': {
+            'archetype_id': {'value': 'openEHR-EHR-EHR_STATUS.generic.v1'},
+            'rm_version': '1.1.0',
+        },
         'subject': {'_type': 'PARTY_SELF'},
         'is_queryable': True,
         'is_modifiable': True,
@@ -239,18 +245,24 @@ def _finish(report, out):
 
 
 def execute(ehrbase=DEFAULT_EHRBASE, auth=DEFAULT_AUTH, software_version='2.39.0',
-            wait=120, out=None, software_name='EHRbase'):
+            wait=120, out=None, software_name='EHRbase', flat_media=FLAT_MEDIA,
+            adapter='ehrbase'):
     """Run the bounded LHR kit and return its report.
 
     The report is a test-run artifact, not an accepted OCC assessment result.
     """
     protocol = load_kit()
     template_path = ROOT / protocol['template']['path']
-    fixture_path = ROOT / protocol['initial_fixture']['path']
+    if adapter == 'ferroehr':
+        fixture_spec = protocol['ferroehr']['initial_fixture']
+    else:
+        fixture_spec = protocol['initial_fixture']
+    fixture_path = ROOT / fixture_spec['path']
     flat_fixture = json.loads(fixture_path.read_text(encoding='utf-8'))
     report = {
         'schema_version': '1.0',
         'kit_id': protocol['kit_id'],
+        'adapter': adapter,
         'report_type': 'assessment-kit-run',
         'status': 'running',
         'requirement_ids': protocol['requirement_ids'],
@@ -261,7 +273,7 @@ def execute(ehrbase=DEFAULT_EHRBASE, auth=DEFAULT_AUTH, software_version='2.39.0
         },
         'fixture': {
             'protocol': 'demo/lhr-assessment/protocol.json',
-            'initial_fixture': protocol['initial_fixture']['path'],
+            'initial_fixture': fixture_spec['path'],
             'initial_fixture_sha256': _sha256(fixture_path),
             'template': protocol['template']['path'],
             'template_sha256': _sha256(template_path),
@@ -276,8 +288,8 @@ def execute(ehrbase=DEFAULT_EHRBASE, auth=DEFAULT_AUTH, software_version='2.39.0
         ],
     }
 
-    _add_check(report, 'fixture_sha256', report['fixture']['initial_fixture_sha256'] == protocol['initial_fixture']['sha256'],
-               protocol['initial_fixture']['sha256'], report['fixture']['initial_fixture_sha256'])
+    _add_check(report, 'fixture_sha256', report['fixture']['initial_fixture_sha256'] == fixture_spec['sha256'],
+               fixture_spec['sha256'], report['fixture']['initial_fixture_sha256'])
     _add_check(report, 'template_sha256', report['fixture']['template_sha256'] == protocol['template']['sha256'],
                protocol['template']['sha256'], report['fixture']['template_sha256'])
     if any(c['result'] == 'fail' for c in report['checks']):
@@ -301,6 +313,10 @@ def execute(ehrbase=DEFAULT_EHRBASE, auth=DEFAULT_AUTH, software_version='2.39.0
     status, body, headers = client.post('/ehr', ehr_status(), headers={'Prefer': 'return=representation'})
     ehr = _json(body)
     ehr_id = (ehr.get('ehr_id') or {}).get('value') if isinstance(ehr, dict) else None
+    if not ehr_id:
+        location = _header(headers, 'Location')
+        if location:
+            ehr_id = location.rstrip('/').split('/')[-1]
     report['ehr_id'] = ehr_id
     _add_check(report, 'ehr_create', 200 <= status < 300 and bool(ehr_id), '2xx with ehr_id',
                {'status': status, 'ehr_id': ehr_id}, body.decode(errors='replace')[:300])
@@ -308,8 +324,9 @@ def execute(ehrbase=DEFAULT_EHRBASE, auth=DEFAULT_AUTH, software_version='2.39.0
         return _finish(report, out)
 
     status, body, headers = client.post(
-        f'/ehr/{ehr_id}/composition?templateId={template_id}', flat_fixture, FLAT_MEDIA,
-        headers={'Prefer': 'return=representation'}, accept=FLAT_MEDIA)
+        f'/ehr/{ehr_id}/composition?templateId={template_id}', flat_fixture, flat_media,
+        headers={'Prefer': 'return=representation', 'openehr-template-id': template_id},
+        accept=flat_media)
     v1_uid = composition_uid(body, headers)
     report['version_1_uid'] = v1_uid
     _add_check(report, 'composition_create', 200 <= status < 300 and bool(v1_uid),
@@ -417,6 +434,9 @@ def dry_run(out=None):
         'requirement_ids': protocol['requirement_ids'],
         'fixture_checks': {
             'initial_fixture_sha256_matches': _sha256(fixture_path) == protocol['initial_fixture']['sha256'],
+            'ferroehr_fixture_sha256_matches': _sha256(
+                ROOT / protocol['ferroehr']['initial_fixture']['path'])
+                == protocol['ferroehr']['initial_fixture']['sha256'],
             'template_sha256_matches': _sha256(template_path) == protocol['template']['sha256'],
             'fixture': protocol['initial_fixture']['path'],
             'template': protocol['template']['path'],
@@ -441,16 +461,29 @@ def dry_run(out=None):
 
 def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--adapter', choices=['ehrbase', 'ferroehr'], default='ehrbase')
     parser.add_argument('--ehrbase', default=DEFAULT_EHRBASE)
     parser.add_argument('--auth', default=DEFAULT_AUTH)
-    parser.add_argument('--software-version', default='2.39.0')
-    parser.add_argument('--software-name', default='EHRbase')
+    parser.add_argument('--software-version', default=None)
+    parser.add_argument('--software-name', default=None)
+    parser.add_argument('--flat-media', default=None)
     parser.add_argument('--wait', type=int, default=120)
     parser.add_argument('--out', default=None)
     parser.add_argument('--dry-run', action='store_true')
     args = parser.parse_args(argv)
+    protocol = load_kit()
+    if args.adapter == 'ferroehr':
+        adapter = protocol['ferroehr']
+        flat_media = args.flat_media or adapter['flat_media']
+        software_name = args.software_name or adapter['software_name']
+        software_version = args.software_version or adapter['software_version']
+    else:
+        flat_media = args.flat_media or FLAT_MEDIA
+        software_name = args.software_name or 'EHRbase'
+        software_version = args.software_version or '2.39.0'
     report = dry_run(args.out) if args.dry_run else execute(
-        args.ehrbase, args.auth, args.software_version, args.wait, args.out, args.software_name)
+        args.ehrbase, args.auth, software_version, args.wait, args.out, software_name,
+        flat_media, args.adapter)
     print(json.dumps({
         'kit_id': report['kit_id'],
         'status': report['status'],
