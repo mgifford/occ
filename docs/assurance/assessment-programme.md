@@ -1,13 +1,13 @@
 # Software assessment programme
 
-Status: programme and triage drafted 2026-12-21; two local automated LHR API-test results are recorded
-(EHRbase pass, CaboLabs partial). No independent verification has been completed. This page describes
+Status: programme and triage drafted 2026-12-21; three local automated API-test results are recorded
+(EHRbase pass, CaboLabs partial, HAPI FHIR pass). No independent verification has been completed. This page describes
 the method; it is not a certification scheme or a claim that every project has been evaluated.
 
 ## The problem this fixes
 
 At 2026-12-21 the catalogue has 82 software records. Six assessment records cover the first wave:
-two now record local automated API-test results and four remain proposed tests. No independent
+three now record local automated API-test results and three remain proposed tests. No independent
 verification has been completed. Most records used to say "OCC conformance has not been evaluated."
 That sentence made an ordinary gap in OCC's work sound like a criticism of each project.
 
@@ -55,7 +55,7 @@ requirement. The first wave is the five existing starter plans plus the paired C
 plan. All routing is visible in the [triage data](../../data/assessment-triage.json) and validates
 against [`schemas/assessment-triage.schema.json`](../../schemas/assessment-triage.schema.json).
 
-## First wave and first kit
+## First wave and first kits
 
 The first executable method is the
 [OCC-LHR-R001 longitudinal-record test kit](occ-lhr-r001-test-kit.md). It uses the same synthetic
@@ -74,9 +74,15 @@ Read the [EHRbase run](../../demo/lhr-assessment/evidence/ehrbase-run.json) and
 [CaboLabs run](../../demo/lhr-assessment/evidence/cabolabs-run.json) and their limits before citing
 them. Neither is independent verification.
 
-After the longitudinal-record pair, complete the other four proposed first-wave tests: Snowstorm
-terminology, HAPI FHIR exchange, OpenCR registry matching and X-Road information mediation. Then
-reuse each requirement kit for other implementations in the same block before creating a new kit.
+The [OCC-EXCHANGE-R001 exchange kit](occ-exchange-r001-test-kit.md) now has a local HAPI FHIR
+9.0.0 run. It passed all 14 checks: the valid synthetic Bundle validated and was accepted, the
+invalid Bundle was rejected at `Observation.effective[x]` and was not persisted, and five mapping
+limitations were recorded. Read the [HAPI FHIR run](../../demo/exchange-assessment/evidence/hapi-run.json)
+and its limits. It is also a local automated result, not independent verification.
+
+The remaining proposed first-wave tests are Snowstorm terminology, OpenCR registry matching and
+X-Road information mediation. Then reuse each requirement kit for other implementations in the
+same block before creating a new kit.
 
 The five blocks with no OCC requirement need a reviewed requirement before their five software
 records can be tested. That is a gap in OCC, not evidence that the software is unsuitable.
@@ -116,12 +122,14 @@ a reason to hide the project. Unknown and failed are valid published states.
 2. Run the shared longitudinal-record kit on EHRbase and CaboLabs. Local automated runs are recorded
    (pass and partial); independent reproduction and resolution of the CaboLabs retrieval finding
    remain.
-3. Complete the other four starter tests.
+3. Run the exchange kit on HAPI FHIR. A local automated pass is recorded; independent reproduction
+   remains. Complete the other three starter tests: Snowstorm, OpenCR and X-Road.
 4. Add reusable kits for the largest candidate groups (exchange, terminology, identity and mapping).
 5. Report coverage as completed requirement–implementation pairs, not a single percentage of
    "conformant" products.
 
 See also the [assurance page](../../assurance.html#assessment-programme), the
 [starter review](../reviews/assessment-starter-review.md), the
-[CaboLabs retrieval finding](../reviews/2026-12-21-cabolabs-lhr-retrieval.md) and
+[CaboLabs retrieval finding](../reviews/2026-12-21-cabolabs-lhr-retrieval.md), the
+[OCC-EXCHANGE-R001 kit](occ-exchange-r001-test-kit.md) and
 [`data/assessments.json`](../../data/assessments.json).

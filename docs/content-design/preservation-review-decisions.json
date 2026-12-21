@@ -1,18 +1,18 @@
 {
   "schema_version": "1.0",
   "kind": "content-preservation-review-decisions",
-  "baseline_id": "occ-preservation-2026-12-21-cabolabs-lhr-results",
+  "baseline_id": "occ-preservation-2026-12-21-hapi-fhir-exchange",
   "note": "Decisions cover only the exact comparison named by their baseline and observation digests. Earlier decisions are archived under preservation-comparisons/ after their reviewed state was promoted to a baseline.",
   "decisions": [
     {
-      "id": "cabolabs-lhr-results-doc-summary-2026-12-21",
+      "id": "hapi-fhir-exchange-pagefind-2026-12-21",
       "decision": "accepted",
-      "baseline_id": "occ-preservation-2026-12-21-cabolabs-lhr-results",
+      "baseline_id": "occ-preservation-2026-12-21-hapi-fhir-exchange",
       "approved_by": "Mike Gifford",
       "approved_on": "2026-12-21",
-      "justification": "One-line documentation correction after the CaboLabs LHR results baseline: the llms.txt summary now describes two local automated LHR API-test results (EHRbase pass, CaboLabs partial) plus four remaining proposed tests instead of saying there are five proposed tests. It matches the already-reviewed data/assessments.json and the assessment programme; no evidence, status or limitation is strengthened.",
-      "observation_sha256": "6a1b0152e6abca4aaac2837dcfb3d052b42426192ef34f36ae92c2272f871443",
-      "comparison_sha256": "d38168fb0dfb3d80e3ea85575477a8267fc886ff4b54ba5ba7cd5dd69c061f7f"
+      "justification": "The Pagefind 1.4.0 index was rebuilt after the reviewed HAPI FHIR exchange result changes and after restoring the existing HL7 consent heading anchor. This modifies only the generated pagefind/pagefind-entry.json linked resource; the source HTML is already in the reviewed, promoted HAPI exchange baseline and no page or anchor was removed.",
+      "observation_sha256": "4c02289b6f46972713e044e2d94fdca1b955043ca7f8819c011a1b02e9903589",
+      "comparison_sha256": "7c53656bc9aea5b8f24dddf9bfdc050ad55baa539b99d98e09e3f13ea28eabe5"
     }
   ]
 }

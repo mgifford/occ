@@ -6,7 +6,8 @@ This folder holds assessment methods for checking whether OCC claims hold up. A 
 - [Handover test design](handover-test-design.md): synthetic handover and data-quality test scenarios.
 - [Software assessment programme](assessment-programme.md): neutral assessment states, triage routes for every software record and the first wave.
 - [OCC-LHR-R001 test kit](occ-lhr-r001-test-kit.md): the first shared requirement-test method, with local EHRbase and CaboLabs adapters and runs.
+- [OCC-EXCHANGE-R001 test kit](occ-exchange-r001-test-kit.md): FHIR R4 profile validation, Bundle rejection and mapping limits on HAPI FHIR.
 
-At 2026-12-21, `data/assessments.json` contains six assessment records: two record local automated API-test results (EHRbase pass; CaboLabs partial) and four remain proposed tests. No independent verification has been completed. Record an assessment result only with the software version, specification version, method, date, assessor independence and limitations. Dated review findings belong in [docs/reviews/](../reviews/); durable lessons belong in [docs/lessons/](../lessons/).
+At 2026-12-21, `data/assessments.json` contains six assessment records: three record local automated API-test results (EHRbase pass; CaboLabs partial; HAPI FHIR pass) and three remain proposed tests. No independent verification has been completed. Record an assessment result only with the software version, specification version, method, date, assessor independence and limitations. Dated review findings belong in [docs/reviews/](../reviews/); durable lessons belong in [docs/lessons/](../lessons/).
 
 This distinction is deliberate: a plan can exist without a review, and a review can exist without a completed assurance assessment.

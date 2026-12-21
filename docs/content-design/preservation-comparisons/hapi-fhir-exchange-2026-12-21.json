@@ -1,0 +1,1603 @@
+{
+  "baseline_id": "occ-preservation-2026-12-21-cabolabs-lhr-results",
+  "baseline_observation_sha256": "a9207a964c09c0b761eb836658a7a6c190a7cab6056cdb84920661412d942201",
+  "changes": [
+    {
+      "category": "linked-json",
+      "change": "added",
+      "key": "json-link:demo/exchange-assessment/evidence/hapi-run.json",
+      "requires_review": false
+    },
+    {
+      "category": "linked-json",
+      "change": "added",
+      "key": "json-link:demo/exchange-assessment/fixtures/bundle-invalid.json",
+      "requires_review": false
+    },
+    {
+      "category": "linked-json",
+      "change": "added",
+      "key": "json-link:demo/exchange-assessment/fixtures/bundle-valid.json",
+      "requires_review": false
+    },
+    {
+      "category": "linked-json",
+      "change": "added",
+      "key": "json-link:demo/exchange-assessment/fixtures/observation-bp.profile.json",
+      "requires_review": false
+    },
+    {
+      "category": "linked-json",
+      "change": "added",
+      "key": "json-link:demo/exchange-assessment/protocol.json",
+      "requires_review": false
+    },
+    {
+      "before": null,
+      "before_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "before_words": null,
+      "category": "structured-field",
+      "change": "removed",
+      "key": "assessment:starter-hapi-fhir-exchange:artifacts",
+      "record": "assessment:starter-hapi-fhir-exchange",
+      "requires_review": true
+    },
+    {
+      "after": null,
+      "after_sha256": "f16428bfc7299ae270fffe79f9371611ae3d75eb127a97c3f7c1f7467fa7e1d8",
+      "after_words": 5,
+      "category": "structured-field",
+      "change": "added",
+      "key": "assessment:starter-hapi-fhir-exchange:artifacts[0]",
+      "record": "assessment:starter-hapi-fhir-exchange",
+      "requires_review": false
+    },
+    {
+      "after": null,
+      "after_sha256": "dd143b189e51297c05c625a7bd416b5292b21e7d74bf544d5a820d42978b57fa",
+      "after_words": 4,
+      "category": "structured-field",
+      "change": "added",
+      "key": "assessment:starter-hapi-fhir-exchange:artifacts[1]",
+      "record": "assessment:starter-hapi-fhir-exchange",
+      "requires_review": false
+    },
+    {
+      "after": null,
+      "after_sha256": "5c746d473a2f15e8efb32307ff54642955f259777a1b969c9c074bd17e004156",
+      "after_words": 5,
+      "category": "structured-field",
+      "change": "added",
+      "key": "assessment:starter-hapi-fhir-exchange:artifacts[2]",
+      "record": "assessment:starter-hapi-fhir-exchange",
+      "requires_review": false
+    },
+    {
+      "after": null,
+      "after_sha256": "1478fe84e3d38d780acd9bd13b5f567624a016b582ffcbc45d2e4aad3a905a0b",
+      "after_words": 5,
+      "category": "structured-field",
+      "change": "added",
+      "key": "assessment:starter-hapi-fhir-exchange:artifacts[3]",
+      "record": "assessment:starter-hapi-fhir-exchange",
+      "requires_review": false
+    },
+    {
+      "after": null,
+      "after_sha256": "d8ebda68961ae20c3e262d46e3109defe249db05871bd7f3cbf5a088b70ce04e",
+      "after_words": 6,
+      "category": "structured-field",
+      "change": "added",
+      "key": "assessment:starter-hapi-fhir-exchange:artifacts[4]",
+      "record": "assessment:starter-hapi-fhir-exchange",
+      "requires_review": false
+    },
+    {
+      "after": null,
+      "after_sha256": "b5df347c66d75351add29ca9aeca520f8ca2eb65fa024988c55dc3192cb4a71b",
+      "after_words": 4,
+      "category": "structured-field",
+      "change": "added",
+      "key": "assessment:starter-hapi-fhir-exchange:artifacts[5]",
+      "record": "assessment:starter-hapi-fhir-exchange",
+      "requires_review": false
+    },
+    {
+      "after": null,
+      "after_sha256": "dbd70ab71adeedaff75d8498cee3eed89e22134e22874e98e341557f4d63f93a",
+      "after_words": 1,
+      "category": "structured-field",
+      "change": "added",
+      "key": "assessment:starter-hapi-fhir-exchange:kit_id",
+      "record": "assessment:starter-hapi-fhir-exchange",
+      "requires_review": false
+    },
+    {
+      "after": null,
+      "after_sha256": "614200d6f42e88d1de27061e8fb4da6836fa9862611c45d0015fb9effca2c4eb",
+      "after_words": 26,
+      "category": "structured-field",
+      "change": "added",
+      "key": "assessment:starter-hapi-fhir-exchange:limitations[2]",
+      "record": "assessment:starter-hapi-fhir-exchange",
+      "requires_review": false
+    },
+    {
+      "after": null,
+      "after_sha256": "d01ddc3fd161abc41b8b085d9ab94f068b49c34777fe864bc02c95b516df59dd",
+      "after_words": 27,
+      "category": "structured-field",
+      "change": "added",
+      "key": "assessment:starter-hapi-fhir-exchange:limitations[3]",
+      "record": "assessment:starter-hapi-fhir-exchange",
+      "requires_review": false
+    },
+    {
+      "after": null,
+      "after_sha256": "cee6bc9e5aa64c5bf259e238f0a9805e3fdef5f21e15f1b884bea3a75f8d29bd",
+      "after_words": 1,
+      "before": null,
+      "before_sha256": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b",
+      "before_words": null,
+      "category": "structured-field",
+      "change": "modified",
+      "key": "assessment:starter-hapi-fhir-exchange:assessment_date",
+      "record": "assessment:starter-hapi-fhir-exchange",
+      "requires_review": true
+    },
+    {
+      "after": null,
+      "after_sha256": "7f1fd85101d68072e207467a822f0752a5c39a9347a8cc66da8437addaa1d6a3",
+      "after_words": 1,
+      "before": null,
+      "before_sha256": "e843849e3b29b9a64b87b3cc3b9ea25fee289e21c1e113ab20b5bb233a6a8010",
+      "before_words": 1,
+      "category": "structured-field",
+      "change": "modified",
+      "key": "assessment:starter-hapi-fhir-exchange:assessment_type",
+      "record": "assessment:starter-hapi-fhir-exchange",
+      "requires_review": true
+    },
+    {
+      "after": null,
+      "after_sha256": "357c5dc3998b740e2ad25e9725981890c9ee696fc0602cd7cc8f5cf523ea388d",
+      "after_words": 7,
+      "before": null,
+      "before_sha256": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b",
+      "before_words": null,
+      "category": "structured-field",
+      "change": "modified",
+      "key": "assessment:starter-hapi-fhir-exchange:assessor",
+      "record": "assessment:starter-hapi-fhir-exchange",
+      "requires_review": true
+    },
+    {
+      "after": null,
+      "after_sha256": "140bedbf9c3f6d56a9846d2ba7088798683f4da0c248231336e6a05679e4fdfe",
+      "after_words": 1,
+      "before": null,
+      "before_sha256": "b23a6a8439c0dde5515893e7c90c1e3233b8616e634470f20dc4928bcf3609bc",
+      "before_words": 1,
+      "category": "structured-field",
+      "change": "modified",
+      "key": "assessment:starter-hapi-fhir-exchange:assessor_independence",
+      "record": "assessment:starter-hapi-fhir-exchange",
+      "requires_review": true
+    },
+    {
+      "after": null,
+      "after_sha256": "e4b6c7ae8e89eed28454af3f74349c733309f6647f6db811290a243a1178d5ba",
+      "after_words": 1,
+      "before": null,
+      "before_sha256": "b23a6a8439c0dde5515893e7c90c1e3233b8616e634470f20dc4928bcf3609bc",
+      "before_words": 1,
+      "category": "structured-field",
+      "change": "modified",
+      "key": "assessment:starter-hapi-fhir-exchange:evidence_type",
+      "record": "assessment:starter-hapi-fhir-exchange",
+      "requires_review": true
+    },
+    {
+      "after": null,
+      "after_sha256": "e17087dba52ea164062111704abf90b946829dbcd1520b5d9ab5934db0c2344c",
+      "after_words": 11,
+      "before": null,
+      "before_sha256": "42bcad8d09686de753280277e8c341e85af285669173f1e7ed5dbeb317c99dac",
+      "before_words": 11,
+      "category": "structured-field",
+      "change": "modified",
+      "key": "assessment:starter-hapi-fhir-exchange:limitations[0]",
+      "record": "assessment:starter-hapi-fhir-exchange",
+      "requires_review": true
+    },
+    {
+      "after": null,
+      "after_sha256": "ce07ddb216e564bc23de31b95968d67be2264ef6c07f670d4ca372b0e8d7c6e0",
+      "after_words": 41,
+      "before": null,
+      "before_sha256": "019a972200d07657a68fd0263d14998f6a11987b1501f71558d8b4f83743e6d6",
+      "before_words": 12,
+      "category": "structured-field",
+      "change": "modified",
+      "key": "assessment:starter-hapi-fhir-exchange:limitations[1]",
+      "record": "assessment:starter-hapi-fhir-exchange",
+      "requires_review": true
+    },
+    {
+      "after": null,
+      "after_sha256": "d74ff0ee8da3b9806b18c877dbf29bbde50b5bd8e4dad7a3a725000feb82e8f1",
+      "after_words": 1,
+      "before": null,
+      "before_sha256": "1077ebc6966f4fbbff617db3a77215db2a896dfdb0a75a22704802c7caa0786c",
+      "before_words": 1,
+      "category": "structured-field",
+      "change": "modified",
+      "key": "assessment:starter-hapi-fhir-exchange:result",
+      "record": "assessment:starter-hapi-fhir-exchange",
+      "requires_review": true
+    },
+    {
+      "after": null,
+      "after_sha256": "5607a8a527acb04609417273f38ac6103c3f6aa400b69bacae16d3ba4a2c4585",
+      "after_words": 3,
+      "before": null,
+      "before_sha256": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b",
+      "before_words": null,
+      "category": "structured-field",
+      "change": "modified",
+      "key": "assessment:starter-hapi-fhir-exchange:software_version",
+      "record": "assessment:starter-hapi-fhir-exchange",
+      "requires_review": true
+    },
+    {
+      "after": "The profile is a draft standard profile, not a national or OCC conformance profile. Validation reported unknown LOINC code-system warnings because no terminology server was configu",
+      "after_sha256": "614200d6f42e88d1de27061e8fb4da6836fa9862611c45d0015fb9effca2c4eb",
+      "after_words": 26,
+      "category": "qualification",
+      "change": "added",
+      "key": "assessment:starter-hapi-fhir-exchange:limitations[2]",
+      "record": "assessment:starter-hapi-fhir-exchange",
+      "requires_review": false
+    },
+    {
+      "after": "The mapping is a one-way partial projection. It does not carry the openEHR template, version or audit trail and is not a lossless or inverse mapping claim.",
+      "after_sha256": "d01ddc3fd161abc41b8b085d9ab94f068b49c34777fe864bc02c95b516df59dd",
+      "after_words": 27,
+      "category": "qualification",
+      "change": "added",
+      "key": "assessment:starter-hapi-fhir-exchange:limitations[3]",
+      "record": "assessment:starter-hapi-fhir-exchange",
+      "requires_review": false
+    },
+    {
+      "after": "2026-12-21",
+      "after_sha256": "cee6bc9e5aa64c5bf259e238f0a9805e3fdef5f21e15f1b884bea3a75f8d29bd",
+      "after_words": 1,
+      "before": "null",
+      "before_sha256": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b",
+      "before_words": null,
+      "category": "qualification",
+      "change": "modified",
+      "key": "assessment:starter-hapi-fhir-exchange:assessment_date",
+      "record": "assessment:starter-hapi-fhir-exchange",
+      "requires_review": true
+    },
+    {
+      "after": "api-test",
+      "after_sha256": "7f1fd85101d68072e207467a822f0752a5c39a9347a8cc66da8437addaa1d6a3",
+      "after_words": 1,
+      "before": "proposed-test",
+      "before_sha256": "e843849e3b29b9a64b87b3cc3b9ea25fee289e21c1e113ab20b5bb233a6a8010",
+      "before_words": 1,
+      "category": "qualification",
+      "change": "modified",
+      "key": "assessment:starter-hapi-fhir-exchange:assessment_type",
+      "record": "assessment:starter-hapi-fhir-exchange",
+      "requires_review": true
+    },
+    {
+      "after": "OCC exchange assessment kit (automated local run)",
+      "after_sha256": "357c5dc3998b740e2ad25e9725981890c9ee696fc0602cd7cc8f5cf523ea388d",
+      "after_words": 7,
+      "before": "null",
+      "before_sha256": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b",
+      "before_words": null,
+      "category": "qualification",
+      "change": "modified",
+      "key": "assessment:starter-hapi-fhir-exchange:assessor",
+      "record": "assessment:starter-hapi-fhir-exchange",
+      "requires_review": true
+    },
+    {
+      "after": "none",
+      "after_sha256": "140bedbf9c3f6d56a9846d2ba7088798683f4da0c248231336e6a05679e4fdfe",
+      "after_words": 1,
+      "before": "unknown",
+      "before_sha256": "b23a6a8439c0dde5515893e7c90c1e3233b8616e634470f20dc4928bcf3609bc",
+      "before_words": 1,
+      "category": "qualification",
+      "change": "modified",
+      "key": "assessment:starter-hapi-fhir-exchange:assessor_independence",
+      "record": "assessment:starter-hapi-fhir-exchange",
+      "requires_review": true
+    },
+    {
+      "after": "automated-test",
+      "after_sha256": "e4b6c7ae8e89eed28454af3f74349c733309f6647f6db811290a243a1178d5ba",
+      "after_words": 1,
+      "before": "unknown",
+      "before_sha256": "b23a6a8439c0dde5515893e7c90c1e3233b8616e634470f20dc4928bcf3609bc",
+      "before_words": 1,
+      "category": "qualification",
+      "change": "modified",
+      "key": "assessment:starter-hapi-fhir-exchange:evidence_type",
+      "record": "assessment:starter-hapi-fhir-exchange",
+      "requires_review": true
+    },
+    {
+      "after": "Local automated API test only; no independent assessor or external reproduction.",
+      "after_sha256": "e17087dba52ea164062111704abf90b946829dbcd1520b5d9ab5934db0c2344c",
+      "after_words": 11,
+      "before": "No versioned profile, synthetic bundle or receiving organisation has been agreed.",
+      "before_sha256": "42bcad8d09686de753280277e8c341e85af285669173f1e7ed5dbeb317c99dac",
+      "before_words": 11,
+      "category": "qualification",
+      "change": "modified",
+      "key": "assessment:starter-hapi-fhir-exchange:limitations[0]",
+      "record": "assessment:starter-hapi-fhir-exchange",
+      "requires_review": true
+    },
+    {
+      "after": "Scoped to OCC-EXCHANGE-R001, one synthetic blood-pressure Bundle, HAPI FHIR 9.0.0 (image v9.0.0-1) and the R4 blood pressure profile version 4.0.1. It is not a cross-organisation d",
+      "after_sha256": "ce07ddb216e564bc23de31b95968d67be2264ef6c07f670d4ca372b0e8d7c6e0",
+      "after_words": 41,
+      "before": "No OCC test has been executed and no conformance claim is made.",
+      "before_sha256": "019a972200d07657a68fd0263d14998f6a11987b1501f71558d8b4f83743e6d6",
+      "before_words": 12,
+      "category": "qualification",
+      "change": "modified",
+      "key": "assessment:starter-hapi-fhir-exchange:limitations[1]",
+      "record": "assessment:starter-hapi-fhir-exchange",
+      "requires_review": true
+    },
+    {
+      "after": "pass",
+      "after_sha256": "d74ff0ee8da3b9806b18c877dbf29bbde50b5bd8e4dad7a3a725000feb82e8f1",
+      "after_words": 1,
+      "before": "not-tested",
+      "before_sha256": "1077ebc6966f4fbbff617db3a77215db2a896dfdb0a75a22704802c7caa0786c",
+      "before_words": 1,
+      "category": "qualification",
+      "change": "modified",
+      "key": "assessment:starter-hapi-fhir-exchange:result",
+      "record": "assessment:starter-hapi-fhir-exchange",
+      "requires_review": true
+    },
+    {
+      "after": {
+        "acceptance_criteria": [
+          "The synthetic bundle is accepted only when it validates against the declared profile.",
+          "Validation failures identify the resource and path.",
+          "Mapping limitations and rejected resources are recorded with the test result."
+        ],
+        "assessment_date": "2026-12-21",
+        "assessment_type": "api-test",
+        "assessor": "OCC exchange assessment kit (automated local run)",
+        "assessor_independence": "none",
+        "evidence_type": "automated-test",
+        "limitations": [
+          "Local automated API test only; no independent assessor or external reproduction.",
+          "Scoped to OCC-EXCHANGE-R001, one synthetic blood-pressure Bundle, HAPI FHIR 9.0.0 (image v9.0.0-1) and the R4 blood pressure profile version 4.0.1. It is not a cross-organisation deployment, clinical validation, security or accessibility review, or product-wide conformance.",
+          "The profile is a draft standard profile, not a national or OCC conformance profile. Validation reported unknown LOINC code-system warnings because no terminology server was configured.",
+          "The mapping is a one-way partial projection. It does not carry the openEHR template, version or audit trail and is not a lossless or inverse mapping claim."
+        ],
+        "requirement_ids": [
+          "OCC-EXCHANGE-R001"
+        ],
+        "result": "pass",
+        "source_report_url": null,
+        "specification": {
+          "name": "HL7 FHIR",
+          "url": "https://hl7.org/fhir/R4/",
+          "version": "R4"
+        },
+        "specifier": null
+      },
+      "before": {
+        "acceptance_criteria": [
+          "The synthetic bundle is accepted only when it validates against the declared profile.",
+          "Validation failures identify the resource and path.",
+          "Mapping limitations and rejected resources are recorded with the test result."
+        ],
+        "assessment_date": null,
+        "assessment_type": "proposed-test",
+        "assessor": null,
+        "assessor_independence": "unknown",
+        "evidence_type": "unknown",
+        "limitations": [
+          "No versioned profile, synthetic bundle or receiving organisation has been agreed.",
+          "No OCC test has been executed and no conformance claim is made."
+        ],
+        "requirement_ids": [
+          "OCC-EXCHANGE-R001"
+        ],
+        "result": "not-tested",
+        "source_report_url": null,
+        "specification": {
+          "name": "HL7 FHIR",
+          "url": "https://hl7.org/fhir/R4/",
+          "version": "R4"
+        },
+        "specifier": null
+      },
+      "category": "assessment-result",
+      "change": "modified",
+      "key": "starter-hapi-fhir-exchange",
+      "requires_review": true
+    },
+    {
+      "after": "Assessment status describes OCC’s work, not the quality of a project. Independent verification is still outstanding. Assessment records: 2 pass, 1 partial, 3 not tested. Recorded p",
+      "after_sha256": "fab35c8722b7f68e175cb92e627f3b6c6837dc9815de5cd3bbc704df990c3f79",
+      "after_words": 99,
+      "before": "Assessment status describes OCC’s work, not the quality of a project. Independent verification is still outstanding. Two local automated API-test results are recorded: EHRbase pass",
+      "before_sha256": "27fa8b4b511403295d6556ef12a0b3d6e8998209169e0ff6c8167897efa60fd8",
+      "before_words": 81,
+      "category": "prose",
+      "change": "modified",
+      "key": "assurance.html#assessment-programme::p#2",
+      "kind": "p",
+      "requires_review": true,
+      "section": "assurance.html#assessment-programme"
+    },
+    {
+      "after": "First wave: CaboLabs EHRServer · EHRbase · HAPI FHIR · OpenCR · Snowstorm · X-Road. 6 assessment records exist: 2 pass, 1 partial, 3 not tested. The first executable methods are th",
+      "after_sha256": "f98852a6185beb7ce030db8ad5ede1cd39770e11f308d45a9cb0948791b50a72",
+      "after_words": 99,
+      "before": "First wave: CaboLabs EHRServer · EHRbase · HAPI FHIR · OpenCR · Snowstorm · X-Road. 6 assessment records exist: 1 pass, 1 partial, 4 not tested. The first executable method is the ",
+      "before_sha256": "118a4280a5fa31d759f466c1ff78f71c9cdbbd49e72dd8c7369e96543713c720",
+      "before_words": 80,
+      "category": "prose",
+      "change": "modified",
+      "key": "assurance.html#assessment-programme::p#4",
+      "kind": "p",
+      "requires_review": true,
+      "section": "assurance.html#assessment-programme"
+    },
+    {
+      "after": "Veredictum is an independent openEHR testing instrument. Its reports are not official openEHR certification; assess tool version, test independence, scope and results. Three local ",
+      "after_sha256": "f0f80e4f257f02a2c698788693e60d6d7ac6edce492e12a394e321d16645fded",
+      "after_words": 49,
+      "before": "Veredictum is an independent openEHR testing instrument. Its reports are not official openEHR certification; assess tool version, test independence, scope and results. Two local au",
+      "before_sha256": "da0e4c4dde3ce3a4233071477fe559b114e6a2c99414e12ec4f57d262df792fa",
+      "before_words": 49,
+      "category": "prose",
+      "change": "modified",
+      "key": "assurance.html#a-requirement-should-lead-to-a-test::p#15",
+      "kind": "p",
+      "requires_review": true,
+      "section": "assurance.html#a-requirement-should-lead-to-a-test"
+    },
+    {
+      "after": "6 assessment records are shown here: 2 pass, 1 partial, 3 not tested. The pass and partial records are local automated API tests, not independent verification. They test one requir",
+      "after_sha256": "d750fb50dd76f194a9d9647a0c1ce54d755a310289572fbaa47b7d88d4342faf",
+      "after_words": 65,
+      "before": "6 assessment records are shown here: 1 pass, 1 partial, 4 not tested. The pass and partial records are local automated API tests, not independent verification. They test one requir",
+      "before_sha256": "eb2b6c461e9e33cdffc6c2905e4b0fa42cf2c72e59f6ff671a39f3dd7e1019db",
+      "before_words": 65,
+      "category": "prose",
+      "change": "modified",
+      "key": "assurance.html#assessment-starter-pack::p#1",
+      "kind": "p",
+      "requires_review": true,
+      "section": "assurance.html#assessment-starter-pack"
+    },
+    {
+      "after": "Assessment record · Open the LHR test kit",
+      "after_sha256": "9364bedf916d9333c9dbb87f4a9c2fa25e5c9cec3e9357930f085b90b46c54ca",
+      "after_words": 7,
+      "before": "Assessment record · Open the test kit",
+      "before_sha256": "feeafcef1dea75cf49da735ddce0a3411eac95dd90d0a4d32b647315ac438b35",
+      "before_words": 6,
+      "category": "prose",
+      "change": "modified",
+      "key": "assurance.html#assessment-starter-pack::p#20",
+      "kind": "p",
+      "requires_review": true,
+      "section": "assurance.html#assessment-starter-pack"
+    },
+    {
+      "after": "Assessment record · Open the LHR test kit",
+      "after_sha256": "9364bedf916d9333c9dbb87f4a9c2fa25e5c9cec3e9357930f085b90b46c54ca",
+      "after_words": 7,
+      "before": "Assessment record · Open the test kit",
+      "before_sha256": "feeafcef1dea75cf49da735ddce0a3411eac95dd90d0a4d32b647315ac438b35",
+      "before_words": 6,
+      "category": "prose",
+      "change": "modified",
+      "key": "assurance.html#assessment-starter-pack::p#41",
+      "kind": "p",
+      "requires_review": true,
+      "section": "assurance.html#assessment-starter-pack"
+    },
+    {
+      "after": "API testresult: pass",
+      "after_sha256": "89a4632d1e6a66e99b3d7af0e1aabdbea932da0c975dde96a2066c5b801a44bc",
+      "after_words": 3,
+      "before": "proposed testnot tested",
+      "before_sha256": "a24e05fa4164463bb435ae8bb3f4196cf3828f33e25c04c29c37586a774007bf",
+      "before_words": 3,
+      "category": "prose",
+      "change": "modified",
+      "key": "assurance.html#assessment-starter-pack::p#56",
+      "kind": "p",
+      "requires_review": true,
+      "section": "assurance.html#assessment-starter-pack"
+    },
+    {
+      "after": "Method: Exchange a synthetic FHIR bundle against a declared profile and record validation results, mapping limitations and any rejected resources.",
+      "after_sha256": "6c80d3761c26d04b979402989c03b52833e62139a116cbd0a861540448711f98",
+      "after_words": 20,
+      "before": "Proposed method: Exchange a synthetic FHIR bundle against a declared profile and record validation results, mapping limitations and any rejected resources.",
+      "before_sha256": "a266d448016379c16766662e02a760621f040e7d6373ee3f51bc58700eded2cb",
+      "before_words": 21,
+      "category": "prose",
+      "change": "modified",
+      "key": "assurance.html#assessment-starter-pack::p#60",
+      "kind": "p",
+      "requires_review": true,
+      "section": "assurance.html#assessment-starter-pack"
+    },
+    {
+      "after": "Assessment date: 2026-12-21 · Assessor: OCC exchange assessment kit (automated local run) · Assessor independence: none · Evidence type: automated-test",
+      "after_sha256": "c67742afa3458a43130c13252a14cc625b345c3d2376cc18f56d560a7fdfd2db",
+      "after_words": 17,
+      "before": "No result. No assessor, environment or acceptance date is assigned.",
+      "before_sha256": "5a141a4a581628d7d7471026cb8debd34ec9d2ce2e25f767c3f2e3b31fa55966",
+      "before_words": 10,
+      "category": "prose",
+      "change": "modified",
+      "key": "assurance.html#assessment-starter-pack::p#65",
+      "kind": "p",
+      "requires_review": true,
+      "section": "assurance.html#assessment-starter-pack"
+    },
+    {
+      "after": "Local automated API test only; no independent assessor or external reproduction.",
+      "after_sha256": "e17087dba52ea164062111704abf90b946829dbcd1520b5d9ab5934db0c2344c",
+      "after_words": 11,
+      "before": "No versioned profile, synthetic bundle or receiving organisation has been agreed.",
+      "before_sha256": "42bcad8d09686de753280277e8c341e85af285669173f1e7ed5dbeb317c99dac",
+      "before_words": 11,
+      "category": "prose",
+      "change": "modified",
+      "key": "assurance.html#assessment-starter-pack::li#67",
+      "kind": "li",
+      "requires_review": true,
+      "section": "assurance.html#assessment-starter-pack"
+    },
+    {
+      "after": "Scoped to OCC-EXCHANGE-R001, one synthetic blood-pressure Bundle, HAPI FHIR 9.0.0 (image v9.0.0-1) and the R4 blood pressure profile version 4.0.1. It is not a cross-organisation d",
+      "after_sha256": "ce07ddb216e564bc23de31b95968d67be2264ef6c07f670d4ca372b0e8d7c6e0",
+      "after_words": 41,
+      "before": "No OCC test has been executed and no conformance claim is made.",
+      "before_sha256": "019a972200d07657a68fd0263d14998f6a11987b1501f71558d8b4f83743e6d6",
+      "before_words": 12,
+      "category": "prose",
+      "change": "modified",
+      "key": "assurance.html#assessment-starter-pack::li#68",
+      "kind": "li",
+      "requires_review": true,
+      "section": "assurance.html#assessment-starter-pack"
+    },
+    {
+      "after": "The profile is a draft standard profile, not a national or OCC conformance profile. Validation reported unknown LOINC code-system warnings because no terminology server was configu",
+      "after_sha256": "614200d6f42e88d1de27061e8fb4da6836fa9862611c45d0015fb9effca2c4eb",
+      "after_words": 26,
+      "before": "Assessment record",
+      "before_sha256": "9badc4ffa15ce0e80522f5313ad6ba2ad7264ef5167751ea048591ada4dc8a8f",
+      "before_words": 2,
+      "category": "prose",
+      "change": "modified",
+      "key": "assurance.html#assessment-starter-pack::p#69",
+      "kind": "p",
+      "requires_review": true,
+      "section": "assurance.html#assessment-starter-pack"
+    },
+    {
+      "after": "6 assessment records exist: 2 pass, 1 partial, 3 not tested. The recorded pass and partial results are local automated API tests, not independent verification or product-wide confo",
+      "after_sha256": "7a70d2395b5d3b76a766db77cef341c1ca99d509371ff80d42a6267963be7764",
+      "after_words": 28,
+      "before": "6 assessment records exist: 1 pass, 1 partial, 4 not tested. The recorded pass and partial results are local automated API tests, not independent verification or product-wide confo",
+      "before_sha256": "c4e2131680d07a8889b14fb5cf08ea9193308851a0014a23c78df02f21c6ca42",
+      "before_words": 28,
+      "category": "prose",
+      "change": "modified",
+      "key": "assurance.html#evidence-strength::p#3",
+      "kind": "p",
+      "requires_review": true,
+      "section": "assurance.html#evidence-strength"
+    },
+    {
+      "after": "OCC assessment record: OCC-EXCHANGE-R001 — pass.",
+      "after_sha256": "a2f992b2e07c9905c9241cdb1271d42aa214d3d7e2d4d960c9ff0f281c8bb3bd",
+      "after_words": 5,
+      "before": "OCC assessment record: OCC-EXCHANGE-R001 — not tested.",
+      "before_sha256": "0798804c8bb11977ac7c03e1d2cb19ee22a381fb6809e45f8e85aaeb659fbf18",
+      "before_words": 6,
+      "category": "prose",
+      "change": "modified",
+      "key": "software.html#open-software-catalogue::li#1415",
+      "kind": "li",
+      "requires_review": true,
+      "section": "software.html#open-software-catalogue"
+    },
+    {
+      "after": "OCC assessment is tracked separately from these catalogue labels. Independent verification is still outstanding; assessment records: 2 pass, 1 partial, 3 not tested. Every record s",
+      "after_sha256": "0b35a5bcaed810c8a7e7a3d1cd038b6e5683e40559a49533ed52e1282e620d9c",
+      "after_words": 48,
+      "before": "OCC assessment is tracked separately from these catalogue labels. Independent verification is still outstanding; two local automated API-test results are recorded and say what they",
+      "before_sha256": "0628f906d931da6430202b877c0bd8cedc893dcc45294afe483203e15fd96a96",
+      "before_words": 51,
+      "category": "prose",
+      "change": "modified",
+      "key": "software.html#how-records-are-classified::p#7",
+      "kind": "p",
+      "requires_review": true,
+      "section": "software.html#how-records-are-classified"
+    },
+    {
+      "after": "Artifacts",
+      "category": "prose",
+      "change": "added",
+      "key": "assurance.html#assessment-starter-pack::h4::314ae71b8c8d",
+      "kind": "h4",
+      "requires_review": false,
+      "section": "assurance.html#assessment-starter-pack",
+      "sha256": "314ae71b8c8dc9c952f0ffc58e35e6d9a41b5cf4756471c7cab0c9476cd5d20b",
+      "words": 1
+    },
+    {
+      "after": "demo/exchange-assessment/evidence/hapi-run.json",
+      "category": "prose",
+      "change": "added",
+      "key": "assurance.html#assessment-starter-pack::li::f16428bfc729",
+      "kind": "li",
+      "requires_review": false,
+      "section": "assurance.html#assessment-starter-pack",
+      "sha256": "f16428bfc7299ae270fffe79f9371611ae3d75eb127a97c3f7c1f7467fa7e1d8",
+      "words": 5
+    },
+    {
+      "after": "demo/exchange-assessment/protocol.json",
+      "category": "prose",
+      "change": "added",
+      "key": "assurance.html#assessment-starter-pack::li::dd143b189e51",
+      "kind": "li",
+      "requires_review": false,
+      "section": "assurance.html#assessment-starter-pack",
+      "sha256": "dd143b189e51297c05c625a7bd416b5292b21e7d74bf544d5a820d42978b57fa",
+      "words": 4
+    },
+    {
+      "after": "demo/exchange-assessment/fixtures/bundle-valid.json",
+      "category": "prose",
+      "change": "added",
+      "key": "assurance.html#assessment-starter-pack::li::5c746d473a2f",
+      "kind": "li",
+      "requires_review": false,
+      "section": "assurance.html#assessment-starter-pack",
+      "sha256": "5c746d473a2f15e8efb32307ff54642955f259777a1b969c9c074bd17e004156",
+      "words": 5
+    },
+    {
+      "after": "demo/exchange-assessment/fixtures/bundle-invalid.json",
+      "category": "prose",
+      "change": "added",
+      "key": "assurance.html#assessment-starter-pack::li::1478fe84e3d3",
+      "kind": "li",
+      "requires_review": false,
+      "section": "assurance.html#assessment-starter-pack",
+      "sha256": "1478fe84e3d38d780acd9bd13b5f567624a016b582ffcbc45d2e4aad3a905a0b",
+      "words": 5
+    },
+    {
+      "after": "demo/exchange-assessment/fixtures/observation-bp.profile.json",
+      "category": "prose",
+      "change": "added",
+      "key": "assurance.html#assessment-starter-pack::li::d8ebda68961a",
+      "kind": "li",
+      "requires_review": false,
+      "section": "assurance.html#assessment-starter-pack",
+      "sha256": "d8ebda68961ae20c3e262d46e3109defe249db05871bd7f3cbf5a088b70ce04e",
+      "words": 6
+    },
+    {
+      "after": "tools/exchange_assessment.py",
+      "category": "prose",
+      "change": "added",
+      "key": "assurance.html#assessment-starter-pack::li::b5df347c66d7",
+      "kind": "li",
+      "requires_review": false,
+      "section": "assurance.html#assessment-starter-pack",
+      "sha256": "b5df347c66d75351add29ca9aeca520f8ca2eb65fa024988c55dc3192cb4a71b",
+      "words": 4
+    },
+    {
+      "after": "The mapping is a one-way partial projection. It does not carry the openEHR template, version or audit trail and is not a lossless or inverse mapping claim.",
+      "category": "prose",
+      "change": "added",
+      "key": "assurance.html#assessment-starter-pack::li::d01ddc3fd161",
+      "kind": "li",
+      "requires_review": false,
+      "section": "assurance.html#assessment-starter-pack",
+      "sha256": "d01ddc3fd161abc41b8b085d9ab94f068b49c34777fe864bc02c95b516df59dd",
+      "words": 27
+    },
+    {
+      "after": "Assessment record · Open the exchange test kit",
+      "category": "prose",
+      "change": "added",
+      "key": "assurance.html#assessment-starter-pack::p::15ca8d5ada82",
+      "kind": "p",
+      "requires_review": false,
+      "section": "assurance.html#assessment-starter-pack",
+      "sha256": "15ca8d5ada82d6cebf96afbbe8b756ebf3aace46f81e9e6aa9408701c3a1521c",
+      "words": 7
+    },
+    {
+      "category": "linked-resource",
+      "change": "added",
+      "key": "demo/exchange-assessment/evidence/hapi-run.json",
+      "requires_review": false
+    },
+    {
+      "category": "linked-resource",
+      "change": "added",
+      "key": "demo/exchange-assessment/fixtures/bundle-invalid.json",
+      "requires_review": false
+    },
+    {
+      "category": "linked-resource",
+      "change": "added",
+      "key": "demo/exchange-assessment/fixtures/bundle-valid.json",
+      "requires_review": false
+    },
+    {
+      "category": "linked-resource",
+      "change": "added",
+      "key": "demo/exchange-assessment/fixtures/observation-bp.profile.json",
+      "requires_review": false
+    },
+    {
+      "category": "linked-resource",
+      "change": "added",
+      "key": "demo/exchange-assessment/protocol.json",
+      "requires_review": false
+    },
+    {
+      "category": "linked-resource",
+      "change": "added",
+      "key": "docs/assurance/occ-exchange-r001-test-kit.md",
+      "requires_review": false
+    },
+    {
+      "category": "linked-resource",
+      "change": "added",
+      "key": "tools/exchange_assessment.py",
+      "requires_review": false
+    },
+    {
+      "after_sha256": "b9b6a0dbbbf9ab06cb73f1e58b11e7d3ff38040c1de588eb811fa3cd9520abf2",
+      "before_sha256": "15de23fec65acdb526500df0d63c8ed9bb9d03e9d58ce9e6ea927c807e674b28",
+      "category": "linked-resource",
+      "change": "modified",
+      "key": "api/summary.json",
+      "requires_review": true
+    },
+    {
+      "after_sha256": "202c841f9ed064a61fa3846d04b4cf9180b1ce5cd99a58a4740532f1f5d53cbb",
+      "before_sha256": "c72f907872c979d03e05c906960ddf12840a857e125146871663173fd7030d9b",
+      "category": "linked-resource",
+      "change": "modified",
+      "key": "data/assessments.json",
+      "requires_review": true
+    },
+    {
+      "after_sha256": "1aa4e3be44b3c44da12cdb5171311507a796ab1bea4dc4d910a2b11af5727698",
+      "before_sha256": "c989bcdc07c3a97e4a6a602a58bc579594e6fbe7f6cec731fd3416c6b9bde33d",
+      "category": "linked-resource",
+      "change": "modified",
+      "key": "data/catalogue.json",
+      "requires_review": true
+    },
+    {
+      "after_sha256": "472d2571b96eb93c1db40076e7fdabbdb4abb76b9feb7a4880495d15c00de8d8",
+      "before_sha256": "9d466fbe0efc3c9fd9beb807076aa39c2c4de66eda449558908ecbceaa68cd93",
+      "category": "linked-resource",
+      "change": "modified",
+      "key": "docs/assurance/assessment-programme.md",
+      "requires_review": true
+    },
+    {
+      "after_sha256": "6d7ab20ff6ced32884a362a7501edb660bac24a153883fa5f92fc1b92a8bf9e1",
+      "before_sha256": "9bb151143083ee5e997eda9f3575502a4284c01125f576301ca771a7169261ab",
+      "category": "linked-resource",
+      "change": "modified",
+      "key": "llms.txt",
+      "requires_review": true
+    },
+    {
+      "after_sha256": "abdbac276e8065a094e87fc74170069d0d68c7a6343c22b50c38ebbd69000b72",
+      "before_sha256": "e9713b767ba421693ee201cec01fc5fcc9cd5339c3c0635fcfd0150450706955",
+      "category": "linked-resource",
+      "change": "modified",
+      "key": "pagefind/pagefind-entry.json",
+      "requires_review": true
+    },
+    {
+      "after_sha256": "41a4b0a678870cf38a3582ed2b37d8f5e78695f6cf7d033c2ba51f24061afb05",
+      "before_sha256": "f35621b6dab3157cbcad083c72d69937afe2c7476d5868d790c697331b6305cb",
+      "category": "public-json-hash",
+      "change": "modified",
+      "key": "api/knowledge.json",
+      "requires_review": true
+    },
+    {
+      "after_sha256": "b9b6a0dbbbf9ab06cb73f1e58b11e7d3ff38040c1de588eb811fa3cd9520abf2",
+      "before_sha256": "15de23fec65acdb526500df0d63c8ed9bb9d03e9d58ce9e6ea927c807e674b28",
+      "category": "public-json-hash",
+      "change": "modified",
+      "key": "api/summary.json",
+      "requires_review": true
+    },
+    {
+      "after_sha256": "202c841f9ed064a61fa3846d04b4cf9180b1ce5cd99a58a4740532f1f5d53cbb",
+      "before_sha256": "c72f907872c979d03e05c906960ddf12840a857e125146871663173fd7030d9b",
+      "category": "public-json-hash",
+      "change": "modified",
+      "key": "data/assessments.json",
+      "requires_review": true
+    },
+    {
+      "after_sha256": "1aa4e3be44b3c44da12cdb5171311507a796ab1bea4dc4d910a2b11af5727698",
+      "before_sha256": "c989bcdc07c3a97e4a6a602a58bc579594e6fbe7f6cec731fd3416c6b9bde33d",
+      "category": "public-json-hash",
+      "change": "modified",
+      "key": "data/catalogue.json",
+      "requires_review": true
+    },
+    {
+      "before": "docs/assurance/occ-lhr-r001-test-kit.md",
+      "category": "page-link",
+      "change": "removed",
+      "key": "assurance.html::assessment-starter-pack::1: Open the test kit -> docs/assurance/occ-lhr-r001-test-kit.md",
+      "requires_review": true
+    },
+    {
+      "before": "docs/assurance/occ-lhr-r001-test-kit.md",
+      "category": "page-link",
+      "change": "removed",
+      "key": "assurance.html::assessment-starter-pack::2: Open the test kit -> docs/assurance/occ-lhr-r001-test-kit.md",
+      "requires_review": true
+    },
+    {
+      "after": "demo/exchange-assessment/evidence/hapi-run.json",
+      "category": "page-link",
+      "change": "added",
+      "key": "assurance.html::assessment-programme::1: HAPI FHIR exchange run -> demo/exchange-assessment/evidence/hapi-run.json",
+      "requires_review": false
+    },
+    {
+      "after": "docs/assurance/occ-exchange-r001-test-kit.md",
+      "category": "page-link",
+      "change": "added",
+      "key": "assurance.html::assessment-programme::1: OCC-EXCHANGE-R001 exchange test kit -> docs/assurance/occ-exchange-r001-test-kit.md",
+      "requires_review": false
+    },
+    {
+      "after": "docs/assurance/occ-lhr-r001-test-kit.md",
+      "category": "page-link",
+      "change": "added",
+      "key": "assurance.html::assessment-starter-pack::1: Open the LHR test kit -> docs/assurance/occ-lhr-r001-test-kit.md",
+      "requires_review": false
+    },
+    {
+      "after": "docs/assurance/occ-exchange-r001-test-kit.md",
+      "category": "page-link",
+      "change": "added",
+      "key": "assurance.html::assessment-starter-pack::1: Open the exchange test kit -> docs/assurance/occ-exchange-r001-test-kit.md",
+      "requires_review": false
+    },
+    {
+      "after": "demo/exchange-assessment/evidence/hapi-run.json",
+      "category": "page-link",
+      "change": "added",
+      "key": "assurance.html::assessment-starter-pack::1: demo/exchange-assessment/evidence/hapi-run.json -> demo/exchange-assessment/evidence/hapi-run.json",
+      "requires_review": false
+    },
+    {
+      "after": "demo/exchange-assessment/fixtures/bundle-invalid.json",
+      "category": "page-link",
+      "change": "added",
+      "key": "assurance.html::assessment-starter-pack::1: demo/exchange-assessment/fixtures/bundle-invalid.json -> demo/exchange-assessment/fixtures/bundle-invalid.json",
+      "requires_review": false
+    },
+    {
+      "after": "demo/exchange-assessment/fixtures/bundle-valid.json",
+      "category": "page-link",
+      "change": "added",
+      "key": "assurance.html::assessment-starter-pack::1: demo/exchange-assessment/fixtures/bundle-valid.json -> demo/exchange-assessment/fixtures/bundle-valid.json",
+      "requires_review": false
+    },
+    {
+      "after": "demo/exchange-assessment/fixtures/observation-bp.profile.json",
+      "category": "page-link",
+      "change": "added",
+      "key": "assurance.html::assessment-starter-pack::1: demo/exchange-assessment/fixtures/observation-bp.profile.json -> demo/exchange-assessment/fixtures/observation-bp.profile.json",
+      "requires_review": false
+    },
+    {
+      "after": "demo/exchange-assessment/protocol.json",
+      "category": "page-link",
+      "change": "added",
+      "key": "assurance.html::assessment-starter-pack::1: demo/exchange-assessment/protocol.json -> demo/exchange-assessment/protocol.json",
+      "requires_review": false
+    },
+    {
+      "after": "tools/exchange_assessment.py",
+      "category": "page-link",
+      "change": "added",
+      "key": "assurance.html::assessment-starter-pack::1: tools/exchange_assessment.py -> tools/exchange_assessment.py",
+      "requires_review": false
+    },
+    {
+      "after": "docs/assurance/occ-lhr-r001-test-kit.md",
+      "category": "page-link",
+      "change": "added",
+      "key": "assurance.html::assessment-starter-pack::2: Open the LHR test kit -> docs/assurance/occ-lhr-r001-test-kit.md",
+      "requires_review": false
+    }
+  ],
+  "generated_by": "tools/content_preservation.py",
+  "kind": "content-preservation-comparison",
+  "observation_sha256": "6c15307832bcc4bfc65589631c853cfa21ae2bda44ba58497be57cdc3f5cec13",
+  "requires_review": [
+    {
+      "before": null,
+      "before_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "before_words": null,
+      "category": "structured-field",
+      "change": "removed",
+      "key": "assessment:starter-hapi-fhir-exchange:artifacts",
+      "record": "assessment:starter-hapi-fhir-exchange",
+      "requires_review": true
+    },
+    {
+      "after": null,
+      "after_sha256": "cee6bc9e5aa64c5bf259e238f0a9805e3fdef5f21e15f1b884bea3a75f8d29bd",
+      "after_words": 1,
+      "before": null,
+      "before_sha256": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b",
+      "before_words": null,
+      "category": "structured-field",
+      "change": "modified",
+      "key": "assessment:starter-hapi-fhir-exchange:assessment_date",
+      "record": "assessment:starter-hapi-fhir-exchange",
+      "requires_review": true
+    },
+    {
+      "after": null,
+      "after_sha256": "7f1fd85101d68072e207467a822f0752a5c39a9347a8cc66da8437addaa1d6a3",
+      "after_words": 1,
+      "before": null,
+      "before_sha256": "e843849e3b29b9a64b87b3cc3b9ea25fee289e21c1e113ab20b5bb233a6a8010",
+      "before_words": 1,
+      "category": "structured-field",
+      "change": "modified",
+      "key": "assessment:starter-hapi-fhir-exchange:assessment_type",
+      "record": "assessment:starter-hapi-fhir-exchange",
+      "requires_review": true
+    },
+    {
+      "after": null,
+      "after_sha256": "357c5dc3998b740e2ad25e9725981890c9ee696fc0602cd7cc8f5cf523ea388d",
+      "after_words": 7,
+      "before": null,
+      "before_sha256": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b",
+      "before_words": null,
+      "category": "structured-field",
+      "change": "modified",
+      "key": "assessment:starter-hapi-fhir-exchange:assessor",
+      "record": "assessment:starter-hapi-fhir-exchange",
+      "requires_review": true
+    },
+    {
+      "after": null,
+      "after_sha256": "140bedbf9c3f6d56a9846d2ba7088798683f4da0c248231336e6a05679e4fdfe",
+      "after_words": 1,
+      "before": null,
+      "before_sha256": "b23a6a8439c0dde5515893e7c90c1e3233b8616e634470f20dc4928bcf3609bc",
+      "before_words": 1,
+      "category": "structured-field",
+      "change": "modified",
+      "key": "assessment:starter-hapi-fhir-exchange:assessor_independence",
+      "record": "assessment:starter-hapi-fhir-exchange",
+      "requires_review": true
+    },
+    {
+      "after": null,
+      "after_sha256": "e4b6c7ae8e89eed28454af3f74349c733309f6647f6db811290a243a1178d5ba",
+      "after_words": 1,
+      "before": null,
+      "before_sha256": "b23a6a8439c0dde5515893e7c90c1e3233b8616e634470f20dc4928bcf3609bc",
+      "before_words": 1,
+      "category": "structured-field",
+      "change": "modified",
+      "key": "assessment:starter-hapi-fhir-exchange:evidence_type",
+      "record": "assessment:starter-hapi-fhir-exchange",
+      "requires_review": true
+    },
+    {
+      "after": null,
+      "after_sha256": "e17087dba52ea164062111704abf90b946829dbcd1520b5d9ab5934db0c2344c",
+      "after_words": 11,
+      "before": null,
+      "before_sha256": "42bcad8d09686de753280277e8c341e85af285669173f1e7ed5dbeb317c99dac",
+      "before_words": 11,
+      "category": "structured-field",
+      "change": "modified",
+      "key": "assessment:starter-hapi-fhir-exchange:limitations[0]",
+      "record": "assessment:starter-hapi-fhir-exchange",
+      "requires_review": true
+    },
+    {
+      "after": null,
+      "after_sha256": "ce07ddb216e564bc23de31b95968d67be2264ef6c07f670d4ca372b0e8d7c6e0",
+      "after_words": 41,
+      "before": null,
+      "before_sha256": "019a972200d07657a68fd0263d14998f6a11987b1501f71558d8b4f83743e6d6",
+      "before_words": 12,
+      "category": "structured-field",
+      "change": "modified",
+      "key": "assessment:starter-hapi-fhir-exchange:limitations[1]",
+      "record": "assessment:starter-hapi-fhir-exchange",
+      "requires_review": true
+    },
+    {
+      "after": null,
+      "after_sha256": "d74ff0ee8da3b9806b18c877dbf29bbde50b5bd8e4dad7a3a725000feb82e8f1",
+      "after_words": 1,
+      "before": null,
+      "before_sha256": "1077ebc6966f4fbbff617db3a77215db2a896dfdb0a75a22704802c7caa0786c",
+      "before_words": 1,
+      "category": "structured-field",
+      "change": "modified",
+      "key": "assessment:starter-hapi-fhir-exchange:result",
+      "record": "assessment:starter-hapi-fhir-exchange",
+      "requires_review": true
+    },
+    {
+      "after": null,
+      "after_sha256": "5607a8a527acb04609417273f38ac6103c3f6aa400b69bacae16d3ba4a2c4585",
+      "after_words": 3,
+      "before": null,
+      "before_sha256": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b",
+      "before_words": null,
+      "category": "structured-field",
+      "change": "modified",
+      "key": "assessment:starter-hapi-fhir-exchange:software_version",
+      "record": "assessment:starter-hapi-fhir-exchange",
+      "requires_review": true
+    },
+    {
+      "after": "2026-12-21",
+      "after_sha256": "cee6bc9e5aa64c5bf259e238f0a9805e3fdef5f21e15f1b884bea3a75f8d29bd",
+      "after_words": 1,
+      "before": "null",
+      "before_sha256": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b",
+      "before_words": null,
+      "category": "qualification",
+      "change": "modified",
+      "key": "assessment:starter-hapi-fhir-exchange:assessment_date",
+      "record": "assessment:starter-hapi-fhir-exchange",
+      "requires_review": true
+    },
+    {
+      "after": "api-test",
+      "after_sha256": "7f1fd85101d68072e207467a822f0752a5c39a9347a8cc66da8437addaa1d6a3",
+      "after_words": 1,
+      "before": "proposed-test",
+      "before_sha256": "e843849e3b29b9a64b87b3cc3b9ea25fee289e21c1e113ab20b5bb233a6a8010",
+      "before_words": 1,
+      "category": "qualification",
+      "change": "modified",
+      "key": "assessment:starter-hapi-fhir-exchange:assessment_type",
+      "record": "assessment:starter-hapi-fhir-exchange",
+      "requires_review": true
+    },
+    {
+      "after": "OCC exchange assessment kit (automated local run)",
+      "after_sha256": "357c5dc3998b740e2ad25e9725981890c9ee696fc0602cd7cc8f5cf523ea388d",
+      "after_words": 7,
+      "before": "null",
+      "before_sha256": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b",
+      "before_words": null,
+      "category": "qualification",
+      "change": "modified",
+      "key": "assessment:starter-hapi-fhir-exchange:assessor",
+      "record": "assessment:starter-hapi-fhir-exchange",
+      "requires_review": true
+    },
+    {
+      "after": "none",
+      "after_sha256": "140bedbf9c3f6d56a9846d2ba7088798683f4da0c248231336e6a05679e4fdfe",
+      "after_words": 1,
+      "before": "unknown",
+      "before_sha256": "b23a6a8439c0dde5515893e7c90c1e3233b8616e634470f20dc4928bcf3609bc",
+      "before_words": 1,
+      "category": "qualification",
+      "change": "modified",
+      "key": "assessment:starter-hapi-fhir-exchange:assessor_independence",
+      "record": "assessment:starter-hapi-fhir-exchange",
+      "requires_review": true
+    },
+    {
+      "after": "automated-test",
+      "after_sha256": "e4b6c7ae8e89eed28454af3f74349c733309f6647f6db811290a243a1178d5ba",
+      "after_words": 1,
+      "before": "unknown",
+      "before_sha256": "b23a6a8439c0dde5515893e7c90c1e3233b8616e634470f20dc4928bcf3609bc",
+      "before_words": 1,
+      "category": "qualification",
+      "change": "modified",
+      "key": "assessment:starter-hapi-fhir-exchange:evidence_type",
+      "record": "assessment:starter-hapi-fhir-exchange",
+      "requires_review": true
+    },
+    {
+      "after": "Local automated API test only; no independent assessor or external reproduction.",
+      "after_sha256": "e17087dba52ea164062111704abf90b946829dbcd1520b5d9ab5934db0c2344c",
+      "after_words": 11,
+      "before": "No versioned profile, synthetic bundle or receiving organisation has been agreed.",
+      "before_sha256": "42bcad8d09686de753280277e8c341e85af285669173f1e7ed5dbeb317c99dac",
+      "before_words": 11,
+      "category": "qualification",
+      "change": "modified",
+      "key": "assessment:starter-hapi-fhir-exchange:limitations[0]",
+      "record": "assessment:starter-hapi-fhir-exchange",
+      "requires_review": true
+    },
+    {
+      "after": "Scoped to OCC-EXCHANGE-R001, one synthetic blood-pressure Bundle, HAPI FHIR 9.0.0 (image v9.0.0-1) and the R4 blood pressure profile version 4.0.1. It is not a cross-organisation d",
+      "after_sha256": "ce07ddb216e564bc23de31b95968d67be2264ef6c07f670d4ca372b0e8d7c6e0",
+      "after_words": 41,
+      "before": "No OCC test has been executed and no conformance claim is made.",
+      "before_sha256": "019a972200d07657a68fd0263d14998f6a11987b1501f71558d8b4f83743e6d6",
+      "before_words": 12,
+      "category": "qualification",
+      "change": "modified",
+      "key": "assessment:starter-hapi-fhir-exchange:limitations[1]",
+      "record": "assessment:starter-hapi-fhir-exchange",
+      "requires_review": true
+    },
+    {
+      "after": "pass",
+      "after_sha256": "d74ff0ee8da3b9806b18c877dbf29bbde50b5bd8e4dad7a3a725000feb82e8f1",
+      "after_words": 1,
+      "before": "not-tested",
+      "before_sha256": "1077ebc6966f4fbbff617db3a77215db2a896dfdb0a75a22704802c7caa0786c",
+      "before_words": 1,
+      "category": "qualification",
+      "change": "modified",
+      "key": "assessment:starter-hapi-fhir-exchange:result",
+      "record": "assessment:starter-hapi-fhir-exchange",
+      "requires_review": true
+    },
+    {
+      "after": {
+        "acceptance_criteria": [
+          "The synthetic bundle is accepted only when it validates against the declared profile.",
+          "Validation failures identify the resource and path.",
+          "Mapping limitations and rejected resources are recorded with the test result."
+        ],
+        "assessment_date": "2026-12-21",
+        "assessment_type": "api-test",
+        "assessor": "OCC exchange assessment kit (automated local run)",
+        "assessor_independence": "none",
+        "evidence_type": "automated-test",
+        "limitations": [
+          "Local automated API test only; no independent assessor or external reproduction.",
+          "Scoped to OCC-EXCHANGE-R001, one synthetic blood-pressure Bundle, HAPI FHIR 9.0.0 (image v9.0.0-1) and the R4 blood pressure profile version 4.0.1. It is not a cross-organisation deployment, clinical validation, security or accessibility review, or product-wide conformance.",
+          "The profile is a draft standard profile, not a national or OCC conformance profile. Validation reported unknown LOINC code-system warnings because no terminology server was configured.",
+          "The mapping is a one-way partial projection. It does not carry the openEHR template, version or audit trail and is not a lossless or inverse mapping claim."
+        ],
+        "requirement_ids": [
+          "OCC-EXCHANGE-R001"
+        ],
+        "result": "pass",
+        "source_report_url": null,
+        "specification": {
+          "name": "HL7 FHIR",
+          "url": "https://hl7.org/fhir/R4/",
+          "version": "R4"
+        },
+        "specifier": null
+      },
+      "before": {
+        "acceptance_criteria": [
+          "The synthetic bundle is accepted only when it validates against the declared profile.",
+          "Validation failures identify the resource and path.",
+          "Mapping limitations and rejected resources are recorded with the test result."
+        ],
+        "assessment_date": null,
+        "assessment_type": "proposed-test",
+        "assessor": null,
+        "assessor_independence": "unknown",
+        "evidence_type": "unknown",
+        "limitations": [
+          "No versioned profile, synthetic bundle or receiving organisation has been agreed.",
+          "No OCC test has been executed and no conformance claim is made."
+        ],
+        "requirement_ids": [
+          "OCC-EXCHANGE-R001"
+        ],
+        "result": "not-tested",
+        "source_report_url": null,
+        "specification": {
+          "name": "HL7 FHIR",
+          "url": "https://hl7.org/fhir/R4/",
+          "version": "R4"
+        },
+        "specifier": null
+      },
+      "category": "assessment-result",
+      "change": "modified",
+      "key": "starter-hapi-fhir-exchange",
+      "requires_review": true
+    },
+    {
+      "after": "Assessment status describes OCC’s work, not the quality of a project. Independent verification is still outstanding. Assessment records: 2 pass, 1 partial, 3 not tested. Recorded p",
+      "after_sha256": "fab35c8722b7f68e175cb92e627f3b6c6837dc9815de5cd3bbc704df990c3f79",
+      "after_words": 99,
+      "before": "Assessment status describes OCC’s work, not the quality of a project. Independent verification is still outstanding. Two local automated API-test results are recorded: EHRbase pass",
+      "before_sha256": "27fa8b4b511403295d6556ef12a0b3d6e8998209169e0ff6c8167897efa60fd8",
+      "before_words": 81,
+      "category": "prose",
+      "change": "modified",
+      "key": "assurance.html#assessment-programme::p#2",
+      "kind": "p",
+      "requires_review": true,
+      "section": "assurance.html#assessment-programme"
+    },
+    {
+      "after": "First wave: CaboLabs EHRServer · EHRbase · HAPI FHIR · OpenCR · Snowstorm · X-Road. 6 assessment records exist: 2 pass, 1 partial, 3 not tested. The first executable methods are th",
+      "after_sha256": "f98852a6185beb7ce030db8ad5ede1cd39770e11f308d45a9cb0948791b50a72",
+      "after_words": 99,
+      "before": "First wave: CaboLabs EHRServer · EHRbase · HAPI FHIR · OpenCR · Snowstorm · X-Road. 6 assessment records exist: 1 pass, 1 partial, 4 not tested. The first executable method is the ",
+      "before_sha256": "118a4280a5fa31d759f466c1ff78f71c9cdbbd49e72dd8c7369e96543713c720",
+      "before_words": 80,
+      "category": "prose",
+      "change": "modified",
+      "key": "assurance.html#assessment-programme::p#4",
+      "kind": "p",
+      "requires_review": true,
+      "section": "assurance.html#assessment-programme"
+    },
+    {
+      "after": "Veredictum is an independent openEHR testing instrument. Its reports are not official openEHR certification; assess tool version, test independence, scope and results. Three local ",
+      "after_sha256": "f0f80e4f257f02a2c698788693e60d6d7ac6edce492e12a394e321d16645fded",
+      "after_words": 49,
+      "before": "Veredictum is an independent openEHR testing instrument. Its reports are not official openEHR certification; assess tool version, test independence, scope and results. Two local au",
+      "before_sha256": "da0e4c4dde3ce3a4233071477fe559b114e6a2c99414e12ec4f57d262df792fa",
+      "before_words": 49,
+      "category": "prose",
+      "change": "modified",
+      "key": "assurance.html#a-requirement-should-lead-to-a-test::p#15",
+      "kind": "p",
+      "requires_review": true,
+      "section": "assurance.html#a-requirement-should-lead-to-a-test"
+    },
+    {
+      "after": "6 assessment records are shown here: 2 pass, 1 partial, 3 not tested. The pass and partial records are local automated API tests, not independent verification. They test one requir",
+      "after_sha256": "d750fb50dd76f194a9d9647a0c1ce54d755a310289572fbaa47b7d88d4342faf",
+      "after_words": 65,
+      "before": "6 assessment records are shown here: 1 pass, 1 partial, 4 not tested. The pass and partial records are local automated API tests, not independent verification. They test one requir",
+      "before_sha256": "eb2b6c461e9e33cdffc6c2905e4b0fa42cf2c72e59f6ff671a39f3dd7e1019db",
+      "before_words": 65,
+      "category": "prose",
+      "change": "modified",
+      "key": "assurance.html#assessment-starter-pack::p#1",
+      "kind": "p",
+      "requires_review": true,
+      "section": "assurance.html#assessment-starter-pack"
+    },
+    {
+      "after": "Assessment record · Open the LHR test kit",
+      "after_sha256": "9364bedf916d9333c9dbb87f4a9c2fa25e5c9cec3e9357930f085b90b46c54ca",
+      "after_words": 7,
+      "before": "Assessment record · Open the test kit",
+      "before_sha256": "feeafcef1dea75cf49da735ddce0a3411eac95dd90d0a4d32b647315ac438b35",
+      "before_words": 6,
+      "category": "prose",
+      "change": "modified",
+      "key": "assurance.html#assessment-starter-pack::p#20",
+      "kind": "p",
+      "requires_review": true,
+      "section": "assurance.html#assessment-starter-pack"
+    },
+    {
+      "after": "Assessment record · Open the LHR test kit",
+      "after_sha256": "9364bedf916d9333c9dbb87f4a9c2fa25e5c9cec3e9357930f085b90b46c54ca",
+      "after_words": 7,
+      "before": "Assessment record · Open the test kit",
+      "before_sha256": "feeafcef1dea75cf49da735ddce0a3411eac95dd90d0a4d32b647315ac438b35",
+      "before_words": 6,
+      "category": "prose",
+      "change": "modified",
+      "key": "assurance.html#assessment-starter-pack::p#41",
+      "kind": "p",
+      "requires_review": true,
+      "section": "assurance.html#assessment-starter-pack"
+    },
+    {
+      "after": "API testresult: pass",
+      "after_sha256": "89a4632d1e6a66e99b3d7af0e1aabdbea932da0c975dde96a2066c5b801a44bc",
+      "after_words": 3,
+      "before": "proposed testnot tested",
+      "before_sha256": "a24e05fa4164463bb435ae8bb3f4196cf3828f33e25c04c29c37586a774007bf",
+      "before_words": 3,
+      "category": "prose",
+      "change": "modified",
+      "key": "assurance.html#assessment-starter-pack::p#56",
+      "kind": "p",
+      "requires_review": true,
+      "section": "assurance.html#assessment-starter-pack"
+    },
+    {
+      "after": "Method: Exchange a synthetic FHIR bundle against a declared profile and record validation results, mapping limitations and any rejected resources.",
+      "after_sha256": "6c80d3761c26d04b979402989c03b52833e62139a116cbd0a861540448711f98",
+      "after_words": 20,
+      "before": "Proposed method: Exchange a synthetic FHIR bundle against a declared profile and record validation results, mapping limitations and any rejected resources.",
+      "before_sha256": "a266d448016379c16766662e02a760621f040e7d6373ee3f51bc58700eded2cb",
+      "before_words": 21,
+      "category": "prose",
+      "change": "modified",
+      "key": "assurance.html#assessment-starter-pack::p#60",
+      "kind": "p",
+      "requires_review": true,
+      "section": "assurance.html#assessment-starter-pack"
+    },
+    {
+      "after": "Assessment date: 2026-12-21 · Assessor: OCC exchange assessment kit (automated local run) · Assessor independence: none · Evidence type: automated-test",
+      "after_sha256": "c67742afa3458a43130c13252a14cc625b345c3d2376cc18f56d560a7fdfd2db",
+      "after_words": 17,
+      "before": "No result. No assessor, environment or acceptance date is assigned.",
+      "before_sha256": "5a141a4a581628d7d7471026cb8debd34ec9d2ce2e25f767c3f2e3b31fa55966",
+      "before_words": 10,
+      "category": "prose",
+      "change": "modified",
+      "key": "assurance.html#assessment-starter-pack::p#65",
+      "kind": "p",
+      "requires_review": true,
+      "section": "assurance.html#assessment-starter-pack"
+    },
+    {
+      "after": "Local automated API test only; no independent assessor or external reproduction.",
+      "after_sha256": "e17087dba52ea164062111704abf90b946829dbcd1520b5d9ab5934db0c2344c",
+      "after_words": 11,
+      "before": "No versioned profile, synthetic bundle or receiving organisation has been agreed.",
+      "before_sha256": "42bcad8d09686de753280277e8c341e85af285669173f1e7ed5dbeb317c99dac",
+      "before_words": 11,
+      "category": "prose",
+      "change": "modified",
+      "key": "assurance.html#assessment-starter-pack::li#67",
+      "kind": "li",
+      "requires_review": true,
+      "section": "assurance.html#assessment-starter-pack"
+    },
+    {
+      "after": "Scoped to OCC-EXCHANGE-R001, one synthetic blood-pressure Bundle, HAPI FHIR 9.0.0 (image v9.0.0-1) and the R4 blood pressure profile version 4.0.1. It is not a cross-organisation d",
+      "after_sha256": "ce07ddb216e564bc23de31b95968d67be2264ef6c07f670d4ca372b0e8d7c6e0",
+      "after_words": 41,
+      "before": "No OCC test has been executed and no conformance claim is made.",
+      "before_sha256": "019a972200d07657a68fd0263d14998f6a11987b1501f71558d8b4f83743e6d6",
+      "before_words": 12,
+      "category": "prose",
+      "change": "modified",
+      "key": "assurance.html#assessment-starter-pack::li#68",
+      "kind": "li",
+      "requires_review": true,
+      "section": "assurance.html#assessment-starter-pack"
+    },
+    {
+      "after": "The profile is a draft standard profile, not a national or OCC conformance profile. Validation reported unknown LOINC code-system warnings because no terminology server was configu",
+      "after_sha256": "614200d6f42e88d1de27061e8fb4da6836fa9862611c45d0015fb9effca2c4eb",
+      "after_words": 26,
+      "before": "Assessment record",
+      "before_sha256": "9badc4ffa15ce0e80522f5313ad6ba2ad7264ef5167751ea048591ada4dc8a8f",
+      "before_words": 2,
+      "category": "prose",
+      "change": "modified",
+      "key": "assurance.html#assessment-starter-pack::p#69",
+      "kind": "p",
+      "requires_review": true,
+      "section": "assurance.html#assessment-starter-pack"
+    },
+    {
+      "after": "6 assessment records exist: 2 pass, 1 partial, 3 not tested. The recorded pass and partial results are local automated API tests, not independent verification or product-wide confo",
+      "after_sha256": "7a70d2395b5d3b76a766db77cef341c1ca99d509371ff80d42a6267963be7764",
+      "after_words": 28,
+      "before": "6 assessment records exist: 1 pass, 1 partial, 4 not tested. The recorded pass and partial results are local automated API tests, not independent verification or product-wide confo",
+      "before_sha256": "c4e2131680d07a8889b14fb5cf08ea9193308851a0014a23c78df02f21c6ca42",
+      "before_words": 28,
+      "category": "prose",
+      "change": "modified",
+      "key": "assurance.html#evidence-strength::p#3",
+      "kind": "p",
+      "requires_review": true,
+      "section": "assurance.html#evidence-strength"
+    },
+    {
+      "after": "OCC assessment record: OCC-EXCHANGE-R001 — pass.",
+      "after_sha256": "a2f992b2e07c9905c9241cdb1271d42aa214d3d7e2d4d960c9ff0f281c8bb3bd",
+      "after_words": 5,
+      "before": "OCC assessment record: OCC-EXCHANGE-R001 — not tested.",
+      "before_sha256": "0798804c8bb11977ac7c03e1d2cb19ee22a381fb6809e45f8e85aaeb659fbf18",
+      "before_words": 6,
+      "category": "prose",
+      "change": "modified",
+      "key": "software.html#open-software-catalogue::li#1415",
+      "kind": "li",
+      "requires_review": true,
+      "section": "software.html#open-software-catalogue"
+    },
+    {
+      "after": "OCC assessment is tracked separately from these catalogue labels. Independent verification is still outstanding; assessment records: 2 pass, 1 partial, 3 not tested. Every record s",
+      "after_sha256": "0b35a5bcaed810c8a7e7a3d1cd038b6e5683e40559a49533ed52e1282e620d9c",
+      "after_words": 48,
+      "before": "OCC assessment is tracked separately from these catalogue labels. Independent verification is still outstanding; two local automated API-test results are recorded and say what they",
+      "before_sha256": "0628f906d931da6430202b877c0bd8cedc893dcc45294afe483203e15fd96a96",
+      "before_words": 51,
+      "category": "prose",
+      "change": "modified",
+      "key": "software.html#how-records-are-classified::p#7",
+      "kind": "p",
+      "requires_review": true,
+      "section": "software.html#how-records-are-classified"
+    },
+    {
+      "after_sha256": "b9b6a0dbbbf9ab06cb73f1e58b11e7d3ff38040c1de588eb811fa3cd9520abf2",
+      "before_sha256": "15de23fec65acdb526500df0d63c8ed9bb9d03e9d58ce9e6ea927c807e674b28",
+      "category": "linked-resource",
+      "change": "modified",
+      "key": "api/summary.json",
+      "requires_review": true
+    },
+    {
+      "after_sha256": "202c841f9ed064a61fa3846d04b4cf9180b1ce5cd99a58a4740532f1f5d53cbb",
+      "before_sha256": "c72f907872c979d03e05c906960ddf12840a857e125146871663173fd7030d9b",
+      "category": "linked-resource",
+      "change": "modified",
+      "key": "data/assessments.json",
+      "requires_review": true
+    },
+    {
+      "after_sha256": "1aa4e3be44b3c44da12cdb5171311507a796ab1bea4dc4d910a2b11af5727698",
+      "before_sha256": "c989bcdc07c3a97e4a6a602a58bc579594e6fbe7f6cec731fd3416c6b9bde33d",
+      "category": "linked-resource",
+      "change": "modified",
+      "key": "data/catalogue.json",
+      "requires_review": true
+    },
+    {
+      "after_sha256": "472d2571b96eb93c1db40076e7fdabbdb4abb76b9feb7a4880495d15c00de8d8",
+      "before_sha256": "9d466fbe0efc3c9fd9beb807076aa39c2c4de66eda449558908ecbceaa68cd93",
+      "category": "linked-resource",
+      "change": "modified",
+      "key": "docs/assurance/assessment-programme.md",
+      "requires_review": true
+    },
+    {
+      "after_sha256": "6d7ab20ff6ced32884a362a7501edb660bac24a153883fa5f92fc1b92a8bf9e1",
+      "before_sha256": "9bb151143083ee5e997eda9f3575502a4284c01125f576301ca771a7169261ab",
+      "category": "linked-resource",
+      "change": "modified",
+      "key": "llms.txt",
+      "requires_review": true
+    },
+    {
+      "after_sha256": "abdbac276e8065a094e87fc74170069d0d68c7a6343c22b50c38ebbd69000b72",
+      "before_sha256": "e9713b767ba421693ee201cec01fc5fcc9cd5339c3c0635fcfd0150450706955",
+      "category": "linked-resource",
+      "change": "modified",
+      "key": "pagefind/pagefind-entry.json",
+      "requires_review": true
+    },
+    {
+      "after_sha256": "41a4b0a678870cf38a3582ed2b37d8f5e78695f6cf7d033c2ba51f24061afb05",
+      "before_sha256": "f35621b6dab3157cbcad083c72d69937afe2c7476d5868d790c697331b6305cb",
+      "category": "public-json-hash",
+      "change": "modified",
+      "key": "api/knowledge.json",
+      "requires_review": true
+    },
+    {
+      "after_sha256": "b9b6a0dbbbf9ab06cb73f1e58b11e7d3ff38040c1de588eb811fa3cd9520abf2",
+      "before_sha256": "15de23fec65acdb526500df0d63c8ed9bb9d03e9d58ce9e6ea927c807e674b28",
+      "category": "public-json-hash",
+      "change": "modified",
+      "key": "api/summary.json",
+      "requires_review": true
+    },
+    {
+      "after_sha256": "202c841f9ed064a61fa3846d04b4cf9180b1ce5cd99a58a4740532f1f5d53cbb",
+      "before_sha256": "c72f907872c979d03e05c906960ddf12840a857e125146871663173fd7030d9b",
+      "category": "public-json-hash",
+      "change": "modified",
+      "key": "data/assessments.json",
+      "requires_review": true
+    },
+    {
+      "after_sha256": "1aa4e3be44b3c44da12cdb5171311507a796ab1bea4dc4d910a2b11af5727698",
+      "before_sha256": "c989bcdc07c3a97e4a6a602a58bc579594e6fbe7f6cec731fd3416c6b9bde33d",
+      "category": "public-json-hash",
+      "change": "modified",
+      "key": "data/catalogue.json",
+      "requires_review": true
+    },
+    {
+      "before": "docs/assurance/occ-lhr-r001-test-kit.md",
+      "category": "page-link",
+      "change": "removed",
+      "key": "assurance.html::assessment-starter-pack::1: Open the test kit -> docs/assurance/occ-lhr-r001-test-kit.md",
+      "requires_review": true
+    },
+    {
+      "before": "docs/assurance/occ-lhr-r001-test-kit.md",
+      "category": "page-link",
+      "change": "removed",
+      "key": "assurance.html::assessment-starter-pack::2: Open the test kit -> docs/assurance/occ-lhr-r001-test-kit.md",
+      "requires_review": true
+    }
+  ],
+  "schema_version": "2.0",
+  "summary": {
+    "added": 43,
+    "by_category": {
+      "assessment-result": {
+        "modified": 1
+      },
+      "linked-json": {
+        "added": 5
+      },
+      "linked-resource": {
+        "added": 7,
+        "modified": 6
+      },
+      "page-link": {
+        "added": 11,
+        "removed": 2
+      },
+      "prose": {
+        "added": 9,
+        "modified": 15
+      },
+      "public-json-hash": {
+        "modified": 4
+      },
+      "qualification": {
+        "added": 2,
+        "modified": 8
+      },
+      "structured-field": {
+        "added": 9,
+        "modified": 9,
+        "removed": 1
+      }
+    },
+    "modified": 43,
+    "relocated": 0,
+    "removed": 3,
+    "requires_review": 46
+  }
+}

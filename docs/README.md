@@ -37,7 +37,7 @@ Put the handover and its lessons entry in the same pull request as the change. D
 - `reviews/` holds **dated reviews and audits**. A review records a disposition about a particular scope; it may produce a lesson, but the durable lesson is filed under `lessons/`.
 - `lessons/` holds **what to do differently next time**, with dates and links to the evidence or handover that prompted it.
 
-At 2026-12-21, `data/assessments.json` contains six assessment records: two record local automated API-test results (EHRbase pass; CaboLabs partial) and four are proposed tests. No independent OCC assessment has been accepted. Do not describe a plan, a local run or a review as independent assurance. See the [software assessment programme](assurance/assessment-programme.md) and the [CaboLabs retrieval finding](reviews/2026-12-21-cabolabs-lhr-retrieval.md).
+At 2026-12-21, `data/assessments.json` contains six assessment records: three record local automated API-test results (EHRbase pass; CaboLabs partial; HAPI FHIR pass) and three are proposed tests. No independent OCC assessment has been accepted. Do not describe a plan, a local run or a review as independent assurance. See the [software assessment programme](assurance/assessment-programme.md), the [CaboLabs retrieval finding](reviews/2026-12-21-cabolabs-lhr-retrieval.md) and the [exchange kit](assurance/occ-exchange-r001-test-kit.md).
 
 ## Architecture decisions
 
