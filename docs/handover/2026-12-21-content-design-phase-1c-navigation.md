@@ -94,10 +94,12 @@ one modified stylesheet; it requires a named decision for the stylesheet before
 it will pass. No decision has been written. The report records the pending
 comparison digests and change register; the PR remains draft until review.
 
-GitHub Actions on the initial draft passed both the 31-page axe/reflow suite and
-the navigation suite, while both MCP smoke-test jobs stopped at the expected
-`test_no_unreviewed_content_changes` gate. The refined head must be checked
-again after this evidence update before those results are cited for it.
+GitHub Actions at `386cfedb`: the Accessibility workflow passes both the
+31-page axe/reflow suite and the wired 689-check navigation suite; AccessLint
+and the preview deployment pass. Both MCP smoke-test jobs stop at the expected
+`test_no_unreviewed_content_changes` gate after **287 tests**. Their later
+MCP/search/planner steps remain skipped in CI; the identical checks passed
+locally.
 
 ## Outstanding
 
