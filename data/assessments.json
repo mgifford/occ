@@ -6,30 +6,35 @@
     {
       "id": "starter-ehrbase-lhr",
       "software_id": "ehrbase",
-      "software_version": null,
+      "software_version": "2.39.0",
       "block_id": "lhr",
       "specification": {
         "name": "openEHR Reference Model",
         "version": "1.1.0",
         "url": "https://specifications.openehr.org/releases/RM/latest/"
       },
-      "evidence_type": "unknown",
-      "assessment_type": "proposed-test",
-      "assessor": null,
-      "assessment_date": null,
+      "evidence_type": "automated-test",
+      "assessment_type": "api-test",
+      "assessor": "OCC LHR assessment kit (automated local run)",
+      "assessment_date": "2026-12-21",
       "requirements": [],
       "requirement_ids": [
         "OCC-LHR-R001"
       ],
       "test_method": "Run the shared OCC-LHR-R001 synthetic composition kit against a clean repository: store a composition, read it back, verify version, provenance and audit information; then create a correction and retrieve both versions.",
-      "result": "not-tested",
-      "artifacts": [],
+      "result": "pass",
+      "artifacts": [
+        "demo/lhr-assessment/evidence/ehrbase-run.json",
+        "demo/lhr-assessment/protocol.json",
+        "tools/lhr_assessment.py"
+      ],
       "limitations": [
-        "No environment, assessor or acceptance date has been agreed.",
-        "The shared kit is specified but no OCC run against EHRbase has been executed; no conformance claim is made."
+        "Local automated API test only; no independent assessor or external reproduction.",
+        "Scoped to OCC-LHR-R001 and one synthetic composition on EHRbase 2.39.0; not clinical safety, security, accessibility, production readiness or product-wide conformance.",
+        "The run used a disposable local stack; the report records fixture and environment digests. This is a test result, not reviewer acceptance."
       ],
       "source_report_url": null,
-      "assessor_independence": "unknown",
+      "assessor_independence": "none",
       "acceptance_criteria": [
         "The stored composition can be read back with the same content.",
         "Version and provenance are present and retrievable.",
@@ -40,30 +45,37 @@
     {
       "id": "starter-cabolabs-ehrserver-lhr",
       "software_id": "cabolabs-ehrserver",
-      "software_version": null,
+      "software_version": "2.3+source.ca4088c6",
       "block_id": "lhr",
       "specification": {
         "name": "openEHR Reference Model",
         "version": "1.1.0",
         "url": "https://specifications.openehr.org/releases/RM/latest/"
       },
-      "evidence_type": "unknown",
-      "assessment_type": "proposed-test",
-      "assessor": null,
-      "assessment_date": null,
+      "evidence_type": "automated-test",
+      "assessment_type": "api-test",
+      "assessor": "OCC LHR assessment kit (automated local run)",
+      "assessment_date": "2026-12-21",
       "requirements": [],
       "requirement_ids": [
         "OCC-LHR-R001"
       ],
       "test_method": "Run the shared OCC-LHR-R001 synthetic composition kit against a clean repository: store a composition, read it back, verify version, provenance and audit information; then create a correction and retrieve both versions.",
-      "result": "not-tested",
-      "artifacts": [],
+      "result": "partial",
+      "artifacts": [
+        "demo/lhr-assessment/evidence/cabolabs-run.json",
+        "demo/lhr-assessment/fixtures/composition-content.canonical.json",
+        "demo/lhr-assessment/fixtures/occ-anc-blood-pressure.v0.1.0.cabolabs.opt",
+        "tools/lhr_assessment_cabolabs.py"
+      ],
       "limitations": [
-        "No environment, assessor or acceptance date has been agreed.",
-        "The shared kit is specified but no OCC run against CaboLabs EHRServer has been executed; no conformance claim is made."
+        "Local automated API test only; no independent assessor or external reproduction.",
+        "Scoped to OCC-LHR-R001 and one synthetic composition on CaboLabs EHRServer 2.3 at source commit ca4088c6; not clinical safety, security, accessibility, production readiness or product-wide conformance.",
+        "The correction was accepted as version 2 and both versions exist in version storage, but GET /rest/v1/compositions/{composition_uid} returned version 1 (systolic 118) afterwards. The list endpoint said lastVersion true with parent version 2 and contributions listed both UIDs. The corrected content (systolic 120) was not returned by the documented single-composition endpoint.",
+        "The CaboLabs adapter used the same synthetic content and an OPT with one added xmlns:xs declaration required by its XSD validator; no model or value changed."
       ],
       "source_report_url": null,
-      "assessor_independence": "unknown",
+      "assessor_independence": "none",
       "acceptance_criteria": [
         "The stored composition can be read back with the same content.",
         "Version and provenance are present and retrievable.",
@@ -204,5 +216,5 @@
       ]
     }
   ],
-  "note": "Six proposed test plans. No OCC assessment has been executed, no result exists and no conformance is claimed."
+  "note": "Six assessment records: two local automated API-test results (EHRbase pass; CaboLabs partial) and four proposed tests not tested. Neither result is independent verification; no conformance claim is made."
 }

@@ -1,19 +1,19 @@
 # Content design workstream
 
 Status: **Phase 0, 0.1, 1A and 1B complete and Phase 1A/1B close-out approved;
-assessment-programme baseline promoted; Phase 1C navigation has an updated
+CaboLabs LHR results baseline promoted; Phase 1C navigation has an updated
 comparison awaiting fresh review**, 2026-12-21. Phase
 1A/1B was published through
 [PR #168](https://github.com/mgifford/occ/pull/168). The close-out numbering
 correction and final preservation decision were approved, and baseline
 `occ-preservation-2026-12-20-main-168` was promoted. On 2026-12-21 the
 assessment-programme review promoted
-`occ-preservation-2026-12-21-assessment-programme`. Mike Gifford approved the
-Phase 1C navigation and its comparison against the old baseline on
-2026-12-21 at commit `0f04c7e5`. After merging the updated main, that
-comparison has changed to the assessment-programme baseline and requires a
-fresh digest-bound review. The PR is not merged and this work has not
-promoted a baseline.
+`occ-preservation-2026-12-21-assessment-programme`. On 2026-12-21 the CaboLabs LHR
+results review promoted `occ-preservation-2026-12-21-cabolabs-lhr-results`.
+Mike Gifford approved the Phase 1C navigation against the original baseline at
+commit `0f04c7e5`. After merging the updated main, the comparison changed to
+the CaboLabs baseline and requires a fresh digest-bound review. The PR is not
+merged and this work has not promoted a baseline.
 
 This folder is the durable home for the Open Care Commons content-design workstream.
 It records what the public site contains now, what must be preserved, what users appear
@@ -76,7 +76,7 @@ The canonical content remains the existing data, source generator and templates:
 - `api/knowledge.json`, `api/search-index.json` and `api/related.json` are derived
   views. A derived view never becomes a second content database.
 - The [active preservation baseline](preservation-baseline.json)
-  (`occ-preservation-2026-12-21-assessment-programme`) is the approved comparison target.
+  (`occ-preservation-2026-12-21-cabolabs-lhr-results`) is the approved comparison target.
   Earlier snapshots, including the Phase 0 baseline, are retained under
   `preservation-baselines/`. Neither is an editable catalogue, and normal
   inventory regeneration does not rewrite them.

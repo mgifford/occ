@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0",
+  "kind": "content-preservation-review-decisions",
+  "baseline_id": "occ-preservation-2026-12-20-main-168",
+  "note": "Archived record of the approval for the pre-merge Phase 1C comparison, before main advanced to occ-preservation-2026-12-21-assessment-programme and later baselines. This decision does not apply to the current comparison.",
+  "decisions": [
+    {
+      "id": "phase-1c-navigation-refined-final-2026-12-21",
+      "decision": "accepted",
+      "baseline_id": "occ-preservation-2026-12-20-main-168",
+      "approved_by": "Mike Gifford",
+      "approved_on": "2026-12-21",
+      "reviewed_commit": "0f04c7e51acd331edacf460e01af35cb6fc37c18",
+      "justification": "Maintainer Mike Gifford explicitly approved the Phase 1C navigation and content-preservation changes in OCC PR #171 on 2026-12-21, as reviewed at commit 0f04c7e51acd331edacf460e01af35cb6fc37c18. The approval accepts the 157 additive anchor identifiers and the modification to assets/site.css, including the global text-wrapping adjustment. The comparison records no removed or relocated content. This decision records that review only: it does not promote a baseline or begin Phase 1D.",
+      "evidence": [
+        "https://github.com/mgifford/occ/pull/171",
+        "docs/content-design/phase-1c-navigation/README.md",
+        "docs/content-design/phase-1c-navigation/change-register.md",
+        "docs/content-design/phase-1c-navigation/review-state.json",
+        "docs/content-design/preservation-comparisons/phase-1c-navigation-refined-final-2026-12-21.json",
+        "docs/content-design/preservation-comparisons/phase-1c-navigation-refined-final-2026-12-21.observation.json"
+      ],
+      "observation_sha256": "1845a073a62b709be6c3b4d810ff0ab73d766dccccc3b965c52d7e58bedb384d",
+      "comparison_sha256": "0323fb8b75d863bdf408d52d3b12a57e5769bfe869c406bc68710a119b459593"
+    }
+  ]
+}

@@ -38,7 +38,7 @@ disappear when the active baseline is promoted.
   [observation](phase-1c-navigation-refined-final-2026-12-21.observation.json) is
   archived. Mike Gifford accepted this comparison on 2026-12-21 against
   `occ-preservation-2026-12-20-main-168`; its decision is recorded in
-  [`preservation-review-decisions.json`](../preservation-review-decisions.json)
+  [`phase-1c-navigation-0f04c7e5.decisions.json`](phase-1c-navigation-0f04c7e5.decisions.json)
   (id `phase-1c-navigation-refined-final-2026-12-21`). After main advanced,
   this approval no longer matches the active baseline.
 - [`phase-1c-navigation-refined-2026-12-21.md`](phase-1c-navigation-refined-2026-12-21.md)
@@ -48,9 +48,10 @@ disappear when the active baseline is promoted.
   stress state. It was never approved.
 - [`phase-1c-navigation-post-main-merge-2026-12-21.md`](phase-1c-navigation-post-main-merge-2026-12-21.md)
   and [`phase-1c-navigation-post-main-merge-2026-12-21.json`](phase-1c-navigation-post-main-merge-2026-12-21.json):
-  the fresh comparison after merging main (`1a04c2e7`, PR #172) against the
+  an intermediate comparison after merging `1a04c2e7` (PR #172) against the
   assessment-programme baseline; 157 added anchors, one modified stylesheet.
-  Its exact
+  It was superseded when main advanced to the CaboLabs baseline; no decision
+  was recorded. Its exact
   [observation](phase-1c-navigation-post-main-merge-2026-12-21.observation.json)
   is archived. No new decision is recorded.
 - [`assessment-programme-2026-12-21.md`](assessment-programme-2026-12-21.md) and
@@ -58,11 +59,23 @@ disappear when the active baseline is promoted.
   main's assessment-programme comparison that promoted
   `occ-preservation-2026-12-21-assessment-programme`; the accepted decision is
   [`assessment-programme-2026-12-21.decisions.json`](assessment-programme-2026-12-21.decisions.json).
+- [`cabolabs-lhr-results-2026-12-21.md`](cabolabs-lhr-results-2026-12-21.md) and
+  [`cabolabs-lhr-results-2026-12-21.json`](cabolabs-lhr-results-2026-12-21.json):
+  main's CaboLabs LHR results comparison that promoted
+  `occ-preservation-2026-12-21-cabolabs-lhr-results`; the accepted decision is
+  [`cabolabs-lhr-results-2026-12-21.decisions.json`](cabolabs-lhr-results-2026-12-21.decisions.json).
+- [`phase-1c-navigation-cabolabs-review-2026-12-21.md`](phase-1c-navigation-cabolabs-review-2026-12-21.md)
+  and [`phase-1c-navigation-cabolabs-review-2026-12-21.json`](phase-1c-navigation-cabolabs-review-2026-12-21.json):
+  the current fresh comparison after merging main through `7bb3570b` (PR #174),
+  against the CaboLabs baseline; **157 added anchors, two modified linked
+  resources**, no removed or relocated content. Its exact
+  [observation](phase-1c-navigation-cabolabs-review-2026-12-21.observation.json)
+  is archived. No decision is recorded for this comparison.
 
 Those decisions apply only to their archived observations. Mike Gifford
 approved the final close-out comparison on 2026-12-20 and the explicit
 `occ-preservation-2026-12-20-main-168` baseline was promoted; the previous
 `occ-preservation-2026-12-20-main-166` baseline remains archived.
 The pre-merge Phase 1C decision was bound to the earlier baseline and does not
-cover the post-main-merge comparison. That fresh comparison awaits a
-digest-bound maintainer decision; no baseline was promoted by this work.
+cover the current comparison. The current comparison awaits a digest-bound
+maintainer decision; no baseline was promoted by this work.

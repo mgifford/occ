@@ -5,17 +5,17 @@ review after merging main; the previous approval does not cover this baseline**.
 
 ## Review state
 
-- Active baseline after merging main: `occ-preservation-2026-12-21-assessment-programme`
-- Post-merge review-candidate observation: `ab1afdbbbf6e31b34298db52b4409afb3d7ccee4fee2c912fc9d4597110d1776`
-- Post-merge review-candidate comparison: `237b6df580b449e2728c92b1b5849135e6144a0c482dff5b2bbca75b0c1e9e15`
-- Summary: **157 added, 1 modified, 0 removed, 0 relocated; 1 requires review**
+- Active baseline after merging main: `occ-preservation-2026-12-21-cabolabs-lhr-results`
+- Post-merge review-candidate observation: `6bf3009ad50ebc4c5aca00e786d9bcfdbfbfc76955d58574131aa78f01c6114a`
+- Post-merge review-candidate comparison: `9650cb075856b806fb35758d31e70dbf181e42c48ba4f9abc19f8e7ab33f7f16`
+- Summary: **157 added, 2 modified, 0 removed, 0 relocated; 2 require review**
 - Immutable observation/comparison:
-  [`phase-1c-navigation-post-main-merge-2026-12-21.observation.json`](../preservation-comparisons/phase-1c-navigation-post-main-merge-2026-12-21.observation.json),
-  [`.json`](../preservation-comparisons/phase-1c-navigation-post-main-merge-2026-12-21.json) and
-  [`.md`](../preservation-comparisons/phase-1c-navigation-post-main-merge-2026-12-21.md)
+  [`phase-1c-navigation-cabolabs-review-2026-12-21.observation.json`](../preservation-comparisons/phase-1c-navigation-cabolabs-review-2026-12-21.observation.json),
+  [`.json`](../preservation-comparisons/phase-1c-navigation-cabolabs-review-2026-12-21.json) and
+  [`.md`](../preservation-comparisons/phase-1c-navigation-cabolabs-review-2026-12-21.md)
 - The prior approved state (`1845a073…` / `0323fb8b…`, baseline
   `occ-preservation-2026-12-20-main-168`) remains recorded in
-  [`preservation-review-decisions.json`](../preservation-review-decisions.json)
+  [`preservation-comparisons/phase-1c-navigation-0f04c7e5.decisions.json`](../preservation-comparisons/phase-1c-navigation-0f04c7e5.decisions.json)
   and [`review-state-0f04-approved.json`](review-state-0f04-approved.json).
   Merging main changed the active baseline, so that decision does not match or
   cover this comparison.
@@ -30,9 +30,10 @@ review after merging main; the previous approval does not cover this baseline**.
   was never approved.
 - Decision file: the active
   [`preservation-review-decisions.json`](../preservation-review-decisions.json)
-  contains the previous decision, bound to the old baseline; no decision is
-  recorded for the updated observation/comparison. The baseline was not
-  promoted by this work.
+  contains main's `cabolabs-lhr-results-doc-summary-2026-12-21` decision,
+  accepted against a different observation. No decision matches this
+  observation/comparison; the earlier 0f04 decision is archived separately.
+  The baseline was not promoted by this work.
 
 ## Intentional changes
 
@@ -57,10 +58,11 @@ result URL was removed. No content was moved. The home H1
 
 ## Comparison boundary and decision required
 
-The baseline is now the assessment-programme baseline from main. The comparison
-adds only the same five per-page control IDs, two related page-note IDs and
-modifies the same stylesheet. I did not alter the comparison algorithm or the
-review gate.
+The baseline is now the CaboLabs LHR results baseline from main. The comparison
+adds the same five per-page control IDs and two related page-note IDs, and
+modifies the same stylesheet plus the inherited one-line `llms.txt` summary
+correction already accepted on main. I did not alter the comparison algorithm
+or the review gate.
 
 Mike Gifford previously reviewed the pre-merge digests at commit `0f04c7e5`
 and recorded an acceptance bound to them. That decision does not clear the

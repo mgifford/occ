@@ -127,12 +127,12 @@
       "knowledge_result_count": 20,
       "page_results": [
         {
-          "title": "Research programme",
-          "href": "research.html"
-        },
-        {
           "title": "Interoperability is a claim. Evidence makes it credible.",
           "href": "assurance.html"
+        },
+        {
+          "title": "Research programme",
+          "href": "research.html"
         },
         {
           "title": "What would a real swap look like?",

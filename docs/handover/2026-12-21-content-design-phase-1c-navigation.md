@@ -4,7 +4,7 @@ Date: 2026-12-21. Status: **updated comparison prepared for fresh maintainer
 review after merging main; previous approval covers only the pre-merge baseline;
 not merged and no baseline promotion by this work**. Branch:
 `content-design/phase-1c-navigation`. Starting main: `b917b278`; merged main:
-`1a04c2e7`. PR: [#171](https://github.com/mgifford/occ/pull/171) (no longer
+`7bb3570b`. PR: [#171](https://github.com/mgifford/occ/pull/171) (no longer
 draft; conflict resolved; awaited decision is for the updated comparison).
 
 This is the post-main-merge review submission. It keeps the same Phase 1C
@@ -13,20 +13,23 @@ Phase 1D.
 
 ## Main update and fresh comparison
 
-After the 0f04c7e5 approval, main advanced to `1a04c2e7` (PR #172). Its
-assessment-programme review promoted
-`occ-preservation-2026-12-21-assessment-programme`. This branch merges that main
-and resolves the conflict; it did not promote a baseline.
+After the 0f04c7e5 approval, main advanced to `1a04c2e7` (PR #172) and then
+`7bb3570b` (PR #174). The assessment-programme and CaboLabs LHR results reviews
+promoted `occ-preservation-2026-12-21-assessment-programme` and then
+`occ-preservation-2026-12-21-cabolabs-lhr-results`. This branch merges the
+latest main and resolves the conflict; it did not promote a baseline.
 
 The updated comparison is:
 
-- observation `ab1afdbbbf6e31b34298db52b4409afb3d7ccee4fee2c912fc9d4597110d1776`
-- comparison `237b6df580b449e2728c92b1b5849135e6144a0c482dff5b2bbca75b0c1e9e15`
-- **157 added, 1 modified, 0 removed, 0 relocated; 1 requires review**
+- observation `6bf3009ad50ebc4c5aca00e786d9bcfdbfbfc76955d58574131aa78f01c6114a`
+- comparison `9650cb075856b806fb35758d31e70dbf181e42c48ba4f9abc19f8e7ab33f7f16`
+- **157 added, 2 modified, 0 removed, 0 relocated; 2 require review**
 
 The navigation delta has the same 157 anchor keys and the same `assets/site.css`
-change as the earlier approved comparison. The baseline and digests changed
-because main now includes the assessment programme. The earlier approval
+change as the earlier approved comparison. The other modified resource is the
+one-line `llms.txt` documentation summary correction already accepted on main.
+The baseline and digests changed because main now includes the assessment
+programme and CaboLabs results. The earlier approval
 (`1845a073…` / `0323fb8b…`, baseline
 `occ-preservation-2026-12-20-main-168`, decision
 `phase-1c-navigation-refined-final-2026-12-21`) remains recorded only for that
@@ -104,11 +107,11 @@ comparison. The PR is not merged.
 | --- | --- |
 | `python3 tools/build.py` | Passed; 433 knowledge documents, 5,270 relationships. |
 | `python3 tools/build_site_search.py` | Pagefind 1.4.0; 30 pages and 30 source hashes. |
-| `python3 tools/content_inventory.py` | Wrote the post-main-merge observation/comparison against the active assessment-programme baseline. |
+| `python3 tools/content_inventory.py` | Wrote the post-main-merge observation/comparison against the active CaboLabs LHR results baseline. |
 | `python3 tools/check.py` | Passed; 32 pages, 30 Pagefind pages, all local targets resolve. |
 | `python3 tools/validate_catalogue.py` | Passed; 30 blocks, 12 WHO components, 82 software records, 6 assessments. |
 | `python3 tools/validate_schemas.py` | Passed; 228 records across 23 schemas. |
-| `python3 -m unittest discover -s tests/evidence -p 'test_*.py'` | **300 tests: 299 passed, 0 skipped, 1 expected pending-review failure**. The prior decision is bound to the pre-merge baseline, so the fresh comparison is awaiting a new decision. |
+| `python3 -m unittest discover -s tests/evidence -p 'test_*.py'` | **307 tests: 306 passed, 0 skipped, 1 expected pending-review failure**. The prior decision is bound to the pre-merge baseline, so the fresh comparison is awaiting a new decision. |
 | `node tests/navigation_test.mjs` | **689 checks, 0 failures**, axe-core 0 violations in light/dark/mobile states; forced-colours usability separately confirmed. Includes real Tab order, all four groups, 1198–1201 breakpoints, text-stress and `/occ/`. |
 | `node tests/a11y.mjs` | 31 pages, 0 failures, axe-core 4.14.1 0 violations; reflow, skip, focus and site-search checks pass. |
 | `node tests/usability.mjs` | 30 page/viewport measurements; closed and expanded navigation measured; 0 page errors, 0 horizontal overflow. |
@@ -118,7 +121,7 @@ comparison. The PR is not merged.
 
 After merging main, the evidence suite has one failure: the preservation gate
 correctly does not apply the pre-merge decision to the updated baseline and
-digests. All other 299 tests pass. A fresh digest-bound decision is required.
+digests. All other 306 tests pass. A fresh digest-bound decision is required.
 
 At approval head `744fb609`, the push-triggered `MCP smoke test` passed its
 full job, including the previously skipped MCP, knowledge search, transition

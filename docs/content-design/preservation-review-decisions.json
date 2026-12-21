@@ -1,27 +1,18 @@
 {
   "schema_version": "1.0",
   "kind": "content-preservation-review-decisions",
-  "baseline_id": "occ-preservation-2026-12-20-main-168",
-  "note": "Decisions cover only the exact comparison named by their baseline and observation digests. The Phase 1A/1B decision is archived under preservation-comparisons/ because the active baseline was promoted after review.",
+  "baseline_id": "occ-preservation-2026-12-21-cabolabs-lhr-results",
+  "note": "Decisions cover only the exact comparison named by their baseline and observation digests. Earlier decisions are archived under preservation-comparisons/ after their reviewed state was promoted to a baseline.",
   "decisions": [
     {
-      "id": "phase-1c-navigation-refined-final-2026-12-21",
+      "id": "cabolabs-lhr-results-doc-summary-2026-12-21",
       "decision": "accepted",
-      "baseline_id": "occ-preservation-2026-12-20-main-168",
+      "baseline_id": "occ-preservation-2026-12-21-cabolabs-lhr-results",
       "approved_by": "Mike Gifford",
       "approved_on": "2026-12-21",
-      "reviewed_commit": "0f04c7e51acd331edacf460e01af35cb6fc37c18",
-      "justification": "Maintainer Mike Gifford explicitly approved the Phase 1C navigation and content-preservation changes in OCC PR #171 on 2026-12-21, as reviewed at commit 0f04c7e51acd331edacf460e01af35cb6fc37c18. The approval accepts the 157 additive anchor identifiers and the modification to assets/site.css, including the global text-wrapping adjustment. The comparison records no removed or relocated content. This decision records that review only: it does not promote a baseline or begin Phase 1D.",
-      "evidence": [
-        "https://github.com/mgifford/occ/pull/171",
-        "docs/content-design/phase-1c-navigation/README.md",
-        "docs/content-design/phase-1c-navigation/change-register.md",
-        "docs/content-design/phase-1c-navigation/review-state.json",
-        "docs/content-design/preservation-comparisons/phase-1c-navigation-refined-final-2026-12-21.json",
-        "docs/content-design/preservation-comparisons/phase-1c-navigation-refined-final-2026-12-21.observation.json"
-      ],
-      "observation_sha256": "1845a073a62b709be6c3b4d810ff0ab73d766dccccc3b965c52d7e58bedb384d",
-      "comparison_sha256": "0323fb8b75d863bdf408d52d3b12a57e5769bfe869c406bc68710a119b459593"
+      "justification": "One-line documentation correction after the CaboLabs LHR results baseline: the llms.txt summary now describes two local automated LHR API-test results (EHRbase pass, CaboLabs partial) plus four remaining proposed tests instead of saying there are five proposed tests. It matches the already-reviewed data/assessments.json and the assessment programme; no evidence, status or limitation is strengthened.",
+      "observation_sha256": "6a1b0152e6abca4aaac2837dcfb3d052b42426192ef34f36ae92c2272f871443",
+      "comparison_sha256": "d38168fb0dfb3d80e3ea85575477a8267fc886ff4b54ba5ba7cd5dd69c061f7f"
     }
   ]
 }

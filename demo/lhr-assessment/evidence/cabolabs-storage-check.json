@@ -1,0 +1,32 @@
+{
+  "schema_version": "1.0",
+  "checked_at": "2026-12-21",
+  "scope": "Local CaboLabs server state immediately after the clean adapter run. This is corroboration for the API finding, not an assessment of other deployments.",
+  "composition_index": {
+    "uid": "e864ecc9-6ae3-4b5f-997a-e44abac9fb67",
+    "rows": 2,
+    "last_version_values": [
+      false,
+      true
+    ]
+  },
+  "version_rows": [
+    {
+      "version_uid": "120f8765-dae2-4ed4-a07d-591cabd5beb8::OCC_ASSESSMENT::1",
+      "preceding_version_uid": null,
+      "lifecycle_state": "532",
+      "change_type": "creation",
+      "systolic_mmhg": 118.0,
+      "file_sha256": "60735ae1cfdc94604bf744d0bf85cdf52ac89ec81847d5094966090298b826b5"
+    },
+    {
+      "version_uid": "120f8765-dae2-4ed4-a07d-591cabd5beb8::OCC_ASSESSMENT::2",
+      "preceding_version_uid": "120f8765-dae2-4ed4-a07d-591cabd5beb8::OCC_ASSESSMENT::1",
+      "lifecycle_state": "532",
+      "change_type": "modification",
+      "systolic_mmhg": 120.0,
+      "file_sha256": "67c48e497c096d3a172556bb2dea819248375bd1db9719bad129ddab609b0616"
+    }
+  ],
+  "note": "Both version files exist with the expected changed value. The composition API by UID still returned version 1 after version 2 was accepted; the index and contribution history identify version 2 as latest."
+}

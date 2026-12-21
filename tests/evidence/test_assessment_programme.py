@@ -1,4 +1,4 @@
-"""The planning triage must cover every software record and must not claim a result."""
+"""Triage covers every record; recorded results stay scoped and evidence-backed."""
 import json
 import unittest
 from pathlib import Path
@@ -48,11 +48,30 @@ class AssessmentProgrammeTests(unittest.TestCase):
             if item['track'] == 'requirements-gap':
                 self.assertFalse(has_requirement, sid)
 
-    def test_first_wave_matches_proposed_assessments_without_claiming_a_result(self):
+    def test_first_wave_matches_assessment_records(self):
         first_wave = {sid for sid, item in self.items.items() if item['queue'] == 'first-wave'}
         self.assertEqual(first_wave, {a['software_id'] for a in self.assessments})
-        self.assertTrue(all(a['result'] == 'not-tested' for a in self.assessments))
-        self.assertTrue(all(a['assessment_type'] == 'proposed-test' for a in self.assessments))
+
+    def test_results_are_scoped_to_automated_api_tests_not_independent_verification(self):
+        by_software = {a['software_id']: a for a in self.assessments}
+        self.assertEqual(by_software['ehrbase']['result'], 'pass')
+        self.assertEqual(by_software['cabolabs-ehrserver']['result'], 'partial')
+        for software_id in ('snowstorm', 'hapi-fhir', 'opencr', 'x-road'):
+            self.assertEqual(by_software[software_id]['result'], 'not-tested')
+            self.assertEqual(by_software[software_id]['assessment_type'], 'proposed-test')
+        for a in (by_software['ehrbase'], by_software['cabolabs-ehrserver']):
+            self.assertEqual(a['assessment_type'], 'api-test')
+            self.assertEqual(a['evidence_type'], 'automated-test')
+            self.assertEqual(a['assessor_independence'], 'none')
+            self.assertTrue(a['assessment_date'])
+            self.assertTrue(a['artifacts'])
+            self.assertTrue(a['limitations'])
+
+    def test_recorded_result_artifacts_exist(self):
+        result_records = [a for a in self.assessments if a['result'] != 'not-tested']
+        for a in result_records:
+            for artifact in a['artifacts']:
+                self.assertTrue((ROOT / artifact).exists(), (a['id'], artifact))
 
     def test_assessment_plans_name_real_requirements_and_software(self):
         requirement_ids = {r['id'] for r in self.requirements}
@@ -75,14 +94,18 @@ class AssessmentProgrammeTests(unittest.TestCase):
         for s in self.software:
             self.assertNotIn(old, s['review']['limitations'], s['id'])
 
-    def test_first_evidence_run_is_scoped_and_not_an_accepted_assessment(self):
+    def test_recorded_runs_are_scoped_and_not_independent(self):
         report = load('demo/lhr-assessment/evidence/ehrbase-run.json')
         self.assertEqual(report['kit_id'], 'occ-lhr-r001')
         self.assertTrue(report['passed'])
         self.assertEqual(report['report_type'], 'assessment-kit-run')
         self.assertIn('not independent verification', ' '.join(report['limitations']))
-        # The schema's proposed records remain proposed; promotion is a separate review step.
-        self.assertEqual(load('data/assessments.json')['note'].split('.')[0], 'Six proposed test plans')
+        cabolabs = load('demo/lhr-assessment/evidence/cabolabs-run.json')
+        self.assertEqual(cabolabs['status'], 'completed-with-findings')
+        self.assertEqual([c['id'] for c in cabolabs['checks'] if c['result'] == 'fail'],
+                         ['corrected_version_retrievable'])
+        self.assertIn('two local automated API-test results',
+                      load('data/assessments.json')['note'])
 
 
 if __name__ == '__main__':

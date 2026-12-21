@@ -1,6 +1,6 @@
 {
-  "baseline_id": "occ-preservation-2026-12-21-assessment-programme",
-  "baseline_observation_sha256": "2dc87a716c9ffb1cd3ae1d6895c4b4d9c9b41c9494d6869b49ba5b10a66b725a",
+  "baseline_id": "occ-preservation-2026-12-21-cabolabs-lhr-results",
+  "baseline_observation_sha256": "a9207a964c09c0b761eb836658a7a6c190a7cab6056cdb84920661412d942201",
   "changes": [
     {
       "category": "anchor",
@@ -951,11 +951,19 @@
       "change": "modified",
       "key": "assets/site.css",
       "requires_review": true
+    },
+    {
+      "after_sha256": "094986efd89912bd85b26f22410866c91d5adc229f562a79246dbc02a71fd1ac",
+      "before_sha256": "9bb151143083ee5e997eda9f3575502a4284c01125f576301ca771a7169261ab",
+      "category": "linked-resource",
+      "change": "modified",
+      "key": "llms.txt",
+      "requires_review": true
     }
   ],
   "generated_by": "tools/content_preservation.py",
   "kind": "content-preservation-comparison",
-  "observation_sha256": "ab1afdbbbf6e31b34298db52b4409afb3d7ccee4fee2c912fc9d4597110d1776",
+  "observation_sha256": "6bf3009ad50ebc4c5aca00e786d9bcfdbfbfc76955d58574131aa78f01c6114a",
   "requires_review": [
     {
       "after_sha256": "cec3c9b28ccc3ac27440e0e621fb3ca20c9e8420e36889b114eb2d0df3d52e95",
@@ -963,6 +971,14 @@
       "category": "linked-resource",
       "change": "modified",
       "key": "assets/site.css",
+      "requires_review": true
+    },
+    {
+      "after_sha256": "094986efd89912bd85b26f22410866c91d5adc229f562a79246dbc02a71fd1ac",
+      "before_sha256": "9bb151143083ee5e997eda9f3575502a4284c01125f576301ca771a7169261ab",
+      "category": "linked-resource",
+      "change": "modified",
+      "key": "llms.txt",
       "requires_review": true
     }
   ],
@@ -974,12 +990,12 @@
         "added": 157
       },
       "linked-resource": {
-        "modified": 1
+        "modified": 2
       }
     },
-    "modified": 1,
+    "modified": 2,
     "relocated": 0,
     "removed": 0,
-    "requires_review": 1
+    "requires_review": 2
   }
 }

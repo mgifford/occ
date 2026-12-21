@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0",
-  "generated": "2026-12-21T13:52:18.630Z",
+  "generated": "2026-12-21T13:59:22.678Z",
   "purpose": "Automated navigation contract, keyboard, focus, responsive and axe-core checks. Not user research or a WCAG conformance claim.",
   "base": "http://127.0.0.1:8360",
   "checks": [

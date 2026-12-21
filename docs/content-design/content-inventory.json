@@ -7,16 +7,16 @@
   "date": "2026-12-21",
   "site": "https://mgifford.github.io/occ/",
   "knowledge_snapshot": "2026-12-21",
-  "data_fingerprint": "d2cd62af16d8",
+  "data_fingerprint": "7941f609a33c",
   "counts": {
     "html_pages": 32,
     "indexable_html_pages": 31,
     "top_level_html_pages": 18,
     "top_level_indexable_html_pages": 17,
     "journey_detail_pages": 14,
-    "top_level_main_content_words": 142449,
-    "all_sitemap_main_content_words": 150897,
-    "software_main_content_words": 50188,
+    "top_level_main_content_words": 142661,
+    "all_sitemap_main_content_words": 151109,
+    "software_main_content_words": 50193,
     "knowledge_documents": 433,
     "knowledge_relationships": 5270,
     "collections": 16
@@ -430,8 +430,8 @@
         "Evidence traceability for patient-centred authorization"
       ],
       "headings_h2_count": 11,
-      "main_content_words": 13201,
-      "main_content_words_excluding_details": 5206,
+      "main_content_words": 13410,
+      "main_content_words_excluding_details": 5415,
       "details_content_words": 7995,
       "content_type": "reference",
       "audiences": [
@@ -558,7 +558,7 @@
         "x-road-with-information-mediator"
       ],
       "evidence_qualifications": [
-        "Five proposed assessment plans exist and none is an executed OCC assessment.",
+        "Two local automated API-test results are recorded (EHRbase pass, CaboLabs partial) and four proposed assessment plans remain not tested. No independent verification has been completed.",
         "Synthetic experiments and standards assessments are evidence activities, not formal conformance results."
       ],
       "review_status": "pending"
@@ -2819,8 +2819,8 @@
         "Submit or correct a record"
       ],
       "headings_h2_count": 5,
-      "main_content_words": 50188,
-      "main_content_words_excluding_details": 32214,
+      "main_content_words": 50193,
+      "main_content_words_excluding_details": 32219,
       "details_content_words": 17974,
       "content_type": "directory",
       "audiences": [
@@ -3248,9 +3248,9 @@
         "Source and status"
       ],
       "headings_h2_count": 15,
-      "main_content_words": 12414,
+      "main_content_words": 12412,
       "main_content_words_excluding_details": 6929,
-      "details_content_words": 5485,
+      "details_content_words": 5483,
       "content_type": "reference",
       "audiences": [
         "clinic-and-hospital-leaders",
@@ -10774,8 +10774,8 @@
   ],
   "assessment_records": {
     "count": 0,
-    "status": "all proposed-test / not-tested",
-    "note": "These are formal assessment plans. Synthetic experiments are recorded separately and are not conformance assessments."
+    "status": "1 pass, 1 partial, 4 not tested",
+    "note": "Results are scoped automated or manual assessments; proposed tests are plans. Synthetic experiments are recorded separately and are not conformance assessments."
   },
   "experiments": [
     {

@@ -1,8 +1,8 @@
 # Preservation comparison
 
-- Baseline: `occ-preservation-2026-12-21-assessment-programme`
-- Observation: `ab1afdbbbf6e31b34298db52b4409afb3d7ccee4fee2c912fc9d4597110d1776`
-- Baseline observation digest: `2dc87a716c9ffb1cd3ae1d6895c4b4d9c9b41c9494d6869b49ba5b10a66b725a`
+- Baseline: `occ-preservation-2026-12-21-cabolabs-lhr-results`
+- Observation: `6bf3009ad50ebc4c5aca00e786d9bcfdbfbfc76955d58574131aa78f01c6114a`
+- Baseline observation digest: `a9207a964c09c0b761eb836658a7a6c190a7cab6056cdb84920661412d942201`
 
 This is a change report for review, not an automatic statement that the
 change was approved. Removals, modifications and relocations need a
@@ -12,16 +12,16 @@ review decision; additions do not.
 | --- | ---: |
 | Added | 157 |
 | Removed | 0 |
-| Modified | 1 |
+| Modified | 2 |
 | Relocated | 0 |
-| Needs review | 1 |
+| Needs review | 2 |
 
 ## By category
 
 | Category | Added | Removed | Modified | Relocated |
 | --- | ---: | ---: | ---: | ---: |
 | anchor | 157 | 0 | 0 | 0 |
-| linked-resource | 0 | 0 | 1 | 0 |
+| linked-resource | 0 | 0 | 2 | 0 |
 
 ## Changes
 
@@ -183,4 +183,5 @@ review decision; additions do not.
 - **added / anchor** — `who-dpi-h.html:nav-group-understand`.
 - **added / anchor** — `who-dpi-h.html:primary-navigation`.
 - **modified / linked-resource** — `assets/site.css`.
+- **modified / linked-resource** — `llms.txt`.
 

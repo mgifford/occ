@@ -1,0 +1,2412 @@
+{
+  "baseline_id": "occ-preservation-2026-12-21-assessment-programme",
+  "baseline_observation_sha256": "2dc87a716c9ffb1cd3ae1d6895c4b4d9c9b41c9494d6869b49ba5b10a66b725a",
+  "changes": [
+    {
+      "category": "linked-json",
+      "change": "added",
+      "key": "json-link:demo/lhr-assessment/evidence/cabolabs-run.json",
+      "requires_review": false
+    },
+    {
+      "category": "linked-json",
+      "change": "added",
+      "key": "json-link:demo/lhr-assessment/fixtures/composition-content.canonical.json",
+      "requires_review": false
+    },
+    {
+      "category": "linked-json",
+      "change": "added",
+      "key": "json-link:demo/lhr-assessment/protocol.json",
+      "requires_review": false
+    },
+    {
+      "category": "fragment-reference",
+      "change": "added",
+      "key": "reference:assurance.html -> glossary.html#opt",
+      "requires_review": false
+    },
+    {
+      "before": null,
+      "before_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "before_words": null,
+      "category": "structured-field",
+      "change": "removed",
+      "key": "assessment:starter-cabolabs-ehrserver-lhr:artifacts",
+      "record": "assessment:starter-cabolabs-ehrserver-lhr",
+      "requires_review": true
+    },
+    {
+      "after": null,
+      "after_sha256": "32088d27967a2055e0ffa4b75fedb888e0a31ca34ea4f69664c7e636e91eb021",
+      "after_words": 5,
+      "category": "structured-field",
+      "change": "added",
+      "key": "assessment:starter-cabolabs-ehrserver-lhr:artifacts[0]",
+      "record": "assessment:starter-cabolabs-ehrserver-lhr",
+      "requires_review": false
+    },
+    {
+      "after": null,
+      "after_sha256": "dae79cc9147306f4585aab4e47db121626c3855ec59d7cc96f12618c0b9fcce4",
+      "after_words": 6,
+      "category": "structured-field",
+      "change": "added",
+      "key": "assessment:starter-cabolabs-ehrserver-lhr:artifacts[1]",
+      "record": "assessment:starter-cabolabs-ehrserver-lhr",
+      "requires_review": false
+    },
+    {
+      "after": null,
+      "after_sha256": "68774ac6d5baaaebc26223c54a66a147b907c8f9310c0ff8a508205f9ff2e990",
+      "after_words": 9,
+      "category": "structured-field",
+      "change": "added",
+      "key": "assessment:starter-cabolabs-ehrserver-lhr:artifacts[2]",
+      "record": "assessment:starter-cabolabs-ehrserver-lhr",
+      "requires_review": false
+    },
+    {
+      "after": null,
+      "after_sha256": "8523daea1a7b63e0cc6efe65ee734f8aa3d6817df0481727b6cb6bee80c277a1",
+      "after_words": 5,
+      "category": "structured-field",
+      "change": "added",
+      "key": "assessment:starter-cabolabs-ehrserver-lhr:artifacts[3]",
+      "record": "assessment:starter-cabolabs-ehrserver-lhr",
+      "requires_review": false
+    },
+    {
+      "after": null,
+      "after_sha256": "5cd8ba0d0befb57faf6214323821e54a2699e051788b01dc42ade13074cd35be",
+      "after_words": 55,
+      "category": "structured-field",
+      "change": "added",
+      "key": "assessment:starter-cabolabs-ehrserver-lhr:limitations[2]",
+      "record": "assessment:starter-cabolabs-ehrserver-lhr",
+      "requires_review": false
+    },
+    {
+      "after": null,
+      "after_sha256": "20a59c0b477b5588a6e43a8500ba6fa92730b69a371d9634026d5b9508afd4dd",
+      "after_words": 27,
+      "category": "structured-field",
+      "change": "added",
+      "key": "assessment:starter-cabolabs-ehrserver-lhr:limitations[3]",
+      "record": "assessment:starter-cabolabs-ehrserver-lhr",
+      "requires_review": false
+    },
+    {
+      "after": null,
+      "after_sha256": "cee6bc9e5aa64c5bf259e238f0a9805e3fdef5f21e15f1b884bea3a75f8d29bd",
+      "after_words": 1,
+      "before": null,
+      "before_sha256": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b",
+      "before_words": null,
+      "category": "structured-field",
+      "change": "modified",
+      "key": "assessment:starter-cabolabs-ehrserver-lhr:assessment_date",
+      "record": "assessment:starter-cabolabs-ehrserver-lhr",
+      "requires_review": true
+    },
+    {
+      "after": null,
+      "after_sha256": "7f1fd85101d68072e207467a822f0752a5c39a9347a8cc66da8437addaa1d6a3",
+      "after_words": 1,
+      "before": null,
+      "before_sha256": "e843849e3b29b9a64b87b3cc3b9ea25fee289e21c1e113ab20b5bb233a6a8010",
+      "before_words": 1,
+      "category": "structured-field",
+      "change": "modified",
+      "key": "assessment:starter-cabolabs-ehrserver-lhr:assessment_type",
+      "record": "assessment:starter-cabolabs-ehrserver-lhr",
+      "requires_review": true
+    },
+    {
+      "after": null,
+      "after_sha256": "8ddb38d44abc51970692813c48994ea943169d3d060a33fae43f59aaf5e8ba37",
+      "after_words": 7,
+      "before": null,
+      "before_sha256": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b",
+      "before_words": null,
+      "category": "structured-field",
+      "change": "modified",
+      "key": "assessment:starter-cabolabs-ehrserver-lhr:assessor",
+      "record": "assessment:starter-cabolabs-ehrserver-lhr",
+      "requires_review": true
+    },
+    {
+      "after": null,
+      "after_sha256": "140bedbf9c3f6d56a9846d2ba7088798683f4da0c248231336e6a05679e4fdfe",
+      "after_words": 1,
+      "before": null,
+      "before_sha256": "b23a6a8439c0dde5515893e7c90c1e3233b8616e634470f20dc4928bcf3609bc",
+      "before_words": 1,
+      "category": "structured-field",
+      "change": "modified",
+      "key": "assessment:starter-cabolabs-ehrserver-lhr:assessor_independence",
+      "record": "assessment:starter-cabolabs-ehrserver-lhr",
+      "requires_review": true
+    },
+    {
+      "after": null,
+      "after_sha256": "e4b6c7ae8e89eed28454af3f74349c733309f6647f6db811290a243a1178d5ba",
+      "after_words": 1,
+      "before": null,
+      "before_sha256": "b23a6a8439c0dde5515893e7c90c1e3233b8616e634470f20dc4928bcf3609bc",
+      "before_words": 1,
+      "category": "structured-field",
+      "change": "modified",
+      "key": "assessment:starter-cabolabs-ehrserver-lhr:evidence_type",
+      "record": "assessment:starter-cabolabs-ehrserver-lhr",
+      "requires_review": true
+    },
+    {
+      "after": null,
+      "after_sha256": "e17087dba52ea164062111704abf90b946829dbcd1520b5d9ab5934db0c2344c",
+      "after_words": 11,
+      "before": null,
+      "before_sha256": "ad36b2a7e6bb3230bc9c4cbc7287ae3bf39a7c7dd1cec2fa377eb6f2e178f460",
+      "before_words": 9,
+      "category": "structured-field",
+      "change": "modified",
+      "key": "assessment:starter-cabolabs-ehrserver-lhr:limitations[0]",
+      "record": "assessment:starter-cabolabs-ehrserver-lhr",
+      "requires_review": true
+    },
+    {
+      "after": null,
+      "after_sha256": "263dc5e22f8c216f470eeb323875480749ff7543326a0daf115f45cfc94d00b2",
+      "after_words": 26,
+      "before": null,
+      "before_sha256": "d26f653b83347cb59f33c452b2f3846c82fe14641a0b0fe2d5bdf481c47325aa",
+      "before_words": 20,
+      "category": "structured-field",
+      "change": "modified",
+      "key": "assessment:starter-cabolabs-ehrserver-lhr:limitations[1]",
+      "record": "assessment:starter-cabolabs-ehrserver-lhr",
+      "requires_review": true
+    },
+    {
+      "after": null,
+      "after_sha256": "9834a14ab9bcaa0f6a8da71073617eac8f004e596a3fa11d807b84631b825d9d",
+      "after_words": 1,
+      "before": null,
+      "before_sha256": "1077ebc6966f4fbbff617db3a77215db2a896dfdb0a75a22704802c7caa0786c",
+      "before_words": 1,
+      "category": "structured-field",
+      "change": "modified",
+      "key": "assessment:starter-cabolabs-ehrserver-lhr:result",
+      "record": "assessment:starter-cabolabs-ehrserver-lhr",
+      "requires_review": true
+    },
+    {
+      "after": null,
+      "after_sha256": "86291b55b97071a410d7ec6b6023954f114d9589bd619740ceb81512fc89283b",
+      "after_words": 4,
+      "before": null,
+      "before_sha256": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b",
+      "before_words": null,
+      "category": "structured-field",
+      "change": "modified",
+      "key": "assessment:starter-cabolabs-ehrserver-lhr:software_version",
+      "record": "assessment:starter-cabolabs-ehrserver-lhr",
+      "requires_review": true
+    },
+    {
+      "before": null,
+      "before_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "before_words": null,
+      "category": "structured-field",
+      "change": "removed",
+      "key": "assessment:starter-ehrbase-lhr:artifacts",
+      "record": "assessment:starter-ehrbase-lhr",
+      "requires_review": true
+    },
+    {
+      "after": null,
+      "after_sha256": "f0c2561784bd4e279a78c24f01a6a176198e794e8541c4d6650453b17dcf95f5",
+      "after_words": 5,
+      "category": "structured-field",
+      "change": "added",
+      "key": "assessment:starter-ehrbase-lhr:artifacts[0]",
+      "record": "assessment:starter-ehrbase-lhr",
+      "requires_review": false
+    },
+    {
+      "after": null,
+      "after_sha256": "78af67a0c5f294d85b848a31f95cf7fba34753ab1f75e2769e8dbbcd267f7cbc",
+      "after_words": 4,
+      "category": "structured-field",
+      "change": "added",
+      "key": "assessment:starter-ehrbase-lhr:artifacts[1]",
+      "record": "assessment:starter-ehrbase-lhr",
+      "requires_review": false
+    },
+    {
+      "after": null,
+      "after_sha256": "fb9aabd6f280dec95cb48265b2a4994e306a764bad26cfa3bfc4334d4612ad3a",
+      "after_words": 4,
+      "category": "structured-field",
+      "change": "added",
+      "key": "assessment:starter-ehrbase-lhr:artifacts[2]",
+      "record": "assessment:starter-ehrbase-lhr",
+      "requires_review": false
+    },
+    {
+      "after": null,
+      "after_sha256": "faf237f86085875c8d35ae9553bd41ebce02963f7010df23cdc7cce5370c19db",
+      "after_words": 22,
+      "category": "structured-field",
+      "change": "added",
+      "key": "assessment:starter-ehrbase-lhr:limitations[2]",
+      "record": "assessment:starter-ehrbase-lhr",
+      "requires_review": false
+    },
+    {
+      "after": null,
+      "after_sha256": "cee6bc9e5aa64c5bf259e238f0a9805e3fdef5f21e15f1b884bea3a75f8d29bd",
+      "after_words": 1,
+      "before": null,
+      "before_sha256": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b",
+      "before_words": null,
+      "category": "structured-field",
+      "change": "modified",
+      "key": "assessment:starter-ehrbase-lhr:assessment_date",
+      "record": "assessment:starter-ehrbase-lhr",
+      "requires_review": true
+    },
+    {
+      "after": null,
+      "after_sha256": "7f1fd85101d68072e207467a822f0752a5c39a9347a8cc66da8437addaa1d6a3",
+      "after_words": 1,
+      "before": null,
+      "before_sha256": "e843849e3b29b9a64b87b3cc3b9ea25fee289e21c1e113ab20b5bb233a6a8010",
+      "before_words": 1,
+      "category": "structured-field",
+      "change": "modified",
+      "key": "assessment:starter-ehrbase-lhr:assessment_type",
+      "record": "assessment:starter-ehrbase-lhr",
+      "requires_review": true
+    },
+    {
+      "after": null,
+      "after_sha256": "8ddb38d44abc51970692813c48994ea943169d3d060a33fae43f59aaf5e8ba37",
+      "after_words": 7,
+      "before": null,
+      "before_sha256": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b",
+      "before_words": null,
+      "category": "structured-field",
+      "change": "modified",
+      "key": "assessment:starter-ehrbase-lhr:assessor",
+      "record": "assessment:starter-ehrbase-lhr",
+      "requires_review": true
+    },
+    {
+      "after": null,
+      "after_sha256": "140bedbf9c3f6d56a9846d2ba7088798683f4da0c248231336e6a05679e4fdfe",
+      "after_words": 1,
+      "before": null,
+      "before_sha256": "b23a6a8439c0dde5515893e7c90c1e3233b8616e634470f20dc4928bcf3609bc",
+      "before_words": 1,
+      "category": "structured-field",
+      "change": "modified",
+      "key": "assessment:starter-ehrbase-lhr:assessor_independence",
+      "record": "assessment:starter-ehrbase-lhr",
+      "requires_review": true
+    },
+    {
+      "after": null,
+      "after_sha256": "e4b6c7ae8e89eed28454af3f74349c733309f6647f6db811290a243a1178d5ba",
+      "after_words": 1,
+      "before": null,
+      "before_sha256": "b23a6a8439c0dde5515893e7c90c1e3233b8616e634470f20dc4928bcf3609bc",
+      "before_words": 1,
+      "category": "structured-field",
+      "change": "modified",
+      "key": "assessment:starter-ehrbase-lhr:evidence_type",
+      "record": "assessment:starter-ehrbase-lhr",
+      "requires_review": true
+    },
+    {
+      "after": null,
+      "after_sha256": "e17087dba52ea164062111704abf90b946829dbcd1520b5d9ab5934db0c2344c",
+      "after_words": 11,
+      "before": null,
+      "before_sha256": "ad36b2a7e6bb3230bc9c4cbc7287ae3bf39a7c7dd1cec2fa377eb6f2e178f460",
+      "before_words": 9,
+      "category": "structured-field",
+      "change": "modified",
+      "key": "assessment:starter-ehrbase-lhr:limitations[0]",
+      "record": "assessment:starter-ehrbase-lhr",
+      "requires_review": true
+    },
+    {
+      "after": null,
+      "after_sha256": "839becf43e38c42334bffaf8207d8468eec44d02ebeaed677881e18a2b52def2",
+      "after_words": 22,
+      "before": null,
+      "before_sha256": "ef0185f8b53f41d0c316671269406fab9a42127464287a9717b15f42fdffe931",
+      "before_words": 19,
+      "category": "structured-field",
+      "change": "modified",
+      "key": "assessment:starter-ehrbase-lhr:limitations[1]",
+      "record": "assessment:starter-ehrbase-lhr",
+      "requires_review": true
+    },
+    {
+      "after": null,
+      "after_sha256": "d74ff0ee8da3b9806b18c877dbf29bbde50b5bd8e4dad7a3a725000feb82e8f1",
+      "after_words": 1,
+      "before": null,
+      "before_sha256": "1077ebc6966f4fbbff617db3a77215db2a896dfdb0a75a22704802c7caa0786c",
+      "before_words": 1,
+      "category": "structured-field",
+      "change": "modified",
+      "key": "assessment:starter-ehrbase-lhr:result",
+      "record": "assessment:starter-ehrbase-lhr",
+      "requires_review": true
+    },
+    {
+      "after": null,
+      "after_sha256": "720d41085b94fe6eb1186ed37ce4cda508b697070ec744d95d691c98acac4c33",
+      "after_words": 3,
+      "before": null,
+      "before_sha256": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b",
+      "before_words": null,
+      "category": "structured-field",
+      "change": "modified",
+      "key": "assessment:starter-ehrbase-lhr:software_version",
+      "record": "assessment:starter-ehrbase-lhr",
+      "requires_review": true
+    },
+    {
+      "after": "The correction was accepted as version 2 and both versions exist in version storage, but GET /rest/v1/compositions/{composition_uid} returned version 1 (systolic 118) afterwards. T",
+      "after_sha256": "5cd8ba0d0befb57faf6214323821e54a2699e051788b01dc42ade13074cd35be",
+      "after_words": 55,
+      "category": "qualification",
+      "change": "added",
+      "key": "assessment:starter-cabolabs-ehrserver-lhr:limitations[2]",
+      "record": "assessment:starter-cabolabs-ehrserver-lhr",
+      "requires_review": false
+    },
+    {
+      "after": "The CaboLabs adapter used the same synthetic content and an OPT with one added xmlns:xs declaration required by its XSD validator; no model or value changed.",
+      "after_sha256": "20a59c0b477b5588a6e43a8500ba6fa92730b69a371d9634026d5b9508afd4dd",
+      "after_words": 27,
+      "category": "qualification",
+      "change": "added",
+      "key": "assessment:starter-cabolabs-ehrserver-lhr:limitations[3]",
+      "record": "assessment:starter-cabolabs-ehrserver-lhr",
+      "requires_review": false
+    },
+    {
+      "after": "2026-12-21",
+      "after_sha256": "cee6bc9e5aa64c5bf259e238f0a9805e3fdef5f21e15f1b884bea3a75f8d29bd",
+      "after_words": 1,
+      "before": "null",
+      "before_sha256": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b",
+      "before_words": null,
+      "category": "qualification",
+      "change": "modified",
+      "key": "assessment:starter-cabolabs-ehrserver-lhr:assessment_date",
+      "record": "assessment:starter-cabolabs-ehrserver-lhr",
+      "requires_review": true
+    },
+    {
+      "after": "api-test",
+      "after_sha256": "7f1fd85101d68072e207467a822f0752a5c39a9347a8cc66da8437addaa1d6a3",
+      "after_words": 1,
+      "before": "proposed-test",
+      "before_sha256": "e843849e3b29b9a64b87b3cc3b9ea25fee289e21c1e113ab20b5bb233a6a8010",
+      "before_words": 1,
+      "category": "qualification",
+      "change": "modified",
+      "key": "assessment:starter-cabolabs-ehrserver-lhr:assessment_type",
+      "record": "assessment:starter-cabolabs-ehrserver-lhr",
+      "requires_review": true
+    },
+    {
+      "after": "OCC LHR assessment kit (automated local run)",
+      "after_sha256": "8ddb38d44abc51970692813c48994ea943169d3d060a33fae43f59aaf5e8ba37",
+      "after_words": 7,
+      "before": "null",
+      "before_sha256": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b",
+      "before_words": null,
+      "category": "qualification",
+      "change": "modified",
+      "key": "assessment:starter-cabolabs-ehrserver-lhr:assessor",
+      "record": "assessment:starter-cabolabs-ehrserver-lhr",
+      "requires_review": true
+    },
+    {
+      "after": "none",
+      "after_sha256": "140bedbf9c3f6d56a9846d2ba7088798683f4da0c248231336e6a05679e4fdfe",
+      "after_words": 1,
+      "before": "unknown",
+      "before_sha256": "b23a6a8439c0dde5515893e7c90c1e3233b8616e634470f20dc4928bcf3609bc",
+      "before_words": 1,
+      "category": "qualification",
+      "change": "modified",
+      "key": "assessment:starter-cabolabs-ehrserver-lhr:assessor_independence",
+      "record": "assessment:starter-cabolabs-ehrserver-lhr",
+      "requires_review": true
+    },
+    {
+      "after": "automated-test",
+      "after_sha256": "e4b6c7ae8e89eed28454af3f74349c733309f6647f6db811290a243a1178d5ba",
+      "after_words": 1,
+      "before": "unknown",
+      "before_sha256": "b23a6a8439c0dde5515893e7c90c1e3233b8616e634470f20dc4928bcf3609bc",
+      "before_words": 1,
+      "category": "qualification",
+      "change": "modified",
+      "key": "assessment:starter-cabolabs-ehrserver-lhr:evidence_type",
+      "record": "assessment:starter-cabolabs-ehrserver-lhr",
+      "requires_review": true
+    },
+    {
+      "after": "Local automated API test only; no independent assessor or external reproduction.",
+      "after_sha256": "e17087dba52ea164062111704abf90b946829dbcd1520b5d9ab5934db0c2344c",
+      "after_words": 11,
+      "before": "No environment, assessor or acceptance date has been agreed.",
+      "before_sha256": "ad36b2a7e6bb3230bc9c4cbc7287ae3bf39a7c7dd1cec2fa377eb6f2e178f460",
+      "before_words": 9,
+      "category": "qualification",
+      "change": "modified",
+      "key": "assessment:starter-cabolabs-ehrserver-lhr:limitations[0]",
+      "record": "assessment:starter-cabolabs-ehrserver-lhr",
+      "requires_review": true
+    },
+    {
+      "after": "Scoped to OCC-LHR-R001 and one synthetic composition on CaboLabs EHRServer 2.3 at source commit ca4088c6; not clinical safety, security, accessibility, production readiness or prod",
+      "after_sha256": "263dc5e22f8c216f470eeb323875480749ff7543326a0daf115f45cfc94d00b2",
+      "after_words": 26,
+      "before": "The shared kit is specified but no OCC run against CaboLabs EHRServer has been executed; no conformance claim is made.",
+      "before_sha256": "d26f653b83347cb59f33c452b2f3846c82fe14641a0b0fe2d5bdf481c47325aa",
+      "before_words": 20,
+      "category": "qualification",
+      "change": "modified",
+      "key": "assessment:starter-cabolabs-ehrserver-lhr:limitations[1]",
+      "record": "assessment:starter-cabolabs-ehrserver-lhr",
+      "requires_review": true
+    },
+    {
+      "after": "partial",
+      "after_sha256": "9834a14ab9bcaa0f6a8da71073617eac8f004e596a3fa11d807b84631b825d9d",
+      "after_words": 1,
+      "before": "not-tested",
+      "before_sha256": "1077ebc6966f4fbbff617db3a77215db2a896dfdb0a75a22704802c7caa0786c",
+      "before_words": 1,
+      "category": "qualification",
+      "change": "modified",
+      "key": "assessment:starter-cabolabs-ehrserver-lhr:result",
+      "record": "assessment:starter-cabolabs-ehrserver-lhr",
+      "requires_review": true
+    },
+    {
+      "after": "The run used a disposable local stack; the report records fixture and environment digests. This is a test result, not reviewer acceptance.",
+      "after_sha256": "faf237f86085875c8d35ae9553bd41ebce02963f7010df23cdc7cce5370c19db",
+      "after_words": 22,
+      "category": "qualification",
+      "change": "added",
+      "key": "assessment:starter-ehrbase-lhr:limitations[2]",
+      "record": "assessment:starter-ehrbase-lhr",
+      "requires_review": false
+    },
+    {
+      "after": "2026-12-21",
+      "after_sha256": "cee6bc9e5aa64c5bf259e238f0a9805e3fdef5f21e15f1b884bea3a75f8d29bd",
+      "after_words": 1,
+      "before": "null",
+      "before_sha256": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b",
+      "before_words": null,
+      "category": "qualification",
+      "change": "modified",
+      "key": "assessment:starter-ehrbase-lhr:assessment_date",
+      "record": "assessment:starter-ehrbase-lhr",
+      "requires_review": true
+    },
+    {
+      "after": "api-test",
+      "after_sha256": "7f1fd85101d68072e207467a822f0752a5c39a9347a8cc66da8437addaa1d6a3",
+      "after_words": 1,
+      "before": "proposed-test",
+      "before_sha256": "e843849e3b29b9a64b87b3cc3b9ea25fee289e21c1e113ab20b5bb233a6a8010",
+      "before_words": 1,
+      "category": "qualification",
+      "change": "modified",
+      "key": "assessment:starter-ehrbase-lhr:assessment_type",
+      "record": "assessment:starter-ehrbase-lhr",
+      "requires_review": true
+    },
+    {
+      "after": "OCC LHR assessment kit (automated local run)",
+      "after_sha256": "8ddb38d44abc51970692813c48994ea943169d3d060a33fae43f59aaf5e8ba37",
+      "after_words": 7,
+      "before": "null",
+      "before_sha256": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b",
+      "before_words": null,
+      "category": "qualification",
+      "change": "modified",
+      "key": "assessment:starter-ehrbase-lhr:assessor",
+      "record": "assessment:starter-ehrbase-lhr",
+      "requires_review": true
+    },
+    {
+      "after": "none",
+      "after_sha256": "140bedbf9c3f6d56a9846d2ba7088798683f4da0c248231336e6a05679e4fdfe",
+      "after_words": 1,
+      "before": "unknown",
+      "before_sha256": "b23a6a8439c0dde5515893e7c90c1e3233b8616e634470f20dc4928bcf3609bc",
+      "before_words": 1,
+      "category": "qualification",
+      "change": "modified",
+      "key": "assessment:starter-ehrbase-lhr:assessor_independence",
+      "record": "assessment:starter-ehrbase-lhr",
+      "requires_review": true
+    },
+    {
+      "after": "automated-test",
+      "after_sha256": "e4b6c7ae8e89eed28454af3f74349c733309f6647f6db811290a243a1178d5ba",
+      "after_words": 1,
+      "before": "unknown",
+      "before_sha256": "b23a6a8439c0dde5515893e7c90c1e3233b8616e634470f20dc4928bcf3609bc",
+      "before_words": 1,
+      "category": "qualification",
+      "change": "modified",
+      "key": "assessment:starter-ehrbase-lhr:evidence_type",
+      "record": "assessment:starter-ehrbase-lhr",
+      "requires_review": true
+    },
+    {
+      "after": "Local automated API test only; no independent assessor or external reproduction.",
+      "after_sha256": "e17087dba52ea164062111704abf90b946829dbcd1520b5d9ab5934db0c2344c",
+      "after_words": 11,
+      "before": "No environment, assessor or acceptance date has been agreed.",
+      "before_sha256": "ad36b2a7e6bb3230bc9c4cbc7287ae3bf39a7c7dd1cec2fa377eb6f2e178f460",
+      "before_words": 9,
+      "category": "qualification",
+      "change": "modified",
+      "key": "assessment:starter-ehrbase-lhr:limitations[0]",
+      "record": "assessment:starter-ehrbase-lhr",
+      "requires_review": true
+    },
+    {
+      "after": "Scoped to OCC-LHR-R001 and one synthetic composition on EHRbase 2.39.0; not clinical safety, security, accessibility, production readiness or product-wide conformance.",
+      "after_sha256": "839becf43e38c42334bffaf8207d8468eec44d02ebeaed677881e18a2b52def2",
+      "after_words": 22,
+      "before": "The shared kit is specified but no OCC run against EHRbase has been executed; no conformance claim is made.",
+      "before_sha256": "ef0185f8b53f41d0c316671269406fab9a42127464287a9717b15f42fdffe931",
+      "before_words": 19,
+      "category": "qualification",
+      "change": "modified",
+      "key": "assessment:starter-ehrbase-lhr:limitations[1]",
+      "record": "assessment:starter-ehrbase-lhr",
+      "requires_review": true
+    },
+    {
+      "after": "pass",
+      "after_sha256": "d74ff0ee8da3b9806b18c877dbf29bbde50b5bd8e4dad7a3a725000feb82e8f1",
+      "after_words": 1,
+      "before": "not-tested",
+      "before_sha256": "1077ebc6966f4fbbff617db3a77215db2a896dfdb0a75a22704802c7caa0786c",
+      "before_words": 1,
+      "category": "qualification",
+      "change": "modified",
+      "key": "assessment:starter-ehrbase-lhr:result",
+      "record": "assessment:starter-ehrbase-lhr",
+      "requires_review": true
+    },
+    {
+      "after": {
+        "acceptance_criteria": [
+          "The stored composition can be read back with the same content.",
+          "Version and provenance are present and retrievable.",
+          "A correction creates a new version while the prior version remains retrievable."
+        ],
+        "assessment_date": "2026-12-21",
+        "assessment_type": "api-test",
+        "assessor": "OCC LHR assessment kit (automated local run)",
+        "assessor_independence": "none",
+        "evidence_type": "automated-test",
+        "limitations": [
+          "Local automated API test only; no independent assessor or external reproduction.",
+          "Scoped to OCC-LHR-R001 and one synthetic composition on CaboLabs EHRServer 2.3 at source commit ca4088c6; not clinical safety, security, accessibility, production readiness or product-wide conformance.",
+          "The correction was accepted as version 2 and both versions exist in version storage, but GET /rest/v1/compositions/{composition_uid} returned version 1 (systolic 118) afterwards. The list endpoint said lastVersion true with parent version 2 and contributions listed both UIDs. The corrected content (systolic 120) was not returned by the documented single-composition endpoint.",
+          "The CaboLabs adapter used the same synthetic content and an OPT with one added xmlns:xs declaration required by its XSD validator; no model or value changed."
+        ],
+        "requirement_ids": [
+          "OCC-LHR-R001"
+        ],
+        "result": "partial",
+        "source_report_url": null,
+        "specification": {
+          "name": "openEHR Reference Model",
+          "url": "https://specifications.openehr.org/releases/RM/latest/",
+          "version": "1.1.0"
+        },
+        "specifier": null
+      },
+      "before": {
+        "acceptance_criteria": [
+          "The stored composition can be read back with the same content.",
+          "Version and provenance are present and retrievable.",
+          "A correction creates a new version while the prior version remains retrievable."
+        ],
+        "assessment_date": null,
+        "assessment_type": "proposed-test",
+        "assessor": null,
+        "assessor_independence": "unknown",
+        "evidence_type": "unknown",
+        "limitations": [
+          "No environment, assessor or acceptance date has been agreed.",
+          "The shared kit is specified but no OCC run against CaboLabs EHRServer has been executed; no conformance claim is made."
+        ],
+        "requirement_ids": [
+          "OCC-LHR-R001"
+        ],
+        "result": "not-tested",
+        "source_report_url": null,
+        "specification": {
+          "name": "openEHR Reference Model",
+          "url": "https://specifications.openehr.org/releases/RM/latest/",
+          "version": "1.1.0"
+        },
+        "specifier": null
+      },
+      "category": "assessment-result",
+      "change": "modified",
+      "key": "starter-cabolabs-ehrserver-lhr",
+      "requires_review": true
+    },
+    {
+      "after": {
+        "acceptance_criteria": [
+          "The stored composition can be read back with the same content.",
+          "Version and provenance are present and retrievable.",
+          "A correction creates a new version while the prior version remains retrievable."
+        ],
+        "assessment_date": "2026-12-21",
+        "assessment_type": "api-test",
+        "assessor": "OCC LHR assessment kit (automated local run)",
+        "assessor_independence": "none",
+        "evidence_type": "automated-test",
+        "limitations": [
+          "Local automated API test only; no independent assessor or external reproduction.",
+          "Scoped to OCC-LHR-R001 and one synthetic composition on EHRbase 2.39.0; not clinical safety, security, accessibility, production readiness or product-wide conformance.",
+          "The run used a disposable local stack; the report records fixture and environment digests. This is a test result, not reviewer acceptance."
+        ],
+        "requirement_ids": [
+          "OCC-LHR-R001"
+        ],
+        "result": "pass",
+        "source_report_url": null,
+        "specification": {
+          "name": "openEHR Reference Model",
+          "url": "https://specifications.openehr.org/releases/RM/latest/",
+          "version": "1.1.0"
+        },
+        "specifier": null
+      },
+      "before": {
+        "acceptance_criteria": [
+          "The stored composition can be read back with the same content.",
+          "Version and provenance are present and retrievable.",
+          "A correction creates a new version while the prior version remains retrievable."
+        ],
+        "assessment_date": null,
+        "assessment_type": "proposed-test",
+        "assessor": null,
+        "assessor_independence": "unknown",
+        "evidence_type": "unknown",
+        "limitations": [
+          "No environment, assessor or acceptance date has been agreed.",
+          "The shared kit is specified but no OCC run against EHRbase has been executed; no conformance claim is made."
+        ],
+        "requirement_ids": [
+          "OCC-LHR-R001"
+        ],
+        "result": "not-tested",
+        "source_report_url": null,
+        "specification": {
+          "name": "openEHR Reference Model",
+          "url": "https://specifications.openehr.org/releases/RM/latest/",
+          "version": "1.1.0"
+        },
+        "specifier": null
+      },
+      "category": "assessment-result",
+      "change": "modified",
+      "key": "starter-ehrbase-lhr",
+      "requires_review": true
+    },
+    {
+      "after": "Assessment status describes OCC’s work, not the quality of a project. Independent verification is still outstanding. Two local automated API-test results are recorded: EHRbase pass",
+      "after_sha256": "27fa8b4b511403295d6556ef12a0b3d6e8998209169e0ff6c8167897efa60fd8",
+      "after_words": 81,
+      "before": "Assessment status describes OCC’s work, not the quality of a project. No record has an accepted OCC assessment result yet. A missing assessment is work OCC has not done, not a find",
+      "before_sha256": "4b308a05350ae7473f45d68f2f764a67e7ca8085374fb8fd050ed919e786e92b",
+      "before_words": 49,
+      "category": "prose",
+      "change": "modified",
+      "key": "assurance.html#assessment-programme::p#2",
+      "kind": "p",
+      "requires_review": true,
+      "section": "assurance.html#assessment-programme"
+    },
+    {
+      "after": "First wave: CaboLabs EHRServer · EHRbase · HAPI FHIR · OpenCR · Snowstorm · X-Road. 6 assessment records exist: 1 pass, 1 partial, 4 not tested. The first executable method is the ",
+      "after_sha256": "118a4280a5fa31d759f466c1ff78f71c9cdbbd49e72dd8c7369e96543713c720",
+      "after_words": 80,
+      "before": "First wave: CaboLabs EHRServer · EHRbase · HAPI FHIR · OpenCR · Snowstorm · X-Road. 6 proposed assessment records exist; all are not tested. The first executable method is the OCC-",
+      "before_sha256": "c61afbce8212a5591bbe7e742ae70c10a636629ff27ea6ff39ec1d2705c6b426",
+      "before_words": 67,
+      "category": "prose",
+      "change": "modified",
+      "key": "assurance.html#assessment-programme::p#4",
+      "kind": "p",
+      "requires_review": true,
+      "section": "assurance.html#assessment-programme"
+    },
+    {
+      "after": "Veredictum is an independent openEHR testing instrument. Its reports are not official openEHR certification; assess tool version, test independence, scope and results. Two local au",
+      "after_sha256": "da0e4c4dde3ce3a4233071477fe559b114e6a2c99414e12ec4f57d262df792fa",
+      "after_words": 49,
+      "before": "Veredictum is an independent openEHR testing instrument. Its reports are not official openEHR certification; assess tool version, test independence, scope and results. No OCC asses",
+      "before_sha256": "75d31a83d87521746288f27135de93c3313784265c9f4063f25fc8dce2d1e608",
+      "before_words": 48,
+      "category": "prose",
+      "change": "modified",
+      "key": "assurance.html#a-requirement-should-lead-to-a-test::p#15",
+      "kind": "p",
+      "requires_review": true,
+      "section": "assurance.html#a-requirement-should-lead-to-a-test"
+    },
+    {
+      "after": "6 assessment records are shown here: 1 pass, 1 partial, 4 not tested. The pass and partial records are local automated API tests, not independent verification. They test one requir",
+      "after_sha256": "eb2b6c461e9e33cdffc6c2905e4b0fa42cf2c72e59f6ff671a39f3dd7e1019db",
+      "after_words": 65,
+      "before": "6 proposed tests make the evidence schema reviewable before anyone claims a result. They are schema-valid, marked not tested and name the missing environment, fixture and assessor.",
+      "before_sha256": "c7b1881f9b2c9e7ac13781c09a3f20922854065ecdb7559d372cc7070e3326ca",
+      "before_words": 63,
+      "category": "prose",
+      "change": "modified",
+      "key": "assurance.html#assessment-starter-pack::p#1",
+      "kind": "p",
+      "requires_review": true,
+      "section": "assurance.html#assessment-starter-pack"
+    },
+    {
+      "after": "API testresult: pass",
+      "after_sha256": "89a4632d1e6a66e99b3d7af0e1aabdbea932da0c975dde96a2066c5b801a44bc",
+      "after_words": 3,
+      "before": "proposed testnot tested",
+      "before_sha256": "a24e05fa4164463bb435ae8bb3f4196cf3828f33e25c04c29c37586a774007bf",
+      "before_words": 3,
+      "category": "prose",
+      "change": "modified",
+      "key": "assurance.html#assessment-starter-pack::p#2",
+      "kind": "p",
+      "requires_review": true,
+      "section": "assurance.html#assessment-starter-pack"
+    },
+    {
+      "after": "Method: Run the shared OCC-LHR-R001 synthetic composition kit against a clean repository: store a composition, read it back, verify version, provenance and audit information; then ",
+      "after_sha256": "0024ac6181f04186c63bde443a116a3ab5cde24c3e6fb60e19dde1e5d39709e3",
+      "after_words": 32,
+      "before": "Proposed method: Run the shared OCC-LHR-R001 synthetic composition kit against a clean repository: store a composition, read it back, verify version, provenance and audit informati",
+      "before_sha256": "bd800a36b73794f8ba05303f22b1b6cbfeea758cde1938e6c16abf2e0590f42d",
+      "before_words": 33,
+      "category": "prose",
+      "change": "modified",
+      "key": "assurance.html#assessment-starter-pack::p#6",
+      "kind": "p",
+      "requires_review": true,
+      "section": "assurance.html#assessment-starter-pack"
+    },
+    {
+      "after": "Assessment date: 2026-12-21 · Assessor: OCC LHR assessment kit (automated local run) · Assessor independence: none · Evidence type: automated-test",
+      "after_sha256": "29d39b60d465d179576fae7da94beef409bd8b097e2cf7130643d08b93891ff4",
+      "after_words": 17,
+      "before": "No result. No assessor, environment or acceptance date is assigned.",
+      "before_sha256": "5a141a4a581628d7d7471026cb8debd34ec9d2ce2e25f767c3f2e3b31fa55966",
+      "before_words": 10,
+      "category": "prose",
+      "change": "modified",
+      "key": "assurance.html#assessment-starter-pack::p#11",
+      "kind": "p",
+      "requires_review": true,
+      "section": "assurance.html#assessment-starter-pack"
+    },
+    {
+      "after": "Local automated API test only; no independent assessor or external reproduction.",
+      "after_sha256": "e17087dba52ea164062111704abf90b946829dbcd1520b5d9ab5934db0c2344c",
+      "after_words": 11,
+      "before": "No environment, assessor or acceptance date has been agreed.",
+      "before_sha256": "ad36b2a7e6bb3230bc9c4cbc7287ae3bf39a7c7dd1cec2fa377eb6f2e178f460",
+      "before_words": 9,
+      "category": "prose",
+      "change": "modified",
+      "key": "assurance.html#assessment-starter-pack::li#13",
+      "kind": "li",
+      "requires_review": true,
+      "section": "assurance.html#assessment-starter-pack"
+    },
+    {
+      "after": "Scoped to OCC-LHR-R001 and one synthetic composition on EHRbase 2.39.0; not clinical safety, security, accessibility, production readiness or product-wide conformance.",
+      "after_sha256": "839becf43e38c42334bffaf8207d8468eec44d02ebeaed677881e18a2b52def2",
+      "after_words": 22,
+      "before": "The shared kit is specified but no OCC run against EHRbase has been executed; no conformance claim is made.",
+      "before_sha256": "ef0185f8b53f41d0c316671269406fab9a42127464287a9717b15f42fdffe931",
+      "before_words": 19,
+      "category": "prose",
+      "change": "modified",
+      "key": "assurance.html#assessment-starter-pack::li#14",
+      "kind": "li",
+      "requires_review": true,
+      "section": "assurance.html#assessment-starter-pack"
+    },
+    {
+      "after": "API testresult: partial",
+      "after_sha256": "40db153993fa6e330aa5b83a87a4ff5b4987aec1a0737fde3aa7c22f4b652fe7",
+      "after_words": 3,
+      "before": "proposed testnot tested",
+      "before_sha256": "a24e05fa4164463bb435ae8bb3f4196cf3828f33e25c04c29c37586a774007bf",
+      "before_words": 3,
+      "category": "prose",
+      "change": "modified",
+      "key": "assurance.html#assessment-starter-pack::p#16",
+      "kind": "p",
+      "requires_review": true,
+      "section": "assurance.html#assessment-starter-pack"
+    },
+    {
+      "after": "Method: Run the shared OCC-LHR-R001 synthetic composition kit against a clean repository: store a composition, read it back, verify version, provenance and audit information; then ",
+      "after_sha256": "0024ac6181f04186c63bde443a116a3ab5cde24c3e6fb60e19dde1e5d39709e3",
+      "after_words": 32,
+      "before": "Proposed method: Run the shared OCC-LHR-R001 synthetic composition kit against a clean repository: store a composition, read it back, verify version, provenance and audit informati",
+      "before_sha256": "bd800a36b73794f8ba05303f22b1b6cbfeea758cde1938e6c16abf2e0590f42d",
+      "before_words": 33,
+      "category": "prose",
+      "change": "modified",
+      "key": "assurance.html#assessment-starter-pack::p#20",
+      "kind": "p",
+      "requires_review": true,
+      "section": "assurance.html#assessment-starter-pack"
+    },
+    {
+      "after": "Assessment date: 2026-12-21 · Assessor: OCC LHR assessment kit (automated local run) · Assessor independence: none · Evidence type: automated-test",
+      "after_sha256": "29d39b60d465d179576fae7da94beef409bd8b097e2cf7130643d08b93891ff4",
+      "after_words": 17,
+      "before": "No result. No assessor, environment or acceptance date is assigned.",
+      "before_sha256": "5a141a4a581628d7d7471026cb8debd34ec9d2ce2e25f767c3f2e3b31fa55966",
+      "before_words": 10,
+      "category": "prose",
+      "change": "modified",
+      "key": "assurance.html#assessment-starter-pack::p#25",
+      "kind": "p",
+      "requires_review": true,
+      "section": "assurance.html#assessment-starter-pack"
+    },
+    {
+      "after": "Local automated API test only; no independent assessor or external reproduction.",
+      "after_sha256": "e17087dba52ea164062111704abf90b946829dbcd1520b5d9ab5934db0c2344c",
+      "after_words": 11,
+      "before": "No environment, assessor or acceptance date has been agreed.",
+      "before_sha256": "ad36b2a7e6bb3230bc9c4cbc7287ae3bf39a7c7dd1cec2fa377eb6f2e178f460",
+      "before_words": 9,
+      "category": "prose",
+      "change": "modified",
+      "key": "assurance.html#assessment-starter-pack::li#27",
+      "kind": "li",
+      "requires_review": true,
+      "section": "assurance.html#assessment-starter-pack"
+    },
+    {
+      "after": "Scoped to OCC-LHR-R001 and one synthetic composition on CaboLabs EHRServer 2.3 at source commit ca4088c6; not clinical safety, security, accessibility, production readiness or prod",
+      "after_sha256": "263dc5e22f8c216f470eeb323875480749ff7543326a0daf115f45cfc94d00b2",
+      "after_words": 26,
+      "before": "The shared kit is specified but no OCC run against CaboLabs EHRServer has been executed; no conformance claim is made.",
+      "before_sha256": "d26f653b83347cb59f33c452b2f3846c82fe14641a0b0fe2d5bdf481c47325aa",
+      "before_words": 20,
+      "category": "prose",
+      "change": "modified",
+      "key": "assurance.html#assessment-starter-pack::li#28",
+      "kind": "li",
+      "requires_review": true,
+      "section": "assurance.html#assessment-starter-pack"
+    },
+    {
+      "after": "6 assessment records exist: 1 pass, 1 partial, 4 not tested. The recorded pass and partial results are local automated API tests, not independent verification or product-wide confo",
+      "after_sha256": "c4e2131680d07a8889b14fb5cf08ea9193308851a0014a23c78df02f21c6ca42",
+      "after_words": 28,
+      "before": "6 assessment records exist. All are proposed test plans with result not tested; no OCC assessment result has been accepted and no conformance claim is made. One local automated LHR",
+      "before_sha256": "61dab53c6c075744b3b1ff00c4d666f40f26d49ac0a1ac74695fe12402a90d46",
+      "before_words": 38,
+      "category": "prose",
+      "change": "modified",
+      "key": "assurance.html#evidence-strength::p#3",
+      "kind": "p",
+      "requires_review": true,
+      "section": "assurance.html#evidence-strength"
+    },
+    {
+      "after": "No assessment recorded is not a negative finding. It means OCC has not done that work yet. Each record shows its assessment route, any recorded result and its limits. Read how OCC ",
+      "after_sha256": "9f553c8d0701f13e1d1e080a42e62add153e2cc64896b2ba6b8a3dbf8dd818ee",
+      "after_words": 37,
+      "before": "No assessment recorded is not a negative finding. It means OCC has not done that work yet. Each record shows its assessment route and any proposed test. Read how OCC routes every r",
+      "before_sha256": "41608cb39cee1d57a4996e683212dde6b68d589c8a40ccefe0b53d027dfe1e7f",
+      "before_words": 35,
+      "category": "prose",
+      "change": "modified",
+      "key": "software.html#open-software-catalogue::p#3",
+      "kind": "p",
+      "requires_review": true,
+      "section": "software.html#open-software-catalogue"
+    },
+    {
+      "after": "OCC assessment record: OCC-LHR-R001 — partial.",
+      "after_sha256": "95ea276beee9cfea4c8a4d22ea710acea8f7ccee1c344ba01e3d6a846e81da5d",
+      "after_words": 5,
+      "before": "OCC assessment record: OCC-LHR-R001 — not tested.",
+      "before_sha256": "60bdc26bc7d74832a7b1f251746fe43e47647bf393e144b016d3734214653437",
+      "before_words": 6,
+      "category": "prose",
+      "change": "modified",
+      "key": "software.html#open-software-catalogue::li#432",
+      "kind": "li",
+      "requires_review": true,
+      "section": "software.html#open-software-catalogue"
+    },
+    {
+      "after": "OCC assessment record: OCC-LHR-R001 — pass.",
+      "after_sha256": "62fc63601a9f682d994d94043cad5a0bd467b889918f339b8282802a5d562909",
+      "after_words": 5,
+      "before": "OCC assessment record: OCC-LHR-R001 — not tested.",
+      "before_sha256": "60bdc26bc7d74832a7b1f251746fe43e47647bf393e144b016d3734214653437",
+      "before_words": 6,
+      "category": "prose",
+      "change": "modified",
+      "key": "software.html#open-software-catalogue::li#882",
+      "kind": "li",
+      "requires_review": true,
+      "section": "software.html#open-software-catalogue"
+    },
+    {
+      "after": "OCC assessment is tracked separately from these catalogue labels. Independent verification is still outstanding; two local automated API-test results are recorded and say what they",
+      "after_sha256": "0628f906d931da6430202b877c0bd8cedc893dcc45294afe483203e15fd96a96",
+      "after_words": 51,
+      "before": "OCC assessment is tracked separately from these catalogue labels. No OCC assessment result has been accepted yet. Every record shows its assessment route and any proposed test; rea",
+      "before_sha256": "ba87c9141995523b9918c5c209e54106abae65114870629724998fae106eb220",
+      "before_words": 46,
+      "category": "prose",
+      "change": "modified",
+      "key": "software.html#how-records-are-classified::p#7",
+      "kind": "p",
+      "requires_review": true,
+      "section": "software.html#how-records-are-classified"
+    },
+    {
+      "after": "Proposed assessments involving a mapped requirement: starter-ehrbase-lhr (pass) · starter-cabolabs-ehrserver-lhr (partial)",
+      "after_sha256": "a9edacbc01570491fe0dbbe71ed849c4a15a97de32b97ccef84b79b0a3bad2c2",
+      "after_words": 10,
+      "before": "Proposed assessments involving a mapped requirement: starter-ehrbase-lhr (not tested) · starter-cabolabs-ehrserver-lhr (not tested)",
+      "before_sha256": "6ac4578c3510d2d13991aab9a057ee4e6c6e4b992e6b352367bcdc80c1731aac",
+      "before_words": 12,
+      "category": "prose",
+      "change": "modified",
+      "key": "who-dpi-h.html#components::p#73",
+      "kind": "p",
+      "requires_review": true,
+      "section": "who-dpi-h.html#components"
+    },
+    {
+      "after": "Artifacts",
+      "category": "prose",
+      "change": "added",
+      "key": "assurance.html#assessment-starter-pack::h4::314ae71b8c8d",
+      "kind": "h4",
+      "requires_review": false,
+      "section": "assurance.html#assessment-starter-pack",
+      "sha256": "314ae71b8c8dc9c952f0ffc58e35e6d9a41b5cf4756471c7cab0c9476cd5d20b",
+      "words": 1
+    },
+    {
+      "after": "Artifacts",
+      "category": "prose",
+      "change": "added",
+      "key": "assurance.html#assessment-starter-pack::h4::314ae71b8c8d",
+      "kind": "h4",
+      "requires_review": false,
+      "section": "assurance.html#assessment-starter-pack",
+      "sha256": "314ae71b8c8dc9c952f0ffc58e35e6d9a41b5cf4756471c7cab0c9476cd5d20b",
+      "words": 1
+    },
+    {
+      "after": "demo/lhr-assessment/evidence/ehrbase-run.json",
+      "category": "prose",
+      "change": "added",
+      "key": "assurance.html#assessment-starter-pack::li::f0c2561784bd",
+      "kind": "li",
+      "requires_review": false,
+      "section": "assurance.html#assessment-starter-pack",
+      "sha256": "f0c2561784bd4e279a78c24f01a6a176198e794e8541c4d6650453b17dcf95f5",
+      "words": 5
+    },
+    {
+      "after": "demo/lhr-assessment/protocol.json",
+      "category": "prose",
+      "change": "added",
+      "key": "assurance.html#assessment-starter-pack::li::78af67a0c5f2",
+      "kind": "li",
+      "requires_review": false,
+      "section": "assurance.html#assessment-starter-pack",
+      "sha256": "78af67a0c5f294d85b848a31f95cf7fba34753ab1f75e2769e8dbbcd267f7cbc",
+      "words": 4
+    },
+    {
+      "after": "tools/lhr_assessment.py",
+      "category": "prose",
+      "change": "added",
+      "key": "assurance.html#assessment-starter-pack::li::fb9aabd6f280",
+      "kind": "li",
+      "requires_review": false,
+      "section": "assurance.html#assessment-starter-pack",
+      "sha256": "fb9aabd6f280dec95cb48265b2a4994e306a764bad26cfa3bfc4334d4612ad3a",
+      "words": 4
+    },
+    {
+      "after": "The run used a disposable local stack; the report records fixture and environment digests. This is a test result, not reviewer acceptance.",
+      "category": "prose",
+      "change": "added",
+      "key": "assurance.html#assessment-starter-pack::li::faf237f86085",
+      "kind": "li",
+      "requires_review": false,
+      "section": "assurance.html#assessment-starter-pack",
+      "sha256": "faf237f86085875c8d35ae9553bd41ebce02963f7010df23cdc7cce5370c19db",
+      "words": 22
+    },
+    {
+      "after": "demo/lhr-assessment/evidence/cabolabs-run.json",
+      "category": "prose",
+      "change": "added",
+      "key": "assurance.html#assessment-starter-pack::li::32088d27967a",
+      "kind": "li",
+      "requires_review": false,
+      "section": "assurance.html#assessment-starter-pack",
+      "sha256": "32088d27967a2055e0ffa4b75fedb888e0a31ca34ea4f69664c7e636e91eb021",
+      "words": 5
+    },
+    {
+      "after": "demo/lhr-assessment/fixtures/composition-content.canonical.json",
+      "category": "prose",
+      "change": "added",
+      "key": "assurance.html#assessment-starter-pack::li::dae79cc91473",
+      "kind": "li",
+      "requires_review": false,
+      "section": "assurance.html#assessment-starter-pack",
+      "sha256": "dae79cc9147306f4585aab4e47db121626c3855ec59d7cc96f12618c0b9fcce4",
+      "words": 6
+    },
+    {
+      "after": "demo/lhr-assessment/fixtures/occ-anc-blood-pressure.v0.1.0.cabolabs.opt",
+      "category": "prose",
+      "change": "added",
+      "key": "assurance.html#assessment-starter-pack::li::68774ac6d5ba",
+      "kind": "li",
+      "requires_review": false,
+      "section": "assurance.html#assessment-starter-pack",
+      "sha256": "68774ac6d5baaaebc26223c54a66a147b907c8f9310c0ff8a508205f9ff2e990",
+      "words": 9
+    },
+    {
+      "after": "tools/lhr_assessment_cabolabs.py",
+      "category": "prose",
+      "change": "added",
+      "key": "assurance.html#assessment-starter-pack::li::8523daea1a7b",
+      "kind": "li",
+      "requires_review": false,
+      "section": "assurance.html#assessment-starter-pack",
+      "sha256": "8523daea1a7b63e0cc6efe65ee734f8aa3d6817df0481727b6cb6bee80c277a1",
+      "words": 5
+    },
+    {
+      "after": "The correction was accepted as version 2 and both versions exist in version storage, but GET /rest/v1/compositions/{composition_uid} returned version 1 (systolic 118) afterwards. T",
+      "category": "prose",
+      "change": "added",
+      "key": "assurance.html#assessment-starter-pack::li::5cd8ba0d0bef",
+      "kind": "li",
+      "requires_review": false,
+      "section": "assurance.html#assessment-starter-pack",
+      "sha256": "5cd8ba0d0befb57faf6214323821e54a2699e051788b01dc42ade13074cd35be",
+      "words": 55
+    },
+    {
+      "after": "The CaboLabs adapter used the same synthetic content and an Operational Template (OPT) with one added xmlns:xs declaration required by its XSD validator; no model or value changed.",
+      "category": "prose",
+      "change": "added",
+      "key": "assurance.html#assessment-starter-pack::li::2a82ae6d1831",
+      "kind": "li",
+      "requires_review": false,
+      "section": "assurance.html#assessment-starter-pack",
+      "sha256": "2a82ae6d1831b81f60781371e738e75259029c0e73d907eb23f3e7c687c168c6",
+      "words": 29
+    },
+    {
+      "category": "linked-resource",
+      "change": "added",
+      "key": "demo/lhr-assessment/evidence/cabolabs-run.json",
+      "requires_review": false
+    },
+    {
+      "category": "linked-resource",
+      "change": "added",
+      "key": "demo/lhr-assessment/fixtures/composition-content.canonical.json",
+      "requires_review": false
+    },
+    {
+      "category": "linked-resource",
+      "change": "added",
+      "key": "demo/lhr-assessment/fixtures/occ-anc-blood-pressure.v0.1.0.cabolabs.opt",
+      "requires_review": false
+    },
+    {
+      "category": "linked-resource",
+      "change": "added",
+      "key": "demo/lhr-assessment/protocol.json",
+      "requires_review": false
+    },
+    {
+      "category": "linked-resource",
+      "change": "added",
+      "key": "docs/reviews/2026-12-21-cabolabs-lhr-retrieval.md",
+      "requires_review": false
+    },
+    {
+      "category": "linked-resource",
+      "change": "added",
+      "key": "tools/lhr_assessment.py",
+      "requires_review": false
+    },
+    {
+      "category": "linked-resource",
+      "change": "added",
+      "key": "tools/lhr_assessment_cabolabs.py",
+      "requires_review": false
+    },
+    {
+      "after_sha256": "15de23fec65acdb526500df0d63c8ed9bb9d03e9d58ce9e6ea927c807e674b28",
+      "before_sha256": "29a1ca11c731471dee2bce018cb564ba7baa231666a9d223d31d3985c229edc6",
+      "category": "linked-resource",
+      "change": "modified",
+      "key": "api/summary.json",
+      "requires_review": true
+    },
+    {
+      "after_sha256": "c72f907872c979d03e05c906960ddf12840a857e125146871663173fd7030d9b",
+      "before_sha256": "40af0778f406364b246ffbdc38e2c6bd1601c95ba249ab98fa1b982adac1334f",
+      "category": "linked-resource",
+      "change": "modified",
+      "key": "data/assessments.json",
+      "requires_review": true
+    },
+    {
+      "after_sha256": "c989bcdc07c3a97e4a6a602a58bc579594e6fbe7f6cec731fd3416c6b9bde33d",
+      "before_sha256": "5e7cafb9c018c5ddda4d3f1dc2f1e65a2de03e8d92716a450793b3f5811b5002",
+      "category": "linked-resource",
+      "change": "modified",
+      "key": "data/catalogue.json",
+      "requires_review": true
+    },
+    {
+      "after_sha256": "9d466fbe0efc3c9fd9beb807076aa39c2c4de66eda449558908ecbceaa68cd93",
+      "before_sha256": "00430ed0924c7e79f00b311a8ba18c7fd0336d720122020ce1399d3ab1162d63",
+      "category": "linked-resource",
+      "change": "modified",
+      "key": "docs/assurance/assessment-programme.md",
+      "requires_review": true
+    },
+    {
+      "after_sha256": "94fe75d277c95b5b7706745af3f3a12a47421ee228635e5f54e7667510a25c6f",
+      "before_sha256": "d585af06a050416abf2eba6a297524181eee5d00b80325224e1cf6a922209df2",
+      "category": "linked-resource",
+      "change": "modified",
+      "key": "docs/assurance/occ-lhr-r001-test-kit.md",
+      "requires_review": true
+    },
+    {
+      "after_sha256": "e9713b767ba421693ee201cec01fc5fcc9cd5339c3c0635fcfd0150450706955",
+      "before_sha256": "c218c292b8dff01be463fcb9c3dbcc1a4158f7b6aa2f68f1a895569a3111a966",
+      "category": "linked-resource",
+      "change": "modified",
+      "key": "pagefind/pagefind-entry.json",
+      "requires_review": true
+    },
+    {
+      "after_sha256": "f35621b6dab3157cbcad083c72d69937afe2c7476d5868d790c697331b6305cb",
+      "before_sha256": "cd4d04725dd34752308dbd1b0af8185c73741c70c8804a4835ade43d4f6b61ac",
+      "category": "public-json-hash",
+      "change": "modified",
+      "key": "api/knowledge.json",
+      "requires_review": true
+    },
+    {
+      "after_sha256": "15de23fec65acdb526500df0d63c8ed9bb9d03e9d58ce9e6ea927c807e674b28",
+      "before_sha256": "29a1ca11c731471dee2bce018cb564ba7baa231666a9d223d31d3985c229edc6",
+      "category": "public-json-hash",
+      "change": "modified",
+      "key": "api/summary.json",
+      "requires_review": true
+    },
+    {
+      "after_sha256": "c72f907872c979d03e05c906960ddf12840a857e125146871663173fd7030d9b",
+      "before_sha256": "40af0778f406364b246ffbdc38e2c6bd1601c95ba249ab98fa1b982adac1334f",
+      "category": "public-json-hash",
+      "change": "modified",
+      "key": "data/assessments.json",
+      "requires_review": true
+    },
+    {
+      "after_sha256": "c989bcdc07c3a97e4a6a602a58bc579594e6fbe7f6cec731fd3416c6b9bde33d",
+      "before_sha256": "5e7cafb9c018c5ddda4d3f1dc2f1e65a2de03e8d92716a450793b3f5811b5002",
+      "category": "public-json-hash",
+      "change": "modified",
+      "key": "data/catalogue.json",
+      "requires_review": true
+    },
+    {
+      "before": "glossary.html#lhr",
+      "category": "page-link",
+      "change": "removed",
+      "key": "assurance.html::a-requirement-should-lead-to-a-test::1: LHR -> glossary.html#lhr",
+      "requires_review": true
+    },
+    {
+      "before": "demo/lhr-assessment/evidence/ehrbase-run.json",
+      "category": "page-link",
+      "change": "removed",
+      "key": "assurance.html::assessment-programme::1: read the automated run -> demo/lhr-assessment/evidence/ehrbase-run.json",
+      "requires_review": true
+    },
+    {
+      "before": "demo/lhr-assessment/evidence/ehrbase-run.json",
+      "category": "page-link",
+      "change": "removed",
+      "key": "assurance.html::assessment-starter-pack::1: Read the first local automated LHR run -> demo/lhr-assessment/evidence/ehrbase-run.json",
+      "requires_review": true
+    },
+    {
+      "after": "docs/reviews/2026-12-21-cabolabs-lhr-retrieval.md",
+      "category": "page-link",
+      "change": "added",
+      "key": "assurance.html::assessment-programme::1: CaboLabs finding -> docs/reviews/2026-12-21-cabolabs-lhr-retrieval.md",
+      "requires_review": false
+    },
+    {
+      "after": "demo/lhr-assessment/evidence/cabolabs-run.json",
+      "category": "page-link",
+      "change": "added",
+      "key": "assurance.html::assessment-programme::1: CaboLabs run -> demo/lhr-assessment/evidence/cabolabs-run.json",
+      "requires_review": false
+    },
+    {
+      "after": "demo/lhr-assessment/evidence/ehrbase-run.json",
+      "category": "page-link",
+      "change": "added",
+      "key": "assurance.html::assessment-programme::1: EHRbase run -> demo/lhr-assessment/evidence/ehrbase-run.json",
+      "requires_review": false
+    },
+    {
+      "after": "glossary.html#lhr",
+      "category": "page-link",
+      "change": "added",
+      "key": "assurance.html::assessment-programme::1: LHR -> glossary.html#lhr",
+      "requires_review": false
+    },
+    {
+      "after": "demo/lhr-assessment/evidence/ehrbase-run.json",
+      "category": "page-link",
+      "change": "added",
+      "key": "assurance.html::assessment-starter-pack::1: EHRbase LHR run -> demo/lhr-assessment/evidence/ehrbase-run.json",
+      "requires_review": false
+    },
+    {
+      "after": "glossary.html#opt",
+      "category": "page-link",
+      "change": "added",
+      "key": "assurance.html::assessment-starter-pack::1: OPT -> glossary.html#opt",
+      "requires_review": false
+    },
+    {
+      "after": "docs/reviews/2026-12-21-cabolabs-lhr-retrieval.md",
+      "category": "page-link",
+      "change": "added",
+      "key": "assurance.html::assessment-starter-pack::1: Read the CaboLabs LHR finding -> docs/reviews/2026-12-21-cabolabs-lhr-retrieval.md",
+      "requires_review": false
+    },
+    {
+      "after": "demo/lhr-assessment/evidence/cabolabs-run.json",
+      "category": "page-link",
+      "change": "added",
+      "key": "assurance.html::assessment-starter-pack::1: demo/lhr-assessment/evidence/cabolabs-run.json -> demo/lhr-assessment/evidence/cabolabs-run.json",
+      "requires_review": false
+    },
+    {
+      "after": "demo/lhr-assessment/evidence/ehrbase-run.json",
+      "category": "page-link",
+      "change": "added",
+      "key": "assurance.html::assessment-starter-pack::1: demo/lhr-assessment/evidence/ehrbase-run.json -> demo/lhr-assessment/evidence/ehrbase-run.json",
+      "requires_review": false
+    },
+    {
+      "after": "demo/lhr-assessment/fixtures/composition-content.canonical.json",
+      "category": "page-link",
+      "change": "added",
+      "key": "assurance.html::assessment-starter-pack::1: demo/lhr-assessment/fixtures/composition-content.canonical.json -> demo/lhr-assessment/fixtures/composition-content.canonical.json",
+      "requires_review": false
+    },
+    {
+      "after": "demo/lhr-assessment/fixtures/occ-anc-blood-pressure.v0.1.0.cabolabs.opt",
+      "category": "page-link",
+      "change": "added",
+      "key": "assurance.html::assessment-starter-pack::1: demo/lhr-assessment/fixtures/occ-anc-blood-pressure.v0.1.0.cabolabs.opt -> demo/lhr-assessment/fixtures/occ-anc-blood-pressure.v0.1.0.cabolabs.opt",
+      "requires_review": false
+    },
+    {
+      "after": "demo/lhr-assessment/protocol.json",
+      "category": "page-link",
+      "change": "added",
+      "key": "assurance.html::assessment-starter-pack::1: demo/lhr-assessment/protocol.json -> demo/lhr-assessment/protocol.json",
+      "requires_review": false
+    },
+    {
+      "after": "tools/lhr_assessment.py",
+      "category": "page-link",
+      "change": "added",
+      "key": "assurance.html::assessment-starter-pack::1: tools/lhr_assessment.py -> tools/lhr_assessment.py",
+      "requires_review": false
+    },
+    {
+      "after": "tools/lhr_assessment_cabolabs.py",
+      "category": "page-link",
+      "change": "added",
+      "key": "assurance.html::assessment-starter-pack::1: tools/lhr_assessment_cabolabs.py -> tools/lhr_assessment_cabolabs.py",
+      "requires_review": false
+    }
+  ],
+  "generated_by": "tools/content_preservation.py",
+  "kind": "content-preservation-comparison",
+  "observation_sha256": "a9207a964c09c0b761eb836658a7a6c190a7cab6056cdb84920661412d942201",
+  "requires_review": [
+    {
+      "before": null,
+      "before_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "before_words": null,
+      "category": "structured-field",
+      "change": "removed",
+      "key": "assessment:starter-cabolabs-ehrserver-lhr:artifacts",
+      "record": "assessment:starter-cabolabs-ehrserver-lhr",
+      "requires_review": true
+    },
+    {
+      "after": null,
+      "after_sha256": "cee6bc9e5aa64c5bf259e238f0a9805e3fdef5f21e15f1b884bea3a75f8d29bd",
+      "after_words": 1,
+      "before": null,
+      "before_sha256": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b",
+      "before_words": null,
+      "category": "structured-field",
+      "change": "modified",
+      "key": "assessment:starter-cabolabs-ehrserver-lhr:assessment_date",
+      "record": "assessment:starter-cabolabs-ehrserver-lhr",
+      "requires_review": true
+    },
+    {
+      "after": null,
+      "after_sha256": "7f1fd85101d68072e207467a822f0752a5c39a9347a8cc66da8437addaa1d6a3",
+      "after_words": 1,
+      "before": null,
+      "before_sha256": "e843849e3b29b9a64b87b3cc3b9ea25fee289e21c1e113ab20b5bb233a6a8010",
+      "before_words": 1,
+      "category": "structured-field",
+      "change": "modified",
+      "key": "assessment:starter-cabolabs-ehrserver-lhr:assessment_type",
+      "record": "assessment:starter-cabolabs-ehrserver-lhr",
+      "requires_review": true
+    },
+    {
+      "after": null,
+      "after_sha256": "8ddb38d44abc51970692813c48994ea943169d3d060a33fae43f59aaf5e8ba37",
+      "after_words": 7,
+      "before": null,
+      "before_sha256": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b",
+      "before_words": null,
+      "category": "structured-field",
+      "change": "modified",
+      "key": "assessment:starter-cabolabs-ehrserver-lhr:assessor",
+      "record": "assessment:starter-cabolabs-ehrserver-lhr",
+      "requires_review": true
+    },
+    {
+      "after": null,
+      "after_sha256": "140bedbf9c3f6d56a9846d2ba7088798683f4da0c248231336e6a05679e4fdfe",
+      "after_words": 1,
+      "before": null,
+      "before_sha256": "b23a6a8439c0dde5515893e7c90c1e3233b8616e634470f20dc4928bcf3609bc",
+      "before_words": 1,
+      "category": "structured-field",
+      "change": "modified",
+      "key": "assessment:starter-cabolabs-ehrserver-lhr:assessor_independence",
+      "record": "assessment:starter-cabolabs-ehrserver-lhr",
+      "requires_review": true
+    },
+    {
+      "after": null,
+      "after_sha256": "e4b6c7ae8e89eed28454af3f74349c733309f6647f6db811290a243a1178d5ba",
+      "after_words": 1,
+      "before": null,
+      "before_sha256": "b23a6a8439c0dde5515893e7c90c1e3233b8616e634470f20dc4928bcf3609bc",
+      "before_words": 1,
+      "category": "structured-field",
+      "change": "modified",
+      "key": "assessment:starter-cabolabs-ehrserver-lhr:evidence_type",
+      "record": "assessment:starter-cabolabs-ehrserver-lhr",
+      "requires_review": true
+    },
+    {
+      "after": null,
+      "after_sha256": "e17087dba52ea164062111704abf90b946829dbcd1520b5d9ab5934db0c2344c",
+      "after_words": 11,
+      "before": null,
+      "before_sha256": "ad36b2a7e6bb3230bc9c4cbc7287ae3bf39a7c7dd1cec2fa377eb6f2e178f460",
+      "before_words": 9,
+      "category": "structured-field",
+      "change": "modified",
+      "key": "assessment:starter-cabolabs-ehrserver-lhr:limitations[0]",
+      "record": "assessment:starter-cabolabs-ehrserver-lhr",
+      "requires_review": true
+    },
+    {
+      "after": null,
+      "after_sha256": "263dc5e22f8c216f470eeb323875480749ff7543326a0daf115f45cfc94d00b2",
+      "after_words": 26,
+      "before": null,
+      "before_sha256": "d26f653b83347cb59f33c452b2f3846c82fe14641a0b0fe2d5bdf481c47325aa",
+      "before_words": 20,
+      "category": "structured-field",
+      "change": "modified",
+      "key": "assessment:starter-cabolabs-ehrserver-lhr:limitations[1]",
+      "record": "assessment:starter-cabolabs-ehrserver-lhr",
+      "requires_review": true
+    },
+    {
+      "after": null,
+      "after_sha256": "9834a14ab9bcaa0f6a8da71073617eac8f004e596a3fa11d807b84631b825d9d",
+      "after_words": 1,
+      "before": null,
+      "before_sha256": "1077ebc6966f4fbbff617db3a77215db2a896dfdb0a75a22704802c7caa0786c",
+      "before_words": 1,
+      "category": "structured-field",
+      "change": "modified",
+      "key": "assessment:starter-cabolabs-ehrserver-lhr:result",
+      "record": "assessment:starter-cabolabs-ehrserver-lhr",
+      "requires_review": true
+    },
+    {
+      "after": null,
+      "after_sha256": "86291b55b97071a410d7ec6b6023954f114d9589bd619740ceb81512fc89283b",
+      "after_words": 4,
+      "before": null,
+      "before_sha256": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b",
+      "before_words": null,
+      "category": "structured-field",
+      "change": "modified",
+      "key": "assessment:starter-cabolabs-ehrserver-lhr:software_version",
+      "record": "assessment:starter-cabolabs-ehrserver-lhr",
+      "requires_review": true
+    },
+    {
+      "before": null,
+      "before_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "before_words": null,
+      "category": "structured-field",
+      "change": "removed",
+      "key": "assessment:starter-ehrbase-lhr:artifacts",
+      "record": "assessment:starter-ehrbase-lhr",
+      "requires_review": true
+    },
+    {
+      "after": null,
+      "after_sha256": "cee6bc9e5aa64c5bf259e238f0a9805e3fdef5f21e15f1b884bea3a75f8d29bd",
+      "after_words": 1,
+      "before": null,
+      "before_sha256": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b",
+      "before_words": null,
+      "category": "structured-field",
+      "change": "modified",
+      "key": "assessment:starter-ehrbase-lhr:assessment_date",
+      "record": "assessment:starter-ehrbase-lhr",
+      "requires_review": true
+    },
+    {
+      "after": null,
+      "after_sha256": "7f1fd85101d68072e207467a822f0752a5c39a9347a8cc66da8437addaa1d6a3",
+      "after_words": 1,
+      "before": null,
+      "before_sha256": "e843849e3b29b9a64b87b3cc3b9ea25fee289e21c1e113ab20b5bb233a6a8010",
+      "before_words": 1,
+      "category": "structured-field",
+      "change": "modified",
+      "key": "assessment:starter-ehrbase-lhr:assessment_type",
+      "record": "assessment:starter-ehrbase-lhr",
+      "requires_review": true
+    },
+    {
+      "after": null,
+      "after_sha256": "8ddb38d44abc51970692813c48994ea943169d3d060a33fae43f59aaf5e8ba37",
+      "after_words": 7,
+      "before": null,
+      "before_sha256": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b",
+      "before_words": null,
+      "category": "structured-field",
+      "change": "modified",
+      "key": "assessment:starter-ehrbase-lhr:assessor",
+      "record": "assessment:starter-ehrbase-lhr",
+      "requires_review": true
+    },
+    {
+      "after": null,
+      "after_sha256": "140bedbf9c3f6d56a9846d2ba7088798683f4da0c248231336e6a05679e4fdfe",
+      "after_words": 1,
+      "before": null,
+      "before_sha256": "b23a6a8439c0dde5515893e7c90c1e3233b8616e634470f20dc4928bcf3609bc",
+      "before_words": 1,
+      "category": "structured-field",
+      "change": "modified",
+      "key": "assessment:starter-ehrbase-lhr:assessor_independence",
+      "record": "assessment:starter-ehrbase-lhr",
+      "requires_review": true
+    },
+    {
+      "after": null,
+      "after_sha256": "e4b6c7ae8e89eed28454af3f74349c733309f6647f6db811290a243a1178d5ba",
+      "after_words": 1,
+      "before": null,
+      "before_sha256": "b23a6a8439c0dde5515893e7c90c1e3233b8616e634470f20dc4928bcf3609bc",
+      "before_words": 1,
+      "category": "structured-field",
+      "change": "modified",
+      "key": "assessment:starter-ehrbase-lhr:evidence_type",
+      "record": "assessment:starter-ehrbase-lhr",
+      "requires_review": true
+    },
+    {
+      "after": null,
+      "after_sha256": "e17087dba52ea164062111704abf90b946829dbcd1520b5d9ab5934db0c2344c",
+      "after_words": 11,
+      "before": null,
+      "before_sha256": "ad36b2a7e6bb3230bc9c4cbc7287ae3bf39a7c7dd1cec2fa377eb6f2e178f460",
+      "before_words": 9,
+      "category": "structured-field",
+      "change": "modified",
+      "key": "assessment:starter-ehrbase-lhr:limitations[0]",
+      "record": "assessment:starter-ehrbase-lhr",
+      "requires_review": true
+    },
+    {
+      "after": null,
+      "after_sha256": "839becf43e38c42334bffaf8207d8468eec44d02ebeaed677881e18a2b52def2",
+      "after_words": 22,
+      "before": null,
+      "before_sha256": "ef0185f8b53f41d0c316671269406fab9a42127464287a9717b15f42fdffe931",
+      "before_words": 19,
+      "category": "structured-field",
+      "change": "modified",
+      "key": "assessment:starter-ehrbase-lhr:limitations[1]",
+      "record": "assessment:starter-ehrbase-lhr",
+      "requires_review": true
+    },
+    {
+      "after": null,
+      "after_sha256": "d74ff0ee8da3b9806b18c877dbf29bbde50b5bd8e4dad7a3a725000feb82e8f1",
+      "after_words": 1,
+      "before": null,
+      "before_sha256": "1077ebc6966f4fbbff617db3a77215db2a896dfdb0a75a22704802c7caa0786c",
+      "before_words": 1,
+      "category": "structured-field",
+      "change": "modified",
+      "key": "assessment:starter-ehrbase-lhr:result",
+      "record": "assessment:starter-ehrbase-lhr",
+      "requires_review": true
+    },
+    {
+      "after": null,
+      "after_sha256": "720d41085b94fe6eb1186ed37ce4cda508b697070ec744d95d691c98acac4c33",
+      "after_words": 3,
+      "before": null,
+      "before_sha256": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b",
+      "before_words": null,
+      "category": "structured-field",
+      "change": "modified",
+      "key": "assessment:starter-ehrbase-lhr:software_version",
+      "record": "assessment:starter-ehrbase-lhr",
+      "requires_review": true
+    },
+    {
+      "after": "2026-12-21",
+      "after_sha256": "cee6bc9e5aa64c5bf259e238f0a9805e3fdef5f21e15f1b884bea3a75f8d29bd",
+      "after_words": 1,
+      "before": "null",
+      "before_sha256": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b",
+      "before_words": null,
+      "category": "qualification",
+      "change": "modified",
+      "key": "assessment:starter-cabolabs-ehrserver-lhr:assessment_date",
+      "record": "assessment:starter-cabolabs-ehrserver-lhr",
+      "requires_review": true
+    },
+    {
+      "after": "api-test",
+      "after_sha256": "7f1fd85101d68072e207467a822f0752a5c39a9347a8cc66da8437addaa1d6a3",
+      "after_words": 1,
+      "before": "proposed-test",
+      "before_sha256": "e843849e3b29b9a64b87b3cc3b9ea25fee289e21c1e113ab20b5bb233a6a8010",
+      "before_words": 1,
+      "category": "qualification",
+      "change": "modified",
+      "key": "assessment:starter-cabolabs-ehrserver-lhr:assessment_type",
+      "record": "assessment:starter-cabolabs-ehrserver-lhr",
+      "requires_review": true
+    },
+    {
+      "after": "OCC LHR assessment kit (automated local run)",
+      "after_sha256": "8ddb38d44abc51970692813c48994ea943169d3d060a33fae43f59aaf5e8ba37",
+      "after_words": 7,
+      "before": "null",
+      "before_sha256": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b",
+      "before_words": null,
+      "category": "qualification",
+      "change": "modified",
+      "key": "assessment:starter-cabolabs-ehrserver-lhr:assessor",
+      "record": "assessment:starter-cabolabs-ehrserver-lhr",
+      "requires_review": true
+    },
+    {
+      "after": "none",
+      "after_sha256": "140bedbf9c3f6d56a9846d2ba7088798683f4da0c248231336e6a05679e4fdfe",
+      "after_words": 1,
+      "before": "unknown",
+      "before_sha256": "b23a6a8439c0dde5515893e7c90c1e3233b8616e634470f20dc4928bcf3609bc",
+      "before_words": 1,
+      "category": "qualification",
+      "change": "modified",
+      "key": "assessment:starter-cabolabs-ehrserver-lhr:assessor_independence",
+      "record": "assessment:starter-cabolabs-ehrserver-lhr",
+      "requires_review": true
+    },
+    {
+      "after": "automated-test",
+      "after_sha256": "e4b6c7ae8e89eed28454af3f74349c733309f6647f6db811290a243a1178d5ba",
+      "after_words": 1,
+      "before": "unknown",
+      "before_sha256": "b23a6a8439c0dde5515893e7c90c1e3233b8616e634470f20dc4928bcf3609bc",
+      "before_words": 1,
+      "category": "qualification",
+      "change": "modified",
+      "key": "assessment:starter-cabolabs-ehrserver-lhr:evidence_type",
+      "record": "assessment:starter-cabolabs-ehrserver-lhr",
+      "requires_review": true
+    },
+    {
+      "after": "Local automated API test only; no independent assessor or external reproduction.",
+      "after_sha256": "e17087dba52ea164062111704abf90b946829dbcd1520b5d9ab5934db0c2344c",
+      "after_words": 11,
+      "before": "No environment, assessor or acceptance date has been agreed.",
+      "before_sha256": "ad36b2a7e6bb3230bc9c4cbc7287ae3bf39a7c7dd1cec2fa377eb6f2e178f460",
+      "before_words": 9,
+      "category": "qualification",
+      "change": "modified",
+      "key": "assessment:starter-cabolabs-ehrserver-lhr:limitations[0]",
+      "record": "assessment:starter-cabolabs-ehrserver-lhr",
+      "requires_review": true
+    },
+    {
+      "after": "Scoped to OCC-LHR-R001 and one synthetic composition on CaboLabs EHRServer 2.3 at source commit ca4088c6; not clinical safety, security, accessibility, production readiness or prod",
+      "after_sha256": "263dc5e22f8c216f470eeb323875480749ff7543326a0daf115f45cfc94d00b2",
+      "after_words": 26,
+      "before": "The shared kit is specified but no OCC run against CaboLabs EHRServer has been executed; no conformance claim is made.",
+      "before_sha256": "d26f653b83347cb59f33c452b2f3846c82fe14641a0b0fe2d5bdf481c47325aa",
+      "before_words": 20,
+      "category": "qualification",
+      "change": "modified",
+      "key": "assessment:starter-cabolabs-ehrserver-lhr:limitations[1]",
+      "record": "assessment:starter-cabolabs-ehrserver-lhr",
+      "requires_review": true
+    },
+    {
+      "after": "partial",
+      "after_sha256": "9834a14ab9bcaa0f6a8da71073617eac8f004e596a3fa11d807b84631b825d9d",
+      "after_words": 1,
+      "before": "not-tested",
+      "before_sha256": "1077ebc6966f4fbbff617db3a77215db2a896dfdb0a75a22704802c7caa0786c",
+      "before_words": 1,
+      "category": "qualification",
+      "change": "modified",
+      "key": "assessment:starter-cabolabs-ehrserver-lhr:result",
+      "record": "assessment:starter-cabolabs-ehrserver-lhr",
+      "requires_review": true
+    },
+    {
+      "after": "2026-12-21",
+      "after_sha256": "cee6bc9e5aa64c5bf259e238f0a9805e3fdef5f21e15f1b884bea3a75f8d29bd",
+      "after_words": 1,
+      "before": "null",
+      "before_sha256": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b",
+      "before_words": null,
+      "category": "qualification",
+      "change": "modified",
+      "key": "assessment:starter-ehrbase-lhr:assessment_date",
+      "record": "assessment:starter-ehrbase-lhr",
+      "requires_review": true
+    },
+    {
+      "after": "api-test",
+      "after_sha256": "7f1fd85101d68072e207467a822f0752a5c39a9347a8cc66da8437addaa1d6a3",
+      "after_words": 1,
+      "before": "proposed-test",
+      "before_sha256": "e843849e3b29b9a64b87b3cc3b9ea25fee289e21c1e113ab20b5bb233a6a8010",
+      "before_words": 1,
+      "category": "qualification",
+      "change": "modified",
+      "key": "assessment:starter-ehrbase-lhr:assessment_type",
+      "record": "assessment:starter-ehrbase-lhr",
+      "requires_review": true
+    },
+    {
+      "after": "OCC LHR assessment kit (automated local run)",
+      "after_sha256": "8ddb38d44abc51970692813c48994ea943169d3d060a33fae43f59aaf5e8ba37",
+      "after_words": 7,
+      "before": "null",
+      "before_sha256": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b",
+      "before_words": null,
+      "category": "qualification",
+      "change": "modified",
+      "key": "assessment:starter-ehrbase-lhr:assessor",
+      "record": "assessment:starter-ehrbase-lhr",
+      "requires_review": true
+    },
+    {
+      "after": "none",
+      "after_sha256": "140bedbf9c3f6d56a9846d2ba7088798683f4da0c248231336e6a05679e4fdfe",
+      "after_words": 1,
+      "before": "unknown",
+      "before_sha256": "b23a6a8439c0dde5515893e7c90c1e3233b8616e634470f20dc4928bcf3609bc",
+      "before_words": 1,
+      "category": "qualification",
+      "change": "modified",
+      "key": "assessment:starter-ehrbase-lhr:assessor_independence",
+      "record": "assessment:starter-ehrbase-lhr",
+      "requires_review": true
+    },
+    {
+      "after": "automated-test",
+      "after_sha256": "e4b6c7ae8e89eed28454af3f74349c733309f6647f6db811290a243a1178d5ba",
+      "after_words": 1,
+      "before": "unknown",
+      "before_sha256": "b23a6a8439c0dde5515893e7c90c1e3233b8616e634470f20dc4928bcf3609bc",
+      "before_words": 1,
+      "category": "qualification",
+      "change": "modified",
+      "key": "assessment:starter-ehrbase-lhr:evidence_type",
+      "record": "assessment:starter-ehrbase-lhr",
+      "requires_review": true
+    },
+    {
+      "after": "Local automated API test only; no independent assessor or external reproduction.",
+      "after_sha256": "e17087dba52ea164062111704abf90b946829dbcd1520b5d9ab5934db0c2344c",
+      "after_words": 11,
+      "before": "No environment, assessor or acceptance date has been agreed.",
+      "before_sha256": "ad36b2a7e6bb3230bc9c4cbc7287ae3bf39a7c7dd1cec2fa377eb6f2e178f460",
+      "before_words": 9,
+      "category": "qualification",
+      "change": "modified",
+      "key": "assessment:starter-ehrbase-lhr:limitations[0]",
+      "record": "assessment:starter-ehrbase-lhr",
+      "requires_review": true
+    },
+    {
+      "after": "Scoped to OCC-LHR-R001 and one synthetic composition on EHRbase 2.39.0; not clinical safety, security, accessibility, production readiness or product-wide conformance.",
+      "after_sha256": "839becf43e38c42334bffaf8207d8468eec44d02ebeaed677881e18a2b52def2",
+      "after_words": 22,
+      "before": "The shared kit is specified but no OCC run against EHRbase has been executed; no conformance claim is made.",
+      "before_sha256": "ef0185f8b53f41d0c316671269406fab9a42127464287a9717b15f42fdffe931",
+      "before_words": 19,
+      "category": "qualification",
+      "change": "modified",
+      "key": "assessment:starter-ehrbase-lhr:limitations[1]",
+      "record": "assessment:starter-ehrbase-lhr",
+      "requires_review": true
+    },
+    {
+      "after": "pass",
+      "after_sha256": "d74ff0ee8da3b9806b18c877dbf29bbde50b5bd8e4dad7a3a725000feb82e8f1",
+      "after_words": 1,
+      "before": "not-tested",
+      "before_sha256": "1077ebc6966f4fbbff617db3a77215db2a896dfdb0a75a22704802c7caa0786c",
+      "before_words": 1,
+      "category": "qualification",
+      "change": "modified",
+      "key": "assessment:starter-ehrbase-lhr:result",
+      "record": "assessment:starter-ehrbase-lhr",
+      "requires_review": true
+    },
+    {
+      "after": {
+        "acceptance_criteria": [
+          "The stored composition can be read back with the same content.",
+          "Version and provenance are present and retrievable.",
+          "A correction creates a new version while the prior version remains retrievable."
+        ],
+        "assessment_date": "2026-12-21",
+        "assessment_type": "api-test",
+        "assessor": "OCC LHR assessment kit (automated local run)",
+        "assessor_independence": "none",
+        "evidence_type": "automated-test",
+        "limitations": [
+          "Local automated API test only; no independent assessor or external reproduction.",
+          "Scoped to OCC-LHR-R001 and one synthetic composition on CaboLabs EHRServer 2.3 at source commit ca4088c6; not clinical safety, security, accessibility, production readiness or product-wide conformance.",
+          "The correction was accepted as version 2 and both versions exist in version storage, but GET /rest/v1/compositions/{composition_uid} returned version 1 (systolic 118) afterwards. The list endpoint said lastVersion true with parent version 2 and contributions listed both UIDs. The corrected content (systolic 120) was not returned by the documented single-composition endpoint.",
+          "The CaboLabs adapter used the same synthetic content and an OPT with one added xmlns:xs declaration required by its XSD validator; no model or value changed."
+        ],
+        "requirement_ids": [
+          "OCC-LHR-R001"
+        ],
+        "result": "partial",
+        "source_report_url": null,
+        "specification": {
+          "name": "openEHR Reference Model",
+          "url": "https://specifications.openehr.org/releases/RM/latest/",
+          "version": "1.1.0"
+        },
+        "specifier": null
+      },
+      "before": {
+        "acceptance_criteria": [
+          "The stored composition can be read back with the same content.",
+          "Version and provenance are present and retrievable.",
+          "A correction creates a new version while the prior version remains retrievable."
+        ],
+        "assessment_date": null,
+        "assessment_type": "proposed-test",
+        "assessor": null,
+        "assessor_independence": "unknown",
+        "evidence_type": "unknown",
+        "limitations": [
+          "No environment, assessor or acceptance date has been agreed.",
+          "The shared kit is specified but no OCC run against CaboLabs EHRServer has been executed; no conformance claim is made."
+        ],
+        "requirement_ids": [
+          "OCC-LHR-R001"
+        ],
+        "result": "not-tested",
+        "source_report_url": null,
+        "specification": {
+          "name": "openEHR Reference Model",
+          "url": "https://specifications.openehr.org/releases/RM/latest/",
+          "version": "1.1.0"
+        },
+        "specifier": null
+      },
+      "category": "assessment-result",
+      "change": "modified",
+      "key": "starter-cabolabs-ehrserver-lhr",
+      "requires_review": true
+    },
+    {
+      "after": {
+        "acceptance_criteria": [
+          "The stored composition can be read back with the same content.",
+          "Version and provenance are present and retrievable.",
+          "A correction creates a new version while the prior version remains retrievable."
+        ],
+        "assessment_date": "2026-12-21",
+        "assessment_type": "api-test",
+        "assessor": "OCC LHR assessment kit (automated local run)",
+        "assessor_independence": "none",
+        "evidence_type": "automated-test",
+        "limitations": [
+          "Local automated API test only; no independent assessor or external reproduction.",
+          "Scoped to OCC-LHR-R001 and one synthetic composition on EHRbase 2.39.0; not clinical safety, security, accessibility, production readiness or product-wide conformance.",
+          "The run used a disposable local stack; the report records fixture and environment digests. This is a test result, not reviewer acceptance."
+        ],
+        "requirement_ids": [
+          "OCC-LHR-R001"
+        ],
+        "result": "pass",
+        "source_report_url": null,
+        "specification": {
+          "name": "openEHR Reference Model",
+          "url": "https://specifications.openehr.org/releases/RM/latest/",
+          "version": "1.1.0"
+        },
+        "specifier": null
+      },
+      "before": {
+        "acceptance_criteria": [
+          "The stored composition can be read back with the same content.",
+          "Version and provenance are present and retrievable.",
+          "A correction creates a new version while the prior version remains retrievable."
+        ],
+        "assessment_date": null,
+        "assessment_type": "proposed-test",
+        "assessor": null,
+        "assessor_independence": "unknown",
+        "evidence_type": "unknown",
+        "limitations": [
+          "No environment, assessor or acceptance date has been agreed.",
+          "The shared kit is specified but no OCC run against EHRbase has been executed; no conformance claim is made."
+        ],
+        "requirement_ids": [
+          "OCC-LHR-R001"
+        ],
+        "result": "not-tested",
+        "source_report_url": null,
+        "specification": {
+          "name": "openEHR Reference Model",
+          "url": "https://specifications.openehr.org/releases/RM/latest/",
+          "version": "1.1.0"
+        },
+        "specifier": null
+      },
+      "category": "assessment-result",
+      "change": "modified",
+      "key": "starter-ehrbase-lhr",
+      "requires_review": true
+    },
+    {
+      "after": "Assessment status describes OCC’s work, not the quality of a project. Independent verification is still outstanding. Two local automated API-test results are recorded: EHRbase pass",
+      "after_sha256": "27fa8b4b511403295d6556ef12a0b3d6e8998209169e0ff6c8167897efa60fd8",
+      "after_words": 81,
+      "before": "Assessment status describes OCC’s work, not the quality of a project. No record has an accepted OCC assessment result yet. A missing assessment is work OCC has not done, not a find",
+      "before_sha256": "4b308a05350ae7473f45d68f2f764a67e7ca8085374fb8fd050ed919e786e92b",
+      "before_words": 49,
+      "category": "prose",
+      "change": "modified",
+      "key": "assurance.html#assessment-programme::p#2",
+      "kind": "p",
+      "requires_review": true,
+      "section": "assurance.html#assessment-programme"
+    },
+    {
+      "after": "First wave: CaboLabs EHRServer · EHRbase · HAPI FHIR · OpenCR · Snowstorm · X-Road. 6 assessment records exist: 1 pass, 1 partial, 4 not tested. The first executable method is the ",
+      "after_sha256": "118a4280a5fa31d759f466c1ff78f71c9cdbbd49e72dd8c7369e96543713c720",
+      "after_words": 80,
+      "before": "First wave: CaboLabs EHRServer · EHRbase · HAPI FHIR · OpenCR · Snowstorm · X-Road. 6 proposed assessment records exist; all are not tested. The first executable method is the OCC-",
+      "before_sha256": "c61afbce8212a5591bbe7e742ae70c10a636629ff27ea6ff39ec1d2705c6b426",
+      "before_words": 67,
+      "category": "prose",
+      "change": "modified",
+      "key": "assurance.html#assessment-programme::p#4",
+      "kind": "p",
+      "requires_review": true,
+      "section": "assurance.html#assessment-programme"
+    },
+    {
+      "after": "Veredictum is an independent openEHR testing instrument. Its reports are not official openEHR certification; assess tool version, test independence, scope and results. Two local au",
+      "after_sha256": "da0e4c4dde3ce3a4233071477fe559b114e6a2c99414e12ec4f57d262df792fa",
+      "after_words": 49,
+      "before": "Veredictum is an independent openEHR testing instrument. Its reports are not official openEHR certification; assess tool version, test independence, scope and results. No OCC asses",
+      "before_sha256": "75d31a83d87521746288f27135de93c3313784265c9f4063f25fc8dce2d1e608",
+      "before_words": 48,
+      "category": "prose",
+      "change": "modified",
+      "key": "assurance.html#a-requirement-should-lead-to-a-test::p#15",
+      "kind": "p",
+      "requires_review": true,
+      "section": "assurance.html#a-requirement-should-lead-to-a-test"
+    },
+    {
+      "after": "6 assessment records are shown here: 1 pass, 1 partial, 4 not tested. The pass and partial records are local automated API tests, not independent verification. They test one requir",
+      "after_sha256": "eb2b6c461e9e33cdffc6c2905e4b0fa42cf2c72e59f6ff671a39f3dd7e1019db",
+      "after_words": 65,
+      "before": "6 proposed tests make the evidence schema reviewable before anyone claims a result. They are schema-valid, marked not tested and name the missing environment, fixture and assessor.",
+      "before_sha256": "c7b1881f9b2c9e7ac13781c09a3f20922854065ecdb7559d372cc7070e3326ca",
+      "before_words": 63,
+      "category": "prose",
+      "change": "modified",
+      "key": "assurance.html#assessment-starter-pack::p#1",
+      "kind": "p",
+      "requires_review": true,
+      "section": "assurance.html#assessment-starter-pack"
+    },
+    {
+      "after": "API testresult: pass",
+      "after_sha256": "89a4632d1e6a66e99b3d7af0e1aabdbea932da0c975dde96a2066c5b801a44bc",
+      "after_words": 3,
+      "before": "proposed testnot tested",
+      "before_sha256": "a24e05fa4164463bb435ae8bb3f4196cf3828f33e25c04c29c37586a774007bf",
+      "before_words": 3,
+      "category": "prose",
+      "change": "modified",
+      "key": "assurance.html#assessment-starter-pack::p#2",
+      "kind": "p",
+      "requires_review": true,
+      "section": "assurance.html#assessment-starter-pack"
+    },
+    {
+      "after": "Method: Run the shared OCC-LHR-R001 synthetic composition kit against a clean repository: store a composition, read it back, verify version, provenance and audit information; then ",
+      "after_sha256": "0024ac6181f04186c63bde443a116a3ab5cde24c3e6fb60e19dde1e5d39709e3",
+      "after_words": 32,
+      "before": "Proposed method: Run the shared OCC-LHR-R001 synthetic composition kit against a clean repository: store a composition, read it back, verify version, provenance and audit informati",
+      "before_sha256": "bd800a36b73794f8ba05303f22b1b6cbfeea758cde1938e6c16abf2e0590f42d",
+      "before_words": 33,
+      "category": "prose",
+      "change": "modified",
+      "key": "assurance.html#assessment-starter-pack::p#6",
+      "kind": "p",
+      "requires_review": true,
+      "section": "assurance.html#assessment-starter-pack"
+    },
+    {
+      "after": "Assessment date: 2026-12-21 · Assessor: OCC LHR assessment kit (automated local run) · Assessor independence: none · Evidence type: automated-test",
+      "after_sha256": "29d39b60d465d179576fae7da94beef409bd8b097e2cf7130643d08b93891ff4",
+      "after_words": 17,
+      "before": "No result. No assessor, environment or acceptance date is assigned.",
+      "before_sha256": "5a141a4a581628d7d7471026cb8debd34ec9d2ce2e25f767c3f2e3b31fa55966",
+      "before_words": 10,
+      "category": "prose",
+      "change": "modified",
+      "key": "assurance.html#assessment-starter-pack::p#11",
+      "kind": "p",
+      "requires_review": true,
+      "section": "assurance.html#assessment-starter-pack"
+    },
+    {
+      "after": "Local automated API test only; no independent assessor or external reproduction.",
+      "after_sha256": "e17087dba52ea164062111704abf90b946829dbcd1520b5d9ab5934db0c2344c",
+      "after_words": 11,
+      "before": "No environment, assessor or acceptance date has been agreed.",
+      "before_sha256": "ad36b2a7e6bb3230bc9c4cbc7287ae3bf39a7c7dd1cec2fa377eb6f2e178f460",
+      "before_words": 9,
+      "category": "prose",
+      "change": "modified",
+      "key": "assurance.html#assessment-starter-pack::li#13",
+      "kind": "li",
+      "requires_review": true,
+      "section": "assurance.html#assessment-starter-pack"
+    },
+    {
+      "after": "Scoped to OCC-LHR-R001 and one synthetic composition on EHRbase 2.39.0; not clinical safety, security, accessibility, production readiness or product-wide conformance.",
+      "after_sha256": "839becf43e38c42334bffaf8207d8468eec44d02ebeaed677881e18a2b52def2",
+      "after_words": 22,
+      "before": "The shared kit is specified but no OCC run against EHRbase has been executed; no conformance claim is made.",
+      "before_sha256": "ef0185f8b53f41d0c316671269406fab9a42127464287a9717b15f42fdffe931",
+      "before_words": 19,
+      "category": "prose",
+      "change": "modified",
+      "key": "assurance.html#assessment-starter-pack::li#14",
+      "kind": "li",
+      "requires_review": true,
+      "section": "assurance.html#assessment-starter-pack"
+    },
+    {
+      "after": "API testresult: partial",
+      "after_sha256": "40db153993fa6e330aa5b83a87a4ff5b4987aec1a0737fde3aa7c22f4b652fe7",
+      "after_words": 3,
+      "before": "proposed testnot tested",
+      "before_sha256": "a24e05fa4164463bb435ae8bb3f4196cf3828f33e25c04c29c37586a774007bf",
+      "before_words": 3,
+      "category": "prose",
+      "change": "modified",
+      "key": "assurance.html#assessment-starter-pack::p#16",
+      "kind": "p",
+      "requires_review": true,
+      "section": "assurance.html#assessment-starter-pack"
+    },
+    {
+      "after": "Method: Run the shared OCC-LHR-R001 synthetic composition kit against a clean repository: store a composition, read it back, verify version, provenance and audit information; then ",
+      "after_sha256": "0024ac6181f04186c63bde443a116a3ab5cde24c3e6fb60e19dde1e5d39709e3",
+      "after_words": 32,
+      "before": "Proposed method: Run the shared OCC-LHR-R001 synthetic composition kit against a clean repository: store a composition, read it back, verify version, provenance and audit informati",
+      "before_sha256": "bd800a36b73794f8ba05303f22b1b6cbfeea758cde1938e6c16abf2e0590f42d",
+      "before_words": 33,
+      "category": "prose",
+      "change": "modified",
+      "key": "assurance.html#assessment-starter-pack::p#20",
+      "kind": "p",
+      "requires_review": true,
+      "section": "assurance.html#assessment-starter-pack"
+    },
+    {
+      "after": "Assessment date: 2026-12-21 · Assessor: OCC LHR assessment kit (automated local run) · Assessor independence: none · Evidence type: automated-test",
+      "after_sha256": "29d39b60d465d179576fae7da94beef409bd8b097e2cf7130643d08b93891ff4",
+      "after_words": 17,
+      "before": "No result. No assessor, environment or acceptance date is assigned.",
+      "before_sha256": "5a141a4a581628d7d7471026cb8debd34ec9d2ce2e25f767c3f2e3b31fa55966",
+      "before_words": 10,
+      "category": "prose",
+      "change": "modified",
+      "key": "assurance.html#assessment-starter-pack::p#25",
+      "kind": "p",
+      "requires_review": true,
+      "section": "assurance.html#assessment-starter-pack"
+    },
+    {
+      "after": "Local automated API test only; no independent assessor or external reproduction.",
+      "after_sha256": "e17087dba52ea164062111704abf90b946829dbcd1520b5d9ab5934db0c2344c",
+      "after_words": 11,
+      "before": "No environment, assessor or acceptance date has been agreed.",
+      "before_sha256": "ad36b2a7e6bb3230bc9c4cbc7287ae3bf39a7c7dd1cec2fa377eb6f2e178f460",
+      "before_words": 9,
+      "category": "prose",
+      "change": "modified",
+      "key": "assurance.html#assessment-starter-pack::li#27",
+      "kind": "li",
+      "requires_review": true,
+      "section": "assurance.html#assessment-starter-pack"
+    },
+    {
+      "after": "Scoped to OCC-LHR-R001 and one synthetic composition on CaboLabs EHRServer 2.3 at source commit ca4088c6; not clinical safety, security, accessibility, production readiness or prod",
+      "after_sha256": "263dc5e22f8c216f470eeb323875480749ff7543326a0daf115f45cfc94d00b2",
+      "after_words": 26,
+      "before": "The shared kit is specified but no OCC run against CaboLabs EHRServer has been executed; no conformance claim is made.",
+      "before_sha256": "d26f653b83347cb59f33c452b2f3846c82fe14641a0b0fe2d5bdf481c47325aa",
+      "before_words": 20,
+      "category": "prose",
+      "change": "modified",
+      "key": "assurance.html#assessment-starter-pack::li#28",
+      "kind": "li",
+      "requires_review": true,
+      "section": "assurance.html#assessment-starter-pack"
+    },
+    {
+      "after": "6 assessment records exist: 1 pass, 1 partial, 4 not tested. The recorded pass and partial results are local automated API tests, not independent verification or product-wide confo",
+      "after_sha256": "c4e2131680d07a8889b14fb5cf08ea9193308851a0014a23c78df02f21c6ca42",
+      "after_words": 28,
+      "before": "6 assessment records exist. All are proposed test plans with result not tested; no OCC assessment result has been accepted and no conformance claim is made. One local automated LHR",
+      "before_sha256": "61dab53c6c075744b3b1ff00c4d666f40f26d49ac0a1ac74695fe12402a90d46",
+      "before_words": 38,
+      "category": "prose",
+      "change": "modified",
+      "key": "assurance.html#evidence-strength::p#3",
+      "kind": "p",
+      "requires_review": true,
+      "section": "assurance.html#evidence-strength"
+    },
+    {
+      "after": "No assessment recorded is not a negative finding. It means OCC has not done that work yet. Each record shows its assessment route, any recorded result and its limits. Read how OCC ",
+      "after_sha256": "9f553c8d0701f13e1d1e080a42e62add153e2cc64896b2ba6b8a3dbf8dd818ee",
+      "after_words": 37,
+      "before": "No assessment recorded is not a negative finding. It means OCC has not done that work yet. Each record shows its assessment route and any proposed test. Read how OCC routes every r",
+      "before_sha256": "41608cb39cee1d57a4996e683212dde6b68d589c8a40ccefe0b53d027dfe1e7f",
+      "before_words": 35,
+      "category": "prose",
+      "change": "modified",
+      "key": "software.html#open-software-catalogue::p#3",
+      "kind": "p",
+      "requires_review": true,
+      "section": "software.html#open-software-catalogue"
+    },
+    {
+      "after": "OCC assessment record: OCC-LHR-R001 — partial.",
+      "after_sha256": "95ea276beee9cfea4c8a4d22ea710acea8f7ccee1c344ba01e3d6a846e81da5d",
+      "after_words": 5,
+      "before": "OCC assessment record: OCC-LHR-R001 — not tested.",
+      "before_sha256": "60bdc26bc7d74832a7b1f251746fe43e47647bf393e144b016d3734214653437",
+      "before_words": 6,
+      "category": "prose",
+      "change": "modified",
+      "key": "software.html#open-software-catalogue::li#432",
+      "kind": "li",
+      "requires_review": true,
+      "section": "software.html#open-software-catalogue"
+    },
+    {
+      "after": "OCC assessment record: OCC-LHR-R001 — pass.",
+      "after_sha256": "62fc63601a9f682d994d94043cad5a0bd467b889918f339b8282802a5d562909",
+      "after_words": 5,
+      "before": "OCC assessment record: OCC-LHR-R001 — not tested.",
+      "before_sha256": "60bdc26bc7d74832a7b1f251746fe43e47647bf393e144b016d3734214653437",
+      "before_words": 6,
+      "category": "prose",
+      "change": "modified",
+      "key": "software.html#open-software-catalogue::li#882",
+      "kind": "li",
+      "requires_review": true,
+      "section": "software.html#open-software-catalogue"
+    },
+    {
+      "after": "OCC assessment is tracked separately from these catalogue labels. Independent verification is still outstanding; two local automated API-test results are recorded and say what they",
+      "after_sha256": "0628f906d931da6430202b877c0bd8cedc893dcc45294afe483203e15fd96a96",
+      "after_words": 51,
+      "before": "OCC assessment is tracked separately from these catalogue labels. No OCC assessment result has been accepted yet. Every record shows its assessment route and any proposed test; rea",
+      "before_sha256": "ba87c9141995523b9918c5c209e54106abae65114870629724998fae106eb220",
+      "before_words": 46,
+      "category": "prose",
+      "change": "modified",
+      "key": "software.html#how-records-are-classified::p#7",
+      "kind": "p",
+      "requires_review": true,
+      "section": "software.html#how-records-are-classified"
+    },
+    {
+      "after": "Proposed assessments involving a mapped requirement: starter-ehrbase-lhr (pass) · starter-cabolabs-ehrserver-lhr (partial)",
+      "after_sha256": "a9edacbc01570491fe0dbbe71ed849c4a15a97de32b97ccef84b79b0a3bad2c2",
+      "after_words": 10,
+      "before": "Proposed assessments involving a mapped requirement: starter-ehrbase-lhr (not tested) · starter-cabolabs-ehrserver-lhr (not tested)",
+      "before_sha256": "6ac4578c3510d2d13991aab9a057ee4e6c6e4b992e6b352367bcdc80c1731aac",
+      "before_words": 12,
+      "category": "prose",
+      "change": "modified",
+      "key": "who-dpi-h.html#components::p#73",
+      "kind": "p",
+      "requires_review": true,
+      "section": "who-dpi-h.html#components"
+    },
+    {
+      "after_sha256": "15de23fec65acdb526500df0d63c8ed9bb9d03e9d58ce9e6ea927c807e674b28",
+      "before_sha256": "29a1ca11c731471dee2bce018cb564ba7baa231666a9d223d31d3985c229edc6",
+      "category": "linked-resource",
+      "change": "modified",
+      "key": "api/summary.json",
+      "requires_review": true
+    },
+    {
+      "after_sha256": "c72f907872c979d03e05c906960ddf12840a857e125146871663173fd7030d9b",
+      "before_sha256": "40af0778f406364b246ffbdc38e2c6bd1601c95ba249ab98fa1b982adac1334f",
+      "category": "linked-resource",
+      "change": "modified",
+      "key": "data/assessments.json",
+      "requires_review": true
+    },
+    {
+      "after_sha256": "c989bcdc07c3a97e4a6a602a58bc579594e6fbe7f6cec731fd3416c6b9bde33d",
+      "before_sha256": "5e7cafb9c018c5ddda4d3f1dc2f1e65a2de03e8d92716a450793b3f5811b5002",
+      "category": "linked-resource",
+      "change": "modified",
+      "key": "data/catalogue.json",
+      "requires_review": true
+    },
+    {
+      "after_sha256": "9d466fbe0efc3c9fd9beb807076aa39c2c4de66eda449558908ecbceaa68cd93",
+      "before_sha256": "00430ed0924c7e79f00b311a8ba18c7fd0336d720122020ce1399d3ab1162d63",
+      "category": "linked-resource",
+      "change": "modified",
+      "key": "docs/assurance/assessment-programme.md",
+      "requires_review": true
+    },
+    {
+      "after_sha256": "94fe75d277c95b5b7706745af3f3a12a47421ee228635e5f54e7667510a25c6f",
+      "before_sha256": "d585af06a050416abf2eba6a297524181eee5d00b80325224e1cf6a922209df2",
+      "category": "linked-resource",
+      "change": "modified",
+      "key": "docs/assurance/occ-lhr-r001-test-kit.md",
+      "requires_review": true
+    },
+    {
+      "after_sha256": "e9713b767ba421693ee201cec01fc5fcc9cd5339c3c0635fcfd0150450706955",
+      "before_sha256": "c218c292b8dff01be463fcb9c3dbcc1a4158f7b6aa2f68f1a895569a3111a966",
+      "category": "linked-resource",
+      "change": "modified",
+      "key": "pagefind/pagefind-entry.json",
+      "requires_review": true
+    },
+    {
+      "after_sha256": "f35621b6dab3157cbcad083c72d69937afe2c7476d5868d790c697331b6305cb",
+      "before_sha256": "cd4d04725dd34752308dbd1b0af8185c73741c70c8804a4835ade43d4f6b61ac",
+      "category": "public-json-hash",
+      "change": "modified",
+      "key": "api/knowledge.json",
+      "requires_review": true
+    },
+    {
+      "after_sha256": "15de23fec65acdb526500df0d63c8ed9bb9d03e9d58ce9e6ea927c807e674b28",
+      "before_sha256": "29a1ca11c731471dee2bce018cb564ba7baa231666a9d223d31d3985c229edc6",
+      "category": "public-json-hash",
+      "change": "modified",
+      "key": "api/summary.json",
+      "requires_review": true
+    },
+    {
+      "after_sha256": "c72f907872c979d03e05c906960ddf12840a857e125146871663173fd7030d9b",
+      "before_sha256": "40af0778f406364b246ffbdc38e2c6bd1601c95ba249ab98fa1b982adac1334f",
+      "category": "public-json-hash",
+      "change": "modified",
+      "key": "data/assessments.json",
+      "requires_review": true
+    },
+    {
+      "after_sha256": "c989bcdc07c3a97e4a6a602a58bc579594e6fbe7f6cec731fd3416c6b9bde33d",
+      "before_sha256": "5e7cafb9c018c5ddda4d3f1dc2f1e65a2de03e8d92716a450793b3f5811b5002",
+      "category": "public-json-hash",
+      "change": "modified",
+      "key": "data/catalogue.json",
+      "requires_review": true
+    },
+    {
+      "before": "glossary.html#lhr",
+      "category": "page-link",
+      "change": "removed",
+      "key": "assurance.html::a-requirement-should-lead-to-a-test::1: LHR -> glossary.html#lhr",
+      "requires_review": true
+    },
+    {
+      "before": "demo/lhr-assessment/evidence/ehrbase-run.json",
+      "category": "page-link",
+      "change": "removed",
+      "key": "assurance.html::assessment-programme::1: read the automated run -> demo/lhr-assessment/evidence/ehrbase-run.json",
+      "requires_review": true
+    },
+    {
+      "before": "demo/lhr-assessment/evidence/ehrbase-run.json",
+      "category": "page-link",
+      "change": "removed",
+      "key": "assurance.html::assessment-starter-pack::1: Read the first local automated LHR run -> demo/lhr-assessment/evidence/ehrbase-run.json",
+      "requires_review": true
+    }
+  ],
+  "schema_version": "2.0",
+  "summary": {
+    "added": 50,
+    "by_category": {
+      "assessment-result": {
+        "modified": 2
+      },
+      "fragment-reference": {
+        "added": 1
+      },
+      "linked-json": {
+        "added": 3
+      },
+      "linked-resource": {
+        "added": 7,
+        "modified": 6
+      },
+      "page-link": {
+        "added": 14,
+        "removed": 3
+      },
+      "prose": {
+        "added": 12,
+        "modified": 20
+      },
+      "public-json-hash": {
+        "modified": 4
+      },
+      "qualification": {
+        "added": 3,
+        "modified": 16
+      },
+      "structured-field": {
+        "added": 10,
+        "modified": 18,
+        "removed": 2
+      }
+    },
+    "modified": 66,
+    "relocated": 0,
+    "removed": 5,
+    "requires_review": 71
+  }
+}

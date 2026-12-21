@@ -2,19 +2,19 @@
   "schema_version": "1.2",
   "phase": "1C-navigation",
   "status": "pending-fresh-maintainer-review",
-  "baseline_id": "occ-preservation-2026-12-21-assessment-programme",
-  "baseline_observation_sha256": "2dc87a716c9ffb1cd3ae1d6895c4b4d9c9b41c9494d6869b49ba5b10a66b725a",
-  "observation_sha256": "ab1afdbbbf6e31b34298db52b4409afb3d7ccee4fee2c912fc9d4597110d1776",
-  "comparison_sha256": "237b6df580b449e2728c92b1b5849135e6144a0c482dff5b2bbca75b0c1e9e15",
+  "baseline_id": "occ-preservation-2026-12-21-cabolabs-lhr-results",
+  "baseline_observation_sha256": "a9207a964c09c0b761eb836658a7a6c190a7cab6056cdb84920661412d942201",
+  "observation_sha256": "6bf3009ad50ebc4c5aca00e786d9bcfdbfbfc76955d58574131aa78f01c6114a",
+  "comparison_sha256": "9650cb075856b806fb35758d31e70dbf181e42c48ba4f9abc19f8e7ab33f7f16",
   "comparison_summary": {
     "added": 157,
-    "modified": 1,
+    "modified": 2,
     "removed": 0,
     "relocated": 0,
-    "requires_review": 1
+    "requires_review": 2
   },
-  "comparison_snapshot": "preservation-comparisons/phase-1c-navigation-post-main-merge-2026-12-21.json",
-  "observation_snapshot": "preservation-comparisons/phase-1c-navigation-post-main-merge-2026-12-21.observation.json",
+  "comparison_snapshot": "preservation-comparisons/phase-1c-navigation-cabolabs-review-2026-12-21.json",
+  "observation_snapshot": "preservation-comparisons/phase-1c-navigation-cabolabs-review-2026-12-21.observation.json",
   "supersedes": {
     "observation_sha256": "b4320cf458f28dd70897ef4c4ece0e7b34b1426b5dece19f31b52d6c796868b2",
     "comparison_sha256": "9ebd3a4c28085773ef9734c5cd8163ab6c1fe95d1725bbcd0b0c9f84bf7bf28b",
@@ -56,7 +56,7 @@
     "status": "superseded-after-ci-text-metric-check",
     "reason": "GitHub Actions Linux font metrics produced 19px document overflow at 320px with combined text spacing and 200% root text; fixed by making text wrapping inherit from body."
   },
-  "merged_main_commit": "1a04c2e7814b6837b4de7b0b2a0d5adb2a79c8a4",
+  "merged_main_commit": "7bb3570b33805c1c31561c9c83656f5c876e5f68",
   "prior_approval": {
     "review_decision_id": "phase-1c-navigation-refined-final-2026-12-21",
     "approved_by": "Mike Gifford",
@@ -68,5 +68,11 @@
     "historical_record": "review-state-0f04-approved.json",
     "status": "historical-only; bound to the pre-merge baseline and does not cover the post-merge comparison"
   },
-  "approval_scope_note": "Prior maintainer approval is for the pre-merge baseline and digest only. The post-merge comparison awaits a fresh digest-bound decision. No baseline was promoted by this work."
+  "approval_scope_note": "Prior maintainer approval is for the pre-merge baseline and digest only. The post-merge comparison awaits a fresh digest-bound decision. No baseline was promoted by this work.",
+  "prior_post_merge_attempt": {
+    "baseline_id": "occ-preservation-2026-12-21-assessment-programme",
+    "observation_sha256": "ab1afdbbbf6e31b34298db52b4409afb3d7ccee4fee2c912fc9d4597110d1776",
+    "comparison_sha256": "237b6df580b449e2728c92b1b5849135e6144a0c482dff5b2bbca75b0c1e9e15",
+    "status": "superseded-when-main-advanced-to-cabolabs-baseline"
+  }
 }

@@ -3,8 +3,9 @@
 Status: **working roadmap updated for the Phase 1C post-merge review**, 2026-12-21.
 Nothing below is authorised by being listed. Phase 1A and 1B were implemented
 and published through PR #168; their preservation close-out and baseline
-promotion are approved. Main's 2026-12-21 assessment-programme review promoted
-`occ-preservation-2026-12-21-assessment-programme`. The Phase 1C navigation has
+promotion are approved. Main's 2026-12-21 assessment-programme and CaboLabs LHR
+results reviews promoted `occ-preservation-2026-12-21-assessment-programme` and
+`occ-preservation-2026-12-21-cabolabs-lhr-results`. The Phase 1C navigation has
 an updated comparison after merging that main; it awaits a fresh maintainer
 decision and is not merged.
 
