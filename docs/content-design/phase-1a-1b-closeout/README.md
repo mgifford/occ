@@ -155,8 +155,11 @@ manual test was run.
   vendor lock-in" remains the recorded miss.
 
 The approval is a named maintainer decision, not an inference from a test pass.
-The full CI suite is rerun on the approval record; the expected gate is now
-cleared.
+At approval commit `b2d9b99c`, both GitHub Actions test jobs pass all 259
+evidence tests and then execute the previously skipped MCP Worker,
+discovery-card, parity, knowledge search, software discovery, evaluation,
+transition-planner and shim steps. Accessibility, preview deployment and
+AccessLint also pass. No CI step remains skipped after the decision.
 
 ## 5. Recorded approval and baseline history
 

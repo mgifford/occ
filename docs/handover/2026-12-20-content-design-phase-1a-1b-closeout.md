@@ -89,10 +89,12 @@ the other.
 | `tests/phase1_closeout_test.mjs` | Before failed all four contexts; after passed desktop/mobile light, desktop dark and mobile forced-colours. |
 | Search evaluation | 11/12 expected top-eight results; "Avoid vendor lock-in" remains the recorded miss. |
 
-The approving decision cleared the evidence gate. The complete CI suite is
-rerun on the approval record; the MCP/search/planner steps that were previously
-skipped in CI are expected to execute and their local equivalents already
-passed.
+The approving decision cleared the evidence gate. At approval commit `b2d9b99c`
+both GitHub Actions test jobs pass all 259 evidence tests and then execute the
+previously skipped MCP Worker, discovery-card, parity, knowledge search,
+software discovery, evaluation, transition-planner and shim steps.
+Accessibility, preview deployment and AccessLint also pass. No CI step remains
+skipped after the decision.
 No physical mobile, manual screen-reader, zoom or forced-colours test was run.
 The 320 px primary action still ends at 973 px; navigation remains 15 items and
 379 px tall on mobile.
