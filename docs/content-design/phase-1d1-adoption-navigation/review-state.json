@@ -61,5 +61,14 @@
     "status": "superseded by merge of main 2c2c29af and refreshed Snowstorm/X-Road baseline comparison"
   },
   "merge_commit": "65430ae99d840f2aa3d280a366d13e7475895bd2",
-  "merged_main_commit_full": "2c2c29af5492d7f911aaa1d3cd9fe84b6aefc8cd"
+  "merged_main_commit_full": "2c2c29af5492d7f911aaa1d3cd9fe84b6aefc8cd",
+  "ci_at_review_head": {
+    "head": "63fa7943a37de53fe3e026bc8137092029d8a51b",
+    "accessibility_tests": "pass (includes 105-check page-navigation suite)",
+    "deploy_worker": "pass",
+    "accesslint": "pass",
+    "pull_request_mcp_smoke_test": "failure only at expected pending-review preservation gate after 344 tests",
+    "push_mcp_smoke_test": "failure only at expected pending-review preservation gate after 344 tests",
+    "later_mcp_search_planner_steps": "skipped pending review decision"
+  }
 }
