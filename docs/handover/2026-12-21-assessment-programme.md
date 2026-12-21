@@ -1,8 +1,9 @@
 # Handover: neutral assessment states and the first LHR test kit
 
 Date: 2026-12-21. Status: in review on branch `assessment/evaluation-programme`, based on
-`origin/main` at `b917b278`. Work was done in the isolated worktree
-`/private/tmp/occ-assessment-programme`; the original checkout was left on its OpiCalc branch.
+`origin/main` at `b917b278`. PR: [#172](https://github.com/mgifford/occ/pull/172). Work was done in
+the isolated worktree `/private/tmp/occ-assessment-programme`; the original checkout was left on
+its OpiCalc branch.
 
 ## What changed
 
