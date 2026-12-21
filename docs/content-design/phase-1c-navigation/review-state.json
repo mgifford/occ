@@ -23,7 +23,7 @@
   },
   "review_decision_recorded": false,
   "baseline_promoted": false,
-  "candidate_commit": "d98031640c70eec415661a56da817a59bc7fb50a",
+  "candidate_commit": "b05d262effe819eca8c5c14e09a9f5407adc0a55",
   "candidate_commit_role": "Implementation and evidence commit before the docs-only commit that adds this field.",
   "implementation_files": [
     "tools/build.py",

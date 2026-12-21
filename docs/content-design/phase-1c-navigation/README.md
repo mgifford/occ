@@ -3,7 +3,7 @@
 Date: 2026-12-21. Status: **implemented for maintainer review; not approved for
 publication, merge or baseline promotion**. Starting main: `b917b278`.
 Draft PR: [#171](https://github.com/mgifford/occ/pull/171).
-Implementation commit: `d98031640c70eec415661a56da817a59bc7fb50a`.
+Implementation commit: `b05d262effe819eca8c5c14e09a9f5407adc0a55`.
 
 This is the refined review submission. It supersedes the initial draft state but
 does not supersede the approved baseline. Its additional work is limited to the

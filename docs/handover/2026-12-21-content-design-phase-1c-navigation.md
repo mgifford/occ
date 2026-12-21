@@ -61,7 +61,7 @@ primary action to `adoption.html#adoption-entry` remain.
 ## Candidate submitted for approval
 
 Implementation commit:
-`d98031640c70eec415661a56da817a59bc7fb50a` (before the documentation-only
+`b05d262effe819eca8c5c14e09a9f5407adc0a55` (before the documentation-only
 update that records this section). Its implementation and test files are:
 `tools/build.py`, `tools/check.py`, `assets/site.css`, `assets/navigation.js`,
 `.github/workflows/a11y.yml`, `tests/navigation_test.mjs`,
