@@ -3,12 +3,13 @@
 Date: 2026-12-21. Initial starting main:
 `9efa24a1e65a7fe66a2f4ef30241c2369b06859a` (PR #187); refreshed after
 merging main `2c2c29af` (PR #189).
-Status: **reviewed and approved for merge; not yet merged or published, no baseline
-promotion.**
+Status: **complete — reviewed, merged as `18543da7` in PR #188, and the reviewed
+observation promoted as the active baseline.**
 
 ## Preservation state
 
-- Current baseline: `occ-preservation-2026-12-21-snowstorm-xroad`
+- Approved review baseline: `occ-preservation-2026-12-21-snowstorm-xroad`
+- Promoted active baseline: `occ-preservation-2026-12-21-phase-1d1-adoption-navigation`
 - Baseline observation:
   `48726cdf58ab0e0ee45e0b9be4a9d1cbe0708811cfedf724bc6b3b5118edaa91`
 - Candidate observation:
@@ -25,10 +26,15 @@ promotion.**
   `c56e5b944ce8eb48efe09e47059ee4ccdbe0935fc910099c4a4d8039c4862a5c`) is
   retained for history but is not an approval candidate.
 - Decision record: **accepted** — `phase-1d1-adoption-navigation-snowstorm-final-2026-12-21`
-  in [`preservation-review-decisions.json`](../preservation-review-decisions.json),
+  archived at
+  [`preservation-comparisons/phase-1d1-adoption-navigation-2026-12-21.decisions.json`](../preservation-comparisons/phase-1d1-adoption-navigation-2026-12-21.decisions.json),
   explicitly approved by Mike Gifford on 2026-12-21 for this exact observation
-  and comparison. It accepts all seven review items.
-- Baseline promotion: **none**. This pilot does not call `--approve-baseline`.
+  and comparison. It accepted all seven review items. The active decision list
+  is empty after promotion.
+- Baseline promotion: **complete** after PR #188 merged as `18543da7`; see
+  [`baseline-approvals/2026-12-21-phase-1d1-adoption-navigation.json`](../baseline-approvals/2026-12-21-phase-1d1-adoption-navigation.json).
+  The promoted observation and comparison are empty. The previous Snowstorm/X-Road
+  baseline is archived under `preservation-baselines/`.
 
 ## Intentional changes
 
@@ -44,7 +50,7 @@ promotion.**
 | A-08 | Scoped `.page-contents` and `.related-guidance` CSS | `assets/site.css` appended block | Tokens, responsive 48rem two-column shortcut layout, 44 px summary target, native marker, focus styles inherited, forced-colours border rules | **1 linked-resource modification — reviewed and accepted** |
 | A-09 | Pagefind 1.4.0 rebuild | `tools/build_site_search.py`; `pagefind/pagefind-entry.json`; source manifest | HTML changed; 30 pages remain. Only `adoption.html` source hash changed. New-only title/summary/new labels, the field label, complete list and guidance asides use `data-pagefind-ignore`; the five reused shortcut labels remain indexable. 12-query eval: 11/12 both, one ordering shift (Adoption 5→7 for “Clinical data portability”) | **1 linked-resource modification — reviewed and accepted** |
 | A-10 | Test and workflow additions: `tests/page_navigation_test.mjs`, `tests/page_navigation_metrics.mjs`, `tests/page_navigation_screenshots.mjs`, `tests/page_navigation_walkthrough.mjs`, evidence tests, `a11y.yml` step | files in this PR | Reproducible automated browser, structural, layout, screenshot and task evidence; no production dependency | Review/test files only |
-| A-11 | Review evidence directory and handover/lesson | this directory; `docs/handover/2026-12-21-content-design-phase-1d1-adoption-navigation.md`; `docs/lessons/content-design-phase-1d1.md` | Durable review package and close-out; pilot only; approved for merge but not yet published | Documentation only |
+| A-11 | Review evidence directory and handover/lesson | this directory; `docs/handover/2026-12-21-content-design-phase-1d1-adoption-navigation.md`; `docs/lessons/content-design-phase-1d1.md` | Durable review package and close-out; pilot only; merged and baseline promoted | Documentation only |
 
 ## What explains the 7 "modified" entries
 
@@ -90,4 +96,5 @@ The labels remain visible to users and screen readers.
 - The page-head breadcrumb was reviewed and intentionally left unchanged. The
   shared helper and the rationale are recorded in
   [design-decisions.md](design-decisions.md#breadcrumb-review).
-- No baseline promotion and no later phase work.
+- The reviewed observation was promoted only after PR #188 merged as
+  `18543da7`; no later phase work was started.

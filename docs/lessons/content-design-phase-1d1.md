@@ -14,12 +14,12 @@ and [page-navigation test](../../tests/page_navigation_test.mjs).
    disclosure.** Two task shortcuts stay visible; the complete list is one
    native `<details>` with no custom `aria-expanded`, no menu role, no focus
    trap and no JavaScript. It works in the same shape without script.
-3. **`data-pagefind-ignore` should cover the new duplicate list, not the old
-   link text it replaces.** Ignoring the whole local navigation would also
-   remove previously indexed introductory shortcut labels. Apply the exclusion
-   to the 25-entry duplicate list (and new contextual asides), leave reused
-   shortcut text in the index, and compare the search evaluation before and
-   after.
+3. **`data-pagefind-ignore` should cover new navigation copy and the duplicate
+   list, not the old link text it replaces.** Ignoring the whole local
+   navigation would also remove previously indexed introductory shortcut
+   labels. Apply the exclusion to the new-only navigation chrome, the
+   25-entry duplicate list and the new contextual asides; leave reused shortcut
+   text in the index and compare the search evaluation before and after.
 4. **Treat a changed block kind as a preservation review item, not as lost
    content.** Moving five link labels from direct text inside a `<div>` to
    `<li>` changes the block kind the comparison collects; it does not change
@@ -37,3 +37,14 @@ and [page-navigation test](../../tests/page_navigation_test.mjs).
    decision and the future path, but leave it alone when the authorised scope
    is one Adoption pilot. Do not add sticky, floating or scroll-script
    navigation to solve a local discoverability problem.
+7. **An approval is bound to its exact baseline and observation.** While this
+   PR waited, main advanced through PR #189 and the active baseline changed
+   from OpenCR to Snowstorm/X-Road. The earlier comparison was retained as
+   superseded and the new observation was explicitly approved again. Do not
+   carry an acceptance across a changed baseline or observation.
+8. **After merge, verify the merged tree and make baseline promotion explicit.**
+   PR #188 merged as `18543da7`; the merged tree reproduced the approved
+   observation exactly. The separate post-merge close-out recorded the
+   baseline approval, archived the previous baseline and accepted decision,
+   cleared the active decision list and regenerated an empty comparison. A
+   merge alone did not promote the baseline.

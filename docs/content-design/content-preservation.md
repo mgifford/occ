@@ -4,7 +4,7 @@ Phase 0.1 separates three things that the original manifest combined:
 
 | Artifact | Role | Normal regeneration |
 | --- | --- | --- |
-| [`preservation-baseline.json`](preservation-baseline.json) | The active approved snapshot (`occ-preservation-2026-12-21-snowstorm-xroad`), which supersedes the earlier archived baselines. | **Never rewritten** by the inventory command. |
+| [`preservation-baseline.json`](preservation-baseline.json) | The active approved snapshot (`occ-preservation-2026-12-21-phase-1d1-adoption-navigation`), which supersedes the earlier archived baselines. | **Never rewritten** by the inventory command. |
 | [`preservation-observation.json`](preservation-observation.json) | The content observed in the current checkout. | Rewritten by `tools/content_inventory.py`. |
 | [`preservation-comparison.json`](preservation-comparison.json) and [`.md`](preservation-comparison.md) | Added, removed, modified and relocated content, with review flags. | Rewritten from baseline and observation. |
 
@@ -78,7 +78,10 @@ HAPI FHIR exchange, FerroEHR LHR and Phase 1C navigation baseline promotions, th
 Phase 1C navigation is merged and its reviewed comparison has been promoted.
 The new baseline includes 157 new navigation anchors (including two related-page
 descriptions) and one modified linked resource, `assets/site.css`; the regenerated
-comparison is empty. The counts below describe the coverage model and its Phase 0.1 scale; they are
+comparison is empty. After PR #188 merged as `18543da7`, the reviewed Phase 1D.1
+observation was promoted as `occ-preservation-2026-12-21-phase-1d1-adoption-navigation`;
+its 79 additions and seven modified review items are recorded below, and the
+regenerated comparison is empty. The counts below describe the coverage model and its Phase 0.1 scale; they are
 coverage signals, not quality scores. Current generated counts are in the
 inventory and observation files.
 
@@ -225,7 +228,12 @@ The active baseline is now `occ-preservation-2026-12-21-snowstorm-xroad`; the pr
 [`preservation-comparisons/snowstorm-xroad-2026-12-21.json`](preservation-comparisons/snowstorm-xroad-2026-12-21.json);
 the regenerated comparison is empty.
 
-### Phase 1D.1 Adoption page-navigation review — approved
+After PR #188 merged as `18543da7`, the Phase 1D.1 review promoted
+`occ-preservation-2026-12-21-phase-1d1-adoption-navigation`; the previous
+Snowstorm/X-Road baseline was archived and the regenerated comparison is
+empty.
+
+### Phase 1D.1 final review and promotion
 
 The Phase 1D.1 pilot was initially built on main `9efa24a1` against the then-active
 `occ-preservation-2026-12-21-opencr-registry` baseline. Main later advanced to
@@ -233,7 +241,7 @@ The Phase 1D.1 pilot was initially built on main `9efa24a1` against the then-act
 `occ-preservation-2026-12-21-snowstorm-xroad`. This branch merged that main and
 refreshed its review against the active snowstorm baseline
 (observation `48726cdf58ab0e0ee45e0b9be4a9d1cbe0708811cfedf724bc6b3b5118edaa91`).
-Its candidate observation is
+The promoted review observation is
 `dfd87b8fd28ec628d74905cc3fdb64e697274339ddb8edc001de2a5443f7c652`
 with comparison
 `4d2c77694c63e296c2fed4d5ec177512cc28635fd11c9d7ac057615848b167a9`:
@@ -241,16 +249,22 @@ with comparison
 are the five link-label blocks whose structural kind changed from `text` to
 `li`, the scoped `assets/site.css` change and the rebuilt
 `pagefind/pagefind-entry.json`. No anchor, record or ordinary page text was
-removed. The refreshed comparison is archived at
+removed. The approved comparison is archived at
 [`preservation-comparisons/phase-1d1-adoption-navigation-snowstorm-review-2026-12-21.json`](preservation-comparisons/phase-1d1-adoption-navigation-snowstorm-review-2026-12-21.json).
 The earlier OpenCR-baseline snapshot is retained as a superseded record, not an
 approval candidate.
 
 Mike Gifford explicitly approved this exact observation/comparison on
 2026-12-21. The accepted decision is
-`phase-1d1-adoption-navigation-snowstorm-final-2026-12-21` in
-[`preservation-review-decisions.json`](preservation-review-decisions.json).
-The baseline was not promoted and the pilot has not been merged or published.
+`phase-1d1-adoption-navigation-snowstorm-final-2026-12-21`, archived at
+[`preservation-comparisons/phase-1d1-adoption-navigation-2026-12-21.decisions.json`](preservation-comparisons/phase-1d1-adoption-navigation-2026-12-21.decisions.json).
+After PR #188 merged as `18543da7`, the approved observation was promoted
+through
+[`baseline-approvals/2026-12-21-phase-1d1-adoption-navigation.json`](baseline-approvals/2026-12-21-phase-1d1-adoption-navigation.json).
+The active baseline is now
+`occ-preservation-2026-12-21-phase-1d1-adoption-navigation`; the previous
+Snowstorm/X-Road baseline is archived, the active decision list is empty, and
+the regenerated comparison is empty.
 
 
 ## Review decisions and deliberate changes

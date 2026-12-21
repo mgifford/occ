@@ -1,10 +1,11 @@
 # Phase 1D.1: Adoption page navigation pilot
 
-Date: 2026-12-21. Status: **reviewed and approved for merge; not yet merged or
-published, and no preservation baseline has been promoted.** Starting main:
-`9efa24a1e65a7fe66a2f4ef30241c2369b06859a`.
+Date: 2026-12-21. Status: **complete — approved, merged as `18543da7` in PR
+[#188](https://github.com/mgifford/occ/pull/188), and baseline
+`occ-preservation-2026-12-21-phase-1d1-adoption-navigation` promoted.**
+Starting main: `9efa24a1e65a7fe66a2f4ef30241c2369b06859a`.
 Implementation branch: `content-design/phase-1d1-adoption-navigation`.
-Candidate commit: `8b84ec395cfa2d5c2458fa22d09989a84b0756cb`. Draft PR: [#188](https://github.com/mgifford/occ/pull/188).
+Candidate commit: `8b84ec395cfa2d5c2458fa22d09989a84b0756cb`. PR: [#188](https://github.com/mgifford/occ/pull/188) (merged).
 Main merged for the refreshed review: `2c2c29af` (PR [#189](https://github.com/mgifford/occ/pull/189)).
 
 This is a bounded pilot on [the Adoption page](../../../adoption.html), not a
@@ -83,7 +84,7 @@ Making it a named landmark and ordered list would change the shared page-head
 helper across every page and is left as a separate template decision, not a
 local pilot change.
 
-## Preservation result — approved by Mike Gifford
+## Approved review and promoted baseline
 
 Current review baseline: `occ-preservation-2026-12-21-snowstorm-xroad`
 
@@ -114,12 +115,18 @@ contract, link destination or substantive paragraph was removed or relocated.
 Mike Gifford explicitly approved this exact observation/comparison on
 2026-12-21, selecting “Approve this exact comparison” in the review session.
 The accepted decision is
-`phase-1d1-adoption-navigation-snowstorm-final-2026-12-21` in
-[preservation-review-decisions.json](../preservation-review-decisions.json).
+`phase-1d1-adoption-navigation-snowstorm-final-2026-12-21`, archived at
+[`preservation-comparisons/phase-1d1-adoption-navigation-2026-12-21.decisions.json`](../preservation-comparisons/phase-1d1-adoption-navigation-2026-12-21.decisions.json).
 It accepts the seven items above, including the five documented block-kind
-changes. The baseline was not promoted and the pilot is not yet merged or
-published.
-Snapshot: [comparison](../preservation-comparisons/phase-1d1-adoption-navigation-snowstorm-review-2026-12-21.md)
+changes. PR #188 was merged as `18543da7` on 2026-12-21 and the reviewed
+observation was then promoted as the active baseline
+`occ-preservation-2026-12-21-phase-1d1-adoption-navigation` through
+[`baseline-approvals/2026-12-21-phase-1d1-adoption-navigation.json`](../baseline-approvals/2026-12-21-phase-1d1-adoption-navigation.json).
+The promoted comparison is empty. The previous Snowstorm/X-Road baseline is
+archived at
+[`preservation-baselines/occ-preservation-2026-12-21-snowstorm-xroad.json`](../preservation-baselines/occ-preservation-2026-12-21-snowstorm-xroad.json).
+The active decision list is empty after promotion.
+Approved review snapshot: [comparison](../preservation-comparisons/phase-1d1-adoption-navigation-snowstorm-review-2026-12-21.md)
 ([JSON](../preservation-comparisons/phase-1d1-adoption-navigation-snowstorm-review-2026-12-21.json),
 [observation](../preservation-comparisons/phase-1d1-adoption-navigation-snowstorm-review-2026-12-21.observation.json)).
 The [initial OpenCR-baseline snapshot](../preservation-comparisons/phase-1d1-adoption-navigation-2026-12-21.json)
@@ -138,6 +145,10 @@ is superseded and is not an approval candidate.
 - Existing `tests/navigation_test.mjs`: **689 checks, 0 failures**;
   `tests/a11y.mjs`: 31 pages, 0 failures; existing `tests/usability.mjs` and
   `tests/phase1_search_eval.mjs` rerun before and after.
+- CI on approved head `b0cad297`: all checks pass — Accessibility tests
+  (including the 105-check page-navigation suite), both MCP smoke tests,
+  Deploy Worker and AccessLint. After merge, main `18543da7` passed MCP smoke,
+  Accessibility, Deploy Worker and Deploy to GitHub Pages.
 - Detailed measurements: [usability report](usability-report.md),
   [task walkthrough](task-walkthrough.md), [manual review](manual-review.md),
   [design decisions](design-decisions.md) and [change register](change-register.md).
@@ -155,5 +166,5 @@ the old action row at the top of the page because the local navigation adds a
 visible title and disclosure affordance; direct arrival via the home CTA puts
 the navigation and first shortcut in view at 1366×768 and 390×844, but not
 fully at 320×800. The complete list and contextual links are also part of the
-reviewed evidence. The pilot is approved for merge but has not been merged or
-published, and its baseline has not been promoted.
+reviewed evidence. The PR is merged and the reviewed observation is now the
+active preservation baseline; no later phase is authorised.

@@ -1,11 +1,10 @@
 {
   "schema_version": "1.0",
   "phase": "1D.1-adoption-navigation-pilot",
-  "status": "approved-for-merge-awaiting-merge",
+  "status": "complete-merged-baseline-promoted",
   "branch": "content-design/phase-1d1-adoption-navigation",
   "starting_main_commit": "9efa24a1e65a7fe66a2f4ef30241c2369b06859a",
   "candidate_commit": "8b84ec395cfa2d5c2458fa22d09989a84b0756cb",
-  "draft_pr": "https://github.com/mgifford/occ/pull/188",
   "baseline_id": "occ-preservation-2026-12-21-snowstorm-xroad",
   "baseline_observation_sha256": "48726cdf58ab0e0ee45e0b9be4a9d1cbe0708811cfedf724bc6b3b5118edaa91",
   "observation_sha256": "dfd87b8fd28ec628d74905cc3fdb64e697274339ddb8edc001de2a5443f7c652",
@@ -20,10 +19,10 @@
   "comparison_snapshot": "preservation-comparisons/phase-1d1-adoption-navigation-snowstorm-review-2026-12-21.json",
   "observation_snapshot": "preservation-comparisons/phase-1d1-adoption-navigation-snowstorm-review-2026-12-21.observation.json",
   "review_decision_recorded": true,
-  "baseline_promoted": false,
-  "published": false,
+  "baseline_promoted": true,
+  "published": true,
   "scope_page": "adoption.html",
-  "implementation_commit_role": "Pilot implementation, evidence and review package; reviewed and approved for merge, not yet merged or published.",
+  "implementation_commit_role": "Pilot implementation, evidence and review package; reviewed, merged as 18543da7 in PR #188, and baseline promoted.",
   "review_items": {
     "prose_modified": 5,
     "linked_resources_modified": 2,
@@ -60,7 +59,7 @@
     "comparison_snapshot": "preservation-comparisons/phase-1d1-adoption-navigation-2026-12-21.json",
     "status": "superseded by merge of main 2c2c29af and refreshed Snowstorm/X-Road baseline comparison"
   },
-  "merge_commit": "65430ae99d840f2aa3d280a366d13e7475895bd2",
+  "merge_commit": "18543da743d4c86cb71cda037df654644d46b728",
   "merged_main_commit_full": "2c2c29af5492d7f911aaa1d3cd9fe84b6aefc8cd",
   "review_decision": {
     "id": "phase-1d1-adoption-navigation-snowstorm-final-2026-12-21",
@@ -68,8 +67,43 @@
     "approved_by": "Mike Gifford",
     "approved_on": "2026-12-21",
     "reviewed_commit": "25c016f856fc94d0ea22cea10d331a174fcfe170",
-    "path": "docs/content-design/preservation-review-decisions.json"
+    "path": "docs/content-design/preservation-comparisons/phase-1d1-adoption-navigation-2026-12-21.decisions.json"
   },
   "requires_review_after_decision": 0,
-  "merged": false
+  "merged": true,
+  "pr_is_draft": false,
+  "pr_url": "https://github.com/mgifford/occ/pull/188",
+  "pr_merged_at": "2026-12-21T19:19:14Z",
+  "merged_by": "Mike Gifford",
+  "main_sync_merge_commit": "65430ae99d840f2aa3d280a366d13e7475895bd2",
+  "promoted_baseline_id": "occ-preservation-2026-12-21-phase-1d1-adoption-navigation",
+  "previous_baseline_id": "occ-preservation-2026-12-21-snowstorm-xroad",
+  "decision_archive": "preservation-comparisons/phase-1d1-adoption-navigation-2026-12-21.decisions.json",
+  "baseline_approval_record": "baseline-approvals/2026-12-21-phase-1d1-adoption-navigation.json",
+  "post_promotion_comparison_sha256": "00c9cc334347ea97798956584efece81047f76389485f6415d01d2d89f86f79b",
+  "post_promotion_comparison_summary": {
+    "added": 0,
+    "by_category": {},
+    "modified": 0,
+    "relocated": 0,
+    "removed": 0,
+    "requires_review": 0
+  },
+  "approval_scope_note": "Approved for merge, merged as 18543da7, and the reviewed observation promoted as occ-preservation-2026-12-21-phase-1d1-adoption-navigation after the maintainer asked to wrap up.",
+  "ci_at_approved_head": {
+    "head": "b0cad29730eb6ecb31d1caf88be8c9682858e169",
+    "push_mcp_smoke_test": "success",
+    "pull_request_accessibility_tests": "success (includes 105-check page-navigation suite)",
+    "pull_request_deploy_worker": "success",
+    "pull_request_mcp_smoke_test": "success",
+    "accesslint": "pass",
+    "all_checks_green": true
+  },
+  "ci_after_merge": {
+    "head": "18543da743d4c86cb71cda037df654644d46b728",
+    "mcp_smoke_test": "success",
+    "accessibility_tests": "success",
+    "deploy_worker": "success",
+    "deploy_to_github_pages": "success"
+  }
 }

@@ -121,6 +121,7 @@ this is an index-content effect disclosed for review.
 - No new JavaScript, package, font, network request or runtime dependency.
 - No removal or rewriting of qualifications, clinical claims or technical
   guidance.
-- No baseline promotion and no approval record: the exact observation and
-  comparison are left for the maintainer's digest-bound decision.
+- The exact approved observation became the active baseline only after PR #188
+  merged; the approval, merge and post-merge promotion are recorded in
+  [review-state.json](review-state.json).
 - Phase 1D.2 and Phase 1D.3 are not started.
