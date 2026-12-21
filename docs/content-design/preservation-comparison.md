@@ -1,8 +1,8 @@
 # Preservation comparison
 
-- Baseline: `occ-preservation-2026-12-21-cabolabs-lhr-results`
-- Observation: `6bf3009ad50ebc4c5aca00e786d9bcfdbfbfc76955d58574131aa78f01c6114a`
-- Baseline observation digest: `a9207a964c09c0b761eb836658a7a6c190a7cab6056cdb84920661412d942201`
+- Baseline: `occ-preservation-2026-12-21-hapi-fhir-exchange`
+- Observation: `bb9fbd19ae5900c28a4e7e1690a6f756a96d32961ca30ac167950b0ccd7db0f9`
+- Baseline observation digest: `6c15307832bcc4bfc65589631c853cfa21ae2bda44ba58497be57cdc3f5cec13`
 
 This is a change report for review, not an automatic statement that the
 change was approved. Removals, modifications and relocations need a
@@ -183,5 +183,5 @@ review decision; additions do not.
 - **added / anchor** — `who-dpi-h.html:nav-group-understand`.
 - **added / anchor** — `who-dpi-h.html:primary-navigation`.
 - **modified / linked-resource** — `assets/site.css`.
-- **modified / linked-resource** — `llms.txt`.
+- **modified / linked-resource** — `pagefind/pagefind-entry.json`.
 

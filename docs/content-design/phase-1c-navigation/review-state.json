@@ -1,11 +1,11 @@
 {
   "schema_version": "1.2",
   "phase": "1C-navigation",
-  "status": "approved-for-merge-review",
-  "baseline_id": "occ-preservation-2026-12-21-cabolabs-lhr-results",
-  "baseline_observation_sha256": "a9207a964c09c0b761eb836658a7a6c190a7cab6056cdb84920661412d942201",
-  "observation_sha256": "6bf3009ad50ebc4c5aca00e786d9bcfdbfbfc76955d58574131aa78f01c6114a",
-  "comparison_sha256": "9650cb075856b806fb35758d31e70dbf181e42c48ba4f9abc19f8e7ab33f7f16",
+  "status": "pending-fresh-maintainer-review",
+  "baseline_id": "occ-preservation-2026-12-21-hapi-fhir-exchange",
+  "baseline_observation_sha256": "6c15307832bcc4bfc65589631c853cfa21ae2bda44ba58497be57cdc3f5cec13",
+  "observation_sha256": "bb9fbd19ae5900c28a4e7e1690a6f756a96d32961ca30ac167950b0ccd7db0f9",
+  "comparison_sha256": "91fb680bc80fb16ef4bc0e8e9fd440ba4141a47dcaf9662216eebeea0615c2d6",
   "comparison_summary": {
     "added": 157,
     "modified": 2,
@@ -13,15 +13,15 @@
     "relocated": 0,
     "requires_review": 2
   },
-  "comparison_snapshot": "preservation-comparisons/phase-1c-navigation-cabolabs-review-2026-12-21.json",
-  "observation_snapshot": "preservation-comparisons/phase-1c-navigation-cabolabs-review-2026-12-21.observation.json",
+  "comparison_snapshot": "preservation-comparisons/phase-1c-navigation-hapi-review-2026-12-21.json",
+  "observation_snapshot": "preservation-comparisons/phase-1c-navigation-hapi-review-2026-12-21.observation.json",
   "supersedes": {
     "observation_sha256": "b4320cf458f28dd70897ef4c4ece0e7b34b1426b5dece19f31b52d6c796868b2",
     "comparison_sha256": "9ebd3a4c28085773ef9734c5cd8163ab6c1fe95d1725bbcd0b0c9f84bf7bf28b",
     "comparison_snapshot": "preservation-comparisons/phase-1c-navigation-2026-12-21.json",
     "status": "superseded-initial-draft"
   },
-  "review_decision_recorded": true,
+  "review_decision_recorded": false,
   "baseline_promoted": false,
   "candidate_commit": "b05d262effe819eca8c5c14e09a9f5407adc0a55",
   "candidate_commit_role": "Implementation/evidence commit; after merging main the approval must be reviewed again against the new baseline.",
@@ -56,7 +56,7 @@
     "status": "superseded-after-ci-text-metric-check",
     "reason": "GitHub Actions Linux font metrics produced 19px document overflow at 320px with combined text spacing and 200% root text; fixed by making text wrapping inherit from body."
   },
-  "merged_main_commit": "7bb3570b33805c1c31561c9c83656f5c876e5f68",
+  "merged_main_commit": "0af9981d5c239960dff3fcb272ae3d4c09544f05",
   "prior_approval": {
     "review_decision_id": "phase-1c-navigation-refined-final-2026-12-21",
     "approved_by": "Mike Gifford",
@@ -68,26 +68,24 @@
     "historical_record": "review-state-0f04-approved.json",
     "status": "historical-only; bound to the pre-merge baseline and does not cover the post-merge comparison"
   },
-  "approval_scope_note": "Approved for merge review after merging main; the active preservation baseline was not promoted and the PR was not merged.",
   "prior_post_merge_attempt": {
     "baseline_id": "occ-preservation-2026-12-21-assessment-programme",
     "observation_sha256": "ab1afdbbbf6e31b34298db52b4409afb3d7ccee4fee2c912fc9d4597110d1776",
     "comparison_sha256": "237b6df580b449e2728c92b1b5849135e6144a0c482dff5b2bbca75b0c1e9e15",
     "status": "superseded-when-main-advanced-to-cabolabs-baseline"
   },
-  "review_decision_id": "phase-1c-navigation-cabolabs-final-2026-12-21",
-  "approved_by": "Mike Gifford",
-  "approved_on": "2026-12-21",
-  "approved_commit": "b2d3ad86aefbfeaee281e78bf74ea49586abd110",
-  "review_decision_file": "preservation-review-decisions.json",
   "merge_review_status": "ready-for-final-maintainer-merge-review",
-  "ci_at_approved_head": {
-    "head": "6812d51df6a7660ce11188b6458de1674e47392f",
-    "push_mcp_smoke_test": "success",
-    "pull_request_accessibility_tests": "success",
-    "pull_request_deploy_worker": "success",
-    "pull_request_mcp_smoke_test": "success",
-    "accesslint": "pass",
-    "previously_skipped_checks": "all ran and passed"
-  }
+  "prior_cabolabs_approval": {
+    "review_decision_id": "phase-1c-navigation-cabolabs-final-2026-12-21",
+    "approved_by": "Mike Gifford",
+    "approved_on": "2026-12-21",
+    "approved_commit": "b2d3ad86aefbfeaee281e78bf74ea49586abd110",
+    "baseline_id": "occ-preservation-2026-12-21-cabolabs-lhr-results",
+    "observation_sha256": "6bf3009ad50ebc4c5aca00e786d9bcfdbfbfc76955d58574131aa78f01c6114a",
+    "comparison_sha256": "9650cb075856b806fb35758d31e70dbf181e42c48ba4f9abc19f8e7ab33f7f16",
+    "historical_record": "review-state-cabolabs-approved.json",
+    "decision_archive": "preservation-comparisons/phase-1c-navigation-cabolabs-final-2026-12-21.decisions.json",
+    "status": "historical-only; bound to the CaboLabs baseline before the HAPI FHIR main update"
+  },
+  "approval_scope_note": "The prior approvals are historical for earlier baselines. The HAPI-baseline comparison awaits a fresh digest-bound decision. No baseline was promoted by this work."
 }

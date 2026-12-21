@@ -119,35 +119,45 @@
     {
       "id": "starter-hapi-fhir-exchange",
       "software_id": "hapi-fhir",
-      "software_version": null,
+      "software_version": "9.0.0",
       "block_id": "exchange",
       "specification": {
         "name": "HL7 FHIR",
         "version": "R4",
         "url": "https://hl7.org/fhir/R4/"
       },
-      "evidence_type": "unknown",
-      "assessment_type": "proposed-test",
-      "assessor": null,
-      "assessment_date": null,
+      "evidence_type": "automated-test",
+      "assessment_type": "api-test",
+      "assessor": "OCC exchange assessment kit (automated local run)",
+      "assessment_date": "2026-12-21",
       "requirements": [],
       "requirement_ids": [
         "OCC-EXCHANGE-R001"
       ],
       "test_method": "Exchange a synthetic FHIR bundle against a declared profile and record validation results, mapping limitations and any rejected resources.",
-      "result": "not-tested",
-      "artifacts": [],
+      "result": "pass",
+      "artifacts": [
+        "demo/exchange-assessment/evidence/hapi-run.json",
+        "demo/exchange-assessment/protocol.json",
+        "demo/exchange-assessment/fixtures/bundle-valid.json",
+        "demo/exchange-assessment/fixtures/bundle-invalid.json",
+        "demo/exchange-assessment/fixtures/observation-bp.profile.json",
+        "tools/exchange_assessment.py"
+      ],
       "limitations": [
-        "No versioned profile, synthetic bundle or receiving organisation has been agreed.",
-        "No OCC test has been executed and no conformance claim is made."
+        "Local automated API test only; no independent assessor or external reproduction.",
+        "Scoped to OCC-EXCHANGE-R001, one synthetic blood-pressure Bundle, HAPI FHIR 9.0.0 (image v9.0.0-1) and the R4 blood pressure profile version 4.0.1. It is not a cross-organisation deployment, clinical validation, security or accessibility review, or product-wide conformance.",
+        "The profile is a draft standard profile, not a national or OCC conformance profile. Validation reported unknown LOINC code-system warnings because no terminology server was configured.",
+        "The mapping is a one-way partial projection. It does not carry the openEHR template, version or audit trail and is not a lossless or inverse mapping claim."
       ],
       "source_report_url": null,
-      "assessor_independence": "unknown",
+      "assessor_independence": "none",
       "acceptance_criteria": [
         "The synthetic bundle is accepted only when it validates against the declared profile.",
         "Validation failures identify the resource and path.",
         "Mapping limitations and rejected resources are recorded with the test result."
-      ]
+      ],
+      "kit_id": "occ-exchange-r001"
     },
     {
       "id": "starter-opencr-registry",
@@ -216,5 +226,5 @@
       ]
     }
   ],
-  "note": "Six assessment records: two local automated API-test results (EHRbase pass; CaboLabs partial) and four proposed tests not tested. Neither result is independent verification; no conformance claim is made."
+  "note": "Six assessment records: three local automated API-test results (EHRbase pass; CaboLabs partial; HAPI FHIR pass) and three proposed tests not tested. None is independent verification; no conformance claim is made."
 }

@@ -64,21 +64,35 @@ disappear when the active baseline is promoted.
   main's CaboLabs LHR results comparison that promoted
   `occ-preservation-2026-12-21-cabolabs-lhr-results`; the accepted decision is
   [`cabolabs-lhr-results-2026-12-21.decisions.json`](cabolabs-lhr-results-2026-12-21.decisions.json).
+- [`hapi-fhir-exchange-2026-12-21.md`](hapi-fhir-exchange-2026-12-21.md) and
+  [`hapi-fhir-exchange-2026-12-21.json`](hapi-fhir-exchange-2026-12-21.json):
+  main's HAPI FHIR exchange comparison that promoted
+  `occ-preservation-2026-12-21-hapi-fhir-exchange`; its accepted decision is
+  [`hapi-fhir-exchange-2026-12-21.decisions.json`](hapi-fhir-exchange-2026-12-21.decisions.json).
 - [`phase-1c-navigation-cabolabs-review-2026-12-21.md`](phase-1c-navigation-cabolabs-review-2026-12-21.md)
   and [`phase-1c-navigation-cabolabs-review-2026-12-21.json`](phase-1c-navigation-cabolabs-review-2026-12-21.json):
   the approved comparison after merging main through `7bb3570b` (PR #174),
   against the CaboLabs baseline; **157 added anchors, two modified linked
   resources**, no removed or relocated content. Its exact
   [observation](phase-1c-navigation-cabolabs-review-2026-12-21.observation.json)
-  is archived. The fresh accepted decision is active in
-  [`preservation-review-decisions.json`](../preservation-review-decisions.json)
-  as `phase-1c-navigation-cabolabs-final-2026-12-21`. The baseline is not
-  promoted.
+  is archived. The accepted decision
+  `phase-1c-navigation-cabolabs-final-2026-12-21` is archived at
+  [`phase-1c-navigation-cabolabs-final-2026-12-21.decisions.json`](phase-1c-navigation-cabolabs-final-2026-12-21.decisions.json).
+  It applies to the CaboLabs comparison, not the current HAPI baseline.
+- [`phase-1c-navigation-hapi-review-2026-12-21.md`](phase-1c-navigation-hapi-review-2026-12-21.md)
+  and [`phase-1c-navigation-hapi-review-2026-12-21.json`](phase-1c-navigation-hapi-review-2026-12-21.json):
+  the current comparison after merging main through `0af9981d` (PR #175)
+  against the HAPI FHIR exchange baseline; **157 added anchors, two modified
+  linked resources** (`assets/site.css` and `pagefind/pagefind-entry.json`), no
+  removed or relocated content. Its exact
+  [observation](phase-1c-navigation-hapi-review-2026-12-21.observation.json)
+  is archived. No decision is recorded for this comparison.
 
 Those decisions apply only to their archived observations. Mike Gifford
 approved the final close-out comparison on 2026-12-20 and the explicit
 `occ-preservation-2026-12-20-main-168` baseline was promoted; the previous
 `occ-preservation-2026-12-20-main-166` baseline remains archived.
-The pre-merge Phase 1C decision was bound to the earlier baseline and does not
-cover the current comparison; it is archived separately. The current comparison
-has a fresh digest-bound decision and no baseline was promoted by this work.
+The pre-merge, CaboLabs Phase 1C decisions and main's earlier baseline
+decisions apply only to their archived observations and do not cover the
+current HAPI comparison. That comparison needs a fresh digest-bound decision;
+no baseline was promoted by this work.

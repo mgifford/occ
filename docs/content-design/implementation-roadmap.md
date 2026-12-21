@@ -1,12 +1,13 @@
 # Prioritized implementation roadmap
 
-Status: **working roadmap updated for the approved Phase 1C post-merge review**, 2026-12-21.
+Status: **working roadmap updated for the Phase 1C HAPI-baseline review**, 2026-12-21.
 Nothing below is authorised by being listed. Phase 1A and 1B were implemented
 and published through PR #168; their preservation close-out and baseline
-promotion are approved. Main's 2026-12-21 assessment-programme and CaboLabs LHR
-results reviews promoted `occ-preservation-2026-12-21-assessment-programme` and
-`occ-preservation-2026-12-21-cabolabs-lhr-results`. Mike Gifford approved the
-updated Phase 1C comparison after merging that main; the PR is not merged.
+promotion are approved. Main's 2026-12-21 assessment-programme, CaboLabs LHR
+results and HAPI FHIR exchange reviews promoted their respective baselines; the
+current active baseline is `occ-preservation-2026-12-21-hapi-fhir-exchange`.
+The updated Phase 1C comparison after merging that main awaits a fresh
+maintainer decision and is not merged.
 
 ## Phase status
 
@@ -17,7 +18,7 @@ updated Phase 1C comparison after merging that main; the PR is not merged.
 | Phase 1A | Implemented and published — home-page introduction. |
 | Phase 1B | Implemented and published — existing-institution adoption pathway. |
 | Phase 1A/1B preservation close-out | **Complete** — approved by Mike Gifford on 2026-12-20; baseline `occ-preservation-2026-12-20-main-168` promoted. |
-| Phase 1C | **Approved for merge review after merging main — not merged; active baseline unchanged** — hierarchical global navigation and supporting evidence. |
+| Phase 1C | **Updated comparison prepared for fresh review — prior approvals covered earlier baselines** — hierarchical global navigation and supporting evidence. |
 
 The sequence starts with decisions and small, reversible improvements. It delays
 navigation, page relocation, case-study publication and broad copy changes until
@@ -26,9 +27,9 @@ accessibility are release conditions, not follow-up tasks.
 
 Phase 1A/1B delivered the P2 terminology and practical-entry wording and the P5
 bounded Adoption entry. Those rows remain below as the historical priority
-sequence. P4 is now implemented and approved for merge review as Phase 1C after
-main advanced; the updated preservation comparison was approved by Mike
-Gifford. The PR has not been merged.
+sequence. P4 is now implemented as Phase 1C; after main advanced to the HAPI
+FHIR exchange baseline, the updated preservation comparison awaits a fresh
+maintainer decision. The PR has not been merged.
 
 ## Priority order
 
@@ -53,9 +54,10 @@ Gifford. The PR has not been merged.
 The historical first increment in **P2** was delivered by Phase 1A/1B, along with
 the bounded practical-entry route in **P5**. **P4** is now implemented as Phase
 1C: a hierarchical global navigation and its before/after evidence. The
-implementation is intact and the updated comparison after merging main is
-approved for merge review. The PR is not merged, and P3, P6 and the other rows
-are still unapproved.
+implementation is intact, but after main advanced to the HAPI FHIR exchange
+baseline the updated comparison awaits a fresh digest-bound maintainer
+decision. The PR is not merged, and P3, P6 and the other rows are still
+unapproved.
 
 The next phase should not start by moving navigation, rewriting top-level pages or
 deleting repeated summaries. Those depend on P1, evidence and design review, and

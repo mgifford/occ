@@ -56,10 +56,12 @@ class AssessmentProgrammeTests(unittest.TestCase):
         by_software = {a['software_id']: a for a in self.assessments}
         self.assertEqual(by_software['ehrbase']['result'], 'pass')
         self.assertEqual(by_software['cabolabs-ehrserver']['result'], 'partial')
-        for software_id in ('snowstorm', 'hapi-fhir', 'opencr', 'x-road'):
+        self.assertEqual(by_software['hapi-fhir']['result'], 'pass')
+        for software_id in ('snowstorm', 'opencr', 'x-road'):
             self.assertEqual(by_software[software_id]['result'], 'not-tested')
             self.assertEqual(by_software[software_id]['assessment_type'], 'proposed-test')
-        for a in (by_software['ehrbase'], by_software['cabolabs-ehrserver']):
+        for a in (by_software['ehrbase'], by_software['cabolabs-ehrserver'],
+                  by_software['hapi-fhir']):
             self.assertEqual(a['assessment_type'], 'api-test')
             self.assertEqual(a['evidence_type'], 'automated-test')
             self.assertEqual(a['assessor_independence'], 'none')
@@ -89,6 +91,12 @@ class AssessmentProgrammeTests(unittest.TestCase):
             self.assertEqual(a['requirement_ids'], ['OCC-LHR-R001'])
             self.assertEqual(a['acceptance_criteria'], lhr[0]['acceptance_criteria'])
 
+    def test_exchange_result_uses_the_exchange_kit_and_requirement(self):
+        exchange = next(a for a in self.assessments if a['software_id'] == 'hapi-fhir')
+        self.assertEqual(exchange['kit_id'], 'occ-exchange-r001')
+        self.assertEqual(exchange['block_id'], 'exchange')
+        self.assertEqual(exchange['requirement_ids'], ['OCC-EXCHANGE-R001'])
+
     def test_blanket_unevaluated_text_is_not_a_project_limitation(self):
         old = 'OCC conformance has not been evaluated.'
         for s in self.software:
@@ -104,7 +112,7 @@ class AssessmentProgrammeTests(unittest.TestCase):
         self.assertEqual(cabolabs['status'], 'completed-with-findings')
         self.assertEqual([c['id'] for c in cabolabs['checks'] if c['result'] == 'fail'],
                          ['corrected_version_retrievable'])
-        self.assertIn('two local automated API-test results',
+        self.assertIn('three local automated API-test results',
                       load('data/assessments.json')['note'])
 
 

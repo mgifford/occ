@@ -4,7 +4,7 @@ Phase 0.1 separates three things that the original manifest combined:
 
 | Artifact | Role | Normal regeneration |
 | --- | --- | --- |
-| [`preservation-baseline.json`](preservation-baseline.json) | The active approved snapshot (`occ-preservation-2026-12-21-cabolabs-lhr-results`), which supersedes the earlier archived baselines. | **Never rewritten** by the inventory command. |
+| [`preservation-baseline.json`](preservation-baseline.json) | The active approved snapshot (`occ-preservation-2026-12-21-hapi-fhir-exchange`), which supersedes the earlier archived baselines. | **Never rewritten** by the inventory command. |
 | [`preservation-observation.json`](preservation-observation.json) | The content observed in the current checkout. | Rewritten by `tools/content_inventory.py`. |
 | [`preservation-comparison.json`](preservation-comparison.json) and [`.md`](preservation-comparison.md) | Added, removed, modified and relocated content, with review flags. | Rewritten from baseline and observation. |
 
@@ -33,7 +33,11 @@ for all 82 software records; no public anchor was removed. On 2026-12-21 the Cab
 results review promoted `occ-preservation-2026-12-21-cabolabs-lhr-results` through
 [`baseline-approvals/2026-12-21-cabolabs-lhr-results.json`](baseline-approvals/2026-12-21-cabolabs-lhr-results.json).
 It recorded the first two scoped automated results and their supporting review without removing
-a page or anchor.
+a page or anchor. On 2026-12-21 the HAPI FHIR exchange review promoted
+`occ-preservation-2026-12-21-hapi-fhir-exchange` through
+[`baseline-approvals/2026-12-21-hapi-fhir-exchange.json`](baseline-approvals/2026-12-21-hapi-fhir-exchange.json).
+It recorded the exchange-kit pass, updating the count to three local automated results, without
+removing a page or anchor.
 
 ```zsh
 python3 tools/build.py
@@ -50,11 +54,12 @@ same generated content produces the same observation digest.
 ## Updated coverage matrix
 
 After the approved Phase 1A/1B close-out promotion, the active baseline and
-observation matched again. After the 2026-12-21 assessment-programme and CaboLabs LHR results baseline
-promotions, the Phase 1C navigation was merged with current main and its
-comparison was approved for merge review. It differs by 157 new navigation
-anchors (including two related-page descriptions) and two modified linked
-resources: `assets/site.css` and the one-line `llms.txt` summary.
+observation matched again. After the 2026-12-21 assessment-programme, CaboLabs
+LHR results and HAPI FHIR exchange baseline promotions, the Phase 1C navigation
+was merged with current main and its comparison awaits a fresh decision. It
+differs by 157 new navigation anchors (including two related-page descriptions)
+and two modified linked resources: `assets/site.css` and
+`pagefind/pagefind-entry.json`.
 The counts below describe the coverage model and its Phase 0.1 scale; they are
 coverage signals, not quality scores. Current generated counts are in the
 inventory and observation files.
@@ -159,39 +164,42 @@ accepted decision is archived at
 [`preservation-comparisons/phase-1a-1b-closeout-2026-12-20.decisions.json`](preservation-comparisons/phase-1a-1b-closeout-2026-12-20.decisions.json);
 the documented baseline approval is
 [`baseline-approvals/2026-12-20-phase-1a-1b-closeout.json`](baseline-approvals/2026-12-20-phase-1a-1b-closeout.json).
-The active baseline is now `occ-preservation-2026-12-21-cabolabs-lhr-results`;
-the previous `occ-preservation-2026-12-21-assessment-programme` was archived.
-The CaboLabs baseline and the earlier assessment-programme baseline are recorded
-by main's own handover and baseline-approval records.
+The active baseline is now `occ-preservation-2026-12-21-hapi-fhir-exchange`; the
+previous `occ-preservation-2026-12-21-cabolabs-lhr-results` was archived. The
+HAPI FHIR exchange baseline and earlier baseline history are recorded by main's
+own handover and baseline-approval records.
 
-### Phase 1C post-main-merge review state
+### Phase 1C HAPI-baseline review state
 
-This branch includes current main at `7bb3570b` (PR #174) and its assessment
-programme and CaboLabs LHR results baseline history. The Phase 1C work did not
-promote either baseline.
+This branch includes current main at `0af9981d` (PR #175) and its HAPI FHIR
+exchange, CaboLabs LHR results and assessment-programme baseline history. The
+Phase 1C work did not promote any baseline.
 
 The post-merge observation is
-`6bf3009ad50ebc4c5aca00e786d9bcfdbfbfc76955d58574131aa78f01c6114a`
+`bb9fbd19ae5900c28a4e7e1690a6f756a96d32961ca30ac167950b0ccd7db0f9`
 with comparison
-`9650cb075856b806fb35758d31e70dbf181e42c48ba4f9abc19f8e7ab33f7f16`
-(157 added anchors, 2 modified linked resources, 0 removed, 0 relocated; both
-review items accepted). The immutable
-[post-merge snapshot](preservation-comparisons/phase-1c-navigation-cabolabs-review-2026-12-21.json)
-and its [observation](preservation-comparisons/phase-1c-navigation-cabolabs-review-2026-12-21.observation.json)
-are archived. The [approved pre-merge snapshot](preservation-comparisons/phase-1c-navigation-refined-final-2026-12-21.json)
-and the earlier superseded attempts remain archived.
+`91fb680bc80fb16ef4bc0e8e9fd440ba4141a47dcaf9662216eebeea0615c2d6`
+(157 added anchors, 2 modified linked resources, 0 removed, 0 relocated; 2
+require review). The immutable
+[HAPI-baseline snapshot](preservation-comparisons/phase-1c-navigation-hapi-review-2026-12-21.json)
+and its [observation](preservation-comparisons/phase-1c-navigation-hapi-review-2026-12-21.observation.json)
+are archived. The [approved CaboLabs snapshot](preservation-comparisons/phase-1c-navigation-cabolabs-review-2026-12-21.json)
+and earlier attempts remain archived. The two modified resources are
+`assets/site.css` and the regenerated `pagefind/pagefind-entry.json`.
 
-Mike Gifford accepted the pre-merge comparison on 2026-12-21 as reviewed at
-commit `0f04c7e5`; that historic decision is archived at
-[`preservation-comparisons/phase-1c-navigation-0f04c7e5.decisions.json`](preservation-comparisons/phase-1c-navigation-0f04c7e5.decisions.json).
-It is bound to the old baseline and digests and does not match this post-merge
-observation or comparison. Mike later approved this post-merge comparison too;
-the fresh accepted decision is `phase-1c-navigation-cabolabs-final-2026-12-21`
-in the active
-[`preservation-review-decisions.json`](preservation-review-decisions.json),
-bound to the observation and comparison above. The baseline has not been
-promoted by this work. See the
+Mike Gifford accepted the pre-merge comparison at commit `0f04c7e5` and then
+approved the CaboLabs post-merge comparison; both historic decisions are
+archived at
+[`preservation-comparisons/phase-1c-navigation-0f04c7e5.decisions.json`](preservation-comparisons/phase-1c-navigation-0f04c7e5.decisions.json)
+and
+[`preservation-comparisons/phase-1c-navigation-cabolabs-final-2026-12-21.decisions.json`](preservation-comparisons/phase-1c-navigation-cabolabs-final-2026-12-21.decisions.json).
+Each is bound to its earlier baseline and does not match this HAPI observation
+or comparison. The active decisions file contains main's
+`hapi-fhir-exchange-pagefind-2026-12-21` decision for a different observation.
+A fresh digest-bound decision is required. The baseline has not been promoted
+by this work. See the
 [navigation change register](phase-1c-navigation/change-register.md).
+
 
 ## Review decisions and deliberate changes
 
@@ -215,11 +223,12 @@ for the subsequent PR #166 refresh are archived in
 The approved Phase 1A/1B decision is archived after promotion. The pre-merge
 Phase 1C decision is archived at
 `preservation-comparisons/phase-1c-navigation-0f04c7e5.decisions.json`. The
-active decisions file contains main's CaboLabs documentation-summary decision
-and the fresh `phase-1c-navigation-cabolabs-final-2026-12-21` decision that
-matches the post-merge comparison above. No decision is bound to the archived
-PR #168 snapshot itself; the Phase 1A/1B decision was bound to the final
-observation.
+active decisions file contains main's `hapi-fhir-exchange-pagefind-2026-12-21`
+decision for a different observation. The earlier CaboLabs Phase 1C decision
+is archived at
+`preservation-comparisons/phase-1c-navigation-cabolabs-final-2026-12-21.decisions.json`.
+No decision is bound to the archived PR #168 snapshot itself; the Phase 1A/1B
+decision was bound to the final observation.
 
 Changing the baseline is deliberately a separate, explicit operation. A human
 reviewer writes a JSON approval containing a new baseline ID, previous baseline
