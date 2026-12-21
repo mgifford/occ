@@ -122,10 +122,11 @@ disappear when the active baseline is promoted.
   and [`phase-1d1-adoption-navigation-snowstorm-review-2026-12-21.json`](phase-1d1-adoption-navigation-snowstorm-review-2026-12-21.json):
   the refreshed Phase 1D.1 candidate after merging main `2c2c29af` (PR #189),
   against the active `occ-preservation-2026-12-21-snowstorm-xroad` baseline;
-  **79 added, 7 modified, 0 removed, 0 relocated; 7 require review**. Its exact
+  **79 added, 7 modified, 0 removed, 0 relocated; 7 review items accepted**. Its exact
   [observation](phase-1d1-adoption-navigation-snowstorm-review-2026-12-21.observation.json)
-  is archived with it. No decision is recorded for this comparison and the
-  baseline is not promoted.
+  is archived with it. Mike Gifford approved this exact comparison on
+  2026-12-21 as `phase-1d1-adoption-navigation-snowstorm-final-2026-12-21`;
+  the baseline is not promoted.
 
 Those decisions apply only to their archived observations. Mike Gifford
 approved the final close-out comparison on 2026-12-20 and the explicit
@@ -135,5 +136,5 @@ The pre-merge, CaboLabs and HAPI Phase 1C decisions and main's earlier baseline
 decisions apply only to their archived observations. Phase 1C merged as
 `b8e2b4c5`; the FerroEHR review decision is archived and
 the current active baseline is `occ-preservation-2026-12-21-snowstorm-xroad`.
-The refreshed Phase 1D.1 comparison is still awaiting review; its earlier
+The refreshed Phase 1D.1 comparison is approved but not merged; its earlier
 OpenCR-baseline snapshot is superseded.

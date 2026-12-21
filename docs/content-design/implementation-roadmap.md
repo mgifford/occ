@@ -1,6 +1,6 @@
 # Prioritized implementation roadmap
 
-Status: **working roadmap updated for the Phase 1D.1 Adoption page-navigation pilot in review**, 2026-12-21.
+Status: **working roadmap updated for the approved Phase 1D.1 Adoption page-navigation merge**, 2026-12-21.
 Nothing below is authorised by being listed. Phase 1A and 1B were implemented
 and published through PR #168; their preservation close-out and baseline
 promotion are approved. Main's 2026-12-21 assessment-programme, CaboLabs LHR
@@ -9,8 +9,8 @@ baselines. The OpenCR registry review and then the Snowstorm/X-Road review
 promoted their respective baselines; the current active baseline is
 `occ-preservation-2026-12-21-snowstorm-xroad` (main `2c2c29af`). Phase 1C
 navigation was merged as `b8e2b4c5` in PR #171. The separate Phase 1D.1
-Adoption page-navigation pilot is implemented for review after merging that
-main; it is not approved, merged or published.
+Adoption page-navigation pilot is reviewed and approved for merge after merging
+that main; it is not yet merged or published.
 
 ## Phase status
 
@@ -22,7 +22,7 @@ main; it is not approved, merged or published.
 | Phase 1B | Implemented and published — existing-institution adoption pathway. |
 | Phase 1A/1B preservation close-out | **Complete** — approved by Mike Gifford on 2026-12-20; baseline `occ-preservation-2026-12-20-main-168` promoted. |
 | Phase 1C | **Complete — merged as `b8e2b4c5` in PR #171 and baseline `occ-preservation-2026-12-21-phase-1c-navigation` promoted** — hierarchical global navigation and supporting evidence. |
-| Phase 1D.1 | **Implemented for maintainer review — draft PR; not approved, merged or published and no baseline promotion** — Adoption page-navigation pilot. |
+| Phase 1D.1 | **Reviewed and approved for merge — not yet merged or published and no baseline promotion** — Adoption page-navigation pilot. |
 
 The sequence starts with decisions and small, reversible improvements. It delays
 navigation, page relocation, case-study publication and broad copy changes until
@@ -36,11 +36,10 @@ sequence. P4 is now complete as Phase 1C: the navigation was merged as
 
 Phase 1D.1 is a separate, bounded pilot for in-page navigation on Adoption:
 task-oriented shortcuts, a complete native-disclosure contents list and three
-contextual guidance asides. It is implemented for maintainer review in a draft
-pull request; it merged main `2c2c29af` and refreshed its comparison against
-the active Snowstorm/X-Road baseline. That observation/comparison still needs
-a digest-bound decision. Phase 1D.2 and Phase 1D.3 are not started or
-authorised.
+contextual guidance asides. It merged main `2c2c29af`, refreshed its comparison
+against the active Snowstorm/X-Road baseline, and was explicitly approved by
+Mike Gifford on 2026-12-21. It is not yet merged or published. Phase 1D.2 and
+Phase 1D.3 are not started or authorised.
 
 ## Priority order
 

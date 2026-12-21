@@ -214,7 +214,7 @@ class PhaseOneD1AdoptionNavigationTests(unittest.TestCase):
         crumb = next(node for node in walk(self.doc) if node.tag == "p" and "crumb" in classes(node))
         self.assertEqual(" ".join(text(crumb).split()), "Home / Adoption")
 
-    def test_review_state_points_to_the_exact_pending_comparison(self):
+    def test_review_state_points_to_the_exact_approved_comparison(self):
         review = json.loads((ROOT / "docs/content-design/phase-1d1-adoption-navigation/review-state.json").read_text())
         snapshot = json.loads((ROOT / "docs/content-design" / review["comparison_snapshot"]).read_text())
         observation = json.loads((ROOT / "docs/content-design" / review["observation_snapshot"]).read_text())
@@ -224,8 +224,14 @@ class PhaseOneD1AdoptionNavigationTests(unittest.TestCase):
             key: snapshot["summary"][key]
             for key in ("added", "modified", "removed", "relocated", "requires_review")
         })
-        self.assertFalse(review["review_decision_recorded"])
+        decisions = json.loads((ROOT / "docs/content-design/preservation-review-decisions.json").read_text())["decisions"]
+        accepted = [item for item in decisions if item.get("decision") == "accepted"]
+        self.assertTrue(review["review_decision_recorded"])
         self.assertFalse(review["baseline_promoted"])
+        self.assertEqual(review["review_decision"]["id"], accepted[0]["id"])
+        self.assertEqual(accepted[0]["observation_sha256"], review["observation_sha256"])
+        self.assertEqual(accepted[0]["comparison_sha256"], review["comparison_sha256"])
+        self.assertEqual(accepted[0]["approved_by"], "Mike Gifford")
         self.assertEqual(review["baseline_id"], "occ-preservation-2026-12-21-snowstorm-xroad")
         self.assertEqual(review["starting_main_commit"], "9efa24a1e65a7fe66a2f4ef30241c2369b06859a")
         self.assertEqual(review["merged_main_commit"], "2c2c29af")

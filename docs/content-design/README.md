@@ -2,7 +2,7 @@
 
 Status: **Phase 0, 0.1, 1A, 1B and 1C complete; Phase 1C merged and its
 preservation baseline promoted; Phase 1D.1 Adoption page-navigation pilot
-implemented for maintainer review**, 2026-12-21. Phase
+reviewed and approved for merge**, 2026-12-21. Phase
 1A/1B was published through
 [PR #168](https://github.com/mgifford/occ/pull/168). The close-out numbering
 correction and final preservation decision were approved, and baseline
@@ -48,7 +48,7 @@ earlier records. The [documentation map](../README.md) links here.
 | Phase 1B | Implemented and published — existing-institution adoption pathway. |
 | Phase 1A/1B preservation close-out | **Complete** — approved by Mike Gifford on 2026-12-20; baseline `occ-preservation-2026-12-20-main-168` promoted. |
 | Phase 1C | **Complete — merged as `b8e2b4c5` in PR #171; baseline `occ-preservation-2026-12-21-phase-1c-navigation` promoted** — hierarchical global navigation and supporting evidence. |
-| Phase 1D.1 | **Implemented for maintainer review — draft PR; not approved, merged or published and no baseline promotion** — Adoption page-navigation pilot. |
+| Phase 1D.1 | **Reviewed and approved for merge — not yet merged or published, and no baseline promotion** — Adoption page-navigation pilot. |
 
 ## Read in this order
 
@@ -68,7 +68,7 @@ earlier records. The [documentation map](../README.md) links here.
 | [Phase 1A/1B report](phase-1a-1b/README.md) | Historical PR #168 review record of the home-page introduction and existing-institution adoption route. |
 | [Phase 1A/1B close-out report](phase-1a-1b-closeout/README.md) | The numbering repair, final verification, three preservation states and proposed Phase 1C scope. |
 | [Phase 1C navigation report](phase-1c-navigation/README.md) | The hierarchical navigation implementation, before/after evidence, preservation comparison and review questions. |
-| [Phase 1D.1 Adoption page-navigation pilot](phase-1d1-adoption-navigation/README.md) | Local task shortcuts, complete contents list, contextual guidance, before/after measurements and the pending exact comparison. |
+| [Phase 1D.1 Adoption page-navigation pilot](phase-1d1-adoption-navigation/README.md) | Local task shortcuts, complete contents list, contextual guidance, before/after measurements and the approved exact comparison. |
 
 ## Scope and guardrails
 
@@ -187,7 +187,7 @@ Phase 1A/1B is published and its close-out is approved and promoted. The
 PR #171 as `b8e2b4c5` and its reviewed observation was promoted as
 `occ-preservation-2026-12-21-phase-1c-navigation`; see the
 [Phase 1C report](phase-1c-navigation/README.md). The Phase 1D.1 Adoption
-page-navigation pilot is **implemented for maintainer review only** — it is not
-approved, merged or published and its preservation comparison is pending.
+page-navigation pilot is **reviewed and approved for merge** — it is not yet
+merged or published, and its preservation baseline has not been promoted.
 Search redesign and broader content consolidation remain out of scope until a
 later explicit decision. Phase 1D.2 and 1D.3 are not authorised.

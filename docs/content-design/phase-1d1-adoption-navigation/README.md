@@ -1,8 +1,8 @@
 # Phase 1D.1: Adoption page navigation pilot
 
-Date: 2026-12-21. Status: **implemented for maintainer review in a draft pull
-request; not approved, merged or published, and no preservation baseline has
-been promoted.** Starting main: `9efa24a1e65a7fe66a2f4ef30241c2369b06859a`.
+Date: 2026-12-21. Status: **reviewed and approved for merge; not yet merged or
+published, and no preservation baseline has been promoted.** Starting main:
+`9efa24a1e65a7fe66a2f4ef30241c2369b06859a`.
 Implementation branch: `content-design/phase-1d1-adoption-navigation`.
 Candidate commit: `8b84ec395cfa2d5c2458fa22d09989a84b0756cb`. Draft PR: [#188](https://github.com/mgifford/occ/pull/188).
 Main merged for the refreshed review: `2c2c29af` (PR [#189](https://github.com/mgifford/occ/pull/189)).
@@ -83,14 +83,14 @@ Making it a named landmark and ordered list would change the shared page-head
 helper across every page and is left as a separate template decision, not a
 local pilot change.
 
-## Preservation result — awaiting a maintainer decision
+## Preservation result — approved by Mike Gifford
 
 Current review baseline: `occ-preservation-2026-12-21-snowstorm-xroad`
 
 - Baseline observation: `48726cdf58ab0e0ee45e0b9be4a9d1cbe0708811cfedf724bc6b3b5118edaa91`
 - Observation: `dfd87b8fd28ec628d74905cc3fdb64e697274339ddb8edc001de2a5443f7c652`
 - Comparison: `4d2c77694c63e296c2fed4d5ec177512cc28635fd11c9d7ac057615848b167a9`
-- **79 added, 7 modified, 0 removed, 0 relocated; 7 require review**
+- **79 added, 7 modified, 0 removed, 0 relocated; 7 review items accepted**
 
 The seven review items are:
 
@@ -111,8 +111,14 @@ links, 3 new task shortcuts, 6 contextual links) and 40 new prose blocks
 (navigation labels and the contextual guidance). No anchor, record ID, API/MCP
 contract, link destination or substantive paragraph was removed or relocated.
 
-No review decision is recorded for this observation. The active decision list
-is empty, the comparison remains pending, and the baseline was not promoted.
+Mike Gifford explicitly approved this exact observation/comparison on
+2026-12-21, selecting “Approve this exact comparison” in the review session.
+The accepted decision is
+`phase-1d1-adoption-navigation-snowstorm-final-2026-12-21` in
+[preservation-review-decisions.json](../preservation-review-decisions.json).
+It accepts the seven items above, including the five documented block-kind
+changes. The baseline was not promoted and the pilot is not yet merged or
+published.
 Snapshot: [comparison](../preservation-comparisons/phase-1d1-adoption-navigation-snowstorm-review-2026-12-21.md)
 ([JSON](../preservation-comparisons/phase-1d1-adoption-navigation-snowstorm-review-2026-12-21.json),
 [observation](../preservation-comparisons/phase-1d1-adoption-navigation-snowstorm-review-2026-12-21.observation.json)).
@@ -123,20 +129,15 @@ is superseded and is not an approval candidate.
 
 - `python3 tools/build.py`, `tools/check.py`, `tools/validate_catalogue.py` and
   the schema validation pass; Pagefind regenerated 30 pages.
-- Evidence suite: **344 tests, 343 passed, 0 skipped, 1 expected failure**
-  (`test_no_unreviewed_content_changes`); the failure is the pending
-  digest-bound review gate.
+- Evidence suite: **344 tests, 344 passed, 0 failures** after the digest-bound
+  review decision was recorded; `test_no_unreviewed_content_changes` now
+  passes.
 - `tests/page_navigation_test.mjs`: **105 checks, 0 failures**, axe-core
   4.14.1 zero violations in light and dark; forced-colours emulation and the
   no-JavaScript/script-failure states are checked separately.
 - Existing `tests/navigation_test.mjs`: **689 checks, 0 failures**;
   `tests/a11y.mjs`: 31 pages, 0 failures; existing `tests/usability.mjs` and
   `tests/phase1_search_eval.mjs` rerun before and after.
-- CI on review head `63fa7943`: the `Accessibility tests` workflow (including
-  the new page-navigation step) passes, as do `Deploy Worker` and AccessLint.
-  The push and pull-request `MCP smoke test` workflows stop only at the
-  expected preservation gate after **344 tests**; their later steps are
-  skipped until a decision exists.
 - Detailed measurements: [usability report](usability-report.md),
   [task walkthrough](task-walkthrough.md), [manual review](manual-review.md),
   [design decisions](design-decisions.md) and [change register](change-register.md).
@@ -146,12 +147,13 @@ research. VoiceOver, NVDA, TalkBack, physical touch, real browser zoom,
 real-OS high contrast and representative participant research remain untested;
 [issue #173](https://github.com/mgifford/occ/issues/173) tracks that work.
 
-## Review requested
+## Review outcome
 
-Mike Gifford should review the exact observation/comparison and the design
-trade-offs recorded here. The proposed first shortcut is 55 px later in the
-closed page than the old action row at the top of the page because the local
-navigation adds a visible title and disclosure affordance; direct arrival via
-the home CTA puts the navigation and first shortcut in view at 1366×768 and
-390×844, but not fully at 320×800. The complete list and contextual links are
-also new reviewable content. The implementation stops at this review gate.
+Mike Gifford approved the refreshed observation/comparison before merge on
+2026-12-21. The proposed first shortcut is 55 px later in the closed page than
+the old action row at the top of the page because the local navigation adds a
+visible title and disclosure affordance; direct arrival via the home CTA puts
+the navigation and first shortcut in view at 1366×768 and 390×844, but not
+fully at 320×800. The complete list and contextual links are also part of the
+reviewed evidence. The pilot is approved for merge but has not been merged or
+published, and its baseline has not been promoted.

@@ -1,8 +1,8 @@
 # Handover: Phase 1D.1 Adoption page-navigation pilot
 
-Date: 2026-12-21. Status: **implemented for maintainer review in a draft pull
-request; not approved, merged or published, and no preservation baseline has
-been promoted.** PR: [#188](https://github.com/mgifford/occ/pull/188) (draft). Branch:
+Date: 2026-12-21. Status: **reviewed and approved for merge; not yet merged or
+published, and no preservation baseline has been promoted.**
+PR: [#188](https://github.com/mgifford/occ/pull/188). Branch:
 `content-design/phase-1d1-adoption-navigation`. Starting main:
 `9efa24a1e65a7fe66a2f4ef30241c2369b06859a`. Candidate commit:
 `8b84ec395cfa2d5c2458fa22d09989a84b0756cb`. Main merged for the refreshed
@@ -46,10 +46,9 @@ dependency or JavaScript was added. Phase 1D.2 and 1D.3 were not started.
 - `python3 tools/check.py`: 32 pages checked, all local targets resolve.
   Catalogue validation: 30 blocks, 12 WHO components, 82 software records,
   7 assessments. Schema validation: 229 records across 23 schemas.
-- Evidence suite: **344 tests, 343 passed, 1 expected failure,
-  `test_no_unreviewed_content_changes`.** It fails because the new exact
-  comparison intentionally awaits a maintainer decision; this is the review
-  gate, not permission to bypass it.
+- Evidence suite: **344 tests, 344 passed, 0 failures** after the digest-bound
+  review decision was recorded; `test_no_unreviewed_content_changes` now
+  passes.
 - `tests/page_navigation_test.mjs`: **105 checks, 0 failures**, axe-core 4.14.1
   zero violations in light/dark; forced colours, text spacing, 200% root text,
   no-JavaScript, script failure, `/occ/`, direct links, Back/Forward and the
@@ -65,10 +64,6 @@ dependency or JavaScript was added. Phase 1D.2 and 1D.3 were not started.
 - Usability: five established viewports, 0 horizontal overflow before and after;
   actual positions and the visible-choice/expanded-height comparison are in
   [the usability report](../content-design/phase-1d1-adoption-navigation/usability-report.md).
-- CI on review head `63fa7943`: `Accessibility tests` (including the new
-  page-navigation step) passes; `Deploy Worker` and AccessLint pass. The push
-  and pull-request MCP smoke tests stop only at the expected preservation gate
-  after 344 tests; later steps are skipped until a decision exists.
 - `tests/page_navigation_walkthrough.mjs`: 10/10 expert tasks reached from both
   the home page and direct arrival; 10/10 without search; all ten task queries
   returned `adoption.html` in Pagefind page results.
@@ -83,12 +78,14 @@ unperformed and are still tracked in [issue #173](https://github.com/mgifford/oc
 - Baseline observation: `48726cdf58ab0e0ee45e0b9be4a9d1cbe0708811cfedf724bc6b3b5118edaa91`
 - Candidate observation: `dfd87b8fd28ec628d74905cc3fdb64e697274339ddb8edc001de2a5443f7c652`
 - Candidate comparison: `4d2c77694c63e296c2fed4d5ec177512cc28635fd11c9d7ac057615848b167a9`
-- **79 added, 7 modified, 0 removed, 0 relocated; 7 require review**
+- **79 added, 7 modified, 0 removed, 0 relocated; 7 review items accepted**
 
-No decision is recorded. The 7 review items are five link-label blocks whose
-semantic kind changed from `text` to `li` (same words, order and hrefs), the
-scoped stylesheet, and the rebuilt Pagefind entry. No anchor, record ID, source
-link or substantive paragraph was removed or relocated. The exact refreshed
+Mike Gifford explicitly accepted this exact observation/comparison on
+2026-12-21 (`phase-1d1-adoption-navigation-snowstorm-final-2026-12-21`). The 7
+review items are five link-label blocks whose semantic kind changed from
+`text` to `li` (same words, order and hrefs), the scoped stylesheet, and the
+rebuilt Pagefind entry. No anchor, record ID, source link or substantive
+paragraph was removed or relocated. The exact refreshed
 snapshot is
 [`phase-1d1-adoption-navigation-snowstorm-review-2026-12-21.json`](../content-design/preservation-comparisons/phase-1d1-adoption-navigation-snowstorm-review-2026-12-21.json).
 The earlier OpenCR-baseline snapshot is retained but superseded, not an
@@ -96,22 +93,23 @@ approval candidate.
 
 ## Outstanding
 
-- Mike Gifford's digest-bound decision on the exact candidate observation and
-  comparison. The gate stays pending until then; do not promote a baseline.
-- Review the measured placement trade-off: the local navigation is after the
+- The exact comparison is approved and the gate is closed. The PR is not
+  merged or published and no baseline has been promoted; do not merge or
+  promote without the normal follow-through.
+- Keep the measured placement trade-off on record: the local navigation is after the
   existing introduction; the first primary shortcut is 55 px later at page top
   than the old action row at 1366×768 (still no above-fold fit there), but the
   existing home CTA puts the navigation and first shortcut in view at
   1366×768, 1363×936, 768×1024 and 390×844.
-- Review the two possible task wrong turns: the visible “Assess institutional
+- Keep the two possible task wrong turns on record: the visible “Assess institutional
   readiness” topic leads to migration readiness rather than authorization
   readiness; “Plan procurement” leads to modular acquisition packages rather
   than either named procurement section. Both accurate destinations are in the
   complete list.
 - Arrange the remaining manual accessibility checks; no automated result is a
   WCAG conformance claim.
-- This draft is not merged or published. Do not start 1D.2/1D.3 without a new
-  maintainer decision.
+- This PR is approved for merge but not merged or published. Do not start
+  1D.2/1D.3 without a new maintainer decision.
 
 ## Lessons learned
 

@@ -1,7 +1,7 @@
 {
   "schema_version": "1.0",
   "phase": "1D.1-adoption-navigation-pilot",
-  "status": "implemented-for-maintainer-review",
+  "status": "approved-for-merge-awaiting-merge",
   "branch": "content-design/phase-1d1-adoption-navigation",
   "starting_main_commit": "9efa24a1e65a7fe66a2f4ef30241c2369b06859a",
   "candidate_commit": "8b84ec395cfa2d5c2458fa22d09989a84b0756cb",
@@ -19,11 +19,11 @@
   },
   "comparison_snapshot": "preservation-comparisons/phase-1d1-adoption-navigation-snowstorm-review-2026-12-21.json",
   "observation_snapshot": "preservation-comparisons/phase-1d1-adoption-navigation-snowstorm-review-2026-12-21.observation.json",
-  "review_decision_recorded": false,
+  "review_decision_recorded": true,
   "baseline_promoted": false,
   "published": false,
   "scope_page": "adoption.html",
-  "implementation_commit_role": "Pilot implementation, evidence and review package in a draft pull request; not approved or merged.",
+  "implementation_commit_role": "Pilot implementation, evidence and review package; reviewed and approved for merge, not yet merged or published.",
   "review_items": {
     "prose_modified": 5,
     "linked_resources_modified": 2,
@@ -37,7 +37,7 @@
     "task_walkthrough": "10/10 tasks reached from home and direct arrival; 10/10 without search; 10/10 queries returned adoption in results",
     "search_evaluation": "12-query evaluation before and after: 11/12 top-eight expectations, same single miss (Avoid vendor lock-in); one ordering change (Adoption 5 to 7 for Clinical data portability), still top eight. No search algorithm, weighting or configuration changed.",
     "manual_accessibility_checks": "not performed; remains issue #173",
-    "evidence_suite": "344 tests: 343 passed, 1 expected gate failure (test_no_unreviewed_content_changes)",
+    "evidence_suite": "344 tests, 344 passed, 0 failures after the recorded review decision",
     "refreshed_after_merge": "Merged main 2c2c29af (PR 189) and refreshed against the Snowstorm/X-Road baseline; build, pagefind, inventory, schema and browser suites rerun."
   },
   "evidence": [
@@ -62,13 +62,14 @@
   },
   "merge_commit": "65430ae99d840f2aa3d280a366d13e7475895bd2",
   "merged_main_commit_full": "2c2c29af5492d7f911aaa1d3cd9fe84b6aefc8cd",
-  "ci_at_review_head": {
-    "head": "63fa7943a37de53fe3e026bc8137092029d8a51b",
-    "accessibility_tests": "pass (includes 105-check page-navigation suite)",
-    "deploy_worker": "pass",
-    "accesslint": "pass",
-    "pull_request_mcp_smoke_test": "failure only at expected pending-review preservation gate after 344 tests",
-    "push_mcp_smoke_test": "failure only at expected pending-review preservation gate after 344 tests",
-    "later_mcp_search_planner_steps": "skipped pending review decision"
-  }
+  "review_decision": {
+    "id": "phase-1d1-adoption-navigation-snowstorm-final-2026-12-21",
+    "decision": "accepted",
+    "approved_by": "Mike Gifford",
+    "approved_on": "2026-12-21",
+    "reviewed_commit": "25c016f856fc94d0ea22cea10d331a174fcfe170",
+    "path": "docs/content-design/preservation-review-decisions.json"
+  },
+  "requires_review_after_decision": 0,
+  "merged": false
 }
