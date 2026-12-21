@@ -1,14 +1,14 @@
 # Software assessment programme
 
-Status: programme and triage drafted 2026-12-21. The first bounded automated test run is recorded in
-[`demo/lhr-assessment/evidence/ehrbase-run.json`](../../demo/lhr-assessment/evidence/ehrbase-run.json).
-No independent OCC assessment result has been accepted yet. This page describes the method; it is
-not a certification scheme or a claim that every project has been evaluated.
+Status: programme and triage drafted 2026-12-21; two local automated LHR API-test results are recorded
+(EHRbase pass, CaboLabs partial). No independent verification has been completed. This page describes
+the method; it is not a certification scheme or a claim that every project has been evaluated.
 
 ## The problem this fixes
 
-At 2026-12-21 the catalogue has 82 software records. Six have a proposed assessment test and none
-has an accepted assessment result. Most records used to say "OCC conformance has not been evaluated."
+At 2026-12-21 the catalogue has 82 software records. Six assessment records cover the first wave:
+two now record local automated API-test results and four remain proposed tests. No independent
+verification has been completed. Most records used to say "OCC conformance has not been evaluated."
 That sentence made an ordinary gap in OCC's work sound like a criticism of each project.
 
 Assessment status describes what OCC has done. It does not rate the project. A missing assessment
@@ -33,10 +33,10 @@ Assessment follows the existing [evidence model](README.md) and goes in small, a
 5. **Keep it current.** A new software or specification version makes an earlier result a candidate
    for re-testing. Do not silently carry a pass forward.
 
-A successful test run is a test-run artifact, not an accepted assessment by itself. An assessment
-result needs a dated review of what the run does and does not establish. Passing this first kit does
-not establish clinical safety, privacy, security, accessibility, interoperability or procurement
-readiness.
+After a run, review its acceptance checks against the stated scope and record the result with its
+limitations. A recorded automated result is still not independent verification. Passing this first
+kit does not establish clinical safety, privacy, security, accessibility, interoperability or
+procurement readiness.
 
 ## Four assessment routes
 
@@ -60,9 +60,19 @@ against [`schemas/assessment-triage.schema.json`](../../schemas/assessment-triag
 The first executable method is the
 [OCC-LHR-R001 longitudinal-record test kit](occ-lhr-r001-test-kit.md). It uses the same synthetic
 composition and checks against EHRbase and CaboLabs EHRServer. A run against one implementation is
-not a substitution result; the same protocol must be repeated against the other product. The kit
-now has a local EHRbase 2.39.0 run dated 2026-12-21: 11 checks passed. Read the
-[run artifact](../../demo/lhr-assessment/evidence/ehrbase-run.json) and its limits before citing it.
+not a substitution result; the same protocol must be repeated against the other product.
+
+The 2026-12-21 local runs use the same requirement and synthetic content:
+
+- EHRbase 2.39.0 passed 11 of 11 checks; its recorded result is **pass**.
+- CaboLabs EHRServer 2.3 at source commit `ca4088c6` passed 13 of 14 checks; its recorded result is
+  **partial**. The correction was accepted as version 2 and both versions exist in storage, but a
+  GET by composition UID still returned version 1. See the
+  [CaboLabs retrieval finding](../reviews/2026-12-21-cabolabs-lhr-retrieval.md).
+
+Read the [EHRbase run](../../demo/lhr-assessment/evidence/ehrbase-run.json) and
+[CaboLabs run](../../demo/lhr-assessment/evidence/cabolabs-run.json) and their limits before citing
+them. Neither is independent verification.
 
 After the longitudinal-record pair, complete the other four proposed first-wave tests: Snowstorm
 terminology, HAPI FHIR exchange, OpenCR registry matching and X-Road information mediation. Then
@@ -96,19 +106,22 @@ also submit a pull request with a test kit, reproducible run and assessment reco
 supplier's own evidence as self-assessment. Existing third-party results, such as an openEHR or
 FHIR test report, remain third-party evidence and need their own assessor, date, version and scope.
 
-A proposed test stays `not-tested` until it has been executed and reviewed. A failed test records
-what failed and the remediation status; it is not a reason to hide the project. Unknown and failed
-are valid published states.
+A proposed test stays `not-tested` until it has been executed and the method and result reviewed. A
+partial or failed result records what did not meet the test and the remediation status; it is not
+a reason to hide the project. Unknown and failed are valid published states.
 
 ## First milestones
 
 1. All 82 records have a route and a neutral assessment status. Done in the 2026-12-21 draft.
-2. Complete the EHRbase/CaboLabs longitudinal-record pair with one shared fixture.
+2. Run the shared longitudinal-record kit on EHRbase and CaboLabs. Local automated runs are recorded
+   (pass and partial); independent reproduction and resolution of the CaboLabs retrieval finding
+   remain.
 3. Complete the other four starter tests.
 4. Add reusable kits for the largest candidate groups (exchange, terminology, identity and mapping).
 5. Report coverage as completed requirement–implementation pairs, not a single percentage of
    "conformant" products.
 
 See also the [assurance page](../../assurance.html#assessment-programme), the
-[starter review](../reviews/assessment-starter-review.md) and
+[starter review](../reviews/assessment-starter-review.md), the
+[CaboLabs retrieval finding](../reviews/2026-12-21-cabolabs-lhr-retrieval.md) and
 [`data/assessments.json`](../../data/assessments.json).

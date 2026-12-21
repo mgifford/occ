@@ -258,7 +258,7 @@ class NegativeControlTests(unittest.TestCase):
 
     def test_changed_assessment_result_is_detected(self):
         current = self.mutated()
-        current["assessment_results"]["starter-ehrbase-lhr"]["result"] = "pass"
+        current["assessment_results"]["starter-ehrbase-lhr"]["result"] = "partial"
         comparison = self.compare(current)
         self.assertTrue(any(
             item["change"] == "modified" and item["category"] == "assessment-result"

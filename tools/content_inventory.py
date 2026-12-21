@@ -381,7 +381,7 @@ PAGE_METADATA: dict[str, dict] = {
         "navigation_location": "Primary navigation: Assurance",
         "related_pages": ["research.html", "gaps.html", "software.html", "sandbox.html"],
         "evidence_qualifications": [
-            "Five proposed assessment plans exist and none is an executed OCC assessment.",
+            "Two local automated API-test results are recorded (EHRbase pass, CaboLabs partial) and four proposed assessment plans remain not tested. No independent verification has been completed.",
             "Synthetic experiments and standards assessments are evidence activities, not formal conformance results.",
         ],
     },
@@ -892,6 +892,17 @@ def build_inventory() -> dict:
     by_collection: dict[str, list[dict]] = {}
     for document in documents:
         by_collection.setdefault(document["collection"], []).append(document)
+    assessment_items = _json("data/assessments.json").get("items", [])
+    assessment_counts: dict[str, int] = {}
+    for assessment in assessment_items:
+        result = assessment.get("result", "unknown")
+        assessment_counts[result] = assessment_counts.get(result, 0) + 1
+    assessment_status = ", ".join(
+        f"{assessment_counts[key]} {label}"
+        for key, label in [("pass", "pass"), ("partial", "partial"), ("fail", "fail"),
+                           ("inconclusive", "inconclusive"), ("not-tested", "not tested"),
+                           ("not-applicable", "not applicable")]
+        if key in assessment_counts)
 
     collections = []
     for collection in sorted(by_collection):
@@ -989,8 +1000,8 @@ def build_inventory() -> dict:
         "collections": collections,
         "assessment_records": {
             "count": len(by_collection.get("assessments", [])),
-            "status": "all proposed-test / not-tested",
-            "note": "These are formal assessment plans. Synthetic experiments are recorded separately and are not conformance assessments.",
+            "status": assessment_status or "no assessment results",
+            "note": "Results are scoped automated or manual assessments; proposed tests are plans. Synthetic experiments are recorded separately and are not conformance assessments.",
         },
         "experiments": EXPERIMENTS,
     }

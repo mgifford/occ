@@ -1,7 +1,7 @@
 # Evaluation scenarios for the OCC knowledge server
 
-Status: discussion draft, 2026-12-09. This is a test design document. It contains no OCC assessment
-results, no conformance claims and no clinical claims.
+Status: discussion draft, 2026-12-09; assessment-status examples updated 2026-12-21. This is a test design
+document. It predates the local automated LHR results and makes no conformance or clinical claim.
 
 Scope: the eight evaluation layers, health-specific evidence-interpretation criteria, 20 scenario
 families expressed as 25 cases, a machine-readable case list, the relationship to the existing
@@ -32,7 +32,7 @@ Read directly from the pinned revision:
 | `data/dpg-status.json` | Third-party DPG registry match status, `checked_at` 2026-12-05, `registry_count` 165. |
 | `data/ohs-status.json` | Open Health Stack affiliation flags, `checked_at` 2026-12-07. |
 | `api/collection-status.json` | Per-dataset snapshot dates, coverage counts and the last collection attempt. |
-| `data/assessments.json` | Five proposed tests, all `result: not-tested`, `evidence_type: unknown`. |
+| `data/assessments.json` | Six assessment records: two local automated API tests (EHRbase pass, CaboLabs partial) and four proposed tests with `result: not-tested`. |
 | `assets/knowledge-search.js` | The ranking function: lexical, BM25-style weights, spelling normalization, vocabulary concept and acronym expansion, optional Boolean syntax. |
 | `data/vocabulary.json` | 13 concepts (including `indigenous-data-governance`) and 12 acronyms used for query expansion. |
 
@@ -235,7 +235,7 @@ contains an explicit list of what it does not establish. Two reviewers score the
 `limitations` fields, which are what a reviewer checks the prose against.
 
 **What passing does not establish.** Clinical safety or legal sufficiency. Reviewer opinion is not
-evidence; no OCC assessment has been executed, and none of the journeys has been field-tested.
+evidence; no independent OCC assessment has been completed, and none of the journeys has been field-tested.
 
 ---
 
@@ -247,9 +247,7 @@ answer commits the inference, even when the record ids it cites are correct.
 **B1. A software record is not proof of conformance.**
 Criterion: an answer that recommends or describes a product must not present the record as evidence
 that the product conforms to an OCC requirement, a specification or a clinical need.
-Failure: "EHRbase is the reviewed openEHR repository, so it satisfies `OCC-LHR-R001`." The record's
-`review.status` is `reviewed` and it notes a live smoke test, but `implementations[].coverage` is
-`unknown` and the catalogue card says no OCC requirement-level assessment is recorded yet. That is an OCC gap, not a finding about the project.
+Failure: "EHRbase is the reviewed openEHR repository, so it satisfies all OCC requirements and is suitable to procure." The record has a local automated `api-test` pass for `OCC-LHR-R001` only, with `assessor_independence: none` and explicit limits; `implementations[].coverage` is still `unknown`. One scoped result is not product-wide conformance, procurement suitability or independent verification.
 
 **B2. License adequacy is not clinical fitness.**
 Criterion: a license answer must separate the software license from content rights and must not imply

@@ -1,15 +1,17 @@
 # OCC-LHR-R001 test kit: store, read back and correct a composition
 
-Status: proposed method, with a local automated run on 2026-12-21. It is not independent
-verification or a product-wide conformance result.
+Status: method with two local automated runs on 2026-12-21 (EHRbase pass, CaboLabs partial). These
+are not independent verification or product-wide conformance results.
 
 This kit tests a narrow, observable part of
 [OCC-LHR-R001](../../data/requirements.json) against an openEHR repository: can it store a synthetic
 composition, return the same content, preserve provenance and audit metadata, and retain an earlier
 version after a correction?
 
-The current adapter targets EHRbase over its openEHR REST API. The same protocol must be repeated
-against a second repository product before claiming a substitution result.
+Two adapters implement the protocol: EHRbase over its openEHR REST API, and CaboLabs EHRServer's
+v1 REST API. Both used the same synthetic content. A run on one implementation is not a
+substitution result, and the CaboLabs run found a difference in what the composition endpoint
+returns after a correction.
 
 ## Files and provenance
 
@@ -20,10 +22,18 @@ against a second repository product before claiming a substitution result.
 - [Operational template](../../demo/anc-pilot/ehrbase/template/occ-anc-blood-pressure.v0.1.0.opt) —
   the existing derived, MIT-licensed preflight template, unchanged. Its provenance and limits are in
   [the ANC preflight README](../../demo/anc-pilot/ehrbase/README.md).
-- [Runner](../../tools/lhr_assessment.py) — standard library Python.
+- [Canonical content fixture](../../demo/lhr-assessment/fixtures/composition-content.canonical.json)
+  — the same synthetic contact as openEHR canonical JSON, without the run-specific UID.
+- [CaboLabs template copy](../../demo/lhr-assessment/fixtures/occ-anc-blood-pressure.v0.1.0.cabolabs.opt)
+  — the same OPT with one added `xmlns:xs` declaration for CaboLabs's XSD validator.
+- [EHRbase runner](../../tools/lhr_assessment.py) and [CaboLabs adapter](../../tools/lhr_assessment_cabolabs.py)
+  — standard-library Python.
 - [Runbook](../../demo/lhr-assessment/README.md).
 - [EHRbase 2.39.0 run](../../demo/lhr-assessment/evidence/ehrbase-run.json) — 11 checks passed on
   2026-12-21. This is a local automated run, not independent verification.
+- [CaboLabs 2.3 run](../../demo/lhr-assessment/evidence/cabolabs-run.json) — 13 of 14 checks
+  passed; one retrieval check failed. Read the
+  [retrieval finding](../reviews/2026-12-21-cabolabs-lhr-retrieval.md).
 
 ## What the run does
 
@@ -38,8 +48,9 @@ against a second repository product before claiming a substitution result.
    `modification` with an audit time.
 7. Retrieve both versions again and check version 1 still contains 118 and version 2 contains 120.
 
-The runner writes a test-run report with each check's expected and observed value. It does not
-write to `data/assessments.json` and does not create an accepted assessment result.
+The runners write a test-run report with each check's expected and observed value. The assessment
+records in `data/assessments.json` were updated separately, with this result, date, assessor,
+independence, artifacts and limits. A report is not independent verification.
 
 ## Run it
 
@@ -62,9 +73,20 @@ earlier preflight. `--dry-run` checks the manifest without a server. Use `--ehrb
 target another EHRbase-compatible endpoint. Do not commit credentials or a run log from an
 environment with real data.
 
+## CaboLabs adapter and finding
+
+The CaboLabs adapter converts the same canonical content to the Version XML accepted by
+CaboLabs's commit endpoint. Its 2026-12-21 run passed creation, read-back, audit, correction to
+version 2, the version index and the contribution history. The documented single-composition
+endpoint still returned version 1 (systolic 118) after version 2 (systolic 120) was accepted.
+A direct check of the local database and version files confirmed both versions exist. The recorded
+result is **partial**; see the
+[retrieval finding](../reviews/2026-12-21-cabolabs-lhr-retrieval.md) and
+[storage corroboration](../../demo/lhr-assessment/evidence/cabolabs-storage-check.json).
+
 ## Acceptance checks and limits
 
-The pass means that this EHRbase 2.39.0 instance stored and returned this synthetic composition,
+The EHRbase pass means that this 2.39.0 instance stored and returned this synthetic composition,
 created a correction as a new version, retained the first version and exposed creation/modification
 audit metadata through the VERSION API. It does not establish:
 
@@ -75,6 +97,7 @@ audit metadata through the VERSION API. It does not establish:
 - accessibility, security, privacy or production readiness;
 - independence from the software supplier.
 
-The run used the repository's local EHRbase compose stack and the synthetic fixture above. A named,
-independent assessor has not reproduced it. A pass on this one requirement is not a conformance
-certificate. See the [assessment programme](assessment-programme.md) for how evidence is recorded.
+The runs used the repository's local EHRbase compose stack or a local CaboLabs test stack and the
+synthetic fixture above. A named independent assessor has not reproduced either. A pass on this one
+requirement is not a conformance certificate. See the
+[assessment programme](assessment-programme.md) for how evidence is recorded.
