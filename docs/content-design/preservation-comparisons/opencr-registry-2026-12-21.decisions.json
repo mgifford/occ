@@ -1,0 +1,23 @@
+{
+  "schema_version": "1.0",
+  "kind": "content-preservation-review-decisions",
+  "baseline_id": "occ-preservation-2026-12-21-ferroehr-lhr",
+  "note": "Archived decision for the exact OpenCR registry result comparison. The accepted state was promoted to baseline occ-preservation-2026-12-21-opencr-registry.",
+  "decisions": [
+    {
+      "id": "opencr-registry-2026-12-21",
+      "decision": "accepted",
+      "baseline_id": "occ-preservation-2026-12-21-ferroehr-lhr",
+      "approved_by": "Mike Gifford",
+      "approved_on": "2026-12-21",
+      "justification": "Reviewed the 2026-12-21 OpenCR registry comparison: 55 additions, 64 modifications, 9 removals, no relocations. The OpenCR assessment changes from proposed/not-tested to a partial automated API-test result with 42 checks (41 pass) and an explicit merge-audit failure. The OpenCR software record changes from unknown licence to verified MIT open-source, and G14 drops from 16 to 15 unknown records. The removals are the old license limitation, the redundant software limitation, and the G14 page link/anchor that included the old count; the G14 anchor is now the 15-record title. All changed content reflects the verified license and the recorded test result. No unrelated page was removed. The maintainer said \"proceed\" after the 2026-12-21 OpenCR recommendation.",
+      "observation_sha256": "2fb5198780eb4de91c76994d8ba7a559bbd64921cce8808b9c0287c20c880ff7",
+      "comparison_sha256": "8972cc8c24acb5001af2af874729c4e1ba12becea285d9def8cbf467e7a732a5",
+      "evidence": [
+        "docs/handover/2026-12-21-opencr-registry.md",
+        "docs/assurance/occ-registry-r001-test-kit.md",
+        "demo/registry-assessment/evidence/opencr-run.json"
+      ]
+    }
+  ]
+}

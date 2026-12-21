@@ -1,7 +1,7 @@
 {
   "schema_version": "1.0",
   "kind": "content-preservation-review-decisions",
-  "baseline_id": "occ-preservation-2026-12-21-ferroehr-lhr",
+  "baseline_id": "occ-preservation-2026-12-21-opencr-registry",
   "note": "Decisions cover only the exact comparison named by their baseline and observation digests. Earlier decisions are archived under preservation-comparisons/ after their reviewed state was promoted to a baseline.",
   "decisions": []
 }

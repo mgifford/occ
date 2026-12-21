@@ -393,7 +393,7 @@
     },
     {
       "id": "G14",
-      "name": "Unresolved licensing evidence parked for 16 records",
+      "name": "Unresolved licensing evidence parked for 15 records",
       "priority": "Implementation prerequisite",
       "blocks": [
         "lhr",
@@ -417,7 +417,6 @@
         "ohdsi-data-quality-dashboard",
         "ohdsi-usagi",
         "ohs-fhir-foundations",
-        "opencr",
         "prozorro-sale",
         "sovereign-cloud-stack"
       ],

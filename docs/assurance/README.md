@@ -7,8 +7,9 @@ This folder holds assessment methods for checking whether OCC claims hold up. A 
 - [Software assessment programme](assessment-programme.md): neutral assessment states, triage routes for every software record and the first wave.
 - [OCC-LHR-R001 test kit](occ-lhr-r001-test-kit.md): the first shared requirement-test method, with local EHRbase, CaboLabs and FerroEHR adapters and runs.
 - [OCC-EXCHANGE-R001 test kit](occ-exchange-r001-test-kit.md): FHIR R4 profile validation, Bundle rejection and mapping limits on HAPI FHIR.
-- [Independent reproduction brief](reproduction-brief.md): the four local results, who can repeat one independently, what to record and how to submit it.
+- [OCC-REGISTRY-R001 test kit](occ-registry-r001-test-kit.md): OpenCR duplicate, conflict, merge, break and audit-run checks.
+- [Independent reproduction brief](reproduction-brief.md): the five local results, who can repeat one independently, what to record and how to submit it.
 
-At 2026-12-21, `data/assessments.json` contains seven assessment records: four record local automated API-test results (EHRbase pass; CaboLabs partial; HAPI FHIR pass; FerroEHR pass) and three remain proposed tests. No independent verification has been completed. Record an assessment result only with the software version, specification version, method, date, assessor independence and limitations. Dated review findings belong in [docs/reviews/](../reviews/); durable lessons belong in [docs/lessons/](../lessons/).
+At 2026-12-21, `data/assessments.json` contains seven assessment records: five record local automated API-test results (EHRbase pass; CaboLabs partial; HAPI FHIR pass; FerroEHR pass; OpenCR partial) and two remain proposed tests. No independent verification has been completed. Record an assessment result only with the software version, specification version, method, date, assessor independence and limitations. Dated review findings belong in [docs/reviews/](../reviews/); durable lessons belong in [docs/lessons/](../lessons/).
 
 This distinction is deliberate: a plan can exist without a review, and a review can exist without a completed assurance assessment.

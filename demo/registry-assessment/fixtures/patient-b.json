@@ -1,0 +1,32 @@
+{
+  "resourceType": "Patient",
+  "id": "occ-registry-b",
+  "identifier": [
+    {
+      "system": "http://clientregistry.org/openmrs",
+      "value": "OCC-REG-B"
+    },
+    {
+      "system": "http://clientregistry.org/nationalid",
+      "value": "OCC-NID-0001"
+    }
+  ],
+  "active": true,
+  "name": [
+    {
+      "use": "official",
+      "family": "Nakato",
+      "given": [
+        "Amara"
+      ]
+    }
+  ],
+  "telecom": [
+    {
+      "system": "phone",
+      "value": "0700000001"
+    }
+  ],
+  "gender": "female",
+  "birthDate": "1990-01-01"
+}

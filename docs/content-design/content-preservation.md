@@ -4,7 +4,7 @@ Phase 0.1 separates three things that the original manifest combined:
 
 | Artifact | Role | Normal regeneration |
 | --- | --- | --- |
-| [`preservation-baseline.json`](preservation-baseline.json) | The active approved snapshot (`occ-preservation-2026-12-21-ferroehr-lhr`), which supersedes the earlier archived baselines. | **Never rewritten** by the inventory command. |
+| [`preservation-baseline.json`](preservation-baseline.json) | The active approved snapshot (`occ-preservation-2026-12-21-opencr-registry`), which supersedes the earlier archived baselines. | **Never rewritten** by the inventory command. |
 | [`preservation-observation.json`](preservation-observation.json) | The content observed in the current checkout. | Rewritten by `tools/content_inventory.py`. |
 | [`preservation-comparison.json`](preservation-comparison.json) and [`.md`](preservation-comparison.md) | Added, removed, modified and relocated content, with review flags. | Rewritten from baseline and observation. |
 
@@ -42,7 +42,12 @@ removing a page or anchor. On 2026-12-21 the FerroEHR LHR and reproduction revie
 [`baseline-approvals/2026-12-21-ferroehr-lhr.json`](baseline-approvals/2026-12-21-ferroehr-lhr.json).
 It recorded the FerroEHR pass and its disclosed adapter fixture delta, updated the count to four
 local automated results and added the independent reproduction brief, without removing a page or
-anchor.
+anchor. On 2026-12-21 the OpenCR registry review promoted
+`occ-preservation-2026-12-21-opencr-registry` through
+[`baseline-approvals/2026-12-21-opencr-registry.json`](baseline-approvals/2026-12-21-opencr-registry.json).
+It recorded the OpenCR partial result and its missing merge AuditEvent, corrected the MIT licence
+and reduced G14 from 16 to 15 records. The G14 anchor moved from the old count-based title to
+`#unresolved-licensing-evidence-parked-for-15-records`; no other anchor was removed.
 
 ```zsh
 python3 tools/build.py
@@ -163,9 +168,11 @@ accepted decision is archived at
 [`preservation-comparisons/phase-1a-1b-closeout-2026-12-20.decisions.json`](preservation-comparisons/phase-1a-1b-closeout-2026-12-20.decisions.json);
 the documented baseline approval is
 [`baseline-approvals/2026-12-20-phase-1a-1b-closeout.json`](baseline-approvals/2026-12-20-phase-1a-1b-closeout.json).
-The active baseline is now `occ-preservation-2026-12-21-ferroehr-lhr`; the previous
-`occ-preservation-2026-12-21-hapi-fhir-exchange` was archived. The FerroEHR comparison is
+The active baseline is now `occ-preservation-2026-12-21-opencr-registry`; the previous
+`occ-preservation-2026-12-21-ferroehr-lhr` was archived. The OpenCR comparison is
 archived at
+[`preservation-comparisons/opencr-registry-2026-12-21.json`](preservation-comparisons/opencr-registry-2026-12-21.json);
+the FerroEHR comparison is archived at
 [`preservation-comparisons/ferroehr-lhr-2026-12-21.json`](preservation-comparisons/ferroehr-lhr-2026-12-21.json);
 the HAPI exchange comparison is archived at
 [`preservation-comparisons/hapi-fhir-exchange-2026-12-21.json`](preservation-comparisons/hapi-fhir-exchange-2026-12-21.json);

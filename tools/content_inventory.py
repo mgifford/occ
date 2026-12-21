@@ -381,7 +381,7 @@ PAGE_METADATA: dict[str, dict] = {
         "navigation_location": "Primary navigation: Assurance",
         "related_pages": ["research.html", "gaps.html", "software.html", "sandbox.html"],
         "evidence_qualifications": [
-            "Four local automated API-test results are recorded (EHRbase pass, CaboLabs partial, HAPI FHIR pass, FerroEHR pass) and three proposed assessment plans remain not tested. No independent verification has been completed.",
+            "Five local automated API-test results are recorded (EHRbase pass, CaboLabs partial, HAPI FHIR pass, FerroEHR pass, OpenCR partial) and two proposed assessment plans remain not tested. No independent verification has been completed.",
             "Synthetic experiments and standards assessments are evidence activities, not formal conformance results.",
         ],
     },

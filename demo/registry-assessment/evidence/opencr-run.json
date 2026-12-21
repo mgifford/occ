@@ -1,0 +1,1389 @@
+{
+  "schema_version": "1.0",
+  "kit_id": "occ-registry-r001",
+  "report_type": "assessment-kit-run",
+  "status": "completed-with-findings",
+  "requirement_ids": [
+    "OCC-REGISTRY-R001"
+  ],
+  "software": {
+    "name": "OpenCR",
+    "version": "published image; source.bb06e1a9",
+    "base_url": "https://localhost:3000",
+    "image": "intrahealth/opencr@sha256:cd0d0f099318db9c1e9bd44115f1e9680ff7ebc825cab8d5e8f2657821227b72",
+    "repository": "https://github.com/intrahealth/client-registry",
+    "repository_head": "7569452055dc6de2719e1e362e78a7d7973856d4"
+  },
+  "deployment": {
+    "compose_file": "docker-compose.cicd.yml",
+    "compose_source_commit": "bb06e1a94127e80e3f19dab81bfbe5118cf54c12",
+    "compose_sha256": "592b1dfb0ebaa08487b6c897c41339cae1ca35a3c268f6f03d396b1d98ddc184",
+    "matching": "elasticsearch",
+    "decision_rules_sha256": "d572331a15c3e818e8258d75a8b132be156fb1144324ea6ab7eac29aee06431f",
+    "base_url": "https://localhost:3000",
+    "openapi": "https://localhost:3000/fhir/metadata",
+    "platform": "Docker Desktop on macOS arm64; all three source images are linux/amd64 and ran through emulation",
+    "loopback_only": true,
+    "client_certificate": "The repository-provided test certificate CN=openmrs expired 2024-05-29 and the OpenCR build rejects it. The runner first calls the documented local admin login (root@intrahealth.org / intrahealth). That returns a JWT and sets OpenCR's process-wide authorized flag in this build; later calls succeed while the test certificate is still presented. This is development authentication, not a security result."
+  },
+  "history_source": {
+    "hapi_url": "http://127.0.0.1:8080/fhir",
+    "note": "FHIR Resource._history is read from the local HAPI admin API; the OpenCR /fhir gateway returns 404 for _history."
+  },
+  "started_at": "2026-12-21T16:19:36.048608+00:00",
+  "checks": [
+    {
+      "id": "fixture_sha256_potential_a",
+      "result": "pass",
+      "expected": "031c6f4a30f8a4d65683b2dc25466c1632d4903416e93898c6ba09530edf83dc",
+      "observed": "031c6f4a30f8a4d65683b2dc25466c1632d4903416e93898c6ba09530edf83dc",
+      "detail": ""
+    },
+    {
+      "id": "fixture_sha256_potential_b",
+      "result": "pass",
+      "expected": "b2b3b0ff68ad80789a5116c1fe06f207d41c3fa1ec2bfac4f5cf69f13c9c7cf5",
+      "observed": "b2b3b0ff68ad80789a5116c1fe06f207d41c3fa1ec2bfac4f5cf69f13c9c7cf5",
+      "detail": ""
+    },
+    {
+      "id": "fixture_sha256_auto_a",
+      "result": "pass",
+      "expected": "93c8689d9a78b5f91061725a83ae225317d3880c1a431c604d162887872e0086",
+      "observed": "93c8689d9a78b5f91061725a83ae225317d3880c1a431c604d162887872e0086",
+      "detail": ""
+    },
+    {
+      "id": "fixture_sha256_auto_b",
+      "result": "pass",
+      "expected": "1451baf1658beca5563db39bd7566eb48b857c7b3240541eaf1370d42c4cd420",
+      "observed": "1451baf1658beca5563db39bd7566eb48b857c7b3240541eaf1370d42c4cd420",
+      "detail": ""
+    },
+    {
+      "id": "fixture_sha256_conflict",
+      "result": "pass",
+      "expected": "8e4767663eefb82b5974c8a31f2a953c511beba540eeff0d46c3023d7e5f44d0",
+      "observed": "8e4767663eefb82b5974c8a31f2a953c511beba540eeff0d46c3023d7e5f44d0",
+      "detail": ""
+    },
+    {
+      "id": "server_fhir_version",
+      "result": "pass",
+      "expected": "4.0.1",
+      "observed": {
+        "status": 200,
+        "fhirVersion": "4.0.1"
+      },
+      "detail": ""
+    },
+    {
+      "id": "clean_start",
+      "result": "pass",
+      "expected": {
+        "initial_patient_total": 0,
+        "admin_user_ready": true
+      },
+      "observed": {
+        "initial_patient_total": 0,
+        "admin_user_ready": true
+      },
+      "detail": ""
+    },
+    {
+      "id": "potential_a_created",
+      "result": "pass",
+      "expected": "200 and LocationCRUID",
+      "observed": {
+        "status": 200,
+        "cr_uid": "Patient/37eb8292-323a-407d-b3ea-26be0b6c6fb0"
+      },
+      "detail": ""
+    },
+    {
+      "id": "potential_b_created",
+      "result": "pass",
+      "expected": "200 and LocationCRUID",
+      "observed": {
+        "status": 200,
+        "cr_uid": "Patient/6c7ec063-0f6d-45a6-854f-f8b12472e583"
+      },
+      "detail": ""
+    },
+    {
+      "id": "potential_pair_distinct_golden_records",
+      "result": "pass",
+      "expected": "two separate one-link references before adjudication",
+      "observed": {
+        "a_links": [
+          "Patient/37eb8292-323a-407d-b3ea-26be0b6c6fb0"
+        ],
+        "b_links": [
+          "Patient/6c7ec063-0f6d-45a6-854f-f8b12472e583"
+        ]
+      },
+      "detail": ""
+    },
+    {
+      "id": "potential_match_flagged",
+      "result": "pass",
+      "expected": "potentialMatches tag on the submitted client",
+      "observed": {
+        "tags": [
+          "openmrs",
+          "potentialMatches"
+        ]
+      },
+      "detail": ""
+    },
+    {
+      "id": "potential_pair_score_5",
+      "result": "pass",
+      "expected": {
+        "rows": 2,
+        "scores": [
+          5,
+          5
+        ]
+      },
+      "observed": {
+        "status": 200,
+        "rows": 2,
+        "score_a_from_b": 5,
+        "score_b_from_a": 5
+      },
+      "detail": ""
+    },
+    {
+      "id": "potential_match_listed",
+      "result": "pass",
+      "expected": {
+        "status": 200,
+        "contains": "occ-registry-b"
+      },
+      "observed": {
+        "status": 200,
+        "issue_ids": [
+          "occ-registry-b"
+        ]
+      },
+      "detail": ""
+    },
+    {
+      "id": "unresolved_match_audited",
+      "result": "pass",
+      "expected": "submission AuditEvent with potential match detail for A",
+      "observed": {
+        "auto_ids": [],
+        "potential_ids": [
+          "occ-registry-a"
+        ],
+        "conflict_ids": []
+      },
+      "detail": ""
+    },
+    {
+      "id": "manual_merge_response",
+      "result": "pass",
+      "expected": "2xx",
+      "observed": 200,
+      "detail": ""
+    },
+    {
+      "id": "manual_merge_seen_in_links",
+      "result": "pass",
+      "expected": "both patient records reference the chosen golden",
+      "observed": {
+        "a": [
+          "Patient/6c7ec063-0f6d-45a6-854f-f8b12472e583"
+        ],
+        "b": [
+          "Patient/6c7ec063-0f6d-45a6-854f-f8b12472e583"
+        ]
+      },
+      "detail": ""
+    },
+    {
+      "id": "manual_merge_seen_in_golden_records",
+      "result": "pass",
+      "expected": "chosen golden links both clients; old golden is replaced-by",
+      "observed": {
+        "chosen_links": [
+          "Patient/occ-registry-b",
+          "Patient/occ-registry-a"
+        ],
+        "old_links": [
+          {
+            "other": {
+              "reference": "Patient/6c7ec063-0f6d-45a6-854f-f8b12472e583"
+            },
+            "type": "replaced-by"
+          }
+        ]
+      },
+      "detail": ""
+    },
+    {
+      "id": "manual_merge_tagged_human_adjudication",
+      "result": "pass",
+      "expected": "humanAdjudication tag",
+      "observed": {
+        "tags": [
+          "openmrs",
+          "autoMatches",
+          "humanAdjudication"
+        ]
+      },
+      "detail": ""
+    },
+    {
+      "id": "manual_merge_clears_potential_flag",
+      "result": "pass",
+      "expected": "the potential match issue is cleared",
+      "observed": {
+        "issue_ids": []
+      },
+      "detail": ""
+    },
+    {
+      "id": "merge_resolution_writes_audit_event",
+      "result": "fail",
+      "expected": "a new AuditEvent reference to the merge",
+      "observed": {
+        "new_audit_events": 0
+      },
+      "detail": ""
+    },
+    {
+      "id": "merge_change_traceable_in_patient_history",
+      "result": "pass",
+      "expected": "patient history has at least an unchanged-submission state and the merged state",
+      "observed": {
+        "versions": 3,
+        "version_links": [
+          [
+            "Patient/6c7ec063-0f6d-45a6-854f-f8b12472e583"
+          ],
+          [
+            "Patient/37eb8292-323a-407d-b3ea-26be0b6c6fb0"
+          ],
+          []
+        ]
+      },
+      "detail": ""
+    },
+    {
+      "id": "break_after_merge_response",
+      "result": "pass",
+      "expected": "200",
+      "observed": 200,
+      "detail": ""
+    },
+    {
+      "id": "break_separates_a_from_merged_golden",
+      "result": "pass",
+      "expected": "A moves to a new golden record; B stays on the merged golden",
+      "observed": {
+        "a_links": [
+          "Patient/49203987-fc1b-48dc-99b9-7fec041a5140"
+        ],
+        "b_links": [
+          "Patient/6c7ec063-0f6d-45a6-854f-f8b12472e583"
+        ]
+      },
+      "detail": ""
+    },
+    {
+      "id": "break_recorded_on_both_patients",
+      "result": "pass",
+      "expected": {
+        "a_broken_match": "Patient/occ-registry-b",
+        "b_broken_match": "Patient/occ-registry-a"
+      },
+      "observed": {
+        "a": [
+          "Patient/occ-registry-b"
+        ],
+        "b": [
+          "Patient/occ-registry-a"
+        ]
+      },
+      "detail": ""
+    },
+    {
+      "id": "break_audit_event_present",
+      "result": "pass",
+      "expected": "AuditEvent entity name break for A",
+      "observed": [
+        "8db9e363-838e-471c-bee1-ce0655d6b22b"
+      ],
+      "detail": ""
+    },
+    {
+      "id": "prior_link_retained_after_break",
+      "result": "pass",
+      "expected": "the former merged link remains in history and identifiers are intact",
+      "observed": {
+        "history_links": [
+          [
+            "Patient/49203987-fc1b-48dc-99b9-7fec041a5140"
+          ],
+          [
+            "Patient/6c7ec063-0f6d-45a6-854f-f8b12472e583"
+          ],
+          [
+            "Patient/37eb8292-323a-407d-b3ea-26be0b6c6fb0"
+          ],
+          []
+        ],
+        "identifiers": [
+          {
+            "system": "http://clientregistry.org/openmrs",
+            "value": "OCC-REG-A"
+          },
+          {
+            "system": "http://clientregistry.org/nationalid",
+            "value": "OCC-NID-0001"
+          }
+        ]
+      },
+      "detail": ""
+    },
+    {
+      "id": "auto_a_created",
+      "result": "pass",
+      "expected": "200 and LocationCRUID",
+      "observed": {
+        "status": 200,
+        "cr_uid": "Patient/995c6dd7-db4a-4647-b154-c191365597ba"
+      },
+      "detail": ""
+    },
+    {
+      "id": "auto_b_created",
+      "result": "pass",
+      "expected": "200 and LocationCRUID",
+      "observed": {
+        "status": 200,
+        "cr_uid": "Patient/995c6dd7-db4a-4647-b154-c191365597ba"
+      },
+      "detail": ""
+    },
+    {
+      "id": "duplicate_auto_matched",
+      "result": "pass",
+      "expected": "C and D share one golden record with an autoMatches tag",
+      "observed": {
+        "c_links": [
+          "Patient/995c6dd7-db4a-4647-b154-c191365597ba"
+        ],
+        "d_links": [
+          "Patient/995c6dd7-db4a-4647-b154-c191365597ba"
+        ],
+        "d_tags": [
+          "openmrs",
+          "autoMatches"
+        ]
+      },
+      "detail": ""
+    },
+    {
+      "id": "duplicate_auto_match_audited",
+      "result": "pass",
+      "expected": "D submission AuditEvent lists C as an auto match",
+      "observed": {
+        "auto_ids": [
+          "occ-registry-c"
+        ],
+        "potential_ids": [],
+        "conflict_ids": []
+      },
+      "detail": ""
+    },
+    {
+      "id": "break_auto_match_response",
+      "result": "pass",
+      "expected": "200",
+      "observed": 200,
+      "detail": ""
+    },
+    {
+      "id": "auto_break_creates_new_golden",
+      "result": "pass",
+      "expected": "D moves to a new golden and records brokenMatch to C",
+      "observed": {
+        "id": "occ-registry-d",
+        "links": [
+          "Patient/f1444413-94b3-4847-9ee3-a5c3ac2e574b"
+        ],
+        "tags": [
+          "openmrs",
+          "autoMatches"
+        ],
+        "broken_match": [
+          "Patient/occ-registry-c"
+        ],
+        "identifiers": [
+          {
+            "system": "http://clientregistry.org/openmrs",
+            "value": "OCC-REG-D"
+          },
+          {
+            "system": "http://clientregistry.org/nationalid",
+            "value": "OCC-NID-0002"
+          },
+          {
+            "system": "http://clientregistry.org/artnumber",
+            "value": "OCC-ART-0001"
+          }
+        ],
+        "version_id": "2"
+      },
+      "detail": ""
+    },
+    {
+      "id": "unbreak_auto_match_response",
+      "result": "pass",
+      "expected": "200 or 201",
+      "observed": 201,
+      "detail": ""
+    },
+    {
+      "id": "unbreak_restores_auto_merged_link",
+      "result": "pass",
+      "expected": "C and D again share the original golden and have no brokenMatch extension",
+      "observed": {
+        "c_links": [
+          "Patient/995c6dd7-db4a-4647-b154-c191365597ba"
+        ],
+        "d_links": [
+          "Patient/995c6dd7-db4a-4647-b154-c191365597ba"
+        ],
+        "d_broken": []
+      },
+      "detail": ""
+    },
+    {
+      "id": "unbreak_audit_event_present",
+      "result": "pass",
+      "expected": "AuditEvent entity name unBreak for D",
+      "observed": true,
+      "detail": ""
+    },
+    {
+      "id": "second_break_for_conflict_response",
+      "result": "pass",
+      "expected": "200",
+      "observed": 200,
+      "detail": ""
+    },
+    {
+      "id": "two_similar_golden_groups_ready",
+      "result": "pass",
+      "expected": "C and D are on different golden records",
+      "observed": {
+        "d_links": [
+          "Patient/1d477664-97ec-4860-81a4-757ba6aefc0f"
+        ]
+      },
+      "detail": ""
+    },
+    {
+      "id": "conflict_submit_response",
+      "result": "pass",
+      "expected": "200 and LocationCRUID",
+      "observed": {
+        "status": 200,
+        "cr_uid": "Patient/1d477664-97ec-4860-81a4-757ba6aefc0f"
+      },
+      "detail": ""
+    },
+    {
+      "id": "conflict_flagged",
+      "result": "pass",
+      "expected": "conflictMatches and autoMatches tags on E",
+      "observed": {
+        "tags": [
+          "openmrs",
+          "conflictMatches",
+          "autoMatches"
+        ]
+      },
+      "detail": ""
+    },
+    {
+      "id": "conflict_has_distinct_audited_candidates",
+      "result": "pass",
+      "expected": "one auto candidate and one distinct conflict candidate",
+      "observed": {
+        "auto_ids": [
+          "occ-registry-d"
+        ],
+        "potential_ids": [],
+        "conflict_ids": [
+          "occ-registry-c"
+        ]
+      },
+      "detail": ""
+    },
+    {
+      "id": "conflict_listed_as_match_issue",
+      "result": "pass",
+      "expected": {
+        "status": 200,
+        "contains": "occ-registry-e"
+      },
+      "observed": {
+        "status": 200,
+        "issue_ids": [
+          "occ-registry-e"
+        ]
+      },
+      "detail": ""
+    },
+    {
+      "id": "prior_identifiers_preserved",
+      "result": "pass",
+      "expected": "each fixture identifier is still present and unchanged",
+      "observed": {
+        "all_unchanged": true
+      },
+      "detail": ""
+    }
+  ],
+  "observations": {
+    "after_potential_pair": {
+      "a": {
+        "id": "occ-registry-a",
+        "links": [
+          "Patient/37eb8292-323a-407d-b3ea-26be0b6c6fb0"
+        ],
+        "tags": [
+          "openmrs"
+        ],
+        "broken_match": [],
+        "identifiers": [
+          {
+            "system": "http://clientregistry.org/openmrs",
+            "value": "OCC-REG-A"
+          },
+          {
+            "system": "http://clientregistry.org/nationalid",
+            "value": "OCC-NID-0001"
+          }
+        ],
+        "version_id": "2"
+      },
+      "b": {
+        "id": "occ-registry-b",
+        "links": [
+          "Patient/6c7ec063-0f6d-45a6-854f-f8b12472e583"
+        ],
+        "tags": [
+          "openmrs",
+          "potentialMatches"
+        ],
+        "broken_match": [],
+        "identifiers": [
+          {
+            "system": "http://clientregistry.org/openmrs",
+            "value": "OCC-REG-B"
+          },
+          {
+            "system": "http://clientregistry.org/nationalid",
+            "value": "OCC-NID-0001"
+          }
+        ],
+        "version_id": "2"
+      },
+      "a_cr_uid": "Patient/37eb8292-323a-407d-b3ea-26be0b6c6fb0",
+      "b_cr_uid": "Patient/6c7ec063-0f6d-45a6-854f-f8b12472e583"
+    },
+    "potential_match_rows": [
+      {
+        "id": "occ-registry-b",
+        "gender": "female",
+        "given": "Amara",
+        "family": "Nakato",
+        "birthDate": "1990-01-01",
+        "phone": "0700000001",
+        "uid": "6c7ec063-0f6d-45a6-854f-f8b12472e583",
+        "ouid": "6c7ec063-0f6d-45a6-854f-f8b12472e583",
+        "source_id": "OCC-REG-B",
+        "source": "OpenMRS",
+        "scores": {
+          "OCC-REG-A": 5
+        },
+        "identifier_http://clientregistry.org/openmrs": "OCC-REG-B",
+        "identifier_http://clientregistry.org/nationalid": "OCC-NID-0001"
+      },
+      {
+        "id": "occ-registry-a",
+        "gender": "female",
+        "given": "Amara",
+        "family": "Nakato",
+        "birthDate": "1990-01-01",
+        "phone": "0700000001",
+        "uid": "37eb8292-323a-407d-b3ea-26be0b6c6fb0",
+        "ouid": "37eb8292-323a-407d-b3ea-26be0b6c6fb0",
+        "source_id": "OCC-REG-A",
+        "source": "OpenMRS",
+        "scores": {
+          "OCC-REG-B": 5
+        },
+        "identifier_http://clientregistry.org/openmrs": "OCC-REG-A",
+        "identifier_http://clientregistry.org/nationalid": "OCC-NID-0001"
+      }
+    ],
+    "audit_count_before_merge": 2,
+    "manual_merge": {
+      "chosen_golden": "6c7ec063-0f6d-45a6-854f-f8b12472e583",
+      "original_links": {
+        "occ-registry-b": {
+          "uid": "6c7ec063-0f6d-45a6-854f-f8b12472e583",
+          "ouid": "6c7ec063-0f6d-45a6-854f-f8b12472e583"
+        },
+        "occ-registry-a": {
+          "uid": "37eb8292-323a-407d-b3ea-26be0b6c6fb0",
+          "ouid": "37eb8292-323a-407d-b3ea-26be0b6c6fb0"
+        }
+      }
+    },
+    "after_manual_merge": {
+      "a": {
+        "id": "occ-registry-a",
+        "links": [
+          "Patient/6c7ec063-0f6d-45a6-854f-f8b12472e583"
+        ],
+        "tags": [
+          "openmrs"
+        ],
+        "broken_match": [],
+        "identifiers": [
+          {
+            "system": "http://clientregistry.org/openmrs",
+            "value": "OCC-REG-A"
+          },
+          {
+            "system": "http://clientregistry.org/nationalid",
+            "value": "OCC-NID-0001"
+          }
+        ],
+        "version_id": "3"
+      },
+      "b": {
+        "id": "occ-registry-b",
+        "links": [
+          "Patient/6c7ec063-0f6d-45a6-854f-f8b12472e583"
+        ],
+        "tags": [
+          "openmrs",
+          "autoMatches",
+          "humanAdjudication"
+        ],
+        "broken_match": [],
+        "identifiers": [
+          {
+            "system": "http://clientregistry.org/openmrs",
+            "value": "OCC-REG-B"
+          },
+          {
+            "system": "http://clientregistry.org/nationalid",
+            "value": "OCC-NID-0001"
+          }
+        ],
+        "version_id": "3"
+      }
+    },
+    "audit_count_after_merge": 2,
+    "new_audit_events_after_merge": [],
+    "merge_audit_event_written": false,
+    "after_break": {
+      "a": {
+        "id": "occ-registry-a",
+        "links": [
+          "Patient/49203987-fc1b-48dc-99b9-7fec041a5140"
+        ],
+        "tags": [
+          "openmrs"
+        ],
+        "broken_match": [
+          "Patient/occ-registry-b"
+        ],
+        "identifiers": [
+          {
+            "system": "http://clientregistry.org/openmrs",
+            "value": "OCC-REG-A"
+          },
+          {
+            "system": "http://clientregistry.org/nationalid",
+            "value": "OCC-NID-0001"
+          }
+        ],
+        "version_id": "4"
+      },
+      "b": {
+        "id": "occ-registry-b",
+        "links": [
+          "Patient/6c7ec063-0f6d-45a6-854f-f8b12472e583"
+        ],
+        "tags": [
+          "openmrs",
+          "autoMatches",
+          "humanAdjudication"
+        ],
+        "broken_match": [
+          "Patient/occ-registry-a"
+        ],
+        "identifiers": [
+          {
+            "system": "http://clientregistry.org/openmrs",
+            "value": "OCC-REG-B"
+          },
+          {
+            "system": "http://clientregistry.org/nationalid",
+            "value": "OCC-NID-0001"
+          }
+        ],
+        "version_id": "4"
+      }
+    },
+    "break_audit_count": 3,
+    "after_auto_pair": {
+      "c": {
+        "id": "occ-registry-c",
+        "links": [
+          "Patient/995c6dd7-db4a-4647-b154-c191365597ba"
+        ],
+        "tags": [
+          "openmrs"
+        ],
+        "broken_match": [],
+        "identifiers": [
+          {
+            "system": "http://clientregistry.org/openmrs",
+            "value": "OCC-REG-C"
+          },
+          {
+            "system": "http://clientregistry.org/nationalid",
+            "value": "OCC-NID-0002"
+          },
+          {
+            "system": "http://clientregistry.org/artnumber",
+            "value": "OCC-ART-0001"
+          }
+        ],
+        "version_id": "2"
+      },
+      "d": {
+        "id": "occ-registry-d",
+        "links": [
+          "Patient/995c6dd7-db4a-4647-b154-c191365597ba"
+        ],
+        "tags": [
+          "openmrs",
+          "autoMatches"
+        ],
+        "broken_match": [],
+        "identifiers": [
+          {
+            "system": "http://clientregistry.org/openmrs",
+            "value": "OCC-REG-D"
+          },
+          {
+            "system": "http://clientregistry.org/nationalid",
+            "value": "OCC-NID-0002"
+          },
+          {
+            "system": "http://clientregistry.org/artnumber",
+            "value": "OCC-ART-0001"
+          }
+        ],
+        "version_id": "1"
+      }
+    },
+    "after_unbreak": {
+      "c": {
+        "id": "occ-registry-c",
+        "links": [
+          "Patient/995c6dd7-db4a-4647-b154-c191365597ba"
+        ],
+        "tags": [
+          "openmrs",
+          "autoMatches"
+        ],
+        "broken_match": [],
+        "identifiers": [
+          {
+            "system": "http://clientregistry.org/openmrs",
+            "value": "OCC-REG-C"
+          },
+          {
+            "system": "http://clientregistry.org/nationalid",
+            "value": "OCC-NID-0002"
+          },
+          {
+            "system": "http://clientregistry.org/artnumber",
+            "value": "OCC-ART-0001"
+          }
+        ],
+        "version_id": "5"
+      },
+      "d": {
+        "id": "occ-registry-d",
+        "links": [
+          "Patient/995c6dd7-db4a-4647-b154-c191365597ba"
+        ],
+        "tags": [
+          "openmrs",
+          "autoMatches"
+        ],
+        "broken_match": [],
+        "identifiers": [
+          {
+            "system": "http://clientregistry.org/openmrs",
+            "value": "OCC-REG-D"
+          },
+          {
+            "system": "http://clientregistry.org/nationalid",
+            "value": "OCC-NID-0002"
+          },
+          {
+            "system": "http://clientregistry.org/artnumber",
+            "value": "OCC-ART-0001"
+          }
+        ],
+        "version_id": "4"
+      }
+    },
+    "after_conflict": {
+      "e": {
+        "id": "occ-registry-e",
+        "links": [
+          "Patient/1d477664-97ec-4860-81a4-757ba6aefc0f"
+        ],
+        "tags": [
+          "openmrs",
+          "conflictMatches",
+          "autoMatches"
+        ],
+        "broken_match": [],
+        "identifiers": [
+          {
+            "system": "http://clientregistry.org/openmrs",
+            "value": "OCC-REG-E"
+          },
+          {
+            "system": "http://clientregistry.org/nationalid",
+            "value": "OCC-NID-0002"
+          },
+          {
+            "system": "http://clientregistry.org/artnumber",
+            "value": "OCC-ART-0001"
+          }
+        ],
+        "version_id": "1"
+      },
+      "c_before": {
+        "id": "occ-registry-c",
+        "links": [
+          "Patient/995c6dd7-db4a-4647-b154-c191365597ba"
+        ],
+        "tags": [
+          "openmrs"
+        ],
+        "broken_match": [],
+        "identifiers": [
+          {
+            "system": "http://clientregistry.org/openmrs",
+            "value": "OCC-REG-C"
+          },
+          {
+            "system": "http://clientregistry.org/nationalid",
+            "value": "OCC-NID-0002"
+          },
+          {
+            "system": "http://clientregistry.org/artnumber",
+            "value": "OCC-ART-0001"
+          }
+        ],
+        "version_id": "2"
+      },
+      "d_before": {
+        "id": "occ-registry-d",
+        "links": [
+          "Patient/1d477664-97ec-4860-81a4-757ba6aefc0f"
+        ],
+        "tags": [
+          "openmrs",
+          "autoMatches"
+        ],
+        "broken_match": [
+          "Patient/occ-registry-c"
+        ],
+        "identifiers": [
+          {
+            "system": "http://clientregistry.org/openmrs",
+            "value": "OCC-REG-D"
+          },
+          {
+            "system": "http://clientregistry.org/nationalid",
+            "value": "OCC-NID-0002"
+          },
+          {
+            "system": "http://clientregistry.org/artnumber",
+            "value": "OCC-ART-0001"
+          }
+        ],
+        "version_id": "5"
+      }
+    },
+    "audit_events": [
+      {
+        "id": "8de6f4b9-d658-436d-84b6-81d7935c969a",
+        "last_updated": "2026-12-21T16:19:55.730+00:00",
+        "recorded": "2026-12-21T04:19:55.716+00:00",
+        "action": "C",
+        "subtype_codes": [
+          "create"
+        ],
+        "outcome": "0",
+        "entity_names": [
+          "CRUID",
+          "submittedResource"
+        ],
+        "references": [
+          "Patient/37eb8292-323a-407d-b3ea-26be0b6c6fb0",
+          "Patient/occ-registry-a"
+        ],
+        "match_detail": null
+      },
+      {
+        "id": "5d151f6c-ab0c-4870-9801-dcb85d9b42bc",
+        "last_updated": "2026-12-21T16:19:57.040+00:00",
+        "recorded": "2026-12-21T04:19:57.010+00:00",
+        "action": "C",
+        "subtype_codes": [
+          "create"
+        ],
+        "outcome": "0",
+        "entity_names": [
+          "CRUID",
+          "submittedResource"
+        ],
+        "references": [
+          "Patient/6c7ec063-0f6d-45a6-854f-f8b12472e583",
+          "Patient/occ-registry-b"
+        ],
+        "match_detail": {
+          "auto_ids": [],
+          "potential_ids": [
+            "occ-registry-a"
+          ],
+          "conflict_ids": []
+        }
+      },
+      {
+        "id": "8db9e363-838e-471c-bee1-ce0655d6b22b",
+        "last_updated": "2026-12-21T16:19:59.792+00:00",
+        "recorded": "2026-12-21T04:19:59.785+00:00",
+        "action": "U",
+        "subtype_codes": [
+          "update"
+        ],
+        "outcome": "0",
+        "entity_names": [
+          "break",
+          "oldCRUID",
+          "breakFrom"
+        ],
+        "references": [
+          "Patient/occ-registry-a",
+          "Patient/6c7ec063-0f6d-45a6-854f-f8b12472e583",
+          "Patient/occ-registry-b"
+        ],
+        "match_detail": null
+      },
+      {
+        "id": "cced4f39-c155-4126-81af-71813b37e70e",
+        "last_updated": "2026-12-21T16:20:01.611+00:00",
+        "recorded": "2026-12-21T04:20:01.599+00:00",
+        "action": "C",
+        "subtype_codes": [
+          "create"
+        ],
+        "outcome": "0",
+        "entity_names": [
+          "CRUID",
+          "submittedResource"
+        ],
+        "references": [
+          "Patient/995c6dd7-db4a-4647-b154-c191365597ba",
+          "Patient/occ-registry-c"
+        ],
+        "match_detail": null
+      },
+      {
+        "id": "38fdb323-64ab-4376-acd2-2653ffba803b",
+        "last_updated": "2026-12-21T16:20:02.525+00:00",
+        "recorded": "2026-12-21T04:20:02.518+00:00",
+        "action": "C",
+        "subtype_codes": [
+          "create"
+        ],
+        "outcome": "0",
+        "entity_names": [
+          "CRUID",
+          "match",
+          "submittedResource"
+        ],
+        "references": [
+          "Patient/995c6dd7-db4a-4647-b154-c191365597ba",
+          "Patient/occ-registry-c",
+          "Patient/occ-registry-d"
+        ],
+        "match_detail": {
+          "auto_ids": [
+            "occ-registry-c"
+          ],
+          "potential_ids": [],
+          "conflict_ids": []
+        }
+      },
+      {
+        "id": "8156036d-42fc-4d09-8d97-9b539b1b1f58",
+        "last_updated": "2026-12-21T16:20:03.268+00:00",
+        "recorded": "2026-12-21T04:20:03.257+00:00",
+        "action": "U",
+        "subtype_codes": [
+          "update"
+        ],
+        "outcome": "0",
+        "entity_names": [
+          "break",
+          "oldCRUID",
+          "breakFrom"
+        ],
+        "references": [
+          "Patient/occ-registry-d",
+          "Patient/995c6dd7-db4a-4647-b154-c191365597ba",
+          "Patient/occ-registry-c"
+        ],
+        "match_detail": null
+      },
+      {
+        "id": "21130569-5315-45ad-b563-6a97888e9317",
+        "last_updated": "2026-12-21T16:20:04.966+00:00",
+        "recorded": "2026-12-21T04:20:04.341+00:00",
+        "action": null,
+        "subtype_codes": [
+          null
+        ],
+        "outcome": "0",
+        "entity_names": [],
+        "references": [],
+        "match_detail": null
+      },
+      {
+        "id": "9290b860-2237-45d8-9b53-71291238df01",
+        "last_updated": "2026-12-21T16:20:04.994+00:00",
+        "recorded": "2026-12-21T04:20:04.945+00:00",
+        "action": null,
+        "subtype_codes": [
+          null
+        ],
+        "outcome": "0",
+        "entity_names": [],
+        "references": [],
+        "match_detail": null
+      },
+      {
+        "id": "d252b434-7887-44ea-9f12-04ceccb23dbb",
+        "last_updated": "2026-12-21T16:20:05.023+00:00",
+        "recorded": "2026-12-21T04:20:04.946+00:00",
+        "action": "U",
+        "subtype_codes": [
+          "update"
+        ],
+        "outcome": "0",
+        "entity_names": [
+          "unBreak",
+          "unBreakFromCRUID",
+          "unBreakFromResource"
+        ],
+        "references": [
+          "Patient/occ-registry-d",
+          "Patient/995c6dd7-db4a-4647-b154-c191365597ba",
+          "Patient/occ-registry-c"
+        ],
+        "match_detail": null
+      },
+      {
+        "id": "38752e0c-85de-4e9f-8d41-9d8abc0e98c4",
+        "last_updated": "2026-12-21T16:20:05.610+00:00",
+        "recorded": "2026-12-21T04:20:05.605+00:00",
+        "action": "U",
+        "subtype_codes": [
+          "update"
+        ],
+        "outcome": "0",
+        "entity_names": [
+          "break",
+          "oldCRUID",
+          "breakFrom"
+        ],
+        "references": [
+          "Patient/occ-registry-d",
+          "Patient/995c6dd7-db4a-4647-b154-c191365597ba",
+          "Patient/occ-registry-c"
+        ],
+        "match_detail": null
+      },
+      {
+        "id": "7abbc4d9-185d-4111-a591-3099cff1a919",
+        "last_updated": "2026-12-21T16:20:06.279+00:00",
+        "recorded": "2026-12-21T04:20:06.274+00:00",
+        "action": "C",
+        "subtype_codes": [
+          "create"
+        ],
+        "outcome": "0",
+        "entity_names": [
+          "CRUID",
+          "match",
+          "submittedResource"
+        ],
+        "references": [
+          "Patient/1d477664-97ec-4860-81a4-757ba6aefc0f",
+          "Patient/occ-registry-d",
+          "Patient/occ-registry-e"
+        ],
+        "match_detail": {
+          "auto_ids": [
+            "occ-registry-d"
+          ],
+          "potential_ids": [],
+          "conflict_ids": [
+            "occ-registry-c"
+          ]
+        }
+      }
+    ],
+    "audit_count": 11,
+    "history_after_manual_break": [
+      {
+        "version_id": "4",
+        "last_updated": "2026-12-21T16:19:59.729+00:00",
+        "links": [
+          "Patient/49203987-fc1b-48dc-99b9-7fec041a5140"
+        ],
+        "tags": [
+          "openmrs"
+        ],
+        "broken_match": [
+          "Patient/occ-registry-b"
+        ]
+      },
+      {
+        "version_id": "3",
+        "last_updated": "2026-12-21T16:19:58.063+00:00",
+        "links": [
+          "Patient/6c7ec063-0f6d-45a6-854f-f8b12472e583"
+        ],
+        "tags": [
+          "openmrs"
+        ],
+        "broken_match": []
+      },
+      {
+        "version_id": "2",
+        "last_updated": "2026-12-21T16:19:55.304+00:00",
+        "links": [
+          "Patient/37eb8292-323a-407d-b3ea-26be0b6c6fb0"
+        ],
+        "tags": [
+          "openmrs"
+        ],
+        "broken_match": []
+      },
+      {
+        "version_id": "1",
+        "last_updated": "2026-12-21T16:19:54.860+00:00",
+        "links": [],
+        "tags": [
+          "openmrs"
+        ],
+        "broken_match": []
+      }
+    ],
+    "all_identifiers_unchanged": true,
+    "identifier_details": {
+      "potential_a": {
+        "expected": [
+          {
+            "system": "http://clientregistry.org/openmrs",
+            "value": "OCC-REG-A"
+          },
+          {
+            "system": "http://clientregistry.org/nationalid",
+            "value": "OCC-NID-0001"
+          }
+        ],
+        "observed": [
+          {
+            "system": "http://clientregistry.org/openmrs",
+            "value": "OCC-REG-A"
+          },
+          {
+            "system": "http://clientregistry.org/nationalid",
+            "value": "OCC-NID-0001"
+          }
+        ],
+        "unchanged": true
+      },
+      "potential_b": {
+        "expected": [
+          {
+            "system": "http://clientregistry.org/openmrs",
+            "value": "OCC-REG-B"
+          },
+          {
+            "system": "http://clientregistry.org/nationalid",
+            "value": "OCC-NID-0001"
+          }
+        ],
+        "observed": [
+          {
+            "system": "http://clientregistry.org/openmrs",
+            "value": "OCC-REG-B"
+          },
+          {
+            "system": "http://clientregistry.org/nationalid",
+            "value": "OCC-NID-0001"
+          }
+        ],
+        "unchanged": true
+      },
+      "auto_a": {
+        "expected": [
+          {
+            "system": "http://clientregistry.org/openmrs",
+            "value": "OCC-REG-C"
+          },
+          {
+            "system": "http://clientregistry.org/nationalid",
+            "value": "OCC-NID-0002"
+          },
+          {
+            "system": "http://clientregistry.org/artnumber",
+            "value": "OCC-ART-0001"
+          }
+        ],
+        "observed": [
+          {
+            "system": "http://clientregistry.org/openmrs",
+            "value": "OCC-REG-C"
+          },
+          {
+            "system": "http://clientregistry.org/nationalid",
+            "value": "OCC-NID-0002"
+          },
+          {
+            "system": "http://clientregistry.org/artnumber",
+            "value": "OCC-ART-0001"
+          }
+        ],
+        "unchanged": true
+      },
+      "auto_b": {
+        "expected": [
+          {
+            "system": "http://clientregistry.org/openmrs",
+            "value": "OCC-REG-D"
+          },
+          {
+            "system": "http://clientregistry.org/nationalid",
+            "value": "OCC-NID-0002"
+          },
+          {
+            "system": "http://clientregistry.org/artnumber",
+            "value": "OCC-ART-0001"
+          }
+        ],
+        "observed": [
+          {
+            "system": "http://clientregistry.org/openmrs",
+            "value": "OCC-REG-D"
+          },
+          {
+            "system": "http://clientregistry.org/nationalid",
+            "value": "OCC-NID-0002"
+          },
+          {
+            "system": "http://clientregistry.org/artnumber",
+            "value": "OCC-ART-0001"
+          }
+        ],
+        "unchanged": true
+      },
+      "conflict": {
+        "expected": [
+          {
+            "system": "http://clientregistry.org/openmrs",
+            "value": "OCC-REG-E"
+          },
+          {
+            "system": "http://clientregistry.org/nationalid",
+            "value": "OCC-NID-0002"
+          },
+          {
+            "system": "http://clientregistry.org/artnumber",
+            "value": "OCC-ART-0001"
+          }
+        ],
+        "observed": [
+          {
+            "system": "http://clientregistry.org/openmrs",
+            "value": "OCC-REG-E"
+          },
+          {
+            "system": "http://clientregistry.org/nationalid",
+            "value": "OCC-NID-0002"
+          },
+          {
+            "system": "http://clientregistry.org/artnumber",
+            "value": "OCC-ART-0001"
+          }
+        ],
+        "unchanged": true
+      }
+    }
+  },
+  "limitations": [
+    "Scoped to OCC-REGISTRY-R001 and one synthetic matching workflow. No demographic coverage, bias, performance, security, accessibility, production or product-wide conformance claim.",
+    "Single local deployment with the default deterministic rule. Blank fields, gender filters and other matching factors were not explored.",
+    "The result is for the latest published OpenCR image, whose source commit bb06e1a9 is older than repository HEAD 7569452. No image was published after 2024-05-28.",
+    "Docker ran amd64 images through emulation on an arm64 host. Paths and timings may differ on a native deployment.",
+    "The bundled HTTPS server certificate expired on 2024-05-29; the test accepts the local certificate without verification. It does not assess TLS, identity, authorization or security.",
+    "Resource history and match AuditEvents are evidence; no claim is made that every OpenCR audit path is immutable, complete or identifies an actor.",
+    "The manual merge changes Patient/golden resource history and adds a humanAdjudication tag, but produces no new AuditEvent. The merge is traceable from version history, not from a dedicated audit event."
+  ],
+  "readiness": {
+    "status": 200,
+    "attempts": 8,
+    "waited_seconds": 18.3,
+    "admin_user_ready": true,
+    "initial_patient_total": 0,
+    "authenticated": true,
+    "fhir_version": "4.0.1",
+    "server_software": {
+      "name": "HAPI FHIR Server",
+      "version": "5.1.0"
+    }
+  },
+  "passed": false,
+  "finished_at": "2026-12-21T16:20:06.667620+00:00",
+  "findings": [
+    "merge_resolution_writes_audit_event: expected 'a new AuditEvent reference to the merge'; observed {'new_audit_events': 0}"
+  ]
+}

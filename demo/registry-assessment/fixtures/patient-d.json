@@ -1,0 +1,36 @@
+{
+  "resourceType": "Patient",
+  "id": "occ-registry-d",
+  "identifier": [
+    {
+      "system": "http://clientregistry.org/openmrs",
+      "value": "OCC-REG-D"
+    },
+    {
+      "system": "http://clientregistry.org/nationalid",
+      "value": "OCC-NID-0002"
+    },
+    {
+      "system": "http://clientregistry.org/artnumber",
+      "value": "OCC-ART-0001"
+    }
+  ],
+  "active": true,
+  "name": [
+    {
+      "use": "official",
+      "family": "Katu",
+      "given": [
+        "Bella"
+      ]
+    }
+  ],
+  "telecom": [
+    {
+      "system": "phone",
+      "value": "0700000002"
+    }
+  ],
+  "gender": "female",
+  "birthDate": "1985-02-02"
+}

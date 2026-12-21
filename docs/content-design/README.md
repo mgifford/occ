@@ -9,7 +9,8 @@ assessment-programme review promoted `occ-preservation-2026-12-21-assessment-pro
 2026-12-21 the CaboLabs LHR results review promoted
 `occ-preservation-2026-12-21-cabolabs-lhr-results`. On 2026-12-21 the HAPI FHIR exchange review promoted
 `occ-preservation-2026-12-21-hapi-fhir-exchange`. On 2026-12-21 the FerroEHR LHR and reproduction review promoted
-`occ-preservation-2026-12-21-ferroehr-lhr`. Phase 1C
+`occ-preservation-2026-12-21-ferroehr-lhr`. On 2026-12-21 the OpenCR registry review promoted
+`occ-preservation-2026-12-21-opencr-registry`. Phase 1C
 navigation and information-architecture exploration is **not approved for
 implementation**.
 
@@ -71,7 +72,7 @@ The canonical content remains the existing data, source generator and templates:
 - `api/knowledge.json`, `api/search-index.json` and `api/related.json` are derived
   views. A derived view never becomes a second content database.
 - The [active preservation baseline](preservation-baseline.json)
-  (`occ-preservation-2026-12-21-ferroehr-lhr`) is the approved comparison target.
+  (`occ-preservation-2026-12-21-opencr-registry`) is the approved comparison target.
   Earlier snapshots, including the Phase 0 baseline, are retained under
   `preservation-baselines/`. Neither is an editable catalogue, and normal
   inventory regeneration does not rewrite them.

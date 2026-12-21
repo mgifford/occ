@@ -1,0 +1,2300 @@
+{
+  "baseline_id": "occ-preservation-2026-12-21-ferroehr-lhr",
+  "baseline_observation_sha256": "51ef5ff96610d9d54677123d4e869f5090d4598e61024daadbf9a2088bb5b0e3",
+  "changes": [
+    {
+      "category": "relationship",
+      "change": "removed",
+      "key": "edge:limitation:opencr:3|limitation.of_software|software:opencr",
+      "requires_review": true
+    },
+    {
+      "category": "relationship",
+      "change": "removed",
+      "key": "edge:software:opencr|software.has_limitation|limitation:opencr:3",
+      "requires_review": true
+    },
+    {
+      "category": "linked-json",
+      "change": "added",
+      "key": "json-link:demo/registry-assessment/evidence/opencr-run.json",
+      "requires_review": false
+    },
+    {
+      "category": "linked-json",
+      "change": "added",
+      "key": "json-link:demo/registry-assessment/fixtures/patient-a.json",
+      "requires_review": false
+    },
+    {
+      "category": "linked-json",
+      "change": "added",
+      "key": "json-link:demo/registry-assessment/fixtures/patient-b.json",
+      "requires_review": false
+    },
+    {
+      "category": "linked-json",
+      "change": "added",
+      "key": "json-link:demo/registry-assessment/fixtures/patient-c.json",
+      "requires_review": false
+    },
+    {
+      "category": "linked-json",
+      "change": "added",
+      "key": "json-link:demo/registry-assessment/fixtures/patient-d.json",
+      "requires_review": false
+    },
+    {
+      "category": "linked-json",
+      "change": "added",
+      "key": "json-link:demo/registry-assessment/fixtures/patient-e.json",
+      "requires_review": false
+    },
+    {
+      "category": "linked-json",
+      "change": "added",
+      "key": "json-link:demo/registry-assessment/protocol.json",
+      "requires_review": false
+    },
+    {
+      "category": "fragment-reference",
+      "change": "removed",
+      "key": "reference:gaps.html -> gaps.html#unresolved-licensing-evidence-parked-for-16-records",
+      "requires_review": true
+    },
+    {
+      "category": "fragment-reference",
+      "change": "removed",
+      "key": "reference:gaps.html -> software.html#opencr",
+      "requires_review": true
+    },
+    {
+      "category": "fragment-reference",
+      "change": "added",
+      "key": "reference:gaps.html -> gaps.html#unresolved-licensing-evidence-parked-for-15-records",
+      "requires_review": false
+    },
+    {
+      "category": "anchor",
+      "change": "removed",
+      "key": "gaps.html:unresolved-licensing-evidence-parked-for-16-records",
+      "requires_review": true
+    },
+    {
+      "category": "anchor",
+      "change": "added",
+      "key": "gaps.html:unresolved-licensing-evidence-parked-for-15-records",
+      "requires_review": false
+    },
+    {
+      "before": null,
+      "before_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "before_words": null,
+      "category": "structured-field",
+      "change": "removed",
+      "key": "assessment:starter-opencr-registry:artifacts",
+      "record": "assessment:starter-opencr-registry",
+      "requires_review": true
+    },
+    {
+      "after": null,
+      "after_sha256": "d401c440ca441da5b40ad600eba724900f586aef380818847825dbaace16c9df",
+      "after_words": 5,
+      "category": "structured-field",
+      "change": "added",
+      "key": "assessment:starter-opencr-registry:artifacts[0]",
+      "record": "assessment:starter-opencr-registry",
+      "requires_review": false
+    },
+    {
+      "after": null,
+      "after_sha256": "5f72e5bd99484d479f25d02f299ee0e3285ca9459e088e30dbb5e7ef6aa4a7e4",
+      "after_words": 4,
+      "category": "structured-field",
+      "change": "added",
+      "key": "assessment:starter-opencr-registry:artifacts[1]",
+      "record": "assessment:starter-opencr-registry",
+      "requires_review": false
+    },
+    {
+      "after": null,
+      "after_sha256": "292c83b3f625cf6109236a7ebe2ed3cef75b6c5283ff3a8770e0a5fe4bc6417e",
+      "after_words": 5,
+      "category": "structured-field",
+      "change": "added",
+      "key": "assessment:starter-opencr-registry:artifacts[2]",
+      "record": "assessment:starter-opencr-registry",
+      "requires_review": false
+    },
+    {
+      "after": null,
+      "after_sha256": "8f23099d0f0f7b42dd5a421320a65ded3f7333e10bb50cc90b7aa819ad1e5354",
+      "after_words": 5,
+      "category": "structured-field",
+      "change": "added",
+      "key": "assessment:starter-opencr-registry:artifacts[3]",
+      "record": "assessment:starter-opencr-registry",
+      "requires_review": false
+    },
+    {
+      "after": null,
+      "after_sha256": "63c13a58b71c898327a54a7bc93dc42cc1280ef885ce401facaa4be5f2554267",
+      "after_words": 5,
+      "category": "structured-field",
+      "change": "added",
+      "key": "assessment:starter-opencr-registry:artifacts[4]",
+      "record": "assessment:starter-opencr-registry",
+      "requires_review": false
+    },
+    {
+      "after": null,
+      "after_sha256": "0172c4cdc02a35916649e35f3154cc559c1d0ff147d14bc6ba7a979af73103a6",
+      "after_words": 5,
+      "category": "structured-field",
+      "change": "added",
+      "key": "assessment:starter-opencr-registry:artifacts[5]",
+      "record": "assessment:starter-opencr-registry",
+      "requires_review": false
+    },
+    {
+      "after": null,
+      "after_sha256": "07255f8044ada63a95535cca458d4fbc6bf6098d6e5e152b30de504e8bcfedae",
+      "after_words": 5,
+      "category": "structured-field",
+      "change": "added",
+      "key": "assessment:starter-opencr-registry:artifacts[6]",
+      "record": "assessment:starter-opencr-registry",
+      "requires_review": false
+    },
+    {
+      "after": null,
+      "after_sha256": "2c27c8ba56116751aa3ad23161dba852898a451752cf6be4f2cd42b026322f6b",
+      "after_words": 4,
+      "category": "structured-field",
+      "change": "added",
+      "key": "assessment:starter-opencr-registry:artifacts[7]",
+      "record": "assessment:starter-opencr-registry",
+      "requires_review": false
+    },
+    {
+      "after": null,
+      "after_sha256": "724bc5a7a6f887ada382eac278fb30551eb9b0b90e1a110bc8639f1168df3971",
+      "after_words": 1,
+      "category": "structured-field",
+      "change": "added",
+      "key": "assessment:starter-opencr-registry:kit_id",
+      "record": "assessment:starter-opencr-registry",
+      "requires_review": false
+    },
+    {
+      "after": null,
+      "after_sha256": "260da2626522bf1af5b9bd93606c045e4bfbd05a8abeddf8f204a89f5d883ffb",
+      "after_words": 39,
+      "category": "structured-field",
+      "change": "added",
+      "key": "assessment:starter-opencr-registry:limitations[2]",
+      "record": "assessment:starter-opencr-registry",
+      "requires_review": false
+    },
+    {
+      "after": null,
+      "after_sha256": "775094cd7aaac7d9e35020a3a9ef182007447fcf3f75e2ba302e025d8c576d43",
+      "after_words": 26,
+      "category": "structured-field",
+      "change": "added",
+      "key": "assessment:starter-opencr-registry:limitations[3]",
+      "record": "assessment:starter-opencr-registry",
+      "requires_review": false
+    },
+    {
+      "after": null,
+      "after_sha256": "695fa1605fe5f23f0037babb1ae2699f19218f381f6e61f10125fef47910f4b0",
+      "after_words": 39,
+      "category": "structured-field",
+      "change": "added",
+      "key": "assessment:starter-opencr-registry:limitations[4]",
+      "record": "assessment:starter-opencr-registry",
+      "requires_review": false
+    },
+    {
+      "after": null,
+      "after_sha256": "cee6bc9e5aa64c5bf259e238f0a9805e3fdef5f21e15f1b884bea3a75f8d29bd",
+      "after_words": 1,
+      "before": null,
+      "before_sha256": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b",
+      "before_words": null,
+      "category": "structured-field",
+      "change": "modified",
+      "key": "assessment:starter-opencr-registry:assessment_date",
+      "record": "assessment:starter-opencr-registry",
+      "requires_review": true
+    },
+    {
+      "after": null,
+      "after_sha256": "7f1fd85101d68072e207467a822f0752a5c39a9347a8cc66da8437addaa1d6a3",
+      "after_words": 1,
+      "before": null,
+      "before_sha256": "e843849e3b29b9a64b87b3cc3b9ea25fee289e21c1e113ab20b5bb233a6a8010",
+      "before_words": 1,
+      "category": "structured-field",
+      "change": "modified",
+      "key": "assessment:starter-opencr-registry:assessment_type",
+      "record": "assessment:starter-opencr-registry",
+      "requires_review": true
+    },
+    {
+      "after": null,
+      "after_sha256": "76650bc2333d0815221efa7314eab81d0748998d1fc7ed86de11901171d0b58b",
+      "after_words": 7,
+      "before": null,
+      "before_sha256": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b",
+      "before_words": null,
+      "category": "structured-field",
+      "change": "modified",
+      "key": "assessment:starter-opencr-registry:assessor",
+      "record": "assessment:starter-opencr-registry",
+      "requires_review": true
+    },
+    {
+      "after": null,
+      "after_sha256": "140bedbf9c3f6d56a9846d2ba7088798683f4da0c248231336e6a05679e4fdfe",
+      "after_words": 1,
+      "before": null,
+      "before_sha256": "b23a6a8439c0dde5515893e7c90c1e3233b8616e634470f20dc4928bcf3609bc",
+      "before_words": 1,
+      "category": "structured-field",
+      "change": "modified",
+      "key": "assessment:starter-opencr-registry:assessor_independence",
+      "record": "assessment:starter-opencr-registry",
+      "requires_review": true
+    },
+    {
+      "after": null,
+      "after_sha256": "e4b6c7ae8e89eed28454af3f74349c733309f6647f6db811290a243a1178d5ba",
+      "after_words": 1,
+      "before": null,
+      "before_sha256": "b23a6a8439c0dde5515893e7c90c1e3233b8616e634470f20dc4928bcf3609bc",
+      "before_words": 1,
+      "category": "structured-field",
+      "change": "modified",
+      "key": "assessment:starter-opencr-registry:evidence_type",
+      "record": "assessment:starter-opencr-registry",
+      "requires_review": true
+    },
+    {
+      "after": null,
+      "after_sha256": "e17087dba52ea164062111704abf90b946829dbcd1520b5d9ab5934db0c2344c",
+      "after_words": 11,
+      "before": null,
+      "before_sha256": "6fe42f56101766091a527d19c21b28cf2f30132e3add700cccf3bb03ec000135",
+      "before_words": 11,
+      "category": "structured-field",
+      "change": "modified",
+      "key": "assessment:starter-opencr-registry:limitations[0]",
+      "record": "assessment:starter-opencr-registry",
+      "requires_review": true
+    },
+    {
+      "after": null,
+      "after_sha256": "86ee692bb088bbcd0fa88768e8c12e18e8066fd54ff5473cffd1bd947444118e",
+      "after_words": 23,
+      "before": null,
+      "before_sha256": "019a972200d07657a68fd0263d14998f6a11987b1501f71558d8b4f83743e6d6",
+      "before_words": 12,
+      "category": "structured-field",
+      "change": "modified",
+      "key": "assessment:starter-opencr-registry:limitations[1]",
+      "record": "assessment:starter-opencr-registry",
+      "requires_review": true
+    },
+    {
+      "after": null,
+      "after_sha256": "9834a14ab9bcaa0f6a8da71073617eac8f004e596a3fa11d807b84631b825d9d",
+      "after_words": 1,
+      "before": null,
+      "before_sha256": "1077ebc6966f4fbbff617db3a77215db2a896dfdb0a75a22704802c7caa0786c",
+      "before_words": 1,
+      "category": "structured-field",
+      "change": "modified",
+      "key": "assessment:starter-opencr-registry:result",
+      "record": "assessment:starter-opencr-registry",
+      "requires_review": true
+    },
+    {
+      "after": null,
+      "after_sha256": "a0937b3b60550c73881103b7f65e259903f48363c631153c01919bdc8b533b0e",
+      "after_words": 4,
+      "before": null,
+      "before_sha256": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b",
+      "before_words": null,
+      "category": "structured-field",
+      "change": "modified",
+      "key": "assessment:starter-opencr-registry:software_version",
+      "record": "assessment:starter-opencr-registry",
+      "requires_review": true
+    },
+    {
+      "after": null,
+      "after_sha256": "89e427329309cc620644241d375ecb4ada687e2b6ec7aef2c142ca7e9bc5c9db",
+      "after_words": 22,
+      "before": null,
+      "before_sha256": "a3b0a23ab738692a82ae1c0e1d1d2a51f99064973fb6130b5ec6f018659d86ee",
+      "before_words": 17,
+      "category": "structured-field",
+      "change": "modified",
+      "key": "assessment:starter-opencr-registry:test_method",
+      "record": "assessment:starter-opencr-registry",
+      "requires_review": true
+    },
+    {
+      "after": null,
+      "after_sha256": "45d5b8a01537ef1aa7822cd8114fb39d47d98d31b7ac6b947de082ae2f54a562",
+      "after_words": 7,
+      "before": null,
+      "before_sha256": "572477bea705b054421548291bcc7c529e5304573cc393110e296c10d6bcec89",
+      "before_words": 7,
+      "category": "structured-field",
+      "change": "modified",
+      "key": "gaps:G14:title",
+      "record": "gaps:G14",
+      "requires_review": true
+    },
+    {
+      "after": null,
+      "after_sha256": "eba7ec664991ff77bb7f71b4092800554e32b995bc66c6e6131971f1dcdd42d0",
+      "after_words": 35,
+      "before": null,
+      "before_sha256": "23e3e6e4f397aaaffaa3c38a070c00d358e3c9a1712611ecfebe097c1c16e23b",
+      "before_words": 11,
+      "category": "structured-field",
+      "change": "modified",
+      "key": "software:opencr:fields.licensing",
+      "record": "software:opencr",
+      "requires_review": true
+    },
+    {
+      "after": null,
+      "after_sha256": "2653b96b64b68f5ccaab3550cd6a22ef02f037525a1aafb9847dd740f60b9f17",
+      "after_words": 42,
+      "before": null,
+      "before_sha256": "dbc5d33bc05e56d5527c70a96cb78511dcf98c18951d84ab7a487969a8bf1800",
+      "before_words": 27,
+      "category": "structured-field",
+      "change": "modified",
+      "key": "software:opencr:fields.limitations",
+      "record": "software:opencr",
+      "requires_review": true
+    },
+    {
+      "after": "The manual merge is traceable through Patient and golden-record version history and a humanAdjudication tag, but it produced no new AuditEvent (audit count stayed 2). The merge the",
+      "after_sha256": "260da2626522bf1af5b9bd93606c045e4bfbd05a8abeddf8f204a89f5d883ffb",
+      "after_words": 39,
+      "category": "qualification",
+      "change": "added",
+      "key": "assessment:starter-opencr-registry:limitations[2]",
+      "record": "assessment:starter-opencr-registry",
+      "requires_review": false
+    },
+    {
+      "after": "The run used OpenCR's latest published Docker image, whose source commit bb06e1a9 (2024-05-28) is older than repository HEAD 7569452 (2025-04-01). No newer published image was avai",
+      "after_sha256": "775094cd7aaac7d9e35020a3a9ef182007447fcf3f75e2ba302e025d8c576d43",
+      "after_words": 26,
+      "category": "qualification",
+      "change": "added",
+      "key": "assessment:starter-opencr-registry:limitations[3]",
+      "record": "assessment:starter-opencr-registry",
+      "requires_review": false
+    },
+    {
+      "after": "The images were linux/amd64 running through emulation on macos arm64. The OpenCR https test certificate expired on 2024-05-29, so TLS verification was disabled for localhost; the d",
+      "after_sha256": "695fa1605fe5f23f0037babb1ae2699f19218f381f6e61f10125fef47910f4b0",
+      "after_words": 39,
+      "category": "qualification",
+      "change": "added",
+      "key": "assessment:starter-opencr-registry:limitations[4]",
+      "record": "assessment:starter-opencr-registry",
+      "requires_review": false
+    },
+    {
+      "after": "2026-12-21",
+      "after_sha256": "cee6bc9e5aa64c5bf259e238f0a9805e3fdef5f21e15f1b884bea3a75f8d29bd",
+      "after_words": 1,
+      "before": "null",
+      "before_sha256": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b",
+      "before_words": null,
+      "category": "qualification",
+      "change": "modified",
+      "key": "assessment:starter-opencr-registry:assessment_date",
+      "record": "assessment:starter-opencr-registry",
+      "requires_review": true
+    },
+    {
+      "after": "api-test",
+      "after_sha256": "7f1fd85101d68072e207467a822f0752a5c39a9347a8cc66da8437addaa1d6a3",
+      "after_words": 1,
+      "before": "proposed-test",
+      "before_sha256": "e843849e3b29b9a64b87b3cc3b9ea25fee289e21c1e113ab20b5bb233a6a8010",
+      "before_words": 1,
+      "category": "qualification",
+      "change": "modified",
+      "key": "assessment:starter-opencr-registry:assessment_type",
+      "record": "assessment:starter-opencr-registry",
+      "requires_review": true
+    },
+    {
+      "after": "OCC registry assessment kit (automated local run)",
+      "after_sha256": "76650bc2333d0815221efa7314eab81d0748998d1fc7ed86de11901171d0b58b",
+      "after_words": 7,
+      "before": "null",
+      "before_sha256": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b",
+      "before_words": null,
+      "category": "qualification",
+      "change": "modified",
+      "key": "assessment:starter-opencr-registry:assessor",
+      "record": "assessment:starter-opencr-registry",
+      "requires_review": true
+    },
+    {
+      "after": "none",
+      "after_sha256": "140bedbf9c3f6d56a9846d2ba7088798683f4da0c248231336e6a05679e4fdfe",
+      "after_words": 1,
+      "before": "unknown",
+      "before_sha256": "b23a6a8439c0dde5515893e7c90c1e3233b8616e634470f20dc4928bcf3609bc",
+      "before_words": 1,
+      "category": "qualification",
+      "change": "modified",
+      "key": "assessment:starter-opencr-registry:assessor_independence",
+      "record": "assessment:starter-opencr-registry",
+      "requires_review": true
+    },
+    {
+      "after": "automated-test",
+      "after_sha256": "e4b6c7ae8e89eed28454af3f74349c733309f6647f6db811290a243a1178d5ba",
+      "after_words": 1,
+      "before": "unknown",
+      "before_sha256": "b23a6a8439c0dde5515893e7c90c1e3233b8616e634470f20dc4928bcf3609bc",
+      "before_words": 1,
+      "category": "qualification",
+      "change": "modified",
+      "key": "assessment:starter-opencr-registry:evidence_type",
+      "record": "assessment:starter-opencr-registry",
+      "requires_review": true
+    },
+    {
+      "after": "Local automated API test only; no independent assessor or external reproduction.",
+      "after_sha256": "e17087dba52ea164062111704abf90b946829dbcd1520b5d9ab5934db0c2344c",
+      "after_words": 11,
+      "before": "No synthetic client set, matching thresholds or assessor has been agreed.",
+      "before_sha256": "6fe42f56101766091a527d19c21b28cf2f30132e3add700cccf3bb03ec000135",
+      "before_words": 11,
+      "category": "qualification",
+      "change": "modified",
+      "key": "assessment:starter-opencr-registry:limitations[0]",
+      "record": "assessment:starter-opencr-registry",
+      "requires_review": true
+    },
+    {
+      "after": "Scoped to OCC-REGISTRY-R001, five synthetic clients and the default deterministic matching rule. Not demographic coverage, bias, performance, security, accessibility, production or",
+      "after_sha256": "86ee692bb088bbcd0fa88768e8c12e18e8066fd54ff5473cffd1bd947444118e",
+      "after_words": 23,
+      "before": "No OCC test has been executed and no conformance claim is made.",
+      "before_sha256": "019a972200d07657a68fd0263d14998f6a11987b1501f71558d8b4f83743e6d6",
+      "before_words": 12,
+      "category": "qualification",
+      "change": "modified",
+      "key": "assessment:starter-opencr-registry:limitations[1]",
+      "record": "assessment:starter-opencr-registry",
+      "requires_review": true
+    },
+    {
+      "after": "partial",
+      "after_sha256": "9834a14ab9bcaa0f6a8da71073617eac8f004e596a3fa11d807b84631b825d9d",
+      "after_words": 1,
+      "before": "not-tested",
+      "before_sha256": "1077ebc6966f4fbbff617db3a77215db2a896dfdb0a75a22704802c7caa0786c",
+      "before_words": 1,
+      "category": "qualification",
+      "change": "modified",
+      "key": "assessment:starter-opencr-registry:result",
+      "record": "assessment:starter-opencr-registry",
+      "requires_review": true
+    },
+    {
+      "after": "open-source MIT https://github.com/intrahealth/client-registry/blob/7569452055dc6de2719e1e362e78a7d7973856d4/LICENSE upstream project 2026-12-21 The repository LICENSE is MIT. This",
+      "after_sha256": "eba7ec664991ff77bb7f71b4092800554e32b995bc66c6e6131971f1dcdd42d0",
+      "after_words": 35,
+      "before": "unknown Licence not verified from an upstream licence file at snapshot.",
+      "before_sha256": "23e3e6e4f397aaaffaa3c38a070c00d358e3c9a1712611ecfebe097c1c16e23b",
+      "before_words": 11,
+      "category": "qualification",
+      "change": "modified",
+      "key": "software:opencr:fields.licensing",
+      "record": "software:opencr",
+      "requires_review": true
+    },
+    {
+      "after": "Licence verified from the repository LICENSE file (MIT) at commit 7569452 on 2026-12-21; separate dependency licences were not reviewed. The latest published Docker Hub image conta",
+      "after_sha256": "2653b96b64b68f5ccaab3550cd6a22ef02f037525a1aafb9847dd740f60b9f17",
+      "after_words": 42,
+      "before": "Licence not verified from an upstream licence file at snapshot. No authoritative repository was identified on 2026-12-04. Parked with dated evidence in docs/software/licence-backlo",
+      "before_sha256": "dbc5d33bc05e56d5527c70a96cb78511dcf98c18951d84ab7a487969a8bf1800",
+      "before_words": 27,
+      "category": "qualification",
+      "change": "modified",
+      "key": "software:opencr:fields.limitations",
+      "record": "software:opencr",
+      "requires_review": true
+    },
+    {
+      "after": {
+        "applies_to": "upstream project",
+        "classification": "open-source",
+        "licence_url": "https://github.com/intrahealth/client-registry/blob/7569452055dc6de2719e1e362e78a7d7973856d4/LICENSE",
+        "limitations": [
+          "The repository LICENSE is MIT. This does not verify every dependency in the full OpenCR stack (which includes HAPI FHIR and OpenSearch)."
+        ],
+        "spdx_expression": "MIT",
+        "verified_at": "2026-12-21"
+      },
+      "before": {
+        "applies_to": null,
+        "classification": "unknown",
+        "licence_url": null,
+        "limitations": [
+          "Licence not verified from an upstream licence file at snapshot."
+        ],
+        "spdx_expression": null,
+        "verified_at": null
+      },
+      "category": "licensing",
+      "change": "modified",
+      "key": "opencr",
+      "requires_review": true
+    },
+    {
+      "after": {
+        "acceptance_criteria": [
+          "Duplicate and conflicting synthetic clients produce distinguishable outcomes.",
+          "Unresolved matches, merges and corrections are auditable.",
+          "A merge can be reversed or corrected without losing the prior identifier history."
+        ],
+        "assessment_date": "2026-12-21",
+        "assessment_type": "api-test",
+        "assessor": "OCC registry assessment kit (automated local run)",
+        "assessor_independence": "none",
+        "evidence_type": "automated-test",
+        "limitations": [
+          "Local automated API test only; no independent assessor or external reproduction.",
+          "Scoped to OCC-REGISTRY-R001, five synthetic clients and the default deterministic matching rule. Not demographic coverage, bias, performance, security, accessibility, production or product-wide conformance.",
+          "The manual merge is traceable through Patient and golden-record version history and a humanAdjudication tag, but it produced no new AuditEvent (audit count stayed 2). The merge therefore does not fully meet the auditability criterion; the result is partial.",
+          "The run used OpenCR's latest published Docker image, whose source commit bb06e1a9 (2024-05-28) is older than repository HEAD 7569452 (2025-04-01). No newer published image was available.",
+          "The images were linux/amd64 running through emulation on macos arm64. The OpenCR https test certificate expired on 2024-05-29, so TLS verification was disabled for localhost; the documented development admin login was used and is not a security result."
+        ],
+        "requirement_ids": [
+          "OCC-REGISTRY-R001"
+        ],
+        "result": "partial",
+        "source_report_url": null,
+        "specification": {
+          "name": "OpenCR client registry documentation",
+          "url": "https://intrahealth.github.io/client-registry/",
+          "version": null
+        },
+        "specifier": null
+      },
+      "before": {
+        "acceptance_criteria": [
+          "Duplicate and conflicting synthetic clients produce distinguishable outcomes.",
+          "Unresolved matches, merges and corrections are auditable.",
+          "A merge can be reversed or corrected without losing the prior identifier history."
+        ],
+        "assessment_date": null,
+        "assessment_type": "proposed-test",
+        "assessor": null,
+        "assessor_independence": "unknown",
+        "evidence_type": "unknown",
+        "limitations": [
+          "No synthetic client set, matching thresholds or assessor has been agreed.",
+          "No OCC test has been executed and no conformance claim is made."
+        ],
+        "requirement_ids": [
+          "OCC-REGISTRY-R001"
+        ],
+        "result": "not-tested",
+        "source_report_url": null,
+        "specification": {
+          "name": "OpenCR client registry documentation",
+          "url": "https://intrahealth.github.io/client-registry/",
+          "version": null
+        },
+        "specifier": null
+      },
+      "category": "assessment-result",
+      "change": "modified",
+      "key": "starter-opencr-registry",
+      "requires_review": true
+    },
+    {
+      "category": "source-reference",
+      "change": "added",
+      "key": "software:opencr:https://github.com/intrahealth/client-registry/blob/7569452055dc6de2719e1e362e78a7d7973856d4/LICENSE",
+      "record": "software:opencr",
+      "requires_review": false
+    },
+    {
+      "after": "Assessment status describes OCC’s work, not the quality of a project. Independent verification is still outstanding. Assessment records: 3 pass, 2 partial, 2 not tested. Recorded p",
+      "after_sha256": "64178f299b2a21945af5a056857dd0af2b0d2677ec9026c35b8743c96be74d1b",
+      "after_words": 132,
+      "before": "Assessment status describes OCC’s work, not the quality of a project. Independent verification is still outstanding. Assessment records: 3 pass, 1 partial, 3 not tested. Recorded p",
+      "before_sha256": "134f771c8677e1f4fc08ec48ea4bb6c4df3ef8ca897edfca7654fde43a66f3ca",
+      "before_words": 111,
+      "category": "prose",
+      "change": "modified",
+      "key": "assurance.html#assessment-programme::p#2",
+      "kind": "p",
+      "requires_review": true,
+      "section": "assurance.html#assessment-programme"
+    },
+    {
+      "after": "First wave: CaboLabs EHRServer · EHRbase · FerroEHR · HAPI FHIR · OpenCR · Snowstorm · X-Road. 7 assessment records exist: 3 pass, 2 partial, 2 not tested. The first executable met",
+      "after_sha256": "d9709156592cd27e99c5f8c5bab006f50235748335249aa2ba96d1a20472b60e",
+      "after_words": 122,
+      "before": "First wave: CaboLabs EHRServer · EHRbase · FerroEHR · HAPI FHIR · OpenCR · Snowstorm · X-Road. 7 assessment records exist: 3 pass, 1 partial, 3 not tested. The first executable met",
+      "before_sha256": "3b898daf369128838de91b611e52391ee65b8e0737cc8863bd8f1aa19fb8723e",
+      "before_words": 110,
+      "category": "prose",
+      "change": "modified",
+      "key": "assurance.html#assessment-programme::p#4",
+      "kind": "p",
+      "requires_review": true,
+      "section": "assurance.html#assessment-programme"
+    },
+    {
+      "after": "Veredictum is an independent openEHR testing instrument. Its reports are not official openEHR certification; assess tool version, test independence, scope and results. Five local a",
+      "after_sha256": "39291013657a8da50a84d8c1b3e50b04d018526e8ea212c8c6375bb2ec0758b9",
+      "after_words": 55,
+      "before": "Veredictum is an independent openEHR testing instrument. Its reports are not official openEHR certification; assess tool version, test independence, scope and results. Four local a",
+      "before_sha256": "9d93e51e2d1ca27aeaf9ecb7a545d80bff8cc1d62dd925d8f444582beda235b2",
+      "before_words": 52,
+      "category": "prose",
+      "change": "modified",
+      "key": "assurance.html#a-requirement-should-lead-to-a-test::p#15",
+      "kind": "p",
+      "requires_review": true,
+      "section": "assurance.html#a-requirement-should-lead-to-a-test"
+    },
+    {
+      "after": "7 assessment records are shown here: 3 pass, 2 partial, 2 not tested. The pass and partial records are local automated API tests, not independent verification. They test one requir",
+      "after_sha256": "f4d1492f462cd4c42881f0c895444c450be8d47ee4d7e4e0fb291beeeb7b723b",
+      "after_words": 65,
+      "before": "7 assessment records are shown here: 3 pass, 1 partial, 3 not tested. The pass and partial records are local automated API tests, not independent verification. They test one requir",
+      "before_sha256": "3f0db80e9be28865d9457c923cfa5f0430acdfed66ace8bd45404d9b469092ff",
+      "before_words": 65,
+      "category": "prose",
+      "change": "modified",
+      "key": "assurance.html#assessment-starter-pack::p#1",
+      "kind": "p",
+      "requires_review": true,
+      "section": "assurance.html#assessment-starter-pack"
+    },
+    {
+      "after": "API testresult: partial",
+      "after_sha256": "40db153993fa6e330aa5b83a87a4ff5b4987aec1a0737fde3aa7c22f4b652fe7",
+      "after_words": 3,
+      "before": "proposed testnot tested",
+      "before_sha256": "a24e05fa4164463bb435ae8bb3f4196cf3828f33e25c04c29c37586a774007bf",
+      "before_words": 3,
+      "category": "prose",
+      "change": "modified",
+      "key": "assurance.html#assessment-starter-pack::p#79",
+      "kind": "p",
+      "requires_review": true,
+      "section": "assurance.html#assessment-starter-pack"
+    },
+    {
+      "after": "Method: Submit synthetic clients through OpenCR's FHIR API; verify potential, automatic and conflict outcomes; merge, break and unbreak; inspect AuditEvents and Patient history.",
+      "after_sha256": "77e2bd671328052f3407249d857fd0a0ed86a6ffe9b6a706a40ddcb0d0b7bb2b",
+      "after_words": 23,
+      "before": "Proposed method: Submit synthetic duplicate and conflicting clients, then verify unresolved matches, merges and corrections are auditable and reversible.",
+      "before_sha256": "181f22617fadce61c5b2cd5b6bfa52ec80baa145b4c2f3a715d052ab3eacefdc",
+      "before_words": 19,
+      "category": "prose",
+      "change": "modified",
+      "key": "assurance.html#assessment-starter-pack::p#83",
+      "kind": "p",
+      "requires_review": true,
+      "section": "assurance.html#assessment-starter-pack"
+    },
+    {
+      "after": "Assessment date: 2026-12-21 · Assessor: OCC registry assessment kit (automated local run) · Assessor independence: none · Evidence type: automated-test",
+      "after_sha256": "dcd0a540a5eb1b9e9d408bf17ad2bdcc8f5a9da3be7cc1f028a2aee7f6dd3b04",
+      "after_words": 17,
+      "before": "No result. No assessor, environment or acceptance date is assigned.",
+      "before_sha256": "5a141a4a581628d7d7471026cb8debd34ec9d2ce2e25f767c3f2e3b31fa55966",
+      "before_words": 10,
+      "category": "prose",
+      "change": "modified",
+      "key": "assurance.html#assessment-starter-pack::p#88",
+      "kind": "p",
+      "requires_review": true,
+      "section": "assurance.html#assessment-starter-pack"
+    },
+    {
+      "after": "Local automated API test only; no independent assessor or external reproduction.",
+      "after_sha256": "e17087dba52ea164062111704abf90b946829dbcd1520b5d9ab5934db0c2344c",
+      "after_words": 11,
+      "before": "No synthetic client set, matching thresholds or assessor has been agreed.",
+      "before_sha256": "6fe42f56101766091a527d19c21b28cf2f30132e3add700cccf3bb03ec000135",
+      "before_words": 11,
+      "category": "prose",
+      "change": "modified",
+      "key": "assurance.html#assessment-starter-pack::li#90",
+      "kind": "li",
+      "requires_review": true,
+      "section": "assurance.html#assessment-starter-pack"
+    },
+    {
+      "after": "Scoped to OCC-REGISTRY-R001, five synthetic clients and the default deterministic matching rule. Not demographic coverage, bias, performance, security, accessibility, production or",
+      "after_sha256": "86ee692bb088bbcd0fa88768e8c12e18e8066fd54ff5473cffd1bd947444118e",
+      "after_words": 23,
+      "before": "No OCC test has been executed and no conformance claim is made.",
+      "before_sha256": "019a972200d07657a68fd0263d14998f6a11987b1501f71558d8b4f83743e6d6",
+      "before_words": 12,
+      "category": "prose",
+      "change": "modified",
+      "key": "assurance.html#assessment-starter-pack::li#91",
+      "kind": "li",
+      "requires_review": true,
+      "section": "assurance.html#assessment-starter-pack"
+    },
+    {
+      "after": "7 assessment records exist: 3 pass, 2 partial, 2 not tested. The recorded pass and partial results are local automated API tests, not independent verification or product-wide confo",
+      "after_sha256": "781d7addb291d0613c7912ebdaa2c16e3473cb4169edad478d4e699c9be2e287",
+      "after_words": 28,
+      "before": "7 assessment records exist: 3 pass, 1 partial, 3 not tested. The recorded pass and partial results are local automated API tests, not independent verification or product-wide confo",
+      "before_sha256": "45d5df726544da734b601842beaaa9f69756ceacac07c0223dad93f067803f0e",
+      "before_words": 28,
+      "category": "prose",
+      "change": "modified",
+      "key": "assurance.html#evidence-strength::p#3",
+      "kind": "p",
+      "requires_review": true,
+      "section": "assurance.html#evidence-strength"
+    },
+    {
+      "after": "OpenCR open-source",
+      "after_sha256": "f8dc690f941bcb5428dba75899bb8dda3ca09f32f6e0708b581a2c5cd35981cd",
+      "after_words": 2,
+      "before": "OpenCR unknown",
+      "before_sha256": "12d78d0f3ae923582f34ba17778489db207701c99d63760b2e0cf3f2ecb7d096",
+      "before_words": 2,
+      "category": "prose",
+      "change": "modified",
+      "key": "building-blocks.html#capability-catalogue::li#263",
+      "kind": "li",
+      "requires_review": true,
+      "section": "building-blocks.html#capability-catalogue"
+    },
+    {
+      "after": "Unresolved licensing evidence parked for 15 records",
+      "after_sha256": "45d5b8a01537ef1aa7822cd8114fb39d47d98d31b7ac6b947de082ae2f54a562",
+      "after_words": 7,
+      "before": "Unresolved licensing evidence parked for 16 records",
+      "before_sha256": "572477bea705b054421548291bcc7c529e5304573cc393110e296c10d6bcec89",
+      "before_words": 7,
+      "category": "prose",
+      "change": "modified",
+      "key": "gaps.html#open-gap-register::h3#272",
+      "kind": "h3",
+      "requires_review": true,
+      "section": "gaps.html#open-gap-register"
+    },
+    {
+      "after": "Lifelong health record · Health information exchange · Terminology services · Public health and secondary use · Health benefits and financing · Products, suppliers and supply chain",
+      "after_sha256": "d5ad3e7459e9b3d260174f237a7eb97635f72383b9fd1b562f53af43833dae2d",
+      "after_words": 65,
+      "before": "Lifelong health record · Health information exchange · Terminology services · Public health and secondary use · Health benefits and financing · Products, suppliers and supply chain",
+      "before_sha256": "541be8a3315e238e3455f170b820459d513e6a4e188c5e53c87e9c90e00a7f7a",
+      "before_words": 66,
+      "category": "prose",
+      "change": "modified",
+      "key": "gaps.html#open-gap-register::dd#279",
+      "kind": "dd",
+      "requires_review": true,
+      "section": "gaps.html#open-gap-register"
+    },
+    {
+      "after": "Licence: MIT · Review: pending",
+      "after_sha256": "84ac1fd6d4290d31dbeb6c7c21f871ed2b25b9cc1da57033cbe3b08d127d2607",
+      "after_words": 4,
+      "before": "Licence: licence not verified · Review: pending",
+      "before_sha256": "26a50c765b45a7bd69362b275bcbbc69798d5973c926c9963c05927c1d29f712",
+      "before_words": 6,
+      "category": "prose",
+      "change": "modified",
+      "key": "software.html#open-software-catalogue::p#2735",
+      "kind": "p",
+      "requires_review": true,
+      "section": "software.html#open-software-catalogue"
+    },
+    {
+      "after": "OCC assessment record: OCC-REGISTRY-R001 — partial.",
+      "after_sha256": "fb3962c347172208b7ff5e17003d6461b6ded7c7cda5b685df346d3a8fbad8bf",
+      "after_words": 5,
+      "before": "OCC assessment record: OCC-REGISTRY-R001 — not tested.",
+      "before_sha256": "7ed62179748b130b6e471f3c70cdba19330035214ca2804d50807cf938297e90",
+      "before_words": 6,
+      "category": "prose",
+      "change": "modified",
+      "key": "software.html#open-software-catalogue::li#2737",
+      "kind": "li",
+      "requires_review": true,
+      "section": "software.html#open-software-catalogue"
+    },
+    {
+      "after": "Licence verified from the repository LICENSE file (MIT) at commit 7569452 on 2026-12-21; separate dependency licences were not reviewed.",
+      "after_sha256": "6166fcd690ee8d07ba792ea84918a621b7e2bc25fab2a329a61c476f152d31e5",
+      "after_words": 19,
+      "before": "Licence not verified from an upstream licence file at snapshot.",
+      "before_sha256": "58ee17826ce93502a38771f53947c8ce180c96ec50d852c606f4d3c6d5b942f7",
+      "before_words": 10,
+      "category": "prose",
+      "change": "modified",
+      "key": "software.html#open-software-catalogue::li#2759",
+      "kind": "li",
+      "requires_review": true,
+      "section": "software.html#open-software-catalogue"
+    },
+    {
+      "after": "The latest published Docker Hub image contains an older source commit (bb06e1a9, 2024-05-28) than repository HEAD; the OCC run targets the published image.",
+      "after_sha256": "9ab930e00525f8de8d734551d7ceaeb39936f5df0b29490e82867c36ccad0c4c",
+      "after_words": 23,
+      "before": "No authoritative repository was identified on 2026-12-04.",
+      "before_sha256": "bcfb1138c6ca8b606ac780cfc35e8a5c1da76c071f6f5ccfbfa042827d5f46c6",
+      "before_words": 7,
+      "category": "prose",
+      "change": "modified",
+      "key": "software.html#open-software-catalogue::li#2760",
+      "kind": "li",
+      "requires_review": true,
+      "section": "software.html#open-software-catalogue"
+    },
+    {
+      "after": "OCC assessment is tracked separately from these catalogue labels. Independent verification is still outstanding; assessment records: 3 pass, 2 partial, 2 not tested. Every record s",
+      "after_sha256": "83ec8e232871bf77fdaa111cd79cb75ae0160e4ea11213a7b6cec5ad45221bd4",
+      "after_words": 48,
+      "before": "OCC assessment is tracked separately from these catalogue labels. Independent verification is still outstanding; assessment records: 3 pass, 1 partial, 3 not tested. Every record s",
+      "before_sha256": "e9a4158e0410634c77d9044355a722d40042277bb802dd9a81c4a308feba0a66",
+      "before_words": 48,
+      "category": "prose",
+      "change": "modified",
+      "key": "software.html#how-records-are-classified::p#7",
+      "kind": "p",
+      "requires_review": true,
+      "section": "software.html#how-records-are-classified"
+    },
+    {
+      "after": "Gaps: G14 — Unresolved licensing evidence parked for 15 records",
+      "after_sha256": "f3dc92ffc85bc85a2262bb98c3b67804458fb6e264ec6f7d590a074f1009d763",
+      "after_words": 9,
+      "before": "Gaps: G14 — Unresolved licensing evidence parked for 16 records",
+      "before_sha256": "a9773a23626fb50333e5026ff2485b08dcc5764dcaf0e2484f25e6dcf60e522c",
+      "before_words": 9,
+      "category": "prose",
+      "change": "modified",
+      "key": "who-dpi-h.html#goals::p#44",
+      "kind": "p",
+      "requires_review": true,
+      "section": "who-dpi-h.html#goals"
+    },
+    {
+      "after": "Proposed assessments involving a mapped requirement: starter-opencr-registry (partial)",
+      "after_sha256": "094f6c5bf97104803954f72c9a43584801c530e7c65e99bfb0172461bd95a21c",
+      "after_words": 8,
+      "before": "Proposed assessments involving a mapped requirement: starter-opencr-registry (not tested)",
+      "before_sha256": "45d0f48193d619b8dc489024aad04fed1345149fa0695ef0dc7c90f433b5e0d9",
+      "before_words": 9,
+      "category": "prose",
+      "change": "modified",
+      "key": "who-dpi-h.html#components::p#17",
+      "kind": "p",
+      "requires_review": true,
+      "section": "who-dpi-h.html#components"
+    },
+    {
+      "before": "Parked with dated evidence in docs/software/licence-backlog.md (2026-12-04).",
+      "category": "prose",
+      "change": "removed",
+      "key": "software.html#open-software-catalogue::li::2093b3ed44bf",
+      "kind": "li",
+      "requires_review": true,
+      "section": "software.html#open-software-catalogue",
+      "sha256": "2093b3ed44bf33c5a164447bf1b2850ef96ec944a5d9cf6fe90755b161543e6e",
+      "words": 10
+    },
+    {
+      "after": "Artifacts",
+      "category": "prose",
+      "change": "added",
+      "key": "assurance.html#assessment-starter-pack::h4::314ae71b8c8d",
+      "kind": "h4",
+      "requires_review": false,
+      "section": "assurance.html#assessment-starter-pack",
+      "sha256": "314ae71b8c8dc9c952f0ffc58e35e6d9a41b5cf4756471c7cab0c9476cd5d20b",
+      "words": 1
+    },
+    {
+      "after": "demo/registry-assessment/evidence/opencr-run.json",
+      "category": "prose",
+      "change": "added",
+      "key": "assurance.html#assessment-starter-pack::li::d401c440ca44",
+      "kind": "li",
+      "requires_review": false,
+      "section": "assurance.html#assessment-starter-pack",
+      "sha256": "d401c440ca441da5b40ad600eba724900f586aef380818847825dbaace16c9df",
+      "words": 5
+    },
+    {
+      "after": "demo/registry-assessment/protocol.json",
+      "category": "prose",
+      "change": "added",
+      "key": "assurance.html#assessment-starter-pack::li::5f72e5bd9948",
+      "kind": "li",
+      "requires_review": false,
+      "section": "assurance.html#assessment-starter-pack",
+      "sha256": "5f72e5bd99484d479f25d02f299ee0e3285ca9459e088e30dbb5e7ef6aa4a7e4",
+      "words": 4
+    },
+    {
+      "after": "demo/registry-assessment/fixtures/patient-a.json",
+      "category": "prose",
+      "change": "added",
+      "key": "assurance.html#assessment-starter-pack::li::292c83b3f625",
+      "kind": "li",
+      "requires_review": false,
+      "section": "assurance.html#assessment-starter-pack",
+      "sha256": "292c83b3f625cf6109236a7ebe2ed3cef75b6c5283ff3a8770e0a5fe4bc6417e",
+      "words": 5
+    },
+    {
+      "after": "demo/registry-assessment/fixtures/patient-b.json",
+      "category": "prose",
+      "change": "added",
+      "key": "assurance.html#assessment-starter-pack::li::8f23099d0f0f",
+      "kind": "li",
+      "requires_review": false,
+      "section": "assurance.html#assessment-starter-pack",
+      "sha256": "8f23099d0f0f7b42dd5a421320a65ded3f7333e10bb50cc90b7aa819ad1e5354",
+      "words": 5
+    },
+    {
+      "after": "demo/registry-assessment/fixtures/patient-c.json",
+      "category": "prose",
+      "change": "added",
+      "key": "assurance.html#assessment-starter-pack::li::63c13a58b71c",
+      "kind": "li",
+      "requires_review": false,
+      "section": "assurance.html#assessment-starter-pack",
+      "sha256": "63c13a58b71c898327a54a7bc93dc42cc1280ef885ce401facaa4be5f2554267",
+      "words": 5
+    },
+    {
+      "after": "demo/registry-assessment/fixtures/patient-d.json",
+      "category": "prose",
+      "change": "added",
+      "key": "assurance.html#assessment-starter-pack::li::0172c4cdc02a",
+      "kind": "li",
+      "requires_review": false,
+      "section": "assurance.html#assessment-starter-pack",
+      "sha256": "0172c4cdc02a35916649e35f3154cc559c1d0ff147d14bc6ba7a979af73103a6",
+      "words": 5
+    },
+    {
+      "after": "demo/registry-assessment/fixtures/patient-e.json",
+      "category": "prose",
+      "change": "added",
+      "key": "assurance.html#assessment-starter-pack::li::07255f8044ad",
+      "kind": "li",
+      "requires_review": false,
+      "section": "assurance.html#assessment-starter-pack",
+      "sha256": "07255f8044ada63a95535cca458d4fbc6bf6098d6e5e152b30de504e8bcfedae",
+      "words": 5
+    },
+    {
+      "after": "tools/registry_assessment.py",
+      "category": "prose",
+      "change": "added",
+      "key": "assurance.html#assessment-starter-pack::li::2c27c8ba5611",
+      "kind": "li",
+      "requires_review": false,
+      "section": "assurance.html#assessment-starter-pack",
+      "sha256": "2c27c8ba56116751aa3ad23161dba852898a451752cf6be4f2cd42b026322f6b",
+      "words": 4
+    },
+    {
+      "after": "The manual merge is traceable through Patient and golden-record version history and a humanAdjudication tag, but it produced no new AuditEvent (audit count stayed 2). The merge the",
+      "category": "prose",
+      "change": "added",
+      "key": "assurance.html#assessment-starter-pack::li::260da2626522",
+      "kind": "li",
+      "requires_review": false,
+      "section": "assurance.html#assessment-starter-pack",
+      "sha256": "260da2626522bf1af5b9bd93606c045e4bfbd05a8abeddf8f204a89f5d883ffb",
+      "words": 39
+    },
+    {
+      "after": "The run used OpenCR's latest published Docker image, whose source commit bb06e1a9 (2024-05-28) is older than repository HEAD 7569452 (2025-04-01). No newer published image was avai",
+      "category": "prose",
+      "change": "added",
+      "key": "assurance.html#assessment-starter-pack::li::775094cd7aaa",
+      "kind": "li",
+      "requires_review": false,
+      "section": "assurance.html#assessment-starter-pack",
+      "sha256": "775094cd7aaac7d9e35020a3a9ef182007447fcf3f75e2ba302e025d8c576d43",
+      "words": 26
+    },
+    {
+      "after": "The images were linux/amd64 running through emulation on macos arm64. The OpenCR https test certificate expired on 2024-05-29, so TLS verification was disabled for localhost; the d",
+      "category": "prose",
+      "change": "added",
+      "key": "assurance.html#assessment-starter-pack::li::695fa1605fe5",
+      "kind": "li",
+      "requires_review": false,
+      "section": "assurance.html#assessment-starter-pack",
+      "sha256": "695fa1605fe5f23f0037babb1ae2699f19218f381f6e61f10125fef47910f4b0",
+      "words": 39
+    },
+    {
+      "category": "linked-resource",
+      "change": "added",
+      "key": "demo/registry-assessment/evidence/opencr-run.json",
+      "requires_review": false
+    },
+    {
+      "category": "linked-resource",
+      "change": "added",
+      "key": "demo/registry-assessment/fixtures/patient-a.json",
+      "requires_review": false
+    },
+    {
+      "category": "linked-resource",
+      "change": "added",
+      "key": "demo/registry-assessment/fixtures/patient-b.json",
+      "requires_review": false
+    },
+    {
+      "category": "linked-resource",
+      "change": "added",
+      "key": "demo/registry-assessment/fixtures/patient-c.json",
+      "requires_review": false
+    },
+    {
+      "category": "linked-resource",
+      "change": "added",
+      "key": "demo/registry-assessment/fixtures/patient-d.json",
+      "requires_review": false
+    },
+    {
+      "category": "linked-resource",
+      "change": "added",
+      "key": "demo/registry-assessment/fixtures/patient-e.json",
+      "requires_review": false
+    },
+    {
+      "category": "linked-resource",
+      "change": "added",
+      "key": "demo/registry-assessment/protocol.json",
+      "requires_review": false
+    },
+    {
+      "category": "linked-resource",
+      "change": "added",
+      "key": "tools/registry_assessment.py",
+      "requires_review": false
+    },
+    {
+      "after_sha256": "133bdb6e5d4b1fe510b1ff5863229bac1128a87d7c075d4ee21927319e21b5f7",
+      "before_sha256": "84fe02fd61a963ca52f80cfce862765b34866f81ff489a2bff0144d1a8225b10",
+      "category": "linked-resource",
+      "change": "modified",
+      "key": "api/search-index.json",
+      "requires_review": true
+    },
+    {
+      "after_sha256": "5e773e3201f53579b3af56dc7cbd7d36ccfefbc5a5760ff5b144d541e437274d",
+      "before_sha256": "22005f6d4e346c176e70a6a306112521186bbdc76c428ac7264dc1f82d02d14d",
+      "category": "linked-resource",
+      "change": "modified",
+      "key": "api/summary.json",
+      "requires_review": true
+    },
+    {
+      "after_sha256": "e9a88f0f4edd38d9d9491bd7abdafe3e29e5104f5294be29ac6e635c65c61026",
+      "before_sha256": "dd74a93d63eae2fdefd4b2b64ea645423c532a19d367cfdd868cd4bce5285600",
+      "category": "linked-resource",
+      "change": "modified",
+      "key": "data/assessments.json",
+      "requires_review": true
+    },
+    {
+      "after_sha256": "bafbb929aff38e2e15a0c459739cdb2500b2130c3353cfff16b6e32c8f3cba3d",
+      "before_sha256": "72237a85209f834bebc67ce455de262df5f46934501eabba7911567f0a8b1387",
+      "category": "linked-resource",
+      "change": "modified",
+      "key": "data/catalogue.json",
+      "requires_review": true
+    },
+    {
+      "after_sha256": "7351f6cb06040b70a9b16eeef8526f69cbccfb3fce4db99c12906f9bf9ea5293",
+      "before_sha256": "75b016388a09cc8d0794b9a710e10db74afefea83a55a1f4b8d541cce97efcf9",
+      "category": "linked-resource",
+      "change": "modified",
+      "key": "data/gaps.json",
+      "requires_review": true
+    },
+    {
+      "after_sha256": "5389d6449b7271253e2ad46fd5fe1a2b400cf260b195eadb2bcc067d436007ec",
+      "before_sha256": "3d7b78322ff1a802ad3c1fdd286a6155b3d738714944a016b59a4e00ef0f17d7",
+      "category": "linked-resource",
+      "change": "modified",
+      "key": "data/software.json",
+      "requires_review": true
+    },
+    {
+      "after_sha256": "796403d7d47f7eca758f4c40befb2bb6108fc0fc1512640f4ebed5b7fd0cd724",
+      "before_sha256": "2bf5aa83f0ddcb9df0d3763976a8c3d884f20fb487bcedbcab2c43d8a3ae2b2b",
+      "category": "linked-resource",
+      "change": "modified",
+      "key": "docs/assurance/assessment-programme.md",
+      "requires_review": true
+    },
+    {
+      "after_sha256": "0fc1df5dad547b548121418319bb7c306e5439d7cd27291f2ccb6e3cfea1a6a5",
+      "before_sha256": "32b4679f25a1431eafb3427cc19a02862149812ec298b960e7eb52daea8ee241",
+      "category": "linked-resource",
+      "change": "modified",
+      "key": "llms.txt",
+      "requires_review": true
+    },
+    {
+      "after_sha256": "699687266b6db0eee5ef25c07684383a3825b9d35ad4be3f77427561cf6f2cb3",
+      "before_sha256": "dfe5a69451af29d5b3ccd986c438eb8b3a4f96c34e121aa877c180b6d8de451c",
+      "category": "linked-resource",
+      "change": "modified",
+      "key": "pagefind/pagefind-entry.json",
+      "requires_review": true
+    },
+    {
+      "after_sha256": "3c391d561337e916359871241ea3ffa8e6555c236cece6d6218c97622b47fd5f",
+      "before_sha256": "9920772b6dcb107b2dd9f48cf8894173525c597b59d73176b3fcc9bcdbdae6a0",
+      "category": "public-json-hash",
+      "change": "modified",
+      "key": "api/gaps.json",
+      "requires_review": true
+    },
+    {
+      "after_sha256": "ba7ccbf499475ccce515057fdca8c4ebbe47370ab57a27a5db3d9b9ab669bf70",
+      "before_sha256": "8f625b31810d978992390a545b1f5eb5c57cf5378c0fd8eddbfccc2ea2a7e1bd",
+      "category": "public-json-hash",
+      "change": "modified",
+      "key": "api/knowledge.json",
+      "requires_review": true
+    },
+    {
+      "after_sha256": "9a443d524db209e07ff6e7d8ce368b51c37b2f636c08bf3ffe705f89bb6c7a70",
+      "before_sha256": "9efb5f11d074a2ea9746a16da818b19c7693f48f09e1f74b68c858a775160b7d",
+      "category": "public-json-hash",
+      "change": "modified",
+      "key": "api/related.json",
+      "requires_review": true
+    },
+    {
+      "after_sha256": "133bdb6e5d4b1fe510b1ff5863229bac1128a87d7c075d4ee21927319e21b5f7",
+      "before_sha256": "84fe02fd61a963ca52f80cfce862765b34866f81ff489a2bff0144d1a8225b10",
+      "category": "public-json-hash",
+      "change": "modified",
+      "key": "api/search-index.json",
+      "requires_review": true
+    },
+    {
+      "after_sha256": "084e90d3d3aacb897f4eb2d21a55378ede52b6dd0e8e05c29b3d1348115a399f",
+      "before_sha256": "ff9e6699526940b6bd98f3c59ceb119b497ee66a21e09c2ad93a88abd9aad8b3",
+      "category": "public-json-hash",
+      "change": "modified",
+      "key": "api/software.json",
+      "requires_review": true
+    },
+    {
+      "after_sha256": "5e773e3201f53579b3af56dc7cbd7d36ccfefbc5a5760ff5b144d541e437274d",
+      "before_sha256": "22005f6d4e346c176e70a6a306112521186bbdc76c428ac7264dc1f82d02d14d",
+      "category": "public-json-hash",
+      "change": "modified",
+      "key": "api/summary.json",
+      "requires_review": true
+    },
+    {
+      "after_sha256": "e9a88f0f4edd38d9d9491bd7abdafe3e29e5104f5294be29ac6e635c65c61026",
+      "before_sha256": "dd74a93d63eae2fdefd4b2b64ea645423c532a19d367cfdd868cd4bce5285600",
+      "category": "public-json-hash",
+      "change": "modified",
+      "key": "data/assessments.json",
+      "requires_review": true
+    },
+    {
+      "after_sha256": "bafbb929aff38e2e15a0c459739cdb2500b2130c3353cfff16b6e32c8f3cba3d",
+      "before_sha256": "72237a85209f834bebc67ce455de262df5f46934501eabba7911567f0a8b1387",
+      "category": "public-json-hash",
+      "change": "modified",
+      "key": "data/catalogue.json",
+      "requires_review": true
+    },
+    {
+      "after_sha256": "7351f6cb06040b70a9b16eeef8526f69cbccfb3fce4db99c12906f9bf9ea5293",
+      "before_sha256": "75b016388a09cc8d0794b9a710e10db74afefea83a55a1f4b8d541cce97efcf9",
+      "category": "public-json-hash",
+      "change": "modified",
+      "key": "data/gaps.json",
+      "requires_review": true
+    },
+    {
+      "after_sha256": "5389d6449b7271253e2ad46fd5fe1a2b400cf260b195eadb2bcc067d436007ec",
+      "before_sha256": "3d7b78322ff1a802ad3c1fdd286a6155b3d738714944a016b59a4e00ef0f17d7",
+      "category": "public-json-hash",
+      "change": "modified",
+      "key": "data/software.json",
+      "requires_review": true
+    },
+    {
+      "before": "software.html#opencr",
+      "category": "page-link",
+      "change": "removed",
+      "key": "gaps.html::open-gap-register::1: OpenCR -> software.html#opencr",
+      "requires_review": true
+    },
+    {
+      "before": "gaps.html#G14",
+      "category": "page-link",
+      "change": "removed",
+      "key": "who-dpi-h.html::goals::1: G14 — Unresolved licensing evidence parked for 16 records -> gaps.html#G14",
+      "requires_review": true
+    },
+    {
+      "after": "demo/registry-assessment/evidence/opencr-run.json",
+      "category": "page-link",
+      "change": "added",
+      "key": "assurance.html::assessment-programme::1: OpenCR registry run -> demo/registry-assessment/evidence/opencr-run.json",
+      "requires_review": false
+    },
+    {
+      "after": "demo/registry-assessment/evidence/opencr-run.json",
+      "category": "page-link",
+      "change": "added",
+      "key": "assurance.html::assessment-starter-pack::1: demo/registry-assessment/evidence/opencr-run.json -> demo/registry-assessment/evidence/opencr-run.json",
+      "requires_review": false
+    },
+    {
+      "after": "demo/registry-assessment/fixtures/patient-a.json",
+      "category": "page-link",
+      "change": "added",
+      "key": "assurance.html::assessment-starter-pack::1: demo/registry-assessment/fixtures/patient-a.json -> demo/registry-assessment/fixtures/patient-a.json",
+      "requires_review": false
+    },
+    {
+      "after": "demo/registry-assessment/fixtures/patient-b.json",
+      "category": "page-link",
+      "change": "added",
+      "key": "assurance.html::assessment-starter-pack::1: demo/registry-assessment/fixtures/patient-b.json -> demo/registry-assessment/fixtures/patient-b.json",
+      "requires_review": false
+    },
+    {
+      "after": "demo/registry-assessment/fixtures/patient-c.json",
+      "category": "page-link",
+      "change": "added",
+      "key": "assurance.html::assessment-starter-pack::1: demo/registry-assessment/fixtures/patient-c.json -> demo/registry-assessment/fixtures/patient-c.json",
+      "requires_review": false
+    },
+    {
+      "after": "demo/registry-assessment/fixtures/patient-d.json",
+      "category": "page-link",
+      "change": "added",
+      "key": "assurance.html::assessment-starter-pack::1: demo/registry-assessment/fixtures/patient-d.json -> demo/registry-assessment/fixtures/patient-d.json",
+      "requires_review": false
+    },
+    {
+      "after": "demo/registry-assessment/fixtures/patient-e.json",
+      "category": "page-link",
+      "change": "added",
+      "key": "assurance.html::assessment-starter-pack::1: demo/registry-assessment/fixtures/patient-e.json -> demo/registry-assessment/fixtures/patient-e.json",
+      "requires_review": false
+    },
+    {
+      "after": "demo/registry-assessment/protocol.json",
+      "category": "page-link",
+      "change": "added",
+      "key": "assurance.html::assessment-starter-pack::1: demo/registry-assessment/protocol.json -> demo/registry-assessment/protocol.json",
+      "requires_review": false
+    },
+    {
+      "after": "tools/registry_assessment.py",
+      "category": "page-link",
+      "change": "added",
+      "key": "assurance.html::assessment-starter-pack::1: tools/registry_assessment.py -> tools/registry_assessment.py",
+      "requires_review": false
+    },
+    {
+      "after": "gaps.html#G14",
+      "category": "page-link",
+      "change": "added",
+      "key": "who-dpi-h.html::goals::1: G14 — Unresolved licensing evidence parked for 15 records -> gaps.html#G14",
+      "requires_review": false
+    }
+  ],
+  "generated_by": "tools/content_preservation.py",
+  "kind": "content-preservation-comparison",
+  "observation_sha256": "2fb5198780eb4de91c76994d8ba7a559bbd64921cce8808b9c0287c20c880ff7",
+  "requires_review": [
+    {
+      "category": "relationship",
+      "change": "removed",
+      "key": "edge:limitation:opencr:3|limitation.of_software|software:opencr",
+      "requires_review": true
+    },
+    {
+      "category": "relationship",
+      "change": "removed",
+      "key": "edge:software:opencr|software.has_limitation|limitation:opencr:3",
+      "requires_review": true
+    },
+    {
+      "category": "fragment-reference",
+      "change": "removed",
+      "key": "reference:gaps.html -> gaps.html#unresolved-licensing-evidence-parked-for-16-records",
+      "requires_review": true
+    },
+    {
+      "category": "fragment-reference",
+      "change": "removed",
+      "key": "reference:gaps.html -> software.html#opencr",
+      "requires_review": true
+    },
+    {
+      "category": "anchor",
+      "change": "removed",
+      "key": "gaps.html:unresolved-licensing-evidence-parked-for-16-records",
+      "requires_review": true
+    },
+    {
+      "before": null,
+      "before_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "before_words": null,
+      "category": "structured-field",
+      "change": "removed",
+      "key": "assessment:starter-opencr-registry:artifacts",
+      "record": "assessment:starter-opencr-registry",
+      "requires_review": true
+    },
+    {
+      "after": null,
+      "after_sha256": "cee6bc9e5aa64c5bf259e238f0a9805e3fdef5f21e15f1b884bea3a75f8d29bd",
+      "after_words": 1,
+      "before": null,
+      "before_sha256": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b",
+      "before_words": null,
+      "category": "structured-field",
+      "change": "modified",
+      "key": "assessment:starter-opencr-registry:assessment_date",
+      "record": "assessment:starter-opencr-registry",
+      "requires_review": true
+    },
+    {
+      "after": null,
+      "after_sha256": "7f1fd85101d68072e207467a822f0752a5c39a9347a8cc66da8437addaa1d6a3",
+      "after_words": 1,
+      "before": null,
+      "before_sha256": "e843849e3b29b9a64b87b3cc3b9ea25fee289e21c1e113ab20b5bb233a6a8010",
+      "before_words": 1,
+      "category": "structured-field",
+      "change": "modified",
+      "key": "assessment:starter-opencr-registry:assessment_type",
+      "record": "assessment:starter-opencr-registry",
+      "requires_review": true
+    },
+    {
+      "after": null,
+      "after_sha256": "76650bc2333d0815221efa7314eab81d0748998d1fc7ed86de11901171d0b58b",
+      "after_words": 7,
+      "before": null,
+      "before_sha256": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b",
+      "before_words": null,
+      "category": "structured-field",
+      "change": "modified",
+      "key": "assessment:starter-opencr-registry:assessor",
+      "record": "assessment:starter-opencr-registry",
+      "requires_review": true
+    },
+    {
+      "after": null,
+      "after_sha256": "140bedbf9c3f6d56a9846d2ba7088798683f4da0c248231336e6a05679e4fdfe",
+      "after_words": 1,
+      "before": null,
+      "before_sha256": "b23a6a8439c0dde5515893e7c90c1e3233b8616e634470f20dc4928bcf3609bc",
+      "before_words": 1,
+      "category": "structured-field",
+      "change": "modified",
+      "key": "assessment:starter-opencr-registry:assessor_independence",
+      "record": "assessment:starter-opencr-registry",
+      "requires_review": true
+    },
+    {
+      "after": null,
+      "after_sha256": "e4b6c7ae8e89eed28454af3f74349c733309f6647f6db811290a243a1178d5ba",
+      "after_words": 1,
+      "before": null,
+      "before_sha256": "b23a6a8439c0dde5515893e7c90c1e3233b8616e634470f20dc4928bcf3609bc",
+      "before_words": 1,
+      "category": "structured-field",
+      "change": "modified",
+      "key": "assessment:starter-opencr-registry:evidence_type",
+      "record": "assessment:starter-opencr-registry",
+      "requires_review": true
+    },
+    {
+      "after": null,
+      "after_sha256": "e17087dba52ea164062111704abf90b946829dbcd1520b5d9ab5934db0c2344c",
+      "after_words": 11,
+      "before": null,
+      "before_sha256": "6fe42f56101766091a527d19c21b28cf2f30132e3add700cccf3bb03ec000135",
+      "before_words": 11,
+      "category": "structured-field",
+      "change": "modified",
+      "key": "assessment:starter-opencr-registry:limitations[0]",
+      "record": "assessment:starter-opencr-registry",
+      "requires_review": true
+    },
+    {
+      "after": null,
+      "after_sha256": "86ee692bb088bbcd0fa88768e8c12e18e8066fd54ff5473cffd1bd947444118e",
+      "after_words": 23,
+      "before": null,
+      "before_sha256": "019a972200d07657a68fd0263d14998f6a11987b1501f71558d8b4f83743e6d6",
+      "before_words": 12,
+      "category": "structured-field",
+      "change": "modified",
+      "key": "assessment:starter-opencr-registry:limitations[1]",
+      "record": "assessment:starter-opencr-registry",
+      "requires_review": true
+    },
+    {
+      "after": null,
+      "after_sha256": "9834a14ab9bcaa0f6a8da71073617eac8f004e596a3fa11d807b84631b825d9d",
+      "after_words": 1,
+      "before": null,
+      "before_sha256": "1077ebc6966f4fbbff617db3a77215db2a896dfdb0a75a22704802c7caa0786c",
+      "before_words": 1,
+      "category": "structured-field",
+      "change": "modified",
+      "key": "assessment:starter-opencr-registry:result",
+      "record": "assessment:starter-opencr-registry",
+      "requires_review": true
+    },
+    {
+      "after": null,
+      "after_sha256": "a0937b3b60550c73881103b7f65e259903f48363c631153c01919bdc8b533b0e",
+      "after_words": 4,
+      "before": null,
+      "before_sha256": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b",
+      "before_words": null,
+      "category": "structured-field",
+      "change": "modified",
+      "key": "assessment:starter-opencr-registry:software_version",
+      "record": "assessment:starter-opencr-registry",
+      "requires_review": true
+    },
+    {
+      "after": null,
+      "after_sha256": "89e427329309cc620644241d375ecb4ada687e2b6ec7aef2c142ca7e9bc5c9db",
+      "after_words": 22,
+      "before": null,
+      "before_sha256": "a3b0a23ab738692a82ae1c0e1d1d2a51f99064973fb6130b5ec6f018659d86ee",
+      "before_words": 17,
+      "category": "structured-field",
+      "change": "modified",
+      "key": "assessment:starter-opencr-registry:test_method",
+      "record": "assessment:starter-opencr-registry",
+      "requires_review": true
+    },
+    {
+      "after": null,
+      "after_sha256": "45d5b8a01537ef1aa7822cd8114fb39d47d98d31b7ac6b947de082ae2f54a562",
+      "after_words": 7,
+      "before": null,
+      "before_sha256": "572477bea705b054421548291bcc7c529e5304573cc393110e296c10d6bcec89",
+      "before_words": 7,
+      "category": "structured-field",
+      "change": "modified",
+      "key": "gaps:G14:title",
+      "record": "gaps:G14",
+      "requires_review": true
+    },
+    {
+      "after": null,
+      "after_sha256": "eba7ec664991ff77bb7f71b4092800554e32b995bc66c6e6131971f1dcdd42d0",
+      "after_words": 35,
+      "before": null,
+      "before_sha256": "23e3e6e4f397aaaffaa3c38a070c00d358e3c9a1712611ecfebe097c1c16e23b",
+      "before_words": 11,
+      "category": "structured-field",
+      "change": "modified",
+      "key": "software:opencr:fields.licensing",
+      "record": "software:opencr",
+      "requires_review": true
+    },
+    {
+      "after": null,
+      "after_sha256": "2653b96b64b68f5ccaab3550cd6a22ef02f037525a1aafb9847dd740f60b9f17",
+      "after_words": 42,
+      "before": null,
+      "before_sha256": "dbc5d33bc05e56d5527c70a96cb78511dcf98c18951d84ab7a487969a8bf1800",
+      "before_words": 27,
+      "category": "structured-field",
+      "change": "modified",
+      "key": "software:opencr:fields.limitations",
+      "record": "software:opencr",
+      "requires_review": true
+    },
+    {
+      "after": "2026-12-21",
+      "after_sha256": "cee6bc9e5aa64c5bf259e238f0a9805e3fdef5f21e15f1b884bea3a75f8d29bd",
+      "after_words": 1,
+      "before": "null",
+      "before_sha256": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b",
+      "before_words": null,
+      "category": "qualification",
+      "change": "modified",
+      "key": "assessment:starter-opencr-registry:assessment_date",
+      "record": "assessment:starter-opencr-registry",
+      "requires_review": true
+    },
+    {
+      "after": "api-test",
+      "after_sha256": "7f1fd85101d68072e207467a822f0752a5c39a9347a8cc66da8437addaa1d6a3",
+      "after_words": 1,
+      "before": "proposed-test",
+      "before_sha256": "e843849e3b29b9a64b87b3cc3b9ea25fee289e21c1e113ab20b5bb233a6a8010",
+      "before_words": 1,
+      "category": "qualification",
+      "change": "modified",
+      "key": "assessment:starter-opencr-registry:assessment_type",
+      "record": "assessment:starter-opencr-registry",
+      "requires_review": true
+    },
+    {
+      "after": "OCC registry assessment kit (automated local run)",
+      "after_sha256": "76650bc2333d0815221efa7314eab81d0748998d1fc7ed86de11901171d0b58b",
+      "after_words": 7,
+      "before": "null",
+      "before_sha256": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b",
+      "before_words": null,
+      "category": "qualification",
+      "change": "modified",
+      "key": "assessment:starter-opencr-registry:assessor",
+      "record": "assessment:starter-opencr-registry",
+      "requires_review": true
+    },
+    {
+      "after": "none",
+      "after_sha256": "140bedbf9c3f6d56a9846d2ba7088798683f4da0c248231336e6a05679e4fdfe",
+      "after_words": 1,
+      "before": "unknown",
+      "before_sha256": "b23a6a8439c0dde5515893e7c90c1e3233b8616e634470f20dc4928bcf3609bc",
+      "before_words": 1,
+      "category": "qualification",
+      "change": "modified",
+      "key": "assessment:starter-opencr-registry:assessor_independence",
+      "record": "assessment:starter-opencr-registry",
+      "requires_review": true
+    },
+    {
+      "after": "automated-test",
+      "after_sha256": "e4b6c7ae8e89eed28454af3f74349c733309f6647f6db811290a243a1178d5ba",
+      "after_words": 1,
+      "before": "unknown",
+      "before_sha256": "b23a6a8439c0dde5515893e7c90c1e3233b8616e634470f20dc4928bcf3609bc",
+      "before_words": 1,
+      "category": "qualification",
+      "change": "modified",
+      "key": "assessment:starter-opencr-registry:evidence_type",
+      "record": "assessment:starter-opencr-registry",
+      "requires_review": true
+    },
+    {
+      "after": "Local automated API test only; no independent assessor or external reproduction.",
+      "after_sha256": "e17087dba52ea164062111704abf90b946829dbcd1520b5d9ab5934db0c2344c",
+      "after_words": 11,
+      "before": "No synthetic client set, matching thresholds or assessor has been agreed.",
+      "before_sha256": "6fe42f56101766091a527d19c21b28cf2f30132e3add700cccf3bb03ec000135",
+      "before_words": 11,
+      "category": "qualification",
+      "change": "modified",
+      "key": "assessment:starter-opencr-registry:limitations[0]",
+      "record": "assessment:starter-opencr-registry",
+      "requires_review": true
+    },
+    {
+      "after": "Scoped to OCC-REGISTRY-R001, five synthetic clients and the default deterministic matching rule. Not demographic coverage, bias, performance, security, accessibility, production or",
+      "after_sha256": "86ee692bb088bbcd0fa88768e8c12e18e8066fd54ff5473cffd1bd947444118e",
+      "after_words": 23,
+      "before": "No OCC test has been executed and no conformance claim is made.",
+      "before_sha256": "019a972200d07657a68fd0263d14998f6a11987b1501f71558d8b4f83743e6d6",
+      "before_words": 12,
+      "category": "qualification",
+      "change": "modified",
+      "key": "assessment:starter-opencr-registry:limitations[1]",
+      "record": "assessment:starter-opencr-registry",
+      "requires_review": true
+    },
+    {
+      "after": "partial",
+      "after_sha256": "9834a14ab9bcaa0f6a8da71073617eac8f004e596a3fa11d807b84631b825d9d",
+      "after_words": 1,
+      "before": "not-tested",
+      "before_sha256": "1077ebc6966f4fbbff617db3a77215db2a896dfdb0a75a22704802c7caa0786c",
+      "before_words": 1,
+      "category": "qualification",
+      "change": "modified",
+      "key": "assessment:starter-opencr-registry:result",
+      "record": "assessment:starter-opencr-registry",
+      "requires_review": true
+    },
+    {
+      "after": "open-source MIT https://github.com/intrahealth/client-registry/blob/7569452055dc6de2719e1e362e78a7d7973856d4/LICENSE upstream project 2026-12-21 The repository LICENSE is MIT. This",
+      "after_sha256": "eba7ec664991ff77bb7f71b4092800554e32b995bc66c6e6131971f1dcdd42d0",
+      "after_words": 35,
+      "before": "unknown Licence not verified from an upstream licence file at snapshot.",
+      "before_sha256": "23e3e6e4f397aaaffaa3c38a070c00d358e3c9a1712611ecfebe097c1c16e23b",
+      "before_words": 11,
+      "category": "qualification",
+      "change": "modified",
+      "key": "software:opencr:fields.licensing",
+      "record": "software:opencr",
+      "requires_review": true
+    },
+    {
+      "after": "Licence verified from the repository LICENSE file (MIT) at commit 7569452 on 2026-12-21; separate dependency licences were not reviewed. The latest published Docker Hub image conta",
+      "after_sha256": "2653b96b64b68f5ccaab3550cd6a22ef02f037525a1aafb9847dd740f60b9f17",
+      "after_words": 42,
+      "before": "Licence not verified from an upstream licence file at snapshot. No authoritative repository was identified on 2026-12-04. Parked with dated evidence in docs/software/licence-backlo",
+      "before_sha256": "dbc5d33bc05e56d5527c70a96cb78511dcf98c18951d84ab7a487969a8bf1800",
+      "before_words": 27,
+      "category": "qualification",
+      "change": "modified",
+      "key": "software:opencr:fields.limitations",
+      "record": "software:opencr",
+      "requires_review": true
+    },
+    {
+      "after": {
+        "applies_to": "upstream project",
+        "classification": "open-source",
+        "licence_url": "https://github.com/intrahealth/client-registry/blob/7569452055dc6de2719e1e362e78a7d7973856d4/LICENSE",
+        "limitations": [
+          "The repository LICENSE is MIT. This does not verify every dependency in the full OpenCR stack (which includes HAPI FHIR and OpenSearch)."
+        ],
+        "spdx_expression": "MIT",
+        "verified_at": "2026-12-21"
+      },
+      "before": {
+        "applies_to": null,
+        "classification": "unknown",
+        "licence_url": null,
+        "limitations": [
+          "Licence not verified from an upstream licence file at snapshot."
+        ],
+        "spdx_expression": null,
+        "verified_at": null
+      },
+      "category": "licensing",
+      "change": "modified",
+      "key": "opencr",
+      "requires_review": true
+    },
+    {
+      "after": {
+        "acceptance_criteria": [
+          "Duplicate and conflicting synthetic clients produce distinguishable outcomes.",
+          "Unresolved matches, merges and corrections are auditable.",
+          "A merge can be reversed or corrected without losing the prior identifier history."
+        ],
+        "assessment_date": "2026-12-21",
+        "assessment_type": "api-test",
+        "assessor": "OCC registry assessment kit (automated local run)",
+        "assessor_independence": "none",
+        "evidence_type": "automated-test",
+        "limitations": [
+          "Local automated API test only; no independent assessor or external reproduction.",
+          "Scoped to OCC-REGISTRY-R001, five synthetic clients and the default deterministic matching rule. Not demographic coverage, bias, performance, security, accessibility, production or product-wide conformance.",
+          "The manual merge is traceable through Patient and golden-record version history and a humanAdjudication tag, but it produced no new AuditEvent (audit count stayed 2). The merge therefore does not fully meet the auditability criterion; the result is partial.",
+          "The run used OpenCR's latest published Docker image, whose source commit bb06e1a9 (2024-05-28) is older than repository HEAD 7569452 (2025-04-01). No newer published image was available.",
+          "The images were linux/amd64 running through emulation on macos arm64. The OpenCR https test certificate expired on 2024-05-29, so TLS verification was disabled for localhost; the documented development admin login was used and is not a security result."
+        ],
+        "requirement_ids": [
+          "OCC-REGISTRY-R001"
+        ],
+        "result": "partial",
+        "source_report_url": null,
+        "specification": {
+          "name": "OpenCR client registry documentation",
+          "url": "https://intrahealth.github.io/client-registry/",
+          "version": null
+        },
+        "specifier": null
+      },
+      "before": {
+        "acceptance_criteria": [
+          "Duplicate and conflicting synthetic clients produce distinguishable outcomes.",
+          "Unresolved matches, merges and corrections are auditable.",
+          "A merge can be reversed or corrected without losing the prior identifier history."
+        ],
+        "assessment_date": null,
+        "assessment_type": "proposed-test",
+        "assessor": null,
+        "assessor_independence": "unknown",
+        "evidence_type": "unknown",
+        "limitations": [
+          "No synthetic client set, matching thresholds or assessor has been agreed.",
+          "No OCC test has been executed and no conformance claim is made."
+        ],
+        "requirement_ids": [
+          "OCC-REGISTRY-R001"
+        ],
+        "result": "not-tested",
+        "source_report_url": null,
+        "specification": {
+          "name": "OpenCR client registry documentation",
+          "url": "https://intrahealth.github.io/client-registry/",
+          "version": null
+        },
+        "specifier": null
+      },
+      "category": "assessment-result",
+      "change": "modified",
+      "key": "starter-opencr-registry",
+      "requires_review": true
+    },
+    {
+      "after": "Assessment status describes OCC’s work, not the quality of a project. Independent verification is still outstanding. Assessment records: 3 pass, 2 partial, 2 not tested. Recorded p",
+      "after_sha256": "64178f299b2a21945af5a056857dd0af2b0d2677ec9026c35b8743c96be74d1b",
+      "after_words": 132,
+      "before": "Assessment status describes OCC’s work, not the quality of a project. Independent verification is still outstanding. Assessment records: 3 pass, 1 partial, 3 not tested. Recorded p",
+      "before_sha256": "134f771c8677e1f4fc08ec48ea4bb6c4df3ef8ca897edfca7654fde43a66f3ca",
+      "before_words": 111,
+      "category": "prose",
+      "change": "modified",
+      "key": "assurance.html#assessment-programme::p#2",
+      "kind": "p",
+      "requires_review": true,
+      "section": "assurance.html#assessment-programme"
+    },
+    {
+      "after": "First wave: CaboLabs EHRServer · EHRbase · FerroEHR · HAPI FHIR · OpenCR · Snowstorm · X-Road. 7 assessment records exist: 3 pass, 2 partial, 2 not tested. The first executable met",
+      "after_sha256": "d9709156592cd27e99c5f8c5bab006f50235748335249aa2ba96d1a20472b60e",
+      "after_words": 122,
+      "before": "First wave: CaboLabs EHRServer · EHRbase · FerroEHR · HAPI FHIR · OpenCR · Snowstorm · X-Road. 7 assessment records exist: 3 pass, 1 partial, 3 not tested. The first executable met",
+      "before_sha256": "3b898daf369128838de91b611e52391ee65b8e0737cc8863bd8f1aa19fb8723e",
+      "before_words": 110,
+      "category": "prose",
+      "change": "modified",
+      "key": "assurance.html#assessment-programme::p#4",
+      "kind": "p",
+      "requires_review": true,
+      "section": "assurance.html#assessment-programme"
+    },
+    {
+      "after": "Veredictum is an independent openEHR testing instrument. Its reports are not official openEHR certification; assess tool version, test independence, scope and results. Five local a",
+      "after_sha256": "39291013657a8da50a84d8c1b3e50b04d018526e8ea212c8c6375bb2ec0758b9",
+      "after_words": 55,
+      "before": "Veredictum is an independent openEHR testing instrument. Its reports are not official openEHR certification; assess tool version, test independence, scope and results. Four local a",
+      "before_sha256": "9d93e51e2d1ca27aeaf9ecb7a545d80bff8cc1d62dd925d8f444582beda235b2",
+      "before_words": 52,
+      "category": "prose",
+      "change": "modified",
+      "key": "assurance.html#a-requirement-should-lead-to-a-test::p#15",
+      "kind": "p",
+      "requires_review": true,
+      "section": "assurance.html#a-requirement-should-lead-to-a-test"
+    },
+    {
+      "after": "7 assessment records are shown here: 3 pass, 2 partial, 2 not tested. The pass and partial records are local automated API tests, not independent verification. They test one requir",
+      "after_sha256": "f4d1492f462cd4c42881f0c895444c450be8d47ee4d7e4e0fb291beeeb7b723b",
+      "after_words": 65,
+      "before": "7 assessment records are shown here: 3 pass, 1 partial, 3 not tested. The pass and partial records are local automated API tests, not independent verification. They test one requir",
+      "before_sha256": "3f0db80e9be28865d9457c923cfa5f0430acdfed66ace8bd45404d9b469092ff",
+      "before_words": 65,
+      "category": "prose",
+      "change": "modified",
+      "key": "assurance.html#assessment-starter-pack::p#1",
+      "kind": "p",
+      "requires_review": true,
+      "section": "assurance.html#assessment-starter-pack"
+    },
+    {
+      "after": "API testresult: partial",
+      "after_sha256": "40db153993fa6e330aa5b83a87a4ff5b4987aec1a0737fde3aa7c22f4b652fe7",
+      "after_words": 3,
+      "before": "proposed testnot tested",
+      "before_sha256": "a24e05fa4164463bb435ae8bb3f4196cf3828f33e25c04c29c37586a774007bf",
+      "before_words": 3,
+      "category": "prose",
+      "change": "modified",
+      "key": "assurance.html#assessment-starter-pack::p#79",
+      "kind": "p",
+      "requires_review": true,
+      "section": "assurance.html#assessment-starter-pack"
+    },
+    {
+      "after": "Method: Submit synthetic clients through OpenCR's FHIR API; verify potential, automatic and conflict outcomes; merge, break and unbreak; inspect AuditEvents and Patient history.",
+      "after_sha256": "77e2bd671328052f3407249d857fd0a0ed86a6ffe9b6a706a40ddcb0d0b7bb2b",
+      "after_words": 23,
+      "before": "Proposed method: Submit synthetic duplicate and conflicting clients, then verify unresolved matches, merges and corrections are auditable and reversible.",
+      "before_sha256": "181f22617fadce61c5b2cd5b6bfa52ec80baa145b4c2f3a715d052ab3eacefdc",
+      "before_words": 19,
+      "category": "prose",
+      "change": "modified",
+      "key": "assurance.html#assessment-starter-pack::p#83",
+      "kind": "p",
+      "requires_review": true,
+      "section": "assurance.html#assessment-starter-pack"
+    },
+    {
+      "after": "Assessment date: 2026-12-21 · Assessor: OCC registry assessment kit (automated local run) · Assessor independence: none · Evidence type: automated-test",
+      "after_sha256": "dcd0a540a5eb1b9e9d408bf17ad2bdcc8f5a9da3be7cc1f028a2aee7f6dd3b04",
+      "after_words": 17,
+      "before": "No result. No assessor, environment or acceptance date is assigned.",
+      "before_sha256": "5a141a4a581628d7d7471026cb8debd34ec9d2ce2e25f767c3f2e3b31fa55966",
+      "before_words": 10,
+      "category": "prose",
+      "change": "modified",
+      "key": "assurance.html#assessment-starter-pack::p#88",
+      "kind": "p",
+      "requires_review": true,
+      "section": "assurance.html#assessment-starter-pack"
+    },
+    {
+      "after": "Local automated API test only; no independent assessor or external reproduction.",
+      "after_sha256": "e17087dba52ea164062111704abf90b946829dbcd1520b5d9ab5934db0c2344c",
+      "after_words": 11,
+      "before": "No synthetic client set, matching thresholds or assessor has been agreed.",
+      "before_sha256": "6fe42f56101766091a527d19c21b28cf2f30132e3add700cccf3bb03ec000135",
+      "before_words": 11,
+      "category": "prose",
+      "change": "modified",
+      "key": "assurance.html#assessment-starter-pack::li#90",
+      "kind": "li",
+      "requires_review": true,
+      "section": "assurance.html#assessment-starter-pack"
+    },
+    {
+      "after": "Scoped to OCC-REGISTRY-R001, five synthetic clients and the default deterministic matching rule. Not demographic coverage, bias, performance, security, accessibility, production or",
+      "after_sha256": "86ee692bb088bbcd0fa88768e8c12e18e8066fd54ff5473cffd1bd947444118e",
+      "after_words": 23,
+      "before": "No OCC test has been executed and no conformance claim is made.",
+      "before_sha256": "019a972200d07657a68fd0263d14998f6a11987b1501f71558d8b4f83743e6d6",
+      "before_words": 12,
+      "category": "prose",
+      "change": "modified",
+      "key": "assurance.html#assessment-starter-pack::li#91",
+      "kind": "li",
+      "requires_review": true,
+      "section": "assurance.html#assessment-starter-pack"
+    },
+    {
+      "after": "7 assessment records exist: 3 pass, 2 partial, 2 not tested. The recorded pass and partial results are local automated API tests, not independent verification or product-wide confo",
+      "after_sha256": "781d7addb291d0613c7912ebdaa2c16e3473cb4169edad478d4e699c9be2e287",
+      "after_words": 28,
+      "before": "7 assessment records exist: 3 pass, 1 partial, 3 not tested. The recorded pass and partial results are local automated API tests, not independent verification or product-wide confo",
+      "before_sha256": "45d5df726544da734b601842beaaa9f69756ceacac07c0223dad93f067803f0e",
+      "before_words": 28,
+      "category": "prose",
+      "change": "modified",
+      "key": "assurance.html#evidence-strength::p#3",
+      "kind": "p",
+      "requires_review": true,
+      "section": "assurance.html#evidence-strength"
+    },
+    {
+      "after": "OpenCR open-source",
+      "after_sha256": "f8dc690f941bcb5428dba75899bb8dda3ca09f32f6e0708b581a2c5cd35981cd",
+      "after_words": 2,
+      "before": "OpenCR unknown",
+      "before_sha256": "12d78d0f3ae923582f34ba17778489db207701c99d63760b2e0cf3f2ecb7d096",
+      "before_words": 2,
+      "category": "prose",
+      "change": "modified",
+      "key": "building-blocks.html#capability-catalogue::li#263",
+      "kind": "li",
+      "requires_review": true,
+      "section": "building-blocks.html#capability-catalogue"
+    },
+    {
+      "after": "Unresolved licensing evidence parked for 15 records",
+      "after_sha256": "45d5b8a01537ef1aa7822cd8114fb39d47d98d31b7ac6b947de082ae2f54a562",
+      "after_words": 7,
+      "before": "Unresolved licensing evidence parked for 16 records",
+      "before_sha256": "572477bea705b054421548291bcc7c529e5304573cc393110e296c10d6bcec89",
+      "before_words": 7,
+      "category": "prose",
+      "change": "modified",
+      "key": "gaps.html#open-gap-register::h3#272",
+      "kind": "h3",
+      "requires_review": true,
+      "section": "gaps.html#open-gap-register"
+    },
+    {
+      "after": "Lifelong health record · Health information exchange · Terminology services · Public health and secondary use · Health benefits and financing · Products, suppliers and supply chain",
+      "after_sha256": "d5ad3e7459e9b3d260174f237a7eb97635f72383b9fd1b562f53af43833dae2d",
+      "after_words": 65,
+      "before": "Lifelong health record · Health information exchange · Terminology services · Public health and secondary use · Health benefits and financing · Products, suppliers and supply chain",
+      "before_sha256": "541be8a3315e238e3455f170b820459d513e6a4e188c5e53c87e9c90e00a7f7a",
+      "before_words": 66,
+      "category": "prose",
+      "change": "modified",
+      "key": "gaps.html#open-gap-register::dd#279",
+      "kind": "dd",
+      "requires_review": true,
+      "section": "gaps.html#open-gap-register"
+    },
+    {
+      "after": "Licence: MIT · Review: pending",
+      "after_sha256": "84ac1fd6d4290d31dbeb6c7c21f871ed2b25b9cc1da57033cbe3b08d127d2607",
+      "after_words": 4,
+      "before": "Licence: licence not verified · Review: pending",
+      "before_sha256": "26a50c765b45a7bd69362b275bcbbc69798d5973c926c9963c05927c1d29f712",
+      "before_words": 6,
+      "category": "prose",
+      "change": "modified",
+      "key": "software.html#open-software-catalogue::p#2735",
+      "kind": "p",
+      "requires_review": true,
+      "section": "software.html#open-software-catalogue"
+    },
+    {
+      "after": "OCC assessment record: OCC-REGISTRY-R001 — partial.",
+      "after_sha256": "fb3962c347172208b7ff5e17003d6461b6ded7c7cda5b685df346d3a8fbad8bf",
+      "after_words": 5,
+      "before": "OCC assessment record: OCC-REGISTRY-R001 — not tested.",
+      "before_sha256": "7ed62179748b130b6e471f3c70cdba19330035214ca2804d50807cf938297e90",
+      "before_words": 6,
+      "category": "prose",
+      "change": "modified",
+      "key": "software.html#open-software-catalogue::li#2737",
+      "kind": "li",
+      "requires_review": true,
+      "section": "software.html#open-software-catalogue"
+    },
+    {
+      "after": "Licence verified from the repository LICENSE file (MIT) at commit 7569452 on 2026-12-21; separate dependency licences were not reviewed.",
+      "after_sha256": "6166fcd690ee8d07ba792ea84918a621b7e2bc25fab2a329a61c476f152d31e5",
+      "after_words": 19,
+      "before": "Licence not verified from an upstream licence file at snapshot.",
+      "before_sha256": "58ee17826ce93502a38771f53947c8ce180c96ec50d852c606f4d3c6d5b942f7",
+      "before_words": 10,
+      "category": "prose",
+      "change": "modified",
+      "key": "software.html#open-software-catalogue::li#2759",
+      "kind": "li",
+      "requires_review": true,
+      "section": "software.html#open-software-catalogue"
+    },
+    {
+      "after": "The latest published Docker Hub image contains an older source commit (bb06e1a9, 2024-05-28) than repository HEAD; the OCC run targets the published image.",
+      "after_sha256": "9ab930e00525f8de8d734551d7ceaeb39936f5df0b29490e82867c36ccad0c4c",
+      "after_words": 23,
+      "before": "No authoritative repository was identified on 2026-12-04.",
+      "before_sha256": "bcfb1138c6ca8b606ac780cfc35e8a5c1da76c071f6f5ccfbfa042827d5f46c6",
+      "before_words": 7,
+      "category": "prose",
+      "change": "modified",
+      "key": "software.html#open-software-catalogue::li#2760",
+      "kind": "li",
+      "requires_review": true,
+      "section": "software.html#open-software-catalogue"
+    },
+    {
+      "after": "OCC assessment is tracked separately from these catalogue labels. Independent verification is still outstanding; assessment records: 3 pass, 2 partial, 2 not tested. Every record s",
+      "after_sha256": "83ec8e232871bf77fdaa111cd79cb75ae0160e4ea11213a7b6cec5ad45221bd4",
+      "after_words": 48,
+      "before": "OCC assessment is tracked separately from these catalogue labels. Independent verification is still outstanding; assessment records: 3 pass, 1 partial, 3 not tested. Every record s",
+      "before_sha256": "e9a4158e0410634c77d9044355a722d40042277bb802dd9a81c4a308feba0a66",
+      "before_words": 48,
+      "category": "prose",
+      "change": "modified",
+      "key": "software.html#how-records-are-classified::p#7",
+      "kind": "p",
+      "requires_review": true,
+      "section": "software.html#how-records-are-classified"
+    },
+    {
+      "after": "Gaps: G14 — Unresolved licensing evidence parked for 15 records",
+      "after_sha256": "f3dc92ffc85bc85a2262bb98c3b67804458fb6e264ec6f7d590a074f1009d763",
+      "after_words": 9,
+      "before": "Gaps: G14 — Unresolved licensing evidence parked for 16 records",
+      "before_sha256": "a9773a23626fb50333e5026ff2485b08dcc5764dcaf0e2484f25e6dcf60e522c",
+      "before_words": 9,
+      "category": "prose",
+      "change": "modified",
+      "key": "who-dpi-h.html#goals::p#44",
+      "kind": "p",
+      "requires_review": true,
+      "section": "who-dpi-h.html#goals"
+    },
+    {
+      "after": "Proposed assessments involving a mapped requirement: starter-opencr-registry (partial)",
+      "after_sha256": "094f6c5bf97104803954f72c9a43584801c530e7c65e99bfb0172461bd95a21c",
+      "after_words": 8,
+      "before": "Proposed assessments involving a mapped requirement: starter-opencr-registry (not tested)",
+      "before_sha256": "45d0f48193d619b8dc489024aad04fed1345149fa0695ef0dc7c90f433b5e0d9",
+      "before_words": 9,
+      "category": "prose",
+      "change": "modified",
+      "key": "who-dpi-h.html#components::p#17",
+      "kind": "p",
+      "requires_review": true,
+      "section": "who-dpi-h.html#components"
+    },
+    {
+      "before": "Parked with dated evidence in docs/software/licence-backlog.md (2026-12-04).",
+      "category": "prose",
+      "change": "removed",
+      "key": "software.html#open-software-catalogue::li::2093b3ed44bf",
+      "kind": "li",
+      "requires_review": true,
+      "section": "software.html#open-software-catalogue",
+      "sha256": "2093b3ed44bf33c5a164447bf1b2850ef96ec944a5d9cf6fe90755b161543e6e",
+      "words": 10
+    },
+    {
+      "after_sha256": "133bdb6e5d4b1fe510b1ff5863229bac1128a87d7c075d4ee21927319e21b5f7",
+      "before_sha256": "84fe02fd61a963ca52f80cfce862765b34866f81ff489a2bff0144d1a8225b10",
+      "category": "linked-resource",
+      "change": "modified",
+      "key": "api/search-index.json",
+      "requires_review": true
+    },
+    {
+      "after_sha256": "5e773e3201f53579b3af56dc7cbd7d36ccfefbc5a5760ff5b144d541e437274d",
+      "before_sha256": "22005f6d4e346c176e70a6a306112521186bbdc76c428ac7264dc1f82d02d14d",
+      "category": "linked-resource",
+      "change": "modified",
+      "key": "api/summary.json",
+      "requires_review": true
+    },
+    {
+      "after_sha256": "e9a88f0f4edd38d9d9491bd7abdafe3e29e5104f5294be29ac6e635c65c61026",
+      "before_sha256": "dd74a93d63eae2fdefd4b2b64ea645423c532a19d367cfdd868cd4bce5285600",
+      "category": "linked-resource",
+      "change": "modified",
+      "key": "data/assessments.json",
+      "requires_review": true
+    },
+    {
+      "after_sha256": "bafbb929aff38e2e15a0c459739cdb2500b2130c3353cfff16b6e32c8f3cba3d",
+      "before_sha256": "72237a85209f834bebc67ce455de262df5f46934501eabba7911567f0a8b1387",
+      "category": "linked-resource",
+      "change": "modified",
+      "key": "data/catalogue.json",
+      "requires_review": true
+    },
+    {
+      "after_sha256": "7351f6cb06040b70a9b16eeef8526f69cbccfb3fce4db99c12906f9bf9ea5293",
+      "before_sha256": "75b016388a09cc8d0794b9a710e10db74afefea83a55a1f4b8d541cce97efcf9",
+      "category": "linked-resource",
+      "change": "modified",
+      "key": "data/gaps.json",
+      "requires_review": true
+    },
+    {
+      "after_sha256": "5389d6449b7271253e2ad46fd5fe1a2b400cf260b195eadb2bcc067d436007ec",
+      "before_sha256": "3d7b78322ff1a802ad3c1fdd286a6155b3d738714944a016b59a4e00ef0f17d7",
+      "category": "linked-resource",
+      "change": "modified",
+      "key": "data/software.json",
+      "requires_review": true
+    },
+    {
+      "after_sha256": "796403d7d47f7eca758f4c40befb2bb6108fc0fc1512640f4ebed5b7fd0cd724",
+      "before_sha256": "2bf5aa83f0ddcb9df0d3763976a8c3d884f20fb487bcedbcab2c43d8a3ae2b2b",
+      "category": "linked-resource",
+      "change": "modified",
+      "key": "docs/assurance/assessment-programme.md",
+      "requires_review": true
+    },
+    {
+      "after_sha256": "0fc1df5dad547b548121418319bb7c306e5439d7cd27291f2ccb6e3cfea1a6a5",
+      "before_sha256": "32b4679f25a1431eafb3427cc19a02862149812ec298b960e7eb52daea8ee241",
+      "category": "linked-resource",
+      "change": "modified",
+      "key": "llms.txt",
+      "requires_review": true
+    },
+    {
+      "after_sha256": "699687266b6db0eee5ef25c07684383a3825b9d35ad4be3f77427561cf6f2cb3",
+      "before_sha256": "dfe5a69451af29d5b3ccd986c438eb8b3a4f96c34e121aa877c180b6d8de451c",
+      "category": "linked-resource",
+      "change": "modified",
+      "key": "pagefind/pagefind-entry.json",
+      "requires_review": true
+    },
+    {
+      "after_sha256": "3c391d561337e916359871241ea3ffa8e6555c236cece6d6218c97622b47fd5f",
+      "before_sha256": "9920772b6dcb107b2dd9f48cf8894173525c597b59d73176b3fcc9bcdbdae6a0",
+      "category": "public-json-hash",
+      "change": "modified",
+      "key": "api/gaps.json",
+      "requires_review": true
+    },
+    {
+      "after_sha256": "ba7ccbf499475ccce515057fdca8c4ebbe47370ab57a27a5db3d9b9ab669bf70",
+      "before_sha256": "8f625b31810d978992390a545b1f5eb5c57cf5378c0fd8eddbfccc2ea2a7e1bd",
+      "category": "public-json-hash",
+      "change": "modified",
+      "key": "api/knowledge.json",
+      "requires_review": true
+    },
+    {
+      "after_sha256": "9a443d524db209e07ff6e7d8ce368b51c37b2f636c08bf3ffe705f89bb6c7a70",
+      "before_sha256": "9efb5f11d074a2ea9746a16da818b19c7693f48f09e1f74b68c858a775160b7d",
+      "category": "public-json-hash",
+      "change": "modified",
+      "key": "api/related.json",
+      "requires_review": true
+    },
+    {
+      "after_sha256": "133bdb6e5d4b1fe510b1ff5863229bac1128a87d7c075d4ee21927319e21b5f7",
+      "before_sha256": "84fe02fd61a963ca52f80cfce862765b34866f81ff489a2bff0144d1a8225b10",
+      "category": "public-json-hash",
+      "change": "modified",
+      "key": "api/search-index.json",
+      "requires_review": true
+    },
+    {
+      "after_sha256": "084e90d3d3aacb897f4eb2d21a55378ede52b6dd0e8e05c29b3d1348115a399f",
+      "before_sha256": "ff9e6699526940b6bd98f3c59ceb119b497ee66a21e09c2ad93a88abd9aad8b3",
+      "category": "public-json-hash",
+      "change": "modified",
+      "key": "api/software.json",
+      "requires_review": true
+    },
+    {
+      "after_sha256": "5e773e3201f53579b3af56dc7cbd7d36ccfefbc5a5760ff5b144d541e437274d",
+      "before_sha256": "22005f6d4e346c176e70a6a306112521186bbdc76c428ac7264dc1f82d02d14d",
+      "category": "public-json-hash",
+      "change": "modified",
+      "key": "api/summary.json",
+      "requires_review": true
+    },
+    {
+      "after_sha256": "e9a88f0f4edd38d9d9491bd7abdafe3e29e5104f5294be29ac6e635c65c61026",
+      "before_sha256": "dd74a93d63eae2fdefd4b2b64ea645423c532a19d367cfdd868cd4bce5285600",
+      "category": "public-json-hash",
+      "change": "modified",
+      "key": "data/assessments.json",
+      "requires_review": true
+    },
+    {
+      "after_sha256": "bafbb929aff38e2e15a0c459739cdb2500b2130c3353cfff16b6e32c8f3cba3d",
+      "before_sha256": "72237a85209f834bebc67ce455de262df5f46934501eabba7911567f0a8b1387",
+      "category": "public-json-hash",
+      "change": "modified",
+      "key": "data/catalogue.json",
+      "requires_review": true
+    },
+    {
+      "after_sha256": "7351f6cb06040b70a9b16eeef8526f69cbccfb3fce4db99c12906f9bf9ea5293",
+      "before_sha256": "75b016388a09cc8d0794b9a710e10db74afefea83a55a1f4b8d541cce97efcf9",
+      "category": "public-json-hash",
+      "change": "modified",
+      "key": "data/gaps.json",
+      "requires_review": true
+    },
+    {
+      "after_sha256": "5389d6449b7271253e2ad46fd5fe1a2b400cf260b195eadb2bcc067d436007ec",
+      "before_sha256": "3d7b78322ff1a802ad3c1fdd286a6155b3d738714944a016b59a4e00ef0f17d7",
+      "category": "public-json-hash",
+      "change": "modified",
+      "key": "data/software.json",
+      "requires_review": true
+    },
+    {
+      "before": "software.html#opencr",
+      "category": "page-link",
+      "change": "removed",
+      "key": "gaps.html::open-gap-register::1: OpenCR -> software.html#opencr",
+      "requires_review": true
+    },
+    {
+      "before": "gaps.html#G14",
+      "category": "page-link",
+      "change": "removed",
+      "key": "who-dpi-h.html::goals::1: G14 — Unresolved licensing evidence parked for 16 records -> gaps.html#G14",
+      "requires_review": true
+    }
+  ],
+  "schema_version": "2.0",
+  "summary": {
+    "added": 55,
+    "by_category": {
+      "anchor": {
+        "added": 1,
+        "removed": 1
+      },
+      "assessment-result": {
+        "modified": 1
+      },
+      "fragment-reference": {
+        "added": 1,
+        "removed": 2
+      },
+      "licensing": {
+        "modified": 1
+      },
+      "linked-json": {
+        "added": 7
+      },
+      "linked-resource": {
+        "added": 8,
+        "modified": 9
+      },
+      "page-link": {
+        "added": 10,
+        "removed": 2
+      },
+      "prose": {
+        "added": 12,
+        "modified": 20,
+        "removed": 1
+      },
+      "public-json-hash": {
+        "modified": 10
+      },
+      "qualification": {
+        "added": 3,
+        "modified": 10
+      },
+      "relationship": {
+        "removed": 2
+      },
+      "source-reference": {
+        "added": 1
+      },
+      "structured-field": {
+        "added": 12,
+        "modified": 13,
+        "removed": 1
+      }
+    },
+    "modified": 64,
+    "relocated": 0,
+    "removed": 9,
+    "requires_review": 73
+  }
+}

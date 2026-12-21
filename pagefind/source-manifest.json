@@ -3,11 +3,11 @@
   "files": {
     "adoption.html": "d8248ab08ae65c7205802a00ec7094b62840f389de5a0dd0ec54a4f415e50957",
     "architecture.html": "f7454996848b18c14b77abf2b5323adb447242fba61ef6634d6326e229c89674",
-    "assurance.html": "eb907532e5a8f8065182f869a1dd7726b91104e7af4f891a473958421744dbf8",
-    "building-blocks.html": "acb2a5e0edb7b12f66b35d4e33eadc1c3d0094ff01cdc533d36fe21950927943",
+    "assurance.html": "de6a0b4e85bfad9e165784ad8b8e620cb5ee2f2a114a329985a89113a75698bd",
+    "building-blocks.html": "b19506aadc5e77f85e4f0b039bf41632fafcc406a5857e2a0be01453ccc239d6",
     "community.html": "5c917dd8d98aa8f9458e1273d4659478e7737f01676566487d2d2ae7409c8269",
     "compare.html": "65b47fae869fd25d34846be61dd45198d5d387a172141f1f37e4b8edfb77be85",
-    "gaps.html": "01e547d8815f47041884453e83294e27ea16b19984dfb3aab26b9be41a20b9d9",
+    "gaps.html": "f27a11488e4dda7155c61388855175b887ca4f9bce78bf43b3fad91907d39851",
     "glossary.html": "24029810f1f9f0e83222dfcd7d771bf21971accc597c874304f673818bc98303",
     "index.html": "19a630542aee6ac15fd1da7d6c46c48a3ea41d6493689dc4e5be38dc6db40192",
     "journeys.html": "dace8d109ccbbdc57ec6c54527ab4ac0800ba0e6391a7d1668f96ac7015ddd44",
@@ -29,8 +29,8 @@
     "requirements.html": "859fa1efa90eb0b076fd727b2c1aef163d2b13bd17bb0fe6162502a1a0bbffb9",
     "research.html": "508f21dd3def62a207a62eb1888bd812fa149aaf1964f8206a9eca5759353571",
     "sandbox.html": "2f5f088936d5558cbad75442e987e93494c956da76143712ab01a0e16eee6564",
-    "software.html": "dafc6df628c8fe9bff2db91751f645e96f82534eddd8589ba769d7045b2e2ea1",
-    "who-dpi-h.html": "51d1edde1ad5afa863b813c6e0a3cbf4409dbfe935460d42a7ae4b430825803e"
+    "software.html": "4a5ac2ce846331c66ba96eb109be68fb5da37662cc58b654f74ec81aee57fc58",
+    "who-dpi-h.html": "62e18e3120a1448b504901a87b89c77556bc83e815296d692e92745e4079a7d8"
   },
   "pagefind_version": "1.4.0"
 }
