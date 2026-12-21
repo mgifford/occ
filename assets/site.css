@@ -477,11 +477,12 @@ html { scroll-padding-block-start: 1.5rem; }
 .hero-secondary-link a:hover { color: #fff; }
 
 @media (max-width: 480px) {
-  .hero-home { padding: 1.25rem 0 2rem; }
-  .hero-home h1 { font-size: 2.05rem; }
+  .hero-home { padding: .8rem 0 2rem; }
+  .hero-home h1 { font-size: 2.05rem; margin-bottom: .6rem; }
   .hero-home p { font-size: 1rem; }
   .hero-home .eyebrow { font-size: .76rem; }
   .hero-home .hero-secondary-link { font-size: 1rem; }
+  .hero-home .actions { margin-top: .75rem; }
 }
 
 /* New nested step lists must fit the narrow column on every platform font. */

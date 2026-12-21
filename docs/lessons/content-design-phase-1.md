@@ -29,3 +29,8 @@ and [usability report](../content-design/phase-1a-1b/usability-report.md).
    nested step list looked fine locally but was 8 px wider than 320 px on the
    GitHub Linux runner. A grid track needs `minmax(0, 1fr)` and its items need
    `min-width: 0`; use CI as another rendering environment, not noise.
+7. **Test the review workflow with fixtures, not the live approval state.** A
+   test that requires today's comparison to stay unapproved, or pins the current
+   baseline ID, makes a legitimate future approval look like a regression. Test
+   pending, valid, stale/invalid and promotion behavior on isolated inputs so a
+   real maintainer decision can clear the normal gate.

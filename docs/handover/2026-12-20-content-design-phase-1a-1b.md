@@ -11,18 +11,24 @@ PR: [#168](https://github.com/mgifford/occ/pull/168), draft.
 ## What changed
 
 - Home page: new H1 **Better connected care. More choice for everyone.**, retained
-  **Care first. Choice always.** statement, plain-language purpose copy, primary
-  action to `adoption.html#starting-points`, secondary action to `journeys.html`
-  and a text link to `architecture.html`.
+  **Care first. Choice always.** statement, one consolidated plain-language
+  purpose paragraph before the actions, primary action to
+  `adoption.html#starting-points`, secondary action to `journeys.html` and a
+  text link to `architecture.html`.
 - Home page: new `#lifelong-information`, `#institutional-starting-points`,
   `#what-institutions-can-work-towards`, `#open-source-limits` and
   `#responsible-ai` sections. They link to existing detail, qualify outcomes and
   name the limits of open source and AI. The architecture diagram is after the
   introduction and primary action.
 - Adoption page: new H1 **Modernize one useful service at a time.** with the
-  retained "Start small. Keep your options open." sentiment in its lede.
+  retained "Start small. Keep your options open." sentiment and a plain-language
+  lede. The old EHR/openEHR lede moved into the intro.
   New `#adoption-entry`, `#first-step-pathway`, `#illustrative-starting-point`
   and `#what-to-investigate-first` sections.
+- Adoption intro: a visible **Follow the four-step pathway** action, plus a
+  brief plain-language orientation to openEHR, FHIR and SNOMED CT linking the
+  existing standards section and glossary. The first-step pathway is linked
+  directly from the intro.
 - Moved the unchanged `#starting-points` section directly after the introduction.
   Moved the Strangler Fig and data-first guidance before terminology. Added the
   approved plain-language idea before the Strangler Fig name and the approved
@@ -31,8 +37,10 @@ PR: [#168](https://github.com/mgifford/occ/pull/168), draft.
 - No page was added, removed or renamed; all existing public anchors and
   substantive content remain. No structured data, API or MCP contract changed.
 - The active preservation baseline was **not** promoted. No review decision was
-  added and no approval file was created. The preservation gate has 32 items
-  awaiting a maintainer decision and therefore remains failed by design.
+  added and no approval file was created. The preservation gate has 31 items
+  awaiting a maintainer decision at this revision and therefore remains failed
+  by design. The review-workflow tests use isolated fixtures and do not require
+  the live comparison to remain unapproved or pin the active baseline.
 
 ## Preservation review
 
@@ -40,21 +48,22 @@ Starting main `3bfa8a8` had baseline
 `occ-preservation-2026-12-20-main-166` and observation
 `715c73e855fd23b134b350173bcd048d500a731138fade1dc22ed60a803c4937`.
 The final observation is
-`76ac3f743568cb44c90cd66219632456b2d2efc4088e0dc1a1ac55f9d693874d`;
+`719aefdf7d12ea95d0c080b9a6cc4efb6564264d45c74855f932f63dc5a73beb`;
 the comparison digest is
-`3da849b07ba82d2939234768807cf9cd412b3dfb9ea59bf0f034482f56593413`.
+`0d698741544a7923805a1fe7517a6915e87a6154e943a9e7a5b190c733a9ac16`.
 
-The comparison is 226 additions, 23 modifications, 9 removals and 0 relocations.
-The nine removals are page-link label changes and first-use glossary links moved
+The comparison is 233 additions, 21 modifications, 10 removals and 0 relocations.
+The ten removals are page-link label changes and first-use glossary links moved
 to their new first occurrence; there are no removed anchors or prose blocks.
 The [content change register](../content-design/phase-1a-1b/content-change-register.md)
 records every substantive change, its before/after fingerprints and the
 qualification review. The [detailed comparison](../content-design/preservation-comparison.md)
 is the machine record.
 
-**Expected gate state:** running the full evidence suite gives 251 tests and one
-failure, `test_content_preservation.test_no_unreviewed_content_changes`. This is
-the intended signal for the 32 pending review items; it is not reported as a
+**Expected gate state:** running the full evidence suite gives 256 tests: 255
+passed, 0 skipped and one expected failure,
+`test_content_preservation.test_no_unreviewed_content_changes`. This is
+the intended signal for the 31 pending review items; it is not reported as a
 passing suite. A maintainer must review the exact observation and decide. Do
 not promote the baseline in this change.
 
@@ -68,7 +77,7 @@ not promote the baseline in this change.
 | `python3 tools/check.py` | Passed; 32 pages, 30 Pagefind pages, all local targets resolve. |
 | `python3 tools/validate_catalogue.py` | Passed; 30 blocks, 12 WHO components, 82 software records, 5 assessments. |
 | `python3 tools/validate_schemas.py` | Passed; 226 records across 22 schemas (repository environment). |
-| `python3 -m unittest discover -s tests/evidence -p 'test_*.py'` | 251 tests; **one expected failure**, the pending 32-item review gate. All 13 new Phase 1 tests pass. |
+| `python3 -m unittest discover -s tests/evidence -p 'test_*.py'` | 256 tests; 255 passed, 0 skipped, **one expected failure** for the pending 31-item review gate; no other failure. All 18 new/revised Phase 1 tests pass, including isolated review and promotion fixtures. |
 | `node tests/knowledge/search_test.mjs` | 18 cases, 6 baselines, 6 boolean, 2 negative queries passed. |
 | `node tests/knowledge/discovery_test.mjs` | 82 cards, 18 controls, 6 organizations passed. |
 | `node tests/knowledge/eval_test.mjs` | 25 health, 17 governance, 10 research cases; 82 health records; limits and collection status consistent. |
@@ -89,9 +98,16 @@ The first GitHub Actions accessibility run found 8 px of horizontal overflow at
 The local macOS Chromium did not reproduce it. A CSS guard makes `.steps` use a
 `minmax(0, 1fr)` grid and its `li` items allow shrinking; local a11y and reflow
 then pass again, and the GitHub Actions accessibility workflow passed after the
-fix. Both test workflows now report 251 tests with exactly the expected
+fix. Both test workflows report 256 tests with exactly the expected
 `test_no_unreviewed_content_changes` failure. The preview deployment and
 AccessLint checks pass.
+
+The review revision removes the old `test_active_baseline_has_not_been_promoted`
+assertion (it required an unapproved comparison and pinned the baseline). New
+isolated workflow tests cover pending review, valid acceptance, invalid and
+stale decisions, the current comparison's acceptability without writing an
+approval, and explicit baseline promotion. The real gate still requires the
+maintainer's actual decision.
 
 ## Review and open questions
 

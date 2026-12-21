@@ -26,7 +26,8 @@ entry contexts, six outcomes to work towards, open-source limits, and responsibl
 AI. Each links to the existing authoritative material rather than replacing it.
 
 The adoption page now opens with **Modernize one useful service at a time.**,
-plain-language copy and early routes to `#starting-points`, `#transition`,
+plain-language copy, a short terminology orientation and early routes to
+`#starting-points`, `#first-step-pathway`, `#transition`,
 `#strangler-fig-overview` and `#data-first`. The three existing starting points
 move directly under that introduction. A four-step first-step pathway, an
 illustrative community follow-up example and a "what should we investigate
@@ -40,19 +41,23 @@ The existing technical guidance is retained below.
 | Starting commit | `3bfa8a8f9ff00d8e477b3d8496b5de263a4cba35` |
 | Active baseline (unchanged) | `occ-preservation-2026-12-20-main-166` |
 | Baseline observation digest | `715c73e855fd23b134b350173bcd048d500a731138fade1dc22ed60a803c4937` |
-| Final observation digest | `76ac3f743568cb44c90cd66219632456b2d2efc4088e0dc1a1ac55f9d693874d` |
-| Final comparison digest | `3da849b07ba82d2939234768807cf9cd412b3dfb9ea59bf0f034482f56593413` |
-| Final comparison | 226 added, 23 modified, 9 removed, 0 relocated; **32 require review** |
+| Final observation digest | `719aefdf7d12ea95d0c080b9a6cc4efb6564264d45c74855f932f63dc5a73beb` |
+| Final comparison digest | `0d698741544a7923805a1fe7517a6915e87a6154e943a9e7a5b190c733a9ac16` |
+| Final comparison | 233 added, 21 modified, 10 removed, 0 relocated; **31 require review** |
 
 The baseline file and its approval history were not edited. No decision was
 added to `preservation-review-decisions.json`, and no baseline approval was
 created. The preservation gate therefore remains **open and red**:
 `tests/evidence/test_content_preservation.py::test_no_unreviewed_content_changes`
-reports 32 items for a maintainer decision. This is the expected review state,
-not a successful gate and not something to bypass.
+reports 31 items for a maintainer decision. This is the expected review state,
+not a successful gate and not something to bypass. The workflow tests no longer
+pin the active baseline or require the live comparison to stay unapproved:
+isolated fixtures exercise pending review, a valid decision, invalid/stale
+decisions, promotion and a legitimately accepted current comparison. A real
+maintainer decision can therefore clear the gate without editing a test.
 
 The removed items are all `page-link` entries: two old hero link labels were
-replaced by the approved calls to action, and seven glossary links moved to the
+replaced by the approved calls to action, and eight glossary links moved to the
 new first occurrence of their acronym. The glossary destinations still exist and
 the global occurrence counts are unchanged. There are **no removed anchors, no
 removed prose blocks and no removed source, evidence, licensing or contract
@@ -65,8 +70,11 @@ review.
 - Changed the H1 to **Better connected care. More choice for everyone.** and
   retained **Care first. Choice always.** as the supporting eyebrow and brand
   statement. Page title and description follow the new introduction.
-- Replaced the old acronym-first opening with the approved purpose copy. The
-  primary and secondary actions are now **Find your institution's starting point**
+- Replaced the old acronym-first opening with one consolidated purpose
+  paragraph, placed before the actions. The old "Healthcare organizations should
+  be able to..." qualification is retained in the
+  `#lifelong-information` section. The primary and secondary actions are now
+  **Find your institution's starting point**
   → `adoption.html#starting-points` and **Explore what better care could look
   like** → `journeys.html`; a text link goes to `architecture.html`.
 - Added, in the reviewed order: `#lifelong-information`,
@@ -88,9 +96,13 @@ review.
 
 - New page title and H1: **Modernize one useful service at a time.** The retained
   **Start small. Keep your options open.** sentiment opens the existing lede.
-- Added `#adoption-entry` with the approved primary/secondary routes and a
-  qualification that reading the page does not establish readiness.
-- Moved the existing `#starting-points` section from 3.55 to 1.56 viewport heights
+- Added `#adoption-entry` with the approved primary/secondary routes, a
+  short plain-language orientation to openEHR, FHIR and SNOMED CT, and a
+  qualification that reading the page does not establish readiness. The
+  existing lede containing the EHR/openEHR wording was retained there; the page
+  heading now uses a plain-language lede. **Follow the four-step pathway** is
+  a visible secondary action beside **Find a starting point**.
+- Moved the existing `#starting-points` section from 3.55 to 1.62 viewport heights
   at 1366 × 768. Its original text, cards and anchor are unchanged.
 - Added `#first-step-pathway` (identify a problem, understand current systems,
   evaluate one bounded service, validate before expanding) and linked the
@@ -114,10 +126,12 @@ review.
 ## Usability and search
 
 See the [usability report](usability-report.md) for every before/after figure.
-At 1366 × 768 the home primary action moved from 952 px (1.24 viewports) to
-648 px (0.84) and is now in the initial viewport; at 390 × 844 it moved from
-1079 px (1.28) to 760 px (0.90). Adoption `#starting-points` moved from 3.55 to
-1.56 viewports at desktop. Strangler Fig and data-first material moved much
+At 1366 × 768 the complete home primary button moved from 952–1002 px to
+678–728 px (bottom at 0.95 of the viewport); at 390 × 844 the whole button
+moved from 1079–1129 px to 789–839 px (0.93–0.99). The action fits completely
+in the initial viewport at 1366, 1363, 768 and 390 px widths. At 320 × 800 it
+still does not fit (902–973 px). Adoption `#starting-points` moved from 3.55 to
+1.62 viewports at desktop. Strangler Fig and data-first material moved much
 earlier while their detailed destinations remain long-scroll sections. There is
 no horizontal document overflow at any measured viewport. The header occupies
 45–47% of the mobile initial viewport; its navigation was not changed.
@@ -150,10 +164,12 @@ checks pass.
   records, 5 assessments.
 - `python3 tools/validate_schemas.py` (the repository's environment): 226 records
   across 22 schemas.
-- `python3 -m unittest discover -s tests/evidence -p 'test_*.py'`: 251 tests ran;
-  **one expected failure**, the unreviewed-content gate, plus all 13 new Phase 1
-  tests passing. Do not report this as a passing suite until a maintainer records
-  a decision.
+- `python3 -m unittest discover -s tests/evidence -p 'test_*.py'`: 256 tests ran;
+  **255 passed, 0 skipped, 1 expected pending-review failure**, the
+  unreviewed-content gate, plus all 18 Phase 1 workflow/content tests passing.
+  No other defect remains in this run. The baseline is not pinned by a test
+  (no test requires an unapproved live comparison). Do not report this as a
+  passing suite until a maintainer records a decision.
 - `tests/a11y.mjs`: 31 pages, 0 failures, axe-core 4.14.1 0 violations, reflow,
   skip, focus and site-search checks passed. Automated evidence only.
 - `tests/usability.mjs`: 30 page/viewport measurements, no page errors, zero
@@ -167,6 +183,7 @@ checks pass.
 - [Content change register](content-change-register.md)
 - [Expert walkthrough](walkthrough.md)
 - [Search evaluation](search-evaluation.md) and its [raw JSON](search-evaluation.json)
+- [Machine-readable review state](review-state.json)
 - [Before measurements](usability-before.json) and [after measurements](usability-after.json)
 - [Before screenshots](screenshots/before/) and [after screenshots](screenshots/after/)
 - [Preservation comparison](../../../docs/content-design/preservation-comparison.md)
@@ -186,6 +203,6 @@ checks pass.
 - Decide whether "Avoid vendor lock-in" should have a clearer direct result, and
   whether the existing search's 50-record cap and 20-record display need
   attention later. Search redesign is out of scope for this phase.
-- Record a maintainer review decision for the exact comparison (32 items) before
+- Record a maintainer review decision for the exact comparison (31 items) before
   merging or considering baseline promotion. Do not promote the baseline in this
   change.

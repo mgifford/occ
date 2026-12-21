@@ -37,12 +37,16 @@ async function measureTarget(page, target, viewportHeight) {
     href: el.getAttribute('href'),
   }));
   const top = Math.round(box.y + (await page.evaluate(() => window.scrollY)));
+  const height = Math.round(box.height);
   return {
     ...details,
     top_px: top,
     top_viewport_heights: Number((top / viewportHeight).toFixed(2)),
     within_initial_viewport: top < viewportHeight,
-    height_px: Math.round(box.height),
+    bottom_px: top + height,
+    bottom_viewport_heights: Number(((top + height) / viewportHeight).toFixed(2)),
+    fully_within_initial_viewport: top >= 0 && top + height <= viewportHeight,
+    height_px: height,
   };
 }
 
@@ -90,6 +94,7 @@ async function taskTargets(page, pagePath, viewportHeight) {
       adoption_entry: await measureTarget(page, page.locator('#adoption-entry'), viewportHeight),
       adoption_entry_actions: actionTargets,
       adoption_entry_starting_point: actionByHref['#starting-points'] || null,
+      adoption_entry_first_step: actionByHref['#first-step-pathway'] || null,
       adoption_entry_transition: actionByHref['#transition'] || null,
       adoption_entry_strangler: actionByHref['#strangler-fig-overview'] || null,
       adoption_entry_data_first: actionByHref['#data-first'] || null,

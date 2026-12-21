@@ -1,14 +1,10 @@
 """Structural and measurement checks for the Phase 1A/1B entry-point changes."""
 import json
 import re
-import sys
 import unittest
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
-sys.path.insert(0, str(ROOT / "tools"))
-
-import content_preservation as cp  # noqa: E402
 
 CONTENT_DIR = ROOT / "docs" / "content-design"
 PHASE_DIR = CONTENT_DIR / "phase-1a-1b"
@@ -21,7 +17,6 @@ class PhaseOneContentDesignTests(unittest.TestCase):
         cls.adoption = (ROOT / "adoption.html").read_text(encoding="utf-8")
         cls.observation = json.loads((CONTENT_DIR / "preservation-observation.json").read_text())
         cls.comparison = json.loads((CONTENT_DIR / "preservation-comparison.json").read_text())
-        cls.baseline = json.loads((CONTENT_DIR / "preservation-baseline.json").read_text())
         cls.sections = {section["key"]: section for section in cls.observation["content_sections"]}
         cls.before = json.loads((PHASE_DIR / "usability-before.json").read_text())
         cls.after = json.loads((PHASE_DIR / "usability-after.json").read_text())
@@ -38,6 +33,13 @@ class PhaseOneContentDesignTests(unittest.TestCase):
         self.assertIn('class="btn" href="adoption.html#starting-points"', self.index)
         self.assertIn('class="btn secondary" href="journeys.html"', self.index)
         self.assertIn('<p class="hero-secondary-link"><a href="architecture.html">Explore the technical architecture</a></p>', self.index)
+        intro = (
+            "Open Care Commons explores how hospitals, health authorities and communities can gradually "
+            "modernize their technology using open standards and community-supported software, while "
+            "preserving the health information patients depend on throughout their lives."
+        )
+        self.assertIn(intro, self.index)
+        self.assertLess(self.index.index(intro), self.index.index('class="btn" href="adoption.html#starting-points"'))
 
     def test_home_order_puts_purpose_behind_the_headline_before_old_detail(self):
         second = self.sections["index.html#__section-1"]
@@ -118,8 +120,12 @@ class PhaseOneContentDesignTests(unittest.TestCase):
         self.assertIn("<title>Modernize one useful service at a time. | Open Care Commons</title>", self.adoption)
         self.assertIn("Start small. Keep your options open.", self.adoption)
         self.assertIn("does not establish institutional readiness", self.adoption)
+        self.assertIn("New to the terminology?", self.adoption)
+        self.assertIn("proposes openEHR as its clinical information foundation", self.adoption)
+        self.assertIn('href="architecture.html#standards-and-their-responsibilities"', self.adoption)
         for href, text in [
             ("#starting-points", "Find a starting point"),
+            ("#first-step-pathway", "Follow the four-step pathway"),
             ("#transition", "See an incremental transition"),
             ("#strangler-fig-overview", "Explore the Strangler Fig approach"),
             ("#data-first", "Explore data-first modernization"),
@@ -166,11 +172,6 @@ class PhaseOneContentDesignTests(unittest.TestCase):
             for anchor in anchors:
                 self.assertIn(anchor, targets, f"{page}#{anchor}")
 
-    def test_active_baseline_has_not_been_promoted(self):
-        self.assertEqual(self.baseline["baseline_id"], "occ-preservation-2026-12-20-main-166")
-        self.assertGreater(self.comparison["summary"]["requires_review"], 0)
-        self.assertTrue(cp.review_gate(self.comparison, cp.load_decisions(CONTENT_DIR / "preservation-review-decisions.json"))["review_required"])
-
     def test_before_after_measurements_show_required_improvements(self):
         def target(report, page, viewport, key):
             value = report["pages"][page][viewport]["targets"][key]
@@ -190,17 +191,25 @@ class PhaseOneContentDesignTests(unittest.TestCase):
                 target(self.after, "adoption.html", viewport, "data_first_guidance")["top_px"],
                 target(self.before, "adoption.html", viewport, "data_first_guidance")["top_px"],
             )
-        for viewport in ["desktop-1366x768", "laptop-1363x936"]:
+        for viewport in ["desktop-1366x768", "laptop-1363x936", "mobile-390x844"]:
             primary = target(self.after, "index.html", viewport, "primary_calls_to_action")
-            self.assertTrue(primary["within_initial_viewport"])
-            self.assertFalse(target(self.before, "index.html", viewport, "primary_calls_to_action")["within_initial_viewport"])
+            self.assertTrue(primary["fully_within_initial_viewport"])
+            self.assertFalse(
+                target(self.before, "index.html", viewport, "primary_calls_to_action")["fully_within_initial_viewport"]
+            )
         tablet = target(self.after, "index.html", "tablet-768x1024", "primary_calls_to_action")
-        self.assertTrue(tablet["within_initial_viewport"])
+        self.assertTrue(tablet["fully_within_initial_viewport"])
         mobile_before = target(self.before, "index.html", "mobile-390x844", "primary_calls_to_action")
         mobile_after = target(self.after, "index.html", "mobile-390x844", "primary_calls_to_action")
-        self.assertTrue(mobile_after["within_initial_viewport"])
         self.assertLess(mobile_after["top_px"], mobile_before["top_px"] * 0.8)
         self.assertIsNotNone(self.after["pages"]["adoption.html"]["desktop-1366x768"]["targets"]["adoption_entry"])
+        self.assertIsNotNone(
+            self.after["pages"]["adoption.html"]["desktop-1366x768"]["targets"]["adoption_entry_first_step"]
+        )
+        self.assertLess(
+            target(self.after, "adoption.html", "desktop-1366x768", "adoption_entry_first_step")["top_px"],
+            target(self.after, "adoption.html", "desktop-1366x768", "adoption_first_steps")["top_px"],
+        )
 
     def test_images_and_screenshots_are_declared_at_each_viewport(self):
         for phase in ["before", "after"]:

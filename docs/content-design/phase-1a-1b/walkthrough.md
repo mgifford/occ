@@ -27,9 +27,10 @@ playbook".
   existing playbook list clinical meaning, safety, authorization, quality,
   security, accessibility, workflow, training, costs and rollback.
 - **Clarity issues:** the path cards still use openEHR/FHIR language in their
-  detail. The first step is below the fold at 1366 × 768 (entry buttons near
-  1.28 viewport heights; `#starting-points` at 1.56). The page offers a route,
-  not a cost or staffing estimate.
+  detail. The intro now gives a short terminology orientation and a direct
+  four-step pathway link, but the buttons are at 1.34 viewport heights at
+  1366 × 768 and `#starting-points` is at 1.62. The page offers a route, not a
+  cost or staffing estimate.
 - **Unanswered / next research:** Which local roles own each decision? What
   budget and capacity are realistic? Which incumbent interfaces and contracts
   permit each option? No completed institutional case study exists.
@@ -122,9 +123,10 @@ anchors; navigation → Requirements/Assurance/Research; adoption
 
 - **Where are the standards, architecture and clinical models?** The existing
   architecture page, its standards/role anchors and openEHR clinical-model
-  section remain. The new home text link is at 808 px (1.05 viewport heights) at
-  1366 × 768, just below the initial viewport and after the primary action; it is
-  visible in the initial viewport at 1363 × 936 and 768 × 1024.
+  section remain. The new home text link is at 746–768 px (0.97–1.00 viewport
+  heights) at 1366 × 768, ending exactly at the viewport boundary and after the
+  primary action. It is fully inside the initial viewport at 1363 × 936 and
+  768 × 1024, and below at 390 × 844 and 320 × 800.
 - **Where are the requirements and evidence?** Navigation retains Requirements
   and Assurance; the six objectives link to evidence strength and the AI
   assurance anchor. The original references and qualification text remain.
@@ -132,7 +134,7 @@ anchors; navigation → Requirements/Assurance/Research; adoption
   assessment be distinguished?** The existing assurance labels and evidence
   anchors remain; the new copy explicitly avoids upgrading the synthetic
   examples into clinical evidence.
-- **Clarity issues:** the homepage is now longer (9,834 → 13,957 px at
+- **Clarity issues:** the homepage is now longer (9,834 → 13,965 px at
   1366 × 768), so returning experts need the jump links and navigation more than
   newcomers do. Terms such as federated, interoperability and data sovereignty
   are explained only by following links.

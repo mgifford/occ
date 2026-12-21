@@ -1,7 +1,7 @@
 {
   "algorithm": "sha256",
   "files": {
-    "adoption.html": "1eaa5915f2350770e2da5bc6cc2712ed1aed8026c6a1b33af2196467b1329cb9",
+    "adoption.html": "d51886207f162778883025cb0ad9c13c00a731b1a85607e03944636cb5aafdc6",
     "architecture.html": "f7454996848b18c14b77abf2b5323adb447242fba61ef6634d6326e229c89674",
     "assurance.html": "22dc3a43111eadca50dafc85646d017ec841d84730f63e0290302e27a357f998",
     "building-blocks.html": "acb2a5e0edb7b12f66b35d4e33eadc1c3d0094ff01cdc533d36fe21950927943",
@@ -9,7 +9,7 @@
     "compare.html": "65b47fae869fd25d34846be61dd45198d5d387a172141f1f37e4b8edfb77be85",
     "gaps.html": "01e547d8815f47041884453e83294e27ea16b19984dfb3aab26b9be41a20b9d9",
     "glossary.html": "24029810f1f9f0e83222dfcd7d771bf21971accc597c874304f673818bc98303",
-    "index.html": "caadc2a0e2e03eacb2ec245b2d142604d54448a194e5e88848a2d72c75e14465",
+    "index.html": "07656329deb10129102d46c1eb7630ae840a0c203f4c2d57adcf6e81cfd45750",
     "journeys.html": "dace8d109ccbbdc57ec6c54527ab4ac0800ba0e6391a7d1668f96ac7015ddd44",
     "journeys/access-history-correction.html": "d9cd67590ad9cca0e5dc24ba63cc91c01c4aabe90ae9c5ebf45a62f9469c69e2",
     "journeys/clinic-connectivity.html": "fb794c71629f7cca947df0629390b60955d2bf1be50962abb97c26bfc02eb28c",

@@ -41,6 +41,12 @@
     {
       "category": "fragment-reference",
       "change": "added",
+      "key": "reference:adoption.html -> architecture.html#standards-and-their-responsibilities",
+      "requires_review": false
+    },
+    {
+      "category": "fragment-reference",
+      "change": "added",
       "key": "reference:adoption.html -> assurance.html#evidence-strength",
       "requires_review": false
     },
@@ -385,9 +391,9 @@
       "section": "adoption.html#__pagehead"
     },
     {
-      "after": "Start small. Keep your options open. You do not have to replace your existing Electronic health record (EHR) or implement every building block to get started. Adopt an openEHR-base",
-      "after_sha256": "527aaa3c24782245dbe1536b0a23f34b2c88366d01e58e203089592321735132",
-      "after_words": 49,
+      "after": "Start small. Keep your options open. A practical route for an existing hospital, clinic or health organization to modernize one useful service at a time.",
+      "after_sha256": "0dd573c459046e5727c25f52484674a278835f96f2affadad7ee42af4e960607",
+      "after_words": 25,
       "before": "You do not have to replace your existing Electronic health record (EHR) or implement every building block to get started. Adopt an openEHR-based clinical foundation for a bounded s",
       "before_sha256": "397ee9d78827dd6e7dce5de0d8474ced018a99c6fab5c9808e7ce852c5219254",
       "before_words": 43,
@@ -453,34 +459,6 @@
       "kind": "p",
       "requires_review": true,
       "section": "adoption.html#five-programme-pathways"
-    },
-    {
-      "after": "Keep the current system in service. Introduce one new clinical workflow, such as a community follow-up assessment, using approved openEHR templates and a new repository. Use author",
-      "after_sha256": "7886edba0323dc3725a69b5fd98bb4544f6cdd2f610b0dade0ca5989b54a8802",
-      "after_words": 42,
-      "before": "Keep the current system in service. Introduce one new clinical workflow, such as a community follow-up assessment, using approved openEHR templates and a new repository. Use author",
-      "before_sha256": "c8bef07aa00f9c439faa6d307a0b3f8b5de6f40709ca2d5371a7e98529394bda",
-      "before_words": 38,
-      "category": "prose",
-      "change": "modified",
-      "key": "adoption.html#starting-points::p#4",
-      "kind": "p",
-      "requires_review": true,
-      "section": "adoption.html#starting-points"
-    },
-    {
-      "after": "2. Introduce an openEHR foundation for one use caseSelect approved archetypes and templates, configure a repository and deliver a small clinical application. Use Systematized Nomen",
-      "after_sha256": "8b36c65d2dac173b6dd1910ff5f9e9570a2c6d86bd3898c66ea39d278e78e3a8",
-      "after_words": 47,
-      "before": "2. Introduce an openEHR foundation for one use caseSelect approved archetypes and templates, configure a repository and deliver a small clinical application. Use SNOMED CT bindings",
-      "before_sha256": "22b2213b24bc608c3148a9baa6ff1f6e18cc6aa82045c98eb7f5ac0a5c095f89",
-      "before_words": 41,
-      "category": "prose",
-      "change": "modified",
-      "key": "adoption.html#transition::li#3",
-      "kind": "li",
-      "requires_review": true,
-      "section": "adoption.html#transition"
     },
     {
       "after": "Keep what works, and replace only what needs to change",
@@ -567,9 +545,9 @@
       "section": "index.html#__section-1"
     },
     {
-      "after": "Healthcare organizations should be able to modernize their technology without losing the information, clinical knowledge or continuity of care that patients depend on.",
-      "after_sha256": "812562792abc261c170938ff09def61d85cf863796e0f30f1e96858f5d1591d9",
-      "after_words": 23,
+      "after": "Open Care Commons explores how hospitals, health authorities and communities can gradually modernize their technology using open standards and community-supported software, while p",
+      "after_sha256": "d872b82d342ed3f8b772a6432b85eb78f7e9a9a13c734b8d64d69e1bee209c11",
+      "after_words": 32,
       "before": "Digital health infrastructure should adapt to people and healthcare teams, not force them to adapt to a software vendor.",
       "before_sha256": "f135db7e593fcd585fbe09dcb9994dcfc8372b38c808b05788cbc6984c984bc6",
       "before_words": 19,
@@ -609,9 +587,9 @@
       "section": "index.html#__section-1"
     },
     {
-      "after": "Open Care Commons explores how hospitals, health authorities and communities can gradually move towards open standards and community-supported software while retaining control over",
-      "after_sha256": "26ed86e2fd6246f1e650d0a7af07a968186eef65b95b6f3a3eee8428e6386a1b",
-      "after_words": 27,
+      "after": "Explore the technical architecture",
+      "after_sha256": "0ba714dde491073e538be1eb6ffee9ae3524b44749b678e7756f20f4522125d1",
+      "after_words": 4,
       "before": "Explore the architecture",
       "before_sha256": "ad03a9a23e37539d2acacd31f1f9ab854b830cad3e92b1d547713a1e10e58313",
       "before_words": 3,
@@ -736,17 +714,6 @@
       "words": 20
     },
     {
-      "after": "Explore the technical architecture",
-      "category": "prose",
-      "change": "added",
-      "key": "index.html#__section-1::p::0ba714dde491",
-      "kind": "p",
-      "requires_review": false,
-      "section": "index.html#__section-1",
-      "sha256": "0ba714dde491073e538be1eb6ffee9ae3524b44749b678e7756f20f4522125d1",
-      "words": 4
-    },
-    {
       "after": "Find a useful place to begin",
       "category": "prose",
       "change": "added",
@@ -758,26 +725,37 @@
       "words": 6
     },
     {
-      "after": "Your organization does not need to replace every existing electronic health record (EHR) system to begin moving towards open standards.",
+      "after": "Your organization does not need to replace every existing healthcare system to begin moving towards open standards. Start with a clearly defined problem that matters to patients or",
       "category": "prose",
       "change": "added",
-      "key": "adoption.html#adoption-entry::p::b2c957a816d6",
+      "key": "adoption.html#adoption-entry::p::7ff6af0e28e2",
       "kind": "p",
       "requires_review": false,
       "section": "adoption.html#adoption-entry",
-      "sha256": "b2c957a816d6b9cdf1ed86a9e4cedf6450aceb686d08e28254e7c7f6b2c9b13b",
-      "words": 20
+      "sha256": "7ff6af0e28e2e3e3f1fe6757becb196f2996d1cb82a564124247abff34b8db97",
+      "words": 52
     },
     {
-      "after": "Start with a clearly defined problem that matters to patients or healthcare teams. Evaluate whether an independently useful service can be introduced alongside existing systems, an",
+      "after": "New to the terminology? Open Care Commons (OCC) proposes openEHR as its clinical information foundation, Fast Healthcare Interoperability Resources (FHIR) for exchange and Systemat",
       "category": "prose",
       "change": "added",
-      "key": "adoption.html#adoption-entry::p::187796519051",
+      "key": "adoption.html#adoption-entry::p::201710bddc75",
       "kind": "p",
       "requires_review": false,
       "section": "adoption.html#adoption-entry",
-      "sha256": "1877965190514ee12cce01e5766fcb4c370ed4145aee5755b998960dbcd5dc1b",
-      "words": 35
+      "sha256": "201710bddc75e858995e53cc766cf31813a4f6fc02e2561f40cd617920d549ed",
+      "words": 42
+    },
+    {
+      "after": "You do not have to replace your existing electronic health record (EHR) system or implement every building block to get started. Adopt an openEHR-based clinical foundation for a bo",
+      "category": "prose",
+      "change": "added",
+      "key": "adoption.html#adoption-entry::p::e514c9a6ca61",
+      "kind": "p",
+      "requires_review": false,
+      "section": "adoption.html#adoption-entry",
+      "sha256": "e514c9a6ca6145925436f38f7cf60042d23af87a265068fc62f3e110db5f80ae",
+      "words": 44
     },
     {
       "after": "Find a starting point",
@@ -788,6 +766,17 @@
       "requires_review": false,
       "section": "adoption.html#adoption-entry",
       "sha256": "5a626cda39bcf844b89ce0248b5fc842be465739a51ff96b93ff33a875c63e7e",
+      "words": 4
+    },
+    {
+      "after": "Follow the four-step pathway",
+      "category": "prose",
+      "change": "added",
+      "key": "adoption.html#adoption-entry::text::d4b96f35d9ed",
+      "kind": "text",
+      "requires_review": false,
+      "section": "adoption.html#adoption-entry",
+      "sha256": "d4b96f35d9edc84507e56a715eeca22c2a6fbccaf1ef4b8886fbec2982645576",
       "words": 4
     },
     {
@@ -860,12 +849,12 @@
       "after": "Step 1: Identify one useful problem What is the clinical or operational problem?Who experiences it?Why does it matter?How would an improvement be recognized? Examples might include",
       "category": "prose",
       "change": "added",
-      "key": "adoption.html#first-step-pathway::li::24041af77d7b",
+      "key": "adoption.html#first-step-pathway::li::d89fc9e1b1b2",
       "kind": "li",
       "requires_review": false,
       "section": "adoption.html#first-step-pathway",
-      "sha256": "24041af77d7bfff7172a4b403134a73d2ad748b4ec00473ada9ca7c36aea39c9",
-      "words": 61
+      "sha256": "d89fc9e1b1b28c3b7e33aff930687c21a4ad45e2fe54f08c9a2250741f0830d9",
+      "words": 57
     },
     {
       "after": "Step 2: Understand current systems and clinical information Identify the existing applications, repositories and interfaces.Determine which systems and care teams are authoritative",
@@ -1174,6 +1163,17 @@
       "section": "index.html#lifelong-information",
       "sha256": "d2915100dff6f5231c32151086bd275262a035adf7f62edabc449c1e9ae47844",
       "words": 15
+    },
+    {
+      "after": "Healthcare organizations should be able to modernize their technology without losing the information, clinical knowledge or continuity of care that patients depend on.",
+      "category": "prose",
+      "change": "added",
+      "key": "index.html#lifelong-information::p::812562792abc",
+      "kind": "p",
+      "requires_review": false,
+      "section": "index.html#lifelong-information",
+      "sha256": "812562792abc261c170938ff09def61d85cf863796e0f30f1e96858f5d1591d9",
+      "words": 23
     },
     {
       "after": "A person’s health information may need to remain meaningful throughout their life, even as the organizations, applications and technologies involved in their care change.",
@@ -1749,7 +1749,7 @@
       "requires_review": false
     },
     {
-      "after_sha256": "ff7c7bc2f33b6893783fad4b5ca9953315f8585773736b4cd8a8982b758c0797",
+      "after_sha256": "11dce02523439ce6204fa80a1729acca19c4264b715f4a290bc765c6118d8db1",
       "before_sha256": "e18f0f27b40dcfba62b3bb1eaa325be3e8224c8d923201a66586b37d85b56316",
       "category": "linked-resource",
       "change": "modified",
@@ -1757,7 +1757,7 @@
       "requires_review": true
     },
     {
-      "after_sha256": "eb11443fb6a9202a8c24f867f0682b6792213be88cfc42ca3d4c6318ddec401d",
+      "after_sha256": "ab3909925df593524742dff3061cebf29021d9fad5b913ac54a95087e756873e",
       "before_sha256": "b7e6ab1908ea78ff1650652c182fed637207a8966619b08c019b261520e75a0f",
       "category": "linked-resource",
       "change": "modified",
@@ -1769,6 +1769,13 @@
       "category": "page-link",
       "change": "removed",
       "key": "adoption.html::__document::1: OCC -> glossary.html#occ",
+      "requires_review": true
+    },
+    {
+      "before": "glossary.html#ehr",
+      "category": "page-link",
+      "change": "removed",
+      "key": "adoption.html::__pagehead::1: EHR -> glossary.html#ehr",
       "requires_review": true
     },
     {
@@ -1828,6 +1835,13 @@
       "requires_review": true
     },
     {
+      "after": "glossary.html#ehr",
+      "category": "page-link",
+      "change": "added",
+      "key": "adoption.html::adoption-entry::1: EHR -> glossary.html#ehr",
+      "requires_review": false
+    },
+    {
       "after": "#data-first",
       "category": "page-link",
       "change": "added",
@@ -1842,10 +1856,52 @@
       "requires_review": false
     },
     {
+      "after": "glossary.html#fhir",
+      "category": "page-link",
+      "change": "added",
+      "key": "adoption.html::adoption-entry::1: FHIR -> glossary.html#fhir",
+      "requires_review": false
+    },
+    {
       "after": "#starting-points",
       "category": "page-link",
       "change": "added",
       "key": "adoption.html::adoption-entry::1: Find a starting point -> #starting-points",
+      "requires_review": false
+    },
+    {
+      "after": "#first-step-pathway",
+      "category": "page-link",
+      "change": "added",
+      "key": "adoption.html::adoption-entry::1: Follow the four-step pathway -> #first-step-pathway",
+      "requires_review": false
+    },
+    {
+      "after": "architecture.html#standards-and-their-responsibilities",
+      "category": "page-link",
+      "change": "added",
+      "key": "adoption.html::adoption-entry::1: How these standards fit together -> architecture.html#standards-and-their-responsibilities",
+      "requires_review": false
+    },
+    {
+      "after": "glossary.html#occ",
+      "category": "page-link",
+      "change": "added",
+      "key": "adoption.html::adoption-entry::1: OCC -> glossary.html#occ",
+      "requires_review": false
+    },
+    {
+      "after": "glossary.html",
+      "category": "page-link",
+      "change": "added",
+      "key": "adoption.html::adoption-entry::1: Read the glossary -> glossary.html",
+      "requires_review": false
+    },
+    {
+      "after": "glossary.html#snomed",
+      "category": "page-link",
+      "change": "added",
+      "key": "adoption.html::adoption-entry::1: SNOMED CT -> glossary.html#snomed",
       "requires_review": false
     },
     {
@@ -1891,13 +1947,6 @@
       "requires_review": false
     },
     {
-      "after": "glossary.html#occ",
-      "category": "page-link",
-      "change": "added",
-      "key": "adoption.html::first-step-pathway::1: OCC -> glossary.html#occ",
-      "requires_review": false
-    },
-    {
       "after": "demo/anc-pilot/ehrbase/README.md",
       "category": "page-link",
       "change": "added",
@@ -1923,20 +1972,6 @@
       "category": "page-link",
       "change": "added",
       "key": "adoption.html::illustrative-starting-point::1: Transition planner -> sandbox.html#transition-planner",
-      "requires_review": false
-    },
-    {
-      "after": "glossary.html#fhir",
-      "category": "page-link",
-      "change": "added",
-      "key": "adoption.html::starting-points::1: FHIR -> glossary.html#fhir",
-      "requires_review": false
-    },
-    {
-      "after": "glossary.html#snomed",
-      "category": "page-link",
-      "change": "added",
-      "key": "adoption.html::transition::1: SNOMED CT -> glossary.html#snomed",
       "requires_review": false
     },
     {
@@ -2271,7 +2306,7 @@
   ],
   "generated_by": "tools/content_preservation.py",
   "kind": "content-preservation-comparison",
-  "observation_sha256": "76ac3f743568cb44c90cd66219632456b2d2efc4088e0dc1a1ac55f9d693874d",
+  "observation_sha256": "719aefdf7d12ea95d0c080b9a6cc4efb6564264d45c74855f932f63dc5a73beb",
   "requires_review": [
     {
       "after": "WHO DPI-H alignment: Compare World Health Organization (WHO)/International Telecommunication Union (ITU) Digital Public Infrastructure for Health (DPI-H) goals and components with ",
@@ -2302,9 +2337,9 @@
       "section": "adoption.html#__pagehead"
     },
     {
-      "after": "Start small. Keep your options open. You do not have to replace your existing Electronic health record (EHR) or implement every building block to get started. Adopt an openEHR-base",
-      "after_sha256": "527aaa3c24782245dbe1536b0a23f34b2c88366d01e58e203089592321735132",
-      "after_words": 49,
+      "after": "Start small. Keep your options open. A practical route for an existing hospital, clinic or health organization to modernize one useful service at a time.",
+      "after_sha256": "0dd573c459046e5727c25f52484674a278835f96f2affadad7ee42af4e960607",
+      "after_words": 25,
       "before": "You do not have to replace your existing Electronic health record (EHR) or implement every building block to get started. Adopt an openEHR-based clinical foundation for a bounded s",
       "before_sha256": "397ee9d78827dd6e7dce5de0d8474ced018a99c6fab5c9808e7ce852c5219254",
       "before_words": 43,
@@ -2370,34 +2405,6 @@
       "kind": "p",
       "requires_review": true,
       "section": "adoption.html#five-programme-pathways"
-    },
-    {
-      "after": "Keep the current system in service. Introduce one new clinical workflow, such as a community follow-up assessment, using approved openEHR templates and a new repository. Use author",
-      "after_sha256": "7886edba0323dc3725a69b5fd98bb4544f6cdd2f610b0dade0ca5989b54a8802",
-      "after_words": 42,
-      "before": "Keep the current system in service. Introduce one new clinical workflow, such as a community follow-up assessment, using approved openEHR templates and a new repository. Use author",
-      "before_sha256": "c8bef07aa00f9c439faa6d307a0b3f8b5de6f40709ca2d5371a7e98529394bda",
-      "before_words": 38,
-      "category": "prose",
-      "change": "modified",
-      "key": "adoption.html#starting-points::p#4",
-      "kind": "p",
-      "requires_review": true,
-      "section": "adoption.html#starting-points"
-    },
-    {
-      "after": "2. Introduce an openEHR foundation for one use caseSelect approved archetypes and templates, configure a repository and deliver a small clinical application. Use Systematized Nomen",
-      "after_sha256": "8b36c65d2dac173b6dd1910ff5f9e9570a2c6d86bd3898c66ea39d278e78e3a8",
-      "after_words": 47,
-      "before": "2. Introduce an openEHR foundation for one use caseSelect approved archetypes and templates, configure a repository and deliver a small clinical application. Use SNOMED CT bindings",
-      "before_sha256": "22b2213b24bc608c3148a9baa6ff1f6e18cc6aa82045c98eb7f5ac0a5c095f89",
-      "before_words": 41,
-      "category": "prose",
-      "change": "modified",
-      "key": "adoption.html#transition::li#3",
-      "kind": "li",
-      "requires_review": true,
-      "section": "adoption.html#transition"
     },
     {
       "after": "Keep what works, and replace only what needs to change",
@@ -2484,9 +2491,9 @@
       "section": "index.html#__section-1"
     },
     {
-      "after": "Healthcare organizations should be able to modernize their technology without losing the information, clinical knowledge or continuity of care that patients depend on.",
-      "after_sha256": "812562792abc261c170938ff09def61d85cf863796e0f30f1e96858f5d1591d9",
-      "after_words": 23,
+      "after": "Open Care Commons explores how hospitals, health authorities and communities can gradually modernize their technology using open standards and community-supported software, while p",
+      "after_sha256": "d872b82d342ed3f8b772a6432b85eb78f7e9a9a13c734b8d64d69e1bee209c11",
+      "after_words": 32,
       "before": "Digital health infrastructure should adapt to people and healthcare teams, not force them to adapt to a software vendor.",
       "before_sha256": "f135db7e593fcd585fbe09dcb9994dcfc8372b38c808b05788cbc6984c984bc6",
       "before_words": 19,
@@ -2526,9 +2533,9 @@
       "section": "index.html#__section-1"
     },
     {
-      "after": "Open Care Commons explores how hospitals, health authorities and communities can gradually move towards open standards and community-supported software while retaining control over",
-      "after_sha256": "26ed86e2fd6246f1e650d0a7af07a968186eef65b95b6f3a3eee8428e6386a1b",
-      "after_words": 27,
+      "after": "Explore the technical architecture",
+      "after_sha256": "0ba714dde491073e538be1eb6ffee9ae3524b44749b678e7756f20f4522125d1",
+      "after_words": 4,
       "before": "Explore the architecture",
       "before_sha256": "ad03a9a23e37539d2acacd31f1f9ab854b830cad3e92b1d547713a1e10e58313",
       "before_words": 3,
@@ -2568,7 +2575,7 @@
       "section": "index.html#six-commitments"
     },
     {
-      "after_sha256": "ff7c7bc2f33b6893783fad4b5ca9953315f8585773736b4cd8a8982b758c0797",
+      "after_sha256": "11dce02523439ce6204fa80a1729acca19c4264b715f4a290bc765c6118d8db1",
       "before_sha256": "e18f0f27b40dcfba62b3bb1eaa325be3e8224c8d923201a66586b37d85b56316",
       "category": "linked-resource",
       "change": "modified",
@@ -2576,7 +2583,7 @@
       "requires_review": true
     },
     {
-      "after_sha256": "eb11443fb6a9202a8c24f867f0682b6792213be88cfc42ca3d4c6318ddec401d",
+      "after_sha256": "ab3909925df593524742dff3061cebf29021d9fad5b913ac54a95087e756873e",
       "before_sha256": "b7e6ab1908ea78ff1650652c182fed637207a8966619b08c019b261520e75a0f",
       "category": "linked-resource",
       "change": "modified",
@@ -2588,6 +2595,13 @@
       "category": "page-link",
       "change": "removed",
       "key": "adoption.html::__document::1: OCC -> glossary.html#occ",
+      "requires_review": true
+    },
+    {
+      "before": "glossary.html#ehr",
+      "category": "page-link",
+      "change": "removed",
+      "key": "adoption.html::__pagehead::1: EHR -> glossary.html#ehr",
       "requires_review": true
     },
     {
@@ -2649,33 +2663,33 @@
   ],
   "schema_version": "2.0",
   "summary": {
-    "added": 226,
+    "added": 233,
     "by_category": {
       "anchor": {
         "added": 19
       },
       "fragment-reference": {
-        "added": 40
+        "added": 41
       },
       "linked-resource": {
         "added": 2,
         "modified": 2
       },
       "page-link": {
-        "added": 63,
-        "removed": 9
+        "added": 67,
+        "removed": 10
       },
       "prose": {
-        "added": 93,
-        "modified": 21
+        "added": 95,
+        "modified": 19
       },
       "section": {
         "added": 9
       }
     },
-    "modified": 23,
+    "modified": 21,
     "relocated": 0,
-    "removed": 9,
-    "requires_review": 32
+    "removed": 10,
+    "requires_review": 31
   }
 }

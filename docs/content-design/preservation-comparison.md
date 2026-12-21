@@ -1,7 +1,7 @@
 # Preservation comparison
 
 - Baseline: `occ-preservation-2026-12-20-main-166`
-- Observation: `76ac3f743568cb44c90cd66219632456b2d2efc4088e0dc1a1ac55f9d693874d`
+- Observation: `719aefdf7d12ea95d0c080b9a6cc4efb6564264d45c74855f932f63dc5a73beb`
 - Baseline observation digest: `715c73e855fd23b134b350173bcd048d500a731138fade1dc22ed60a803c4937`
 
 This is a change report for review, not an automatic statement that the
@@ -10,21 +10,21 @@ review decision; additions do not.
 
 | Change | Count |
 | --- | ---: |
-| Added | 226 |
-| Removed | 9 |
-| Modified | 23 |
+| Added | 233 |
+| Removed | 10 |
+| Modified | 21 |
 | Relocated | 0 |
-| Needs review | 32 |
+| Needs review | 31 |
 
 ## By category
 
 | Category | Added | Removed | Modified | Relocated |
 | --- | ---: | ---: | ---: | ---: |
 | anchor | 19 | 0 | 0 | 0 |
-| fragment-reference | 40 | 0 | 0 | 0 |
+| fragment-reference | 41 | 0 | 0 | 0 |
 | linked-resource | 2 | 0 | 2 | 0 |
-| page-link | 63 | 9 | 0 | 0 |
-| prose | 93 | 0 | 21 | 0 |
+| page-link | 67 | 10 | 0 | 0 |
+| prose | 95 | 0 | 19 | 0 |
 | section | 9 | 0 | 0 | 0 |
 
 ## Changes
@@ -35,6 +35,7 @@ review decision; additions do not.
 - **added / fragment-reference** — `reference:adoption.html -> adoption.html#what-to-investigate-first`.
 - **added / fragment-reference** — `reference:adoption.html -> architecture.html#authorization-model`.
 - **added / fragment-reference** — `reference:adoption.html -> architecture.html#patient-governance`.
+- **added / fragment-reference** — `reference:adoption.html -> architecture.html#standards-and-their-responsibilities`.
 - **added / fragment-reference** — `reference:adoption.html -> assurance.html#evidence-strength`.
 - **added / fragment-reference** — `reference:adoption.html -> assurance.html#migration-assurance`.
 - **added / fragment-reference** — `reference:adoption.html -> research.html#paper-OCC-WP-05`.
@@ -90,23 +91,21 @@ review decision; additions do not.
 - **added / anchor** — `index.html:what-institutions-can-work-towards`.
 - **modified / prose** — `adoption.html#__document::p#0`. Before: WHO DPI-H alignment: Compare World Health Organization (WHO)/International Telecommunication Union (ITU) Digital Public Infrastructure for Health (DPI-H) goals  After: WHO DPI-H alignment: Compare World Health Organization (WHO)/International Telecommunication Union (ITU) Digital Public Infrastructure for Health (DPI-H) goals  Words: 31 → 28.
 - **modified / prose** — `adoption.html#__pagehead::h1#2`. Before: Start small. Keep your options open. After: Modernize one useful service at a time. Words: 6 → 7.
-- **modified / prose** — `adoption.html#__pagehead::p#3`. Before: You do not have to replace your existing Electronic health record (EHR) or implement every building block to get started. Adopt an openEHR-based clinical founda After: Start small. Keep your options open. You do not have to replace your existing Electronic health record (EHR) or implement every building block to get started. A Words: 43 → 49.
+- **modified / prose** — `adoption.html#__pagehead::p#3`. Before: You do not have to replace your existing Electronic health record (EHR) or implement every building block to get started. Adopt an openEHR-based clinical founda After: Start small. Keep your options open. A practical route for an existing hospital, clinic or health organization to modernize one useful service at a time. Words: 43 → 25.
 - **modified / prose** — `adoption.html#terminology-adoption-pathways::p#1`. Before: Terminology can be introduced in stages. Full Systematized Nomenclature of Medicine Clinical Terms (SNOMED CT) capabilities are not a prerequisite for a safe fi After: Terminology can be introduced in stages. Full SNOMED CT capabilities are not a prerequisite for a safe first deployment. Words: 25 → 19.
 - **modified / prose** — `adoption.html#terminology-adoption-pathways::p#3`. Before: Collaborative. Several institutions share dictionaries, local concepts, reviewed mappings and value sets. Open Concept Lab is a candidate for this layer; its Fa After: Collaborative. Several institutions share dictionaries, local concepts, reviewed mappings and value sets. Open Concept Lab is a candidate for this layer; its FH Words: 32 → 28.
 - **modified / prose** — `adoption.html#five-programme-pathways::p#1`. Before: The three practical starting points below sit inside these five programme pathways. A pathway describes the wider change; a starting point describes the first i After: The three practical starting points above sit inside these five programme pathways. A pathway describes the wider change; a starting point describes the first i Words: 25 → 25.
 - **modified / prose** — `adoption.html#five-programme-pathways::p#4`. Before: Pathway A improves population health reporting through District Health Information Software 2 (DHIS2) aggregates while keeping existing clinical applications. P After: Pathway A improves population health reporting through District Health Information Software 2 (DHIS2) aggregates while keeping existing clinical applications. P Words: 120 → 117.
-- **modified / prose** — `adoption.html#starting-points::p#4`. Before: Keep the current system in service. Introduce one new clinical workflow, such as a community follow-up assessment, using approved openEHR templates and a new re After: Keep the current system in service. Introduce one new clinical workflow, such as a community follow-up assessment, using approved openEHR templates and a new re Words: 38 → 42.
-- **modified / prose** — `adoption.html#transition::li#3`. Before: 2. Introduce an openEHR foundation for one use caseSelect approved archetypes and templates, configure a repository and deliver a small clinical application. Us After: 2. Introduce an openEHR foundation for one use caseSelect approved archetypes and templates, configure a repository and deliver a small clinical application. Us Words: 41 → 47.
 - **modified / prose** — `adoption.html#strangler-fig-overview::h2#0`. Before: Strangler Fig: replace selected capabilities, not everything After: Keep what works, and replace only what needs to change Words: 7 → 10.
 - **modified / prose** — `adoption.html#strangler-fig-overview::p#1`. Before: Retain what works. Replace only bounded capabilities, with explicit authority and evidence. After: Retain what works. Replace only bounded capabilities, with explicit authority and evidence. This approach is commonly called the Strangler Fig pattern: replace  Words: 12 → 26.
 - **modified / prose** — `adoption.html#data-first::p#1`. Before: Data-first work can improve information before an application decision. It is not always cheaper, safer or more appropriate than application-first migration. After: Data-first work can improve information before an application decision. It is not always cheaper, safer or more appropriate than application-first migration. An Words: 21 → 55.
 - **modified / prose** — `adoption.html#data-first::p#40`. Before: Clinical modelling can start before a repository decision: an institution can agree shared archetypes and templates, compile contracts, map and validate data, a After: Clinical modelling can start before a repository decision: an institution can agree shared archetypes and templates, compile contracts, map and validate data, a Words: 104 → 107.
 - **modified / prose** — `index.html#__section-1::p#0`. Before: A practical vision for digital health After: Care first. Choice always. Words: 6 → 4.
 - **modified / prose** — `index.html#__section-1::h1#1`. Before: Care first. Choice always. After: Better connected care. More choice for everyone. Words: 4 → 7.
-- **modified / prose** — `index.html#__section-1::p#2`. Before: Digital health infrastructure should adapt to people and healthcare teams, not force them to adapt to a software vendor. After: Healthcare organizations should be able to modernize their technology without losing the information, clinical knowledge or continuity of care that patients dep Words: 19 → 23.
+- **modified / prose** — `index.html#__section-1::p#2`. Before: Digital health infrastructure should adapt to people and healthcare teams, not force them to adapt to a software vendor. After: Open Care Commons explores how hospitals, health authorities and communities can gradually modernize their technology using open standards and community-support Words: 19 → 32.
 - **modified / prose** — `index.html#__section-1::p#3`. Before: Open Care Commons (OCC) explores how the World Health Organization and International Telecommunication Union’s draft reference architecture for Digital Public I After: Find your institution's starting point Words: 44 → 5.
 - **modified / prose** — `index.html#__section-1::text#4`. Before: Find your starting point After: Explore what better care could look like Words: 4 → 7.
-- **modified / prose** — `index.html#__section-1::text#5`. Before: Explore the architecture After: Open Care Commons explores how hospitals, health authorities and communities can gradually move towards open standards and community-supported software while re Words: 3 → 27.
+- **modified / prose** — `index.html#__section-1::text#5`. Before: Explore the architecture After: Explore the technical architecture Words: 3 → 4.
 - **modified / prose** — `index.html#who-reference-architecture::p#2`. Before: The WHO and ITU draft reference architecture for Digital Public Infrastructure for Health helped shape Open Care Commons from the start. The project’s origin ac After: The WHO and ITU draft reference architecture for Digital Public Infrastructure for Health helped shape Open Care Commons from the start. The project’s origin ac Words: 41 → 46.
 - **modified / prose** — `index.html#six-commitments::p#10`. Before: Local or distributed models use scoped APIs and Model Context Protocol (MCP) tools. Authoritative records and validated care remain usable without AI. After: Local or distributed models use scoped APIs and MCP tools. Authoritative records and validated care remain usable without AI. Words: 22 → 19.
 - **added / section** — `adoption.html#adoption-entry`. After: Find a useful place to begin
@@ -120,18 +119,19 @@ review decision; additions do not.
 - **added / section** — `index.html#responsible-ai`. After: Responsible AI needs reliable clinical information
 - **added / prose** — `adoption.html#strangler-fig-overview::p::4581ba05431a`. After: Keep the systems that work. Introduce new capabilities gradually, and replace existing components only when the evidence supports it.
 - **added / prose** — `adoption.html#strangler-fig-overview::p::1120b2d97dc4`. After: Existing and new systems can operate alongside one another, allowing institutions to change selected capabilities without replacing everything at once.
-- **added / prose** — `index.html#__section-1::p::0ba714dde491`. After: Explore the technical architecture
 - **added / prose** — `adoption.html#adoption-entry::h2::2033f899db1e`. After: Find a useful place to begin
-- **added / prose** — `adoption.html#adoption-entry::p::b2c957a816d6`. After: Your organization does not need to replace every existing electronic health record (EHR) system to begin moving towards open standards.
-- **added / prose** — `adoption.html#adoption-entry::p::187796519051`. After: Start with a clearly defined problem that matters to patients or healthcare teams. Evaluate whether an independently useful service can be introduced alongside
+- **added / prose** — `adoption.html#adoption-entry::p::7ff6af0e28e2`. After: Your organization does not need to replace every existing healthcare system to begin moving towards open standards. Start with a clearly defined problem that ma
+- **added / prose** — `adoption.html#adoption-entry::p::201710bddc75`. After: New to the terminology? Open Care Commons (OCC) proposes openEHR as its clinical information foundation, Fast Healthcare Interoperability Resources (FHIR) for e
+- **added / prose** — `adoption.html#adoption-entry::p::e514c9a6ca61`. After: You do not have to replace your existing electronic health record (EHR) system or implement every building block to get started. Adopt an openEHR-based clinical
 - **added / prose** — `adoption.html#adoption-entry::text::5a626cda39bc`. After: Find a starting point
+- **added / prose** — `adoption.html#adoption-entry::text::d4b96f35d9ed`. After: Follow the four-step pathway
 - **added / prose** — `adoption.html#adoption-entry::text::eaa8f2e8335c`. After: See an incremental transition
 - **added / prose** — `adoption.html#adoption-entry::text::610c30795438`. After: Explore the Strangler Fig approach
 - **added / prose** — `adoption.html#adoption-entry::text::551c4d04e42e`. After: Explore data-first modernization
 - **added / prose** — `adoption.html#adoption-entry::p::84fa954d2d1c`. After: These routes summarise the detailed guidance below. Reading this page does not establish institutional readiness or a decision to proceed.
 - **added / prose** — `adoption.html#first-step-pathway::h2::7ba0d0b34cdd`. After: A practical first-step pathway
 - **added / prose** — `adoption.html#first-step-pathway::p::54df25799c9e`. After: This is a summary and navigation aid, not a replacement for the detailed implementation guidance below.
-- **added / prose** — `adoption.html#first-step-pathway::li::24041af77d7b`. After: Step 1: Identify one useful problem What is the clinical or operational problem?Who experiences it?Why does it matter?How would an improvement be recognized? Ex
+- **added / prose** — `adoption.html#first-step-pathway::li::d89fc9e1b1b2`. After: Step 1: Identify one useful problem What is the clinical or operational problem?Who experiences it?Why does it matter?How would an improvement be recognized? Ex
 - **added / prose** — `adoption.html#first-step-pathway::li::3fd7d9f0d1ef`. After: Step 2: Understand current systems and clinical information Identify the existing applications, repositories and interfaces.Determine which systems and care tea
 - **added / prose** — `adoption.html#first-step-pathway::li::d9100f5083f7`. After: Step 3: Evaluate one bounded service Select an independently useful capability.Establish appropriate clinical models and interfaces.Evaluate software against ex
 - **added / prose** — `adoption.html#first-step-pathway::li::618a91fe5acf`. After: Step 4: Validate before expanding Clinical meaning and fidelity.Patient safety and continuity.Identity linkage and authorization.Data quality, reconciliation an
@@ -160,6 +160,7 @@ review decision; additions do not.
 - **added / prose** — `adoption.html#what-to-investigate-first::li::56e14073ac6b`. After: Implementation evidence: how OCC weighs evidence and the incremental implementation playbook.
 - **added / prose** — `adoption.html#what-to-investigate-first::p::151db8557510`. After: These links point to existing guidance and prompts, not a new checklist. They do not establish readiness, approval or an assurance result.
 - **added / prose** — `index.html#lifelong-information::h2::d2915100dff6`. After: Build healthcare infrastructure around the lifetime of the patient, not the lifetime of the software
+- **added / prose** — `index.html#lifelong-information::p::812562792abc`. After: Healthcare organizations should be able to modernize their technology without losing the information, clinical knowledge or continuity of care that patients dep
 - **added / prose** — `index.html#lifelong-information::p::e15c25df6fbd`. After: A person’s health information may need to remain meaningful throughout their life, even as the organizations, applications and technologies involved in their ca
 - **added / prose** — `index.html#lifelong-information::p::78dd42485c17`. After: Healthcare infrastructure should help institutions preserve that information, maintain appropriate access and adopt new technologies without unnecessarily losin
 - **added / prose** — `index.html#lifelong-information::p::c5733b4c78ca`. After: Patient-centred information does not require one central database. Federated, independently governed services can share information using common standards. Acce
@@ -216,6 +217,7 @@ review decision; additions do not.
 - **modified / linked-resource** — `assets/site.css`.
 - **modified / linked-resource** — `pagefind/pagefind-entry.json`.
 - **removed / page-link** — `adoption.html::__document::1: OCC -> glossary.html#occ`. Before: glossary.html#occ
+- **removed / page-link** — `adoption.html::__pagehead::1: EHR -> glossary.html#ehr`. Before: glossary.html#ehr
 - **removed / page-link** — `adoption.html::five-programme-pathways::1: APIs -> glossary.html#api`. Before: glossary.html#api
 - **removed / page-link** — `adoption.html::terminology-adoption-pathways::1: FHIR -> glossary.html#fhir`. Before: glossary.html#fhir
 - **removed / page-link** — `adoption.html::terminology-adoption-pathways::1: SNOMED CT -> glossary.html#snomed`. Before: glossary.html#snomed
@@ -224,22 +226,26 @@ review decision; additions do not.
 - **removed / page-link** — `index.html::__section-1::1: Find your starting point -> adoption.html`. Before: adoption.html
 - **removed / page-link** — `index.html::__section-1::1: OCC -> glossary.html#occ`. Before: glossary.html#occ
 - **removed / page-link** — `index.html::six-commitments::1: MCP -> glossary.html#mcp`. Before: glossary.html#mcp
+- **added / page-link** — `adoption.html::adoption-entry::1: EHR -> glossary.html#ehr`. After: glossary.html#ehr
 - **added / page-link** — `adoption.html::adoption-entry::1: Explore data-first modernization -> #data-first`. After: #data-first
 - **added / page-link** — `adoption.html::adoption-entry::1: Explore the Strangler Fig approach -> #strangler-fig-overview`. After: #strangler-fig-overview
+- **added / page-link** — `adoption.html::adoption-entry::1: FHIR -> glossary.html#fhir`. After: glossary.html#fhir
 - **added / page-link** — `adoption.html::adoption-entry::1: Find a starting point -> #starting-points`. After: #starting-points
+- **added / page-link** — `adoption.html::adoption-entry::1: Follow the four-step pathway -> #first-step-pathway`. After: #first-step-pathway
+- **added / page-link** — `adoption.html::adoption-entry::1: How these standards fit together -> architecture.html#standards-and-their-responsibilities`. After: architecture.html#standards-and-their-responsibilities
+- **added / page-link** — `adoption.html::adoption-entry::1: OCC -> glossary.html#occ`. After: glossary.html#occ
+- **added / page-link** — `adoption.html::adoption-entry::1: Read the glossary -> glossary.html`. After: glossary.html
+- **added / page-link** — `adoption.html::adoption-entry::1: SNOMED CT -> glossary.html#snomed`. After: glossary.html#snomed
 - **added / page-link** — `adoption.html::adoption-entry::1: See an incremental transition -> #transition`. After: #transition
 - **added / page-link** — `adoption.html::data-first::1: APIs -> glossary.html#api`. After: glossary.html#api
 - **added / page-link** — `adoption.html::first-step-pathway::1: Authorization readiness -> #authorization-readiness`. After: #authorization-readiness
 - **added / page-link** — `adoption.html::first-step-pathway::1: Detailed transition guidance -> #transition`. After: #transition
 - **added / page-link** — `adoption.html::first-step-pathway::1: Incremental implementation playbook -> #an-incremental-implementation-playbook`. After: #an-incremental-implementation-playbook
 - **added / page-link** — `adoption.html::first-step-pathway::1: Migration readiness -> #migration-readiness`. After: #migration-readiness
-- **added / page-link** — `adoption.html::first-step-pathway::1: OCC -> glossary.html#occ`. After: glossary.html#occ
 - **added / page-link** — `adoption.html::illustrative-starting-point::1: ANC EHRbase preflight -> demo/anc-pilot/ehrbase/README.md`. After: demo/anc-pilot/ehrbase/README.md
 - **added / page-link** — `adoption.html::illustrative-starting-point::1: Community clinic patient journey -> journeys/community-clinic.html`. After: journeys/community-clinic.html
 - **added / page-link** — `adoption.html::illustrative-starting-point::1: Synthetic migration experiment -> demo/migration/README.md`. After: demo/migration/README.md
 - **added / page-link** — `adoption.html::illustrative-starting-point::1: Transition planner -> sandbox.html#transition-planner`. After: sandbox.html#transition-planner
-- **added / page-link** — `adoption.html::starting-points::1: FHIR -> glossary.html#fhir`. After: glossary.html#fhir
-- **added / page-link** — `adoption.html::transition::1: SNOMED CT -> glossary.html#snomed`. After: glossary.html#snomed
 - **added / page-link** — `adoption.html::what-to-investigate-first::1: authorization model -> architecture.html#authorization-model`. After: architecture.html#authorization-model
 - **added / page-link** — `adoption.html::what-to-investigate-first::1: authorization readiness -> #authorization-readiness`. After: #authorization-readiness
 - **added / page-link** — `adoption.html::what-to-investigate-first::1: clinical leadership and the national strategy -> #clinical-leadership-and-the-national-strategy`. After: #clinical-leadership-and-the-national-strategy
