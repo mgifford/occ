@@ -4,7 +4,7 @@ Phase 0.1 separates three things that the original manifest combined:
 
 | Artifact | Role | Normal regeneration |
 | --- | --- | --- |
-| [`preservation-baseline.json`](preservation-baseline.json) | The active approved snapshot (`occ-preservation-2026-12-20-main-168`), which supersedes the earlier archived baselines. | **Never rewritten** by the inventory command. |
+| [`preservation-baseline.json`](preservation-baseline.json) | The active approved snapshot (`occ-preservation-2026-12-21-assessment-programme`), which supersedes the earlier archived baselines. | **Never rewritten** by the inventory command. |
 | [`preservation-observation.json`](preservation-observation.json) | The content observed in the current checkout. | Rewritten by `tools/content_inventory.py`. |
 | [`preservation-comparison.json`](preservation-comparison.json) and [`.md`](preservation-comparison.md) | Added, removed, modified and relocated content, with review flags. | Rewritten from baseline and observation. |
 
@@ -24,7 +24,12 @@ explicit approval in
 After the Phase 1A/1B close-out review, the active
 `occ-preservation-2026-12-20-main-168` baseline was promoted through
 [`baseline-approvals/2026-12-20-phase-1a-1b-closeout.json`](baseline-approvals/2026-12-20-phase-1a-1b-closeout.json).
-All earlier snapshots remain under `preservation-baselines/`.
+All earlier snapshots remain under `preservation-baselines/`. On 2026-12-21 the
+assessment-programme review promoted `occ-preservation-2026-12-21-assessment-programme`
+through
+[`baseline-approvals/2026-12-21-assessment-programme.json`](baseline-approvals/2026-12-21-assessment-programme.json).
+It replaced the blanket unevaluated limitation with neutral assessment state and routes
+for all 82 software records; no public anchor was removed.
 
 ```zsh
 python3 tools/build.py
@@ -145,9 +150,11 @@ accepted decision is archived at
 [`preservation-comparisons/phase-1a-1b-closeout-2026-12-20.decisions.json`](preservation-comparisons/phase-1a-1b-closeout-2026-12-20.decisions.json);
 the documented baseline approval is
 [`baseline-approvals/2026-12-20-phase-1a-1b-closeout.json`](baseline-approvals/2026-12-20-phase-1a-1b-closeout.json).
-The active baseline is now `occ-preservation-2026-12-20-main-168`; the previous
-`occ-preservation-2026-12-20-main-166` was archived and the regenerated
-comparison is empty.
+The active baseline is now `occ-preservation-2026-12-21-assessment-programme`; the previous
+`occ-preservation-2026-12-20-main-168` was archived. The assessment-programme comparison is
+archived at
+[`preservation-comparisons/assessment-programme-2026-12-21.json`](preservation-comparisons/assessment-programme-2026-12-21.json);
+the regenerated comparison is empty.
 
 ## Review decisions and deliberate changes
 

@@ -1,0 +1,1004 @@
+# Preservation comparison
+
+- Baseline: `occ-preservation-2026-12-20-main-168`
+- Observation: `2dc87a716c9ffb1cd3ae1d6895c4b4d9c9b41c9494d6869b49ba5b10a66b725a`
+- Baseline observation digest: `b8f95c0461903d15460ea93f0299623329a6f1d2fc8386f1c50ca97b05f14ef4`
+
+This is a change report for review, not an automatic statement that the
+change was approved. Removals, modifications and relocations need a
+review decision; additions do not.
+
+| Change | Count |
+| --- | ---: |
+| Added | 456 |
+| Removed | 308 |
+| Modified | 196 |
+| Relocated | 1 |
+| Needs review | 505 |
+
+## By category
+
+| Category | Added | Removed | Modified | Relocated |
+| --- | ---: | ---: | ---: | ---: |
+| anchor | 3 | 0 | 0 | 0 |
+| api-file | 1 | 0 | 0 | 0 |
+| assessment-result | 0 | 0 | 2 | 0 |
+| contract | 0 | 0 | 1 | 0 |
+| fragment-reference | 22 | 0 | 0 | 0 |
+| linked-json | 2 | 0 | 0 | 0 |
+| linked-resource | 4 | 0 | 6 | 0 |
+| page-link | 191 | 0 | 0 | 0 |
+| prose | 190 | 102 | 64 | 1 |
+| public-json-hash | 1 | 0 | 19 | 0 |
+| qualification | 14 | 27 | 51 | 0 |
+| relationship | 0 | 152 | 0 | 0 |
+| search-contract | 0 | 0 | 1 | 0 |
+| section | 1 | 0 | 0 | 0 |
+| source-reference | 1 | 0 | 0 | 0 |
+| structured-field | 25 | 27 | 52 | 0 |
+| table | 1 | 0 | 0 | 0 |
+
+## Changes
+
+- **removed / relationship** — `edge:limitation:apache-fineract:1|limitation.of_software|software:apache-fineract`.
+- **removed / relationship** — `edge:limitation:apache-kafka:1|limitation.of_software|software:apache-kafka`.
+- **removed / relationship** — `edge:limitation:apache-nifi:4|limitation.of_software|software:apache-nifi`.
+- **removed / relationship** — `edge:limitation:archie:1|limitation.of_software|software:archie`.
+- **removed / relationship** — `edge:limitation:authentik:2|limitation.of_software|software:authentik`.
+- **removed / relationship** — `edge:limitation:baserow:2|limitation.of_software|software:baserow`.
+- **removed / relationship** — `edge:limitation:cabolabs-ehrserver:1|limitation.of_software|software:cabolabs-ehrserver`.
+- **removed / relationship** — `edge:limitation:care-ohc:6|limitation.of_software|software:care-ohc`.
+- **removed / relationship** — `edge:limitation:community-health-toolkit:1|limitation.of_software|software:community-health-toolkit`.
+- **removed / relationship** — `edge:limitation:cql-engine:1|limitation.of_software|software:cql-engine`.
+- **removed / relationship** — `edge:limitation:data-contract-cli:4|limitation.of_software|software:data-contract-cli`.
+- **removed / relationship** — `edge:limitation:datashield:1|limitation.of_software|software:datashield`.
+- **removed / relationship** — `edge:limitation:debezium:5|limitation.of_software|software:debezium`.
+- **removed / relationship** — `edge:limitation:dhis2:2|limitation.of_software|software:dhis2`.
+- **removed / relationship** — `edge:limitation:diia-engine:6|limitation.of_software|software:diia-engine`.
+- **removed / relationship** — `edge:limitation:dlt:4|limitation.of_software|software:dlt`.
+- **removed / relationship** — `edge:limitation:ehrbase:2|limitation.of_software|software:ehrbase`.
+- **removed / relationship** — `edge:limitation:ferrobridge:6|limitation.of_software|software:ferrobridge`.
+- **removed / relationship** — `edge:limitation:ferroehr:8|limitation.of_software|software:ferroehr`.
+- **removed / relationship** — `edge:limitation:ferroterm:6|limitation.of_software|software:ferroterm`.
+- **removed / relationship** — `edge:limitation:fhir-bridge:4|limitation.of_software|software:fhir-bridge`.
+- **removed / relationship** — `edge:limitation:fhir-ig-publisher:1|limitation.of_software|software:fhir-ig-publisher`.
+- **removed / relationship** — `edge:limitation:flatehr:6|limitation.of_software|software:flatehr`.
+- **removed / relationship** — `edge:limitation:flowable:1|limitation.of_software|software:flowable`.
+- **removed / relationship** — `edge:limitation:geoserver:1|limitation.of_software|software:geoserver`.
+- **removed / relationship** — `edge:limitation:gofr:1|limitation.of_software|software:gofr`.
+- **removed / relationship** — `edge:limitation:hapi-fhir:1|limitation.of_software|software:hapi-fhir`.
+- **removed / relationship** — `edge:limitation:hl7apy:6|limitation.of_software|software:hl7apy`.
+- **removed / relationship** — `edge:limitation:igrant-io:4|limitation.of_software|software:igrant-io`.
+- **removed / relationship** — `edge:limitation:ihris:1|limitation.of_software|software:ihris`.
+- **removed / relationship** — `edge:limitation:inferno:4|limitation.of_software|software:inferno`.
+- **removed / relationship** — `edge:limitation:joget:2|limitation.of_software|software:joget`.
+- **removed / relationship** — `edge:limitation:keycloak:1|limitation.of_software|software:keycloak`.
+- **removed / relationship** — `edge:limitation:lhc-forms:4|limitation.of_software|software:lhc-forms`.
+- **removed / relationship** — `edge:limitation:llama-cpp:1|limitation.of_software|software:llama-cpp`.
+- **removed / relationship** — `edge:limitation:localai:1|limitation.of_software|software:localai`.
+- **removed / relationship** — `edge:limitation:medblocks-ehr-analytics-dlt:5|limitation.of_software|software:medblocks-ehr-analytics-dlt`.
+- **removed / relationship** — `edge:limitation:medblocks-ehrbase-vitals:5|limitation.of_software|software:medblocks-ehrbase-vitals`.
+- **removed / relationship** — `edge:limitation:medblocks-epic-integration-course:5|limitation.of_software|software:medblocks-epic-integration-course`.
+- **removed / relationship** — `edge:limitation:medblocks-fhir-benchmarking:5|limitation.of_software|software:medblocks-fhir-benchmarking`.
+- **removed / relationship** — `edge:limitation:medblocks-fhir-facade-python:4|limitation.of_software|software:medblocks-fhir-facade-python`.
+- **removed / relationship** — `edge:limitation:medblocks-openehr-bootcamp:4|limitation.of_software|software:medblocks-openehr-bootcamp`.
+- **removed / relationship** — `edge:limitation:medblocks-openfhir-plugin:4|limitation.of_software|software:medblocks-openfhir-plugin`.
+- **removed / relationship** — `edge:limitation:medblocks-skills:5|limitation.of_software|software:medblocks-skills`.
+- **removed / relationship** — `edge:limitation:medblocks-smart-on-fhir:5|limitation.of_software|software:medblocks-smart-on-fhir`.
+- **removed / relationship** — `edge:limitation:medblocks-sync-service:5|limitation.of_software|software:medblocks-sync-service`.
+- **removed / relationship** — `edge:limitation:medblocks-ui:2|limitation.of_software|software:medblocks-ui`.
+- **removed / relationship** — `edge:limitation:medplum:1|limitation.of_software|software:medplum`.
+- **removed / relationship** — `edge:limitation:mosip:1|limitation.of_software|software:mosip`.
+- **removed / relationship** — `edge:limitation:msupply:2|limitation.of_software|software:msupply`.
+- **removed / relationship** — `edge:limitation:ohdsi-data-quality-dashboard:5|limitation.of_software|software:ohdsi-data-quality-dashboard`.
+- **removed / relationship** — `edge:limitation:ohdsi-usagi:5|limitation.of_software|software:ohdsi-usagi`.
+- **removed / relationship** — `edge:limitation:ohdsi-whiterabbit:5|limitation.of_software|software:ohdsi-whiterabbit`.
+- **removed / relationship** — `edge:limitation:ohs-fhir-foundations:3|limitation.of_software|software:ohs-fhir-foundations`.
+- **removed / relationship** — `edge:limitation:ohs-player:2|limitation.of_software|software:ohs-player`.
+- **removed / relationship** — `edge:limitation:open-data-contract-standard:5|limitation.of_software|software:open-data-contract-standard`.
+- **removed / relationship** — `edge:limitation:open-hospital:6|limitation.of_software|software:open-hospital`.
+- **removed / relationship** — `edge:limitation:open-policy-agent:1|limitation.of_software|software:open-policy-agent`.
+- **removed / relationship** — `edge:limitation:opencr:4|limitation.of_software|software:opencr`.
+- **removed / relationship** — `edge:limitation:openehr-ckm-mirror:1|limitation.of_software|software:openehr-ckm-mirror`.
+- **removed / relationship** — `edge:limitation:openehr-on-sql:6|limitation.of_software|software:openehr-on-sql`.
+- **removed / relationship** — `edge:limitation:openehrtool-v2:6|limitation.of_software|software:openehrtool-v2`.
+- **removed / relationship** — `edge:limitation:openfhir:2|limitation.of_software|software:openfhir`.
+- **removed / relationship** — `edge:limitation:openhim:5|limitation.of_software|software:openhim`.
+- **removed / relationship** — `edge:limitation:openimis:1|limitation.of_software|software:openimis`.
+- **removed / relationship** — `edge:limitation:openlmis:1|limitation.of_software|software:openlmis`.
+- **removed / relationship** — `edge:limitation:openrefine:5|limitation.of_software|software:openrefine`.
+- **removed / relationship** — `edge:limitation:openspp:1|limitation.of_software|software:openspp`.
+- **removed / relationship** — `edge:limitation:prozorro-sale:4|limitation.of_software|software:prozorro-sale`.
+- **removed / relationship** — `edge:limitation:qgis:1|limitation.of_software|software:qgis`.
+- **removed / relationship** — `edge:limitation:soda-core:5|limitation.of_software|software:soda-core`.
+- **removed / relationship** — `edge:limitation:sormas:1|limitation.of_software|software:sormas`.
+- **removed / relationship** — `edge:limitation:sovereign-cloud-stack:4|limitation.of_software|software:sovereign-cloud-stack`.
+- **removed / relationship** — `edge:limitation:synthea:5|limitation.of_software|software:synthea`.
+- **removed / relationship** — `edge:limitation:vllm:1|limitation.of_software|software:vllm`.
+- **removed / relationship** — `edge:limitation:x-road:1|limitation.of_software|software:x-road`.
+- **removed / relationship** — `edge:software:apache-fineract|software.has_limitation|limitation:apache-fineract:1`.
+- **removed / relationship** — `edge:software:apache-kafka|software.has_limitation|limitation:apache-kafka:1`.
+- **removed / relationship** — `edge:software:apache-nifi|software.has_limitation|limitation:apache-nifi:4`.
+- **removed / relationship** — `edge:software:archie|software.has_limitation|limitation:archie:1`.
+- **removed / relationship** — `edge:software:authentik|software.has_limitation|limitation:authentik:2`.
+- **removed / relationship** — `edge:software:baserow|software.has_limitation|limitation:baserow:2`.
+- **removed / relationship** — `edge:software:cabolabs-ehrserver|software.has_limitation|limitation:cabolabs-ehrserver:1`.
+- **removed / relationship** — `edge:software:care-ohc|software.has_limitation|limitation:care-ohc:6`.
+- **removed / relationship** — `edge:software:community-health-toolkit|software.has_limitation|limitation:community-health-toolkit:1`.
+- **removed / relationship** — `edge:software:cql-engine|software.has_limitation|limitation:cql-engine:1`.
+- **removed / relationship** — `edge:software:data-contract-cli|software.has_limitation|limitation:data-contract-cli:4`.
+- **removed / relationship** — `edge:software:datashield|software.has_limitation|limitation:datashield:1`.
+- **removed / relationship** — `edge:software:debezium|software.has_limitation|limitation:debezium:5`.
+- **removed / relationship** — `edge:software:dhis2|software.has_limitation|limitation:dhis2:2`.
+- **removed / relationship** — `edge:software:diia-engine|software.has_limitation|limitation:diia-engine:6`.
+- **removed / relationship** — `edge:software:dlt|software.has_limitation|limitation:dlt:4`.
+- **removed / relationship** — `edge:software:ehrbase|software.has_limitation|limitation:ehrbase:2`.
+- **removed / relationship** — `edge:software:ferrobridge|software.has_limitation|limitation:ferrobridge:6`.
+- **removed / relationship** — `edge:software:ferroehr|software.has_limitation|limitation:ferroehr:8`.
+- **removed / relationship** — `edge:software:ferroterm|software.has_limitation|limitation:ferroterm:6`.
+- **removed / relationship** — `edge:software:fhir-bridge|software.has_limitation|limitation:fhir-bridge:4`.
+- **removed / relationship** — `edge:software:fhir-ig-publisher|software.has_limitation|limitation:fhir-ig-publisher:1`.
+- **removed / relationship** — `edge:software:flatehr|software.has_limitation|limitation:flatehr:6`.
+- **removed / relationship** — `edge:software:flowable|software.has_limitation|limitation:flowable:1`.
+- **removed / relationship** — `edge:software:geoserver|software.has_limitation|limitation:geoserver:1`.
+- **removed / relationship** — `edge:software:gofr|software.has_limitation|limitation:gofr:1`.
+- **removed / relationship** — `edge:software:hapi-fhir|software.has_limitation|limitation:hapi-fhir:1`.
+- **removed / relationship** — `edge:software:hl7apy|software.has_limitation|limitation:hl7apy:6`.
+- **removed / relationship** — `edge:software:igrant-io|software.has_limitation|limitation:igrant-io:4`.
+- **removed / relationship** — `edge:software:ihris|software.has_limitation|limitation:ihris:1`.
+- **removed / relationship** — `edge:software:inferno|software.has_limitation|limitation:inferno:4`.
+- **removed / relationship** — `edge:software:joget|software.has_limitation|limitation:joget:2`.
+- **removed / relationship** — `edge:software:keycloak|software.has_limitation|limitation:keycloak:1`.
+- **removed / relationship** — `edge:software:lhc-forms|software.has_limitation|limitation:lhc-forms:4`.
+- **removed / relationship** — `edge:software:llama-cpp|software.has_limitation|limitation:llama-cpp:1`.
+- **removed / relationship** — `edge:software:localai|software.has_limitation|limitation:localai:1`.
+- **removed / relationship** — `edge:software:medblocks-ehr-analytics-dlt|software.has_limitation|limitation:medblocks-ehr-analytics-dlt:5`.
+- **removed / relationship** — `edge:software:medblocks-ehrbase-vitals|software.has_limitation|limitation:medblocks-ehrbase-vitals:5`.
+- **removed / relationship** — `edge:software:medblocks-epic-integration-course|software.has_limitation|limitation:medblocks-epic-integration-course:5`.
+- **removed / relationship** — `edge:software:medblocks-fhir-benchmarking|software.has_limitation|limitation:medblocks-fhir-benchmarking:5`.
+- **removed / relationship** — `edge:software:medblocks-fhir-facade-python|software.has_limitation|limitation:medblocks-fhir-facade-python:4`.
+- **removed / relationship** — `edge:software:medblocks-openehr-bootcamp|software.has_limitation|limitation:medblocks-openehr-bootcamp:4`.
+- **removed / relationship** — `edge:software:medblocks-openfhir-plugin|software.has_limitation|limitation:medblocks-openfhir-plugin:4`.
+- **removed / relationship** — `edge:software:medblocks-skills|software.has_limitation|limitation:medblocks-skills:5`.
+- **removed / relationship** — `edge:software:medblocks-smart-on-fhir|software.has_limitation|limitation:medblocks-smart-on-fhir:5`.
+- **removed / relationship** — `edge:software:medblocks-sync-service|software.has_limitation|limitation:medblocks-sync-service:5`.
+- **removed / relationship** — `edge:software:medblocks-ui|software.has_limitation|limitation:medblocks-ui:2`.
+- **removed / relationship** — `edge:software:medplum|software.has_limitation|limitation:medplum:1`.
+- **removed / relationship** — `edge:software:mosip|software.has_limitation|limitation:mosip:1`.
+- **removed / relationship** — `edge:software:msupply|software.has_limitation|limitation:msupply:2`.
+- **removed / relationship** — `edge:software:ohdsi-data-quality-dashboard|software.has_limitation|limitation:ohdsi-data-quality-dashboard:5`.
+- **removed / relationship** — `edge:software:ohdsi-usagi|software.has_limitation|limitation:ohdsi-usagi:5`.
+- **removed / relationship** — `edge:software:ohdsi-whiterabbit|software.has_limitation|limitation:ohdsi-whiterabbit:5`.
+- **removed / relationship** — `edge:software:ohs-fhir-foundations|software.has_limitation|limitation:ohs-fhir-foundations:3`.
+- **removed / relationship** — `edge:software:ohs-player|software.has_limitation|limitation:ohs-player:2`.
+- **removed / relationship** — `edge:software:open-data-contract-standard|software.has_limitation|limitation:open-data-contract-standard:5`.
+- **removed / relationship** — `edge:software:open-hospital|software.has_limitation|limitation:open-hospital:6`.
+- **removed / relationship** — `edge:software:open-policy-agent|software.has_limitation|limitation:open-policy-agent:1`.
+- **removed / relationship** — `edge:software:opencr|software.has_limitation|limitation:opencr:4`.
+- **removed / relationship** — `edge:software:openehr-ckm-mirror|software.has_limitation|limitation:openehr-ckm-mirror:1`.
+- **removed / relationship** — `edge:software:openehr-on-sql|software.has_limitation|limitation:openehr-on-sql:6`.
+- **removed / relationship** — `edge:software:openehrtool-v2|software.has_limitation|limitation:openehrtool-v2:6`.
+- **removed / relationship** — `edge:software:openfhir|software.has_limitation|limitation:openfhir:2`.
+- **removed / relationship** — `edge:software:openhim|software.has_limitation|limitation:openhim:5`.
+- **removed / relationship** — `edge:software:openimis|software.has_limitation|limitation:openimis:1`.
+- **removed / relationship** — `edge:software:openlmis|software.has_limitation|limitation:openlmis:1`.
+- **removed / relationship** — `edge:software:openrefine|software.has_limitation|limitation:openrefine:5`.
+- **removed / relationship** — `edge:software:openspp|software.has_limitation|limitation:openspp:1`.
+- **removed / relationship** — `edge:software:prozorro-sale|software.has_limitation|limitation:prozorro-sale:4`.
+- **removed / relationship** — `edge:software:qgis|software.has_limitation|limitation:qgis:1`.
+- **removed / relationship** — `edge:software:soda-core|software.has_limitation|limitation:soda-core:5`.
+- **removed / relationship** — `edge:software:sormas|software.has_limitation|limitation:sormas:1`.
+- **removed / relationship** — `edge:software:sovereign-cloud-stack|software.has_limitation|limitation:sovereign-cloud-stack:4`.
+- **removed / relationship** — `edge:software:synthea|software.has_limitation|limitation:synthea:5`.
+- **removed / relationship** — `edge:software:vllm|software.has_limitation|limitation:vllm:1`.
+- **removed / relationship** — `edge:software:x-road|software.has_limitation|limitation:x-road:1`.
+- **added / api-file** — `public-json:data/assessment-triage.json`.
+- **added / linked-json** — `json-link:data/assessment-triage.json`.
+- **added / linked-json** — `json-link:demo/lhr-assessment/evidence/ehrbase-run.json`.
+- **added / fragment-reference** — `reference:assurance.html -> assurance.html#assessment-programme`.
+- **added / fragment-reference** — `reference:assurance.html -> assurance.html#cabolabs-ehrserver-with-lifelong-health-record`.
+- **added / fragment-reference** — `reference:assurance.html -> glossary.html#lhr`.
+- **added / fragment-reference** — `reference:assurance.html -> software.html#cabolabs-ehrserver`.
+- **added / fragment-reference** — `reference:assurance.html -> software.html#ehrbase`.
+- **added / fragment-reference** — `reference:assurance.html -> software.html#hapi-fhir`.
+- **added / fragment-reference** — `reference:assurance.html -> software.html#opencr`.
+- **added / fragment-reference** — `reference:assurance.html -> software.html#snowstorm`.
+- **added / fragment-reference** — `reference:assurance.html -> software.html#x-road`.
+- **added / fragment-reference** — `reference:software.html -> assurance.html#assessment-programme`.
+- **added / fragment-reference** — `reference:software.html -> assurance.html#assessment-starter-cabolabs-ehrserver-lhr`.
+- **added / fragment-reference** — `reference:software.html -> assurance.html#assessment-starter-ehrbase-lhr`.
+- **added / fragment-reference** — `reference:software.html -> assurance.html#assessment-starter-hapi-fhir-exchange`.
+- **added / fragment-reference** — `reference:software.html -> assurance.html#assessment-starter-opencr-registry`.
+- **added / fragment-reference** — `reference:software.html -> assurance.html#assessment-starter-snowstorm-terminology`.
+- **added / fragment-reference** — `reference:software.html -> assurance.html#assessment-starter-x-road-mediator`.
+- **added / fragment-reference** — `reference:software.html -> requirements.html#OCC-EXCHANGE-R001`.
+- **added / fragment-reference** — `reference:software.html -> requirements.html#OCC-GOVSTACK-INFORMATION-MEDIATOR-R001`.
+- **added / fragment-reference** — `reference:software.html -> requirements.html#OCC-LHR-R001`.
+- **added / fragment-reference** — `reference:software.html -> requirements.html#OCC-REGISTRY-R001`.
+- **added / fragment-reference** — `reference:software.html -> requirements.html#OCC-TERMINOLOGY-R002`.
+- **added / fragment-reference** — `reference:who-dpi-h.html -> assurance.html#assessment-starter-cabolabs-ehrserver-lhr`.
+- **added / anchor** — `assurance.html:assessment-programme`.
+- **added / anchor** — `assurance.html:assessment-starter-cabolabs-ehrserver-lhr`.
+- **added / anchor** — `assurance.html:cabolabs-ehrserver-with-lifelong-health-record`.
+- **added / structured-field** — `assessment:starter-cabolabs-ehrserver-lhr:acceptance_criteria[0]`. Words: None → 11.
+- **added / structured-field** — `assessment:starter-cabolabs-ehrserver-lhr:acceptance_criteria[1]`. Words: None → 7.
+- **added / structured-field** — `assessment:starter-cabolabs-ehrserver-lhr:acceptance_criteria[2]`. Words: None → 12.
+- **added / structured-field** — `assessment:starter-cabolabs-ehrserver-lhr:artifacts`.
+- **added / structured-field** — `assessment:starter-cabolabs-ehrserver-lhr:assessment_date`.
+- **added / structured-field** — `assessment:starter-cabolabs-ehrserver-lhr:assessment_type`. Words: None → 1.
+- **added / structured-field** — `assessment:starter-cabolabs-ehrserver-lhr:assessor`.
+- **added / structured-field** — `assessment:starter-cabolabs-ehrserver-lhr:assessor_independence`. Words: None → 1.
+- **added / structured-field** — `assessment:starter-cabolabs-ehrserver-lhr:block_id`. Words: None → 1.
+- **added / structured-field** — `assessment:starter-cabolabs-ehrserver-lhr:evidence_type`. Words: None → 1.
+- **added / structured-field** — `assessment:starter-cabolabs-ehrserver-lhr:id`. Words: None → 1.
+- **added / structured-field** — `assessment:starter-cabolabs-ehrserver-lhr:kit_id`. Words: None → 1.
+- **added / structured-field** — `assessment:starter-cabolabs-ehrserver-lhr:limitations[0]`. Words: None → 9.
+- **added / structured-field** — `assessment:starter-cabolabs-ehrserver-lhr:limitations[1]`. Words: None → 20.
+- **added / structured-field** — `assessment:starter-cabolabs-ehrserver-lhr:requirement_ids[0]`. Words: None → 1.
+- **added / structured-field** — `assessment:starter-cabolabs-ehrserver-lhr:requirements`.
+- **added / structured-field** — `assessment:starter-cabolabs-ehrserver-lhr:result`. Words: None → 1.
+- **added / structured-field** — `assessment:starter-cabolabs-ehrserver-lhr:software_id`. Words: None → 1.
+- **added / structured-field** — `assessment:starter-cabolabs-ehrserver-lhr:software_version`.
+- **added / structured-field** — `assessment:starter-cabolabs-ehrserver-lhr:source_report_url`.
+- **added / structured-field** — `assessment:starter-cabolabs-ehrserver-lhr:specification.name`. Words: None → 3.
+- **added / structured-field** — `assessment:starter-cabolabs-ehrserver-lhr:specification.url`. Words: None → 7.
+- **added / structured-field** — `assessment:starter-cabolabs-ehrserver-lhr:specification.version`. Words: None → 3.
+- **added / structured-field** — `assessment:starter-cabolabs-ehrserver-lhr:test_method`. Words: None → 31.
+- **added / structured-field** — `assessment:starter-ehrbase-lhr:kit_id`. Words: None → 1.
+- **modified / structured-field** — `assessment:starter-ehrbase-lhr:limitations[0]`. Words: 11 → 9.
+- **modified / structured-field** — `assessment:starter-ehrbase-lhr:limitations[1]`. Words: 12 → 19.
+- **modified / structured-field** — `assessment:starter-ehrbase-lhr:test_method`. Words: 19 → 31.
+- **removed / structured-field** — `software:apache-fineract:fields.limitations`. Words: 6 → None.
+- **removed / structured-field** — `software:apache-kafka:fields.limitations`. Words: 6 → None.
+- **modified / structured-field** — `software:apache-nifi:fields.limitations`. Words: 39 → 33.
+- **removed / structured-field** — `software:archie:fields.limitations`. Words: 6 → None.
+- **modified / structured-field** — `software:authentik:fields.limitations`. Words: 14 → 8.
+- **modified / structured-field** — `software:baserow:fields.limitations`. Words: 14 → 8.
+- **removed / structured-field** — `software:cabolabs-ehrserver:fields.limitations`. Words: 6 → None.
+- **modified / structured-field** — `software:care-ohc:fields.limitations`. Words: 134 → 128.
+- **removed / structured-field** — `software:community-health-toolkit:fields.limitations`. Words: 6 → None.
+- **removed / structured-field** — `software:cql-engine:fields.limitations`. Words: 6 → None.
+- **modified / structured-field** — `software:data-contract-cli:fields.limitations`. Words: 45 → 39.
+- **removed / structured-field** — `software:datashield:fields.limitations`. Words: 6 → None.
+- **modified / structured-field** — `software:debezium:fields.limitations`. Words: 49 → 43.
+- **modified / structured-field** — `software:dhis2:fields.limitations`. Words: 19 → 13.
+- **modified / structured-field** — `software:diia-engine:fields.limitations`. Words: 83 → 77.
+- **modified / structured-field** — `software:dlt:fields.limitations`. Words: 38 → 32.
+- **modified / structured-field** — `software:ehrbase:fields.limitations`. Words: 20 → 14.
+- **modified / structured-field** — `software:ferrobridge:fields.limitations`. Words: 90 → 84.
+- **modified / structured-field** — `software:ferroehr:fields.limitations`. Words: 173 → 167.
+- **modified / structured-field** — `software:ferroterm:fields.limitations`. Words: 78 → 72.
+- **modified / structured-field** — `software:fhir-bridge:fields.limitations`. Words: 38 → 32.
+- **removed / structured-field** — `software:fhir-ig-publisher:fields.limitations`. Words: 6 → None.
+- **modified / structured-field** — `software:flatehr:fields.limitations`. Words: 76 → 70.
+- **removed / structured-field** — `software:flowable:fields.limitations`. Words: 6 → None.
+- **removed / structured-field** — `software:geoserver:fields.limitations`. Words: 6 → None.
+- **removed / structured-field** — `software:gofr:fields.limitations`. Words: 6 → None.
+- **removed / structured-field** — `software:hapi-fhir:fields.limitations`. Words: 6 → None.
+- **modified / structured-field** — `software:hl7apy:fields.limitations`. Words: 63 → 57.
+- **modified / structured-field** — `software:igrant-io:fields.limitations`. Words: 33 → 27.
+- **removed / structured-field** — `software:ihris:fields.limitations`. Words: 6 → None.
+- **modified / structured-field** — `software:inferno:fields.limitations`. Words: 41 → 35.
+- **modified / structured-field** — `software:joget:fields.limitations`. Words: 14 → 8.
+- **removed / structured-field** — `software:keycloak:fields.limitations`. Words: 6 → None.
+- **modified / structured-field** — `software:lhc-forms:fields.limitations`. Words: 37 → 31.
+- **removed / structured-field** — `software:llama-cpp:fields.limitations`. Words: 6 → None.
+- **removed / structured-field** — `software:localai:fields.limitations`. Words: 6 → None.
+- **modified / structured-field** — `software:medblocks-ehr-analytics-dlt:fields.limitations`. Words: 40 → 34.
+- **modified / structured-field** — `software:medblocks-ehrbase-vitals:fields.limitations`. Words: 40 → 34.
+- **modified / structured-field** — `software:medblocks-epic-integration-course:fields.limitations`. Words: 41 → 35.
+- **modified / structured-field** — `software:medblocks-fhir-benchmarking:fields.limitations`. Words: 46 → 40.
+- **modified / structured-field** — `software:medblocks-fhir-facade-python:fields.limitations`. Words: 39 → 33.
+- **modified / structured-field** — `software:medblocks-openehr-bootcamp:fields.limitations`. Words: 38 → 32.
+- **modified / structured-field** — `software:medblocks-openfhir-plugin:fields.limitations`. Words: 38 → 32.
+- **modified / structured-field** — `software:medblocks-skills:fields.limitations`. Words: 44 → 38.
+- **modified / structured-field** — `software:medblocks-smart-on-fhir:fields.limitations`. Words: 39 → 33.
+- **modified / structured-field** — `software:medblocks-sync-service:fields.limitations`. Words: 40 → 34.
+- **modified / structured-field** — `software:medblocks-ui:fields.limitations`. Words: 19 → 13.
+- **removed / structured-field** — `software:medplum:fields.limitations`. Words: 6 → None.
+- **removed / structured-field** — `software:mosip:fields.limitations`. Words: 6 → None.
+- **modified / structured-field** — `software:msupply:fields.limitations`. Words: 14 → 8.
+- **modified / structured-field** — `software:ohdsi-data-quality-dashboard:fields.limitations`. Words: 44 → 38.
+- **modified / structured-field** — `software:ohdsi-usagi:fields.limitations`. Words: 40 → 34.
+- **modified / structured-field** — `software:ohdsi-whiterabbit:fields.limitations`. Words: 47 → 41.
+- **modified / structured-field** — `software:ohs-fhir-foundations:fields.limitations`. Words: 26 → 20.
+- **modified / structured-field** — `software:ohs-player:fields.limitations`. Words: 34 → 28.
+- **modified / structured-field** — `software:open-data-contract-standard:fields.limitations`. Words: 47 → 41.
+- **modified / structured-field** — `software:open-hospital:fields.limitations`. Words: 115 → 109.
+- **removed / structured-field** — `software:open-policy-agent:fields.limitations`. Words: 6 → None.
+- **modified / structured-field** — `software:opencr:fields.limitations`. Words: 33 → 27.
+- **removed / structured-field** — `software:openehr-ckm-mirror:fields.limitations`. Words: 6 → None.
+- **modified / structured-field** — `software:openehr-on-sql:fields.limitations`. Words: 99 → 93.
+- **modified / structured-field** — `software:openehrtool-v2:fields.limitations`. Words: 90 → 84.
+- **modified / structured-field** — `software:openfhir:fields.limitations`. Words: 25 → 19.
+- **modified / structured-field** — `software:openhim:fields.limitations`. Words: 46 → 40.
+- **removed / structured-field** — `software:openimis:fields.limitations`. Words: 6 → None.
+- **removed / structured-field** — `software:openlmis:fields.limitations`. Words: 6 → None.
+- **modified / structured-field** — `software:openrefine:fields.limitations`. Words: 51 → 45.
+- **removed / structured-field** — `software:openspp:fields.limitations`. Words: 6 → None.
+- **modified / structured-field** — `software:prozorro-sale:fields.limitations`. Words: 33 → 27.
+- **removed / structured-field** — `software:qgis:fields.limitations`. Words: 6 → None.
+- **modified / structured-field** — `software:soda-core:fields.limitations`. Words: 53 → 47.
+- **removed / structured-field** — `software:sormas:fields.limitations`. Words: 6 → None.
+- **modified / structured-field** — `software:sovereign-cloud-stack:fields.limitations`. Words: 36 → 30.
+- **modified / structured-field** — `software:synthea:fields.limitations`. Words: 55 → 49.
+- **removed / structured-field** — `software:vllm:fields.limitations`. Words: 6 → None.
+- **removed / structured-field** — `software:x-road:fields.limitations`. Words: 6 → None.
+- **added / qualification** — `assessment:starter-cabolabs-ehrserver-lhr:acceptance_criteria[0]`. After: The stored composition can be read back with the same content. Words: None → 11.
+- **added / qualification** — `assessment:starter-cabolabs-ehrserver-lhr:acceptance_criteria[1]`. After: Version and provenance are present and retrievable. Words: None → 7.
+- **added / qualification** — `assessment:starter-cabolabs-ehrserver-lhr:acceptance_criteria[2]`. After: A correction creates a new version while the prior version remains retrievable. Words: None → 12.
+- **added / qualification** — `assessment:starter-cabolabs-ehrserver-lhr:assessment_date`. After: null
+- **added / qualification** — `assessment:starter-cabolabs-ehrserver-lhr:assessment_type`. After: proposed-test Words: None → 1.
+- **added / qualification** — `assessment:starter-cabolabs-ehrserver-lhr:assessor`. After: null
+- **added / qualification** — `assessment:starter-cabolabs-ehrserver-lhr:assessor_independence`. After: unknown Words: None → 1.
+- **added / qualification** — `assessment:starter-cabolabs-ehrserver-lhr:evidence_type`. After: unknown Words: None → 1.
+- **added / qualification** — `assessment:starter-cabolabs-ehrserver-lhr:limitations[0]`. After: No environment, assessor or acceptance date has been agreed. Words: None → 9.
+- **added / qualification** — `assessment:starter-cabolabs-ehrserver-lhr:limitations[1]`. After: The shared kit is specified but no OCC run against CaboLabs EHRServer has been executed; no conformance claim is made. Words: None → 20.
+- **added / qualification** — `assessment:starter-cabolabs-ehrserver-lhr:requirement_ids[0]`. After: OCC-LHR-R001 Words: None → 1.
+- **added / qualification** — `assessment:starter-cabolabs-ehrserver-lhr:requirements`. After: []
+- **added / qualification** — `assessment:starter-cabolabs-ehrserver-lhr:result`. After: not-tested Words: None → 1.
+- **added / qualification** — `assessment:starter-cabolabs-ehrserver-lhr:source_report_url`. After: null
+- **modified / qualification** — `assessment:starter-ehrbase-lhr:limitations[0]`. Before: No environment, synthetic fixture, assessor or acceptance date has been agreed. After: No environment, assessor or acceptance date has been agreed. Words: 11 → 9.
+- **modified / qualification** — `assessment:starter-ehrbase-lhr:limitations[1]`. Before: No OCC test has been executed and no conformance claim is made. After: The shared kit is specified but no OCC run against EHRbase has been executed; no conformance claim is made. Words: 12 → 19.
+- **removed / qualification** — `software:apache-fineract:fields.limitations`. Before: OCC conformance has not been evaluated. Words: 6 → None.
+- **removed / qualification** — `software:apache-kafka:fields.limitations`. Before: OCC conformance has not been evaluated. Words: 6 → None.
+- **modified / qualification** — `software:apache-nifi:fields.limitations`. Before: OCC conformance has not been evaluated. No independent clinical assurance or production readiness is claimed. General-purpose infrastructure; requiring it adds  After: No independent clinical assurance or production readiness is claimed. General-purpose infrastructure; requiring it adds deployment complexity. Not required by O Words: 39 → 33.
+- **removed / qualification** — `software:archie:fields.limitations`. Before: OCC conformance has not been evaluated. Words: 6 → None.
+- **modified / qualification** — `software:authentik:fields.limitations`. Before: Not an unrestricted open-source offering; check edition-specific terms. OCC conformance has not been evaluated. After: Not an unrestricted open-source offering; check edition-specific terms. Words: 14 → 8.
+- **modified / qualification** — `software:baserow:fields.limitations`. Before: Not an unrestricted open-source offering; check edition-specific terms. OCC conformance has not been evaluated. After: Not an unrestricted open-source offering; check edition-specific terms. Words: 14 → 8.
+- **removed / qualification** — `software:cabolabs-ehrserver:fields.limitations`. Before: OCC conformance has not been evaluated. Words: 6 → None.
+- **modified / qualification** — `software:care-ohc:fields.limitations`. Before: OCC conformance has not been evaluated. CARE is an EMR/hospital application, not an openEHR repository. It does not by itself satisfy OCC's lifelong health reco After: CARE is an EMR/hospital application, not an openEHR repository. It does not by itself satisfy OCC's lifelong health record requirement. FHIR R5, SNOMED CT, LOIN Words: 134 → 128.
+- **removed / qualification** — `software:community-health-toolkit:fields.limitations`. Before: OCC conformance has not been evaluated. Words: 6 → None.
+- **removed / qualification** — `software:cql-engine:fields.limitations`. Before: OCC conformance has not been evaluated. Words: 6 → None.
+- **modified / qualification** — `software:data-contract-cli:fields.limitations`. Before: OCC conformance has not been evaluated. No independent clinical assurance or production readiness is claimed. Known limits reported by upstream include timestam After: No independent clinical assurance or production readiness is claimed. Known limits reported by upstream include timestamp offset handling in CSV and Parquet typ Words: 45 → 39.
+- **removed / qualification** — `software:datashield:fields.limitations`. Before: OCC conformance has not been evaluated. Words: 6 → None.
+- **modified / qualification** — `software:debezium:fields.limitations`. Before: OCC conformance has not been evaluated. No independent clinical assurance or production readiness is claimed. Operational complexity and connector/database comp After: No independent clinical assurance or production readiness is claimed. Operational complexity and connector/database compatibility must be assessed locally. Chan Words: 49 → 43.
+- **modified / qualification** — `software:dhis2:fields.limitations`. Before: OCC conformance has not been evaluated. Selected as the initial aggregate reporting reference; not executed in the OCC environment. After: Selected as the initial aggregate reporting reference; not executed in the OCC environment. Words: 19 → 13.
+- **modified / qualification** — `software:diia-engine:fields.limitations`. Before: Complete diia-engine distribution and third-party dependency licences remain unverified; some repositories have no detected licence. OCC conformance has not bee After: Complete diia-engine distribution and third-party dependency licences remain unverified; some repositories have no detected licence. GovStack candidate fit-gap  Words: 83 → 77.
+- **modified / qualification** — `software:dlt:fields.limitations`. Before: OCC conformance has not been evaluated. No independent clinical assurance or production readiness is claimed. Pipeline code and credentials need governance; not After: No independent clinical assurance or production readiness is claimed. Pipeline code and credentials need governance; not a clinical data repository. Outside the Words: 38 → 32.
+- **modified / qualification** — `software:ehrbase:fields.limitations`. Before: OCC conformance has not been evaluated. Live smoke test executed 2026-12-04 on EHRbase 2.39.0; no formal conformance assessment. After: Live smoke test executed 2026-12-04 on EHRbase 2.39.0; no formal conformance assessment. Words: 20 → 14.
+- **modified / qualification** — `software:ferrobridge:fields.limitations`. Before: OCC conformance has not been evaluated. No independent clinical assurance or production readiness is claimed. BUSL 1.1 server licence; production use terms must After: No independent clinical assurance or production readiness is claimed. BUSL 1.1 server licence; production use terms must be checked with the licensor. Conforman Words: 90 → 84.
+- **modified / qualification** — `software:ferroehr:fields.limitations`. Before: OCC conformance has not been evaluated. No independent clinical assurance or production readiness is claimed. Not procurement-ready or clinically assured. Sourc After: No independent clinical assurance or production readiness is claimed. Not procurement-ready or clinically assured. Source-available under BUSL 1.1 (Licensor Cad Words: 173 → 167.
+- **modified / qualification** — `software:ferroterm:fields.limitations`. Before: OCC conformance has not been evaluated. No independent clinical assurance or production readiness is claimed. BUSL 1.1 server licence and separately licensed co After: No independent clinical assurance or production readiness is claimed. BUSL 1.1 server licence and separately licensed code-system content; do not redistribute t Words: 78 → 72.
+- **modified / qualification** — `software:fhir-bridge:fields.limitations`. Before: Licence not verified from an upstream licence file at snapshot. OCC conformance has not been evaluated. Upstream repository is archived and no licence file was  After: Licence not verified from an upstream licence file at snapshot. Upstream repository is archived and no licence file was detected on 2026-12-04. Parked with date Words: 38 → 32.
+- **removed / qualification** — `software:fhir-ig-publisher:fields.limitations`. Before: OCC conformance has not been evaluated. Words: 6 → None.
+- **modified / qualification** — `software:flatehr:fields.limitations`. Before: OCC conformance has not been evaluated. No independent clinical assurance or production readiness is claimed. Research-reference status: the last release was 20 After: No independent clinical assurance or production readiness is claimed. Research-reference status: the last release was 2022-11-03 and the last code commit was 20 Words: 76 → 70.
+- **removed / qualification** — `software:flowable:fields.limitations`. Before: OCC conformance has not been evaluated. Words: 6 → None.
+- **removed / qualification** — `software:geoserver:fields.limitations`. Before: OCC conformance has not been evaluated. Words: 6 → None.
+- **removed / qualification** — `software:gofr:fields.limitations`. Before: OCC conformance has not been evaluated. Words: 6 → None.
+- **removed / qualification** — `software:hapi-fhir:fields.limitations`. Before: OCC conformance has not been evaluated. Words: 6 → None.
+- **modified / qualification** — `software:hl7apy:fields.limitations`. Before: OCC conformance has not been evaluated. No independent clinical assurance or production readiness is claimed. Validation follows bundled HL7 structures rather t After: No independent clinical assurance or production readiness is claimed. Validation follows bundled HL7 structures rather than runtime XSD validation; supported-ve Words: 63 → 57.
+- **modified / qualification** — `software:igrant-io:fields.limitations`. Before: Licence not verified from an upstream licence file at snapshot. OCC conformance has not been evaluated. No authoritative repository was identified on 2026-12-04 After: Licence not verified from an upstream licence file at snapshot. No authoritative repository was identified on 2026-12-04. Parked with dated evidence in docs/sof Words: 33 → 27.
+- **removed / qualification** — `software:ihris:fields.limitations`. Before: OCC conformance has not been evaluated. Words: 6 → None.
+- **modified / qualification** — `software:inferno:fields.limitations`. Before: OCC conformance has not been evaluated. No independent clinical assurance or production readiness is claimed. FHIR conformance tests do not establish clinical s After: No independent clinical assurance or production readiness is claimed. FHIR conformance tests do not establish clinical safety, usability, accessibility or openE Words: 41 → 35.
+- **modified / qualification** — `software:joget:fields.limitations`. Before: Not an unrestricted open-source offering; check edition-specific terms. OCC conformance has not been evaluated. After: Not an unrestricted open-source offering; check edition-specific terms. Words: 14 → 8.
+- **removed / qualification** — `software:keycloak:fields.limitations`. Before: OCC conformance has not been evaluated. Words: 6 → None.
+- **modified / qualification** — `software:lhc-forms:fields.limitations`. Before: Licence not verified from an upstream licence file at snapshot. OCC conformance has not been evaluated. Custom NLM/LOINC terms, not an OSI licence; review befor After: Licence not verified from an upstream licence file at snapshot. Custom NLM/LOINC terms, not an OSI licence; review before redistribution. Parked with dated evid Words: 37 → 31.
+- **removed / qualification** — `software:llama-cpp:fields.limitations`. Before: OCC conformance has not been evaluated. Words: 6 → None.
+- **removed / qualification** — `software:localai:fields.limitations`. Before: OCC conformance has not been evaluated. Words: 6 → None.
+- **modified / qualification** — `software:medblocks-ehr-analytics-dlt:fields.limitations`. Before: OCC conformance has not been evaluated. No independent clinical assurance or production readiness is claimed. Licensing is unverified. Educational pipeline; not After: No independent clinical assurance or production readiness is claimed. Licensing is unverified. Educational pipeline; not evaluated for clinical use or data prot Words: 40 → 34.
+- **modified / qualification** — `software:medblocks-ehrbase-vitals:fields.limitations`. Before: OCC conformance has not been evaluated. No independent clinical assurance or production readiness is claimed. Licensing is unverified. Example configuration, no After: No independent clinical assurance or production readiness is claimed. Licensing is unverified. Example configuration, not a validated clinical template or produ Words: 40 → 34.
+- **modified / qualification** — `software:medblocks-epic-integration-course:fields.limitations`. Before: OCC conformance has not been evaluated. No independent clinical assurance or production readiness is claimed. Licensing is unverified. Course material, not a ma After: No independent clinical assurance or production readiness is claimed. Licensing is unverified. Course material, not a maintained product; no clinical or accessi Words: 41 → 35.
+- **modified / qualification** — `software:medblocks-fhir-benchmarking:fields.limitations`. Before: OCC conformance has not been evaluated. No independent clinical assurance or production readiness is claimed. Licensing is unverified. Benchmark methodology and After: No independent clinical assurance or production readiness is claimed. Licensing is unverified. Benchmark methodology and results have not been reviewed; perform Words: 46 → 40.
+- **modified / qualification** — `software:medblocks-fhir-facade-python:fields.limitations`. Before: OCC conformance has not been evaluated. No independent clinical assurance or production readiness is claimed. Educational example; not a production implementati After: No independent clinical assurance or production readiness is claimed. Educational example; not a production implementation and not independently tested by OCC.  Words: 39 → 33.
+- **modified / qualification** — `software:medblocks-openehr-bootcamp:fields.limitations`. Before: OCC conformance has not been evaluated. No independent clinical assurance or production readiness is claimed. Educational material; not a production product. No After: No independent clinical assurance or production readiness is claimed. Educational material; not a production product. No clinical or accessibility assurance. Ou Words: 38 → 32.
+- **modified / qualification** — `software:medblocks-openfhir-plugin:fields.limitations`. Before: OCC conformance has not been evaluated. No independent clinical assurance or production readiness is claimed. Example plugin; compatibility with current openFHI After: No independent clinical assurance or production readiness is claimed. Example plugin; compatibility with current openFHIR releases has not been verified. Outsid Words: 38 → 32.
+- **modified / qualification** — `software:medblocks-skills:fields.limitations`. Before: OCC conformance has not been evaluated. No independent clinical assurance or production readiness is claimed. Licensing is unverified. Agent skills are not clin After: No independent clinical assurance or production readiness is claimed. Licensing is unverified. Agent skills are not clinical decision support; prompt-injection, Words: 44 → 38.
+- **modified / qualification** — `software:medblocks-smart-on-fhir:fields.limitations`. Before: OCC conformance has not been evaluated. No independent clinical assurance or production readiness is claimed. Licensing is unverified. Educational demonstration After: No independent clinical assurance or production readiness is claimed. Licensing is unverified. Educational demonstration; accessibility and clinical validation  Words: 39 → 33.
+- **modified / qualification** — `software:medblocks-sync-service:fields.limitations`. Before: OCC conformance has not been evaluated. No independent clinical assurance or production readiness is claimed. Licensing is unverified. Synchronization conflicts After: No independent clinical assurance or production readiness is claimed. Licensing is unverified. Synchronization conflicts, recovery and production suitability ha Words: 40 → 34.
+- **modified / qualification** — `software:medblocks-ui:fields.limitations`. Before: OCC conformance has not been evaluated. Maintenance requires verification: no release line verified after 2023 and no OCC assessment. After: Maintenance requires verification: no release line verified after 2023 and no OCC assessment. Words: 19 → 13.
+- **removed / qualification** — `software:medplum:fields.limitations`. Before: OCC conformance has not been evaluated. Words: 6 → None.
+- **removed / qualification** — `software:mosip:fields.limitations`. Before: OCC conformance has not been evaluated. Words: 6 → None.
+- **modified / qualification** — `software:msupply:fields.limitations`. Before: Not an unrestricted open-source offering; check edition-specific terms. OCC conformance has not been evaluated. After: Not an unrestricted open-source offering; check edition-specific terms. Words: 14 → 8.
+- **modified / qualification** — `software:ohdsi-data-quality-dashboard:fields.limitations`. Before: OCC conformance has not been evaluated. No independent clinical assurance or production readiness is claimed. Licensing is unverified. Designed for observationa After: No independent clinical assurance or production readiness is claimed. Licensing is unverified. Designed for observational data models; does not replace operatio Words: 44 → 38.
+- **modified / qualification** — `software:ohdsi-usagi:fields.limitations`. Before: OCC conformance has not been evaluated. No independent clinical assurance or production readiness is claimed. Licensing is unverified. Automated mapping suggest After: No independent clinical assurance or production readiness is claimed. Licensing is unverified. Automated mapping suggestions are not equivalence and require cli Words: 40 → 34.
+- **modified / qualification** — `software:ohdsi-whiterabbit:fields.limitations`. Before: OCC conformance has not been evaluated. No independent clinical assurance or production readiness is claimed. Profiling output can contain sensitive values; use After: No independent clinical assurance or production readiness is claimed. Profiling output can contain sensitive values; use approved access and de-identification c Words: 47 → 41.
+- **modified / qualification** — `software:ohs-fhir-foundations:fields.limitations`. Before: Licence not verified from an upstream licence file at snapshot. OCC conformance has not been evaluated. Parked with dated evidence in docs/software/licence-back After: Licence not verified from an upstream licence file at snapshot. Parked with dated evidence in docs/software/licence-backlog.md (2026-12-04). Words: 26 → 20.
+- **modified / qualification** — `software:ohs-player:fields.limitations`. Before: The Apache-2.0 expression was recorded for ohs-player. GitHub detects Apache-2.0 for the three reference apps (client app, web portal, backend); their licence f After: The Apache-2.0 expression was recorded for ohs-player. GitHub detects Apache-2.0 for the three reference apps (client app, web portal, backend); their licence f Words: 34 → 28.
+- **modified / qualification** — `software:open-data-contract-standard:fields.limitations`. Before: OCC conformance has not been evaluated. No independent clinical assurance or production readiness is claimed. A data contract does not by itself provide openEHR After: No independent clinical assurance or production readiness is claimed. A data contract does not by itself provide openEHR clinical repository behaviour. Contract Words: 47 → 41.
+- **modified / qualification** — `software:open-hospital:fields.limitations`. Before: OCC conformance has not been evaluated. Open Hospital is an EMR/HIS application, not an openEHR repository and not a configurable OCC workspace built on governe After: Open Hospital is an EMR/HIS application, not an openEHR repository and not a configurable OCC workspace built on governed clinical models. No FHIR or openEHR su Words: 115 → 109.
+- **removed / qualification** — `software:open-policy-agent:fields.limitations`. Before: OCC conformance has not been evaluated. Words: 6 → None.
+- **modified / qualification** — `software:opencr:fields.limitations`. Before: Licence not verified from an upstream licence file at snapshot. OCC conformance has not been evaluated. No authoritative repository was identified on 2026-12-04 After: Licence not verified from an upstream licence file at snapshot. No authoritative repository was identified on 2026-12-04. Parked with dated evidence in docs/sof Words: 33 → 27.
+- **removed / qualification** — `software:openehr-ckm-mirror:fields.limitations`. Before: OCC conformance has not been evaluated. Words: 6 → None.
+- **modified / qualification** — `software:openehr-on-sql:fields.limitations`. Before: OCC conformance has not been evaluated. No independent clinical assurance or production readiness is claimed. The specification is a vendor-maintained proposal  After: No independent clinical assurance or production readiness is claimed. The specification is a vendor-maintained proposal under development, not an official openE Words: 99 → 93.
+- **modified / qualification** — `software:openehrtool-v2:fields.limitations`. Before: OCC conformance has not been evaluated. No independent clinical assurance or production readiness is claimed. A single contributor is listed on GitHub and no re After: No independent clinical assurance or production readiness is claimed. A single contributor is listed on GitHub and no release tags, CI workflow, security policy Words: 90 → 84.
+- **modified / qualification** — `software:openfhir:fields.limitations`. Before: OCC conformance has not been evaluated. Development moved to the openFHIR organization; the Medblocks openFHIR repository is archived. No OCC mapping-fidelity t After: Development moved to the openFHIR organization; the Medblocks openFHIR repository is archived. No OCC mapping-fidelity test has been executed. Words: 25 → 19.
+- **modified / qualification** — `software:openhim:fields.limitations`. Before: OCC conformance has not been evaluated. No independent clinical assurance or production readiness is claimed. Deployment and operational support requirements mu After: No independent clinical assurance or production readiness is claimed. Deployment and operational support requirements must be assessed locally. Mediation is not Words: 46 → 40.
+- **removed / qualification** — `software:openimis:fields.limitations`. Before: OCC conformance has not been evaluated. Words: 6 → None.
+- **removed / qualification** — `software:openlmis:fields.limitations`. Before: OCC conformance has not been evaluated. Words: 6 → None.
+- **modified / qualification** — `software:openrefine:fields.limitations`. Before: OCC conformance has not been evaluated. No independent clinical assurance or production readiness is claimed. Manual data processing is not a governed migration After: No independent clinical assurance or production readiness is claimed. Manual data processing is not a governed migration pipeline; outputs need provenance and r Words: 51 → 45.
+- **removed / qualification** — `software:openspp:fields.limitations`. Before: OCC conformance has not been evaluated. Words: 6 → None.
+- **modified / qualification** — `software:prozorro-sale:fields.limitations`. Before: Licence not verified from an upstream licence file at snapshot. OCC conformance has not been evaluated. No authoritative repository was identified on 2026-12-04 After: Licence not verified from an upstream licence file at snapshot. No authoritative repository was identified on 2026-12-04. Parked with dated evidence in docs/sof Words: 33 → 27.
+- **removed / qualification** — `software:qgis:fields.limitations`. Before: OCC conformance has not been evaluated. Words: 6 → None.
+- **modified / qualification** — `software:soda-core:fields.limitations`. Before: OCC conformance has not been evaluated. No independent clinical assurance or production readiness is claimed. Elastic License 2.0 restricts some uses; verify li After: No independent clinical assurance or production readiness is claimed. Elastic License 2.0 restricts some uses; verify licence terms before adoption. Checks must Words: 53 → 47.
+- **removed / qualification** — `software:sormas:fields.limitations`. Before: OCC conformance has not been evaluated. Words: 6 → None.
+- **modified / qualification** — `software:sovereign-cloud-stack:fields.limitations`. Before: Licence not verified from an upstream licence file at snapshot. OCC conformance has not been evaluated. The linked repository contains standards documents, not  After: Licence not verified from an upstream licence file at snapshot. The linked repository contains standards documents, not the deployable platform. Parked with dat Words: 36 → 30.
+- **modified / qualification** — `software:synthea:fields.limitations`. Before: OCC conformance has not been evaluated. No independent clinical assurance or production readiness is claimed. Synthetic data does not reproduce real clinical co After: No independent clinical assurance or production readiness is claimed. Synthetic data does not reproduce real clinical complexity, coding inconsistencies or pati Words: 55 → 49.
+- **removed / qualification** — `software:vllm:fields.limitations`. Before: OCC conformance has not been evaluated. Words: 6 → None.
+- **removed / qualification** — `software:x-road:fields.limitations`. Before: OCC conformance has not been evaluated. Words: 6 → None.
+- **modified / assessment-result** — `starter-cabolabs-ehrserver-lhr`. After: {'assessment_type': 'proposed-test', 'result': 'not-tested', 'evidence_type': 'unknown', 'assessor': None, 'assessment_date': None, 'specifier': None, 'specific
+- **modified / assessment-result** — `starter-ehrbase-lhr`. Before: {'acceptance_criteria': ['The stored composition can be read back with the same content.', 'Version and provenance are present and retrievable.', 'A correction  After: {'assessment_type': 'proposed-test', 'result': 'not-tested', 'evidence_type': 'unknown', 'assessor': None, 'assessment_date': None, 'specifier': None, 'specific
+- **added / source-reference** — `assessment:starter-cabolabs-ehrserver-lhr:https://specifications.openehr.org/releases/RM/latest/`.
+- **modified / prose** — `assurance.html#a-requirement-should-lead-to-a-test::p#15`. Before: Veredictum is an independent openEHR testing instrument. Its reports are not official openEHR certification; assess tool version, test independence, scope and r After: Veredictum is an independent openEHR testing instrument. Its reports are not official openEHR certification; assess tool version, test independence, scope and r Words: 28 → 48.
+- **modified / prose** — `assurance.html#assessment-starter-pack::p#1`. Before: 5 proposed tests make the evidence schema reviewable before anyone claims a result. They are schema-valid, marked not tested and name the missing environment, f After: 6 proposed tests make the evidence schema reviewable before anyone claims a result. They are schema-valid, marked not tested and name the missing environment, f Words: 49 → 63.
+- **modified / prose** — `assurance.html#assessment-starter-pack::p#6`. Before: Proposed method: Store a synthetic openEHR composition, read it back, and verify version, provenance and audit information in a clean environment. After: Proposed method: Run the shared OCC-LHR-R001 synthetic composition kit against a clean repository: store a composition, read it back, verify version, provenance Words: 21 → 33.
+- **modified / prose** — `assurance.html#assessment-starter-pack::li#13`. Before: No environment, synthetic fixture, assessor or acceptance date has been agreed. After: No environment, assessor or acceptance date has been agreed. Words: 11 → 9.
+- **modified / prose** — `assurance.html#assessment-starter-pack::li#14`. Before: No OCC test has been executed and no conformance claim is made. After: The shared kit is specified but no OCC run against EHRbase has been executed; no conformance claim is made. Words: 12 → 19.
+- **modified / prose** — `assurance.html#assessment-starter-pack::p#15`. Before: Assessment record After: Assessment record · Open the test kit Words: 2 → 6.
+- **modified / prose** — `assurance.html#evidence-strength::p#3`. Before: 5 assessment records exist. All are proposed test plans with result not tested; no OCC assessment has been executed and no result is claimed. After: 6 assessment records exist. All are proposed test plans with result not tested; no OCC assessment result has been accepted and no conformance claim is made. One Words: 24 → 38.
+- **modified / prose** — `software.html#open-software-catalogue::h4#277`. Before: Limitations After: Recorded limitations Words: 1 → 2.
+- **modified / prose** — `software.html#open-software-catalogue::h4#357`. Before: Limitations After: Recorded limitations Words: 1 → 2.
+- **modified / prose** — `software.html#open-software-catalogue::h4#777`. Before: Limitations After: Recorded limitations Words: 1 → 2.
+- **modified / prose** — `software.html#open-software-catalogue::h4#854`. Before: Limitations After: Recorded limitations Words: 1 → 2.
+- **modified / prose** — `software.html#open-software-catalogue::h4#896`. Before: Limitations After: Recorded limitations Words: 1 → 2.
+- **modified / prose** — `software.html#open-software-catalogue::h4#1001`. Before: Limitations After: Recorded limitations Words: 1 → 2.
+- **modified / prose** — `software.html#open-software-catalogue::h4#1517`. Before: Limitations After: Recorded limitations Words: 1 → 2.
+- **modified / prose** — `software.html#open-software-catalogue::h4#1672`. Before: Limitations After: Recorded limitations Words: 1 → 2.
+- **modified / prose** — `software.html#open-software-catalogue::h4#1839`. Before: Limitations After: Recorded limitations Words: 1 → 2.
+- **modified / prose** — `software.html#open-software-catalogue::h4#2103`. Before: Limitations After: Recorded limitations Words: 1 → 2.
+- **modified / prose** — `software.html#open-software-catalogue::h4#2341`. Before: Limitations After: Recorded limitations Words: 1 → 2.
+- **modified / prose** — `software.html#open-software-catalogue::h4#2427`. Before: Limitations After: Recorded limitations Words: 1 → 2.
+- **modified / prose** — `software.html#open-software-catalogue::h4#2466`. Before: Limitations After: Recorded limitations Words: 1 → 2.
+- **modified / prose** — `software.html#open-software-catalogue::h4#2563`. Before: Limitations After: Recorded limitations Words: 1 → 2.
+- **modified / prose** — `software.html#open-software-catalogue::h4#2735`. Before: Limitations After: Recorded limitations Words: 1 → 2.
+- **modified / prose** — `software.html#open-software-catalogue::h4#2900`. Before: Limitations After: Recorded limitations Words: 1 → 2.
+- **modified / prose** — `software.html#open-software-catalogue::h4#3225`. Before: Limitations After: Recorded limitations Words: 1 → 2.
+- **modified / prose** — `software.html#open-software-catalogue::h4#3393`. Before: Limitations After: Recorded limitations Words: 1 → 2.
+- **modified / prose** — `software.html#open-software-catalogue::h4#3557`. Before: Limitations After: Recorded limitations Words: 1 → 2.
+- **modified / prose** — `software.html#open-software-catalogue::h4#3840`. Before: Limitations After: Recorded limitations Words: 1 → 2.
+- **modified / prose** — `software.html#open-software-catalogue::h4#3946`. Before: Limitations After: Recorded limitations Words: 1 → 2.
+- **modified / prose** — `software.html#open-software-catalogue::h4#4030`. Before: Limitations After: Recorded limitations Words: 1 → 2.
+- **modified / prose** — `software.html#open-software-catalogue::h4#4112`. Before: Limitations After: Recorded limitations Words: 1 → 2.
+- **modified / prose** — `software.html#open-software-catalogue::h4#4196`. Before: Limitations After: Recorded limitations Words: 1 → 2.
+- **modified / prose** — `software.html#open-software-catalogue::h4#4281`. Before: Limitations After: Recorded limitations Words: 1 → 2.
+- **modified / prose** — `software.html#open-software-catalogue::h4#4366`. Before: Limitations After: Recorded limitations Words: 1 → 2.
+- **modified / prose** — `software.html#open-software-catalogue::h4#4447`. Before: Limitations After: Recorded limitations Words: 1 → 2.
+- **modified / prose** — `software.html#open-software-catalogue::h4#4530`. Before: Limitations After: Recorded limitations Words: 1 → 2.
+- **modified / prose** — `software.html#open-software-catalogue::h4#4613`. Before: Limitations After: Recorded limitations Words: 1 → 2.
+- **modified / prose** — `software.html#open-software-catalogue::h4#4690`. Before: Limitations After: Recorded limitations Words: 1 → 2.
+- **modified / prose** — `software.html#open-software-catalogue::h4#4780`. Before: Limitations After: Recorded limitations Words: 1 → 2.
+- **modified / prose** — `software.html#open-software-catalogue::h4#4881`. Before: Limitations After: Recorded limitations Words: 1 → 2.
+- **modified / prose** — `software.html#open-software-catalogue::h4#4971`. Before: Limitations After: Recorded limitations Words: 1 → 2.
+- **modified / prose** — `software.html#open-software-catalogue::h4#5071`. Before: Limitations After: Recorded limitations Words: 1 → 2.
+- **modified / prose** — `software.html#open-software-catalogue::h4#5162`. Before: Limitations After: Recorded limitations Words: 1 → 2.
+- **modified / prose** — `software.html#open-software-catalogue::h4#5254`. Before: Limitations After: Recorded limitations Words: 1 → 2.
+- **modified / prose** — `software.html#open-software-catalogue::h4#5354`. Before: Limitations After: Recorded limitations Words: 1 → 2.
+- **modified / prose** — `software.html#open-software-catalogue::h4#5453`. Before: Limitations After: Recorded limitations Words: 1 → 2.
+- **modified / prose** — `software.html#open-software-catalogue::h4#5553`. Before: Limitations After: Recorded limitations Words: 1 → 2.
+- **modified / prose** — `software.html#open-software-catalogue::h4#5653`. Before: Limitations After: Recorded limitations Words: 1 → 2.
+- **modified / prose** — `software.html#open-software-catalogue::h4#5753`. Before: Limitations After: Recorded limitations Words: 1 → 2.
+- **modified / prose** — `software.html#open-software-catalogue::h4#5854`. Before: Limitations After: Recorded limitations Words: 1 → 2.
+- **modified / prose** — `software.html#open-software-catalogue::h4#5955`. Before: Limitations After: Recorded limitations Words: 1 → 2.
+- **modified / prose** — `software.html#open-software-catalogue::h4#6047`. Before: Limitations After: Recorded limitations Words: 1 → 2.
+- **modified / prose** — `software.html#open-software-catalogue::h4#6140`. Before: Limitations After: Recorded limitations Words: 1 → 2.
+- **modified / prose** — `software.html#open-software-catalogue::h4#6249`. Before: Limitations After: Recorded limitations Words: 1 → 2.
+- **modified / prose** — `software.html#open-software-catalogue::h4#6344`. Before: Limitations After: Recorded limitations Words: 1 → 2.
+- **modified / prose** — `software.html#open-software-catalogue::h4#6448`. Before: Limitations After: Recorded limitations Words: 1 → 2.
+- **modified / prose** — `software.html#open-software-catalogue::h4#6540`. Before: Limitations After: Recorded limitations Words: 1 → 2.
+- **modified / prose** — `software.html#open-software-catalogue::h4#6624`. Before: Limitations After: Recorded limitations Words: 1 → 2.
+- **modified / prose** — `software.html#open-software-catalogue::h4#6735`. Before: Limitations After: Recorded limitations Words: 1 → 2.
+- **modified / prose** — `software.html#open-software-catalogue::h4#6833`. Before: Limitations After: Recorded limitations Words: 1 → 2.
+- **modified / prose** — `software.html#open-software-catalogue::h4#6918`. Before: Limitations After: Recorded limitations Words: 1 → 2.
+- **modified / prose** — `software.html#open-software-catalogue::h4#6993`. Before: Limitations After: Recorded limitations Words: 1 → 2.
+- **modified / prose** — `software.html#open-software-catalogue::h4#7035`. Before: Limitations After: Recorded limitations Words: 1 → 2.
+- **modified / prose** — `software.html#how-records-are-classified::p#7`. Before: Evidence is tracked separately from software descriptions. No assessment has been executed, so no results are shown. After: OCC assessment is tracked separately from these catalogue labels. No OCC assessment result has been accepted yet. Every record shows its assessment route and an Words: 17 → 46.
+- **modified / prose** — `who-dpi-h.html#components::p#73`. Before: Proposed assessments involving a mapped requirement: starter-ehrbase-lhr (not tested) After: Proposed assessments involving a mapped requirement: starter-ehrbase-lhr (not tested) · starter-cabolabs-ehrserver-lhr (not tested) Words: 9 → 12.
+- **added / section** — `assurance.html#assessment-programme`. After: Software assessment programme
+- **relocated / prose** — `software.html#open-software-catalogue::h4::69b1b67de5ef`. Before: Limitations Relocated: software.html#open-software-catalogue → assurance.html#assessment-starter-pack.
+- **removed / prose** — `software.html#open-software-catalogue::li::9b40873e60d3`. Before: OCC conformance has not been evaluated.
+- **removed / prose** — `software.html#open-software-catalogue::h4::69b1b67de5ef`. Before: Limitations
+- **removed / prose** — `software.html#open-software-catalogue::li::9b40873e60d3`. Before: OCC conformance has not been evaluated.
+- **removed / prose** — `software.html#open-software-catalogue::h4::69b1b67de5ef`. Before: Limitations
+- **removed / prose** — `software.html#open-software-catalogue::li::9b40873e60d3`. Before: OCC conformance has not been evaluated.
+- **removed / prose** — `software.html#open-software-catalogue::li::9b40873e60d3`. Before: OCC conformance has not been evaluated.
+- **removed / prose** — `software.html#open-software-catalogue::li::9b40873e60d3`. Before: OCC conformance has not been evaluated.
+- **removed / prose** — `software.html#open-software-catalogue::h4::69b1b67de5ef`. Before: Limitations
+- **removed / prose** — `software.html#open-software-catalogue::li::9b40873e60d3`. Before: OCC conformance has not been evaluated.
+- **removed / prose** — `software.html#open-software-catalogue::h4::69b1b67de5ef`. Before: Limitations
+- **removed / prose** — `software.html#open-software-catalogue::li::9b40873e60d3`. Before: OCC conformance has not been evaluated.
+- **removed / prose** — `software.html#open-software-catalogue::h4::69b1b67de5ef`. Before: Limitations
+- **removed / prose** — `software.html#open-software-catalogue::li::9b40873e60d3`. Before: OCC conformance has not been evaluated.
+- **removed / prose** — `software.html#open-software-catalogue::h4::69b1b67de5ef`. Before: Limitations
+- **removed / prose** — `software.html#open-software-catalogue::li::9b40873e60d3`. Before: OCC conformance has not been evaluated.
+- **removed / prose** — `software.html#open-software-catalogue::li::9b40873e60d3`. Before: OCC conformance has not been evaluated.
+- **removed / prose** — `software.html#open-software-catalogue::li::9b40873e60d3`. Before: OCC conformance has not been evaluated.
+- **removed / prose** — `software.html#open-software-catalogue::li::9b40873e60d3`. Before: OCC conformance has not been evaluated.
+- **removed / prose** — `software.html#open-software-catalogue::li::9b40873e60d3`. Before: OCC conformance has not been evaluated.
+- **removed / prose** — `software.html#open-software-catalogue::h4::69b1b67de5ef`. Before: Limitations
+- **removed / prose** — `software.html#open-software-catalogue::li::9b40873e60d3`. Before: OCC conformance has not been evaluated.
+- **removed / prose** — `software.html#open-software-catalogue::h4::69b1b67de5ef`. Before: Limitations
+- **removed / prose** — `software.html#open-software-catalogue::li::9b40873e60d3`. Before: OCC conformance has not been evaluated.
+- **removed / prose** — `software.html#open-software-catalogue::h4::69b1b67de5ef`. Before: Limitations
+- **removed / prose** — `software.html#open-software-catalogue::li::9b40873e60d3`. Before: OCC conformance has not been evaluated.
+- **removed / prose** — `software.html#open-software-catalogue::h4::69b1b67de5ef`. Before: Limitations
+- **removed / prose** — `software.html#open-software-catalogue::li::9b40873e60d3`. Before: OCC conformance has not been evaluated.
+- **removed / prose** — `software.html#open-software-catalogue::h4::69b1b67de5ef`. Before: Limitations
+- **removed / prose** — `software.html#open-software-catalogue::li::9b40873e60d3`. Before: OCC conformance has not been evaluated.
+- **removed / prose** — `software.html#open-software-catalogue::li::9b40873e60d3`. Before: OCC conformance has not been evaluated.
+- **removed / prose** — `software.html#open-software-catalogue::h4::69b1b67de5ef`. Before: Limitations
+- **removed / prose** — `software.html#open-software-catalogue::li::9b40873e60d3`. Before: OCC conformance has not been evaluated.
+- **removed / prose** — `software.html#open-software-catalogue::li::9b40873e60d3`. Before: OCC conformance has not been evaluated.
+- **removed / prose** — `software.html#open-software-catalogue::h4::69b1b67de5ef`. Before: Limitations
+- **removed / prose** — `software.html#open-software-catalogue::li::9b40873e60d3`. Before: OCC conformance has not been evaluated.
+- **removed / prose** — `software.html#open-software-catalogue::li::9b40873e60d3`. Before: OCC conformance has not been evaluated.
+- **removed / prose** — `software.html#open-software-catalogue::h4::69b1b67de5ef`. Before: Limitations
+- **removed / prose** — `software.html#open-software-catalogue::li::9b40873e60d3`. Before: OCC conformance has not been evaluated.
+- **removed / prose** — `software.html#open-software-catalogue::h4::69b1b67de5ef`. Before: Limitations
+- **removed / prose** — `software.html#open-software-catalogue::li::9b40873e60d3`. Before: OCC conformance has not been evaluated.
+- **removed / prose** — `software.html#open-software-catalogue::li::9b40873e60d3`. Before: OCC conformance has not been evaluated.
+- **removed / prose** — `software.html#open-software-catalogue::h4::69b1b67de5ef`. Before: Limitations
+- **removed / prose** — `software.html#open-software-catalogue::li::9b40873e60d3`. Before: OCC conformance has not been evaluated.
+- **removed / prose** — `software.html#open-software-catalogue::h4::69b1b67de5ef`. Before: Limitations
+- **removed / prose** — `software.html#open-software-catalogue::li::9b40873e60d3`. Before: OCC conformance has not been evaluated.
+- **removed / prose** — `software.html#open-software-catalogue::li::9b40873e60d3`. Before: OCC conformance has not been evaluated.
+- **removed / prose** — `software.html#open-software-catalogue::li::9b40873e60d3`. Before: OCC conformance has not been evaluated.
+- **removed / prose** — `software.html#open-software-catalogue::li::9b40873e60d3`. Before: OCC conformance has not been evaluated.
+- **removed / prose** — `software.html#open-software-catalogue::h4::69b1b67de5ef`. Before: Limitations
+- **removed / prose** — `software.html#open-software-catalogue::li::9b40873e60d3`. Before: OCC conformance has not been evaluated.
+- **removed / prose** — `software.html#open-software-catalogue::li::9b40873e60d3`. Before: OCC conformance has not been evaluated.
+- **removed / prose** — `software.html#open-software-catalogue::h4::69b1b67de5ef`. Before: Limitations
+- **removed / prose** — `software.html#open-software-catalogue::li::9b40873e60d3`. Before: OCC conformance has not been evaluated.
+- **removed / prose** — `software.html#open-software-catalogue::li::9b40873e60d3`. Before: OCC conformance has not been evaluated.
+- **removed / prose** — `software.html#open-software-catalogue::h4::69b1b67de5ef`. Before: Limitations
+- **removed / prose** — `software.html#open-software-catalogue::li::9b40873e60d3`. Before: OCC conformance has not been evaluated.
+- **removed / prose** — `software.html#open-software-catalogue::h4::69b1b67de5ef`. Before: Limitations
+- **removed / prose** — `software.html#open-software-catalogue::li::9b40873e60d3`. Before: OCC conformance has not been evaluated.
+- **removed / prose** — `software.html#open-software-catalogue::h4::69b1b67de5ef`. Before: Limitations
+- **removed / prose** — `software.html#open-software-catalogue::li::9b40873e60d3`. Before: OCC conformance has not been evaluated.
+- **removed / prose** — `software.html#open-software-catalogue::li::9b40873e60d3`. Before: OCC conformance has not been evaluated.
+- **removed / prose** — `software.html#open-software-catalogue::h4::69b1b67de5ef`. Before: Limitations
+- **removed / prose** — `software.html#open-software-catalogue::li::9b40873e60d3`. Before: OCC conformance has not been evaluated.
+- **removed / prose** — `software.html#open-software-catalogue::h4::69b1b67de5ef`. Before: Limitations
+- **removed / prose** — `software.html#open-software-catalogue::li::9b40873e60d3`. Before: OCC conformance has not been evaluated.
+- **removed / prose** — `software.html#open-software-catalogue::li::9b40873e60d3`. Before: OCC conformance has not been evaluated.
+- **removed / prose** — `software.html#open-software-catalogue::h4::69b1b67de5ef`. Before: Limitations
+- **removed / prose** — `software.html#open-software-catalogue::li::9b40873e60d3`. Before: OCC conformance has not been evaluated.
+- **removed / prose** — `software.html#open-software-catalogue::h4::69b1b67de5ef`. Before: Limitations
+- **removed / prose** — `software.html#open-software-catalogue::li::9b40873e60d3`. Before: OCC conformance has not been evaluated.
+- **removed / prose** — `software.html#open-software-catalogue::li::9b40873e60d3`. Before: OCC conformance has not been evaluated.
+- **removed / prose** — `software.html#open-software-catalogue::li::9b40873e60d3`. Before: OCC conformance has not been evaluated.
+- **removed / prose** — `software.html#open-software-catalogue::li::9b40873e60d3`. Before: OCC conformance has not been evaluated.
+- **removed / prose** — `software.html#open-software-catalogue::li::9b40873e60d3`. Before: OCC conformance has not been evaluated.
+- **removed / prose** — `software.html#open-software-catalogue::li::9b40873e60d3`. Before: OCC conformance has not been evaluated.
+- **removed / prose** — `software.html#open-software-catalogue::li::9b40873e60d3`. Before: OCC conformance has not been evaluated.
+- **removed / prose** — `software.html#open-software-catalogue::li::9b40873e60d3`. Before: OCC conformance has not been evaluated.
+- **removed / prose** — `software.html#open-software-catalogue::li::9b40873e60d3`. Before: OCC conformance has not been evaluated.
+- **removed / prose** — `software.html#open-software-catalogue::li::9b40873e60d3`. Before: OCC conformance has not been evaluated.
+- **removed / prose** — `software.html#open-software-catalogue::li::9b40873e60d3`. Before: OCC conformance has not been evaluated.
+- **removed / prose** — `software.html#open-software-catalogue::li::9b40873e60d3`. Before: OCC conformance has not been evaluated.
+- **removed / prose** — `software.html#open-software-catalogue::li::9b40873e60d3`. Before: OCC conformance has not been evaluated.
+- **removed / prose** — `software.html#open-software-catalogue::li::9b40873e60d3`. Before: OCC conformance has not been evaluated.
+- **removed / prose** — `software.html#open-software-catalogue::li::9b40873e60d3`. Before: OCC conformance has not been evaluated.
+- **removed / prose** — `software.html#open-software-catalogue::li::9b40873e60d3`. Before: OCC conformance has not been evaluated.
+- **removed / prose** — `software.html#open-software-catalogue::li::9b40873e60d3`. Before: OCC conformance has not been evaluated.
+- **removed / prose** — `software.html#open-software-catalogue::li::9b40873e60d3`. Before: OCC conformance has not been evaluated.
+- **removed / prose** — `software.html#open-software-catalogue::li::9b40873e60d3`. Before: OCC conformance has not been evaluated.
+- **removed / prose** — `software.html#open-software-catalogue::li::9b40873e60d3`. Before: OCC conformance has not been evaluated.
+- **removed / prose** — `software.html#open-software-catalogue::li::9b40873e60d3`. Before: OCC conformance has not been evaluated.
+- **removed / prose** — `software.html#open-software-catalogue::li::9b40873e60d3`. Before: OCC conformance has not been evaluated.
+- **removed / prose** — `software.html#open-software-catalogue::li::9b40873e60d3`. Before: OCC conformance has not been evaluated.
+- **removed / prose** — `software.html#open-software-catalogue::li::9b40873e60d3`. Before: OCC conformance has not been evaluated.
+- **removed / prose** — `software.html#open-software-catalogue::li::9b40873e60d3`. Before: OCC conformance has not been evaluated.
+- **removed / prose** — `software.html#open-software-catalogue::li::9b40873e60d3`. Before: OCC conformance has not been evaluated.
+- **removed / prose** — `software.html#open-software-catalogue::li::9b40873e60d3`. Before: OCC conformance has not been evaluated.
+- **removed / prose** — `software.html#open-software-catalogue::li::9b40873e60d3`. Before: OCC conformance has not been evaluated.
+- **removed / prose** — `software.html#open-software-catalogue::li::9b40873e60d3`. Before: OCC conformance has not been evaluated.
+- **removed / prose** — `software.html#open-software-catalogue::li::9b40873e60d3`. Before: OCC conformance has not been evaluated.
+- **removed / prose** — `software.html#open-software-catalogue::li::9b40873e60d3`. Before: OCC conformance has not been evaluated.
+- **removed / prose** — `software.html#open-software-catalogue::li::9b40873e60d3`. Before: OCC conformance has not been evaluated.
+- **removed / prose** — `software.html#open-software-catalogue::li::9b40873e60d3`. Before: OCC conformance has not been evaluated.
+- **added / prose** — `assurance.html#assessment-starter-pack::p::a24e05fa4164`. After: proposed testnot tested
+- **added / prose** — `assurance.html#assessment-starter-pack::h3::cf40555f79cc`. After: CaboLabs EHRServer with Lifelong health record
+- **added / prose** — `assurance.html#assessment-starter-pack::p::7df4a6a61c89`. After: Requirement: OCC-LHR-R001
+- **added / prose** — `assurance.html#assessment-starter-pack::p::c6413f37d3c8`. After: Specification: openEHR Reference Model 1.1.0
+- **added / prose** — `assurance.html#assessment-starter-pack::p::bd800a36b737`. After: Proposed method: Run the shared OCC-LHR-R001 synthetic composition kit against a clean repository: store a composition, read it back, verify version, provenance
+- **added / prose** — `assurance.html#assessment-starter-pack::h4::b31c97d175ce`. After: Acceptance evidence
+- **added / prose** — `assurance.html#assessment-starter-pack::li::7b243f5d57a9`. After: The stored composition can be read back with the same content.
+- **added / prose** — `assurance.html#assessment-starter-pack::li::dbde72d07e78`. After: Version and provenance are present and retrievable.
+- **added / prose** — `assurance.html#assessment-starter-pack::li::3bca6370345e`. After: A correction creates a new version while the prior version remains retrievable.
+- **added / prose** — `assurance.html#assessment-starter-pack::p::5a141a4a5816`. After: No result. No assessor, environment or acceptance date is assigned.
+- **added / prose** — `assurance.html#assessment-starter-pack::li::ad36b2a7e6bb`. After: No environment, assessor or acceptance date has been agreed.
+- **added / prose** — `assurance.html#assessment-starter-pack::li::d26f653b8334`. After: The shared kit is specified but no OCC run against CaboLabs EHRServer has been executed; no conformance claim is made.
+- **added / prose** — `assurance.html#assessment-starter-pack::p::feeafcef1dea`. After: Assessment record · Open the test kit
+- **added / prose** — `software.html#open-software-catalogue::p::41608cb39cee`. After: No assessment recorded is not a negative finding. It means OCC has not done that work yet. Each record shows its assessment route and any proposed test. Read ho
+- **added / prose** — `software.html#open-software-catalogue::p::159e00ac78f7`. After: OCC assessment: No requirement-level assessment is recorded yet. This is OCC work still to do, not a finding about this project. How the assessment programme wo
+- **added / prose** — `software.html#open-software-catalogue::p::159e00ac78f7`. After: OCC assessment: No requirement-level assessment is recorded yet. This is OCC work still to do, not a finding about this project. How the assessment programme wo
+- **added / prose** — `software.html#open-software-catalogue::p::159e00ac78f7`. After: OCC assessment: No requirement-level assessment is recorded yet. This is OCC work still to do, not a finding about this project. How the assessment programme wo
+- **added / prose** — `software.html#open-software-catalogue::p::159e00ac78f7`. After: OCC assessment: No requirement-level assessment is recorded yet. This is OCC work still to do, not a finding about this project. How the assessment programme wo
+- **added / prose** — `software.html#open-software-catalogue::p::159e00ac78f7`. After: OCC assessment: No requirement-level assessment is recorded yet. This is OCC work still to do, not a finding about this project. How the assessment programme wo
+- **added / prose** — `software.html#open-software-catalogue::p::159e00ac78f7`. After: OCC assessment: No requirement-level assessment is recorded yet. This is OCC work still to do, not a finding about this project. How the assessment programme wo
+- **added / prose** — `software.html#open-software-catalogue::p::159e00ac78f7`. After: OCC assessment: No requirement-level assessment is recorded yet. This is OCC work still to do, not a finding about this project. How the assessment programme wo
+- **added / prose** — `software.html#open-software-catalogue::p::159e00ac78f7`. After: OCC assessment: No requirement-level assessment is recorded yet. This is OCC work still to do, not a finding about this project. How the assessment programme wo
+- **added / prose** — `software.html#open-software-catalogue::p::159e00ac78f7`. After: OCC assessment: No requirement-level assessment is recorded yet. This is OCC work still to do, not a finding about this project. How the assessment programme wo
+- **added / prose** — `software.html#open-software-catalogue::p::159e00ac78f7`. After: OCC assessment: No requirement-level assessment is recorded yet. This is OCC work still to do, not a finding about this project. How the assessment programme wo
+- **added / prose** — `software.html#open-software-catalogue::p::159e00ac78f7`. After: OCC assessment: No requirement-level assessment is recorded yet. This is OCC work still to do, not a finding about this project. How the assessment programme wo
+- **added / prose** — `software.html#open-software-catalogue::p::159e00ac78f7`. After: OCC assessment: No requirement-level assessment is recorded yet. This is OCC work still to do, not a finding about this project. How the assessment programme wo
+- **added / prose** — `software.html#open-software-catalogue::p::159e00ac78f7`. After: OCC assessment: No requirement-level assessment is recorded yet. This is OCC work still to do, not a finding about this project. How the assessment programme wo
+- **added / prose** — `software.html#open-software-catalogue::p::159e00ac78f7`. After: OCC assessment: No requirement-level assessment is recorded yet. This is OCC work still to do, not a finding about this project. How the assessment programme wo
+- **added / prose** — `software.html#open-software-catalogue::p::159e00ac78f7`. After: OCC assessment: No requirement-level assessment is recorded yet. This is OCC work still to do, not a finding about this project. How the assessment programme wo
+- **added / prose** — `software.html#open-software-catalogue::p::159e00ac78f7`. After: OCC assessment: No requirement-level assessment is recorded yet. This is OCC work still to do, not a finding about this project. How the assessment programme wo
+- **added / prose** — `software.html#open-software-catalogue::p::159e00ac78f7`. After: OCC assessment: No requirement-level assessment is recorded yet. This is OCC work still to do, not a finding about this project. How the assessment programme wo
+- **added / prose** — `software.html#open-software-catalogue::p::159e00ac78f7`. After: OCC assessment: No requirement-level assessment is recorded yet. This is OCC work still to do, not a finding about this project. How the assessment programme wo
+- **added / prose** — `software.html#open-software-catalogue::p::159e00ac78f7`. After: OCC assessment: No requirement-level assessment is recorded yet. This is OCC work still to do, not a finding about this project. How the assessment programme wo
+- **added / prose** — `software.html#open-software-catalogue::p::159e00ac78f7`. After: OCC assessment: No requirement-level assessment is recorded yet. This is OCC work still to do, not a finding about this project. How the assessment programme wo
+- **added / prose** — `software.html#open-software-catalogue::p::159e00ac78f7`. After: OCC assessment: No requirement-level assessment is recorded yet. This is OCC work still to do, not a finding about this project. How the assessment programme wo
+- **added / prose** — `software.html#open-software-catalogue::p::159e00ac78f7`. After: OCC assessment: No requirement-level assessment is recorded yet. This is OCC work still to do, not a finding about this project. How the assessment programme wo
+- **added / prose** — `software.html#open-software-catalogue::p::159e00ac78f7`. After: OCC assessment: No requirement-level assessment is recorded yet. This is OCC work still to do, not a finding about this project. How the assessment programme wo
+- **added / prose** — `software.html#open-software-catalogue::p::159e00ac78f7`. After: OCC assessment: No requirement-level assessment is recorded yet. This is OCC work still to do, not a finding about this project. How the assessment programme wo
+- **added / prose** — `software.html#open-software-catalogue::p::159e00ac78f7`. After: OCC assessment: No requirement-level assessment is recorded yet. This is OCC work still to do, not a finding about this project. How the assessment programme wo
+- **added / prose** — `software.html#open-software-catalogue::p::159e00ac78f7`. After: OCC assessment: No requirement-level assessment is recorded yet. This is OCC work still to do, not a finding about this project. How the assessment programme wo
+- **added / prose** — `software.html#open-software-catalogue::p::159e00ac78f7`. After: OCC assessment: No requirement-level assessment is recorded yet. This is OCC work still to do, not a finding about this project. How the assessment programme wo
+- **added / prose** — `software.html#open-software-catalogue::p::159e00ac78f7`. After: OCC assessment: No requirement-level assessment is recorded yet. This is OCC work still to do, not a finding about this project. How the assessment programme wo
+- **added / prose** — `software.html#open-software-catalogue::p::159e00ac78f7`. After: OCC assessment: No requirement-level assessment is recorded yet. This is OCC work still to do, not a finding about this project. How the assessment programme wo
+- **added / prose** — `software.html#open-software-catalogue::p::159e00ac78f7`. After: OCC assessment: No requirement-level assessment is recorded yet. This is OCC work still to do, not a finding about this project. How the assessment programme wo
+- **added / prose** — `software.html#open-software-catalogue::p::159e00ac78f7`. After: OCC assessment: No requirement-level assessment is recorded yet. This is OCC work still to do, not a finding about this project. How the assessment programme wo
+- **added / prose** — `software.html#open-software-catalogue::p::159e00ac78f7`. After: OCC assessment: No requirement-level assessment is recorded yet. This is OCC work still to do, not a finding about this project. How the assessment programme wo
+- **added / prose** — `software.html#open-software-catalogue::p::159e00ac78f7`. After: OCC assessment: No requirement-level assessment is recorded yet. This is OCC work still to do, not a finding about this project. How the assessment programme wo
+- **added / prose** — `software.html#open-software-catalogue::p::159e00ac78f7`. After: OCC assessment: No requirement-level assessment is recorded yet. This is OCC work still to do, not a finding about this project. How the assessment programme wo
+- **added / prose** — `software.html#open-software-catalogue::p::159e00ac78f7`. After: OCC assessment: No requirement-level assessment is recorded yet. This is OCC work still to do, not a finding about this project. How the assessment programme wo
+- **added / prose** — `software.html#open-software-catalogue::p::159e00ac78f7`. After: OCC assessment: No requirement-level assessment is recorded yet. This is OCC work still to do, not a finding about this project. How the assessment programme wo
+- **added / prose** — `software.html#open-software-catalogue::p::159e00ac78f7`. After: OCC assessment: No requirement-level assessment is recorded yet. This is OCC work still to do, not a finding about this project. How the assessment programme wo
+- **added / prose** — `software.html#open-software-catalogue::p::159e00ac78f7`. After: OCC assessment: No requirement-level assessment is recorded yet. This is OCC work still to do, not a finding about this project. How the assessment programme wo
+- **added / prose** — `software.html#open-software-catalogue::p::159e00ac78f7`. After: OCC assessment: No requirement-level assessment is recorded yet. This is OCC work still to do, not a finding about this project. How the assessment programme wo
+- **added / prose** — `software.html#open-software-catalogue::p::159e00ac78f7`. After: OCC assessment: No requirement-level assessment is recorded yet. This is OCC work still to do, not a finding about this project. How the assessment programme wo
+- **added / prose** — `software.html#open-software-catalogue::p::159e00ac78f7`. After: OCC assessment: No requirement-level assessment is recorded yet. This is OCC work still to do, not a finding about this project. How the assessment programme wo
+- **added / prose** — `software.html#open-software-catalogue::p::159e00ac78f7`. After: OCC assessment: No requirement-level assessment is recorded yet. This is OCC work still to do, not a finding about this project. How the assessment programme wo
+- **added / prose** — `software.html#open-software-catalogue::p::159e00ac78f7`. After: OCC assessment: No requirement-level assessment is recorded yet. This is OCC work still to do, not a finding about this project. How the assessment programme wo
+- **added / prose** — `software.html#open-software-catalogue::p::159e00ac78f7`. After: OCC assessment: No requirement-level assessment is recorded yet. This is OCC work still to do, not a finding about this project. How the assessment programme wo
+- **added / prose** — `software.html#open-software-catalogue::p::159e00ac78f7`. After: OCC assessment: No requirement-level assessment is recorded yet. This is OCC work still to do, not a finding about this project. How the assessment programme wo
+- **added / prose** — `software.html#open-software-catalogue::p::159e00ac78f7`. After: OCC assessment: No requirement-level assessment is recorded yet. This is OCC work still to do, not a finding about this project. How the assessment programme wo
+- **added / prose** — `software.html#open-software-catalogue::p::159e00ac78f7`. After: OCC assessment: No requirement-level assessment is recorded yet. This is OCC work still to do, not a finding about this project. How the assessment programme wo
+- **added / prose** — `software.html#open-software-catalogue::p::159e00ac78f7`. After: OCC assessment: No requirement-level assessment is recorded yet. This is OCC work still to do, not a finding about this project. How the assessment programme wo
+- **added / prose** — `software.html#open-software-catalogue::p::159e00ac78f7`. After: OCC assessment: No requirement-level assessment is recorded yet. This is OCC work still to do, not a finding about this project. How the assessment programme wo
+- **added / prose** — `software.html#open-software-catalogue::p::159e00ac78f7`. After: OCC assessment: No requirement-level assessment is recorded yet. This is OCC work still to do, not a finding about this project. How the assessment programme wo
+- **added / prose** — `software.html#open-software-catalogue::p::159e00ac78f7`. After: OCC assessment: No requirement-level assessment is recorded yet. This is OCC work still to do, not a finding about this project. How the assessment programme wo
+- **added / prose** — `software.html#open-software-catalogue::p::159e00ac78f7`. After: OCC assessment: No requirement-level assessment is recorded yet. This is OCC work still to do, not a finding about this project. How the assessment programme wo
+- **added / prose** — `software.html#open-software-catalogue::p::159e00ac78f7`. After: OCC assessment: No requirement-level assessment is recorded yet. This is OCC work still to do, not a finding about this project. How the assessment programme wo
+- **added / prose** — `software.html#open-software-catalogue::p::159e00ac78f7`. After: OCC assessment: No requirement-level assessment is recorded yet. This is OCC work still to do, not a finding about this project. How the assessment programme wo
+- **added / prose** — `software.html#open-software-catalogue::p::159e00ac78f7`. After: OCC assessment: No requirement-level assessment is recorded yet. This is OCC work still to do, not a finding about this project. How the assessment programme wo
+- **added / prose** — `software.html#open-software-catalogue::p::159e00ac78f7`. After: OCC assessment: No requirement-level assessment is recorded yet. This is OCC work still to do, not a finding about this project. How the assessment programme wo
+- **added / prose** — `software.html#open-software-catalogue::p::159e00ac78f7`. After: OCC assessment: No requirement-level assessment is recorded yet. This is OCC work still to do, not a finding about this project. How the assessment programme wo
+- **added / prose** — `software.html#open-software-catalogue::p::159e00ac78f7`. After: OCC assessment: No requirement-level assessment is recorded yet. This is OCC work still to do, not a finding about this project. How the assessment programme wo
+- **added / prose** — `software.html#open-software-catalogue::p::159e00ac78f7`. After: OCC assessment: No requirement-level assessment is recorded yet. This is OCC work still to do, not a finding about this project. How the assessment programme wo
+- **added / prose** — `software.html#open-software-catalogue::p::159e00ac78f7`. After: OCC assessment: No requirement-level assessment is recorded yet. This is OCC work still to do, not a finding about this project. How the assessment programme wo
+- **added / prose** — `software.html#open-software-catalogue::p::159e00ac78f7`. After: OCC assessment: No requirement-level assessment is recorded yet. This is OCC work still to do, not a finding about this project. How the assessment programme wo
+- **added / prose** — `software.html#open-software-catalogue::p::159e00ac78f7`. After: OCC assessment: No requirement-level assessment is recorded yet. This is OCC work still to do, not a finding about this project. How the assessment programme wo
+- **added / prose** — `software.html#open-software-catalogue::p::159e00ac78f7`. After: OCC assessment: No requirement-level assessment is recorded yet. This is OCC work still to do, not a finding about this project. How the assessment programme wo
+- **added / prose** — `software.html#open-software-catalogue::p::159e00ac78f7`. After: OCC assessment: No requirement-level assessment is recorded yet. This is OCC work still to do, not a finding about this project. How the assessment programme wo
+- **added / prose** — `software.html#open-software-catalogue::p::159e00ac78f7`. After: OCC assessment: No requirement-level assessment is recorded yet. This is OCC work still to do, not a finding about this project. How the assessment programme wo
+- **added / prose** — `software.html#open-software-catalogue::p::159e00ac78f7`. After: OCC assessment: No requirement-level assessment is recorded yet. This is OCC work still to do, not a finding about this project. How the assessment programme wo
+- **added / prose** — `software.html#open-software-catalogue::p::159e00ac78f7`. After: OCC assessment: No requirement-level assessment is recorded yet. This is OCC work still to do, not a finding about this project. How the assessment programme wo
+- **added / prose** — `software.html#open-software-catalogue::p::159e00ac78f7`. After: OCC assessment: No requirement-level assessment is recorded yet. This is OCC work still to do, not a finding about this project. How the assessment programme wo
+- **added / prose** — `software.html#open-software-catalogue::p::159e00ac78f7`. After: OCC assessment: No requirement-level assessment is recorded yet. This is OCC work still to do, not a finding about this project. How the assessment programme wo
+- **added / prose** — `software.html#open-software-catalogue::p::159e00ac78f7`. After: OCC assessment: No requirement-level assessment is recorded yet. This is OCC work still to do, not a finding about this project. How the assessment programme wo
+- **added / prose** — `software.html#open-software-catalogue::p::159e00ac78f7`. After: OCC assessment: No requirement-level assessment is recorded yet. This is OCC work still to do, not a finding about this project. How the assessment programme wo
+- **added / prose** — `software.html#open-software-catalogue::p::159e00ac78f7`. After: OCC assessment: No requirement-level assessment is recorded yet. This is OCC work still to do, not a finding about this project. How the assessment programme wo
+- **added / prose** — `software.html#open-software-catalogue::p::159e00ac78f7`. After: OCC assessment: No requirement-level assessment is recorded yet. This is OCC work still to do, not a finding about this project. How the assessment programme wo
+- **added / prose** — `software.html#open-software-catalogue::p::159e00ac78f7`. After: OCC assessment: No requirement-level assessment is recorded yet. This is OCC work still to do, not a finding about this project. How the assessment programme wo
+- **added / prose** — `software.html#open-software-catalogue::p::159e00ac78f7`. After: OCC assessment: No requirement-level assessment is recorded yet. This is OCC work still to do, not a finding about this project. How the assessment programme wo
+- **added / prose** — `software.html#open-software-catalogue::p::159e00ac78f7`. After: OCC assessment: No requirement-level assessment is recorded yet. This is OCC work still to do, not a finding about this project. How the assessment programme wo
+- **added / prose** — `software.html#open-software-catalogue::p::104eff811bc3`. After: Assessment route: OCC requirements first · waiting on OCC requirements.
+- **added / prose** — `software.html#open-software-catalogue::p::104eff811bc3`. After: Assessment route: OCC requirements first · waiting on OCC requirements.
+- **added / prose** — `software.html#open-software-catalogue::p::104eff811bc3`. After: Assessment route: OCC requirements first · waiting on OCC requirements.
+- **added / prose** — `software.html#open-software-catalogue::p::104eff811bc3`. After: Assessment route: OCC requirements first · waiting on OCC requirements.
+- **added / prose** — `software.html#open-software-catalogue::p::104eff811bc3`. After: Assessment route: OCC requirements first · waiting on OCC requirements.
+- **added / prose** — `software.html#open-software-catalogue::p::964e21c7611e`. After: Assessment route: Component test · queued.
+- **added / prose** — `software.html#open-software-catalogue::p::964e21c7611e`. After: Assessment route: Component test · queued.
+- **added / prose** — `software.html#open-software-catalogue::p::964e21c7611e`. After: Assessment route: Component test · queued.
+- **added / prose** — `software.html#open-software-catalogue::p::964e21c7611e`. After: Assessment route: Component test · queued.
+- **added / prose** — `software.html#open-software-catalogue::p::964e21c7611e`. After: Assessment route: Component test · queued.
+- **added / prose** — `software.html#open-software-catalogue::p::964e21c7611e`. After: Assessment route: Component test · queued.
+- **added / prose** — `software.html#open-software-catalogue::p::964e21c7611e`. After: Assessment route: Component test · queued.
+- **added / prose** — `software.html#open-software-catalogue::p::964e21c7611e`. After: Assessment route: Component test · queued.
+- **added / prose** — `software.html#open-software-catalogue::p::964e21c7611e`. After: Assessment route: Component test · queued.
+- **added / prose** — `software.html#open-software-catalogue::p::964e21c7611e`. After: Assessment route: Component test · queued.
+- **added / prose** — `software.html#open-software-catalogue::p::964e21c7611e`. After: Assessment route: Component test · queued.
+- **added / prose** — `software.html#open-software-catalogue::p::964e21c7611e`. After: Assessment route: Component test · queued.
+- **added / prose** — `software.html#open-software-catalogue::p::964e21c7611e`. After: Assessment route: Component test · queued.
+- **added / prose** — `software.html#open-software-catalogue::p::964e21c7611e`. After: Assessment route: Component test · queued.
+- **added / prose** — `software.html#open-software-catalogue::p::964e21c7611e`. After: Assessment route: Component test · queued.
+- **added / prose** — `software.html#open-software-catalogue::p::964e21c7611e`. After: Assessment route: Component test · queued.
+- **added / prose** — `software.html#open-software-catalogue::p::964e21c7611e`. After: Assessment route: Component test · queued.
+- **added / prose** — `software.html#open-software-catalogue::p::964e21c7611e`. After: Assessment route: Component test · queued.
+- **added / prose** — `software.html#open-software-catalogue::p::964e21c7611e`. After: Assessment route: Component test · queued.
+- **added / prose** — `software.html#open-software-catalogue::p::964e21c7611e`. After: Assessment route: Component test · queued.
+- **added / prose** — `software.html#open-software-catalogue::p::964e21c7611e`. After: Assessment route: Component test · queued.
+- **added / prose** — `software.html#open-software-catalogue::p::964e21c7611e`. After: Assessment route: Component test · queued.
+- **added / prose** — `software.html#open-software-catalogue::p::964e21c7611e`. After: Assessment route: Component test · queued.
+- **added / prose** — `software.html#open-software-catalogue::p::964e21c7611e`. After: Assessment route: Component test · queued.
+- **added / prose** — `software.html#open-software-catalogue::p::964e21c7611e`. After: Assessment route: Component test · queued.
+- **added / prose** — `software.html#open-software-catalogue::p::964e21c7611e`. After: Assessment route: Component test · queued.
+- **added / prose** — `software.html#open-software-catalogue::p::964e21c7611e`. After: Assessment route: Component test · queued.
+- **added / prose** — `software.html#open-software-catalogue::p::964e21c7611e`. After: Assessment route: Component test · queued.
+- **added / prose** — `software.html#open-software-catalogue::p::964e21c7611e`. After: Assessment route: Component test · queued.
+- **added / prose** — `software.html#open-software-catalogue::p::964e21c7611e`. After: Assessment route: Component test · queued.
+- **added / prose** — `software.html#open-software-catalogue::p::964e21c7611e`. After: Assessment route: Component test · queued.
+- **added / prose** — `software.html#open-software-catalogue::p::964e21c7611e`. After: Assessment route: Component test · queued.
+- **added / prose** — `software.html#open-software-catalogue::p::964e21c7611e`. After: Assessment route: Component test · queued.
+- **added / prose** — `software.html#open-software-catalogue::p::964e21c7611e`. After: Assessment route: Component test · queued.
+- **added / prose** — `software.html#open-software-catalogue::p::58a2a4f72d98`. After: Assessment route: Requirement test · queued.
+- **added / prose** — `software.html#open-software-catalogue::p::58a2a4f72d98`. After: Assessment route: Requirement test · queued.
+- **added / prose** — `software.html#open-software-catalogue::p::58a2a4f72d98`. After: Assessment route: Requirement test · queued.
+- **added / prose** — `software.html#open-software-catalogue::p::58a2a4f72d98`. After: Assessment route: Requirement test · queued.
+- **added / prose** — `software.html#open-software-catalogue::p::58a2a4f72d98`. After: Assessment route: Requirement test · queued.
+- **added / prose** — `software.html#open-software-catalogue::p::58a2a4f72d98`. After: Assessment route: Requirement test · queued.
+- **added / prose** — `software.html#open-software-catalogue::p::58a2a4f72d98`. After: Assessment route: Requirement test · queued.
+- **added / prose** — `software.html#open-software-catalogue::p::58a2a4f72d98`. After: Assessment route: Requirement test · queued.
+- **added / prose** — `software.html#open-software-catalogue::p::58a2a4f72d98`. After: Assessment route: Requirement test · queued.
+- **added / prose** — `software.html#open-software-catalogue::p::58a2a4f72d98`. After: Assessment route: Requirement test · queued.
+- **added / prose** — `software.html#open-software-catalogue::p::58a2a4f72d98`. After: Assessment route: Requirement test · queued.
+- **added / prose** — `software.html#open-software-catalogue::p::58a2a4f72d98`. After: Assessment route: Requirement test · queued.
+- **added / prose** — `software.html#open-software-catalogue::p::58a2a4f72d98`. After: Assessment route: Requirement test · queued.
+- **added / prose** — `software.html#open-software-catalogue::p::58a2a4f72d98`. After: Assessment route: Requirement test · queued.
+- **added / prose** — `software.html#open-software-catalogue::p::58a2a4f72d98`. After: Assessment route: Requirement test · queued.
+- **added / prose** — `software.html#open-software-catalogue::p::58a2a4f72d98`. After: Assessment route: Requirement test · queued.
+- **added / prose** — `software.html#open-software-catalogue::p::58a2a4f72d98`. After: Assessment route: Requirement test · queued.
+- **added / prose** — `software.html#open-software-catalogue::p::58a2a4f72d98`. After: Assessment route: Requirement test · queued.
+- **added / prose** — `software.html#open-software-catalogue::p::58a2a4f72d98`. After: Assessment route: Requirement test · queued.
+- **added / prose** — `software.html#open-software-catalogue::p::58a2a4f72d98`. After: Assessment route: Requirement test · queued.
+- **added / prose** — `software.html#open-software-catalogue::p::58a2a4f72d98`. After: Assessment route: Requirement test · queued.
+- **added / prose** — `software.html#open-software-catalogue::p::58a2a4f72d98`. After: Assessment route: Requirement test · queued.
+- **added / prose** — `software.html#open-software-catalogue::p::58a2a4f72d98`. After: Assessment route: Requirement test · queued.
+- **added / prose** — `software.html#open-software-catalogue::p::58a2a4f72d98`. After: Assessment route: Requirement test · queued.
+- **added / prose** — `software.html#open-software-catalogue::p::58a2a4f72d98`. After: Assessment route: Requirement test · queued.
+- **added / prose** — `software.html#open-software-catalogue::p::58a2a4f72d98`. After: Assessment route: Requirement test · queued.
+- **added / prose** — `software.html#open-software-catalogue::p::58a2a4f72d98`. After: Assessment route: Requirement test · queued.
+- **added / prose** — `software.html#open-software-catalogue::p::58a2a4f72d98`. After: Assessment route: Requirement test · queued.
+- **added / prose** — `software.html#open-software-catalogue::p::58a2a4f72d98`. After: Assessment route: Requirement test · queued.
+- **added / prose** — `software.html#open-software-catalogue::p::58a2a4f72d98`. After: Assessment route: Requirement test · queued.
+- **added / prose** — `software.html#open-software-catalogue::p::58a2a4f72d98`. After: Assessment route: Requirement test · queued.
+- **added / prose** — `software.html#open-software-catalogue::p::58a2a4f72d98`. After: Assessment route: Requirement test · queued.
+- **added / prose** — `software.html#open-software-catalogue::p::560348fa75e8`. After: OCC assessment records:
+- **added / prose** — `software.html#open-software-catalogue::p::560348fa75e8`. After: OCC assessment records:
+- **added / prose** — `software.html#open-software-catalogue::p::560348fa75e8`. After: OCC assessment records:
+- **added / prose** — `software.html#open-software-catalogue::p::560348fa75e8`. After: OCC assessment records:
+- **added / prose** — `software.html#open-software-catalogue::p::560348fa75e8`. After: OCC assessment records:
+- **added / prose** — `software.html#open-software-catalogue::p::560348fa75e8`. After: OCC assessment records:
+- **added / prose** — `software.html#open-software-catalogue::li::60bdc26bc7d7`. After: OCC assessment record: OCC-LHR-R001 — not tested.
+- **added / prose** — `software.html#open-software-catalogue::li::60bdc26bc7d7`. After: OCC assessment record: OCC-LHR-R001 — not tested.
+- **added / prose** — `software.html#open-software-catalogue::p::1d19f0b302c1`. After: Assessment route: Requirement test · in the first wave.
+- **added / prose** — `software.html#open-software-catalogue::p::1d19f0b302c1`. After: Assessment route: Requirement test · in the first wave.
+- **added / prose** — `software.html#open-software-catalogue::p::1d19f0b302c1`. After: Assessment route: Requirement test · in the first wave.
+- **added / prose** — `software.html#open-software-catalogue::p::1d19f0b302c1`. After: Assessment route: Requirement test · in the first wave.
+- **added / prose** — `software.html#open-software-catalogue::p::1d19f0b302c1`. After: Assessment route: Requirement test · in the first wave.
+- **added / prose** — `software.html#open-software-catalogue::p::1d19f0b302c1`. After: Assessment route: Requirement test · in the first wave.
+- **added / prose** — `software.html#open-software-catalogue::li::0798804c8bb1`. After: OCC assessment record: OCC-EXCHANGE-R001 — not tested.
+- **added / prose** — `software.html#open-software-catalogue::p::755be82ab65b`. After: Assessment route: Document review · queued.
+- **added / prose** — `software.html#open-software-catalogue::p::755be82ab65b`. After: Assessment route: Document review · queued.
+- **added / prose** — `software.html#open-software-catalogue::p::755be82ab65b`. After: Assessment route: Document review · queued.
+- **added / prose** — `software.html#open-software-catalogue::p::755be82ab65b`. After: Assessment route: Document review · queued.
+- **added / prose** — `software.html#open-software-catalogue::p::755be82ab65b`. After: Assessment route: Document review · queued.
+- **added / prose** — `software.html#open-software-catalogue::li::7ed62179748b`. After: OCC assessment record: OCC-REGISTRY-R001 — not tested.
+- **added / prose** — `software.html#open-software-catalogue::li::06eacbe3fe94`. After: OCC assessment record: OCC-TERMINOLOGY-R002 — not tested.
+- **added / prose** — `software.html#open-software-catalogue::li::00b19feae844`. After: OCC assessment record: OCC-GOVSTACK-INFORMATION-MEDIATOR-R001 — not tested.
+- **added / prose** — `assurance.html#assessment-programme::h2::895b34945b49`. After: Software assessment programme
+- **added / prose** — `assurance.html#assessment-programme::p::b0e99ab65933`. After: Not yet assessed is a statement about OCC’s work, not a result for the project.
+- **added / prose** — `assurance.html#assessment-programme::p::4b308a05350a`. After: Assessment status describes OCC’s work, not the quality of a project. No record has an accepted OCC assessment result yet. A missing assessment is work OCC has
+- **added / prose** — `assurance.html#assessment-programme::p::12810d5cd807`. After: The programme tests one named requirement at a time. It does not produce a single “OCC conformant” label. A result applies only to the recorded software version
+- **added / prose** — `assurance.html#assessment-programme::p::c61afbce8212`. After: First wave: CaboLabs EHRServer · EHRbase · HAPI FHIR · OpenCR · Snowstorm · X-Road. 6 proposed assessment records exist; all are not tested. The first executabl
+- **added / prose** — `assurance.html#assessment-programme::p::0803aa057211`. After: Queue: 6 in the first wave, 71 queued and 5 waiting on an OCC requirement. Queue order is not a quality ranking.
+- **added / table** — `assurance.html#assessment-programme::table-1`. After: Assessment routes for 82 software records, checked 2026-12-21
+- **added / linked-resource** — `data/assessment-triage.json`.
+- **added / linked-resource** — `demo/lhr-assessment/evidence/ehrbase-run.json`.
+- **added / linked-resource** — `docs/assurance/assessment-programme.md`.
+- **added / linked-resource** — `docs/assurance/occ-lhr-r001-test-kit.md`.
+- **modified / linked-resource** — `api/search-index.json`.
+- **modified / linked-resource** — `api/summary.json`.
+- **modified / linked-resource** — `data/assessments.json`.
+- **modified / linked-resource** — `data/catalogue.json`.
+- **modified / linked-resource** — `data/software.json`.
+- **modified / linked-resource** — `pagefind/pagefind-entry.json`.
+- **added / public-json-hash** — `data/assessment-triage.json`.
+- **modified / public-json-hash** — `api/gaps.json`.
+- **modified / public-json-hash** — `api/governance.json`.
+- **modified / public-json-hash** — `api/journeys.json`.
+- **modified / public-json-hash** — `api/knowledge.json`.
+- **modified / public-json-hash** — `api/organizations.json`.
+- **modified / public-json-hash** — `api/related.json`.
+- **modified / public-json-hash** — `api/requirements.json`.
+- **modified / public-json-hash** — `api/research-programme.json`.
+- **modified / public-json-hash** — `api/research.json`.
+- **modified / public-json-hash** — `api/search-index.json`.
+- **modified / public-json-hash** — `api/software.json`.
+- **modified / public-json-hash** — `api/summary.json`.
+- **modified / public-json-hash** — `api/technologies.json`.
+- **modified / public-json-hash** — `api/tools.json`.
+- **modified / public-json-hash** — `api/transitions.json`.
+- **modified / public-json-hash** — `api/who-dpi-h.json`.
+- **modified / public-json-hash** — `data/assessments.json`.
+- **modified / public-json-hash** — `data/catalogue.json`.
+- **modified / public-json-hash** — `data/software.json`.
+- **modified / contract** — `api/tools.json`.
+- **modified / search-contract** — `search-index-metadata`. Before: {'counts': {'assessments': 5, 'blocks': 30, 'gaps': 33, 'governance': 62, 'governance-questions': 13, 'journeys': 16, 'migration-questions': 12, 'organizations' After: {'schema_version': '1.0', 'snapshot': '2026-12-21', 'counts': {'assessments': 6, 'blocks': 30, 'journeys': 16, 'research': 14, 'requirements': 67, 'gaps': 33, '
+- **added / page-link** — `assurance.html::a-requirement-should-lead-to-a-test::1: LHR -> glossary.html#lhr`. After: glossary.html#lhr
+- **added / page-link** — `assurance.html::assessment-programme::1: Assessment programme -> docs/assurance/assessment-programme.md`. After: docs/assurance/assessment-programme.md
+- **added / page-link** — `assurance.html::assessment-programme::1: Assessment triage data (JSON) -> data/assessment-triage.json`. After: data/assessment-triage.json
+- **added / page-link** — `assurance.html::assessment-programme::1: CaboLabs EHRServer -> software.html#cabolabs-ehrserver`. After: software.html#cabolabs-ehrserver
+- **added / page-link** — `assurance.html::assessment-programme::1: EHRbase -> software.html#ehrbase`. After: software.html#ehrbase
+- **added / page-link** — `assurance.html::assessment-programme::1: HAPI FHIR -> software.html#hapi-fhir`. After: software.html#hapi-fhir
+- **added / page-link** — `assurance.html::assessment-programme::1: OCC-LHR-R001 longitudinal-record test kit -> docs/assurance/occ-lhr-r001-test-kit.md`. After: docs/assurance/occ-lhr-r001-test-kit.md
+- **added / page-link** — `assurance.html::assessment-programme::1: OpenCR -> software.html#opencr`. After: software.html#opencr
+- **added / page-link** — `assurance.html::assessment-programme::1: Read the assessment programme and triage method -> docs/assurance/assessment-programme.md`. After: docs/assurance/assessment-programme.md
+- **added / page-link** — `assurance.html::assessment-programme::1: Snowstorm -> software.html#snowstorm`. After: software.html#snowstorm
+- **added / page-link** — `assurance.html::assessment-programme::1: X-Road -> software.html#x-road`. After: software.html#x-road
+- **added / page-link** — `assurance.html::assessment-programme::1: read the automated run -> demo/lhr-assessment/evidence/ehrbase-run.json`. After: demo/lhr-assessment/evidence/ehrbase-run.json
+- **added / page-link** — `assurance.html::assessment-starter-pack::1: Open the test kit -> docs/assurance/occ-lhr-r001-test-kit.md`. After: docs/assurance/occ-lhr-r001-test-kit.md
+- **added / page-link** — `assurance.html::assessment-starter-pack::1: Read the first local automated LHR run -> demo/lhr-assessment/evidence/ehrbase-run.json`. After: demo/lhr-assessment/evidence/ehrbase-run.json
+- **added / page-link** — `assurance.html::assessment-starter-pack::2: OCC-LHR-R001 -> requirements.html#OCC-LHR-R001`. After: requirements.html#OCC-LHR-R001
+- **added / page-link** — `assurance.html::assessment-starter-pack::2: Open the test kit -> docs/assurance/occ-lhr-r001-test-kit.md`. After: docs/assurance/occ-lhr-r001-test-kit.md
+- **added / page-link** — `assurance.html::assessment-starter-pack::2: openEHR Reference Model -> https://specifications.openehr.org/releases/RM/latest/`. After: https://specifications.openehr.org/releases/RM/latest/
+- **added / page-link** — `assurance.html::assessment-starter-pack::6: Assessment record -> data/assessments.json`. After: data/assessments.json
+- **added / page-link** — `software.html::how-records-are-classified::1: read the assessment programme -> docs/assurance/assessment-programme.md`. After: docs/assurance/assessment-programme.md
+- **added / page-link** — `software.html::open-software-catalogue::10: Component test -> assurance.html#assessment-programme`. After: assurance.html#assessment-programme
+- **added / page-link** — `software.html::open-software-catalogue::10: How the assessment programme works -> assurance.html#assessment-programme`. After: assurance.html#assessment-programme
+- **added / page-link** — `software.html::open-software-catalogue::10: Requirement test -> assurance.html#assessment-programme`. After: assurance.html#assessment-programme
+- **added / page-link** — `software.html::open-software-catalogue::11: Component test -> assurance.html#assessment-programme`. After: assurance.html#assessment-programme
+- **added / page-link** — `software.html::open-software-catalogue::11: How the assessment programme works -> assurance.html#assessment-programme`. After: assurance.html#assessment-programme
+- **added / page-link** — `software.html::open-software-catalogue::11: Requirement test -> assurance.html#assessment-programme`. After: assurance.html#assessment-programme
+- **added / page-link** — `software.html::open-software-catalogue::12: Component test -> assurance.html#assessment-programme`. After: assurance.html#assessment-programme
+- **added / page-link** — `software.html::open-software-catalogue::12: How the assessment programme works -> assurance.html#assessment-programme`. After: assurance.html#assessment-programme
+- **added / page-link** — `software.html::open-software-catalogue::12: Requirement test -> assurance.html#assessment-programme`. After: assurance.html#assessment-programme
+- **added / page-link** — `software.html::open-software-catalogue::13: Component test -> assurance.html#assessment-programme`. After: assurance.html#assessment-programme
+- **added / page-link** — `software.html::open-software-catalogue::13: How the assessment programme works -> assurance.html#assessment-programme`. After: assurance.html#assessment-programme
+- **added / page-link** — `software.html::open-software-catalogue::13: Requirement test -> assurance.html#assessment-programme`. After: assurance.html#assessment-programme
+- **added / page-link** — `software.html::open-software-catalogue::14: Component test -> assurance.html#assessment-programme`. After: assurance.html#assessment-programme
+- **added / page-link** — `software.html::open-software-catalogue::14: How the assessment programme works -> assurance.html#assessment-programme`. After: assurance.html#assessment-programme
+- **added / page-link** — `software.html::open-software-catalogue::14: Requirement test -> assurance.html#assessment-programme`. After: assurance.html#assessment-programme
+- **added / page-link** — `software.html::open-software-catalogue::15: Component test -> assurance.html#assessment-programme`. After: assurance.html#assessment-programme
+- **added / page-link** — `software.html::open-software-catalogue::15: How the assessment programme works -> assurance.html#assessment-programme`. After: assurance.html#assessment-programme
+- **added / page-link** — `software.html::open-software-catalogue::15: Requirement test -> assurance.html#assessment-programme`. After: assurance.html#assessment-programme
+- **added / page-link** — `software.html::open-software-catalogue::16: Component test -> assurance.html#assessment-programme`. After: assurance.html#assessment-programme
+- **added / page-link** — `software.html::open-software-catalogue::16: How the assessment programme works -> assurance.html#assessment-programme`. After: assurance.html#assessment-programme
+- **added / page-link** — `software.html::open-software-catalogue::16: Requirement test -> assurance.html#assessment-programme`. After: assurance.html#assessment-programme
+- **added / page-link** — `software.html::open-software-catalogue::17: Component test -> assurance.html#assessment-programme`. After: assurance.html#assessment-programme
+- **added / page-link** — `software.html::open-software-catalogue::17: How the assessment programme works -> assurance.html#assessment-programme`. After: assurance.html#assessment-programme
+- **added / page-link** — `software.html::open-software-catalogue::17: Requirement test -> assurance.html#assessment-programme`. After: assurance.html#assessment-programme
+- **added / page-link** — `software.html::open-software-catalogue::18: Component test -> assurance.html#assessment-programme`. After: assurance.html#assessment-programme
+- **added / page-link** — `software.html::open-software-catalogue::18: How the assessment programme works -> assurance.html#assessment-programme`. After: assurance.html#assessment-programme
+- **added / page-link** — `software.html::open-software-catalogue::18: Requirement test -> assurance.html#assessment-programme`. After: assurance.html#assessment-programme
+- **added / page-link** — `software.html::open-software-catalogue::19: Component test -> assurance.html#assessment-programme`. After: assurance.html#assessment-programme
+- **added / page-link** — `software.html::open-software-catalogue::19: How the assessment programme works -> assurance.html#assessment-programme`. After: assurance.html#assessment-programme
+- **added / page-link** — `software.html::open-software-catalogue::19: Requirement test -> assurance.html#assessment-programme`. After: assurance.html#assessment-programme
+- **added / page-link** — `software.html::open-software-catalogue::1: Component test -> assurance.html#assessment-programme`. After: assurance.html#assessment-programme
+- **added / page-link** — `software.html::open-software-catalogue::1: Document review -> assurance.html#assessment-programme`. After: assurance.html#assessment-programme
+- **added / page-link** — `software.html::open-software-catalogue::1: How the assessment programme works -> assurance.html#assessment-programme`. After: assurance.html#assessment-programme
+- **added / page-link** — `software.html::open-software-catalogue::1: OCC assessment record -> assurance.html#assessment-starter-cabolabs-ehrserver-lhr`. After: assurance.html#assessment-starter-cabolabs-ehrserver-lhr
+- **added / page-link** — `software.html::open-software-catalogue::1: OCC assessment record -> assurance.html#assessment-starter-ehrbase-lhr`. After: assurance.html#assessment-starter-ehrbase-lhr
+- **added / page-link** — `software.html::open-software-catalogue::1: OCC assessment record -> assurance.html#assessment-starter-hapi-fhir-exchange`. After: assurance.html#assessment-starter-hapi-fhir-exchange
+- **added / page-link** — `software.html::open-software-catalogue::1: OCC assessment record -> assurance.html#assessment-starter-opencr-registry`. After: assurance.html#assessment-starter-opencr-registry
+- **added / page-link** — `software.html::open-software-catalogue::1: OCC assessment record -> assurance.html#assessment-starter-snowstorm-terminology`. After: assurance.html#assessment-starter-snowstorm-terminology
+- **added / page-link** — `software.html::open-software-catalogue::1: OCC assessment record -> assurance.html#assessment-starter-x-road-mediator`. After: assurance.html#assessment-starter-x-road-mediator
+- **added / page-link** — `software.html::open-software-catalogue::1: OCC requirements first -> assurance.html#assessment-programme`. After: assurance.html#assessment-programme
+- **added / page-link** — `software.html::open-software-catalogue::1: OCC-EXCHANGE-R001 -> requirements.html#OCC-EXCHANGE-R001`. After: requirements.html#OCC-EXCHANGE-R001
+- **added / page-link** — `software.html::open-software-catalogue::1: OCC-GOVSTACK-INFORMATION-MEDIATOR-R001 -> requirements.html#OCC-GOVSTACK-INFORMATION-MEDIATOR-R001`. After: requirements.html#OCC-GOVSTACK-INFORMATION-MEDIATOR-R001
+- **added / page-link** — `software.html::open-software-catalogue::1: OCC-LHR-R001 -> requirements.html#OCC-LHR-R001`. After: requirements.html#OCC-LHR-R001
+- **added / page-link** — `software.html::open-software-catalogue::1: OCC-REGISTRY-R001 -> requirements.html#OCC-REGISTRY-R001`. After: requirements.html#OCC-REGISTRY-R001
+- **added / page-link** — `software.html::open-software-catalogue::1: OCC-TERMINOLOGY-R002 -> requirements.html#OCC-TERMINOLOGY-R002`. After: requirements.html#OCC-TERMINOLOGY-R002
+- **added / page-link** — `software.html::open-software-catalogue::1: Read how OCC routes every record into assessment -> assurance.html#assessment-programme`. After: assurance.html#assessment-programme
+- **added / page-link** — `software.html::open-software-catalogue::1: Requirement test -> assurance.html#assessment-programme`. After: assurance.html#assessment-programme
+- **added / page-link** — `software.html::open-software-catalogue::20: Component test -> assurance.html#assessment-programme`. After: assurance.html#assessment-programme
+- **added / page-link** — `software.html::open-software-catalogue::20: How the assessment programme works -> assurance.html#assessment-programme`. After: assurance.html#assessment-programme
+- **added / page-link** — `software.html::open-software-catalogue::20: Requirement test -> assurance.html#assessment-programme`. After: assurance.html#assessment-programme
+- **added / page-link** — `software.html::open-software-catalogue::21: Component test -> assurance.html#assessment-programme`. After: assurance.html#assessment-programme
+- **added / page-link** — `software.html::open-software-catalogue::21: How the assessment programme works -> assurance.html#assessment-programme`. After: assurance.html#assessment-programme
+- **added / page-link** — `software.html::open-software-catalogue::21: Requirement test -> assurance.html#assessment-programme`. After: assurance.html#assessment-programme
+- **added / page-link** — `software.html::open-software-catalogue::22: Component test -> assurance.html#assessment-programme`. After: assurance.html#assessment-programme
+- **added / page-link** — `software.html::open-software-catalogue::22: How the assessment programme works -> assurance.html#assessment-programme`. After: assurance.html#assessment-programme
+- **added / page-link** — `software.html::open-software-catalogue::22: Requirement test -> assurance.html#assessment-programme`. After: assurance.html#assessment-programme
+- **added / page-link** — `software.html::open-software-catalogue::23: Component test -> assurance.html#assessment-programme`. After: assurance.html#assessment-programme
+- **added / page-link** — `software.html::open-software-catalogue::23: How the assessment programme works -> assurance.html#assessment-programme`. After: assurance.html#assessment-programme
+- **added / page-link** — `software.html::open-software-catalogue::23: Requirement test -> assurance.html#assessment-programme`. After: assurance.html#assessment-programme
+- **added / page-link** — `software.html::open-software-catalogue::24: Component test -> assurance.html#assessment-programme`. After: assurance.html#assessment-programme
+- **added / page-link** — `software.html::open-software-catalogue::24: How the assessment programme works -> assurance.html#assessment-programme`. After: assurance.html#assessment-programme
+- **added / page-link** — `software.html::open-software-catalogue::24: Requirement test -> assurance.html#assessment-programme`. After: assurance.html#assessment-programme
+- **added / page-link** — `software.html::open-software-catalogue::25: Component test -> assurance.html#assessment-programme`. After: assurance.html#assessment-programme
+- **added / page-link** — `software.html::open-software-catalogue::25: How the assessment programme works -> assurance.html#assessment-programme`. After: assurance.html#assessment-programme
+- **added / page-link** — `software.html::open-software-catalogue::25: Requirement test -> assurance.html#assessment-programme`. After: assurance.html#assessment-programme
+- **added / page-link** — `software.html::open-software-catalogue::26: Component test -> assurance.html#assessment-programme`. After: assurance.html#assessment-programme
+- **added / page-link** — `software.html::open-software-catalogue::26: How the assessment programme works -> assurance.html#assessment-programme`. After: assurance.html#assessment-programme
+- **added / page-link** — `software.html::open-software-catalogue::26: Requirement test -> assurance.html#assessment-programme`. After: assurance.html#assessment-programme
+- **added / page-link** — `software.html::open-software-catalogue::27: Component test -> assurance.html#assessment-programme`. After: assurance.html#assessment-programme
+- **added / page-link** — `software.html::open-software-catalogue::27: How the assessment programme works -> assurance.html#assessment-programme`. After: assurance.html#assessment-programme
+- **added / page-link** — `software.html::open-software-catalogue::27: Requirement test -> assurance.html#assessment-programme`. After: assurance.html#assessment-programme
+- **added / page-link** — `software.html::open-software-catalogue::28: Component test -> assurance.html#assessment-programme`. After: assurance.html#assessment-programme
+- **added / page-link** — `software.html::open-software-catalogue::28: How the assessment programme works -> assurance.html#assessment-programme`. After: assurance.html#assessment-programme
+- **added / page-link** — `software.html::open-software-catalogue::28: Requirement test -> assurance.html#assessment-programme`. After: assurance.html#assessment-programme
+- **added / page-link** — `software.html::open-software-catalogue::29: Component test -> assurance.html#assessment-programme`. After: assurance.html#assessment-programme
+- **added / page-link** — `software.html::open-software-catalogue::29: How the assessment programme works -> assurance.html#assessment-programme`. After: assurance.html#assessment-programme
+- **added / page-link** — `software.html::open-software-catalogue::29: Requirement test -> assurance.html#assessment-programme`. After: assurance.html#assessment-programme
+- **added / page-link** — `software.html::open-software-catalogue::2: Component test -> assurance.html#assessment-programme`. After: assurance.html#assessment-programme
+- **added / page-link** — `software.html::open-software-catalogue::2: Document review -> assurance.html#assessment-programme`. After: assurance.html#assessment-programme
+- **added / page-link** — `software.html::open-software-catalogue::2: How the assessment programme works -> assurance.html#assessment-programme`. After: assurance.html#assessment-programme
+- **added / page-link** — `software.html::open-software-catalogue::2: OCC requirements first -> assurance.html#assessment-programme`. After: assurance.html#assessment-programme
+- **added / page-link** — `software.html::open-software-catalogue::2: OCC-LHR-R001 -> requirements.html#OCC-LHR-R001`. After: requirements.html#OCC-LHR-R001
+- **added / page-link** — `software.html::open-software-catalogue::2: Requirement test -> assurance.html#assessment-programme`. After: assurance.html#assessment-programme
+- **added / page-link** — `software.html::open-software-catalogue::30: Component test -> assurance.html#assessment-programme`. After: assurance.html#assessment-programme
+- **added / page-link** — `software.html::open-software-catalogue::30: How the assessment programme works -> assurance.html#assessment-programme`. After: assurance.html#assessment-programme
+- **added / page-link** — `software.html::open-software-catalogue::30: Requirement test -> assurance.html#assessment-programme`. After: assurance.html#assessment-programme
+- **added / page-link** — `software.html::open-software-catalogue::31: Component test -> assurance.html#assessment-programme`. After: assurance.html#assessment-programme
+- **added / page-link** — `software.html::open-software-catalogue::31: How the assessment programme works -> assurance.html#assessment-programme`. After: assurance.html#assessment-programme
+- **added / page-link** — `software.html::open-software-catalogue::31: Requirement test -> assurance.html#assessment-programme`. After: assurance.html#assessment-programme
+- **added / page-link** — `software.html::open-software-catalogue::32: Component test -> assurance.html#assessment-programme`. After: assurance.html#assessment-programme
+- **added / page-link** — `software.html::open-software-catalogue::32: How the assessment programme works -> assurance.html#assessment-programme`. After: assurance.html#assessment-programme
+- **added / page-link** — `software.html::open-software-catalogue::32: Requirement test -> assurance.html#assessment-programme`. After: assurance.html#assessment-programme
+- **added / page-link** — `software.html::open-software-catalogue::33: Component test -> assurance.html#assessment-programme`. After: assurance.html#assessment-programme
+- **added / page-link** — `software.html::open-software-catalogue::33: How the assessment programme works -> assurance.html#assessment-programme`. After: assurance.html#assessment-programme
+- **added / page-link** — `software.html::open-software-catalogue::33: Requirement test -> assurance.html#assessment-programme`. After: assurance.html#assessment-programme
+- **added / page-link** — `software.html::open-software-catalogue::34: Component test -> assurance.html#assessment-programme`. After: assurance.html#assessment-programme
+- **added / page-link** — `software.html::open-software-catalogue::34: How the assessment programme works -> assurance.html#assessment-programme`. After: assurance.html#assessment-programme
+- **added / page-link** — `software.html::open-software-catalogue::34: Requirement test -> assurance.html#assessment-programme`. After: assurance.html#assessment-programme
+- **added / page-link** — `software.html::open-software-catalogue::35: How the assessment programme works -> assurance.html#assessment-programme`. After: assurance.html#assessment-programme
+- **added / page-link** — `software.html::open-software-catalogue::35: Requirement test -> assurance.html#assessment-programme`. After: assurance.html#assessment-programme
+- **added / page-link** — `software.html::open-software-catalogue::36: How the assessment programme works -> assurance.html#assessment-programme`. After: assurance.html#assessment-programme
+- **added / page-link** — `software.html::open-software-catalogue::36: Requirement test -> assurance.html#assessment-programme`. After: assurance.html#assessment-programme
+- **added / page-link** — `software.html::open-software-catalogue::37: How the assessment programme works -> assurance.html#assessment-programme`. After: assurance.html#assessment-programme
+- **added / page-link** — `software.html::open-software-catalogue::37: Requirement test -> assurance.html#assessment-programme`. After: assurance.html#assessment-programme
+- **added / page-link** — `software.html::open-software-catalogue::38: How the assessment programme works -> assurance.html#assessment-programme`. After: assurance.html#assessment-programme
+- **added / page-link** — `software.html::open-software-catalogue::38: Requirement test -> assurance.html#assessment-programme`. After: assurance.html#assessment-programme
+- **added / page-link** — `software.html::open-software-catalogue::39: How the assessment programme works -> assurance.html#assessment-programme`. After: assurance.html#assessment-programme
+- **added / page-link** — `software.html::open-software-catalogue::3: Component test -> assurance.html#assessment-programme`. After: assurance.html#assessment-programme
+- **added / page-link** — `software.html::open-software-catalogue::3: Document review -> assurance.html#assessment-programme`. After: assurance.html#assessment-programme
+- **added / page-link** — `software.html::open-software-catalogue::3: How the assessment programme works -> assurance.html#assessment-programme`. After: assurance.html#assessment-programme
+- **added / page-link** — `software.html::open-software-catalogue::3: OCC requirements first -> assurance.html#assessment-programme`. After: assurance.html#assessment-programme
+- **added / page-link** — `software.html::open-software-catalogue::3: Requirement test -> assurance.html#assessment-programme`. After: assurance.html#assessment-programme
+- **added / page-link** — `software.html::open-software-catalogue::40: How the assessment programme works -> assurance.html#assessment-programme`. After: assurance.html#assessment-programme
+- **added / page-link** — `software.html::open-software-catalogue::41: How the assessment programme works -> assurance.html#assessment-programme`. After: assurance.html#assessment-programme
+- **added / page-link** — `software.html::open-software-catalogue::42: How the assessment programme works -> assurance.html#assessment-programme`. After: assurance.html#assessment-programme
+- **added / page-link** — `software.html::open-software-catalogue::43: How the assessment programme works -> assurance.html#assessment-programme`. After: assurance.html#assessment-programme
+- **added / page-link** — `software.html::open-software-catalogue::44: How the assessment programme works -> assurance.html#assessment-programme`. After: assurance.html#assessment-programme
+- **added / page-link** — `software.html::open-software-catalogue::45: How the assessment programme works -> assurance.html#assessment-programme`. After: assurance.html#assessment-programme
+- **added / page-link** — `software.html::open-software-catalogue::46: How the assessment programme works -> assurance.html#assessment-programme`. After: assurance.html#assessment-programme
+- **added / page-link** — `software.html::open-software-catalogue::47: How the assessment programme works -> assurance.html#assessment-programme`. After: assurance.html#assessment-programme
+- **added / page-link** — `software.html::open-software-catalogue::48: How the assessment programme works -> assurance.html#assessment-programme`. After: assurance.html#assessment-programme
+- **added / page-link** — `software.html::open-software-catalogue::49: How the assessment programme works -> assurance.html#assessment-programme`. After: assurance.html#assessment-programme
+- **added / page-link** — `software.html::open-software-catalogue::4: Component test -> assurance.html#assessment-programme`. After: assurance.html#assessment-programme
+- **added / page-link** — `software.html::open-software-catalogue::4: Document review -> assurance.html#assessment-programme`. After: assurance.html#assessment-programme
+- **added / page-link** — `software.html::open-software-catalogue::4: How the assessment programme works -> assurance.html#assessment-programme`. After: assurance.html#assessment-programme
+- **added / page-link** — `software.html::open-software-catalogue::4: OCC requirements first -> assurance.html#assessment-programme`. After: assurance.html#assessment-programme
+- **added / page-link** — `software.html::open-software-catalogue::4: Requirement test -> assurance.html#assessment-programme`. After: assurance.html#assessment-programme
+- **added / page-link** — `software.html::open-software-catalogue::50: How the assessment programme works -> assurance.html#assessment-programme`. After: assurance.html#assessment-programme
+- **added / page-link** — `software.html::open-software-catalogue::51: How the assessment programme works -> assurance.html#assessment-programme`. After: assurance.html#assessment-programme
+- **added / page-link** — `software.html::open-software-catalogue::52: How the assessment programme works -> assurance.html#assessment-programme`. After: assurance.html#assessment-programme
+- **added / page-link** — `software.html::open-software-catalogue::53: How the assessment programme works -> assurance.html#assessment-programme`. After: assurance.html#assessment-programme
+- **added / page-link** — `software.html::open-software-catalogue::54: How the assessment programme works -> assurance.html#assessment-programme`. After: assurance.html#assessment-programme
+- **added / page-link** — `software.html::open-software-catalogue::55: How the assessment programme works -> assurance.html#assessment-programme`. After: assurance.html#assessment-programme
+- **added / page-link** — `software.html::open-software-catalogue::56: How the assessment programme works -> assurance.html#assessment-programme`. After: assurance.html#assessment-programme
+- **added / page-link** — `software.html::open-software-catalogue::57: How the assessment programme works -> assurance.html#assessment-programme`. After: assurance.html#assessment-programme
+- **added / page-link** — `software.html::open-software-catalogue::58: How the assessment programme works -> assurance.html#assessment-programme`. After: assurance.html#assessment-programme
+- **added / page-link** — `software.html::open-software-catalogue::59: How the assessment programme works -> assurance.html#assessment-programme`. After: assurance.html#assessment-programme
+- **added / page-link** — `software.html::open-software-catalogue::5: Component test -> assurance.html#assessment-programme`. After: assurance.html#assessment-programme
+- **added / page-link** — `software.html::open-software-catalogue::5: Document review -> assurance.html#assessment-programme`. After: assurance.html#assessment-programme
+- **added / page-link** — `software.html::open-software-catalogue::5: How the assessment programme works -> assurance.html#assessment-programme`. After: assurance.html#assessment-programme
+- **added / page-link** — `software.html::open-software-catalogue::5: OCC requirements first -> assurance.html#assessment-programme`. After: assurance.html#assessment-programme
+- **added / page-link** — `software.html::open-software-catalogue::5: Requirement test -> assurance.html#assessment-programme`. After: assurance.html#assessment-programme
+- **added / page-link** — `software.html::open-software-catalogue::60: How the assessment programme works -> assurance.html#assessment-programme`. After: assurance.html#assessment-programme
+- **added / page-link** — `software.html::open-software-catalogue::61: How the assessment programme works -> assurance.html#assessment-programme`. After: assurance.html#assessment-programme
+- **added / page-link** — `software.html::open-software-catalogue::62: How the assessment programme works -> assurance.html#assessment-programme`. After: assurance.html#assessment-programme
+- **added / page-link** — `software.html::open-software-catalogue::63: How the assessment programme works -> assurance.html#assessment-programme`. After: assurance.html#assessment-programme
+- **added / page-link** — `software.html::open-software-catalogue::64: How the assessment programme works -> assurance.html#assessment-programme`. After: assurance.html#assessment-programme
+- **added / page-link** — `software.html::open-software-catalogue::65: How the assessment programme works -> assurance.html#assessment-programme`. After: assurance.html#assessment-programme
+- **added / page-link** — `software.html::open-software-catalogue::66: How the assessment programme works -> assurance.html#assessment-programme`. After: assurance.html#assessment-programme
+- **added / page-link** — `software.html::open-software-catalogue::67: How the assessment programme works -> assurance.html#assessment-programme`. After: assurance.html#assessment-programme
+- **added / page-link** — `software.html::open-software-catalogue::68: How the assessment programme works -> assurance.html#assessment-programme`. After: assurance.html#assessment-programme
+- **added / page-link** — `software.html::open-software-catalogue::69: How the assessment programme works -> assurance.html#assessment-programme`. After: assurance.html#assessment-programme
+- **added / page-link** — `software.html::open-software-catalogue::6: Component test -> assurance.html#assessment-programme`. After: assurance.html#assessment-programme
+- **added / page-link** — `software.html::open-software-catalogue::6: How the assessment programme works -> assurance.html#assessment-programme`. After: assurance.html#assessment-programme
+- **added / page-link** — `software.html::open-software-catalogue::6: Requirement test -> assurance.html#assessment-programme`. After: assurance.html#assessment-programme
+- **added / page-link** — `software.html::open-software-catalogue::70: How the assessment programme works -> assurance.html#assessment-programme`. After: assurance.html#assessment-programme
+- **added / page-link** — `software.html::open-software-catalogue::71: How the assessment programme works -> assurance.html#assessment-programme`. After: assurance.html#assessment-programme
+- **added / page-link** — `software.html::open-software-catalogue::72: How the assessment programme works -> assurance.html#assessment-programme`. After: assurance.html#assessment-programme
+- **added / page-link** — `software.html::open-software-catalogue::73: How the assessment programme works -> assurance.html#assessment-programme`. After: assurance.html#assessment-programme
+- **added / page-link** — `software.html::open-software-catalogue::74: How the assessment programme works -> assurance.html#assessment-programme`. After: assurance.html#assessment-programme
+- **added / page-link** — `software.html::open-software-catalogue::75: How the assessment programme works -> assurance.html#assessment-programme`. After: assurance.html#assessment-programme
+- **added / page-link** — `software.html::open-software-catalogue::76: How the assessment programme works -> assurance.html#assessment-programme`. After: assurance.html#assessment-programme
+- **added / page-link** — `software.html::open-software-catalogue::7: Component test -> assurance.html#assessment-programme`. After: assurance.html#assessment-programme
+- **added / page-link** — `software.html::open-software-catalogue::7: How the assessment programme works -> assurance.html#assessment-programme`. After: assurance.html#assessment-programme
+- **added / page-link** — `software.html::open-software-catalogue::7: Requirement test -> assurance.html#assessment-programme`. After: assurance.html#assessment-programme
+- **added / page-link** — `software.html::open-software-catalogue::8: Component test -> assurance.html#assessment-programme`. After: assurance.html#assessment-programme
+- **added / page-link** — `software.html::open-software-catalogue::8: How the assessment programme works -> assurance.html#assessment-programme`. After: assurance.html#assessment-programme
+- **added / page-link** — `software.html::open-software-catalogue::8: Requirement test -> assurance.html#assessment-programme`. After: assurance.html#assessment-programme
+- **added / page-link** — `software.html::open-software-catalogue::9: Component test -> assurance.html#assessment-programme`. After: assurance.html#assessment-programme
+- **added / page-link** — `software.html::open-software-catalogue::9: How the assessment programme works -> assurance.html#assessment-programme`. After: assurance.html#assessment-programme
+- **added / page-link** — `software.html::open-software-catalogue::9: Requirement test -> assurance.html#assessment-programme`. After: assurance.html#assessment-programme
+- **added / page-link** — `who-dpi-h.html::components::1: starter-cabolabs-ehrserver-lhr -> assurance.html#assessment-starter-cabolabs-ehrserver-lhr`. After: assurance.html#assessment-starter-cabolabs-ehrserver-lhr
+

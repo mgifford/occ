@@ -3,7 +3,7 @@
   "files": {
     "adoption.html": "d8248ab08ae65c7205802a00ec7094b62840f389de5a0dd0ec54a4f415e50957",
     "architecture.html": "f7454996848b18c14b77abf2b5323adb447242fba61ef6634d6326e229c89674",
-    "assurance.html": "22dc3a43111eadca50dafc85646d017ec841d84730f63e0290302e27a357f998",
+    "assurance.html": "c1cad2c800e8a032409301e0c065195f62bd11c7d778287a25b71215ccce7e6e",
     "building-blocks.html": "acb2a5e0edb7b12f66b35d4e33eadc1c3d0094ff01cdc533d36fe21950927943",
     "community.html": "5c917dd8d98aa8f9458e1273d4659478e7737f01676566487d2d2ae7409c8269",
     "compare.html": "65b47fae869fd25d34846be61dd45198d5d387a172141f1f37e4b8edfb77be85",
@@ -29,8 +29,8 @@
     "requirements.html": "859fa1efa90eb0b076fd727b2c1aef163d2b13bd17bb0fe6162502a1a0bbffb9",
     "research.html": "508f21dd3def62a207a62eb1888bd812fa149aaf1964f8206a9eca5759353571",
     "sandbox.html": "2f5f088936d5558cbad75442e987e93494c956da76143712ab01a0e16eee6564",
-    "software.html": "de1d5f0fa37c68a5a301566eb1696a313c3d77c392fc7da714cb0d5f8a19d58d",
-    "who-dpi-h.html": "54f7e2470e65801e7c8d5869bfce59e221abe99285b4bc87b44e9396339c609c"
+    "software.html": "cc3f51d746ff638c4cd692efd0f4fc9b6e8473da494d79fd6d410c4cbbe33ff0",
+    "who-dpi-h.html": "9e425985a168dd867eb37ad36bb8ab981327230c456f88139fbcb681de43f3e8"
   },
   "pagefind_version": "1.4.0"
 }

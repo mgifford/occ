@@ -4,7 +4,8 @@ Status: **Phase 0, 0.1, 1A and 1B complete and Phase 1A/1B close-out approved**,
 2026-12-20. Phase 1A/1B was published through
 [PR #168](https://github.com/mgifford/occ/pull/168). The close-out numbering
 correction and final preservation decision were approved, and baseline
-`occ-preservation-2026-12-20-main-168` was promoted. Phase 1C
+`occ-preservation-2026-12-20-main-168` was promoted. On 2026-12-21 the
+assessment-programme review promoted `occ-preservation-2026-12-21-assessment-programme`. Phase 1C
 navigation and information-architecture exploration is **not approved for
 implementation**.
 
@@ -66,7 +67,7 @@ The canonical content remains the existing data, source generator and templates:
 - `api/knowledge.json`, `api/search-index.json` and `api/related.json` are derived
   views. A derived view never becomes a second content database.
 - The [active preservation baseline](preservation-baseline.json)
-  (`occ-preservation-2026-12-20-main-168`) is the approved comparison target.
+  (`occ-preservation-2026-12-21-assessment-programme`) is the approved comparison target.
   Earlier snapshots, including the Phase 0 baseline, are retained under
   `preservation-baselines/`. Neither is an editable catalogue, and normal
   inventory regeneration does not rewrite them.

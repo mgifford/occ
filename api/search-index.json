@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0",
-  "snapshot": "2026-12-20",
+  "snapshot": "2026-12-21",
   "documents": [
     {
       "id": "blocks:workflow",
@@ -3934,7 +3934,6 @@
       "url": "software.html#apache-fineract",
       "fields": {
         "summary": "Core banking and payments platform.",
-        "limitations": "OCC conformance has not been evaluated.",
         "licensing": "open-source Apache-2.0 https://github.com/apache/fineract upstream project 2026-12-04 ",
         "kind": "application",
         "repositories": "https://github.com/apache/fineract primary-source",
@@ -3963,7 +3962,6 @@
       "url": "software.html#apache-kafka",
       "fields": {
         "summary": "Event streaming substrate, not an information mediator.",
-        "limitations": "OCC conformance has not been evaluated.",
         "licensing": "open-source Apache-2.0 https://github.com/apache/kafka upstream project 2026-12-04 ",
         "kind": "infrastructure",
         "repositories": "https://github.com/apache/kafka primary-source",
@@ -3991,7 +3989,6 @@
       "url": "software.html#archie",
       "fields": {
         "summary": "Model parsing and validation library, not a complete repository.",
-        "limitations": "OCC conformance has not been evaluated.",
         "licensing": "open-source Apache-2.0 https://github.com/openEHR/archie upstream project 2026-12-04 ",
         "standards": "openEHR",
         "kind": "library",
@@ -4020,7 +4017,7 @@
       "url": "software.html#authentik",
       "fields": {
         "summary": "Identity provider candidate; confirm edition and feature scope.",
-        "limitations": "Not an unrestricted open-source offering; check edition-specific terms. OCC conformance has not been evaluated.",
+        "limitations": "Not an unrestricted open-source offering; check edition-specific terms.",
         "licensing": "open-core NOASSERTION https://github.com/goauthentik/authentik upstream project 2026-12-04 Not an unrestricted open-source offering; check edition-specific terms.",
         "kind": "identity-provider",
         "repositories": "https://github.com/goauthentik/authentik primary-source",
@@ -4048,7 +4045,7 @@
       "url": "software.html#baserow",
       "fields": {
         "summary": "Generic registry-style database; health models must be added.",
-        "limitations": "Not an unrestricted open-source offering; check edition-specific terms. OCC conformance has not been evaluated.",
+        "limitations": "Not an unrestricted open-source offering; check edition-specific terms.",
         "licensing": "open-core NOASSERTION https://github.com/baserow/baserow upstream project 2026-12-04 Not an unrestricted open-source offering; check edition-specific terms.",
         "kind": "application",
         "repositories": "https://github.com/baserow/baserow primary-source",
@@ -4075,7 +4072,6 @@
       "url": "software.html#cabolabs-ehrserver",
       "fields": {
         "summary": "Independent openEHR repository candidate; confirm API and export coverage.",
-        "limitations": "OCC conformance has not been evaluated.",
         "licensing": "open-source Apache-2.0 https://github.com/ppazos/cabolabs-ehrserver upstream project 2026-12-04 ",
         "standards": "openEHR",
         "kind": "clinical-data-repository",
@@ -4105,7 +4101,6 @@
       "url": "software.html#community-health-toolkit",
       "fields": {
         "summary": "Community health software with offline-first approach; not a drop-in equivalent.",
-        "limitations": "OCC conformance has not been evaluated.",
         "licensing": "open-source AGPL-3.0 https://github.com/medic/cht-core upstream project 2026-12-04 ",
         "kind": "application",
         "repositories": "https://github.com/medic/cht-core primary-source",
@@ -4134,7 +4129,6 @@
       "url": "software.html#cql-engine",
       "fields": {
         "summary": "Computable knowledge tooling.",
-        "limitations": "OCC conformance has not been evaluated.",
         "licensing": "open-source Apache-2.0 https://github.com/cqframework/clinical_quality_language upstream project 2026-12-04 ",
         "standards": "HL7 CQL",
         "kind": "library",
@@ -4162,7 +4156,6 @@
       "url": "software.html#datashield",
       "fields": {
         "summary": "Federated statistical analysis; complementary.",
-        "limitations": "OCC conformance has not been evaluated.",
         "licensing": "open-source GPL-3.0 https://github.com/datashield/dsBase/blob/HEAD/LICENSE.md upstream project 2026-12-10 ",
         "kind": "analysis-tool",
         "repositories": "https://github.com/datashield/dsBase primary-source",
@@ -4189,7 +4182,7 @@
       "url": "software.html#dhis2",
       "fields": {
         "summary": "Health information management and reporting.",
-        "limitations": "OCC conformance has not been evaluated. Selected as the initial aggregate reporting reference; not executed in the OCC environment.",
+        "limitations": "Selected as the initial aggregate reporting reference; not executed in the OCC environment.",
         "licensing": "open-source BSD-3-Clause https://github.com/dhis2/dhis2-core upstream project 2026-12-04 ",
         "kind": "application",
         "repositories": "https://github.com/dhis2/dhis2-core primary-source",
@@ -4217,7 +4210,7 @@
       "url": "software.html#diia-engine",
       "fields": {
         "summary": "Government registries, registration and workflow platform (not the Diia mobile app); GovStack candidate fit-gap assessment (2023) is third-party, not an OCC evaluation.",
-        "limitations": "Complete diia-engine distribution and third-party dependency licences remain unverified; some repositories have no detected licence. OCC conformance has not been evaluated. GovStack candidate fit-gap is third-party evidence, not OCC independent verification. OECD/OGP/EU listings are contextual, not implementation or clinical evidence. The Diia app (diia-open-source, EUPL-1.2) is a separate codebase and licence. The EU for Digital article (dated 11/04/24) describes the separate Diia app as open source on GitHub; it does not name a licence or assess Diia.Engine.",
+        "limitations": "Complete diia-engine distribution and third-party dependency licences remain unverified; some repositories have no detected licence. GovStack candidate fit-gap is third-party evidence, not OCC independent verification. OECD/OGP/EU listings are contextual, not implementation or clinical evidence. The Diia app (diia-open-source, EUPL-1.2) is a separate codebase and licence. The EU for Digital article (dated 11/04/24) describes the separate Diia app as open source on GitHub; it does not name a licence or assess Diia.Engine.",
         "licensing": "open-source Apache-2.0 https://github.com/diia-engine/diia-engine-documentation public diia-engine component and documentation repositories 2026-12-05 Some diia-engine repositories have no detected licence; the complete distribution and third-party dependency licences were not verified. The separate Diia app (diia-open-source) is EUPL-1.2 and is not part of this classification.",
         "standards": "GovStack Building Block specifications",
         "kind": "application",
@@ -4244,7 +4237,7 @@
       "url": "software.html#ehrbase",
       "fields": {
         "summary": "Open-source openEHR repository; documented REST and AQL support.",
-        "limitations": "OCC conformance has not been evaluated. Live smoke test executed 2026-12-04 on EHRbase 2.39.0; no formal conformance assessment.",
+        "limitations": "Live smoke test executed 2026-12-04 on EHRbase 2.39.0; no formal conformance assessment.",
         "licensing": "open-source Apache-2.0 https://github.com/ehrbase/ehrbase upstream project 2026-12-04 ",
         "standards": "openEHR",
         "kind": "clinical-data-repository",
@@ -4275,7 +4268,7 @@
       "url": "software.html#ferroehr",
       "fields": {
         "summary": "Pure-Rust openEHR Clinical Data Repository (ITS-REST 1.1.0, AQL 1.1, PostgreSQL-native); source-available under BUSL 1.1 with MIT/Apache-2.0 openEHR crates, not an unrestricted open-source alternative.",
-        "limitations": "OCC conformance has not been evaluated. No independent clinical assurance or production readiness is claimed. Not procurement-ready or clinically assured. Source-available under BUSL 1.1 (Licensor Cadasto B.V.); production grant is non-commercial and commercial uses need a licence. Conformance evidence is a self-tested Veredictum 0.4.1 run (2871 passed, 3 failed, 1 errored, 199 skipped of 3074 rows, with four rows described as a deliberate deviation). Veredictum is a separate repository and licence but shares the same maintainer, is 0.x and is not openEHR SEC approved; no independent reproduction or certification was found. One listed human maintainer (bus factor one; MAINTAINERS.md and CODEOWNERS name the same person); AI-assisted development is disclosed in AI_STATEMENT.md. No independent human review was found. v6.0.0 is a release candidate; the latest stable release is v5.7.0 (2026-11-11) with rapid breaking changes and no LTS policy observed. No independent production deployment, performance record or minimum resource sizing was found; accessibility is unevidenced. MHRA/CRA/EHDS conformity is self-assessed, not certified.",
+        "limitations": "No independent clinical assurance or production readiness is claimed. Not procurement-ready or clinically assured. Source-available under BUSL 1.1 (Licensor Cadasto B.V.); production grant is non-commercial and commercial uses need a licence. Conformance evidence is a self-tested Veredictum 0.4.1 run (2871 passed, 3 failed, 1 errored, 199 skipped of 3074 rows, with four rows described as a deliberate deviation). Veredictum is a separate repository and licence but shares the same maintainer, is 0.x and is not openEHR SEC approved; no independent reproduction or certification was found. One listed human maintainer (bus factor one; MAINTAINERS.md and CODEOWNERS name the same person); AI-assisted development is disclosed in AI_STATEMENT.md. No independent human review was found. v6.0.0 is a release candidate; the latest stable release is v5.7.0 (2026-11-11) with rapid breaking changes and no LTS policy observed. No independent production deployment, performance record or minimum resource sizing was found; accessibility is unevidenced. MHRA/CRA/EHDS conformity is self-assessed, not certified.",
         "licensing": "source-available BUSL-1.1 upstream project 2026-12-15 https://github.com/FerroHEALTH/FerroEHR/blob/main/LICENSE BUSL 1.1 with Licensor Cadasto B.V.; the Additional Use Grant covers non-commercial production only, commercial and described healthcare production use requires a commercial licence, and each version converts to Apache 2.0 four years after publication (see LICENSE and MAINTAINERS). Not an OSI-approved open-source licence; do not describe FerroEHR as unrestricted open source. The 11 published openehr-* crates are MIT OR Apache-2.0 (openehr-term adds CC-BY-SA-3.0 for embedded terminology data); component licences differ from the server licence.",
         "standards": "openEHR ITS-REST API openEHR AQL openEHR Reference Model and ADL",
         "kind": "application",
@@ -4308,7 +4301,7 @@
       "url": "software.html#fhir-bridge",
       "fields": {
         "summary": "Alternative integration approach; do not assume it executes FHIRconnect mappings.",
-        "limitations": "Licence not verified from an upstream licence file at snapshot. OCC conformance has not been evaluated. Upstream repository is archived and no licence file was detected on 2026-12-04. Parked with dated evidence in docs/software/licence-backlog.md (2026-12-04).",
+        "limitations": "Licence not verified from an upstream licence file at snapshot. Upstream repository is archived and no licence file was detected on 2026-12-04. Parked with dated evidence in docs/software/licence-backlog.md (2026-12-04).",
         "licensing": "unknown     Licence not verified from an upstream licence file at snapshot.",
         "standards": "HL7 FHIR openEHR",
         "kind": "adapter",
@@ -4337,7 +4330,6 @@
       "url": "software.html#fhir-ig-publisher",
       "fields": {
         "summary": "Builds FHIR implementation guides; complementary rather than equivalent.",
-        "limitations": "OCC conformance has not been evaluated.",
         "licensing": "open-source Apache-2.0 https://github.com/HL7/fhir-ig-publisher upstream project 2026-12-04 ",
         "standards": "HL7 FHIR",
         "kind": "tooling",
@@ -4365,7 +4357,6 @@
       "url": "software.html#flowable",
       "fields": {
         "summary": "General workflow engine; not a complete clinical decision support system.",
-        "limitations": "OCC conformance has not been evaluated.",
         "licensing": "open-source Apache-2.0 https://github.com/flowable/flowable-engine upstream project 2026-12-04 ",
         "kind": "workflow-engine",
         "repositories": "https://github.com/flowable/flowable-engine primary-source",
@@ -4393,7 +4384,6 @@
       "url": "software.html#geoserver",
       "fields": {
         "summary": "Geospatial server, not a health facility registry.",
-        "limitations": "OCC conformance has not been evaluated.",
         "licensing": "open-source GPL-2.0 https://github.com/geoserver/geoserver upstream project 2026-12-04 ",
         "kind": "server",
         "repositories": "https://github.com/geoserver/geoserver primary-source",
@@ -4421,7 +4411,6 @@
       "url": "software.html#gofr",
       "fields": {
         "summary": "Facility registry candidate; assess current maintenance.",
-        "limitations": "OCC conformance has not been evaluated.",
         "licensing": "open-source Apache-2.0 https://github.com/intrahealth/gofr upstream project 2026-12-04 ",
         "kind": "registry",
         "repositories": "https://github.com/intrahealth/gofr primary-source",
@@ -4448,7 +4437,6 @@
       "url": "software.html#hapi-fhir",
       "fields": {
         "summary": "Open-source Java FHIR server and libraries.",
-        "limitations": "OCC conformance has not been evaluated.",
         "licensing": "open-source Apache-2.0 https://github.com/hapifhir/hapi-fhir upstream project 2026-12-04 ",
         "standards": "HL7 FHIR",
         "kind": "fhir-server",
@@ -4478,7 +4466,7 @@
       "url": "software.html#igrant-io",
       "fields": {
         "summary": "Consent and data-exchange tooling; assessed release not identified.",
-        "limitations": "Licence not verified from an upstream licence file at snapshot. OCC conformance has not been evaluated. No authoritative repository was identified on 2026-12-04. Parked with dated evidence in docs/software/licence-backlog.md (2026-12-04).",
+        "limitations": "Licence not verified from an upstream licence file at snapshot. No authoritative repository was identified on 2026-12-04. Parked with dated evidence in docs/software/licence-backlog.md (2026-12-04).",
         "licensing": "unknown     Licence not verified from an upstream licence file at snapshot.",
         "kind": "application",
         "repositories": "https://github.com/L3-iGrant/platform-deployment primary-source",
@@ -4506,7 +4494,6 @@
       "url": "software.html#ihris",
       "fields": {
         "summary": "Health workforce software; complementary not equivalent.",
-        "limitations": "OCC conformance has not been evaluated.",
         "licensing": "open-source LGPL-3.0 https://github.com/iHRIS/iHRIS/blob/HEAD/LICENSE upstream project 2026-12-10 ",
         "kind": "application",
         "repositories": "https://github.com/iHRIS/iHRIS primary-source",
@@ -4534,7 +4521,7 @@
       "url": "software.html#joget",
       "fields": {
         "summary": "Low-code workflow platform; community edition licensing needs review.",
-        "limitations": "Not an unrestricted open-source offering; check edition-specific terms. OCC conformance has not been evaluated.",
+        "limitations": "Not an unrestricted open-source offering; check edition-specific terms.",
         "licensing": "open-core  https://github.com/jogetworkflow/jw-community   Not an unrestricted open-source offering; check edition-specific terms.",
         "kind": "application",
         "repositories": "https://github.com/jogetworkflow/jw-community primary-source",
@@ -4561,7 +4548,6 @@
       "url": "software.html#keycloak",
       "fields": {
         "summary": "Open-source OIDC identity provider.",
-        "limitations": "OCC conformance has not been evaluated.",
         "licensing": "open-source Apache-2.0 https://github.com/keycloak/keycloak upstream project 2026-12-04 ",
         "kind": "identity-provider",
         "repositories": "https://github.com/keycloak/keycloak primary-source",
@@ -4589,7 +4575,7 @@
       "url": "software.html#lhc-forms",
       "fields": {
         "summary": "FHIR questionnaire rendering; narrower capability.",
-        "limitations": "Licence not verified from an upstream licence file at snapshot. OCC conformance has not been evaluated. Custom NLM/LOINC terms, not an OSI licence; review before redistribution. Parked with dated evidence in docs/software/licence-backlog.md (2026-12-04).",
+        "limitations": "Licence not verified from an upstream licence file at snapshot. Custom NLM/LOINC terms, not an OSI licence; review before redistribution. Parked with dated evidence in docs/software/licence-backlog.md (2026-12-04).",
         "licensing": "unknown  https://github.com/lhncbc/lforms/blob/main/LICENSE.md   Licence not verified from an upstream licence file at snapshot.",
         "kind": "library",
         "repositories": "https://github.com/lhncbc/lforms primary-source",
@@ -4617,7 +4603,6 @@
       "url": "software.html#llama-cpp",
       "fields": {
         "summary": "Local inference runtime with compatible HTTP endpoints.",
-        "limitations": "OCC conformance has not been evaluated.",
         "licensing": "open-source MIT https://github.com/ggml-org/llama.cpp upstream project 2026-12-04 ",
         "kind": "ai-runtime",
         "repositories": "https://github.com/ggml-org/llama.cpp primary-source",
@@ -4644,7 +4629,6 @@
       "url": "software.html#localai",
       "fields": {
         "summary": "Local inference gateway with multiple backends.",
-        "limitations": "OCC conformance has not been evaluated.",
         "licensing": "open-source MIT https://github.com/mudler/LocalAI upstream project 2026-12-04 ",
         "kind": "ai-runtime",
         "repositories": "https://github.com/mudler/LocalAI primary-source",
@@ -4672,7 +4656,7 @@
       "url": "software.html#medblocks-ui",
       "fields": {
         "summary": "Clinical Web Components; not a complete configurable clinical workspace. Maintenance and release cadence require verification.",
-        "limitations": "OCC conformance has not been evaluated. Maintenance requires verification: no release line verified after 2023 and no OCC assessment.",
+        "limitations": "Maintenance requires verification: no release line verified after 2023 and no OCC assessment.",
         "licensing": "open-source Apache-2.0 https://github.com/medblocks/medblocks-ui upstream project 2026-12-15 ",
         "kind": "application",
         "repositories": "https://github.com/medblocks/medblocks-ui primary-source",
@@ -4701,7 +4685,6 @@
       "url": "software.html#medplum",
       "fields": {
         "summary": "FHIR application platform/server candidate; assess self-hosted features and profile coverage.",
-        "limitations": "OCC conformance has not been evaluated.",
         "licensing": "open-source Apache-2.0 https://github.com/medplum/medplum upstream project 2026-12-04 ",
         "standards": "HL7 FHIR",
         "kind": "application",
@@ -4730,7 +4713,6 @@
       "url": "software.html#mosip",
       "fields": {
         "summary": "Statistical and reference identity platform; not a clinical client registry.",
-        "limitations": "OCC conformance has not been evaluated.",
         "licensing": "open-source MPL-2.0 https://github.com/mosip/mosip upstream project 2026-12-04 ",
         "kind": "identity-provider",
         "repositories": "https://github.com/mosip/mosip primary-source",
@@ -4757,7 +4739,7 @@
       "url": "software.html#msupply",
       "fields": {
         "summary": "Supply chain ecosystem; review licence and module scope.",
-        "limitations": "Not an unrestricted open-source offering; check edition-specific terms. OCC conformance has not been evaluated.",
+        "limitations": "Not an unrestricted open-source offering; check edition-specific terms.",
         "licensing": "source-available  https://github.com/msupply-foundation/open-msupply   Not an unrestricted open-source offering; check edition-specific terms.",
         "kind": "application",
         "repositories": "https://github.com/msupply-foundation/open-msupply primary-source",
@@ -4784,7 +4766,7 @@
       "url": "software.html#ohs-fhir-foundations",
       "fields": {
         "summary": "Offline-capable FHIR tooling.",
-        "limitations": "Licence not verified from an upstream licence file at snapshot. OCC conformance has not been evaluated. Parked with dated evidence in docs/software/licence-backlog.md (2026-12-04).",
+        "limitations": "Licence not verified from an upstream licence file at snapshot. Parked with dated evidence in docs/software/licence-backlog.md (2026-12-04).",
         "licensing": "unknown     Licence not verified from an upstream licence file at snapshot.",
         "kind": "specification-resource",
         "sources": "https://docs.ohs.foundation/fhir-foundations/ candidate-source",
@@ -4810,7 +4792,7 @@
       "url": "software.html#ohs-player",
       "fields": {
         "summary": "FHIR-oriented reference toolkit with offline capabilities; mappings and configuration work needed.",
-        "limitations": "The Apache-2.0 expression was recorded for ohs-player. GitHub detects Apache-2.0 for the three reference apps (client app, web portal, backend); their licence files were not read. OCC conformance has not been evaluated.",
+        "limitations": "The Apache-2.0 expression was recorded for ohs-player. GitHub detects Apache-2.0 for the three reference apps (client app, web portal, backend); their licence files were not read.",
         "licensing": "open-source Apache-2.0 https://github.com/ohs-foundation/ohs-player/blob/HEAD/LICENSE upstream project 2026-12-10 ",
         "kind": "application",
         "repositories": "https://github.com/ohs-foundation/ohs-player primary-source https://github.com/ohs-foundation/player-reference reference-client-app https://github.com/ohs-foundation/ohs-player-reference-web-portal reference-web-portal https://github.com/ohs-foundation/ohs-player-reference-backend reference-backend",
@@ -4869,7 +4851,6 @@
       "url": "software.html#open-policy-agent",
       "fields": {
         "summary": "Policy engine, complementary to identity providers.",
-        "limitations": "OCC conformance has not been evaluated.",
         "licensing": "open-source Apache-2.0 https://github.com/open-policy-agent/opa upstream project 2026-12-04 ",
         "kind": "authorization-engine",
         "repositories": "https://github.com/open-policy-agent/opa primary-source",
@@ -4897,7 +4878,7 @@
       "url": "software.html#opencr",
       "fields": {
         "summary": "Candidate for client registry and matching; verify current deployment maturity.",
-        "limitations": "Licence not verified from an upstream licence file at snapshot. OCC conformance has not been evaluated. No authoritative repository was identified on 2026-12-04. Parked with dated evidence in docs/software/licence-backlog.md (2026-12-04).",
+        "limitations": "Licence not verified from an upstream licence file at snapshot. No authoritative repository was identified on 2026-12-04. Parked with dated evidence in docs/software/licence-backlog.md (2026-12-04).",
         "licensing": "unknown     Licence not verified from an upstream licence file at snapshot.",
         "kind": "registry",
         "repositories": "https://github.com/intrahealth/client-registry primary-source",
@@ -4925,7 +4906,6 @@
       "url": "software.html#openehr-ckm-mirror",
       "fields": {
         "summary": "Reusable model assets; CKM service software itself is not open source.",
-        "limitations": "OCC conformance has not been evaluated.",
         "licensing": "open-source CC-BY-SA-3.0 https://github.com/openEHR/CKM-mirror upstream project 2026-12-04 ",
         "standards": "openEHR",
         "kind": "clinical-modelling-asset",
@@ -4952,7 +4932,7 @@
       "url": "software.html#openfhir",
       "fields": {
         "summary": "FHIRConnect transformation engine for bidirectional openEHR and FHIR mapping. Development is at the openFHIR organization; the earlier Medblocks openFHIR repository is archived.",
-        "limitations": "OCC conformance has not been evaluated. Development moved to the openFHIR organization; the Medblocks openFHIR repository is archived. No OCC mapping-fidelity test has been executed.",
+        "limitations": "Development moved to the openFHIR organization; the Medblocks openFHIR repository is archived. No OCC mapping-fidelity test has been executed.",
         "licensing": "open-source Apache-2.0 https://github.com/openFHIR/openfhir/blob/HEAD/LICENSE upstream project 2026-12-15 ",
         "standards": "HL7 FHIR",
         "kind": "adapter",
@@ -4983,7 +4963,6 @@
       "url": "software.html#openimis",
       "fields": {
         "summary": "Health financing and social protection software candidate.",
-        "limitations": "OCC conformance has not been evaluated.",
         "licensing": "open-source AGPL-3.0 https://github.com/openimis/openimis-be_py upstream project 2026-12-04 ",
         "kind": "application",
         "repositories": "https://github.com/openimis/openimis-be_py primary-source",
@@ -5012,7 +4991,6 @@
       "url": "software.html#openlmis",
       "fields": {
         "summary": "Supply chain information system.",
-        "limitations": "OCC conformance has not been evaluated.",
         "licensing": "open-source AGPL-3.0 https://github.com/OpenLMIS/openlmis-ref-distro upstream project 2026-12-04 ",
         "kind": "application",
         "repositories": "https://github.com/OpenLMIS/openlmis-ref-distro primary-source",
@@ -5040,7 +5018,6 @@
       "url": "software.html#openspp",
       "fields": {
         "summary": "Social protection registries; not a health client registry.",
-        "limitations": "OCC conformance has not been evaluated.",
         "licensing": "open-source LGPL-3.0 https://github.com/OpenSPP/openspp-modules upstream project 2026-12-04 ",
         "kind": "application",
         "repositories": "https://github.com/OpenSPP/openspp-modules primary-source",
@@ -5068,7 +5045,7 @@
       "url": "software.html#prozorro-sale",
       "fields": {
         "summary": "Electronic auction marketplace; deployment evidence not reviewed.",
-        "limitations": "Licence not verified from an upstream licence file at snapshot. OCC conformance has not been evaluated. No authoritative repository was identified on 2026-12-04. Parked with dated evidence in docs/software/licence-backlog.md (2026-12-04).",
+        "limitations": "Licence not verified from an upstream licence file at snapshot. No authoritative repository was identified on 2026-12-04. Parked with dated evidence in docs/software/licence-backlog.md (2026-12-04).",
         "licensing": "unknown     Licence not verified from an upstream licence file at snapshot.",
         "kind": "application",
         "repositories": "https://github.com/prozorro-sale/openprocurement.api primary-source",
@@ -5095,7 +5072,6 @@
       "url": "software.html#qgis",
       "fields": {
         "summary": "Desktop GIS tooling for analysis and map production.",
-        "limitations": "OCC conformance has not been evaluated.",
         "licensing": "open-source GPL-2.0 https://github.com/qgis/QGIS upstream project 2026-12-04 ",
         "kind": "tooling",
         "repositories": "https://github.com/qgis/QGIS primary-source",
@@ -5153,7 +5129,6 @@
       "url": "software.html#sormas",
       "fields": {
         "summary": "Surveillance and outbreak management; different scope.",
-        "limitations": "OCC conformance has not been evaluated.",
         "licensing": "open-source GPL-3.0 https://github.com/SORMAS-Foundation/SORMAS-Project upstream project 2026-12-04 ",
         "kind": "application",
         "repositories": "https://github.com/SORMAS-Foundation/SORMAS-Project primary-source",
@@ -5180,7 +5155,7 @@
       "url": "software.html#sovereign-cloud-stack",
       "fields": {
         "summary": "Cloud infrastructure ecosystem rather than a single deployable block.",
-        "limitations": "Licence not verified from an upstream licence file at snapshot. OCC conformance has not been evaluated. The linked repository contains standards documents, not the deployable platform. Parked with dated evidence in docs/software/licence-backlog.md (2026-12-04).",
+        "limitations": "Licence not verified from an upstream licence file at snapshot. The linked repository contains standards documents, not the deployable platform. Parked with dated evidence in docs/software/licence-backlog.md (2026-12-04).",
         "licensing": "unknown     Licence not verified from an upstream licence file at snapshot.",
         "kind": "infrastructure",
         "repositories": "https://github.com/SovereignCloudStack/standards primary-source",
@@ -5207,7 +5182,6 @@
       "url": "software.html#vllm",
       "fields": {
         "summary": "Server inference option; hardware requirements differ.",
-        "limitations": "OCC conformance has not been evaluated.",
         "licensing": "open-source Apache-2.0 https://github.com/vllm-project/vllm upstream project 2026-12-04 ",
         "kind": "ai-runtime",
         "repositories": "https://github.com/vllm-project/vllm primary-source",
@@ -5235,7 +5209,6 @@
       "url": "software.html#x-road",
       "fields": {
         "summary": "Governed exchange layer; does not provide clinical semantics.",
-        "limitations": "OCC conformance has not been evaluated.",
         "licensing": "open-source MIT https://github.com/nordic-institute/X-Road upstream project 2026-12-04 ",
         "kind": "infrastructure",
         "repositories": "https://github.com/nordic-institute/X-Road primary-source",
@@ -5263,7 +5236,7 @@
       "url": "software.html#openehr-on-sql",
       "fields": {
         "summary": "Specification and reference implementation that compiles an openEHR operational template into an ODCS data contract, validates relational data and exports openEHR compositions.",
-        "limitations": "OCC conformance has not been evaluated. No independent clinical assurance or production readiness is claimed. The specification is a vendor-maintained proposal under development, not an official openEHR standard. Relational validation is not a full clinical data repository: versioning, audit, contributions, access control and repository APIs are not provided by design. Only DuckDB and PostgreSQL validation is tested upstream; other engines depend on Data Contract CLI connectivity. A vendor-maintained first draft announced 2026-12-13; openEHR adoption is not verified. Relational export is one-way and skips changed source rows in the ledger; it is not lossless migration of a whole clinical record.",
+        "limitations": "No independent clinical assurance or production readiness is claimed. The specification is a vendor-maintained proposal under development, not an official openEHR standard. Relational validation is not a full clinical data repository: versioning, audit, contributions, access control and repository APIs are not provided by design. Only DuckDB and PostgreSQL validation is tested upstream; other engines depend on Data Contract CLI connectivity. A vendor-maintained first draft announced 2026-12-13; openEHR adoption is not verified. Relational export is one-way and skips changed source rows in the ledger; it is not lossless migration of a whole clinical record.",
         "licensing": "open-source Apache-2.0 https://github.com/medblocks/openehr-on-sql/blob/main/LICENSE upstream project 2026-12-15 Implementation is Apache-2.0; specification documents in docs/ are CC BY-ND 3.0; copied openEHR BMM files retain the openEHR licence. Generated contracts, templates and terminology content require separate licence review.",
         "standards": "openEHR Reference Model and operational templates Open Data Contract Standard (ODCS)",
         "kind": "tooling",
@@ -5297,7 +5270,7 @@
       "url": "software.html#medblocks-sync-service",
       "fields": {
         "summary": "Service intended to synchronize patient data between local clinical data repositories and a central repository in an openEHR system.",
-        "limitations": "OCC conformance has not been evaluated. No independent clinical assurance or production readiness is claimed. Licensing is unverified. Synchronization conflicts, recovery and production suitability have not been tested. Outside the existing Community Health snapshot; no Community Health score is assigned.",
+        "limitations": "No independent clinical assurance or production readiness is claimed. Licensing is unverified. Synchronization conflicts, recovery and production suitability have not been tested. Outside the existing Community Health snapshot; no Community Health score is assigned.",
         "licensing": "unknown   upstream project  No licence file was found at the repository root on 2026-12-15; licensing and reuse rights are unverified.",
         "kind": "adapter",
         "repositories": "https://github.com/medblocks/openehr-sync-service primary-source",
@@ -5326,7 +5299,7 @@
       "url": "software.html#medblocks-fhir-facade-python",
       "fields": {
         "summary": "Educational Python application that exposes a FHIR interface over a PostgreSQL database.",
-        "limitations": "OCC conformance has not been evaluated. No independent clinical assurance or production readiness is claimed. Educational example; not a production implementation and not independently tested by OCC. Outside the existing Community Health snapshot; no Community Health score is assigned.",
+        "limitations": "No independent clinical assurance or production readiness is claimed. Educational example; not a production implementation and not independently tested by OCC. Outside the existing Community Health snapshot; no Community Health score is assigned.",
         "licensing": "open-source MIT https://github.com/medblocks/fhir-facade-python-yt/blob/HEAD/LICENSE upstream project 2026-12-15 ",
         "kind": "adapter",
         "repositories": "https://github.com/medblocks/fhir-facade-python-yt primary-source",
@@ -5356,7 +5329,7 @@
       "url": "software.html#medblocks-ehrbase-vitals",
       "fields": {
         "summary": "Example EHRbase setup for storing and querying blood pressure observations, including Docker configuration, openEHR templates and AQL queries.",
-        "limitations": "OCC conformance has not been evaluated. No independent clinical assurance or production readiness is claimed. Licensing is unverified. Example configuration, not a validated clinical template or production deployment. Outside the existing Community Health snapshot; no Community Health score is assigned.",
+        "limitations": "No independent clinical assurance or production readiness is claimed. Licensing is unverified. Example configuration, not a validated clinical template or production deployment. Outside the existing Community Health snapshot; no Community Health score is assigned.",
         "licensing": "unknown   upstream project  No licence file was found at the repository root on 2026-12-15; licensing and reuse rights are unverified.",
         "kind": "clinical-modelling-asset",
         "repositories": "https://github.com/medblocks/openehr-ehrbase-vitals-implementation primary-source",
@@ -5383,7 +5356,7 @@
       "url": "software.html#medblocks-smart-on-fhir",
       "fields": {
         "summary": "React demonstration of SMART on FHIR authentication and patient data retrieval with an Epic sandbox.",
-        "limitations": "OCC conformance has not been evaluated. No independent clinical assurance or production readiness is claimed. Licensing is unverified. Educational demonstration; accessibility and clinical validation are not established. Outside the existing Community Health snapshot; no Community Health score is assigned.",
+        "limitations": "No independent clinical assurance or production readiness is claimed. Licensing is unverified. Educational demonstration; accessibility and clinical validation are not established. Outside the existing Community Health snapshot; no Community Health score is assigned.",
         "licensing": "unknown   upstream project  No licence file was found at the repository root on 2026-12-15; licensing and reuse rights are unverified.",
         "kind": "application",
         "repositories": "https://github.com/medblocks/smart-on-fhir-implementation primary-source",
@@ -5413,7 +5386,7 @@
       "url": "software.html#medblocks-epic-integration-course",
       "fields": {
         "summary": "Course material with example apps and prompts for Epic integration.",
-        "limitations": "OCC conformance has not been evaluated. No independent clinical assurance or production readiness is claimed. Licensing is unverified. Course material, not a maintained product; no clinical or accessibility assurance. Outside the existing Community Health snapshot; no Community Health score is assigned.",
+        "limitations": "No independent clinical assurance or production readiness is claimed. Licensing is unverified. Course material, not a maintained product; no clinical or accessibility assurance. Outside the existing Community Health snapshot; no Community Health score is assigned.",
         "licensing": "unknown   upstream project  No licence file was found at the repository root on 2026-12-15; licensing and reuse rights are unverified.",
         "kind": "educational-reference",
         "repositories": "https://github.com/medblocks/Epic-Integration-Course primary-source",
@@ -5441,7 +5414,7 @@
       "url": "software.html#medblocks-fhir-benchmarking",
       "fields": {
         "summary": "Repository of scripts for benchmarking FHIR servers.",
-        "limitations": "OCC conformance has not been evaluated. No independent clinical assurance or production readiness is claimed. Licensing is unverified. Benchmark methodology and results have not been reviewed; performance measurements cannot be treated as institutional evidence. Outside the existing Community Health snapshot; no Community Health score is assigned.",
+        "limitations": "No independent clinical assurance or production readiness is claimed. Licensing is unverified. Benchmark methodology and results have not been reviewed; performance measurements cannot be treated as institutional evidence. Outside the existing Community Health snapshot; no Community Health score is assigned.",
         "licensing": "unknown   upstream project  No licence file was found at the repository root on 2026-12-15; licensing and reuse rights are unverified.",
         "kind": "analysis-tool",
         "repositories": "https://github.com/medblocks/fhir-benchmarking primary-source",
@@ -5469,7 +5442,7 @@
       "url": "software.html#medblocks-openfhir-plugin",
       "fields": {
         "summary": "Example plugin that adds custom mappings to an openFHIR project.",
-        "limitations": "OCC conformance has not been evaluated. No independent clinical assurance or production readiness is claimed. Example plugin; compatibility with current openFHIR releases has not been verified. Outside the existing Community Health snapshot; no Community Health score is assigned.",
+        "limitations": "No independent clinical assurance or production readiness is claimed. Example plugin; compatibility with current openFHIR releases has not been verified. Outside the existing Community Health snapshot; no Community Health score is assigned.",
         "licensing": "open-source MIT https://github.com/medblocks/openfhir-custom-mapping-plugin/blob/HEAD/LICENSE upstream project 2026-12-15 ",
         "kind": "adapter",
         "repositories": "https://github.com/medblocks/openfhir-custom-mapping-plugin primary-source",
@@ -5497,7 +5470,7 @@
       "url": "software.html#medblocks-ehr-analytics-dlt",
       "fields": {
         "summary": "Tutorial repository for moving an EHR database into analytics using dlt.",
-        "limitations": "OCC conformance has not been evaluated. No independent clinical assurance or production readiness is claimed. Licensing is unverified. Educational pipeline; not evaluated for clinical use or data protection. Outside the existing Community Health snapshot; no Community Health score is assigned.",
+        "limitations": "No independent clinical assurance or production readiness is claimed. Licensing is unverified. Educational pipeline; not evaluated for clinical use or data protection. Outside the existing Community Health snapshot; no Community Health score is assigned.",
         "licensing": "unknown   upstream project  No licence file was found at the repository root on 2026-12-15; licensing and reuse rights are unverified.",
         "kind": "analysis-tool",
         "repositories": "https://github.com/medblocks/ehr_db_to_analytics_dlt_yt primary-source",
@@ -5526,7 +5499,7 @@
       "url": "software.html#medblocks-openehr-bootcamp",
       "fields": {
         "summary": "Training material for an openEHR bootcamp.",
-        "limitations": "OCC conformance has not been evaluated. No independent clinical assurance or production readiness is claimed. Educational material; not a production product. No clinical or accessibility assurance. Outside the existing Community Health snapshot; no Community Health score is assigned.",
+        "limitations": "No independent clinical assurance or production readiness is claimed. Educational material; not a production product. No clinical or accessibility assurance. Outside the existing Community Health snapshot; no Community Health score is assigned.",
         "licensing": "open-source MIT https://github.com/medblocks/openehr-bootcamp/blob/HEAD/LICENSE upstream project 2026-12-15 ",
         "kind": "educational-reference",
         "repositories": "https://github.com/medblocks/openehr-bootcamp primary-source",
@@ -5554,7 +5527,7 @@
       "url": "software.html#medblocks-skills",
       "fields": {
         "summary": "Medblocks agent skills intended to support easier integration with AI.",
-        "limitations": "OCC conformance has not been evaluated. No independent clinical assurance or production readiness is claimed. Licensing is unverified. Agent skills are not clinical decision support; prompt-injection, evidence and safety behaviour are untested. Outside the existing Community Health snapshot; no Community Health score is assigned.",
+        "limitations": "No independent clinical assurance or production readiness is claimed. Licensing is unverified. Agent skills are not clinical decision support; prompt-injection, evidence and safety behaviour are untested. Outside the existing Community Health snapshot; no Community Health score is assigned.",
         "licensing": "unknown   upstream project  No licence file was found at the repository root on 2026-12-15; licensing and reuse rights are unverified.",
         "kind": "tooling",
         "repositories": "https://github.com/medblocks/skills primary-source",
@@ -5581,7 +5554,7 @@
       "url": "software.html#ohdsi-whiterabbit",
       "fields": {
         "summary": "Application for analyzing the structure and contents of a database in preparation for ETL design, including interactive ETL mapping.",
-        "limitations": "OCC conformance has not been evaluated. No independent clinical assurance or production readiness is claimed. Profiling output can contain sensitive values; use approved access and de-identification controls. OMOP-oriented; not adopted as OCC operational clinical architecture. Outside the existing Community Health snapshot; no Community Health score is assigned.",
+        "limitations": "No independent clinical assurance or production readiness is claimed. Profiling output can contain sensitive values; use approved access and de-identification controls. OMOP-oriented; not adopted as OCC operational clinical architecture. Outside the existing Community Health snapshot; no Community Health score is assigned.",
         "licensing": "open-source Apache-2.0 https://github.com/OHDSI/WhiteRabbit/blob/HEAD/LICENSE upstream project 2026-12-15 ",
         "kind": "analysis-tool",
         "repositories": "https://github.com/OHDSI/WhiteRabbit primary-source",
@@ -5609,7 +5582,7 @@
       "url": "software.html#ohdsi-usagi",
       "fields": {
         "summary": "Application that helps create mappings between coding systems and vocabulary standard concepts; human review of suggestions is required.",
-        "limitations": "OCC conformance has not been evaluated. No independent clinical assurance or production readiness is claimed. Licensing is unverified. Automated mapping suggestions are not equivalence and require clinical review. Outside the existing Community Health snapshot; no Community Health score is assigned.",
+        "limitations": "No independent clinical assurance or production readiness is claimed. Licensing is unverified. Automated mapping suggestions are not equivalence and require clinical review. Outside the existing Community Health snapshot; no Community Health score is assigned.",
         "licensing": "unknown   upstream project  No licence file was found at the repository root on 2026-12-15; licensing and reuse rights are unverified.",
         "kind": "analysis-tool",
         "repositories": "https://github.com/OHDSI/Usagi primary-source",
@@ -5637,7 +5610,7 @@
       "url": "software.html#ohdsi-data-quality-dashboard",
       "fields": {
         "summary": "Tool to run and visualize data quality checks for observational data, covering completeness, conformance and plausibility checks.",
-        "limitations": "OCC conformance has not been evaluated. No independent clinical assurance or production readiness is claimed. Licensing is unverified. Designed for observational data models; does not replace operational clinical governance or OCC assurance. Outside the existing Community Health snapshot; no Community Health score is assigned.",
+        "limitations": "No independent clinical assurance or production readiness is claimed. Licensing is unverified. Designed for observational data models; does not replace operational clinical governance or OCC assurance. Outside the existing Community Health snapshot; no Community Health score is assigned.",
         "licensing": "unknown   upstream project  No licence file was found at the repository root on 2026-12-15; licensing and reuse rights are unverified.",
         "kind": "analysis-tool",
         "repositories": "https://github.com/OHDSI/DataQualityDashboard primary-source",
@@ -5664,7 +5637,7 @@
       "url": "software.html#apache-nifi",
       "fields": {
         "summary": "Data flow system for routing, transforming and mediating data across systems with provenance and back-pressure features.",
-        "limitations": "OCC conformance has not been evaluated. No independent clinical assurance or production readiness is claimed. General-purpose infrastructure; requiring it adds deployment complexity. Not required by OCC patterns. Outside the existing Community Health snapshot; no Community Health score is assigned.",
+        "limitations": "No independent clinical assurance or production readiness is claimed. General-purpose infrastructure; requiring it adds deployment complexity. Not required by OCC patterns. Outside the existing Community Health snapshot; no Community Health score is assigned.",
         "licensing": "open-source Apache-2.0 https://github.com/apache/nifi/blob/HEAD/LICENSE upstream project 2026-12-15 ",
         "kind": "infrastructure",
         "repositories": "https://github.com/apache/nifi primary-source",
@@ -5691,7 +5664,7 @@
       "url": "software.html#debezium",
       "fields": {
         "summary": "Open-source change data capture platform that reads database transaction logs and emits change events.",
-        "limitations": "OCC conformance has not been evaluated. No independent clinical assurance or production readiness is claimed. Operational complexity and connector/database compatibility must be assessed locally. Change streams contain clinical data and require purpose limitation and access controls. Outside the existing Community Health snapshot; no Community Health score is assigned.",
+        "limitations": "No independent clinical assurance or production readiness is claimed. Operational complexity and connector/database compatibility must be assessed locally. Change streams contain clinical data and require purpose limitation and access controls. Outside the existing Community Health snapshot; no Community Health score is assigned.",
         "licensing": "open-source Apache-2.0 https://github.com/debezium/debezium/blob/HEAD/LICENSE upstream project 2026-12-15 ",
         "kind": "infrastructure",
         "repositories": "https://github.com/debezium/debezium primary-source",
@@ -5719,7 +5692,7 @@
       "url": "software.html#openrefine",
       "fields": {
         "summary": "Desktop data tool for cleaning, reconciling and transforming messy tabular data.",
-        "limitations": "OCC conformance has not been evaluated. No independent clinical assurance or production readiness is claimed. Manual data processing is not a governed migration pipeline; outputs need provenance and review. Do not use with identifiable patient data outside approved controls. Outside the existing Community Health snapshot; no Community Health score is assigned.",
+        "limitations": "No independent clinical assurance or production readiness is claimed. Manual data processing is not a governed migration pipeline; outputs need provenance and review. Do not use with identifiable patient data outside approved controls. Outside the existing Community Health snapshot; no Community Health score is assigned.",
         "licensing": "open-source BSD-3-Clause https://github.com/OpenRefine/OpenRefine/blob/HEAD/LICENSE upstream project 2026-12-15 ",
         "kind": "tooling",
         "repositories": "https://github.com/OpenRefine/OpenRefine primary-source",
@@ -5747,7 +5720,7 @@
       "url": "software.html#dlt",
       "fields": {
         "summary": "Python library for loading data from sources into destinations, commonly used for analytics and data pipelines.",
-        "limitations": "OCC conformance has not been evaluated. No independent clinical assurance or production readiness is claimed. Pipeline code and credentials need governance; not a clinical data repository. Outside the existing Community Health snapshot; no Community Health score is assigned.",
+        "limitations": "No independent clinical assurance or production readiness is claimed. Pipeline code and credentials need governance; not a clinical data repository. Outside the existing Community Health snapshot; no Community Health score is assigned.",
         "licensing": "open-source Apache-2.0 https://github.com/dlt-hub/dlt/blob/HEAD/LICENSE upstream project 2026-12-15 ",
         "kind": "library",
         "repositories": "https://github.com/dlt-hub/dlt primary-source",
@@ -5775,7 +5748,7 @@
       "url": "software.html#soda-core",
       "fields": {
         "summary": "Data quality engine that evaluates data contracts and quality checks in data platforms.",
-        "limitations": "OCC conformance has not been evaluated. No independent clinical assurance or production readiness is claimed. Elastic License 2.0 restricts some uses; verify licence terms before adoption. Checks must be derived from reviewed clinical constraints; quality checks are not clinical validation. Outside the existing Community Health snapshot; no Community Health score is assigned.",
+        "limitations": "No independent clinical assurance or production readiness is claimed. Elastic License 2.0 restricts some uses; verify licence terms before adoption. Checks must be derived from reviewed clinical constraints; quality checks are not clinical validation. Outside the existing Community Health snapshot; no Community Health score is assigned.",
         "licensing": "source-available  https://github.com/sodadata/soda-core/blob/main/LICENSE upstream project 2026-12-15 Elastic License 2.0 is not an OSI-approved open-source licence and restricts some uses; verify terms before deployment or redistribution.",
         "kind": "tooling",
         "repositories": "https://github.com/sodadata/soda-core primary-source",
@@ -5802,7 +5775,7 @@
       "url": "software.html#open-data-contract-standard",
       "fields": {
         "summary": "Specification for machine-readable data contracts covering schema, quality rules, ownership, support and related metadata.",
-        "limitations": "OCC conformance has not been evaluated. No independent clinical assurance or production readiness is claimed. A data contract does not by itself provide openEHR clinical repository behaviour. Contract evolution and generated artefacts require version pinning. Outside the existing Community Health snapshot; no Community Health score is assigned.",
+        "limitations": "No independent clinical assurance or production readiness is claimed. A data contract does not by itself provide openEHR clinical repository behaviour. Contract evolution and generated artefacts require version pinning. Outside the existing Community Health snapshot; no Community Health score is assigned.",
         "licensing": "open-source Apache-2.0 https://github.com/bitol-io/open-data-contract-standard/blob/main/LICENSE upstream project 2026-12-15 ",
         "kind": "specification-resource",
         "repositories": "https://github.com/bitol-io/open-data-contract-standard primary-source",
@@ -5830,7 +5803,7 @@
       "url": "software.html#data-contract-cli",
       "fields": {
         "summary": "Command-line tool for validating, testing and exporting from data contracts, including ODCS.",
-        "limitations": "OCC conformance has not been evaluated. No independent clinical assurance or production readiness is claimed. Known limits reported by upstream include timestamp offset handling in CSV and Parquet type checking; verify before use. Outside the existing Community Health snapshot; no Community Health score is assigned.",
+        "limitations": "No independent clinical assurance or production readiness is claimed. Known limits reported by upstream include timestamp offset handling in CSV and Parquet type checking; verify before use. Outside the existing Community Health snapshot; no Community Health score is assigned.",
         "licensing": "open-source MIT https://github.com/datacontract/datacontract-cli/blob/HEAD/LICENSE upstream project 2026-12-15 ",
         "kind": "tooling",
         "repositories": "https://github.com/datacontract/datacontract-cli primary-source",
@@ -5858,7 +5831,7 @@
       "url": "software.html#openhim",
       "fields": {
         "summary": "Open Health Information Mediator core component for mediating, routing and monitoring health information exchange.",
-        "limitations": "OCC conformance has not been evaluated. No independent clinical assurance or production readiness is claimed. Deployment and operational support requirements must be assessed locally. Mediation is not clinical authority or semantic mapping by itself. Outside the existing Community Health snapshot; no Community Health score is assigned.",
+        "limitations": "No independent clinical assurance or production readiness is claimed. Deployment and operational support requirements must be assessed locally. Mediation is not clinical authority or semantic mapping by itself. Outside the existing Community Health snapshot; no Community Health score is assigned.",
         "licensing": "open-source MPL-2.0 https://github.com/jembi/openhim-core-js/blob/HEAD/LICENSE upstream project 2026-12-15 ",
         "kind": "server",
         "repositories": "https://github.com/jembi/openhim-core-js primary-source",
@@ -5886,7 +5859,7 @@
       "url": "software.html#synthea",
       "fields": {
         "summary": "Open-source synthetic patient population simulator.",
-        "limitations": "OCC conformance has not been evaluated. No independent clinical assurance or production readiness is claimed. Synthetic data does not reproduce real clinical complexity, coding inconsistencies or patient safety risks. Generated data is not patient information and must not be represented as real evidence. Outside the existing Community Health snapshot; no Community Health score is assigned.",
+        "limitations": "No independent clinical assurance or production readiness is claimed. Synthetic data does not reproduce real clinical complexity, coding inconsistencies or patient safety risks. Generated data is not patient information and must not be represented as real evidence. Outside the existing Community Health snapshot; no Community Health score is assigned.",
         "licensing": "open-source Apache-2.0 https://github.com/synthetichealth/synthea/blob/HEAD/LICENSE upstream project 2026-12-15 ",
         "kind": "tooling",
         "repositories": "https://github.com/synthetichealth/synthea primary-source",
@@ -5914,7 +5887,7 @@
       "url": "software.html#inferno",
       "fields": {
         "summary": "FHIR conformance testing framework used to author and run FHIR test suites, including ONC certification tests.",
-        "limitations": "OCC conformance has not been evaluated. No independent clinical assurance or production readiness is claimed. FHIR conformance tests do not establish clinical safety, usability, accessibility or openEHR repository fidelity. Outside the existing Community Health snapshot; no Community Health score is assigned.",
+        "limitations": "No independent clinical assurance or production readiness is claimed. FHIR conformance tests do not establish clinical safety, usability, accessibility or openEHR repository fidelity. Outside the existing Community Health snapshot; no Community Health score is assigned.",
         "licensing": "open-source Apache-2.0 https://github.com/inferno-framework/inferno-core/blob/HEAD/LICENSE upstream project 2026-12-15 ",
         "kind": "tooling",
         "repositories": "https://github.com/inferno-framework/inferno-core primary-source",
@@ -5942,7 +5915,7 @@
       "url": "software.html#openehrtool-v2",
       "fields": {
         "summary": "Browser interface for interacting with the openEHR server API; a Vue 3/FastAPI rewrite supporting EHRbase and FerroEHR for administration and testing.",
-        "limitations": "OCC conformance has not been evaluated. No independent clinical assurance or production readiness is claimed. A single contributor is listed on GitHub and no release tags, CI workflow, security policy or governance file were found at the reviewed commit. Generated clinical forms were not assessed by OCC; the source review found missing label associations and no ARIA attributes. Destructive administration actions were reported without confirmation in the source review; treat credentials and Redis deployment carefully. Not a clinical data repository: it is an administration and testing client for openEHR servers.",
+        "limitations": "No independent clinical assurance or production readiness is claimed. A single contributor is listed on GitHub and no release tags, CI workflow, security policy or governance file were found at the reviewed commit. Generated clinical forms were not assessed by OCC; the source review found missing label associations and no ARIA attributes. Destructive administration actions were reported without confirmation in the source review; treat credentials and Redis deployment carefully. Not a clinical data repository: it is an administration and testing client for openEHR servers.",
         "licensing": "open-source GPL-3.0-only https://github.com/crs4/openEHRTool-v2/blob/master/LICENSE upstream project 2026-12-15 GPL-3.0-only is inferred from the repository LICENSE text; no \"or later\" statement was found. Copyleft obligations apply to derivative distributions; confirm compatibility before integrating.",
         "standards": "openEHR REST API (ITS-REST) openEHR ADL and AQL",
         "kind": "tooling",
@@ -5975,7 +5948,7 @@
       "url": "software.html#hl7apy",
       "fields": {
         "summary": "MIT-licensed Python library for parsing, creating and validating HL7 Version 2 messages (2.1-2.8.2), with MLLP support and message profiles.",
-        "limitations": "OCC conformance has not been evaluated. No independent clinical assurance or production readiness is claimed. Validation follows bundled HL7 structures rather than runtime XSD validation; supported-version and structure currency should be checked. The library parses and validates HL7 v2 messages; this does not establish semantic interoperability or a production integration engine. No documented independent production deployment was verified. Not affiliated with HL7 International.",
+        "limitations": "No independent clinical assurance or production readiness is claimed. Validation follows bundled HL7 structures rather than runtime XSD validation; supported-version and structure currency should be checked. The library parses and validates HL7 v2 messages; this does not establish semantic interoperability or a production integration engine. No documented independent production deployment was verified. Not affiliated with HL7 International.",
         "licensing": "open-source MIT https://github.com/crs4/hl7apy/blob/develop/LICENSE upstream project 2026-12-15 Not affiliated with HL7 International; the library carries its own MIT licence, not an HL7 licence.",
         "standards": "HL7 Version 2 messaging",
         "kind": "library",
@@ -6007,7 +5980,7 @@
       "url": "software.html#flatehr",
       "fields": {
         "summary": "Low-code Python tool for generating openEHR compositions in flat (simSDT) format from XML or JSON sources using YAML mappings.",
-        "limitations": "OCC conformance has not been evaluated. No independent clinical assurance or production readiness is claimed. Research-reference status: the last release was 2022-11-03 and the last code commit was 2025-02-20; maintenance continuity is unverified. Requires an openEHR WebTemplate; terminology transformation is limited to template/value maps and no FHIR value-set validation was found. CI is documented but no completed CI run evidence was found on the review date. No documented independent use or production deployment was found.",
+        "limitations": "No independent clinical assurance or production readiness is claimed. Research-reference status: the last release was 2022-11-03 and the last code commit was 2025-02-20; maintenance continuity is unverified. Requires an openEHR WebTemplate; terminology transformation is limited to template/value maps and no FHIR value-set validation was found. CI is documented but no completed CI run evidence was found on the review date. No documented independent use or production deployment was found.",
         "licensing": "open-source GPL-3.0-only https://github.com/crs4/flatehr/blob/develop/LICENSE upstream project 2026-12-15 Copyleft obligations apply to derivative distributions; confirm compatibility before integrating.",
         "standards": "openEHR Simplified Data Template (simSDT) flat format",
         "kind": "tooling",
@@ -6039,7 +6012,7 @@
       "url": "software.html#ferrobridge",
       "fields": {
         "summary": "Pure-Rust bridge from openEHR to HL7 FHIR (FHIRconnect) and the OMOP Common Data Model (OMOCL), also accepting HL7 Version 2 messages over MLLP; the server is source-available under BUSL 1.1.",
-        "limitations": "OCC conformance has not been evaluated. No independent clinical assurance or production readiness is claimed. BUSL 1.1 server licence; production use terms must be checked with the licensor. Conformance is self-tested and partial. Upstream records FHIRconnect mapping 32/129 passing (97 held upstream) and OMOCL 200/208; badges are not full coverage. One listed maintainer (bus factor one) and AI-assisted development is disclosed; no external human contributors or independent review were found. Version 0.0.36 of a 3.5-month-old repository; no independent deployment or accessibility audit was found.",
+        "limitations": "No independent clinical assurance or production readiness is claimed. BUSL 1.1 server licence; production use terms must be checked with the licensor. Conformance is self-tested and partial. Upstream records FHIRconnect mapping 32/129 passing (97 held upstream) and OMOCL 200/208; badges are not full coverage. One listed maintainer (bus factor one) and AI-assisted development is disclosed; no external human contributors or independent review were found. Version 0.0.36 of a 3.5-month-old repository; no independent deployment or accessibility audit was found.",
         "licensing": "source-available BUSL-1.1 upstream project 2026-12-15 https://github.com/FerroHEALTH/FerroBRIDGE/blob/main/LICENSE Root BUSL 1.1 with Licensor Cadasto B.V.; production grant is non-commercial only, healthcare production use needs a commercial licence, and each version converts to Apache 2.0 four years after publication. Ten library crates are MIT OR Apache-2.0 after 2026-12-12; the server/app, operator API, OMOCL and OMOP CDM crates remain BUSL 1.1. Not an OSI-approved open-source licence for the server.",
         "standards": "openEHR ITS-REST API HL7 FHIR and FHIRconnect OMOP Common Data Model (OMOCL) HL7 Version 2 over MLLP",
         "kind": "adapter",
@@ -6071,7 +6044,7 @@
       "url": "software.html#ferroterm",
       "fields": {
         "summary": "Pure-Rust HL7 FHIR terminology server loading licensed code systems into a memory-mapped index; the server is source-available under BUSL 1.1 and code-system content is licensed separately.",
-        "limitations": "OCC conformance has not been evaluated. No independent clinical assurance or production readiness is claimed. BUSL 1.1 server licence and separately licensed code-system content; do not redistribute terminology content without its own licence. Conformance is self-tested against terminology ecosystem suites; no independent conformance or deployment was found. One listed maintainer (bus factor one); AI-assisted development is disclosed; no external human maintainer or reviewer was found. Accessibility e2e checks are automated design checks, not an audit or VPAT.",
+        "limitations": "No independent clinical assurance or production readiness is claimed. BUSL 1.1 server licence and separately licensed code-system content; do not redistribute terminology content without its own licence. Conformance is self-tested against terminology ecosystem suites; no independent conformance or deployment was found. One listed maintainer (bus factor one); AI-assisted development is disclosed; no external human maintainer or reviewer was found. Accessibility e2e checks are automated design checks, not an audit or VPAT.",
         "licensing": "source-available BUSL-1.1 upstream project 2026-12-15 https://github.com/FerroHEALTH/FerroTERM/blob/main/LICENSE Root BUSL 1.1 with Licensor Cadasto B.V.; non-commercial production grant, commercial/healthcare production use needs a commercial licence, four-year conversion to Apache 2.0 per version. Ten reader crates are MIT OR Apache-2.0 after 2026-12-12; the server/app and other crates remain BUSL 1.1. Code-system content (for example SNOMED CT, LOINC, ICD, RxNorm) is licensed by its owners and is not distributed by FerroTERM; users need their own content licences.",
         "standards": "HL7 FHIR terminology services SNOMED CT LOINC",
         "kind": "terminology-service",
@@ -6161,7 +6134,7 @@
       "url": "software.html#care-ohc",
       "fields": {
         "summary": "Open-source EMR and hospital platform stewarded by the Open Healthcare Network Foundation. The core is described as FHIR R5-aligned, with configurable forms, plugins and self-hosting; it is a clinical application, not an openEHR repository or an OCC lifelong health record.",
-        "limitations": "OCC conformance has not been evaluated. CARE is an EMR/hospital application, not an openEHR repository. It does not by itself satisfy OCC's lifelong health record requirement. FHIR R5, SNOMED CT, LOINC, UCUM, ICD-10 and ABDM support are upstream website and governance claims; no independent implementation, conformance or interoperability test was performed by OCC. Deployment and coverage figures are self-reported and not independently verified. The FOSDEM 2027 abstract reports 2,900 facilities, 10 states and two countries, while the website reports 3,456 facilities and 193 million people covered, with a source dated 3 December 2026. Accessibility, security, clinical assurance and local regulatory fitness have not been assessed by OCC. CARE is also the name of a separate Public Health Action Network patient-led research project; record id care-ohc disambiguates this Open Healthcare Network platform.",
+        "limitations": "CARE is an EMR/hospital application, not an openEHR repository. It does not by itself satisfy OCC's lifelong health record requirement. FHIR R5, SNOMED CT, LOINC, UCUM, ICD-10 and ABDM support are upstream website and governance claims; no independent implementation, conformance or interoperability test was performed by OCC. Deployment and coverage figures are self-reported and not independently verified. The FOSDEM 2027 abstract reports 2,900 facilities, 10 states and two countries, while the website reports 3,456 facilities and 193 million people covered, with a source dated 3 December 2026. Accessibility, security, clinical assurance and local regulatory fitness have not been assessed by OCC. CARE is also the name of a separate Public Health Action Network patient-led research project; record id care-ohc disambiguates this Open Healthcare Network platform.",
         "licensing": "open-source MIT https://github.com/ohcnetwork/care/blob/develop/LICENSE CARE backend and frontend repositories 2026-12-18 MIT was verified from GitHub licence metadata and the LICENSE files for care and care_fe on 2026-12-18; related plugins and other organization repositories have varying or missing licence metadata. The project reports a verified Digital Public Good status. That registry listing is separate from OCC conformance, clinical assurance, security assessment and accessibility review.",
         "standards": "HL7 FHIR SNOMED CT LOINC UCUM ICD-10 Ayushman Bharat Digital Mission (ABDM)",
         "kind": "application",
@@ -6194,7 +6167,7 @@
       "url": "software.html#open-hospital",
       "fields": {
         "summary": "GPL-3.0 hospital information management system created by Informatici Senza Frontiere. It is a Java desktop application for low-resource facilities, with standalone and client/server modes and an explicit design goal of working without an internet connection. It is a facility application, not an openEHR repository or configurable OCC workspace.",
-        "limitations": "OCC conformance has not been evaluated. Open Hospital is an EMR/HIS application, not an openEHR repository and not a configurable OCC workspace built on governed clinical models. No FHIR or openEHR support was found in the reviewed project documentation; the REST API is marked work in progress. Installation, country and patient counts are self-reported and vary across website pages: the homepage reports 23 active installations and 13 countries, while the About page reports 33 installations in 15 countries, checked 2026-12-18. The documentation repository has no GitHub-detected licence; GPL-3.0 is verified for the core, GUI, API, UI and release repositories. Accessibility, security, clinical assurance and local regulatory fitness have not been assessed by OCC.",
+        "limitations": "Open Hospital is an EMR/HIS application, not an openEHR repository and not a configurable OCC workspace built on governed clinical models. No FHIR or openEHR support was found in the reviewed project documentation; the REST API is marked work in progress. Installation, country and patient counts are self-reported and vary across website pages: the homepage reports 23 active installations and 13 countries, while the About page reports 33 installations in 15 countries, checked 2026-12-18. The documentation repository has no GitHub-detected licence; GPL-3.0 is verified for the core, GUI, API, UI and release repositories. Accessibility, security, clinical assurance and local regulatory fitness have not been assessed by OCC.",
         "licensing": "open-source GPL-3.0 https://github.com/informatici/openhospital/blob/master/LICENSE Open Hospital release assembly, core, GUI, API and web UI repositories 2026-12-18 GPL-3.0 was detected for the release, core, GUI, API and UI repositories on 2026-12-18; the documentation repository has no GitHub-detected licence.",
         "kind": "application",
         "repositories": "https://github.com/informatici/openhospital release-assembly https://github.com/informatici/openhospital-core core-library https://github.com/informatici/openhospital-gui desktop-gui https://github.com/informatici/openhospital-api rest-api-work-in-progress https://github.com/informatici/openhospital-ui web-ui-work-in-progress https://github.com/informatici/openhospital-doc documentation",
@@ -11039,7 +11012,7 @@
     }
   },
   "counts": {
-    "assessments": 5,
+    "assessments": 6,
     "blocks": 30,
     "journeys": 16,
     "research": 14,

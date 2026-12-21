@@ -30,6 +30,7 @@ TARGETS = [
     ('schemas/software.schema.json', 'data/software.json', 'items'),
     ('schemas/organization.schema.json', 'data/organizations.json', 'document'),
     ('schemas/assessment.schema.json', 'data/assessments.json', 'items'),
+    ('schemas/assessment-triage.schema.json', 'data/assessment-triage.json', 'document'),
     ('schemas/requirement.schema.json', 'data/requirements.json', 'items'),
     ('schemas/research.schema.json', 'data/research.json', 'items'),
     ('schemas/dpg-status.schema.json', 'data/dpg-status.json', 'document'),

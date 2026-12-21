@@ -1,0 +1,23 @@
+{
+  "schema_version": "1.0",
+  "kind": "content-preservation-review-decisions",
+  "baseline_id": "occ-preservation-2026-12-20-main-168",
+  "note": "Archived decision for the exact assessment-programme comparison. The accepted state was promoted to baseline occ-preservation-2026-12-21-assessment-programme.",
+  "decisions": [
+    {
+      "id": "assessment-programme-2026-12-21",
+      "decision": "accepted",
+      "baseline_id": "occ-preservation-2026-12-20-main-168",
+      "approved_by": "Mike Gifford",
+      "approved_on": "2026-12-21",
+      "justification": "Reviewed the 2026-12-21 assessment-programme comparison. It records 456 additions, 196 modifications, 1 relocation and 308 removals. The only removed prose strings are the identical blanket limitation \"OCC conformance has not been evaluated.\" (76) and its now-conditional \"Limitations\" headings (26); all other recorded limitation text remains. The 27 removed qualification and structured-field items and 152 relationship edges are the corresponding removal of that blanket statement. Added content gives every software record a neutral assessment status and route, documents the assessment programme, and links the first local automated LHR run. No public anchor was removed. The software count is unchanged; six assessment records cover the same six first-wave software records and remain not-tested. Maintainer Mike Gifford approved this programme in the 2026-12-21 session with \"agreed. Proceed as you have specified.\" and asked that unevaluated projects not be made to look bad.",
+      "observation_sha256": "2dc87a716c9ffb1cd3ae1d6895c4b4d9c9b41c9494d6869b49ba5b10a66b725a",
+      "comparison_sha256": "8326b8889f50265b9a99ca96d92dcef2be6f214ab2cf04f0b976fe89d11c6bf0",
+      "evidence": [
+        "docs/handover/2026-12-21-assessment-programme.md",
+        "docs/assurance/assessment-programme.md",
+        "docs/content-design/preservation-comparisons/assessment-programme-2026-12-21.md"
+      ]
+    }
+  ]
+}

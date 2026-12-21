@@ -37,7 +37,7 @@ Put the handover and its lessons entry in the same pull request as the change. D
 - `reviews/` holds **dated reviews and audits**. A review records a disposition about a particular scope; it may produce a lesson, but the durable lesson is filed under `lessons/`.
 - `lessons/` holds **what to do differently next time**, with dates and links to the evidence or handover that prompted it.
 
-At 2026-12-18, `data/assessments.json` contains five proposed assessment plans and no executed OCC assessment result. Do not describe a plan or review as completed assurance.
+At 2026-12-21, `data/assessments.json` contains six proposed assessment plans and one local automated LHR test run. No independent OCC assessment result has been accepted. Do not describe a plan, a local run or a review as completed assurance. See the [software assessment programme](assurance/assessment-programme.md).
 
 ## Architecture decisions
 

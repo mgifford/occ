@@ -53,9 +53,7 @@
     "review": {
       "status": "pending",
       "reviewed_at": "2026-12-04",
-      "limitations": [
-        "OCC conformance has not been evaluated."
-      ]
+      "limitations": []
     },
     "capabilities": [
       {
@@ -150,9 +148,7 @@
     "review": {
       "status": "pending",
       "reviewed_at": "2026-12-04",
-      "limitations": [
-        "OCC conformance has not been evaluated."
-      ]
+      "limitations": []
     },
     "capabilities": [
       {
@@ -266,9 +262,7 @@
     "review": {
       "status": "pending",
       "reviewed_at": "2026-12-04",
-      "limitations": [
-        "OCC conformance has not been evaluated."
-      ]
+      "limitations": []
     },
     "capabilities": [
       {
@@ -370,8 +364,7 @@
       "status": "pending",
       "reviewed_at": "2026-12-04",
       "limitations": [
-        "Not an unrestricted open-source offering; check edition-specific terms.",
-        "OCC conformance has not been evaluated."
+        "Not an unrestricted open-source offering; check edition-specific terms."
       ]
     }
   },
@@ -432,8 +425,7 @@
       "status": "pending",
       "reviewed_at": "2026-12-04",
       "limitations": [
-        "Not an unrestricted open-source offering; check edition-specific terms.",
-        "OCC conformance has not been evaluated."
+        "Not an unrestricted open-source offering; check edition-specific terms."
       ]
     }
   },
@@ -498,9 +490,7 @@
     "review": {
       "status": "pending",
       "reviewed_at": "2026-12-04",
-      "limitations": [
-        "OCC conformance has not been evaluated."
-      ]
+      "limitations": []
     },
     "capabilities": [
       {
@@ -608,9 +598,7 @@
     "review": {
       "status": "pending",
       "reviewed_at": "2026-12-04",
-      "limitations": [
-        "OCC conformance has not been evaluated."
-      ]
+      "limitations": []
     },
     "capabilities": [
       {
@@ -721,9 +709,7 @@
     "review": {
       "status": "pending",
       "reviewed_at": "2026-12-04",
-      "limitations": [
-        "OCC conformance has not been evaluated."
-      ]
+      "limitations": []
     }
   },
   {
@@ -784,9 +770,7 @@
     "review": {
       "status": "pending",
       "reviewed_at": "2026-12-04",
-      "limitations": [
-        "OCC conformance has not been evaluated."
-      ]
+      "limitations": []
     }
   },
   {
@@ -852,7 +836,6 @@
       "status": "pending",
       "reviewed_at": "2026-12-04",
       "limitations": [
-        "OCC conformance has not been evaluated.",
         "Selected as the initial aggregate reporting reference; not executed in the OCC environment."
       ]
     },
@@ -1075,7 +1058,6 @@
       "reviewed_at": "2026-12-04",
       "limitations": [
         "Complete diia-engine distribution and third-party dependency licences remain unverified; some repositories have no detected licence.",
-        "OCC conformance has not been evaluated.",
         "GovStack candidate fit-gap is third-party evidence, not OCC independent verification.",
         "OECD/OGP/EU listings are contextual, not implementation or clinical evidence.",
         "The Diia app (diia-open-source, EUPL-1.2) is a separate codebase and licence.",
@@ -1153,7 +1135,6 @@
       "status": "reviewed",
       "reviewed_at": "2026-12-04",
       "limitations": [
-        "OCC conformance has not been evaluated.",
         "Live smoke test executed 2026-12-04 on EHRbase 2.39.0; no formal conformance assessment."
       ]
     },
@@ -1282,7 +1263,6 @@
       "status": "pending",
       "reviewed_at": "2026-12-15",
       "limitations": [
-        "OCC conformance has not been evaluated.",
         "No independent clinical assurance or production readiness is claimed. Not procurement-ready or clinically assured.",
         "Source-available under BUSL 1.1 (Licensor Cadasto B.V.); production grant is non-commercial and commercial uses need a licence.",
         "Conformance evidence is a self-tested Veredictum 0.4.1 run (2871 passed, 3 failed, 1 errored, 199 skipped of 3074 rows, with four rows described as a deliberate deviation). Veredictum is a separate repository and licence but shares the same maintainer, is 0.x and is not openEHR SEC approved; no independent reproduction or certification was found.",
@@ -1537,7 +1517,6 @@
       "reviewed_at": "2026-12-04",
       "limitations": [
         "Licence not verified from an upstream licence file at snapshot.",
-        "OCC conformance has not been evaluated.",
         "Upstream repository is archived and no licence file was detected on 2026-12-04.",
         "Parked with dated evidence in docs/software/licence-backlog.md (2026-12-04)."
       ]
@@ -1604,9 +1583,7 @@
     "review": {
       "status": "pending",
       "reviewed_at": "2026-12-04",
-      "limitations": [
-        "OCC conformance has not been evaluated."
-      ]
+      "limitations": []
     }
   },
   {
@@ -1667,9 +1644,7 @@
     "review": {
       "status": "pending",
       "reviewed_at": "2026-12-04",
-      "limitations": [
-        "OCC conformance has not been evaluated."
-      ]
+      "limitations": []
     }
   },
   {
@@ -1726,9 +1701,7 @@
     "review": {
       "status": "pending",
       "reviewed_at": "2026-12-04",
-      "limitations": [
-        "OCC conformance has not been evaluated."
-      ]
+      "limitations": []
     },
     "capabilities": [
       {
@@ -1815,9 +1788,7 @@
     "review": {
       "status": "pending",
       "reviewed_at": "2026-12-04",
-      "limitations": [
-        "OCC conformance has not been evaluated."
-      ]
+      "limitations": []
     }
   },
   {
@@ -1885,9 +1856,7 @@
     "review": {
       "status": "pending",
       "reviewed_at": "2026-12-04",
-      "limitations": [
-        "OCC conformance has not been evaluated."
-      ]
+      "limitations": []
     },
     "capabilities": [
       {
@@ -1990,7 +1959,6 @@
       "reviewed_at": "2026-12-04",
       "limitations": [
         "Licence not verified from an upstream licence file at snapshot.",
-        "OCC conformance has not been evaluated.",
         "No authoritative repository was identified on 2026-12-04.",
         "Parked with dated evidence in docs/software/licence-backlog.md (2026-12-04)."
       ]
@@ -2101,9 +2069,7 @@
     "review": {
       "status": "pending",
       "reviewed_at": "2026-12-04",
-      "limitations": [
-        "OCC conformance has not been evaluated."
-      ]
+      "limitations": []
     },
     "capabilities": [
       {
@@ -2201,8 +2167,7 @@
       "status": "pending",
       "reviewed_at": "2026-12-04",
       "limitations": [
-        "Not an unrestricted open-source offering; check edition-specific terms.",
-        "OCC conformance has not been evaluated."
+        "Not an unrestricted open-source offering; check edition-specific terms."
       ]
     }
   },
@@ -2264,9 +2229,7 @@
     "review": {
       "status": "pending",
       "reviewed_at": "2026-12-04",
-      "limitations": [
-        "OCC conformance has not been evaluated."
-      ]
+      "limitations": []
     },
     "capabilities": [
       {
@@ -2365,7 +2328,6 @@
       "reviewed_at": "2026-12-04",
       "limitations": [
         "Licence not verified from an upstream licence file at snapshot.",
-        "OCC conformance has not been evaluated.",
         "Custom NLM/LOINC terms, not an OSI licence; review before redistribution.",
         "Parked with dated evidence in docs/software/licence-backlog.md (2026-12-04)."
       ]
@@ -2425,9 +2387,7 @@
     "review": {
       "status": "pending",
       "reviewed_at": "2026-12-04",
-      "limitations": [
-        "OCC conformance has not been evaluated."
-      ]
+      "limitations": []
     }
   },
   {
@@ -2488,9 +2448,7 @@
     "review": {
       "status": "pending",
       "reviewed_at": "2026-12-04",
-      "limitations": [
-        "OCC conformance has not been evaluated."
-      ]
+      "limitations": []
     },
     "capabilities": [
       {
@@ -2589,7 +2547,6 @@
       "status": "pending",
       "reviewed_at": "2026-12-04",
       "limitations": [
-        "OCC conformance has not been evaluated.",
         "Maintenance requires verification: no release line verified after 2023 and no OCC assessment."
       ]
     },
@@ -2695,9 +2652,7 @@
     "review": {
       "status": "pending",
       "reviewed_at": "2026-12-04",
-      "limitations": [
-        "OCC conformance has not been evaluated."
-      ]
+      "limitations": []
     },
     "capabilities": [
       {
@@ -2801,9 +2756,7 @@
     "review": {
       "status": "pending",
       "reviewed_at": "2026-12-04",
-      "limitations": [
-        "OCC conformance has not been evaluated."
-      ]
+      "limitations": []
     },
     "capabilities": [
       {
@@ -2905,8 +2858,7 @@
       "status": "pending",
       "reviewed_at": "2026-12-04",
       "limitations": [
-        "Not an unrestricted open-source offering; check edition-specific terms.",
-        "OCC conformance has not been evaluated."
+        "Not an unrestricted open-source offering; check edition-specific terms."
       ]
     }
   },
@@ -2963,7 +2915,6 @@
       "reviewed_at": "2026-12-04",
       "limitations": [
         "Licence not verified from an upstream licence file at snapshot.",
-        "OCC conformance has not been evaluated.",
         "Parked with dated evidence in docs/software/licence-backlog.md (2026-12-04)."
       ]
     },
@@ -3081,8 +3032,7 @@
       "status": "pending",
       "reviewed_at": "2026-12-04",
       "limitations": [
-        "The Apache-2.0 expression was recorded for ohs-player. GitHub detects Apache-2.0 for the three reference apps (client app, web portal, backend); their licence files were not read.",
-        "OCC conformance has not been evaluated."
+        "The Apache-2.0 expression was recorded for ohs-player. GitHub detects Apache-2.0 for the three reference apps (client app, web portal, backend); their licence files were not read."
       ]
     },
     "capabilities": [
@@ -3355,9 +3305,7 @@
     "review": {
       "status": "pending",
       "reviewed_at": "2026-12-04",
-      "limitations": [
-        "OCC conformance has not been evaluated."
-      ]
+      "limitations": []
     },
     "capabilities": [
       {
@@ -3460,7 +3408,6 @@
       "reviewed_at": "2026-12-04",
       "limitations": [
         "Licence not verified from an upstream licence file at snapshot.",
-        "OCC conformance has not been evaluated.",
         "No authoritative repository was identified on 2026-12-04.",
         "Parked with dated evidence in docs/software/licence-backlog.md (2026-12-04)."
       ]
@@ -3565,9 +3512,7 @@
     "review": {
       "status": "pending",
       "reviewed_at": "2026-12-04",
-      "limitations": [
-        "OCC conformance has not been evaluated."
-      ]
+      "limitations": []
     }
   },
   {
@@ -3636,7 +3581,6 @@
       "status": "pending",
       "reviewed_at": "2026-12-04",
       "limitations": [
-        "OCC conformance has not been evaluated.",
         "Development moved to the openFHIR organization; the Medblocks openFHIR repository is archived. No OCC mapping-fidelity test has been executed."
       ]
     },
@@ -3763,9 +3707,7 @@
     "review": {
       "status": "pending",
       "reviewed_at": "2026-12-04",
-      "limitations": [
-        "OCC conformance has not been evaluated."
-      ]
+      "limitations": []
     },
     "capabilities": [
       {
@@ -3864,9 +3806,7 @@
     "review": {
       "status": "pending",
       "reviewed_at": "2026-12-04",
-      "limitations": [
-        "OCC conformance has not been evaluated."
-      ]
+      "limitations": []
     },
     "capabilities": [
       {
@@ -3961,9 +3901,7 @@
     "review": {
       "status": "pending",
       "reviewed_at": "2026-12-04",
-      "limitations": [
-        "OCC conformance has not been evaluated."
-      ]
+      "limitations": []
     }
   },
   {
@@ -4028,7 +3966,6 @@
       "reviewed_at": "2026-12-04",
       "limitations": [
         "Licence not verified from an upstream licence file at snapshot.",
-        "OCC conformance has not been evaluated.",
         "No authoritative repository was identified on 2026-12-04.",
         "Parked with dated evidence in docs/software/licence-backlog.md (2026-12-04)."
       ]
@@ -4088,9 +4025,7 @@
     "review": {
       "status": "pending",
       "reviewed_at": "2026-12-04",
-      "limitations": [
-        "OCC conformance has not been evaluated."
-      ]
+      "limitations": []
     },
     "capabilities": [
       {
@@ -4329,9 +4264,7 @@
     "review": {
       "status": "pending",
       "reviewed_at": "2026-12-04",
-      "limitations": [
-        "OCC conformance has not been evaluated."
-      ]
+      "limitations": []
     }
   },
   {
@@ -4392,7 +4325,6 @@
       "reviewed_at": "2026-12-04",
       "limitations": [
         "Licence not verified from an upstream licence file at snapshot.",
-        "OCC conformance has not been evaluated.",
         "The linked repository contains standards documents, not the deployable platform.",
         "Parked with dated evidence in docs/software/licence-backlog.md (2026-12-04)."
       ]
@@ -4452,9 +4384,7 @@
     "review": {
       "status": "pending",
       "reviewed_at": "2026-12-04",
-      "limitations": [
-        "OCC conformance has not been evaluated."
-      ]
+      "limitations": []
     },
     "capabilities": [
       {
@@ -4549,9 +4479,7 @@
     "review": {
       "status": "pending",
       "reviewed_at": "2026-12-04",
-      "limitations": [
-        "OCC conformance has not been evaluated."
-      ]
+      "limitations": []
     },
     "capabilities": [
       {
@@ -4665,7 +4593,6 @@
       "status": "pending",
       "reviewed_at": "2026-12-15",
       "limitations": [
-        "OCC conformance has not been evaluated.",
         "No independent clinical assurance or production readiness is claimed.",
         "The specification is a vendor-maintained proposal under development, not an official openEHR standard.",
         "Relational validation is not a full clinical data repository: versioning, audit, contributions, access control and repository APIs are not provided by design.",
@@ -4860,7 +4787,6 @@
       "status": "pending",
       "reviewed_at": "2026-12-15",
       "limitations": [
-        "OCC conformance has not been evaluated.",
         "No independent clinical assurance or production readiness is claimed.",
         "Licensing is unverified.",
         "Synchronization conflicts, recovery and production suitability have not been tested.",
@@ -4971,7 +4897,6 @@
       "status": "pending",
       "reviewed_at": "2026-12-15",
       "limitations": [
-        "OCC conformance has not been evaluated.",
         "No independent clinical assurance or production readiness is claimed.",
         "Educational example; not a production implementation and not independently tested by OCC.",
         "Outside the existing Community Health snapshot; no Community Health score is assigned."
@@ -5075,7 +5000,6 @@
       "status": "pending",
       "reviewed_at": "2026-12-15",
       "limitations": [
-        "OCC conformance has not been evaluated.",
         "No independent clinical assurance or production readiness is claimed.",
         "Licensing is unverified.",
         "Example configuration, not a validated clinical template or production deployment.",
@@ -5188,7 +5112,6 @@
       "status": "pending",
       "reviewed_at": "2026-12-15",
       "limitations": [
-        "OCC conformance has not been evaluated.",
         "No independent clinical assurance or production readiness is claimed.",
         "Licensing is unverified.",
         "Educational demonstration; accessibility and clinical validation are not established.",
@@ -5293,7 +5216,6 @@
       "status": "pending",
       "reviewed_at": "2026-12-15",
       "limitations": [
-        "OCC conformance has not been evaluated.",
         "No independent clinical assurance or production readiness is claimed.",
         "Licensing is unverified.",
         "Course material, not a maintained product; no clinical or accessibility assurance.",
@@ -5398,7 +5320,6 @@
       "status": "pending",
       "reviewed_at": "2026-12-15",
       "limitations": [
-        "OCC conformance has not been evaluated.",
         "No independent clinical assurance or production readiness is claimed.",
         "Licensing is unverified.",
         "Benchmark methodology and results have not been reviewed; performance measurements cannot be treated as institutional evidence.",
@@ -5501,7 +5422,6 @@
       "status": "pending",
       "reviewed_at": "2026-12-15",
       "limitations": [
-        "OCC conformance has not been evaluated.",
         "No independent clinical assurance or production readiness is claimed.",
         "Example plugin; compatibility with current openFHIR releases has not been verified.",
         "Outside the existing Community Health snapshot; no Community Health score is assigned."
@@ -5613,7 +5533,6 @@
       "status": "pending",
       "reviewed_at": "2026-12-15",
       "limitations": [
-        "OCC conformance has not been evaluated.",
         "No independent clinical assurance or production readiness is claimed.",
         "Licensing is unverified.",
         "Educational pipeline; not evaluated for clinical use or data protection.",
@@ -5716,7 +5635,6 @@
       "status": "pending",
       "reviewed_at": "2026-12-15",
       "limitations": [
-        "OCC conformance has not been evaluated.",
         "No independent clinical assurance or production readiness is claimed.",
         "Educational material; not a production product. No clinical or accessibility assurance.",
         "Outside the existing Community Health snapshot; no Community Health score is assigned."
@@ -5820,7 +5738,6 @@
       "status": "pending",
       "reviewed_at": "2026-12-15",
       "limitations": [
-        "OCC conformance has not been evaluated.",
         "No independent clinical assurance or production readiness is claimed.",
         "Licensing is unverified.",
         "Agent skills are not clinical decision support; prompt-injection, evidence and safety behaviour are untested.",
@@ -5923,7 +5840,6 @@
       "status": "pending",
       "reviewed_at": "2026-12-15",
       "limitations": [
-        "OCC conformance has not been evaluated.",
         "No independent clinical assurance or production readiness is claimed.",
         "Profiling output can contain sensitive values; use approved access and de-identification controls.",
         "OMOP-oriented; not adopted as OCC operational clinical architecture.",
@@ -6022,7 +5938,6 @@
       "status": "pending",
       "reviewed_at": "2026-12-15",
       "limitations": [
-        "OCC conformance has not been evaluated.",
         "No independent clinical assurance or production readiness is claimed.",
         "Licensing is unverified.",
         "Automated mapping suggestions are not equivalence and require clinical review.",
@@ -6113,7 +6028,6 @@
       "status": "pending",
       "reviewed_at": "2026-12-15",
       "limitations": [
-        "OCC conformance has not been evaluated.",
         "No independent clinical assurance or production readiness is claimed.",
         "Licensing is unverified.",
         "Designed for observational data models; does not replace operational clinical governance or OCC assurance.",
@@ -6202,7 +6116,6 @@
       "status": "pending",
       "reviewed_at": "2026-12-15",
       "limitations": [
-        "OCC conformance has not been evaluated.",
         "No independent clinical assurance or production readiness is claimed.",
         "General-purpose infrastructure; requiring it adds deployment complexity. Not required by OCC patterns.",
         "Outside the existing Community Health snapshot; no Community Health score is assigned."
@@ -6290,7 +6203,6 @@
       "status": "pending",
       "reviewed_at": "2026-12-15",
       "limitations": [
-        "OCC conformance has not been evaluated.",
         "No independent clinical assurance or production readiness is claimed.",
         "Operational complexity and connector/database compatibility must be assessed locally.",
         "Change streams contain clinical data and require purpose limitation and access controls.",
@@ -6379,7 +6291,6 @@
       "status": "pending",
       "reviewed_at": "2026-12-15",
       "limitations": [
-        "OCC conformance has not been evaluated.",
         "No independent clinical assurance or production readiness is claimed.",
         "Manual data processing is not a governed migration pipeline; outputs need provenance and review.",
         "Do not use with identifiable patient data outside approved controls.",
@@ -6468,7 +6379,6 @@
       "status": "pending",
       "reviewed_at": "2026-12-15",
       "limitations": [
-        "OCC conformance has not been evaluated.",
         "No independent clinical assurance or production readiness is claimed.",
         "Pipeline code and credentials need governance; not a clinical data repository.",
         "Outside the existing Community Health snapshot; no Community Health score is assigned."
@@ -6558,7 +6468,6 @@
       "status": "pending",
       "reviewed_at": "2026-12-15",
       "limitations": [
-        "OCC conformance has not been evaluated.",
         "No independent clinical assurance or production readiness is claimed.",
         "Elastic License 2.0 restricts some uses; verify licence terms before adoption.",
         "Checks must be derived from reviewed clinical constraints; quality checks are not clinical validation.",
@@ -6648,7 +6557,6 @@
       "status": "pending",
       "reviewed_at": "2026-12-15",
       "limitations": [
-        "OCC conformance has not been evaluated.",
         "No independent clinical assurance or production readiness is claimed.",
         "A data contract does not by itself provide openEHR clinical repository behaviour.",
         "Contract evolution and generated artefacts require version pinning.",
@@ -6737,7 +6645,6 @@
       "status": "pending",
       "reviewed_at": "2026-12-15",
       "limitations": [
-        "OCC conformance has not been evaluated.",
         "No independent clinical assurance or production readiness is claimed.",
         "Known limits reported by upstream include timestamp offset handling in CSV and Parquet type checking; verify before use.",
         "Outside the existing Community Health snapshot; no Community Health score is assigned."
@@ -6834,7 +6741,6 @@
       "status": "pending",
       "reviewed_at": "2026-12-15",
       "limitations": [
-        "OCC conformance has not been evaluated.",
         "No independent clinical assurance or production readiness is claimed.",
         "Deployment and operational support requirements must be assessed locally.",
         "Mediation is not clinical authority or semantic mapping by itself.",
@@ -6923,7 +6829,6 @@
       "status": "pending",
       "reviewed_at": "2026-12-15",
       "limitations": [
-        "OCC conformance has not been evaluated.",
         "No independent clinical assurance or production readiness is claimed.",
         "Synthetic data does not reproduce real clinical complexity, coding inconsistencies or patient safety risks.",
         "Generated data is not patient information and must not be represented as real evidence.",
@@ -7012,7 +6917,6 @@
       "status": "pending",
       "reviewed_at": "2026-12-15",
       "limitations": [
-        "OCC conformance has not been evaluated.",
         "No independent clinical assurance or production readiness is claimed.",
         "FHIR conformance tests do not establish clinical safety, usability, accessibility or openEHR repository fidelity.",
         "Outside the existing Community Health snapshot; no Community Health score is assigned."
@@ -7172,7 +7076,6 @@
       "status": "pending",
       "reviewed_at": "2026-12-15",
       "limitations": [
-        "OCC conformance has not been evaluated.",
         "No independent clinical assurance or production readiness is claimed.",
         "A single contributor is listed on GitHub and no release tags, CI workflow, security policy or governance file were found at the reviewed commit.",
         "Generated clinical forms were not assessed by OCC; the source review found missing label associations and no ARIA attributes.",
@@ -7360,7 +7263,6 @@
       "status": "pending",
       "reviewed_at": "2026-12-15",
       "limitations": [
-        "OCC conformance has not been evaluated.",
         "No independent clinical assurance or production readiness is claimed.",
         "Validation follows bundled HL7 structures rather than runtime XSD validation; supported-version and structure currency should be checked.",
         "The library parses and validates HL7 v2 messages; this does not establish semantic interoperability or a production integration engine.",
@@ -7535,7 +7437,6 @@
       "status": "pending",
       "reviewed_at": "2026-12-15",
       "limitations": [
-        "OCC conformance has not been evaluated.",
         "No independent clinical assurance or production readiness is claimed.",
         "Research-reference status: the last release was 2022-11-03 and the last code commit was 2025-02-20; maintenance continuity is unverified.",
         "Requires an openEHR WebTemplate; terminology transformation is limited to template/value maps and no FHIR value-set validation was found.",
@@ -7769,7 +7670,6 @@
       "status": "pending",
       "reviewed_at": "2026-12-15",
       "limitations": [
-        "OCC conformance has not been evaluated.",
         "No independent clinical assurance or production readiness is claimed.",
         "BUSL 1.1 server licence; production use terms must be checked with the licensor.",
         "Conformance is self-tested and partial. Upstream records FHIRconnect mapping 32/129 passing (97 held upstream) and OMOCL 200/208; badges are not full coverage.",
@@ -7987,7 +7887,6 @@
       "status": "pending",
       "reviewed_at": "2026-12-15",
       "limitations": [
-        "OCC conformance has not been evaluated.",
         "No independent clinical assurance or production readiness is claimed.",
         "BUSL 1.1 server licence and separately licensed code-system content; do not redistribute terminology content without its own licence.",
         "Conformance is self-tested against terminology ecosystem suites; no independent conformance or deployment was found.",
@@ -8464,7 +8363,6 @@
       "status": "pending",
       "reviewed_at": "2026-12-18",
       "limitations": [
-        "OCC conformance has not been evaluated.",
         "CARE is an EMR/hospital application, not an openEHR repository. It does not by itself satisfy OCC's lifelong health record requirement.",
         "FHIR R5, SNOMED CT, LOINC, UCUM, ICD-10 and ABDM support are upstream website and governance claims; no independent implementation, conformance or interoperability test was performed by OCC.",
         "Deployment and coverage figures are self-reported and not independently verified. The FOSDEM 2027 abstract reports 2,900 facilities, 10 states and two countries, while the website reports 3,456 facilities and 193 million people covered, with a source dated 3 December 2026.",
@@ -8669,7 +8567,6 @@
       "status": "pending",
       "reviewed_at": "2026-12-18",
       "limitations": [
-        "OCC conformance has not been evaluated.",
         "Open Hospital is an EMR/HIS application, not an openEHR repository and not a configurable OCC workspace built on governed clinical models.",
         "No FHIR or openEHR support was found in the reviewed project documentation; the REST API is marked work in progress.",
         "Installation, country and patient counts are self-reported and vary across website pages: the homepage reports 23 active installations and 13 countries, while the About page reports 33 installations in 15 countries, checked 2026-12-18.",
