@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-21T12:25:52.677Z",
+  "generated": "2026-12-21T12:41:36.586Z",
   "base": "http://127.0.0.1:8360",
   "axe": "4.14.1",
   "pages": {
@@ -29,43 +29,7 @@
         "innerWidth": 320,
         "scrollWidth": 320,
         "overflow": 0,
-        "offenders": [
-          {
-            "tag": "table",
-            "cls": "",
-            "right": 513,
-            "width": 496,
-            "text": "Institutional readiness dimensions for patient-cen"
-          },
-          {
-            "tag": "caption",
-            "cls": "",
-            "right": 513,
-            "width": 496,
-            "text": "Institutional readiness dimensions for patient-cen"
-          },
-          {
-            "tag": "thead",
-            "cls": "",
-            "right": 513,
-            "width": 496,
-            "text": "DimensionQuestionEvidence to look forWarning sign"
-          },
-          {
-            "tag": "tr",
-            "cls": "",
-            "right": 513,
-            "width": 496,
-            "text": "DimensionQuestionEvidence to look forWarning sign"
-          },
-          {
-            "tag": "th",
-            "cls": "",
-            "right": 513,
-            "width": 113,
-            "text": "Warning sign"
-          }
-        ],
+        "offenders": [],
         "wide": [
           {
             "tag": "span",
@@ -131,43 +95,7 @@
         "innerWidth": 320,
         "scrollWidth": 320,
         "overflow": 0,
-        "offenders": [
-          {
-            "tag": "table",
-            "cls": "",
-            "right": 513,
-            "width": 496,
-            "text": "Institutional readiness dimensions for patient-cen"
-          },
-          {
-            "tag": "caption",
-            "cls": "",
-            "right": 513,
-            "width": 496,
-            "text": "Institutional readiness dimensions for patient-cen"
-          },
-          {
-            "tag": "thead",
-            "cls": "",
-            "right": 513,
-            "width": 496,
-            "text": "DimensionQuestionEvidence to look forWarning sign"
-          },
-          {
-            "tag": "tr",
-            "cls": "",
-            "right": 513,
-            "width": 496,
-            "text": "DimensionQuestionEvidence to look forWarning sign"
-          },
-          {
-            "tag": "th",
-            "cls": "",
-            "right": 513,
-            "width": 113,
-            "text": "Warning sign"
-          }
-        ],
+        "offenders": [],
         "wide": [
           {
             "tag": "span",
@@ -238,43 +166,7 @@
         "innerWidth": 320,
         "scrollWidth": 320,
         "overflow": 0,
-        "offenders": [
-          {
-            "tag": "table",
-            "cls": "",
-            "right": 538,
-            "width": 505,
-            "text": "Lifecycle events, access effect, propagation and e"
-          },
-          {
-            "tag": "caption",
-            "cls": "",
-            "right": 538,
-            "width": 505,
-            "text": "Lifecycle events, access effect, propagation and e"
-          },
-          {
-            "tag": "thead",
-            "cls": "",
-            "right": 538,
-            "width": 505,
-            "text": "EventEffect on accessPropagation concernsEvidence "
-          },
-          {
-            "tag": "tr",
-            "cls": "",
-            "right": 538,
-            "width": 505,
-            "text": "EventEffect on accessPropagation concernsEvidence "
-          },
-          {
-            "tag": "th",
-            "cls": "",
-            "right": 538,
-            "width": 129,
-            "text": "Evidence required"
-          }
-        ],
+        "offenders": [],
         "wide": [
           {
             "tag": "span",
@@ -349,43 +241,7 @@
         "innerWidth": 320,
         "scrollWidth": 320,
         "overflow": 0,
-        "offenders": [
-          {
-            "tag": "table",
-            "cls": "",
-            "right": 538,
-            "width": 505,
-            "text": "Lifecycle events, access effect, propagation and e"
-          },
-          {
-            "tag": "caption",
-            "cls": "",
-            "right": 538,
-            "width": 505,
-            "text": "Lifecycle events, access effect, propagation and e"
-          },
-          {
-            "tag": "thead",
-            "cls": "",
-            "right": 538,
-            "width": 505,
-            "text": "EventEffect on accessPropagation concernsEvidence "
-          },
-          {
-            "tag": "tr",
-            "cls": "",
-            "right": 538,
-            "width": 505,
-            "text": "EventEffect on accessPropagation concernsEvidence "
-          },
-          {
-            "tag": "th",
-            "cls": "",
-            "right": 538,
-            "width": 129,
-            "text": "Evidence required"
-          }
-        ],
+        "offenders": [],
         "wide": [
           {
             "tag": "span",
@@ -456,43 +312,7 @@
         "innerWidth": 320,
         "scrollWidth": 320,
         "overflow": 0,
-        "offenders": [
-          {
-            "tag": "table",
-            "cls": "",
-            "right": 439,
-            "width": 422,
-            "text": "Evidence levels and what they do not implyLevelWha"
-          },
-          {
-            "tag": "caption",
-            "cls": "",
-            "right": 439,
-            "width": 422,
-            "text": "Evidence levels and what they do not imply"
-          },
-          {
-            "tag": "thead",
-            "cls": "",
-            "right": 439,
-            "width": 422,
-            "text": "LevelWhat it establishesWhat it does not imply"
-          },
-          {
-            "tag": "tr",
-            "cls": "",
-            "right": 439,
-            "width": 422,
-            "text": "LevelWhat it establishesWhat it does not imply"
-          },
-          {
-            "tag": "th",
-            "cls": "",
-            "right": 439,
-            "width": 147,
-            "text": "What it does not imply"
-          }
-        ],
+        "offenders": [],
         "wide": [
           {
             "tag": "span",
@@ -558,43 +378,7 @@
         "innerWidth": 320,
         "scrollWidth": 320,
         "overflow": 0,
-        "offenders": [
-          {
-            "tag": "table",
-            "cls": "",
-            "right": 439,
-            "width": 422,
-            "text": "Evidence levels and what they do not implyLevelWha"
-          },
-          {
-            "tag": "caption",
-            "cls": "",
-            "right": 439,
-            "width": 422,
-            "text": "Evidence levels and what they do not imply"
-          },
-          {
-            "tag": "thead",
-            "cls": "",
-            "right": 439,
-            "width": 422,
-            "text": "LevelWhat it establishesWhat it does not imply"
-          },
-          {
-            "tag": "tr",
-            "cls": "",
-            "right": 439,
-            "width": 422,
-            "text": "LevelWhat it establishesWhat it does not imply"
-          },
-          {
-            "tag": "th",
-            "cls": "",
-            "right": 439,
-            "width": 147,
-            "text": "What it does not imply"
-          }
-        ],
+        "offenders": [],
         "wide": [
           {
             "tag": "span",
@@ -665,43 +449,7 @@
         "innerWidth": 320,
         "scrollWidth": 320,
         "overflow": 0,
-        "offenders": [
-          {
-            "tag": "table",
-            "cls": "",
-            "right": 342,
-            "width": 325,
-            "text": "WHO DPI-H components and candidate OCC block mappi"
-          },
-          {
-            "tag": "caption",
-            "cls": "",
-            "right": 342,
-            "width": 325,
-            "text": "WHO DPI-H components and candidate OCC block mappi"
-          },
-          {
-            "tag": "thead",
-            "cls": "",
-            "right": 342,
-            "width": 325,
-            "text": "ComponentPurposeMapped blocks"
-          },
-          {
-            "tag": "tr",
-            "cls": "",
-            "right": 342,
-            "width": 325,
-            "text": "ComponentPurposeMapped blocks"
-          },
-          {
-            "tag": "th",
-            "cls": "",
-            "right": 342,
-            "width": 83,
-            "text": "Mapped blocks"
-          }
-        ],
+        "offenders": [],
         "wide": [
           {
             "tag": "span",
@@ -767,43 +515,7 @@
         "innerWidth": 320,
         "scrollWidth": 320,
         "overflow": 0,
-        "offenders": [
-          {
-            "tag": "table",
-            "cls": "",
-            "right": 342,
-            "width": 325,
-            "text": "WHO DPI-H components and candidate OCC block mappi"
-          },
-          {
-            "tag": "caption",
-            "cls": "",
-            "right": 342,
-            "width": 325,
-            "text": "WHO DPI-H components and candidate OCC block mappi"
-          },
-          {
-            "tag": "thead",
-            "cls": "",
-            "right": 342,
-            "width": 325,
-            "text": "ComponentPurposeMapped blocks"
-          },
-          {
-            "tag": "tr",
-            "cls": "",
-            "right": 342,
-            "width": 325,
-            "text": "ComponentPurposeMapped blocks"
-          },
-          {
-            "tag": "th",
-            "cls": "",
-            "right": 342,
-            "width": 83,
-            "text": "Mapped blocks"
-          }
-        ],
+        "offenders": [],
         "wide": [
           {
             "tag": "span",
@@ -3614,43 +3326,7 @@
         "innerWidth": 320,
         "scrollWidth": 320,
         "overflow": 0,
-        "offenders": [
-          {
-            "tag": "table",
-            "cls": "",
-            "right": 448,
-            "width": 431,
-            "text": "Organizations with software records in the catalog"
-          },
-          {
-            "tag": "caption",
-            "cls": "",
-            "right": 448,
-            "width": 431,
-            "text": "Organizations with software records in the catalog"
-          },
-          {
-            "tag": "thead",
-            "cls": "",
-            "right": 448,
-            "width": 431,
-            "text": "OrganizationSoftware recordsRecorded rolesShared s"
-          },
-          {
-            "tag": "tr",
-            "cls": "",
-            "right": 448,
-            "width": 431,
-            "text": "OrganizationSoftware recordsRecorded rolesShared s"
-          },
-          {
-            "tag": "th",
-            "cls": "",
-            "right": 448,
-            "width": 121,
-            "text": "Shared standards (sample)"
-          }
-        ],
+        "offenders": [],
         "wide": [
           {
             "tag": "span",
@@ -3659,14 +3335,6 @@
             "clientWidth": 1,
             "overflowX": "hidden",
             "text": "Permalink to How to contribute organizat"
-          },
-          {
-            "tag": "div",
-            "cls": "tablewrap",
-            "scrollWidth": 431,
-            "clientWidth": 286,
-            "overflowX": "auto",
-            "text": "Organizations with software records in t"
           },
           {
             "tag": "span",
@@ -3691,6 +3359,14 @@
             "clientWidth": 1,
             "overflowX": "hidden",
             "text": "Permalink to Concentration at a glance"
+          },
+          {
+            "tag": "span",
+            "cls": "sr-only",
+            "scrollWidth": 305,
+            "clientWidth": 1,
+            "overflowX": "hidden",
+            "text": "Permalink to Informatici Senza Frontiere"
           }
         ]
       },
@@ -3716,43 +3392,7 @@
         "innerWidth": 320,
         "scrollWidth": 320,
         "overflow": 0,
-        "offenders": [
-          {
-            "tag": "table",
-            "cls": "",
-            "right": 448,
-            "width": 431,
-            "text": "Organizations with software records in the catalog"
-          },
-          {
-            "tag": "caption",
-            "cls": "",
-            "right": 448,
-            "width": 431,
-            "text": "Organizations with software records in the catalog"
-          },
-          {
-            "tag": "thead",
-            "cls": "",
-            "right": 448,
-            "width": 431,
-            "text": "OrganizationSoftware recordsRecorded rolesShared s"
-          },
-          {
-            "tag": "tr",
-            "cls": "",
-            "right": 448,
-            "width": 431,
-            "text": "OrganizationSoftware recordsRecorded rolesShared s"
-          },
-          {
-            "tag": "th",
-            "cls": "",
-            "right": 448,
-            "width": 121,
-            "text": "Shared standards (sample)"
-          }
-        ],
+        "offenders": [],
         "wide": [
           {
             "tag": "span",
@@ -3761,14 +3401,6 @@
             "clientWidth": 1,
             "overflowX": "hidden",
             "text": "Permalink to How to contribute organizat"
-          },
-          {
-            "tag": "div",
-            "cls": "tablewrap",
-            "scrollWidth": 431,
-            "clientWidth": 286,
-            "overflowX": "auto",
-            "text": "Organizations with software records in t"
           },
           {
             "tag": "span",
@@ -3793,6 +3425,14 @@
             "clientWidth": 1,
             "overflowX": "hidden",
             "text": "Permalink to Concentration at a glance"
+          },
+          {
+            "tag": "span",
+            "cls": "sr-only",
+            "scrollWidth": 305,
+            "clientWidth": 1,
+            "overflowX": "hidden",
+            "text": "Permalink to Informatici Senza Frontiere"
           }
         ]
       }
@@ -3960,43 +3600,7 @@
         "innerWidth": 320,
         "scrollWidth": 320,
         "overflow": 0,
-        "offenders": [
-          {
-            "tag": "table",
-            "cls": "",
-            "right": 470,
-            "width": 453,
-            "text": "Cited references, retrieval status and limitations"
-          },
-          {
-            "tag": "caption",
-            "cls": "",
-            "right": 470,
-            "width": 453,
-            "text": "Cited references, retrieval status and limitations"
-          },
-          {
-            "tag": "thead",
-            "cls": "",
-            "right": 470,
-            "width": 453,
-            "text": "IDSourceRetrievalLimitation"
-          },
-          {
-            "tag": "tr",
-            "cls": "",
-            "right": 470,
-            "width": 453,
-            "text": "IDSourceRetrievalLimitation"
-          },
-          {
-            "tag": "th",
-            "cls": "",
-            "right": 470,
-            "width": 153,
-            "text": "Limitation"
-          }
-        ],
+        "offenders": [],
         "wide": [
           {
             "tag": "span",
@@ -4062,43 +3666,7 @@
         "innerWidth": 320,
         "scrollWidth": 320,
         "overflow": 0,
-        "offenders": [
-          {
-            "tag": "table",
-            "cls": "",
-            "right": 470,
-            "width": 453,
-            "text": "Cited references, retrieval status and limitations"
-          },
-          {
-            "tag": "caption",
-            "cls": "",
-            "right": 470,
-            "width": 453,
-            "text": "Cited references, retrieval status and limitations"
-          },
-          {
-            "tag": "thead",
-            "cls": "",
-            "right": 470,
-            "width": 453,
-            "text": "IDSourceRetrievalLimitation"
-          },
-          {
-            "tag": "tr",
-            "cls": "",
-            "right": 470,
-            "width": 453,
-            "text": "IDSourceRetrievalLimitation"
-          },
-          {
-            "tag": "th",
-            "cls": "",
-            "right": 470,
-            "width": 153,
-            "text": "Limitation"
-          }
-        ],
+        "offenders": [],
         "wide": [
           {
             "tag": "span",
@@ -4169,43 +3737,7 @@
         "innerWidth": 320,
         "scrollWidth": 320,
         "overflow": 0,
-        "offenders": [
-          {
-            "tag": "table",
-            "cls": "",
-            "right": 563,
-            "width": 546,
-            "text": "Negative casesCaseDescriptionDecisionReasonsPassed"
-          },
-          {
-            "tag": "caption",
-            "cls": "",
-            "right": 563,
-            "width": 546,
-            "text": "Negative cases"
-          },
-          {
-            "tag": "thead",
-            "cls": "",
-            "right": 563,
-            "width": 546,
-            "text": "CaseDescriptionDecisionReasonsPassed"
-          },
-          {
-            "tag": "tr",
-            "cls": "",
-            "right": 563,
-            "width": 546,
-            "text": "CaseDescriptionDecisionReasonsPassed"
-          },
-          {
-            "tag": "th",
-            "cls": "",
-            "right": 563,
-            "width": 77,
-            "text": "Passed"
-          }
-        ],
+        "offenders": [],
         "wide": [
           {
             "tag": "span",
@@ -4224,28 +3756,28 @@
             "text": "Permalink to openEHR on SQL: what is dem"
           },
           {
-            "tag": "div",
-            "cls": "tablewrap",
-            "scrollWidth": 546,
-            "clientWidth": 286,
-            "overflowX": "auto",
-            "text": "Negative casesCaseDescriptionDecisionRea"
-          },
-          {
-            "tag": "div",
-            "cls": "tablewrap",
-            "scrollWidth": 485,
-            "clientWidth": 286,
-            "overflowX": "auto",
-            "text": "Sequence decisionsRequestDateRequesterDe"
-          },
-          {
             "tag": "span",
             "cls": "sr-only",
             "scrollWidth": 483,
             "clientWidth": 1,
             "overflowX": "hidden",
             "text": "Permalink to Synthetic authorization-con"
+          },
+          {
+            "tag": "span",
+            "cls": "sr-only",
+            "scrollWidth": 452,
+            "clientWidth": 1,
+            "overflowX": "hidden",
+            "text": "Permalink to Terminology comparison, wit"
+          },
+          {
+            "tag": "span",
+            "cls": "sr-only",
+            "scrollWidth": 413,
+            "clientWidth": 1,
+            "overflowX": "hidden",
+            "text": "Permalink to Five candidate replacement "
           }
         ]
       },
@@ -4271,43 +3803,7 @@
         "innerWidth": 320,
         "scrollWidth": 320,
         "overflow": 0,
-        "offenders": [
-          {
-            "tag": "table",
-            "cls": "",
-            "right": 563,
-            "width": 546,
-            "text": "Negative casesCaseDescriptionDecisionReasonsPassed"
-          },
-          {
-            "tag": "caption",
-            "cls": "",
-            "right": 563,
-            "width": 546,
-            "text": "Negative cases"
-          },
-          {
-            "tag": "thead",
-            "cls": "",
-            "right": 563,
-            "width": 546,
-            "text": "CaseDescriptionDecisionReasonsPassed"
-          },
-          {
-            "tag": "tr",
-            "cls": "",
-            "right": 563,
-            "width": 546,
-            "text": "CaseDescriptionDecisionReasonsPassed"
-          },
-          {
-            "tag": "th",
-            "cls": "",
-            "right": 563,
-            "width": 77,
-            "text": "Passed"
-          }
-        ],
+        "offenders": [],
         "wide": [
           {
             "tag": "span",
@@ -4326,28 +3822,28 @@
             "text": "Permalink to openEHR on SQL: what is dem"
           },
           {
-            "tag": "div",
-            "cls": "tablewrap",
-            "scrollWidth": 546,
-            "clientWidth": 286,
-            "overflowX": "auto",
-            "text": "Negative casesCaseDescriptionDecisionRea"
-          },
-          {
-            "tag": "div",
-            "cls": "tablewrap",
-            "scrollWidth": 485,
-            "clientWidth": 286,
-            "overflowX": "auto",
-            "text": "Sequence decisionsRequestDateRequesterDe"
-          },
-          {
             "tag": "span",
             "cls": "sr-only",
             "scrollWidth": 483,
             "clientWidth": 1,
             "overflowX": "hidden",
             "text": "Permalink to Synthetic authorization-con"
+          },
+          {
+            "tag": "span",
+            "cls": "sr-only",
+            "scrollWidth": 452,
+            "clientWidth": 1,
+            "overflowX": "hidden",
+            "text": "Permalink to Terminology comparison, wit"
+          },
+          {
+            "tag": "span",
+            "cls": "sr-only",
+            "scrollWidth": 413,
+            "clientWidth": 1,
+            "overflowX": "hidden",
+            "text": "Permalink to Five candidate replacement "
           }
         ]
       }
@@ -4467,43 +3963,7 @@
         "innerWidth": 320,
         "scrollWidth": 320,
         "overflow": 0,
-        "offenders": [
-          {
-            "tag": "table",
-            "cls": "health-signals",
-            "right": 382,
-            "width": 365,
-            "text": "Points per signalSignalPointsHow the points are gi"
-          },
-          {
-            "tag": "caption",
-            "cls": "",
-            "right": 382,
-            "width": 365,
-            "text": "Points per signal"
-          },
-          {
-            "tag": "thead",
-            "cls": "",
-            "right": 382,
-            "width": 365,
-            "text": "SignalPointsHow the points are given"
-          },
-          {
-            "tag": "tr",
-            "cls": "",
-            "right": 382,
-            "width": 365,
-            "text": "SignalPointsHow the points are given"
-          },
-          {
-            "tag": "th",
-            "cls": "",
-            "right": 382,
-            "width": 136,
-            "text": "How the points are given"
-          }
-        ],
+        "offenders": [],
         "wide": [
           {
             "tag": "span",
@@ -4582,43 +4042,7 @@
         "innerWidth": 320,
         "scrollWidth": 320,
         "overflow": 0,
-        "offenders": [
-          {
-            "tag": "table",
-            "cls": "health-signals",
-            "right": 382,
-            "width": 365,
-            "text": "Points per signalSignalPointsHow the points are gi"
-          },
-          {
-            "tag": "caption",
-            "cls": "",
-            "right": 382,
-            "width": 365,
-            "text": "Points per signal"
-          },
-          {
-            "tag": "thead",
-            "cls": "",
-            "right": 382,
-            "width": 365,
-            "text": "SignalPointsHow the points are given"
-          },
-          {
-            "tag": "tr",
-            "cls": "",
-            "right": 382,
-            "width": 365,
-            "text": "SignalPointsHow the points are given"
-          },
-          {
-            "tag": "th",
-            "cls": "",
-            "right": 382,
-            "width": 136,
-            "text": "How the points are given"
-          }
-        ],
+        "offenders": [],
         "wide": [
           {
             "tag": "span",
@@ -4696,34 +4120,6 @@
             "right": 680,
             "width": 680,
             "text": ""
-          },
-          {
-            "tag": "table",
-            "cls": "who-fr-table",
-            "right": 620,
-            "width": 603,
-            "text": "Proposed row-level comparison with the WHO/ITU DPI"
-          },
-          {
-            "tag": "caption",
-            "cls": "",
-            "right": 620,
-            "width": 603,
-            "text": "Proposed row-level comparison with the WHO/ITU DPI"
-          },
-          {
-            "tag": "thead",
-            "cls": "",
-            "right": 620,
-            "width": 603,
-            "text": "WHO rowWHO requirementWHO statusProposed OCC relat"
-          },
-          {
-            "tag": "tr",
-            "cls": "",
-            "right": 620,
-            "width": 603,
-            "text": "WHO rowWHO requirementWHO statusProposed OCC relat"
           }
         ],
         "wide": [
@@ -4744,28 +4140,28 @@
             "text": "The alignment is a loop: goals and gover"
           },
           {
-            "tag": "div",
-            "cls": "tablewrap",
-            "scrollWidth": 603,
-            "clientWidth": 286,
-            "overflowX": "auto",
-            "text": "Proposed row-level comparison with the W"
+            "tag": "span",
+            "cls": "sr-only",
+            "scrollWidth": 527,
+            "clientWidth": 1,
+            "overflowX": "hidden",
+            "text": "Permalink to Logical Information Model R"
           },
           {
-            "tag": "div",
-            "cls": "tablewrap",
-            "scrollWidth": 588,
-            "clientWidth": 286,
-            "overflowX": "auto",
-            "text": "Proposed row-level comparison with the W"
+            "tag": "span",
+            "cls": "sr-only",
+            "scrollWidth": 491,
+            "clientWidth": 1,
+            "overflowX": "hidden",
+            "text": "Permalink to What evidence would establi"
           },
           {
-            "tag": "div",
-            "cls": "tablewrap",
-            "scrollWidth": 562,
-            "clientWidth": 286,
-            "overflowX": "auto",
-            "text": "Proposed row-level comparison with the W"
+            "tag": "span",
+            "cls": "sr-only",
+            "scrollWidth": 457,
+            "clientWidth": 1,
+            "overflowX": "hidden",
+            "text": "Permalink to Goal details, proposed indi"
           }
         ]
       },
@@ -4798,34 +4194,6 @@
             "right": 680,
             "width": 680,
             "text": ""
-          },
-          {
-            "tag": "table",
-            "cls": "who-fr-table",
-            "right": 620,
-            "width": 603,
-            "text": "Proposed row-level comparison with the WHO/ITU DPI"
-          },
-          {
-            "tag": "caption",
-            "cls": "",
-            "right": 620,
-            "width": 603,
-            "text": "Proposed row-level comparison with the WHO/ITU DPI"
-          },
-          {
-            "tag": "thead",
-            "cls": "",
-            "right": 620,
-            "width": 603,
-            "text": "WHO rowWHO requirementWHO statusProposed OCC relat"
-          },
-          {
-            "tag": "tr",
-            "cls": "",
-            "right": 620,
-            "width": 603,
-            "text": "WHO rowWHO requirementWHO statusProposed OCC relat"
           }
         ],
         "wide": [
@@ -4846,28 +4214,28 @@
             "text": "The alignment is a loop: goals and gover"
           },
           {
-            "tag": "div",
-            "cls": "tablewrap",
-            "scrollWidth": 603,
-            "clientWidth": 286,
-            "overflowX": "auto",
-            "text": "Proposed row-level comparison with the W"
+            "tag": "span",
+            "cls": "sr-only",
+            "scrollWidth": 527,
+            "clientWidth": 1,
+            "overflowX": "hidden",
+            "text": "Permalink to Logical Information Model R"
           },
           {
-            "tag": "div",
-            "cls": "tablewrap",
-            "scrollWidth": 588,
-            "clientWidth": 286,
-            "overflowX": "auto",
-            "text": "Proposed row-level comparison with the W"
+            "tag": "span",
+            "cls": "sr-only",
+            "scrollWidth": 491,
+            "clientWidth": 1,
+            "overflowX": "hidden",
+            "text": "Permalink to What evidence would establi"
           },
           {
-            "tag": "div",
-            "cls": "tablewrap",
-            "scrollWidth": 562,
-            "clientWidth": 286,
-            "overflowX": "auto",
-            "text": "Proposed row-level comparison with the W"
+            "tag": "span",
+            "cls": "sr-only",
+            "scrollWidth": 457,
+            "clientWidth": 1,
+            "overflowX": "hidden",
+            "text": "Permalink to Goal details, proposed indi"
           }
         ]
       }
