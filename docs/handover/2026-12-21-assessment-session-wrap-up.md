@@ -1,6 +1,8 @@
 # Handover: first-wave software assessment session wrap-up
 
-Date: 2026-12-21. Status: merged in `origin/main` at `2c2c29af` (PR [#189](https://github.com/mgifford/occ/pull/189)).
+Date: 2026-12-21. Status: the session results are merged in `origin/main` at `2c2c29af`
+(PR [#189](https://github.com/mgifford/occ/pull/189)); this wrap-up document is in PR
+[#190](https://github.com/mgifford/occ/pull/190).
 Scope: the OCC software-assessment session on 2026-12-21. This is a session snapshot, not a new
 review or certification. No independent reproduction has been completed.
 
