@@ -1,25 +1,20 @@
 # Phase 1C: hierarchical global navigation
 
-Date: 2026-12-21. Status: **approved by Mike Gifford on 2026-12-21 for merge
-review after merging FerroEHR main**; prior approvals are bound to earlier
-baselines. The PR is not merged and this work has not promoted the active
-baseline. Starting main: `b917b278`; merged main: `892c159f`.
-PR: [#171](https://github.com/mgifford/occ/pull/171) (no longer draft; the
-FerroEHR-baseline comparison is approved).
+Date: 2026-12-21. Status: **complete — approved by Mike Gifford, merged as
+`b8e2b4c5` in PR #171 on 2026-12-21, and preservation baseline
+`occ-preservation-2026-12-21-phase-1c-navigation` promoted**. Starting main:
+`b917b278`; the reviewed merge included main at `892c159f`.
+PR: [#171](https://github.com/mgifford/occ/pull/171) (merged).
 Implementation commit: `b05d262effe819eca8c5c14e09a9f5407adc0a55`.
-Approval record: [`preservation-review-decisions.json`](../preservation-review-decisions.json),
-decision id `phase-1c-navigation-ferroehr-final-2026-12-21`. Prior approval records:
-[`phase-1c-navigation-0f04c7e5.decisions.json`](../preservation-comparisons/phase-1c-navigation-0f04c7e5.decisions.json),
-[`phase-1c-navigation-cabolabs-final-2026-12-21.decisions.json`](../preservation-comparisons/phase-1c-navigation-cabolabs-final-2026-12-21.decisions.json),
-[`phase-1c-navigation-hapi-final-2026-12-21.decisions.json`](../preservation-comparisons/phase-1c-navigation-hapi-final-2026-12-21.decisions.json)
-and their review states.
+Final review decision archive:
+[`preservation-comparisons/phase-1c-navigation-2026-12-21.decisions.json`](../preservation-comparisons/phase-1c-navigation-2026-12-21.decisions.json).
+Earlier approvals remain archived separately.
 
-This is the FerroEHR-baseline approved review state. The navigation implementation and
-the identified navigation delta are unchanged, but merging main changed the
-preservation baseline and therefore the observation/comparison digests. Mike
-Gifford approved this updated comparison on 2026-12-21; the prior approvals
-remain historical. The review work is limited to mobile control order, focus management,
-terminology, explicit page relationships and stronger regression evidence.
+This is the final merged Phase 1C record. The reviewed observation became the
+active preservation baseline after the merge; the regenerated comparison is
+empty. The previous baselines and review snapshots remain archived. The agreed
+review scope was mobile control order, focus management, terminology, explicit
+page relationships and regression evidence.
 
 This is the bounded Phase 1C navigation implementation. It replaces the flat
 15-link header with four disclosure groups, one direct **Get started** link and
@@ -136,13 +131,15 @@ hover-only actions or icon-only controls.
   preserved. Theme controls are hidden while the mobile menu is closed (reducing
   header height) and appear inside the expanded area, not removed.
 
-## Preservation review — approved for merge review after the FerroEHR main update
+## Preservation review — completed after the FerroEHR main update
 
-This branch includes current `main` at `892c159f` (PR #177). Main promoted
-`occ-preservation-2026-12-21-ferroehr-lhr`; this Phase 1C work did not promote
-any baseline.
+Before the merge, the branch included `main` at `892c159f` (PR #177), whose
+active baseline was `occ-preservation-2026-12-21-ferroehr-lhr`. PR #171 merged
+as `b8e2b4c5` on 2026-12-21. The reviewed observation was then promoted as
+`occ-preservation-2026-12-21-phase-1c-navigation`; the active comparison is
+empty.
 
-The comparison against the active baseline is:
+The reviewed comparison was:
 
 - observation `0e285fdd2872bab346552428b12269b87bf93f8bb44d707074592bb1bdccefec`
 - comparison `4873f09915f50fe78ac92e786d522a4a856399447d43eeb3c645c566a8076d27`
@@ -157,11 +154,13 @@ No page link, prose block, table, record, qualification, citation, API/MCP
 contract or canonical URL changed.
 
 Mike Gifford approved this FerroEHR-baseline comparison on 2026-12-21. The
-accepted decision is recorded in
-[`preservation-review-decisions.json`](../preservation-review-decisions.json)
-as `phase-1c-navigation-ferroehr-final-2026-12-21`, bound to the observation
-and comparison above. The previous pre-merge, CaboLabs and HAPI-baseline
-decisions are archived separately and do not match this comparison.
+decision `phase-1c-navigation-ferroehr-final-2026-12-21` is archived at
+[`preservation-comparisons/phase-1c-navigation-2026-12-21.decisions.json`](../preservation-comparisons/phase-1c-navigation-2026-12-21.decisions.json)
+after promotion; the active decision list is empty. The promotion is recorded
+in
+[`baseline-approvals/2026-12-21-phase-1c-navigation.json`](../baseline-approvals/2026-12-21-phase-1c-navigation.json).
+The previous pre-merge, CaboLabs and HAPI-baseline decisions remain archived
+separately.
 
 The post-merge artifacts are under
 [`preservation-comparisons/phase-1c-navigation-ferroehr-review-2026-12-21.observation.json`](../preservation-comparisons/phase-1c-navigation-ferroehr-review-2026-12-21.observation.json),
@@ -169,8 +168,9 @@ The post-merge artifacts are under
 [`.md`](../preservation-comparisons/phase-1c-navigation-ferroehr-review-2026-12-21.md), with
 [`review-state.json`](review-state.json) and
 [`change-register.md`](change-register.md). The previous snapshots remain
-archived under their dated files. **The updated comparison is approved; the
-baseline has not been promoted and the PR has not been merged.**
+archived under their dated files. **The reviewed comparison is approved, the
+PR is merged as `b8e2b4c5`, and the active baseline is
+`occ-preservation-2026-12-21-phase-1c-navigation`.**
 
 ## Usability evidence
 
@@ -206,6 +206,9 @@ parity, knowledge search, software discovery, evaluation and transition
 planner checks (all previously skipped while the fresh decision was pending).
 AccessLint also passes.
 
+After merge, main head `b8e2b4c5` passed the MCP smoke test, Accessibility
+tests, Deploy Worker and Deploy to GitHub Pages push workflows.
+
 ## Manual review and limits
 
 [`manual-review.md`](manual-review.md) records the completed automated/browser
@@ -220,10 +223,10 @@ testing was performed for this review update; the outstanding checks are tracked
 
 ## Review status
 
-Mike Gifford accepted the navigation UX and the refined 6.0 kB local script.
-He approved the pre-merge, CaboLabs-baseline, HAPI-baseline and FerroEHR-baseline
-comparisons at their separate digests. The FerroEHR-baseline decision above is
-recorded. The PR is not merged and no baseline has been promoted by this work.
-The proposed exploration boundary after this PR remains:
-contextual links, breadcrumbs and page-level contents can be audited
-separately; no next phase is authorised here.
+Mike Gifford accepted the navigation UX and the refined 6.0 kB local script,
+and approved the pre-merge, CaboLabs-baseline, HAPI-baseline and FerroEHR-baseline
+comparisons at their separate digests. The FerroEHR decision is archived and
+the reviewed observation is the active baseline. The PR is merged as
+`b8e2b4c5`. The proposed exploration boundary remains: contextual links,
+breadcrumbs and page-level contents can be audited separately; no next phase
+is authorised here.
