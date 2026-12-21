@@ -4,7 +4,7 @@ Phase 0.1 separates three things that the original manifest combined:
 
 | Artifact | Role | Normal regeneration |
 | --- | --- | --- |
-| [`preservation-baseline.json`](preservation-baseline.json) | The active approved snapshot (`occ-preservation-2026-12-21-phase-1c-navigation`), which supersedes the earlier archived baselines. | **Never rewritten** by the inventory command. |
+| [`preservation-baseline.json`](preservation-baseline.json) | The active approved snapshot (`occ-preservation-2026-12-21-opencr-registry`), which supersedes the earlier archived baselines. | **Never rewritten** by the inventory command. |
 | [`preservation-observation.json`](preservation-observation.json) | The content observed in the current checkout. | Rewritten by `tools/content_inventory.py`. |
 | [`preservation-comparison.json`](preservation-comparison.json) and [`.md`](preservation-comparison.md) | Added, removed, modified and relocated content, with review flags. | Rewritten from baseline and observation. |
 
@@ -46,6 +46,12 @@ anchor. After PR #171 merged as `b8e2b4c5`, the Phase 1C navigation review promo
 `occ-preservation-2026-12-21-phase-1c-navigation` through
 [`baseline-approvals/2026-12-21-phase-1c-navigation.json`](baseline-approvals/2026-12-21-phase-1c-navigation.json).
 It records the accepted 157-anchor and stylesheet-change review.
+
+On 2026-12-21 the OpenCR registry review promoted `occ-preservation-2026-12-21-opencr-registry`
+through [`baseline-approvals/2026-12-21-opencr-registry.json`](baseline-approvals/2026-12-21-opencr-registry.json).
+It recorded the OpenCR partial result and its missing merge AuditEvent, corrected the MIT licence and
+reduced G14 from 16 to 15 records. The G14 anchor moved from the old count-based title to
+`#unresolved-licensing-evidence-parked-for-15-records`; no other anchor was removed.
 
 ```zsh
 python3 tools/build.py
@@ -203,6 +209,11 @@ After merge, the explicit promotion was recorded in
 [`baseline-approvals/2026-12-21-phase-1c-navigation.json`](baseline-approvals/2026-12-21-phase-1c-navigation.json),
 and the active baseline is now `occ-preservation-2026-12-21-phase-1c-navigation`.
 See the [navigation change register](phase-1c-navigation/change-register.md).
+
+The active baseline is now `occ-preservation-2026-12-21-opencr-registry`; the previous
+`occ-preservation-2026-12-21-phase-1c-navigation` was archived. The OpenCR comparison is archived at
+[`preservation-comparisons/opencr-registry-2026-12-21.json`](preservation-comparisons/opencr-registry-2026-12-21.json);
+the regenerated comparison is empty.
 
 
 ## Review decisions and deliberate changes

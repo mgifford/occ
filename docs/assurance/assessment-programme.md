@@ -1,13 +1,13 @@
 # Software assessment programme
 
-Status: programme and triage drafted 2026-12-21; four local automated API-test results are recorded
-(EHRbase pass, CaboLabs partial, HAPI FHIR pass, FerroEHR pass). No independent verification has been completed. This page describes
+Status: programme and triage drafted 2026-12-21; five local automated API-test results are recorded
+(EHRbase pass, CaboLabs partial, HAPI FHIR pass, FerroEHR pass, OpenCR partial). No independent verification has been completed. This page describes
 the method; it is not a certification scheme or a claim that every project has been evaluated.
 
 ## The problem this fixes
 
 At 2026-12-21 the catalogue has 82 software records. Seven assessment records cover the first wave:
-four now record local automated API-test results and three remain proposed tests. No independent
+five now record local automated API-test results and two remain proposed tests. No independent
 verification has been completed. Most records used to say "OCC conformance has not been evaluated."
 That sentence made an ordinary gap in OCC's work sound like a criticism of each project.
 
@@ -86,9 +86,16 @@ invalid Bundle was rejected at `Observation.effective[x]` and was not persisted,
 limitations were recorded. Read the [HAPI FHIR run](../../demo/exchange-assessment/evidence/hapi-run.json)
 and its limits. It is also a local automated result, not independent verification.
 
-The remaining proposed first-wave tests are Snowstorm terminology, OpenCR registry matching and
-X-Road information mediation. Then reuse each requirement kit for other implementations in the
-same block before creating a new kit.
+The [OCC-REGISTRY-R001 registry kit](occ-registry-r001-test-kit.md) now has an OpenCR run. It
+passed 41 of 42 checks and is recorded as **partial**. Duplicate auto-match, potential match,
+manual merge, break/unbreak and conflict outcomes worked. The manual merge is traceable through
+Patient/golden resource history and a humanAdjudication tag, but wrote no new AuditEvent. That
+fails the auditability acceptance criterion. Read the
+[OpenCR run](../../demo/registry-assessment/evidence/opencr-run.json) and its limits.
+
+The remaining proposed first-wave tests are Snowstorm terminology and X-Road information
+mediation. Then reuse each requirement kit for other implementations in the same block before
+creating a new kit.
 
 The five blocks with no OCC requirement need a reviewed requirement before their five software
 records can be tested. That is a gap in OCC, not evidence that the software is unsuitable.
@@ -132,7 +139,8 @@ a reason to hide the project. Unknown and failed are valid published states.
    automated runs are recorded (pass, partial and pass); independent reproduction and resolution of
    the CaboLabs retrieval finding remain.
 3. Run the exchange kit on HAPI FHIR. A local automated pass is recorded; independent reproduction
-   remains. Complete the other three starter tests: Snowstorm, OpenCR and X-Road.
+   remains. Complete the other two starter tests: Snowstorm and X-Road. OpenCR has a local partial
+   result from the OCC-REGISTRY-R001 kit; independent reproduction remains.
 4. Add reusable kits for the largest candidate groups (exchange, terminology, identity and mapping).
 5. Report coverage as completed requirement–implementation pairs, not a single percentage of
    "conformant" products.

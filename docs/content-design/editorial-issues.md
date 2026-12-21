@@ -58,10 +58,11 @@ the seven-to-sixteen history. `tools/validate_catalogue.py` derives the expected
 membership and count from `data/software.json`, so another new unknown cannot leave
 the gap silently stale.
 
-**Limit.** The correction is only about the count and references. It does **not**
-assign a license to any record. All 16 remain `unknown` and outside the verified
-open-source filter. The current classification totals are 57 open-source, 5
-source-available, 3 open-core and 16 unknown.
+**Limit at that time.** The correction was only about the count and references. It did **not**
+assign a license to any record. At the 2026-12-19 snapshot all 16 remained `unknown` and outside the
+verified open-source filter (57 open-source, 5 source-available, 3 open-core, 16 unknown).
+On 2026-12-21 the OpenCR repository LICENSE was verified as MIT; the current total is 58
+open-source and 15 unknown. See the [licence backlog](../software/licence-backlog.md).
 
 ## 3. Verified stale experiment statements
 

@@ -1,0 +1,124 @@
+{
+  "schema_version": "1.0",
+  "kit_id": "occ-registry-r001",
+  "status": "proposed-test",
+  "requirement_ids": [
+    "OCC-REGISTRY-R001"
+  ],
+  "title": "Duplicate, conflict, merge, break and revert synthetic clients in OpenCR",
+  "synthetic": true,
+  "source": {
+    "name": "OpenCR (Open Client Registry)",
+    "repository": "https://github.com/intrahealth/client-registry",
+    "repository_head": "7569452055dc6de2719e1e362e78a7d7973856d4",
+    "repository_head_date": "2025-04-01",
+    "published_image": "intrahealth/opencr@sha256:cd0d0f099318db9c1e9bd44115f1e9680ff7ebc825cab8d5e8f2657821227b72",
+    "image_source_commit": "bb06e1a94127e80e3f19dab81bfbe5118cf54c12",
+    "image_source_date": "2024-05-28",
+    "image_note": "The latest published Docker Hub image contains source commit bb06e1a9, older than repository HEAD 7569452. The result is for the published image, not HEAD.",
+    "hapi_fhir_image": "hapiproject/hapi@sha256:17c77dddd9f0638f5ba937a67f6973ae7e1ff7f0805e05dc9eb267f4fd51c459",
+    "opensearch_image": "intrahealth/opensearch@sha256:7810a95f606de46fb131df4154f3d06f123c326fbf8ff8d45b6c621f82aaac30",
+    "licence": {
+      "classification": "open-source",
+      "spdx_expression": "MIT",
+      "url": "https://github.com/intrahealth/client-registry/blob/master/LICENSE",
+      "verified_at": "2026-12-21",
+      "sha256": "2fe471e4fbbd6475fd389494358d45cdeb31020b14446d9ff64c97cee59e43b7"
+    }
+  },
+  "deployment": {
+    "compose_file": "docker-compose.cicd.yml",
+    "compose_source_commit": "bb06e1a94127e80e3f19dab81bfbe5118cf54c12",
+    "compose_sha256": "592b1dfb0ebaa08487b6c897c41339cae1ca35a3c268f6f03d396b1d98ddc184",
+    "matching": "elasticsearch",
+    "decision_rules_sha256": "d572331a15c3e818e8258d75a8b132be156fb1144324ea6ab7eac29aee06431f",
+    "base_url": "https://localhost:3000",
+    "openapi": "https://localhost:3000/fhir/metadata",
+    "platform": "Docker Desktop on macOS arm64; all three source images are linux/amd64 and ran through emulation",
+    "loopback_only": true,
+    "client_certificate": "The repository-provided test certificate CN=openmrs expired 2024-05-29 and the OpenCR build rejects it. The runner first calls the documented local admin login (root@intrahealth.org / intrahealth). That returns a JWT and sets OpenCR's process-wide authorized flag in this build; later calls succeed while the test certificate is still presented. This is development authentication, not a security result."
+  },
+  "matching": {
+    "potential_match_threshold": 4,
+    "auto_match_threshold": 6,
+    "filters": [
+      "gender"
+    ],
+    "fields": [
+      "given",
+      "family",
+      "birthDate",
+      "phone",
+      "nationalid",
+      "art"
+    ],
+    "evidence": "OpenCR default server/config/decisionRules.json; one deterministic rule"
+  },
+  "fixtures": {
+    "potential_a": {
+      "path": "demo/registry-assessment/fixtures/patient-a.json",
+      "sha256": "031c6f4a30f8a4d65683b2dc25466c1632d4903416e93898c6ba09530edf83dc",
+      "role": "first synthetic client; five comparable fields, no ART identifier (potential-match score 5)"
+    },
+    "potential_b": {
+      "path": "demo/registry-assessment/fixtures/patient-b.json",
+      "sha256": "b2b3b0ff68ad80789a5116c1fe06f207d41c3fa1ec2bfac4f5cf69f13c9c7cf5",
+      "role": "near duplicate of potential_a with a different source identifier; expected unresolved potential match"
+    },
+    "auto_a": {
+      "path": "demo/registry-assessment/fixtures/patient-c.json",
+      "sha256": "93c8689d9a78b5f91061725a83ae225317d3880c1a431c604d162887872e0086",
+      "role": "first synthetic client with six comparable fields including ART number (auto-match score 6)"
+    },
+    "auto_b": {
+      "path": "demo/registry-assessment/fixtures/patient-d.json",
+      "sha256": "1451baf1658beca5563db39bd7566eb48b857c7b3240541eaf1370d42c4cd420",
+      "role": "exact duplicate of auto_a with a different source identifier; expected automatic link"
+    },
+    "conflict": {
+      "path": "demo/registry-assessment/fixtures/patient-e.json",
+      "sha256": "8e4767663eefb82b5974c8a31f2a953c511beba540eeff0d46c3023d7e5f44d0",
+      "role": "a third six-field client submitted after auto_a and auto_b are split; expected conflict on match"
+    }
+  },
+  "expected": {
+    "potential_pair": {
+      "score_each": 5,
+      "flag": "potentialMatches",
+      "separate_golden_records": true
+    },
+    "manual_merge": {
+      "link_reference": "Patient/auto-chosen-golden",
+      "tag": "humanAdjudication"
+    },
+    "auto_pair": {
+      "score_each": 6,
+      "flag": "autoMatches",
+      "shared_golden_record": true
+    },
+    "conflict": {
+      "flag": "conflictMatches",
+      "audit_detail": "one autoMatches and one conflictMatches candidate from different golden records"
+    },
+    "break": {
+      "extension": "http://clientregistry.org/brokenMatch"
+    },
+    "unbreak": {
+      "link_restored": true
+    }
+  },
+  "limits": [
+    "Scoped to OCC-REGISTRY-R001 and one synthetic matching workflow. No demographic coverage, bias, performance, security, accessibility, production or product-wide conformance claim.",
+    "Single local deployment with the default deterministic rule. Blank fields, gender filters and other matching factors were not explored.",
+    "The result is for the latest published OpenCR image, whose source commit bb06e1a9 is older than repository HEAD 7569452. No image was published after 2024-05-28.",
+    "Docker ran amd64 images through emulation on an arm64 host. Paths and timings may differ on a native deployment.",
+    "The bundled HTTPS server certificate expired on 2024-05-29; the test accepts the local certificate without verification. It does not assess TLS, identity, authorization or security.",
+    "Resource history and match AuditEvents are evidence; no claim is made that every OpenCR audit path is immutable, complete or identifies an actor."
+  ],
+  "authentication": {
+    "method": "POST /ocrux/user/authenticate?username=...&password=...",
+    "username": "root@intrahealth.org",
+    "password": "intrahealth",
+    "note": "Documented OpenCR local development account. Login returns a JWT; calls then succeed in this build. Do not use default credentials in production."
+  }
+}

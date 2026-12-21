@@ -92,7 +92,7 @@ JSON:
 - [Terminology demonstrator plan](demo/terminology/README.md): Planned synthetic fixtures; no test executed.
 - [DPG registry status](docs/software/dpg-status.md): Which catalogue projects matched the public DPG registry, and the limits of the match.
 - [Software catalogue redesign](docs/software/catalogue-redesign.md): Reusable Community Health and capability components with before/after evidence.
-- [Assessment programme](docs/assurance/assessment-programme.md): Neutral assessment routes for all software, with four local automated API-test results and three remaining proposed tests.
+- [Assessment programme](docs/assurance/assessment-programme.md): Neutral assessment routes for all software, with five local automated API-test results and two remaining proposed tests.
 - [Assessment starter review](docs/reviews/assessment-starter-review.md): Readiness, gaps and acceptance evidence for the first five proposed tests.
 - [Documentation map](docs/README.md): where handovers, durable lessons, reviews, assurance plans, ADRs and implementation plans belong.
 - [Lessons learned](docs/lessons/2026-12.md): December 2026 retrospective, practices to keep and FOSDEM review lessons; [lessons index](docs/lessons/README.md).
@@ -123,7 +123,7 @@ JSON:
 - [Community Health methodology v2 draft](docs/software/community-health-methodology-v2.md): Draft measures, evidence states and publication thresholds; no v2 score is published.
 - [Technical profile](docs/software/technical-profile.md): Bounded language, manifest and deployment observations with provenance, filters and limits.
 - [Health snapshot](docs/software/health-snapshot.md): Contributors, last commit, code of conduct and docs, with coverage, provenance, scoring method and limits; licence is recorded in the software record, not scored.
-- [Licence backlog](docs/software/licence-backlog.md): Dated evidence for the 16 records still unknown.
+- [Licence backlog](docs/software/licence-backlog.md): Dated evidence for the 15 records still unknown.
 - [Diagram plan](docs/plans/diagrams.md): Sixteen accessible SVG diagrams in `assets/diagrams`, plus one plan item covered by an illustration.
 - [Kill the Clipboard research](docs/research/kill-the-clipboard.md): CMS QR/SMART Health Link sharing, hazards and OCC requirements.
 - [Research records](data/research.json): Canonical patient-experience evidence with methods, limits and OCC relevance.

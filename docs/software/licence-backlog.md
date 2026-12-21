@@ -1,12 +1,12 @@
 # Licence evidence backlog
 
-Status: 2026-12-19. Sixteen software records remain `unknown`. This file records what was checked and
+Status: 2026-12-21. Fifteen software records remain `unknown`. OpenCR was verified on 2026-12-21. This file records what was checked and
 what would resolve each one, so unknown is a dated, reviewable state rather than an omission.
 
 The original backlog began with seven records on 2026-12-05. Nine later records added on
 2026-12-15 also had no verified license. Gap G14 still named only the original seven until the
 Phase 0 audit: that was a stale count and list, not a deliberately bounded historical scope.
-G14 now lists all sixteen unknown-license records. `tools/validate_catalogue.py` derives the expected
+G14 now lists all fifteen unknown-license records. `tools/validate_catalogue.py` derives the expected
 membership and count from `data/software.json`; do not update the gap by hand without changing the
 software evidence.
 
@@ -25,7 +25,6 @@ software evidence.
 | `igrant-io` | Site and repository search | No authoritative repository or licence identified | Ask iGrant.io for the applicable edition and licence |
 | `lhc-forms` | `LICENSE.md` | Custom NLM/LOINC terms, not an OSI licence; LOINC content conditions apply | Legal review of the terms before redistribution or hosted use |
 | `ohs-fhir-foundations` | Project documentation | Specification/documentation resource, not executable software; licence not verified | Check the Open Health Stack documentation licence |
-| `opencr` | Site returned 403 to automated requests; repository search | No authoritative repository identified | Ask the OpenCR maintainers for the canonical source and licence |
 | `prozorro-sale` | Repository search | Only third-party forks found, no official repository | Obtain the official source from Prozorro.Sale |
 | `sovereign-cloud-stack` | GitHub repository and docs | The linked repository contains standards documents (CC-BY-SA); deployable components have separate licences | Evaluate the specific SCS components to be deployed, not the ecosystem as a whole |
 | `medblocks-sync-service` | Repository root, 2026-12-15 | No license file found; licensing and reuse rights unverified | Ask Medblocks for the applicable license and terms before reuse |
@@ -43,6 +42,7 @@ software evidence.
 | Record | Date | Evidence | Remaining limit |
 | --- | --- | --- | --- |
 | `diia-engine` | 2026-12-05 | Interoperable Europe describes Diia.Engine as open source; public engine/component repositories are predominantly Apache-2.0 | Complete distribution and all dependency licences still need confirmation; the separate Diia app is EUPL-1.2 |
+| `opencr` | 2026-12-21 | Repository LICENSE at commit 7569452 is MIT; GitHub also detects MIT. The repository is intrahealth/client-registry. | Source licence verified; licences of all HAPI FHIR/OpenSearch dependencies were not reviewed. |
 
 ## What this means
 
