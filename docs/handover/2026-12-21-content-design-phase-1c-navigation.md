@@ -1,23 +1,24 @@
 # Handover: Phase 1C hierarchical navigation
 
-Date: 2026-12-21. Status: **approved by Mike Gifford on 2026-12-21 for merge
-review after merging FerroEHR main; earlier approvals cover earlier baselines;
-not merged and no baseline promotion by this work**. Branch:
-`content-design/phase-1c-navigation`. Starting main: `b917b278`; merged main:
-`892c159f`. PR: [#171](https://github.com/mgifford/occ/pull/171) (no longer
-draft; conflict resolved; the FerroEHR-baseline comparison is approved).
+Date: 2026-12-21. Status: **complete — approved, merged as `b8e2b4c5` in PR
+#171, and baseline `occ-preservation-2026-12-21-phase-1c-navigation` promoted**.
+Branch: `content-design/phase-1c-navigation`. Starting main: `b917b278`;
+reviewed merged main: `892c159f`. PR: [#171](https://github.com/mgifford/occ/pull/171)
+(merged).
 
-This is the post-main-merge review submission. It keeps the same Phase 1C
+This is the final merged Phase 1C record. It keeps the same Phase 1C
 information architecture and all five primary choices; it does not start
-Phase 1D.
+any later phase.
 
 ## Main update and fresh comparison
 
 After the 0f04c7e5 approval, main advanced to `1a04c2e7` (PR #172),
 `7bb3570b` (PR #174, CaboLabs), `0af9981d` (PR #175, HAPI FHIR exchange) and
 then `892c159f` (PR #177, FerroEHR LHR and reproduction). The FerroEHR review
-promoted `occ-preservation-2026-12-21-ferroehr-lhr`. This branch merges the
-latest main and resolves the conflict; it did not promote a baseline.
+promoted `occ-preservation-2026-12-21-ferroehr-lhr`. The branch merged the
+latest main, and PR #171 merged as `b8e2b4c5`. The reviewed observation was then
+promoted as the active baseline `occ-preservation-2026-12-21-phase-1c-navigation`;
+the regenerated comparison is empty.
 
 The updated comparison is:
 
@@ -33,9 +34,10 @@ results. The earlier approvals (pre-merge `1845a073…` / `0323fb8b…`, CaboLab
 `6bf3009a…` / `9650cb07…`, HAPI `bb9fbd19…` / `91fb680b…`) remain recorded
 only for those earlier states. Mike approved this FerroEHR-baseline comparison
 on 2026-12-21; the accepted decision is
-`phase-1c-navigation-ferroehr-final-2026-12-21` in
-[`preservation-review-decisions.json`](../content-design/preservation-review-decisions.json)
-at reviewed commit `50035336`.
+`phase-1c-navigation-ferroehr-final-2026-12-21`, archived at
+[`preservation-comparisons/phase-1c-navigation-2026-12-21.decisions.json`](../content-design/preservation-comparisons/phase-1c-navigation-2026-12-21.decisions.json)
+after promotion. The reviewed commit was `50035336`. The baseline approval is at
+[`baseline-approvals/2026-12-21-phase-1c-navigation.json`](../content-design/baseline-approvals/2026-12-21-phase-1c-navigation.json).
 
 ## What changed
 
@@ -98,10 +100,10 @@ update that records this section). Its implementation and test files are:
 `tests/evidence/test_phase1c_navigation.py`. The generated HTML pages and
 `pagefind/source-manifest.json` were regenerated from that source. Mike Gifford
 approved the implementation and then-current comparison at reviewed commit
-`0f04c7e5` on 2026-12-21; the decision is recorded in
-[`preservation-review-decisions.json`](../content-design/preservation-review-decisions.json).
-That approval is bound to the pre-merge baseline and does not cover the updated
-comparison. The PR is not merged.
+`0f04c7e5` on 2026-12-21. That early approval is archived at
+[`preservation-comparisons/phase-1c-navigation-0f04c7e5.decisions.json`](../content-design/preservation-comparisons/phase-1c-navigation-0f04c7e5.decisions.json)
+and covers only that pre-merge baseline. The later approvals and merge are
+recorded above.
 
 ## Verification
 
@@ -129,13 +131,16 @@ pass: Accessibility tests, Deploy Worker, and the push and pull-request MCP
 smoke-test workflows. The latter ran the full evidence, MCP Worker/card,
 parity, knowledge search, software discovery, evaluation and transition
 planner checks (all previously skipped while the fresh decision was pending).
-AccessLint also passes.
+AccessLint also passes. After merge, main head `b8e2b4c5` passed the MCP smoke
+test, Accessibility tests, Deploy Worker and Deploy to GitHub Pages push
+workflows.
 
 ## Outstanding
 
-- The fresh FerroEHR-baseline decision is recorded. Final maintainer merge
-  authorisation is still required; no baseline promotion or publication has
-  occurred.
+- The fresh FerroEHR-baseline decision was recorded, PR #171 merged as
+  `b8e2b4c5`, and the reviewed observation was promoted as
+  `occ-preservation-2026-12-21-phase-1c-navigation`. The merge and promotion
+  are complete.
 - Complete the manual checks that were not available: VoiceOver/Safari,
   VoiceOver/iOS, NVDA, TalkBack, physical touch and real 200%/400% browser
   zoom. Automated text-spacing and 200% root-text checks passed at 320, 390 and
@@ -143,9 +148,8 @@ AccessLint also passes.
   [#173](https://github.com/mgifford/occ/issues/173) tracks the outstanding
   manual checks; no additional manual accessibility testing was performed in
   this approval pass.
-- No baseline promotion, merge or publication. Contextual links, breadcrumbs
-  and page-level contents remain future audit candidates, not this phase's
-  implementation.
+- Contextual links, breadcrumbs and page-level contents remain future audit
+  candidates; no next phase is authorised.
 
 ## Lessons learned
 

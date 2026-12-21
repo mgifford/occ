@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0",
+  "kind": "content-preservation-review-decisions",
+  "baseline_id": "occ-preservation-2026-12-21-ferroehr-lhr",
+  "note": "Decisions cover only the exact comparison named by their baseline and observation digests. Earlier decisions are archived under preservation-comparisons/ after their reviewed state was promoted to a baseline.",
+  "decisions": [
+    {
+      "id": "phase-1c-navigation-ferroehr-final-2026-12-21",
+      "decision": "accepted",
+      "baseline_id": "occ-preservation-2026-12-21-ferroehr-lhr",
+      "approved_by": "Mike Gifford",
+      "approved_on": "2026-12-21",
+      "reviewed_commit": "50035336527fa9f32c0578c5a2496a80c3ae16c4",
+      "justification": "Maintainer Mike Gifford selected \"Approve the FerroEHR comparison\" in the 2026-12-21 review session. This fresh decision covers the Phase 1C navigation and preservation comparison after main was merged through 892c159f against baseline occ-preservation-2026-12-21-ferroehr-lhr: 157 additive anchors and one modified linked resource (assets/site.css), with no removed or relocated content. It supersedes the earlier approvals limited to earlier baselines. The decision does not promote a baseline or begin Phase 1D.",
+      "evidence": [
+        "https://github.com/mgifford/occ/pull/171",
+        "docs/content-design/phase-1c-navigation/README.md",
+        "docs/content-design/phase-1c-navigation/change-register.md",
+        "docs/content-design/phase-1c-navigation/review-state.json",
+        "docs/content-design/preservation-comparisons/phase-1c-navigation-ferroehr-review-2026-12-21.json",
+        "docs/content-design/preservation-comparisons/phase-1c-navigation-ferroehr-review-2026-12-21.observation.json"
+      ],
+      "observation_sha256": "0e285fdd2872bab346552428b12269b87bf93f8bb44d707074592bb1bdccefec",
+      "comparison_sha256": "4873f09915f50fe78ac92e786d522a4a856399447d43eeb3c645c566a8076d27"
+    }
+  ]
+}

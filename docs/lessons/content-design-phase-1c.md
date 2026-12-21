@@ -48,3 +48,15 @@ Date: 2026-12-21. Evidence:
     path-contained sections and related non-destination pages are different.
     Attach related pages to an existing destination in navigation data and
     describe the relation; do not pretend a link to another page is current.
+11. **An approved digest is bound to its baseline and does not travel with a
+    merge.** While PR #171 waited, main advanced through the assessment
+    programme, CaboLabs, HAPI FHIR exchange and FerroEHR baselines. Each
+    earlier approval was archived with its observation; the new comparison
+    was regenerated and explicitly approved again. Never carry an acceptance
+    across a changed baseline or observation.
+12. **After merge, verify the merged tree and make promotion explicit.** PR
+    #171 merged as `b8e2b4c5`, and its observation reproduced the approved
+    FerroEHR-baseline digest exactly. The post-merge close-out recorded the
+    separate baseline approval, archived the previous baseline and the final
+    decision, cleared the active decision list, and regenerated an empty
+    comparison. A merge alone did not promote the baseline.

@@ -1,7 +1,7 @@
 {
   "schema_version": "1.2",
   "phase": "1C-navigation",
-  "status": "approved-for-merge-review",
+  "status": "complete-approved-baseline-promoted",
   "baseline_id": "occ-preservation-2026-12-21-ferroehr-lhr",
   "baseline_observation_sha256": "51ef5ff96610d9d54677123d4e869f5090d4598e61024daadbf9a2088bb5b0e3",
   "observation_sha256": "0e285fdd2872bab346552428b12269b87bf93f8bb44d707074592bb1bdccefec",
@@ -22,7 +22,7 @@
     "status": "superseded-initial-draft"
   },
   "review_decision_recorded": true,
-  "baseline_promoted": false,
+  "baseline_promoted": true,
   "candidate_commit": "b05d262effe819eca8c5c14e09a9f5407adc0a55",
   "candidate_commit_role": "Implementation/evidence commit; after merging main the approval must be reviewed again against the new baseline.",
   "implementation_files": [
@@ -56,7 +56,7 @@
     "status": "superseded-after-ci-text-metric-check",
     "reason": "GitHub Actions Linux font metrics produced 19px document overflow at 320px with combined text spacing and 200% root text; fixed by making text wrapping inherit from body."
   },
-  "merged_main_commit": "892c159f96f0fb4ffe21abcabff8daedda86e95d",
+  "merged_main_commit": "b8e2b4c5f8c6bde0dc8bf94730430a00c17b7108",
   "prior_approval": {
     "review_decision_id": "phase-1c-navigation-refined-final-2026-12-21",
     "approved_by": "Mike Gifford",
@@ -98,13 +98,13 @@
     "decision_archive": "preservation-comparisons/phase-1c-navigation-hapi-final-2026-12-21.decisions.json",
     "status": "historical-only; bound to the HAPI baseline before the FerroEHR main update"
   },
-  "approval_scope_note": "Approved for merge review after merging FerroEHR main; the active baseline was not promoted and the PR was not merged.",
+  "approval_scope_note": "Approved for merge review, merged as b8e2b4c5, and the reviewed observation promoted as occ-preservation-2026-12-21-phase-1c-navigation after the maintainer said to proceed with the close-out.",
   "review_decision_id": "phase-1c-navigation-ferroehr-final-2026-12-21",
   "approved_by": "Mike Gifford",
   "approved_on": "2026-12-21",
   "approved_commit": "50035336527fa9f32c0578c5a2496a80c3ae16c4",
   "review_decision_file": "preservation-review-decisions.json",
-  "merge_review_status": "ready-for-final-maintainer-merge-review",
+  "merge_review_status": "merged-and-baseline-promoted",
   "ci_at_approved_head": {
     "head": "3ea08e6bda3ee5d3f76f0159219c7c92fdd2fde9",
     "push_mcp_smoke_test": "success",
@@ -113,5 +113,17 @@
     "pull_request_mcp_smoke_test": "success",
     "accesslint": "pass",
     "previously_skipped_checks": "all ran and passed"
+  },
+  "promoted_baseline_id": "occ-preservation-2026-12-21-phase-1c-navigation",
+  "previous_baseline_id": "occ-preservation-2026-12-21-ferroehr-lhr",
+  "decision_archive": "preservation-comparisons/phase-1c-navigation-2026-12-21.decisions.json",
+  "baseline_approval_record": "baseline-approvals/2026-12-21-phase-1c-navigation.json",
+  "merge_commit": "b8e2b4c5f8c6bde0dc8bf94730430a00c17b7108",
+  "ci_after_merge": {
+    "head": "b8e2b4c5f8c6bde0dc8bf94730430a00c17b7108",
+    "mcp_smoke_test": "success",
+    "accessibility_tests": "success",
+    "deploy_worker": "success",
+    "deploy_to_github_pages": "success"
   }
 }

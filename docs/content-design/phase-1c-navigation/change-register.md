@@ -1,12 +1,12 @@
 # Phase 1C navigation change register
 
-Date: 2026-12-21. Status: **approved by Mike Gifford on 2026-12-21 for merge
-review after merging FerroEHR main; not merged and no baseline promotion by
-this work**.
+Date: 2026-12-21. Status: **complete — merged as `b8e2b4c5` in PR #171 on
+2026-12-21 and promotion recorded for `occ-preservation-2026-12-21-phase-1c-navigation`**.
 
 ## Review state
 
-- Active baseline after merging main: `occ-preservation-2026-12-21-ferroehr-lhr`
+- Reviewed baseline before promotion: `occ-preservation-2026-12-21-ferroehr-lhr`
+- Active baseline after promotion: `occ-preservation-2026-12-21-phase-1c-navigation`
 - Post-merge review-candidate observation: `0e285fdd2872bab346552428b12269b87bf93f8bb44d707074592bb1bdccefec`
 - Post-merge review-candidate comparison: `4873f09915f50fe78ac92e786d522a4a856399447d43eeb3c645c566a8076d27`
 - Summary: **157 added, 1 modified, 0 removed, 0 relocated; the review item is accepted**
@@ -39,11 +39,15 @@ this work**.
   inherits from `body`, and the local plus CI checks are repeated. The earlier
   snapshot remains archived as `phase-1c-navigation-refined-2026-12-21.*` and
   was never approved.
-- Decision file: the active
-  [`preservation-review-decisions.json`](../preservation-review-decisions.json)
-  contains the fresh accepted decision `phase-1c-navigation-ferroehr-final-2026-12-21`,
-  bound to the exact observation and comparison above. The earlier decisions
-  are archived separately. The baseline was not promoted by this work.
+- Decision record: the accepted decision
+  `phase-1c-navigation-ferroehr-final-2026-12-21` was archived at
+  [`preservation-comparisons/phase-1c-navigation-2026-12-21.decisions.json`](../preservation-comparisons/phase-1c-navigation-2026-12-21.decisions.json)
+  after promotion; the earlier decisions are archived separately. The active
+  decisions list is empty.
+- Baseline promotion: [`baseline-approvals/2026-12-21-phase-1c-navigation.json`](../baseline-approvals/2026-12-21-phase-1c-navigation.json)
+  approved the reviewed observation as `occ-preservation-2026-12-21-phase-1c-navigation`.
+  The previous FerroEHR baseline is archived and the regenerated comparison is
+  empty. PR #171 merged as `b8e2b4c5`.
 
 ## Intentional changes
 
@@ -77,8 +81,9 @@ comparison algorithm or the review gate.
 Mike Gifford reviewed the pre-merge digests at commit `0f04c7e5`, later
 approved the CaboLabs-baseline and HAPI-baseline comparisons, and approved this
 FerroEHR-baseline comparison as `phase-1c-navigation-ferroehr-final-2026-12-21`.
-The fresh decision clears the review gate. This PR is not merged and no
-baseline has been promoted by this work.
+The fresh decision cleared the review gate. PR #171 merged as `b8e2b4c5` and
+the reviewed observation is now the active baseline
+`occ-preservation-2026-12-21-phase-1c-navigation`.
 
 ## Navigation contract
 
