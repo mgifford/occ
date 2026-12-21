@@ -1,0 +1,51 @@
+{
+  "schema_version": "1.0",
+  "phase": "1D.1-adoption-navigation-pilot",
+  "status": "implemented-for-maintainer-review",
+  "branch": "content-design/phase-1d1-adoption-navigation",
+  "starting_main_commit": "9efa24a1e65a7fe66a2f4ef30241c2369b06859a",
+  "candidate_commit": "CANDIDATE_COMMIT",
+  "baseline_id": "occ-preservation-2026-12-21-opencr-registry",
+  "baseline_observation_sha256": "ca55ecbdd157469caec8309733d1e6cf5980301b960f57b0af250e84a286403b",
+  "observation_sha256": "bca584886c9d88d75cf99a475f46d9aaaac2fecb7891cb71d55e1af46486cb24",
+  "comparison_sha256": "c56e5b944ce8eb48efe09e47059ee4ccdbe0935fc910099c4a4d8039c4862a5c",
+  "comparison_summary": {
+    "added": 79,
+    "modified": 7,
+    "removed": 0,
+    "relocated": 0,
+    "requires_review": 7
+  },
+  "comparison_snapshot": "preservation-comparisons/phase-1d1-adoption-navigation-2026-12-21.json",
+  "observation_snapshot": "preservation-comparisons/phase-1d1-adoption-navigation-2026-12-21.observation.json",
+  "review_decision_recorded": false,
+  "baseline_promoted": false,
+  "published": false,
+  "scope_page": "adoption.html",
+  "implementation_commit_role": "Pilot implementation, evidence and review package in a draft pull request; not approved or merged.",
+  "review_items": {
+    "prose_modified": 5,
+    "linked_resources_modified": 2,
+    "explanation": "Five shortcut label blocks moved from direct text to list-item text; all labels, order and destinations remain. The two linked resources are the scoped stylesheet and the rebuilt Pagefind entry. No removals or relocations."
+  },
+  "verification": {
+    "page_navigation_suite": "105 checks, 0 failures; axe-core 4.14.1 zero violations in light/dark",
+    "existing_navigation_suite": "689 checks, 0 failures",
+    "existing_accessibility_suite": "31 pages, 0 failures",
+    "usability_viewports": "1366x768, 1363x936, 768x1024, 390x844, 320x800; 0 horizontal overflow before and after",
+    "task_walkthrough": "10/10 tasks reached from home and direct arrival; 10/10 without search; 10/10 queries returned adoption in results",
+    "search_evaluation": "12 queries identical before and after: 10/12 expected destinations in top eight",
+    "manual_accessibility_checks": "not performed; remains issue #173"
+  },
+  "evidence": [
+    "docs/content-design/phase-1d1-adoption-navigation/README.md",
+    "docs/content-design/phase-1d1-adoption-navigation/section-inventory.md",
+    "docs/content-design/phase-1d1-adoption-navigation/navigation-map.md",
+    "docs/content-design/phase-1d1-adoption-navigation/design-decisions.md",
+    "docs/content-design/phase-1d1-adoption-navigation/usability-report.md",
+    "docs/content-design/phase-1d1-adoption-navigation/manual-review.md",
+    "docs/content-design/phase-1d1-adoption-navigation/change-register.md",
+    "docs/content-design/phase-1d1-adoption-navigation/page-navigation-test.json",
+    "docs/content-design/phase-1d1-adoption-navigation/task-walkthrough.json"
+  ]
+}

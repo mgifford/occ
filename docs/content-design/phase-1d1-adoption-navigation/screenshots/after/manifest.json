@@ -1,0 +1,151 @@
+{
+  "schema_version": "1.0",
+  "state": "after",
+  "captured": "2026-12-21",
+  "source_commit": "candidate-working-tree",
+  "browser": {
+    "engine": "Chromium",
+    "version": "159.0.8154.6"
+  },
+  "viewports": [
+    {
+      "id": "desktop-1366x768",
+      "width": 1366,
+      "height": 768
+    },
+    {
+      "id": "laptop-1363x936",
+      "width": 1363,
+      "height": 936
+    },
+    {
+      "id": "tablet-768x1024",
+      "width": 768,
+      "height": 1024
+    },
+    {
+      "id": "mobile-390x844",
+      "width": 390,
+      "height": 844
+    },
+    {
+      "id": "reflow-320x800",
+      "width": 320,
+      "height": 800
+    }
+  ],
+  "records": [
+    {
+      "file": "desktop-1366x768-entry.png",
+      "url": "adoption.html",
+      "viewport": "1366x768",
+      "viewport_width": 1366,
+      "viewport_height": 768,
+      "state": "entry-collapsed"
+    },
+    {
+      "file": "laptop-1363x936-entry.png",
+      "url": "adoption.html",
+      "viewport": "1363x936",
+      "viewport_width": 1363,
+      "viewport_height": 936,
+      "state": "entry-collapsed"
+    },
+    {
+      "file": "tablet-768x1024-entry.png",
+      "url": "adoption.html",
+      "viewport": "768x1024",
+      "viewport_width": 768,
+      "viewport_height": 1024,
+      "state": "entry-collapsed"
+    },
+    {
+      "file": "mobile-390x844-entry.png",
+      "url": "adoption.html",
+      "viewport": "390x844",
+      "viewport_width": 390,
+      "viewport_height": 844,
+      "state": "entry-collapsed"
+    },
+    {
+      "file": "reflow-320x800-entry.png",
+      "url": "adoption.html",
+      "viewport": "320x800",
+      "viewport_width": 320,
+      "viewport_height": 800,
+      "state": "entry-collapsed"
+    },
+    {
+      "file": "desktop-1366x768-deep-link.png",
+      "url": "adoption.html#require-patient-experience-evidence",
+      "viewport": "1366x768",
+      "viewport_width": 1366,
+      "viewport_height": 768,
+      "state": "deep-link-direct-arrival"
+    },
+    {
+      "file": "mobile-390x844-deep-link.png",
+      "url": "adoption.html#require-patient-experience-evidence",
+      "viewport": "390x844",
+      "viewport_width": 390,
+      "viewport_height": 844,
+      "state": "deep-link-direct-arrival"
+    },
+    {
+      "file": "desktop-1366x768-dark.png",
+      "url": "adoption.html",
+      "viewport": "1366x768",
+      "viewport_width": 1366,
+      "viewport_height": 768,
+      "state": "dark-entry-collapsed"
+    },
+    {
+      "file": "mobile-390x844-forced-colours.png",
+      "url": "adoption.html",
+      "viewport": "390x844",
+      "viewport_width": 390,
+      "viewport_height": 844,
+      "state": "forced-colours-entry-collapsed"
+    },
+    {
+      "file": "desktop-1366x768-expanded.png",
+      "url": "adoption.html",
+      "viewport": "1366x768",
+      "viewport_width": 1366,
+      "viewport_height": 768,
+      "state": "page-contents-expanded"
+    },
+    {
+      "file": "mobile-390x844-expanded.png",
+      "url": "adoption.html",
+      "viewport": "390x844",
+      "viewport_width": 390,
+      "viewport_height": 844,
+      "state": "page-contents-expanded"
+    },
+    {
+      "file": "reflow-320x800-expanded.png",
+      "url": "adoption.html",
+      "viewport": "320x800",
+      "viewport_width": 320,
+      "viewport_height": 800,
+      "state": "page-contents-expanded"
+    },
+    {
+      "file": "desktop-1366x768-dark-expanded.png",
+      "url": "adoption.html",
+      "viewport": "1366x768",
+      "viewport_width": 1366,
+      "viewport_height": 768,
+      "state": "dark-page-contents-expanded"
+    },
+    {
+      "file": "mobile-390x844-forced-colours-expanded.png",
+      "url": "adoption.html",
+      "viewport": "390x844",
+      "viewport_width": 390,
+      "viewport_height": 844,
+      "state": "forced-colours-page-contents-expanded"
+    }
+  ]
+}

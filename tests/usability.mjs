@@ -81,7 +81,9 @@ async function taskTargets(page, pagePath, viewportHeight) {
     };
   }
   if (pagePath === 'adoption.html') {
-    const actions = await page.locator('#adoption-entry .actions a').all();
+    const actions = await page.locator(
+      '#adoption-entry .actions a, #adoption-entry .page-contents-primary a'
+    ).all();
     const actionTargets = [];
     for (const action of actions) {
       const result = await measureTarget(page, action, viewportHeight);
@@ -92,6 +94,8 @@ async function taskTargets(page, pagePath, viewportHeight) {
     );
     return {
       adoption_entry: await measureTarget(page, page.locator('#adoption-entry'), viewportHeight),
+      adoption_page_contents: await measureTarget(page, page.locator('nav.page-contents'), viewportHeight),
+      adoption_page_contents_link_count: await page.locator('nav.page-contents a').count(),
       adoption_entry_actions: actionTargets,
       adoption_entry_starting_point: actionByHref['#starting-points'] || null,
       adoption_entry_first_step: actionByHref['#first-step-pathway'] || null,

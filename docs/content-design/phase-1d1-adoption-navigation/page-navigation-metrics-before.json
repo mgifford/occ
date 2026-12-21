@@ -1,0 +1,359 @@
+{
+  "schema_version": "1.0",
+  "generated_by": "tests/page_navigation_metrics.mjs",
+  "captured": "2026-12-21",
+  "source_commit": "9efa24a1e65a7fe66a2f4ef30241c2369b06859a",
+  "base_url": "http://127.0.0.1:53287",
+  "browser": {
+    "engine": "Chromium",
+    "version": "159.0.8154.6"
+  },
+  "assumptions": {
+    "device_scale_factor": 1,
+    "browser_zoom_percent": 100,
+    "color_scheme": "light",
+    "javascript_enabled": true,
+    "touch": false,
+    "mobile_user_agent": false,
+    "viewport_heights_are_initial_window_innerHeight_not_page_height": true
+  },
+  "definitions": {
+    "header_height_px": "Bounding-box height of the site masthead.",
+    "main_start_px": "Absolute document top edge of <main>, including the draft notice and masthead.",
+    "page_heading": "The Adoption h1 bounding box.",
+    "page_contents_top_px": "Absolute document top edge of the local On this page navigation; null before the pilot.",
+    "first_primary_shortcut": "First visible task shortcut in the page navigation, or first legacy shortcut action before the pilot.",
+    "immediately_visible_navigation_choices": "Visible task-shortcut links before opening any disclosure: legacy actions before, primary page-contents links after. Closed details links are not counted.",
+    "page_contents_expanded": "After activating the native details summary: navigation height and the number of visible link choices.",
+    "direct_arrival": "After navigating to adoption.html#adoption-entry; viewport-relative positions show what the existing home-page link reaches."
+  },
+  "viewports": [
+    {
+      "id": "desktop-1366x768",
+      "label": "Desktop 1366 × 768",
+      "width": 1366,
+      "height": 768
+    },
+    {
+      "id": "laptop-1363x936",
+      "label": "Laptop 1363 × 936",
+      "width": 1363,
+      "height": 936
+    },
+    {
+      "id": "tablet-768x1024",
+      "label": "Tablet 768 × 1024",
+      "width": 768,
+      "height": 1024
+    },
+    {
+      "id": "mobile-390x844",
+      "label": "Mobile 390 × 844",
+      "width": 390,
+      "height": 844
+    },
+    {
+      "id": "reflow-320x800",
+      "label": "Reflow 320 × 800",
+      "width": 320,
+      "height": 800
+    }
+  ],
+  "page_weight": {
+    "adoption_html_bytes": 169344,
+    "site_css_bytes": 56620,
+    "navigation_js_bytes": 6008
+  },
+  "results": {
+    "desktop-1366x768": {
+      "header_height_px": 73.1,
+      "main_start_px": 110.7,
+      "page_heading": {
+        "top_px": 228.3,
+        "bottom_px": 364.5,
+        "height_px": 136.2,
+        "top_viewport_px": 228.3,
+        "top_viewport_heights": 0.3
+      },
+      "adoption_entry": {
+        "top_px": 473.9,
+        "bottom_px": 1068.2,
+        "height_px": 594.3,
+        "top_viewport_px": 473.9,
+        "top_viewport_heights": 0.62
+      },
+      "page_contents": null,
+      "page_contents_details": null,
+      "complete_contents_links": 0,
+      "topic_links": 0,
+      "visible_task_choices": [
+        "Find a starting point",
+        "Follow the four-step pathway",
+        "See an incremental transition",
+        "Explore the Strangler Fig approach",
+        "Explore data-first modernization"
+      ],
+      "immediately_visible_navigation_choices": 5,
+      "first_primary_shortcut": {
+        "top_px": 852.1,
+        "bottom_px": 901.9,
+        "height_px": 49.7,
+        "top_viewport_px": 852.1,
+        "top_viewport_heights": 1.11
+      },
+      "first_primary_shortcut_fully_within_initial_viewport": false,
+      "horizontal_overflow_px": 0,
+      "document_scroll_height_px": 38725,
+      "viewport_page_heights": 50.42,
+      "script_sources": [
+        "assets/theme.js",
+        "assets/navigation.js"
+      ],
+      "stylesheet_count": 1,
+      "page_contents_expanded": null,
+      "direct_arrival": {
+        "scroll_y": 426,
+        "target_top_viewport_px": 47.9,
+        "page_contents_top_viewport_px": null,
+        "first_shortcut_viewport_px": {
+          "top": 426.1,
+          "bottom": 475.9,
+          "fully_within_viewport": true
+        }
+      },
+      "errors": []
+    },
+    "laptop-1363x936": {
+      "header_height_px": 73.1,
+      "main_start_px": 110.7,
+      "page_heading": {
+        "top_px": 228.3,
+        "bottom_px": 364.5,
+        "height_px": 136.2,
+        "top_viewport_px": 228.3,
+        "top_viewport_heights": 0.24
+      },
+      "adoption_entry": {
+        "top_px": 473.9,
+        "bottom_px": 1067.9,
+        "height_px": 594,
+        "top_viewport_px": 473.9,
+        "top_viewport_heights": 0.51
+      },
+      "page_contents": null,
+      "page_contents_details": null,
+      "complete_contents_links": 0,
+      "topic_links": 0,
+      "visible_task_choices": [
+        "Find a starting point",
+        "Follow the four-step pathway",
+        "See an incremental transition",
+        "Explore the Strangler Fig approach",
+        "Explore data-first modernization"
+      ],
+      "immediately_visible_navigation_choices": 5,
+      "first_primary_shortcut": {
+        "top_px": 852,
+        "bottom_px": 901.7,
+        "height_px": 49.7,
+        "top_viewport_px": 852,
+        "top_viewport_heights": 0.91
+      },
+      "first_primary_shortcut_fully_within_initial_viewport": true,
+      "horizontal_overflow_px": 0,
+      "document_scroll_height_px": 38717,
+      "viewport_page_heights": 41.36,
+      "script_sources": [
+        "assets/theme.js",
+        "assets/navigation.js"
+      ],
+      "stylesheet_count": 1,
+      "page_contents_expanded": null,
+      "direct_arrival": {
+        "scroll_y": 426,
+        "target_top_viewport_px": 47.9,
+        "page_contents_top_viewport_px": null,
+        "first_shortcut_viewport_px": {
+          "top": 426,
+          "bottom": 475.7,
+          "fully_within_viewport": true
+        }
+      },
+      "errors": []
+    },
+    "tablet-768x1024": {
+      "header_height_px": 113.1,
+      "main_start_px": 150.6,
+      "page_heading": {
+        "top_px": 268.2,
+        "bottom_px": 349.5,
+        "height_px": 81.3,
+        "top_viewport_px": 268.2,
+        "top_viewport_heights": 0.26
+      },
+      "adoption_entry": {
+        "top_px": 458.9,
+        "bottom_px": 1151.9,
+        "height_px": 693,
+        "top_viewport_px": 458.9,
+        "top_viewport_heights": 0.45
+      },
+      "page_contents": null,
+      "page_contents_details": null,
+      "complete_contents_links": 0,
+      "topic_links": 0,
+      "visible_task_choices": [
+        "Find a starting point",
+        "Follow the four-step pathway",
+        "See an incremental transition",
+        "Explore the Strangler Fig approach",
+        "Explore data-first modernization"
+      ],
+      "immediately_visible_navigation_choices": 5,
+      "first_primary_shortcut": {
+        "top_px": 883.7,
+        "bottom_px": 933.4,
+        "height_px": 49.7,
+        "top_viewport_px": 883.7,
+        "top_viewport_heights": 0.86
+      },
+      "first_primary_shortcut_fully_within_initial_viewport": true,
+      "horizontal_overflow_px": 0,
+      "document_scroll_height_px": 42161,
+      "viewport_page_heights": 41.17,
+      "script_sources": [
+        "assets/theme.js",
+        "assets/navigation.js"
+      ],
+      "stylesheet_count": 1,
+      "page_contents_expanded": null,
+      "direct_arrival": {
+        "scroll_y": 411,
+        "target_top_viewport_px": 47.9,
+        "page_contents_top_viewport_px": null,
+        "first_shortcut_viewport_px": {
+          "top": 472.7,
+          "bottom": 522.4,
+          "fully_within_viewport": true
+        }
+      },
+      "errors": []
+    },
+    "mobile-390x844": {
+      "header_height_px": 113.1,
+      "main_start_px": 180.8,
+      "page_heading": {
+        "top_px": 284,
+        "bottom_px": 357.6,
+        "height_px": 73.6,
+        "top_viewport_px": 284,
+        "top_viewport_heights": 0.34
+      },
+      "adoption_entry": {
+        "top_px": 529.9,
+        "bottom_px": 1641,
+        "height_px": 1111.1,
+        "top_viewport_px": 529.9,
+        "top_viewport_heights": 0.63
+      },
+      "page_contents": null,
+      "page_contents_details": null,
+      "complete_contents_links": 0,
+      "topic_links": 0,
+      "visible_task_choices": [
+        "Find a starting point",
+        "Follow the four-step pathway",
+        "See an incremental transition",
+        "Explore the Strangler Fig approach",
+        "Explore data-first modernization"
+      ],
+      "immediately_visible_navigation_choices": 5,
+      "first_primary_shortcut": {
+        "top_px": 1233,
+        "bottom_px": 1282.8,
+        "height_px": 49.7,
+        "top_viewport_px": 1233,
+        "top_viewport_heights": 1.46
+      },
+      "first_primary_shortcut_fully_within_initial_viewport": false,
+      "horizontal_overflow_px": 0,
+      "document_scroll_height_px": 65185,
+      "viewport_page_heights": 77.23,
+      "script_sources": [
+        "assets/theme.js",
+        "assets/navigation.js"
+      ],
+      "stylesheet_count": 1,
+      "page_contents_expanded": null,
+      "direct_arrival": {
+        "scroll_y": 482,
+        "target_top_viewport_px": 47.9,
+        "page_contents_top_viewport_px": null,
+        "first_shortcut_viewport_px": {
+          "top": 751,
+          "bottom": 800.8,
+          "fully_within_viewport": true
+        }
+      },
+      "errors": []
+    },
+    "reflow-320x800": {
+      "header_height_px": 113.1,
+      "main_start_px": 202.9,
+      "page_heading": {
+        "top_px": 306.2,
+        "bottom_px": 416.6,
+        "height_px": 110.4,
+        "top_viewport_px": 306.2,
+        "top_viewport_heights": 0.38
+      },
+      "adoption_entry": {
+        "top_px": 620.3,
+        "bottom_px": 1917.1,
+        "height_px": 1296.8,
+        "top_viewport_px": 620.3,
+        "top_viewport_heights": 0.78
+      },
+      "page_contents": null,
+      "page_contents_details": null,
+      "complete_contents_links": 0,
+      "topic_links": 0,
+      "visible_task_choices": [
+        "Find a starting point",
+        "Follow the four-step pathway",
+        "See an incremental transition",
+        "Explore the Strangler Fig approach",
+        "Explore data-first modernization"
+      ],
+      "immediately_visible_navigation_choices": 5,
+      "first_primary_shortcut": {
+        "top_px": 1445.2,
+        "bottom_px": 1495,
+        "height_px": 49.7,
+        "top_viewport_px": 1445.2,
+        "top_viewport_heights": 1.81
+      },
+      "first_primary_shortcut_fully_within_initial_viewport": false,
+      "horizontal_overflow_px": 0,
+      "document_scroll_height_px": 79123,
+      "viewport_page_heights": 98.9,
+      "script_sources": [
+        "assets/theme.js",
+        "assets/navigation.js"
+      ],
+      "stylesheet_count": 1,
+      "page_contents_expanded": null,
+      "direct_arrival": {
+        "scroll_y": 572,
+        "target_top_viewport_px": 48.3,
+        "page_contents_top_viewport_px": null,
+        "first_shortcut_viewport_px": {
+          "top": 873.2,
+          "bottom": 923,
+          "fully_within_viewport": false
+        }
+      },
+      "errors": []
+    }
+  }
+}

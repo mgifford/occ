@@ -215,6 +215,25 @@ The active baseline is now `occ-preservation-2026-12-21-opencr-registry`; the pr
 [`preservation-comparisons/opencr-registry-2026-12-21.json`](preservation-comparisons/opencr-registry-2026-12-21.json);
 the regenerated comparison is empty.
 
+### Phase 1D.1 Adoption page-navigation review — pending
+
+The Phase 1D.1 pilot was built on main `9efa24a1` against the active
+`occ-preservation-2026-12-21-opencr-registry` baseline. Its candidate
+observation is
+`bca584886c9d88d75cf99a475f46d9aaaac2fecb7891cb71d55e1af46486cb24`
+with comparison
+`c56e5b944ce8eb48efe09e47059ee4ccdbe0935fc910099c4a4d8039c4862a5c`:
+**79 added, 7 modified, 0 removed, 0 relocated, 7 require review**. The seven
+are the five link-label blocks whose structural kind changed from `text` to
+`li`, the scoped `assets/site.css` change and the rebuilt
+`pagefind/pagefind-entry.json`. No anchor, record or ordinary page text was
+removed. The comparison is archived at
+[`preservation-comparisons/phase-1d1-adoption-navigation-2026-12-21.json`](preservation-comparisons/phase-1d1-adoption-navigation-2026-12-21.json).
+
+No review decision has been recorded for this observation; the active baseline
+and comparison remain unchanged from main until a maintainer decides. Do not
+promote this pilot's baseline automatically.
+
 
 ## Review decisions and deliberate changes
 

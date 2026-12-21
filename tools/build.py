@@ -452,6 +452,74 @@ def section(title, body, intro='', cls='', ident=''):
                          f'<span aria-hidden="true">#</span><span class="sr-only">Permalink to {e(label)}</span></a>')
         heading = f'<div class="heading-row"><h2>{title}</h2>{permalink}</div>'
     return f'<section class="section {cls}" {f"id={e(section_id, quote=True)}" if section_id else ""}><div class="wrap">{heading}{f"<p class=section-intro>{intro}</p>" if intro else ""}{body}</div></section>'
+
+
+def section_navigation_items(sections_html):
+    """Return the generated top-level section ids and visible h2 labels in order."""
+    starts = list(re.finditer(
+        r'<section\b[^>]*\bid=(?:"([^"]+)"|\'([^\']+)\'|([^\s>]+))[^>]*>',
+        sections_html, re.S,
+    ))
+    items = []
+    for index, match in enumerate(starts):
+        end = starts[index + 1].start() if index + 1 < len(starts) else len(sections_html)
+        heading = re.search(r'<h2\b[^>]*>(.*?)</h2>', sections_html[match.end():end], re.S)
+        if not heading:
+            raise ValueError('Every top-level section in the page contents needs an h2')
+        label = unescape_html(re.sub(r'<[^>]+>', '', heading.group(1))).strip()
+        ident = next(group for group in match.groups() if group)
+        items.append({'id': ident, 'label': label})
+    if len({item['id'] for item in items}) != len(items):
+        raise ValueError('Page contents section ids must be unique')
+    return items
+
+
+def render_section_links(items):
+    return ''.join(
+        f'<li><a href="#{e(item["id"], quote=True)}">{e(item["label"])}</a></li>'
+        for item in items
+    )
+
+
+def render_page_contents(contents_id, primary_links, topic_links, sections):
+    """Render a progressively enhanced, native-disclosure page contents landmark."""
+    section_ids = {item['id'] for item in sections}
+    for item in [*primary_links, *topic_links]:
+        if item['id'] not in section_ids:
+            raise ValueError(f'Page contents shortcut target is not a major section: {item["id"]}')
+    primary = render_section_links(primary_links)
+    topics = render_section_links(topic_links)
+    all_sections = render_section_links(sections)
+    return (
+        f'<nav class="page-contents" id="{e(contents_id, quote=True)}" '
+        'aria-label="On this page">'
+        '<p class="page-contents-title">On this page</p>'
+        f'<ul class="page-contents-primary">{primary}</ul>'
+        '<details class="page-contents-details">'
+        '<summary>More topics and all sections</summary>'
+        f'<ul class="page-contents-topics">{topics}</ul>'
+        '<p class="page-contents-label" data-pagefind-ignore>All sections</p>'
+        f'<ul class="page-contents-all" data-pagefind-ignore>{all_sections}</ul>'
+        '</details></nav>'
+    )
+
+
+def related_guidance(title, links, guidance_id):
+    """Render a small contextual navigation aside for a natural decision point."""
+    items = ''.join(f'<li>{link(href, label)}</li>' for href, label in links)
+    return (
+        f'<aside class="related-guidance" aria-labelledby="{e(guidance_id, quote=True)}" '
+        'data-pagefind-ignore>'
+        f'<p class="related-guidance-title" id="{e(guidance_id, quote=True)}">{e(title)}</p>'
+        f'<ul>{items}</ul></aside>'
+    )
+
+
+def append_section_guidance(section_html, guidance):
+    marker = '</div></section>'
+    if section_html.count(marker) != 1:
+        raise ValueError('Expected exactly one section closing marker')
+    return section_html.replace(marker, f'{guidance}{marker}')
 RESEARCH_RETRIEVAL_LABELS = {
     'read': 'Full text or page read',
     'abstract-only': 'Abstract or metadata only',
@@ -3601,7 +3669,7 @@ adoption_entry_html = section(
 </div>
 <p class="small"><strong>New to the terminology?</strong> OCC proposes openEHR as its clinical information foundation, FHIR for exchange and SNOMED CT for clinical terminology. <a href="architecture.html#standards-and-their-responsibilities">How these standards fit together</a> · <a href="glossary.html">Read the glossary</a>.</p>
 <p class="small">You do not have to replace your existing electronic health record (EHR) system or implement every building block to get started. Adopt an openEHR-based clinical foundation for a bounded service, connect it to what you already have, and expand when the evidence supports it.</p>
-<div class="actions"><a class="btn" href="#starting-points">Find a starting point</a><a class="btn secondary" href="#first-step-pathway">Follow the four-step pathway</a><a class="btn secondary" href="#transition">See an incremental transition</a><a class="btn secondary" href="#strangler-fig-overview">Explore the Strangler Fig approach</a><a class="btn secondary" href="#data-first">Explore data-first modernization</a></div>
+<!-- ADOPTION_PAGE_CONTENTS -->
 <p class="small">These routes summarise the detailed guidance below. Reading this page does not establish institutional readiness or a decision to proceed.</p>''',
     cls='white', ident='adoption-entry')
 
@@ -3675,34 +3743,97 @@ adoption_leadership_html = section('Clinical leadership and the national strateg
 adoption_experience_html = section('Require patient experience evidence',"<div class=\"prose\"><p>Ask suppliers to demonstrate representative care journeys with synthetic data, failure paths included. A portal feature is not evidence of continuity, correction, delegation or safe follow-up.</p><ul><li>A person moves between providers without unnecessary repetition.</li><li>A referral is acknowledged, accepted, delayed and escalated.</li><li>A result is reviewed, corrected and explained, with a contact route.</li><li>A caregiver gets scoped access and revocation without sharing credentials.</li><li>A person completes essential care without a smartphone.</li><li>A disabled person completes the same essential task.</li><li>A record error is corrected and propagated.</li><li>Records and outstanding actions survive a component replacement.</li><li>Terminology or exchange is unavailable and care continues safely.</li></ul><p>Score gates, not one aggregate: a critical safety, privacy or accessibility failure cannot be offset by a high technical score. Ask for the same evidence from incumbents and new entrants.</p><p><a href=\"docs/procurement/patient-criteria.md\">Patient-experience criteria</a> · <a href=\"docs/adoption/reference-configurations.md\">Reference configurations</a> · <a href=\"docs/adoption/patient-burden.md\">Burden worksheet</a></p></div>","A feature list is not a care journey. Test the failure paths as well as the happy path.",cls='white')
 adoption_stewardship_html = section('Supplier stewardship: require continuing evidence',illus('08-evidence-and-stewardship.svg')+'<p>Require a funded maintenance and contribution plan with named staff, relevant projects, milestones and evidence. Review it throughout the contract, not just during tender evaluation.</p><div class="tablewrap" tabindex="0" role="region" aria-label="Supplier stewardship review"><table><caption>Illustrative supplier review schedule</caption><thead><tr><th scope="col">Area</th><th scope="col">Evidence</th><th scope="col">Cadence</th></tr></thead><tbody>'+''.join(f'<tr><th scope="row">{e(a)}</th><td>{e(b)}</td><td>{e(c)}</td></tr>' for a,b,c in [('Upstream participation','Relevant issues, reviews, patches, documentation, translations and governance contributions.','Quarterly'),('Maintenance and security','Release tracking, dependency remediation, patch plans and incident handling.','Quarterly'),('Resourcing','Funded maintainer time, named responsibilities, succession and subcontractor obligations.','Quarterly'),('Operational independence','Reproducible deployment, configuration and records export, documentation and training.','At acceptance and annually'),('Public value','Contributions tied to shared needs and reduced downstream divergence.','Annually')])+'</tbody></table></div><p>Use quality and relevance rather than volume. Accept equivalent evidence from new entrants. Do not penalize suppliers solely because upstream maintainers decline a contribution. Protect security-sensitive evidence.</p>')
 adoption_resources_html = section('Further procurement resources',grid([card('DITAP',f'<p>Adapt digital acquisition workforce training to local law and public health.</p><p>{link("https://github.com/usds/ditap-curriculum-update","Open curriculum")}</p>'),card('DPG and maturity',f'<p>Assess solutions separately from institutions and suppliers.</p><p>{link("https://www.digitalpublicgoods.net/standard","DPG Standard")} · {link("https://maturity.digitalpublicgoods.net/","Maturity tool")}</p>'),card('Open-source contracting',f'<p>Support upstream work, reuse and knowledge transfer.</p><p>{link("https://mgifford.github.io/open-source-contracting/","Contracting principles")} · {link("https://unicef.github.io/publicgoods-toolkit/procurement/","UNICEF toolkit")}</p>')]),cls='white')
+
+ADOPTION_PRIMARY_LINKS = [
+    {'id': 'starting-points', 'label': 'Find a starting point'},
+    {'id': 'first-step-pathway', 'label': 'Follow the four-step pathway'},
+]
+ADOPTION_TOPIC_LINKS = [
+    {'id': 'transition', 'label': 'See an incremental transition'},
+    {'id': 'strangler-fig-overview', 'label': 'Explore the Strangler Fig approach'},
+    {'id': 'data-first', 'label': 'Explore data-first modernization'},
+    {'id': 'migration-readiness', 'label': 'Assess institutional readiness'},
+    {'id': 'modular-acquisition-packages', 'label': 'Plan procurement'},
+    {'id': 'an-incremental-implementation-playbook', 'label': 'Prepare for implementation'},
+]
+
+readiness_html = append_section_guidance(
+    readiness_html,
+    related_guidance(
+        'Put readiness in context',
+        [
+            ('architecture.html#standards-and-their-responsibilities',
+             'Understand how the standards fit together'),
+            ('assurance.html#migration-assurance', 'Review migration assurance'),
+        ],
+        'readiness-related-guidance',
+    ),
+)
+adoption_modular_html = append_section_guidance(
+    adoption_modular_html,
+    related_guidance(
+        'Move from requirements to capabilities and software',
+        [
+            ('building-blocks.html', 'Understand capabilities'),
+            ('software.html#software-filters', 'Explore candidate software'),
+        ],
+        'procurement-related-guidance',
+    ),
+)
+adoption_playbook_html = append_section_guidance(
+    adoption_playbook_html,
+    related_guidance(
+        'Connect plans with evidence and care journeys',
+        [
+            ('assurance.html#evidence-strength', 'Review evidence strength'),
+            ('journeys.html', 'Explore patient journeys'),
+        ],
+        'playbook-related-guidance',
+    ),
+)
+
+adoption_page_blocks = [
+    adoption_entry_html,
+    adoption_starting_points_html,
+    adoption_first_steps_html,
+    strangler_html,
+    data_first_html,
+    adoption_example_html,
+    adoption_decisions_html,
+    adoption_transition_html,
+    transition_principles_html,
+    adoption_terminology_html,
+    adoption_five_pathways_html,
+    adoption_who_note_html,
+    pattern_library_html,
+    readiness_html,
+    readiness_governance_html,
+    assets_html,
+    dhcf_html,
+    adoption_organize_html,
+    adoption_modular_html,
+    migration_procurement_html,
+    procurement_governance_html,
+    adoption_playbook_html,
+    adoption_leadership_html,
+    adoption_experience_html,
+    adoption_stewardship_html,
+    adoption_resources_html,
+]
+adoption_sections = section_navigation_items(''.join(adoption_page_blocks))
+adoption_contents_html = render_page_contents(
+    'adoption-contents',
+    ADOPTION_PRIMARY_LINKS,
+    ADOPTION_TOPIC_LINKS,
+    adoption_sections,
+)
+if adoption_page_blocks[0].count('<!-- ADOPTION_PAGE_CONTENTS -->') != 1:
+    raise ValueError('The Adoption entry needs exactly one page contents placeholder')
+adoption_entry_html = adoption_page_blocks[0].replace('<!-- ADOPTION_PAGE_CONTENTS -->', adoption_contents_html)
+adoption_page_blocks[0] = adoption_entry_html
+
 page('adoption.html','Modernize one useful service at a time.','Incremental modernization for healthcare institutions: start with one useful service, keep the systems that work and test evidence before expanding.',(
-    adoption_pagehead_html
-    + adoption_entry_html
-    + adoption_starting_points_html
-    + adoption_first_steps_html
-    + strangler_html
-    + data_first_html
-    + adoption_example_html
-    + adoption_decisions_html
-    + adoption_transition_html
-    + transition_principles_html
-    + adoption_terminology_html
-    + adoption_five_pathways_html
-    + adoption_who_note_html
-    + pattern_library_html
-    + readiness_html
-    + readiness_governance_html
-    + assets_html
-    + dhcf_html
-    + adoption_organize_html
-    + adoption_modular_html
-    + migration_procurement_html
-    + procurement_governance_html
-    + adoption_playbook_html
-    + adoption_leadership_html
-    + adoption_experience_html
-    + adoption_stewardship_html
-    + adoption_resources_html
+    adoption_pagehead_html + ''.join(adoption_page_blocks)
 ))
 
 # Community

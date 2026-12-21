@@ -6,7 +6,10 @@
   "scripts": {
     "test": "node a11y.mjs",
     "usability": "node usability.mjs",
-    "navigation": "node navigation_test.mjs"
+    "navigation": "node navigation_test.mjs",
+    "page-navigation": "node page_navigation_test.mjs",
+    "page-navigation-metrics": "node page_navigation_metrics.mjs",
+    "page-navigation-screenshots": "node page_navigation_screenshots.mjs"
   },
   "dependencies": {
     "axe-core": "4.14.1",

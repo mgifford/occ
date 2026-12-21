@@ -1,0 +1,566 @@
+{
+  "schema_version": "1.0",
+  "generated": "2026-12-21T17:03:45.555Z",
+  "purpose": "Automated Phase 1D.1 page-navigation contract, keyboard, state, responsive and axe-core checks. Not user research or a WCAG conformance claim.",
+  "base": "http://127.0.0.1:52685",
+  "checks": [
+    {
+      "name": "Adoption has exactly one local On this page navigation landmark",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "local navigation landmark is distinctly named alongside the unchanged global navigation",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "global navigation still has all 15 destination links",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "Adoption h1 and breadcrumb remain intact",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "details starts closed and has no redundant aria-expanded on its native summary",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "the two primary shortcuts are the first visible task links",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "two primary shortcut hrefs match their expected section IDs",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "six secondary task shortcuts retain the expected labels and destinations",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "Adoption still has exactly its 25 original major sections in document order",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "complete contents list has every major section exactly once in document order",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "every page-contents target resolves to exactly one page element",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "only the duplicated complete contents list is excluded from Pagefind indexing, not reused shortcut text",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "no load errors on the adoption page",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "shortcut is a single visible link: Find a starting point",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "shortcut reaches and reveals its section: Find a starting point",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "shortcut is a single visible link: Follow the four-step pathway",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "shortcut reaches and reveals its section: Follow the four-step pathway",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "shortcut is a single visible link: See an incremental transition",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "shortcut reaches and reveals its section: See an incremental transition",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "shortcut is a single visible link: Explore the Strangler Fig approach",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "shortcut reaches and reveals its section: Explore the Strangler Fig approach",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "shortcut is a single visible link: Explore data-first modernization",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "shortcut reaches and reveals its section: Explore data-first modernization",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "shortcut is a single visible link: Assess institutional readiness",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "shortcut reaches and reveals its section: Assess institutional readiness",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "shortcut is a single visible link: Plan procurement",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "shortcut reaches and reveals its section: Plan procurement",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "shortcut is a single visible link: Prepare for implementation",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "shortcut reaches and reveals its section: Prepare for implementation",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "all eight shortcut clicks have no page errors",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "Tab reaches the first primary shortcut in the contents navigation",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "the next Tab reaches the second primary shortcut in source order",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "the next Tab reaches the native details summary (closed descendants skipped)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "Enter opens the native details",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "Enter closes the native details again",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "closed details descendants do not enter sequential keyboard focus order",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "Space opens the native details",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "Tab after the summary reaches the first secondary shortcut",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "Shift+Tab from the first detail returns to the summary",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "expanded details descendants are traversed in logical source order",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "Tab leaves the expanded details at the end and remains usable",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "Enter follows the first contents link to its section",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "after Enter on a contents link, Tab continues with focus in the destination section without a trap",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "browser Back returns to the unfragmented Adoption URL",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "browser Forward restores the content fragment",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "keyboard and history checks have no page errors",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "a direct deep-link URL opens with the intended section in view",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "reload preserves the deep fragment target and in-view section",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "the existing home-page link to adoption-entry is still present",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "home-page adoption-entry link lands on the section with the local navigation and first shortcut in view",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "deep-link and home-entry checks have no page errors",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "desktop-1366x768: navigation and primary links present with no overflow",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "desktop-1366x768: all 31 contents choices become visible without overflow",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "desktop-1366x768: no page errors",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "laptop-1363x936: navigation and primary links present with no overflow",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "laptop-1363x936: all 31 contents choices become visible without overflow",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "laptop-1363x936: no page errors",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "tablet-768x1024: navigation and primary links present with no overflow",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "tablet-768x1024: all 31 contents choices become visible without overflow",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "tablet-768x1024: no page errors",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "mobile-390x844: navigation and primary links present with no overflow",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "mobile-390x844: all 31 contents choices become visible without overflow",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "mobile-390x844: no page errors",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "reflow-320x800: navigation and primary links present with no overflow",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "reflow-320x800: all 31 contents choices become visible without overflow",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "reflow-320x800: no page errors",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "320 text-spacing: page-contents primary shortcuts reflow without horizontal overflow",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "320 text-spacing: expanded contents reflow without horizontal overflow",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "320 enlarged-text: page-contents primary shortcuts reflow without horizontal overflow",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "320 enlarged-text: expanded contents reflow without horizontal overflow",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "320 spacing-and-enlarged-text: page-contents primary shortcuts reflow without horizontal overflow",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "320 spacing-and-enlarged-text: expanded contents reflow without horizontal overflow",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "390 text-spacing: page-contents primary shortcuts reflow without horizontal overflow",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "390 text-spacing: expanded contents reflow without horizontal overflow",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "390 enlarged-text: page-contents primary shortcuts reflow without horizontal overflow",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "390 enlarged-text: expanded contents reflow without horizontal overflow",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "390 spacing-and-enlarged-text: page-contents primary shortcuts reflow without horizontal overflow",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "390 spacing-and-enlarged-text: expanded contents reflow without horizontal overflow",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "768 text-spacing: page-contents primary shortcuts reflow without horizontal overflow",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "768 text-spacing: expanded contents reflow without horizontal overflow",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "768 enlarged-text: page-contents primary shortcuts reflow without horizontal overflow",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "768 enlarged-text: expanded contents reflow without horizontal overflow",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "768 spacing-and-enlarged-text: page-contents primary shortcuts reflow without horizontal overflow",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "768 spacing-and-enlarged-text: expanded contents reflow without horizontal overflow",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "320 no JavaScript: details and both primary links are present and visible",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "320 no JavaScript: native details opens all 25 complete contents links",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "390 no JavaScript: details and both primary links are present and visible",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "390 no JavaScript: native details opens all 25 complete contents links",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "768 no JavaScript: details and both primary links are present and visible",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "768 no JavaScript: native details opens all 25 complete contents links",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "390 script-failure fallback: page contents still works and is not JS-dependent",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "1366 script-failure fallback: page contents still works and is not JS-dependent",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "light: the expanded page contents remains visible and usable",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "light: summary has a visible focus indicator while focused by real Tab navigation",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "dark: the expanded page contents remains visible and usable",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "dark: summary has a visible focus indicator while focused by real Tab navigation",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "forced-colours: the expanded page contents remains visible and usable",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "forced-colours: summary has a visible focus indicator while focused by real Tab navigation",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "axe-core light: no violations",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "axe-core dark: no violations",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "/occ/ prefix: local page contents loads under the deployment path",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "/occ/ prefix: a page-contents link resolves to the expected fragment",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "/occ/ prefix: no navigation or asset request failures",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "only adoption.html contains the page-contents navigation",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "a non-pilot page keeps its unchanged global navigation and has no local page contents",
+      "ok": true,
+      "detail": ""
+    }
+  ],
+  "axe": {
+    "light": {
+      "violations": [],
+      "incomplete": []
+    },
+    "dark": {
+      "violations": [],
+      "incomplete": []
+    }
+  },
+  "errors": [
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    []
+  ],
+  "measurements": {},
+  "browser": {
+    "engine": "Chromium",
+    "version": "159.0.8154.6"
+  },
+  "forcedColours": {
+    "active": true,
+    "navVisible": true
+  },
+  "ok": true,
+  "failure_count": 0
+}

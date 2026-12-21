@@ -1,0 +1,446 @@
+{
+  "schema_version": "1.0",
+  "generated": "2026-12-21T17:11:30.662Z",
+  "purpose": "Expert desktop browser walkthroughs for Phase 1D.1. Not representative-user research or a comprehension study.",
+  "browser": {
+    "engine": "Chromium",
+    "version": "159.0.8154.6"
+  },
+  "base": "http://127.0.0.1:52685",
+  "viewport": "1366x768",
+  "tasks": [
+    {
+      "id": "T01",
+      "question": "Hospital retaining its existing EHR wants a starting point",
+      "target": "starting-points",
+      "link": "Find a starting point",
+      "via": "primary",
+      "query": "hospital retain existing EHR",
+      "from_direct": {
+        "route": [
+          "adoption.html#adoption-entry",
+          "Find a starting point"
+        ],
+        "activations": 1,
+        "reached_expected_section": true,
+        "fragment": "#starting-points"
+      },
+      "from_home": {
+        "route": [
+          "Home → Find your institution's starting point",
+          "Find a starting point"
+        ],
+        "activations": 2,
+        "reached_expected_section": true,
+        "fragment": "#starting-points"
+      },
+      "without_search": true,
+      "search_route": {
+        "query": "hospital retain existing EHR",
+        "adoption_in_results": true,
+        "page_results": [
+          "sandbox.html",
+          "assurance.html",
+          "software.html",
+          "index.html",
+          "adoption.html",
+          "gaps.html",
+          "building-blocks.html",
+          "architecture.html"
+        ],
+        "expected_content_available": true
+      },
+      "label_accurate": true,
+      "wrong_turns": "none; the primary shortcut is visible without opening details"
+    },
+    {
+      "id": "T02",
+      "question": "Institution wants a practical four-step pathway",
+      "target": "first-step-pathway",
+      "link": "Follow the four-step pathway",
+      "via": "primary",
+      "query": "four step pathway",
+      "from_direct": {
+        "route": [
+          "adoption.html#adoption-entry",
+          "Follow the four-step pathway"
+        ],
+        "activations": 1,
+        "reached_expected_section": true,
+        "fragment": "#first-step-pathway"
+      },
+      "from_home": {
+        "route": [
+          "Home → Find your institution's starting point",
+          "Follow the four-step pathway"
+        ],
+        "activations": 2,
+        "reached_expected_section": true,
+        "fragment": "#first-step-pathway"
+      },
+      "without_search": true,
+      "search_route": {
+        "query": "four step pathway",
+        "adoption_in_results": true,
+        "page_results": [
+          "journeys.html",
+          "adoption.html"
+        ],
+        "expected_content_available": true
+      },
+      "label_accurate": true,
+      "wrong_turns": "none; the primary shortcut is visible without opening details"
+    },
+    {
+      "id": "T03",
+      "question": "Technical leader wants to replace a legacy component incrementally",
+      "target": "strangler-fig-overview",
+      "link": "Explore the Strangler Fig approach",
+      "via": "details",
+      "query": "Strangler Fig",
+      "from_direct": {
+        "route": [
+          "adoption.html#adoption-entry",
+          "open More topics and all sections",
+          "Explore the Strangler Fig approach"
+        ],
+        "activations": 2,
+        "reached_expected_section": true,
+        "fragment": "#strangler-fig-overview"
+      },
+      "from_home": {
+        "route": [
+          "Home → Find your institution's starting point",
+          "open More topics and all sections",
+          "Explore the Strangler Fig approach"
+        ],
+        "activations": 3,
+        "reached_expected_section": true,
+        "fragment": "#strangler-fig-overview"
+      },
+      "without_search": true,
+      "search_route": {
+        "query": "Strangler Fig",
+        "adoption_in_results": true,
+        "page_results": [
+          "adoption.html",
+          "sandbox.html"
+        ],
+        "expected_content_available": true
+      },
+      "label_accurate": true,
+      "wrong_turns": "none; the secondary shortcut is inside the native details"
+    },
+    {
+      "id": "T04",
+      "question": "Data team wants to improve infrastructure before replacing applications",
+      "target": "data-first",
+      "link": "Explore data-first modernization",
+      "via": "details",
+      "query": "data-first modernization",
+      "from_direct": {
+        "route": [
+          "adoption.html#adoption-entry",
+          "open More topics and all sections",
+          "Explore data-first modernization"
+        ],
+        "activations": 2,
+        "reached_expected_section": true,
+        "fragment": "#data-first"
+      },
+      "from_home": {
+        "route": [
+          "Home → Find your institution's starting point",
+          "open More topics and all sections",
+          "Explore data-first modernization"
+        ],
+        "activations": 3,
+        "reached_expected_section": true,
+        "fragment": "#data-first"
+      },
+      "without_search": true,
+      "search_route": {
+        "query": "data-first modernization",
+        "adoption_in_results": true,
+        "page_results": [
+          "adoption.html",
+          "sandbox.html"
+        ],
+        "expected_content_available": true
+      },
+      "label_accurate": true,
+      "wrong_turns": "none; the secondary shortcut is inside the native details"
+    },
+    {
+      "id": "T05",
+      "question": "Regional health authority wants to evaluate readiness",
+      "target": "migration-readiness",
+      "link": "Assess institutional readiness",
+      "via": "details",
+      "query": "migration readiness",
+      "from_direct": {
+        "route": [
+          "adoption.html#adoption-entry",
+          "open More topics and all sections",
+          "Assess institutional readiness"
+        ],
+        "activations": 2,
+        "reached_expected_section": true,
+        "fragment": "#migration-readiness"
+      },
+      "from_home": {
+        "route": [
+          "Home → Find your institution's starting point",
+          "open More topics and all sections",
+          "Assess institutional readiness"
+        ],
+        "activations": 3,
+        "reached_expected_section": true,
+        "fragment": "#migration-readiness"
+      },
+      "without_search": true,
+      "search_route": {
+        "query": "migration readiness",
+        "adoption_in_results": true,
+        "page_results": [
+          "adoption.html",
+          "gaps.html",
+          "sandbox.html",
+          "software.html",
+          "assurance.html",
+          "research.html",
+          "architecture.html",
+          "who-dpi-h.html"
+        ],
+        "expected_content_available": true
+      },
+      "label_accurate": true,
+      "wrong_turns": "none; “Assess institutional readiness” leads to migration readiness, not authorization readiness"
+    },
+    {
+      "id": "T06",
+      "question": "Indigenous health organization wants authorization and governance guidance",
+      "target": "authorization-readiness",
+      "link": "Institutional readiness for patient-centred authorization",
+      "via": "all",
+      "query": "patient-centred authorization",
+      "from_direct": {
+        "route": [
+          "adoption.html#adoption-entry",
+          "open More topics and all sections",
+          "Institutional readiness for patient-centred authorization"
+        ],
+        "activations": 2,
+        "reached_expected_section": true,
+        "fragment": "#authorization-readiness"
+      },
+      "from_home": {
+        "route": [
+          "Home → Find your institution's starting point",
+          "open More topics and all sections",
+          "Institutional readiness for patient-centred authorization"
+        ],
+        "activations": 3,
+        "reached_expected_section": true,
+        "fragment": "#authorization-readiness"
+      },
+      "without_search": true,
+      "search_route": {
+        "query": "patient-centred authorization",
+        "adoption_in_results": true,
+        "page_results": [
+          "journeys.html",
+          "requirements.html",
+          "architecture.html",
+          "adoption.html",
+          "assurance.html",
+          "gaps.html",
+          "index.html",
+          "research.html"
+        ],
+        "expected_content_available": true
+      },
+      "label_accurate": true,
+      "wrong_turns": "possible: the visible “Assess institutional readiness” shortcut leads to migration-readiness; the accurate authorization link is in All sections"
+    },
+    {
+      "id": "T07",
+      "question": "Procurement officer wants acquisition packages",
+      "target": "modular-acquisition-packages",
+      "link": "Plan procurement",
+      "via": "details",
+      "query": "modular acquisition packages",
+      "from_direct": {
+        "route": [
+          "adoption.html#adoption-entry",
+          "open More topics and all sections",
+          "Plan procurement"
+        ],
+        "activations": 2,
+        "reached_expected_section": true,
+        "fragment": "#modular-acquisition-packages"
+      },
+      "from_home": {
+        "route": [
+          "Home → Find your institution's starting point",
+          "open More topics and all sections",
+          "Plan procurement"
+        ],
+        "activations": 3,
+        "reached_expected_section": true,
+        "fragment": "#modular-acquisition-packages"
+      },
+      "without_search": true,
+      "search_route": {
+        "query": "modular acquisition packages",
+        "adoption_in_results": true,
+        "page_results": [
+          "adoption.html"
+        ],
+        "expected_content_available": true
+      },
+      "label_accurate": true,
+      "wrong_turns": "possible: procurement has three headings; the visible Plan procurement link leads to modular acquisition packages"
+    },
+    {
+      "id": "T08",
+      "question": "Implementation team wants to understand migration patterns",
+      "target": "pattern-library",
+      "link": "Transition pattern library",
+      "via": "all",
+      "query": "transition pattern library",
+      "from_direct": {
+        "route": [
+          "adoption.html#adoption-entry",
+          "open More topics and all sections",
+          "Transition pattern library"
+        ],
+        "activations": 2,
+        "reached_expected_section": true,
+        "fragment": "#pattern-library"
+      },
+      "from_home": {
+        "route": [
+          "Home → Find your institution's starting point",
+          "open More topics and all sections",
+          "Transition pattern library"
+        ],
+        "activations": 3,
+        "reached_expected_section": true,
+        "fragment": "#pattern-library"
+      },
+      "without_search": true,
+      "search_route": {
+        "query": "transition pattern library",
+        "adoption_in_results": true,
+        "page_results": [
+          "adoption.html",
+          "sandbox.html",
+          "gaps.html",
+          "research.html"
+        ],
+        "expected_content_available": true
+      },
+      "label_accurate": true,
+      "wrong_turns": "none; the complete-list label matches the destination heading"
+    },
+    {
+      "id": "T09",
+      "question": "Clinical leader wants to understand patient experience evidence",
+      "target": "require-patient-experience-evidence",
+      "link": "Require patient experience evidence",
+      "via": "all",
+      "query": "patient experience evidence",
+      "from_direct": {
+        "route": [
+          "adoption.html#adoption-entry",
+          "open More topics and all sections",
+          "Require patient experience evidence"
+        ],
+        "activations": 2,
+        "reached_expected_section": true,
+        "fragment": "#require-patient-experience-evidence"
+      },
+      "from_home": {
+        "route": [
+          "Home → Find your institution's starting point",
+          "open More topics and all sections",
+          "Require patient experience evidence"
+        ],
+        "activations": 3,
+        "reached_expected_section": true,
+        "fragment": "#require-patient-experience-evidence"
+      },
+      "without_search": true,
+      "search_route": {
+        "query": "patient experience evidence",
+        "adoption_in_results": true,
+        "page_results": [
+          "gaps.html",
+          "assurance.html",
+          "architecture.html",
+          "sandbox.html",
+          "adoption.html",
+          "software.html",
+          "research.html",
+          "glossary.html"
+        ],
+        "expected_content_available": true
+      },
+      "label_accurate": true,
+      "wrong_turns": "none; the complete-list label matches the destination heading"
+    },
+    {
+      "id": "T10",
+      "question": "Supplier manager wants stewardship evidence",
+      "target": "supplier-stewardship-require-continuing-evidence",
+      "link": "Supplier stewardship: require continuing evidence",
+      "via": "all",
+      "query": "supplier stewardship continuing evidence",
+      "from_direct": {
+        "route": [
+          "adoption.html#adoption-entry",
+          "open More topics and all sections",
+          "Supplier stewardship: require continuing evidence"
+        ],
+        "activations": 2,
+        "reached_expected_section": true,
+        "fragment": "#supplier-stewardship-require-continuing-evidence"
+      },
+      "from_home": {
+        "route": [
+          "Home → Find your institution's starting point",
+          "open More topics and all sections",
+          "Supplier stewardship: require continuing evidence"
+        ],
+        "activations": 3,
+        "reached_expected_section": true,
+        "fragment": "#supplier-stewardship-require-continuing-evidence"
+      },
+      "without_search": true,
+      "search_route": {
+        "query": "supplier stewardship continuing evidence",
+        "adoption_in_results": true,
+        "page_results": [
+          "sandbox.html",
+          "adoption.html",
+          "assurance.html",
+          "architecture.html",
+          "who-dpi-h.html",
+          "building-blocks.html",
+          "research.html"
+        ],
+        "expected_content_available": true
+      },
+      "label_accurate": true,
+      "wrong_turns": "none; the complete-list label matches the destination heading"
+    }
+  ],
+  "score": {
+    "tasks_reached_from_home": 10,
+    "tasks_reached_from_direct_arrival": 10,
+    "tasks_completable_without_search": 10,
+    "tasks_with_adoption_in_search_results": 10,
+    "total": 10
+  }
+}
