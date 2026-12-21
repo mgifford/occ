@@ -1,8 +1,8 @@
 # Preservation comparison
 
-- Baseline: `occ-preservation-2026-12-21-hapi-fhir-exchange`
-- Observation: `bb9fbd19ae5900c28a4e7e1690a6f756a96d32961ca30ac167950b0ccd7db0f9`
-- Baseline observation digest: `6c15307832bcc4bfc65589631c853cfa21ae2bda44ba58497be57cdc3f5cec13`
+- Baseline: `occ-preservation-2026-12-21-ferroehr-lhr`
+- Observation: `0e285fdd2872bab346552428b12269b87bf93f8bb44d707074592bb1bdccefec`
+- Baseline observation digest: `51ef5ff96610d9d54677123d4e869f5090d4598e61024daadbf9a2088bb5b0e3`
 
 This is a change report for review, not an automatic statement that the
 change was approved. Removals, modifications and relocations need a
@@ -12,16 +12,16 @@ review decision; additions do not.
 | --- | ---: |
 | Added | 157 |
 | Removed | 0 |
-| Modified | 2 |
+| Modified | 1 |
 | Relocated | 0 |
-| Needs review | 2 |
+| Needs review | 1 |
 
 ## By category
 
 | Category | Added | Removed | Modified | Relocated |
 | --- | ---: | ---: | ---: | ---: |
 | anchor | 157 | 0 | 0 | 0 |
-| linked-resource | 0 | 0 | 2 | 0 |
+| linked-resource | 0 | 0 | 1 | 0 |
 
 ## Changes
 
@@ -183,5 +183,4 @@ review decision; additions do not.
 - **added / anchor** — `who-dpi-h.html:nav-group-understand`.
 - **added / anchor** — `who-dpi-h.html:primary-navigation`.
 - **modified / linked-resource** — `assets/site.css`.
-- **modified / linked-resource** — `pagefind/pagefind-entry.json`.
 

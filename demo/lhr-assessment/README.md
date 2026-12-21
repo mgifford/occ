@@ -4,13 +4,14 @@ This directory holds the shared fixture, protocol and local run evidence for the
 assessment kit. The method is described in
 [`docs/assurance/occ-lhr-r001-test-kit.md`](../../docs/assurance/occ-lhr-r001-test-kit.md).
 
-Both local runs use the synthetic ANC blood-pressure contact SYN-ANC-01-C1. They check storage,
+All three local runs use the synthetic ANC blood-pressure contact SYN-ANC-01-C1. They check storage,
 read-back, a correction, both retained versions and the openEHR audit records.
 
 | Adapter | Software | Checks | Recorded result | Report |
 | --- | --- | ---: | --- | --- |
 | EHRbase openEHR REST | EHRbase 2.39.0 | 11 of 11 passed | pass | [`ehrbase-run.json`](evidence/ehrbase-run.json) |
 | CaboLabs v1 REST | CaboLabs EHRServer 2.3 at `ca4088c6` | 13 of 14 passed | partial | [`cabolabs-run.json`](evidence/cabolabs-run.json) |
+| FerroEHR openEHR REST | FerroEHR 5.7.0 | 11 of 11 passed | pass | [`ferroehr-run.json`](evidence/ferroehr-run.json) |
 
 These are bounded, local automated API tests. They are not independent verification, clinical
 validation, security or accessibility review, or product-wide conformance results.
@@ -77,16 +78,44 @@ The adapter's source-derived commit response is written to
 only, not part of the public API result. Use a disposable stack and remove it after capturing
 evidence.
 
+## FerroEHR runbook
+
+FerroEHR 5.7.0 publishes a standalone quickstart Compose file and multi-arch images. Download the
+release file and check its published SHA-256 before starting it:
+
+```zsh
+mkdir -p /tmp/occ-ferroehr-run && cd /tmp/occ-ferroehr-run
+curl -fsSLO https://github.com/FerroHEALTH/FerroEHR/releases/download/v5.7.0/docker-compose.yml
+curl -fsSLO https://github.com/FerroHEALTH/FerroEHR/releases/download/v5.7.0/docker-compose.yml.sha256sum
+shasum -a 256 -c docker-compose.yml.sha256sum
+FERROEHR_EHR_INDEX=local FERROEHR_PORT=8082 docker compose -p occ-ferroehr-lhr up -d --wait
+python3 /path/to/occ/tools/lhr_assessment.py --adapter ferroehr \
+  --ehrbase http://127.0.0.1:8082/ferroehr/rest/openehr/v1 \
+  --auth ferroehr:ferroehr --wait 120 \
+  --out /path/to/occ/demo/lhr-assessment/evidence/ferroehr-run.json
+FERROEHR_EHR_INDEX=local FERROEHR_PORT=8082 docker compose -p occ-ferroehr-lhr down -v
+```
+
+The quickstart's development credentials are `ferroehr:ferroehr`; use only the loopback test
+stack and remove its volumes after the run. The `local` index posture avoids using FerroPIX for
+this check. The `ferroehr` adapter automatically selects the FerroEHR flat fixture and media type.
+The recorded quickstart manifest SHA-256 is
+`489a457aa7779d0471b2d4754b743867f666e81d480d78db53ebdfd522a9f9a2`; the record lives in the
+protocol's `ferroehr` block. FerroEHR is source-available under BUSL-1.1, not unrestricted open
+source. This is evaluation use only.
+
 ## Files
 
 - [`protocol.json`](protocol.json): pinned fixtures, digests, correction and scope.
-- [`fixtures/composition-v1.flat.json`](fixtures/composition-v1.flat.json): EHRbase flat input.
+- [`fixtures/composition-v1.flat.json`](fixtures/composition-v1.flat.json): shared EHRbase flat input.
+- [`fixtures/composition-v1.ferroehr.flat.json`](fixtures/composition-v1.ferroehr.flat.json): the same input without the FerroEHR-unsupported `blood_pressure/time` key.
 - [`fixtures/composition-content.canonical.json`](fixtures/composition-content.canonical.json):
   the same synthetic content as openEHR canonical JSON.
 - [`fixtures/occ-anc-blood-pressure.v0.1.0.cabolabs.opt`](fixtures/occ-anc-blood-pressure.v0.1.0.cabolabs.opt):
   the CaboLabs namespace-adjusted template.
-- [`evidence/ehrbase-run.json`](evidence/ehrbase-run.json) and
-  [`evidence/cabolabs-run.json`](evidence/cabolabs-run.json): the cleaned local run reports.
+- [`evidence/ehrbase-run.json`](evidence/ehrbase-run.json),
+  [`evidence/cabolabs-run.json`](evidence/cabolabs-run.json) and
+  [`evidence/ferroehr-run.json`](evidence/ferroehr-run.json): the cleaned local run reports.
 - [`evidence/cabolabs-storage-check.json`](evidence/cabolabs-storage-check.json): local database
   and version-file corroboration.
 - [`tools/lhr_assessment.py`](../../tools/lhr_assessment.py) and

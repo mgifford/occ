@@ -1,27 +1,27 @@
 {
   "schema_version": "1.2",
   "phase": "1C-navigation",
-  "status": "approved-for-merge-review",
-  "baseline_id": "occ-preservation-2026-12-21-hapi-fhir-exchange",
-  "baseline_observation_sha256": "6c15307832bcc4bfc65589631c853cfa21ae2bda44ba58497be57cdc3f5cec13",
-  "observation_sha256": "bb9fbd19ae5900c28a4e7e1690a6f756a96d32961ca30ac167950b0ccd7db0f9",
-  "comparison_sha256": "91fb680bc80fb16ef4bc0e8e9fd440ba4141a47dcaf9662216eebeea0615c2d6",
+  "status": "pending-fresh-maintainer-review",
+  "baseline_id": "occ-preservation-2026-12-21-ferroehr-lhr",
+  "baseline_observation_sha256": "51ef5ff96610d9d54677123d4e869f5090d4598e61024daadbf9a2088bb5b0e3",
+  "observation_sha256": "0e285fdd2872bab346552428b12269b87bf93f8bb44d707074592bb1bdccefec",
+  "comparison_sha256": "4873f09915f50fe78ac92e786d522a4a856399447d43eeb3c645c566a8076d27",
   "comparison_summary": {
     "added": 157,
-    "modified": 2,
+    "modified": 1,
     "removed": 0,
     "relocated": 0,
-    "requires_review": 2
+    "requires_review": 1
   },
-  "comparison_snapshot": "preservation-comparisons/phase-1c-navigation-hapi-review-2026-12-21.json",
-  "observation_snapshot": "preservation-comparisons/phase-1c-navigation-hapi-review-2026-12-21.observation.json",
+  "comparison_snapshot": "preservation-comparisons/phase-1c-navigation-ferroehr-review-2026-12-21.json",
+  "observation_snapshot": "preservation-comparisons/phase-1c-navigation-ferroehr-review-2026-12-21.observation.json",
   "supersedes": {
     "observation_sha256": "b4320cf458f28dd70897ef4c4ece0e7b34b1426b5dece19f31b52d6c796868b2",
     "comparison_sha256": "9ebd3a4c28085773ef9734c5cd8163ab6c1fe95d1725bbcd0b0c9f84bf7bf28b",
     "comparison_snapshot": "preservation-comparisons/phase-1c-navigation-2026-12-21.json",
     "status": "superseded-initial-draft"
   },
-  "review_decision_recorded": true,
+  "review_decision_recorded": false,
   "baseline_promoted": false,
   "candidate_commit": "b05d262effe819eca8c5c14e09a9f5407adc0a55",
   "candidate_commit_role": "Implementation/evidence commit; after merging main the approval must be reviewed again against the new baseline.",
@@ -56,7 +56,7 @@
     "status": "superseded-after-ci-text-metric-check",
     "reason": "GitHub Actions Linux font metrics produced 19px document overflow at 320px with combined text spacing and 200% root text; fixed by making text wrapping inherit from body."
   },
-  "merged_main_commit": "0af9981d5c239960dff3fcb272ae3d4c09544f05",
+  "merged_main_commit": "892c159f96f0fb4ffe21abcabff8daedda86e95d",
   "prior_approval": {
     "review_decision_id": "phase-1c-navigation-refined-final-2026-12-21",
     "approved_by": "Mike Gifford",
@@ -74,7 +74,6 @@
     "comparison_sha256": "237b6df580b449e2728c92b1b5849135e6144a0c482dff5b2bbca75b0c1e9e15",
     "status": "superseded-when-main-advanced-to-cabolabs-baseline"
   },
-  "merge_review_status": "ready-for-final-maintainer-merge-review",
   "prior_cabolabs_approval": {
     "review_decision_id": "phase-1c-navigation-cabolabs-final-2026-12-21",
     "approved_by": "Mike Gifford",
@@ -87,10 +86,17 @@
     "decision_archive": "preservation-comparisons/phase-1c-navigation-cabolabs-final-2026-12-21.decisions.json",
     "status": "historical-only; bound to the CaboLabs baseline before the HAPI FHIR main update"
   },
-  "approval_scope_note": "Approved for merge review after merging HAPI FHIR main; the active baseline was not promoted and the PR was not merged.",
-  "review_decision_id": "phase-1c-navigation-hapi-final-2026-12-21",
-  "approved_by": "Mike Gifford",
-  "approved_on": "2026-12-21",
-  "approved_commit": "ad9d81e490cc503e281602e387bc6e1741057488",
-  "review_decision_file": "preservation-review-decisions.json"
+  "prior_hapi_approval": {
+    "review_decision_id": "phase-1c-navigation-hapi-final-2026-12-21",
+    "approved_by": "Mike Gifford",
+    "approved_on": "2026-12-21",
+    "approved_commit": "ad9d81e490cc503e281602e387bc6e1741057488",
+    "baseline_id": "occ-preservation-2026-12-21-hapi-fhir-exchange",
+    "observation_sha256": "bb9fbd19ae5900c28a4e7e1690a6f756a96d32961ca30ac167950b0ccd7db0f9",
+    "comparison_sha256": "91fb680bc80fb16ef4bc0e8e9fd440ba4141a47dcaf9662216eebeea0615c2d6",
+    "historical_record": "review-state-hapi-approved.json",
+    "decision_archive": "preservation-comparisons/phase-1c-navigation-hapi-final-2026-12-21.decisions.json",
+    "status": "historical-only; bound to the HAPI baseline before the FerroEHR main update"
+  },
+  "approval_scope_note": "The prior approvals are historical for earlier baselines. The FerroEHR-baseline comparison awaits a fresh digest-bound decision. No baseline was promoted by this work."
 }

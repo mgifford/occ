@@ -1,17 +1,17 @@
 # OCC-LHR-R001 test kit: store, read back and correct a composition
 
-Status: method with two local automated runs on 2026-12-21 (EHRbase pass, CaboLabs partial). These
-are not independent verification or product-wide conformance results.
+Status: method with three local automated runs on 2026-12-21 (EHRbase pass, CaboLabs partial,
+FerroEHR pass). These are not independent verification or product-wide conformance results.
 
 This kit tests a narrow, observable part of
 [OCC-LHR-R001](../../data/requirements.json) against an openEHR repository: can it store a synthetic
 composition, return the same content, preserve provenance and audit metadata, and retain an earlier
 version after a correction?
 
-Two adapters implement the protocol: EHRbase over its openEHR REST API, and CaboLabs EHRServer's
-v1 REST API. Both used the same synthetic content. A run on one implementation is not a
-substitution result, and the CaboLabs run found a difference in what the composition endpoint
-returns after a correction.
+The openEHR REST runner supports EHRbase and FerroEHR; a separate adapter supports CaboLabs
+EHRServer's v1 REST API. All three used the same synthetic content. A run on one implementation is
+not a substitution result. The CaboLabs run found a difference in what the composition endpoint
+returns after a correction; FerroEHR required one disclosed FLAT fixture difference.
 
 ## Files and provenance
 
@@ -24,6 +24,9 @@ returns after a correction.
   [the ANC preflight README](../../demo/anc-pilot/ehrbase/README.md).
 - [Canonical content fixture](../../demo/lhr-assessment/fixtures/composition-content.canonical.json)
   — the same synthetic contact as openEHR canonical JSON, without the run-specific UID.
+- [FerroEHR flat fixture](../../demo/lhr-assessment/fixtures/composition-v1.ferroehr.flat.json) —
+  the shared flat fixture with only `blood_pressure/time` omitted. FerroEHR 5.7.0 has no such
+  WebTemplate node and derives `history_origin` from context start time.
 - [CaboLabs template copy](../../demo/lhr-assessment/fixtures/occ-anc-blood-pressure.v0.1.0.cabolabs.opt)
   — the same OPT with one added `xmlns:xs` declaration for CaboLabs's XSD validator.
 - [EHRbase runner](../../tools/lhr_assessment.py) and [CaboLabs adapter](../../tools/lhr_assessment_cabolabs.py)
@@ -34,6 +37,8 @@ returns after a correction.
 - [CaboLabs 2.3 run](../../demo/lhr-assessment/evidence/cabolabs-run.json) — 13 of 14 checks
   passed; one retrieval check failed. Read the
   [retrieval finding](../reviews/2026-12-21-cabolabs-lhr-retrieval.md).
+- [FerroEHR 5.7.0 run](../../demo/lhr-assessment/evidence/ferroehr-run.json) — 11 checks passed on
+  2026-12-21 using the FerroEHR adapter fixture and the v5.7.0 quickstart at its local-index posture.
 
 ## What the run does
 
@@ -73,6 +78,21 @@ earlier preflight. `--dry-run` checks the manifest without a server. Use `--ehrb
 target another EHRbase-compatible endpoint. Do not commit credentials or a run log from an
 environment with real data.
 
+## FerroEHR adapter and fixture difference
+
+FerroEHR 5.7.0 exposes the same ITS-REST API shape at `/ferroehr/rest/openehr/v1`. Its local
+quickstart uses the development credentials and a disposable PostgreSQL database. The run used
+the `FERROEHR_EHR_INDEX=local` posture and port 8082; the identity services still started but this
+test did not use them. FerroEHR is source-available under BUSL-1.1; this is a local evaluation
+deployment, not production use.
+
+The shared fixture omits one key for this adapter:
+`occ-anc-blood-pressure.v0.1.0/blood_pressure/time`. FerroEHR's generated WebTemplate has no such
+node; it derives `history_origin` from context start time. All other fixture keys and values are
+unchanged. The runner supplies the standard `openehr-template-id` header, the FLAT media type
+`application/openehr.wt.flat+json`, and the required EHR_STATUS archetype_details. The run passed
+creation, read-back, provenance and audit, correction to version 2, and retrieval of both versions.
+
 ## CaboLabs adapter and finding
 
 The CaboLabs adapter converts the same canonical content to the Version XML accepted by
@@ -86,18 +106,18 @@ result is **partial**; see the
 
 ## Acceptance checks and limits
 
-The EHRbase pass means that this 2.39.0 instance stored and returned this synthetic composition,
-created a correction as a new version, retained the first version and exposed creation/modification
-audit metadata through the VERSION API. It does not establish:
+The EHRbase and FerroEHR passes mean that each named server stored and returned this synthetic
+composition, created a correction as a new version, retained the first version and exposed
+creation/modification audit metadata through the VERSION API. It does not establish:
 
 - that the server meets every OCC-LHR-R001 or OCC-LHR-R002 obligation;
-- that a second repository product behaves the same way;
+- that another repository product behaves the same way;
 - that any clinical content is correct or complete;
 - authentication, authorization, access control, scale, backup or recovery;
 - accessibility, security, privacy or production readiness;
 - independence from the software supplier.
 
-The runs used the repository's local EHRbase compose stack or a local CaboLabs test stack and the
-synthetic fixture above. A named independent assessor has not reproduced either. A pass on this one
-requirement is not a conformance certificate. See the
+The runs used the repository's local EHRbase compose stack, a local CaboLabs test stack or the
+FerroEHR v5.7.0 quickstart and the synthetic fixtures above. A named independent assessor has not
+reproduced these runs. A pass on this one requirement is not a conformance certificate. See the
 [assessment programme](assessment-programme.md) for how evidence is recorded.

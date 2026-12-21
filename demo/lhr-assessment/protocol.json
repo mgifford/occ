@@ -44,5 +44,25 @@
       "derived_from_sha256": "a711ccafb22669be580cdec8f2bcbc318db19d00bf224b772057cbb28c03975f",
       "change": "Added xmlns:xs=\"http://www.w3.org/2001/XMLSchema\" to the template root so the XML Schema validator accepts the existing xsi:type=\"xs:string\" nodes. No model, term or value changed."
     }
+  },
+  "ferroehr": {
+    "software_name": "FerroEHR",
+    "software_version": "5.7.0",
+    "flat_media": "application/openehr.wt.flat+json",
+    "initial_fixture": {
+      "path": "demo/lhr-assessment/fixtures/composition-v1.ferroehr.flat.json",
+      "sha256": "bf574445b364320f7c194baa8eaaa1ef6b72876144ec2d7acd01eacba0526a22"
+    },
+    "change": "Removed the shared fixture key occ-anc-blood-pressure.v0.1.0/blood_pressure/time. FerroEHR 5.7.0 has no such node in the generated WebTemplate and derives history_origin from context/start_time (2026-01-12T09:00:00Z). All other keys are unchanged.",
+    "source_url": "https://github.com/FerroHEALTH/FerroEHR/releases/tag/v5.7.0",
+    "deployment_manifest": {
+      "url": "https://github.com/FerroHEALTH/FerroEHR/releases/download/v5.7.0/docker-compose.yml",
+      "sha256": "489a457aa7779d0471b2d4754b743867f666e81d480d78db53ebdfd522a9f9a2"
+    },
+    "notes": [
+      "Ran with FERROEHR_EHR_INDEX=local and FERROEHR_PORT=8082, which still starts the bundled identity services but does not use them for this check.",
+      "FerroEHR requires EHR_STATUS.archetype_details and the openehr-template-id header for FLAT commits. The shared runner now supplies both.",
+      "The local quickstart runs the BUSL-1.1 source-available server with its development credentials; this is an evaluation deployment, not production use."
+    ]
   }
 }

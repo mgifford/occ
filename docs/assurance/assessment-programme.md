@@ -1,13 +1,13 @@
 # Software assessment programme
 
-Status: programme and triage drafted 2026-12-21; three local automated API-test results are recorded
-(EHRbase pass, CaboLabs partial, HAPI FHIR pass). No independent verification has been completed. This page describes
+Status: programme and triage drafted 2026-12-21; four local automated API-test results are recorded
+(EHRbase pass, CaboLabs partial, HAPI FHIR pass, FerroEHR pass). No independent verification has been completed. This page describes
 the method; it is not a certification scheme or a claim that every project has been evaluated.
 
 ## The problem this fixes
 
-At 2026-12-21 the catalogue has 82 software records. Six assessment records cover the first wave:
-three now record local automated API-test results and three remain proposed tests. No independent
+At 2026-12-21 the catalogue has 82 software records. Seven assessment records cover the first wave:
+four now record local automated API-test results and three remain proposed tests. No independent
 verification has been completed. Most records used to say "OCC conformance has not been evaluated."
 That sentence made an ordinary gap in OCC's work sound like a criticism of each project.
 
@@ -50,16 +50,16 @@ The counts below are the 2026-12-21 snapshot. Queue order is not a quality ranki
 | Document review | 5 | A specification, model asset or training resource. Review its provenance, claims and requirement coverage; there is no runtime to test. |
 | OCC requirements first | 5 | The record maps only to blocks with no testable OCC requirement yet. OCC must write the requirement first. This is not a finding about the project. |
 
-At this snapshot, six records are in the first wave, 71 are queued and five are waiting on an OCC
+At this snapshot, seven records are in the first wave, 70 are queued and five are waiting on an OCC
 requirement. The first wave is the five existing starter plans plus the paired CaboLabs EHRServer
-plan. All routing is visible in the [triage data](../../data/assessment-triage.json) and validates
+and FerroEHR LHR extensions. All routing is visible in the [triage data](../../data/assessment-triage.json) and validates
 against [`schemas/assessment-triage.schema.json`](../../schemas/assessment-triage.schema.json).
 
 ## First wave and first kits
 
 The first executable method is the
 [OCC-LHR-R001 longitudinal-record test kit](occ-lhr-r001-test-kit.md). It uses the same synthetic
-composition and checks against EHRbase and CaboLabs EHRServer. A run against one implementation is
+composition and checks against EHRbase, CaboLabs EHRServer and FerroEHR. A run against one implementation is
 not a substitution result; the same protocol must be repeated against the other product.
 
 The 2026-12-21 local runs use the same requirement and synthetic content:
@@ -69,10 +69,16 @@ The 2026-12-21 local runs use the same requirement and synthetic content:
   **partial**. The correction was accepted as version 2 and both versions exist in storage, but a
   GET by composition UID still returned version 1. See the
   [CaboLabs retrieval finding](../reviews/2026-12-21-cabolabs-lhr-retrieval.md).
+- FerroEHR 5.7.0 passed 11 of 11 checks. It used the shared template and content with one disclosed
+  adapter fixture change: the shared `blood_pressure/time` FLAT key is omitted because FerroEHR does
+  not expose that node; it derives `history_origin` from context start time. FerroEHR is source-available
+  under BUSL-1.1 and this was a local evaluation deployment. See the
+  [FerroEHR run](../../demo/lhr-assessment/evidence/ferroehr-run.json).
 
-Read the [EHRbase run](../../demo/lhr-assessment/evidence/ehrbase-run.json) and
-[CaboLabs run](../../demo/lhr-assessment/evidence/cabolabs-run.json) and their limits before citing
-them. Neither is independent verification.
+Read the [EHRbase run](../../demo/lhr-assessment/evidence/ehrbase-run.json),
+[CaboLabs run](../../demo/lhr-assessment/evidence/cabolabs-run.json) and
+[FerroEHR run](../../demo/lhr-assessment/evidence/ferroehr-run.json) and their limits before citing
+them. None is independent verification.
 
 The [OCC-EXCHANGE-R001 exchange kit](occ-exchange-r001-test-kit.md) now has a local HAPI FHIR
 9.0.0 run. It passed all 14 checks: the valid synthetic Bundle validated and was accepted, the
@@ -112,6 +118,9 @@ also submit a pull request with a test kit, reproducible run and assessment reco
 supplier's own evidence as self-assessment. Existing third-party results, such as an openEHR or
 FHIR test report, remain third-party evidence and need their own assessor, date, version and scope.
 
+The [independent reproduction brief](reproduction-brief.md) lists the four existing reports and
+what an independent reviewer needs to record. [Read the open request](reproduction-brief.md).
+
 A proposed test stays `not-tested` until it has been executed and the method and result reviewed. A
 partial or failed result records what did not meet the test and the remediation status; it is not
 a reason to hide the project. Unknown and failed are valid published states.
@@ -119,9 +128,9 @@ a reason to hide the project. Unknown and failed are valid published states.
 ## First milestones
 
 1. All 82 records have a route and a neutral assessment status. Done in the 2026-12-21 draft.
-2. Run the shared longitudinal-record kit on EHRbase and CaboLabs. Local automated runs are recorded
-   (pass and partial); independent reproduction and resolution of the CaboLabs retrieval finding
-   remain.
+2. Run the shared longitudinal-record kit on EHRbase, CaboLabs EHRServer and FerroEHR. Local
+   automated runs are recorded (pass, partial and pass); independent reproduction and resolution of
+   the CaboLabs retrieval finding remain.
 3. Run the exchange kit on HAPI FHIR. A local automated pass is recorded; independent reproduction
    remains. Complete the other three starter tests: Snowstorm, OpenCR and X-Road.
 4. Add reusable kits for the largest candidate groups (exchange, terminology, identity and mapping).

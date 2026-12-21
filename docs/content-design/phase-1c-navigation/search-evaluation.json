@@ -21,12 +21,12 @@
           "href": "index.html"
         },
         {
-          "title": "Interoperability is a claim. Evidence makes it credible.",
-          "href": "assurance.html"
-        },
-        {
           "title": "What would a real swap look like?",
           "href": "sandbox.html"
+        },
+        {
+          "title": "Interoperability is a claim. Evidence makes it credible.",
+          "href": "assurance.html"
         },
         {
           "title": "Software is separate from the capability",
@@ -143,12 +143,12 @@
           "href": "who-dpi-h.html"
         },
         {
-          "title": "Software is separate from the capability",
-          "href": "software.html"
-        },
-        {
           "title": "Clinical information before software",
           "href": "architecture.html"
+        },
+        {
+          "title": "Software is separate from the capability",
+          "href": "software.html"
         },
         {
           "title": "Modernize one useful service at a time.",
@@ -274,12 +274,12 @@
           "href": "glossary.html"
         },
         {
-          "title": "Clinical information before software",
-          "href": "architecture.html"
-        },
-        {
           "title": "Interoperability is a claim. Evidence makes it credible.",
           "href": "assurance.html"
+        },
+        {
+          "title": "Clinical information before software",
+          "href": "architecture.html"
         },
         {
           "title": "Research programme",
@@ -878,28 +878,20 @@
       "knowledge_result_count": 20,
       "page_results": [
         {
-          "title": "Clinical information before software",
-          "href": "architecture.html"
+          "title": "Where investment could make a difference",
+          "href": "gaps.html"
         },
         {
           "title": "Modernize one useful service at a time.",
           "href": "adoption.html"
         },
         {
-          "title": "Where investment could make a difference",
-          "href": "gaps.html"
-        },
-        {
-          "title": "Software is separate from the capability",
-          "href": "software.html"
+          "title": "Clinical information before software",
+          "href": "architecture.html"
         },
         {
           "title": "Requirements with stable identifiers",
           "href": "requirements.html"
-        },
-        {
-          "title": "From reference architecture to implementation",
-          "href": "who-dpi-h.html"
         },
         {
           "title": "Choose capabilities, not products",
@@ -908,6 +900,14 @@
         {
           "title": "Research programme",
           "href": "research.html"
+        },
+        {
+          "title": "From reference architecture to implementation",
+          "href": "who-dpi-h.html"
+        },
+        {
+          "title": "Software is separate from the capability",
+          "href": "software.html"
         }
       ],
       "knowledge_results": [
@@ -1136,12 +1136,12 @@
           "href": "index.html"
         },
         {
-          "title": "Modernize one useful service at a time.",
-          "href": "adoption.html"
-        },
-        {
           "title": "Interoperability is a claim. Evidence makes it credible.",
           "href": "assurance.html"
+        },
+        {
+          "title": "Modernize one useful service at a time.",
+          "href": "adoption.html"
         }
       ],
       "knowledge_results": [

@@ -1,0 +1,10 @@
+{
+  "baseline_id": "occ-preservation-2026-12-21-ferroehr-lhr",
+  "previous_baseline_id": "occ-preservation-2026-12-21-hapi-fhir-exchange",
+  "approved_by": "Mike Gifford",
+  "approved_on": "2026-12-21",
+  "decision": "approved",
+  "justification": "Reviewed the 2026-12-21 FerroEHR LHR and reproduction comparison: 94 additions, 29 modifications, 1 removal, no relocations. It adds the scoped OCC-LHR-R001 pass for FerroEHR 5.7.0 and its documented adapter fixture delta, moves FerroEHR into the first wave, and updates counts to 3 pass, 1 partial and 3 not tested. The LHR method and runbook add the FerroEHR procedure; the independent reproduction brief and assurance links are added. The single removed link text is the FerroEHR software card moving from \"No requirement-level assessment is recorded yet\" to its recorded pass. No page or anchor was removed. This is a local automated result, not independent verification. The maintainer said \"proceed\" after the 2026-12-21 recommendation to pursue independent reproduction and extend the LHR block to FerroEHR if no licensed SNOMED CT edition was available.",
+  "observation_sha256": "51ef5ff96610d9d54677123d4e869f5090d4598e61024daadbf9a2088bb5b0e3",
+  "comparison_sha256": "bc17c02dc1e744c3b896ee121006035ae324862d425070895e46f2196f168303"
+}

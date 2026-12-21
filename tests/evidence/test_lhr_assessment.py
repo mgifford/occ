@@ -22,6 +22,7 @@ class LhrKitTests(unittest.TestCase):
         self.assertTrue((ROOT / self.protocol['template']['path']).exists())
         report = kit.dry_run()
         self.assertTrue(report['fixture_checks']['initial_fixture_sha256_matches'])
+        self.assertTrue(report['fixture_checks']['ferroehr_fixture_sha256_matches'])
         self.assertTrue(report['fixture_checks']['template_sha256_matches'])
         self.assertEqual(report['report_type'], 'assessment-kit-plan')
 
@@ -76,6 +77,27 @@ class LhrKitTests(unittest.TestCase):
             'corrected_version_retrievable', 'audit_retained_on_both_versions',
         })
         self.assertTrue(any('not independent' in x for x in report['limitations']))
+
+    def test_ferroehr_fixture_removes_only_the_unsupported_time_key(self):
+        ferro = json.loads(
+            (ROOT / self.protocol['ferroehr']['initial_fixture']['path']).read_text())
+        removed = set(self.fixture) - set(ferro)
+        self.assertEqual(removed, {'occ-anc-blood-pressure.v0.1.0/blood_pressure/time'})
+        self.assertEqual({k: v for k, v in self.fixture.items() if k not in removed}, ferro)
+
+    def test_recorded_ferroehr_run_is_a_complete_scoped_pass(self):
+        report = json.loads(
+            (ROOT / 'demo/lhr-assessment/evidence/ferroehr-run.json').read_text())
+        self.assertEqual(report['kit_id'], 'occ-lhr-r001')
+        self.assertEqual(report['adapter'], 'ferroehr')
+        self.assertEqual(report['software']['name'], 'FerroEHR')
+        self.assertEqual(report['software']['version'], '5.7.0')
+        self.assertEqual(report['report_type'], 'assessment-kit-run')
+        self.assertTrue(report['passed'])
+        self.assertEqual(len(report['checks']), 11)
+        self.assertTrue(all(c['result'] == 'pass' for c in report['checks']))
+        self.assertEqual(report['fixture']['initial_fixture'],
+                         self.protocol['ferroehr']['initial_fixture']['path'])
 
 
 if __name__ == '__main__':

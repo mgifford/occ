@@ -1,11 +1,11 @@
 # Handover: Phase 1C hierarchical navigation
 
-Date: 2026-12-21. Status: **approved by Mike Gifford on 2026-12-21 for merge
-review after merging HAPI FHIR main; earlier approvals cover earlier baselines;
+Date: 2026-12-21. Status: **updated comparison prepared for fresh maintainer
+review after merging FerroEHR main; earlier approvals cover earlier baselines;
 not merged and no baseline promotion by this work**. Branch:
 `content-design/phase-1c-navigation`. Starting main: `b917b278`; merged main:
-`0af9981d`. PR: [#171](https://github.com/mgifford/occ/pull/171) (no longer
-draft; conflict resolved; the HAPI-baseline comparison is approved).
+`892c159f`. PR: [#171](https://github.com/mgifford/occ/pull/171) (no longer
+draft; conflict resolved; awaiting a fresh decision).
 
 This is the post-main-merge review submission. It keeps the same Phase 1C
 information architecture and all five primary choices; it does not start
@@ -14,31 +14,25 @@ Phase 1D.
 ## Main update and fresh comparison
 
 After the 0f04c7e5 approval, main advanced to `1a04c2e7` (PR #172),
-`7bb3570b` (PR #174, CaboLabs) and then `0af9981d` (PR #175, HAPI FHIR
-exchange). The HAPI review promoted `occ-preservation-2026-12-21-hapi-fhir-exchange`.
-This branch merges the latest main and resolves the conflict; it did not
-promote a baseline.
+`7bb3570b` (PR #174, CaboLabs), `0af9981d` (PR #175, HAPI FHIR exchange) and
+then `892c159f` (PR #177, FerroEHR LHR and reproduction). The FerroEHR review
+promoted `occ-preservation-2026-12-21-ferroehr-lhr`. This branch merges the
+latest main and resolves the conflict; it did not promote a baseline.
 
 The updated comparison is:
 
-- observation `bb9fbd19ae5900c28a4e7e1690a6f756a96d32961ca30ac167950b0ccd7db0f9`
-- comparison `91fb680bc80fb16ef4bc0e8e9fd440ba4141a47dcaf9662216eebeea0615c2d6`
-- **157 added, 2 modified, 0 removed, 0 relocated; both review items accepted**
+- observation `0e285fdd2872bab346552428b12269b87bf93f8bb44d707074592bb1bdccefec`
+- comparison `4873f09915f50fe78ac92e786d522a4a856399447d43eeb3c645c566a8076d27`
+- **157 added, 1 modified, 0 removed, 0 relocated; 1 requires review**
 
 The navigation delta has the same 157 anchor keys and the same `assets/site.css`
-change as the earlier approved comparison. The other modified resource is the
-regenerated `pagefind/pagefind-entry.json` (30 pages indexed). The baseline and
-digests changed because main now includes the assessment programme, CaboLabs
-results and HAPI FHIR exchange. The earlier approvals
-(`1845a073…` / `0323fb8b…`, baseline
-`occ-preservation-2026-12-20-main-168`, decision
-`phase-1c-navigation-refined-final-2026-12-21`; and
-`6bf3009a…` / `9650cb07…`, baseline `occ-preservation-2026-12-21-cabolabs-lhr-results`,
-decision `phase-1c-navigation-cabolabs-final-2026-12-21`) remain recorded only
-for those earlier states. Mike approved this HAPI-baseline comparison on
-2026-12-21; the accepted decision is `phase-1c-navigation-hapi-final-2026-12-21`
-in [`preservation-review-decisions.json`](../content-design/preservation-review-decisions.json)
-at reviewed commit `ad9d81e4`.
+change as the earlier approved comparison. The regenerated pagefind index
+matches the FerroEHR baseline. The baseline and digests changed because main now
+includes the assessment programme, CaboLabs, HAPI FHIR exchange and FerroEHR
+results. The earlier approvals (pre-merge `1845a073…` / `0323fb8b…`, CaboLabs
+`6bf3009a…` / `9650cb07…`, HAPI `bb9fbd19…` / `91fb680b…`) remain recorded
+only for those earlier states. No decision has been recorded for this
+FerroEHR-baseline comparison.
 
 ## What changed
 
@@ -112,11 +106,11 @@ comparison. The PR is not merged.
 | --- | --- |
 | `python3 tools/build.py` | Passed; 433 knowledge documents, 5,270 relationships. |
 | `python3 tools/build_site_search.py` | Pagefind 1.4.0; 30 pages and 30 source hashes. |
-| `python3 tools/content_inventory.py` | Wrote the post-main-merge observation/comparison against the active HAPI FHIR exchange baseline. |
+| `python3 tools/content_inventory.py` | Wrote the post-main-merge observation/comparison against the active FerroEHR LHR baseline. |
 | `python3 tools/check.py` | Passed; 32 pages, 30 Pagefind pages, all local targets resolve. |
-| `python3 tools/validate_catalogue.py` | Passed; 30 blocks, 12 WHO components, 82 software records, 6 assessments. |
-| `python3 tools/validate_schemas.py` | Passed; 228 records across 23 schemas. |
-| `python3 -m unittest discover -s tests/evidence -p 'test_*.py'` | **314 tests: 314 passed, 0 skipped**. The fresh decision clears the preservation gate for the HAPI-baseline comparison. |
+| `python3 tools/validate_catalogue.py` | Passed; 30 blocks, 12 WHO components, 82 software records, 7 assessments. |
+| `python3 tools/validate_schemas.py` | Passed; 229 records across 23 schemas. |
+| `python3 -m unittest discover -s tests/evidence -p 'test_*.py'` | **316 tests: 315 passed, 0 skipped, 1 expected pending-review failure**. The prior decisions do not cover the FerroEHR-baseline comparison. |
 | `node tests/navigation_test.mjs` | **689 checks, 0 failures**, axe-core 0 violations in light/dark/mobile states; forced-colours usability separately confirmed. Includes real Tab order, all four groups, 1198–1201 breakpoints, text-stress and `/occ/`. |
 | `node tests/a11y.mjs` | 31 pages, 0 failures, axe-core 4.14.1 0 violations; reflow, skip, focus and site-search checks pass. |
 | `node tests/usability.mjs` | 30 page/viewport measurements; closed and expanded navigation measured; 0 page errors, 0 horizontal overflow. |
@@ -124,8 +118,10 @@ comparison. The PR is not merged.
 | MCP Worker, MCP card, parity, knowledge search, software discovery, knowledge evaluation, transition planner and shim | All passed. |
 | `phase1_search_eval.mjs` | 12 queries recorded; 11 expected destinations in the top eight; “Avoid vendor lock-in” remains the known miss. |
 
-After merging HAPI main, the fresh digest-bound decision clears the
-HAPI-baseline comparison and the evidence suite passes all 314 tests.
+After merging FerroEHR main, the evidence suite has one failure: the
+preservation gate correctly does not apply the earlier decisions to the
+FerroEHR-baseline comparison. All other 315 tests pass. A fresh digest-bound
+decision is required.
 
 At the conflict-resolved HAPI head `d93b087b`, the pull-request Accessibility
 tests and Deploy Worker workflows pass. The push and pull-request MCP smoke-test
@@ -139,7 +135,7 @@ push and pull-request workflows.
 
 ## Outstanding
 
-- The HAPI-baseline comparison needs a fresh digest-bound maintainer decision.
+- The FerroEHR-baseline comparison needs a fresh digest-bound maintainer decision.
   The conflict is resolved and the PR is mergeable; do not merge without that
   final authorisation or silently regrade the observation. No baseline
   promotion or publication has occurred.

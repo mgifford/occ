@@ -1,0 +1,1689 @@
+{
+  "baseline_id": "occ-preservation-2026-12-21-hapi-fhir-exchange",
+  "baseline_observation_sha256": "6c15307832bcc4bfc65589631c853cfa21ae2bda44ba58497be57cdc3f5cec13",
+  "changes": [
+    {
+      "category": "linked-json",
+      "change": "added",
+      "key": "json-link:demo/lhr-assessment/evidence/ferroehr-run.json",
+      "requires_review": false
+    },
+    {
+      "category": "linked-json",
+      "change": "added",
+      "key": "json-link:demo/lhr-assessment/fixtures/composition-v1.ferroehr.flat.json",
+      "requires_review": false
+    },
+    {
+      "category": "fragment-reference",
+      "change": "added",
+      "key": "reference:assurance.html -> assurance.html#ferroehr-with-lifelong-health-record",
+      "requires_review": false
+    },
+    {
+      "category": "fragment-reference",
+      "change": "added",
+      "key": "reference:assurance.html -> software.html#ferroehr",
+      "requires_review": false
+    },
+    {
+      "category": "fragment-reference",
+      "change": "added",
+      "key": "reference:software.html -> assurance.html#assessment-extended-ferroehr-lhr",
+      "requires_review": false
+    },
+    {
+      "category": "fragment-reference",
+      "change": "added",
+      "key": "reference:who-dpi-h.html -> assurance.html#assessment-extended-ferroehr-lhr",
+      "requires_review": false
+    },
+    {
+      "category": "anchor",
+      "change": "added",
+      "key": "assurance.html:assessment-extended-ferroehr-lhr",
+      "requires_review": false
+    },
+    {
+      "category": "anchor",
+      "change": "added",
+      "key": "assurance.html:ferroehr-with-lifelong-health-record",
+      "requires_review": false
+    },
+    {
+      "after": null,
+      "after_sha256": "7b243f5d57a90e7a3e68534c556585f36db6f032a79ad171bd1e4391629abbb5",
+      "after_words": 11,
+      "category": "structured-field",
+      "change": "added",
+      "key": "assessment:extended-ferroehr-lhr:acceptance_criteria[0]",
+      "record": "assessment:extended-ferroehr-lhr",
+      "requires_review": false
+    },
+    {
+      "after": null,
+      "after_sha256": "dbde72d07e788099df35f8f1e64787046056939359f101d20271bda76642ba3a",
+      "after_words": 7,
+      "category": "structured-field",
+      "change": "added",
+      "key": "assessment:extended-ferroehr-lhr:acceptance_criteria[1]",
+      "record": "assessment:extended-ferroehr-lhr",
+      "requires_review": false
+    },
+    {
+      "after": null,
+      "after_sha256": "3bca6370345e717c7dc4a6c63032c159e7e733f06e49bcf14f3f25e2bea6772d",
+      "after_words": 12,
+      "category": "structured-field",
+      "change": "added",
+      "key": "assessment:extended-ferroehr-lhr:acceptance_criteria[2]",
+      "record": "assessment:extended-ferroehr-lhr",
+      "requires_review": false
+    },
+    {
+      "after": null,
+      "after_sha256": "a18a93652b0340a1f8a9246a1691a259d4c952b99d4db557a5f85d8fa7743fb1",
+      "after_words": 5,
+      "category": "structured-field",
+      "change": "added",
+      "key": "assessment:extended-ferroehr-lhr:artifacts[0]",
+      "record": "assessment:extended-ferroehr-lhr",
+      "requires_review": false
+    },
+    {
+      "after": null,
+      "after_sha256": "78af67a0c5f294d85b848a31f95cf7fba34753ab1f75e2769e8dbbcd267f7cbc",
+      "after_words": 4,
+      "category": "structured-field",
+      "change": "added",
+      "key": "assessment:extended-ferroehr-lhr:artifacts[1]",
+      "record": "assessment:extended-ferroehr-lhr",
+      "requires_review": false
+    },
+    {
+      "after": null,
+      "after_sha256": "bd88a5e1e303f652a4db8397a9d5d484bc75502dd1b3463c00f843c653c96c22",
+      "after_words": 7,
+      "category": "structured-field",
+      "change": "added",
+      "key": "assessment:extended-ferroehr-lhr:artifacts[2]",
+      "record": "assessment:extended-ferroehr-lhr",
+      "requires_review": false
+    },
+    {
+      "after": null,
+      "after_sha256": "fb9aabd6f280dec95cb48265b2a4994e306a764bad26cfa3bfc4334d4612ad3a",
+      "after_words": 4,
+      "category": "structured-field",
+      "change": "added",
+      "key": "assessment:extended-ferroehr-lhr:artifacts[3]",
+      "record": "assessment:extended-ferroehr-lhr",
+      "requires_review": false
+    },
+    {
+      "after": null,
+      "after_sha256": "cee6bc9e5aa64c5bf259e238f0a9805e3fdef5f21e15f1b884bea3a75f8d29bd",
+      "after_words": 1,
+      "category": "structured-field",
+      "change": "added",
+      "key": "assessment:extended-ferroehr-lhr:assessment_date",
+      "record": "assessment:extended-ferroehr-lhr",
+      "requires_review": false
+    },
+    {
+      "after": null,
+      "after_sha256": "7f1fd85101d68072e207467a822f0752a5c39a9347a8cc66da8437addaa1d6a3",
+      "after_words": 1,
+      "category": "structured-field",
+      "change": "added",
+      "key": "assessment:extended-ferroehr-lhr:assessment_type",
+      "record": "assessment:extended-ferroehr-lhr",
+      "requires_review": false
+    },
+    {
+      "after": null,
+      "after_sha256": "8ddb38d44abc51970692813c48994ea943169d3d060a33fae43f59aaf5e8ba37",
+      "after_words": 7,
+      "category": "structured-field",
+      "change": "added",
+      "key": "assessment:extended-ferroehr-lhr:assessor",
+      "record": "assessment:extended-ferroehr-lhr",
+      "requires_review": false
+    },
+    {
+      "after": null,
+      "after_sha256": "140bedbf9c3f6d56a9846d2ba7088798683f4da0c248231336e6a05679e4fdfe",
+      "after_words": 1,
+      "category": "structured-field",
+      "change": "added",
+      "key": "assessment:extended-ferroehr-lhr:assessor_independence",
+      "record": "assessment:extended-ferroehr-lhr",
+      "requires_review": false
+    },
+    {
+      "after": null,
+      "after_sha256": "feaf026c690ffbfd2ee68b5165381820b6cc85dbdb242ed4c40ef9553ee7f66d",
+      "after_words": 1,
+      "category": "structured-field",
+      "change": "added",
+      "key": "assessment:extended-ferroehr-lhr:block_id",
+      "record": "assessment:extended-ferroehr-lhr",
+      "requires_review": false
+    },
+    {
+      "after": null,
+      "after_sha256": "e4b6c7ae8e89eed28454af3f74349c733309f6647f6db811290a243a1178d5ba",
+      "after_words": 1,
+      "category": "structured-field",
+      "change": "added",
+      "key": "assessment:extended-ferroehr-lhr:evidence_type",
+      "record": "assessment:extended-ferroehr-lhr",
+      "requires_review": false
+    },
+    {
+      "after": null,
+      "after_sha256": "60b1a3c14892e58a75c6866d44b58a6a1579f8a8a2a92296a1334d404719193d",
+      "after_words": 1,
+      "category": "structured-field",
+      "change": "added",
+      "key": "assessment:extended-ferroehr-lhr:id",
+      "record": "assessment:extended-ferroehr-lhr",
+      "requires_review": false
+    },
+    {
+      "after": null,
+      "after_sha256": "b2acb52cd3d5a8f878a68de6a3ee43c9543bc16eed8bc25869d076831cca6e2c",
+      "after_words": 1,
+      "category": "structured-field",
+      "change": "added",
+      "key": "assessment:extended-ferroehr-lhr:kit_id",
+      "record": "assessment:extended-ferroehr-lhr",
+      "requires_review": false
+    },
+    {
+      "after": null,
+      "after_sha256": "e17087dba52ea164062111704abf90b946829dbcd1520b5d9ab5934db0c2344c",
+      "after_words": 11,
+      "category": "structured-field",
+      "change": "added",
+      "key": "assessment:extended-ferroehr-lhr:limitations[0]",
+      "record": "assessment:extended-ferroehr-lhr",
+      "requires_review": false
+    },
+    {
+      "after": null,
+      "after_sha256": "a622f8ad685a5a5e450c27587063f62bcc552bc08cf2865126c30d02ca08f385",
+      "after_words": 22,
+      "category": "structured-field",
+      "change": "added",
+      "key": "assessment:extended-ferroehr-lhr:limitations[1]",
+      "record": "assessment:extended-ferroehr-lhr",
+      "requires_review": false
+    },
+    {
+      "after": null,
+      "after_sha256": "3601611ca9faf0bb36c1eeb9c8d3644503f68c3928a4456d2c587af5bcde3c20",
+      "after_words": 18,
+      "category": "structured-field",
+      "change": "added",
+      "key": "assessment:extended-ferroehr-lhr:limitations[2]",
+      "record": "assessment:extended-ferroehr-lhr",
+      "requires_review": false
+    },
+    {
+      "after": null,
+      "after_sha256": "92b3332938db9f3787549b504056b0d377b754673e212808e4118c79f3f33bb1",
+      "after_words": 34,
+      "category": "structured-field",
+      "change": "added",
+      "key": "assessment:extended-ferroehr-lhr:limitations[3]",
+      "record": "assessment:extended-ferroehr-lhr",
+      "requires_review": false
+    },
+    {
+      "after": null,
+      "after_sha256": "47d5825ecf8600496915fc77a79e3e5811276f29d69d6dbba3082e682e726307",
+      "after_words": 18,
+      "category": "structured-field",
+      "change": "added",
+      "key": "assessment:extended-ferroehr-lhr:limitations[4]",
+      "record": "assessment:extended-ferroehr-lhr",
+      "requires_review": false
+    },
+    {
+      "after": null,
+      "after_sha256": "c3495344bfe27c8fe90f1f3c8299a0797f6eb3f952f653a4c22bf711b8c43eb6",
+      "after_words": 1,
+      "category": "structured-field",
+      "change": "added",
+      "key": "assessment:extended-ferroehr-lhr:requirement_ids[0]",
+      "record": "assessment:extended-ferroehr-lhr",
+      "requires_review": false
+    },
+    {
+      "after": null,
+      "after_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "after_words": null,
+      "category": "structured-field",
+      "change": "added",
+      "key": "assessment:extended-ferroehr-lhr:requirements",
+      "record": "assessment:extended-ferroehr-lhr",
+      "requires_review": false
+    },
+    {
+      "after": null,
+      "after_sha256": "d74ff0ee8da3b9806b18c877dbf29bbde50b5bd8e4dad7a3a725000feb82e8f1",
+      "after_words": 1,
+      "category": "structured-field",
+      "change": "added",
+      "key": "assessment:extended-ferroehr-lhr:result",
+      "record": "assessment:extended-ferroehr-lhr",
+      "requires_review": false
+    },
+    {
+      "after": null,
+      "after_sha256": "0afb57b2fce71b340eaa44633a8e9c68e675e6a594e8ab9b0bdc574503abdc69",
+      "after_words": 1,
+      "category": "structured-field",
+      "change": "added",
+      "key": "assessment:extended-ferroehr-lhr:software_id",
+      "record": "assessment:extended-ferroehr-lhr",
+      "requires_review": false
+    },
+    {
+      "after": null,
+      "after_sha256": "21f67b7b38404d67f3a2e532457780220a150a4dcd958ad6f3bc7d1346e14865",
+      "after_words": 3,
+      "category": "structured-field",
+      "change": "added",
+      "key": "assessment:extended-ferroehr-lhr:software_version",
+      "record": "assessment:extended-ferroehr-lhr",
+      "requires_review": false
+    },
+    {
+      "after": null,
+      "after_sha256": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b",
+      "after_words": null,
+      "category": "structured-field",
+      "change": "added",
+      "key": "assessment:extended-ferroehr-lhr:source_report_url",
+      "record": "assessment:extended-ferroehr-lhr",
+      "requires_review": false
+    },
+    {
+      "after": null,
+      "after_sha256": "5f214aeb692d196605cb3ad71b6b4e7aa719cd94c72da28a9b06fcee693606c6",
+      "after_words": 3,
+      "category": "structured-field",
+      "change": "added",
+      "key": "assessment:extended-ferroehr-lhr:specification.name",
+      "record": "assessment:extended-ferroehr-lhr",
+      "requires_review": false
+    },
+    {
+      "after": null,
+      "after_sha256": "f78ed00caa522df9bc0de05efd8aa3df2424c3fa21bdf605375bd5ec4ff94383",
+      "after_words": 7,
+      "category": "structured-field",
+      "change": "added",
+      "key": "assessment:extended-ferroehr-lhr:specification.url",
+      "record": "assessment:extended-ferroehr-lhr",
+      "requires_review": false
+    },
+    {
+      "after": null,
+      "after_sha256": "7fbd210ebec11f65a97190ef900795c4b8da3805af3f5a1b8d1d272556b292ca",
+      "after_words": 3,
+      "category": "structured-field",
+      "change": "added",
+      "key": "assessment:extended-ferroehr-lhr:specification.version",
+      "record": "assessment:extended-ferroehr-lhr",
+      "requires_review": false
+    },
+    {
+      "after": null,
+      "after_sha256": "a2e66488ad27109610eb299df91d9ba3eb57322e58ed4c2e2fa2c2e79bc4679e",
+      "after_words": 27,
+      "category": "structured-field",
+      "change": "added",
+      "key": "assessment:extended-ferroehr-lhr:test_method",
+      "record": "assessment:extended-ferroehr-lhr",
+      "requires_review": false
+    },
+    {
+      "after": "The stored composition can be read back with the same content.",
+      "after_sha256": "7b243f5d57a90e7a3e68534c556585f36db6f032a79ad171bd1e4391629abbb5",
+      "after_words": 11,
+      "category": "qualification",
+      "change": "added",
+      "key": "assessment:extended-ferroehr-lhr:acceptance_criteria[0]",
+      "record": "assessment:extended-ferroehr-lhr",
+      "requires_review": false
+    },
+    {
+      "after": "Version and provenance are present and retrievable.",
+      "after_sha256": "dbde72d07e788099df35f8f1e64787046056939359f101d20271bda76642ba3a",
+      "after_words": 7,
+      "category": "qualification",
+      "change": "added",
+      "key": "assessment:extended-ferroehr-lhr:acceptance_criteria[1]",
+      "record": "assessment:extended-ferroehr-lhr",
+      "requires_review": false
+    },
+    {
+      "after": "A correction creates a new version while the prior version remains retrievable.",
+      "after_sha256": "3bca6370345e717c7dc4a6c63032c159e7e733f06e49bcf14f3f25e2bea6772d",
+      "after_words": 12,
+      "category": "qualification",
+      "change": "added",
+      "key": "assessment:extended-ferroehr-lhr:acceptance_criteria[2]",
+      "record": "assessment:extended-ferroehr-lhr",
+      "requires_review": false
+    },
+    {
+      "after": "2026-12-21",
+      "after_sha256": "cee6bc9e5aa64c5bf259e238f0a9805e3fdef5f21e15f1b884bea3a75f8d29bd",
+      "after_words": 1,
+      "category": "qualification",
+      "change": "added",
+      "key": "assessment:extended-ferroehr-lhr:assessment_date",
+      "record": "assessment:extended-ferroehr-lhr",
+      "requires_review": false
+    },
+    {
+      "after": "api-test",
+      "after_sha256": "7f1fd85101d68072e207467a822f0752a5c39a9347a8cc66da8437addaa1d6a3",
+      "after_words": 1,
+      "category": "qualification",
+      "change": "added",
+      "key": "assessment:extended-ferroehr-lhr:assessment_type",
+      "record": "assessment:extended-ferroehr-lhr",
+      "requires_review": false
+    },
+    {
+      "after": "OCC LHR assessment kit (automated local run)",
+      "after_sha256": "8ddb38d44abc51970692813c48994ea943169d3d060a33fae43f59aaf5e8ba37",
+      "after_words": 7,
+      "category": "qualification",
+      "change": "added",
+      "key": "assessment:extended-ferroehr-lhr:assessor",
+      "record": "assessment:extended-ferroehr-lhr",
+      "requires_review": false
+    },
+    {
+      "after": "none",
+      "after_sha256": "140bedbf9c3f6d56a9846d2ba7088798683f4da0c248231336e6a05679e4fdfe",
+      "after_words": 1,
+      "category": "qualification",
+      "change": "added",
+      "key": "assessment:extended-ferroehr-lhr:assessor_independence",
+      "record": "assessment:extended-ferroehr-lhr",
+      "requires_review": false
+    },
+    {
+      "after": "automated-test",
+      "after_sha256": "e4b6c7ae8e89eed28454af3f74349c733309f6647f6db811290a243a1178d5ba",
+      "after_words": 1,
+      "category": "qualification",
+      "change": "added",
+      "key": "assessment:extended-ferroehr-lhr:evidence_type",
+      "record": "assessment:extended-ferroehr-lhr",
+      "requires_review": false
+    },
+    {
+      "after": "Local automated API test only; no independent assessor or external reproduction.",
+      "after_sha256": "e17087dba52ea164062111704abf90b946829dbcd1520b5d9ab5934db0c2344c",
+      "after_words": 11,
+      "category": "qualification",
+      "change": "added",
+      "key": "assessment:extended-ferroehr-lhr:limitations[0]",
+      "record": "assessment:extended-ferroehr-lhr",
+      "requires_review": false
+    },
+    {
+      "after": "Scoped to OCC-LHR-R001 and one synthetic composition on FerroEHR 5.7.0; not clinical safety, security, accessibility, production readiness or product-wide conformance.",
+      "after_sha256": "a622f8ad685a5a5e450c27587063f62bcc552bc08cf2865126c30d02ca08f385",
+      "after_words": 22,
+      "category": "qualification",
+      "change": "added",
+      "key": "assessment:extended-ferroehr-lhr:limitations[1]",
+      "record": "assessment:extended-ferroehr-lhr",
+      "requires_review": false
+    },
+    {
+      "after": "FerroEHR is source-available under BUSL-1.1, not unrestricted open source. The local quickstart allowed an evaluation deployment only.",
+      "after_sha256": "3601611ca9faf0bb36c1eeb9c8d3644503f68c3928a4456d2c587af5bcde3c20",
+      "after_words": 18,
+      "category": "qualification",
+      "change": "added",
+      "key": "assessment:extended-ferroehr-lhr:limitations[2]",
+      "record": "assessment:extended-ferroehr-lhr",
+      "requires_review": false
+    },
+    {
+      "after": "The fixture omits the shared blood_pressure/time FLAT key because FerroEHR 5.7.0 generates no such WebTemplate node; it derives history_origin from context/start_time. All other fi",
+      "after_sha256": "92b3332938db9f3787549b504056b0d377b754673e212808e4118c79f3f33bb1",
+      "after_words": 34,
+      "category": "qualification",
+      "change": "added",
+      "key": "assessment:extended-ferroehr-lhr:limitations[3]",
+      "record": "assessment:extended-ferroehr-lhr",
+      "requires_review": false
+    },
+    {
+      "after": "The run used the local-index posture; the quickstart identity services were present but not used for this check.",
+      "after_sha256": "47d5825ecf8600496915fc77a79e3e5811276f29d69d6dbba3082e682e726307",
+      "after_words": 18,
+      "category": "qualification",
+      "change": "added",
+      "key": "assessment:extended-ferroehr-lhr:limitations[4]",
+      "record": "assessment:extended-ferroehr-lhr",
+      "requires_review": false
+    },
+    {
+      "after": "OCC-LHR-R001",
+      "after_sha256": "c3495344bfe27c8fe90f1f3c8299a0797f6eb3f952f653a4c22bf711b8c43eb6",
+      "after_words": 1,
+      "category": "qualification",
+      "change": "added",
+      "key": "assessment:extended-ferroehr-lhr:requirement_ids[0]",
+      "record": "assessment:extended-ferroehr-lhr",
+      "requires_review": false
+    },
+    {
+      "after": "[]",
+      "after_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "after_words": null,
+      "category": "qualification",
+      "change": "added",
+      "key": "assessment:extended-ferroehr-lhr:requirements",
+      "record": "assessment:extended-ferroehr-lhr",
+      "requires_review": false
+    },
+    {
+      "after": "pass",
+      "after_sha256": "d74ff0ee8da3b9806b18c877dbf29bbde50b5bd8e4dad7a3a725000feb82e8f1",
+      "after_words": 1,
+      "category": "qualification",
+      "change": "added",
+      "key": "assessment:extended-ferroehr-lhr:result",
+      "record": "assessment:extended-ferroehr-lhr",
+      "requires_review": false
+    },
+    {
+      "after": "null",
+      "after_sha256": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b",
+      "after_words": null,
+      "category": "qualification",
+      "change": "added",
+      "key": "assessment:extended-ferroehr-lhr:source_report_url",
+      "record": "assessment:extended-ferroehr-lhr",
+      "requires_review": false
+    },
+    {
+      "after": {
+        "acceptance_criteria": [
+          "The stored composition can be read back with the same content.",
+          "Version and provenance are present and retrievable.",
+          "A correction creates a new version while the prior version remains retrievable."
+        ],
+        "assessment_date": "2026-12-21",
+        "assessment_type": "api-test",
+        "assessor": "OCC LHR assessment kit (automated local run)",
+        "assessor_independence": "none",
+        "evidence_type": "automated-test",
+        "limitations": [
+          "Local automated API test only; no independent assessor or external reproduction.",
+          "Scoped to OCC-LHR-R001 and one synthetic composition on FerroEHR 5.7.0; not clinical safety, security, accessibility, production readiness or product-wide conformance.",
+          "FerroEHR is source-available under BUSL-1.1, not unrestricted open source. The local quickstart allowed an evaluation deployment only.",
+          "The fixture omits the shared blood_pressure/time FLAT key because FerroEHR 5.7.0 generates no such WebTemplate node; it derives history_origin from context/start_time. All other fixture values are unchanged.",
+          "The run used the local-index posture; the quickstart identity services were present but not used for this check."
+        ],
+        "requirement_ids": [
+          "OCC-LHR-R001"
+        ],
+        "result": "pass",
+        "source_report_url": null,
+        "specification": {
+          "name": "openEHR Reference Model",
+          "url": "https://specifications.openehr.org/releases/RM/latest/",
+          "version": "1.1.0"
+        },
+        "specifier": null
+      },
+      "before": null,
+      "category": "assessment-result",
+      "change": "modified",
+      "key": "extended-ferroehr-lhr",
+      "requires_review": true
+    },
+    {
+      "category": "source-reference",
+      "change": "added",
+      "key": "assessment:extended-ferroehr-lhr:https://specifications.openehr.org/releases/RM/latest/",
+      "record": "assessment:extended-ferroehr-lhr",
+      "requires_review": false
+    },
+    {
+      "after": "Assessment status describes OCC’s work, not the quality of a project. Independent verification is still outstanding. Assessment records: 3 pass, 1 partial, 3 not tested. Recorded p",
+      "after_sha256": "134f771c8677e1f4fc08ec48ea4bb6c4df3ef8ca897edfca7654fde43a66f3ca",
+      "after_words": 111,
+      "before": "Assessment status describes OCC’s work, not the quality of a project. Independent verification is still outstanding. Assessment records: 2 pass, 1 partial, 3 not tested. Recorded p",
+      "before_sha256": "fab35c8722b7f68e175cb92e627f3b6c6837dc9815de5cd3bbc704df990c3f79",
+      "before_words": 99,
+      "category": "prose",
+      "change": "modified",
+      "key": "assurance.html#assessment-programme::p#2",
+      "kind": "p",
+      "requires_review": true,
+      "section": "assurance.html#assessment-programme"
+    },
+    {
+      "after": "First wave: CaboLabs EHRServer · EHRbase · FerroEHR · HAPI FHIR · OpenCR · Snowstorm · X-Road. 7 assessment records exist: 3 pass, 1 partial, 3 not tested. The first executable met",
+      "after_sha256": "3b898daf369128838de91b611e52391ee65b8e0737cc8863bd8f1aa19fb8723e",
+      "after_words": 110,
+      "before": "First wave: CaboLabs EHRServer · EHRbase · HAPI FHIR · OpenCR · Snowstorm · X-Road. 6 assessment records exist: 2 pass, 1 partial, 3 not tested. The first executable methods are th",
+      "before_sha256": "f98852a6185beb7ce030db8ad5ede1cd39770e11f308d45a9cb0948791b50a72",
+      "before_words": 99,
+      "category": "prose",
+      "change": "modified",
+      "key": "assurance.html#assessment-programme::p#4",
+      "kind": "p",
+      "requires_review": true,
+      "section": "assurance.html#assessment-programme"
+    },
+    {
+      "after": "Queue: 7 in the first wave, 70 queued and 5 waiting on an OCC requirement. Queue order is not a quality ranking.",
+      "after_sha256": "90ff1d774ccf96024c8170c8f515abbada41137f28640ae10682e170dd2ac8ed",
+      "after_words": 22,
+      "before": "Queue: 6 in the first wave, 71 queued and 5 waiting on an OCC requirement. Queue order is not a quality ranking.",
+      "before_sha256": "0803aa05721106342d04b70d2e4e62619e59ef0d6cf42e7fa2d24400631a2706",
+      "before_words": 22,
+      "category": "prose",
+      "change": "modified",
+      "key": "assurance.html#assessment-programme::p#5",
+      "kind": "p",
+      "requires_review": true,
+      "section": "assurance.html#assessment-programme"
+    },
+    {
+      "after": "Veredictum is an independent openEHR testing instrument. Its reports are not official openEHR certification; assess tool version, test independence, scope and results. Four local a",
+      "after_sha256": "9d93e51e2d1ca27aeaf9ecb7a545d80bff8cc1d62dd925d8f444582beda235b2",
+      "after_words": 52,
+      "before": "Veredictum is an independent openEHR testing instrument. Its reports are not official openEHR certification; assess tool version, test independence, scope and results. Three local ",
+      "before_sha256": "f0f80e4f257f02a2c698788693e60d6d7ac6edce492e12a394e321d16645fded",
+      "before_words": 49,
+      "category": "prose",
+      "change": "modified",
+      "key": "assurance.html#a-requirement-should-lead-to-a-test::p#15",
+      "kind": "p",
+      "requires_review": true,
+      "section": "assurance.html#a-requirement-should-lead-to-a-test"
+    },
+    {
+      "after": "7 assessment records are shown here: 3 pass, 1 partial, 3 not tested. The pass and partial records are local automated API tests, not independent verification. They test one requir",
+      "after_sha256": "3f0db80e9be28865d9457c923cfa5f0430acdfed66ace8bd45404d9b469092ff",
+      "after_words": 65,
+      "before": "6 assessment records are shown here: 2 pass, 1 partial, 3 not tested. The pass and partial records are local automated API tests, not independent verification. They test one requir",
+      "before_sha256": "d750fb50dd76f194a9d9647a0c1ce54d755a310289572fbaa47b7d88d4342faf",
+      "before_words": 65,
+      "category": "prose",
+      "change": "modified",
+      "key": "assurance.html#assessment-starter-pack::p#1",
+      "kind": "p",
+      "requires_review": true,
+      "section": "assurance.html#assessment-starter-pack"
+    },
+    {
+      "after": "7 assessment records exist: 3 pass, 1 partial, 3 not tested. The recorded pass and partial results are local automated API tests, not independent verification or product-wide confo",
+      "after_sha256": "45d5df726544da734b601842beaaa9f69756ceacac07c0223dad93f067803f0e",
+      "after_words": 28,
+      "before": "6 assessment records exist: 2 pass, 1 partial, 3 not tested. The recorded pass and partial results are local automated API tests, not independent verification or product-wide confo",
+      "before_sha256": "7a70d2395b5d3b76a766db77cef341c1ca99d509371ff80d42a6267963be7764",
+      "before_words": 28,
+      "category": "prose",
+      "change": "modified",
+      "key": "assurance.html#evidence-strength::p#3",
+      "kind": "p",
+      "requires_review": true,
+      "section": "assurance.html#evidence-strength"
+    },
+    {
+      "after": "OCC assessment records:",
+      "after_sha256": "560348fa75e88f9c31d47eb0c9c23803c104ac9f18d9eb6ca2d766b54433741c",
+      "after_words": 3,
+      "before": "OCC assessment: No requirement-level assessment is recorded yet. This is OCC work still to do, not a finding about this project. How the assessment programme works.",
+      "before_sha256": "159e00ac78f728625ebc48907528b05ac0810f4cac208632006c6e840a26e238",
+      "before_words": 26,
+      "category": "prose",
+      "change": "modified",
+      "key": "software.html#open-software-catalogue::p#975",
+      "kind": "p",
+      "requires_review": true,
+      "section": "software.html#open-software-catalogue"
+    },
+    {
+      "after": "OCC assessment record: OCC-LHR-R001 — pass.",
+      "after_sha256": "62fc63601a9f682d994d94043cad5a0bd467b889918f339b8282802a5d562909",
+      "after_words": 5,
+      "before": "Assessment route: Requirement test · queued.",
+      "before_sha256": "58a2a4f72d982c6e6d223b33f9281ff34f0d2dc598e9f6cbbc0774e8319ebbc0",
+      "before_words": 5,
+      "category": "prose",
+      "change": "modified",
+      "key": "software.html#open-software-catalogue::p#976",
+      "kind": "p",
+      "requires_review": true,
+      "section": "software.html#open-software-catalogue"
+    },
+    {
+      "after": "OCC assessment is tracked separately from these catalogue labels. Independent verification is still outstanding; assessment records: 3 pass, 1 partial, 3 not tested. Every record s",
+      "after_sha256": "e9a4158e0410634c77d9044355a722d40042277bb802dd9a81c4a308feba0a66",
+      "after_words": 48,
+      "before": "OCC assessment is tracked separately from these catalogue labels. Independent verification is still outstanding; assessment records: 2 pass, 1 partial, 3 not tested. Every record s",
+      "before_sha256": "0b35a5bcaed810c8a7e7a3d1cd038b6e5683e40559a49533ed52e1282e620d9c",
+      "before_words": 48,
+      "category": "prose",
+      "change": "modified",
+      "key": "software.html#how-records-are-classified::p#7",
+      "kind": "p",
+      "requires_review": true,
+      "section": "software.html#how-records-are-classified"
+    },
+    {
+      "after": "Proposed assessments involving a mapped requirement: starter-ehrbase-lhr (pass) · starter-cabolabs-ehrserver-lhr (partial) · extended-ferroehr-lhr (pass)",
+      "after_sha256": "22a50658ef1b2bbc981acede1164afd4ec3d78db5ad8e37d9489192d68f81274",
+      "after_words": 12,
+      "before": "Proposed assessments involving a mapped requirement: starter-ehrbase-lhr (pass) · starter-cabolabs-ehrserver-lhr (partial)",
+      "before_sha256": "a9edacbc01570491fe0dbbe71ed849c4a15a97de32b97ccef84b79b0a3bad2c2",
+      "before_words": 10,
+      "category": "prose",
+      "change": "modified",
+      "key": "who-dpi-h.html#components::p#73",
+      "kind": "p",
+      "requires_review": true,
+      "section": "who-dpi-h.html#components"
+    },
+    {
+      "after": "API testresult: pass",
+      "category": "prose",
+      "change": "added",
+      "key": "assurance.html#assessment-starter-pack::p::89a4632d1e6a",
+      "kind": "p",
+      "requires_review": false,
+      "section": "assurance.html#assessment-starter-pack",
+      "sha256": "89a4632d1e6a66e99b3d7af0e1aabdbea932da0c975dde96a2066c5b801a44bc",
+      "words": 3
+    },
+    {
+      "after": "FerroEHR with Lifelong health record",
+      "category": "prose",
+      "change": "added",
+      "key": "assurance.html#assessment-starter-pack::h3::3529693975eb",
+      "kind": "h3",
+      "requires_review": false,
+      "section": "assurance.html#assessment-starter-pack",
+      "sha256": "3529693975ebf00f0cb68be4f94e72baa1ec8cdb935c634f9d726a536477f584",
+      "words": 5
+    },
+    {
+      "after": "Requirement: OCC-LHR-R001",
+      "category": "prose",
+      "change": "added",
+      "key": "assurance.html#assessment-starter-pack::p::7df4a6a61c89",
+      "kind": "p",
+      "requires_review": false,
+      "section": "assurance.html#assessment-starter-pack",
+      "sha256": "7df4a6a61c89adab225c7c7e1bae4d08c710e005e3d2726a9b9ab6d72ebcf08b",
+      "words": 2
+    },
+    {
+      "after": "Specification: openEHR Reference Model 1.1.0",
+      "category": "prose",
+      "change": "added",
+      "key": "assurance.html#assessment-starter-pack::p::c6413f37d3c8",
+      "kind": "p",
+      "requires_review": false,
+      "section": "assurance.html#assessment-starter-pack",
+      "sha256": "c6413f37d3c8f007d232b4d4594a99d8b220a206c0e9b41131a895922c46b57d",
+      "words": 7
+    },
+    {
+      "after": "Method: Run the shared OCC-LHR-R001 synthetic composition kit with the FerroEHR fixture against a clean repository: store, read back, check version/provenance/audit, correct, and r",
+      "category": "prose",
+      "change": "added",
+      "key": "assurance.html#assessment-starter-pack::p::3b9eec2a9400",
+      "kind": "p",
+      "requires_review": false,
+      "section": "assurance.html#assessment-starter-pack",
+      "sha256": "3b9eec2a9400f86a72bd5cafdb6147495ec753e12327858190c9a532e827bf2f",
+      "words": 28
+    },
+    {
+      "after": "Acceptance evidence",
+      "category": "prose",
+      "change": "added",
+      "key": "assurance.html#assessment-starter-pack::h4::b31c97d175ce",
+      "kind": "h4",
+      "requires_review": false,
+      "section": "assurance.html#assessment-starter-pack",
+      "sha256": "b31c97d175cef635d16ec40bba34cf4ac7a97121b0ec09991e624f6069bedc84",
+      "words": 2
+    },
+    {
+      "after": "The stored composition can be read back with the same content.",
+      "category": "prose",
+      "change": "added",
+      "key": "assurance.html#assessment-starter-pack::li::7b243f5d57a9",
+      "kind": "li",
+      "requires_review": false,
+      "section": "assurance.html#assessment-starter-pack",
+      "sha256": "7b243f5d57a90e7a3e68534c556585f36db6f032a79ad171bd1e4391629abbb5",
+      "words": 11
+    },
+    {
+      "after": "Version and provenance are present and retrievable.",
+      "category": "prose",
+      "change": "added",
+      "key": "assurance.html#assessment-starter-pack::li::dbde72d07e78",
+      "kind": "li",
+      "requires_review": false,
+      "section": "assurance.html#assessment-starter-pack",
+      "sha256": "dbde72d07e788099df35f8f1e64787046056939359f101d20271bda76642ba3a",
+      "words": 7
+    },
+    {
+      "after": "A correction creates a new version while the prior version remains retrievable.",
+      "category": "prose",
+      "change": "added",
+      "key": "assurance.html#assessment-starter-pack::li::3bca6370345e",
+      "kind": "li",
+      "requires_review": false,
+      "section": "assurance.html#assessment-starter-pack",
+      "sha256": "3bca6370345e717c7dc4a6c63032c159e7e733f06e49bcf14f3f25e2bea6772d",
+      "words": 12
+    },
+    {
+      "after": "Assessment date: 2026-12-21 · Assessor: OCC LHR assessment kit (automated local run) · Assessor independence: none · Evidence type: automated-test",
+      "category": "prose",
+      "change": "added",
+      "key": "assurance.html#assessment-starter-pack::p::29d39b60d465",
+      "kind": "p",
+      "requires_review": false,
+      "section": "assurance.html#assessment-starter-pack",
+      "sha256": "29d39b60d465d179576fae7da94beef409bd8b097e2cf7130643d08b93891ff4",
+      "words": 17
+    },
+    {
+      "after": "Artifacts",
+      "category": "prose",
+      "change": "added",
+      "key": "assurance.html#assessment-starter-pack::h4::314ae71b8c8d",
+      "kind": "h4",
+      "requires_review": false,
+      "section": "assurance.html#assessment-starter-pack",
+      "sha256": "314ae71b8c8dc9c952f0ffc58e35e6d9a41b5cf4756471c7cab0c9476cd5d20b",
+      "words": 1
+    },
+    {
+      "after": "demo/lhr-assessment/evidence/ferroehr-run.json",
+      "category": "prose",
+      "change": "added",
+      "key": "assurance.html#assessment-starter-pack::li::a18a93652b03",
+      "kind": "li",
+      "requires_review": false,
+      "section": "assurance.html#assessment-starter-pack",
+      "sha256": "a18a93652b0340a1f8a9246a1691a259d4c952b99d4db557a5f85d8fa7743fb1",
+      "words": 5
+    },
+    {
+      "after": "demo/lhr-assessment/protocol.json",
+      "category": "prose",
+      "change": "added",
+      "key": "assurance.html#assessment-starter-pack::li::78af67a0c5f2",
+      "kind": "li",
+      "requires_review": false,
+      "section": "assurance.html#assessment-starter-pack",
+      "sha256": "78af67a0c5f294d85b848a31f95cf7fba34753ab1f75e2769e8dbbcd267f7cbc",
+      "words": 4
+    },
+    {
+      "after": "demo/lhr-assessment/fixtures/composition-v1.ferroehr.flat.json",
+      "category": "prose",
+      "change": "added",
+      "key": "assurance.html#assessment-starter-pack::li::bd88a5e1e303",
+      "kind": "li",
+      "requires_review": false,
+      "section": "assurance.html#assessment-starter-pack",
+      "sha256": "bd88a5e1e303f652a4db8397a9d5d484bc75502dd1b3463c00f843c653c96c22",
+      "words": 7
+    },
+    {
+      "after": "tools/lhr_assessment.py",
+      "category": "prose",
+      "change": "added",
+      "key": "assurance.html#assessment-starter-pack::li::fb9aabd6f280",
+      "kind": "li",
+      "requires_review": false,
+      "section": "assurance.html#assessment-starter-pack",
+      "sha256": "fb9aabd6f280dec95cb48265b2a4994e306a764bad26cfa3bfc4334d4612ad3a",
+      "words": 4
+    },
+    {
+      "after": "Limitations",
+      "category": "prose",
+      "change": "added",
+      "key": "assurance.html#assessment-starter-pack::h4::69b1b67de5ef",
+      "kind": "h4",
+      "requires_review": false,
+      "section": "assurance.html#assessment-starter-pack",
+      "sha256": "69b1b67de5ef98bea519f7c33bf6a1acc7b8d3693331dfd93488dffd794b6844",
+      "words": 1
+    },
+    {
+      "after": "Local automated API test only; no independent assessor or external reproduction.",
+      "category": "prose",
+      "change": "added",
+      "key": "assurance.html#assessment-starter-pack::li::e17087dba52e",
+      "kind": "li",
+      "requires_review": false,
+      "section": "assurance.html#assessment-starter-pack",
+      "sha256": "e17087dba52ea164062111704abf90b946829dbcd1520b5d9ab5934db0c2344c",
+      "words": 11
+    },
+    {
+      "after": "Scoped to OCC-LHR-R001 and one synthetic composition on FerroEHR 5.7.0; not clinical safety, security, accessibility, production readiness or product-wide conformance.",
+      "category": "prose",
+      "change": "added",
+      "key": "assurance.html#assessment-starter-pack::li::a622f8ad685a",
+      "kind": "li",
+      "requires_review": false,
+      "section": "assurance.html#assessment-starter-pack",
+      "sha256": "a622f8ad685a5a5e450c27587063f62bcc552bc08cf2865126c30d02ca08f385",
+      "words": 22
+    },
+    {
+      "after": "FerroEHR is source-available under BUSL-1.1, not unrestricted open source. The local quickstart allowed an evaluation deployment only.",
+      "category": "prose",
+      "change": "added",
+      "key": "assurance.html#assessment-starter-pack::li::3601611ca9fa",
+      "kind": "li",
+      "requires_review": false,
+      "section": "assurance.html#assessment-starter-pack",
+      "sha256": "3601611ca9faf0bb36c1eeb9c8d3644503f68c3928a4456d2c587af5bcde3c20",
+      "words": 18
+    },
+    {
+      "after": "The fixture omits the shared blood_pressure/time FLAT key because FerroEHR 5.7.0 generates no such WebTemplate node; it derives history_origin from context/start_time. All other fi",
+      "category": "prose",
+      "change": "added",
+      "key": "assurance.html#assessment-starter-pack::li::92b3332938db",
+      "kind": "li",
+      "requires_review": false,
+      "section": "assurance.html#assessment-starter-pack",
+      "sha256": "92b3332938db9f3787549b504056b0d377b754673e212808e4118c79f3f33bb1",
+      "words": 34
+    },
+    {
+      "after": "The run used the local-index posture; the quickstart identity services were present but not used for this check.",
+      "category": "prose",
+      "change": "added",
+      "key": "assurance.html#assessment-starter-pack::li::47d5825ecf86",
+      "kind": "li",
+      "requires_review": false,
+      "section": "assurance.html#assessment-starter-pack",
+      "sha256": "47d5825ecf8600496915fc77a79e3e5811276f29d69d6dbba3082e682e726307",
+      "words": 18
+    },
+    {
+      "after": "Assessment record · Open the LHR test kit",
+      "category": "prose",
+      "change": "added",
+      "key": "assurance.html#assessment-starter-pack::p::9364bedf916d",
+      "kind": "p",
+      "requires_review": false,
+      "section": "assurance.html#assessment-starter-pack",
+      "sha256": "9364bedf916d9333c9dbb87f4a9c2fa25e5c9cec3e9357930f085b90b46c54ca",
+      "words": 7
+    },
+    {
+      "after": "Assessment route: Requirement test · in the first wave.",
+      "category": "prose",
+      "change": "added",
+      "key": "software.html#open-software-catalogue::p::1d19f0b302c1",
+      "kind": "p",
+      "requires_review": false,
+      "section": "software.html#open-software-catalogue",
+      "sha256": "1d19f0b302c1096b9d5418cd2a0e1991e1010c04294c101c44813ff76f10b141",
+      "words": 8
+    },
+    {
+      "category": "linked-resource",
+      "change": "added",
+      "key": "demo/lhr-assessment/evidence/ferroehr-run.json",
+      "requires_review": false
+    },
+    {
+      "category": "linked-resource",
+      "change": "added",
+      "key": "demo/lhr-assessment/fixtures/composition-v1.ferroehr.flat.json",
+      "requires_review": false
+    },
+    {
+      "after_sha256": "84fe02fd61a963ca52f80cfce862765b34866f81ff489a2bff0144d1a8225b10",
+      "before_sha256": "d232c7fae17c5e138838a6ecf3fedf444ee594a57582cbbd801c637a227c2aa0",
+      "category": "linked-resource",
+      "change": "modified",
+      "key": "api/search-index.json",
+      "requires_review": true
+    },
+    {
+      "after_sha256": "22005f6d4e346c176e70a6a306112521186bbdc76c428ac7264dc1f82d02d14d",
+      "before_sha256": "b9b6a0dbbbf9ab06cb73f1e58b11e7d3ff38040c1de588eb811fa3cd9520abf2",
+      "category": "linked-resource",
+      "change": "modified",
+      "key": "api/summary.json",
+      "requires_review": true
+    },
+    {
+      "after_sha256": "344874bd7ddb9b443a014453309dd5fdb245c253d59a114983bb6bd98b09f027",
+      "before_sha256": "03fc0c95e62f3bc5734e6fafa5680550ea99f40600fd92741495f4aeaac33f86",
+      "category": "linked-resource",
+      "change": "modified",
+      "key": "data/assessment-triage.json",
+      "requires_review": true
+    },
+    {
+      "after_sha256": "dd74a93d63eae2fdefd4b2b64ea645423c532a19d367cfdd868cd4bce5285600",
+      "before_sha256": "202c841f9ed064a61fa3846d04b4cf9180b1ce5cd99a58a4740532f1f5d53cbb",
+      "category": "linked-resource",
+      "change": "modified",
+      "key": "data/assessments.json",
+      "requires_review": true
+    },
+    {
+      "after_sha256": "72237a85209f834bebc67ce455de262df5f46934501eabba7911567f0a8b1387",
+      "before_sha256": "1aa4e3be44b3c44da12cdb5171311507a796ab1bea4dc4d910a2b11af5727698",
+      "category": "linked-resource",
+      "change": "modified",
+      "key": "data/catalogue.json",
+      "requires_review": true
+    },
+    {
+      "after_sha256": "9632bd1870980a29fcacf1168ef668fbe09685bb48d089d0b38f22633df99984",
+      "before_sha256": "030f0bbab172b5dacb5fd7036047d7fdc1be3ec8fb6355506e355d10bedc6b35",
+      "category": "linked-resource",
+      "change": "modified",
+      "key": "demo/lhr-assessment/protocol.json",
+      "requires_review": true
+    },
+    {
+      "after_sha256": "2bf5aa83f0ddcb9df0d3763976a8c3d884f20fb487bcedbcab2c43d8a3ae2b2b",
+      "before_sha256": "472d2571b96eb93c1db40076e7fdabbdb4abb76b9feb7a4880495d15c00de8d8",
+      "category": "linked-resource",
+      "change": "modified",
+      "key": "docs/assurance/assessment-programme.md",
+      "requires_review": true
+    },
+    {
+      "after_sha256": "d2b0e0cd37021286e9d7f51b23b397d4e3a812920ac57fb24239bf8860e77741",
+      "before_sha256": "94fe75d277c95b5b7706745af3f3a12a47421ee228635e5f54e7667510a25c6f",
+      "category": "linked-resource",
+      "change": "modified",
+      "key": "docs/assurance/occ-lhr-r001-test-kit.md",
+      "requires_review": true
+    },
+    {
+      "after_sha256": "32b4679f25a1431eafb3427cc19a02862149812ec298b960e7eb52daea8ee241",
+      "before_sha256": "6d7ab20ff6ced32884a362a7501edb660bac24a153883fa5f92fc1b92a8bf9e1",
+      "category": "linked-resource",
+      "change": "modified",
+      "key": "llms.txt",
+      "requires_review": true
+    },
+    {
+      "after_sha256": "dfe5a69451af29d5b3ccd986c438eb8b3a4f96c34e121aa877c180b6d8de451c",
+      "before_sha256": "abdbac276e8065a094e87fc74170069d0d68c7a6343c22b50c38ebbd69000b72",
+      "category": "linked-resource",
+      "change": "modified",
+      "key": "pagefind/pagefind-entry.json",
+      "requires_review": true
+    },
+    {
+      "after_sha256": "c920780bef695937333a66d84c60445f2ba2b848c605fc8846d43a09c114bc01",
+      "before_sha256": "47ff624a4ff404d500a25b3a5d5f6a9de42d8a0567bd0b99f2d891ca62f68bc4",
+      "category": "linked-resource",
+      "change": "modified",
+      "key": "tools/lhr_assessment.py",
+      "requires_review": true
+    },
+    {
+      "after_sha256": "8f625b31810d978992390a545b1f5eb5c57cf5378c0fd8eddbfccc2ea2a7e1bd",
+      "before_sha256": "41a4b0a678870cf38a3582ed2b37d8f5e78695f6cf7d033c2ba51f24061afb05",
+      "category": "public-json-hash",
+      "change": "modified",
+      "key": "api/knowledge.json",
+      "requires_review": true
+    },
+    {
+      "after_sha256": "84fe02fd61a963ca52f80cfce862765b34866f81ff489a2bff0144d1a8225b10",
+      "before_sha256": "d232c7fae17c5e138838a6ecf3fedf444ee594a57582cbbd801c637a227c2aa0",
+      "category": "public-json-hash",
+      "change": "modified",
+      "key": "api/search-index.json",
+      "requires_review": true
+    },
+    {
+      "after_sha256": "22005f6d4e346c176e70a6a306112521186bbdc76c428ac7264dc1f82d02d14d",
+      "before_sha256": "b9b6a0dbbbf9ab06cb73f1e58b11e7d3ff38040c1de588eb811fa3cd9520abf2",
+      "category": "public-json-hash",
+      "change": "modified",
+      "key": "api/summary.json",
+      "requires_review": true
+    },
+    {
+      "after_sha256": "344874bd7ddb9b443a014453309dd5fdb245c253d59a114983bb6bd98b09f027",
+      "before_sha256": "03fc0c95e62f3bc5734e6fafa5680550ea99f40600fd92741495f4aeaac33f86",
+      "category": "public-json-hash",
+      "change": "modified",
+      "key": "data/assessment-triage.json",
+      "requires_review": true
+    },
+    {
+      "after_sha256": "dd74a93d63eae2fdefd4b2b64ea645423c532a19d367cfdd868cd4bce5285600",
+      "before_sha256": "202c841f9ed064a61fa3846d04b4cf9180b1ce5cd99a58a4740532f1f5d53cbb",
+      "category": "public-json-hash",
+      "change": "modified",
+      "key": "data/assessments.json",
+      "requires_review": true
+    },
+    {
+      "after_sha256": "72237a85209f834bebc67ce455de262df5f46934501eabba7911567f0a8b1387",
+      "before_sha256": "1aa4e3be44b3c44da12cdb5171311507a796ab1bea4dc4d910a2b11af5727698",
+      "category": "public-json-hash",
+      "change": "modified",
+      "key": "data/catalogue.json",
+      "requires_review": true
+    },
+    {
+      "after": {
+        "counts": {
+          "assessments": 7,
+          "blocks": 30,
+          "gaps": 33,
+          "governance": 62,
+          "governance-questions": 13,
+          "journeys": 16,
+          "migration-questions": 12,
+          "organizations": 6,
+          "requirements": 67,
+          "research": 14,
+          "research-agenda": 22,
+          "research-methods": 3,
+          "research-publications": 6,
+          "research-references": 53,
+          "software": 82,
+          "transitions": 13,
+          "who-alignment": 1
+        },
+        "document_count": 433,
+        "schema_version": "1.0",
+        "snapshot": "2026-12-21"
+      },
+      "before": {
+        "counts": {
+          "assessments": 6,
+          "blocks": 30,
+          "gaps": 33,
+          "governance": 62,
+          "governance-questions": 13,
+          "journeys": 16,
+          "migration-questions": 12,
+          "organizations": 6,
+          "requirements": 67,
+          "research": 14,
+          "research-agenda": 22,
+          "research-methods": 3,
+          "research-publications": 6,
+          "research-references": 53,
+          "software": 82,
+          "transitions": 13,
+          "who-alignment": 1
+        },
+        "document_count": 433,
+        "schema_version": "1.0",
+        "snapshot": "2026-12-21"
+      },
+      "category": "search-contract",
+      "change": "modified",
+      "key": "search-index-metadata",
+      "requires_review": true
+    },
+    {
+      "before": "assurance.html#assessment-programme",
+      "category": "page-link",
+      "change": "removed",
+      "key": "software.html::open-software-catalogue::76: How the assessment programme works -> assurance.html#assessment-programme",
+      "requires_review": true
+    },
+    {
+      "after": "software.html#ferroehr",
+      "category": "page-link",
+      "change": "added",
+      "key": "assurance.html::assessment-programme::1: FerroEHR -> software.html#ferroehr",
+      "requires_review": false
+    },
+    {
+      "after": "demo/lhr-assessment/evidence/ferroehr-run.json",
+      "category": "page-link",
+      "change": "added",
+      "key": "assurance.html::assessment-programme::1: FerroEHR run -> demo/lhr-assessment/evidence/ferroehr-run.json",
+      "requires_review": false
+    },
+    {
+      "after": "demo/lhr-assessment/evidence/ferroehr-run.json",
+      "category": "page-link",
+      "change": "added",
+      "key": "assurance.html::assessment-starter-pack::1: demo/lhr-assessment/evidence/ferroehr-run.json -> demo/lhr-assessment/evidence/ferroehr-run.json",
+      "requires_review": false
+    },
+    {
+      "after": "demo/lhr-assessment/fixtures/composition-v1.ferroehr.flat.json",
+      "category": "page-link",
+      "change": "added",
+      "key": "assurance.html::assessment-starter-pack::1: demo/lhr-assessment/fixtures/composition-v1.ferroehr.flat.json -> demo/lhr-assessment/fixtures/composition-v1.ferroehr.flat.json",
+      "requires_review": false
+    },
+    {
+      "after": "demo/lhr-assessment/protocol.json",
+      "category": "page-link",
+      "change": "added",
+      "key": "assurance.html::assessment-starter-pack::2: demo/lhr-assessment/protocol.json -> demo/lhr-assessment/protocol.json",
+      "requires_review": false
+    },
+    {
+      "after": "tools/lhr_assessment.py",
+      "category": "page-link",
+      "change": "added",
+      "key": "assurance.html::assessment-starter-pack::2: tools/lhr_assessment.py -> tools/lhr_assessment.py",
+      "requires_review": false
+    },
+    {
+      "after": "requirements.html#OCC-LHR-R001",
+      "category": "page-link",
+      "change": "added",
+      "key": "assurance.html::assessment-starter-pack::3: OCC-LHR-R001 -> requirements.html#OCC-LHR-R001",
+      "requires_review": false
+    },
+    {
+      "after": "docs/assurance/occ-lhr-r001-test-kit.md",
+      "category": "page-link",
+      "change": "added",
+      "key": "assurance.html::assessment-starter-pack::3: Open the LHR test kit -> docs/assurance/occ-lhr-r001-test-kit.md",
+      "requires_review": false
+    },
+    {
+      "after": "https://specifications.openehr.org/releases/RM/latest/",
+      "category": "page-link",
+      "change": "added",
+      "key": "assurance.html::assessment-starter-pack::3: openEHR Reference Model -> https://specifications.openehr.org/releases/RM/latest/",
+      "requires_review": false
+    },
+    {
+      "after": "data/assessments.json",
+      "category": "page-link",
+      "change": "added",
+      "key": "assurance.html::assessment-starter-pack::7: Assessment record -> data/assessments.json",
+      "requires_review": false
+    },
+    {
+      "after": "assurance.html#assessment-extended-ferroehr-lhr",
+      "category": "page-link",
+      "change": "added",
+      "key": "software.html::open-software-catalogue::1: OCC assessment record -> assurance.html#assessment-extended-ferroehr-lhr",
+      "requires_review": false
+    },
+    {
+      "after": "requirements.html#OCC-LHR-R001",
+      "category": "page-link",
+      "change": "added",
+      "key": "software.html::open-software-catalogue::3: OCC-LHR-R001 -> requirements.html#OCC-LHR-R001",
+      "requires_review": false
+    },
+    {
+      "after": "assurance.html#assessment-extended-ferroehr-lhr",
+      "category": "page-link",
+      "change": "added",
+      "key": "who-dpi-h.html::components::1: extended-ferroehr-lhr -> assurance.html#assessment-extended-ferroehr-lhr",
+      "requires_review": false
+    }
+  ],
+  "generated_by": "tools/content_preservation.py",
+  "kind": "content-preservation-comparison",
+  "observation_sha256": "51ef5ff96610d9d54677123d4e869f5090d4598e61024daadbf9a2088bb5b0e3",
+  "requires_review": [
+    {
+      "after": {
+        "acceptance_criteria": [
+          "The stored composition can be read back with the same content.",
+          "Version and provenance are present and retrievable.",
+          "A correction creates a new version while the prior version remains retrievable."
+        ],
+        "assessment_date": "2026-12-21",
+        "assessment_type": "api-test",
+        "assessor": "OCC LHR assessment kit (automated local run)",
+        "assessor_independence": "none",
+        "evidence_type": "automated-test",
+        "limitations": [
+          "Local automated API test only; no independent assessor or external reproduction.",
+          "Scoped to OCC-LHR-R001 and one synthetic composition on FerroEHR 5.7.0; not clinical safety, security, accessibility, production readiness or product-wide conformance.",
+          "FerroEHR is source-available under BUSL-1.1, not unrestricted open source. The local quickstart allowed an evaluation deployment only.",
+          "The fixture omits the shared blood_pressure/time FLAT key because FerroEHR 5.7.0 generates no such WebTemplate node; it derives history_origin from context/start_time. All other fixture values are unchanged.",
+          "The run used the local-index posture; the quickstart identity services were present but not used for this check."
+        ],
+        "requirement_ids": [
+          "OCC-LHR-R001"
+        ],
+        "result": "pass",
+        "source_report_url": null,
+        "specification": {
+          "name": "openEHR Reference Model",
+          "url": "https://specifications.openehr.org/releases/RM/latest/",
+          "version": "1.1.0"
+        },
+        "specifier": null
+      },
+      "before": null,
+      "category": "assessment-result",
+      "change": "modified",
+      "key": "extended-ferroehr-lhr",
+      "requires_review": true
+    },
+    {
+      "after": "Assessment status describes OCC’s work, not the quality of a project. Independent verification is still outstanding. Assessment records: 3 pass, 1 partial, 3 not tested. Recorded p",
+      "after_sha256": "134f771c8677e1f4fc08ec48ea4bb6c4df3ef8ca897edfca7654fde43a66f3ca",
+      "after_words": 111,
+      "before": "Assessment status describes OCC’s work, not the quality of a project. Independent verification is still outstanding. Assessment records: 2 pass, 1 partial, 3 not tested. Recorded p",
+      "before_sha256": "fab35c8722b7f68e175cb92e627f3b6c6837dc9815de5cd3bbc704df990c3f79",
+      "before_words": 99,
+      "category": "prose",
+      "change": "modified",
+      "key": "assurance.html#assessment-programme::p#2",
+      "kind": "p",
+      "requires_review": true,
+      "section": "assurance.html#assessment-programme"
+    },
+    {
+      "after": "First wave: CaboLabs EHRServer · EHRbase · FerroEHR · HAPI FHIR · OpenCR · Snowstorm · X-Road. 7 assessment records exist: 3 pass, 1 partial, 3 not tested. The first executable met",
+      "after_sha256": "3b898daf369128838de91b611e52391ee65b8e0737cc8863bd8f1aa19fb8723e",
+      "after_words": 110,
+      "before": "First wave: CaboLabs EHRServer · EHRbase · HAPI FHIR · OpenCR · Snowstorm · X-Road. 6 assessment records exist: 2 pass, 1 partial, 3 not tested. The first executable methods are th",
+      "before_sha256": "f98852a6185beb7ce030db8ad5ede1cd39770e11f308d45a9cb0948791b50a72",
+      "before_words": 99,
+      "category": "prose",
+      "change": "modified",
+      "key": "assurance.html#assessment-programme::p#4",
+      "kind": "p",
+      "requires_review": true,
+      "section": "assurance.html#assessment-programme"
+    },
+    {
+      "after": "Queue: 7 in the first wave, 70 queued and 5 waiting on an OCC requirement. Queue order is not a quality ranking.",
+      "after_sha256": "90ff1d774ccf96024c8170c8f515abbada41137f28640ae10682e170dd2ac8ed",
+      "after_words": 22,
+      "before": "Queue: 6 in the first wave, 71 queued and 5 waiting on an OCC requirement. Queue order is not a quality ranking.",
+      "before_sha256": "0803aa05721106342d04b70d2e4e62619e59ef0d6cf42e7fa2d24400631a2706",
+      "before_words": 22,
+      "category": "prose",
+      "change": "modified",
+      "key": "assurance.html#assessment-programme::p#5",
+      "kind": "p",
+      "requires_review": true,
+      "section": "assurance.html#assessment-programme"
+    },
+    {
+      "after": "Veredictum is an independent openEHR testing instrument. Its reports are not official openEHR certification; assess tool version, test independence, scope and results. Four local a",
+      "after_sha256": "9d93e51e2d1ca27aeaf9ecb7a545d80bff8cc1d62dd925d8f444582beda235b2",
+      "after_words": 52,
+      "before": "Veredictum is an independent openEHR testing instrument. Its reports are not official openEHR certification; assess tool version, test independence, scope and results. Three local ",
+      "before_sha256": "f0f80e4f257f02a2c698788693e60d6d7ac6edce492e12a394e321d16645fded",
+      "before_words": 49,
+      "category": "prose",
+      "change": "modified",
+      "key": "assurance.html#a-requirement-should-lead-to-a-test::p#15",
+      "kind": "p",
+      "requires_review": true,
+      "section": "assurance.html#a-requirement-should-lead-to-a-test"
+    },
+    {
+      "after": "7 assessment records are shown here: 3 pass, 1 partial, 3 not tested. The pass and partial records are local automated API tests, not independent verification. They test one requir",
+      "after_sha256": "3f0db80e9be28865d9457c923cfa5f0430acdfed66ace8bd45404d9b469092ff",
+      "after_words": 65,
+      "before": "6 assessment records are shown here: 2 pass, 1 partial, 3 not tested. The pass and partial records are local automated API tests, not independent verification. They test one requir",
+      "before_sha256": "d750fb50dd76f194a9d9647a0c1ce54d755a310289572fbaa47b7d88d4342faf",
+      "before_words": 65,
+      "category": "prose",
+      "change": "modified",
+      "key": "assurance.html#assessment-starter-pack::p#1",
+      "kind": "p",
+      "requires_review": true,
+      "section": "assurance.html#assessment-starter-pack"
+    },
+    {
+      "after": "7 assessment records exist: 3 pass, 1 partial, 3 not tested. The recorded pass and partial results are local automated API tests, not independent verification or product-wide confo",
+      "after_sha256": "45d5df726544da734b601842beaaa9f69756ceacac07c0223dad93f067803f0e",
+      "after_words": 28,
+      "before": "6 assessment records exist: 2 pass, 1 partial, 3 not tested. The recorded pass and partial results are local automated API tests, not independent verification or product-wide confo",
+      "before_sha256": "7a70d2395b5d3b76a766db77cef341c1ca99d509371ff80d42a6267963be7764",
+      "before_words": 28,
+      "category": "prose",
+      "change": "modified",
+      "key": "assurance.html#evidence-strength::p#3",
+      "kind": "p",
+      "requires_review": true,
+      "section": "assurance.html#evidence-strength"
+    },
+    {
+      "after": "OCC assessment records:",
+      "after_sha256": "560348fa75e88f9c31d47eb0c9c23803c104ac9f18d9eb6ca2d766b54433741c",
+      "after_words": 3,
+      "before": "OCC assessment: No requirement-level assessment is recorded yet. This is OCC work still to do, not a finding about this project. How the assessment programme works.",
+      "before_sha256": "159e00ac78f728625ebc48907528b05ac0810f4cac208632006c6e840a26e238",
+      "before_words": 26,
+      "category": "prose",
+      "change": "modified",
+      "key": "software.html#open-software-catalogue::p#975",
+      "kind": "p",
+      "requires_review": true,
+      "section": "software.html#open-software-catalogue"
+    },
+    {
+      "after": "OCC assessment record: OCC-LHR-R001 — pass.",
+      "after_sha256": "62fc63601a9f682d994d94043cad5a0bd467b889918f339b8282802a5d562909",
+      "after_words": 5,
+      "before": "Assessment route: Requirement test · queued.",
+      "before_sha256": "58a2a4f72d982c6e6d223b33f9281ff34f0d2dc598e9f6cbbc0774e8319ebbc0",
+      "before_words": 5,
+      "category": "prose",
+      "change": "modified",
+      "key": "software.html#open-software-catalogue::p#976",
+      "kind": "p",
+      "requires_review": true,
+      "section": "software.html#open-software-catalogue"
+    },
+    {
+      "after": "OCC assessment is tracked separately from these catalogue labels. Independent verification is still outstanding; assessment records: 3 pass, 1 partial, 3 not tested. Every record s",
+      "after_sha256": "e9a4158e0410634c77d9044355a722d40042277bb802dd9a81c4a308feba0a66",
+      "after_words": 48,
+      "before": "OCC assessment is tracked separately from these catalogue labels. Independent verification is still outstanding; assessment records: 2 pass, 1 partial, 3 not tested. Every record s",
+      "before_sha256": "0b35a5bcaed810c8a7e7a3d1cd038b6e5683e40559a49533ed52e1282e620d9c",
+      "before_words": 48,
+      "category": "prose",
+      "change": "modified",
+      "key": "software.html#how-records-are-classified::p#7",
+      "kind": "p",
+      "requires_review": true,
+      "section": "software.html#how-records-are-classified"
+    },
+    {
+      "after": "Proposed assessments involving a mapped requirement: starter-ehrbase-lhr (pass) · starter-cabolabs-ehrserver-lhr (partial) · extended-ferroehr-lhr (pass)",
+      "after_sha256": "22a50658ef1b2bbc981acede1164afd4ec3d78db5ad8e37d9489192d68f81274",
+      "after_words": 12,
+      "before": "Proposed assessments involving a mapped requirement: starter-ehrbase-lhr (pass) · starter-cabolabs-ehrserver-lhr (partial)",
+      "before_sha256": "a9edacbc01570491fe0dbbe71ed849c4a15a97de32b97ccef84b79b0a3bad2c2",
+      "before_words": 10,
+      "category": "prose",
+      "change": "modified",
+      "key": "who-dpi-h.html#components::p#73",
+      "kind": "p",
+      "requires_review": true,
+      "section": "who-dpi-h.html#components"
+    },
+    {
+      "after_sha256": "84fe02fd61a963ca52f80cfce862765b34866f81ff489a2bff0144d1a8225b10",
+      "before_sha256": "d232c7fae17c5e138838a6ecf3fedf444ee594a57582cbbd801c637a227c2aa0",
+      "category": "linked-resource",
+      "change": "modified",
+      "key": "api/search-index.json",
+      "requires_review": true
+    },
+    {
+      "after_sha256": "22005f6d4e346c176e70a6a306112521186bbdc76c428ac7264dc1f82d02d14d",
+      "before_sha256": "b9b6a0dbbbf9ab06cb73f1e58b11e7d3ff38040c1de588eb811fa3cd9520abf2",
+      "category": "linked-resource",
+      "change": "modified",
+      "key": "api/summary.json",
+      "requires_review": true
+    },
+    {
+      "after_sha256": "344874bd7ddb9b443a014453309dd5fdb245c253d59a114983bb6bd98b09f027",
+      "before_sha256": "03fc0c95e62f3bc5734e6fafa5680550ea99f40600fd92741495f4aeaac33f86",
+      "category": "linked-resource",
+      "change": "modified",
+      "key": "data/assessment-triage.json",
+      "requires_review": true
+    },
+    {
+      "after_sha256": "dd74a93d63eae2fdefd4b2b64ea645423c532a19d367cfdd868cd4bce5285600",
+      "before_sha256": "202c841f9ed064a61fa3846d04b4cf9180b1ce5cd99a58a4740532f1f5d53cbb",
+      "category": "linked-resource",
+      "change": "modified",
+      "key": "data/assessments.json",
+      "requires_review": true
+    },
+    {
+      "after_sha256": "72237a85209f834bebc67ce455de262df5f46934501eabba7911567f0a8b1387",
+      "before_sha256": "1aa4e3be44b3c44da12cdb5171311507a796ab1bea4dc4d910a2b11af5727698",
+      "category": "linked-resource",
+      "change": "modified",
+      "key": "data/catalogue.json",
+      "requires_review": true
+    },
+    {
+      "after_sha256": "9632bd1870980a29fcacf1168ef668fbe09685bb48d089d0b38f22633df99984",
+      "before_sha256": "030f0bbab172b5dacb5fd7036047d7fdc1be3ec8fb6355506e355d10bedc6b35",
+      "category": "linked-resource",
+      "change": "modified",
+      "key": "demo/lhr-assessment/protocol.json",
+      "requires_review": true
+    },
+    {
+      "after_sha256": "2bf5aa83f0ddcb9df0d3763976a8c3d884f20fb487bcedbcab2c43d8a3ae2b2b",
+      "before_sha256": "472d2571b96eb93c1db40076e7fdabbdb4abb76b9feb7a4880495d15c00de8d8",
+      "category": "linked-resource",
+      "change": "modified",
+      "key": "docs/assurance/assessment-programme.md",
+      "requires_review": true
+    },
+    {
+      "after_sha256": "d2b0e0cd37021286e9d7f51b23b397d4e3a812920ac57fb24239bf8860e77741",
+      "before_sha256": "94fe75d277c95b5b7706745af3f3a12a47421ee228635e5f54e7667510a25c6f",
+      "category": "linked-resource",
+      "change": "modified",
+      "key": "docs/assurance/occ-lhr-r001-test-kit.md",
+      "requires_review": true
+    },
+    {
+      "after_sha256": "32b4679f25a1431eafb3427cc19a02862149812ec298b960e7eb52daea8ee241",
+      "before_sha256": "6d7ab20ff6ced32884a362a7501edb660bac24a153883fa5f92fc1b92a8bf9e1",
+      "category": "linked-resource",
+      "change": "modified",
+      "key": "llms.txt",
+      "requires_review": true
+    },
+    {
+      "after_sha256": "dfe5a69451af29d5b3ccd986c438eb8b3a4f96c34e121aa877c180b6d8de451c",
+      "before_sha256": "abdbac276e8065a094e87fc74170069d0d68c7a6343c22b50c38ebbd69000b72",
+      "category": "linked-resource",
+      "change": "modified",
+      "key": "pagefind/pagefind-entry.json",
+      "requires_review": true
+    },
+    {
+      "after_sha256": "c920780bef695937333a66d84c60445f2ba2b848c605fc8846d43a09c114bc01",
+      "before_sha256": "47ff624a4ff404d500a25b3a5d5f6a9de42d8a0567bd0b99f2d891ca62f68bc4",
+      "category": "linked-resource",
+      "change": "modified",
+      "key": "tools/lhr_assessment.py",
+      "requires_review": true
+    },
+    {
+      "after_sha256": "8f625b31810d978992390a545b1f5eb5c57cf5378c0fd8eddbfccc2ea2a7e1bd",
+      "before_sha256": "41a4b0a678870cf38a3582ed2b37d8f5e78695f6cf7d033c2ba51f24061afb05",
+      "category": "public-json-hash",
+      "change": "modified",
+      "key": "api/knowledge.json",
+      "requires_review": true
+    },
+    {
+      "after_sha256": "84fe02fd61a963ca52f80cfce862765b34866f81ff489a2bff0144d1a8225b10",
+      "before_sha256": "d232c7fae17c5e138838a6ecf3fedf444ee594a57582cbbd801c637a227c2aa0",
+      "category": "public-json-hash",
+      "change": "modified",
+      "key": "api/search-index.json",
+      "requires_review": true
+    },
+    {
+      "after_sha256": "22005f6d4e346c176e70a6a306112521186bbdc76c428ac7264dc1f82d02d14d",
+      "before_sha256": "b9b6a0dbbbf9ab06cb73f1e58b11e7d3ff38040c1de588eb811fa3cd9520abf2",
+      "category": "public-json-hash",
+      "change": "modified",
+      "key": "api/summary.json",
+      "requires_review": true
+    },
+    {
+      "after_sha256": "344874bd7ddb9b443a014453309dd5fdb245c253d59a114983bb6bd98b09f027",
+      "before_sha256": "03fc0c95e62f3bc5734e6fafa5680550ea99f40600fd92741495f4aeaac33f86",
+      "category": "public-json-hash",
+      "change": "modified",
+      "key": "data/assessment-triage.json",
+      "requires_review": true
+    },
+    {
+      "after_sha256": "dd74a93d63eae2fdefd4b2b64ea645423c532a19d367cfdd868cd4bce5285600",
+      "before_sha256": "202c841f9ed064a61fa3846d04b4cf9180b1ce5cd99a58a4740532f1f5d53cbb",
+      "category": "public-json-hash",
+      "change": "modified",
+      "key": "data/assessments.json",
+      "requires_review": true
+    },
+    {
+      "after_sha256": "72237a85209f834bebc67ce455de262df5f46934501eabba7911567f0a8b1387",
+      "before_sha256": "1aa4e3be44b3c44da12cdb5171311507a796ab1bea4dc4d910a2b11af5727698",
+      "category": "public-json-hash",
+      "change": "modified",
+      "key": "data/catalogue.json",
+      "requires_review": true
+    },
+    {
+      "after": {
+        "counts": {
+          "assessments": 7,
+          "blocks": 30,
+          "gaps": 33,
+          "governance": 62,
+          "governance-questions": 13,
+          "journeys": 16,
+          "migration-questions": 12,
+          "organizations": 6,
+          "requirements": 67,
+          "research": 14,
+          "research-agenda": 22,
+          "research-methods": 3,
+          "research-publications": 6,
+          "research-references": 53,
+          "software": 82,
+          "transitions": 13,
+          "who-alignment": 1
+        },
+        "document_count": 433,
+        "schema_version": "1.0",
+        "snapshot": "2026-12-21"
+      },
+      "before": {
+        "counts": {
+          "assessments": 6,
+          "blocks": 30,
+          "gaps": 33,
+          "governance": 62,
+          "governance-questions": 13,
+          "journeys": 16,
+          "migration-questions": 12,
+          "organizations": 6,
+          "requirements": 67,
+          "research": 14,
+          "research-agenda": 22,
+          "research-methods": 3,
+          "research-publications": 6,
+          "research-references": 53,
+          "software": 82,
+          "transitions": 13,
+          "who-alignment": 1
+        },
+        "document_count": 433,
+        "schema_version": "1.0",
+        "snapshot": "2026-12-21"
+      },
+      "category": "search-contract",
+      "change": "modified",
+      "key": "search-index-metadata",
+      "requires_review": true
+    },
+    {
+      "before": "assurance.html#assessment-programme",
+      "category": "page-link",
+      "change": "removed",
+      "key": "software.html::open-software-catalogue::76: How the assessment programme works -> assurance.html#assessment-programme",
+      "requires_review": true
+    }
+  ],
+  "schema_version": "2.0",
+  "summary": {
+    "added": 94,
+    "by_category": {
+      "anchor": {
+        "added": 2
+      },
+      "assessment-result": {
+        "modified": 1
+      },
+      "fragment-reference": {
+        "added": 4
+      },
+      "linked-json": {
+        "added": 2
+      },
+      "linked-resource": {
+        "added": 2,
+        "modified": 11
+      },
+      "page-link": {
+        "added": 13,
+        "removed": 1
+      },
+      "prose": {
+        "added": 23,
+        "modified": 10
+      },
+      "public-json-hash": {
+        "modified": 6
+      },
+      "qualification": {
+        "added": 17
+      },
+      "search-contract": {
+        "modified": 1
+      },
+      "source-reference": {
+        "added": 1
+      },
+      "structured-field": {
+        "added": 30
+      }
+    },
+    "modified": 29,
+    "relocated": 0,
+    "removed": 1,
+    "requires_review": 30
+  }
+}
