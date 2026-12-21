@@ -1,11 +1,11 @@
 # Handover: Phase 1C hierarchical navigation
 
-Date: 2026-12-21. Status: **updated comparison prepared for fresh maintainer
+Date: 2026-12-21. Status: **approved by Mike Gifford on 2026-12-21 for merge
 review after merging main; previous approval covers only the pre-merge baseline;
 not merged and no baseline promotion by this work**. Branch:
 `content-design/phase-1c-navigation`. Starting main: `b917b278`; merged main:
 `7bb3570b`. PR: [#171](https://github.com/mgifford/occ/pull/171) (no longer
-draft; conflict resolved; awaited decision is for the updated comparison).
+draft; conflict resolved; the updated comparison is approved).
 
 This is the post-main-merge review submission. It keeps the same Phase 1C
 information architecture and all five primary choices; it does not start
@@ -23,7 +23,7 @@ The updated comparison is:
 
 - observation `6bf3009ad50ebc4c5aca00e786d9bcfdbfbfc76955d58574131aa78f01c6114a`
 - comparison `9650cb075856b806fb35758d31e70dbf181e42c48ba4f9abc19f8e7ab33f7f16`
-- **157 added, 2 modified, 0 removed, 0 relocated; 2 require review**
+- **157 added, 2 modified, 0 removed, 0 relocated; both review items accepted**
 
 The navigation delta has the same 157 anchor keys and the same `assets/site.css`
 change as the earlier approved comparison. The other modified resource is the
@@ -33,7 +33,10 @@ programme and CaboLabs results. The earlier approval
 (`1845a073…` / `0323fb8b…`, baseline
 `occ-preservation-2026-12-20-main-168`, decision
 `phase-1c-navigation-refined-final-2026-12-21`) remains recorded only for that
-pre-merge state. No decision has been recorded for this updated comparison.
+pre-merge state. Mike approved this updated comparison on 2026-12-21; the
+accepted decision is `phase-1c-navigation-cabolabs-final-2026-12-21` in
+[`preservation-review-decisions.json`](../content-design/preservation-review-decisions.json)
+at reviewed commit `b2d3ad86`.
 
 ## What changed
 
@@ -111,7 +114,7 @@ comparison. The PR is not merged.
 | `python3 tools/check.py` | Passed; 32 pages, 30 Pagefind pages, all local targets resolve. |
 | `python3 tools/validate_catalogue.py` | Passed; 30 blocks, 12 WHO components, 82 software records, 6 assessments. |
 | `python3 tools/validate_schemas.py` | Passed; 228 records across 23 schemas. |
-| `python3 -m unittest discover -s tests/evidence -p 'test_*.py'` | **307 tests: 306 passed, 0 skipped, 1 expected pending-review failure**. The prior decision is bound to the pre-merge baseline, so the fresh comparison is awaiting a new decision. |
+| `python3 -m unittest discover -s tests/evidence -p 'test_*.py'` | **307 tests: 307 passed, 0 skipped**. The fresh decision clears the preservation gate for the updated comparison. |
 | `node tests/navigation_test.mjs` | **689 checks, 0 failures**, axe-core 0 violations in light/dark/mobile states; forced-colours usability separately confirmed. Includes real Tab order, all four groups, 1198–1201 breakpoints, text-stress and `/occ/`. |
 | `node tests/a11y.mjs` | 31 pages, 0 failures, axe-core 4.14.1 0 violations; reflow, skip, focus and site-search checks pass. |
 | `node tests/usability.mjs` | 30 page/viewport measurements; closed and expanded navigation measured; 0 page errors, 0 horizontal overflow. |
@@ -119,9 +122,8 @@ comparison. The PR is not merged.
 | MCP Worker, MCP card, parity, knowledge search, software discovery, knowledge evaluation, transition planner and shim | All passed. |
 | `phase1_search_eval.mjs` | 12 queries recorded; 11 expected destinations in the top eight; “Avoid vendor lock-in” remains the known miss. |
 
-After merging main, the evidence suite has one failure: the preservation gate
-correctly does not apply the pre-merge decision to the updated baseline and
-digests. All other 306 tests pass. A fresh digest-bound decision is required.
+After merging main, the fresh digest-bound decision clears the updated
+comparison and the evidence suite passes all 307 tests.
 
 At the conflict-resolved CaboLabs head `a0bb5faa`, the pull-request
 Accessibility tests and Deploy Worker workflows pass. The push and

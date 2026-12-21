@@ -1,23 +1,24 @@
 # Phase 1C: hierarchical global navigation
 
-Date: 2026-12-21. Status: **updated comparison prepared for fresh maintainer
+Date: 2026-12-21. Status: **approved by Mike Gifford on 2026-12-21 for merge
 review after merging main**; the earlier approval was bound to the pre-merge
-baseline and digests. The PR is not merged and this work has not promoted the
-active baseline. Starting main: `b917b278`; merged main: `7bb3570b`.
-PR: [#171](https://github.com/mgifford/occ/pull/171) (no longer draft; awaiting
-a fresh digest-bound decision).
+baseline. The PR is not merged and this work has not promoted the active
+baseline. Starting main: `b917b278`; merged main: `7bb3570b`.
+PR: [#171](https://github.com/mgifford/occ/pull/171) (no longer draft; the
+post-merge comparison is approved).
 Implementation commit: `b05d262effe819eca8c5c14e09a9f5407adc0a55`.
-Prior approval record:
-[`preservation-comparisons/phase-1c-navigation-0f04c7e5.decisions.json`](../preservation-comparisons/phase-1c-navigation-0f04c7e5.decisions.json),
-decision id `phase-1c-navigation-refined-final-2026-12-21`. Merged main:
-`7bb3570b` (PR #174).
+Approval record: [`preservation-review-decisions.json`](../preservation-review-decisions.json),
+decision id `phase-1c-navigation-cabolabs-final-2026-12-21`. The earlier
+pre-merge approval is archived at
+[`preservation-comparisons/phase-1c-navigation-0f04c7e5.decisions.json`](../preservation-comparisons/phase-1c-navigation-0f04c7e5.decisions.json).
 
-This is the post-merge review state. The navigation implementation and the
+This is the post-merge approved review state. The navigation implementation and the
 identified navigation delta are unchanged, but merging main changed the
-preservation baseline and therefore the observation/comparison digests. The
-prior approval remains historical; this updated comparison needs a fresh
-decision. The review work is limited to mobile control order, focus management,
-terminology, explicit page relationships and stronger regression evidence.
+preservation baseline and therefore the observation/comparison digests. Mike
+Gifford approved the updated comparison on 2026-12-21; the prior pre-merge
+approval remains historical. The review work is limited to mobile control
+order, focus management, terminology, explicit page relationships and stronger
+regression evidence.
 
 This is the bounded Phase 1C navigation implementation. It replaces the flat
 15-link header with four disclosure groups, one direct **Get started** link and
@@ -134,7 +135,7 @@ hover-only actions or icon-only controls.
   preserved. Theme controls are hidden while the mobile menu is closed (reducing
   header height) and appear inside the expanded area, not removed.
 
-## Preservation review — fresh decision required after the main update
+## Preservation review — approved for merge review after the main update
 
 This branch includes current `main` at `7bb3570b` (PR #174). Main promoted
 `occ-preservation-2026-12-21-cabolabs-lhr-results` after the assessment-programme
@@ -145,8 +146,8 @@ The comparison against the updated baseline is:
 
 - observation `6bf3009ad50ebc4c5aca00e786d9bcfdbfbfc76955d58574131aa78f01c6114a`
 - comparison `9650cb075856b806fb35758d31e70dbf181e42c48ba4f9abc19f8e7ab33f7f16`
-- **157 added entries, 2 modified entries, 0 removed, 0 relocated; 2 require
-  review**
+- **157 added entries, 2 modified entries, 0 removed, 0 relocated; both
+  review items accepted**
 
 The navigation delta is unchanged in identity from the previously reviewed
 state: the same 157 additive anchors and the same `assets/site.css`
@@ -157,17 +158,23 @@ table, record, qualification, citation, API/MCP contract or canonical URL
 changed. The second review item is `llms.txt`, the one-line documentation
 summary correction already accepted on main as
 `cabolabs-lhr-results-doc-summary-2026-12-21`; the merged observation is
-different, so that earlier digest-bound decision does not clear this combined
-review either.
+different, so that earlier digest-bound decision did not clear this combined
+review on its own. The new decision below covers both review items.
 
-Mike Gifford previously approved the pre-merge comparison on 2026-12-21 as
+Mike Gifford approved this post-merge comparison on 2026-12-21. The accepted
+decision is recorded in
+[`preservation-review-decisions.json`](../preservation-review-decisions.json)
+as `phase-1c-navigation-cabolabs-final-2026-12-21`, bound to the observation
+and comparison above; it explicitly includes the inherited `llms.txt`
+correction.
+
+He had previously approved the pre-merge comparison on 2026-12-21 as
 reviewed at commit `0f04c7e5` (decision id
 `phase-1c-navigation-refined-final-2026-12-21`; observation
 `1845a073…`; comparison `0323fb8b…`). That decision remains recorded and is
 bound to the previous baseline. It does **not** cover the updated observation
 or comparison above. The prior approved review state is retained at
 [`review-state-0f04-approved.json`](review-state-0f04-approved.json).
-No new decision has been recorded for this post-merge comparison.
 
 The post-merge artifacts are under
 [`preservation-comparisons/phase-1c-navigation-cabolabs-review-2026-12-21.observation.json`](../preservation-comparisons/phase-1c-navigation-cabolabs-review-2026-12-21.observation.json),
@@ -175,9 +182,8 @@ The post-merge artifacts are under
 [`.md`](../preservation-comparisons/phase-1c-navigation-cabolabs-review-2026-12-21.md), with
 [`review-state.json`](review-state.json) and
 [`change-register.md`](change-register.md). The previous snapshots remain
-archived under their dated files. **The updated comparison is presented for a
-fresh digest-bound maintainer decision; the baseline has not been promoted and
-the PR has not been merged.**
+archived under their dated files. **The updated comparison is approved; the
+baseline has not been promoted and the PR has not been merged.**
 
 ## Usability evidence
 
@@ -203,8 +209,7 @@ for commands and results. The browser navigation suite performs 689 contract,
 interaction, keyboard/resize/text-stress/responsive and axe checks
 ([raw report](navigation-test.json)); the
 accessibility suite covers 31 pages ([raw report](a11y-after.json)). The
-evidence suite has **307 tests: 306 passed, 0 skipped, 1 expected
-pending-review failure**; the pre-merge decision does not clear the
+evidence suite passes all **307 tests**; the fresh decision clears the
 preservation gate for the updated observation and comparison.
 
 At the conflict-resolved CaboLabs head `a0bb5faa`, the pull-request
@@ -229,11 +234,10 @@ testing was performed for this review update; the outstanding checks are tracked
 
 ## Review status
 
-Mike Gifford previously accepted the navigation UX, the then-current
-157-added/1-modified comparison and the refined 6.0 kB local script. After
-merging current main, that decision no longer matches the active baseline and
-the fresh observation/comparison above. The updated comparison is presented
-for a new digest-bound decision; the PR is not merged and no baseline has been
-promoted by this work. The proposed exploration boundary after this PR remains:
-contextual links, breadcrumbs and page-level contents can be audited
-separately; no next phase is authorised here.
+Mike Gifford accepted the navigation UX, the refined 6.0 kB local script and
+the updated post-merge comparison (157 additions and two modified linked
+resources) at the digests above. The previous pre-merge acceptance is
+historical; the fresh digest-bound decision is recorded. The PR is not merged
+and no baseline has been promoted by this work. The proposed exploration
+boundary after this PR remains: contextual links, breadcrumbs and page-level
+contents can be audited separately; no next phase is authorised here.

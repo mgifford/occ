@@ -1,8 +1,8 @@
 # Content design workstream
 
 Status: **Phase 0, 0.1, 1A and 1B complete and Phase 1A/1B close-out approved;
-CaboLabs LHR results baseline promoted; Phase 1C navigation has an updated
-comparison awaiting fresh review**, 2026-12-21. Phase
+CaboLabs LHR results baseline promoted; Phase 1C navigation approved for merge
+review after merging main**, 2026-12-21. Phase
 1A/1B was published through
 [PR #168](https://github.com/mgifford/occ/pull/168). The close-out numbering
 correction and final preservation decision were approved, and baseline
@@ -12,7 +12,7 @@ assessment-programme review promoted
 results review promoted `occ-preservation-2026-12-21-cabolabs-lhr-results`.
 Mike Gifford approved the Phase 1C navigation against the original baseline at
 commit `0f04c7e5`. After merging the updated main, the comparison changed to
-the CaboLabs baseline and requires a fresh digest-bound review. The PR is not
+the CaboLabs baseline; Mike approved that fresh comparison too. The PR is not
 merged and this work has not promoted a baseline.
 
 This folder is the durable home for the Open Care Commons content-design workstream.
@@ -40,7 +40,7 @@ earlier records. The [documentation map](../README.md) links here.
 | Phase 1A | Implemented and published — home-page introduction. |
 | Phase 1B | Implemented and published — existing-institution adoption pathway. |
 | Phase 1A/1B preservation close-out | **Complete** — approved by Mike Gifford on 2026-12-20; baseline `occ-preservation-2026-12-20-main-168` promoted. |
-| Phase 1C | **Updated comparison prepared for fresh review — prior approval did not cover the post-merge baseline** — hierarchical global navigation and supporting evidence. |
+| Phase 1C | **Approved for merge review after merging main — not merged; active baseline unchanged** — hierarchical global navigation and supporting evidence. |
 
 ## Read in this order
 
@@ -171,8 +171,8 @@ They are not a mandate to rewrite the site now.
 Phase 1A/1B is published and its close-out is approved and promoted. The
 2026-12-21 CaboLabs LHR results review promoted
 `occ-preservation-2026-12-21-cabolabs-lhr-results`. The Phase 1C navigation was
-approved against the original baseline at commit `0f04c7e5`; after merging the
-updated main, a fresh comparison now awaits maintainer review in the
+approved against the original baseline at commit `0f04c7e5` and then approved
+again for the updated comparison after merging main; see the
 [Phase 1C report](phase-1c-navigation/README.md). The PR is not merged. Search
 redesign and broader content consolidation remain out of scope until a later
 explicit decision. No further design phase is authorised.

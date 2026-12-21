@@ -1,7 +1,7 @@
 {
   "schema_version": "1.2",
   "phase": "1C-navigation",
-  "status": "pending-fresh-maintainer-review",
+  "status": "approved-for-merge-review",
   "baseline_id": "occ-preservation-2026-12-21-cabolabs-lhr-results",
   "baseline_observation_sha256": "a9207a964c09c0b761eb836658a7a6c190a7cab6056cdb84920661412d942201",
   "observation_sha256": "6bf3009ad50ebc4c5aca00e786d9bcfdbfbfc76955d58574131aa78f01c6114a",
@@ -21,7 +21,7 @@
     "comparison_snapshot": "preservation-comparisons/phase-1c-navigation-2026-12-21.json",
     "status": "superseded-initial-draft"
   },
-  "review_decision_recorded": false,
+  "review_decision_recorded": true,
   "baseline_promoted": false,
   "candidate_commit": "b05d262effe819eca8c5c14e09a9f5407adc0a55",
   "candidate_commit_role": "Implementation/evidence commit; after merging main the approval must be reviewed again against the new baseline.",
@@ -68,11 +68,16 @@
     "historical_record": "review-state-0f04-approved.json",
     "status": "historical-only; bound to the pre-merge baseline and does not cover the post-merge comparison"
   },
-  "approval_scope_note": "Prior maintainer approval is for the pre-merge baseline and digest only. The post-merge comparison awaits a fresh digest-bound decision. No baseline was promoted by this work.",
+  "approval_scope_note": "Approved for merge review after merging main; the active preservation baseline was not promoted and the PR was not merged.",
   "prior_post_merge_attempt": {
     "baseline_id": "occ-preservation-2026-12-21-assessment-programme",
     "observation_sha256": "ab1afdbbbf6e31b34298db52b4409afb3d7ccee4fee2c912fc9d4597110d1776",
     "comparison_sha256": "237b6df580b449e2728c92b1b5849135e6144a0c482dff5b2bbca75b0c1e9e15",
     "status": "superseded-when-main-advanced-to-cabolabs-baseline"
-  }
+  },
+  "review_decision_id": "phase-1c-navigation-cabolabs-final-2026-12-21",
+  "approved_by": "Mike Gifford",
+  "approved_on": "2026-12-21",
+  "approved_commit": "b2d3ad86aefbfeaee281e78bf74ea49586abd110",
+  "review_decision_file": "preservation-review-decisions.json"
 }

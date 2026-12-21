@@ -1,14 +1,14 @@
 # Phase 1C navigation change register
 
-Date: 2026-12-21. Status: **updated comparison prepared for fresh maintainer
-review after merging main; the previous approval does not cover this baseline**.
+Date: 2026-12-21. Status: **approved by Mike Gifford on 2026-12-21 for merge
+review after merging main; not merged and no baseline promotion by this work**.
 
 ## Review state
 
 - Active baseline after merging main: `occ-preservation-2026-12-21-cabolabs-lhr-results`
 - Post-merge review-candidate observation: `6bf3009ad50ebc4c5aca00e786d9bcfdbfbfc76955d58574131aa78f01c6114a`
 - Post-merge review-candidate comparison: `9650cb075856b806fb35758d31e70dbf181e42c48ba4f9abc19f8e7ab33f7f16`
-- Summary: **157 added, 2 modified, 0 removed, 0 relocated; 2 require review**
+- Summary: **157 added, 2 modified, 0 removed, 0 relocated; both review items accepted**
 - Immutable observation/comparison:
   [`phase-1c-navigation-cabolabs-review-2026-12-21.observation.json`](../preservation-comparisons/phase-1c-navigation-cabolabs-review-2026-12-21.observation.json),
   [`.json`](../preservation-comparisons/phase-1c-navigation-cabolabs-review-2026-12-21.json) and
@@ -30,17 +30,17 @@ review after merging main; the previous approval does not cover this baseline**.
   was never approved.
 - Decision file: the active
   [`preservation-review-decisions.json`](../preservation-review-decisions.json)
-  contains main's `cabolabs-lhr-results-doc-summary-2026-12-21` decision,
-  accepted against a different observation. No decision matches this
-  observation/comparison; the earlier 0f04 decision is archived separately.
-  The baseline was not promoted by this work.
+  contains the fresh accepted decision `phase-1c-navigation-cabolabs-final-2026-12-21`,
+  bound to the exact observation and comparison above, in addition to main's
+  `cabolabs-lhr-results-doc-summary-2026-12-21` decision. The earlier 0f04
+  decision is archived separately. The baseline was not promoted by this work.
 
 ## Intentional changes
 
 | ID | Change | Evidence | Explanation | Needs review? |
 | --- | --- | --- | --- | --- |
 | N-01 | 157 added anchor targets | 31 sitemap pages × 5 (`primary-navigation` and four `nav-group-*` ids), plus one `nav-related-page-note` each on `requirements.html` and `compare.html` | Stable IDs make every `aria-controls`/`aria-describedby` reference valid and unique within its page. These are additions inside the shared header, not replacements for existing content anchors. | Additions only; no decision required by the current gate |
-| N-02 | `assets/site.css` modified | linked-resource hash | New scoped navigation rules, disclosure styling, 1199 px mobile breakpoint, compact header spacing, the shared `.nav-controls` row, related-page emphasis and wrapping for enlarged text. It preserves the earlier `.steps` direct-child rule and reflow guard. | **Yes — previously accepted; fresh decision required for the post-merge comparison** |
+| N-02 | `assets/site.css` modified | linked-resource hash | New scoped navigation rules, disclosure styling, 1199 px mobile breakpoint, compact header spacing, the shared `.nav-controls` row, related-page emphasis and wrapping for enlarged text. It preserves the earlier `.steps` direct-child rule and reflow guard. | **Yes — accepted by Mike Gifford, 2026-12-21, for the post-merge comparison** |
 | N-03 | Shared navigation markup in all generated pages | generated HTML; `tools/build.py` `NAVIGATION`, `navigation_html()` | Replaces flat list with nested disclosure groups, one direct Get started link, one persistent Search link, a `.nav-controls` wrapper before `.nav-list`, page/section/related context data, current-section class and current-page state. Navigation is outside `<main>`; no prose, page URL, canonical metadata or main page link changed. | Covered by review of the navigation contract and the one CSS entry |
 | N-04 | `assets/navigation.js` added and refined | source review + `tests/navigation_test.mjs` | Local progressive-enhancement script. It preserves focus only where a breakpoint or close would hide it, keeps unrelated Search/theme focus, and describes related-page context. No dependency, no tracking, no client-generated destination set. Without JS or on script failure all links are visible in the fallback markup. | Reviewed in source and browser tests |
 | N-05 | `pagefind/source-manifest.json` regenerated | generated artifact | Index source hashes follow the generated HTML; page search content/URLs/ranking did not change because the shared header is outside indexed main content. | Generated only |
@@ -64,11 +64,11 @@ modifies the same stylesheet plus the inherited one-line `llms.txt` summary
 correction already accepted on main. I did not alter the comparison algorithm
 or the review gate.
 
-Mike Gifford previously reviewed the pre-merge digests at commit `0f04c7e5`
-and recorded an acceptance bound to them. That decision does not clear the
-review gate against the updated baseline. The post-merge observation and
-comparison above require a fresh digest-bound decision; this PR is not merged
-and no baseline has been promoted by this work.
+Mike Gifford reviewed the pre-merge digests at commit `0f04c7e5` and then
+approved this post-merge observation/comparison as well (decision
+`phase-1c-navigation-cabolabs-final-2026-12-21`). The fresh decision clears the
+review gate for both accepted items. This PR is not merged and no baseline has
+been promoted by this work.
 
 ## Navigation contract
 

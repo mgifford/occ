@@ -52,7 +52,7 @@ same generated content produces the same observation digest.
 After the approved Phase 1A/1B close-out promotion, the active baseline and
 observation matched again. After the 2026-12-21 assessment-programme and CaboLabs LHR results baseline
 promotions, the Phase 1C navigation was merged with current main and its
-comparison is awaiting a fresh decision. It differs by 157 new navigation
+comparison was approved for merge review. It differs by 157 new navigation
 anchors (including two related-page descriptions) and two modified linked
 resources: `assets/site.css` and the one-line `llms.txt` summary.
 The counts below describe the coverage model and its Phase 0.1 scale; they are
@@ -174,8 +174,8 @@ The post-merge observation is
 `6bf3009ad50ebc4c5aca00e786d9bcfdbfbfc76955d58574131aa78f01c6114a`
 with comparison
 `9650cb075856b806fb35758d31e70dbf181e42c48ba4f9abc19f8e7ab33f7f16`
-(157 added anchors, 2 modified linked resources, 0 removed, 0 relocated; 2
-require review). The immutable
+(157 added anchors, 2 modified linked resources, 0 removed, 0 relocated; both
+review items accepted). The immutable
 [post-merge snapshot](preservation-comparisons/phase-1c-navigation-cabolabs-review-2026-12-21.json)
 and its [observation](preservation-comparisons/phase-1c-navigation-cabolabs-review-2026-12-21.observation.json)
 are archived. The [approved pre-merge snapshot](preservation-comparisons/phase-1c-navigation-refined-final-2026-12-21.json)
@@ -185,10 +185,12 @@ Mike Gifford accepted the pre-merge comparison on 2026-12-21 as reviewed at
 commit `0f04c7e5`; that historic decision is archived at
 [`preservation-comparisons/phase-1c-navigation-0f04c7e5.decisions.json`](preservation-comparisons/phase-1c-navigation-0f04c7e5.decisions.json).
 It is bound to the old baseline and digests and does not match this post-merge
-observation or comparison. The active decisions file contains main's
-`cabolabs-lhr-results-doc-summary-2026-12-21` decision for a different
-observation. A fresh digest-bound decision is required; the baseline has not
-been promoted by this work. See the
+observation or comparison. Mike later approved this post-merge comparison too;
+the fresh accepted decision is `phase-1c-navigation-cabolabs-final-2026-12-21`
+in the active
+[`preservation-review-decisions.json`](preservation-review-decisions.json),
+bound to the observation and comparison above. The baseline has not been
+promoted by this work. See the
 [navigation change register](phase-1c-navigation/change-register.md).
 
 ## Review decisions and deliberate changes
@@ -213,10 +215,11 @@ for the subsequent PR #166 refresh are archived in
 The approved Phase 1A/1B decision is archived after promotion. The pre-merge
 Phase 1C decision is archived at
 `preservation-comparisons/phase-1c-navigation-0f04c7e5.decisions.json`. The
-active decisions file contains main's CaboLabs documentation-summary decision;
-its observation does not match the post-merge Phase 1C comparison above. No
-decision is bound to the archived PR #168 snapshot itself; the Phase 1A/1B
-decision was bound to the final observation.
+active decisions file contains main's CaboLabs documentation-summary decision
+and the fresh `phase-1c-navigation-cabolabs-final-2026-12-21` decision that
+matches the post-merge comparison above. No decision is bound to the archived
+PR #168 snapshot itself; the Phase 1A/1B decision was bound to the final
+observation.
 
 Changing the baseline is deliberately a separate, explicit operation. A human
 reviewer writes a JSON approval containing a new baseline ID, previous baseline
