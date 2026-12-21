@@ -19,7 +19,8 @@ approved the fresh comparison. PR [#171](https://github.com/mgifford/occ/pull/17
 was merged as `b8e2b4c5` on 2026-12-21 and the reviewed observation was then
 promoted as the active baseline `occ-preservation-2026-12-21-phase-1c-navigation`.
 
-On 2026-12-21 the OpenCR registry review promoted `occ-preservation-2026-12-21-opencr-registry`.
+On 2026-12-21 the OpenCR registry review promoted `occ-preservation-2026-12-21-opencr-registry`. On
+2026-12-21 the Snowstorm/X-Road review promoted `occ-preservation-2026-12-21-snowstorm-xroad`.
 
 This folder is the durable home for the Open Care Commons content-design workstream.
 It records what the public site contains now, what must be preserved, what users appear
@@ -84,7 +85,7 @@ The canonical content remains the existing data, source generator and templates:
 - `api/knowledge.json`, `api/search-index.json` and `api/related.json` are derived
   views. A derived view never becomes a second content database.
 - The [active preservation baseline](preservation-baseline.json)
-  (`occ-preservation-2026-12-21-opencr-registry`) is the approved comparison
+  (`occ-preservation-2026-12-21-snowstorm-xroad`) is the approved comparison
   target. Earlier snapshots, including the Phase 0 baseline, are retained under
   `preservation-baselines/`. Neither is an editable catalogue, and normal
   inventory regeneration does not rewrite them.

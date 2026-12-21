@@ -1,0 +1,595 @@
+{
+  "schema_version": "1.0",
+  "kit_id": "occ-terminology-r002",
+  "report_type": "assessment-kit-run",
+  "status": "passed",
+  "requirement_ids": [
+    "OCC-TERMINOLOGY-R002"
+  ],
+  "software": {
+    "name": "Snowstorm FHIR Server",
+    "version": "12.0.1",
+    "image": "snomedinternational/snowstorm@sha256:9a277da697460416380fa24399c8a070304a2f0b7e1399c29d9dd54463d85fa9",
+    "elasticsearch_image": "docker.elastic.co/elasticsearch/elasticsearch@sha256:13b4a40bb095774f5fda635e45fd5677cc6a26565e42b24997b0c72b88e75984",
+    "base_url": "http://127.0.0.1:8081/fhir",
+    "source_repository": "https://github.com/IHTSDO/snowstorm",
+    "source_tag": "12.0.1",
+    "source_commit": "3bb9bc8d471a33d7ed852eed40d239ef232774d5",
+    "licence": "Apache-2.0",
+    "release_date": "2026-12-10T11:03:03+00:00",
+    "architecture": "arm64"
+  },
+  "fixture": {
+    "filename": "SnomedCT_InternationalRF2_MICROTEST_20250301T120000Z.zip",
+    "sha256": "4eff3f06f12233e82e7ed786fa1fdc34fa9c60c9fba1a358224351105e4878fe",
+    "size_bytes": 27443,
+    "source_repository": "https://github.com/IHTSDO/snowstorm/blob/12.0.1/src/test/resources/syndication/releasePackages/SnomedCT_InternationalRF2_MICROTEST_20250301T120000Z.zip",
+    "kind": "SNOMED CT International Edition microtest RF2 subset shipped in Snowstorm v12.0.1 test resources; not a full edition and not patient data",
+    "licence_note": "RF2/Readme.txt states this SNOMED CT subset is subject to the SNOMED CT Affiliate License. This local evaluation does not establish affiliate membership or license rights and does not redistribute the content."
+  },
+  "deployment": {
+    "import_job": {
+      "branch": "MAIN",
+      "type": "SNAPSHOT",
+      "create_code_system_version": true,
+      "job_id": "f0c59159-19d0-4910-9f27-580d57dbabbb",
+      "status": "COMPLETED",
+      "command": "curl -X POST http://127.0.0.1:8081/imports -H \"Content-Type: application/json\" -d '{\"branchPath\":\"MAIN\",\"createCodeSystemVersion\":true,\"type\":\"SNAPSHOT\"}' then upload the zip to the Location URI + /archive as multipart field file"
+    },
+    "workflow": "POST /imports then multipart POST /imports/{id}/archive; poll to COMPLETED"
+  },
+  "started_at": "2026-12-21T16:50:52.209194+00:00",
+  "checks": [
+    {
+      "id": "fhir_version",
+      "result": "pass",
+      "expected": "FHIR 4.0.1",
+      "observed": {
+        "status": 200,
+        "fhirVersion": "4.0.1"
+      }
+    },
+    {
+      "id": "snowstorm_version",
+      "result": "pass",
+      "expected": "12.0.1",
+      "observed": "12.0.1"
+    },
+    {
+      "id": "code_system_metadata",
+      "result": "pass",
+      "expected": {
+        "url": "http://snomed.info/sct",
+        "version": "http://snomed.info/sct/900000000000207008/version/20251219",
+        "title": "SNOMED CT release 2025-12-19",
+        "date": "2025-12-19T00:00:00+00:00"
+      },
+      "observed": {
+        "url": "http://snomed.info/sct",
+        "version": "http://snomed.info/sct/900000000000207008/version/20251219",
+        "title": "SNOMED CT release 2025-12-19",
+        "date": "2025-12-19T00:00:00+00:00",
+        "status": "active"
+      }
+    },
+    {
+      "id": "known_lookup_system",
+      "result": "pass",
+      "expected": "http://snomed.info/sct",
+      "observed": "http://snomed.info/sct"
+    },
+    {
+      "id": "known_lookup_version",
+      "result": "pass",
+      "expected": "http://snomed.info/sct/900000000000207008/version/20251219",
+      "observed": "http://snomed.info/sct/900000000000207008/version/20251219"
+    },
+    {
+      "id": "known_lookup_display",
+      "result": "pass",
+      "expected": {
+        "code": "404684003",
+        "display": "Clinical finding"
+      },
+      "observed": {
+        "code": "404684003",
+        "display": "Clinical finding"
+      }
+    },
+    {
+      "id": "known_lookup_fsn_designation",
+      "result": "pass",
+      "expected": "Clinical finding (finding)",
+      "observed": "Clinical finding (finding)"
+    },
+    {
+      "id": "version_pinned_lookup",
+      "result": "pass",
+      "expected": {
+        "status": 200,
+        "same_version": true,
+        "display": "Clinical finding"
+      },
+      "observed": {
+        "status": 200,
+        "version": "http://snomed.info/sct/900000000000207008/version/20251219",
+        "display": "Clinical finding"
+      }
+    },
+    {
+      "id": "unknown_code_explicit_not_found",
+      "result": "pass",
+      "expected": {
+        "status": 404,
+        "resourceType": "OperationOutcome",
+        "severity": "error",
+        "code": "not-found",
+        "contains_code": "999999999999"
+      },
+      "observed": {
+        "status": 404,
+        "resourceType": "OperationOutcome",
+        "issue": {
+          "severity": "error",
+          "code": "not-found",
+          "diagnostics": "Code '999999999999' not found for system 'http://snomed.info/sct'."
+        }
+      }
+    },
+    {
+      "id": "unknown_code_does_not_return_invented_concept",
+      "result": "pass",
+      "expected": "no Parameters display or invented concept in the not-found body",
+      "observed": {
+        "has_parameter": false
+      }
+    }
+  ],
+  "limitations": [
+    "Local automated API test only; no independent assessor or external reproduction.",
+    "Scope is OCC-TERMINOLOGY-R002 and one concept lookup plus one unknown code. No release-change, mapping, expansion, content validity, performance, security, access-control, clinical-safety or product-wide conformance claim.",
+    "The loaded content is Snowstorm v12.0.1 software test fixture, a microtest subset of the SNOMED CT International Edition, not the full International Edition or a national extension. Its own Readme says it remains subject to the SNOMED CT Affiliate License; do not redistribute it from OCC.",
+    "The server CodeSystem metadata states content=complete and release 2025-12-19, while the fixture filename says 20250301. This discrepancy is recorded; no inference is made about full edition coverage.",
+    "Only FHIR lookup; no $validate-code, $expand, subsumption or historical release query was tested.",
+    "No external terminology server, authentication or production deployment was tested."
+  ],
+  "readiness": {
+    "status": 200,
+    "attempts": 1,
+    "waited_seconds": 0.1,
+    "software": {
+      "name": "Snowstorm FHIR Server",
+      "version": "12.0.1",
+      "releaseDate": "2026-12-10T11:03:03+00:00"
+    },
+    "fhirVersion": "4.0.1"
+  },
+  "import_job": {
+    "branch": "MAIN",
+    "type": "SNAPSHOT",
+    "create_code_system_version": true,
+    "job_id": "f0c59159-19d0-4910-9f27-580d57dbabbb",
+    "status": "COMPLETED",
+    "command": "curl -X POST http://127.0.0.1:8081/imports -H \"Content-Type: application/json\" -d '{\"branchPath\":\"MAIN\",\"createCodeSystemVersion\":true,\"type\":\"SNAPSHOT\"}' then upload the zip to the Location URI + /archive as multipart field file"
+  },
+  "import_observation": "Import job status was COMPLETED immediately after upload; the job endpoint later returned 500, so loaded CodeSystem metadata is the persisted proof used below.",
+  "responses": {
+    "code_system_search": {
+      "resourceType": "Bundle",
+      "id": "ece8aae8-ad1f-480d-a3e3-ff3f47480cf5",
+      "meta": {
+        "lastUpdated": "2026-12-21T16:50:52.323+00:00"
+      },
+      "type": "searchset",
+      "total": 1,
+      "link": [
+        {
+          "relation": "self",
+          "url": "http://127.0.0.1:8081/fhir/CodeSystem?url=http%3A%2F%2Fsnomed.info%2Fsct"
+        }
+      ],
+      "entry": [
+        {
+          "fullUrl": "http://127.0.0.1:8081/fhir/CodeSystem/sct_900000000000207008_20251219",
+          "resource": {
+            "resourceType": "CodeSystem",
+            "id": "sct_900000000000207008_20251219",
+            "language": "en",
+            "url": "http://snomed.info/sct",
+            "version": "http://snomed.info/sct/900000000000207008/version/20251219",
+            "name": "SNOMED_CT",
+            "title": "SNOMED CT release 2025-12-19",
+            "status": "active",
+            "date": "2025-12-19T00:00:00+00:00",
+            "publisher": "SNOMED International",
+            "hierarchyMeaning": "is-a",
+            "compositional": true,
+            "content": "complete"
+          }
+        }
+      ]
+    },
+    "known_lookup": {
+      "resourceType": "Parameters",
+      "parameter": [
+        {
+          "name": "code",
+          "valueCode": "404684003"
+        },
+        {
+          "name": "designation",
+          "part": [
+            {
+              "name": "language",
+              "valueCode": "en"
+            },
+            {
+              "name": "use",
+              "valueCoding": {
+                "system": "http://snomed.info/sct",
+                "code": "900000000000003001",
+                "display": "Fully specified name"
+              }
+            },
+            {
+              "name": "value",
+              "valueString": "Clinical finding (finding)"
+            }
+          ]
+        },
+        {
+          "name": "designation",
+          "part": [
+            {
+              "name": "language",
+              "valueCode": "en"
+            },
+            {
+              "name": "use",
+              "valueCoding": {
+                "system": "http://snomed.info/sct",
+                "code": "900000000000013009",
+                "display": "Synonym"
+              }
+            },
+            {
+              "name": "value",
+              "valueString": "Clinical finding"
+            }
+          ]
+        },
+        {
+          "name": "display",
+          "valueString": "Clinical finding"
+        },
+        {
+          "name": "name",
+          "valueString": "http://snomed.info/sct|http://snomed.info/sct/900000000000207008/version/20251219"
+        },
+        {
+          "name": "property",
+          "part": [
+            {
+              "name": "code",
+              "valueCode": "effectiveTime"
+            },
+            {
+              "name": "value",
+              "valueDateTime": "2004-01-31"
+            }
+          ]
+        },
+        {
+          "name": "property",
+          "part": [
+            {
+              "name": "code",
+              "valueCode": "inactive"
+            },
+            {
+              "name": "value",
+              "valueBoolean": false
+            }
+          ]
+        },
+        {
+          "name": "property",
+          "part": [
+            {
+              "name": "code",
+              "valueCode": "module"
+            },
+            {
+              "name": "description",
+              "valueString": "SNOMED CT core"
+            },
+            {
+              "name": "value",
+              "valueCode": "900000000000207008"
+            }
+          ]
+        },
+        {
+          "name": "property",
+          "part": [
+            {
+              "name": "code",
+              "valueCode": "parent"
+            },
+            {
+              "name": "description",
+              "valueString": "SNOMED CT Concept"
+            },
+            {
+              "name": "value",
+              "valueCode": "138875005"
+            }
+          ]
+        },
+        {
+          "name": "property",
+          "part": [
+            {
+              "name": "code",
+              "valueCode": "child"
+            },
+            {
+              "name": "description",
+              "valueString": "Bleeding"
+            },
+            {
+              "name": "value",
+              "valueCode": "131148009"
+            }
+          ]
+        },
+        {
+          "name": "property",
+          "part": [
+            {
+              "name": "code",
+              "valueCode": "child"
+            },
+            {
+              "name": "description",
+              "valueString": "Alive"
+            },
+            {
+              "name": "value",
+              "valueCode": "438949009"
+            }
+          ]
+        },
+        {
+          "name": "system",
+          "valueUri": "http://snomed.info/sct"
+        },
+        {
+          "name": "version",
+          "valueString": "http://snomed.info/sct/900000000000207008/version/20251219"
+        }
+      ]
+    },
+    "version_pinned_lookup": {
+      "resourceType": "Parameters",
+      "parameter": [
+        {
+          "name": "code",
+          "valueCode": "404684003"
+        },
+        {
+          "name": "designation",
+          "part": [
+            {
+              "name": "language",
+              "valueCode": "en"
+            },
+            {
+              "name": "use",
+              "valueCoding": {
+                "system": "http://snomed.info/sct",
+                "code": "900000000000003001",
+                "display": "Fully specified name"
+              }
+            },
+            {
+              "name": "value",
+              "valueString": "Clinical finding (finding)"
+            }
+          ]
+        },
+        {
+          "name": "designation",
+          "part": [
+            {
+              "name": "language",
+              "valueCode": "en"
+            },
+            {
+              "name": "use",
+              "valueCoding": {
+                "system": "http://snomed.info/sct",
+                "code": "900000000000013009",
+                "display": "Synonym"
+              }
+            },
+            {
+              "name": "value",
+              "valueString": "Clinical finding"
+            }
+          ]
+        },
+        {
+          "name": "display",
+          "valueString": "Clinical finding"
+        },
+        {
+          "name": "name",
+          "valueString": "http://snomed.info/sct|http://snomed.info/sct/900000000000207008/version/20251219"
+        },
+        {
+          "name": "property",
+          "part": [
+            {
+              "name": "code",
+              "valueCode": "effectiveTime"
+            },
+            {
+              "name": "value",
+              "valueDateTime": "2004-01-31"
+            }
+          ]
+        },
+        {
+          "name": "property",
+          "part": [
+            {
+              "name": "code",
+              "valueCode": "inactive"
+            },
+            {
+              "name": "value",
+              "valueBoolean": false
+            }
+          ]
+        },
+        {
+          "name": "property",
+          "part": [
+            {
+              "name": "code",
+              "valueCode": "module"
+            },
+            {
+              "name": "description",
+              "valueString": "SNOMED CT core"
+            },
+            {
+              "name": "value",
+              "valueCode": "900000000000207008"
+            }
+          ]
+        },
+        {
+          "name": "property",
+          "part": [
+            {
+              "name": "code",
+              "valueCode": "parent"
+            },
+            {
+              "name": "description",
+              "valueString": "SNOMED CT Concept"
+            },
+            {
+              "name": "value",
+              "valueCode": "138875005"
+            }
+          ]
+        },
+        {
+          "name": "property",
+          "part": [
+            {
+              "name": "code",
+              "valueCode": "child"
+            },
+            {
+              "name": "description",
+              "valueString": "Bleeding"
+            },
+            {
+              "name": "value",
+              "valueCode": "131148009"
+            }
+          ]
+        },
+        {
+          "name": "property",
+          "part": [
+            {
+              "name": "code",
+              "valueCode": "child"
+            },
+            {
+              "name": "description",
+              "valueString": "Alive"
+            },
+            {
+              "name": "value",
+              "valueCode": "438949009"
+            }
+          ]
+        },
+        {
+          "name": "system",
+          "valueUri": "http://snomed.info/sct"
+        },
+        {
+          "name": "version",
+          "valueString": "http://snomed.info/sct/900000000000207008/version/20251219"
+        }
+      ]
+    },
+    "unknown_lookup": {
+      "resourceType": "OperationOutcome",
+      "issue": [
+        {
+          "severity": "error",
+          "code": "not-found",
+          "diagnostics": "Code '999999999999' not found for system 'http://snomed.info/sct'."
+        }
+      ]
+    }
+  },
+  "code_system": {
+    "resourceType": "CodeSystem",
+    "id": "sct_900000000000207008_20251219",
+    "language": "en",
+    "url": "http://snomed.info/sct",
+    "version": "http://snomed.info/sct/900000000000207008/version/20251219",
+    "name": "SNOMED_CT",
+    "title": "SNOMED CT release 2025-12-19",
+    "status": "active",
+    "date": "2025-12-19T00:00:00+00:00",
+    "publisher": "SNOMED International",
+    "hierarchyMeaning": "is-a",
+    "compositional": true,
+    "content": "complete"
+  },
+  "known_lookup_parameters": {
+    "code": "404684003",
+    "designation": [
+      {
+        "language": "en",
+        "use": {
+          "system": "http://snomed.info/sct",
+          "code": "900000000000003001",
+          "display": "Fully specified name"
+        },
+        "value": "Clinical finding (finding)"
+      },
+      {
+        "language": "en",
+        "use": {
+          "system": "http://snomed.info/sct",
+          "code": "900000000000013009",
+          "display": "Synonym"
+        },
+        "value": "Clinical finding"
+      }
+    ],
+    "display": "Clinical finding",
+    "name": "http://snomed.info/sct|http://snomed.info/sct/900000000000207008/version/20251219",
+    "system": "http://snomed.info/sct",
+    "version": "http://snomed.info/sct/900000000000207008/version/20251219"
+  },
+  "unknown_lookup_issue": {
+    "severity": "error",
+    "code": "not-found",
+    "diagnostics": "Code '999999999999' not found for system 'http://snomed.info/sct'."
+  },
+  "passed": true,
+  "finished_at": "2026-12-21T16:50:52.711783+00:00",
+  "findings": []
+}

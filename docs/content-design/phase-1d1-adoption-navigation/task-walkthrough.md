@@ -51,10 +51,11 @@ counted as task interactions.
 All **10/10** task-oriented queries returned `adoption.html` among the actual
 Pagefind page results (not necessarily first), so the expected content remains
 available through search as well. Queries and result paths are recorded in
-`task-walkthrough.json`. The existing 12-query search evaluation is unchanged
-before and after (10/12 expected destinations in the top eight; the same two
-known misses), and the 30-page Pagefind index still exists. The search route
-was not used to complete any task.
+`task-walkthrough.json`. The 12-query search evaluation keeps 11/12 expected
+destinations in the top eight before and after (the same miss, “Avoid vendor
+lock-in”); for “Clinical data portability”, Adoption moves from position 5 to
+7 while remaining in the top eight. The 30-page Pagefind index still exists.
+The search route was not used to complete any task.
 
 ## Limits
 

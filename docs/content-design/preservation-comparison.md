@@ -1,8 +1,8 @@
 # Preservation comparison
 
-- Baseline: `occ-preservation-2026-12-21-opencr-registry`
-- Observation: `bca584886c9d88d75cf99a475f46d9aaaac2fecb7891cb71d55e1af46486cb24`
-- Baseline observation digest: `ca55ecbdd157469caec8309733d1e6cf5980301b960f57b0af250e84a286403b`
+- Baseline: `occ-preservation-2026-12-21-snowstorm-xroad`
+- Observation: `dfd87b8fd28ec628d74905cc3fdb64e697274339ddb8edc001de2a5443f7c652`
+- Baseline observation digest: `48726cdf58ab0e0ee45e0b9be4a9d1cbe0708811cfedf724bc6b3b5118edaa91`
 
 This is a change report for review, not an automatic statement that the
 change was approved. Removals, modifications and relocations need a

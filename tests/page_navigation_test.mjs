@@ -246,9 +246,18 @@ report.browser = { engine: 'Chromium', version: browser.version() };
     JSON.stringify(state.all.map(item => item.hash)));
   check('every page-contents target resolves to exactly one page element',
     await page.evaluate(items => items.every(item => document.querySelectorAll(`[id="${item}"]`).length === 1), state.all.map(item => item.hash)));
-  check('only the duplicated complete contents list is excluded from Pagefind indexing, not reused shortcut text',
+  check('new navigation chrome and repeated contents are Pagefind-ignored while the five pre-existing shortcut labels remain indexable',
     (await page.locator('nav.page-contents .page-contents-all[data-pagefind-ignore]').count()) === 1 &&
-      (await page.locator('nav.page-contents .page-contents-primary[data-pagefind-ignore], nav.page-contents .page-contents-topics[data-pagefind-ignore]').count()) === 0);
+      (await page.locator('nav.page-contents .page-contents-primary[data-pagefind-ignore], nav.page-contents .page-contents-topics[data-pagefind-ignore]').count()) === 0 &&
+      JSON.stringify(await page.locator('nav.page-contents').evaluate(nav =>
+        [...nav.querySelectorAll('a')].filter(a => !a.closest('[data-pagefind-ignore]')).map(a => a.textContent.trim())
+      )) === JSON.stringify([
+        'Find a starting point',
+        'Follow the four-step pathway',
+        'See an incremental transition',
+        'Explore the Strangler Fig approach',
+        'Explore data-first modernization',
+      ]));
   check('no load errors on the adoption page', errors.length === 0, errors.join('; '));
   await context.close();
 }

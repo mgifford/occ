@@ -1,0 +1,66 @@
+{
+  "schema_version": "1.0",
+  "kit_id": "occ-terminology-r002",
+  "status": "proposed-test",
+  "title": "SNOMED CT lookup retains system, edition/version and display; unknown code is explicit not-found",
+  "requirement_ids": [
+    "OCC-TERMINOLOGY-R002"
+  ],
+  "synthetic": true,
+  "specification": {
+    "name": "HL7 FHIR R4 terminology service",
+    "version": "4.0.1",
+    "url": "https://hl7.org/fhir/R4/terminology-service.html"
+  },
+  "server": {
+    "name": "Snowstorm FHIR Server",
+    "version": "12.0.1",
+    "image": "snomedinternational/snowstorm@sha256:9a277da697460416380fa24399c8a070304a2f0b7e1399c29d9dd54463d85fa9",
+    "elasticsearch_image": "docker.elastic.co/elasticsearch/elasticsearch@sha256:13b4a40bb095774f5fda635e45fd5677cc6a26565e42b24997b0c72b88e75984",
+    "base_url": "http://127.0.0.1:8081/fhir",
+    "source_repository": "https://github.com/IHTSDO/snowstorm",
+    "source_tag": "12.0.1",
+    "source_commit": "3bb9bc8d471a33d7ed852eed40d239ef232774d5",
+    "licence": "Apache-2.0",
+    "release_date": "2026-12-10T11:03:03+00:00",
+    "architecture": "arm64"
+  },
+  "fixture": {
+    "filename": "SnomedCT_InternationalRF2_MICROTEST_20250301T120000Z.zip",
+    "sha256": "4eff3f06f12233e82e7ed786fa1fdc34fa9c60c9fba1a358224351105e4878fe",
+    "size_bytes": 27443,
+    "source_repository": "https://github.com/IHTSDO/snowstorm/blob/12.0.1/src/test/resources/syndication/releasePackages/SnomedCT_InternationalRF2_MICROTEST_20250301T120000Z.zip",
+    "kind": "SNOMED CT International Edition microtest RF2 subset shipped in Snowstorm v12.0.1 test resources; not a full edition and not patient data",
+    "licence_note": "RF2/Readme.txt states this SNOMED CT subset is subject to the SNOMED CT Affiliate License. This local evaluation does not establish affiliate membership or license rights and does not redistribute the content."
+  },
+  "fixture_shape": {
+    "concepts_file": "RF2/Snapshot/Terminology/sct2_Concept_Snapshot_INT_20251219.txt",
+    "description_file": "RF2/Snapshot/Terminology/sct2_Description_Snapshot-en_INT_20251219.txt",
+    "module": "900000000000207008",
+    "release_date_in_fixture": "2025-12-19",
+    "note": "The zip filename says 20250301 but the files and the loaded CodeSystem report release 2025-12-19; record the server-reported edition version rather than the filename."
+  },
+  "lookup": {
+    "system": "http://snomed.info/sct",
+    "code": "404684003",
+    "expected_display": "Clinical finding",
+    "expected_fsn": "Clinical finding (finding)",
+    "unknown_code": "999999999999"
+  },
+  "import": {
+    "branch": "MAIN",
+    "type": "SNAPSHOT",
+    "create_code_system_version": true,
+    "job_id": "f0c59159-19d0-4910-9f27-580d57dbabbb",
+    "status": "COMPLETED",
+    "command": "curl -X POST http://127.0.0.1:8081/imports -H \"Content-Type: application/json\" -d '{\"branchPath\":\"MAIN\",\"createCodeSystemVersion\":true,\"type\":\"SNAPSHOT\"}' then upload the zip to the Location URI + /archive as multipart field file"
+  },
+  "limits": [
+    "Local automated API test only; no independent assessor or external reproduction.",
+    "Scope is OCC-TERMINOLOGY-R002 and one concept lookup plus one unknown code. No release-change, mapping, expansion, content validity, performance, security, access-control, clinical-safety or product-wide conformance claim.",
+    "The loaded content is Snowstorm v12.0.1 software test fixture, a microtest subset of the SNOMED CT International Edition, not the full International Edition or a national extension. Its own Readme says it remains subject to the SNOMED CT Affiliate License; do not redistribute it from OCC.",
+    "The server CodeSystem metadata states content=complete and release 2025-12-19, while the fixture filename says 20250301. This discrepancy is recorded; no inference is made about full edition coverage.",
+    "Only FHIR lookup; no $validate-code, $expand, subsumption or historical release query was tested.",
+    "No external terminology server, authentication or production deployment was tested."
+  ]
+}

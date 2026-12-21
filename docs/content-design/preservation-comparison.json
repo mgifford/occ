@@ -1,6 +1,6 @@
 {
-  "baseline_id": "occ-preservation-2026-12-21-opencr-registry",
-  "baseline_observation_sha256": "ca55ecbdd157469caec8309733d1e6cf5980301b960f57b0af250e84a286403b",
+  "baseline_id": "occ-preservation-2026-12-21-snowstorm-xroad",
+  "baseline_observation_sha256": "48726cdf58ab0e0ee45e0b9be4a9d1cbe0708811cfedf724bc6b3b5118edaa91",
   "changes": [
     {
       "category": "fragment-reference",
@@ -551,8 +551,8 @@
       "requires_review": true
     },
     {
-      "after_sha256": "f8067cbd124f144722b929dd99d5aa0e90ceb4fa4cb6930ef6971aa584c2f481",
-      "before_sha256": "699687266b6db0eee5ef25c07684383a3825b9d35ad4be3f77427561cf6f2cb3",
+      "after_sha256": "5d7554250d60f9e4613c6e54d1f166ce3a789cdd42338cf5ea724ea6c27ab7a4",
+      "before_sha256": "c55c49f24e7a736bbb80c595cb32cfb57234e7e608e95f9df1716ed56d0ab5d4",
       "category": "linked-resource",
       "change": "modified",
       "key": "pagefind/pagefind-entry.json",
@@ -799,7 +799,7 @@
   ],
   "generated_by": "tools/content_preservation.py",
   "kind": "content-preservation-comparison",
-  "observation_sha256": "bca584886c9d88d75cf99a475f46d9aaaac2fecb7891cb71d55e1af46486cb24",
+  "observation_sha256": "dfd87b8fd28ec628d74905cc3fdb64e697274339ddb8edc001de2a5443f7c652",
   "requires_review": [
     {
       "after": "On this page",
@@ -880,8 +880,8 @@
       "requires_review": true
     },
     {
-      "after_sha256": "f8067cbd124f144722b929dd99d5aa0e90ceb4fa4cb6930ef6971aa584c2f481",
-      "before_sha256": "699687266b6db0eee5ef25c07684383a3825b9d35ad4be3f77427561cf6f2cb3",
+      "after_sha256": "5d7554250d60f9e4613c6e54d1f166ce3a789cdd42338cf5ea724ea6c27ab7a4",
+      "before_sha256": "c55c49f24e7a736bbb80c595cb32cfb57234e7e608e95f9df1716ed56d0ab5d4",
       "category": "linked-resource",
       "change": "modified",
       "key": "pagefind/pagefind-entry.json",

@@ -1,0 +1,11 @@
+{
+  "status": "COMPLETED",
+  "type": "SNAPSHOT",
+  "branchPath": "MAIN",
+  "internalRelease": false,
+  "createCodeSystemVersion": true,
+  "moduleIds": [],
+  "job_id": "f0c59159-19d0-4910-9f27-580d57dbabbb",
+  "fixture_sha256": "4eff3f06f12233e82e7ed786fa1fdc34fa9c60c9fba1a358224351105e4878fe",
+  "note": "Observed immediately after archive upload; later GET of this import job returned HTTP 500 while the loaded CodeSystem remained available."
+}

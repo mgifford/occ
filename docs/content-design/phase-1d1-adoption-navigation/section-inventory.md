@@ -6,6 +6,12 @@ Date: 2026-12-21. Source: `adoption.html` generated from main
 `ca55ecbdd157469caec8309733d1e6cf5980301b960f57b0af250e84a286403b`.
 The starting comparison is empty.
 
+This is the inventory at the pilot's starting point. Main later advanced to
+`2c2c29af` (PR #189) and promoted `occ-preservation-2026-12-21-snowstorm-xroad`;
+the merged branch's refreshed review target and hashes are recorded in
+[review-state.json](review-state.json) and the
+[refreshed comparison](../preservation-comparisons/phase-1d1-adoption-navigation-snowstorm-review-2026-12-21.md).
+
 The machine-readable source of this inventory is
 [section-inventory.json](section-inventory.json). It records every heading
 (level, text, explicit ID when present, owning section), every main-content

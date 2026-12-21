@@ -143,12 +143,12 @@
           "href": "who-dpi-h.html"
         },
         {
-          "title": "Software is separate from the capability",
-          "href": "software.html"
-        },
-        {
           "title": "Clinical information before software",
           "href": "architecture.html"
+        },
+        {
+          "title": "Software is separate from the capability",
+          "href": "software.html"
         },
         {
           "title": "Modernize one useful service at a time.",
@@ -878,24 +878,24 @@
       "knowledge_result_count": 20,
       "page_results": [
         {
+          "title": "Requirements with stable identifiers",
+          "href": "requirements.html"
+        },
+        {
           "title": "Where investment could make a difference",
           "href": "gaps.html"
         },
         {
-          "title": "Modernize one useful service at a time.",
-          "href": "adoption.html"
+          "title": "Choose capabilities, not products",
+          "href": "building-blocks.html"
         },
         {
           "title": "Clinical information before software",
           "href": "architecture.html"
         },
         {
-          "title": "Requirements with stable identifiers",
-          "href": "requirements.html"
-        },
-        {
-          "title": "Choose capabilities, not products",
-          "href": "building-blocks.html"
+          "title": "Modernize one useful service at a time.",
+          "href": "adoption.html"
         },
         {
           "title": "Research programme",
@@ -1127,13 +1127,21 @@
         "index.html",
         "community.html"
       ],
-      "status": "7 results for “Indigenous data sovereignty”: 1 page result and 6 knowledge records.",
-      "page_result_count": 1,
+      "status": "9 results for “Indigenous data sovereignty”: 3 page results and 6 knowledge records.",
+      "page_result_count": 3,
       "knowledge_result_count": 6,
       "page_results": [
         {
+          "title": "Better connected care. More choice for everyone.",
+          "href": "index.html"
+        },
+        {
           "title": "Interoperability is a claim. Evidence makes it credible.",
           "href": "assurance.html"
+        },
+        {
+          "title": "Modernize one useful service at a time.",
+          "href": "adoption.html"
         }
       ],
       "knowledge_results": [
@@ -1162,7 +1170,7 @@
           "href": "architecture.html"
         }
       ],
-      "expected_destination_in_top_eight": false
+      "expected_destination_in_top_eight": true
     },
     {
       "query": "Avoid vendor lock-in",
@@ -1269,6 +1277,6 @@
       "expected_destination_in_top_eight": false
     }
   ],
-  "expected_destination_in_top_eight": 10,
+  "expected_destination_in_top_eight": 11,
   "errors": []
 }

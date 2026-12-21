@@ -1,7 +1,7 @@
 # Independent reproduction brief: OCC assessment kits
 
 Status: open request, 2026-12-21 ([issue #178](https://github.com/mgifford/occ/issues/178)).
-No independent reproduction has been accepted. The five results
+No independent reproduction has been accepted. The seven results
 below are local automated runs by OCC and are not independent verification.
 
 OCC seeks people or organisations independent of the named software suppliers to repeat one or
@@ -18,16 +18,18 @@ a conflict. This is a request for technical evidence, not an endorsement or a pa
 | OCC-LHR-R001 | FerroEHR 5.7.0 — pass (11 checks) | [FerroEHR run](../../demo/lhr-assessment/evidence/ferroehr-run.json) |
 | OCC-EXCHANGE-R001 | HAPI FHIR 9.0.0 — pass (14 checks) | [HAPI FHIR exchange run](../../demo/exchange-assessment/evidence/hapi-run.json) |
 | OCC-REGISTRY-R001 | OpenCR published image (source.bb06e1a9) — partial (41 of 42) | [OpenCR registry run](../../demo/registry-assessment/evidence/opencr-run.json) |
+| OCC-TERMINOLOGY-R002 | Snowstorm 12.0.1 — pass (10 checks) | [Snowstorm run](../../demo/terminology-assessment/evidence/snowstorm-run.json) |
+| OCC-GOVSTACK-INFORMATION-MEDIATOR-R001 | X-Road 7.8.1 — partial (21 of 23) | [X-Road run](../../demo/xroad-assessment/evidence/xroad-run.json) |
 
-Choose one. You do not need to repeat all five.
+Choose one. You do not need to repeat all seven.
 
 ## What to do
 
-1. Read the kit method and the original report. Use [OCC-LHR-R001](../assurance/occ-lhr-r001-test-kit.md),
-   [OCC-EXCHANGE-R001](../assurance/occ-exchange-r001-test-kit.md) or
-   [OCC-REGISTRY-R001](../assurance/occ-registry-r001-test-kit.md) and their runbooks:
-   [LHR runs](../../demo/lhr-assessment/README.md), [exchange run](../../demo/exchange-assessment/README.md) and
-   [registry run](../../demo/registry-assessment/README.md).
+1. Read the kit method and the original report. Use one of the five requirement kits and its runbook: [OCC-LHR-R001](../assurance/occ-lhr-r001-test-kit.md),
+   [OCC-EXCHANGE-R001](../assurance/occ-exchange-r001-test-kit.md),
+   [OCC-REGISTRY-R001](../assurance/occ-registry-r001-test-kit.md),
+   [OCC-TERMINOLOGY-R002](../assurance/occ-terminology-r002-test-kit.md) or
+   [OCC-GOVSTACK-INFORMATION-MEDIATOR-R001](../assurance/occ-information-mediator-r001-test-kit.md).
 2. Use the pinned software version, fixture, template and profile digests in the protocol. Start
    from a clean local deployment and loopback-only endpoints. Do not use patient data, real
    credentials or a production system.

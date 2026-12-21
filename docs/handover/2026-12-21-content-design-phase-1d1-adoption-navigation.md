@@ -5,7 +5,8 @@ request; not approved, merged or published, and no preservation baseline has
 been promoted.** PR: [#188](https://github.com/mgifford/occ/pull/188) (draft). Branch:
 `content-design/phase-1d1-adoption-navigation`. Starting main:
 `9efa24a1e65a7fe66a2f4ef30241c2369b06859a`. Candidate commit:
-`8b84ec395cfa2d5c2458fa22d09989a84b0756cb`.
+`8b84ec395cfa2d5c2458fa22d09989a84b0756cb`. Main merged for the refreshed
+review: `2c2c29af` (PR #189, Snowstorm/X-Road assessment).
 
 ## What changed
 
@@ -45,7 +46,7 @@ dependency or JavaScript was added. Phase 1D.2 and 1D.3 were not started.
 - `python3 tools/check.py`: 32 pages checked, all local targets resolve.
   Catalogue validation: 30 blocks, 12 WHO components, 82 software records,
   7 assessments. Schema validation: 229 records across 23 schemas.
-- Evidence suite: **333 tests, 332 passed, 1 expected failure,
+- Evidence suite: **344 tests, 343 passed, 1 expected failure,
   `test_no_unreviewed_content_changes`.** It fails because the new exact
   comparison intentionally awaits a maintainer decision; this is the review
   gate, not permission to bypass it.
@@ -56,16 +57,14 @@ dependency or JavaScript was added. Phase 1D.2 and 1D.3 were not started.
 - Existing `tests/navigation_test.mjs`: **689 checks, 0 failures**.
   Existing `tests/a11y.mjs`: 31 pages, 0 failures, axe-core 0 violations.
 - MCP Worker/card/parity, knowledge search/discovery/evaluation, transition
-  planner and evaluation shim all passed. The existing 12-query search
-  evaluation is byte-identical before and after: 10/12 expectations in the top
-  eight, with the same two known misses.
+  planner and evaluation shim all passed. The 12-query search evaluation keeps
+  11/12 expected destinations in the top eight before and after (same single
+  miss, “Avoid vendor lock-in”); Adoption moves 5→7 for “Clinical data
+  portability” after the navigation is added, still in the top eight. No
+  search algorithm, weighting or configuration changed.
 - Usability: five established viewports, 0 horizontal overflow before and after;
   actual positions and the visible-choice/expanded-height comparison are in
   [the usability report](../content-design/phase-1d1-adoption-navigation/usability-report.md).
-- CI on review head `67bb28ce`: `Accessibility tests` (including the new
-  page-navigation step) passes; `Deploy Worker` and AccessLint pass. The push
-  and pull-request MCP smoke tests stop only at the expected preservation gate
-  after 333 tests; later steps are skipped until a decision exists.
 - `tests/page_navigation_walkthrough.mjs`: 10/10 expert tasks reached from both
   the home page and direct arrival; 10/10 without search; all ten task queries
   returned `adoption.html` in Pagefind page results.
@@ -76,17 +75,20 @@ unperformed and are still tracked in [issue #173](https://github.com/mgifford/oc
 
 ## Preservation state
 
-- Baseline: `occ-preservation-2026-12-21-opencr-registry`
-- Baseline observation: `ca55ecbdd157469caec8309733d1e6cf5980301b960f57b0af250e84a286403b`
-- Candidate observation: `bca584886c9d88d75cf99a475f46d9aaaac2fecb7891cb71d55e1af46486cb24`
-- Candidate comparison: `c56e5b944ce8eb48efe09e47059ee4ccdbe0935fc910099c4a4d8039c4862a5c`
+- Current baseline after merging main: `occ-preservation-2026-12-21-snowstorm-xroad`
+- Baseline observation: `48726cdf58ab0e0ee45e0b9be4a9d1cbe0708811cfedf724bc6b3b5118edaa91`
+- Candidate observation: `dfd87b8fd28ec628d74905cc3fdb64e697274339ddb8edc001de2a5443f7c652`
+- Candidate comparison: `4d2c77694c63e296c2fed4d5ec177512cc28635fd11c9d7ac057615848b167a9`
 - **79 added, 7 modified, 0 removed, 0 relocated; 7 require review**
 
 No decision is recorded. The 7 review items are five link-label blocks whose
 semantic kind changed from `text` to `li` (same words, order and hrefs), the
 scoped stylesheet, and the rebuilt Pagefind entry. No anchor, record ID, source
-link or substantive paragraph was removed or relocated. The exact snapshot is
-[`phase-1d1-adoption-navigation-2026-12-21.json`](../content-design/preservation-comparisons/phase-1d1-adoption-navigation-2026-12-21.json).
+link or substantive paragraph was removed or relocated. The exact refreshed
+snapshot is
+[`phase-1d1-adoption-navigation-snowstorm-review-2026-12-21.json`](../content-design/preservation-comparisons/phase-1d1-adoption-navigation-snowstorm-review-2026-12-21.json).
+The earlier OpenCR-baseline snapshot is retained but superseded, not an
+approval candidate.
 
 ## Outstanding
 

@@ -5,11 +5,12 @@ Nothing below is authorised by being listed. Phase 1A and 1B were implemented
 and published through PR #168; their preservation close-out and baseline
 promotion are approved. Main's 2026-12-21 assessment-programme, CaboLabs LHR
 results, HAPI FHIR exchange and FerroEHR LHR reviews promoted their respective
-baselines. The OpenCR registry review then promoted
-`occ-preservation-2026-12-21-opencr-registry`, the current active baseline.
-Phase 1C navigation was merged as `b8e2b4c5` in PR #171. The separate Phase
-1D.1 Adoption page-navigation pilot is implemented for review; it is not
-approved, merged or published.
+baselines. The OpenCR registry review and then the Snowstorm/X-Road review
+promoted their respective baselines; the current active baseline is
+`occ-preservation-2026-12-21-snowstorm-xroad` (main `2c2c29af`). Phase 1C
+navigation was merged as `b8e2b4c5` in PR #171. The separate Phase 1D.1
+Adoption page-navigation pilot is implemented for review after merging that
+main; it is not approved, merged or published.
 
 ## Phase status
 
@@ -36,8 +37,10 @@ sequence. P4 is now complete as Phase 1C: the navigation was merged as
 Phase 1D.1 is a separate, bounded pilot for in-page navigation on Adoption:
 task-oriented shortcuts, a complete native-disclosure contents list and three
 contextual guidance asides. It is implemented for maintainer review in a draft
-pull request; the current observation/comparison still needs a digest-bound
-decision. Phase 1D.2 and Phase 1D.3 are not started or authorised.
+pull request; it merged main `2c2c29af` and refreshed its comparison against
+the active Snowstorm/X-Road baseline. That observation/comparison still needs
+a digest-bound decision. Phase 1D.2 and Phase 1D.3 are not started or
+authorised.
 
 ## Priority order
 

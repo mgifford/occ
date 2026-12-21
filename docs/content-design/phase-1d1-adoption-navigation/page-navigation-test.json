@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0",
-  "generated": "2026-12-21T17:03:45.555Z",
+  "generated": "2026-12-21T18:23:26.704Z",
   "purpose": "Automated Phase 1D.1 page-navigation contract, keyboard, state, responsive and axe-core checks. Not user research or a WCAG conformance claim.",
   "base": "http://127.0.0.1:52685",
   "checks": [
@@ -60,7 +60,7 @@
       "detail": ""
     },
     {
-      "name": "only the duplicated complete contents list is excluded from Pagefind indexing, not reused shortcut text",
+      "name": "new navigation chrome and repeated contents are Pagefind-ignored while the five pre-existing shortcut labels remain indexable",
       "ok": true,
       "detail": ""
     },

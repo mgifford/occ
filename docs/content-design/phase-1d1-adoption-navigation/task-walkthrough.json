@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0",
-  "generated": "2026-12-21T17:11:30.662Z",
+  "generated": "2026-12-21T18:26:06.612Z",
   "purpose": "Expert desktop browser walkthroughs for Phase 1D.1. Not representative-user research or a comprehension study.",
   "browser": {
     "engine": "Chromium",
@@ -40,8 +40,8 @@
         "adoption_in_results": true,
         "page_results": [
           "sandbox.html",
-          "assurance.html",
           "software.html",
+          "assurance.html",
           "index.html",
           "adoption.html",
           "gaps.html",
@@ -423,8 +423,8 @@
         "adoption_in_results": true,
         "page_results": [
           "sandbox.html",
-          "adoption.html",
           "assurance.html",
+          "adoption.html",
           "architecture.html",
           "who-dpi-h.html",
           "building-blocks.html",

@@ -94,18 +94,25 @@ ordered list while preserving the same visible text.
 ## Pagefind
 
 The global search implementation, `data-pagefind-body` boundary, URLs and
-Pagefind 1.4.0 build command were not changed. The new complete list repeats
-the section headings (and would duplicate 25 labels in search results), so
-`ul.page-contents-all` and its “All sections” label carry
-`data-pagefind-ignore`.
+Pagefind 1.4.0 build command were not changed. New-only navigation copy and
+the repeated lists carry `data-pagefind-ignore`: the “On this page” title, the
+disclosure summary, the three new task labels, the “All sections” label and
+the complete 25-entry list. The complete list would duplicate all 25 headings
+in the search index.
 
-The primary and topic shortcuts are *not* ignored: three of the five original
-shortcut labels were already indexed introductory link text, and the brief
-explicitly says not to unintentionally change indexing of existing
-introductory links. Keeping them in the index preserves that signal, while the
-large duplicate list is excluded. The Pagefind source manifest changes for
-`adoption.html` only; its 30-page count, 12-query evaluation and all source
-destinations remain unchanged.
+The five pre-existing shortcut labels are *not* ignored. Three of them were
+already indexed introductory link text, and the brief explicitly says not to
+unintentionally change indexing of existing introductory links. Keeping those
+five labels in the index preserves that signal while the new copy and the
+large duplicate list are excluded.
+
+The Pagefind source manifest changes for `adoption.html` only and its page
+count remains 30. The 12-query evaluation keeps 11/12 expected destinations in
+the top eight, with the same single miss (“Avoid vendor lock-in”). One
+ordering change is recorded after the navigation is added: for “Clinical data
+portability”, Adoption moves from position 5 to 7 and remains in the top
+eight. No search algorithm, weighting, query or configuration was changed;
+this is an index-content effect disclosed for review.
 
 ## Deliberate non-changes
 

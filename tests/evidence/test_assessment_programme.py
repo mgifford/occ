@@ -59,11 +59,11 @@ class AssessmentProgrammeTests(unittest.TestCase):
         self.assertEqual(by_software['hapi-fhir']['result'], 'pass')
         self.assertEqual(by_software['ferroehr']['result'], 'pass')
         self.assertEqual(by_software['opencr']['result'], 'partial')
-        for software_id in ('snowstorm', 'x-road'):
-            self.assertEqual(by_software[software_id]['result'], 'not-tested')
-            self.assertEqual(by_software[software_id]['assessment_type'], 'proposed-test')
+        self.assertEqual(by_software['snowstorm']['result'], 'pass')
+        self.assertEqual(by_software['x-road']['result'], 'partial')
         for a in (by_software['ehrbase'], by_software['cabolabs-ehrserver'],
-                  by_software['hapi-fhir'], by_software['ferroehr'], by_software['opencr']):
+                  by_software['hapi-fhir'], by_software['ferroehr'], by_software['opencr'],
+                  by_software['snowstorm'], by_software['x-road']):
             self.assertEqual(a['assessment_type'], 'api-test')
             self.assertEqual(a['evidence_type'], 'automated-test')
             self.assertEqual(a['assessor_independence'], 'none')
@@ -99,6 +99,16 @@ class AssessmentProgrammeTests(unittest.TestCase):
         self.assertEqual(registry['kit_id'], 'occ-registry-r001')
         self.assertEqual(registry['requirement_ids'], ['OCC-REGISTRY-R001'])
 
+    def test_terminology_result_uses_the_terminology_kit_and_requirement(self):
+        term = next(a for a in self.assessments if a['software_id'] == 'snowstorm')
+        self.assertEqual(term['kit_id'], 'occ-terminology-r002')
+        self.assertEqual(term['requirement_ids'], ['OCC-TERMINOLOGY-R002'])
+
+    def test_mediator_result_uses_the_mediator_kit_and_requirement(self):
+        mediator = next(a for a in self.assessments if a['software_id'] == 'x-road')
+        self.assertEqual(mediator['kit_id'], 'occ-information-mediator-r001')
+        self.assertEqual(mediator['requirement_ids'], ['OCC-GOVSTACK-INFORMATION-MEDIATOR-R001'])
+
     def test_exchange_result_uses_the_exchange_kit_and_requirement(self):
         exchange = next(a for a in self.assessments if a['software_id'] == 'hapi-fhir')
         self.assertEqual(exchange['kit_id'], 'occ-exchange-r001')
@@ -120,7 +130,7 @@ class AssessmentProgrammeTests(unittest.TestCase):
         self.assertEqual(cabolabs['status'], 'completed-with-findings')
         self.assertEqual([c['id'] for c in cabolabs['checks'] if c['result'] == 'fail'],
                          ['corrected_version_retrievable'])
-        self.assertIn('five local automated API-test results',
+        self.assertIn('Seven assessment records, all local automated API-test results',
                       load('data/assessments.json')['note'])
 
 

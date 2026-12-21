@@ -149,6 +149,26 @@ class PhaseOneD1AdoptionNavigationTests(unittest.TestCase):
         self.assertNotIn("aria-expanded", summary.attrs)
         self.assertNotIn("role", self.details.attrs)
 
+    def test_pagefind_keeps_the_five_pre_existing_shortcut_labels_indexable(self):
+        def unignored_anchors(node, ignored=False):
+            ignored = ignored or "data-pagefind-ignore" in node.attrs
+            found = []
+            if node.tag == "a" and not ignored:
+                found.append(text(node))
+            for child in node.children:
+                if isinstance(child, Element):
+                    found.extend(unignored_anchors(child, ignored))
+            return found
+
+        self.assertEqual(unignored_anchors(self.nav), [
+            "Find a starting point",
+            "Follow the four-step pathway",
+            "See an incremental transition",
+            "Explore the Strangler Fig approach",
+            "Explore data-first modernization",
+        ])
+        self.assertIn("data-pagefind-ignore", self.all_list.attrs)
+
     def test_contextual_guidance_uses_existing_valid_destinations(self):
         asides = by_class(self.doc, "aside", "related-guidance")
         self.assertEqual(len(asides), 3)
@@ -206,8 +226,13 @@ class PhaseOneD1AdoptionNavigationTests(unittest.TestCase):
         })
         self.assertFalse(review["review_decision_recorded"])
         self.assertFalse(review["baseline_promoted"])
-        self.assertEqual(review["baseline_id"], "occ-preservation-2026-12-21-opencr-registry")
+        self.assertEqual(review["baseline_id"], "occ-preservation-2026-12-21-snowstorm-xroad")
         self.assertEqual(review["starting_main_commit"], "9efa24a1e65a7fe66a2f4ef30241c2369b06859a")
+        self.assertEqual(review["merged_main_commit"], "2c2c29af")
+        self.assertEqual(
+            review["baseline_observation_sha256"],
+            "48726cdf58ab0e0ee45e0b9be4a9d1cbe0708811cfedf724bc6b3b5118edaa91",
+        )
 
 
 if __name__ == "__main__":

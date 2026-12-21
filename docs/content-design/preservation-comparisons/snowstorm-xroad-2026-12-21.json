@@ -1,0 +1,2827 @@
+{
+  "baseline_id": "occ-preservation-2026-12-21-opencr-registry",
+  "baseline_observation_sha256": "ca55ecbdd157469caec8309733d1e6cf5980301b960f57b0af250e84a286403b",
+  "changes": [
+    {
+      "category": "linked-json",
+      "change": "added",
+      "key": "json-link:demo/terminology-assessment/evidence/snowstorm-import-status.json",
+      "requires_review": false
+    },
+    {
+      "category": "linked-json",
+      "change": "added",
+      "key": "json-link:demo/terminology-assessment/evidence/snowstorm-run.json",
+      "requires_review": false
+    },
+    {
+      "category": "linked-json",
+      "change": "added",
+      "key": "json-link:demo/terminology-assessment/protocol.json",
+      "requires_review": false
+    },
+    {
+      "category": "linked-json",
+      "change": "added",
+      "key": "json-link:demo/xroad-assessment/evidence/xroad-run.json",
+      "requires_review": false
+    },
+    {
+      "category": "linked-json",
+      "change": "added",
+      "key": "json-link:demo/xroad-assessment/fixtures/clinically-invalid-observation.json",
+      "requires_review": false
+    },
+    {
+      "category": "linked-json",
+      "change": "added",
+      "key": "json-link:demo/xroad-assessment/fixtures/synthetic-observation.json",
+      "requires_review": false
+    },
+    {
+      "category": "linked-json",
+      "change": "added",
+      "key": "json-link:demo/xroad-assessment/protocol.json",
+      "requires_review": false
+    },
+    {
+      "category": "fragment-reference",
+      "change": "added",
+      "key": "reference:assurance.html -> glossary.html#json",
+      "requires_review": false
+    },
+    {
+      "category": "fragment-reference",
+      "change": "added",
+      "key": "reference:assurance.html -> glossary.html#rest",
+      "requires_review": false
+    },
+    {
+      "before": null,
+      "before_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "before_words": null,
+      "category": "structured-field",
+      "change": "removed",
+      "key": "assessment:starter-snowstorm-terminology:artifacts",
+      "record": "assessment:starter-snowstorm-terminology",
+      "requires_review": true
+    },
+    {
+      "after": null,
+      "after_sha256": "e935729270f5fdd7913155b49cd06a501d6c2eb1bb20b9a2d3236efcbfea2404",
+      "after_words": 5,
+      "category": "structured-field",
+      "change": "added",
+      "key": "assessment:starter-snowstorm-terminology:artifacts[0]",
+      "record": "assessment:starter-snowstorm-terminology",
+      "requires_review": false
+    },
+    {
+      "after": null,
+      "after_sha256": "05c092be36db781c9b4684c8879e263b6a5a7e9fc88493a19604415721119ba1",
+      "after_words": 5,
+      "category": "structured-field",
+      "change": "added",
+      "key": "assessment:starter-snowstorm-terminology:artifacts[1]",
+      "record": "assessment:starter-snowstorm-terminology",
+      "requires_review": false
+    },
+    {
+      "after": null,
+      "after_sha256": "f9917cb927d146d994a87351952c483cf6d64c1a7cb25752a589e474975181b9",
+      "after_words": 4,
+      "category": "structured-field",
+      "change": "added",
+      "key": "assessment:starter-snowstorm-terminology:artifacts[2]",
+      "record": "assessment:starter-snowstorm-terminology",
+      "requires_review": false
+    },
+    {
+      "after": null,
+      "after_sha256": "2b922a493f08c539fb51aefa8b6500b6226777d2cec8a1860810ca4dcf7bb14b",
+      "after_words": 4,
+      "category": "structured-field",
+      "change": "added",
+      "key": "assessment:starter-snowstorm-terminology:artifacts[3]",
+      "record": "assessment:starter-snowstorm-terminology",
+      "requires_review": false
+    },
+    {
+      "after": null,
+      "after_sha256": "b2f678289f3d391066521a76e559307d63cbd056af6d769c86c57613a82d59be",
+      "after_words": 1,
+      "category": "structured-field",
+      "change": "added",
+      "key": "assessment:starter-snowstorm-terminology:kit_id",
+      "record": "assessment:starter-snowstorm-terminology",
+      "requires_review": false
+    },
+    {
+      "after": null,
+      "after_sha256": "9430fce75f61a5add6ac9bd57ec0156f7c2457a6a8be4d70ebe3db6c202e68e8",
+      "after_words": 43,
+      "category": "structured-field",
+      "change": "added",
+      "key": "assessment:starter-snowstorm-terminology:limitations[2]",
+      "record": "assessment:starter-snowstorm-terminology",
+      "requires_review": false
+    },
+    {
+      "after": null,
+      "after_sha256": "8ccc2d569352952b0db308003b514dea4f68488d3febf717bbaf0b472fff2c06",
+      "after_words": 27,
+      "category": "structured-field",
+      "change": "added",
+      "key": "assessment:starter-snowstorm-terminology:limitations[3]",
+      "record": "assessment:starter-snowstorm-terminology",
+      "requires_review": false
+    },
+    {
+      "after": null,
+      "after_sha256": "9244a48f66ad709520727389e6ee6241810e496c79cc093d3d7762b5e1acd6bb",
+      "after_words": 24,
+      "category": "structured-field",
+      "change": "added",
+      "key": "assessment:starter-snowstorm-terminology:limitations[4]",
+      "record": "assessment:starter-snowstorm-terminology",
+      "requires_review": false
+    },
+    {
+      "after": null,
+      "after_sha256": "cee6bc9e5aa64c5bf259e238f0a9805e3fdef5f21e15f1b884bea3a75f8d29bd",
+      "after_words": 1,
+      "before": null,
+      "before_sha256": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b",
+      "before_words": null,
+      "category": "structured-field",
+      "change": "modified",
+      "key": "assessment:starter-snowstorm-terminology:assessment_date",
+      "record": "assessment:starter-snowstorm-terminology",
+      "requires_review": true
+    },
+    {
+      "after": null,
+      "after_sha256": "7f1fd85101d68072e207467a822f0752a5c39a9347a8cc66da8437addaa1d6a3",
+      "after_words": 1,
+      "before": null,
+      "before_sha256": "e843849e3b29b9a64b87b3cc3b9ea25fee289e21c1e113ab20b5bb233a6a8010",
+      "before_words": 1,
+      "category": "structured-field",
+      "change": "modified",
+      "key": "assessment:starter-snowstorm-terminology:assessment_type",
+      "record": "assessment:starter-snowstorm-terminology",
+      "requires_review": true
+    },
+    {
+      "after": null,
+      "after_sha256": "a219063ba5344c431f580b5544cab5e209f31225dcdf593b977ac64440403447",
+      "after_words": 7,
+      "before": null,
+      "before_sha256": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b",
+      "before_words": null,
+      "category": "structured-field",
+      "change": "modified",
+      "key": "assessment:starter-snowstorm-terminology:assessor",
+      "record": "assessment:starter-snowstorm-terminology",
+      "requires_review": true
+    },
+    {
+      "after": null,
+      "after_sha256": "140bedbf9c3f6d56a9846d2ba7088798683f4da0c248231336e6a05679e4fdfe",
+      "after_words": 1,
+      "before": null,
+      "before_sha256": "b23a6a8439c0dde5515893e7c90c1e3233b8616e634470f20dc4928bcf3609bc",
+      "before_words": 1,
+      "category": "structured-field",
+      "change": "modified",
+      "key": "assessment:starter-snowstorm-terminology:assessor_independence",
+      "record": "assessment:starter-snowstorm-terminology",
+      "requires_review": true
+    },
+    {
+      "after": null,
+      "after_sha256": "e4b6c7ae8e89eed28454af3f74349c733309f6647f6db811290a243a1178d5ba",
+      "after_words": 1,
+      "before": null,
+      "before_sha256": "b23a6a8439c0dde5515893e7c90c1e3233b8616e634470f20dc4928bcf3609bc",
+      "before_words": 1,
+      "category": "structured-field",
+      "change": "modified",
+      "key": "assessment:starter-snowstorm-terminology:evidence_type",
+      "record": "assessment:starter-snowstorm-terminology",
+      "requires_review": true
+    },
+    {
+      "after": null,
+      "after_sha256": "e17087dba52ea164062111704abf90b946829dbcd1520b5d9ab5934db0c2344c",
+      "after_words": 11,
+      "before": null,
+      "before_sha256": "d8a8c7f4e847451f8e0574002106649a9de278eed81bd136195082f990b81ad0",
+      "before_words": 11,
+      "category": "structured-field",
+      "change": "modified",
+      "key": "assessment:starter-snowstorm-terminology:limitations[0]",
+      "record": "assessment:starter-snowstorm-terminology",
+      "requires_review": true
+    },
+    {
+      "after": null,
+      "after_sha256": "e727528ae6ce941f4c3baf2ce934498f1e8b3524a7d551f67132ade2b07de6e9",
+      "after_words": 26,
+      "before": null,
+      "before_sha256": "019a972200d07657a68fd0263d14998f6a11987b1501f71558d8b4f83743e6d6",
+      "before_words": 12,
+      "category": "structured-field",
+      "change": "modified",
+      "key": "assessment:starter-snowstorm-terminology:limitations[1]",
+      "record": "assessment:starter-snowstorm-terminology",
+      "requires_review": true
+    },
+    {
+      "after": null,
+      "after_sha256": "d74ff0ee8da3b9806b18c877dbf29bbde50b5bd8e4dad7a3a725000feb82e8f1",
+      "after_words": 1,
+      "before": null,
+      "before_sha256": "1077ebc6966f4fbbff617db3a77215db2a896dfdb0a75a22704802c7caa0786c",
+      "before_words": 1,
+      "category": "structured-field",
+      "change": "modified",
+      "key": "assessment:starter-snowstorm-terminology:result",
+      "record": "assessment:starter-snowstorm-terminology",
+      "requires_review": true
+    },
+    {
+      "after": null,
+      "after_sha256": "c7286aef6c55ea78cadf56125fd9f99379d975735988a4af689333d990403e86",
+      "after_words": 3,
+      "before": null,
+      "before_sha256": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b",
+      "before_words": null,
+      "category": "structured-field",
+      "change": "modified",
+      "key": "assessment:starter-snowstorm-terminology:software_version",
+      "record": "assessment:starter-snowstorm-terminology",
+      "requires_review": true
+    },
+    {
+      "after": null,
+      "after_sha256": "f2fd2a5499d568743ede881da6f31e3a07fabebff7f455030c82354239b0ae4d",
+      "after_words": 23,
+      "before": null,
+      "before_sha256": "3e8b96d79db3fe6f00936dd860c62655f1c657a9c08da78c38bc35368a2ff9f3",
+      "before_words": 23,
+      "category": "structured-field",
+      "change": "modified",
+      "key": "assessment:starter-snowstorm-terminology:test_method",
+      "record": "assessment:starter-snowstorm-terminology",
+      "requires_review": true
+    },
+    {
+      "before": null,
+      "before_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "before_words": null,
+      "category": "structured-field",
+      "change": "removed",
+      "key": "assessment:starter-x-road-mediator:artifacts",
+      "record": "assessment:starter-x-road-mediator",
+      "requires_review": true
+    },
+    {
+      "after": null,
+      "after_sha256": "11a6a1b1e6b5bdfe0668df594ce6b7f780507f6dad38e37a47e20ddebb6fdd56",
+      "after_words": 5,
+      "category": "structured-field",
+      "change": "added",
+      "key": "assessment:starter-x-road-mediator:artifacts[0]",
+      "record": "assessment:starter-x-road-mediator",
+      "requires_review": false
+    },
+    {
+      "after": null,
+      "after_sha256": "ecf500d751b66edd844c4ab6a5e16526c5a554b33bf718fb2d7c8d7917538ffa",
+      "after_words": 4,
+      "category": "structured-field",
+      "change": "added",
+      "key": "assessment:starter-x-road-mediator:artifacts[1]",
+      "record": "assessment:starter-x-road-mediator",
+      "requires_review": false
+    },
+    {
+      "after": null,
+      "after_sha256": "03360b83c200a59afca8172183202944b9ed45c6317e88953daefa6e0d9243ee",
+      "after_words": 5,
+      "category": "structured-field",
+      "change": "added",
+      "key": "assessment:starter-x-road-mediator:artifacts[2]",
+      "record": "assessment:starter-x-road-mediator",
+      "requires_review": false
+    },
+    {
+      "after": null,
+      "after_sha256": "41c41307925f4adeb0ba42a90104d761c6408fd740282bdce5a14a302e55cab2",
+      "after_words": 5,
+      "category": "structured-field",
+      "change": "added",
+      "key": "assessment:starter-x-road-mediator:artifacts[3]",
+      "record": "assessment:starter-x-road-mediator",
+      "requires_review": false
+    },
+    {
+      "after": null,
+      "after_sha256": "6157f130f360d2cb74b822a59dbd2aa9bd5172297e7e89b2f99ba3dc03c72224",
+      "after_words": 4,
+      "category": "structured-field",
+      "change": "added",
+      "key": "assessment:starter-x-road-mediator:artifacts[4]",
+      "record": "assessment:starter-x-road-mediator",
+      "requires_review": false
+    },
+    {
+      "after": null,
+      "after_sha256": "8f30908f33a58d7660a64a96538d5f9675e493fed25ab88fe79d928699912925",
+      "after_words": 1,
+      "category": "structured-field",
+      "change": "added",
+      "key": "assessment:starter-x-road-mediator:kit_id",
+      "record": "assessment:starter-x-road-mediator",
+      "requires_review": false
+    },
+    {
+      "after": null,
+      "after_sha256": "c62abe872770cce0735e5d7d94b0713117fa6a11bcdc7364c890688a202f77c9",
+      "after_words": 35,
+      "category": "structured-field",
+      "change": "added",
+      "key": "assessment:starter-x-road-mediator:limitations[2]",
+      "record": "assessment:starter-x-road-mediator",
+      "requires_review": false
+    },
+    {
+      "after": null,
+      "after_sha256": "0bed99cb08660da3145947c36eac5ccb7a8c80611907f963f2a2df35a0a7a215",
+      "after_words": 35,
+      "category": "structured-field",
+      "change": "added",
+      "key": "assessment:starter-x-road-mediator:limitations[3]",
+      "record": "assessment:starter-x-road-mediator",
+      "requires_review": false
+    },
+    {
+      "after": null,
+      "after_sha256": "9689ba992ff90274e9a56a7858034f8b0f32ea5836b160f0aecddf4cd59efc5e",
+      "after_words": 22,
+      "category": "structured-field",
+      "change": "added",
+      "key": "assessment:starter-x-road-mediator:limitations[4]",
+      "record": "assessment:starter-x-road-mediator",
+      "requires_review": false
+    },
+    {
+      "after": null,
+      "after_sha256": "9ef35f279e97965df9d4283f6de1f6be46b4dd9cc3c03dc4027cb1ce9b6506a8",
+      "after_words": 41,
+      "category": "structured-field",
+      "change": "added",
+      "key": "assessment:starter-x-road-mediator:limitations[5]",
+      "record": "assessment:starter-x-road-mediator",
+      "requires_review": false
+    },
+    {
+      "after": null,
+      "after_sha256": "81aa55b4c1e6564268fa9e27128c63c07cbee1ce0a67bc65744205066c03c7a1",
+      "after_words": 37,
+      "category": "structured-field",
+      "change": "added",
+      "key": "assessment:starter-x-road-mediator:limitations[6]",
+      "record": "assessment:starter-x-road-mediator",
+      "requires_review": false
+    },
+    {
+      "after": null,
+      "after_sha256": "cee6bc9e5aa64c5bf259e238f0a9805e3fdef5f21e15f1b884bea3a75f8d29bd",
+      "after_words": 1,
+      "before": null,
+      "before_sha256": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b",
+      "before_words": null,
+      "category": "structured-field",
+      "change": "modified",
+      "key": "assessment:starter-x-road-mediator:assessment_date",
+      "record": "assessment:starter-x-road-mediator",
+      "requires_review": true
+    },
+    {
+      "after": null,
+      "after_sha256": "7f1fd85101d68072e207467a822f0752a5c39a9347a8cc66da8437addaa1d6a3",
+      "after_words": 1,
+      "before": null,
+      "before_sha256": "e843849e3b29b9a64b87b3cc3b9ea25fee289e21c1e113ab20b5bb233a6a8010",
+      "before_words": 1,
+      "category": "structured-field",
+      "change": "modified",
+      "key": "assessment:starter-x-road-mediator:assessment_type",
+      "record": "assessment:starter-x-road-mediator",
+      "requires_review": true
+    },
+    {
+      "after": null,
+      "after_sha256": "5d5987a2535b00ae6d1f3dbc956b91e2090a969c25555844a851ad33acd123e3",
+      "after_words": 7,
+      "before": null,
+      "before_sha256": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b",
+      "before_words": null,
+      "category": "structured-field",
+      "change": "modified",
+      "key": "assessment:starter-x-road-mediator:assessor",
+      "record": "assessment:starter-x-road-mediator",
+      "requires_review": true
+    },
+    {
+      "after": null,
+      "after_sha256": "140bedbf9c3f6d56a9846d2ba7088798683f4da0c248231336e6a05679e4fdfe",
+      "after_words": 1,
+      "before": null,
+      "before_sha256": "b23a6a8439c0dde5515893e7c90c1e3233b8616e634470f20dc4928bcf3609bc",
+      "before_words": 1,
+      "category": "structured-field",
+      "change": "modified",
+      "key": "assessment:starter-x-road-mediator:assessor_independence",
+      "record": "assessment:starter-x-road-mediator",
+      "requires_review": true
+    },
+    {
+      "after": null,
+      "after_sha256": "e4b6c7ae8e89eed28454af3f74349c733309f6647f6db811290a243a1178d5ba",
+      "after_words": 1,
+      "before": null,
+      "before_sha256": "b23a6a8439c0dde5515893e7c90c1e3233b8616e634470f20dc4928bcf3609bc",
+      "before_words": 1,
+      "category": "structured-field",
+      "change": "modified",
+      "key": "assessment:starter-x-road-mediator:evidence_type",
+      "record": "assessment:starter-x-road-mediator",
+      "requires_review": true
+    },
+    {
+      "after": null,
+      "after_sha256": "e17087dba52ea164062111704abf90b946829dbcd1520b5d9ab5934db0c2344c",
+      "after_words": 11,
+      "before": null,
+      "before_sha256": "9266bb03458bf250bacc3bf7d94039244a41a2d6cc613e4c932872a5a4105ba5",
+      "before_words": 12,
+      "category": "structured-field",
+      "change": "modified",
+      "key": "assessment:starter-x-road-mediator:limitations[0]",
+      "record": "assessment:starter-x-road-mediator",
+      "requires_review": true
+    },
+    {
+      "after": null,
+      "after_sha256": "685a4273c28c4748b7342894949a71a519e3ce61d9ff0742171dc9827d4f3e92",
+      "after_words": 22,
+      "before": null,
+      "before_sha256": "019a972200d07657a68fd0263d14998f6a11987b1501f71558d8b4f83743e6d6",
+      "before_words": 12,
+      "category": "structured-field",
+      "change": "modified",
+      "key": "assessment:starter-x-road-mediator:limitations[1]",
+      "record": "assessment:starter-x-road-mediator",
+      "requires_review": true
+    },
+    {
+      "after": null,
+      "after_sha256": "9834a14ab9bcaa0f6a8da71073617eac8f004e596a3fa11d807b84631b825d9d",
+      "after_words": 1,
+      "before": null,
+      "before_sha256": "1077ebc6966f4fbbff617db3a77215db2a896dfdb0a75a22704802c7caa0786c",
+      "before_words": 1,
+      "category": "structured-field",
+      "change": "modified",
+      "key": "assessment:starter-x-road-mediator:result",
+      "record": "assessment:starter-x-road-mediator",
+      "requires_review": true
+    },
+    {
+      "after": null,
+      "after_sha256": "42442cd8d66ccc14199b0452890fa8b15ea9cd81f1f9d0093b32f1fa3fd7360e",
+      "after_words": 5,
+      "before": null,
+      "before_sha256": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b",
+      "before_words": null,
+      "category": "structured-field",
+      "change": "modified",
+      "key": "assessment:starter-x-road-mediator:software_version",
+      "record": "assessment:starter-x-road-mediator",
+      "requires_review": true
+    },
+    {
+      "after": null,
+      "after_sha256": "10f8cb0b60c80ed7bdccc87d3657bde87fcfb7b4f6aba3bbc11ee54d3434db2d",
+      "after_words": 32,
+      "before": null,
+      "before_sha256": "5995c0467ca435036247c332b0d1504ea7661b4a8442c41cf286be838acdf530",
+      "before_words": 21,
+      "category": "structured-field",
+      "change": "modified",
+      "key": "assessment:starter-x-road-mediator:test_method",
+      "record": "assessment:starter-x-road-mediator",
+      "requires_review": true
+    },
+    {
+      "after": "The loaded RF2 zip is Snowstorm 12.0.1 test data, a microtest subset of the SNOMED CT International Edition, not the full edition. Its own Readme says it is subject to the SNOMED C",
+      "after_sha256": "9430fce75f61a5add6ac9bd57ec0156f7c2457a6a8be4d70ebe3db6c202e68e8",
+      "after_words": 43,
+      "category": "qualification",
+      "change": "added",
+      "key": "assessment:starter-snowstorm-terminology:limitations[2]",
+      "record": "assessment:starter-snowstorm-terminology",
+      "requires_review": false
+    },
+    {
+      "after": "The server CodeSystem metadata states content=complete and release 2025-12-19 while the fixture filename says 20250301. Record the observed server version and do not infer full-edi",
+      "after_sha256": "8ccc2d569352952b0db308003b514dea4f68488d3febf717bbaf0b472fff2c06",
+      "after_words": 27,
+      "category": "qualification",
+      "change": "added",
+      "key": "assessment:starter-snowstorm-terminology:limitations[3]",
+      "record": "assessment:starter-snowstorm-terminology",
+      "requires_review": false
+    },
+    {
+      "after": "The import job returned COMPLETED after upload, but later GET of that job returned HTTP 500; loaded CodeSystem metadata is the persisted proof used.",
+      "after_sha256": "9244a48f66ad709520727389e6ee6241810e496c79cc093d3d7762b5e1acd6bb",
+      "after_words": 24,
+      "category": "qualification",
+      "change": "added",
+      "key": "assessment:starter-snowstorm-terminology:limitations[4]",
+      "record": "assessment:starter-snowstorm-terminology",
+      "requires_review": false
+    },
+    {
+      "after": "2026-12-21",
+      "after_sha256": "cee6bc9e5aa64c5bf259e238f0a9805e3fdef5f21e15f1b884bea3a75f8d29bd",
+      "after_words": 1,
+      "before": "null",
+      "before_sha256": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b",
+      "before_words": null,
+      "category": "qualification",
+      "change": "modified",
+      "key": "assessment:starter-snowstorm-terminology:assessment_date",
+      "record": "assessment:starter-snowstorm-terminology",
+      "requires_review": true
+    },
+    {
+      "after": "api-test",
+      "after_sha256": "7f1fd85101d68072e207467a822f0752a5c39a9347a8cc66da8437addaa1d6a3",
+      "after_words": 1,
+      "before": "proposed-test",
+      "before_sha256": "e843849e3b29b9a64b87b3cc3b9ea25fee289e21c1e113ab20b5bb233a6a8010",
+      "before_words": 1,
+      "category": "qualification",
+      "change": "modified",
+      "key": "assessment:starter-snowstorm-terminology:assessment_type",
+      "record": "assessment:starter-snowstorm-terminology",
+      "requires_review": true
+    },
+    {
+      "after": "OCC terminology assessment kit (automated local run)",
+      "after_sha256": "a219063ba5344c431f580b5544cab5e209f31225dcdf593b977ac64440403447",
+      "after_words": 7,
+      "before": "null",
+      "before_sha256": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b",
+      "before_words": null,
+      "category": "qualification",
+      "change": "modified",
+      "key": "assessment:starter-snowstorm-terminology:assessor",
+      "record": "assessment:starter-snowstorm-terminology",
+      "requires_review": true
+    },
+    {
+      "after": "none",
+      "after_sha256": "140bedbf9c3f6d56a9846d2ba7088798683f4da0c248231336e6a05679e4fdfe",
+      "after_words": 1,
+      "before": "unknown",
+      "before_sha256": "b23a6a8439c0dde5515893e7c90c1e3233b8616e634470f20dc4928bcf3609bc",
+      "before_words": 1,
+      "category": "qualification",
+      "change": "modified",
+      "key": "assessment:starter-snowstorm-terminology:assessor_independence",
+      "record": "assessment:starter-snowstorm-terminology",
+      "requires_review": true
+    },
+    {
+      "after": "automated-test",
+      "after_sha256": "e4b6c7ae8e89eed28454af3f74349c733309f6647f6db811290a243a1178d5ba",
+      "after_words": 1,
+      "before": "unknown",
+      "before_sha256": "b23a6a8439c0dde5515893e7c90c1e3233b8616e634470f20dc4928bcf3609bc",
+      "before_words": 1,
+      "category": "qualification",
+      "change": "modified",
+      "key": "assessment:starter-snowstorm-terminology:evidence_type",
+      "record": "assessment:starter-snowstorm-terminology",
+      "requires_review": true
+    },
+    {
+      "after": "Local automated API test only; no independent assessor or external reproduction.",
+      "after_sha256": "e17087dba52ea164062111704abf90b946829dbcd1520b5d9ab5934db0c2344c",
+      "after_words": 11,
+      "before": "Requires a licensed SNOMED CT edition and an agreed synthetic fixture.",
+      "before_sha256": "d8a8c7f4e847451f8e0574002106649a9de278eed81bd136195082f990b81ad0",
+      "before_words": 11,
+      "category": "qualification",
+      "change": "modified",
+      "key": "assessment:starter-snowstorm-terminology:limitations[0]",
+      "record": "assessment:starter-snowstorm-terminology",
+      "requires_review": true
+    },
+    {
+      "after": "Scoped to one SNOMED CT microtest lookup, one exact-version lookup and one unknown code. No release-change, mapping, expansion, content-validity, performance, security, accessibili",
+      "after_sha256": "e727528ae6ce941f4c3baf2ce934498f1e8b3524a7d551f67132ade2b07de6e9",
+      "after_words": 26,
+      "before": "No OCC test has been executed and no conformance claim is made.",
+      "before_sha256": "019a972200d07657a68fd0263d14998f6a11987b1501f71558d8b4f83743e6d6",
+      "before_words": 12,
+      "category": "qualification",
+      "change": "modified",
+      "key": "assessment:starter-snowstorm-terminology:limitations[1]",
+      "record": "assessment:starter-snowstorm-terminology",
+      "requires_review": true
+    },
+    {
+      "after": "pass",
+      "after_sha256": "d74ff0ee8da3b9806b18c877dbf29bbde50b5bd8e4dad7a3a725000feb82e8f1",
+      "after_words": 1,
+      "before": "not-tested",
+      "before_sha256": "1077ebc6966f4fbbff617db3a77215db2a896dfdb0a75a22704802c7caa0786c",
+      "before_words": 1,
+      "category": "qualification",
+      "change": "modified",
+      "key": "assessment:starter-snowstorm-terminology:result",
+      "record": "assessment:starter-snowstorm-terminology",
+      "requires_review": true
+    },
+    {
+      "after": "X-Road has no purpose claim field in its REST message protocol; access is authorized by client/service/endpoint access rights. The denied ungranted endpoint has an auditable access",
+      "after_sha256": "c62abe872770cce0735e5d7d94b0713117fa6a11bcdc7364c890688a202f77c9",
+      "after_words": 35,
+      "category": "qualification",
+      "change": "added",
+      "key": "assessment:starter-x-road-mediator:limitations[2]",
+      "record": "assessment:starter-x-road-mediator",
+      "requires_review": false
+    },
+    {
+      "after": "X-Road did not validate the FHIR blood-pressure profile: the profile-invalid Observation was delivered to the mock with HTTP 200 and echoed. A receiving service could reject it, bu",
+      "after_sha256": "0bed99cb08660da3145947c36eac5ccb7a8c80611907f963f2a2df35a0a7a215",
+      "after_words": 35,
+      "category": "qualification",
+      "change": "added",
+      "key": "assessment:starter-x-road-mediator:limitations[3]",
+      "record": "assessment:starter-x-road-mediator",
+      "requires_review": false
+    },
+    {
+      "after": "The successful authorized route is WireMock mock1, which echoes JSON. It is not a clinical system and does not evaluate the payload.",
+      "after_sha256": "9689ba992ff90274e9a56a7858034f8b0f32ea5836b160f0aecddf4cd59efc5e",
+      "after_words": 22,
+      "category": "qualification",
+      "change": "added",
+      "key": "assessment:starter-x-road-mediator:limitations[4]",
+      "record": "assessment:starter-x-road-mediator",
+      "requires_review": false
+    },
+    {
+      "after": "Message-log request and response records were signed and carry client, service and request ids, and did not expose the payload body or credentials in this run. No cryptographic ver",
+      "after_sha256": "9ef35f279e97965df9d4283f6de1f6be46b4dd9cc3c03dc4027cb1ce9b6506a8",
+      "after_words": 41,
+      "category": "qualification",
+      "change": "added",
+      "key": "assessment:starter-x-road-mediator:limitations[5]",
+      "record": "assessment:starter-x-road-mediator",
+      "requires_review": false
+    },
+    {
+      "after": "The upstream Hurl 8.1 scenario needed two JSONPath capture fixes; the final endpoint access grant/enable step was completed manually because the filter captured both GET and POST e",
+      "after_sha256": "81aa55b4c1e6564268fa9e27128c63c07cbee1ce0a67bc65744205066c03c7a1",
+      "after_words": 37,
+      "category": "qualification",
+      "change": "added",
+      "key": "assessment:starter-x-road-mediator:limitations[6]",
+      "record": "assessment:starter-x-road-mediator",
+      "requires_review": false
+    },
+    {
+      "after": "2026-12-21",
+      "after_sha256": "cee6bc9e5aa64c5bf259e238f0a9805e3fdef5f21e15f1b884bea3a75f8d29bd",
+      "after_words": 1,
+      "before": "null",
+      "before_sha256": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b",
+      "before_words": null,
+      "category": "qualification",
+      "change": "modified",
+      "key": "assessment:starter-x-road-mediator:assessment_date",
+      "record": "assessment:starter-x-road-mediator",
+      "requires_review": true
+    },
+    {
+      "after": "api-test",
+      "after_sha256": "7f1fd85101d68072e207467a822f0752a5c39a9347a8cc66da8437addaa1d6a3",
+      "after_words": 1,
+      "before": "proposed-test",
+      "before_sha256": "e843849e3b29b9a64b87b3cc3b9ea25fee289e21c1e113ab20b5bb233a6a8010",
+      "before_words": 1,
+      "category": "qualification",
+      "change": "modified",
+      "key": "assessment:starter-x-road-mediator:assessment_type",
+      "record": "assessment:starter-x-road-mediator",
+      "requires_review": true
+    },
+    {
+      "after": "OCC information-mediator assessment kit (automated local run)",
+      "after_sha256": "5d5987a2535b00ae6d1f3dbc956b91e2090a969c25555844a851ad33acd123e3",
+      "after_words": 7,
+      "before": "null",
+      "before_sha256": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b",
+      "before_words": null,
+      "category": "qualification",
+      "change": "modified",
+      "key": "assessment:starter-x-road-mediator:assessor",
+      "record": "assessment:starter-x-road-mediator",
+      "requires_review": true
+    },
+    {
+      "after": "none",
+      "after_sha256": "140bedbf9c3f6d56a9846d2ba7088798683f4da0c248231336e6a05679e4fdfe",
+      "after_words": 1,
+      "before": "unknown",
+      "before_sha256": "b23a6a8439c0dde5515893e7c90c1e3233b8616e634470f20dc4928bcf3609bc",
+      "before_words": 1,
+      "category": "qualification",
+      "change": "modified",
+      "key": "assessment:starter-x-road-mediator:assessor_independence",
+      "record": "assessment:starter-x-road-mediator",
+      "requires_review": true
+    },
+    {
+      "after": "automated-test",
+      "after_sha256": "e4b6c7ae8e89eed28454af3f74349c733309f6647f6db811290a243a1178d5ba",
+      "after_words": 1,
+      "before": "unknown",
+      "before_sha256": "b23a6a8439c0dde5515893e7c90c1e3233b8616e634470f20dc4928bcf3609bc",
+      "before_words": 1,
+      "category": "qualification",
+      "change": "modified",
+      "key": "assessment:starter-x-road-mediator:evidence_type",
+      "record": "assessment:starter-x-road-mediator",
+      "requires_review": true
+    },
+    {
+      "after": "Local automated API test only; no independent assessor or external reproduction.",
+      "after_sha256": "e17087dba52ea164062111704abf90b946829dbcd1520b5d9ab5934db0c2344c",
+      "after_words": 11,
+      "before": "No mediator deployment, member organisations or synthetic clinical payload has been agreed.",
+      "before_sha256": "9266bb03458bf250bacc3bf7d94039244a41a2d6cc613e4c932872a5a4105ba5",
+      "before_words": 12,
+      "category": "qualification",
+      "change": "modified",
+      "key": "assessment:starter-x-road-mediator:limitations[0]",
+      "record": "assessment:starter-x-road-mediator",
+      "requires_review": true
+    },
+    {
+      "after": "Scope is OCC-GOVSTACK-INFORMATION-MEDIATOR-R001 on X-Road 7.8.1 local dev-stack with a mock service. Not production, security, performance, accessibility or clinical-safety review.",
+      "after_sha256": "685a4273c28c4748b7342894949a71a519e3ce61d9ff0742171dc9827d4f3e92",
+      "after_words": 22,
+      "before": "No OCC test has been executed and no conformance claim is made.",
+      "before_sha256": "019a972200d07657a68fd0263d14998f6a11987b1501f71558d8b4f83743e6d6",
+      "before_words": 12,
+      "category": "qualification",
+      "change": "modified",
+      "key": "assessment:starter-x-road-mediator:limitations[1]",
+      "record": "assessment:starter-x-road-mediator",
+      "requires_review": true
+    },
+    {
+      "after": "partial",
+      "after_sha256": "9834a14ab9bcaa0f6a8da71073617eac8f004e596a3fa11d807b84631b825d9d",
+      "after_words": 1,
+      "before": "not-tested",
+      "before_sha256": "1077ebc6966f4fbbff617db3a77215db2a896dfdb0a75a22704802c7caa0786c",
+      "before_words": 1,
+      "category": "qualification",
+      "change": "modified",
+      "key": "assessment:starter-x-road-mediator:result",
+      "record": "assessment:starter-x-road-mediator",
+      "requires_review": true
+    },
+    {
+      "after": {
+        "acceptance_criteria": [
+          "The response retains code system, edition or version and display term.",
+          "An unknown concept returns an explicit not-found response, not an invented code.",
+          "The observed result is recorded with the exact SNOMED CT edition used."
+        ],
+        "assessment_date": "2026-12-21",
+        "assessment_type": "api-test",
+        "assessor": "OCC terminology assessment kit (automated local run)",
+        "assessor_independence": "none",
+        "evidence_type": "automated-test",
+        "limitations": [
+          "Local automated API test only; no independent assessor or external reproduction.",
+          "Scoped to one SNOMED CT microtest lookup, one exact-version lookup and one unknown code. No release-change, mapping, expansion, content-validity, performance, security, accessibility or product-wide conformance claim.",
+          "The loaded RF2 zip is Snowstorm 12.0.1 test data, a microtest subset of the SNOMED CT International Edition, not the full edition. Its own Readme says it is subject to the SNOMED CT Affiliate License; do not redistribute it from OCC.",
+          "The server CodeSystem metadata states content=complete and release 2025-12-19 while the fixture filename says 20250301. Record the observed server version and do not infer full-edition coverage.",
+          "The import job returned COMPLETED after upload, but later GET of that job returned HTTP 500; loaded CodeSystem metadata is the persisted proof used."
+        ],
+        "requirement_ids": [
+          "OCC-TERMINOLOGY-R002"
+        ],
+        "result": "pass",
+        "source_report_url": null,
+        "specification": {
+          "name": "HL7 FHIR terminology service",
+          "url": "https://hl7.org/fhir/R4/terminology-service.html",
+          "version": "R4"
+        },
+        "specifier": null
+      },
+      "before": {
+        "acceptance_criteria": [
+          "The response retains code system, edition or version and display term.",
+          "An unknown concept returns an explicit not-found response, not an invented code.",
+          "The observed result is recorded with the exact SNOMED CT edition used."
+        ],
+        "assessment_date": null,
+        "assessment_type": "proposed-test",
+        "assessor": null,
+        "assessor_independence": "unknown",
+        "evidence_type": "unknown",
+        "limitations": [
+          "Requires a licensed SNOMED CT edition and an agreed synthetic fixture.",
+          "No OCC test has been executed and no conformance claim is made."
+        ],
+        "requirement_ids": [
+          "OCC-TERMINOLOGY-R002"
+        ],
+        "result": "not-tested",
+        "source_report_url": null,
+        "specification": {
+          "name": "HL7 FHIR terminology service",
+          "url": "https://hl7.org/fhir/R4/terminology-service.html",
+          "version": "R4"
+        },
+        "specifier": null
+      },
+      "category": "assessment-result",
+      "change": "modified",
+      "key": "starter-snowstorm-terminology",
+      "requires_review": true
+    },
+    {
+      "after": {
+        "acceptance_criteria": [
+          "An authorised synthetic exchange succeeds and preserves provenance.",
+          "An out-of-purpose request is rejected with an auditable reason.",
+          "No clinical payload or credential is exposed in the audit record."
+        ],
+        "assessment_date": "2026-12-21",
+        "assessment_type": "api-test",
+        "assessor": "OCC information-mediator assessment kit (automated local run)",
+        "assessor_independence": "none",
+        "evidence_type": "automated-test",
+        "limitations": [
+          "Local automated API test only; no independent assessor or external reproduction.",
+          "Scope is OCC-GOVSTACK-INFORMATION-MEDIATOR-R001 on X-Road 7.8.1 local dev-stack with a mock service. Not production, security, performance, accessibility or clinical-safety review.",
+          "X-Road has no purpose claim field in its REST message protocol; access is authorized by client/service/endpoint access rights. The denied ungranted endpoint has an auditable access_denied reason but is not purpose validation.",
+          "X-Road did not validate the FHIR blood-pressure profile: the profile-invalid Observation was delivered to the mock with HTTP 200 and echoed. A receiving service could reject it, but the mediator did not validate clinical profile.",
+          "The successful authorized route is WireMock mock1, which echoes JSON. It is not a clinical system and does not evaluate the payload.",
+          "Message-log request and response records were signed and carry client, service and request ids, and did not expose the payload body or credentials in this run. No cryptographic verification of signature/hash chain/timestamp/archival was performed; no credential was sent.",
+          "The upstream Hurl 8.1 scenario needed two JSONPath capture fixes; the final endpoint access grant/enable step was completed manually because the filter captured both GET and POST endpoints. Images are amd64 under emulation on arm64."
+        ],
+        "requirement_ids": [
+          "OCC-GOVSTACK-INFORMATION-MEDIATOR-R001"
+        ],
+        "result": "partial",
+        "source_report_url": null,
+        "specification": {
+          "name": "GovStack Information Mediator",
+          "url": "https://specs.govstack.global/information-mediator",
+          "version": null
+        },
+        "specifier": null
+      },
+      "before": {
+        "acceptance_criteria": [
+          "An authorised synthetic exchange succeeds and preserves provenance.",
+          "An out-of-purpose request is rejected with an auditable reason.",
+          "No clinical payload or credential is exposed in the audit record."
+        ],
+        "assessment_date": null,
+        "assessment_type": "proposed-test",
+        "assessor": null,
+        "assessor_independence": "unknown",
+        "evidence_type": "unknown",
+        "limitations": [
+          "No mediator deployment, member organisations or synthetic clinical payload has been agreed.",
+          "No OCC test has been executed and no conformance claim is made."
+        ],
+        "requirement_ids": [
+          "OCC-GOVSTACK-INFORMATION-MEDIATOR-R001"
+        ],
+        "result": "not-tested",
+        "source_report_url": null,
+        "specification": {
+          "name": "GovStack Information Mediator",
+          "url": "https://specs.govstack.global/information-mediator",
+          "version": null
+        },
+        "specifier": null
+      },
+      "category": "assessment-result",
+      "change": "modified",
+      "key": "starter-x-road-mediator",
+      "requires_review": true
+    },
+    {
+      "after": "Assessment status describes OCC’s work, not the quality of a project. Independent verification is still outstanding. Assessment records: 4 pass, 3 partial. Recorded pass and partia",
+      "after_sha256": "a7d91da1b696071d75679b3cc1ec2ca9a7b7b2f562638a3d7c048eea1ac8a752",
+      "after_words": 159,
+      "before": "Assessment status describes OCC’s work, not the quality of a project. Independent verification is still outstanding. Assessment records: 3 pass, 2 partial, 2 not tested. Recorded p",
+      "before_sha256": "64178f299b2a21945af5a056857dd0af2b0d2677ec9026c35b8743c96be74d1b",
+      "before_words": 132,
+      "category": "prose",
+      "change": "modified",
+      "key": "assurance.html#assessment-programme::p#2",
+      "kind": "p",
+      "requires_review": true,
+      "section": "assurance.html#assessment-programme"
+    },
+    {
+      "after": "First wave: CaboLabs EHRServer · EHRbase · FerroEHR · HAPI FHIR · OpenCR · Snowstorm · X-Road. 7 assessment records exist: 4 pass, 3 partial. The first executable methods are the O",
+      "after_sha256": "174561c677f5a7dccfbd8ee6d936d42226cd556153c4a397f51c2612ec1496ff",
+      "after_words": 155,
+      "before": "First wave: CaboLabs EHRServer · EHRbase · FerroEHR · HAPI FHIR · OpenCR · Snowstorm · X-Road. 7 assessment records exist: 3 pass, 2 partial, 2 not tested. The first executable met",
+      "before_sha256": "d9709156592cd27e99c5f8c5bab006f50235748335249aa2ba96d1a20472b60e",
+      "before_words": 122,
+      "category": "prose",
+      "change": "modified",
+      "key": "assurance.html#assessment-programme::p#4",
+      "kind": "p",
+      "requires_review": true,
+      "section": "assurance.html#assessment-programme"
+    },
+    {
+      "after": "Veredictum is an independent openEHR testing instrument. Its reports are not official openEHR certification; assess tool version, test independence, scope and results. Seven local ",
+      "after_sha256": "70ba510d615c5ba20d2864f077d2c368e0e716d690841f2744d01cefc26e5dfd",
+      "after_words": 61,
+      "before": "Veredictum is an independent openEHR testing instrument. Its reports are not official openEHR certification; assess tool version, test independence, scope and results. Five local a",
+      "before_sha256": "39291013657a8da50a84d8c1b3e50b04d018526e8ea212c8c6375bb2ec0758b9",
+      "before_words": 55,
+      "category": "prose",
+      "change": "modified",
+      "key": "assurance.html#a-requirement-should-lead-to-a-test::p#15",
+      "kind": "p",
+      "requires_review": true,
+      "section": "assurance.html#a-requirement-should-lead-to-a-test"
+    },
+    {
+      "after": "7 assessment records are shown here: 4 pass, 3 partial. The pass and partial records are local automated API tests, not independent verification. They test one requirement at the r",
+      "after_sha256": "facc67f84fc8c27a50ad1eb3c65f9c1135b5aa7776ca4406d8aec8898f84bd95",
+      "after_words": 62,
+      "before": "7 assessment records are shown here: 3 pass, 2 partial, 2 not tested. The pass and partial records are local automated API tests, not independent verification. They test one requir",
+      "before_sha256": "f4d1492f462cd4c42881f0c895444c450be8d47ee4d7e4e0fb291beeeb7b723b",
+      "before_words": 65,
+      "category": "prose",
+      "change": "modified",
+      "key": "assurance.html#assessment-starter-pack::p#1",
+      "kind": "p",
+      "requires_review": true,
+      "section": "assurance.html#assessment-starter-pack"
+    },
+    {
+      "after": "API testresult: pass",
+      "after_sha256": "89a4632d1e6a66e99b3d7af0e1aabdbea932da0c975dde96a2066c5b801a44bc",
+      "after_words": 3,
+      "before": "proposed testnot tested",
+      "before_sha256": "a24e05fa4164463bb435ae8bb3f4196cf3828f33e25c04c29c37586a774007bf",
+      "before_words": 3,
+      "category": "prose",
+      "change": "modified",
+      "key": "assurance.html#assessment-starter-pack::p#42",
+      "kind": "p",
+      "requires_review": true,
+      "section": "assurance.html#assessment-starter-pack"
+    },
+    {
+      "after": "Method: Import the Snowstorm 12.0.1 microtest RF2 fixture, query the FHIR CodeSystem metadata, resolve concept 404684003, then look up an unknown code.",
+      "after_sha256": "76b5c9b29cfc533b7db967ffc00cd5bdf819426c9178c9882ce4e2ef50f60f8f",
+      "after_words": 24,
+      "before": "Proposed method: Resolve a synthetic Systematized Nomenclature of Medicine Clinical Terms (SNOMED CT) concept through the FHIR terminology interface and verify the code system, edi",
+      "before_sha256": "d4094b3cf8b55ce393dab52a9219f343630eb8c0e0ebe3af1b286f8646aaa641",
+      "before_words": 31,
+      "category": "prose",
+      "change": "modified",
+      "key": "assurance.html#assessment-starter-pack::p#46",
+      "kind": "p",
+      "requires_review": true,
+      "section": "assurance.html#assessment-starter-pack"
+    },
+    {
+      "after": "The observed result is recorded with the exact Systematized Nomenclature of Medicine Clinical Terms (SNOMED CT) edition used.",
+      "after_sha256": "279036a5a22901a59ebe490b228ca03075a972c0ff18e2bef9e60e23435e19d2",
+      "after_words": 18,
+      "before": "The observed result is recorded with the exact SNOMED CT edition used.",
+      "before_sha256": "7427cc0ae91adfdcef5aee8ed6356843e58a7396188628193a13d5f4dd6e9a4a",
+      "before_words": 12,
+      "category": "prose",
+      "change": "modified",
+      "key": "assurance.html#assessment-starter-pack::li#50",
+      "kind": "li",
+      "requires_review": true,
+      "section": "assurance.html#assessment-starter-pack"
+    },
+    {
+      "after": "Assessment date: 2026-12-21 · Assessor: OCC terminology assessment kit (automated local run) · Assessor independence: none · Evidence type: automated-test",
+      "after_sha256": "dbc5d38a1d9d9ba608505d780884518e9e757c8a1975328be81d59335900481f",
+      "after_words": 17,
+      "before": "No result. No assessor, environment or acceptance date is assigned.",
+      "before_sha256": "5a141a4a581628d7d7471026cb8debd34ec9d2ce2e25f767c3f2e3b31fa55966",
+      "before_words": 10,
+      "category": "prose",
+      "change": "modified",
+      "key": "assurance.html#assessment-starter-pack::p#51",
+      "kind": "p",
+      "requires_review": true,
+      "section": "assurance.html#assessment-starter-pack"
+    },
+    {
+      "after": "Local automated API test only; no independent assessor or external reproduction.",
+      "after_sha256": "e17087dba52ea164062111704abf90b946829dbcd1520b5d9ab5934db0c2344c",
+      "after_words": 11,
+      "before": "Requires a licensed SNOMED CT edition and an agreed synthetic fixture.",
+      "before_sha256": "d8a8c7f4e847451f8e0574002106649a9de278eed81bd136195082f990b81ad0",
+      "before_words": 11,
+      "category": "prose",
+      "change": "modified",
+      "key": "assurance.html#assessment-starter-pack::li#53",
+      "kind": "li",
+      "requires_review": true,
+      "section": "assurance.html#assessment-starter-pack"
+    },
+    {
+      "after": "Scoped to one SNOMED CT microtest lookup, one exact-version lookup and one unknown code. No release-change, mapping, expansion, content-validity, performance, security, accessibili",
+      "after_sha256": "e727528ae6ce941f4c3baf2ce934498f1e8b3524a7d551f67132ade2b07de6e9",
+      "after_words": 26,
+      "before": "No OCC test has been executed and no conformance claim is made.",
+      "before_sha256": "019a972200d07657a68fd0263d14998f6a11987b1501f71558d8b4f83743e6d6",
+      "before_words": 12,
+      "category": "prose",
+      "change": "modified",
+      "key": "assurance.html#assessment-starter-pack::li#54",
+      "kind": "li",
+      "requires_review": true,
+      "section": "assurance.html#assessment-starter-pack"
+    },
+    {
+      "after": "The loaded RF2 zip is Snowstorm 12.0.1 test data, a microtest subset of the SNOMED CT International Edition, not the full edition. Its own Readme says it is subject to the SNOMED C",
+      "after_sha256": "9430fce75f61a5add6ac9bd57ec0156f7c2457a6a8be4d70ebe3db6c202e68e8",
+      "after_words": 43,
+      "before": "Assessment record",
+      "before_sha256": "9badc4ffa15ce0e80522f5313ad6ba2ad7264ef5167751ea048591ada4dc8a8f",
+      "before_words": 2,
+      "category": "prose",
+      "change": "modified",
+      "key": "assurance.html#assessment-starter-pack::p#55",
+      "kind": "p",
+      "requires_review": true,
+      "section": "assurance.html#assessment-starter-pack"
+    },
+    {
+      "after": "Assessment record · Open the registry test kit",
+      "after_sha256": "189946ad23faab081091097311be532adf9f40810c210d62a524d930bbf9fa87",
+      "after_words": 7,
+      "before": "Assessment record",
+      "before_sha256": "9badc4ffa15ce0e80522f5313ad6ba2ad7264ef5167751ea048591ada4dc8a8f",
+      "before_words": 2,
+      "category": "prose",
+      "change": "modified",
+      "key": "assurance.html#assessment-starter-pack::p#104",
+      "kind": "p",
+      "requires_review": true,
+      "section": "assurance.html#assessment-starter-pack"
+    },
+    {
+      "after": "API testresult: partial",
+      "after_sha256": "40db153993fa6e330aa5b83a87a4ff5b4987aec1a0737fde3aa7c22f4b652fe7",
+      "after_words": 3,
+      "before": "proposed testnot tested",
+      "before_sha256": "a24e05fa4164463bb435ae8bb3f4196cf3828f33e25c04c29c37586a774007bf",
+      "before_words": 3,
+      "category": "prose",
+      "change": "modified",
+      "key": "assurance.html#assessment-starter-pack::p#105",
+      "kind": "p",
+      "requires_review": true,
+      "section": "assurance.html#assessment-starter-pack"
+    },
+    {
+      "after": "Method: Run the official X-Road dev stack with two security servers, send an authorized synthetic FHIR Observation and a profile-invalid one, attempt an ungranted endpoint request,",
+      "after_sha256": "5fa826548de08597262d7018238e0b635201e17a46f867e5ba7cdc4e06c37af3",
+      "after_words": 33,
+      "before": "Proposed method: Send a synthetic authorized clinical exchange through the mediator, then attempt an out-of-purpose request and verify rejection, provenance and audit records.",
+      "before_sha256": "0412e988cde67e0cca364221de3be9d1fe99fdedbd275297ab03b94309d20994",
+      "before_words": 23,
+      "category": "prose",
+      "change": "modified",
+      "key": "assurance.html#assessment-starter-pack::p#109",
+      "kind": "p",
+      "requires_review": true,
+      "section": "assurance.html#assessment-starter-pack"
+    },
+    {
+      "after": "Assessment date: 2026-12-21 · Assessor: OCC information-mediator assessment kit (automated local run) · Assessor independence: none · Evidence type: automated-test",
+      "after_sha256": "c684253da1383b2ca509f2130556ef3a6038911bc0edb255bba3a389cadf49ff",
+      "after_words": 17,
+      "before": "No result. No assessor, environment or acceptance date is assigned.",
+      "before_sha256": "5a141a4a581628d7d7471026cb8debd34ec9d2ce2e25f767c3f2e3b31fa55966",
+      "before_words": 10,
+      "category": "prose",
+      "change": "modified",
+      "key": "assurance.html#assessment-starter-pack::p#114",
+      "kind": "p",
+      "requires_review": true,
+      "section": "assurance.html#assessment-starter-pack"
+    },
+    {
+      "after": "Local automated API test only; no independent assessor or external reproduction.",
+      "after_sha256": "e17087dba52ea164062111704abf90b946829dbcd1520b5d9ab5934db0c2344c",
+      "after_words": 11,
+      "before": "No mediator deployment, member organisations or synthetic clinical payload has been agreed.",
+      "before_sha256": "9266bb03458bf250bacc3bf7d94039244a41a2d6cc613e4c932872a5a4105ba5",
+      "before_words": 12,
+      "category": "prose",
+      "change": "modified",
+      "key": "assurance.html#assessment-starter-pack::li#116",
+      "kind": "li",
+      "requires_review": true,
+      "section": "assurance.html#assessment-starter-pack"
+    },
+    {
+      "after": "Scope is OCC-GOVSTACK-INFORMATION-MEDIATOR-R001 on X-Road 7.8.1 local dev-stack with a mock service. Not production, security, performance, accessibility or clinical-safety review.",
+      "after_sha256": "685a4273c28c4748b7342894949a71a519e3ce61d9ff0742171dc9827d4f3e92",
+      "after_words": 22,
+      "before": "No OCC test has been executed and no conformance claim is made.",
+      "before_sha256": "019a972200d07657a68fd0263d14998f6a11987b1501f71558d8b4f83743e6d6",
+      "before_words": 12,
+      "category": "prose",
+      "change": "modified",
+      "key": "assurance.html#assessment-starter-pack::li#117",
+      "kind": "li",
+      "requires_review": true,
+      "section": "assurance.html#assessment-starter-pack"
+    },
+    {
+      "after": "X-Road has no purpose claim field in its Representational State Transfer (REST) message protocol; access is authorized by client/service/endpoint access rights. The denied ungrante",
+      "after_sha256": "663b22be006a3d073ecc6cfbb9425d9839853dbc283ba57597ec6ca4fded6f5c",
+      "after_words": 38,
+      "before": "Assessment record",
+      "before_sha256": "9badc4ffa15ce0e80522f5313ad6ba2ad7264ef5167751ea048591ada4dc8a8f",
+      "before_words": 2,
+      "category": "prose",
+      "change": "modified",
+      "key": "assurance.html#assessment-starter-pack::p#118",
+      "kind": "p",
+      "requires_review": true,
+      "section": "assurance.html#assessment-starter-pack"
+    },
+    {
+      "after": "7 assessment records exist: 4 pass, 3 partial. The recorded pass and partial results are local automated API tests, not independent verification or product-wide conformance.",
+      "after_sha256": "eac7706db359315644d879eaf242fb9de0468e78bc9c919a22ff1bee40ba667f",
+      "after_words": 25,
+      "before": "7 assessment records exist: 3 pass, 2 partial, 2 not tested. The recorded pass and partial results are local automated API tests, not independent verification or product-wide confo",
+      "before_sha256": "781d7addb291d0613c7912ebdaa2c16e3473cb4169edad478d4e699c9be2e287",
+      "before_words": 28,
+      "category": "prose",
+      "change": "modified",
+      "key": "assurance.html#evidence-strength::p#3",
+      "kind": "p",
+      "requires_review": true,
+      "section": "assurance.html#evidence-strength"
+    },
+    {
+      "after": "OCC assessment record: OCC-TERMINOLOGY-R002 — pass.",
+      "after_sha256": "271f517bacbe20fcace2bd3254ab90ec9b963aa96d728ba078c57bea7c7153c8",
+      "after_words": 5,
+      "before": "OCC assessment record: OCC-TERMINOLOGY-R002 — not tested.",
+      "before_sha256": "06eacbe3fe941fe06ed81995f8dec7cd2e1b07c41bce863ef6301dab8f3be8d7",
+      "before_words": 6,
+      "category": "prose",
+      "change": "modified",
+      "key": "software.html#open-software-catalogue::li#3393",
+      "kind": "li",
+      "requires_review": true,
+      "section": "software.html#open-software-catalogue"
+    },
+    {
+      "after": "OCC assessment record: OCC-GOVSTACK-INFORMATION-MEDIATOR-R001 — partial.",
+      "after_sha256": "19387c5e53cb48fd6ee42fc75b78aee97e3cc64a8db4657a5f388f6b2536257c",
+      "after_words": 5,
+      "before": "OCC assessment record: OCC-GOVSTACK-INFORMATION-MEDIATOR-R001 — not tested.",
+      "before_sha256": "00b19feae8443a4d11f39acbfa0ee7565b45e274ce81f14e991e9f36f5d2d28b",
+      "before_words": 6,
+      "category": "prose",
+      "change": "modified",
+      "key": "software.html#open-software-catalogue::li#3748",
+      "kind": "li",
+      "requires_review": true,
+      "section": "software.html#open-software-catalogue"
+    },
+    {
+      "after": "OCC assessment is tracked separately from these catalogue labels. Independent verification is still outstanding; assessment records: 4 pass, 3 partial. Every record shows its asses",
+      "after_sha256": "e7f3479c2f747f1e5ae5f8eb3fe25f6f03ac48d419654139b70c2d4c2da1cfc4",
+      "after_words": 45,
+      "before": "OCC assessment is tracked separately from these catalogue labels. Independent verification is still outstanding; assessment records: 3 pass, 2 partial, 2 not tested. Every record s",
+      "before_sha256": "83ec8e232871bf77fdaa111cd79cb75ae0160e4ea11213a7b6cec5ad45221bd4",
+      "before_words": 48,
+      "category": "prose",
+      "change": "modified",
+      "key": "software.html#how-records-are-classified::p#7",
+      "kind": "p",
+      "requires_review": true,
+      "section": "software.html#how-records-are-classified"
+    },
+    {
+      "after": "Proposed assessments involving a mapped requirement: starter-snowstorm-terminology (pass)",
+      "after_sha256": "de6cf19c03cfd66504ff715edf74aae8f555e4d8b422f7bec3857b060c1f5526",
+      "after_words": 8,
+      "before": "Proposed assessments involving a mapped requirement: starter-snowstorm-terminology (not tested)",
+      "before_sha256": "9f98e0a7c209bd5a3e7d5a425004fe0b12902f574532dcfcefea1479336f619f",
+      "before_words": 9,
+      "category": "prose",
+      "change": "modified",
+      "key": "who-dpi-h.html#components::p#87",
+      "kind": "p",
+      "requires_review": true,
+      "section": "who-dpi-h.html#components"
+    },
+    {
+      "after": "Artifacts",
+      "category": "prose",
+      "change": "added",
+      "key": "assurance.html#assessment-starter-pack::h4::314ae71b8c8d",
+      "kind": "h4",
+      "requires_review": false,
+      "section": "assurance.html#assessment-starter-pack",
+      "sha256": "314ae71b8c8dc9c952f0ffc58e35e6d9a41b5cf4756471c7cab0c9476cd5d20b",
+      "words": 1
+    },
+    {
+      "after": "Artifacts",
+      "category": "prose",
+      "change": "added",
+      "key": "assurance.html#assessment-starter-pack::h4::314ae71b8c8d",
+      "kind": "h4",
+      "requires_review": false,
+      "section": "assurance.html#assessment-starter-pack",
+      "sha256": "314ae71b8c8dc9c952f0ffc58e35e6d9a41b5cf4756471c7cab0c9476cd5d20b",
+      "words": 1
+    },
+    {
+      "after": "demo/terminology-assessment/evidence/snowstorm-run.json",
+      "category": "prose",
+      "change": "added",
+      "key": "assurance.html#assessment-starter-pack::li::e935729270f5",
+      "kind": "li",
+      "requires_review": false,
+      "section": "assurance.html#assessment-starter-pack",
+      "sha256": "e935729270f5fdd7913155b49cd06a501d6c2eb1bb20b9a2d3236efcbfea2404",
+      "words": 5
+    },
+    {
+      "after": "demo/terminology-assessment/evidence/snowstorm-import-status.json",
+      "category": "prose",
+      "change": "added",
+      "key": "assurance.html#assessment-starter-pack::li::05c092be36db",
+      "kind": "li",
+      "requires_review": false,
+      "section": "assurance.html#assessment-starter-pack",
+      "sha256": "05c092be36db781c9b4684c8879e263b6a5a7e9fc88493a19604415721119ba1",
+      "words": 5
+    },
+    {
+      "after": "demo/terminology-assessment/protocol.json",
+      "category": "prose",
+      "change": "added",
+      "key": "assurance.html#assessment-starter-pack::li::f9917cb927d1",
+      "kind": "li",
+      "requires_review": false,
+      "section": "assurance.html#assessment-starter-pack",
+      "sha256": "f9917cb927d146d994a87351952c483cf6d64c1a7cb25752a589e474975181b9",
+      "words": 4
+    },
+    {
+      "after": "tools/terminology_assessment.py",
+      "category": "prose",
+      "change": "added",
+      "key": "assurance.html#assessment-starter-pack::li::2b922a493f08",
+      "kind": "li",
+      "requires_review": false,
+      "section": "assurance.html#assessment-starter-pack",
+      "sha256": "2b922a493f08c539fb51aefa8b6500b6226777d2cec8a1860810ca4dcf7bb14b",
+      "words": 4
+    },
+    {
+      "after": "The server CodeSystem metadata states content=complete and release 2025-12-19 while the fixture filename says 20250301. Record the observed server version and do not infer full-edi",
+      "category": "prose",
+      "change": "added",
+      "key": "assurance.html#assessment-starter-pack::li::8ccc2d569352",
+      "kind": "li",
+      "requires_review": false,
+      "section": "assurance.html#assessment-starter-pack",
+      "sha256": "8ccc2d569352952b0db308003b514dea4f68488d3febf717bbaf0b472fff2c06",
+      "words": 27
+    },
+    {
+      "after": "The import job returned COMPLETED after upload, but later GET of that job returned HTTP 500; loaded CodeSystem metadata is the persisted proof used.",
+      "category": "prose",
+      "change": "added",
+      "key": "assurance.html#assessment-starter-pack::li::9244a48f66ad",
+      "kind": "li",
+      "requires_review": false,
+      "section": "assurance.html#assessment-starter-pack",
+      "sha256": "9244a48f66ad709520727389e6ee6241810e496c79cc093d3d7762b5e1acd6bb",
+      "words": 24
+    },
+    {
+      "after": "Assessment record · Open the terminology test kit",
+      "category": "prose",
+      "change": "added",
+      "key": "assurance.html#assessment-starter-pack::p::ff4d9c158dff",
+      "kind": "p",
+      "requires_review": false,
+      "section": "assurance.html#assessment-starter-pack",
+      "sha256": "ff4d9c158dffc7fe15ed307d0b3321d665fad9de7a1086e8613d098015fb4c4e",
+      "words": 7
+    },
+    {
+      "after": "demo/xroad-assessment/evidence/xroad-run.json",
+      "category": "prose",
+      "change": "added",
+      "key": "assurance.html#assessment-starter-pack::li::11a6a1b1e6b5",
+      "kind": "li",
+      "requires_review": false,
+      "section": "assurance.html#assessment-starter-pack",
+      "sha256": "11a6a1b1e6b5bdfe0668df594ce6b7f780507f6dad38e37a47e20ddebb6fdd56",
+      "words": 5
+    },
+    {
+      "after": "demo/xroad-assessment/protocol.json",
+      "category": "prose",
+      "change": "added",
+      "key": "assurance.html#assessment-starter-pack::li::ecf500d751b6",
+      "kind": "li",
+      "requires_review": false,
+      "section": "assurance.html#assessment-starter-pack",
+      "sha256": "ecf500d751b66edd844c4ab6a5e16526c5a554b33bf718fb2d7c8d7917538ffa",
+      "words": 4
+    },
+    {
+      "after": "demo/xroad-assessment/fixtures/synthetic-observation.json",
+      "category": "prose",
+      "change": "added",
+      "key": "assurance.html#assessment-starter-pack::li::03360b83c200",
+      "kind": "li",
+      "requires_review": false,
+      "section": "assurance.html#assessment-starter-pack",
+      "sha256": "03360b83c200a59afca8172183202944b9ed45c6317e88953daefa6e0d9243ee",
+      "words": 5
+    },
+    {
+      "after": "demo/xroad-assessment/fixtures/clinically-invalid-observation.json",
+      "category": "prose",
+      "change": "added",
+      "key": "assurance.html#assessment-starter-pack::li::41c41307925f",
+      "kind": "li",
+      "requires_review": false,
+      "section": "assurance.html#assessment-starter-pack",
+      "sha256": "41c41307925f4adeb0ba42a90104d761c6408fd740282bdce5a14a302e55cab2",
+      "words": 5
+    },
+    {
+      "after": "tools/xroad_assessment.py",
+      "category": "prose",
+      "change": "added",
+      "key": "assurance.html#assessment-starter-pack::li::6157f130f360",
+      "kind": "li",
+      "requires_review": false,
+      "section": "assurance.html#assessment-starter-pack",
+      "sha256": "6157f130f360d2cb74b822a59dbd2aa9bd5172297e7e89b2f99ba3dc03c72224",
+      "words": 4
+    },
+    {
+      "after": "X-Road did not validate the FHIR blood-pressure profile: the profile-invalid Observation was delivered to the mock with HTTP 200 and echoed. A receiving service could reject it, bu",
+      "category": "prose",
+      "change": "added",
+      "key": "assurance.html#assessment-starter-pack::li::0bed99cb0866",
+      "kind": "li",
+      "requires_review": false,
+      "section": "assurance.html#assessment-starter-pack",
+      "sha256": "0bed99cb08660da3145947c36eac5ccb7a8c80611907f963f2a2df35a0a7a215",
+      "words": 35
+    },
+    {
+      "after": "The successful authorized route is WireMock mock1, which echoes JavaScript Object Notation (JSON). It is not a clinical system and does not evaluate the payload.",
+      "category": "prose",
+      "change": "added",
+      "key": "assurance.html#assessment-starter-pack::li::2980cfd93dd9",
+      "kind": "li",
+      "requires_review": false,
+      "section": "assurance.html#assessment-starter-pack",
+      "sha256": "2980cfd93dd9e67baae0d183a694688582eeda31eaa07d29f0dfdb94979835ab",
+      "words": 25
+    },
+    {
+      "after": "Message-log request and response records were signed and carry client, service and request ids, and did not expose the payload body or credentials in this run. No cryptographic ver",
+      "category": "prose",
+      "change": "added",
+      "key": "assurance.html#assessment-starter-pack::li::9ef35f279e97",
+      "kind": "li",
+      "requires_review": false,
+      "section": "assurance.html#assessment-starter-pack",
+      "sha256": "9ef35f279e97965df9d4283f6de1f6be46b4dd9cc3c03dc4027cb1ce9b6506a8",
+      "words": 41
+    },
+    {
+      "after": "The upstream Hurl 8.1 scenario needed two JSONPath capture fixes; the final endpoint access grant/enable step was completed manually because the filter captured both GET and POST e",
+      "category": "prose",
+      "change": "added",
+      "key": "assurance.html#assessment-starter-pack::li::81aa55b4c1e6",
+      "kind": "li",
+      "requires_review": false,
+      "section": "assurance.html#assessment-starter-pack",
+      "sha256": "81aa55b4c1e6564268fa9e27128c63c07cbee1ce0a67bc65744205066c03c7a1",
+      "words": 37
+    },
+    {
+      "after": "Assessment record · Open the mediator test kit",
+      "category": "prose",
+      "change": "added",
+      "key": "assurance.html#assessment-starter-pack::p::119008c3c96c",
+      "kind": "p",
+      "requires_review": false,
+      "section": "assurance.html#assessment-starter-pack",
+      "sha256": "119008c3c96c37ce21ab8cef4d393ca9b0e9777570ec9344a206e94f291d27dd",
+      "words": 7
+    },
+    {
+      "category": "linked-resource",
+      "change": "added",
+      "key": "demo/terminology-assessment/evidence/snowstorm-import-status.json",
+      "requires_review": false
+    },
+    {
+      "category": "linked-resource",
+      "change": "added",
+      "key": "demo/terminology-assessment/evidence/snowstorm-run.json",
+      "requires_review": false
+    },
+    {
+      "category": "linked-resource",
+      "change": "added",
+      "key": "demo/terminology-assessment/protocol.json",
+      "requires_review": false
+    },
+    {
+      "category": "linked-resource",
+      "change": "added",
+      "key": "demo/xroad-assessment/evidence/xroad-run.json",
+      "requires_review": false
+    },
+    {
+      "category": "linked-resource",
+      "change": "added",
+      "key": "demo/xroad-assessment/fixtures/clinically-invalid-observation.json",
+      "requires_review": false
+    },
+    {
+      "category": "linked-resource",
+      "change": "added",
+      "key": "demo/xroad-assessment/fixtures/synthetic-observation.json",
+      "requires_review": false
+    },
+    {
+      "category": "linked-resource",
+      "change": "added",
+      "key": "demo/xroad-assessment/protocol.json",
+      "requires_review": false
+    },
+    {
+      "category": "linked-resource",
+      "change": "added",
+      "key": "docs/assurance/occ-information-mediator-r001-test-kit.md",
+      "requires_review": false
+    },
+    {
+      "category": "linked-resource",
+      "change": "added",
+      "key": "docs/assurance/occ-registry-r001-test-kit.md",
+      "requires_review": false
+    },
+    {
+      "category": "linked-resource",
+      "change": "added",
+      "key": "docs/assurance/occ-terminology-r002-test-kit.md",
+      "requires_review": false
+    },
+    {
+      "category": "linked-resource",
+      "change": "added",
+      "key": "tools/terminology_assessment.py",
+      "requires_review": false
+    },
+    {
+      "category": "linked-resource",
+      "change": "added",
+      "key": "tools/xroad_assessment.py",
+      "requires_review": false
+    },
+    {
+      "after_sha256": "564bc0dd6410613c81db64b10dca3fad2b9812c8685901fd268410273958df74",
+      "before_sha256": "5e773e3201f53579b3af56dc7cbd7d36ccfefbc5a5760ff5b144d541e437274d",
+      "category": "linked-resource",
+      "change": "modified",
+      "key": "api/summary.json",
+      "requires_review": true
+    },
+    {
+      "after_sha256": "44804d204aefd45e496439435e11c684e2fe8026f7dad76d653cd86307091b71",
+      "before_sha256": "e9a88f0f4edd38d9d9491bd7abdafe3e29e5104f5294be29ac6e635c65c61026",
+      "category": "linked-resource",
+      "change": "modified",
+      "key": "data/assessments.json",
+      "requires_review": true
+    },
+    {
+      "after_sha256": "56b7ebecc5e96a996b70ba8a23af91ead3e97a4482f052f7801459ce080afbef",
+      "before_sha256": "bafbb929aff38e2e15a0c459739cdb2500b2130c3353cfff16b6e32c8f3cba3d",
+      "category": "linked-resource",
+      "change": "modified",
+      "key": "data/catalogue.json",
+      "requires_review": true
+    },
+    {
+      "after_sha256": "ba0c15baebe627bf3db0de281d1b38272a462a9069947fc7abff220ddcbccaeb",
+      "before_sha256": "796403d7d47f7eca758f4c40befb2bb6108fc0fc1512640f4ebed5b7fd0cd724",
+      "category": "linked-resource",
+      "change": "modified",
+      "key": "docs/assurance/assessment-programme.md",
+      "requires_review": true
+    },
+    {
+      "after_sha256": "2955797f3c41cd83078390dd5e790b72a9a55fe83bae8f85c6c3ba09120fcdc3",
+      "before_sha256": "0fc1df5dad547b548121418319bb7c306e5439d7cd27291f2ccb6e3cfea1a6a5",
+      "category": "linked-resource",
+      "change": "modified",
+      "key": "llms.txt",
+      "requires_review": true
+    },
+    {
+      "after_sha256": "c55c49f24e7a736bbb80c595cb32cfb57234e7e608e95f9df1716ed56d0ab5d4",
+      "before_sha256": "699687266b6db0eee5ef25c07684383a3825b9d35ad4be3f77427561cf6f2cb3",
+      "category": "linked-resource",
+      "change": "modified",
+      "key": "pagefind/pagefind-entry.json",
+      "requires_review": true
+    },
+    {
+      "after_sha256": "65bd4c530cd4b138a90065f6b2d3587ba24d48a0cea27a3a776fa9b1441927e2",
+      "before_sha256": "ba7ccbf499475ccce515057fdca8c4ebbe47370ab57a27a5db3d9b9ab669bf70",
+      "category": "public-json-hash",
+      "change": "modified",
+      "key": "api/knowledge.json",
+      "requires_review": true
+    },
+    {
+      "after_sha256": "564bc0dd6410613c81db64b10dca3fad2b9812c8685901fd268410273958df74",
+      "before_sha256": "5e773e3201f53579b3af56dc7cbd7d36ccfefbc5a5760ff5b144d541e437274d",
+      "category": "public-json-hash",
+      "change": "modified",
+      "key": "api/summary.json",
+      "requires_review": true
+    },
+    {
+      "after_sha256": "44804d204aefd45e496439435e11c684e2fe8026f7dad76d653cd86307091b71",
+      "before_sha256": "e9a88f0f4edd38d9d9491bd7abdafe3e29e5104f5294be29ac6e635c65c61026",
+      "category": "public-json-hash",
+      "change": "modified",
+      "key": "data/assessments.json",
+      "requires_review": true
+    },
+    {
+      "after_sha256": "56b7ebecc5e96a996b70ba8a23af91ead3e97a4482f052f7801459ce080afbef",
+      "before_sha256": "bafbb929aff38e2e15a0c459739cdb2500b2130c3353cfff16b6e32c8f3cba3d",
+      "category": "public-json-hash",
+      "change": "modified",
+      "key": "data/catalogue.json",
+      "requires_review": true
+    },
+    {
+      "after": "docs/assurance/occ-information-mediator-r001-test-kit.md",
+      "category": "page-link",
+      "change": "added",
+      "key": "assurance.html::assessment-programme::1: OCC-GOVSTACK-INFORMATION-MEDIATOR-R001 mediator test kit -> docs/assurance/occ-information-mediator-r001-test-kit.md",
+      "requires_review": false
+    },
+    {
+      "after": "docs/assurance/occ-registry-r001-test-kit.md",
+      "category": "page-link",
+      "change": "added",
+      "key": "assurance.html::assessment-programme::1: OCC-REGISTRY-R001 registry test kit -> docs/assurance/occ-registry-r001-test-kit.md",
+      "requires_review": false
+    },
+    {
+      "after": "docs/assurance/occ-terminology-r002-test-kit.md",
+      "category": "page-link",
+      "change": "added",
+      "key": "assurance.html::assessment-programme::1: OCC-TERMINOLOGY-R002 terminology test kit -> docs/assurance/occ-terminology-r002-test-kit.md",
+      "requires_review": false
+    },
+    {
+      "after": "demo/terminology-assessment/evidence/snowstorm-run.json",
+      "category": "page-link",
+      "change": "added",
+      "key": "assurance.html::assessment-programme::1: Snowstorm terminology run -> demo/terminology-assessment/evidence/snowstorm-run.json",
+      "requires_review": false
+    },
+    {
+      "after": "demo/xroad-assessment/evidence/xroad-run.json",
+      "category": "page-link",
+      "change": "added",
+      "key": "assurance.html::assessment-programme::1: X-Road run -> demo/xroad-assessment/evidence/xroad-run.json",
+      "requires_review": false
+    },
+    {
+      "after": "glossary.html#json",
+      "category": "page-link",
+      "change": "added",
+      "key": "assurance.html::assessment-starter-pack::1: JSON -> glossary.html#json",
+      "requires_review": false
+    },
+    {
+      "after": "docs/assurance/occ-information-mediator-r001-test-kit.md",
+      "category": "page-link",
+      "change": "added",
+      "key": "assurance.html::assessment-starter-pack::1: Open the mediator test kit -> docs/assurance/occ-information-mediator-r001-test-kit.md",
+      "requires_review": false
+    },
+    {
+      "after": "docs/assurance/occ-registry-r001-test-kit.md",
+      "category": "page-link",
+      "change": "added",
+      "key": "assurance.html::assessment-starter-pack::1: Open the registry test kit -> docs/assurance/occ-registry-r001-test-kit.md",
+      "requires_review": false
+    },
+    {
+      "after": "docs/assurance/occ-terminology-r002-test-kit.md",
+      "category": "page-link",
+      "change": "added",
+      "key": "assurance.html::assessment-starter-pack::1: Open the terminology test kit -> docs/assurance/occ-terminology-r002-test-kit.md",
+      "requires_review": false
+    },
+    {
+      "after": "glossary.html#rest",
+      "category": "page-link",
+      "change": "added",
+      "key": "assurance.html::assessment-starter-pack::1: REST -> glossary.html#rest",
+      "requires_review": false
+    },
+    {
+      "after": "demo/terminology-assessment/evidence/snowstorm-import-status.json",
+      "category": "page-link",
+      "change": "added",
+      "key": "assurance.html::assessment-starter-pack::1: demo/terminology-assessment/evidence/snowstorm-import-status.json -> demo/terminology-assessment/evidence/snowstorm-import-status.json",
+      "requires_review": false
+    },
+    {
+      "after": "demo/terminology-assessment/evidence/snowstorm-run.json",
+      "category": "page-link",
+      "change": "added",
+      "key": "assurance.html::assessment-starter-pack::1: demo/terminology-assessment/evidence/snowstorm-run.json -> demo/terminology-assessment/evidence/snowstorm-run.json",
+      "requires_review": false
+    },
+    {
+      "after": "demo/terminology-assessment/protocol.json",
+      "category": "page-link",
+      "change": "added",
+      "key": "assurance.html::assessment-starter-pack::1: demo/terminology-assessment/protocol.json -> demo/terminology-assessment/protocol.json",
+      "requires_review": false
+    },
+    {
+      "after": "demo/xroad-assessment/evidence/xroad-run.json",
+      "category": "page-link",
+      "change": "added",
+      "key": "assurance.html::assessment-starter-pack::1: demo/xroad-assessment/evidence/xroad-run.json -> demo/xroad-assessment/evidence/xroad-run.json",
+      "requires_review": false
+    },
+    {
+      "after": "demo/xroad-assessment/fixtures/clinically-invalid-observation.json",
+      "category": "page-link",
+      "change": "added",
+      "key": "assurance.html::assessment-starter-pack::1: demo/xroad-assessment/fixtures/clinically-invalid-observation.json -> demo/xroad-assessment/fixtures/clinically-invalid-observation.json",
+      "requires_review": false
+    },
+    {
+      "after": "demo/xroad-assessment/fixtures/synthetic-observation.json",
+      "category": "page-link",
+      "change": "added",
+      "key": "assurance.html::assessment-starter-pack::1: demo/xroad-assessment/fixtures/synthetic-observation.json -> demo/xroad-assessment/fixtures/synthetic-observation.json",
+      "requires_review": false
+    },
+    {
+      "after": "demo/xroad-assessment/protocol.json",
+      "category": "page-link",
+      "change": "added",
+      "key": "assurance.html::assessment-starter-pack::1: demo/xroad-assessment/protocol.json -> demo/xroad-assessment/protocol.json",
+      "requires_review": false
+    },
+    {
+      "after": "tools/terminology_assessment.py",
+      "category": "page-link",
+      "change": "added",
+      "key": "assurance.html::assessment-starter-pack::1: tools/terminology_assessment.py -> tools/terminology_assessment.py",
+      "requires_review": false
+    },
+    {
+      "after": "tools/xroad_assessment.py",
+      "category": "page-link",
+      "change": "added",
+      "key": "assurance.html::assessment-starter-pack::1: tools/xroad_assessment.py -> tools/xroad_assessment.py",
+      "requires_review": false
+    }
+  ],
+  "generated_by": "tools/content_preservation.py",
+  "kind": "content-preservation-comparison",
+  "observation_sha256": "48726cdf58ab0e0ee45e0b9be4a9d1cbe0708811cfedf724bc6b3b5118edaa91",
+  "requires_review": [
+    {
+      "before": null,
+      "before_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "before_words": null,
+      "category": "structured-field",
+      "change": "removed",
+      "key": "assessment:starter-snowstorm-terminology:artifacts",
+      "record": "assessment:starter-snowstorm-terminology",
+      "requires_review": true
+    },
+    {
+      "after": null,
+      "after_sha256": "cee6bc9e5aa64c5bf259e238f0a9805e3fdef5f21e15f1b884bea3a75f8d29bd",
+      "after_words": 1,
+      "before": null,
+      "before_sha256": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b",
+      "before_words": null,
+      "category": "structured-field",
+      "change": "modified",
+      "key": "assessment:starter-snowstorm-terminology:assessment_date",
+      "record": "assessment:starter-snowstorm-terminology",
+      "requires_review": true
+    },
+    {
+      "after": null,
+      "after_sha256": "7f1fd85101d68072e207467a822f0752a5c39a9347a8cc66da8437addaa1d6a3",
+      "after_words": 1,
+      "before": null,
+      "before_sha256": "e843849e3b29b9a64b87b3cc3b9ea25fee289e21c1e113ab20b5bb233a6a8010",
+      "before_words": 1,
+      "category": "structured-field",
+      "change": "modified",
+      "key": "assessment:starter-snowstorm-terminology:assessment_type",
+      "record": "assessment:starter-snowstorm-terminology",
+      "requires_review": true
+    },
+    {
+      "after": null,
+      "after_sha256": "a219063ba5344c431f580b5544cab5e209f31225dcdf593b977ac64440403447",
+      "after_words": 7,
+      "before": null,
+      "before_sha256": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b",
+      "before_words": null,
+      "category": "structured-field",
+      "change": "modified",
+      "key": "assessment:starter-snowstorm-terminology:assessor",
+      "record": "assessment:starter-snowstorm-terminology",
+      "requires_review": true
+    },
+    {
+      "after": null,
+      "after_sha256": "140bedbf9c3f6d56a9846d2ba7088798683f4da0c248231336e6a05679e4fdfe",
+      "after_words": 1,
+      "before": null,
+      "before_sha256": "b23a6a8439c0dde5515893e7c90c1e3233b8616e634470f20dc4928bcf3609bc",
+      "before_words": 1,
+      "category": "structured-field",
+      "change": "modified",
+      "key": "assessment:starter-snowstorm-terminology:assessor_independence",
+      "record": "assessment:starter-snowstorm-terminology",
+      "requires_review": true
+    },
+    {
+      "after": null,
+      "after_sha256": "e4b6c7ae8e89eed28454af3f74349c733309f6647f6db811290a243a1178d5ba",
+      "after_words": 1,
+      "before": null,
+      "before_sha256": "b23a6a8439c0dde5515893e7c90c1e3233b8616e634470f20dc4928bcf3609bc",
+      "before_words": 1,
+      "category": "structured-field",
+      "change": "modified",
+      "key": "assessment:starter-snowstorm-terminology:evidence_type",
+      "record": "assessment:starter-snowstorm-terminology",
+      "requires_review": true
+    },
+    {
+      "after": null,
+      "after_sha256": "e17087dba52ea164062111704abf90b946829dbcd1520b5d9ab5934db0c2344c",
+      "after_words": 11,
+      "before": null,
+      "before_sha256": "d8a8c7f4e847451f8e0574002106649a9de278eed81bd136195082f990b81ad0",
+      "before_words": 11,
+      "category": "structured-field",
+      "change": "modified",
+      "key": "assessment:starter-snowstorm-terminology:limitations[0]",
+      "record": "assessment:starter-snowstorm-terminology",
+      "requires_review": true
+    },
+    {
+      "after": null,
+      "after_sha256": "e727528ae6ce941f4c3baf2ce934498f1e8b3524a7d551f67132ade2b07de6e9",
+      "after_words": 26,
+      "before": null,
+      "before_sha256": "019a972200d07657a68fd0263d14998f6a11987b1501f71558d8b4f83743e6d6",
+      "before_words": 12,
+      "category": "structured-field",
+      "change": "modified",
+      "key": "assessment:starter-snowstorm-terminology:limitations[1]",
+      "record": "assessment:starter-snowstorm-terminology",
+      "requires_review": true
+    },
+    {
+      "after": null,
+      "after_sha256": "d74ff0ee8da3b9806b18c877dbf29bbde50b5bd8e4dad7a3a725000feb82e8f1",
+      "after_words": 1,
+      "before": null,
+      "before_sha256": "1077ebc6966f4fbbff617db3a77215db2a896dfdb0a75a22704802c7caa0786c",
+      "before_words": 1,
+      "category": "structured-field",
+      "change": "modified",
+      "key": "assessment:starter-snowstorm-terminology:result",
+      "record": "assessment:starter-snowstorm-terminology",
+      "requires_review": true
+    },
+    {
+      "after": null,
+      "after_sha256": "c7286aef6c55ea78cadf56125fd9f99379d975735988a4af689333d990403e86",
+      "after_words": 3,
+      "before": null,
+      "before_sha256": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b",
+      "before_words": null,
+      "category": "structured-field",
+      "change": "modified",
+      "key": "assessment:starter-snowstorm-terminology:software_version",
+      "record": "assessment:starter-snowstorm-terminology",
+      "requires_review": true
+    },
+    {
+      "after": null,
+      "after_sha256": "f2fd2a5499d568743ede881da6f31e3a07fabebff7f455030c82354239b0ae4d",
+      "after_words": 23,
+      "before": null,
+      "before_sha256": "3e8b96d79db3fe6f00936dd860c62655f1c657a9c08da78c38bc35368a2ff9f3",
+      "before_words": 23,
+      "category": "structured-field",
+      "change": "modified",
+      "key": "assessment:starter-snowstorm-terminology:test_method",
+      "record": "assessment:starter-snowstorm-terminology",
+      "requires_review": true
+    },
+    {
+      "before": null,
+      "before_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "before_words": null,
+      "category": "structured-field",
+      "change": "removed",
+      "key": "assessment:starter-x-road-mediator:artifacts",
+      "record": "assessment:starter-x-road-mediator",
+      "requires_review": true
+    },
+    {
+      "after": null,
+      "after_sha256": "cee6bc9e5aa64c5bf259e238f0a9805e3fdef5f21e15f1b884bea3a75f8d29bd",
+      "after_words": 1,
+      "before": null,
+      "before_sha256": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b",
+      "before_words": null,
+      "category": "structured-field",
+      "change": "modified",
+      "key": "assessment:starter-x-road-mediator:assessment_date",
+      "record": "assessment:starter-x-road-mediator",
+      "requires_review": true
+    },
+    {
+      "after": null,
+      "after_sha256": "7f1fd85101d68072e207467a822f0752a5c39a9347a8cc66da8437addaa1d6a3",
+      "after_words": 1,
+      "before": null,
+      "before_sha256": "e843849e3b29b9a64b87b3cc3b9ea25fee289e21c1e113ab20b5bb233a6a8010",
+      "before_words": 1,
+      "category": "structured-field",
+      "change": "modified",
+      "key": "assessment:starter-x-road-mediator:assessment_type",
+      "record": "assessment:starter-x-road-mediator",
+      "requires_review": true
+    },
+    {
+      "after": null,
+      "after_sha256": "5d5987a2535b00ae6d1f3dbc956b91e2090a969c25555844a851ad33acd123e3",
+      "after_words": 7,
+      "before": null,
+      "before_sha256": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b",
+      "before_words": null,
+      "category": "structured-field",
+      "change": "modified",
+      "key": "assessment:starter-x-road-mediator:assessor",
+      "record": "assessment:starter-x-road-mediator",
+      "requires_review": true
+    },
+    {
+      "after": null,
+      "after_sha256": "140bedbf9c3f6d56a9846d2ba7088798683f4da0c248231336e6a05679e4fdfe",
+      "after_words": 1,
+      "before": null,
+      "before_sha256": "b23a6a8439c0dde5515893e7c90c1e3233b8616e634470f20dc4928bcf3609bc",
+      "before_words": 1,
+      "category": "structured-field",
+      "change": "modified",
+      "key": "assessment:starter-x-road-mediator:assessor_independence",
+      "record": "assessment:starter-x-road-mediator",
+      "requires_review": true
+    },
+    {
+      "after": null,
+      "after_sha256": "e4b6c7ae8e89eed28454af3f74349c733309f6647f6db811290a243a1178d5ba",
+      "after_words": 1,
+      "before": null,
+      "before_sha256": "b23a6a8439c0dde5515893e7c90c1e3233b8616e634470f20dc4928bcf3609bc",
+      "before_words": 1,
+      "category": "structured-field",
+      "change": "modified",
+      "key": "assessment:starter-x-road-mediator:evidence_type",
+      "record": "assessment:starter-x-road-mediator",
+      "requires_review": true
+    },
+    {
+      "after": null,
+      "after_sha256": "e17087dba52ea164062111704abf90b946829dbcd1520b5d9ab5934db0c2344c",
+      "after_words": 11,
+      "before": null,
+      "before_sha256": "9266bb03458bf250bacc3bf7d94039244a41a2d6cc613e4c932872a5a4105ba5",
+      "before_words": 12,
+      "category": "structured-field",
+      "change": "modified",
+      "key": "assessment:starter-x-road-mediator:limitations[0]",
+      "record": "assessment:starter-x-road-mediator",
+      "requires_review": true
+    },
+    {
+      "after": null,
+      "after_sha256": "685a4273c28c4748b7342894949a71a519e3ce61d9ff0742171dc9827d4f3e92",
+      "after_words": 22,
+      "before": null,
+      "before_sha256": "019a972200d07657a68fd0263d14998f6a11987b1501f71558d8b4f83743e6d6",
+      "before_words": 12,
+      "category": "structured-field",
+      "change": "modified",
+      "key": "assessment:starter-x-road-mediator:limitations[1]",
+      "record": "assessment:starter-x-road-mediator",
+      "requires_review": true
+    },
+    {
+      "after": null,
+      "after_sha256": "9834a14ab9bcaa0f6a8da71073617eac8f004e596a3fa11d807b84631b825d9d",
+      "after_words": 1,
+      "before": null,
+      "before_sha256": "1077ebc6966f4fbbff617db3a77215db2a896dfdb0a75a22704802c7caa0786c",
+      "before_words": 1,
+      "category": "structured-field",
+      "change": "modified",
+      "key": "assessment:starter-x-road-mediator:result",
+      "record": "assessment:starter-x-road-mediator",
+      "requires_review": true
+    },
+    {
+      "after": null,
+      "after_sha256": "42442cd8d66ccc14199b0452890fa8b15ea9cd81f1f9d0093b32f1fa3fd7360e",
+      "after_words": 5,
+      "before": null,
+      "before_sha256": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b",
+      "before_words": null,
+      "category": "structured-field",
+      "change": "modified",
+      "key": "assessment:starter-x-road-mediator:software_version",
+      "record": "assessment:starter-x-road-mediator",
+      "requires_review": true
+    },
+    {
+      "after": null,
+      "after_sha256": "10f8cb0b60c80ed7bdccc87d3657bde87fcfb7b4f6aba3bbc11ee54d3434db2d",
+      "after_words": 32,
+      "before": null,
+      "before_sha256": "5995c0467ca435036247c332b0d1504ea7661b4a8442c41cf286be838acdf530",
+      "before_words": 21,
+      "category": "structured-field",
+      "change": "modified",
+      "key": "assessment:starter-x-road-mediator:test_method",
+      "record": "assessment:starter-x-road-mediator",
+      "requires_review": true
+    },
+    {
+      "after": "2026-12-21",
+      "after_sha256": "cee6bc9e5aa64c5bf259e238f0a9805e3fdef5f21e15f1b884bea3a75f8d29bd",
+      "after_words": 1,
+      "before": "null",
+      "before_sha256": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b",
+      "before_words": null,
+      "category": "qualification",
+      "change": "modified",
+      "key": "assessment:starter-snowstorm-terminology:assessment_date",
+      "record": "assessment:starter-snowstorm-terminology",
+      "requires_review": true
+    },
+    {
+      "after": "api-test",
+      "after_sha256": "7f1fd85101d68072e207467a822f0752a5c39a9347a8cc66da8437addaa1d6a3",
+      "after_words": 1,
+      "before": "proposed-test",
+      "before_sha256": "e843849e3b29b9a64b87b3cc3b9ea25fee289e21c1e113ab20b5bb233a6a8010",
+      "before_words": 1,
+      "category": "qualification",
+      "change": "modified",
+      "key": "assessment:starter-snowstorm-terminology:assessment_type",
+      "record": "assessment:starter-snowstorm-terminology",
+      "requires_review": true
+    },
+    {
+      "after": "OCC terminology assessment kit (automated local run)",
+      "after_sha256": "a219063ba5344c431f580b5544cab5e209f31225dcdf593b977ac64440403447",
+      "after_words": 7,
+      "before": "null",
+      "before_sha256": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b",
+      "before_words": null,
+      "category": "qualification",
+      "change": "modified",
+      "key": "assessment:starter-snowstorm-terminology:assessor",
+      "record": "assessment:starter-snowstorm-terminology",
+      "requires_review": true
+    },
+    {
+      "after": "none",
+      "after_sha256": "140bedbf9c3f6d56a9846d2ba7088798683f4da0c248231336e6a05679e4fdfe",
+      "after_words": 1,
+      "before": "unknown",
+      "before_sha256": "b23a6a8439c0dde5515893e7c90c1e3233b8616e634470f20dc4928bcf3609bc",
+      "before_words": 1,
+      "category": "qualification",
+      "change": "modified",
+      "key": "assessment:starter-snowstorm-terminology:assessor_independence",
+      "record": "assessment:starter-snowstorm-terminology",
+      "requires_review": true
+    },
+    {
+      "after": "automated-test",
+      "after_sha256": "e4b6c7ae8e89eed28454af3f74349c733309f6647f6db811290a243a1178d5ba",
+      "after_words": 1,
+      "before": "unknown",
+      "before_sha256": "b23a6a8439c0dde5515893e7c90c1e3233b8616e634470f20dc4928bcf3609bc",
+      "before_words": 1,
+      "category": "qualification",
+      "change": "modified",
+      "key": "assessment:starter-snowstorm-terminology:evidence_type",
+      "record": "assessment:starter-snowstorm-terminology",
+      "requires_review": true
+    },
+    {
+      "after": "Local automated API test only; no independent assessor or external reproduction.",
+      "after_sha256": "e17087dba52ea164062111704abf90b946829dbcd1520b5d9ab5934db0c2344c",
+      "after_words": 11,
+      "before": "Requires a licensed SNOMED CT edition and an agreed synthetic fixture.",
+      "before_sha256": "d8a8c7f4e847451f8e0574002106649a9de278eed81bd136195082f990b81ad0",
+      "before_words": 11,
+      "category": "qualification",
+      "change": "modified",
+      "key": "assessment:starter-snowstorm-terminology:limitations[0]",
+      "record": "assessment:starter-snowstorm-terminology",
+      "requires_review": true
+    },
+    {
+      "after": "Scoped to one SNOMED CT microtest lookup, one exact-version lookup and one unknown code. No release-change, mapping, expansion, content-validity, performance, security, accessibili",
+      "after_sha256": "e727528ae6ce941f4c3baf2ce934498f1e8b3524a7d551f67132ade2b07de6e9",
+      "after_words": 26,
+      "before": "No OCC test has been executed and no conformance claim is made.",
+      "before_sha256": "019a972200d07657a68fd0263d14998f6a11987b1501f71558d8b4f83743e6d6",
+      "before_words": 12,
+      "category": "qualification",
+      "change": "modified",
+      "key": "assessment:starter-snowstorm-terminology:limitations[1]",
+      "record": "assessment:starter-snowstorm-terminology",
+      "requires_review": true
+    },
+    {
+      "after": "pass",
+      "after_sha256": "d74ff0ee8da3b9806b18c877dbf29bbde50b5bd8e4dad7a3a725000feb82e8f1",
+      "after_words": 1,
+      "before": "not-tested",
+      "before_sha256": "1077ebc6966f4fbbff617db3a77215db2a896dfdb0a75a22704802c7caa0786c",
+      "before_words": 1,
+      "category": "qualification",
+      "change": "modified",
+      "key": "assessment:starter-snowstorm-terminology:result",
+      "record": "assessment:starter-snowstorm-terminology",
+      "requires_review": true
+    },
+    {
+      "after": "2026-12-21",
+      "after_sha256": "cee6bc9e5aa64c5bf259e238f0a9805e3fdef5f21e15f1b884bea3a75f8d29bd",
+      "after_words": 1,
+      "before": "null",
+      "before_sha256": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b",
+      "before_words": null,
+      "category": "qualification",
+      "change": "modified",
+      "key": "assessment:starter-x-road-mediator:assessment_date",
+      "record": "assessment:starter-x-road-mediator",
+      "requires_review": true
+    },
+    {
+      "after": "api-test",
+      "after_sha256": "7f1fd85101d68072e207467a822f0752a5c39a9347a8cc66da8437addaa1d6a3",
+      "after_words": 1,
+      "before": "proposed-test",
+      "before_sha256": "e843849e3b29b9a64b87b3cc3b9ea25fee289e21c1e113ab20b5bb233a6a8010",
+      "before_words": 1,
+      "category": "qualification",
+      "change": "modified",
+      "key": "assessment:starter-x-road-mediator:assessment_type",
+      "record": "assessment:starter-x-road-mediator",
+      "requires_review": true
+    },
+    {
+      "after": "OCC information-mediator assessment kit (automated local run)",
+      "after_sha256": "5d5987a2535b00ae6d1f3dbc956b91e2090a969c25555844a851ad33acd123e3",
+      "after_words": 7,
+      "before": "null",
+      "before_sha256": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b",
+      "before_words": null,
+      "category": "qualification",
+      "change": "modified",
+      "key": "assessment:starter-x-road-mediator:assessor",
+      "record": "assessment:starter-x-road-mediator",
+      "requires_review": true
+    },
+    {
+      "after": "none",
+      "after_sha256": "140bedbf9c3f6d56a9846d2ba7088798683f4da0c248231336e6a05679e4fdfe",
+      "after_words": 1,
+      "before": "unknown",
+      "before_sha256": "b23a6a8439c0dde5515893e7c90c1e3233b8616e634470f20dc4928bcf3609bc",
+      "before_words": 1,
+      "category": "qualification",
+      "change": "modified",
+      "key": "assessment:starter-x-road-mediator:assessor_independence",
+      "record": "assessment:starter-x-road-mediator",
+      "requires_review": true
+    },
+    {
+      "after": "automated-test",
+      "after_sha256": "e4b6c7ae8e89eed28454af3f74349c733309f6647f6db811290a243a1178d5ba",
+      "after_words": 1,
+      "before": "unknown",
+      "before_sha256": "b23a6a8439c0dde5515893e7c90c1e3233b8616e634470f20dc4928bcf3609bc",
+      "before_words": 1,
+      "category": "qualification",
+      "change": "modified",
+      "key": "assessment:starter-x-road-mediator:evidence_type",
+      "record": "assessment:starter-x-road-mediator",
+      "requires_review": true
+    },
+    {
+      "after": "Local automated API test only; no independent assessor or external reproduction.",
+      "after_sha256": "e17087dba52ea164062111704abf90b946829dbcd1520b5d9ab5934db0c2344c",
+      "after_words": 11,
+      "before": "No mediator deployment, member organisations or synthetic clinical payload has been agreed.",
+      "before_sha256": "9266bb03458bf250bacc3bf7d94039244a41a2d6cc613e4c932872a5a4105ba5",
+      "before_words": 12,
+      "category": "qualification",
+      "change": "modified",
+      "key": "assessment:starter-x-road-mediator:limitations[0]",
+      "record": "assessment:starter-x-road-mediator",
+      "requires_review": true
+    },
+    {
+      "after": "Scope is OCC-GOVSTACK-INFORMATION-MEDIATOR-R001 on X-Road 7.8.1 local dev-stack with a mock service. Not production, security, performance, accessibility or clinical-safety review.",
+      "after_sha256": "685a4273c28c4748b7342894949a71a519e3ce61d9ff0742171dc9827d4f3e92",
+      "after_words": 22,
+      "before": "No OCC test has been executed and no conformance claim is made.",
+      "before_sha256": "019a972200d07657a68fd0263d14998f6a11987b1501f71558d8b4f83743e6d6",
+      "before_words": 12,
+      "category": "qualification",
+      "change": "modified",
+      "key": "assessment:starter-x-road-mediator:limitations[1]",
+      "record": "assessment:starter-x-road-mediator",
+      "requires_review": true
+    },
+    {
+      "after": "partial",
+      "after_sha256": "9834a14ab9bcaa0f6a8da71073617eac8f004e596a3fa11d807b84631b825d9d",
+      "after_words": 1,
+      "before": "not-tested",
+      "before_sha256": "1077ebc6966f4fbbff617db3a77215db2a896dfdb0a75a22704802c7caa0786c",
+      "before_words": 1,
+      "category": "qualification",
+      "change": "modified",
+      "key": "assessment:starter-x-road-mediator:result",
+      "record": "assessment:starter-x-road-mediator",
+      "requires_review": true
+    },
+    {
+      "after": {
+        "acceptance_criteria": [
+          "The response retains code system, edition or version and display term.",
+          "An unknown concept returns an explicit not-found response, not an invented code.",
+          "The observed result is recorded with the exact SNOMED CT edition used."
+        ],
+        "assessment_date": "2026-12-21",
+        "assessment_type": "api-test",
+        "assessor": "OCC terminology assessment kit (automated local run)",
+        "assessor_independence": "none",
+        "evidence_type": "automated-test",
+        "limitations": [
+          "Local automated API test only; no independent assessor or external reproduction.",
+          "Scoped to one SNOMED CT microtest lookup, one exact-version lookup and one unknown code. No release-change, mapping, expansion, content-validity, performance, security, accessibility or product-wide conformance claim.",
+          "The loaded RF2 zip is Snowstorm 12.0.1 test data, a microtest subset of the SNOMED CT International Edition, not the full edition. Its own Readme says it is subject to the SNOMED CT Affiliate License; do not redistribute it from OCC.",
+          "The server CodeSystem metadata states content=complete and release 2025-12-19 while the fixture filename says 20250301. Record the observed server version and do not infer full-edition coverage.",
+          "The import job returned COMPLETED after upload, but later GET of that job returned HTTP 500; loaded CodeSystem metadata is the persisted proof used."
+        ],
+        "requirement_ids": [
+          "OCC-TERMINOLOGY-R002"
+        ],
+        "result": "pass",
+        "source_report_url": null,
+        "specification": {
+          "name": "HL7 FHIR terminology service",
+          "url": "https://hl7.org/fhir/R4/terminology-service.html",
+          "version": "R4"
+        },
+        "specifier": null
+      },
+      "before": {
+        "acceptance_criteria": [
+          "The response retains code system, edition or version and display term.",
+          "An unknown concept returns an explicit not-found response, not an invented code.",
+          "The observed result is recorded with the exact SNOMED CT edition used."
+        ],
+        "assessment_date": null,
+        "assessment_type": "proposed-test",
+        "assessor": null,
+        "assessor_independence": "unknown",
+        "evidence_type": "unknown",
+        "limitations": [
+          "Requires a licensed SNOMED CT edition and an agreed synthetic fixture.",
+          "No OCC test has been executed and no conformance claim is made."
+        ],
+        "requirement_ids": [
+          "OCC-TERMINOLOGY-R002"
+        ],
+        "result": "not-tested",
+        "source_report_url": null,
+        "specification": {
+          "name": "HL7 FHIR terminology service",
+          "url": "https://hl7.org/fhir/R4/terminology-service.html",
+          "version": "R4"
+        },
+        "specifier": null
+      },
+      "category": "assessment-result",
+      "change": "modified",
+      "key": "starter-snowstorm-terminology",
+      "requires_review": true
+    },
+    {
+      "after": {
+        "acceptance_criteria": [
+          "An authorised synthetic exchange succeeds and preserves provenance.",
+          "An out-of-purpose request is rejected with an auditable reason.",
+          "No clinical payload or credential is exposed in the audit record."
+        ],
+        "assessment_date": "2026-12-21",
+        "assessment_type": "api-test",
+        "assessor": "OCC information-mediator assessment kit (automated local run)",
+        "assessor_independence": "none",
+        "evidence_type": "automated-test",
+        "limitations": [
+          "Local automated API test only; no independent assessor or external reproduction.",
+          "Scope is OCC-GOVSTACK-INFORMATION-MEDIATOR-R001 on X-Road 7.8.1 local dev-stack with a mock service. Not production, security, performance, accessibility or clinical-safety review.",
+          "X-Road has no purpose claim field in its REST message protocol; access is authorized by client/service/endpoint access rights. The denied ungranted endpoint has an auditable access_denied reason but is not purpose validation.",
+          "X-Road did not validate the FHIR blood-pressure profile: the profile-invalid Observation was delivered to the mock with HTTP 200 and echoed. A receiving service could reject it, but the mediator did not validate clinical profile.",
+          "The successful authorized route is WireMock mock1, which echoes JSON. It is not a clinical system and does not evaluate the payload.",
+          "Message-log request and response records were signed and carry client, service and request ids, and did not expose the payload body or credentials in this run. No cryptographic verification of signature/hash chain/timestamp/archival was performed; no credential was sent.",
+          "The upstream Hurl 8.1 scenario needed two JSONPath capture fixes; the final endpoint access grant/enable step was completed manually because the filter captured both GET and POST endpoints. Images are amd64 under emulation on arm64."
+        ],
+        "requirement_ids": [
+          "OCC-GOVSTACK-INFORMATION-MEDIATOR-R001"
+        ],
+        "result": "partial",
+        "source_report_url": null,
+        "specification": {
+          "name": "GovStack Information Mediator",
+          "url": "https://specs.govstack.global/information-mediator",
+          "version": null
+        },
+        "specifier": null
+      },
+      "before": {
+        "acceptance_criteria": [
+          "An authorised synthetic exchange succeeds and preserves provenance.",
+          "An out-of-purpose request is rejected with an auditable reason.",
+          "No clinical payload or credential is exposed in the audit record."
+        ],
+        "assessment_date": null,
+        "assessment_type": "proposed-test",
+        "assessor": null,
+        "assessor_independence": "unknown",
+        "evidence_type": "unknown",
+        "limitations": [
+          "No mediator deployment, member organisations or synthetic clinical payload has been agreed.",
+          "No OCC test has been executed and no conformance claim is made."
+        ],
+        "requirement_ids": [
+          "OCC-GOVSTACK-INFORMATION-MEDIATOR-R001"
+        ],
+        "result": "not-tested",
+        "source_report_url": null,
+        "specification": {
+          "name": "GovStack Information Mediator",
+          "url": "https://specs.govstack.global/information-mediator",
+          "version": null
+        },
+        "specifier": null
+      },
+      "category": "assessment-result",
+      "change": "modified",
+      "key": "starter-x-road-mediator",
+      "requires_review": true
+    },
+    {
+      "after": "Assessment status describes OCC’s work, not the quality of a project. Independent verification is still outstanding. Assessment records: 4 pass, 3 partial. Recorded pass and partia",
+      "after_sha256": "a7d91da1b696071d75679b3cc1ec2ca9a7b7b2f562638a3d7c048eea1ac8a752",
+      "after_words": 159,
+      "before": "Assessment status describes OCC’s work, not the quality of a project. Independent verification is still outstanding. Assessment records: 3 pass, 2 partial, 2 not tested. Recorded p",
+      "before_sha256": "64178f299b2a21945af5a056857dd0af2b0d2677ec9026c35b8743c96be74d1b",
+      "before_words": 132,
+      "category": "prose",
+      "change": "modified",
+      "key": "assurance.html#assessment-programme::p#2",
+      "kind": "p",
+      "requires_review": true,
+      "section": "assurance.html#assessment-programme"
+    },
+    {
+      "after": "First wave: CaboLabs EHRServer · EHRbase · FerroEHR · HAPI FHIR · OpenCR · Snowstorm · X-Road. 7 assessment records exist: 4 pass, 3 partial. The first executable methods are the O",
+      "after_sha256": "174561c677f5a7dccfbd8ee6d936d42226cd556153c4a397f51c2612ec1496ff",
+      "after_words": 155,
+      "before": "First wave: CaboLabs EHRServer · EHRbase · FerroEHR · HAPI FHIR · OpenCR · Snowstorm · X-Road. 7 assessment records exist: 3 pass, 2 partial, 2 not tested. The first executable met",
+      "before_sha256": "d9709156592cd27e99c5f8c5bab006f50235748335249aa2ba96d1a20472b60e",
+      "before_words": 122,
+      "category": "prose",
+      "change": "modified",
+      "key": "assurance.html#assessment-programme::p#4",
+      "kind": "p",
+      "requires_review": true,
+      "section": "assurance.html#assessment-programme"
+    },
+    {
+      "after": "Veredictum is an independent openEHR testing instrument. Its reports are not official openEHR certification; assess tool version, test independence, scope and results. Seven local ",
+      "after_sha256": "70ba510d615c5ba20d2864f077d2c368e0e716d690841f2744d01cefc26e5dfd",
+      "after_words": 61,
+      "before": "Veredictum is an independent openEHR testing instrument. Its reports are not official openEHR certification; assess tool version, test independence, scope and results. Five local a",
+      "before_sha256": "39291013657a8da50a84d8c1b3e50b04d018526e8ea212c8c6375bb2ec0758b9",
+      "before_words": 55,
+      "category": "prose",
+      "change": "modified",
+      "key": "assurance.html#a-requirement-should-lead-to-a-test::p#15",
+      "kind": "p",
+      "requires_review": true,
+      "section": "assurance.html#a-requirement-should-lead-to-a-test"
+    },
+    {
+      "after": "7 assessment records are shown here: 4 pass, 3 partial. The pass and partial records are local automated API tests, not independent verification. They test one requirement at the r",
+      "after_sha256": "facc67f84fc8c27a50ad1eb3c65f9c1135b5aa7776ca4406d8aec8898f84bd95",
+      "after_words": 62,
+      "before": "7 assessment records are shown here: 3 pass, 2 partial, 2 not tested. The pass and partial records are local automated API tests, not independent verification. They test one requir",
+      "before_sha256": "f4d1492f462cd4c42881f0c895444c450be8d47ee4d7e4e0fb291beeeb7b723b",
+      "before_words": 65,
+      "category": "prose",
+      "change": "modified",
+      "key": "assurance.html#assessment-starter-pack::p#1",
+      "kind": "p",
+      "requires_review": true,
+      "section": "assurance.html#assessment-starter-pack"
+    },
+    {
+      "after": "API testresult: pass",
+      "after_sha256": "89a4632d1e6a66e99b3d7af0e1aabdbea932da0c975dde96a2066c5b801a44bc",
+      "after_words": 3,
+      "before": "proposed testnot tested",
+      "before_sha256": "a24e05fa4164463bb435ae8bb3f4196cf3828f33e25c04c29c37586a774007bf",
+      "before_words": 3,
+      "category": "prose",
+      "change": "modified",
+      "key": "assurance.html#assessment-starter-pack::p#42",
+      "kind": "p",
+      "requires_review": true,
+      "section": "assurance.html#assessment-starter-pack"
+    },
+    {
+      "after": "Method: Import the Snowstorm 12.0.1 microtest RF2 fixture, query the FHIR CodeSystem metadata, resolve concept 404684003, then look up an unknown code.",
+      "after_sha256": "76b5c9b29cfc533b7db967ffc00cd5bdf819426c9178c9882ce4e2ef50f60f8f",
+      "after_words": 24,
+      "before": "Proposed method: Resolve a synthetic Systematized Nomenclature of Medicine Clinical Terms (SNOMED CT) concept through the FHIR terminology interface and verify the code system, edi",
+      "before_sha256": "d4094b3cf8b55ce393dab52a9219f343630eb8c0e0ebe3af1b286f8646aaa641",
+      "before_words": 31,
+      "category": "prose",
+      "change": "modified",
+      "key": "assurance.html#assessment-starter-pack::p#46",
+      "kind": "p",
+      "requires_review": true,
+      "section": "assurance.html#assessment-starter-pack"
+    },
+    {
+      "after": "The observed result is recorded with the exact Systematized Nomenclature of Medicine Clinical Terms (SNOMED CT) edition used.",
+      "after_sha256": "279036a5a22901a59ebe490b228ca03075a972c0ff18e2bef9e60e23435e19d2",
+      "after_words": 18,
+      "before": "The observed result is recorded with the exact SNOMED CT edition used.",
+      "before_sha256": "7427cc0ae91adfdcef5aee8ed6356843e58a7396188628193a13d5f4dd6e9a4a",
+      "before_words": 12,
+      "category": "prose",
+      "change": "modified",
+      "key": "assurance.html#assessment-starter-pack::li#50",
+      "kind": "li",
+      "requires_review": true,
+      "section": "assurance.html#assessment-starter-pack"
+    },
+    {
+      "after": "Assessment date: 2026-12-21 · Assessor: OCC terminology assessment kit (automated local run) · Assessor independence: none · Evidence type: automated-test",
+      "after_sha256": "dbc5d38a1d9d9ba608505d780884518e9e757c8a1975328be81d59335900481f",
+      "after_words": 17,
+      "before": "No result. No assessor, environment or acceptance date is assigned.",
+      "before_sha256": "5a141a4a581628d7d7471026cb8debd34ec9d2ce2e25f767c3f2e3b31fa55966",
+      "before_words": 10,
+      "category": "prose",
+      "change": "modified",
+      "key": "assurance.html#assessment-starter-pack::p#51",
+      "kind": "p",
+      "requires_review": true,
+      "section": "assurance.html#assessment-starter-pack"
+    },
+    {
+      "after": "Local automated API test only; no independent assessor or external reproduction.",
+      "after_sha256": "e17087dba52ea164062111704abf90b946829dbcd1520b5d9ab5934db0c2344c",
+      "after_words": 11,
+      "before": "Requires a licensed SNOMED CT edition and an agreed synthetic fixture.",
+      "before_sha256": "d8a8c7f4e847451f8e0574002106649a9de278eed81bd136195082f990b81ad0",
+      "before_words": 11,
+      "category": "prose",
+      "change": "modified",
+      "key": "assurance.html#assessment-starter-pack::li#53",
+      "kind": "li",
+      "requires_review": true,
+      "section": "assurance.html#assessment-starter-pack"
+    },
+    {
+      "after": "Scoped to one SNOMED CT microtest lookup, one exact-version lookup and one unknown code. No release-change, mapping, expansion, content-validity, performance, security, accessibili",
+      "after_sha256": "e727528ae6ce941f4c3baf2ce934498f1e8b3524a7d551f67132ade2b07de6e9",
+      "after_words": 26,
+      "before": "No OCC test has been executed and no conformance claim is made.",
+      "before_sha256": "019a972200d07657a68fd0263d14998f6a11987b1501f71558d8b4f83743e6d6",
+      "before_words": 12,
+      "category": "prose",
+      "change": "modified",
+      "key": "assurance.html#assessment-starter-pack::li#54",
+      "kind": "li",
+      "requires_review": true,
+      "section": "assurance.html#assessment-starter-pack"
+    },
+    {
+      "after": "The loaded RF2 zip is Snowstorm 12.0.1 test data, a microtest subset of the SNOMED CT International Edition, not the full edition. Its own Readme says it is subject to the SNOMED C",
+      "after_sha256": "9430fce75f61a5add6ac9bd57ec0156f7c2457a6a8be4d70ebe3db6c202e68e8",
+      "after_words": 43,
+      "before": "Assessment record",
+      "before_sha256": "9badc4ffa15ce0e80522f5313ad6ba2ad7264ef5167751ea048591ada4dc8a8f",
+      "before_words": 2,
+      "category": "prose",
+      "change": "modified",
+      "key": "assurance.html#assessment-starter-pack::p#55",
+      "kind": "p",
+      "requires_review": true,
+      "section": "assurance.html#assessment-starter-pack"
+    },
+    {
+      "after": "Assessment record · Open the registry test kit",
+      "after_sha256": "189946ad23faab081091097311be532adf9f40810c210d62a524d930bbf9fa87",
+      "after_words": 7,
+      "before": "Assessment record",
+      "before_sha256": "9badc4ffa15ce0e80522f5313ad6ba2ad7264ef5167751ea048591ada4dc8a8f",
+      "before_words": 2,
+      "category": "prose",
+      "change": "modified",
+      "key": "assurance.html#assessment-starter-pack::p#104",
+      "kind": "p",
+      "requires_review": true,
+      "section": "assurance.html#assessment-starter-pack"
+    },
+    {
+      "after": "API testresult: partial",
+      "after_sha256": "40db153993fa6e330aa5b83a87a4ff5b4987aec1a0737fde3aa7c22f4b652fe7",
+      "after_words": 3,
+      "before": "proposed testnot tested",
+      "before_sha256": "a24e05fa4164463bb435ae8bb3f4196cf3828f33e25c04c29c37586a774007bf",
+      "before_words": 3,
+      "category": "prose",
+      "change": "modified",
+      "key": "assurance.html#assessment-starter-pack::p#105",
+      "kind": "p",
+      "requires_review": true,
+      "section": "assurance.html#assessment-starter-pack"
+    },
+    {
+      "after": "Method: Run the official X-Road dev stack with two security servers, send an authorized synthetic FHIR Observation and a profile-invalid one, attempt an ungranted endpoint request,",
+      "after_sha256": "5fa826548de08597262d7018238e0b635201e17a46f867e5ba7cdc4e06c37af3",
+      "after_words": 33,
+      "before": "Proposed method: Send a synthetic authorized clinical exchange through the mediator, then attempt an out-of-purpose request and verify rejection, provenance and audit records.",
+      "before_sha256": "0412e988cde67e0cca364221de3be9d1fe99fdedbd275297ab03b94309d20994",
+      "before_words": 23,
+      "category": "prose",
+      "change": "modified",
+      "key": "assurance.html#assessment-starter-pack::p#109",
+      "kind": "p",
+      "requires_review": true,
+      "section": "assurance.html#assessment-starter-pack"
+    },
+    {
+      "after": "Assessment date: 2026-12-21 · Assessor: OCC information-mediator assessment kit (automated local run) · Assessor independence: none · Evidence type: automated-test",
+      "after_sha256": "c684253da1383b2ca509f2130556ef3a6038911bc0edb255bba3a389cadf49ff",
+      "after_words": 17,
+      "before": "No result. No assessor, environment or acceptance date is assigned.",
+      "before_sha256": "5a141a4a581628d7d7471026cb8debd34ec9d2ce2e25f767c3f2e3b31fa55966",
+      "before_words": 10,
+      "category": "prose",
+      "change": "modified",
+      "key": "assurance.html#assessment-starter-pack::p#114",
+      "kind": "p",
+      "requires_review": true,
+      "section": "assurance.html#assessment-starter-pack"
+    },
+    {
+      "after": "Local automated API test only; no independent assessor or external reproduction.",
+      "after_sha256": "e17087dba52ea164062111704abf90b946829dbcd1520b5d9ab5934db0c2344c",
+      "after_words": 11,
+      "before": "No mediator deployment, member organisations or synthetic clinical payload has been agreed.",
+      "before_sha256": "9266bb03458bf250bacc3bf7d94039244a41a2d6cc613e4c932872a5a4105ba5",
+      "before_words": 12,
+      "category": "prose",
+      "change": "modified",
+      "key": "assurance.html#assessment-starter-pack::li#116",
+      "kind": "li",
+      "requires_review": true,
+      "section": "assurance.html#assessment-starter-pack"
+    },
+    {
+      "after": "Scope is OCC-GOVSTACK-INFORMATION-MEDIATOR-R001 on X-Road 7.8.1 local dev-stack with a mock service. Not production, security, performance, accessibility or clinical-safety review.",
+      "after_sha256": "685a4273c28c4748b7342894949a71a519e3ce61d9ff0742171dc9827d4f3e92",
+      "after_words": 22,
+      "before": "No OCC test has been executed and no conformance claim is made.",
+      "before_sha256": "019a972200d07657a68fd0263d14998f6a11987b1501f71558d8b4f83743e6d6",
+      "before_words": 12,
+      "category": "prose",
+      "change": "modified",
+      "key": "assurance.html#assessment-starter-pack::li#117",
+      "kind": "li",
+      "requires_review": true,
+      "section": "assurance.html#assessment-starter-pack"
+    },
+    {
+      "after": "X-Road has no purpose claim field in its Representational State Transfer (REST) message protocol; access is authorized by client/service/endpoint access rights. The denied ungrante",
+      "after_sha256": "663b22be006a3d073ecc6cfbb9425d9839853dbc283ba57597ec6ca4fded6f5c",
+      "after_words": 38,
+      "before": "Assessment record",
+      "before_sha256": "9badc4ffa15ce0e80522f5313ad6ba2ad7264ef5167751ea048591ada4dc8a8f",
+      "before_words": 2,
+      "category": "prose",
+      "change": "modified",
+      "key": "assurance.html#assessment-starter-pack::p#118",
+      "kind": "p",
+      "requires_review": true,
+      "section": "assurance.html#assessment-starter-pack"
+    },
+    {
+      "after": "7 assessment records exist: 4 pass, 3 partial. The recorded pass and partial results are local automated API tests, not independent verification or product-wide conformance.",
+      "after_sha256": "eac7706db359315644d879eaf242fb9de0468e78bc9c919a22ff1bee40ba667f",
+      "after_words": 25,
+      "before": "7 assessment records exist: 3 pass, 2 partial, 2 not tested. The recorded pass and partial results are local automated API tests, not independent verification or product-wide confo",
+      "before_sha256": "781d7addb291d0613c7912ebdaa2c16e3473cb4169edad478d4e699c9be2e287",
+      "before_words": 28,
+      "category": "prose",
+      "change": "modified",
+      "key": "assurance.html#evidence-strength::p#3",
+      "kind": "p",
+      "requires_review": true,
+      "section": "assurance.html#evidence-strength"
+    },
+    {
+      "after": "OCC assessment record: OCC-TERMINOLOGY-R002 — pass.",
+      "after_sha256": "271f517bacbe20fcace2bd3254ab90ec9b963aa96d728ba078c57bea7c7153c8",
+      "after_words": 5,
+      "before": "OCC assessment record: OCC-TERMINOLOGY-R002 — not tested.",
+      "before_sha256": "06eacbe3fe941fe06ed81995f8dec7cd2e1b07c41bce863ef6301dab8f3be8d7",
+      "before_words": 6,
+      "category": "prose",
+      "change": "modified",
+      "key": "software.html#open-software-catalogue::li#3393",
+      "kind": "li",
+      "requires_review": true,
+      "section": "software.html#open-software-catalogue"
+    },
+    {
+      "after": "OCC assessment record: OCC-GOVSTACK-INFORMATION-MEDIATOR-R001 — partial.",
+      "after_sha256": "19387c5e53cb48fd6ee42fc75b78aee97e3cc64a8db4657a5f388f6b2536257c",
+      "after_words": 5,
+      "before": "OCC assessment record: OCC-GOVSTACK-INFORMATION-MEDIATOR-R001 — not tested.",
+      "before_sha256": "00b19feae8443a4d11f39acbfa0ee7565b45e274ce81f14e991e9f36f5d2d28b",
+      "before_words": 6,
+      "category": "prose",
+      "change": "modified",
+      "key": "software.html#open-software-catalogue::li#3748",
+      "kind": "li",
+      "requires_review": true,
+      "section": "software.html#open-software-catalogue"
+    },
+    {
+      "after": "OCC assessment is tracked separately from these catalogue labels. Independent verification is still outstanding; assessment records: 4 pass, 3 partial. Every record shows its asses",
+      "after_sha256": "e7f3479c2f747f1e5ae5f8eb3fe25f6f03ac48d419654139b70c2d4c2da1cfc4",
+      "after_words": 45,
+      "before": "OCC assessment is tracked separately from these catalogue labels. Independent verification is still outstanding; assessment records: 3 pass, 2 partial, 2 not tested. Every record s",
+      "before_sha256": "83ec8e232871bf77fdaa111cd79cb75ae0160e4ea11213a7b6cec5ad45221bd4",
+      "before_words": 48,
+      "category": "prose",
+      "change": "modified",
+      "key": "software.html#how-records-are-classified::p#7",
+      "kind": "p",
+      "requires_review": true,
+      "section": "software.html#how-records-are-classified"
+    },
+    {
+      "after": "Proposed assessments involving a mapped requirement: starter-snowstorm-terminology (pass)",
+      "after_sha256": "de6cf19c03cfd66504ff715edf74aae8f555e4d8b422f7bec3857b060c1f5526",
+      "after_words": 8,
+      "before": "Proposed assessments involving a mapped requirement: starter-snowstorm-terminology (not tested)",
+      "before_sha256": "9f98e0a7c209bd5a3e7d5a425004fe0b12902f574532dcfcefea1479336f619f",
+      "before_words": 9,
+      "category": "prose",
+      "change": "modified",
+      "key": "who-dpi-h.html#components::p#87",
+      "kind": "p",
+      "requires_review": true,
+      "section": "who-dpi-h.html#components"
+    },
+    {
+      "after_sha256": "564bc0dd6410613c81db64b10dca3fad2b9812c8685901fd268410273958df74",
+      "before_sha256": "5e773e3201f53579b3af56dc7cbd7d36ccfefbc5a5760ff5b144d541e437274d",
+      "category": "linked-resource",
+      "change": "modified",
+      "key": "api/summary.json",
+      "requires_review": true
+    },
+    {
+      "after_sha256": "44804d204aefd45e496439435e11c684e2fe8026f7dad76d653cd86307091b71",
+      "before_sha256": "e9a88f0f4edd38d9d9491bd7abdafe3e29e5104f5294be29ac6e635c65c61026",
+      "category": "linked-resource",
+      "change": "modified",
+      "key": "data/assessments.json",
+      "requires_review": true
+    },
+    {
+      "after_sha256": "56b7ebecc5e96a996b70ba8a23af91ead3e97a4482f052f7801459ce080afbef",
+      "before_sha256": "bafbb929aff38e2e15a0c459739cdb2500b2130c3353cfff16b6e32c8f3cba3d",
+      "category": "linked-resource",
+      "change": "modified",
+      "key": "data/catalogue.json",
+      "requires_review": true
+    },
+    {
+      "after_sha256": "ba0c15baebe627bf3db0de281d1b38272a462a9069947fc7abff220ddcbccaeb",
+      "before_sha256": "796403d7d47f7eca758f4c40befb2bb6108fc0fc1512640f4ebed5b7fd0cd724",
+      "category": "linked-resource",
+      "change": "modified",
+      "key": "docs/assurance/assessment-programme.md",
+      "requires_review": true
+    },
+    {
+      "after_sha256": "2955797f3c41cd83078390dd5e790b72a9a55fe83bae8f85c6c3ba09120fcdc3",
+      "before_sha256": "0fc1df5dad547b548121418319bb7c306e5439d7cd27291f2ccb6e3cfea1a6a5",
+      "category": "linked-resource",
+      "change": "modified",
+      "key": "llms.txt",
+      "requires_review": true
+    },
+    {
+      "after_sha256": "c55c49f24e7a736bbb80c595cb32cfb57234e7e608e95f9df1716ed56d0ab5d4",
+      "before_sha256": "699687266b6db0eee5ef25c07684383a3825b9d35ad4be3f77427561cf6f2cb3",
+      "category": "linked-resource",
+      "change": "modified",
+      "key": "pagefind/pagefind-entry.json",
+      "requires_review": true
+    },
+    {
+      "after_sha256": "65bd4c530cd4b138a90065f6b2d3587ba24d48a0cea27a3a776fa9b1441927e2",
+      "before_sha256": "ba7ccbf499475ccce515057fdca8c4ebbe47370ab57a27a5db3d9b9ab669bf70",
+      "category": "public-json-hash",
+      "change": "modified",
+      "key": "api/knowledge.json",
+      "requires_review": true
+    },
+    {
+      "after_sha256": "564bc0dd6410613c81db64b10dca3fad2b9812c8685901fd268410273958df74",
+      "before_sha256": "5e773e3201f53579b3af56dc7cbd7d36ccfefbc5a5760ff5b144d541e437274d",
+      "category": "public-json-hash",
+      "change": "modified",
+      "key": "api/summary.json",
+      "requires_review": true
+    },
+    {
+      "after_sha256": "44804d204aefd45e496439435e11c684e2fe8026f7dad76d653cd86307091b71",
+      "before_sha256": "e9a88f0f4edd38d9d9491bd7abdafe3e29e5104f5294be29ac6e635c65c61026",
+      "category": "public-json-hash",
+      "change": "modified",
+      "key": "data/assessments.json",
+      "requires_review": true
+    },
+    {
+      "after_sha256": "56b7ebecc5e96a996b70ba8a23af91ead3e97a4482f052f7801459ce080afbef",
+      "before_sha256": "bafbb929aff38e2e15a0c459739cdb2500b2130c3353cfff16b6e32c8f3cba3d",
+      "category": "public-json-hash",
+      "change": "modified",
+      "key": "data/catalogue.json",
+      "requires_review": true
+    }
+  ],
+  "schema_version": "2.0",
+  "summary": {
+    "added": 86,
+    "by_category": {
+      "assessment-result": {
+        "modified": 2
+      },
+      "fragment-reference": {
+        "added": 2
+      },
+      "linked-json": {
+        "added": 7
+      },
+      "linked-resource": {
+        "added": 12,
+        "modified": 6
+      },
+      "page-link": {
+        "added": 19
+      },
+      "prose": {
+        "added": 19,
+        "modified": 23
+      },
+      "public-json-hash": {
+        "modified": 4
+      },
+      "qualification": {
+        "added": 8,
+        "modified": 16
+      },
+      "structured-field": {
+        "added": 19,
+        "modified": 20,
+        "removed": 2
+      }
+    },
+    "modified": 71,
+    "relocated": 0,
+    "removed": 2,
+    "requires_review": 73
+  }
+}

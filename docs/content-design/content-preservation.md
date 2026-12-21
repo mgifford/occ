@@ -4,7 +4,7 @@ Phase 0.1 separates three things that the original manifest combined:
 
 | Artifact | Role | Normal regeneration |
 | --- | --- | --- |
-| [`preservation-baseline.json`](preservation-baseline.json) | The active approved snapshot (`occ-preservation-2026-12-21-opencr-registry`), which supersedes the earlier archived baselines. | **Never rewritten** by the inventory command. |
+| [`preservation-baseline.json`](preservation-baseline.json) | The active approved snapshot (`occ-preservation-2026-12-21-snowstorm-xroad`), which supersedes the earlier archived baselines. | **Never rewritten** by the inventory command. |
 | [`preservation-observation.json`](preservation-observation.json) | The content observed in the current checkout. | Rewritten by `tools/content_inventory.py`. |
 | [`preservation-comparison.json`](preservation-comparison.json) and [`.md`](preservation-comparison.md) | Added, removed, modified and relocated content, with review flags. | Rewritten from baseline and observation. |
 
@@ -52,6 +52,11 @@ through [`baseline-approvals/2026-12-21-opencr-registry.json`](baseline-approval
 It recorded the OpenCR partial result and its missing merge AuditEvent, corrected the MIT licence and
 reduced G14 from 16 to 15 records. The G14 anchor moved from the old count-based title to
 `#unresolved-licensing-evidence-parked-for-15-records`; no other anchor was removed.
+
+On 2026-12-21 the Snowstorm/X-Road review promoted `occ-preservation-2026-12-21-snowstorm-xroad`
+through [`baseline-approvals/2026-12-21-snowstorm-xroad.json`](baseline-approvals/2026-12-21-snowstorm-xroad.json).
+It records the Snowstorm pass and X-Road partial result, completing local automated results for all
+seven first-wave records, without removing a page or anchor.
 
 ```zsh
 python3 tools/build.py
@@ -215,20 +220,31 @@ The active baseline is now `occ-preservation-2026-12-21-opencr-registry`; the pr
 [`preservation-comparisons/opencr-registry-2026-12-21.json`](preservation-comparisons/opencr-registry-2026-12-21.json);
 the regenerated comparison is empty.
 
+The active baseline is now `occ-preservation-2026-12-21-snowstorm-xroad`; the previous
+`occ-preservation-2026-12-21-opencr-registry` was archived. The new comparison is archived at
+[`preservation-comparisons/snowstorm-xroad-2026-12-21.json`](preservation-comparisons/snowstorm-xroad-2026-12-21.json);
+the regenerated comparison is empty.
+
 ### Phase 1D.1 Adoption page-navigation review — pending
 
-The Phase 1D.1 pilot was built on main `9efa24a1` against the active
-`occ-preservation-2026-12-21-opencr-registry` baseline. Its candidate
-observation is
-`bca584886c9d88d75cf99a475f46d9aaaac2fecb7891cb71d55e1af46486cb24`
+The Phase 1D.1 pilot was initially built on main `9efa24a1` against the then-active
+`occ-preservation-2026-12-21-opencr-registry` baseline. Main later advanced to
+`2c2c29af` (the Snowstorm/X-Road assessment) and promoted
+`occ-preservation-2026-12-21-snowstorm-xroad`. This branch merged that main and
+refreshed its review against the active snowstorm baseline
+(observation `48726cdf58ab0e0ee45e0b9be4a9d1cbe0708811cfedf724bc6b3b5118edaa91`).
+Its candidate observation is
+`dfd87b8fd28ec628d74905cc3fdb64e697274339ddb8edc001de2a5443f7c652`
 with comparison
-`c56e5b944ce8eb48efe09e47059ee4ccdbe0935fc910099c4a4d8039c4862a5c`:
+`4d2c77694c63e296c2fed4d5ec177512cc28635fd11c9d7ac057615848b167a9`:
 **79 added, 7 modified, 0 removed, 0 relocated, 7 require review**. The seven
 are the five link-label blocks whose structural kind changed from `text` to
 `li`, the scoped `assets/site.css` change and the rebuilt
 `pagefind/pagefind-entry.json`. No anchor, record or ordinary page text was
-removed. The comparison is archived at
-[`preservation-comparisons/phase-1d1-adoption-navigation-2026-12-21.json`](preservation-comparisons/phase-1d1-adoption-navigation-2026-12-21.json).
+removed. The refreshed comparison is archived at
+[`preservation-comparisons/phase-1d1-adoption-navigation-snowstorm-review-2026-12-21.json`](preservation-comparisons/phase-1d1-adoption-navigation-snowstorm-review-2026-12-21.json).
+The earlier OpenCR-baseline snapshot is retained as a superseded record, not an
+approval candidate.
 
 No review decision has been recorded for this observation; the active baseline
 and comparison remain unchanged from main until a maintainer decides. Do not

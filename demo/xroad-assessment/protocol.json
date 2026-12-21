@@ -1,0 +1,124 @@
+{
+  "schema_version": "1.0",
+  "kit_id": "occ-information-mediator-r001",
+  "status": "proposed-test",
+  "requirement_ids": [
+    "OCC-GOVSTACK-INFORMATION-MEDIATOR-R001"
+  ],
+  "title": "X-Road authorized synthetic exchange, access denial and audit inspection",
+  "synthetic": true,
+  "source": {
+    "name": "X-Road",
+    "repository": "https://github.com/nordic-institute/X-Road",
+    "release": "7.8.1",
+    "commit": "f71b2e0ed16d31190ff378230b366519cb9bbda2",
+    "installed_version": "7.8.1-0.ubuntu22.04",
+    "source_tag_used": "7.8.0 commit 3c3cff6502e648889920ef3be5f9421d5648c4a7; dev-stack and Hurl files are identical at 7.8.1",
+    "licence": "MIT",
+    "images": {
+      "central_server": "ghcr.io/nordic-institute/xrddev-central-server@sha256:1041e967e39febb1279c8f81d480de6b18f37bad35001777678b827570e7c66c",
+      "security_server": "ghcr.io/nordic-institute/xrddev-security-server@sha256:6100f3aa1ad7e7d21511a52cd7d22a71c42b195b24080b2a41b590bca9e68576",
+      "testca": "ghcr.io/nordic-institute/xrddev-testca@sha256:f29860eb57d8e13e51ac503f8a29098a2d92eb7d26262da21418697a03390414",
+      "example_restapi": "ghcr.io/nordic-institute/xrddev-example-restapi@sha256:6d558593d346aab6f85b86fa5ad4695d819fcc7ed6871b91dab7e7c0012ea1a2",
+      "example_adapter": "niis/example-adapter@sha256:5fb8784d2fd426a14671af29e2f17a66032546bc5b7a9afaef96af6d3b688c5c",
+      "wiremock": "wiremock/wiremock@sha256:69813a9bda7dc3b9761d009a93bc7ea1cd716d148eb0616572faba9b6cc079a3",
+      "hurl_local_build": "xrd-dev-stack-hurl@sha256:c977dbb9538c8e6adeaf9301193115b8e24b43dbf309ac8a4c7d677d7aa65027"
+    }
+  },
+  "dev_stack": {
+    "directory": "Docker/xrd-dev-stack",
+    "container_names": {
+      "ss1": "ss1",
+      "ss0": "ss0",
+      "cs": "cs"
+    },
+    "compose_files": [
+      "compose.yaml",
+      "compose.dev.yaml"
+    ],
+    "compose_sha256": "06610a49908427a065620fe16e2a605b293c069458b87bec0870f90e9677c162",
+    "compose_dev_sha256": "66f5a0a694450a69bbab9ae9d1e6dbe4c2c9ea9b815e5a3898e18074b5f6720f",
+    "env_sha256": "5caf878a6530ade741d4c6f8813019a8e927b5ede44cc70e25bf1c568f34ea88",
+    "setup_hurl_original_sha256": "053e87e9a9b6e21275b5b9cbbf0dd6bfd3b53c66dee0064586e27603643fe74f",
+    "setup_hurl_mutated_sha256": "694fa9df953c916ea04119cca6f3d16af04d2f5887d6540b3d330dce13496281",
+    "locals_gateway_ss1": "http://localhost:4310",
+    "locals_admin_ss1": "https://localhost:4200",
+    "client": "DEV/COM/4321/TestClient",
+    "client_subsystem": "TestClient",
+    "producer_member": "DEV/COM/1234",
+    "producer_subsystem": "TestService",
+    "hurl_patch": "Removed only the trailing `nth 0` from two JSONPath captures in setup.hurl (lines 667 and 1116 in the 7.8.0 file) because hurl 8.1 already returns the scalar string and rejects nth. All request bodies/assertions are unchanged. Setup then reached entry 91; its final access grant and enable step was completed with the same JSON via the SS0 admin API because the new filter returned two endpoint ids (GET 67 and POST 68)."
+  },
+  "routes": {
+    "authorized": {
+      "method": "POST",
+      "path": "/r1/DEV/COM/1234/TestService/mock1",
+      "expected_status": 200,
+      "response": "WireMock mock echoes request.body as requestBody after X-Road adds provenance headers"
+    },
+    "unauthorized_endpoint": {
+      "method": "POST",
+      "path": "/r1/DEV/COM/1234/TestService/restapi/api/members",
+      "expected_status": 500,
+      "expected_error_header": "server.serverproxy.access_denied",
+      "note": "TestClient has only endpoint-level access to GET /api/members (endpoint id 67), not POST."
+    }
+  },
+  "fixtures": {
+    "synthetic_observation": {
+      "path": "demo/xroad-assessment/fixtures/synthetic-observation.json",
+      "sha256": "a30aadebeaf62ad9e6fb972405ce11974d4eeef7747280088b38d0727dcf5523",
+      "description": "Synthetic blood-pressure FHIR Observation, 118/76 mm[Hg], 2026-01-12T09:00:00Z; no real person"
+    },
+    "clinically_invalid_observation": {
+      "path": "demo/xroad-assessment/fixtures/clinically-invalid-observation.json",
+      "sha256": "7f31570fe94ff1ba8ec232c4e3c2a24b52239f3a559c4fa6a367abcacba57c5e",
+      "description": "The missing-effectiveDateTime Observation from OCC-EXCHANGE-R001; HAPI returned 422 at Observation.effective[x] for it"
+    },
+    "hapi_validation_basis": "demo/exchange-assessment/evidence/hapi-run.json"
+  },
+  "audit": {
+    "message_log": {
+      "container": "ss1",
+      "db": "messagelog",
+      "user": "messagelog",
+      "table": "messagelog.logrecord",
+      "fields_checked": [
+        "xrequestid",
+        "message",
+        "signature",
+        "hashchain",
+        "discriminator",
+        "response"
+      ]
+    },
+    "operational_monitor": {
+      "container": "ss1",
+      "db": "op-monitor",
+      "user": "opmonitor",
+      "table": "opmonitor.operational_data",
+      "fields_checked": [
+        "x_request_id",
+        "succeeded",
+        "status_code",
+        "fault_code",
+        "fault_string",
+        "service_code",
+        "rest_method",
+        "client_subsystem_code",
+        "service_subsystem_code"
+      ]
+    },
+    "access": "Local read via docker exec psql. Summary fields only are copied into the report. Passwords are read from /etc/xroad/db.properties inside the container and not written."
+  },
+  "limits": [
+    "Local automated API test only; no independent assessor or external reproduction.",
+    "Scope is OCC-GOVSTACK-INFORMATION-MEDIATOR-R001 on the X-Road 7.8.1 local development stack. It is not a production, security, performance, accessibility or clinical-safety review.",
+    "X-Road requires an application purpose/policy layer: its docs describe purpose limitation as a member-specific policy principle. The REST protocol has no purpose claim field and the tested local setup authorised access by client/service/endpoint only. It did not validate purpose.",
+    "X-Road did not validate the FHIR blood-pressure profile: the profile-invalid Observation was routed to the mock and returned 200, echoing the payload. A receiving service could reject it, but that was not tested here.",
+    "The successful authorized route is the WireMock test service (mock1), which echoes JSON. It is not a clinical system and does not evaluate the payload.",
+    "The message log stores signed HTTP message headers but not the payload in this run; operational monitoring stores metadata, not payload. No cryptographic verification of signatures, hash-chain, timestamp or archival was performed. The test sent no credential, so it cannot establish credential non-disclosure broadly.",
+    "The official dev-stack scenario was patched only to work with Hurl 8.1 JSONPath behavior. The final access grant was completed manually after the scenario failed at step 91.",
+    "The images under :latest tags resolved to X-Road 7.8.1-0.ubuntu22.04 and amd64 images on this arm64 host. Exact image digests are recorded."
+  ]
+}

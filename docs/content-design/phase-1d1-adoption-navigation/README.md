@@ -5,6 +5,7 @@ request; not approved, merged or published, and no preservation baseline has
 been promoted.** Starting main: `9efa24a1e65a7fe66a2f4ef30241c2369b06859a`.
 Implementation branch: `content-design/phase-1d1-adoption-navigation`.
 Candidate commit: `8b84ec395cfa2d5c2458fa22d09989a84b0756cb`. Draft PR: [#188](https://github.com/mgifford/occ/pull/188).
+Main merged for the refreshed review: `2c2c29af` (PR [#189](https://github.com/mgifford/occ/pull/189)).
 
 This is a bounded pilot on [the Adoption page](../../../adoption.html), not a
 general redesign of page navigation. It adds local task-oriented shortcuts, a
@@ -20,6 +21,12 @@ The starting main was `9efa24a1` (PR #187). Its active preservation baseline was
 current observation were both
 `ca55ecbdd157469caec8309733d1e6cf5980301b960f57b0af250e84a286403b`,
 and the comparison was empty.
+
+Main later advanced to `2c2c29af` (PR #189, the Snowstorm/X-Road assessment)
+and promoted `occ-preservation-2026-12-21-snowstorm-xroad`. This branch merged
+that main, retained its content and regenerated this review against the new
+active baseline. The earlier OpenCR-baseline snapshot is retained as a
+superseded record and is not the approval target.
 
 The verified starting Adoption page has **25 top-level sections**, following
 the historical inventory in the brief. The baseline also has a History links
@@ -62,11 +69,14 @@ ranking, structured/API/MCP contracts and new runtime dependencies. Phase
   and implementation evidence/patient journeys.
 - The new component uses existing colour, focus and theme tokens, with responsive
   styling scoped to `.page-contents` and `.related-guidance`.
-- The complete duplicated contents list is omitted from Pagefind indexing with
-  `data-pagefind-ignore`; the shortcut text and existing introductory content
-  are not excluded. Pagefind 1.4.0 still indexes 30 pages, and its 12-query
-  evaluation is identical before and after (10/12 top-eight expectations, the
-  same two known misses).
+- New-only navigation chrome (the title, disclosure summary and three new task
+  labels) and the complete duplicated contents list use
+  `data-pagefind-ignore`; the five pre-existing shortcut labels and existing
+  introductory content remain indexable. Pagefind 1.4.0 still indexes 30
+  pages. The 12-query evaluation has the same 11/12 top-eight success count
+  before and after (the same miss: “Avoid vendor lock-in”), but one ordering
+  change is recorded: “Clinical data portability” moves `adoption.html` from
+  position 5 to 7. No search algorithm, weighting or configuration changed.
 
 The existing single-crumb `Home / Adoption` breadcrumb is retained unchanged.
 Making it a named landmark and ordered list would change the shared page-head
@@ -75,10 +85,11 @@ local pilot change.
 
 ## Preservation result — awaiting a maintainer decision
 
-Starting baseline: `occ-preservation-2026-12-21-opencr-registry`
+Current review baseline: `occ-preservation-2026-12-21-snowstorm-xroad`
 
-- Observation: `bca584886c9d88d75cf99a475f46d9aaaac2fecb7891cb71d55e1af46486cb24`
-- Comparison: `c56e5b944ce8eb48efe09e47059ee4ccdbe0935fc910099c4a4d8039c4862a5c`
+- Baseline observation: `48726cdf58ab0e0ee45e0b9be4a9d1cbe0708811cfedf724bc6b3b5118edaa91`
+- Observation: `dfd87b8fd28ec628d74905cc3fdb64e697274339ddb8edc001de2a5443f7c652`
+- Comparison: `4d2c77694c63e296c2fed4d5ec177512cc28635fd11c9d7ac057615848b167a9`
 - **79 added, 7 modified, 0 removed, 0 relocated; 7 require review**
 
 The seven review items are:
@@ -102,15 +113,17 @@ contract, link destination or substantive paragraph was removed or relocated.
 
 No review decision is recorded for this observation. The active decision list
 is empty, the comparison remains pending, and the baseline was not promoted.
-Snapshot: [comparison](../preservation-comparisons/phase-1d1-adoption-navigation-2026-12-21.md)
-([JSON](../preservation-comparisons/phase-1d1-adoption-navigation-2026-12-21.json),
-[observation](../preservation-comparisons/phase-1d1-adoption-navigation-2026-12-21.observation.json)).
+Snapshot: [comparison](../preservation-comparisons/phase-1d1-adoption-navigation-snowstorm-review-2026-12-21.md)
+([JSON](../preservation-comparisons/phase-1d1-adoption-navigation-snowstorm-review-2026-12-21.json),
+[observation](../preservation-comparisons/phase-1d1-adoption-navigation-snowstorm-review-2026-12-21.observation.json)).
+The [initial OpenCR-baseline snapshot](../preservation-comparisons/phase-1d1-adoption-navigation-2026-12-21.json)
+is superseded and is not an approval candidate.
 
 ## Verification summary
 
 - `python3 tools/build.py`, `tools/check.py`, `tools/validate_catalogue.py` and
   the schema validation pass; Pagefind regenerated 30 pages.
-- Evidence suite: **333 tests, 332 passed, 0 skipped, 1 expected failure**
+- Evidence suite: **344 tests, 343 passed, 0 skipped, 1 expected failure**
   (`test_no_unreviewed_content_changes`); the failure is the pending
   digest-bound review gate.
 - `tests/page_navigation_test.mjs`: **105 checks, 0 failures**, axe-core
@@ -119,11 +132,6 @@ Snapshot: [comparison](../preservation-comparisons/phase-1d1-adoption-navigation
 - Existing `tests/navigation_test.mjs`: **689 checks, 0 failures**;
   `tests/a11y.mjs`: 31 pages, 0 failures; existing `tests/usability.mjs` and
   `tests/phase1_search_eval.mjs` rerun before and after.
-- CI on review head `67bb28ce`: the `Accessibility tests` workflow (including
-  the new page-navigation step) passes, as do `Deploy Worker` and AccessLint.
-  The push and pull-request `MCP smoke test` workflows stop only at the
-  expected preservation gate after **333 tests**; their later steps are
-  skipped until a decision exists.
 - Detailed measurements: [usability report](usability-report.md),
   [task walkthrough](task-walkthrough.md), [manual review](manual-review.md),
   [design decisions](design-decisions.md) and [change register](change-register.md).

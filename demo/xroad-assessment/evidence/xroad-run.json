@@ -1,0 +1,792 @@
+{
+  "schema_version": "1.0",
+  "kit_id": "occ-information-mediator-r001",
+  "report_type": "assessment-kit-run",
+  "status": "completed-with-findings",
+  "requirement_ids": [
+    "OCC-GOVSTACK-INFORMATION-MEDIATOR-R001"
+  ],
+  "software": {
+    "name": "X-Road",
+    "repository": "https://github.com/nordic-institute/X-Road",
+    "release": "7.8.1",
+    "commit": "f71b2e0ed16d31190ff378230b366519cb9bbda2",
+    "installed_version": "7.8.1-0.ubuntu22.04",
+    "source_tag_used": "7.8.0 commit 3c3cff6502e648889920ef3be5f9421d5648c4a7; dev-stack and Hurl files are identical at 7.8.1",
+    "licence": "MIT",
+    "images": {
+      "central_server": "ghcr.io/nordic-institute/xrddev-central-server@sha256:1041e967e39febb1279c8f81d480de6b18f37bad35001777678b827570e7c66c",
+      "security_server": "ghcr.io/nordic-institute/xrddev-security-server@sha256:6100f3aa1ad7e7d21511a52cd7d22a71c42b195b24080b2a41b590bca9e68576",
+      "testca": "ghcr.io/nordic-institute/xrddev-testca@sha256:f29860eb57d8e13e51ac503f8a29098a2d92eb7d26262da21418697a03390414",
+      "example_restapi": "ghcr.io/nordic-institute/xrddev-example-restapi@sha256:6d558593d346aab6f85b86fa5ad4695d819fcc7ed6871b91dab7e7c0012ea1a2",
+      "example_adapter": "niis/example-adapter@sha256:5fb8784d2fd426a14671af29e2f17a66032546bc5b7a9afaef96af6d3b688c5c",
+      "wiremock": "wiremock/wiremock@sha256:69813a9bda7dc3b9761d009a93bc7ea1cd716d148eb0616572faba9b6cc079a3",
+      "hurl_local_build": "xrd-dev-stack-hurl@sha256:c977dbb9538c8e6adeaf9301193115b8e24b43dbf309ac8a4c7d677d7aa65027"
+    }
+  },
+  "dev_stack": {
+    "directory": "Docker/xrd-dev-stack",
+    "container_names": {
+      "ss1": "ss1",
+      "ss0": "ss0",
+      "cs": "cs"
+    },
+    "compose_files": [
+      "compose.yaml",
+      "compose.dev.yaml"
+    ],
+    "compose_sha256": "06610a49908427a065620fe16e2a605b293c069458b87bec0870f90e9677c162",
+    "compose_dev_sha256": "66f5a0a694450a69bbab9ae9d1e6dbe4c2c9ea9b815e5a3898e18074b5f6720f",
+    "env_sha256": "5caf878a6530ade741d4c6f8813019a8e927b5ede44cc70e25bf1c568f34ea88",
+    "setup_hurl_original_sha256": "053e87e9a9b6e21275b5b9cbbf0dd6bfd3b53c66dee0064586e27603643fe74f",
+    "setup_hurl_mutated_sha256": "694fa9df953c916ea04119cca6f3d16af04d2f5887d6540b3d330dce13496281",
+    "locals_gateway_ss1": "http://localhost:4310",
+    "locals_admin_ss1": "https://localhost:4200",
+    "client": "DEV/COM/4321/TestClient",
+    "client_subsystem": "TestClient",
+    "producer_member": "DEV/COM/1234",
+    "producer_subsystem": "TestService",
+    "hurl_patch": "Removed only the trailing `nth 0` from two JSONPath captures in setup.hurl (lines 667 and 1116 in the 7.8.0 file) because hurl 8.1 already returns the scalar string and rejects nth. All request bodies/assertions are unchanged. Setup then reached entry 91; its final access grant and enable step was completed with the same JSON via the SS0 admin API because the new filter returned two endpoint ids (GET 67 and POST 68)."
+  },
+  "routes": {
+    "authorized": {
+      "method": "POST",
+      "path": "/r1/DEV/COM/1234/TestService/mock1",
+      "expected_status": 200,
+      "response": "WireMock mock echoes request.body as requestBody after X-Road adds provenance headers"
+    },
+    "unauthorized_endpoint": {
+      "method": "POST",
+      "path": "/r1/DEV/COM/1234/TestService/restapi/api/members",
+      "expected_status": 500,
+      "expected_error_header": "server.serverproxy.access_denied",
+      "note": "TestClient has only endpoint-level access to GET /api/members (endpoint id 67), not POST."
+    }
+  },
+  "fixtures": {
+    "synthetic_observation": {
+      "path": "demo/xroad-assessment/fixtures/synthetic-observation.json",
+      "sha256": "a30aadebeaf62ad9e6fb972405ce11974d4eeef7747280088b38d0727dcf5523",
+      "description": "Synthetic blood-pressure FHIR Observation, 118/76 mm[Hg], 2026-01-12T09:00:00Z; no real person"
+    },
+    "clinically_invalid_observation": {
+      "path": "demo/xroad-assessment/fixtures/clinically-invalid-observation.json",
+      "sha256": "7f31570fe94ff1ba8ec232c4e3c2a24b52239f3a559c4fa6a367abcacba57c5e",
+      "description": "The missing-effectiveDateTime Observation from OCC-EXCHANGE-R001; HAPI returned 422 at Observation.effective[x] for it"
+    },
+    "hapi_validation_basis": "demo/exchange-assessment/evidence/hapi-run.json"
+  },
+  "started_at": "2026-12-21T17:28:56.381321+00:00",
+  "checks": [
+    {
+      "id": "xroad_version_7_8_1",
+      "result": "pass",
+      "expected": "7.8.1-0.ubuntu22.04",
+      "observed": "7.8.1-0.ubuntu22.04"
+    },
+    {
+      "id": "authorized_exchange_200",
+      "result": "pass",
+      "expected": 200,
+      "observed": 200
+    },
+    {
+      "id": "authorized_echo_matches_fixture",
+      "result": "pass",
+      "expected": "requestBody equals synthetic Observation",
+      "observed": {
+        "resourceType": "Observation"
+      }
+    },
+    {
+      "id": "authorized_provenance_headers",
+      "result": "pass",
+      "expected": {
+        "client": "DEV/COM/4321/TestClient",
+        "service": "DEV/COM/1234/TestService/mock1",
+        "id": "DEV-…",
+        "request_hash": "present"
+      },
+      "observed": {
+        "x-road-client": "DEV/COM/4321/TestClient",
+        "x-road-service": "DEV/COM/1234/TestService/mock1",
+        "x-road-id": "DEV-2a86d664-823e-418e-8475-dbae695d065a",
+        "x-road-request-id": "8fd4e817-e07b-446e-bf96-27728c6b0fd1",
+        "x-road-request-hash": "8THZZ14bv5IstOcwb3DL1UEkp+hv1I83y4+pRX4LjIBFt/3UBzGlsBI4NHrRoJ3cCzIwyGjuecGzq6DG62yeMg=="
+      }
+    },
+    {
+      "id": "authorized_message_log_present",
+      "result": "pass",
+      "expected": "request and response log records",
+      "observed": [
+        {
+          "id": 29,
+          "response": false
+        },
+        {
+          "id": 30,
+          "response": true
+        }
+      ]
+    },
+    {
+      "id": "authorized_message_log_signed",
+      "result": "pass",
+      "expected": "a signature on each message-log record",
+      "observed": [
+        7998,
+        7998
+      ]
+    },
+    {
+      "id": "authorized_audit_no_payload",
+      "result": "pass",
+      "expected": "no synthetic payload marker in message-log text",
+      "observed": [
+        false,
+        false
+      ]
+    },
+    {
+      "id": "authorized_audit_no_credential",
+      "result": "pass",
+      "expected": "no Authorization/Cookie/password text in message log",
+      "observed": [
+        {
+          "auth": false,
+          "cookie": false,
+          "password": false
+        },
+        {
+          "auth": false,
+          "cookie": false,
+          "password": false
+        }
+      ]
+    },
+    {
+      "id": "authorized_message_log_has_client",
+      "result": "pass",
+      "expected": "client identifier in message-log rows",
+      "observed": [
+        true,
+        true
+      ]
+    },
+    {
+      "id": "authorized_message_log_has_request_id",
+      "result": "pass",
+      "expected": "request id in each message-log row",
+      "observed": [
+        true,
+        true
+      ]
+    },
+    {
+      "id": "authorized_operational_monitor_success",
+      "result": "pass",
+      "expected": {
+        "succeeded": true,
+        "status_code": 200,
+        "service_code": "mock1"
+      },
+      "observed": {
+        "succeeded": true,
+        "status_code": 200,
+        "service_code": "mock1",
+        "client_subsystem_code": "TestClient"
+      }
+    },
+    {
+      "id": "operational_audit_no_payload",
+      "result": "pass",
+      "expected": "no payload marker in operational-monitor row",
+      "observed": false
+    },
+    {
+      "id": "clinical_profile_validation_rejects_invalid",
+      "result": "fail",
+      "expected": "profile-invalid Observation rejected before delivery",
+      "observed": {
+        "status": 200,
+        "echoed": true
+      }
+    },
+    {
+      "id": "invalid_payload_audit_no_payload",
+      "result": "pass",
+      "expected": "no invalid payload marker in message-log text",
+      "observed": [
+        false,
+        false
+      ]
+    },
+    {
+      "id": "invalid_payload_audit_signed",
+      "result": "pass",
+      "expected": "signed message-log records",
+      "observed": [
+        7998,
+        7998
+      ]
+    },
+    {
+      "id": "unauthorized_endpoint_denied",
+      "result": "pass",
+      "expected": {
+        "status": 500,
+        "X-Road-Error": "server.serverproxy.access_denied"
+      },
+      "observed": {
+        "status": 500,
+        "error": "server.serverproxy.access_denied",
+        "type": "server.serverproxy.access_denied"
+      }
+    },
+    {
+      "id": "denied_request_has_auditable_reason",
+      "result": "pass",
+      "expected": "operational-monitor fault_code and fault_string record access denial",
+      "observed": {
+        "id": 19,
+        "x_request_id": "01ff2513-48a8-4fd6-b26a-cf111b1aa68e",
+        "succeeded": false,
+        "status_code": null,
+        "fault_code": "server.serverproxy.access_denied",
+        "fault_string": "Request is not allowed: SERVICE:DEV/COM/1234/TestService/restapi",
+        "service_code": "restapi",
+        "rest_method": "POST",
+        "rest_path": null,
+        "request_size": 1915,
+        "response_size": null,
+        "message_id": "DEV-1747f4ff-ce26-44ed-b269-95e355f0d435",
+        "client_subsystem_code": "TestClient",
+        "service_subsystem_code": "TestService",
+        "has_payload_marker": false
+      }
+    },
+    {
+      "id": "denied_audit_no_payload",
+      "result": "pass",
+      "expected": "no payload marker in denied operational row",
+      "observed": false
+    },
+    {
+      "id": "denied_message_log_signed",
+      "result": "pass",
+      "expected": "signed log record for denied request",
+      "observed": [
+        7998
+      ]
+    },
+    {
+      "id": "denied_message_log_no_payload",
+      "result": "pass",
+      "expected": "no payload marker in denied message-log row",
+      "observed": [
+        false
+      ]
+    },
+    {
+      "id": "all_inspected_audits_have_no_payload",
+      "result": "pass",
+      "expected": "no synthetic payload marker in all inspected message-log rows",
+      "observed": {
+        "rows": 5,
+        "any_payload": false
+      }
+    },
+    {
+      "id": "all_inspected_audits_have_no_credential",
+      "result": "pass",
+      "expected": "no Authorization/Cookie/password text in all inspected message-log rows",
+      "observed": {
+        "rows": 5,
+        "any_credential_text": false
+      }
+    },
+    {
+      "id": "purpose_claim_validation",
+      "result": "fail",
+      "expected": "a purpose claim is validated and an out-of-purpose request rejected for that reason",
+      "observed": "No purpose claim field is documented for X-Road REST messages. The rejection above is endpoint access control, not purpose validation."
+    }
+  ],
+  "observations": {
+    "authorized": {
+      "http_status": 200,
+      "headers": {
+        "date": "Mon, 21 Dec 2026 17:28:56 GMT",
+        "content-type": "application/json",
+        "mock-response": "true",
+        "matched-stub-id": "59815be1-3d66-4231-851d-863a0da0c311",
+        "x-road-id": "DEV-2a86d664-823e-418e-8475-dbae695d065a",
+        "x-road-client": "DEV/COM/4321/TestClient",
+        "x-road-service": "DEV/COM/1234/TestService/mock1",
+        "x-road-request-id": "8fd4e817-e07b-446e-bf96-27728c6b0fd1",
+        "x-road-request-hash": "8THZZ14bv5IstOcwb3DL1UEkp+hv1I83y4+pRX4LjIBFt/3UBzGlsBI4NHrRoJ3cCzIwyGjuecGzq6DG62yeMg==",
+        "connection": "close"
+      },
+      "response_body": {
+        "message": "Hello, world from POST service!",
+        "requestBody": {
+          "resourceType": "Observation",
+          "id": "occ-xroad-synthetic-bp",
+          "meta": {
+            "profile": [
+              "http://hl7.org/fhir/StructureDefinition/bp"
+            ]
+          },
+          "text": {
+            "status": "generated",
+            "div": "<div xmlns=\"http://www.w3.org/1999/xhtml\"><p>OCC synthetic X-Road exchange payload. Not a real person.</p></div>"
+          },
+          "status": "final",
+          "category": [
+            {
+              "coding": [
+                {
+                  "system": "http://terminology.hl7.org/CodeSystem/observation-category",
+                  "code": "vital-signs",
+                  "display": "Vital Signs"
+                }
+              ]
+            }
+          ],
+          "code": {
+            "coding": [
+              {
+                "system": "http://loinc.org",
+                "code": "85354-9",
+                "display": "Blood pressure panel with all children optional"
+              }
+            ]
+          },
+          "subject": {
+            "display": "SYN-ANC-01"
+          },
+          "effectiveDateTime": "2026-01-12T09:00:00Z",
+          "component": [
+            {
+              "code": {
+                "coding": [
+                  {
+                    "system": "http://loinc.org",
+                    "code": "8480-6",
+                    "display": "Systolic blood pressure"
+                  }
+                ]
+              },
+              "valueQuantity": {
+                "value": 118.0,
+                "unit": "mmHg",
+                "system": "http://unitsofmeasure.org",
+                "code": "mm[Hg]"
+              }
+            },
+            {
+              "code": {
+                "coding": [
+                  {
+                    "system": "http://loinc.org",
+                    "code": "8462-4",
+                    "display": "Diastolic blood pressure"
+                  }
+                ]
+              },
+              "valueQuantity": {
+                "value": 76.0,
+                "unit": "mmHg",
+                "system": "http://unitsofmeasure.org",
+                "code": "mm[Hg]"
+              }
+            }
+          ]
+        }
+      }
+    },
+    "authorized_message_log": [
+      {
+        "id": 29,
+        "discriminator": "m",
+        "response": false,
+        "xrequestid": "8fd4e817-e07b-446e-bf96-27728c6b0fd1",
+        "signed": true,
+        "signature_len": 7998,
+        "hashchain_len": 667,
+        "message_len": 281,
+        "has_payload_marker": false,
+        "has_authorization": false,
+        "has_cookie": false,
+        "has_password_word": false,
+        "has_client": true,
+        "has_request_id": true,
+        "first_token": "POST"
+      },
+      {
+        "id": 30,
+        "discriminator": "m",
+        "response": true,
+        "xrequestid": "8fd4e817-e07b-446e-bf96-27728c6b0fd1",
+        "signed": true,
+        "signature_len": 7998,
+        "hashchain_len": 687,
+        "message_len": 418,
+        "has_payload_marker": false,
+        "has_authorization": false,
+        "has_cookie": false,
+        "has_password_word": false,
+        "has_client": true,
+        "has_request_id": true,
+        "first_token": "200"
+      }
+    ],
+    "invalid_clinical_payload": {
+      "http_status": 200,
+      "headers": {
+        "date": "Mon, 21 Dec 2026 17:28:57 GMT",
+        "content-type": "application/json",
+        "mock-response": "true",
+        "matched-stub-id": "59815be1-3d66-4231-851d-863a0da0c311",
+        "x-road-id": "DEV-d60633c3-d341-437f-87ba-0094eb8ae1e6",
+        "x-road-client": "DEV/COM/4321/TestClient",
+        "x-road-service": "DEV/COM/1234/TestService/mock1",
+        "x-road-request-id": "4ab0e7cf-a157-441b-9e75-f19107ca7d2c",
+        "x-road-request-hash": "ttFvG85cpSkzISrkGpmkqi6APv22+ciDOtim04TPeYPpJgoq/2u2nGSbOAL9QMW2nGDoRvh3P2YjMvOC0RIlbA==",
+        "connection": "close"
+      },
+      "response_body": {
+        "message": "Hello, world from POST service!",
+        "requestBody": {
+          "resourceType": "Observation",
+          "id": "occ-xroad-invalid-bp",
+          "meta": {
+            "profile": [
+              "http://hl7.org/fhir/StructureDefinition/bp"
+            ]
+          },
+          "text": {
+            "status": "generated",
+            "div": "<div xmlns=\"http://www.w3.org/1999/xhtml\"><p>Synthetic blood pressure observation for the OCC exchange assessment.</p></div>"
+          },
+          "status": "final",
+          "category": [
+            {
+              "coding": [
+                {
+                  "system": "http://terminology.hl7.org/CodeSystem/observation-category",
+                  "code": "vital-signs",
+                  "display": "Vital Signs"
+                }
+              ]
+            }
+          ],
+          "code": {
+            "coding": [
+              {
+                "system": "http://loinc.org",
+                "code": "85354-9",
+                "display": "Blood pressure panel with all children optional"
+              }
+            ],
+            "text": "Blood pressure systolic and diastolic"
+          },
+          "subject": {
+            "reference": "urn:uuid:00000000-0000-4000-8000-000000000011"
+          },
+          "performer": [
+            {
+              "display": "OCC synthetic assessment"
+            }
+          ],
+          "component": [
+            {
+              "code": {
+                "coding": [
+                  {
+                    "system": "http://loinc.org",
+                    "code": "8480-6",
+                    "display": "Systolic blood pressure"
+                  }
+                ]
+              },
+              "valueQuantity": {
+                "value": 118.0,
+                "unit": "mmHg",
+                "system": "http://unitsofmeasure.org",
+                "code": "mm[Hg]"
+              }
+            },
+            {
+              "code": {
+                "coding": [
+                  {
+                    "system": "http://loinc.org",
+                    "code": "8462-4",
+                    "display": "Diastolic blood pressure"
+                  }
+                ]
+              },
+              "valueQuantity": {
+                "value": 76.0,
+                "unit": "mmHg",
+                "system": "http://unitsofmeasure.org",
+                "code": "mm[Hg]"
+              }
+            }
+          ]
+        }
+      },
+      "basis": "Same missing-effectiveDateTime Observation shape rejected by HAPI in OCC-EXCHANGE-R001."
+    },
+    "invalid_payload_was_echoed": true,
+    "invalid_message_log": [
+      {
+        "id": 31,
+        "discriminator": "m",
+        "response": false,
+        "xrequestid": "4ab0e7cf-a157-441b-9e75-f19107ca7d2c",
+        "signed": true,
+        "signature_len": 7998,
+        "hashchain_len": 667,
+        "message_len": 281,
+        "has_payload_marker": false,
+        "has_authorization": false,
+        "has_cookie": false,
+        "has_password_word": false,
+        "has_client": true,
+        "has_request_id": true,
+        "first_token": "POST"
+      },
+      {
+        "id": 32,
+        "discriminator": "m",
+        "response": true,
+        "xrequestid": "4ab0e7cf-a157-441b-9e75-f19107ca7d2c",
+        "signed": true,
+        "signature_len": 7998,
+        "hashchain_len": 687,
+        "message_len": 418,
+        "has_payload_marker": false,
+        "has_authorization": false,
+        "has_cookie": false,
+        "has_password_word": false,
+        "has_client": true,
+        "has_request_id": true,
+        "first_token": "200"
+      }
+    ],
+    "denied_endpoint": {
+      "http_status": 500,
+      "headers": {
+        "date": "Mon, 21 Dec 2026 17:28:58 GMT",
+        "x-road-error": "server.serverproxy.access_denied",
+        "content-type": "application/json",
+        "connection": "close"
+      },
+      "response_body": {
+        "type": "server.serverproxy.access_denied",
+        "message": "Request is not allowed: SERVICE:DEV/COM/1234/TestService/restapi",
+        "detail": "b7b4d248-9a54-44f1-adf1-b3495864592d"
+      }
+    },
+    "denied_operational_rows": [
+      {
+        "id": 19,
+        "x_request_id": "01ff2513-48a8-4fd6-b26a-cf111b1aa68e",
+        "succeeded": false,
+        "status_code": null,
+        "fault_code": "server.serverproxy.access_denied",
+        "fault_string": "Request is not allowed: SERVICE:DEV/COM/1234/TestService/restapi",
+        "service_code": "restapi",
+        "rest_method": "POST",
+        "rest_path": null,
+        "request_size": 1915,
+        "response_size": null,
+        "message_id": "DEV-1747f4ff-ce26-44ed-b269-95e355f0d435",
+        "client_subsystem_code": "TestClient",
+        "service_subsystem_code": "TestService",
+        "has_payload_marker": false
+      }
+    ],
+    "denied_message_log": [
+      {
+        "id": 33,
+        "discriminator": "m",
+        "response": false,
+        "xrequestid": "01ff2513-48a8-4fd6-b26a-cf111b1aa68e",
+        "signed": true,
+        "signature_len": 7998,
+        "hashchain_len": 667,
+        "message_len": 295,
+        "has_payload_marker": false,
+        "has_authorization": false,
+        "has_cookie": false,
+        "has_password_word": false,
+        "has_client": true,
+        "has_request_id": true,
+        "first_token": "POST"
+      }
+    ],
+    "all_inspected_message_log": [
+      {
+        "id": 29,
+        "discriminator": "m",
+        "response": false,
+        "xrequestid": "8fd4e817-e07b-446e-bf96-27728c6b0fd1",
+        "signed": true,
+        "signature_len": 7998,
+        "hashchain_len": 667,
+        "message_len": 281,
+        "has_payload_marker": false,
+        "has_authorization": false,
+        "has_cookie": false,
+        "has_password_word": false,
+        "has_client": true,
+        "has_request_id": true,
+        "first_token": "POST"
+      },
+      {
+        "id": 30,
+        "discriminator": "m",
+        "response": true,
+        "xrequestid": "8fd4e817-e07b-446e-bf96-27728c6b0fd1",
+        "signed": true,
+        "signature_len": 7998,
+        "hashchain_len": 687,
+        "message_len": 418,
+        "has_payload_marker": false,
+        "has_authorization": false,
+        "has_cookie": false,
+        "has_password_word": false,
+        "has_client": true,
+        "has_request_id": true,
+        "first_token": "200"
+      },
+      {
+        "id": 31,
+        "discriminator": "m",
+        "response": false,
+        "xrequestid": "4ab0e7cf-a157-441b-9e75-f19107ca7d2c",
+        "signed": true,
+        "signature_len": 7998,
+        "hashchain_len": 667,
+        "message_len": 281,
+        "has_payload_marker": false,
+        "has_authorization": false,
+        "has_cookie": false,
+        "has_password_word": false,
+        "has_client": true,
+        "has_request_id": true,
+        "first_token": "POST"
+      },
+      {
+        "id": 32,
+        "discriminator": "m",
+        "response": true,
+        "xrequestid": "4ab0e7cf-a157-441b-9e75-f19107ca7d2c",
+        "signed": true,
+        "signature_len": 7998,
+        "hashchain_len": 687,
+        "message_len": 418,
+        "has_payload_marker": false,
+        "has_authorization": false,
+        "has_cookie": false,
+        "has_password_word": false,
+        "has_client": true,
+        "has_request_id": true,
+        "first_token": "200"
+      },
+      {
+        "id": 33,
+        "discriminator": "m",
+        "response": false,
+        "xrequestid": "01ff2513-48a8-4fd6-b26a-cf111b1aa68e",
+        "signed": true,
+        "signature_len": 7998,
+        "hashchain_len": 667,
+        "message_len": 295,
+        "has_payload_marker": false,
+        "has_authorization": false,
+        "has_cookie": false,
+        "has_password_word": false,
+        "has_client": true,
+        "has_request_id": true,
+        "first_token": "POST"
+      }
+    ]
+  },
+  "limitations": [
+    "Local automated API test only; no independent assessor or external reproduction.",
+    "Scope is OCC-GOVSTACK-INFORMATION-MEDIATOR-R001 on the X-Road 7.8.1 local development stack. It is not a production, security, performance, accessibility or clinical-safety review.",
+    "X-Road requires an application purpose/policy layer: its docs describe purpose limitation as a member-specific policy principle. The REST protocol has no purpose claim field and the tested local setup authorised access by client/service/endpoint only. It did not validate purpose.",
+    "X-Road did not validate the FHIR blood-pressure profile: the profile-invalid Observation was routed to the mock and returned 200, echoing the payload. A receiving service could reject it, but that was not tested here.",
+    "The successful authorized route is the WireMock test service (mock1), which echoes JSON. It is not a clinical system and does not evaluate the payload.",
+    "The message log stores signed HTTP message headers but not the payload in this run; operational monitoring stores metadata, not payload. No cryptographic verification of signatures, hash-chain, timestamp or archival was performed. The test sent no credential, so it cannot establish credential non-disclosure broadly.",
+    "The official dev-stack scenario was patched only to work with Hurl 8.1 JSONPath behavior. The final access grant was completed manually after the scenario failed at step 91.",
+    "The images under :latest tags resolved to X-Road 7.8.1-0.ubuntu22.04 and amd64 images on this arm64 host. Exact image digests are recorded."
+  ],
+  "observed_xroad_version": "7.8.1-0.ubuntu22.04",
+  "operational_success": {
+    "x_request_id": "8fd4e817-e07b-446e-bf96-27728c6b0fd1",
+    "succeeded": true,
+    "status_code": 200,
+    "fault_code": null,
+    "fault_string": null,
+    "service_code": "mock1",
+    "rest_method": "POST",
+    "rest_path": null,
+    "request_size": 1901,
+    "response_size": 2102,
+    "message_id": "DEV-2a86d664-823e-418e-8475-dbae695d065a",
+    "client_subsystem_code": "TestClient",
+    "service_subsystem_code": "TestService",
+    "has_payload_marker": false
+  },
+  "operational_denied": {
+    "id": 19,
+    "x_request_id": "01ff2513-48a8-4fd6-b26a-cf111b1aa68e",
+    "succeeded": false,
+    "status_code": null,
+    "fault_code": "server.serverproxy.access_denied",
+    "fault_string": "Request is not allowed: SERVICE:DEV/COM/1234/TestService/restapi",
+    "service_code": "restapi",
+    "rest_method": "POST",
+    "rest_path": null,
+    "request_size": 1915,
+    "response_size": null,
+    "message_id": "DEV-1747f4ff-ce26-44ed-b269-95e355f0d435",
+    "client_subsystem_code": "TestClient",
+    "service_subsystem_code": "TestService",
+    "has_payload_marker": false
+  },
+  "passed": false,
+  "outcome": "partial",
+  "finished_at": "2026-12-21T17:28:58.909455+00:00",
+  "findings": [
+    "clinical_profile_validation_rejects_invalid: expected 'profile-invalid Observation rejected before delivery'; observed {'status': 200, 'echoed': True}",
+    "purpose_claim_validation: expected 'a purpose claim is validated and an out-of-purpose request rejected for that reason'; observed 'No purpose claim field is documented for X-Road REST messages. The rejection above is endpoint access control, not purpose validation.'"
+  ],
+  "acceptance": [
+    {
+      "criterion": "An authorised synthetic exchange succeeds and preserves provenance.",
+      "result": "pass"
+    },
+    {
+      "criterion": "An out-of-purpose request is rejected with an auditable reason.",
+      "result": "partial",
+      "basis": "The ungranted endpoint was denied and the reason is logged, but X-Road authorises client/service/endpoint access rights; no purpose claim is present."
+    },
+    {
+      "criterion": "No clinical payload or credential is exposed in the audit record.",
+      "result": "pass"
+    }
+  ],
+  "requirement_scope_gap": {
+    "statement": "validate purpose, clinical profile and provenance, not transport alone",
+    "purpose_validation": "not present in tested X-Road configuration; client/service/endpoint access only",
+    "clinical_profile_validation": "not enforced by X-Road; a profile-invalid Observation was delivered with 200",
+    "provenance": "preserved and signed message-log records present"
+  }
+}
