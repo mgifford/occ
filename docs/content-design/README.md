@@ -1,20 +1,37 @@
 # Content design workstream
 
-Status: **Phase 0.1 complete; Phase 1A/1B draft for review**, 2026-12-20. The
-maintainer has authorised this bounded Phase 1A/1B content-design change. It is
-not a site-wide redesign, navigation restructure or authorisation for Phase 1C.
+Status: **Phase 0, 0.1, 1A and 1B complete and Phase 1A/1B close-out approved**,
+2026-12-20. Phase 1A/1B was published through
+[PR #168](https://github.com/mgifford/occ/pull/168). The close-out numbering
+correction and final preservation decision were approved, and baseline
+`occ-preservation-2026-12-20-main-168` was promoted. Phase 1C
+navigation and information-architecture exploration is **not approved for
+implementation**.
 
 This folder is the durable home for the Open Care Commons content-design workstream.
 It records what the public site contains now, what must be preserved, what users appear
 to need, and the questions that need human decisions before any restructuring begins.
 
-The [Phase 1A/1B handover](../handover/2026-12-20-content-design-phase-1a-1b.md) is
-the current point-in-time summary and the
-[Phase 1A/1B report](phase-1a-1b/README.md) holds the proposed changes,
-usability evidence, walkthrough and review materials. The
+The [Phase 1A/1B close-out report](phase-1a-1b-closeout/README.md) and its
+[handover](../handover/2026-12-20-content-design-phase-1a-1b-closeout.md) are
+the current point-in-time summaries. The
+[Phase 1A/1B report](phase-1a-1b/README.md) and
+[handover](../handover/2026-12-20-content-design-phase-1a-1b.md) remain the
+historical PR #168 review record with its original digests. The
 [Phase 0.1 handover](../handover/2026-12-20-content-design-phase-0-1.md) and
 [Phase 0 handover](../handover/2026-12-19-content-design-phase-0.md) remain the
 earlier records. The [documentation map](../README.md) links here.
+
+## Phase status
+
+| Phase | Status |
+| --- | --- |
+| Phase 0 | Complete — inventory, baseline, provisional needs and ownership work. |
+| Phase 0.1 | Complete — preservation model, decisions and explicit baseline approval. |
+| Phase 1A | Implemented and published — home-page introduction. |
+| Phase 1B | Implemented and published — existing-institution adoption pathway. |
+| Phase 1A/1B preservation close-out | **Complete** — approved by Mike Gifford on 2026-12-20; baseline `occ-preservation-2026-12-20-main-168` promoted. |
+| Phase 1C | **Not approved for implementation** — navigation and information-architecture exploration only. |
 
 ## Read in this order
 
@@ -31,7 +48,8 @@ earlier records. The [documentation map](../README.md) links here.
 | [Modernization workstream](modernization-workstream.md) | Existing material for incremental, Strangler Fig-informed adoption and the case studies still to research. |
 | [Implementation roadmap](implementation-roadmap.md) | A prioritized, review-gated sequence for later phases. No item is authorised merely by appearing there. |
 | [Confirmed corrections](confirmed-corrections.md) | The small factual corrections made separately from the baseline, with their source evidence. |
-| [Phase 1A/1B report](phase-1a-1b/README.md) | The proposed home-page introduction and existing-institution adoption route, with before/after usability, search findings, screenshots and the pending review register. |
+| [Phase 1A/1B report](phase-1a-1b/README.md) | Historical PR #168 review record of the home-page introduction and existing-institution adoption route. |
+| [Phase 1A/1B close-out report](phase-1a-1b-closeout/README.md) | The numbering repair, final verification, three preservation states and proposed Phase 1C scope. |
 
 ## Scope and guardrails
 
@@ -48,10 +66,14 @@ The canonical content remains the existing data, source generator and templates:
 - `api/knowledge.json`, `api/search-index.json` and `api/related.json` are derived
   views. A derived view never becomes a second content database.
 - The [active preservation baseline](preservation-baseline.json)
-  (`occ-preservation-2026-12-20-main-166`) is the approved comparison target.
+  (`occ-preservation-2026-12-20-main-168`) is the approved comparison target.
   Earlier snapshots, including the Phase 0 baseline, are retained under
   `preservation-baselines/`. Neither is an editable catalogue, and normal
   inventory regeneration does not rewrite them.
+- The close-out decision is archived at
+  [`preservation-comparisons/phase-1a-1b-closeout-2026-12-20.decisions.json`](preservation-comparisons/phase-1a-1b-closeout-2026-12-20.decisions.json)
+  and its baseline approval at
+  [`baseline-approvals/2026-12-20-phase-1a-1b-closeout.json`](baseline-approvals/2026-12-20-phase-1a-1b-closeout.json).
 - The [preservation observation](preservation-observation.json) and
   [comparison](preservation-comparison.json) are current derived views. Their hashes
   cover content, not Git commit identity.
@@ -136,8 +158,9 @@ They are not a mandate to rewrite the site now.
 
 ## Stop point
 
-Phase 1A/1B stops at the bounded changes recorded in its
-[report](phase-1a-1b/README.md). Its preservation gate has unresolved review
-items and the active baseline has not been promoted. Phase 1C, navigation,
+Phase 1A/1B is published and its close-out is approved and promoted. Phase 1C is
+limited to proposed navigation and information-architecture
+exploration; it is not approved for implementation. Navigation changes,
 search redesign and broader consolidation remain out of scope until a later
-maintainer decision. Do not merge or deploy without the maintainer's approval.
+explicit decision. The close-out PR still needs normal review and merge; it has
+not been merged automatically.

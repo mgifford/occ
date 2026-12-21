@@ -14,8 +14,8 @@
     "top_level_html_pages": 18,
     "top_level_indexable_html_pages": 17,
     "journey_detail_pages": 14,
-    "top_level_main_content_words": 139803,
-    "all_sitemap_main_content_words": 148251,
+    "top_level_main_content_words": 139795,
+    "all_sitemap_main_content_words": 148243,
     "software_main_content_words": 48074,
     "knowledge_documents": 433,
     "knowledge_relationships": 5422,
@@ -113,8 +113,8 @@
         "Further procurement resources"
       ],
       "headings_h2_count": 25,
-      "main_content_words": 12128,
-      "main_content_words_excluding_details": 7156,
+      "main_content_words": 12120,
+      "main_content_words_excluding_details": 7148,
       "details_content_words": 4972,
       "content_type": "implementation-guide",
       "audiences": [

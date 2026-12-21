@@ -17,10 +17,16 @@ disappear when the active baseline is promoted.
   the decision that accepted that upstream change before the next promotion.
 - [`phase-1a-1b-review-2026-12-20.md`](phase-1a-1b-review-2026-12-20.md) and
   [`phase-1a-1b-review-2026-12-20.json`](phase-1a-1b-review-2026-12-20.json):
-  the immutable Phase 1A/1B review snapshot, with **31** items awaiting the
-  maintainer's decision. This snapshot is not an approval.
+  the immutable Phase 1A/1B review snapshot with **31** items. No decision was
+  recorded for this exact observation before it merged; the later decision is
+  bound only to the final close-out observation.
+- [`phase-1a-1b-closeout-2026-12-20.md`](phase-1a-1b-closeout-2026-12-20.md) and
+  [`phase-1a-1b-closeout-2026-12-20.json`](phase-1a-1b-closeout-2026-12-20.json):
+  the final Phase 1A/1B close-out comparison, with **31** approved items and the
+  numbering repair. The digest-bound accepted decision is
+  [`phase-1a-1b-closeout-2026-12-20.decisions.json`](phase-1a-1b-closeout-2026-12-20.decisions.json).
 
-Those decisions apply only to the archived observation. On main, the active
-`occ-preservation-2026-12-20-main-166` baseline includes both reviewed results.
-The Phase 1A/1B branch creates a new pending comparison; its immutable snapshot
-is above and is not yet an approval.
+Those decisions apply only to their archived observations. Mike Gifford
+approved the final close-out comparison on 2026-12-20 and the explicit
+`occ-preservation-2026-12-20-main-168` baseline was promoted; the previous
+`occ-preservation-2026-12-20-main-166` baseline remains archived.

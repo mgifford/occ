@@ -1,0 +1,177 @@
+{
+  "schema_version": "2.0",
+  "kind": "phase-1a-1b-closeout-delta",
+  "generated_by": "tools/content_preservation.py",
+  "baseline_id": "phase-1a-1b-review-2026-12-20",
+  "baseline_observation_sha256": "0777a7324d396c7dc8555ff8f1de2e7b6df118feaf45f1e0ab94529cc1b35dff",
+  "observation_sha256": "b8f95c0461903d15460ea93f0299623329a6f1d2fc8386f1c50ca97b05f14ef4",
+  "summary": {
+    "added": 0,
+    "removed": 0,
+    "modified": 6,
+    "relocated": 0,
+    "requires_review": 6,
+    "by_category": {
+      "linked-resource": {
+        "modified": 2
+      },
+      "prose": {
+        "modified": 4
+      }
+    }
+  },
+  "changes": [
+    {
+      "change": "modified",
+      "category": "prose",
+      "key": "adoption.html#first-step-pathway::li#2",
+      "requires_review": true,
+      "section": "adoption.html#first-step-pathway",
+      "kind": "li",
+      "before": "Step 1: Identify one useful problem What is the clinical or operational problem?Who experiences it?Why does it matter?How would an improvement be recognized? Examples might include",
+      "after": "Identify one useful problem What is the clinical or operational problem?Who experiences it?Why does it matter?How would an improvement be recognized? Examples might include communi",
+      "before_sha256": "d89fc9e1b1b28c3b7e33aff930687c21a4ad45e2fe54f08c9a2250741f0830d9",
+      "after_sha256": "bd7b57c3a4ce20a05ee7aadc96c9c24d7883bd5dcb2368583c80d756c6e1da85",
+      "before_words": 57,
+      "after_words": 55
+    },
+    {
+      "change": "modified",
+      "category": "prose",
+      "key": "adoption.html#first-step-pathway::li#3",
+      "requires_review": true,
+      "section": "adoption.html#first-step-pathway",
+      "kind": "li",
+      "before": "Step 2: Understand current systems and clinical information Identify the existing applications, repositories and interfaces.Determine which systems and care teams are authoritative",
+      "after": "Understand current systems and clinical information Identify the existing applications, repositories and interfaces.Determine which systems and care teams are authoritative for par",
+      "before_sha256": "3fd7d9f0d1ef8e6a0a9e38e0e3bc20ea2b6332de4f69db14135bc6f469596c2f",
+      "after_sha256": "533b81f9daea65eac90d95bcdafb72cd8746c7bb1e77cabf82ec4157de8a05e0",
+      "before_words": 62,
+      "after_words": 60
+    },
+    {
+      "change": "modified",
+      "category": "prose",
+      "key": "adoption.html#first-step-pathway::li#4",
+      "requires_review": true,
+      "section": "adoption.html#first-step-pathway",
+      "kind": "li",
+      "before": "Step 3: Evaluate one bounded service Select an independently useful capability.Establish appropriate clinical models and interfaces.Evaluate software against explicit requirements.",
+      "after": "Evaluate one bounded service Select an independently useful capability.Establish appropriate clinical models and interfaces.Evaluate software against explicit requirements.Determin",
+      "before_sha256": "d9100f5083f7566b3e1aeda48989731660351c055d4de9fbef08107d2cb0f9e7",
+      "after_sha256": "6c0e92ad98d50cf25e4aa794958b57283d517fea440952d7e4de79fe3a13cb8e",
+      "before_words": 51,
+      "after_words": 49
+    },
+    {
+      "change": "modified",
+      "category": "prose",
+      "key": "adoption.html#first-step-pathway::li#5",
+      "requires_review": true,
+      "section": "adoption.html#first-step-pathway",
+      "kind": "li",
+      "before": "Step 4: Validate before expanding Clinical meaning and fidelity.Patient safety and continuity.Identity linkage and authorization.Data quality, reconciliation and provenance.Securit",
+      "after": "Validate before expanding Clinical meaning and fidelity.Patient safety and continuity.Identity linkage and authorization.Data quality, reconciliation and provenance.Security and pr",
+      "before_sha256": "618a91fe5acf46fa712a881cd3a86c469a23592402481e05822e45b8c8a4a845",
+      "after_sha256": "54a579dbbce43c7937f992181af56f307de064446c12e4ee1ce2f90844aaf1fb",
+      "before_words": 73,
+      "after_words": 71
+    },
+    {
+      "change": "modified",
+      "category": "linked-resource",
+      "key": "assets/site.css",
+      "requires_review": true,
+      "before_sha256": "11dce02523439ce6204fa80a1729acca19c4264b715f4a290bc765c6118d8db1",
+      "after_sha256": "80540041ba47237eb2e2db3f4c5b2d22282989cce19449b9f5208cf24b394ccf"
+    },
+    {
+      "change": "modified",
+      "category": "linked-resource",
+      "key": "pagefind/pagefind-entry.json",
+      "requires_review": true,
+      "before_sha256": "ab3909925df593524742dff3061cebf29021d9fad5b913ac54a95087e756873e",
+      "after_sha256": "981ce5bd43435c1b9d9f8b5b25e8658ce652223d965950cdf6781e8cbb67627e"
+    }
+  ],
+  "requires_review": [
+    {
+      "change": "modified",
+      "category": "prose",
+      "key": "adoption.html#first-step-pathway::li#2",
+      "requires_review": true,
+      "section": "adoption.html#first-step-pathway",
+      "kind": "li",
+      "before": "Step 1: Identify one useful problem What is the clinical or operational problem?Who experiences it?Why does it matter?How would an improvement be recognized? Examples might include",
+      "after": "Identify one useful problem What is the clinical or operational problem?Who experiences it?Why does it matter?How would an improvement be recognized? Examples might include communi",
+      "before_sha256": "d89fc9e1b1b28c3b7e33aff930687c21a4ad45e2fe54f08c9a2250741f0830d9",
+      "after_sha256": "bd7b57c3a4ce20a05ee7aadc96c9c24d7883bd5dcb2368583c80d756c6e1da85",
+      "before_words": 57,
+      "after_words": 55
+    },
+    {
+      "change": "modified",
+      "category": "prose",
+      "key": "adoption.html#first-step-pathway::li#3",
+      "requires_review": true,
+      "section": "adoption.html#first-step-pathway",
+      "kind": "li",
+      "before": "Step 2: Understand current systems and clinical information Identify the existing applications, repositories and interfaces.Determine which systems and care teams are authoritative",
+      "after": "Understand current systems and clinical information Identify the existing applications, repositories and interfaces.Determine which systems and care teams are authoritative for par",
+      "before_sha256": "3fd7d9f0d1ef8e6a0a9e38e0e3bc20ea2b6332de4f69db14135bc6f469596c2f",
+      "after_sha256": "533b81f9daea65eac90d95bcdafb72cd8746c7bb1e77cabf82ec4157de8a05e0",
+      "before_words": 62,
+      "after_words": 60
+    },
+    {
+      "change": "modified",
+      "category": "prose",
+      "key": "adoption.html#first-step-pathway::li#4",
+      "requires_review": true,
+      "section": "adoption.html#first-step-pathway",
+      "kind": "li",
+      "before": "Step 3: Evaluate one bounded service Select an independently useful capability.Establish appropriate clinical models and interfaces.Evaluate software against explicit requirements.",
+      "after": "Evaluate one bounded service Select an independently useful capability.Establish appropriate clinical models and interfaces.Evaluate software against explicit requirements.Determin",
+      "before_sha256": "d9100f5083f7566b3e1aeda48989731660351c055d4de9fbef08107d2cb0f9e7",
+      "after_sha256": "6c0e92ad98d50cf25e4aa794958b57283d517fea440952d7e4de79fe3a13cb8e",
+      "before_words": 51,
+      "after_words": 49
+    },
+    {
+      "change": "modified",
+      "category": "prose",
+      "key": "adoption.html#first-step-pathway::li#5",
+      "requires_review": true,
+      "section": "adoption.html#first-step-pathway",
+      "kind": "li",
+      "before": "Step 4: Validate before expanding Clinical meaning and fidelity.Patient safety and continuity.Identity linkage and authorization.Data quality, reconciliation and provenance.Securit",
+      "after": "Validate before expanding Clinical meaning and fidelity.Patient safety and continuity.Identity linkage and authorization.Data quality, reconciliation and provenance.Security and pr",
+      "before_sha256": "618a91fe5acf46fa712a881cd3a86c469a23592402481e05822e45b8c8a4a845",
+      "after_sha256": "54a579dbbce43c7937f992181af56f307de064446c12e4ee1ce2f90844aaf1fb",
+      "before_words": 73,
+      "after_words": 71
+    },
+    {
+      "change": "modified",
+      "category": "linked-resource",
+      "key": "assets/site.css",
+      "requires_review": true,
+      "before_sha256": "11dce02523439ce6204fa80a1729acca19c4264b715f4a290bc765c6118d8db1",
+      "after_sha256": "80540041ba47237eb2e2db3f4c5b2d22282989cce19449b9f5208cf24b394ccf"
+    },
+    {
+      "change": "modified",
+      "category": "linked-resource",
+      "key": "pagefind/pagefind-entry.json",
+      "requires_review": true,
+      "before_sha256": "ab3909925df593524742dff3061cebf29021d9fad5b913ac54a95087e756873e",
+      "after_sha256": "981ce5bd43435c1b9d9f8b5b25e8658ce652223d965950cdf6781e8cbb67627e"
+    }
+  ],
+  "note": "Exact delta from the archived PR #168 observation to the final proposed Phase 1A/1B close-out observation. This is a redline, not an approval.",
+  "source_review": {
+    "git_commit": "6fb00e6a19d61743b8316e3455daecaf448fa676",
+    "comparison_snapshot": "preservation-comparisons/phase-1a-1b-review-2026-12-20.json",
+    "observation_sha256": "0777a7324d396c7dc8555ff8f1de2e7b6df118feaf45f1e0ab94529cc1b35dff"
+  }
+}

@@ -151,10 +151,10 @@ class PhaseOneContentDesignTests(unittest.TestCase):
     def test_adoption_step_pathway_example_and_decisions_are_present(self):
         for phrase in [
             "A practical first-step pathway",
-            "Step 1: Identify one useful problem",
-            "Step 2: Understand current systems and clinical information",
-            "Step 3: Evaluate one bounded service",
-            "Step 4: Validate before expanding",
+            "Identify one useful problem",
+            "Understand current systems and clinical information",
+            "Evaluate one bounded service",
+            "Validate before expanding",
             "An existing hospital could introduce a",
             "community follow-up assessment",
             "What should our organization investigate first?",
@@ -162,6 +162,10 @@ class PhaseOneContentDesignTests(unittest.TestCase):
             "not a replacement for the detailed implementation guidance below",
         ]:
             self.assertIn(phrase, self.adoption)
+        self.assertNotIn("Step 1:", self.adoption)
+        self.assertNotIn("Step 2:", self.adoption)
+        self.assertNotIn("Step 3:", self.adoption)
+        self.assertNotIn("Step 4:", self.adoption)
         self.assertIn('href="#migration-readiness"', self.adoption)
         self.assertIn('href="#authorization-readiness"', self.adoption)
         self.assertIn('href="#an-incremental-implementation-playbook"', self.adoption)

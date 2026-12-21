@@ -1,0 +1,1221 @@
+{
+  "schema_version": "1.0",
+  "purpose": "Detect descendant .steps li counters and duplicated authored labels on the four-step pathway.",
+  "browser": "Chromium 159.0.8154.6",
+  "base": "http://127.0.0.1:8351",
+  "cases": [
+    {
+      "id": "desktop-light",
+      "viewport": {
+        "width": 1366,
+        "height": 768
+      },
+      "colorScheme": "light",
+      "forcedColors": "none",
+      "problems": [
+        "top-level step 1 duplicates its number in text: Step 1: Identify one useful problem",
+        "top-level step 2 duplicates its number in text: Step 2: Understand current systems and clinical information",
+        "top-level step 3 duplicates its number in text: Step 3: Evaluate one bounded service",
+        "top-level step 4 duplicates its number in text: Step 4: Validate before expanding",
+        "nested question 1 still increments the step counter: step 1",
+        "nested question 1 still has a ::before marker: counter(step, decimal-leading-zero)",
+        "nested question 1 still has step-card padding: 64px",
+        "nested question 2 still increments the step counter: step 1",
+        "nested question 2 still has a ::before marker: counter(step, decimal-leading-zero)",
+        "nested question 2 still has step-card padding: 64px",
+        "nested question 3 still increments the step counter: step 1",
+        "nested question 3 still has a ::before marker: counter(step, decimal-leading-zero)",
+        "nested question 3 still has step-card padding: 64px",
+        "nested question 4 still increments the step counter: step 1",
+        "nested question 4 still has a ::before marker: counter(step, decimal-leading-zero)",
+        "nested question 4 still has step-card padding: 64px",
+        "nested question 5 still increments the step counter: step 1",
+        "nested question 5 still has a ::before marker: counter(step, decimal-leading-zero)",
+        "nested question 5 still has step-card padding: 64px",
+        "nested question 6 still increments the step counter: step 1",
+        "nested question 6 still has a ::before marker: counter(step, decimal-leading-zero)",
+        "nested question 6 still has step-card padding: 64px",
+        "nested question 7 still increments the step counter: step 1",
+        "nested question 7 still has a ::before marker: counter(step, decimal-leading-zero)",
+        "nested question 7 still has step-card padding: 64px",
+        "nested question 8 still increments the step counter: step 1",
+        "nested question 8 still has a ::before marker: counter(step, decimal-leading-zero)",
+        "nested question 8 still has step-card padding: 64px",
+        "nested question 9 still increments the step counter: step 1",
+        "nested question 9 still has a ::before marker: counter(step, decimal-leading-zero)",
+        "nested question 9 still has step-card padding: 64px",
+        "nested question 10 still increments the step counter: step 1",
+        "nested question 10 still has a ::before marker: counter(step, decimal-leading-zero)",
+        "nested question 10 still has step-card padding: 64px",
+        "nested question 11 still increments the step counter: step 1",
+        "nested question 11 still has a ::before marker: counter(step, decimal-leading-zero)",
+        "nested question 11 still has step-card padding: 64px",
+        "nested question 12 still increments the step counter: step 1",
+        "nested question 12 still has a ::before marker: counter(step, decimal-leading-zero)",
+        "nested question 12 still has step-card padding: 64px",
+        "nested question 13 still increments the step counter: step 1",
+        "nested question 13 still has a ::before marker: counter(step, decimal-leading-zero)",
+        "nested question 13 still has step-card padding: 64px",
+        "nested question 14 still increments the step counter: step 1",
+        "nested question 14 still has a ::before marker: counter(step, decimal-leading-zero)",
+        "nested question 14 still has step-card padding: 64px",
+        "nested question 15 still increments the step counter: step 1",
+        "nested question 15 still has a ::before marker: counter(step, decimal-leading-zero)",
+        "nested question 15 still has step-card padding: 64px",
+        "nested question 16 still increments the step counter: step 1",
+        "nested question 16 still has a ::before marker: counter(step, decimal-leading-zero)",
+        "nested question 16 still has step-card padding: 64px",
+        "nested question 17 still increments the step counter: step 1",
+        "nested question 17 still has a ::before marker: counter(step, decimal-leading-zero)",
+        "nested question 17 still has step-card padding: 64px",
+        "nested question 18 still increments the step counter: step 1",
+        "nested question 18 still has a ::before marker: counter(step, decimal-leading-zero)",
+        "nested question 18 still has step-card padding: 64px",
+        "nested question 19 still increments the step counter: step 1",
+        "nested question 19 still has a ::before marker: counter(step, decimal-leading-zero)",
+        "nested question 19 still has step-card padding: 64px",
+        "nested question 20 still increments the step counter: step 1",
+        "nested question 20 still has a ::before marker: counter(step, decimal-leading-zero)",
+        "nested question 20 still has step-card padding: 64px",
+        "nested question 21 still increments the step counter: step 1",
+        "nested question 21 still has a ::before marker: counter(step, decimal-leading-zero)",
+        "nested question 21 still has step-card padding: 64px",
+        "nested question 22 still increments the step counter: step 1",
+        "nested question 22 still has a ::before marker: counter(step, decimal-leading-zero)",
+        "nested question 22 still has step-card padding: 64px",
+        "nested question 23 still increments the step counter: step 1",
+        "nested question 23 still has a ::before marker: counter(step, decimal-leading-zero)",
+        "nested question 23 still has step-card padding: 64px",
+        "nested question 24 still increments the step counter: step 1",
+        "nested question 24 still has a ::before marker: counter(step, decimal-leading-zero)",
+        "nested question 24 still has step-card padding: 64px"
+      ],
+      "data": {
+        "rootFound": true,
+        "media": {
+          "colorSchemeDark": false,
+          "forcedColors": false
+        },
+        "rootListStyle": "none",
+        "topCount": 4,
+        "nestedCount": 24,
+        "top": [
+          {
+            "text": "Step 1: Identify one useful problem",
+            "counterIncrement": "step 1",
+            "beforeContent": "counter(step, decimal-leading-zero)",
+            "paddingLeft": "64px",
+            "background": "rgb(255, 255, 255)"
+          },
+          {
+            "text": "Step 2: Understand current systems and clinical information",
+            "counterIncrement": "step 1",
+            "beforeContent": "counter(step, decimal-leading-zero)",
+            "paddingLeft": "64px",
+            "background": "rgb(255, 255, 255)"
+          },
+          {
+            "text": "Step 3: Evaluate one bounded service",
+            "counterIncrement": "step 1",
+            "beforeContent": "counter(step, decimal-leading-zero)",
+            "paddingLeft": "64px",
+            "background": "rgb(255, 255, 255)"
+          },
+          {
+            "text": "Step 4: Validate before expanding",
+            "counterIncrement": "step 1",
+            "beforeContent": "counter(step, decimal-leading-zero)",
+            "paddingLeft": "64px",
+            "background": "rgb(255, 255, 255)"
+          }
+        ],
+        "nested": [
+          {
+            "text": "What is the clinical or operational problem?",
+            "counterIncrement": "step 1",
+            "beforeContent": "counter(step, decimal-leading-zero)",
+            "paddingLeft": "64px",
+            "background": "rgb(255, 255, 255)"
+          },
+          {
+            "text": "Who experiences it?",
+            "counterIncrement": "step 1",
+            "beforeContent": "counter(step, decimal-leading-zero)",
+            "paddingLeft": "64px",
+            "background": "rgb(255, 255, 255)"
+          },
+          {
+            "text": "Why does it matter?",
+            "counterIncrement": "step 1",
+            "beforeContent": "counter(step, decimal-leading-zero)",
+            "paddingLeft": "64px",
+            "background": "rgb(255, 255, 255)"
+          },
+          {
+            "text": "How would an improvement be recognized?",
+            "counterIncrement": "step 1",
+            "beforeContent": "counter(step, decimal-leading-zero)",
+            "paddingLeft": "64px",
+            "background": "rgb(255, 255, 255)"
+          },
+          {
+            "text": "Identify the existing applications, repositories and interfaces.",
+            "counterIncrement": "step 1",
+            "beforeContent": "counter(step, decimal-leading-zero)",
+            "paddingLeft": "64px",
+            "background": "rgb(255, 255, 255)"
+          },
+          {
+            "text": "Determine which systems and care teams are authoritative for particular information.",
+            "counterIncrement": "step 1",
+            "beforeContent": "counter(step, decimal-leading-zero)",
+            "paddingLeft": "64px",
+            "background": "rgb(255, 255, 255)"
+          },
+          {
+            "text": "Identify data quality, mapping and terminology challenges.",
+            "counterIncrement": "step 1",
+            "beforeContent": "counter(step, decimal-leading-zero)",
+            "paddingLeft": "64px",
+            "background": "rgb(255, 255, 255)"
+          },
+          {
+            "text": "Establish existing access and governance arrangements.",
+            "counterIncrement": "step 1",
+            "beforeContent": "counter(step, decimal-leading-zero)",
+            "paddingLeft": "64px",
+            "background": "rgb(255, 255, 255)"
+          },
+          {
+            "text": "Understand constraints imposed by incumbent technology, contracts and available expertise.",
+            "counterIncrement": "step 1",
+            "beforeContent": "counter(step, decimal-leading-zero)",
+            "paddingLeft": "64px",
+            "background": "rgb(255, 255, 255)"
+          },
+          {
+            "text": "Select an independently useful capability.",
+            "counterIncrement": "step 1",
+            "beforeContent": "counter(step, decimal-leading-zero)",
+            "paddingLeft": "64px",
+            "background": "rgb(255, 255, 255)"
+          },
+          {
+            "text": "Establish appropriate clinical models and interfaces.",
+            "counterIncrement": "step 1",
+            "beforeContent": "counter(step, decimal-leading-zero)",
+            "paddingLeft": "64px",
+            "background": "rgb(255, 255, 255)"
+          },
+          {
+            "text": "Evaluate software against explicit requirements.",
+            "counterIncrement": "step 1",
+            "beforeContent": "counter(step, decimal-leading-zero)",
+            "paddingLeft": "64px",
+            "background": "rgb(255, 255, 255)"
+          },
+          {
+            "text": "Determine what information is exchanged, retained and updated.",
+            "counterIncrement": "step 1",
+            "beforeContent": "counter(step, decimal-leading-zero)",
+            "paddingLeft": "64px",
+            "background": "rgb(255, 255, 255)"
+          },
+          {
+            "text": "Test using synthetic or otherwise appropriately governed test information.",
+            "counterIncrement": "step 1",
+            "beforeContent": "counter(step, decimal-leading-zero)",
+            "paddingLeft": "64px",
+            "background": "rgb(255, 255, 255)"
+          },
+          {
+            "text": "Clinical meaning and fidelity.",
+            "counterIncrement": "step 1",
+            "beforeContent": "counter(step, decimal-leading-zero)",
+            "paddingLeft": "64px",
+            "background": "rgb(255, 255, 255)"
+          },
+          {
+            "text": "Patient safety and continuity.",
+            "counterIncrement": "step 1",
+            "beforeContent": "counter(step, decimal-leading-zero)",
+            "paddingLeft": "64px",
+            "background": "rgb(255, 255, 255)"
+          },
+          {
+            "text": "Identity linkage and authorization.",
+            "counterIncrement": "step 1",
+            "beforeContent": "counter(step, decimal-leading-zero)",
+            "paddingLeft": "64px",
+            "background": "rgb(255, 255, 255)"
+          },
+          {
+            "text": "Data quality, reconciliation and provenance.",
+            "counterIncrement": "step 1",
+            "beforeContent": "counter(step, decimal-leading-zero)",
+            "paddingLeft": "64px",
+            "background": "rgb(255, 255, 255)"
+          },
+          {
+            "text": "Security and privacy.",
+            "counterIncrement": "step 1",
+            "beforeContent": "counter(step, decimal-leading-zero)",
+            "paddingLeft": "64px",
+            "background": "rgb(255, 255, 255)"
+          },
+          {
+            "text": "Accessibility and language needs.",
+            "counterIncrement": "step 1",
+            "beforeContent": "counter(step, decimal-leading-zero)",
+            "paddingLeft": "64px",
+            "background": "rgb(255, 255, 255)"
+          },
+          {
+            "text": "Workflow suitability.",
+            "counterIncrement": "step 1",
+            "beforeContent": "counter(step, decimal-leading-zero)",
+            "paddingLeft": "64px",
+            "background": "rgb(255, 255, 255)"
+          },
+          {
+            "text": "Operational readiness and training.",
+            "counterIncrement": "step 1",
+            "beforeContent": "counter(step, decimal-leading-zero)",
+            "paddingLeft": "64px",
+            "background": "rgb(255, 255, 255)"
+          },
+          {
+            "text": "Maintenance and whole-life costs.",
+            "counterIncrement": "step 1",
+            "beforeContent": "counter(step, decimal-leading-zero)",
+            "paddingLeft": "64px",
+            "background": "rgb(255, 255, 255)"
+          },
+          {
+            "text": "Recovery, rollback and supplier exit.",
+            "counterIncrement": "step 1",
+            "beforeContent": "counter(step, decimal-leading-zero)",
+            "paddingLeft": "64px",
+            "background": "rgb(255, 255, 255)"
+          }
+        ],
+        "nestedLists": [
+          "circle",
+          "circle",
+          "circle",
+          "circle"
+        ]
+      }
+    },
+    {
+      "id": "mobile-light",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "colorScheme": "light",
+      "forcedColors": "none",
+      "problems": [
+        "top-level step 1 duplicates its number in text: Step 1: Identify one useful problem",
+        "top-level step 2 duplicates its number in text: Step 2: Understand current systems and clinical information",
+        "top-level step 3 duplicates its number in text: Step 3: Evaluate one bounded service",
+        "top-level step 4 duplicates its number in text: Step 4: Validate before expanding",
+        "nested question 1 still increments the step counter: step 1",
+        "nested question 1 still has a ::before marker: counter(step, decimal-leading-zero)",
+        "nested question 1 still has step-card padding: 64px",
+        "nested question 2 still increments the step counter: step 1",
+        "nested question 2 still has a ::before marker: counter(step, decimal-leading-zero)",
+        "nested question 2 still has step-card padding: 64px",
+        "nested question 3 still increments the step counter: step 1",
+        "nested question 3 still has a ::before marker: counter(step, decimal-leading-zero)",
+        "nested question 3 still has step-card padding: 64px",
+        "nested question 4 still increments the step counter: step 1",
+        "nested question 4 still has a ::before marker: counter(step, decimal-leading-zero)",
+        "nested question 4 still has step-card padding: 64px",
+        "nested question 5 still increments the step counter: step 1",
+        "nested question 5 still has a ::before marker: counter(step, decimal-leading-zero)",
+        "nested question 5 still has step-card padding: 64px",
+        "nested question 6 still increments the step counter: step 1",
+        "nested question 6 still has a ::before marker: counter(step, decimal-leading-zero)",
+        "nested question 6 still has step-card padding: 64px",
+        "nested question 7 still increments the step counter: step 1",
+        "nested question 7 still has a ::before marker: counter(step, decimal-leading-zero)",
+        "nested question 7 still has step-card padding: 64px",
+        "nested question 8 still increments the step counter: step 1",
+        "nested question 8 still has a ::before marker: counter(step, decimal-leading-zero)",
+        "nested question 8 still has step-card padding: 64px",
+        "nested question 9 still increments the step counter: step 1",
+        "nested question 9 still has a ::before marker: counter(step, decimal-leading-zero)",
+        "nested question 9 still has step-card padding: 64px",
+        "nested question 10 still increments the step counter: step 1",
+        "nested question 10 still has a ::before marker: counter(step, decimal-leading-zero)",
+        "nested question 10 still has step-card padding: 64px",
+        "nested question 11 still increments the step counter: step 1",
+        "nested question 11 still has a ::before marker: counter(step, decimal-leading-zero)",
+        "nested question 11 still has step-card padding: 64px",
+        "nested question 12 still increments the step counter: step 1",
+        "nested question 12 still has a ::before marker: counter(step, decimal-leading-zero)",
+        "nested question 12 still has step-card padding: 64px",
+        "nested question 13 still increments the step counter: step 1",
+        "nested question 13 still has a ::before marker: counter(step, decimal-leading-zero)",
+        "nested question 13 still has step-card padding: 64px",
+        "nested question 14 still increments the step counter: step 1",
+        "nested question 14 still has a ::before marker: counter(step, decimal-leading-zero)",
+        "nested question 14 still has step-card padding: 64px",
+        "nested question 15 still increments the step counter: step 1",
+        "nested question 15 still has a ::before marker: counter(step, decimal-leading-zero)",
+        "nested question 15 still has step-card padding: 64px",
+        "nested question 16 still increments the step counter: step 1",
+        "nested question 16 still has a ::before marker: counter(step, decimal-leading-zero)",
+        "nested question 16 still has step-card padding: 64px",
+        "nested question 17 still increments the step counter: step 1",
+        "nested question 17 still has a ::before marker: counter(step, decimal-leading-zero)",
+        "nested question 17 still has step-card padding: 64px",
+        "nested question 18 still increments the step counter: step 1",
+        "nested question 18 still has a ::before marker: counter(step, decimal-leading-zero)",
+        "nested question 18 still has step-card padding: 64px",
+        "nested question 19 still increments the step counter: step 1",
+        "nested question 19 still has a ::before marker: counter(step, decimal-leading-zero)",
+        "nested question 19 still has step-card padding: 64px",
+        "nested question 20 still increments the step counter: step 1",
+        "nested question 20 still has a ::before marker: counter(step, decimal-leading-zero)",
+        "nested question 20 still has step-card padding: 64px",
+        "nested question 21 still increments the step counter: step 1",
+        "nested question 21 still has a ::before marker: counter(step, decimal-leading-zero)",
+        "nested question 21 still has step-card padding: 64px",
+        "nested question 22 still increments the step counter: step 1",
+        "nested question 22 still has a ::before marker: counter(step, decimal-leading-zero)",
+        "nested question 22 still has step-card padding: 64px",
+        "nested question 23 still increments the step counter: step 1",
+        "nested question 23 still has a ::before marker: counter(step, decimal-leading-zero)",
+        "nested question 23 still has step-card padding: 64px",
+        "nested question 24 still increments the step counter: step 1",
+        "nested question 24 still has a ::before marker: counter(step, decimal-leading-zero)",
+        "nested question 24 still has step-card padding: 64px"
+      ],
+      "data": {
+        "rootFound": true,
+        "media": {
+          "colorSchemeDark": false,
+          "forcedColors": false
+        },
+        "rootListStyle": "none",
+        "topCount": 4,
+        "nestedCount": 24,
+        "top": [
+          {
+            "text": "Step 1: Identify one useful problem",
+            "counterIncrement": "step 1",
+            "beforeContent": "counter(step, decimal-leading-zero)",
+            "paddingLeft": "64px",
+            "background": "rgb(255, 255, 255)"
+          },
+          {
+            "text": "Step 2: Understand current systems and clinical information",
+            "counterIncrement": "step 1",
+            "beforeContent": "counter(step, decimal-leading-zero)",
+            "paddingLeft": "64px",
+            "background": "rgb(255, 255, 255)"
+          },
+          {
+            "text": "Step 3: Evaluate one bounded service",
+            "counterIncrement": "step 1",
+            "beforeContent": "counter(step, decimal-leading-zero)",
+            "paddingLeft": "64px",
+            "background": "rgb(255, 255, 255)"
+          },
+          {
+            "text": "Step 4: Validate before expanding",
+            "counterIncrement": "step 1",
+            "beforeContent": "counter(step, decimal-leading-zero)",
+            "paddingLeft": "64px",
+            "background": "rgb(255, 255, 255)"
+          }
+        ],
+        "nested": [
+          {
+            "text": "What is the clinical or operational problem?",
+            "counterIncrement": "step 1",
+            "beforeContent": "counter(step, decimal-leading-zero)",
+            "paddingLeft": "64px",
+            "background": "rgb(255, 255, 255)"
+          },
+          {
+            "text": "Who experiences it?",
+            "counterIncrement": "step 1",
+            "beforeContent": "counter(step, decimal-leading-zero)",
+            "paddingLeft": "64px",
+            "background": "rgb(255, 255, 255)"
+          },
+          {
+            "text": "Why does it matter?",
+            "counterIncrement": "step 1",
+            "beforeContent": "counter(step, decimal-leading-zero)",
+            "paddingLeft": "64px",
+            "background": "rgb(255, 255, 255)"
+          },
+          {
+            "text": "How would an improvement be recognized?",
+            "counterIncrement": "step 1",
+            "beforeContent": "counter(step, decimal-leading-zero)",
+            "paddingLeft": "64px",
+            "background": "rgb(255, 255, 255)"
+          },
+          {
+            "text": "Identify the existing applications, repositories and interfaces.",
+            "counterIncrement": "step 1",
+            "beforeContent": "counter(step, decimal-leading-zero)",
+            "paddingLeft": "64px",
+            "background": "rgb(255, 255, 255)"
+          },
+          {
+            "text": "Determine which systems and care teams are authoritative for particular information.",
+            "counterIncrement": "step 1",
+            "beforeContent": "counter(step, decimal-leading-zero)",
+            "paddingLeft": "64px",
+            "background": "rgb(255, 255, 255)"
+          },
+          {
+            "text": "Identify data quality, mapping and terminology challenges.",
+            "counterIncrement": "step 1",
+            "beforeContent": "counter(step, decimal-leading-zero)",
+            "paddingLeft": "64px",
+            "background": "rgb(255, 255, 255)"
+          },
+          {
+            "text": "Establish existing access and governance arrangements.",
+            "counterIncrement": "step 1",
+            "beforeContent": "counter(step, decimal-leading-zero)",
+            "paddingLeft": "64px",
+            "background": "rgb(255, 255, 255)"
+          },
+          {
+            "text": "Understand constraints imposed by incumbent technology, contracts and available expertise.",
+            "counterIncrement": "step 1",
+            "beforeContent": "counter(step, decimal-leading-zero)",
+            "paddingLeft": "64px",
+            "background": "rgb(255, 255, 255)"
+          },
+          {
+            "text": "Select an independently useful capability.",
+            "counterIncrement": "step 1",
+            "beforeContent": "counter(step, decimal-leading-zero)",
+            "paddingLeft": "64px",
+            "background": "rgb(255, 255, 255)"
+          },
+          {
+            "text": "Establish appropriate clinical models and interfaces.",
+            "counterIncrement": "step 1",
+            "beforeContent": "counter(step, decimal-leading-zero)",
+            "paddingLeft": "64px",
+            "background": "rgb(255, 255, 255)"
+          },
+          {
+            "text": "Evaluate software against explicit requirements.",
+            "counterIncrement": "step 1",
+            "beforeContent": "counter(step, decimal-leading-zero)",
+            "paddingLeft": "64px",
+            "background": "rgb(255, 255, 255)"
+          },
+          {
+            "text": "Determine what information is exchanged, retained and updated.",
+            "counterIncrement": "step 1",
+            "beforeContent": "counter(step, decimal-leading-zero)",
+            "paddingLeft": "64px",
+            "background": "rgb(255, 255, 255)"
+          },
+          {
+            "text": "Test using synthetic or otherwise appropriately governed test information.",
+            "counterIncrement": "step 1",
+            "beforeContent": "counter(step, decimal-leading-zero)",
+            "paddingLeft": "64px",
+            "background": "rgb(255, 255, 255)"
+          },
+          {
+            "text": "Clinical meaning and fidelity.",
+            "counterIncrement": "step 1",
+            "beforeContent": "counter(step, decimal-leading-zero)",
+            "paddingLeft": "64px",
+            "background": "rgb(255, 255, 255)"
+          },
+          {
+            "text": "Patient safety and continuity.",
+            "counterIncrement": "step 1",
+            "beforeContent": "counter(step, decimal-leading-zero)",
+            "paddingLeft": "64px",
+            "background": "rgb(255, 255, 255)"
+          },
+          {
+            "text": "Identity linkage and authorization.",
+            "counterIncrement": "step 1",
+            "beforeContent": "counter(step, decimal-leading-zero)",
+            "paddingLeft": "64px",
+            "background": "rgb(255, 255, 255)"
+          },
+          {
+            "text": "Data quality, reconciliation and provenance.",
+            "counterIncrement": "step 1",
+            "beforeContent": "counter(step, decimal-leading-zero)",
+            "paddingLeft": "64px",
+            "background": "rgb(255, 255, 255)"
+          },
+          {
+            "text": "Security and privacy.",
+            "counterIncrement": "step 1",
+            "beforeContent": "counter(step, decimal-leading-zero)",
+            "paddingLeft": "64px",
+            "background": "rgb(255, 255, 255)"
+          },
+          {
+            "text": "Accessibility and language needs.",
+            "counterIncrement": "step 1",
+            "beforeContent": "counter(step, decimal-leading-zero)",
+            "paddingLeft": "64px",
+            "background": "rgb(255, 255, 255)"
+          },
+          {
+            "text": "Workflow suitability.",
+            "counterIncrement": "step 1",
+            "beforeContent": "counter(step, decimal-leading-zero)",
+            "paddingLeft": "64px",
+            "background": "rgb(255, 255, 255)"
+          },
+          {
+            "text": "Operational readiness and training.",
+            "counterIncrement": "step 1",
+            "beforeContent": "counter(step, decimal-leading-zero)",
+            "paddingLeft": "64px",
+            "background": "rgb(255, 255, 255)"
+          },
+          {
+            "text": "Maintenance and whole-life costs.",
+            "counterIncrement": "step 1",
+            "beforeContent": "counter(step, decimal-leading-zero)",
+            "paddingLeft": "64px",
+            "background": "rgb(255, 255, 255)"
+          },
+          {
+            "text": "Recovery, rollback and supplier exit.",
+            "counterIncrement": "step 1",
+            "beforeContent": "counter(step, decimal-leading-zero)",
+            "paddingLeft": "64px",
+            "background": "rgb(255, 255, 255)"
+          }
+        ],
+        "nestedLists": [
+          "circle",
+          "circle",
+          "circle",
+          "circle"
+        ]
+      }
+    },
+    {
+      "id": "desktop-dark",
+      "viewport": {
+        "width": 1366,
+        "height": 768
+      },
+      "colorScheme": "dark",
+      "forcedColors": "none",
+      "problems": [
+        "top-level step 1 duplicates its number in text: Step 1: Identify one useful problem",
+        "top-level step 2 duplicates its number in text: Step 2: Understand current systems and clinical information",
+        "top-level step 3 duplicates its number in text: Step 3: Evaluate one bounded service",
+        "top-level step 4 duplicates its number in text: Step 4: Validate before expanding",
+        "nested question 1 still increments the step counter: step 1",
+        "nested question 1 still has a ::before marker: counter(step, decimal-leading-zero)",
+        "nested question 1 still has step-card padding: 64px",
+        "nested question 2 still increments the step counter: step 1",
+        "nested question 2 still has a ::before marker: counter(step, decimal-leading-zero)",
+        "nested question 2 still has step-card padding: 64px",
+        "nested question 3 still increments the step counter: step 1",
+        "nested question 3 still has a ::before marker: counter(step, decimal-leading-zero)",
+        "nested question 3 still has step-card padding: 64px",
+        "nested question 4 still increments the step counter: step 1",
+        "nested question 4 still has a ::before marker: counter(step, decimal-leading-zero)",
+        "nested question 4 still has step-card padding: 64px",
+        "nested question 5 still increments the step counter: step 1",
+        "nested question 5 still has a ::before marker: counter(step, decimal-leading-zero)",
+        "nested question 5 still has step-card padding: 64px",
+        "nested question 6 still increments the step counter: step 1",
+        "nested question 6 still has a ::before marker: counter(step, decimal-leading-zero)",
+        "nested question 6 still has step-card padding: 64px",
+        "nested question 7 still increments the step counter: step 1",
+        "nested question 7 still has a ::before marker: counter(step, decimal-leading-zero)",
+        "nested question 7 still has step-card padding: 64px",
+        "nested question 8 still increments the step counter: step 1",
+        "nested question 8 still has a ::before marker: counter(step, decimal-leading-zero)",
+        "nested question 8 still has step-card padding: 64px",
+        "nested question 9 still increments the step counter: step 1",
+        "nested question 9 still has a ::before marker: counter(step, decimal-leading-zero)",
+        "nested question 9 still has step-card padding: 64px",
+        "nested question 10 still increments the step counter: step 1",
+        "nested question 10 still has a ::before marker: counter(step, decimal-leading-zero)",
+        "nested question 10 still has step-card padding: 64px",
+        "nested question 11 still increments the step counter: step 1",
+        "nested question 11 still has a ::before marker: counter(step, decimal-leading-zero)",
+        "nested question 11 still has step-card padding: 64px",
+        "nested question 12 still increments the step counter: step 1",
+        "nested question 12 still has a ::before marker: counter(step, decimal-leading-zero)",
+        "nested question 12 still has step-card padding: 64px",
+        "nested question 13 still increments the step counter: step 1",
+        "nested question 13 still has a ::before marker: counter(step, decimal-leading-zero)",
+        "nested question 13 still has step-card padding: 64px",
+        "nested question 14 still increments the step counter: step 1",
+        "nested question 14 still has a ::before marker: counter(step, decimal-leading-zero)",
+        "nested question 14 still has step-card padding: 64px",
+        "nested question 15 still increments the step counter: step 1",
+        "nested question 15 still has a ::before marker: counter(step, decimal-leading-zero)",
+        "nested question 15 still has step-card padding: 64px",
+        "nested question 16 still increments the step counter: step 1",
+        "nested question 16 still has a ::before marker: counter(step, decimal-leading-zero)",
+        "nested question 16 still has step-card padding: 64px",
+        "nested question 17 still increments the step counter: step 1",
+        "nested question 17 still has a ::before marker: counter(step, decimal-leading-zero)",
+        "nested question 17 still has step-card padding: 64px",
+        "nested question 18 still increments the step counter: step 1",
+        "nested question 18 still has a ::before marker: counter(step, decimal-leading-zero)",
+        "nested question 18 still has step-card padding: 64px",
+        "nested question 19 still increments the step counter: step 1",
+        "nested question 19 still has a ::before marker: counter(step, decimal-leading-zero)",
+        "nested question 19 still has step-card padding: 64px",
+        "nested question 20 still increments the step counter: step 1",
+        "nested question 20 still has a ::before marker: counter(step, decimal-leading-zero)",
+        "nested question 20 still has step-card padding: 64px",
+        "nested question 21 still increments the step counter: step 1",
+        "nested question 21 still has a ::before marker: counter(step, decimal-leading-zero)",
+        "nested question 21 still has step-card padding: 64px",
+        "nested question 22 still increments the step counter: step 1",
+        "nested question 22 still has a ::before marker: counter(step, decimal-leading-zero)",
+        "nested question 22 still has step-card padding: 64px",
+        "nested question 23 still increments the step counter: step 1",
+        "nested question 23 still has a ::before marker: counter(step, decimal-leading-zero)",
+        "nested question 23 still has step-card padding: 64px",
+        "nested question 24 still increments the step counter: step 1",
+        "nested question 24 still has a ::before marker: counter(step, decimal-leading-zero)",
+        "nested question 24 still has step-card padding: 64px"
+      ],
+      "data": {
+        "rootFound": true,
+        "media": {
+          "colorSchemeDark": true,
+          "forcedColors": false
+        },
+        "rootListStyle": "none",
+        "topCount": 4,
+        "nestedCount": 24,
+        "top": [
+          {
+            "text": "Step 1: Identify one useful problem",
+            "counterIncrement": "step 1",
+            "beforeContent": "counter(step, decimal-leading-zero)",
+            "paddingLeft": "64px",
+            "background": "rgb(24, 35, 39)"
+          },
+          {
+            "text": "Step 2: Understand current systems and clinical information",
+            "counterIncrement": "step 1",
+            "beforeContent": "counter(step, decimal-leading-zero)",
+            "paddingLeft": "64px",
+            "background": "rgb(24, 35, 39)"
+          },
+          {
+            "text": "Step 3: Evaluate one bounded service",
+            "counterIncrement": "step 1",
+            "beforeContent": "counter(step, decimal-leading-zero)",
+            "paddingLeft": "64px",
+            "background": "rgb(24, 35, 39)"
+          },
+          {
+            "text": "Step 4: Validate before expanding",
+            "counterIncrement": "step 1",
+            "beforeContent": "counter(step, decimal-leading-zero)",
+            "paddingLeft": "64px",
+            "background": "rgb(24, 35, 39)"
+          }
+        ],
+        "nested": [
+          {
+            "text": "What is the clinical or operational problem?",
+            "counterIncrement": "step 1",
+            "beforeContent": "counter(step, decimal-leading-zero)",
+            "paddingLeft": "64px",
+            "background": "rgb(24, 35, 39)"
+          },
+          {
+            "text": "Who experiences it?",
+            "counterIncrement": "step 1",
+            "beforeContent": "counter(step, decimal-leading-zero)",
+            "paddingLeft": "64px",
+            "background": "rgb(24, 35, 39)"
+          },
+          {
+            "text": "Why does it matter?",
+            "counterIncrement": "step 1",
+            "beforeContent": "counter(step, decimal-leading-zero)",
+            "paddingLeft": "64px",
+            "background": "rgb(24, 35, 39)"
+          },
+          {
+            "text": "How would an improvement be recognized?",
+            "counterIncrement": "step 1",
+            "beforeContent": "counter(step, decimal-leading-zero)",
+            "paddingLeft": "64px",
+            "background": "rgb(24, 35, 39)"
+          },
+          {
+            "text": "Identify the existing applications, repositories and interfaces.",
+            "counterIncrement": "step 1",
+            "beforeContent": "counter(step, decimal-leading-zero)",
+            "paddingLeft": "64px",
+            "background": "rgb(24, 35, 39)"
+          },
+          {
+            "text": "Determine which systems and care teams are authoritative for particular information.",
+            "counterIncrement": "step 1",
+            "beforeContent": "counter(step, decimal-leading-zero)",
+            "paddingLeft": "64px",
+            "background": "rgb(24, 35, 39)"
+          },
+          {
+            "text": "Identify data quality, mapping and terminology challenges.",
+            "counterIncrement": "step 1",
+            "beforeContent": "counter(step, decimal-leading-zero)",
+            "paddingLeft": "64px",
+            "background": "rgb(24, 35, 39)"
+          },
+          {
+            "text": "Establish existing access and governance arrangements.",
+            "counterIncrement": "step 1",
+            "beforeContent": "counter(step, decimal-leading-zero)",
+            "paddingLeft": "64px",
+            "background": "rgb(24, 35, 39)"
+          },
+          {
+            "text": "Understand constraints imposed by incumbent technology, contracts and available expertise.",
+            "counterIncrement": "step 1",
+            "beforeContent": "counter(step, decimal-leading-zero)",
+            "paddingLeft": "64px",
+            "background": "rgb(24, 35, 39)"
+          },
+          {
+            "text": "Select an independently useful capability.",
+            "counterIncrement": "step 1",
+            "beforeContent": "counter(step, decimal-leading-zero)",
+            "paddingLeft": "64px",
+            "background": "rgb(24, 35, 39)"
+          },
+          {
+            "text": "Establish appropriate clinical models and interfaces.",
+            "counterIncrement": "step 1",
+            "beforeContent": "counter(step, decimal-leading-zero)",
+            "paddingLeft": "64px",
+            "background": "rgb(24, 35, 39)"
+          },
+          {
+            "text": "Evaluate software against explicit requirements.",
+            "counterIncrement": "step 1",
+            "beforeContent": "counter(step, decimal-leading-zero)",
+            "paddingLeft": "64px",
+            "background": "rgb(24, 35, 39)"
+          },
+          {
+            "text": "Determine what information is exchanged, retained and updated.",
+            "counterIncrement": "step 1",
+            "beforeContent": "counter(step, decimal-leading-zero)",
+            "paddingLeft": "64px",
+            "background": "rgb(24, 35, 39)"
+          },
+          {
+            "text": "Test using synthetic or otherwise appropriately governed test information.",
+            "counterIncrement": "step 1",
+            "beforeContent": "counter(step, decimal-leading-zero)",
+            "paddingLeft": "64px",
+            "background": "rgb(24, 35, 39)"
+          },
+          {
+            "text": "Clinical meaning and fidelity.",
+            "counterIncrement": "step 1",
+            "beforeContent": "counter(step, decimal-leading-zero)",
+            "paddingLeft": "64px",
+            "background": "rgb(24, 35, 39)"
+          },
+          {
+            "text": "Patient safety and continuity.",
+            "counterIncrement": "step 1",
+            "beforeContent": "counter(step, decimal-leading-zero)",
+            "paddingLeft": "64px",
+            "background": "rgb(24, 35, 39)"
+          },
+          {
+            "text": "Identity linkage and authorization.",
+            "counterIncrement": "step 1",
+            "beforeContent": "counter(step, decimal-leading-zero)",
+            "paddingLeft": "64px",
+            "background": "rgb(24, 35, 39)"
+          },
+          {
+            "text": "Data quality, reconciliation and provenance.",
+            "counterIncrement": "step 1",
+            "beforeContent": "counter(step, decimal-leading-zero)",
+            "paddingLeft": "64px",
+            "background": "rgb(24, 35, 39)"
+          },
+          {
+            "text": "Security and privacy.",
+            "counterIncrement": "step 1",
+            "beforeContent": "counter(step, decimal-leading-zero)",
+            "paddingLeft": "64px",
+            "background": "rgb(24, 35, 39)"
+          },
+          {
+            "text": "Accessibility and language needs.",
+            "counterIncrement": "step 1",
+            "beforeContent": "counter(step, decimal-leading-zero)",
+            "paddingLeft": "64px",
+            "background": "rgb(24, 35, 39)"
+          },
+          {
+            "text": "Workflow suitability.",
+            "counterIncrement": "step 1",
+            "beforeContent": "counter(step, decimal-leading-zero)",
+            "paddingLeft": "64px",
+            "background": "rgb(24, 35, 39)"
+          },
+          {
+            "text": "Operational readiness and training.",
+            "counterIncrement": "step 1",
+            "beforeContent": "counter(step, decimal-leading-zero)",
+            "paddingLeft": "64px",
+            "background": "rgb(24, 35, 39)"
+          },
+          {
+            "text": "Maintenance and whole-life costs.",
+            "counterIncrement": "step 1",
+            "beforeContent": "counter(step, decimal-leading-zero)",
+            "paddingLeft": "64px",
+            "background": "rgb(24, 35, 39)"
+          },
+          {
+            "text": "Recovery, rollback and supplier exit.",
+            "counterIncrement": "step 1",
+            "beforeContent": "counter(step, decimal-leading-zero)",
+            "paddingLeft": "64px",
+            "background": "rgb(24, 35, 39)"
+          }
+        ],
+        "nestedLists": [
+          "circle",
+          "circle",
+          "circle",
+          "circle"
+        ]
+      }
+    },
+    {
+      "id": "mobile-forced-colors",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "colorScheme": "light",
+      "forcedColors": "active",
+      "problems": [
+        "top-level step 1 duplicates its number in text: Step 1: Identify one useful problem",
+        "top-level step 2 duplicates its number in text: Step 2: Understand current systems and clinical information",
+        "top-level step 3 duplicates its number in text: Step 3: Evaluate one bounded service",
+        "top-level step 4 duplicates its number in text: Step 4: Validate before expanding",
+        "nested question 1 still increments the step counter: step 1",
+        "nested question 1 still has a ::before marker: counter(step, decimal-leading-zero)",
+        "nested question 1 still has step-card padding: 64px",
+        "nested question 2 still increments the step counter: step 1",
+        "nested question 2 still has a ::before marker: counter(step, decimal-leading-zero)",
+        "nested question 2 still has step-card padding: 64px",
+        "nested question 3 still increments the step counter: step 1",
+        "nested question 3 still has a ::before marker: counter(step, decimal-leading-zero)",
+        "nested question 3 still has step-card padding: 64px",
+        "nested question 4 still increments the step counter: step 1",
+        "nested question 4 still has a ::before marker: counter(step, decimal-leading-zero)",
+        "nested question 4 still has step-card padding: 64px",
+        "nested question 5 still increments the step counter: step 1",
+        "nested question 5 still has a ::before marker: counter(step, decimal-leading-zero)",
+        "nested question 5 still has step-card padding: 64px",
+        "nested question 6 still increments the step counter: step 1",
+        "nested question 6 still has a ::before marker: counter(step, decimal-leading-zero)",
+        "nested question 6 still has step-card padding: 64px",
+        "nested question 7 still increments the step counter: step 1",
+        "nested question 7 still has a ::before marker: counter(step, decimal-leading-zero)",
+        "nested question 7 still has step-card padding: 64px",
+        "nested question 8 still increments the step counter: step 1",
+        "nested question 8 still has a ::before marker: counter(step, decimal-leading-zero)",
+        "nested question 8 still has step-card padding: 64px",
+        "nested question 9 still increments the step counter: step 1",
+        "nested question 9 still has a ::before marker: counter(step, decimal-leading-zero)",
+        "nested question 9 still has step-card padding: 64px",
+        "nested question 10 still increments the step counter: step 1",
+        "nested question 10 still has a ::before marker: counter(step, decimal-leading-zero)",
+        "nested question 10 still has step-card padding: 64px",
+        "nested question 11 still increments the step counter: step 1",
+        "nested question 11 still has a ::before marker: counter(step, decimal-leading-zero)",
+        "nested question 11 still has step-card padding: 64px",
+        "nested question 12 still increments the step counter: step 1",
+        "nested question 12 still has a ::before marker: counter(step, decimal-leading-zero)",
+        "nested question 12 still has step-card padding: 64px",
+        "nested question 13 still increments the step counter: step 1",
+        "nested question 13 still has a ::before marker: counter(step, decimal-leading-zero)",
+        "nested question 13 still has step-card padding: 64px",
+        "nested question 14 still increments the step counter: step 1",
+        "nested question 14 still has a ::before marker: counter(step, decimal-leading-zero)",
+        "nested question 14 still has step-card padding: 64px",
+        "nested question 15 still increments the step counter: step 1",
+        "nested question 15 still has a ::before marker: counter(step, decimal-leading-zero)",
+        "nested question 15 still has step-card padding: 64px",
+        "nested question 16 still increments the step counter: step 1",
+        "nested question 16 still has a ::before marker: counter(step, decimal-leading-zero)",
+        "nested question 16 still has step-card padding: 64px",
+        "nested question 17 still increments the step counter: step 1",
+        "nested question 17 still has a ::before marker: counter(step, decimal-leading-zero)",
+        "nested question 17 still has step-card padding: 64px",
+        "nested question 18 still increments the step counter: step 1",
+        "nested question 18 still has a ::before marker: counter(step, decimal-leading-zero)",
+        "nested question 18 still has step-card padding: 64px",
+        "nested question 19 still increments the step counter: step 1",
+        "nested question 19 still has a ::before marker: counter(step, decimal-leading-zero)",
+        "nested question 19 still has step-card padding: 64px",
+        "nested question 20 still increments the step counter: step 1",
+        "nested question 20 still has a ::before marker: counter(step, decimal-leading-zero)",
+        "nested question 20 still has step-card padding: 64px",
+        "nested question 21 still increments the step counter: step 1",
+        "nested question 21 still has a ::before marker: counter(step, decimal-leading-zero)",
+        "nested question 21 still has step-card padding: 64px",
+        "nested question 22 still increments the step counter: step 1",
+        "nested question 22 still has a ::before marker: counter(step, decimal-leading-zero)",
+        "nested question 22 still has step-card padding: 64px",
+        "nested question 23 still increments the step counter: step 1",
+        "nested question 23 still has a ::before marker: counter(step, decimal-leading-zero)",
+        "nested question 23 still has step-card padding: 64px",
+        "nested question 24 still increments the step counter: step 1",
+        "nested question 24 still has a ::before marker: counter(step, decimal-leading-zero)",
+        "nested question 24 still has step-card padding: 64px"
+      ],
+      "data": {
+        "rootFound": true,
+        "media": {
+          "colorSchemeDark": false,
+          "forcedColors": true
+        },
+        "rootListStyle": "none",
+        "topCount": 4,
+        "nestedCount": 24,
+        "top": [
+          {
+            "text": "Step 1: Identify one useful problem",
+            "counterIncrement": "step 1",
+            "beforeContent": "counter(step, decimal-leading-zero)",
+            "paddingLeft": "64px",
+            "background": "rgb(255, 255, 255)"
+          },
+          {
+            "text": "Step 2: Understand current systems and clinical information",
+            "counterIncrement": "step 1",
+            "beforeContent": "counter(step, decimal-leading-zero)",
+            "paddingLeft": "64px",
+            "background": "rgb(255, 255, 255)"
+          },
+          {
+            "text": "Step 3: Evaluate one bounded service",
+            "counterIncrement": "step 1",
+            "beforeContent": "counter(step, decimal-leading-zero)",
+            "paddingLeft": "64px",
+            "background": "rgb(255, 255, 255)"
+          },
+          {
+            "text": "Step 4: Validate before expanding",
+            "counterIncrement": "step 1",
+            "beforeContent": "counter(step, decimal-leading-zero)",
+            "paddingLeft": "64px",
+            "background": "rgb(255, 255, 255)"
+          }
+        ],
+        "nested": [
+          {
+            "text": "What is the clinical or operational problem?",
+            "counterIncrement": "step 1",
+            "beforeContent": "counter(step, decimal-leading-zero)",
+            "paddingLeft": "64px",
+            "background": "rgb(255, 255, 255)"
+          },
+          {
+            "text": "Who experiences it?",
+            "counterIncrement": "step 1",
+            "beforeContent": "counter(step, decimal-leading-zero)",
+            "paddingLeft": "64px",
+            "background": "rgb(255, 255, 255)"
+          },
+          {
+            "text": "Why does it matter?",
+            "counterIncrement": "step 1",
+            "beforeContent": "counter(step, decimal-leading-zero)",
+            "paddingLeft": "64px",
+            "background": "rgb(255, 255, 255)"
+          },
+          {
+            "text": "How would an improvement be recognized?",
+            "counterIncrement": "step 1",
+            "beforeContent": "counter(step, decimal-leading-zero)",
+            "paddingLeft": "64px",
+            "background": "rgb(255, 255, 255)"
+          },
+          {
+            "text": "Identify the existing applications, repositories and interfaces.",
+            "counterIncrement": "step 1",
+            "beforeContent": "counter(step, decimal-leading-zero)",
+            "paddingLeft": "64px",
+            "background": "rgb(255, 255, 255)"
+          },
+          {
+            "text": "Determine which systems and care teams are authoritative for particular information.",
+            "counterIncrement": "step 1",
+            "beforeContent": "counter(step, decimal-leading-zero)",
+            "paddingLeft": "64px",
+            "background": "rgb(255, 255, 255)"
+          },
+          {
+            "text": "Identify data quality, mapping and terminology challenges.",
+            "counterIncrement": "step 1",
+            "beforeContent": "counter(step, decimal-leading-zero)",
+            "paddingLeft": "64px",
+            "background": "rgb(255, 255, 255)"
+          },
+          {
+            "text": "Establish existing access and governance arrangements.",
+            "counterIncrement": "step 1",
+            "beforeContent": "counter(step, decimal-leading-zero)",
+            "paddingLeft": "64px",
+            "background": "rgb(255, 255, 255)"
+          },
+          {
+            "text": "Understand constraints imposed by incumbent technology, contracts and available expertise.",
+            "counterIncrement": "step 1",
+            "beforeContent": "counter(step, decimal-leading-zero)",
+            "paddingLeft": "64px",
+            "background": "rgb(255, 255, 255)"
+          },
+          {
+            "text": "Select an independently useful capability.",
+            "counterIncrement": "step 1",
+            "beforeContent": "counter(step, decimal-leading-zero)",
+            "paddingLeft": "64px",
+            "background": "rgb(255, 255, 255)"
+          },
+          {
+            "text": "Establish appropriate clinical models and interfaces.",
+            "counterIncrement": "step 1",
+            "beforeContent": "counter(step, decimal-leading-zero)",
+            "paddingLeft": "64px",
+            "background": "rgb(255, 255, 255)"
+          },
+          {
+            "text": "Evaluate software against explicit requirements.",
+            "counterIncrement": "step 1",
+            "beforeContent": "counter(step, decimal-leading-zero)",
+            "paddingLeft": "64px",
+            "background": "rgb(255, 255, 255)"
+          },
+          {
+            "text": "Determine what information is exchanged, retained and updated.",
+            "counterIncrement": "step 1",
+            "beforeContent": "counter(step, decimal-leading-zero)",
+            "paddingLeft": "64px",
+            "background": "rgb(255, 255, 255)"
+          },
+          {
+            "text": "Test using synthetic or otherwise appropriately governed test information.",
+            "counterIncrement": "step 1",
+            "beforeContent": "counter(step, decimal-leading-zero)",
+            "paddingLeft": "64px",
+            "background": "rgb(255, 255, 255)"
+          },
+          {
+            "text": "Clinical meaning and fidelity.",
+            "counterIncrement": "step 1",
+            "beforeContent": "counter(step, decimal-leading-zero)",
+            "paddingLeft": "64px",
+            "background": "rgb(255, 255, 255)"
+          },
+          {
+            "text": "Patient safety and continuity.",
+            "counterIncrement": "step 1",
+            "beforeContent": "counter(step, decimal-leading-zero)",
+            "paddingLeft": "64px",
+            "background": "rgb(255, 255, 255)"
+          },
+          {
+            "text": "Identity linkage and authorization.",
+            "counterIncrement": "step 1",
+            "beforeContent": "counter(step, decimal-leading-zero)",
+            "paddingLeft": "64px",
+            "background": "rgb(255, 255, 255)"
+          },
+          {
+            "text": "Data quality, reconciliation and provenance.",
+            "counterIncrement": "step 1",
+            "beforeContent": "counter(step, decimal-leading-zero)",
+            "paddingLeft": "64px",
+            "background": "rgb(255, 255, 255)"
+          },
+          {
+            "text": "Security and privacy.",
+            "counterIncrement": "step 1",
+            "beforeContent": "counter(step, decimal-leading-zero)",
+            "paddingLeft": "64px",
+            "background": "rgb(255, 255, 255)"
+          },
+          {
+            "text": "Accessibility and language needs.",
+            "counterIncrement": "step 1",
+            "beforeContent": "counter(step, decimal-leading-zero)",
+            "paddingLeft": "64px",
+            "background": "rgb(255, 255, 255)"
+          },
+          {
+            "text": "Workflow suitability.",
+            "counterIncrement": "step 1",
+            "beforeContent": "counter(step, decimal-leading-zero)",
+            "paddingLeft": "64px",
+            "background": "rgb(255, 255, 255)"
+          },
+          {
+            "text": "Operational readiness and training.",
+            "counterIncrement": "step 1",
+            "beforeContent": "counter(step, decimal-leading-zero)",
+            "paddingLeft": "64px",
+            "background": "rgb(255, 255, 255)"
+          },
+          {
+            "text": "Maintenance and whole-life costs.",
+            "counterIncrement": "step 1",
+            "beforeContent": "counter(step, decimal-leading-zero)",
+            "paddingLeft": "64px",
+            "background": "rgb(255, 255, 255)"
+          },
+          {
+            "text": "Recovery, rollback and supplier exit.",
+            "counterIncrement": "step 1",
+            "beforeContent": "counter(step, decimal-leading-zero)",
+            "paddingLeft": "64px",
+            "background": "rgb(255, 255, 255)"
+          }
+        ],
+        "nestedLists": [
+          "circle",
+          "circle",
+          "circle",
+          "circle"
+        ]
+      }
+    }
+  ],
+  "failures": 304
+}
