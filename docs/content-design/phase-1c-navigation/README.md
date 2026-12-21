@@ -2,6 +2,7 @@
 
 Date: 2026-12-21. Status: **implemented for maintainer review; not approved for
 publication, merge or baseline promotion**. Starting main: `b917b278`.
+Draft PR: [#171](https://github.com/mgifford/occ/pull/171).
 
 This is the bounded Phase 1C navigation implementation. It replaces the flat
 15-link header with four disclosure groups, one direct **Get started** link and

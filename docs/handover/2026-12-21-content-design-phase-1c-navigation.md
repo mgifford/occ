@@ -2,8 +2,8 @@
 
 Date: 2026-12-21. Status: **implemented for maintainer review; not approved for
 publication, merge or baseline promotion**. Branch:
-`content-design/phase-1c-navigation`. Starting main: `b917b278`. Draft PR: to be
-linked when opened.
+`content-design/phase-1c-navigation`. Starting main: `b917b278`. Draft PR:
+[#171](https://github.com/mgifford/occ/pull/171).
 
 ## What changed
 
