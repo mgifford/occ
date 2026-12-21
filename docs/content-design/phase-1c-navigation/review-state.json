@@ -104,5 +104,14 @@
   "approved_on": "2026-12-21",
   "approved_commit": "50035336527fa9f32c0578c5a2496a80c3ae16c4",
   "review_decision_file": "preservation-review-decisions.json",
-  "merge_review_status": "ready-for-final-maintainer-merge-review"
+  "merge_review_status": "ready-for-final-maintainer-merge-review",
+  "ci_at_approved_head": {
+    "head": "3ea08e6bda3ee5d3f76f0159219c7c92fdd2fde9",
+    "push_mcp_smoke_test": "success",
+    "pull_request_accessibility_tests": "success",
+    "pull_request_deploy_worker": "success",
+    "pull_request_mcp_smoke_test": "success",
+    "accesslint": "pass",
+    "previously_skipped_checks": "all ran and passed"
+  }
 }
