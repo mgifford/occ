@@ -1,13 +1,13 @@
 # Software assessment programme
 
-Status: programme and triage drafted 2026-12-21; five local automated API-test results are recorded
-(EHRbase pass, CaboLabs partial, HAPI FHIR pass, FerroEHR pass, OpenCR partial). No independent verification has been completed. This page describes
+Status: programme and triage drafted 2026-12-21; seven local automated API-test results are recorded
+(EHRbase pass, CaboLabs partial, HAPI FHIR pass, FerroEHR pass, OpenCR partial, Snowstorm pass, X-Road partial). No independent verification has been completed. This page describes
 the method; it is not a certification scheme or a claim that every project has been evaluated.
 
 ## The problem this fixes
 
 At 2026-12-21 the catalogue has 82 software records. Seven assessment records cover the first wave:
-five now record local automated API-test results and two remain proposed tests. No independent
+all seven now record local automated API-test results and none remains a proposal. No independent
 verification has been completed. Most records used to say "OCC conformance has not been evaluated."
 That sentence made an ordinary gap in OCC's work sound like a criticism of each project.
 
@@ -93,9 +93,25 @@ Patient/golden resource history and a humanAdjudication tag, but wrote no new Au
 fails the auditability acceptance criterion. Read the
 [OpenCR run](../../demo/registry-assessment/evidence/opencr-run.json) and its limits.
 
-The remaining proposed first-wave tests are Snowstorm terminology and X-Road information
-mediation. Then reuse each requirement kit for other implementations in the same block before
-creating a new kit.
+The [OCC-TERMINOLOGY-R002 terminology kit](occ-terminology-r002-test-kit.md) now has a Snowstorm
+12.0.1 run: 10/10 checks passed. It loaded the Snowstorm microtest RF2 subset, read the CodeSystem
+metadata and found concept 404684003 with system `http://snomed.info/sct`, edition/version
+`http://snomed.info/sct/900000000000207008/version/20251219` and display "Clinical finding". An
+unknown code returned HTTP 404 `not-found`. The common readme states that this microtest subset is
+still subject to the SNOMED CT Affiliate License; it is not a full edition. Read the
+[Snowstorm run](../../demo/terminology-assessment/evidence/snowstorm-run.json) and its limits.
+
+The [OCC-GOVSTACK-INFORMATION-MEDIATOR-R001 mediator kit](occ-information-mediator-r001-test-kit.md)
+now has an X-Road 7.8.1 dev-stack run: 21 of 23 checks passed, recorded **partial**. An authorised
+synthetic FHIR Observation was delivered through SS1, returned with client/service/request
+provenance headers and echoed exactly, and left signed message-log records without the payload
+body. An ungranted endpoint returned `server.serverproxy.access_denied`, and the reason was in
+operational monitoring. However X-Road has no purpose claim in its REST protocol, and a
+profile-invalid Observation was routed with HTTP 200. Purpose and clinical-profile validation are
+unmet. Read the [X-Road run](../../demo/xroad-assessment/evidence/xroad-run.json) and its limits.
+
+All seven first-wave records now have local automated results. None is independent verification.
+Reuse each requirement kit for other implementations in the same block before creating a new kit.
 
 The five blocks with no OCC requirement need a reviewed requirement before their five software
 records can be tested. That is a gap in OCC, not evidence that the software is unsuitable.
@@ -138,9 +154,9 @@ a reason to hide the project. Unknown and failed are valid published states.
 2. Run the shared longitudinal-record kit on EHRbase, CaboLabs EHRServer and FerroEHR. Local
    automated runs are recorded (pass, partial and pass); independent reproduction and resolution of
    the CaboLabs retrieval finding remain.
-3. Run the exchange kit on HAPI FHIR. A local automated pass is recorded; independent reproduction
-   remains. Complete the other two starter tests: Snowstorm and X-Road. OpenCR has a local partial
-   result from the OCC-REGISTRY-R001 kit; independent reproduction remains.
+3. Run the exchange, registry, terminology and mediator starter kits. Local automated results are
+   recorded (HAPI FHIR pass, OpenCR partial, Snowstorm pass, X-Road partial); independent
+   reproduction and the OpenCR/X-Road findings remain.
 4. Add reusable kits for the largest candidate groups (exchange, terminology, identity and mapping).
 5. Report coverage as completed requirement–implementation pairs, not a single percentage of
    "conformant" products.

@@ -4,7 +4,7 @@ Phase 0.1 separates three things that the original manifest combined:
 
 | Artifact | Role | Normal regeneration |
 | --- | --- | --- |
-| [`preservation-baseline.json`](preservation-baseline.json) | The active approved snapshot (`occ-preservation-2026-12-21-opencr-registry`), which supersedes the earlier archived baselines. | **Never rewritten** by the inventory command. |
+| [`preservation-baseline.json`](preservation-baseline.json) | The active approved snapshot (`occ-preservation-2026-12-21-snowstorm-xroad`), which supersedes the earlier archived baselines. | **Never rewritten** by the inventory command. |
 | [`preservation-observation.json`](preservation-observation.json) | The content observed in the current checkout. | Rewritten by `tools/content_inventory.py`. |
 | [`preservation-comparison.json`](preservation-comparison.json) and [`.md`](preservation-comparison.md) | Added, removed, modified and relocated content, with review flags. | Rewritten from baseline and observation. |
 
@@ -52,6 +52,11 @@ through [`baseline-approvals/2026-12-21-opencr-registry.json`](baseline-approval
 It recorded the OpenCR partial result and its missing merge AuditEvent, corrected the MIT licence and
 reduced G14 from 16 to 15 records. The G14 anchor moved from the old count-based title to
 `#unresolved-licensing-evidence-parked-for-15-records`; no other anchor was removed.
+
+On 2026-12-21 the Snowstorm/X-Road review promoted `occ-preservation-2026-12-21-snowstorm-xroad`
+through [`baseline-approvals/2026-12-21-snowstorm-xroad.json`](baseline-approvals/2026-12-21-snowstorm-xroad.json).
+It records the Snowstorm pass and X-Road partial result, completing local automated results for all
+seven first-wave records, without removing a page or anchor.
 
 ```zsh
 python3 tools/build.py
@@ -213,6 +218,11 @@ See the [navigation change register](phase-1c-navigation/change-register.md).
 The active baseline is now `occ-preservation-2026-12-21-opencr-registry`; the previous
 `occ-preservation-2026-12-21-phase-1c-navigation` was archived. The OpenCR comparison is archived at
 [`preservation-comparisons/opencr-registry-2026-12-21.json`](preservation-comparisons/opencr-registry-2026-12-21.json);
+the regenerated comparison is empty.
+
+The active baseline is now `occ-preservation-2026-12-21-snowstorm-xroad`; the previous
+`occ-preservation-2026-12-21-opencr-registry` was archived. The new comparison is archived at
+[`preservation-comparisons/snowstorm-xroad-2026-12-21.json`](preservation-comparisons/snowstorm-xroad-2026-12-21.json);
 the regenerated comparison is empty.
 
 

@@ -1,0 +1,10 @@
+{
+  "baseline_id": "occ-preservation-2026-12-21-snowstorm-xroad",
+  "previous_baseline_id": "occ-preservation-2026-12-21-opencr-registry",
+  "approved_by": "Mike Gifford",
+  "approved_on": "2026-12-21",
+  "decision": "approved",
+  "justification": "Reviewed the 2026-12-21 Snowstorm and X-Road comparison: 86 additions, 71 modifications, 2 removals, no relocations. It records the Snowstorm OCC-TERMINOLOGY-R002 pass (10/10) and X-Road OCC-GOVSTACK-INFORMATION-MEDIATOR-R001 partial (21/23), all seven first-wave records now have local automated test results and counts are 4 pass / 3 partial. It adds the two kit methods, runbooks, protocols, reports and links, and completes the summary counts. The two removals are old empty artifacts lists replaced by result artifacts. No page or anchor was removed. The maintainer said \"proceed with Snowstorm and X-Road\" on 2026-12-21 after the documented prerequisites. The Phase 1C navigation baseline from main was the comparison base.",
+  "observation_sha256": "48726cdf58ab0e0ee45e0b9be4a9d1cbe0708811cfedf724bc6b3b5118edaa91",
+  "comparison_sha256": "36c33b649811f3dca39c86172380d14d630f93d54ef9b25ebabed94d808c4a2a"
+}

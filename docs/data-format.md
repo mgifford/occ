@@ -13,7 +13,7 @@ The catalogue is a set of canonical JSON records plus generated views. It is des
 | `data/who-dpi-h-review.json` | Proposed Appendix C review register: local IDs, locators, paraphrases, relationships, reviewer status and explicit unreviewed scope. |
 | `data/who-dpi-h-sources.json` | Dated source register: publisher, URL, edition, retrieval and verification dates, PDF digest and limits. |
 | `data/who-dpi-h-adjudication.json` | First-batch proposed coverage decisions for unmapped Appendix C requirement rows: proposed outcome, proposed new requirement ID, rationale, proposed test and reviewer state. |
-| `data/assessments.json` | Versioned assessment records: five local automated API-test results (EHRbase pass, CaboLabs partial, HAPI FHIR pass, FerroEHR pass, OpenCR partial) and two proposed tests not tested. Results are scoped and not independent verification. |
+| `data/assessments.json` | Versioned assessment records: seven local automated API-test results (EHRbase pass, CaboLabs partial, HAPI FHIR pass, FerroEHR pass, OpenCR partial, Snowstorm pass, X-Road partial) and no not-tested proposals. Results are scoped and not independent verification. |
 | `data/assessment-triage.json` | Planning route for every software record: requirement test, component test, document review or OCC requirements first. Not an assessment result. |
 | `data/requirements.json` | Normative and informative requirements with stable `OCC-<BLOCK>-R<NNN>` identifiers. |
 | `data/gaps.json` | Prioritized gaps, referencing block identifiers and, where relevant, software identifiers. G01–G11 optionally carry a `migration` extension. G23–G31 record governance gaps and link `related_governance` principle identifiers and `research_question_ids` in `data/governance.json`. G32 records uncovered WHO/ITU Appendix C requirement coverage. |
@@ -176,9 +176,8 @@ Assessments separate what is claimed from what is established. Each record carri
 Records reference stable `requirement_ids` and keep the result (`pass`, `fail`, `partial`,
 `not-tested`, `not-applicable`, `inconclusive`) separate from the evidence tier. Independent
 verification requires an assessor, date and method; a recorded result requires an assessor, date,
-method, artifacts and limitations. The collection contains seven assessment records: five local
-automated API-test results (EHRbase pass, CaboLabs partial, HAPI FHIR pass, FerroEHR pass, OpenCR partial) and two proposed
-test plans marked `not-tested`. No independent verification has been completed.
+method, artifacts and limitations. The collection contains seven assessment records: seven local
+automated API-test results (EHRbase pass, CaboLabs partial, HAPI FHIR pass, FerroEHR pass, OpenCR partial, Snowstorm pass, X-Road partial); none is `not-tested`. No independent verification has been completed.
 
 Schema: [`schemas/assessment.schema.json`](../schemas/assessment.schema.json). The tiers are
 explained on the assurance page.

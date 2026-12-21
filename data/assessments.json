@@ -86,35 +86,44 @@
     {
       "id": "starter-snowstorm-terminology",
       "software_id": "snowstorm",
-      "software_version": null,
+      "software_version": "12.0.1",
       "block_id": "terminology",
       "specification": {
         "name": "HL7 FHIR terminology service",
         "version": "R4",
         "url": "https://hl7.org/fhir/R4/terminology-service.html"
       },
-      "evidence_type": "unknown",
-      "assessment_type": "proposed-test",
-      "assessor": null,
-      "assessment_date": null,
+      "evidence_type": "automated-test",
+      "assessment_type": "api-test",
+      "assessor": "OCC terminology assessment kit (automated local run)",
+      "assessment_date": "2026-12-21",
       "requirements": [],
       "requirement_ids": [
         "OCC-TERMINOLOGY-R002"
       ],
-      "test_method": "Resolve a synthetic SNOMED CT concept through the FHIR terminology interface and verify the code system, edition or version and display are retained.",
-      "result": "not-tested",
-      "artifacts": [],
+      "test_method": "Import the Snowstorm 12.0.1 microtest RF2 fixture, query the FHIR CodeSystem metadata, resolve concept 404684003, then look up an unknown code.",
+      "result": "pass",
+      "artifacts": [
+        "demo/terminology-assessment/evidence/snowstorm-run.json",
+        "demo/terminology-assessment/evidence/snowstorm-import-status.json",
+        "demo/terminology-assessment/protocol.json",
+        "tools/terminology_assessment.py"
+      ],
       "limitations": [
-        "Requires a licensed SNOMED CT edition and an agreed synthetic fixture.",
-        "No OCC test has been executed and no conformance claim is made."
+        "Local automated API test only; no independent assessor or external reproduction.",
+        "Scoped to one SNOMED CT microtest lookup, one exact-version lookup and one unknown code. No release-change, mapping, expansion, content-validity, performance, security, accessibility or product-wide conformance claim.",
+        "The loaded RF2 zip is Snowstorm 12.0.1 test data, a microtest subset of the SNOMED CT International Edition, not the full edition. Its own Readme says it is subject to the SNOMED CT Affiliate License; do not redistribute it from OCC.",
+        "The server CodeSystem metadata states content=complete and release 2025-12-19 while the fixture filename says 20250301. Record the observed server version and do not infer full-edition coverage.",
+        "The import job returned COMPLETED after upload, but later GET of that job returned HTTP 500; loaded CodeSystem metadata is the persisted proof used."
       ],
       "source_report_url": null,
-      "assessor_independence": "unknown",
+      "assessor_independence": "none",
       "acceptance_criteria": [
         "The response retains code system, edition or version and display term.",
         "An unknown concept returns an explicit not-found response, not an invented code.",
         "The observed result is recorded with the exact SNOMED CT edition used."
-      ]
+      ],
+      "kit_id": "occ-terminology-r002"
     },
     {
       "id": "starter-hapi-fhir-exchange",
@@ -208,35 +217,47 @@
     {
       "id": "starter-x-road-mediator",
       "software_id": "x-road",
-      "software_version": null,
+      "software_version": "7.8.1-0.ubuntu22.04",
       "block_id": "govstack-information-mediator",
       "specification": {
         "name": "GovStack Information Mediator",
         "version": null,
         "url": "https://specs.govstack.global/information-mediator"
       },
-      "evidence_type": "unknown",
-      "assessment_type": "proposed-test",
-      "assessor": null,
-      "assessment_date": null,
+      "evidence_type": "automated-test",
+      "assessment_type": "api-test",
+      "assessor": "OCC information-mediator assessment kit (automated local run)",
+      "assessment_date": "2026-12-21",
       "requirements": [],
       "requirement_ids": [
         "OCC-GOVSTACK-INFORMATION-MEDIATOR-R001"
       ],
-      "test_method": "Send a synthetic authorized clinical exchange through the mediator, then attempt an out-of-purpose request and verify rejection, provenance and audit records.",
-      "result": "not-tested",
-      "artifacts": [],
+      "test_method": "Run the official X-Road dev stack with two security servers, send an authorized synthetic FHIR Observation and a profile-invalid one, attempt an ungranted endpoint request, and inspect signed message-log and operational-monitor records.",
+      "result": "partial",
+      "artifacts": [
+        "demo/xroad-assessment/evidence/xroad-run.json",
+        "demo/xroad-assessment/protocol.json",
+        "demo/xroad-assessment/fixtures/synthetic-observation.json",
+        "demo/xroad-assessment/fixtures/clinically-invalid-observation.json",
+        "tools/xroad_assessment.py"
+      ],
       "limitations": [
-        "No mediator deployment, member organisations or synthetic clinical payload has been agreed.",
-        "No OCC test has been executed and no conformance claim is made."
+        "Local automated API test only; no independent assessor or external reproduction.",
+        "Scope is OCC-GOVSTACK-INFORMATION-MEDIATOR-R001 on X-Road 7.8.1 local dev-stack with a mock service. Not production, security, performance, accessibility or clinical-safety review.",
+        "X-Road has no purpose claim field in its REST message protocol; access is authorized by client/service/endpoint access rights. The denied ungranted endpoint has an auditable access_denied reason but is not purpose validation.",
+        "X-Road did not validate the FHIR blood-pressure profile: the profile-invalid Observation was delivered to the mock with HTTP 200 and echoed. A receiving service could reject it, but the mediator did not validate clinical profile.",
+        "The successful authorized route is WireMock mock1, which echoes JSON. It is not a clinical system and does not evaluate the payload.",
+        "Message-log request and response records were signed and carry client, service and request ids, and did not expose the payload body or credentials in this run. No cryptographic verification of signature/hash chain/timestamp/archival was performed; no credential was sent.",
+        "The upstream Hurl 8.1 scenario needed two JSONPath capture fixes; the final endpoint access grant/enable step was completed manually because the filter captured both GET and POST endpoints. Images are amd64 under emulation on arm64."
       ],
       "source_report_url": null,
-      "assessor_independence": "unknown",
+      "assessor_independence": "none",
       "acceptance_criteria": [
         "An authorised synthetic exchange succeeds and preserves provenance.",
         "An out-of-purpose request is rejected with an auditable reason.",
         "No clinical payload or credential is exposed in the audit record."
-      ]
+      ],
+      "kit_id": "occ-information-mediator-r001"
     },
     {
       "id": "extended-ferroehr-lhr",
@@ -281,5 +302,5 @@
       "kit_id": "occ-lhr-r001"
     }
   ],
-  "note": "Seven assessment records: five local automated API-test results (EHRbase pass; CaboLabs partial; HAPI FHIR pass; FerroEHR pass; OpenCR partial) and two proposed tests not tested. None is independent verification; no conformance claim is made."
+  "note": "Seven assessment records, all local automated API-test results: EHRbase pass; CaboLabs partial; HAPI FHIR pass; FerroEHR pass; OpenCR partial; Snowstorm pass; X-Road partial. None is independent verification; no conformance claim is made."
 }

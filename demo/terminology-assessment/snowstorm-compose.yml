@@ -1,0 +1,38 @@
+services:
+  es:
+    image: docker.elastic.co/elasticsearch/elasticsearch@sha256:13b4a40bb095774f5fda635e45fd5677cc6a26565e42b24997b0c72b88e75984
+    container_name: occ-snowstorm-es
+    environment:
+      - discovery.type=single-node
+      - xpack.security.enabled=false
+      - node.name=snowstorm
+      - cluster.name=snowstorm-cluster
+      - ES_JAVA_OPTS=-Xms1g -Xmx1g
+    volumes:
+      - snowstorm-data:/usr/share/elasticsearch/data
+    ports:
+      - 127.0.0.1:9205:9200
+    networks:
+      - snowstorm-net
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:9200"]
+      interval: 2s
+      timeout: 2s
+      retries: 60
+  snowstorm:
+    image: snomedinternational/snowstorm@sha256:9a277da697460416380fa24399c8a070304a2f0b7e1399c29d9dd54463d85fa9
+    container_name: occ-snowstorm
+    environment:
+      - JAVA_TOOL_OPTIONS=-Xms512m -Xmx2g --add-opens=java.base/java.lang=ALL-UNNAMED --add-opens=java.base/java.util=ALL-UNNAMED
+    command: ["--elasticsearch.urls=http://es:9200"]
+    ports:
+      - 127.0.0.1:8081:8080
+    networks:
+      - snowstorm-net
+    depends_on:
+      es:
+        condition: service_healthy
+volumes:
+  snowstorm-data:
+networks:
+  snowstorm-net:
