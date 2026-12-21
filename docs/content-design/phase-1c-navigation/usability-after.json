@@ -26,6 +26,8 @@
     "primary_choices_visible": "Visible top-level navigation choices excluding Search and the mobile Menu button; falls back to the old flat links for before measurements.",
     "destination_links_visible": "Destination links currently visible without opening a further disclosure.",
     "destination_links_total": "All destination links in the navigation, including descendants of closed groups.",
+    "search_above_navigation_list": "True when the visible Search link ends above the visible navigation list; null when the list is closed.",
+    "search_menu_same_row": "True when the Menu button and Search link share a vertical centre within 3 px; null when either is hidden.",
     "major_sections": "Number of h2 headings inside main; h1 is the page heading, not a section.",
     "horizontal_overflow_px": "document.documentElement.scrollWidth - window.innerWidth.",
     "position_ratio": "Top edge measured from the document top, divided by window.innerHeight.",
@@ -248,10 +250,13 @@
           "destination_links_total": 15,
           "destination_links_visible": 2,
           "visible_destination_labels": [
-            "Get started",
-            "Search"
+            "Search",
+            "Get started"
           ],
           "search_visible": true,
+          "search_top_px": 51.6,
+          "search_above_navigation_list": false,
+          "search_menu_same_row": null,
           "theme_controls_visible": true,
           "expanded_groups": 0,
           "expanded_group_labels": [],
@@ -279,14 +284,17 @@
           "destination_links_total": 15,
           "destination_links_visible": 6,
           "visible_destination_labels": [
-            "Vision",
+            "Search",
+            "What is OCC?",
             "Patient journeys",
             "Glossary",
             "Community",
-            "Get started",
-            "Search"
+            "Get started"
           ],
           "search_visible": true,
+          "search_top_px": 51.6,
+          "search_above_navigation_list": false,
+          "search_menu_same_row": null,
           "theme_controls_visible": true,
           "expanded_groups": 1,
           "expanded_group_labels": [
@@ -479,10 +487,13 @@
           "destination_links_total": 15,
           "destination_links_visible": 2,
           "visible_destination_labels": [
-            "Get started",
-            "Search"
+            "Search",
+            "Get started"
           ],
           "search_visible": true,
+          "search_top_px": 51.6,
+          "search_above_navigation_list": false,
+          "search_menu_same_row": null,
           "theme_controls_visible": true,
           "expanded_groups": 0,
           "expanded_group_labels": [],
@@ -510,14 +521,17 @@
           "destination_links_total": 15,
           "destination_links_visible": 6,
           "visible_destination_labels": [
-            "Vision",
+            "Search",
+            "What is OCC?",
             "Patient journeys",
             "Glossary",
             "Community",
-            "Get started",
-            "Search"
+            "Get started"
           ],
           "search_visible": true,
+          "search_top_px": 51.6,
+          "search_above_navigation_list": false,
+          "search_menu_same_row": null,
           "theme_controls_visible": true,
           "expanded_groups": 1,
           "expanded_group_labels": [
@@ -707,6 +721,9 @@
             "Search"
           ],
           "search_visible": true,
+          "search_top_px": 94.4,
+          "search_above_navigation_list": null,
+          "search_menu_same_row": true,
           "theme_controls_visible": false,
           "expanded_groups": 0,
           "expanded_group_labels": [],
@@ -734,14 +751,17 @@
           "destination_links_total": 15,
           "destination_links_visible": 6,
           "visible_destination_labels": [
-            "Vision",
+            "Search",
+            "What is OCC?",
             "Patient journeys",
             "Glossary",
             "Community",
-            "Get started",
-            "Search"
+            "Get started"
           ],
           "search_visible": true,
+          "search_top_px": 94.4,
+          "search_above_navigation_list": true,
+          "search_menu_same_row": true,
           "theme_controls_visible": true,
           "expanded_groups": 1,
           "expanded_group_labels": [
@@ -931,6 +951,9 @@
             "Search"
           ],
           "search_visible": true,
+          "search_top_px": 124.6,
+          "search_above_navigation_list": null,
+          "search_menu_same_row": true,
           "theme_controls_visible": false,
           "expanded_groups": 0,
           "expanded_group_labels": [],
@@ -958,14 +981,17 @@
           "destination_links_total": 15,
           "destination_links_visible": 6,
           "visible_destination_labels": [
-            "Vision",
+            "Search",
+            "What is OCC?",
             "Patient journeys",
             "Glossary",
             "Community",
-            "Get started",
-            "Search"
+            "Get started"
           ],
           "search_visible": true,
+          "search_top_px": 124.6,
+          "search_above_navigation_list": true,
+          "search_menu_same_row": true,
           "theme_controls_visible": true,
           "expanded_groups": 1,
           "expanded_group_labels": [
@@ -1155,6 +1181,9 @@
             "Search"
           ],
           "search_visible": true,
+          "search_top_px": 146.8,
+          "search_above_navigation_list": null,
+          "search_menu_same_row": true,
           "theme_controls_visible": false,
           "expanded_groups": 0,
           "expanded_group_labels": [],
@@ -1182,14 +1211,17 @@
           "destination_links_total": 15,
           "destination_links_visible": 6,
           "visible_destination_labels": [
-            "Vision",
+            "Search",
+            "What is OCC?",
             "Patient journeys",
             "Glossary",
             "Community",
-            "Get started",
-            "Search"
+            "Get started"
           ],
           "search_visible": true,
+          "search_top_px": 146.8,
+          "search_above_navigation_list": true,
+          "search_menu_same_row": true,
           "theme_controls_visible": true,
           "expanded_groups": 1,
           "expanded_group_labels": [
@@ -1262,10 +1294,13 @@
           "destination_links_total": 15,
           "destination_links_visible": 2,
           "visible_destination_labels": [
-            "Get started",
-            "Search"
+            "Search",
+            "Get started"
           ],
           "search_visible": true,
+          "search_top_px": 51.6,
+          "search_above_navigation_list": false,
+          "search_menu_same_row": null,
           "theme_controls_visible": true,
           "expanded_groups": 0,
           "expanded_group_labels": [],
@@ -1293,14 +1328,17 @@
           "destination_links_total": 15,
           "destination_links_visible": 6,
           "visible_destination_labels": [
-            "Vision",
+            "Search",
+            "What is OCC?",
             "Patient journeys",
             "Glossary",
             "Community",
-            "Get started",
-            "Search"
+            "Get started"
           ],
           "search_visible": true,
+          "search_top_px": 51.6,
+          "search_above_navigation_list": false,
+          "search_menu_same_row": null,
           "theme_controls_visible": true,
           "expanded_groups": 1,
           "expanded_group_labels": [
@@ -1370,10 +1408,13 @@
           "destination_links_total": 15,
           "destination_links_visible": 2,
           "visible_destination_labels": [
-            "Get started",
-            "Search"
+            "Search",
+            "Get started"
           ],
           "search_visible": true,
+          "search_top_px": 51.6,
+          "search_above_navigation_list": false,
+          "search_menu_same_row": null,
           "theme_controls_visible": true,
           "expanded_groups": 0,
           "expanded_group_labels": [],
@@ -1401,14 +1442,17 @@
           "destination_links_total": 15,
           "destination_links_visible": 6,
           "visible_destination_labels": [
-            "Vision",
+            "Search",
+            "What is OCC?",
             "Patient journeys",
             "Glossary",
             "Community",
-            "Get started",
-            "Search"
+            "Get started"
           ],
           "search_visible": true,
+          "search_top_px": 51.6,
+          "search_above_navigation_list": false,
+          "search_menu_same_row": null,
           "theme_controls_visible": true,
           "expanded_groups": 1,
           "expanded_group_labels": [
@@ -1475,6 +1519,9 @@
             "Search"
           ],
           "search_visible": true,
+          "search_top_px": 94.4,
+          "search_above_navigation_list": null,
+          "search_menu_same_row": true,
           "theme_controls_visible": false,
           "expanded_groups": 0,
           "expanded_group_labels": [],
@@ -1502,14 +1549,17 @@
           "destination_links_total": 15,
           "destination_links_visible": 6,
           "visible_destination_labels": [
-            "Vision",
+            "Search",
+            "What is OCC?",
             "Patient journeys",
             "Glossary",
             "Community",
-            "Get started",
-            "Search"
+            "Get started"
           ],
           "search_visible": true,
+          "search_top_px": 94.4,
+          "search_above_navigation_list": true,
+          "search_menu_same_row": true,
           "theme_controls_visible": true,
           "expanded_groups": 1,
           "expanded_group_labels": [
@@ -1576,6 +1626,9 @@
             "Search"
           ],
           "search_visible": true,
+          "search_top_px": 124.6,
+          "search_above_navigation_list": null,
+          "search_menu_same_row": true,
           "theme_controls_visible": false,
           "expanded_groups": 0,
           "expanded_group_labels": [],
@@ -1603,14 +1656,17 @@
           "destination_links_total": 15,
           "destination_links_visible": 6,
           "visible_destination_labels": [
-            "Vision",
+            "Search",
+            "What is OCC?",
             "Patient journeys",
             "Glossary",
             "Community",
-            "Get started",
-            "Search"
+            "Get started"
           ],
           "search_visible": true,
+          "search_top_px": 124.6,
+          "search_above_navigation_list": true,
+          "search_menu_same_row": true,
           "theme_controls_visible": true,
           "expanded_groups": 1,
           "expanded_group_labels": [
@@ -1677,6 +1733,9 @@
             "Search"
           ],
           "search_visible": true,
+          "search_top_px": 146.8,
+          "search_above_navigation_list": null,
+          "search_menu_same_row": true,
           "theme_controls_visible": false,
           "expanded_groups": 0,
           "expanded_group_labels": [],
@@ -1704,14 +1763,17 @@
           "destination_links_total": 15,
           "destination_links_visible": 6,
           "visible_destination_labels": [
-            "Vision",
+            "Search",
+            "What is OCC?",
             "Patient journeys",
             "Glossary",
             "Community",
-            "Get started",
-            "Search"
+            "Get started"
           ],
           "search_visible": true,
+          "search_top_px": 146.8,
+          "search_above_navigation_list": true,
+          "search_menu_same_row": true,
           "theme_controls_visible": true,
           "expanded_groups": 1,
           "expanded_group_labels": [
@@ -1993,10 +2055,13 @@
           "destination_links_total": 15,
           "destination_links_visible": 2,
           "visible_destination_labels": [
-            "Get started",
-            "Search"
+            "Search",
+            "Get started"
           ],
           "search_visible": true,
+          "search_top_px": 51.6,
+          "search_above_navigation_list": false,
+          "search_menu_same_row": null,
           "theme_controls_visible": true,
           "expanded_groups": 0,
           "expanded_group_labels": [],
@@ -2024,14 +2089,17 @@
           "destination_links_total": 15,
           "destination_links_visible": 6,
           "visible_destination_labels": [
-            "Vision",
+            "Search",
+            "What is OCC?",
             "Patient journeys",
             "Glossary",
             "Community",
-            "Get started",
-            "Search"
+            "Get started"
           ],
           "search_visible": true,
+          "search_top_px": 51.6,
+          "search_above_navigation_list": false,
+          "search_menu_same_row": null,
           "theme_controls_visible": true,
           "expanded_groups": 1,
           "expanded_group_labels": [
@@ -2310,10 +2378,13 @@
           "destination_links_total": 15,
           "destination_links_visible": 2,
           "visible_destination_labels": [
-            "Get started",
-            "Search"
+            "Search",
+            "Get started"
           ],
           "search_visible": true,
+          "search_top_px": 51.6,
+          "search_above_navigation_list": false,
+          "search_menu_same_row": null,
           "theme_controls_visible": true,
           "expanded_groups": 0,
           "expanded_group_labels": [],
@@ -2341,14 +2412,17 @@
           "destination_links_total": 15,
           "destination_links_visible": 6,
           "visible_destination_labels": [
-            "Vision",
+            "Search",
+            "What is OCC?",
             "Patient journeys",
             "Glossary",
             "Community",
-            "Get started",
-            "Search"
+            "Get started"
           ],
           "search_visible": true,
+          "search_top_px": 51.6,
+          "search_above_navigation_list": false,
+          "search_menu_same_row": null,
           "theme_controls_visible": true,
           "expanded_groups": 1,
           "expanded_group_labels": [
@@ -2624,6 +2698,9 @@
             "Search"
           ],
           "search_visible": true,
+          "search_top_px": 94.4,
+          "search_above_navigation_list": null,
+          "search_menu_same_row": true,
           "theme_controls_visible": false,
           "expanded_groups": 0,
           "expanded_group_labels": [],
@@ -2651,14 +2728,17 @@
           "destination_links_total": 15,
           "destination_links_visible": 6,
           "visible_destination_labels": [
-            "Vision",
+            "Search",
+            "What is OCC?",
             "Patient journeys",
             "Glossary",
             "Community",
-            "Get started",
-            "Search"
+            "Get started"
           ],
           "search_visible": true,
+          "search_top_px": 94.4,
+          "search_above_navigation_list": true,
+          "search_menu_same_row": true,
           "theme_controls_visible": true,
           "expanded_groups": 1,
           "expanded_group_labels": [
@@ -2934,6 +3014,9 @@
             "Search"
           ],
           "search_visible": true,
+          "search_top_px": 124.6,
+          "search_above_navigation_list": null,
+          "search_menu_same_row": true,
           "theme_controls_visible": false,
           "expanded_groups": 0,
           "expanded_group_labels": [],
@@ -2961,14 +3044,17 @@
           "destination_links_total": 15,
           "destination_links_visible": 6,
           "visible_destination_labels": [
-            "Vision",
+            "Search",
+            "What is OCC?",
             "Patient journeys",
             "Glossary",
             "Community",
-            "Get started",
-            "Search"
+            "Get started"
           ],
           "search_visible": true,
+          "search_top_px": 124.6,
+          "search_above_navigation_list": true,
+          "search_menu_same_row": true,
           "theme_controls_visible": true,
           "expanded_groups": 1,
           "expanded_group_labels": [
@@ -3244,6 +3330,9 @@
             "Search"
           ],
           "search_visible": true,
+          "search_top_px": 146.8,
+          "search_above_navigation_list": null,
+          "search_menu_same_row": true,
           "theme_controls_visible": false,
           "expanded_groups": 0,
           "expanded_group_labels": [],
@@ -3271,14 +3360,17 @@
           "destination_links_total": 15,
           "destination_links_visible": 6,
           "visible_destination_labels": [
-            "Vision",
+            "Search",
+            "What is OCC?",
             "Patient journeys",
             "Glossary",
             "Community",
-            "Get started",
-            "Search"
+            "Get started"
           ],
           "search_visible": true,
+          "search_top_px": 146.8,
+          "search_above_navigation_list": true,
+          "search_menu_same_row": true,
           "theme_controls_visible": true,
           "expanded_groups": 1,
           "expanded_group_labels": [
@@ -3299,8 +3391,8 @@
         "primary_navigation_rows": 1,
         "navigation_wrapping": false,
         "preceding_main_height_px": 111,
-        "page_scroll_height_px": 30771,
-        "viewport_page_heights": 40.07,
+        "page_scroll_height_px": 30845,
+        "viewport_page_heights": 40.16,
         "major_sections": 18,
         "major_section_headings": [
           "Architecture at a glance",
@@ -3342,10 +3434,13 @@
           "destination_links_total": 15,
           "destination_links_visible": 2,
           "visible_destination_labels": [
-            "Get started",
-            "Search"
+            "Search",
+            "Get started"
           ],
           "search_visible": true,
+          "search_top_px": 51.6,
+          "search_above_navigation_list": false,
+          "search_menu_same_row": null,
           "theme_controls_visible": true,
           "expanded_groups": 0,
           "expanded_group_labels": [],
@@ -3373,14 +3468,17 @@
           "destination_links_total": 15,
           "destination_links_visible": 6,
           "visible_destination_labels": [
-            "Vision",
+            "Search",
+            "What is OCC?",
             "Patient journeys",
             "Glossary",
             "Community",
-            "Get started",
-            "Search"
+            "Get started"
           ],
           "search_visible": true,
+          "search_top_px": 51.6,
+          "search_above_navigation_list": false,
+          "search_menu_same_row": null,
           "theme_controls_visible": true,
           "expanded_groups": 1,
           "expanded_group_labels": [
@@ -3398,8 +3496,8 @@
         "primary_navigation_rows": 1,
         "navigation_wrapping": false,
         "preceding_main_height_px": 111,
-        "page_scroll_height_px": 30765,
-        "viewport_page_heights": 32.87,
+        "page_scroll_height_px": 30840,
+        "viewport_page_heights": 32.95,
         "major_sections": 18,
         "major_section_headings": [
           "Architecture at a glance",
@@ -3441,10 +3539,13 @@
           "destination_links_total": 15,
           "destination_links_visible": 2,
           "visible_destination_labels": [
-            "Get started",
-            "Search"
+            "Search",
+            "Get started"
           ],
           "search_visible": true,
+          "search_top_px": 51.6,
+          "search_above_navigation_list": false,
+          "search_menu_same_row": null,
           "theme_controls_visible": true,
           "expanded_groups": 0,
           "expanded_group_labels": [],
@@ -3472,14 +3573,17 @@
           "destination_links_total": 15,
           "destination_links_visible": 6,
           "visible_destination_labels": [
-            "Vision",
+            "Search",
+            "What is OCC?",
             "Patient journeys",
             "Glossary",
             "Community",
-            "Get started",
-            "Search"
+            "Get started"
           ],
           "search_visible": true,
+          "search_top_px": 51.6,
+          "search_above_navigation_list": false,
+          "search_menu_same_row": null,
           "theme_controls_visible": true,
           "expanded_groups": 1,
           "expanded_group_labels": [
@@ -3497,8 +3601,8 @@
         "primary_navigation_rows": 1,
         "navigation_wrapping": false,
         "preceding_main_height_px": 151,
-        "page_scroll_height_px": 32716,
-        "viewport_page_heights": 31.95,
+        "page_scroll_height_px": 32865,
+        "viewport_page_heights": 32.09,
         "major_sections": 18,
         "major_section_headings": [
           "Architecture at a glance",
@@ -3537,6 +3641,9 @@
             "Search"
           ],
           "search_visible": true,
+          "search_top_px": 94.4,
+          "search_above_navigation_list": null,
+          "search_menu_same_row": true,
           "theme_controls_visible": false,
           "expanded_groups": 0,
           "expanded_group_labels": [],
@@ -3564,14 +3671,17 @@
           "destination_links_total": 15,
           "destination_links_visible": 6,
           "visible_destination_labels": [
-            "Vision",
+            "Search",
+            "What is OCC?",
             "Patient journeys",
             "Glossary",
             "Community",
-            "Get started",
-            "Search"
+            "Get started"
           ],
           "search_visible": true,
+          "search_top_px": 94.4,
+          "search_above_navigation_list": true,
+          "search_menu_same_row": true,
           "theme_controls_visible": true,
           "expanded_groups": 1,
           "expanded_group_labels": [
@@ -3589,8 +3699,8 @@
         "primary_navigation_rows": 1,
         "navigation_wrapping": false,
         "preceding_main_height_px": 181,
-        "page_scroll_height_px": 45763,
-        "viewport_page_heights": 54.22,
+        "page_scroll_height_px": 46029,
+        "viewport_page_heights": 54.54,
         "major_sections": 18,
         "major_section_headings": [
           "Architecture at a glance",
@@ -3629,6 +3739,9 @@
             "Search"
           ],
           "search_visible": true,
+          "search_top_px": 124.6,
+          "search_above_navigation_list": null,
+          "search_menu_same_row": true,
           "theme_controls_visible": false,
           "expanded_groups": 0,
           "expanded_group_labels": [],
@@ -3656,14 +3769,17 @@
           "destination_links_total": 15,
           "destination_links_visible": 6,
           "visible_destination_labels": [
-            "Vision",
+            "Search",
+            "What is OCC?",
             "Patient journeys",
             "Glossary",
             "Community",
-            "Get started",
-            "Search"
+            "Get started"
           ],
           "search_visible": true,
+          "search_top_px": 124.6,
+          "search_above_navigation_list": true,
+          "search_menu_same_row": true,
           "theme_controls_visible": true,
           "expanded_groups": 1,
           "expanded_group_labels": [
@@ -3681,8 +3797,8 @@
         "primary_navigation_rows": 1,
         "navigation_wrapping": false,
         "preceding_main_height_px": 203,
-        "page_scroll_height_px": 53220,
-        "viewport_page_heights": 66.53,
+        "page_scroll_height_px": 53485,
+        "viewport_page_heights": 66.86,
         "major_sections": 18,
         "major_section_headings": [
           "Architecture at a glance",
@@ -3721,6 +3837,9 @@
             "Search"
           ],
           "search_visible": true,
+          "search_top_px": 146.8,
+          "search_above_navigation_list": null,
+          "search_menu_same_row": true,
           "theme_controls_visible": false,
           "expanded_groups": 0,
           "expanded_group_labels": [],
@@ -3748,14 +3867,17 @@
           "destination_links_total": 15,
           "destination_links_visible": 6,
           "visible_destination_labels": [
-            "Vision",
+            "Search",
+            "What is OCC?",
             "Patient journeys",
             "Glossary",
             "Community",
-            "Get started",
-            "Search"
+            "Get started"
           ],
           "search_visible": true,
+          "search_top_px": 146.8,
+          "search_above_navigation_list": true,
+          "search_menu_same_row": true,
           "theme_controls_visible": true,
           "expanded_groups": 1,
           "expanded_group_labels": [
@@ -3776,8 +3898,8 @@
         "primary_navigation_rows": 1,
         "navigation_wrapping": false,
         "preceding_main_height_px": 111,
-        "page_scroll_height_px": 137695,
-        "viewport_page_heights": 179.29,
+        "page_scroll_height_px": 137948,
+        "viewport_page_heights": 179.62,
         "major_sections": 5,
         "major_section_headings": [
           "Community Health labels",
@@ -3794,11 +3916,11 @@
             "tag": "input",
             "id": "search-software",
             "href": null,
-            "top_px": 8119,
-            "top_viewport_heights": 10.57,
+            "top_px": 8371,
+            "top_viewport_heights": 10.9,
             "within_initial_viewport": false,
-            "bottom_px": 8169,
-            "bottom_viewport_heights": 10.64,
+            "bottom_px": 8421,
+            "bottom_viewport_heights": 10.96,
             "fully_within_initial_viewport": false,
             "height_px": 50
           },
@@ -3807,11 +3929,11 @@
             "tag": "div",
             "id": "software-filters",
             "href": null,
-            "top_px": 8066,
-            "top_viewport_heights": 10.5,
+            "top_px": 8318,
+            "top_viewport_heights": 10.83,
             "within_initial_viewport": false,
-            "bottom_px": 8324,
-            "bottom_viewport_heights": 10.84,
+            "bottom_px": 8576,
+            "bottom_viewport_heights": 11.17,
             "fully_within_initial_viewport": false,
             "height_px": 258
           }
@@ -3833,10 +3955,13 @@
           "destination_links_total": 15,
           "destination_links_visible": 2,
           "visible_destination_labels": [
-            "Get started",
-            "Search"
+            "Search",
+            "Get started"
           ],
           "search_visible": true,
+          "search_top_px": 51.6,
+          "search_above_navigation_list": false,
+          "search_menu_same_row": null,
           "theme_controls_visible": true,
           "expanded_groups": 0,
           "expanded_group_labels": [],
@@ -3864,14 +3989,17 @@
           "destination_links_total": 15,
           "destination_links_visible": 6,
           "visible_destination_labels": [
-            "Vision",
+            "Search",
+            "What is OCC?",
             "Patient journeys",
             "Glossary",
             "Community",
-            "Get started",
-            "Search"
+            "Get started"
           ],
           "search_visible": true,
+          "search_top_px": 51.6,
+          "search_above_navigation_list": false,
+          "search_menu_same_row": null,
           "theme_controls_visible": true,
           "expanded_groups": 1,
           "expanded_group_labels": [
@@ -3889,8 +4017,8 @@
         "primary_navigation_rows": 1,
         "navigation_wrapping": false,
         "preceding_main_height_px": 111,
-        "page_scroll_height_px": 137694,
-        "viewport_page_heights": 147.11,
+        "page_scroll_height_px": 137946,
+        "viewport_page_heights": 147.38,
         "major_sections": 5,
         "major_section_headings": [
           "Community Health labels",
@@ -3907,11 +4035,11 @@
             "tag": "input",
             "id": "search-software",
             "href": null,
-            "top_px": 8118,
-            "top_viewport_heights": 8.67,
+            "top_px": 8370,
+            "top_viewport_heights": 8.94,
             "within_initial_viewport": false,
-            "bottom_px": 8168,
-            "bottom_viewport_heights": 8.73,
+            "bottom_px": 8420,
+            "bottom_viewport_heights": 9,
             "fully_within_initial_viewport": false,
             "height_px": 50
           },
@@ -3920,11 +4048,11 @@
             "tag": "div",
             "id": "software-filters",
             "href": null,
-            "top_px": 8065,
-            "top_viewport_heights": 8.62,
+            "top_px": 8317,
+            "top_viewport_heights": 8.89,
             "within_initial_viewport": false,
-            "bottom_px": 8323,
-            "bottom_viewport_heights": 8.89,
+            "bottom_px": 8575,
+            "bottom_viewport_heights": 9.16,
             "fully_within_initial_viewport": false,
             "height_px": 258
           }
@@ -3946,10 +4074,13 @@
           "destination_links_total": 15,
           "destination_links_visible": 2,
           "visible_destination_labels": [
-            "Get started",
-            "Search"
+            "Search",
+            "Get started"
           ],
           "search_visible": true,
+          "search_top_px": 51.6,
+          "search_above_navigation_list": false,
+          "search_menu_same_row": null,
           "theme_controls_visible": true,
           "expanded_groups": 0,
           "expanded_group_labels": [],
@@ -3977,14 +4108,17 @@
           "destination_links_total": 15,
           "destination_links_visible": 6,
           "visible_destination_labels": [
-            "Vision",
+            "Search",
+            "What is OCC?",
             "Patient journeys",
             "Glossary",
             "Community",
-            "Get started",
-            "Search"
+            "Get started"
           ],
           "search_visible": true,
+          "search_top_px": 51.6,
+          "search_above_navigation_list": false,
+          "search_menu_same_row": null,
           "theme_controls_visible": true,
           "expanded_groups": 1,
           "expanded_group_labels": [
@@ -4002,8 +4136,8 @@
         "primary_navigation_rows": 1,
         "navigation_wrapping": false,
         "preceding_main_height_px": 151,
-        "page_scroll_height_px": 161426,
-        "viewport_page_heights": 157.64,
+        "page_scroll_height_px": 160683,
+        "viewport_page_heights": 156.92,
         "major_sections": 5,
         "major_section_headings": [
           "Community Health labels",
@@ -4020,11 +4154,11 @@
             "tag": "input",
             "id": "search-software",
             "href": null,
-            "top_px": 12317,
-            "top_viewport_heights": 12.03,
+            "top_px": 11574,
+            "top_viewport_heights": 11.3,
             "within_initial_viewport": false,
-            "bottom_px": 12367,
-            "bottom_viewport_heights": 12.08,
+            "bottom_px": 11624,
+            "bottom_viewport_heights": 11.35,
             "fully_within_initial_viewport": false,
             "height_px": 50
           },
@@ -4033,11 +4167,11 @@
             "tag": "div",
             "id": "software-filters",
             "href": null,
-            "top_px": 12264,
-            "top_viewport_heights": 11.98,
+            "top_px": 11521,
+            "top_viewport_heights": 11.25,
             "within_initial_viewport": false,
-            "bottom_px": 12701,
-            "bottom_viewport_heights": 12.4,
+            "bottom_px": 11958,
+            "bottom_viewport_heights": 11.68,
             "fully_within_initial_viewport": false,
             "height_px": 437
           }
@@ -4056,6 +4190,9 @@
             "Search"
           ],
           "search_visible": true,
+          "search_top_px": 94.4,
+          "search_above_navigation_list": null,
+          "search_menu_same_row": true,
           "theme_controls_visible": false,
           "expanded_groups": 0,
           "expanded_group_labels": [],
@@ -4083,14 +4220,17 @@
           "destination_links_total": 15,
           "destination_links_visible": 6,
           "visible_destination_labels": [
-            "Vision",
+            "Search",
+            "What is OCC?",
             "Patient journeys",
             "Glossary",
             "Community",
-            "Get started",
-            "Search"
+            "Get started"
           ],
           "search_visible": true,
+          "search_top_px": 94.4,
+          "search_above_navigation_list": true,
+          "search_menu_same_row": true,
           "theme_controls_visible": true,
           "expanded_groups": 1,
           "expanded_group_labels": [
@@ -4162,6 +4302,9 @@
             "Search"
           ],
           "search_visible": true,
+          "search_top_px": 124.6,
+          "search_above_navigation_list": null,
+          "search_menu_same_row": true,
           "theme_controls_visible": false,
           "expanded_groups": 0,
           "expanded_group_labels": [],
@@ -4189,14 +4332,17 @@
           "destination_links_total": 15,
           "destination_links_visible": 6,
           "visible_destination_labels": [
-            "Vision",
+            "Search",
+            "What is OCC?",
             "Patient journeys",
             "Glossary",
             "Community",
-            "Get started",
-            "Search"
+            "Get started"
           ],
           "search_visible": true,
+          "search_top_px": 124.6,
+          "search_above_navigation_list": true,
+          "search_menu_same_row": true,
           "theme_controls_visible": true,
           "expanded_groups": 1,
           "expanded_group_labels": [
@@ -4268,6 +4414,9 @@
             "Search"
           ],
           "search_visible": true,
+          "search_top_px": 146.8,
+          "search_above_navigation_list": null,
+          "search_menu_same_row": true,
           "theme_controls_visible": false,
           "expanded_groups": 0,
           "expanded_group_labels": [],
@@ -4295,14 +4444,17 @@
           "destination_links_total": 15,
           "destination_links_visible": 6,
           "visible_destination_labels": [
-            "Vision",
+            "Search",
+            "What is OCC?",
             "Patient journeys",
             "Glossary",
             "Community",
-            "Get started",
-            "Search"
+            "Get started"
           ],
           "search_visible": true,
+          "search_top_px": 146.8,
+          "search_above_navigation_list": true,
+          "search_menu_same_row": true,
           "theme_controls_visible": true,
           "expanded_groups": 1,
           "expanded_group_labels": [
@@ -4365,10 +4517,13 @@
           "destination_links_total": 15,
           "destination_links_visible": 2,
           "visible_destination_labels": [
-            "Get started",
-            "Search"
+            "Search",
+            "Get started"
           ],
           "search_visible": true,
+          "search_top_px": 51.6,
+          "search_above_navigation_list": false,
+          "search_menu_same_row": null,
           "theme_controls_visible": true,
           "expanded_groups": 0,
           "expanded_group_labels": [],
@@ -4396,14 +4551,17 @@
           "destination_links_total": 15,
           "destination_links_visible": 6,
           "visible_destination_labels": [
-            "Vision",
+            "Search",
+            "What is OCC?",
             "Patient journeys",
             "Glossary",
             "Community",
-            "Get started",
-            "Search"
+            "Get started"
           ],
           "search_visible": true,
+          "search_top_px": 51.6,
+          "search_above_navigation_list": false,
+          "search_menu_same_row": null,
           "theme_controls_visible": true,
           "expanded_groups": 1,
           "expanded_group_labels": [
@@ -4463,10 +4621,13 @@
           "destination_links_total": 15,
           "destination_links_visible": 2,
           "visible_destination_labels": [
-            "Get started",
-            "Search"
+            "Search",
+            "Get started"
           ],
           "search_visible": true,
+          "search_top_px": 51.6,
+          "search_above_navigation_list": false,
+          "search_menu_same_row": null,
           "theme_controls_visible": true,
           "expanded_groups": 0,
           "expanded_group_labels": [],
@@ -4494,14 +4655,17 @@
           "destination_links_total": 15,
           "destination_links_visible": 6,
           "visible_destination_labels": [
-            "Vision",
+            "Search",
+            "What is OCC?",
             "Patient journeys",
             "Glossary",
             "Community",
-            "Get started",
-            "Search"
+            "Get started"
           ],
           "search_visible": true,
+          "search_top_px": 51.6,
+          "search_above_navigation_list": false,
+          "search_menu_same_row": null,
           "theme_controls_visible": true,
           "expanded_groups": 1,
           "expanded_group_labels": [
@@ -4558,6 +4722,9 @@
             "Search"
           ],
           "search_visible": true,
+          "search_top_px": 94.4,
+          "search_above_navigation_list": null,
+          "search_menu_same_row": true,
           "theme_controls_visible": false,
           "expanded_groups": 0,
           "expanded_group_labels": [],
@@ -4585,14 +4752,17 @@
           "destination_links_total": 15,
           "destination_links_visible": 6,
           "visible_destination_labels": [
-            "Vision",
+            "Search",
+            "What is OCC?",
             "Patient journeys",
             "Glossary",
             "Community",
-            "Get started",
-            "Search"
+            "Get started"
           ],
           "search_visible": true,
+          "search_top_px": 94.4,
+          "search_above_navigation_list": true,
+          "search_menu_same_row": true,
           "theme_controls_visible": true,
           "expanded_groups": 1,
           "expanded_group_labels": [
@@ -4649,6 +4819,9 @@
             "Search"
           ],
           "search_visible": true,
+          "search_top_px": 124.6,
+          "search_above_navigation_list": null,
+          "search_menu_same_row": true,
           "theme_controls_visible": false,
           "expanded_groups": 0,
           "expanded_group_labels": [],
@@ -4676,14 +4849,17 @@
           "destination_links_total": 15,
           "destination_links_visible": 6,
           "visible_destination_labels": [
-            "Vision",
+            "Search",
+            "What is OCC?",
             "Patient journeys",
             "Glossary",
             "Community",
-            "Get started",
-            "Search"
+            "Get started"
           ],
           "search_visible": true,
+          "search_top_px": 124.6,
+          "search_above_navigation_list": true,
+          "search_menu_same_row": true,
           "theme_controls_visible": true,
           "expanded_groups": 1,
           "expanded_group_labels": [
@@ -4740,6 +4916,9 @@
             "Search"
           ],
           "search_visible": true,
+          "search_top_px": 146.8,
+          "search_above_navigation_list": null,
+          "search_menu_same_row": true,
           "theme_controls_visible": false,
           "expanded_groups": 0,
           "expanded_group_labels": [],
@@ -4767,14 +4946,17 @@
           "destination_links_total": 15,
           "destination_links_visible": 6,
           "visible_destination_labels": [
-            "Vision",
+            "Search",
+            "What is OCC?",
             "Patient journeys",
             "Glossary",
             "Community",
-            "Get started",
-            "Search"
+            "Get started"
           ],
           "search_visible": true,
+          "search_top_px": 146.8,
+          "search_above_navigation_list": true,
+          "search_menu_same_row": true,
           "theme_controls_visible": true,
           "expanded_groups": 1,
           "expanded_group_labels": [

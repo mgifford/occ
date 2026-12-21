@@ -28,7 +28,7 @@ for p in GENERATED:
     assert ('data-pagefind-body' in text) == (p.name not in ('search.html','404.html')), (
         p, 'only generated content pages should carry data-pagefind-body (search and 404 are excluded)')
     if p.name != '404.html':
-        nav_match = re.search(r'<nav class="nav" aria-label="Main navigation">(.*?)</nav>', text, re.S)
+        nav_match = re.search(r'<nav class="nav" aria-label="Main navigation"[^>]*>(.*?)</nav>', text, re.S)
         assert nav_match, (p, 'missing main navigation')
         search_link = re.search(
             r'<a\b[^>]*href="([^"]*search\.html)"[^>]*>Search</a>',

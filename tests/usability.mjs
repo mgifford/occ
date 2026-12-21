@@ -146,6 +146,11 @@ async function navigationSnapshot(page) {
     const menu = nav.querySelector('.nav-menu-toggle');
     const search = nav.querySelector('.nav-search') ||
       links.find(link => /(^|\/)search\.html$/.test(link.getAttribute('href') || ''));
+    const list = document.getElementById('primary-navigation');
+    const listVisible = !!list && visible(list);
+    const searchBox = search ? search.getBoundingClientRect() : null;
+    const menuBox = menu ? menu.getBoundingClientRect() : null;
+    const listBox = list ? list.getBoundingClientRect() : null;
     const expanded = Array.from(nav.querySelectorAll('.nav-toggle[aria-expanded="true"]'));
     const expandedSubmenus = Array.from(nav.querySelectorAll('.nav-submenu')).filter(visible);
     const viewportWidth = window.innerWidth;
@@ -165,6 +170,13 @@ async function navigationSnapshot(page) {
       destination_links_visible: visibleLinks.length,
       visible_destination_labels: visibleLinks.map(link => link.textContent.trim().replace(/\s+/g, ' ')),
       search_visible: !!search && visible(search),
+      search_top_px: searchBox ? Math.round(searchBox.top * 10) / 10 : null,
+      search_above_navigation_list: listVisible && searchBox
+        ? searchBox.bottom <= listBox.top + 1
+        : null,
+      search_menu_same_row: menuBox && searchBox && visible(menu) && visible(search)
+        ? Math.abs(((menuBox.top + menuBox.bottom) / 2) - ((searchBox.top + searchBox.bottom) / 2)) <= 3
+        : null,
       theme_controls_visible: !!document.querySelector('#theme-selector') && visible(document.querySelector('#theme-selector')),
       expanded_groups: expanded.length,
       expanded_group_labels: expanded.map(button => button.textContent.trim().replace(/\s+/g, ' ')),
@@ -222,6 +234,8 @@ const report = {
     primary_choices_visible: 'Visible top-level navigation choices excluding Search and the mobile Menu button; falls back to the old flat links for before measurements.',
     destination_links_visible: 'Destination links currently visible without opening a further disclosure.',
     destination_links_total: 'All destination links in the navigation, including descendants of closed groups.',
+    search_above_navigation_list: 'True when the visible Search link ends above the visible navigation list; null when the list is closed.',
+    search_menu_same_row: 'True when the Menu button and Search link share a vertical centre within 3 px; null when either is hidden.',
     major_sections: 'Number of h2 headings inside main; h1 is the page heading, not a section.',
     horizontal_overflow_px: 'document.documentElement.scrollWidth - window.innerWidth.',
     position_ratio: 'Top edge measured from the document top, divided by window.innerHeight.',

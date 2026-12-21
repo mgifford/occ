@@ -6,6 +6,7 @@
   if (!nav) return;
   var menuButton = nav.querySelector('.nav-menu-toggle');
   var menuList = document.getElementById('primary-navigation');
+  var searchLink = nav.querySelector('.nav-search');
   if (!menuButton || !menuList) return;
   var themeSelector = document.getElementById('theme-selector');
   var groups = Array.prototype.slice.call(nav.querySelectorAll('.nav-group'));
@@ -40,8 +41,15 @@
   function menuIsOpen() {
     return expanded(menuButton);
   }
+  function themeContains(node) {
+    return !!themeSelector && !!node && themeSelector.contains(node);
+  }
   function inExpandedMobilePanel(node) {
-    return isNarrow() && menuIsOpen() && !!themeSelector && themeSelector.contains(node);
+    return isNarrow() && menuIsOpen() && themeContains(node);
+  }
+  function visible(element) {
+    return !!element && element.getClientRects().length > 0 &&
+      getComputedStyle(element).visibility !== 'hidden';
   }
   function setMenu(open) {
     menuButton.setAttribute('aria-expanded', open ? 'true' : 'false');
@@ -74,28 +82,34 @@
     if (event.key !== 'Escape') return;
     var toggle = openGroup();
     if (toggle) {
+      var group = toggle.parentElement;
+      var focusInGroup = !!group && group.contains(document.activeElement);
       closeGroup(toggle);
-      toggle.focus();
+      if (focusInGroup) toggle.focus();
       event.preventDefault();
       return;
     }
     if (isNarrow() && menuIsOpen()) {
-      var focusWasInside = nav.contains(document.activeElement) ||
-        inExpandedMobilePanel(document.activeElement);
+      var active = document.activeElement;
+      var focusBecomesHidden = menuList.contains(active) || themeContains(active);
       setMenu(false);
-      if (focusWasInside) menuButton.focus();
+      if (focusBecomesHidden) menuButton.focus();
       event.preventDefault();
     }
   });
   document.addEventListener('pointerdown', function (event) {
     if (nav.contains(event.target) || inExpandedMobilePanel(event.target)) return;
-    var focusWasInside = nav.contains(document.activeElement);
-    if (openGroup()) closeGroups();
+    var toggle = openGroup();
+    var focusInGroup = !!toggle && !!toggle.parentElement &&
+      toggle.parentElement.contains(document.activeElement);
+    if (toggle) closeGroup(toggle);
+    if (focusInGroup) toggle.focus();
     if (isNarrow() && menuIsOpen()) {
+      var focusWillBeHidden = menuList.contains(document.activeElement) || themeContains(document.activeElement);
       setMenu(false);
-      if (focusWasInside) {
+      if (focusWillBeHidden) {
         window.setTimeout(function () {
-          if (document.activeElement === document.body || nav.contains(document.activeElement)) {
+          if (document.activeElement === document.body || !visible(document.activeElement)) {
             menuButton.focus();
           }
         }, 0);
@@ -111,26 +125,38 @@
   });
   if (narrow.addEventListener) {
     narrow.addEventListener('change', function () {
+      var active = document.activeElement;
       if (!isNarrow()) {
         // Desktop CSS shows the list regardless of the mobile toggle state.
         menuButton.setAttribute('aria-expanded', 'false');
         menuButton.textContent = 'Menu';
         nav.setAttribute('data-menu-open', 'false');
-        if (document.activeElement === menuButton ||
-            (document.activeElement === document.body && lastFocused === menuButton)) {
+        if (active === menuButton ||
+            (active === document.body && lastFocused === menuButton)) {
           var firstToggle = groupToggle(groups[0]);
           if (firstToggle) firstToggle.focus();
+          else if (searchLink) searchLink.focus();
         }
         return;
       }
-      var active = document.activeElement;
-      var focusWasInside =
-        (nav.contains(active) && active !== menuButton) ||
-        (active === document.body && !!lastFocused &&
-          (nav.contains(lastFocused) || !!themeSelector && themeSelector.contains(lastFocused)));
+      // Moving to the compact layout hides the list and the theme controls.
+      // Keep an in-navigation focus target visible by opening the menu instead
+      // of moving focus unnecessarily. Search remains visible either way.
+      var retainedFocus = active;
+      if (active === document.body && lastFocused &&
+          (menuList.contains(lastFocused) || themeContains(lastFocused))) {
+        retainedFocus = lastFocused;
+      }
+      if (retainedFocus && (menuList.contains(retainedFocus) || themeContains(retainedFocus))) {
+        setMenu(true);
+        if (document.activeElement !== retainedFocus) retainedFocus.focus();
+        return;
+      }
       closeGroups();
       setMenu(false);
-      if (focusWasInside) menuButton.focus();
+      if (retainedFocus && retainedFocus !== menuButton && !visible(retainedFocus)) {
+        menuButton.focus();
+      }
     });
   }
   nav.classList.add('nav--enhanced');

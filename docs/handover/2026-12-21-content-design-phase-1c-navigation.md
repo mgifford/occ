@@ -5,6 +5,9 @@ publication, merge or baseline promotion**. Branch:
 `content-design/phase-1c-navigation`. Starting main: `b917b278`. Draft PR:
 [#171](https://github.com/mgifford/occ/pull/171).
 
+This is the refined review submission. It keeps the same Phase 1C information
+architecture and all five primary choices; it does not start Phase 1D.
+
 ## What changed
 
 - Replaced the flat `NAV` list with one structured `NAVIGATION` definition in
@@ -16,7 +19,7 @@ publication, merge or baseline promotion**. Branch:
   footer links and main content are preserved. Nested journey pages keep
   `aria-current="true"` on **Patient journeys**; pages retain exactly one
   `aria-current="page"` when represented in the navigation.
-- Added `assets/navigation.js` (about 4.8 kB, local and dependency-free):
+- Added `assets/navigation.js` (about 6.0 kB, local and dependency-free):
   click/touch/Enter/Space disclosure controls, one open desktop group, Escape
   and outside-focus closure, mobile Menu state, focus restoration and
   breakpoint-safe focus handling. Without JavaScript, or if the script fails,
@@ -24,12 +27,25 @@ publication, merge or baseline promotion**. Branch:
 - Added scoped disclosure and responsive styles in `assets/site.css`, with a
   1199 px breakpoint. At desktop widths the header is one row at 1366/1363 px.
   On mobile/tablet the closed header shows Menu and Search; opening Menu shows
-  the same hierarchy in normal flow and the theme controls at its end. The
-  header is not fixed or sticky; the mobile menu is not an overlay.
-- Added `tests/navigation_test.mjs` (397 browser/contract/keyboard/focus/axe
+  the same hierarchy in normal flow and the theme controls at its end. Search
+  now precedes the list in DOM, visual and Tab order and shares a
+  `.nav-controls` row with Menu, so opening the menu or any group never moves
+  Search below that content. The header is not fixed or sticky; the mobile menu
+  is not an overlay.
+- Applied the six reviewed label recommendations (three accepted, three
+  rejected with alternatives) in the one `NAVIGATION` definition. Added
+  explicit page/section/related context for all 31 sitemap pages: the 15 exact
+  destinations, 14 journey detail pages in the Patient journeys section, and
+  `requirements.html` and `compare.html` as related pages under Architecture.
+- Refined `assets/navigation.js` so Escape and breakpoint changes move focus
+  only when the previously focused control would be hidden. Search retains
+  focus across responsive changes; related-page parents are described without
+  false `aria-current="page"`.
+- Added `tests/navigation_test.mjs` (689 browser/contract/keyboard/focus/axe
   checks) and wired it into the existing accessibility workflow. Extended
   `tests/usability.mjs` with visible-choice, destination, disclosure and
-  preceding-main measurements. Added `tests/evidence/test_phase1c_navigation.py`.
+  preceding-main/Search-position measurements. Strengthened
+  `tests/evidence/test_phase1c_navigation.py`, including page-context checks.
 - Added the Phase 1C report, navigation map, usability report, change register,
   manual-review checklist, review state, preserved snapshots and before/after
   screenshots under `docs/content-design/phase-1c-navigation/`.
@@ -52,8 +68,8 @@ primary action to `adoption.html#adoption-entry` remain.
 | `python3 tools/check.py` | Passed; 32 pages, 30 Pagefind pages, all local targets resolve. |
 | `python3 tools/validate_catalogue.py` | Passed; 30 blocks, 12 WHO components, 82 software records, 5 assessments. |
 | `python3 tools/validate_schemas.py` | Passed; 226 records across 22 schemas. |
-| `python3 -m unittest discover -s tests/evidence -p 'test_*.py'` | **285 tests: 284 passed, 0 skipped, 1 expected pending-review failure** (`test_no_unreviewed_content_changes`, the one modified stylesheet). |
-| `node tests/navigation_test.mjs` | **397 checks, 0 failures**, axe-core 0 violations in light/dark/mobile states; forced-colours usability separately confirmed. |
+| `python3 -m unittest discover -s tests/evidence -p 'test_*.py'` | **287 tests: 286 passed, 0 skipped, 1 expected pending-review failure** (`test_no_unreviewed_content_changes`, the one modified stylesheet). |
+| `node tests/navigation_test.mjs` | **689 checks, 0 failures**, axe-core 0 violations in light/dark/mobile states; forced-colours usability separately confirmed. Includes real Tab order, all four groups, 1198–1201 breakpoints, text-stress and `/occ/`. |
 | `node tests/a11y.mjs` | 31 pages, 0 failures, axe-core 4.14.1 0 violations; reflow, skip, focus and site-search checks pass. |
 | `node tests/usability.mjs` | 30 page/viewport measurements; closed and expanded navigation measured; 0 page errors, 0 horizontal overflow. |
 | `node tests/phase1_closeout_test.mjs` | Step numbering still passes in 4 presentation contexts. |
@@ -61,17 +77,15 @@ primary action to `adoption.html#adoption-entry` remain.
 | `phase1_search_eval.mjs` | 12 queries recorded; 11 expected destinations in the top eight; “Avoid vendor lock-in” remains the known miss. |
 
 The evidence suite's single failure is the **expected preservation gate**, not
-an implementation failure. The review gate sees 155 additive anchor entries and
+an implementation failure. The review gate sees 157 additive anchor entries and
 one modified stylesheet; it requires a named decision for the stylesheet before
 it will pass. No decision has been written. The report records the pending
 comparison digests and change register; the PR remains draft until review.
 
-GitHub Actions at this head: the Accessibility workflow passes both the 31-page
-axe/reflow suite and the wired 397-check navigation suite. AccessLint and the
-preview deployment pass. Both MCP smoke-test jobs stop at the expected
-`test_no_unreviewed_content_changes` failure after **285 tests** (the pending
-CSS review); their later MCP/search/planner steps therefore remain skipped in
-CI. The identical checks passed locally.
+GitHub Actions on the initial draft passed both the 31-page axe/reflow suite and
+the navigation suite, while both MCP smoke-test jobs stopped at the expected
+`test_no_unreviewed_content_changes` gate. The refined head must be checked
+again after this evidence update before those results are cited for it.
 
 ## Outstanding
 
@@ -80,18 +94,18 @@ CI. The identical checks passed locally.
   If intended, record a digest-bound decision through the existing mechanism;
   do not infer approval from this handover or from a green browser test.
 - Complete the manual checks that were not available: VoiceOver/Safari,
-  VoiceOver/iOS, NVDA, TalkBack, physical touch, 200%/400% browser zoom and
-  increased text spacing. The automated results are not a WCAG conformance
-  claim.
+  VoiceOver/iOS, NVDA, TalkBack, physical touch and real 200%/400% browser
+  zoom. Automated text-spacing and 200% root-text checks passed at 320, 390 and
+  768 px, but are partial proxies, not a WCAG conformance claim.
 - No baseline promotion, merge or publication. Contextual links, breadcrumbs
   and page-level contents remain future audit candidates, not this phase's
   implementation.
 
 ## Lessons learned
 
-- Progressive navigation should render usable links before enhancement, and
-  responsive visibility needs explicit focus recovery when crossing its
-  breakpoint.
+- Put Menu and Search in their DOM control-row order; do not use CSS reordering.
+  Restore focus only when the previously focused element is hidden, and model
+  related pages instead of using `aria-current`.
 
 See the durable entries in
 [`docs/lessons/content-design-phase-1c.md`](../lessons/content-design-phase-1c.md).

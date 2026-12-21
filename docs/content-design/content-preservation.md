@@ -42,7 +42,8 @@ same generated content produces the same observation digest.
 
 After the approved Phase 1A/1B close-out promotion, the active baseline and
 observation matched again. The Phase 1C navigation review is now open, so they
-differ by the 155 new navigation-control anchors and one stylesheet entry.
+differ by 157 new navigation anchors (including two related-page descriptions)
+and one stylesheet entry.
 The counts below describe the coverage model and its Phase 0.1 scale; they are
 coverage signals, not quality scores. Current generated counts are in the
 inventory and observation files.
@@ -153,15 +154,16 @@ comparison is empty.
 
 ### Phase 1C navigation review state
 
-The active baseline remains `occ-preservation-2026-12-20-main-168`. The Phase 1C
-observation is
-`b4320cf458f28dd70897ef4c4ece0e7b34b1426b5dece19f31b52d6c796868b2`
+The active baseline remains `occ-preservation-2026-12-20-main-168`. The refined
+Phase 1C observation is
+`32a05caf1cd3499eebb61bc7da7a26a3e4a5f32e607ed3737f6eb88caa98d454`
 with comparison
-`9ebd3a4c28085773ef9734c5cd8163ab6c1fe95d1725bbcd0b0c9f84bf7bf28b`
-(155 added anchors, 1 modified stylesheet, 0 removed, 0 relocated; 1 requires
-review). The immutable [Phase 1C snapshot](preservation-comparisons/phase-1c-navigation-2026-12-21.json)
-and its [observation](preservation-comparisons/phase-1c-navigation-2026-12-21.observation.json)
-are archived. No decision is recorded and the baseline has not been promoted;
+`46cedd58e776fcc2dbb6db3ce1498605ad06198ddbdb8b1e3c508a7c67911dad`
+(157 added anchors, 1 modified stylesheet, 0 removed, 0 relocated; 1 requires
+review). The immutable [refined snapshot](preservation-comparisons/phase-1c-navigation-refined-2026-12-21.json)
+and its [observation](preservation-comparisons/phase-1c-navigation-refined-2026-12-21.observation.json)
+are archived. The earlier [initial draft snapshot](preservation-comparisons/phase-1c-navigation-2026-12-21.json)
+is superseded. No decision is recorded and the baseline has not been promoted;
 see the [navigation change register](phase-1c-navigation/change-register.md).
 
 ## Review decisions and deliberate changes

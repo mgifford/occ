@@ -1,7 +1,7 @@
 # Preservation comparison
 
 - Baseline: `occ-preservation-2026-12-20-main-168`
-- Observation: `b4320cf458f28dd70897ef4c4ece0e7b34b1426b5dece19f31b52d6c796868b2`
+- Observation: `32a05caf1cd3499eebb61bc7da7a26a3e4a5f32e607ed3737f6eb88caa98d454`
 - Baseline observation digest: `b8f95c0461903d15460ea93f0299623329a6f1d2fc8386f1c50ca97b05f14ef4`
 
 This is a change report for review, not an automatic statement that the
@@ -10,7 +10,7 @@ review decision; additions do not.
 
 | Change | Count |
 | --- | ---: |
-| Added | 155 |
+| Added | 157 |
 | Removed | 0 |
 | Modified | 1 |
 | Relocated | 0 |
@@ -20,7 +20,7 @@ review decision; additions do not.
 
 | Category | Added | Removed | Modified | Relocated |
 | --- | ---: | ---: | ---: | ---: |
-| anchor | 155 | 0 | 0 | 0 |
+| anchor | 157 | 0 | 0 | 0 |
 | linked-resource | 0 | 0 | 1 | 0 |
 
 ## Changes
@@ -54,6 +54,7 @@ review decision; additions do not.
 - **added / anchor** — `compare.html:nav-group-research-evidence`.
 - **added / anchor** — `compare.html:nav-group-software-tools`.
 - **added / anchor** — `compare.html:nav-group-understand`.
+- **added / anchor** — `compare.html:nav-related-page-note`.
 - **added / anchor** — `compare.html:primary-navigation`.
 - **added / anchor** — `gaps.html:nav-group-architecture`.
 - **added / anchor** — `gaps.html:nav-group-research-evidence`.
@@ -154,6 +155,7 @@ review decision; additions do not.
 - **added / anchor** — `requirements.html:nav-group-research-evidence`.
 - **added / anchor** — `requirements.html:nav-group-software-tools`.
 - **added / anchor** — `requirements.html:nav-group-understand`.
+- **added / anchor** — `requirements.html:nav-related-page-note`.
 - **added / anchor** — `requirements.html:primary-navigation`.
 - **added / anchor** — `research.html:nav-group-architecture`.
 - **added / anchor** — `research.html:nav-group-research-evidence`.

@@ -14,24 +14,33 @@ const OUT = path.join(ROOT, 'tests/results/navigation.json');
 const TAGS = ['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa', 'best-practice'];
 
 const EXPECTED = [
-  ['Vision', 'index.html'],
+  ['What is OCC?', 'index.html'],
   ['Patient journeys', 'journeys.html'],
   ['Glossary', 'glossary.html'],
   ['Community', 'community.html'],
   ['Get started', 'adoption.html'],
   ['Architecture overview', 'architecture.html'],
   ['Building blocks', 'building-blocks.html'],
-  ['WHO DPI-H alignment', 'who-dpi-h.html'],
+  ['WHO health infrastructure alignment', 'who-dpi-h.html'],
   ['Software catalogue', 'software.html'],
-  ['Organizations', 'organizations.html'],
-  ['Sandbox', 'sandbox.html'],
-  ['Research', 'research.html'],
-  ['Assurance', 'assurance.html'],
+  ['Software organizations', 'organizations.html'],
+  ['Explore scenarios', 'sandbox.html'],
+  ['Research questions and evidence', 'research.html'],
+  ['Assurance and evidence', 'assurance.html'],
   ['Gaps and opportunities', 'gaps.html'],
   ['Search', 'search.html'],
 ];
 const EXPECTED_LABELS = EXPECTED.map(item => item[0]);
+const EXPECTED_LINK_LABELS = ['Search', ...EXPECTED_LABELS.filter(label => label !== 'Search')];
 const EXPECTED_TOP = ['Understand OCC', 'Get started', 'Architecture', 'Software & tools', 'Research & evidence'];
+const GROUPS = {
+  'Understand OCC': ['What is OCC?', 'Patient journeys', 'Glossary', 'Community'],
+  Architecture: ['Architecture overview', 'Building blocks', 'WHO health infrastructure alignment'],
+  'Software & tools': ['Software catalogue', 'Software organizations', 'Explore scenarios'],
+  'Research & evidence': ['Research questions and evidence', 'Assurance and evidence', 'Gaps and opportunities'],
+};
+const GROUP_OF = Object.fromEntries(Object.entries(GROUPS).flatMap(([group, labels]) =>
+  labels.map(label => [label, group])));
 const PAGE_PATHS = [...fs.readFileSync(path.join(ROOT, 'sitemap.xml'), 'utf8')
   .matchAll(/<loc>(.*?)<\/loc>/g)]
   .map(match => match[1].replace('https://mgifford.github.io/occ/', '') || 'index.html');
@@ -60,27 +69,35 @@ function sameList(left, right) {
 }
 
 function expectedCurrent(file) {
-  if (file.startsWith('journeys/')) return { section: 'Patient journeys', group: 'Understand OCC' };
+  if (file.startsWith('journeys/')) return {
+    section: 'Patient journeys', group: 'Understand OCC', context: 'section', parent: 'journeys.html',
+  };
+  if (file === 'requirements.html') return {
+    related: 'Building blocks', group: 'Architecture', context: 'related', parent: 'building-blocks.html',
+  };
+  if (file === 'compare.html') return {
+    related: 'Architecture overview', group: 'Architecture', context: 'related', parent: 'architecture.html',
+  };
   for (const item of [
-    ['Vision', 'index.html', 'Understand OCC'],
+    ['What is OCC?', 'index.html', 'Understand OCC'],
     ['Patient journeys', 'journeys.html', 'Understand OCC'],
     ['Glossary', 'glossary.html', 'Understand OCC'],
     ['Community', 'community.html', 'Understand OCC'],
     ['Architecture overview', 'architecture.html', 'Architecture'],
     ['Building blocks', 'building-blocks.html', 'Architecture'],
-    ['WHO DPI-H alignment', 'who-dpi-h.html', 'Architecture'],
+    ['WHO health infrastructure alignment', 'who-dpi-h.html', 'Architecture'],
     ['Software catalogue', 'software.html', 'Software & tools'],
-    ['Organizations', 'organizations.html', 'Software & tools'],
-    ['Sandbox', 'sandbox.html', 'Software & tools'],
-    ['Research', 'research.html', 'Research & evidence'],
-    ['Assurance', 'assurance.html', 'Research & evidence'],
+    ['Software organizations', 'organizations.html', 'Software & tools'],
+    ['Explore scenarios', 'sandbox.html', 'Software & tools'],
+    ['Research questions and evidence', 'research.html', 'Research & evidence'],
+    ['Assurance and evidence', 'assurance.html', 'Research & evidence'],
     ['Gaps and opportunities', 'gaps.html', 'Research & evidence'],
     ['Get started', 'adoption.html', null],
     ['Search', 'search.html', null],
   ]) {
-    if (file === item[1]) return { page: item[0], group: item[2] };
+    if (file === item[1]) return { page: item[0], group: item[2], context: 'page' };
   }
-  return {};
+  return { context: 'none' };
 }
 
 async function ready(page) {
@@ -113,6 +130,12 @@ async function snapshot(page) {
     const currentPage = [...nav.querySelectorAll('a[aria-current="page"]')];
     const currentSection = [...nav.querySelectorAll('a[aria-current="true"]')];
     const currentGroups = [...nav.querySelectorAll('.nav-group--current')];
+    const related = [...nav.querySelectorAll('a[data-nav-relation="related"]')];
+    const search = nav.querySelector('.nav-search');
+    const searchBox = search ? search.getBoundingClientRect() : null;
+    const menuBox = menu ? menu.getBoundingClientRect() : null;
+    const listBox = list ? list.getBoundingClientRect() : null;
+    const active = document.activeElement;
     return {
       labels: links.map(label),
       hrefs: links.map(link => new URL(link.href).pathname),
@@ -121,8 +144,18 @@ async function snapshot(page) {
       visibleLinkLabels: links.filter(visible).map(label),
       visibleSubmenuLinkLabels: links.filter(link => link.closest('.nav-submenu') && visible(link)).map(label),
       currentPage: currentPage.map(label),
+      currentPageHrefs: currentPage.map(link => link.href),
       currentSection: currentSection.map(label),
       currentGroups: currentGroups.map(group => group.querySelector('.nav-toggle')?.getAttribute('data-nav-label') || ''),
+      relatedLinks: related.map(label),
+      relatedCurrent: related.map(link => link.getAttribute('aria-current') || ''),
+      relatedDescriptions: related.map(link => {
+        const id = link.getAttribute('aria-describedby');
+        return id ? (document.getElementById(id)?.textContent.trim().replace(/\s+/g, ' ') || '') : '';
+      }),
+      navContext: nav.getAttribute('data-nav-context'),
+      navParent: nav.getAttribute('data-nav-parent'),
+      navGroup: nav.getAttribute('data-nav-group'),
       expanded: toggles.filter(toggle => toggle.getAttribute('aria-expanded') === 'true')
         .map(toggle => toggle.getAttribute('data-nav-label')),
       menuButton: menu ? {
@@ -135,6 +168,17 @@ async function snapshot(page) {
       listVisible: !!list && visible(list),
       listPosition: list ? getComputedStyle(list).position : null,
       themeVisible: !!document.querySelector('#theme-selector') && visible(document.querySelector('#theme-selector')),
+      searchVisible: !!search && visible(search),
+      searchTop: searchBox ? searchBox.top : null,
+      searchDocumentTop: searchBox ? searchBox.top + window.scrollY : null,
+      searchBottom: searchBox ? searchBox.bottom : null,
+      menuTop: menuBox ? menuBox.top : null,
+      menuBottom: menuBox ? menuBox.bottom : null,
+      listTopIfVisible: listBox && visible(list) ? listBox.top : null,
+      searchAboveList: listBox && visible(list) && searchBox ? searchBox.bottom <= listBox.top + 1 : null,
+      searchSharesControlRow: menuBox && searchBox && visible(menu) && visible(search)
+        ? Math.abs(((menuBox.top + menuBox.bottom) / 2) - ((searchBox.top + searchBox.bottom) / 2)) <= 3
+        : null,
       submenuVisibleCount: [...nav.querySelectorAll('.nav-submenu')].filter(visible).length,
       invalidControls: controls.filter(control =>
         !document.getElementById(control.getAttribute('aria-controls') || '') ||
@@ -149,7 +193,83 @@ async function snapshot(page) {
       activeTag: document.activeElement?.tagName.toLowerCase() || null,
       activeLabel: document.activeElement?.getAttribute?.('data-nav-label') || null,
       activeClass: typeof document.activeElement?.className === 'string' ? document.activeElement.className : '',
+      activeName: active ? (active.getAttribute?.('data-nav-label') || active.textContent.trim().replace(/\s+/g, ' ')) : null,
+      activeVisible: visible(active),
+      activeInHeader: !!active && !!active.closest('header'),
+      activeExpanded: active?.getAttribute?.('aria-expanded') || null,
     };
+  });
+}
+
+async function activeInfo(page) {
+  return page.evaluate(() => {
+    const element = document.activeElement;
+    if (!element) return null;
+    const rect = element.getBoundingClientRect();
+    const style = getComputedStyle(element);
+    return {
+      tag: element.tagName.toLowerCase(),
+      label: element.getAttribute('data-nav-label'),
+      brand: element.classList.contains('brand'),
+      name: element.classList.contains('brand')
+        ? 'brand'
+        : element.getAttribute('data-nav-label') || element.textContent.trim().replace(/\s+/g, ' '),
+      inHeader: !!element.closest('header'),
+      visible: style.display !== 'none' && style.visibility !== 'hidden' && rect.width > 0 && rect.height > 0,
+      className: typeof element.className === 'string' ? element.className : '',
+    };
+  });
+}
+
+async function tabUntil(page, predicate, description, limit = 120) {
+  let active = null;
+  for (let index = 0; index < limit; index += 1) {
+    await page.keyboard.press('Tab');
+    active = await activeInfo(page);
+    if (!active) break;
+    if (!active.visible) throw new Error(`Tab reached hidden element while seeking ${description}`);
+    if (predicate(active)) return active;
+  }
+  throw new Error(`Tab did not reach ${description}; stopped at ${JSON.stringify(active)}`);
+}
+
+async function tabIntoHeader(page, limit = 80) {
+  const seen = [];
+  let entered = false;
+  for (let index = 0; index < limit; index += 1) {
+    await page.keyboard.press('Tab');
+    const active = await activeInfo(page);
+    if (!active) break;
+    if (active.inHeader) {
+      entered = true;
+      if (!active.visible) throw new Error(`Tab entered a hidden header control: ${active.name}`);
+      seen.push(active.name);
+    } else if (entered) {
+      break;
+    }
+  }
+  return seen;
+}
+
+async function headerOrder(page) {
+  return page.evaluate(() => {
+    const visible = element => {
+      const style = getComputedStyle(element);
+      const rect = element.getBoundingClientRect();
+      return style.display !== 'none' && style.visibility !== 'hidden' && rect.width > 0 && rect.height > 0;
+    };
+    const controls = [...document.querySelectorAll('header a, header button')].filter(visible);
+    const name = element => element.classList.contains('brand')
+      ? 'brand'
+      : element.getAttribute('data-nav-label') || element.textContent.trim().replace(/\s+/g, ' ');
+    const dom = controls.map(name);
+    const visual = controls.slice().sort((left, right) => {
+      const a = left.getBoundingClientRect();
+      const b = right.getBoundingClientRect();
+      if (Math.abs(a.top - b.top) > 8) return a.top - b.top;
+      return a.left - b.left;
+    }).map(name);
+    return { dom, visual };
   });
 }
 
@@ -187,22 +307,35 @@ for (const pagePath of PAGE_PATHS) {
     await page.goto(`${BASE}/${pagePath}`, { waitUntil: 'load' });
     await ready(page);
     const data = await snapshot(page);
-    check(`${pagePath}: nav data and order`, sameList(data.labels, EXPECTED_LABELS), data.labels);
+    check(`${pagePath}: navigation link DOM order`, sameList(data.labels, EXPECTED_LINK_LABELS), data.labels);
     check(`${pagePath}: all 15 destinations`, data.hrefs.length === 15, data.hrefs.length);
-    check(`${pagePath}: destination URLs resolve relative to page`, EXPECTED.every(([, expected], index) =>
-      data.hrefs[index].endsWith(`/${expected}`)), JSON.stringify(data.hrefs));
+    const hrefByLabel = Object.fromEntries(data.labels.map((label, index) => [label, data.hrefs[index]]));
+    check(`${pagePath}: destination URLs resolve relative to page`, EXPECTED.every(([label, expected]) =>
+      hrefByLabel[label]?.endsWith(`/${expected}`)), JSON.stringify(data.hrefs));
     check(`${pagePath}: top-level choice order`, sameList(data.topLabels, EXPECTED_TOP), data.topLabels);
     check(`${pagePath}: controls have valid unique relationships`, data.invalidControls.length === 0 && data.navIdsAreUnique,
       JSON.stringify({ invalidControls: data.invalidControls, navIdsAreUnique: data.navIdsAreUnique }));
     check(`${pagePath}: no forbidden menu roles or positive tabindex`,
       !data.hasMenuRole && data.positiveTabindex === 0, JSON.stringify({ hasMenuRole: data.hasMenuRole, positiveTabindex: data.positiveTabindex }));
     const expected = expectedCurrent(pagePath);
+    check(`${pagePath}: navigation context kind`, data.navContext === expected.context,
+      JSON.stringify({ expected: expected.context, actual: data.navContext }));
     check(`${pagePath}: exactly one appropriate current-page link`,
       expected.page ? sameList(data.currentPage, [expected.page]) : data.currentPage.length === 0,
       JSON.stringify({ expected, actual: data.currentPage }));
+    check(`${pagePath}: current-page links point at this exact page`,
+      data.currentPageHrefs.every(href => new URL(href).pathname.endsWith(`/${pagePath}`)),
+      JSON.stringify(data.currentPageHrefs));
     check(`${pagePath}: current section link`,
       expected.section ? sameList(data.currentSection, [expected.section]) : data.currentSection.length === 0,
       JSON.stringify({ expected, actual: data.currentSection }));
+    check(`${pagePath}: related-page relationship`,
+      expected.related
+        ? sameList(data.relatedLinks, [expected.related]) && data.relatedCurrent.every(value => !value) &&
+          data.relatedDescriptions.every(value => value.includes('not itself a main navigation destination')) &&
+          data.navParent === expected.parent
+        : data.relatedLinks.length === 0,
+      JSON.stringify({ expected, related: data.relatedLinks, current: data.relatedCurrent, parent: data.navParent }));
     check(`${pagePath}: current group`,
       expected.group ? sameList(data.currentGroups, [expected.group]) : data.currentGroups.length === 0,
       JSON.stringify({ expected, actual: data.currentGroups }));
@@ -215,91 +348,183 @@ for (const pagePath of PAGE_PATHS) {
   await page.close();
 }
 
-// Every expected destination exists on the local server.
+// Follow every destination with a real link activation, not only an href check.
 {
-  const page = await context.newPage();
   for (const [label, target] of EXPECTED) {
-    const response = await page.request.get(new URL(target, `${BASE}/`).href);
-    check(`destination resolves: ${label}`, response.status() === 200, response.status());
+    const page = await context.newPage();
+    const errors = watch(page);
+    try {
+      await page.goto(`${BASE}/index.html`, { waitUntil: 'load' });
+      await ready(page);
+      const group = GROUP_OF[label];
+      if (group) await page.locator(`.nav-toggle[data-nav-label="${group}"]`).click();
+      await page.locator(`nav a[data-nav-label="${label}"]`).click();
+      await page.waitForLoadState('load');
+      await ready(page);
+      const destination = await snapshot(page);
+      check(`actual destination: ${label}`,
+        new URL(page.url()).pathname.endsWith(`/${target}`) &&
+        destination.labels.length === 15 && (await page.locator('h1').count()) === 1,
+        JSON.stringify({ url: page.url(), target, headings: await page.locator('h1').count() }));
+      check(`actual destination: ${label} has its exact current-page link`,
+        sameList(destination.currentPage, [label]), destination.currentPage);
+      check(`actual destination: ${label} has no console or request errors`, errors.length === 0, errors.join('; '));
+    } catch (error) {
+      check(`actual destination: ${label}`, false, error.message);
+    }
+    await page.close();
   }
-  await page.close();
 }
 
-// Desktop interaction, keyboard and current-state checks.
+// Desktop keyboard order, every disclosure, Escape and focus outside navigation.
 {
   const page = await context.newPage();
   const errors = watch(page);
   await page.goto(`${BASE}/architecture.html`, { waitUntil: 'load' });
   await ready(page);
   let state = await snapshot(page);
-  check('desktop closed: five primary choices plus visible Search', state.topVisibleLabels.length === 5 &&
-    state.visibleLinkLabels.join('|') === 'Get started|Search' && state.themeVisible,
-  JSON.stringify({ top: state.topVisibleLabels, links: state.visibleLinkLabels, theme: state.themeVisible }));
+  check('desktop closed: five primary choices plus visible Search',
+    state.topVisibleLabels.length === 5 && state.searchVisible && state.themeVisible &&
+    sameList(state.visibleLinkLabels, ['Search', 'Get started']),
+    JSON.stringify({ top: state.topVisibleLabels, links: state.visibleLinkLabels, search: state.searchVisible, theme: state.themeVisible }));
   check('desktop closed: exactly one current page and active group',
     sameList(state.currentPage, ['Architecture overview']) && sameList(state.currentGroups, ['Architecture']),
     JSON.stringify({ page: state.currentPage, group: state.currentGroups }));
 
-  const first = page.locator('.nav-toggle').first();
-  await first.focus();
+  const order = await headerOrder(page);
+  const forward = await tabIntoHeader(page);
+  check('desktop actual Tab order matches DOM and visual reading order',
+    sameList(forward, order.dom) && sameList(order.dom, order.visual),
+    JSON.stringify({ forward, dom: order.dom, visual: order.visual }));
+  const reverse = [];
+  for (let index = 0; index < 40; index += 1) {
+    await page.keyboard.press('Shift+Tab');
+    const active = await activeInfo(page);
+    if (active.inHeader) reverse.push(active.name);
+    else if (reverse.length) break;
+  }
+  check('desktop Shift+Tab follows the same visible order in reverse',
+    sameList(reverse, [...forward].reverse()), JSON.stringify({ reverse, forward }));
+
+  await page.goto(`${BASE}/architecture.html`, { waitUntil: 'load' });
+  await ready(page);
+  const groupNames = Object.keys(GROUPS);
+  let toggle = await tabUntil(page,
+    active => active.className.includes('nav-toggle') && active.label === groupNames[0],
+    'the first desktop disclosure');
+  for (const [index, group] of groupNames.entries()) {
+    if (index > 0) {
+      toggle = await tabUntil(page,
+        active => active.className.includes('nav-toggle') && active.label === group,
+        `desktop disclosure ${group}`);
+    }
+    state = await snapshot(page);
+    check(`${group}: reached by actual Tab as a visible closed native button`,
+      state.activeTag === 'button' && state.activeLabel === group && state.activeExpanded === 'false' && state.activeVisible,
+      JSON.stringify({ active: state.activeLabel, tag: state.activeTag, expanded: state.activeExpanded, visible: state.activeVisible }));
+    check(`${group}: Tab did not open the disclosure`, state.expanded.length === 0, state.expanded);
+
+    await page.keyboard.press('Enter');
+    state = await snapshot(page);
+    check(`${group}: Enter opens its disclosure and exposes every child`,
+      sameList(state.expanded, [group]) && sameList(state.visibleSubmenuLinkLabels, GROUPS[group]),
+      JSON.stringify({ expanded: state.expanded, visible: state.visibleSubmenuLinkLabels }));
+    check(`${group}: Enter leaves focus visible on the controller`, state.activeVisible && state.activeLabel === group,
+      JSON.stringify({ active: state.activeLabel, visible: state.activeVisible }));
+
+    await page.keyboard.press('Space');
+    state = await snapshot(page);
+    check(`${group}: Space closes the focus-visible disclosure`,
+      state.expanded.length === 0 && state.submenuVisibleCount === 0 && state.activeVisible && state.activeLabel === group,
+      JSON.stringify({ expanded: state.expanded, active: state.activeLabel, visible: state.activeVisible }));
+
+    await page.keyboard.press('Enter');
+    await page.keyboard.press('Tab');
+    state = await snapshot(page);
+    check(`${group}: Tab enters the first child of the open disclosure`,
+      state.activeLabel === GROUPS[group][0] && state.activeVisible && state.activeTag === 'a',
+      JSON.stringify({ active: state.activeLabel, tag: state.activeTag, visible: state.activeVisible }));
+    await page.keyboard.press('Shift+Tab');
+    state = await snapshot(page);
+    check(`${group}: Shift+Tab returns to its controller without leaving focus hidden`,
+      state.activeLabel === group && state.activeClass === 'nav-toggle' && state.activeVisible,
+      JSON.stringify({ active: state.activeLabel, visible: state.activeVisible }));
+    await page.keyboard.press('Escape');
+    state = await snapshot(page);
+    check(`${group}: Escape closes the nested list and keeps focus on its visible button`,
+      state.expanded.length === 0 && state.submenuVisibleCount === 0 && state.activeLabel === group && state.activeVisible,
+      JSON.stringify({ expanded: state.expanded, active: state.activeLabel, visible: state.activeVisible }));
+  }
+
+  await page.goto(`${BASE}/index.html`, { waitUntil: 'load' });
+  await ready(page);
+  await tabUntil(page,
+    active => active.className.includes('nav-toggle') && active.label === groupNames[0],
+    'the first desktop disclosure for the single-open check');
+  await page.keyboard.press('Enter');
+  await tabUntil(page,
+    active => active.className.includes('nav-toggle') && active.label === groupNames[1],
+    'the second desktop disclosure while the first is open');
   await page.keyboard.press('Enter');
   state = await snapshot(page);
-  check('Enter opens a desktop disclosure', sameList(state.expanded, ['Understand OCC']) && state.submenuVisibleCount === 1,
-    JSON.stringify({ expanded: state.expanded, visible: state.submenuVisibleCount }));
-  check('expanded disclosure exposes its four links', sameList(state.visibleSubmenuLinkLabels,
-    ['Vision', 'Patient journeys', 'Glossary', 'Community']), state.visibleSubmenuLinkLabels);
-  await page.keyboard.press('Space');
-  state = await snapshot(page);
-  check('Space closes the focused desktop disclosure', state.expanded.length === 0 && state.submenuVisibleCount === 0, state.expanded);
-
-  await first.click();
-  const second = page.locator('.nav-toggle').nth(1);
-  await second.click();
-  state = await snapshot(page);
-  check('only one desktop group is expanded at a time', sameList(state.expanded, ['Architecture']),
-    JSON.stringify(state.expanded));
-  await page.keyboard.press('Escape');
-  state = await snapshot(page);
-  check('Escape closes disclosure and returns focus to its button',
-    state.expanded.length === 0 && state.activeLabel === 'Architecture' && state.activeClass === 'nav-toggle',
+  check('opening another desktop disclosure closes the first',
+    sameList(state.expanded, [groupNames[1]]) && state.activeLabel === groupNames[1] && state.activeVisible,
     JSON.stringify({ expanded: state.expanded, active: state.activeLabel }));
 
-  await first.focus();
+  await tabUntil(page, active => active.name === 'System', 'the theme controls after the open desktop disclosure');
+  state = await snapshot(page);
+  check('moving keyboard focus beyond the nav closes the desktop disclosure',
+    state.expanded.length === 0 && state.activeName === 'System' && state.activeVisible,
+    JSON.stringify({ expanded: state.expanded, active: state.activeName, visible: state.activeVisible }));
+
+  await page.goto(`${BASE}/index.html`, { waitUntil: 'load' });
+  await ready(page);
+  await tabUntil(page,
+    active => active.className.includes('nav-toggle') && active.label === groupNames[0],
+    'the first desktop disclosure for Escape from Search');
   await page.keyboard.press('Enter');
-  await page.locator('.nav-submenu a').first().focus();
-  state = await snapshot(page);
-  check('Tab order enters the expanded group', state.activeLabel === 'Vision', state.activeLabel);
-  await page.keyboard.press('Tab');
-  state = await snapshot(page);
-  check('Tab continues to the next submenu link', state.activeLabel === 'Patient journeys', state.activeLabel);
   await page.keyboard.press('Shift+Tab');
   state = await snapshot(page);
-  check('Shift+Tab returns to the previous submenu link', state.activeLabel === 'Vision', state.activeLabel);
-
-  await page.locator('#nav-group-understand a').last().focus();
-  await page.keyboard.press('Tab');
+  check('Search is the previous logical Tab stop before the first desktop disclosure',
+    state.activeName === 'Search' && state.activeVisible && sameList(state.expanded, [groupNames[0]]),
+    JSON.stringify({ active: state.activeName, expanded: state.expanded }));
+  await page.keyboard.press('Escape');
   state = await snapshot(page);
-  check('Tab leaves the disclosure for the next top-level link', state.activeLabel === 'Get started',
-    state.activeLabel);
+  check('Escape with focus on Search closes the group without moving focus from Search',
+    state.expanded.length === 0 && state.activeName === 'Search' && state.activeVisible,
+    JSON.stringify({ expanded: state.expanded, active: state.activeName, visible: state.activeVisible }));
 
-  await first.focus();
+  await page.goto(`${BASE}/architecture.html`, { waitUntil: 'load' });
+  await ready(page);
+  await tabUntil(page,
+    active => active.className.includes('nav-toggle') && active.label === 'Architecture',
+    'the current desktop disclosure before an outside click');
   await page.keyboard.press('Enter');
-  await page.locator('main a').first().focus();
-  await page.waitForTimeout(50);
+  await page.locator('main summary').first().click();
+  await page.waitForTimeout(80);
   state = await snapshot(page);
-  check('moving focus outside closes open disclosures safely', state.expanded.length === 0,
-    JSON.stringify(state.expanded));
-  await first.focus();
+  check('clicking a focusable control outside closes the group and keeps focus at the destination',
+    state.expanded.length === 0 && state.activeTag === 'summary' && state.activeVisible,
+    JSON.stringify({ expanded: state.expanded, active: state.activeTag, visible: state.activeVisible }));
+
+  await page.goto(`${BASE}/architecture.html`, { waitUntil: 'load' });
+  await ready(page);
+  await tabUntil(page,
+    active => active.className.includes('nav-toggle') && active.label === 'Architecture',
+    'the current desktop disclosure before a non-focusable outside click');
   await page.keyboard.press('Enter');
   await page.locator('main h1').click();
-  await page.waitForTimeout(50);
+  await page.waitForTimeout(80);
   state = await snapshot(page);
-  check('clicking outside closes disclosures without leaving hidden focus', state.expanded.length === 0,
-    JSON.stringify(state.expanded));
+  check('clicking a non-focusable area closes the group without leaving focus hidden',
+    state.expanded.length === 0 && state.activeVisible,
+    JSON.stringify({ expanded: state.expanded, active: state.activeTag, visible: state.activeVisible }));
+
   check('no desktop interaction console errors', errors.length === 0, errors.join('; '));
   await page.close();
 }
 
-// Mobile disclosure, visible Search, focus, theme controls and in-flow expansion.
+// Mobile order, every disclosure, Search position, Escape and focus transitions.
 {
   const page = await context.newPage();
   const errors = watch(page);
@@ -307,152 +532,483 @@ for (const pagePath of PAGE_PATHS) {
   await page.goto(`${BASE}/architecture.html`, { waitUntil: 'load' });
   await ready(page);
   let state = await snapshot(page);
-  check('mobile closed: Menu and Search visible without opening; choices hidden',
+  const closedSearchDocumentTop = state.searchDocumentTop;
+  check('mobile closed: Menu and Search share the control row without opening',
     state.menuButton.visible && state.menuButton.expanded === 'false' && state.menuButton.text === 'Menu' &&
+    state.searchVisible && state.searchSharesControlRow === true &&
     state.visibleLinkLabels.join('|') === 'Search' && state.topVisibleLabels.length === 0 &&
-    !state.listVisible && state.themeVisible === false,
-  JSON.stringify({ menu: state.menuButton, links: state.visibleLinkLabels, top: state.topVisibleLabels, list: state.listVisible, theme: state.themeVisible }));
+    !state.listVisible && state.themeVisible === false && state.overflowPx === 0,
+    JSON.stringify({ menu: state.menuButton, search: state.searchVisible, row: state.searchSharesControlRow, links: state.visibleLinkLabels, list: state.listVisible, theme: state.themeVisible }));
+  check('mobile closed: Search precedes the hidden list in the DOM',
+    await page.evaluate(() => {
+      const search = document.querySelector('.nav-search');
+      const list = document.getElementById('primary-navigation');
+      return !!(search.compareDocumentPosition(list) & Node.DOCUMENT_POSITION_FOLLOWING);
+    }));
 
-  await page.locator('.nav-menu-toggle').click();
+  const closedOrder = await headerOrder(page);
+  const closedForward = await tabIntoHeader(page);
+  check('mobile closed: actual Tab order matches DOM and visual reading order',
+    sameList(closedForward, closedOrder.dom) && sameList(closedOrder.dom, closedOrder.visual) &&
+    sameList(closedForward, ['brand', 'Menu', 'Search']),
+    JSON.stringify({ forward: closedForward, dom: closedOrder.dom, visual: closedOrder.visual }));
+
+  await page.goto(`${BASE}/architecture.html`, { waitUntil: 'load' });
+  await ready(page);
+  await tabUntil(page, active => active.name === 'Menu', 'the mobile Menu button');
+  await page.keyboard.press('Enter');
   await page.waitForTimeout(60);
   state = await snapshot(page);
-  check('mobile open: all five primary choices shown, Search still visible, theme controls usable',
+  check('mobile Menu: Enter opens and labels the state correctly',
     state.menuButton.expanded === 'true' && state.menuButton.text === 'Close menu' && state.listVisible &&
-    state.topVisibleLabels.length === 5 && state.visibleLinkLabels.includes('Get started') &&
-    state.visibleLinkLabels.includes('Search') && state.themeVisible && state.listPosition !== 'fixed' &&
-    state.bodyOverflow === 'visible',
-  JSON.stringify({ menu: state.menuButton, top: state.topVisibleLabels, links: state.visibleLinkLabels, theme: state.themeVisible, position: state.listPosition, body: state.bodyOverflow }));
-  check('mobile open: current section is marked without page-current on the button',
-    sameList(state.currentGroups, ['Architecture']) && state.currentPage.join('|') === 'Architecture overview',
-    JSON.stringify({ groups: state.currentGroups, page: state.currentPage }));
-  check('mobile open: Get started is in Tab order without expanding a group',
-    await (async () => {
-      await page.locator('.nav-menu-toggle').focus();
-      await page.keyboard.press('Tab');
-      let active = await snapshot(page);
-      if (active.activeLabel !== 'Understand OCC') return false;
-      await page.keyboard.press('Tab');
-      active = await snapshot(page);
-      return active.activeLabel === 'Get started';
-    })(), 'expected menu button → Understand OCC → Get started');
+    state.topVisibleLabels.length === 5 && state.activeName === 'Close menu' && state.activeVisible,
+    JSON.stringify({ menu: state.menuButton, top: state.topVisibleLabels, active: state.activeName, visible: state.activeVisible }));
+  check('mobile Menu open: Search stays in the same control row above the list',
+    state.searchVisible && state.searchAboveList === true && state.searchSharesControlRow === true &&
+    state.searchDocumentTop === closedSearchDocumentTop && state.overflowPx === 0,
+    JSON.stringify({ top: state.searchDocumentTop, closedTop: closedSearchDocumentTop, above: state.searchAboveList, row: state.searchSharesControlRow, overflow: state.overflowPx }));
 
-  const themeDark = page.locator('#theme-selector [data-theme-value="dark"]');
-  await themeDark.click();
+  const openOrder = await headerOrder(page);
+  check('mobile Menu open: DOM and visual reading order agree',
+    sameList(openOrder.dom, openOrder.visual), JSON.stringify(openOrder));
+  const openForward = await tabIntoHeader(page);
+  check('mobile Menu open: actual Tab order from Menu matches the visible DOM order',
+    openOrder.dom[0] === 'brand' && openOrder.dom[1] === 'Close menu' &&
+    sameList(openForward, openOrder.dom.slice(2)),
+    JSON.stringify({ forward: openForward, dom: openOrder.dom, visual: openOrder.visual }));
   state = await snapshot(page);
-  check('theme controls remain usable while mobile menu is open',
-    await page.evaluate(() => document.documentElement.getAttribute('data-theme') === 'dark') &&
-    state.menuButton.expanded === 'true' && state.themeVisible,
-    JSON.stringify({ menu: state.menuButton.expanded, theme: state.themeVisible }));
-  await page.locator('#theme-selector [data-theme-value="system"]').click();
-  check('system theme control restores automatic theme while menu stays open',
-    await page.evaluate(() => document.documentElement.getAttribute('data-theme-mode') === 'system') &&
-    (await snapshot(page)).menuButton.expanded === 'true');
+  check('leaving the header by Tab closes the open mobile menu and leaves focus visible',
+    state.menuButton.expanded === 'false' && state.activeVisible,
+    JSON.stringify({ menu: state.menuButton.expanded, active: state.activeTag, visible: state.activeVisible }));
 
-  await page.locator('.nav-group--current .nav-toggle').click();
+  await page.goto(`${BASE}/architecture.html`, { waitUntil: 'load' });
+  await ready(page);
+  await tabUntil(page, active => active.name === 'Menu', 'the mobile Menu button for Space');
+  await page.keyboard.press('Space');
   state = await snapshot(page);
-  check('mobile group disclosure opens inside the menu',
-    sameList(state.expanded, ['Architecture']) && state.submenuVisibleCount === 1 &&
-    state.visibleSubmenuLinkLabels.includes('Architecture overview'),
-    JSON.stringify({ expanded: state.expanded, submenu: state.visibleSubmenuLinkLabels }));
-  check('mobile group list is in normal flow, not an overlay', await page.evaluate(() => {
-    const submenu = document.querySelector('.nav-group--current .nav-submenu');
-    return submenu && getComputedStyle(submenu).position === 'static' &&
-      !document.querySelector('[role="dialog"], [aria-modal="true"]');
-  }), 'expected static disclosure in document flow');
+  check('mobile Menu: Space opens the disclosure', state.menuButton.expanded === 'true' && state.listVisible,
+    JSON.stringify({ menu: state.menuButton, list: state.listVisible }));
+  await page.keyboard.press('Space');
+  state = await snapshot(page);
+  check('mobile Menu: Space closes it and focus remains visible on Menu',
+    state.menuButton.expanded === 'false' && state.menuButton.text === 'Menu' && state.activeName === 'Menu' && state.activeVisible,
+    JSON.stringify({ menu: state.menuButton, active: state.activeName, visible: state.activeVisible }));
+  await page.keyboard.press('Enter');
+  await page.keyboard.press('Tab');
+  let active = await activeInfo(page);
+  check('mobile Menu: actual Tab next moves to Search, not into the hidden list',
+    active.name === 'Search' && active.visible, JSON.stringify(active));
+  await page.keyboard.press('Tab');
+  active = await activeInfo(page);
+  check('mobile Menu: Tab continues from Search to the first disclosure button',
+    active.name === 'Understand OCC' && active.className.includes('nav-toggle') && active.visible,
+    JSON.stringify(active));
+  await page.keyboard.press('Tab');
+  active = await activeInfo(page);
+  check('mobile Menu: Get started is reachable by Tab without expanding a group',
+    active.name === 'Get started' && active.visible, JSON.stringify(active));
+  await page.keyboard.press('Shift+Tab');
+  active = await activeInfo(page);
+  check('mobile Menu: Shift+Tab returns from Get started to the first disclosure button',
+    active.name === 'Understand OCC' && active.className.includes('nav-toggle') && active.visible,
+    JSON.stringify(active));
 
-  await page.locator('.nav-group--current .nav-submenu a[aria-current="page"]').focus();
+  const groupNames = Object.keys(GROUPS);
+  for (const [index, group] of groupNames.entries()) {
+    if (index > 0) {
+      await tabUntil(page,
+        candidate => candidate.className.includes('nav-toggle') && candidate.label === group,
+        `mobile disclosure ${group}`);
+    }
+    state = await snapshot(page);
+    check(`${group}: mobile Tab reaches a visible closed button`, state.activeLabel === group &&
+      state.activeVisible && state.activeExpanded === 'false' && state.expanded.length === 0,
+    JSON.stringify({ active: state.activeLabel, expanded: state.activeExpanded, visible: state.activeVisible }));
+    await page.keyboard.press('Enter');
+    state = await snapshot(page);
+    check(`${group}: mobile Enter opens the disclosure in flow with every child visible`,
+      sameList(state.expanded, [group]) && state.listPosition === 'static' &&
+      sameList(state.visibleSubmenuLinkLabels, GROUPS[group]) && state.overflowPx === 0,
+      JSON.stringify({ expanded: state.expanded, submenu: state.visibleSubmenuLinkLabels, overflow: state.overflowPx }));
+    check(`${group}: mobile Search stays in the same control row above the open group`,
+      state.searchVisible && state.searchAboveList === true && state.searchSharesControlRow === true &&
+      state.searchDocumentTop === closedSearchDocumentTop,
+      JSON.stringify({ top: state.searchDocumentTop, closedTop: closedSearchDocumentTop, above: state.searchAboveList, row: state.searchSharesControlRow }));
+    await page.keyboard.press('Tab');
+    state = await snapshot(page);
+    check(`${group}: mobile Tab enters the first visible child in flow`,
+      state.activeLabel === GROUPS[group][0] && state.activeVisible,
+      JSON.stringify({ active: state.activeLabel, visible: state.activeVisible }));
+    await page.keyboard.press('Shift+Tab');
+    await page.keyboard.press('Escape');
+    state = await snapshot(page);
+    check(`${group}: mobile Escape closes the group but keeps the menu and its button focus visible`,
+      state.expanded.length === 0 && state.menuButton.expanded === 'true' &&
+      state.activeLabel === group && state.activeVisible,
+      JSON.stringify({ expanded: state.expanded, active: state.activeLabel, visible: state.activeVisible, menu: state.menuButton.expanded }));
+  }
+
+  await page.keyboard.press('Enter');
+  await tabUntil(page, candidate => candidate.name === 'System', 'the theme controls inside the open mobile menu');
   await page.keyboard.press('Escape');
   state = await snapshot(page);
-  check('Escape closes the mobile group first and restores its button',
-    state.expanded.length === 0 && state.menuButton.expanded === 'true' && state.activeLabel === 'Architecture' &&
-    state.activeClass === 'nav-toggle', JSON.stringify({ expanded: state.expanded, menu: state.menuButton.expanded, active: state.activeLabel }));
-  await page.keyboard.press('Escape');
-  state = await snapshot(page);
-  check('second Escape closes the mobile menu and restores focus to Menu',
-    state.menuButton.expanded === 'false' && state.menuButton.text === 'Menu' && !state.listVisible &&
-    state.activeClass === 'nav-menu-toggle' && state.overflowPx === 0,
-    JSON.stringify({ menu: state.menuButton, active: state.activeClass, overflow: state.overflowPx }));
-
-  await page.locator('.nav-menu-toggle').click();
-  await page.locator('.nav-top-link').focus();
-  await page.keyboard.press('Escape');
-  state = await snapshot(page);
-  check('closing the mobile menu from an in-menu link returns focus to Menu',
-    state.menuButton.expanded === 'false' && state.activeClass === 'nav-menu-toggle',
-    JSON.stringify({ active: state.activeClass, menu: state.menuButton.expanded }));
-
-  await page.locator('.nav-menu-toggle').click();
-  await page.locator('.nav-group--current .nav-toggle').click();
-  await page.locator('#theme-selector [data-theme-value="light"]').focus();
-  await page.keyboard.press('Escape');
-  state = await snapshot(page);
-  check('Escape from a theme control closes the open group and restores its button',
+  check('Escape from a theme control closes its open group without moving focus from the theme control',
     state.expanded.length === 0 && state.menuButton.expanded === 'true' &&
-    state.activeLabel === 'Architecture',
-    JSON.stringify({ expanded: state.expanded, menu: state.menuButton.expanded, active: state.activeLabel }));
+    state.activeName === 'System' && state.activeVisible,
+    JSON.stringify({ expanded: state.expanded, active: state.activeName, visible: state.activeVisible, menu: state.menuButton.expanded }));
   await page.keyboard.press('Escape');
+  state = await snapshot(page);
+  check('Escape from the theme control when no group is open closes the menu and moves to the visible Menu button',
+    state.menuButton.expanded === 'false' && state.activeName === 'Menu' && state.activeVisible && !state.themeVisible,
+    JSON.stringify({ menu: state.menuButton.expanded, active: state.activeName, visible: state.activeVisible }));
 
-  await page.locator('.nav-menu-toggle').click();
-  await page.locator('.nav-group--current .nav-toggle').click();
-  await page.locator('.nav-group--current .nav-submenu a').first().focus();
-  await page.setViewportSize({ width: 1366, height: 768 });
-  await page.waitForTimeout(200);
+  await page.keyboard.press('Enter');
+  await tabUntil(page,
+    candidate => candidate.className.includes('nav-toggle') && candidate.label === groupNames[0],
+    'the first mobile disclosure for the Search-focus check');
+  await page.keyboard.press('Enter');
+  await page.keyboard.press('Shift+Tab');
   state = await snapshot(page);
-  check('widening while focused inside mobile navigation keeps focus visible',
-    state.activeTag === 'a' && state.activeLabel === 'Architecture overview' && state.overflowPx === 0,
-    JSON.stringify({ active: state.activeLabel, tag: state.activeTag, overflow: state.overflowPx }));
-  await page.locator('.nav-group--current .nav-submenu a').first().focus();
-  await page.setViewportSize({ width: 390, height: 844 });
-  await page.waitForTimeout(200);
+  check('Search can focus while a mobile group remains open', state.activeName === 'Search' &&
+    state.expanded.length === 1 && state.activeVisible,
+  JSON.stringify({ active: state.activeName, expanded: state.expanded, visible: state.activeVisible }));
+  await page.keyboard.press('Escape');
   state = await snapshot(page);
-  check('narrowing while focused inside a desktop disclosure moves focus to Menu safely',
-    state.menuButton.visible && state.menuButton.expanded === 'false' && state.expanded.length === 0 &&
-    state.activeClass === 'nav-menu-toggle', JSON.stringify({ active: state.activeClass, menu: state.menuButton }));
+  check('Escape with focus on Search closes the open group without moving focus from Search',
+    state.expanded.length === 0 && state.menuButton.expanded === 'true' &&
+    state.activeName === 'Search' && state.activeVisible,
+    JSON.stringify({ active: state.activeName, expanded: state.expanded, visible: state.activeVisible }));
+  await page.keyboard.press('Escape');
+  state = await snapshot(page);
+  check('Escape closes an open menu without moving focus from the still-visible Search',
+    state.menuButton.expanded === 'false' && state.activeName === 'Search' && state.activeVisible && state.searchVisible,
+    JSON.stringify({ menu: state.menuButton.expanded, active: state.activeName, visible: state.activeVisible }));
+
+  await page.goto(`${BASE}/architecture.html`, { waitUntil: 'load' });
+  await ready(page);
+  await tabUntil(page, candidate => candidate.name === 'Menu', 'the mobile Menu button for an outside click');
+  await page.keyboard.press('Enter');
+  await tabUntil(page,
+    candidate => candidate.className.includes('nav-toggle') && candidate.label === 'Architecture',
+    'the current mobile disclosure before an outside click');
+  await page.keyboard.press('Enter');
+  await page.locator('main summary').first().click();
+  await page.waitForTimeout(100);
+  state = await snapshot(page);
+  check('clicking a focusable control outside closes the mobile menu and keeps focus at the destination',
+    state.activeTag === 'summary' && state.activeVisible && state.menuButton.expanded === 'false' && state.expanded.length === 0,
+    JSON.stringify({ active: state.activeTag, visible: state.activeVisible, menu: state.menuButton.expanded }));
+
+  await page.goto(`${BASE}/architecture.html`, { waitUntil: 'load' });
+  await ready(page);
+  await tabUntil(page, candidate => candidate.name === 'Menu', 'the mobile Menu button for a body click');
+  await page.keyboard.press('Enter');
+  await page.keyboard.press('Tab');
+  await page.locator('main h1').click();
+  await page.waitForTimeout(100);
+  state = await snapshot(page);
+  check('clicking a non-focusable area closes mobile navigation without leaving focus hidden',
+    state.activeVisible && state.menuButton.expanded === 'false' && state.expanded.length === 0,
+    JSON.stringify({ active: state.activeTag, visible: state.activeVisible, menu: state.menuButton.expanded }));
+
   check('no mobile interaction console errors', errors.length === 0, errors.join('; '));
   await page.close();
 }
 
-// Reflow, no-JavaScript and failed-script resilience.
+// The 1199/1200 breakpoint and its immediate neighbours.
 {
   const page = await context.newPage();
-  await page.setViewportSize({ width: 320, height: 800 });
+  const errors = watch(page);
+  for (const width of [1198, 1199, 1200, 1201]) {
+    await page.setViewportSize({ width, height: 800 });
+    await page.goto(`${BASE}/index.html`, { waitUntil: 'load' });
+    await ready(page);
+    let state = await snapshot(page);
+    const narrow = width <= 1199;
+    check(`breakpoint ${width}: ${narrow ? 'mobile' : 'desktop'} closed state`,
+      state.menuButton.visible === narrow && state.listVisible === !narrow &&
+      state.topVisibleLabels.length === (narrow ? 0 : 5) && state.themeVisible === !narrow &&
+      state.searchVisible && state.overflowPx === 0,
+      JSON.stringify({ menu: state.menuButton.visible, list: state.listVisible, top: state.topVisibleLabels.length, theme: state.themeVisible, search: state.searchVisible, overflow: state.overflowPx }));
+    const order = await headerOrder(page);
+    check(`breakpoint ${width}: visual and DOM order agree`,
+      sameList(order.dom, order.visual), JSON.stringify(order));
+    if (narrow) {
+      await page.locator('.nav-menu-toggle').click();
+      await page.waitForTimeout(60);
+      state = await snapshot(page);
+      check(`breakpoint ${width}: open mobile Menu remains in bounds with Search above the list`,
+        state.menuButton.expanded === 'true' && state.listVisible && state.searchVisible &&
+        state.searchAboveList === true && state.searchSharesControlRow === true && state.overflowPx === 0,
+        JSON.stringify({ menu: state.menuButton.expanded, above: state.searchAboveList, row: state.searchSharesControlRow, overflow: state.overflowPx }));
+      await page.locator('.nav-toggle').first().click();
+      state = await snapshot(page);
+      check(`breakpoint ${width}: expanded mobile group remains in bounds`,
+        state.expanded.length === 1 && state.overflowPx === 0 && state.searchAboveList === true,
+        JSON.stringify({ expanded: state.expanded, overflow: state.overflowPx, above: state.searchAboveList }));
+    } else {
+      await page.locator('.nav-toggle').first().click();
+      state = await snapshot(page);
+      check(`breakpoint ${width}: desktop group opens without horizontal overflow`,
+        state.expanded.length === 1 && state.overflowPx === 0,
+        JSON.stringify({ expanded: state.expanded, overflow: state.overflowPx }));
+    }
+  }
+  check('breakpoint interactions have no console errors', errors.length === 0, errors.join('; '));
+  await page.close();
+}
+
+// Focus survives a breakpoint only when it is needed, and never stays hidden.
+{
+  const page = await context.newPage();
+  const errors = watch(page);
+  await page.setViewportSize({ width: 1199, height: 800 });
   await page.goto(`${BASE}/index.html`, { waitUntil: 'load' });
   await ready(page);
+  await tabUntil(page, candidate => candidate.name === 'Menu', 'Menu at 1199 px');
+  await page.keyboard.press('Enter');
+  await page.setViewportSize({ width: 1200, height: 800 });
+  await page.waitForTimeout(200);
   let state = await snapshot(page);
-  check('320 px closed navigation has no horizontal overflow', state.overflowPx === 0, state.overflowPx);
-  await page.locator('.nav-menu-toggle').click();
-  await page.locator('.nav-toggle').first().click();
-  await page.waitForTimeout(80);
+  check('widening from 1199 to 1200 moves focus off the hidden Menu button to the first visible disclosure',
+    state.activeLabel === 'Understand OCC' && state.activeVisible && !state.menuButton.visible && state.listVisible && state.overflowPx === 0,
+    JSON.stringify({ active: state.activeLabel, visible: state.activeVisible, menu: state.menuButton.visible, list: state.listVisible }));
+
+  await page.setViewportSize({ width: 1200, height: 800 });
+  await page.goto(`${BASE}/index.html`, { waitUntil: 'load' });
+  await ready(page);
+  await tabUntil(page,
+    candidate => candidate.className.includes('nav-toggle') && candidate.label === 'Architecture',
+    'Architecture toggle at 1200 px');
+  await page.setViewportSize({ width: 1199, height: 800 });
+  await page.waitForTimeout(200);
   state = await snapshot(page);
-  check('320 px menu and group open without overflow', state.overflowPx === 0 && state.submenuVisibleCount === 1,
-    JSON.stringify({ overflow: state.overflowPx, submenus: state.submenuVisibleCount }));
+  check('narrowing with focus on a top-level disclosure opens the menu and keeps that focus visible',
+    state.activeLabel === 'Architecture' && state.activeVisible && state.menuButton.expanded === 'true' &&
+    state.listVisible && state.expanded.length === 0 && state.overflowPx === 0,
+    JSON.stringify({ active: state.activeLabel, visible: state.activeVisible, menu: state.menuButton.expanded, expanded: state.expanded }));
+
+  await page.setViewportSize({ width: 1200, height: 800 });
+  await page.goto(`${BASE}/architecture.html`, { waitUntil: 'load' });
+  await ready(page);
+  await tabUntil(page,
+    candidate => candidate.className.includes('nav-toggle') && candidate.label === 'Architecture',
+    'Architecture toggle at 1200 px for the submenu-link case');
+  await page.keyboard.press('Enter');
+  await page.keyboard.press('Tab');
+  state = await snapshot(page);
+  check('actual Tab enters the first Architecture child at 1200 px',
+    state.activeLabel === 'Architecture overview' && state.activeVisible, state.activeLabel);
+  await page.setViewportSize({ width: 1199, height: 800 });
+  await page.waitForTimeout(200);
+  state = await snapshot(page);
+  check('narrowing with focus in a submenu keeps the link visible in the opened menu',
+    state.activeLabel === 'Architecture overview' && state.activeVisible && state.menuButton.expanded === 'true' &&
+    state.expanded.includes('Architecture') && state.searchAboveList === true && state.overflowPx === 0,
+    JSON.stringify({ active: state.activeLabel, visible: state.activeVisible, menu: state.menuButton.expanded, expanded: state.expanded }));
+
+  await page.setViewportSize({ width: 1200, height: 800 });
+  await page.goto(`${BASE}/architecture.html`, { waitUntil: 'load' });
+  await ready(page);
+  await tabUntil(page, candidate => candidate.name === 'System', 'System theme control at 1200 px');
+  await page.setViewportSize({ width: 1199, height: 800 });
+  await page.waitForTimeout(200);
+  state = await snapshot(page);
+  check('narrowing with focus on a theme control opens the menu and keeps the theme control visible',
+    state.activeName === 'System' && state.activeVisible && state.themeVisible && state.menuButton.expanded === 'true' && state.overflowPx === 0,
+    JSON.stringify({ active: state.activeName, visible: state.activeVisible, theme: state.themeVisible, menu: state.menuButton.expanded }));
+
+  await page.setViewportSize({ width: 1200, height: 800 });
+  await page.goto(`${BASE}/architecture.html`, { waitUntil: 'load' });
+  await ready(page);
+  await tabUntil(page, candidate => candidate.name === 'Search', 'Search at 1200 px');
+  await page.setViewportSize({ width: 1199, height: 800 });
+  await page.waitForTimeout(200);
+  state = await snapshot(page);
+  check('narrowing with focus on still-visible Search leaves focus on Search and keeps the menu closed',
+    state.activeName === 'Search' && state.activeVisible && state.searchVisible &&
+    state.menuButton.expanded === 'false' && state.overflowPx === 0,
+    JSON.stringify({ active: state.activeName, visible: state.activeVisible, menu: state.menuButton.expanded }));
+  await page.setViewportSize({ width: 1200, height: 800 });
+  await page.waitForTimeout(200);
+  state = await snapshot(page);
+  check('widening with focus on still-visible Search leaves focus on Search',
+    state.activeName === 'Search' && state.activeVisible && state.searchVisible && !state.menuButton.visible && state.listVisible,
+    JSON.stringify({ active: state.activeName, visible: state.activeVisible, menu: state.menuButton.visible }));
+
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto(`${BASE}/index.html`, { waitUntil: 'load' });
+  await ready(page);
+  await tabUntil(page, candidate => candidate.name === 'Menu', 'Menu at 390 px');
+  await page.setViewportSize({ width: 1366, height: 768 });
+  await page.waitForTimeout(200);
+  state = await snapshot(page);
+  check('widening with focus on the hidden Menu button focuses the first visible disclosure',
+    state.activeLabel === 'Understand OCC' && state.activeVisible && !state.menuButton.visible && state.listVisible && state.overflowPx === 0,
+    JSON.stringify({ active: state.activeLabel, visible: state.activeVisible, menu: state.menuButton.visible }));
+
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto(`${BASE}/architecture.html`, { waitUntil: 'load' });
+  await ready(page);
+  await tabUntil(page, candidate => candidate.name === 'Menu', 'Menu at 390 px for the submenu-link case');
+  await page.keyboard.press('Enter');
+  await tabUntil(page,
+    candidate => candidate.className.includes('nav-toggle') && candidate.label === 'Architecture',
+    'Architecture toggle at 390 px');
+  await page.keyboard.press('Enter');
+  await page.keyboard.press('Tab');
+  await page.setViewportSize({ width: 1366, height: 768 });
+  await page.waitForTimeout(200);
+  state = await snapshot(page);
+  check('widening with focus on a submenu link keeps focus on that now-visible link',
+    state.activeLabel === 'Architecture overview' && state.activeVisible && state.listVisible && state.overflowPx === 0,
+    JSON.stringify({ active: state.activeLabel, visible: state.activeVisible, list: state.listVisible }));
+
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto(`${BASE}/architecture.html`, { waitUntil: 'load' });
+  await ready(page);
+  await tabUntil(page, candidate => candidate.name === 'Menu', 'Menu at 390 px for the theme case');
+  await page.keyboard.press('Enter');
+  await tabUntil(page, candidate => candidate.name === 'System', 'theme control in the open mobile menu');
+  await page.setViewportSize({ width: 1366, height: 768 });
+  await page.waitForTimeout(200);
+  state = await snapshot(page);
+  check('widening with focus on a theme control keeps that visible control and its focus',
+    state.activeName === 'System' && state.activeVisible && state.themeVisible && state.overflowPx === 0,
+    JSON.stringify({ active: state.activeName, visible: state.activeVisible, theme: state.themeVisible }));
+
+  check('breakpoint focus transitions have no console errors', errors.length === 0, errors.join('; '));
   await page.close();
+}
 
-  const noJs = await browser.newContext({ javaScriptEnabled: false, viewport: { width: 390, height: 844 } });
-  const noJsPage = await noJs.newPage();
-  await noJsPage.goto(`${BASE}/architecture.html`, { waitUntil: 'load' });
-  state = await snapshot(noJsPage);
-  check('JavaScript disabled: all 15 destinations remain visible links',
-    state.labels.length === 15 && state.visibleLinkLabels.length === 15 && !state.menuButton.visible,
-    JSON.stringify({ total: state.labels.length, visible: state.visibleLinkLabels.length, menu: state.menuButton }));
-  check('JavaScript disabled: JS-only controls do not mislead and all submenus are available', await noJsPage.evaluate(() => {
-    const toggles = [...document.querySelectorAll('.nav-toggle')];
-    const submenus = [...document.querySelectorAll('.nav-submenu')];
-    return toggles.every(toggle => toggle.hidden) &&
-      submenus.every(submenu => getComputedStyle(submenu).display !== 'none');
-  }), 'expected expanded static fallback');
-  await noJs.close();
+// Text spacing and 200% text-size stress at the three narrow widths.
+{
+  const spacing = '*{line-height:1.5!important;letter-spacing:.12em!important;word-spacing:.16em!important} p{margin-bottom:2em!important}';
+  const enlarged = 'html{font-size:200%!important}';
+  const modes = {
+    'text-spacing': spacing,
+    'enlarged-text': enlarged,
+    'spacing-and-enlarged-text': `${spacing}\n${enlarged}`,
+  };
+  for (const width of [320, 390, 768]) {
+    for (const [mode, css] of Object.entries(modes)) {
+      const page = await context.newPage();
+      const errors = watch(page);
+      await page.setViewportSize({ width, height: 900 });
+      await page.goto(`${BASE}/index.html`, { waitUntil: 'load' });
+      await ready(page);
+      await page.addStyleTag({ content: css });
+      await page.evaluate(() => document.fonts.ready);
+      await page.waitForTimeout(80);
+      let state = await snapshot(page);
+      check(`${width} ${mode}: closed controls stay in one row without overflow`,
+        state.menuButton.visible && state.searchVisible && state.searchSharesControlRow === true && state.overflowPx === 0,
+        JSON.stringify({ menu: state.menuButton, search: state.searchVisible, row: state.searchSharesControlRow, overflow: state.overflowPx }));
+      await page.locator('.nav-menu-toggle').click();
+      await page.waitForTimeout(60);
+      state = await snapshot(page);
+      check(`${width} ${mode}: Menu open keeps Search above the list without overflow`,
+        state.menuButton.expanded === 'true' && state.searchAboveList === true && state.searchSharesControlRow === true && state.overflowPx === 0,
+        JSON.stringify({ above: state.searchAboveList, row: state.searchSharesControlRow, overflow: state.overflowPx }));
+      for (const group of Object.keys(GROUPS)) {
+        await page.locator(`.nav-toggle[data-nav-label="${group}"]`).click();
+        await page.waitForTimeout(50);
+        state = await snapshot(page);
+        check(`${width} ${mode}: ${group} stays in flow with Search above and no overflow`,
+          sameList(state.expanded, [group]) && state.listPosition === 'static' && state.searchAboveList === true &&
+          state.searchSharesControlRow === true && state.overflowPx === 0,
+          JSON.stringify({ expanded: state.expanded, above: state.searchAboveList, row: state.searchSharesControlRow, overflow: state.overflowPx }));
+        await page.locator(`.nav-toggle[data-nav-label="${group}"]`).click();
+        await page.waitForTimeout(30);
+      }
+      await page.locator('.nav-menu-toggle').click();
+      state = await snapshot(page);
+      check(`${width} ${mode}: closing Menu returns to the compact closed state`,
+        state.menuButton.expanded === 'false' && state.searchVisible && state.searchSharesControlRow === true && state.overflowPx === 0,
+        JSON.stringify({ menu: state.menuButton.expanded, search: state.searchVisible, row: state.searchSharesControlRow, overflow: state.overflowPx }));
+      check(`${width} ${mode}: no page errors under text stress`, errors.length === 0, errors.join('; '));
+      await page.close();
+    }
+  }
+}
 
-  const blocked = await browser.newContext({ viewport: { width: 390, height: 844 } });
-  const blockedPage = await blocked.newPage();
-  await blockedPage.route('**/assets/navigation.js', route => route.abort());
-  await blockedPage.goto(`${BASE}/architecture.html`, { waitUntil: 'load' });
-  await blockedPage.waitForTimeout(150);
-  state = await snapshot(blockedPage);
-  check('navigation script failure: all destinations remain reachable', state.labels.length === 15 &&
-    state.visibleLinkLabels.length === 15 && !state.menuButton.visible && state.overflowPx === 0,
-  JSON.stringify({ visible: state.visibleLinkLabels.length, menu: state.menuButton, overflow: state.overflowPx }));
-  await blocked.close();
+// The fallback and script-failure paths are repeated at each narrow width and at the breakpoint.
+{
+  for (const width of [320, 390, 768, 1199, 1200]) {
+    const noJs = await browser.newContext({ javaScriptEnabled: false, viewport: { width, height: 900 } });
+    const noJsPage = await noJs.newPage();
+    await noJsPage.goto(`${BASE}/architecture.html`, { waitUntil: 'load' });
+    let state = await snapshot(noJsPage);
+    check(`${width} no JavaScript: all 15 destinations remain visible links`,
+      state.labels.length === 15 && state.visibleLinkLabels.length === 15 &&
+      sameList(state.topVisibleLabels, ['Get started']) && !state.menuButton.visible && state.overflowPx === 0,
+      JSON.stringify({ total: state.labels.length, visible: state.visibleLinkLabels.length, menu: state.menuButton, overflow: state.overflowPx }));
+    check(`${width} no JavaScript: JS-only controls do not mislead and all submenus are available`,
+      await noJsPage.evaluate(() => {
+        const toggles = [...document.querySelectorAll('.nav-toggle')];
+        const submenus = [...document.querySelectorAll('.nav-submenu')];
+        return toggles.every(toggle => toggle.hidden) &&
+          submenus.every(submenu => getComputedStyle(submenu).display !== 'none');
+      }));
+    await noJs.close();
+
+    const blocked = await browser.newContext({ viewport: { width, height: 900 } });
+    const blockedPage = await blocked.newPage();
+    await blockedPage.route('**/assets/navigation.js', route => route.abort());
+    await blockedPage.goto(`${BASE}/architecture.html`, { waitUntil: 'load' });
+    await blockedPage.waitForTimeout(150);
+    state = await snapshot(blockedPage);
+    check(`${width} script failure: all destinations remain reachable`,
+      state.labels.length === 15 && state.visibleLinkLabels.length === 15 &&
+      sameList(state.topVisibleLabels, ['Get started']) && !state.menuButton.visible && state.overflowPx === 0,
+      JSON.stringify({ visible: state.visibleLinkLabels.length, menu: state.menuButton, overflow: state.overflowPx }));
+    await blocked.close();
+  }
+}
+
+// The published /occ/ deployment base path resolves assets and real navigation links.
+{
+  const prefixed = await browser.newContext({ viewport: { width: 390, height: 844 } });
+  const page = await prefixed.newPage();
+  const errors = watch(page);
+  await page.route('**/occ/**', async route => {
+    const url = new URL(route.request().url());
+    const relative = decodeURIComponent(url.pathname.replace(/^\/occ\//, ''));
+    const file = path.resolve(ROOT, relative || 'index.html');
+    if (!file.startsWith(`${ROOT}${path.sep}`) || !fs.existsSync(file) || !fs.statSync(file).isFile()) {
+      await route.abort();
+      return;
+    }
+    await route.fulfill({ path: file });
+  });
+  await page.goto(`${BASE}/occ/index.html`, { waitUntil: 'load' });
+  await ready(page);
+  let state = await snapshot(page);
+  check('/occ/ base path: the enhanced navigation loads its script and styles',
+    state.labels.length === 15 && state.searchVisible && state.menuButton.visible &&
+    await page.evaluate(() => document.querySelector('nav').classList.contains('nav--enhanced')));
+  check('/occ/ base path: all 15 links resolve beneath /occ/',
+    state.hrefs.length === 15 && state.hrefs.every(href => href.startsWith('/occ/')),
+    JSON.stringify(state.hrefs));
+  await page.locator('.nav-menu-toggle').click();
+  await page.locator('.nav-toggle[data-nav-label="Software & tools"]').click();
+  await page.locator('nav a[data-nav-label="Software organizations"]').click();
+  await page.waitForLoadState('load');
+  await ready(page);
+  check('/occ/ base path: actual navigation reaches the selected destination',
+    new URL(page.url()).pathname === '/occ/organizations.html' &&
+    (await page.locator('h1').count()) === 1 && (await snapshot(page)).labels.length === 15,
+    new URL(page.url()).pathname);
+  await page.goto(`${BASE}/occ/journeys/community-clinic.html`, { waitUntil: 'load' });
+  await ready(page);
+  state = await snapshot(page);
+  check('/occ/ base path: a nested page resolves its ../ destinations inside /occ/',
+    state.hrefs.every(href => href.startsWith('/occ/')) && state.labels.length === 15 &&
+    state.currentSection.join('|') === 'Patient journeys',
+    JSON.stringify(state.hrefs));
+  check('/occ/ base path: no asset, script or navigation request failures',
+    errors.length === 0, errors.join('; '));
+  await prefixed.close();
 }
 
 // Axe-core on collapsed and expanded navigation, with light, dark, system and forced colours.

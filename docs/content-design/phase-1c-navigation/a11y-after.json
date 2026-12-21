@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-21T11:33:53.380Z",
+  "generated": "2026-12-21T12:25:52.677Z",
   "base": "http://127.0.0.1:8360",
   "axe": "4.14.1",
   "pages": {
@@ -669,36 +669,36 @@
           {
             "tag": "table",
             "cls": "",
-            "right": 383,
-            "width": 366,
+            "right": 342,
+            "width": 325,
             "text": "WHO DPI-H components and candidate OCC block mappi"
           },
           {
             "tag": "caption",
             "cls": "",
-            "right": 383,
-            "width": 366,
+            "right": 342,
+            "width": 325,
             "text": "WHO DPI-H components and candidate OCC block mappi"
           },
           {
             "tag": "thead",
             "cls": "",
-            "right": 383,
-            "width": 366,
+            "right": 342,
+            "width": 325,
             "text": "ComponentPurposeMapped blocks"
           },
           {
             "tag": "tr",
             "cls": "",
-            "right": 383,
-            "width": 366,
+            "right": 342,
+            "width": 325,
             "text": "ComponentPurposeMapped blocks"
           },
           {
             "tag": "th",
             "cls": "",
-            "right": 383,
-            "width": 115,
+            "right": 342,
+            "width": 83,
             "text": "Mapped blocks"
           }
         ],
@@ -771,36 +771,36 @@
           {
             "tag": "table",
             "cls": "",
-            "right": 383,
-            "width": 366,
+            "right": 342,
+            "width": 325,
             "text": "WHO DPI-H components and candidate OCC block mappi"
           },
           {
             "tag": "caption",
             "cls": "",
-            "right": 383,
-            "width": 366,
+            "right": 342,
+            "width": 325,
             "text": "WHO DPI-H components and candidate OCC block mappi"
           },
           {
             "tag": "thead",
             "cls": "",
-            "right": 383,
-            "width": 366,
+            "right": 342,
+            "width": 325,
             "text": "ComponentPurposeMapped blocks"
           },
           {
             "tag": "tr",
             "cls": "",
-            "right": 383,
-            "width": 366,
+            "right": 342,
+            "width": 325,
             "text": "ComponentPurposeMapped blocks"
           },
           {
             "tag": "th",
             "cls": "",
-            "right": 383,
-            "width": 115,
+            "right": 342,
+            "width": 83,
             "text": "Mapped blocks"
           }
         ],
@@ -3618,48 +3618,40 @@
           {
             "tag": "table",
             "cls": "",
-            "right": 452,
-            "width": 435,
+            "right": 448,
+            "width": 431,
             "text": "Organizations with software records in the catalog"
           },
           {
             "tag": "caption",
             "cls": "",
-            "right": 452,
-            "width": 435,
+            "right": 448,
+            "width": 431,
             "text": "Organizations with software records in the catalog"
           },
           {
             "tag": "thead",
             "cls": "",
-            "right": 452,
-            "width": 435,
+            "right": 448,
+            "width": 431,
             "text": "OrganizationSoftware recordsRecorded rolesShared s"
           },
           {
             "tag": "tr",
             "cls": "",
-            "right": 452,
-            "width": 435,
+            "right": 448,
+            "width": 431,
             "text": "OrganizationSoftware recordsRecorded rolesShared s"
           },
           {
             "tag": "th",
             "cls": "",
-            "right": 452,
+            "right": 448,
             "width": 121,
             "text": "Shared standards (sample)"
           }
         ],
         "wide": [
-          {
-            "tag": "div",
-            "cls": "tablewrap",
-            "scrollWidth": 435,
-            "clientWidth": 286,
-            "overflowX": "auto",
-            "text": "Organizations with software records in t"
-          },
           {
             "tag": "span",
             "cls": "sr-only",
@@ -3667,6 +3659,14 @@
             "clientWidth": 1,
             "overflowX": "hidden",
             "text": "Permalink to How to contribute organizat"
+          },
+          {
+            "tag": "div",
+            "cls": "tablewrap",
+            "scrollWidth": 431,
+            "clientWidth": 286,
+            "overflowX": "auto",
+            "text": "Organizations with software records in t"
           },
           {
             "tag": "span",
@@ -3720,48 +3720,40 @@
           {
             "tag": "table",
             "cls": "",
-            "right": 452,
-            "width": 435,
+            "right": 448,
+            "width": 431,
             "text": "Organizations with software records in the catalog"
           },
           {
             "tag": "caption",
             "cls": "",
-            "right": 452,
-            "width": 435,
+            "right": 448,
+            "width": 431,
             "text": "Organizations with software records in the catalog"
           },
           {
             "tag": "thead",
             "cls": "",
-            "right": 452,
-            "width": 435,
+            "right": 448,
+            "width": 431,
             "text": "OrganizationSoftware recordsRecorded rolesShared s"
           },
           {
             "tag": "tr",
             "cls": "",
-            "right": 452,
-            "width": 435,
+            "right": 448,
+            "width": 431,
             "text": "OrganizationSoftware recordsRecorded rolesShared s"
           },
           {
             "tag": "th",
             "cls": "",
-            "right": 452,
+            "right": 448,
             "width": 121,
             "text": "Shared standards (sample)"
           }
         ],
         "wide": [
-          {
-            "tag": "div",
-            "cls": "tablewrap",
-            "scrollWidth": 435,
-            "clientWidth": 286,
-            "overflowX": "auto",
-            "text": "Organizations with software records in t"
-          },
           {
             "tag": "span",
             "cls": "sr-only",
@@ -3769,6 +3761,14 @@
             "clientWidth": 1,
             "overflowX": "hidden",
             "text": "Permalink to How to contribute organizat"
+          },
+          {
+            "tag": "div",
+            "cls": "tablewrap",
+            "scrollWidth": 431,
+            "clientWidth": 286,
+            "overflowX": "auto",
+            "text": "Organizations with software records in t"
           },
           {
             "tag": "span",
@@ -4700,29 +4700,29 @@
           {
             "tag": "table",
             "cls": "who-fr-table",
-            "right": 623,
-            "width": 606,
+            "right": 620,
+            "width": 603,
             "text": "Proposed row-level comparison with the WHO/ITU DPI"
           },
           {
             "tag": "caption",
             "cls": "",
-            "right": 623,
-            "width": 606,
+            "right": 620,
+            "width": 603,
             "text": "Proposed row-level comparison with the WHO/ITU DPI"
           },
           {
             "tag": "thead",
             "cls": "",
-            "right": 623,
-            "width": 606,
+            "right": 620,
+            "width": 603,
             "text": "WHO rowWHO requirementWHO statusProposed OCC relat"
           },
           {
             "tag": "tr",
             "cls": "",
-            "right": 623,
-            "width": 606,
+            "right": 620,
+            "width": 603,
             "text": "WHO rowWHO requirementWHO statusProposed OCC relat"
           }
         ],
@@ -4746,14 +4746,6 @@
           {
             "tag": "div",
             "cls": "tablewrap",
-            "scrollWidth": 606,
-            "clientWidth": 286,
-            "overflowX": "auto",
-            "text": "Proposed row-level comparison with the W"
-          },
-          {
-            "tag": "div",
-            "cls": "tablewrap",
             "scrollWidth": 603,
             "clientWidth": 286,
             "overflowX": "auto",
@@ -4762,7 +4754,15 @@
           {
             "tag": "div",
             "cls": "tablewrap",
-            "scrollWidth": 597,
+            "scrollWidth": 588,
+            "clientWidth": 286,
+            "overflowX": "auto",
+            "text": "Proposed row-level comparison with the W"
+          },
+          {
+            "tag": "div",
+            "cls": "tablewrap",
+            "scrollWidth": 562,
             "clientWidth": 286,
             "overflowX": "auto",
             "text": "Proposed row-level comparison with the W"
@@ -4802,29 +4802,29 @@
           {
             "tag": "table",
             "cls": "who-fr-table",
-            "right": 623,
-            "width": 606,
+            "right": 620,
+            "width": 603,
             "text": "Proposed row-level comparison with the WHO/ITU DPI"
           },
           {
             "tag": "caption",
             "cls": "",
-            "right": 623,
-            "width": 606,
+            "right": 620,
+            "width": 603,
             "text": "Proposed row-level comparison with the WHO/ITU DPI"
           },
           {
             "tag": "thead",
             "cls": "",
-            "right": 623,
-            "width": 606,
+            "right": 620,
+            "width": 603,
             "text": "WHO rowWHO requirementWHO statusProposed OCC relat"
           },
           {
             "tag": "tr",
             "cls": "",
-            "right": 623,
-            "width": 606,
+            "right": 620,
+            "width": 603,
             "text": "WHO rowWHO requirementWHO statusProposed OCC relat"
           }
         ],
@@ -4848,14 +4848,6 @@
           {
             "tag": "div",
             "cls": "tablewrap",
-            "scrollWidth": 606,
-            "clientWidth": 286,
-            "overflowX": "auto",
-            "text": "Proposed row-level comparison with the W"
-          },
-          {
-            "tag": "div",
-            "cls": "tablewrap",
             "scrollWidth": 603,
             "clientWidth": 286,
             "overflowX": "auto",
@@ -4864,7 +4856,15 @@
           {
             "tag": "div",
             "cls": "tablewrap",
-            "scrollWidth": 597,
+            "scrollWidth": 588,
+            "clientWidth": 286,
+            "overflowX": "auto",
+            "text": "Proposed row-level comparison with the W"
+          },
+          {
+            "tag": "div",
+            "cls": "tablewrap",
+            "scrollWidth": 562,
             "clientWidth": 286,
             "overflowX": "auto",
             "text": "Proposed row-level comparison with the W"

@@ -1,11 +1,11 @@
 {
   "schema_version": "1.0",
-  "generated": "2026-12-21T11:30:52.748Z",
+  "generated": "2026-12-21T12:25:15.346Z",
   "purpose": "Automated navigation contract, keyboard, focus, responsive and axe-core checks. Not user research or a WCAG conformance claim.",
   "base": "http://127.0.0.1:8360",
   "checks": [
     {
-      "name": "adoption.html: nav data and order",
+      "name": "adoption.html: navigation link DOM order",
       "ok": true,
       "detail": ""
     },
@@ -35,12 +35,27 @@
       "detail": ""
     },
     {
+      "name": "adoption.html: navigation context kind",
+      "ok": true,
+      "detail": ""
+    },
+    {
       "name": "adoption.html: exactly one appropriate current-page link",
       "ok": true,
       "detail": ""
     },
     {
+      "name": "adoption.html: current-page links point at this exact page",
+      "ok": true,
+      "detail": ""
+    },
+    {
       "name": "adoption.html: current section link",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "adoption.html: related-page relationship",
       "ok": true,
       "detail": ""
     },
@@ -60,7 +75,7 @@
       "detail": ""
     },
     {
-      "name": "architecture.html: nav data and order",
+      "name": "architecture.html: navigation link DOM order",
       "ok": true,
       "detail": ""
     },
@@ -90,12 +105,27 @@
       "detail": ""
     },
     {
+      "name": "architecture.html: navigation context kind",
+      "ok": true,
+      "detail": ""
+    },
+    {
       "name": "architecture.html: exactly one appropriate current-page link",
       "ok": true,
       "detail": ""
     },
     {
+      "name": "architecture.html: current-page links point at this exact page",
+      "ok": true,
+      "detail": ""
+    },
+    {
       "name": "architecture.html: current section link",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "architecture.html: related-page relationship",
       "ok": true,
       "detail": ""
     },
@@ -115,7 +145,7 @@
       "detail": ""
     },
     {
-      "name": "assurance.html: nav data and order",
+      "name": "assurance.html: navigation link DOM order",
       "ok": true,
       "detail": ""
     },
@@ -145,12 +175,27 @@
       "detail": ""
     },
     {
+      "name": "assurance.html: navigation context kind",
+      "ok": true,
+      "detail": ""
+    },
+    {
       "name": "assurance.html: exactly one appropriate current-page link",
       "ok": true,
       "detail": ""
     },
     {
+      "name": "assurance.html: current-page links point at this exact page",
+      "ok": true,
+      "detail": ""
+    },
+    {
       "name": "assurance.html: current section link",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "assurance.html: related-page relationship",
       "ok": true,
       "detail": ""
     },
@@ -170,7 +215,7 @@
       "detail": ""
     },
     {
-      "name": "building-blocks.html: nav data and order",
+      "name": "building-blocks.html: navigation link DOM order",
       "ok": true,
       "detail": ""
     },
@@ -200,12 +245,27 @@
       "detail": ""
     },
     {
+      "name": "building-blocks.html: navigation context kind",
+      "ok": true,
+      "detail": ""
+    },
+    {
       "name": "building-blocks.html: exactly one appropriate current-page link",
       "ok": true,
       "detail": ""
     },
     {
+      "name": "building-blocks.html: current-page links point at this exact page",
+      "ok": true,
+      "detail": ""
+    },
+    {
       "name": "building-blocks.html: current section link",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "building-blocks.html: related-page relationship",
       "ok": true,
       "detail": ""
     },
@@ -225,7 +285,7 @@
       "detail": ""
     },
     {
-      "name": "community.html: nav data and order",
+      "name": "community.html: navigation link DOM order",
       "ok": true,
       "detail": ""
     },
@@ -255,12 +315,27 @@
       "detail": ""
     },
     {
+      "name": "community.html: navigation context kind",
+      "ok": true,
+      "detail": ""
+    },
+    {
       "name": "community.html: exactly one appropriate current-page link",
       "ok": true,
       "detail": ""
     },
     {
+      "name": "community.html: current-page links point at this exact page",
+      "ok": true,
+      "detail": ""
+    },
+    {
       "name": "community.html: current section link",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "community.html: related-page relationship",
       "ok": true,
       "detail": ""
     },
@@ -280,7 +355,7 @@
       "detail": ""
     },
     {
-      "name": "compare.html: nav data and order",
+      "name": "compare.html: navigation link DOM order",
       "ok": true,
       "detail": ""
     },
@@ -310,12 +385,27 @@
       "detail": ""
     },
     {
+      "name": "compare.html: navigation context kind",
+      "ok": true,
+      "detail": ""
+    },
+    {
       "name": "compare.html: exactly one appropriate current-page link",
       "ok": true,
       "detail": ""
     },
     {
+      "name": "compare.html: current-page links point at this exact page",
+      "ok": true,
+      "detail": ""
+    },
+    {
       "name": "compare.html: current section link",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "compare.html: related-page relationship",
       "ok": true,
       "detail": ""
     },
@@ -335,7 +425,7 @@
       "detail": ""
     },
     {
-      "name": "gaps.html: nav data and order",
+      "name": "gaps.html: navigation link DOM order",
       "ok": true,
       "detail": ""
     },
@@ -365,12 +455,27 @@
       "detail": ""
     },
     {
+      "name": "gaps.html: navigation context kind",
+      "ok": true,
+      "detail": ""
+    },
+    {
       "name": "gaps.html: exactly one appropriate current-page link",
       "ok": true,
       "detail": ""
     },
     {
+      "name": "gaps.html: current-page links point at this exact page",
+      "ok": true,
+      "detail": ""
+    },
+    {
       "name": "gaps.html: current section link",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "gaps.html: related-page relationship",
       "ok": true,
       "detail": ""
     },
@@ -390,7 +495,7 @@
       "detail": ""
     },
     {
-      "name": "glossary.html: nav data and order",
+      "name": "glossary.html: navigation link DOM order",
       "ok": true,
       "detail": ""
     },
@@ -420,12 +525,27 @@
       "detail": ""
     },
     {
+      "name": "glossary.html: navigation context kind",
+      "ok": true,
+      "detail": ""
+    },
+    {
       "name": "glossary.html: exactly one appropriate current-page link",
       "ok": true,
       "detail": ""
     },
     {
+      "name": "glossary.html: current-page links point at this exact page",
+      "ok": true,
+      "detail": ""
+    },
+    {
       "name": "glossary.html: current section link",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "glossary.html: related-page relationship",
       "ok": true,
       "detail": ""
     },
@@ -445,7 +565,7 @@
       "detail": ""
     },
     {
-      "name": "index.html: nav data and order",
+      "name": "index.html: navigation link DOM order",
       "ok": true,
       "detail": ""
     },
@@ -475,12 +595,27 @@
       "detail": ""
     },
     {
+      "name": "index.html: navigation context kind",
+      "ok": true,
+      "detail": ""
+    },
+    {
       "name": "index.html: exactly one appropriate current-page link",
       "ok": true,
       "detail": ""
     },
     {
+      "name": "index.html: current-page links point at this exact page",
+      "ok": true,
+      "detail": ""
+    },
+    {
       "name": "index.html: current section link",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "index.html: related-page relationship",
       "ok": true,
       "detail": ""
     },
@@ -500,7 +635,7 @@
       "detail": ""
     },
     {
-      "name": "journeys.html: nav data and order",
+      "name": "journeys.html: navigation link DOM order",
       "ok": true,
       "detail": ""
     },
@@ -530,12 +665,27 @@
       "detail": ""
     },
     {
+      "name": "journeys.html: navigation context kind",
+      "ok": true,
+      "detail": ""
+    },
+    {
       "name": "journeys.html: exactly one appropriate current-page link",
       "ok": true,
       "detail": ""
     },
     {
+      "name": "journeys.html: current-page links point at this exact page",
+      "ok": true,
+      "detail": ""
+    },
+    {
       "name": "journeys.html: current section link",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "journeys.html: related-page relationship",
       "ok": true,
       "detail": ""
     },
@@ -555,7 +705,7 @@
       "detail": ""
     },
     {
-      "name": "journeys/access-history-correction.html: nav data and order",
+      "name": "journeys/access-history-correction.html: navigation link DOM order",
       "ok": true,
       "detail": ""
     },
@@ -585,12 +735,27 @@
       "detail": ""
     },
     {
+      "name": "journeys/access-history-correction.html: navigation context kind",
+      "ok": true,
+      "detail": ""
+    },
+    {
       "name": "journeys/access-history-correction.html: exactly one appropriate current-page link",
       "ok": true,
       "detail": ""
     },
     {
+      "name": "journeys/access-history-correction.html: current-page links point at this exact page",
+      "ok": true,
+      "detail": ""
+    },
+    {
       "name": "journeys/access-history-correction.html: current section link",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "journeys/access-history-correction.html: related-page relationship",
       "ok": true,
       "detail": ""
     },
@@ -610,7 +775,7 @@
       "detail": ""
     },
     {
-      "name": "journeys/clinic-connectivity.html: nav data and order",
+      "name": "journeys/clinic-connectivity.html: navigation link DOM order",
       "ok": true,
       "detail": ""
     },
@@ -640,12 +805,27 @@
       "detail": ""
     },
     {
+      "name": "journeys/clinic-connectivity.html: navigation context kind",
+      "ok": true,
+      "detail": ""
+    },
+    {
       "name": "journeys/clinic-connectivity.html: exactly one appropriate current-page link",
       "ok": true,
       "detail": ""
     },
     {
+      "name": "journeys/clinic-connectivity.html: current-page links point at this exact page",
+      "ok": true,
+      "detail": ""
+    },
+    {
       "name": "journeys/clinic-connectivity.html: current section link",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "journeys/clinic-connectivity.html: related-page relationship",
       "ok": true,
       "detail": ""
     },
@@ -665,7 +845,7 @@
       "detail": ""
     },
     {
-      "name": "journeys/clinical-meaning.html: nav data and order",
+      "name": "journeys/clinical-meaning.html: navigation link DOM order",
       "ok": true,
       "detail": ""
     },
@@ -695,12 +875,27 @@
       "detail": ""
     },
     {
+      "name": "journeys/clinical-meaning.html: navigation context kind",
+      "ok": true,
+      "detail": ""
+    },
+    {
       "name": "journeys/clinical-meaning.html: exactly one appropriate current-page link",
       "ok": true,
       "detail": ""
     },
     {
+      "name": "journeys/clinical-meaning.html: current-page links point at this exact page",
+      "ok": true,
+      "detail": ""
+    },
+    {
       "name": "journeys/clinical-meaning.html: current section link",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "journeys/clinical-meaning.html: related-page relationship",
       "ok": true,
       "detail": ""
     },
@@ -720,7 +915,7 @@
       "detail": ""
     },
     {
-      "name": "journeys/community-clinic.html: nav data and order",
+      "name": "journeys/community-clinic.html: navigation link DOM order",
       "ok": true,
       "detail": ""
     },
@@ -750,12 +945,27 @@
       "detail": ""
     },
     {
+      "name": "journeys/community-clinic.html: navigation context kind",
+      "ok": true,
+      "detail": ""
+    },
+    {
       "name": "journeys/community-clinic.html: exactly one appropriate current-page link",
       "ok": true,
       "detail": ""
     },
     {
+      "name": "journeys/community-clinic.html: current-page links point at this exact page",
+      "ok": true,
+      "detail": ""
+    },
+    {
       "name": "journeys/community-clinic.html: current section link",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "journeys/community-clinic.html: related-page relationship",
       "ok": true,
       "detail": ""
     },
@@ -775,7 +985,7 @@
       "detail": ""
     },
     {
-      "name": "journeys/connection-drops.html: nav data and order",
+      "name": "journeys/connection-drops.html: navigation link DOM order",
       "ok": true,
       "detail": ""
     },
@@ -805,12 +1015,27 @@
       "detail": ""
     },
     {
+      "name": "journeys/connection-drops.html: navigation context kind",
+      "ok": true,
+      "detail": ""
+    },
+    {
       "name": "journeys/connection-drops.html: exactly one appropriate current-page link",
       "ok": true,
       "detail": ""
     },
     {
+      "name": "journeys/connection-drops.html: current-page links point at this exact page",
+      "ok": true,
+      "detail": ""
+    },
+    {
       "name": "journeys/connection-drops.html: current section link",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "journeys/connection-drops.html: related-page relationship",
       "ok": true,
       "detail": ""
     },
@@ -830,7 +1055,7 @@
       "detail": ""
     },
     {
-      "name": "journeys/existing-system-exchange.html: nav data and order",
+      "name": "journeys/existing-system-exchange.html: navigation link DOM order",
       "ok": true,
       "detail": ""
     },
@@ -860,12 +1085,27 @@
       "detail": ""
     },
     {
+      "name": "journeys/existing-system-exchange.html: navigation context kind",
+      "ok": true,
+      "detail": ""
+    },
+    {
       "name": "journeys/existing-system-exchange.html: exactly one appropriate current-page link",
       "ok": true,
       "detail": ""
     },
     {
+      "name": "journeys/existing-system-exchange.html: current-page links point at this exact page",
+      "ok": true,
+      "detail": ""
+    },
+    {
       "name": "journeys/existing-system-exchange.html: current section link",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "journeys/existing-system-exchange.html: related-page relationship",
       "ok": true,
       "detail": ""
     },
@@ -885,7 +1125,7 @@
       "detail": ""
     },
     {
-      "name": "journeys/history-at-checkin.html: nav data and order",
+      "name": "journeys/history-at-checkin.html: navigation link DOM order",
       "ok": true,
       "detail": ""
     },
@@ -915,12 +1155,27 @@
       "detail": ""
     },
     {
+      "name": "journeys/history-at-checkin.html: navigation context kind",
+      "ok": true,
+      "detail": ""
+    },
+    {
       "name": "journeys/history-at-checkin.html: exactly one appropriate current-page link",
       "ok": true,
       "detail": ""
     },
     {
+      "name": "journeys/history-at-checkin.html: current-page links point at this exact page",
+      "ok": true,
+      "detail": ""
+    },
+    {
       "name": "journeys/history-at-checkin.html: current section link",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "journeys/history-at-checkin.html: related-page relationship",
       "ok": true,
       "detail": ""
     },
@@ -940,7 +1195,7 @@
       "detail": ""
     },
     {
-      "name": "journeys/laboratory-result.html: nav data and order",
+      "name": "journeys/laboratory-result.html: navigation link DOM order",
       "ok": true,
       "detail": ""
     },
@@ -970,12 +1225,27 @@
       "detail": ""
     },
     {
+      "name": "journeys/laboratory-result.html: navigation context kind",
+      "ok": true,
+      "detail": ""
+    },
+    {
       "name": "journeys/laboratory-result.html: exactly one appropriate current-page link",
       "ok": true,
       "detail": ""
     },
     {
+      "name": "journeys/laboratory-result.html: current-page links point at this exact page",
+      "ok": true,
+      "detail": ""
+    },
+    {
       "name": "journeys/laboratory-result.html: current section link",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "journeys/laboratory-result.html: related-page relationship",
       "ok": true,
       "detail": ""
     },
@@ -995,7 +1265,7 @@
       "detail": ""
     },
     {
-      "name": "journeys/multiple-conditions.html: nav data and order",
+      "name": "journeys/multiple-conditions.html: navigation link DOM order",
       "ok": true,
       "detail": ""
     },
@@ -1025,12 +1295,27 @@
       "detail": ""
     },
     {
+      "name": "journeys/multiple-conditions.html: navigation context kind",
+      "ok": true,
+      "detail": ""
+    },
+    {
       "name": "journeys/multiple-conditions.html: exactly one appropriate current-page link",
       "ok": true,
       "detail": ""
     },
     {
+      "name": "journeys/multiple-conditions.html: current-page links point at this exact page",
+      "ok": true,
+      "detail": ""
+    },
+    {
       "name": "journeys/multiple-conditions.html: current section link",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "journeys/multiple-conditions.html: related-page relationship",
       "ok": true,
       "detail": ""
     },
@@ -1050,7 +1335,7 @@
       "detail": ""
     },
     {
-      "name": "journeys/personal-record-access.html: nav data and order",
+      "name": "journeys/personal-record-access.html: navigation link DOM order",
       "ok": true,
       "detail": ""
     },
@@ -1080,12 +1365,27 @@
       "detail": ""
     },
     {
+      "name": "journeys/personal-record-access.html: navigation context kind",
+      "ok": true,
+      "detail": ""
+    },
+    {
       "name": "journeys/personal-record-access.html: exactly one appropriate current-page link",
       "ok": true,
       "detail": ""
     },
     {
+      "name": "journeys/personal-record-access.html: current-page links point at this exact page",
+      "ok": true,
+      "detail": ""
+    },
+    {
       "name": "journeys/personal-record-access.html: current section link",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "journeys/personal-record-access.html: related-page relationship",
       "ok": true,
       "detail": ""
     },
@@ -1105,7 +1405,7 @@
       "detail": ""
     },
     {
-      "name": "journeys/public-health-reporting.html: nav data and order",
+      "name": "journeys/public-health-reporting.html: navigation link DOM order",
       "ok": true,
       "detail": ""
     },
@@ -1135,12 +1435,27 @@
       "detail": ""
     },
     {
+      "name": "journeys/public-health-reporting.html: navigation context kind",
+      "ok": true,
+      "detail": ""
+    },
+    {
       "name": "journeys/public-health-reporting.html: exactly one appropriate current-page link",
       "ok": true,
       "detail": ""
     },
     {
+      "name": "journeys/public-health-reporting.html: current-page links point at this exact page",
+      "ok": true,
+      "detail": ""
+    },
+    {
       "name": "journeys/public-health-reporting.html: current section link",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "journeys/public-health-reporting.html: related-page relationship",
       "ok": true,
       "detail": ""
     },
@@ -1160,7 +1475,7 @@
       "detail": ""
     },
     {
-      "name": "journeys/receiving-test-result.html: nav data and order",
+      "name": "journeys/receiving-test-result.html: navigation link DOM order",
       "ok": true,
       "detail": ""
     },
@@ -1190,12 +1505,27 @@
       "detail": ""
     },
     {
+      "name": "journeys/receiving-test-result.html: navigation context kind",
+      "ok": true,
+      "detail": ""
+    },
+    {
       "name": "journeys/receiving-test-result.html: exactly one appropriate current-page link",
       "ok": true,
       "detail": ""
     },
     {
+      "name": "journeys/receiving-test-result.html: current-page links point at this exact page",
+      "ok": true,
+      "detail": ""
+    },
+    {
       "name": "journeys/receiving-test-result.html: current section link",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "journeys/receiving-test-result.html: related-page relationship",
       "ok": true,
       "detail": ""
     },
@@ -1215,7 +1545,7 @@
       "detail": ""
     },
     {
-      "name": "journeys/referral-transfer.html: nav data and order",
+      "name": "journeys/referral-transfer.html: navigation link DOM order",
       "ok": true,
       "detail": ""
     },
@@ -1245,12 +1575,27 @@
       "detail": ""
     },
     {
+      "name": "journeys/referral-transfer.html: navigation context kind",
+      "ok": true,
+      "detail": ""
+    },
+    {
       "name": "journeys/referral-transfer.html: exactly one appropriate current-page link",
       "ok": true,
       "detail": ""
     },
     {
+      "name": "journeys/referral-transfer.html: current-page links point at this exact page",
+      "ok": true,
+      "detail": ""
+    },
+    {
       "name": "journeys/referral-transfer.html: current section link",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "journeys/referral-transfer.html: related-page relationship",
       "ok": true,
       "detail": ""
     },
@@ -1270,7 +1615,7 @@
       "detail": ""
     },
     {
-      "name": "journeys/waiting-for-referral.html: nav data and order",
+      "name": "journeys/waiting-for-referral.html: navigation link DOM order",
       "ok": true,
       "detail": ""
     },
@@ -1300,12 +1645,27 @@
       "detail": ""
     },
     {
+      "name": "journeys/waiting-for-referral.html: navigation context kind",
+      "ok": true,
+      "detail": ""
+    },
+    {
       "name": "journeys/waiting-for-referral.html: exactly one appropriate current-page link",
       "ok": true,
       "detail": ""
     },
     {
+      "name": "journeys/waiting-for-referral.html: current-page links point at this exact page",
+      "ok": true,
+      "detail": ""
+    },
+    {
       "name": "journeys/waiting-for-referral.html: current section link",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "journeys/waiting-for-referral.html: related-page relationship",
       "ok": true,
       "detail": ""
     },
@@ -1325,7 +1685,7 @@
       "detail": ""
     },
     {
-      "name": "organizations.html: nav data and order",
+      "name": "organizations.html: navigation link DOM order",
       "ok": true,
       "detail": ""
     },
@@ -1355,12 +1715,27 @@
       "detail": ""
     },
     {
+      "name": "organizations.html: navigation context kind",
+      "ok": true,
+      "detail": ""
+    },
+    {
       "name": "organizations.html: exactly one appropriate current-page link",
       "ok": true,
       "detail": ""
     },
     {
+      "name": "organizations.html: current-page links point at this exact page",
+      "ok": true,
+      "detail": ""
+    },
+    {
       "name": "organizations.html: current section link",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "organizations.html: related-page relationship",
       "ok": true,
       "detail": ""
     },
@@ -1380,7 +1755,7 @@
       "detail": ""
     },
     {
-      "name": "requirements.html: nav data and order",
+      "name": "requirements.html: navigation link DOM order",
       "ok": true,
       "detail": ""
     },
@@ -1410,12 +1785,27 @@
       "detail": ""
     },
     {
+      "name": "requirements.html: navigation context kind",
+      "ok": true,
+      "detail": ""
+    },
+    {
       "name": "requirements.html: exactly one appropriate current-page link",
       "ok": true,
       "detail": ""
     },
     {
+      "name": "requirements.html: current-page links point at this exact page",
+      "ok": true,
+      "detail": ""
+    },
+    {
       "name": "requirements.html: current section link",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "requirements.html: related-page relationship",
       "ok": true,
       "detail": ""
     },
@@ -1435,7 +1825,7 @@
       "detail": ""
     },
     {
-      "name": "research.html: nav data and order",
+      "name": "research.html: navigation link DOM order",
       "ok": true,
       "detail": ""
     },
@@ -1465,12 +1855,27 @@
       "detail": ""
     },
     {
+      "name": "research.html: navigation context kind",
+      "ok": true,
+      "detail": ""
+    },
+    {
       "name": "research.html: exactly one appropriate current-page link",
       "ok": true,
       "detail": ""
     },
     {
+      "name": "research.html: current-page links point at this exact page",
+      "ok": true,
+      "detail": ""
+    },
+    {
       "name": "research.html: current section link",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "research.html: related-page relationship",
       "ok": true,
       "detail": ""
     },
@@ -1490,7 +1895,7 @@
       "detail": ""
     },
     {
-      "name": "sandbox.html: nav data and order",
+      "name": "sandbox.html: navigation link DOM order",
       "ok": true,
       "detail": ""
     },
@@ -1520,12 +1925,27 @@
       "detail": ""
     },
     {
+      "name": "sandbox.html: navigation context kind",
+      "ok": true,
+      "detail": ""
+    },
+    {
       "name": "sandbox.html: exactly one appropriate current-page link",
       "ok": true,
       "detail": ""
     },
     {
+      "name": "sandbox.html: current-page links point at this exact page",
+      "ok": true,
+      "detail": ""
+    },
+    {
       "name": "sandbox.html: current section link",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "sandbox.html: related-page relationship",
       "ok": true,
       "detail": ""
     },
@@ -1545,7 +1965,7 @@
       "detail": ""
     },
     {
-      "name": "search.html: nav data and order",
+      "name": "search.html: navigation link DOM order",
       "ok": true,
       "detail": ""
     },
@@ -1575,12 +1995,27 @@
       "detail": ""
     },
     {
+      "name": "search.html: navigation context kind",
+      "ok": true,
+      "detail": ""
+    },
+    {
       "name": "search.html: exactly one appropriate current-page link",
       "ok": true,
       "detail": ""
     },
     {
+      "name": "search.html: current-page links point at this exact page",
+      "ok": true,
+      "detail": ""
+    },
+    {
       "name": "search.html: current section link",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "search.html: related-page relationship",
       "ok": true,
       "detail": ""
     },
@@ -1600,7 +2035,7 @@
       "detail": ""
     },
     {
-      "name": "software.html: nav data and order",
+      "name": "software.html: navigation link DOM order",
       "ok": true,
       "detail": ""
     },
@@ -1630,12 +2065,27 @@
       "detail": ""
     },
     {
+      "name": "software.html: navigation context kind",
+      "ok": true,
+      "detail": ""
+    },
+    {
       "name": "software.html: exactly one appropriate current-page link",
       "ok": true,
       "detail": ""
     },
     {
+      "name": "software.html: current-page links point at this exact page",
+      "ok": true,
+      "detail": ""
+    },
+    {
       "name": "software.html: current section link",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "software.html: related-page relationship",
       "ok": true,
       "detail": ""
     },
@@ -1655,7 +2105,7 @@
       "detail": ""
     },
     {
-      "name": "who-dpi-h.html: nav data and order",
+      "name": "who-dpi-h.html: navigation link DOM order",
       "ok": true,
       "detail": ""
     },
@@ -1685,12 +2135,27 @@
       "detail": ""
     },
     {
+      "name": "who-dpi-h.html: navigation context kind",
+      "ok": true,
+      "detail": ""
+    },
+    {
       "name": "who-dpi-h.html: exactly one appropriate current-page link",
       "ok": true,
       "detail": ""
     },
     {
+      "name": "who-dpi-h.html: current-page links point at this exact page",
+      "ok": true,
+      "detail": ""
+    },
+    {
       "name": "who-dpi-h.html: current section link",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "who-dpi-h.html: related-page relationship",
       "ok": true,
       "detail": ""
     },
@@ -1710,77 +2175,227 @@
       "detail": ""
     },
     {
-      "name": "destination resolves: Vision",
+      "name": "actual destination: What is OCC?",
       "ok": true,
       "detail": ""
     },
     {
-      "name": "destination resolves: Patient journeys",
+      "name": "actual destination: What is OCC? has its exact current-page link",
       "ok": true,
       "detail": ""
     },
     {
-      "name": "destination resolves: Glossary",
+      "name": "actual destination: What is OCC? has no console or request errors",
       "ok": true,
       "detail": ""
     },
     {
-      "name": "destination resolves: Community",
+      "name": "actual destination: Patient journeys",
       "ok": true,
       "detail": ""
     },
     {
-      "name": "destination resolves: Get started",
+      "name": "actual destination: Patient journeys has its exact current-page link",
       "ok": true,
       "detail": ""
     },
     {
-      "name": "destination resolves: Architecture overview",
+      "name": "actual destination: Patient journeys has no console or request errors",
       "ok": true,
       "detail": ""
     },
     {
-      "name": "destination resolves: Building blocks",
+      "name": "actual destination: Glossary",
       "ok": true,
       "detail": ""
     },
     {
-      "name": "destination resolves: WHO DPI-H alignment",
+      "name": "actual destination: Glossary has its exact current-page link",
       "ok": true,
       "detail": ""
     },
     {
-      "name": "destination resolves: Software catalogue",
+      "name": "actual destination: Glossary has no console or request errors",
       "ok": true,
       "detail": ""
     },
     {
-      "name": "destination resolves: Organizations",
+      "name": "actual destination: Community",
       "ok": true,
       "detail": ""
     },
     {
-      "name": "destination resolves: Sandbox",
+      "name": "actual destination: Community has its exact current-page link",
       "ok": true,
       "detail": ""
     },
     {
-      "name": "destination resolves: Research",
+      "name": "actual destination: Community has no console or request errors",
       "ok": true,
       "detail": ""
     },
     {
-      "name": "destination resolves: Assurance",
+      "name": "actual destination: Get started",
       "ok": true,
       "detail": ""
     },
     {
-      "name": "destination resolves: Gaps and opportunities",
+      "name": "actual destination: Get started has its exact current-page link",
       "ok": true,
       "detail": ""
     },
     {
-      "name": "destination resolves: Search",
+      "name": "actual destination: Get started has no console or request errors",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "actual destination: Architecture overview",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "actual destination: Architecture overview has its exact current-page link",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "actual destination: Architecture overview has no console or request errors",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "actual destination: Building blocks",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "actual destination: Building blocks has its exact current-page link",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "actual destination: Building blocks has no console or request errors",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "actual destination: WHO health infrastructure alignment",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "actual destination: WHO health infrastructure alignment has its exact current-page link",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "actual destination: WHO health infrastructure alignment has no console or request errors",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "actual destination: Software catalogue",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "actual destination: Software catalogue has its exact current-page link",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "actual destination: Software catalogue has no console or request errors",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "actual destination: Software organizations",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "actual destination: Software organizations has its exact current-page link",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "actual destination: Software organizations has no console or request errors",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "actual destination: Explore scenarios",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "actual destination: Explore scenarios has its exact current-page link",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "actual destination: Explore scenarios has no console or request errors",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "actual destination: Research questions and evidence",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "actual destination: Research questions and evidence has its exact current-page link",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "actual destination: Research questions and evidence has no console or request errors",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "actual destination: Assurance and evidence",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "actual destination: Assurance and evidence has its exact current-page link",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "actual destination: Assurance and evidence has no console or request errors",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "actual destination: Gaps and opportunities",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "actual destination: Gaps and opportunities has its exact current-page link",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "actual destination: Gaps and opportunities has no console or request errors",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "actual destination: Search",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "actual destination: Search has its exact current-page link",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "actual destination: Search has no console or request errors",
       "ok": true,
       "detail": ""
     },
@@ -1795,57 +2410,202 @@
       "detail": ""
     },
     {
-      "name": "Enter opens a desktop disclosure",
+      "name": "desktop actual Tab order matches DOM and visual reading order",
       "ok": true,
       "detail": ""
     },
     {
-      "name": "expanded disclosure exposes its four links",
+      "name": "desktop Shift+Tab follows the same visible order in reverse",
       "ok": true,
       "detail": ""
     },
     {
-      "name": "Space closes the focused desktop disclosure",
+      "name": "Understand OCC: reached by actual Tab as a visible closed native button",
       "ok": true,
       "detail": ""
     },
     {
-      "name": "only one desktop group is expanded at a time",
+      "name": "Understand OCC: Tab did not open the disclosure",
       "ok": true,
       "detail": ""
     },
     {
-      "name": "Escape closes disclosure and returns focus to its button",
+      "name": "Understand OCC: Enter opens its disclosure and exposes every child",
       "ok": true,
       "detail": ""
     },
     {
-      "name": "Tab order enters the expanded group",
+      "name": "Understand OCC: Enter leaves focus visible on the controller",
       "ok": true,
       "detail": ""
     },
     {
-      "name": "Tab continues to the next submenu link",
+      "name": "Understand OCC: Space closes the focus-visible disclosure",
       "ok": true,
       "detail": ""
     },
     {
-      "name": "Shift+Tab returns to the previous submenu link",
+      "name": "Understand OCC: Tab enters the first child of the open disclosure",
       "ok": true,
       "detail": ""
     },
     {
-      "name": "Tab leaves the disclosure for the next top-level link",
+      "name": "Understand OCC: Shift+Tab returns to its controller without leaving focus hidden",
       "ok": true,
       "detail": ""
     },
     {
-      "name": "moving focus outside closes open disclosures safely",
+      "name": "Understand OCC: Escape closes the nested list and keeps focus on its visible button",
       "ok": true,
       "detail": ""
     },
     {
-      "name": "clicking outside closes disclosures without leaving hidden focus",
+      "name": "Architecture: reached by actual Tab as a visible closed native button",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "Architecture: Tab did not open the disclosure",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "Architecture: Enter opens its disclosure and exposes every child",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "Architecture: Enter leaves focus visible on the controller",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "Architecture: Space closes the focus-visible disclosure",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "Architecture: Tab enters the first child of the open disclosure",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "Architecture: Shift+Tab returns to its controller without leaving focus hidden",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "Architecture: Escape closes the nested list and keeps focus on its visible button",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "Software & tools: reached by actual Tab as a visible closed native button",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "Software & tools: Tab did not open the disclosure",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "Software & tools: Enter opens its disclosure and exposes every child",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "Software & tools: Enter leaves focus visible on the controller",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "Software & tools: Space closes the focus-visible disclosure",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "Software & tools: Tab enters the first child of the open disclosure",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "Software & tools: Shift+Tab returns to its controller without leaving focus hidden",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "Software & tools: Escape closes the nested list and keeps focus on its visible button",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "Research & evidence: reached by actual Tab as a visible closed native button",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "Research & evidence: Tab did not open the disclosure",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "Research & evidence: Enter opens its disclosure and exposes every child",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "Research & evidence: Enter leaves focus visible on the controller",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "Research & evidence: Space closes the focus-visible disclosure",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "Research & evidence: Tab enters the first child of the open disclosure",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "Research & evidence: Shift+Tab returns to its controller without leaving focus hidden",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "Research & evidence: Escape closes the nested list and keeps focus on its visible button",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "opening another desktop disclosure closes the first",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "moving keyboard focus beyond the nav closes the desktop disclosure",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "Search is the previous logical Tab stop before the first desktop disclosure",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "Escape with focus on Search closes the group without moving focus from Search",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "clicking a focusable control outside closes the group and keeps focus at the destination",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "clicking a non-focusable area closes the group without leaving focus hidden",
       "ok": true,
       "detail": ""
     },
@@ -1855,72 +2615,207 @@
       "detail": ""
     },
     {
-      "name": "mobile closed: Menu and Search visible without opening; choices hidden",
+      "name": "mobile closed: Menu and Search share the control row without opening",
       "ok": true,
       "detail": ""
     },
     {
-      "name": "mobile open: all five primary choices shown, Search still visible, theme controls usable",
+      "name": "mobile closed: Search precedes the hidden list in the DOM",
       "ok": true,
       "detail": ""
     },
     {
-      "name": "mobile open: current section is marked without page-current on the button",
+      "name": "mobile closed: actual Tab order matches DOM and visual reading order",
       "ok": true,
       "detail": ""
     },
     {
-      "name": "mobile open: Get started is in Tab order without expanding a group",
+      "name": "mobile Menu: Enter opens and labels the state correctly",
       "ok": true,
       "detail": ""
     },
     {
-      "name": "theme controls remain usable while mobile menu is open",
+      "name": "mobile Menu open: Search stays in the same control row above the list",
       "ok": true,
       "detail": ""
     },
     {
-      "name": "system theme control restores automatic theme while menu stays open",
+      "name": "mobile Menu open: DOM and visual reading order agree",
       "ok": true,
       "detail": ""
     },
     {
-      "name": "mobile group disclosure opens inside the menu",
+      "name": "mobile Menu open: actual Tab order from Menu matches the visible DOM order",
       "ok": true,
       "detail": ""
     },
     {
-      "name": "mobile group list is in normal flow, not an overlay",
+      "name": "leaving the header by Tab closes the open mobile menu and leaves focus visible",
       "ok": true,
       "detail": ""
     },
     {
-      "name": "Escape closes the mobile group first and restores its button",
+      "name": "mobile Menu: Space opens the disclosure",
       "ok": true,
       "detail": ""
     },
     {
-      "name": "second Escape closes the mobile menu and restores focus to Menu",
+      "name": "mobile Menu: Space closes it and focus remains visible on Menu",
       "ok": true,
       "detail": ""
     },
     {
-      "name": "closing the mobile menu from an in-menu link returns focus to Menu",
+      "name": "mobile Menu: actual Tab next moves to Search, not into the hidden list",
       "ok": true,
       "detail": ""
     },
     {
-      "name": "Escape from a theme control closes the open group and restores its button",
+      "name": "mobile Menu: Tab continues from Search to the first disclosure button",
       "ok": true,
       "detail": ""
     },
     {
-      "name": "widening while focused inside mobile navigation keeps focus visible",
+      "name": "mobile Menu: Get started is reachable by Tab without expanding a group",
       "ok": true,
       "detail": ""
     },
     {
-      "name": "narrowing while focused inside a desktop disclosure moves focus to Menu safely",
+      "name": "mobile Menu: Shift+Tab returns from Get started to the first disclosure button",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "Understand OCC: mobile Tab reaches a visible closed button",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "Understand OCC: mobile Enter opens the disclosure in flow with every child visible",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "Understand OCC: mobile Search stays in the same control row above the open group",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "Understand OCC: mobile Tab enters the first visible child in flow",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "Understand OCC: mobile Escape closes the group but keeps the menu and its button focus visible",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "Architecture: mobile Tab reaches a visible closed button",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "Architecture: mobile Enter opens the disclosure in flow with every child visible",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "Architecture: mobile Search stays in the same control row above the open group",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "Architecture: mobile Tab enters the first visible child in flow",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "Architecture: mobile Escape closes the group but keeps the menu and its button focus visible",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "Software & tools: mobile Tab reaches a visible closed button",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "Software & tools: mobile Enter opens the disclosure in flow with every child visible",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "Software & tools: mobile Search stays in the same control row above the open group",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "Software & tools: mobile Tab enters the first visible child in flow",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "Software & tools: mobile Escape closes the group but keeps the menu and its button focus visible",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "Research & evidence: mobile Tab reaches a visible closed button",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "Research & evidence: mobile Enter opens the disclosure in flow with every child visible",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "Research & evidence: mobile Search stays in the same control row above the open group",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "Research & evidence: mobile Tab enters the first visible child in flow",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "Research & evidence: mobile Escape closes the group but keeps the menu and its button focus visible",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "Escape from a theme control closes its open group without moving focus from the theme control",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "Escape from the theme control when no group is open closes the menu and moves to the visible Menu button",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "Search can focus while a mobile group remains open",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "Escape with focus on Search closes the open group without moving focus from Search",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "Escape closes an open menu without moving focus from the still-visible Search",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "clicking a focusable control outside closes the mobile menu and keeps focus at the destination",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "clicking a non-focusable area closes mobile navigation without leaving focus hidden",
       "ok": true,
       "detail": ""
     },
@@ -1930,27 +2825,592 @@
       "detail": ""
     },
     {
-      "name": "320 px closed navigation has no horizontal overflow",
+      "name": "breakpoint 1198: mobile closed state",
       "ok": true,
       "detail": ""
     },
     {
-      "name": "320 px menu and group open without overflow",
+      "name": "breakpoint 1198: visual and DOM order agree",
       "ok": true,
       "detail": ""
     },
     {
-      "name": "JavaScript disabled: all 15 destinations remain visible links",
+      "name": "breakpoint 1198: open mobile Menu remains in bounds with Search above the list",
       "ok": true,
       "detail": ""
     },
     {
-      "name": "JavaScript disabled: JS-only controls do not mislead and all submenus are available",
+      "name": "breakpoint 1198: expanded mobile group remains in bounds",
       "ok": true,
       "detail": ""
     },
     {
-      "name": "navigation script failure: all destinations remain reachable",
+      "name": "breakpoint 1199: mobile closed state",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "breakpoint 1199: visual and DOM order agree",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "breakpoint 1199: open mobile Menu remains in bounds with Search above the list",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "breakpoint 1199: expanded mobile group remains in bounds",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "breakpoint 1200: desktop closed state",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "breakpoint 1200: visual and DOM order agree",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "breakpoint 1200: desktop group opens without horizontal overflow",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "breakpoint 1201: desktop closed state",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "breakpoint 1201: visual and DOM order agree",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "breakpoint 1201: desktop group opens without horizontal overflow",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "breakpoint interactions have no console errors",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "widening from 1199 to 1200 moves focus off the hidden Menu button to the first visible disclosure",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "narrowing with focus on a top-level disclosure opens the menu and keeps that focus visible",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "actual Tab enters the first Architecture child at 1200 px",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "narrowing with focus in a submenu keeps the link visible in the opened menu",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "narrowing with focus on a theme control opens the menu and keeps the theme control visible",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "narrowing with focus on still-visible Search leaves focus on Search and keeps the menu closed",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "widening with focus on still-visible Search leaves focus on Search",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "widening with focus on the hidden Menu button focuses the first visible disclosure",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "widening with focus on a submenu link keeps focus on that now-visible link",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "widening with focus on a theme control keeps that visible control and its focus",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "breakpoint focus transitions have no console errors",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "320 text-spacing: closed controls stay in one row without overflow",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "320 text-spacing: Menu open keeps Search above the list without overflow",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "320 text-spacing: Understand OCC stays in flow with Search above and no overflow",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "320 text-spacing: Architecture stays in flow with Search above and no overflow",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "320 text-spacing: Software & tools stays in flow with Search above and no overflow",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "320 text-spacing: Research & evidence stays in flow with Search above and no overflow",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "320 text-spacing: closing Menu returns to the compact closed state",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "320 text-spacing: no page errors under text stress",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "320 enlarged-text: closed controls stay in one row without overflow",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "320 enlarged-text: Menu open keeps Search above the list without overflow",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "320 enlarged-text: Understand OCC stays in flow with Search above and no overflow",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "320 enlarged-text: Architecture stays in flow with Search above and no overflow",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "320 enlarged-text: Software & tools stays in flow with Search above and no overflow",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "320 enlarged-text: Research & evidence stays in flow with Search above and no overflow",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "320 enlarged-text: closing Menu returns to the compact closed state",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "320 enlarged-text: no page errors under text stress",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "320 spacing-and-enlarged-text: closed controls stay in one row without overflow",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "320 spacing-and-enlarged-text: Menu open keeps Search above the list without overflow",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "320 spacing-and-enlarged-text: Understand OCC stays in flow with Search above and no overflow",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "320 spacing-and-enlarged-text: Architecture stays in flow with Search above and no overflow",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "320 spacing-and-enlarged-text: Software & tools stays in flow with Search above and no overflow",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "320 spacing-and-enlarged-text: Research & evidence stays in flow with Search above and no overflow",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "320 spacing-and-enlarged-text: closing Menu returns to the compact closed state",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "320 spacing-and-enlarged-text: no page errors under text stress",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "390 text-spacing: closed controls stay in one row without overflow",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "390 text-spacing: Menu open keeps Search above the list without overflow",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "390 text-spacing: Understand OCC stays in flow with Search above and no overflow",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "390 text-spacing: Architecture stays in flow with Search above and no overflow",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "390 text-spacing: Software & tools stays in flow with Search above and no overflow",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "390 text-spacing: Research & evidence stays in flow with Search above and no overflow",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "390 text-spacing: closing Menu returns to the compact closed state",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "390 text-spacing: no page errors under text stress",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "390 enlarged-text: closed controls stay in one row without overflow",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "390 enlarged-text: Menu open keeps Search above the list without overflow",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "390 enlarged-text: Understand OCC stays in flow with Search above and no overflow",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "390 enlarged-text: Architecture stays in flow with Search above and no overflow",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "390 enlarged-text: Software & tools stays in flow with Search above and no overflow",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "390 enlarged-text: Research & evidence stays in flow with Search above and no overflow",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "390 enlarged-text: closing Menu returns to the compact closed state",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "390 enlarged-text: no page errors under text stress",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "390 spacing-and-enlarged-text: closed controls stay in one row without overflow",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "390 spacing-and-enlarged-text: Menu open keeps Search above the list without overflow",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "390 spacing-and-enlarged-text: Understand OCC stays in flow with Search above and no overflow",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "390 spacing-and-enlarged-text: Architecture stays in flow with Search above and no overflow",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "390 spacing-and-enlarged-text: Software & tools stays in flow with Search above and no overflow",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "390 spacing-and-enlarged-text: Research & evidence stays in flow with Search above and no overflow",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "390 spacing-and-enlarged-text: closing Menu returns to the compact closed state",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "390 spacing-and-enlarged-text: no page errors under text stress",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "768 text-spacing: closed controls stay in one row without overflow",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "768 text-spacing: Menu open keeps Search above the list without overflow",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "768 text-spacing: Understand OCC stays in flow with Search above and no overflow",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "768 text-spacing: Architecture stays in flow with Search above and no overflow",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "768 text-spacing: Software & tools stays in flow with Search above and no overflow",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "768 text-spacing: Research & evidence stays in flow with Search above and no overflow",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "768 text-spacing: closing Menu returns to the compact closed state",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "768 text-spacing: no page errors under text stress",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "768 enlarged-text: closed controls stay in one row without overflow",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "768 enlarged-text: Menu open keeps Search above the list without overflow",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "768 enlarged-text: Understand OCC stays in flow with Search above and no overflow",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "768 enlarged-text: Architecture stays in flow with Search above and no overflow",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "768 enlarged-text: Software & tools stays in flow with Search above and no overflow",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "768 enlarged-text: Research & evidence stays in flow with Search above and no overflow",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "768 enlarged-text: closing Menu returns to the compact closed state",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "768 enlarged-text: no page errors under text stress",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "768 spacing-and-enlarged-text: closed controls stay in one row without overflow",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "768 spacing-and-enlarged-text: Menu open keeps Search above the list without overflow",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "768 spacing-and-enlarged-text: Understand OCC stays in flow with Search above and no overflow",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "768 spacing-and-enlarged-text: Architecture stays in flow with Search above and no overflow",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "768 spacing-and-enlarged-text: Software & tools stays in flow with Search above and no overflow",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "768 spacing-and-enlarged-text: Research & evidence stays in flow with Search above and no overflow",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "768 spacing-and-enlarged-text: closing Menu returns to the compact closed state",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "768 spacing-and-enlarged-text: no page errors under text stress",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "320 no JavaScript: all 15 destinations remain visible links",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "320 no JavaScript: JS-only controls do not mislead and all submenus are available",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "320 script failure: all destinations remain reachable",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "390 no JavaScript: all 15 destinations remain visible links",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "390 no JavaScript: JS-only controls do not mislead and all submenus are available",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "390 script failure: all destinations remain reachable",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "768 no JavaScript: all 15 destinations remain visible links",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "768 no JavaScript: JS-only controls do not mislead and all submenus are available",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "768 script failure: all destinations remain reachable",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "1199 no JavaScript: all 15 destinations remain visible links",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "1199 no JavaScript: JS-only controls do not mislead and all submenus are available",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "1199 script failure: all destinations remain reachable",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "1200 no JavaScript: all 15 destinations remain visible links",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "1200 no JavaScript: JS-only controls do not mislead and all submenus are available",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "1200 script failure: all destinations remain reachable",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "/occ/ base path: the enhanced navigation loads its script and styles",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "/occ/ base path: all 15 links resolve beneath /occ/",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "/occ/ base path: actual navigation reaches the selected destination",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "/occ/ base path: a nested page resolves its ../ destinations inside /occ/",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "/occ/ base path: no asset, script or navigation request failures",
       "ok": true,
       "detail": ""
     },

@@ -179,6 +179,12 @@
     {
       "category": "anchor",
       "change": "added",
+      "key": "compare.html:nav-related-page-note",
+      "requires_review": false
+    },
+    {
+      "category": "anchor",
+      "change": "added",
       "key": "compare.html:primary-navigation",
       "requires_review": false
     },
@@ -779,6 +785,12 @@
     {
       "category": "anchor",
       "change": "added",
+      "key": "requirements.html:nav-related-page-note",
+      "requires_review": false
+    },
+    {
+      "category": "anchor",
+      "change": "added",
       "key": "requirements.html:primary-navigation",
       "requires_review": false
     },
@@ -933,7 +945,7 @@
       "requires_review": false
     },
     {
-      "after_sha256": "4e6ebcadecdf929b9df9f4500e60637cf4ee989dee6c2a26f3e4cd99f8d74eb2",
+      "after_sha256": "9aad2824d47d6d5a89822ea6c307af8ec895a1ef18a12576a1794df34abedb6b",
       "before_sha256": "80540041ba47237eb2e2db3f4c5b2d22282989cce19449b9f5208cf24b394ccf",
       "category": "linked-resource",
       "change": "modified",
@@ -943,10 +955,10 @@
   ],
   "generated_by": "tools/content_preservation.py",
   "kind": "content-preservation-comparison",
-  "observation_sha256": "b4320cf458f28dd70897ef4c4ece0e7b34b1426b5dece19f31b52d6c796868b2",
+  "observation_sha256": "32a05caf1cd3499eebb61bc7da7a26a3e4a5f32e607ed3737f6eb88caa98d454",
   "requires_review": [
     {
-      "after_sha256": "4e6ebcadecdf929b9df9f4500e60637cf4ee989dee6c2a26f3e4cd99f8d74eb2",
+      "after_sha256": "9aad2824d47d6d5a89822ea6c307af8ec895a1ef18a12576a1794df34abedb6b",
       "before_sha256": "80540041ba47237eb2e2db3f4c5b2d22282989cce19449b9f5208cf24b394ccf",
       "category": "linked-resource",
       "change": "modified",
@@ -956,10 +968,10 @@
   ],
   "schema_version": "2.0",
   "summary": {
-    "added": 155,
+    "added": 157,
     "by_category": {
       "anchor": {
-        "added": 155
+        "added": 157
       },
       "linked-resource": {
         "modified": 1

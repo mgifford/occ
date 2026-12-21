@@ -21,6 +21,10 @@ Search position, visible top-level choices, visible and total destination
 links, navigation rows, horizontal overflow, and closed/expanded navigation
 state. It opens the first desktop group, or the mobile Menu and first group, for
 the expanded measurement. It does not count a display-hidden link as visible.
+The refinement also records whether Search is visible, above the open list, and
+on the same vertical centre as the Menu button. The navigation suite covers all
+three narrow widths under WCAG text spacing, 200% root text size and both
+combined, plus the 1198/1199/1200/1201 breakpoint edges.
 
 All values below are pixels unless stated. `fully within` means the complete
 primary button, including its bottom edge, fits in the initial viewport.
@@ -46,14 +50,18 @@ destinations remain.
 
 | Viewport | Visible primary choices before → after | Visible destination links before → after | Total destinations | Search visible before → after |
 | --- | ---: | ---: | ---: | --- |
-| 1366×768 | 15 → **5** | 15 → **2** (Get started, Search; closed groups) | 15 → 15 | yes → **yes** |
+| 1366×768 | 15 → **5** | 15 → **2** (Search, Get started; closed groups) | 15 → 15 | yes → **yes** |
 | 1363×936 | 15 → **5** | 15 → **2** | 15 → 15 | yes → **yes** |
 | 768×1024 | 15 → **0** (Menu closed) | 15 → **1** (Search) | 15 → 15 | yes → **yes** |
 | 390×844 | 15 → **0** (Menu closed) | 15 → **1** (Search) | 15 → 15 | yes → **yes** |
 | 320×800 | 15 → **0** (Menu closed) | 15 → **1** (Search) | 15 → 15 | yes → **yes** |
 
 After opening mobile Menu without expanding a group, five primary choices are
-visible and the visible destination-link count is two (Get started and Search).
+visible and the visible destination-link count is two (Search and Get started,
+in DOM/visual order). Search is in a `.nav-controls` row with Menu, above the
+list; opening any group does not move it below that list. At 768, 390 and 320
+widths its top edge stays 94.4, 124.6 and 146.8 px respectively in the
+closed, Menu-open and group-open measured states.
 After opening one group, it is six for the first group (four children plus
 Get started and Search). The remaining destinations are available through their
 own one group disclosure. Expanded navigation has 0 px horizontal overflow and
@@ -65,21 +73,27 @@ These were deterministic walks through the generated navigation and visible
 page links from the home page. They did not use site search. This is an expert
 desk check, not timed usability testing or user research.
 
-| User and task | Actual navigation route | Interactions |
-| --- | --- | ---: |
-| Hospital administrator: improve an existing EHR incrementally | **Get started** → `adoption.html#adoption-entry` → "Follow the four-step pathway" → `#first-step-pathway` | 2 |
-| Health authority: shared-infrastructure architecture and local authority | **Architecture → Architecture overview** → read `#federate-authority-and-information` and `#local-adaptations-must-remain-possible` | 2 |
-| Indigenous health organization: governance and sovereignty information | **Understand OCC → Community** → read "People and communities" and the CARE/OCAP sources at `#sources` | 2 |
-| Technical architect: building-block specifications and standards alignment | **Architecture → Building blocks** and the same group's **WHO DPI-H alignment** | 2 per destination |
-| Procurement officer: software catalogue and evidence requirements | **Software & tools → Software catalogue** → its visible **Assurance** link | 3 |
-| Researcher: research questions, evidence and known gaps | **Research & evidence → Research**, **Assurance**, or **Gaps and opportunities** | 2 per destination |
-| New visitor: purpose and patient journeys | **Understand OCC → Vision**, then **Patient journeys** from the same group | 2 per destination |
-| Returning visitor: search and glossary quickly | **Search** directly; **Understand OCC → Glossary** | 1 and 2 |
+| User and task | Actual navigation route | Desktop interactions | Mobile interactions |
+| --- | --- | ---: | ---: |
+| Hospital administrator: improve an existing EHR incrementally | **Get started** → `adoption.html` → "Follow the four-step pathway" → `#first-step-pathway` | 2 | 3 |
+| Health authority: shared-infrastructure architecture and local authority | **Architecture → Architecture overview** → read `#federate-authority-and-information` and `#local-adaptations-must-remain-possible` | 2 | 3 |
+| Indigenous health organization: governance and sovereignty information | **Understand OCC → Community** → read "People and communities" and the CARE/OCAP sources at `#sources` | 2 | 3 |
+| Technical architect: building-block specifications and standards alignment | **Architecture → Building blocks** and the same group's **WHO health infrastructure alignment** | 2 per destination | 3 per destination |
+| Procurement officer: software catalogue and evidence requirements | **Software & tools → Software catalogue**; separately **Research & evidence → Assurance and evidence** | 2 per destination | 3 per destination |
+| Researcher: research questions, evidence and known gaps | **Research & evidence → Research questions and evidence**, **Assurance and evidence**, or **Gaps and opportunities** | 2 per destination | 3 per destination |
+| New visitor: purpose and patient journeys | **Understand OCC → What is OCC?**, then **Patient journeys** from the same group | 2 per destination | 3 per destination |
+| Returning visitor: search and glossary quickly | **Search** directly; **Understand OCC → Glossary** | 1 and 2 | 1 and 3 |
 
-All routes match the central navigation model. The direct Get started link is
-reachable on mobile after opening Menu without expanding another group
-(Menu → Tab to Understand OCC → Tab to Get started). Search is reachable
-without opening Menu at one interaction.
+All routes match the central navigation model. The global **Get started** link
+points to `adoption.html` with no fragment. It does **not** point at
+`adoption.html#adoption-entry`; that anchor is the target of the separate
+home-page primary action **Find your institution's starting point**. Both reach
+the same institutional adoption page through different entry points, and neither
+title nor link target was changed.
+
+The direct Get started link is reachable on mobile after opening Menu without
+expanding another group (Menu → actual Tab goes to Search → Understand OCC →
+Get started). Search is reachable without opening Menu at one interaction.
 
 ## Interpretation and limits
 
@@ -90,8 +104,9 @@ cost is one extra disclosure activation for grouped destinations, which is the
 intended trade-off for reducing visible choice overload and improving grouping.
 
 This does not prove that people understand the group labels or find their task
-faster. No participant testing, screen-reader study, 200%/400% zoom check or
-physical-device check was run. See [`manual-review.md`](manual-review.md) for
-the completed/outstanding manual checklist. The 15 original destinations remain
-available on every generated main page; the navigation does not add a new page
-or move content.
+faster. No participant testing, screen-reader study, physical-device check or
+real browser-zoom check was run. The automated 200% root-text test is a
+text-enlargement proxy, not a substitute for 200% and 400% browser zoom. See
+[`manual-review.md`](manual-review.md) for the completed/outstanding manual
+checklist. The 15 original destinations remain available on every generated
+main page; the navigation does not add a new page or move content.

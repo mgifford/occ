@@ -35,3 +35,16 @@ Date: 2026-12-21. Evidence:
    control IDs show up as added anchors, and the shared stylesheet is a modified
    linked resource. Explain those items, archive the exact observation and
    comparison, and leave the gate pending rather than promoting a baseline.
+8. **Put persistent controls before a collapsible list in actual DOM order.**
+   CSS-only visual reordering makes keyboard order disagree with the screen.
+   A `.nav-controls` wrapper containing Menu then Search, followed by the list,
+   keeps visual, DOM and Tab order aligned on both sides of the breakpoint.
+9. **Check whether focus becomes hidden before restoring it.** A breakpoint
+   change should leave focus on Search and other still-visible controls. Open
+   the mobile menu (or focus the controlling button) only when the previous
+   element would otherwise be lost; Escape should move focus only when it was
+   inside the content that just closed.
+10. **Model the relationship instead of forcing `aria-current`.** Exact pages,
+    path-contained sections and related non-destination pages are different.
+    Attach related pages to an existing destination in navigation data and
+    describe the relation; do not pretend a link to another page is current.

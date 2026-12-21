@@ -4,6 +4,11 @@ Date: 2026-12-21. Status: **implemented for maintainer review; not approved for
 publication, merge or baseline promotion**. Starting main: `b917b278`.
 Draft PR: [#171](https://github.com/mgifford/occ/pull/171).
 
+This is the refined review submission. It supersedes the initial draft state but
+does not supersede the approved baseline. Its additional work is limited to the
+review findings: mobile control order, focus management, terminology, explicit
+page relationships and stronger regression evidence.
+
 This is the bounded Phase 1C navigation implementation. It replaces the flat
 15-link header with four disclosure groups, one direct **Get started** link and
 one always-visible **Search** link. It does not redesign the home page, change
@@ -21,15 +26,16 @@ dependency, or start a later phase.
   `aria-expanded` and `aria-controls`; the direct Get started link and the
   non-expanding Search link remain ordinary links. Group labels are shown when
   JavaScript is unavailable; JavaScript-only buttons start with `hidden`.
-- `assets/navigation.js` is a 4.8 kB, dependency-free progressive enhancement.
+- `assets/navigation.js` is a 6.0 kB, dependency-free progressive enhancement.
   It adds disclosures and mobile Menu behaviour only after the controls and
   handlers are ready. Before that, or if the script fails, every destination is
   visible in the document's normal list flow.
 - Desktop and mobile use the same markup. Desktop (above 1199 CSS px) shows one
-  compact row: identity, the five primary choices and Search, then the existing
-  colour-theme controls. At 1199 CSS px and below, a Menu button and Search stay
-  visible; the hierarchy opens below the button in normal flow. The theme
-  controls become visible at the end of the expanded mobile menu.
+  compact row in DOM, visual and Tab order: identity, Search, the five primary
+  choices and the existing colour-theme controls. At 1199 CSS px and below, a
+  `.nav-controls` row keeps Menu and Search together above the expandable
+  hierarchy even when Menu or a group is open. The hierarchy is in normal flow
+  and the theme controls appear at the end of the expanded mobile menu.
 - Current page links use `aria-current="page"`; nested patient-journey pages
   keep `aria-current="true"` on **Patient journeys**. The containing group gets
   a distinct class and a screen-reader-only “current section” note, not
@@ -37,14 +43,26 @@ dependency, or start a later phase.
 - The header is neither fixed nor sticky. Mobile navigation is not a modal or
   overlay and does not lock scrolling. Dropdowns use the page's existing
   colours, a visible chevron and text weight/underline as well as colour.
+- The reviewed labels are applied in one place: `NAVIGATION` in
+  `tools/build.py`. The six accepted/rejected recommendations and their
+  destination-page evidence are in
+  [`terminology-review.md`](terminology-review.md). Page H1s, URLs, anchors and
+  acronyms in substantive technical documentation were not changed.
+- `NAVIGATION` also contains explicit `section_prefixes` and `related_pages`
+  relationships. The generated nav records its context as
+  `data-nav-context="page|section|related"` (plus group/parent when relevant).
+  The mapping is documented in
+  [`navigation-map.md`](navigation-map.md#explicit-page-relationship-model).
 - Search remains the existing Pagefind and structured-knowledge search. The
   generated search index, result URLs, anchors and ranking are unchanged.
 
 ## Information architecture
 
 The five primary choices, in order, are **Understand OCC**, **Get started**,
-**Architecture**, **Software & tools**, and **Research & evidence**, followed by
-**Search**. The complete old-to-new mapping, labels and URLs are in
+**Architecture**, **Software & tools**, and **Research & evidence**. Search is
+independent and now sits before those choices in DOM, visual and keyboard order
+so that it can share the mobile control row; the five primary choices keep
+their order. The complete old-to-new mapping, labels and URLs are in
 [`navigation-map.md`](navigation-map.md). All 15 original destinations remain:
 no page, URL, anchor, record, evidence qualification or public contract was
 removed or renamed.
@@ -68,6 +86,14 @@ Contextual links, page-level tables of contents and breadcrumbs remain in their
 current places. A future audit can consider extending them for deeper content;
 this PR does not roll out a new page-level navigation system.
 
+The 31 sitemap pages now all have an explicit context: 15 exact destinations,
+14 journey detail pages in the **Patient journeys** current section, and two
+related pages: `requirements.html` under Architecture → Building blocks and
+`compare.html` under Architecture → Architecture overview. Related pages do not
+get a fabricated `aria-current="page"`; their parent link carries
+`data-nav-relation="related"` and an accessible description. No primary
+navigation item was added for them.
+
 ## Accessibility and progressive enhancement
 
 The design follows the WAI-ARIA Authoring Practices disclosure-navigation
@@ -77,14 +103,20 @@ There are no `role="menu"`/`menubar` controls, positive `tabindex` values,
 hover-only actions or icon-only controls.
 
 - Desktop groups open by click, touch, Enter or Space. Opening one group closes
-  the other. Escape closes an open group and returns focus to its button;
-  clicking or moving focus outside closes the disclosure without leaving focus
+  the other. Escape closes an open group; if focus was inside that group it
+  returns to the button, otherwise focus on an unrelated control is not moved.
+  Clicking or moving focus outside closes the disclosure without leaving focus
   hidden.
 - The mobile Menu describes its state (`Menu` / `Close menu`) and controls
-  `primary-navigation`. It closes groups before closing. Escape moves focus
-  from an open group to its button, then from the menu to the Menu button.
-  Resizing across the breakpoint either preserves a visible focus target or
-  moves focus to the now-visible Menu button/first control.
+  `primary-navigation`. It closes groups before closing. If focus is in the
+  content that the menu close hides, focus returns to the visible Menu button;
+  focus on the still-visible Search or another visible element is not stolen.
+- Resizing across the breakpoint preserves a focus target that remains visible.
+  If the focused top-level control or theme control would be hidden in the
+  compact layout, the menu opens and keeps it visible; a focused submenu link
+  opens with its group. When the mobile Menu button itself is hidden on widening,
+  focus moves to the first visible disclosure. Search keeps focus across both
+  directions because it remains visible.
 - Toggle focus targets are at least 44 px high. Focus-visible outlines use the
   existing theme focus colour. Forced-colours rules use system `Canvas`,
   `CanvasText`, `LinkText` and `Highlight`.
@@ -99,15 +131,19 @@ The active approved baseline is still
 
 The new comparison is:
 
-- observation `b4320cf458f28dd70897ef4c4ece0e7b34b1426b5dece19f31b52d6c796868b2`
-- comparison `9ebd3a4c28085773ef9734c5cd8163ab6c1fe95d1725bbcd0b0c9f84bf7bf28b`
-- **155 added entries, 1 modified entry, 0 removed, 0 relocated; 1 requires
+- observation `32a05caf1cd3499eebb61bc7da7a26a3e4a5f32e607ed3737f6eb88caa98d454`
+- comparison `46cedd58e776fcc2dbb6db3ce1498605ad06198ddbdb8b1e3c508a7c67911dad`
+- **157 added entries, 1 modified entry, 0 removed, 0 relocated; 1 requires
   review**
 
 The explanation is narrow. Each of the 31 sitemap pages gains five new HTML
 anchor targets: the menu list and four group lists. Those are 155 additive
-`anchor` entries, not removed or renamed old anchors. The one review item is
-`assets/site.css` (the new navigation rules and the compact header overrides).
+`anchor` entries, not removed or renamed old anchors. Two related pages add one
+`nav-related-page-note` description target each, making 157 in total. The one
+review item is `assets/site.css` (the new navigation rules, the compact header
+overrides, and wrapping for enlarged text). The previous unresolved snapshot
+`b4320cf4…` and `9ebd3a4c…` is retained as the initial-draft record; it was
+never an approval and is not the current review candidate.
 There are no changed page links, prose blocks, tables, records, qualifications,
 citations, APIs, MCP resources or canonical URLs. The shared navigation sits
 outside `<main>` and therefore is not part of indexed main content.
@@ -119,9 +155,9 @@ tests. Pagefind's source manifest was regenerated, but page content and hashes
 used for search are unchanged.
 
 The exact artifacts are under
-[`preservation-comparisons/phase-1c-navigation-2026-12-21.observation.json`](../preservation-comparisons/phase-1c-navigation-2026-12-21.observation.json),
-[`.json`](../preservation-comparisons/phase-1c-navigation-2026-12-21.json) and
-[`.md`](../preservation-comparisons/phase-1c-navigation-2026-12-21.md), with
+[`preservation-comparisons/phase-1c-navigation-refined-2026-12-21.observation.json`](../preservation-comparisons/phase-1c-navigation-refined-2026-12-21.observation.json),
+[`.json`](../preservation-comparisons/phase-1c-navigation-refined-2026-12-21.json) and
+[`.md`](../preservation-comparisons/phase-1c-navigation-refined-2026-12-21.md), with
 [`review-state.json`](review-state.json). The change register is
 [`change-register.md`](change-register.md). **No decision has been recorded and
 no baseline has been promoted.**
@@ -136,19 +172,25 @@ px**; home headline **382 → 208 px**; complete primary action **678–728 →
 **789–839 → 523–573 px**. At 320×800 the whole primary action now fits:
 **636–707 px** (before 902–973 px did not fit). Search is visible in the closed
 mobile header at all five widths; horizontal overflow is 0 px in closed and
-expanded states. These are layout diagnostics, not comprehension research.
+expanded states. At 320, 390 and 768 px Search remains above the expanded
+navigation and on the Menu control row in the closed, Menu-open and group-open
+states. Automated 200% root-text, WCAG text-spacing and combined checks also
+show 0 px horizontal overflow and keep the control row; these are proxies, not
+real browser-zoom testing. These are layout diagnostics, not comprehension
+research.
 
 ## Verification
 
 See the dated [handover](../../handover/2026-12-21-content-design-phase-1c-navigation.md)
-for commands and results. The browser navigation suite performs 397 contract,
-interaction, responsive and axe checks ([raw report](navigation-test.json)); the
+for commands and results. The browser navigation suite performs 689 contract,
+interaction, Keyboard/resize/text-stress/responsive and axe checks
+([raw report](navigation-test.json)); the
 accessibility suite covers 31 pages ([raw report](a11y-after.json)). The
 preservation test intentionally fails on the one pending CSS review item: no
 approval is recorded.
 
 In GitHub Actions the Accessibility workflow passes the 31-page suite and the
-wired 397-check navigation suite; AccessLint and the preview deployment pass.
+wired navigation suite; AccessLint and the preview deployment pass.
 Both MCP smoke-test jobs stop at that expected preservation-gate failure (285
 tests), so their later MCP/search/planner steps remain skipped in CI; the same
 checks passed locally.
@@ -156,14 +198,17 @@ checks passed locally.
 ## Manual review and limits
 
 [`manual-review.md`](manual-review.md) records the completed automated/browser
-checks and explicitly leaves VoiceOver, NVDA, TalkBack, physical touch devices,
-200%/400% zoom and text-spacing checks unperformed. No screen-reader or
+checks, including actual Tab-order walks, every disclosure group, the
+1198–1201 breakpoint edge, enlarged text and text-spacing injection, repeated
+no-JavaScript/script-failure paths and the /occ/ base path. It explicitly
+separates partially completed checks and leaves VoiceOver, NVDA, TalkBack,
+physical touch and real 200%/400% browser zoom unperformed. No screen-reader or
 representative-user research is claimed.
 
 ## Review asked
 
-Please review the navigation UX, the exact 155-added/1-modified comparison and
-the new 4.8 kB local script. If accepted, a maintainer decision must be bound
+Please review the navigation UX, the exact 157-added/1-modified comparison and
+the refined 6.0 kB local script. If accepted, a maintainer decision must be bound
 to the observation/comparison digests above before the CSS review gate can
 clear. This PR is deliberately not merged and does not promote a new baseline.
 The proposed exploration boundary after this PR remains: contextual links,

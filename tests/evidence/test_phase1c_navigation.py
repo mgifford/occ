@@ -13,19 +13,19 @@ from content_preservation import Element, parse_dom  # noqa: E402
 
 
 EXPECTED = [
-    ("Vision", "index.html"),
+    ("What is OCC?", "index.html"),
     ("Patient journeys", "journeys.html"),
     ("Glossary", "glossary.html"),
     ("Community", "community.html"),
     ("Get started", "adoption.html"),
     ("Architecture overview", "architecture.html"),
     ("Building blocks", "building-blocks.html"),
-    ("WHO DPI-H alignment", "who-dpi-h.html"),
+    ("WHO health infrastructure alignment", "who-dpi-h.html"),
     ("Software catalogue", "software.html"),
-    ("Organizations", "organizations.html"),
-    ("Sandbox", "sandbox.html"),
-    ("Research", "research.html"),
-    ("Assurance", "assurance.html"),
+    ("Software organizations", "organizations.html"),
+    ("Explore scenarios", "sandbox.html"),
+    ("Research questions and evidence", "research.html"),
+    ("Assurance and evidence", "assurance.html"),
     ("Gaps and opportunities", "gaps.html"),
     ("Search", "search.html"),
 ]
@@ -97,9 +97,12 @@ class PhaseOneCNavigationTests(unittest.TestCase):
     def test_index_navigation_has_four_disclosure_buttons_and_one_direct_get_started(self):
         nav = nav_element(self.index)
         children = [child for child in nav.children if isinstance(child, Element)]
-        self.assertEqual([child.tag for child in children], ["button", "ul", "a"])
-        self.assertIn("nav-menu-toggle", classes(children[0]))
-        self.assertIn("nav-search", classes(children[2]))
+        self.assertEqual([child.tag for child in children], ["div", "ul"])
+        self.assertIn("nav-controls", classes(children[0]))
+        controls = [child for child in children[0].children if isinstance(child, Element)]
+        self.assertEqual([child.tag for child in controls], ["button", "a"])
+        self.assertIn("nav-menu-toggle", classes(controls[0]))
+        self.assertIn("nav-search", classes(controls[1]))
         top = [child for child in children[1].children if isinstance(child, Element)]
         self.assertEqual(len(top), 5)
         # The group button is nested inside its top-level list item.
@@ -119,11 +122,11 @@ class PhaseOneCNavigationTests(unittest.TestCase):
                          {toggle.attrs["aria-controls"] for toggle in toggles})
         self.assertTrue({toggle.attrs["aria-controls"] for toggle in toggles} <= ids)
         self.assertTrue(all("hidden" not in submenu.attrs for submenu in submenus))
-        menu = children[0]
+        menu = controls[0]
         self.assertIn("hidden", menu.attrs)
         self.assertEqual(menu.attrs["aria-controls"], children[1].attrs["id"])
         self.assertEqual(menu.attrs["aria-expanded"], "false")
-        self.assertEqual(children[2].attrs["data-nav-label"], "Search")
+        self.assertEqual(controls[1].attrs["data-nav-label"], "Search")
         self.assertTrue(all("role" not in toggle.attrs for toggle in toggles))
         self.assertNotIn('role="menu"', self.index)
         self.assertNotIn('role="menubar"', self.index)
@@ -134,10 +137,10 @@ class PhaseOneCNavigationTests(unittest.TestCase):
                 positive_tabindex.append(value)
         self.assertEqual(positive_tabindex, [])
 
-    def test_index_current_page_is_on_the_vision_link_not_the_group_button(self):
+    def test_index_current_page_is_on_the_what_is_occ_link_not_the_group_button(self):
         nav = nav_element(self.index)
         current = [node for node in walk(nav) if node.attrs.get("aria-current") == "page"]
-        self.assertEqual([text(node).strip() for node in current], ["Vision"])
+        self.assertEqual([text(node).strip() for node in current], ["What is OCC?"])
         buttons = [node for node in walk(nav) if node.tag == "button"]
         self.assertTrue(all("aria-current" not in button.attrs for button in buttons))
         self.assertTrue(any("nav-group--current" in classes(node) for node in walk(nav) if node.tag == "li"))
@@ -154,6 +157,44 @@ class PhaseOneCNavigationTests(unittest.TestCase):
         self.assertEqual(journey_link.attrs["aria-current"], "true")
         self.assertFalse(any(link.attrs.get("aria-current") == "page" for link in links))
         self.assertTrue(any("nav-group--current" in classes(node) for node in walk(nav) if node.tag == "li"))
+        self.assertEqual(nav.attrs.get("data-nav-context"), "section")
+        self.assertEqual(nav.attrs.get("data-nav-parent"), "journeys.html")
+
+    def test_related_pages_have_parent_sections_without_fake_page_current(self):
+        for file, parent, group in [
+            ("requirements.html", "building-blocks.html", "architecture"),
+            ("compare.html", "architecture.html", "architecture"),
+        ]:
+            with self.subTest(file=file):
+                nav = nav_element((ROOT / file).read_text(encoding="utf-8"))
+                self.assertEqual(nav.attrs.get("data-nav-context"), "related")
+                self.assertEqual(nav.attrs.get("data-nav-parent"), parent)
+                self.assertEqual(nav.attrs.get("data-nav-group"), group)
+                links = [node for node in walk(nav) if node.tag == "a"]
+                self.assertFalse(any(link.attrs.get("aria-current") for link in links))
+                related = [link for link in links if link.attrs.get("data-nav-relation") == "related"]
+                self.assertEqual(len(related), 1)
+                self.assertEqual(related[0].attrs.get("href"), parent)
+                note_id = related[0].attrs.get("aria-describedby")
+                self.assertTrue(note_id)
+                note = next(node for node in walk(nav) if node.attrs.get("id") == note_id)
+                self.assertIn("not itself a main navigation destination", text(note))
+                self.assertTrue(any("nav-group--related" in classes(node) for node in walk(nav) if node.tag == "li"))
+
+    def test_every_sitemap_page_declares_its_navigation_context(self):
+        sitemap = (ROOT / "sitemap.xml").read_text(encoding="utf-8")
+        files = [
+            value.replace("https://mgifford.github.io/occ/", "") or "index.html"
+            for value in re.findall(r"<loc>(.*?)</loc>", sitemap)
+        ]
+        self.assertEqual(len(files), 31)
+        contexts = {}
+        for file in files:
+            nav = nav_element((ROOT / file).read_text(encoding="utf-8"))
+            contexts.setdefault(nav.attrs.get("data-nav-context"), []).append(file)
+        self.assertEqual(len(contexts["page"]), 15)
+        self.assertEqual(len(contexts["section"]), 14)
+        self.assertEqual(sorted(contexts["related"]), ["compare.html", "requirements.html"])
 
     def test_search_link_is_current_only_on_search_page(self):
         nav = nav_element(self.search)
