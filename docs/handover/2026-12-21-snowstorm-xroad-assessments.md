@@ -1,7 +1,8 @@
 # Handover: Snowstorm terminology pass and X-Road mediator partial
 
 Date: 2026-12-21. Branch: `assessment/snowstorm-xroad`, based on `origin/main` at `9efa24a1`
-(PR #187 merged). Worktree: `/private/tmp/occ-assessment-completion`.
+(PR #187 merged). PR: [#189](https://github.com/mgifford/occ/pull/189).
+Worktree: `/private/tmp/occ-assessment-completion`.
 
 ## What changed
 
