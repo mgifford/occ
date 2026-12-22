@@ -1,9 +1,7 @@
 # Handover: GovStack phase 4 — skill concepts, procedures and routing contracts
 
 Date: 2026-12-22. Status: in review (unmerged). Branch: `govstack/phase-4-skills`, stacked on
-`govstack/phase-3-document-management` (PR #202), #201, #200 and #195. PR: pending.
-Worktree: `/tmp/occ-govstack-phase3` (this worktree is used for the phase 4 branch after the phase 3
-push).
+`govstack/phase-3-document-management` (PR #202), #201, #200 and #195. PR: [#203](https://github.com/mgifford/occ/pull/203). Worktree: `/tmp/occ-govstack-phase3`.
 
 ## What changed
 
