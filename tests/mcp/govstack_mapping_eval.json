@@ -1,0 +1,43 @@
+{
+  "schema_version": "1.0",
+  "note": "Deterministic reviewed-snapshot evaluation cases for get_govstack_mapping. Offline; no model, network or product assessment is claimed. The scoped denial question is the phase 6 regression.",
+  "cases": [
+    {
+      "id": "scoped-denial-after-vaccination-credential-check",
+      "question": "Can the school read the whole history after checking a vaccination credential?",
+      "tool": "get_govstack_mapping",
+      "arguments": {"occ_requirement_id": "OCC-GOVSTACK-WALLET-R001"},
+      "expect_state": "reviewed",
+      "expect_any_source_key": ["govstack-wallet-beta-preview-180a420b"],
+      "expect_scoped_answer_terms": ["not authority to read the whole history"],
+      "must_not_contain": ["product is certified", "supplier is qualified", "conformance certified"]
+    },
+    {
+      "id": "checked-document-needs-exact-version-grant",
+      "question": "Does checking a credential give a school one certificate or the clinical record?",
+      "tool": "get_govstack_mapping",
+      "arguments": {"mapping_id": "GVM-DOC-001"},
+      "expect_state": "reviewed",
+      "expect_mapping_ids": ["GVM-DOC-001"],
+      "expect_module": "records-management",
+      "expect_any_source_key": ["govstack-document-management-beta-preview-3785bbd1"],
+      "expect_scoped_answer_terms": ["exact-version grant"]
+    },
+    {
+      "id": "unknown-working-label-does-not-infer",
+      "question": "What is the reviewed mapping for a working label that does not exist?",
+      "tool": "get_govstack_mapping",
+      "arguments": {"upstream_working_label": "DOC-99"},
+      "expect_state": "unknown",
+      "expect_mapping_ids": []
+    },
+    {
+      "id": "url-argument-rejected",
+      "question": "Can a caller pass an arbitrary URL?",
+      "tool": "get_govstack_mapping",
+      "arguments": {"occ_requirement_id": "https://example.invalid/mapping"},
+      "expect_is_error": true,
+      "expect_error_contains": "URL values are not accepted"
+    }
+  ]
+}

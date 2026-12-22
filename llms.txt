@@ -14,7 +14,7 @@ Server card: https://mgifford.github.io/occ/.well-known/mcp.json
 
 Tools: search, get_block, get_software, get_journey, list_journeys, get_gap, get_requirement,
 get_related, get_evidence, list_requirements, list_gaps, get_research, get_health, list_dpg,
-get_technical_profile, list_technologies, find_software_by_technology, compare_software, get_collection_status, get_transition, get_governance, get_who_dpi_h.
+get_technical_profile, list_technologies, find_software_by_technology, compare_software, get_collection_status, get_transition, get_governance, get_who_dpi_h, get_govstack_mapping.
 Resources: occ://catalogue, occ://software, occ://requirements, occ://gaps, occ://research,
 occ://journeys, occ://relationships, occ://manifest, occ://software-health, occ://dpg-status, occ://ohs-status,
 occ://software-technical, occ://technologies, occ://collection-status, occ://transitions, occ://governance, occ://research-programme, occ://who-dpi-h, occ://summary.
@@ -172,3 +172,5 @@ JSON:
 - [References and community](community.html): Primary sources and feedback route.
 
 Do not interpret candidate examples as certified interchangeable products or DPG registrations. Verify specifications, versions, licences, clinical safety, local law and independent test evidence before making implementation or purchasing recommendations.
+
+GovStack revision monitor: docs/upstream/govstack-monitor.md (offline comparison, explicit refresh, reviewed baseline; monitoring can be disabled independently of MCP).

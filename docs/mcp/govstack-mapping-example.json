@@ -1,0 +1,183 @@
+{
+  "state": "reviewed",
+  "checked_at": "2026-12-22",
+  "mapping_status": "draft",
+  "query": {
+    "mapping_id": "GVM-WALLET-001"
+  },
+  "sources": [
+    {
+      "source_key": "govstack-wallet-beta-preview-180a420b",
+      "title": "Wallet",
+      "specification": "wallet",
+      "channel": "beta-preview",
+      "publication_status": "draft-preview",
+      "edition": "2.0-draft",
+      "edition_state": "present",
+      "revision": "180a420b565cb785eb07bff69355031f704dc878",
+      "displayed_revision": "180a420b",
+      "source_url": "https://specs.govstack.global/bb-wallet/",
+      "preview_url": "https://beta.specs.govstack.global/bb/wallet/",
+      "repository": "https://github.com/GovStackWorkingGroup/bb-wallet",
+      "ref": "feat/v2.0",
+      "snapshot_id": "d449abdd1662",
+      "snapshot_sha256": "d449abdd16624ca9960120e489a4eeb8e1c9cda97c2ff67e2114c89fb23de45d",
+      "checked_at": "2026-12-22",
+      "review_status": "unreviewed",
+      "maturity": {
+        "state": "unknown",
+        "note": "Neither the preview page metadata table nor metadata.yml at 180a420b states a maturity."
+      },
+      "release_date": {
+        "state": "explicitly-absent",
+        "note": "The beta preview specification metadata says 'Release date: Not assigned'; metadata.yml omits release_date for 2.0-draft."
+      },
+      "licence": {
+        "state": "present",
+        "value": "Apache-2.0",
+        "note": "The LICENSE file at the pinned commit is the Apache License, Version 2.0.",
+        "evidence_url": "https://github.com/GovStackWorkingGroup/bb-wallet/blob/180a420b565cb785eb07bff69355031f704dc878/LICENSE"
+      },
+      "limitations": [
+        "Observed in the GovStack beta preview only; the canonical published page named by canonical_url was not compared, so its version remains unknown.",
+        "The content snapshot and its full digest are upstream values from the page's visible snapshot text and title attribute; OCC has not recomputed the content snapshot from source files.",
+        "This is a dated source record, not a conformance, security, clinical, endorsement or maturity assessment.",
+        "The preview is the 2.0-draft branch, not a released Wallet version. Other Wallet versions listed in metadata.yml were not reviewed."
+      ],
+      "discrepancies": [
+        "The beta index shows 'feat/v2.0 @ 180a420' (7 characters); the preview page footer shows '180a420b' (8 characters). Both point to full commit 180a420b565cb785eb07bff69355031f704dc878. OCC records the page-footer value as displayed_revision and the full commit as immutable_commit."
+      ]
+    }
+  ],
+  "mappings": [
+    {
+      "mapping_id": "GVM-WALLET-001",
+      "check_key": "minimum-disclosure",
+      "check_label": "Minimum disclosure",
+      "occ_requirement_id": "OCC-GOVSTACK-WALLET-R001",
+      "occ_obligation": "normative",
+      "relationship": "partial-coverage",
+      "mapping_status": "proposed",
+      "reviewer_status": "not-reviewed",
+      "module": "verifiable-credentials",
+      "module_dependencies": [],
+      "capability": "privacy",
+      "functionality": "privacy-preserving-presentation",
+      "conditions": [
+        "applies_when: remote-presentation or proximity-presentation",
+        "the wallet claims the verifiable-credentials extension"
+      ],
+      "rationale": "The published Wallet requirement describes presenting a selected subset of claims. It is conditional on claiming the Verifiable Credentials extension with Remote Presentation or Proximity Presentation, and its level is RECOMMENDED while the OCC obligation is normative and unrestricted. The wording therefore covers part of the OCC outcome. No implementation is thereby shown to satisfy it.",
+      "upstream": {
+        "requirement_id": "16",
+        "working_label": null,
+        "provisional": false,
+        "level": "RECOMMENDED",
+        "status": "PUBLISHED",
+        "locator": {
+          "file": "modules/extensions/verifiable-credentials/functionalities/privacy-preserving-presentation.md",
+          "line": 15,
+          "detail": "requirements[0] (id 16); 1.2.0 §6.5 bullet 6"
+        }
+      },
+      "source_key": "govstack-wallet-beta-preview-180a420b",
+      "source": {
+        "source_key": "govstack-wallet-beta-preview-180a420b",
+        "title": "Wallet",
+        "specification": "wallet",
+        "channel": "beta-preview",
+        "publication_status": "draft-preview",
+        "edition": "2.0-draft",
+        "edition_state": "present",
+        "revision": "180a420b565cb785eb07bff69355031f704dc878",
+        "displayed_revision": "180a420b",
+        "source_url": "https://specs.govstack.global/bb-wallet/",
+        "preview_url": "https://beta.specs.govstack.global/bb/wallet/",
+        "repository": "https://github.com/GovStackWorkingGroup/bb-wallet",
+        "ref": "feat/v2.0",
+        "snapshot_id": "d449abdd1662",
+        "snapshot_sha256": "d449abdd16624ca9960120e489a4eeb8e1c9cda97c2ff67e2114c89fb23de45d",
+        "checked_at": "2026-12-22",
+        "review_status": "unreviewed",
+        "maturity": {
+          "state": "unknown",
+          "note": "Neither the preview page metadata table nor metadata.yml at 180a420b states a maturity."
+        },
+        "release_date": {
+          "state": "explicitly-absent",
+          "note": "The beta preview specification metadata says 'Release date: Not assigned'; metadata.yml omits release_date for 2.0-draft."
+        },
+        "licence": {
+          "state": "present",
+          "value": "Apache-2.0",
+          "note": "The LICENSE file at the pinned commit is the Apache License, Version 2.0.",
+          "evidence_url": "https://github.com/GovStackWorkingGroup/bb-wallet/blob/180a420b565cb785eb07bff69355031f704dc878/LICENSE"
+        },
+        "limitations": [
+          "Observed in the GovStack beta preview only; the canonical published page named by canonical_url was not compared, so its version remains unknown.",
+          "The content snapshot and its full digest are upstream values from the page's visible snapshot text and title attribute; OCC has not recomputed the content snapshot from source files.",
+          "This is a dated source record, not a conformance, security, clinical, endorsement or maturity assessment.",
+          "The preview is the 2.0-draft branch, not a released Wallet version. Other Wallet versions listed in metadata.yml were not reviewed."
+        ],
+        "discrepancies": [
+          "The beta index shows 'feat/v2.0 @ 180a420' (7 characters); the preview page footer shows '180a420b' (8 characters). Both point to full commit 180a420b565cb785eb07bff69355031f704dc878. OCC records the page-footer value as displayed_revision and the full commit as immutable_commit."
+        ]
+      },
+      "affected_journeys": [
+        {
+          "journey_id": "cross-border-childhood-immunization",
+          "stage": 2,
+          "title": "A childhood immunization record crosses borders"
+        },
+        {
+          "journey_id": "cross-border-childhood-immunization",
+          "stage": 3,
+          "title": "A childhood immunization record crosses borders"
+        }
+      ],
+      "evidence_scope": {
+        "mapping_test_outcome": "not-tested",
+        "verification_method": "From a synthetic credential with several claims, request only the immunisation-status claim. Assert that fields beyond that claim are not disclosed, that the holder sees the requested claims before consent, and that an extra disclosed field fails the check.",
+        "evidence_refs": [],
+        "procurement_rows": [
+          {
+            "row_id": "OCC-PROC-WALLET-001",
+            "title": "Minimum disclosure of an immunization status",
+            "method": "synthetic",
+            "outcome": "pass",
+            "independence": "occ-local",
+            "evidence_reference": "demo/govstack-wallet/evidence/wallet-decision-report.json#WALLET-CASE-001",
+            "limitations": [
+              "Synthetic fixture and local decision logic only; no wallet, DOM, clinical, cryptographic, accessibility or trust-network validation."
+            ],
+            "next_review": "2027-06-30"
+          }
+        ],
+        "note": "Synthetic evidence is labelled synthetic and is not a supplier pass or independent reproduction. No product is qualified here."
+      },
+      "unresolved_limitations": [
+        "Observed in the GovStack beta preview only; the canonical published page named by canonical_url was not compared, so its version remains unknown.",
+        "The content snapshot and its full digest are upstream values from the page's visible snapshot text and title attribute; OCC has not recomputed the content snapshot from source files.",
+        "This is a dated source record, not a conformance, security, clinical, endorsement or maturity assessment.",
+        "The preview is the 2.0-draft branch, not a released Wallet version. Other Wallet versions listed in metadata.yml were not reviewed.",
+        "Synthetic fixture and local decision logic only; no wallet, DOM, clinical, cryptographic, accessibility or trust-network validation.",
+        "Mapping is proposed; reviewer_status is not-reviewed; test_outcome is not-tested."
+      ]
+    }
+  ],
+  "affected_journeys": [
+    {
+      "journey_id": "cross-border-childhood-immunization",
+      "stage": 2,
+      "title": "A childhood immunization record crosses borders"
+    },
+    {
+      "journey_id": "cross-border-childhood-immunization",
+      "stage": 3,
+      "title": "A childhood immunization record crosses borders"
+    }
+  ],
+  "scoped_answer": "No. A successful vaccination-credential check shows only the presented claims and is not authority to read the whole history. Access to one issued document needs its own exact-version grant; clinical-record access is separately authorized. No product is qualified by this mapping.",
+  "evidence_scope_note": "Reviewed mapping and source snapshot only. Candidate monitor snapshots and unreviewed drafts are excluded; synthetic, supplier and independently reproduced evidence are distinct states.",
+  "comparison": null
+}

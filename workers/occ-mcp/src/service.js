@@ -141,6 +141,16 @@ export const TOOLS = [
     description: 'Get OCC’s provisional alignment with WHO/ITU DPI-H Draft V1.0. With no id, return seven goal summaries, twelve component summaries, review status and sources. With id, return one local goal (G1-G7), component id, Appendix C review id, functional-requirement review id, coverage-decision id or source id. Includes dates, limitations and stable ids; no WHO endorsement or conformance claim.',
     annotations: READ_ONLY,
     inputSchema: { type: 'object', properties: { id: { type: 'string', description: 'Optional local goal id (G1-G7), WHO/ITU component id, local Appendix C review id or source id.' } } } },
+  { name: 'get_govstack_mapping', title: 'Get reviewed GovStack mapping',
+    description: 'Get the reviewed OCC-to-GovStack Wallet or Document Management mapping and its exact source: source URL, edition, revision, module, mapping status, evidence scope, affected journeys and unresolved limitations. Look up by OCC requirement id, mapping id, source key, or upstream requirement id/working label. Never accepts a URL and never reads unreviewed monitor candidates. A successful vaccination-credential check is not authority to read the whole history; document access needs its own exact-version grant.',
+    annotations: READ_ONLY,
+    inputSchema: { type: 'object', additionalProperties: false, properties: {
+      mapping_id: { type: 'string', description: 'Reviewed mapping id, for example GVM-WALLET-001.' },
+      occ_requirement_id: { type: 'string', description: 'OCC requirement id, for example OCC-GOVSTACK-WALLET-R001.' },
+      source_key: { type: 'string', description: 'Reviewed source register id, for example govstack-wallet-beta-preview-180a420b.' },
+      upstream_requirement_id: { type: 'string', description: 'Upstream requirement id within the selected source.' },
+      upstream_working_label: { type: 'string', description: 'Upstream provisional working label, for example DOC-4.' },
+      compare_source_key: { type: 'string', description: 'Optional second reviewed source key. Compares both reviewed snapshots only when both exist; no candidate or fetched revision is used.' } } } },
   { name: 'get_collection_status', title: 'Get collection status',
     description: 'Get coverage, snapshot dates and last collection attempt for the health, technical and repository datasets.',
     annotations: READ_ONLY,
@@ -222,6 +232,34 @@ export function createService({ load, loadPath, knowledge }) {
 
   function findDoc(bundle, collection, id) {
     return (bundle.documents || []).find(d => d.collection === collection && d.key === id) || null;
+  }
+
+  function govstackSourceView(source) {
+    if (!source) return null;
+    return {
+      source_key: source.id,
+      title: source.title,
+      specification: source.specification,
+      channel: source.channel,
+      publication_status: source.publication_status,
+      edition: source.declared_version?.value ?? null,
+      edition_state: source.declared_version?.state ?? 'unknown',
+      revision: source.immutable_commit?.value ?? null,
+      displayed_revision: source.displayed_revision ?? null,
+      source_url: source.canonical_url,
+      preview_url: source.preview_url,
+      repository: source.repository,
+      ref: source.ref,
+      snapshot_id: source.snapshot_id,
+      snapshot_sha256: source.snapshot_sha256,
+      checked_at: source.checked_at,
+      review_status: source.review_status,
+      maturity: source.maturity,
+      release_date: source.release_date,
+      licence: source.licence,
+      limitations: source.limitations || [],
+      discrepancies: source.discrepancies || [],
+    };
   }
 
   async function call(name, args = {}) {
@@ -492,6 +530,156 @@ export function createService({ load, loadPath, knowledge }) {
       const source = (who.sources.sources || []).find(s => s.id === id);
       if (source) return { type: 'source', record: source, note };
       throw new Error('unknown WHO DPI-H id');
+    }
+    if (name === 'get_govstack_mapping') {
+      const allowed = new Set(['mapping_id', 'occ_requirement_id', 'source_key',
+        'upstream_requirement_id', 'upstream_working_label', 'compare_source_key']);
+      const keys = Object.keys(args || {});
+      const unknownKeys = keys.filter(key => !allowed.has(key));
+      if (unknownKeys.length) throw new Error(`unknown argument(s): ${unknownKeys.join(', ')}`);
+      for (const key of keys) {
+        if (typeof args[key] !== 'string') throw new Error(`${key} must be a string`);
+        if (/^[a-z][a-z0-9+.-]*:\/\//i.test(args[key].trim())) {
+          throw new Error('URL values are not accepted; pass a reviewed OCC mapping id, source key, requirement id or working label');
+        }
+      }
+      if (args.compare_source_key && !args.source_key) {
+        throw new Error('compare_source_key requires source_key');
+      }
+      const catalogue = await load('catalogue.json');
+      const sourceDoc = catalogue.govstack_sources || { sources: [] };
+      const mappingDoc = catalogue.govstack_mappings || { items: [] };
+      const procurement = catalogue.govstack_procurement?.items || [];
+      const journeys = (await load('journeys.json')).items || [];
+      const sources = sourceDoc.sources || [];
+      const sourceById = Object.fromEntries(sources.map(s => [s.id, s]));
+      const journeyById = Object.fromEntries(journeys.map(j => [j.id, j]));
+      const mappings = mappingDoc.items || [];
+      const lookupKeys = ['mapping_id', 'occ_requirement_id', 'source_key',
+        'upstream_requirement_id', 'upstream_working_label'];
+      const hasLookup = lookupKeys.some(key => args[key] !== undefined && args[key].trim() !== '');
+      if (!hasLookup) {
+        return {
+          state: 'reviewed-index',
+          checked_at: mappingDoc.checked_at,
+          mapping_status: mappingDoc.status,
+          source_register: mappingDoc.source_register,
+          counts: { sources: sources.length, mappings: mappings.length,
+            occ_requirement_ids: new Set(mappings.map(m => m.occ_requirement_id)).size },
+          sources: sources.map(govstackSourceView),
+          usage: 'Pass one or more of mapping_id, occ_requirement_id, source_key, upstream_requirement_id or upstream_working_label. compare_source_key is optional with source_key.',
+          limitations: mappingDoc.limitations || [],
+          note: mappingDoc.note,
+        };
+      }
+      let rows = mappings.slice();
+      if (args.mapping_id !== undefined) rows = rows.filter(m => m.id === args.mapping_id);
+      if (args.occ_requirement_id !== undefined) rows = rows.filter(m => m.occ_requirement_id === args.occ_requirement_id);
+      if (args.source_key !== undefined) rows = rows.filter(m => m.source_key === args.source_key);
+      if (args.upstream_requirement_id !== undefined) rows = rows.filter(m => m.upstream_requirement_id === args.upstream_requirement_id);
+      if (args.upstream_working_label !== undefined) {
+        const label = args.upstream_working_label.trim().toLowerCase();
+        rows = rows.filter(m => String(m.upstream_working_label || '').toLowerCase() === label);
+      }
+      const sourceViews = [...new Set(rows.map(m => m.source_key))]
+        .map(key => govstackSourceView(sourceById[key])).filter(Boolean);
+      if (!rows.length) {
+        return {
+          state: 'unknown',
+          message: 'No reviewed mapping matches these filters. Nothing was inferred from an unreviewed candidate or an external URL.',
+          source_key: args.source_key ?? null,
+          sources: sourceViews,
+          mappings: [],
+          reviewed_checked_at: mappingDoc.checked_at,
+        };
+      }
+      const mappingViews = rows.map(m => {
+        const source = sourceById[m.source_key] || null;
+        const procRows = procurement.filter(p => (p.mapping_ids || []).includes(m.id));
+        const affectedJourneys = (m.journey_stages || []).map(stage => ({
+          ...stage, title: journeyById[stage.journey_id]?.title || null,
+        }));
+        const unresolvedLimitations = [...new Set([
+          ...(source?.limitations || []),
+          ...procRows.flatMap(p => p.evidence?.limitations || []),
+          `Mapping is ${m.status}; reviewer_status is ${m.reviewer_status}; test_outcome is ${m.test_outcome}.`,
+        ])];
+        return {
+          mapping_id: m.id,
+          check_key: m.check_key,
+          check_label: m.check_label,
+          occ_requirement_id: m.occ_requirement_id,
+          occ_obligation: m.occ_obligation,
+          relationship: m.relationship,
+          mapping_status: m.status,
+          reviewer_status: m.reviewer_status,
+          module: m.module,
+          module_dependencies: m.module_dependencies,
+          capability: m.capability,
+          functionality: m.functionality,
+          conditions: m.conditions,
+          rationale: m.rationale,
+          upstream: {
+            requirement_id: m.upstream_requirement_id,
+            working_label: m.upstream_working_label,
+            provisional: m.provisional,
+            level: m.upstream_level,
+            status: m.upstream_status,
+            locator: m.upstream_locator,
+          },
+          source_key: m.source_key,
+          source: govstackSourceView(source),
+          affected_journeys: affectedJourneys,
+          evidence_scope: {
+            mapping_test_outcome: m.test_outcome,
+            verification_method: m.verification_method,
+            evidence_refs: m.evidence_refs,
+            procurement_rows: procRows.map(p => ({
+              row_id: p.id, title: p.title, method: p.evidence?.method,
+              outcome: p.evidence?.outcome, independence: p.evidence?.independence,
+              evidence_reference: p.evidence?.evidence_reference,
+              limitations: p.evidence?.limitations || [],
+              next_review: p.evidence?.next_review,
+            })),
+            note: 'Synthetic evidence is labelled synthetic and is not a supplier pass or independent reproduction. No product is qualified here.',
+          },
+          unresolved_limitations: unresolvedLimitations,
+        };
+      });
+      let comparison = null;
+      if (args.compare_source_key !== undefined) {
+        const left = sourceById[args.source_key];
+        const right = sourceById[args.compare_source_key];
+        if (!left || !right) {
+          comparison = { state: 'unknown', reason: 'one or both reviewed source snapshots do not exist' };
+        } else if (left.id === right.id) {
+          comparison = { state: 'same-reviewed-snapshot', from: govstackSourceView(left),
+            to: govstackSourceView(right), candidate_used: false };
+        } else if (left.specification !== right.specification || left.channel !== right.channel) {
+          comparison = { state: 'not-comparable', reason: 'different specification or channel',
+            from: govstackSourceView(left), to: govstackSourceView(right), candidate_used: false };
+        } else {
+          comparison = {
+            state: left.immutable_commit?.value === right.immutable_commit?.value
+              ? 'same-reviewed-revision' : 'different-reviewed-revisions',
+            from: govstackSourceView(left), to: govstackSourceView(right), candidate_used: false,
+            both_reviewed_snapshots_exist: true,
+          };
+        }
+      }
+      return {
+        state: 'reviewed',
+        checked_at: mappingDoc.checked_at,
+        mapping_status: mappingDoc.status,
+        query: Object.fromEntries(lookupKeys.filter(key => args[key] !== undefined).map(key => [key, args[key]])),
+        sources: sourceViews,
+        mappings: mappingViews,
+        affected_journeys: [...new Map(mappingViews.flatMap(m => m.affected_journeys)
+          .map(j => [`${j.journey_id}#${j.stage}`, j])).values()],
+        scoped_answer: 'No. A successful vaccination-credential check shows only the presented claims and is not authority to read the whole history. Access to one issued document needs its own exact-version grant; clinical-record access is separately authorized. No product is qualified by this mapping.',
+        evidence_scope_note: 'Reviewed mapping and source snapshot only. Candidate monitor snapshots and unreviewed drafts are excluded; synthetic, supplier and independently reproduced evidence are distinct states.',
+        comparison,
+      };
     }
     if (name === 'get_collection_status') {
       return loadPath('api/collection-status.json');

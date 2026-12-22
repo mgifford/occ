@@ -109,3 +109,8 @@ The following remain unknown and are residual work in gap G13: the version serve
 most release dates and maturity statements. The register is a static baseline: builds and tests do
 not fetch or rewrite it, and a later change monitor must write candidates separately and preserve
 this reviewed record when retrieval fails.
+
+The [GovStack revision monitor](govstack-monitor.md) now implements the candidate check: it keeps
+this reviewed baseline fixed, writes candidates separately, treats fetch failures as failures, and
+requires a reviewed PR to advance or roll back a pin. Gap G13 stays open: comparison detection is
+not a verified version or maturity statement for every published block.

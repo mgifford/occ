@@ -1,0 +1,67 @@
+name: GovStack revision monitor
+
+on:
+  schedule:
+    # Weekly, Monday 07:23 UTC. The report is a candidate comparison only.
+    - cron: '23 7 * * 1'
+  workflow_dispatch:
+    inputs:
+      apply:
+        description: 'Write the managed review issue. Leave false for a dry-run only.'
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+  issues: write
+
+concurrency:
+  group: govstack-monitor
+  cancel-in-progress: false
+
+jobs:
+  monitor:
+    # Disable monitoring independently by unsetting or changing this repository variable.
+    # MCP deployment, the static build and its tests do not read this variable.
+    if: github.repository == 'mgifford/occ' && vars.OCC_GOVSTACK_MONITOR == 'enabled'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Install the metadata parser for explicit refresh only
+        run: python3 -m pip install --disable-pip-version-check pyyaml
+
+      - uses: actions/cache@v4
+        with:
+          path: .cache/govstack-monitor-state.json
+          key: govstack-monitor-${{ github.run_id }}
+          restore-keys: govstack-monitor-
+
+      - name: Validate the reviewed baseline before any comparison
+        run: python3 tools/govstack_monitor.py --check-baseline
+
+      - name: Compare candidates and produce the dry-run report
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          APPLY: ${{ github.event_name == 'schedule' || inputs.apply }}
+        run: |
+          mkdir -p .cache
+          args="--refresh --dry-run --state .cache/govstack-monitor-state.json"
+          if [ "$APPLY" = "true" ]; then
+            args="$args --apply-issue"
+          fi
+          python3 tools/govstack_monitor.py $args | tee /tmp/govstack-monitor-report.md
+          cat /tmp/govstack-monitor-report.md >> "$GITHUB_STEP_SUMMARY"
+
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: govstack-monitor-report
+          path: /tmp/govstack-monitor-report.md
+          if-no-files-found: ignore

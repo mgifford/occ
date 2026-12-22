@@ -111,7 +111,7 @@ const remoteTools = await workerRpc({ jsonrpc: '2.0', id: 2, method: 'tools/list
 
 record('tools/list', async () => {
   await sameValue('tools/list', localTools.result, remoteTools.json.result);
-  assert.equal(localTools.result.tools.length, 22, 'expected 21 tools');
+  assert.equal(localTools.result.tools.length, 23, 'expected 23 tools');
   const names = localTools.result.tools.map(t => t.name);
   assert.equal(new Set(names).size, names.length, 'tool names must be unique');
   for (const tool of localTools.result.tools) {
@@ -188,6 +188,15 @@ const CALLS = [
   ['get-who-review', 'get_who_dpi_h', { id: 'OCC-WHO-AC-LHR-01' }],
   ['get-who-fr', 'get_who_dpi_h', { id: 'OCC-WHO-AC-LHR-FR01' }],
   ['err-who-unknown', 'get_who_dpi_h', { id: 'no-such-who-id' }],
+  ['get-govstack-occ', 'get_govstack_mapping', { occ_requirement_id: 'OCC-GOVSTACK-WALLET-R001' }],
+  ['get-govstack-mapping', 'get_govstack_mapping', { mapping_id: 'GVM-DOC-001' }],
+  ['get-govstack-source', 'get_govstack_mapping', { source_key: 'govstack-document-management-beta-preview-3785bbd1' }],
+  ['get-govstack-working-label', 'get_govstack_mapping', { upstream_working_label: 'DOC-4' }],
+  ['get-govstack-index', 'get_govstack_mapping', {}],
+  ['get-govstack-unknown', 'get_govstack_mapping', { occ_requirement_id: 'OCC-NO-SUCH-R999' }],
+  ['get-govstack-compare', 'get_govstack_mapping', { source_key: 'govstack-wallet-beta-preview-180a420b', compare_source_key: 'govstack-wallet-beta-preview-180a420b' }],
+  ['err-govstack-argument', 'get_govstack_mapping', { url: 'https://example.invalid/x' }],
+  ['err-govstack-url', 'get_govstack_mapping', { occ_requirement_id: 'https://example.invalid/x' }],
   ['err-unknown-tool', 'get_journey', { id: 'no-such-journey' }],
   ['err-unknown-block', 'get_block', { id: 'no-such-block' }],
   ['err-missing-id', 'get_requirement', {}],

@@ -1,7 +1,7 @@
 # Preservation comparison
 
 - Baseline: `occ-preservation-2026-12-21-phase-1d1-adoption-navigation`
-- Observation: `3307860c5caafa156468a90cac06e49b6c3b1e827acfeb6ba10e041c8406c9f0`
+- Observation: `bac14bc21983e55832ed49d1daf15a6d39a991ba6883f3460737cd2467abddc0`
 - Baseline observation digest: `dfd87b8fd28ec628d74905cc3fdb64e697274339ddb8edc001de2a5443f7c652`
 
 This is a change report for review, not an automatic statement that the
@@ -10,25 +10,27 @@ review decision; additions do not.
 
 | Change | Count |
 | --- | ---: |
-| Added | 304 |
+| Added | 310 |
 | Removed | 0 |
-| Modified | 36 |
+| Modified | 40 |
 | Relocated | 0 |
-| Needs review | 36 |
+| Needs review | 40 |
 
 ## By category
 
 | Category | Added | Removed | Modified | Relocated |
 | --- | ---: | ---: | ---: | ---: |
 | anchor | 27 | 0 | 0 | 0 |
-| api-file | 3 | 0 | 0 | 0 |
-| contract | 0 | 0 | 1 | 0 |
+| api-file | 5 | 0 | 0 | 0 |
+| contract | 0 | 0 | 3 | 0 |
 | fragment-reference | 37 | 0 | 0 | 0 |
 | linked-json | 5 | 0 | 0 | 0 |
-| linked-resource | 11 | 0 | 7 | 0 |
+| linked-resource | 11 | 0 | 8 | 0 |
+| mcp-tool | 1 | 0 | 0 | 0 |
+| mcp-tool-contract | 1 | 0 | 0 | 0 |
 | page-link | 42 | 0 | 0 | 0 |
 | prose | 143 | 0 | 4 | 0 |
-| public-json-hash | 3 | 0 | 19 | 0 |
+| public-json-hash | 5 | 0 | 20 | 0 |
 | qualification | 4 | 0 | 0 | 0 |
 | record-id | 1 | 0 | 0 | 0 |
 | record-url | 0 | 0 | 1 | 0 |
@@ -44,6 +46,8 @@ review decision; additions do not.
 - **added / record-id** — `record:blocks:govstack-document-management`.
 - **added / search-record** — `search:blocks:govstack-document-management`.
 - **added / api-file** — `public-json:data/govstack-mappings.json`.
+- **added / api-file** — `public-json:data/govstack-monitor-baseline.json`.
+- **added / api-file** — `public-json:data/govstack-monitor.json`.
 - **added / api-file** — `public-json:data/govstack-procurement.json`.
 - **added / api-file** — `public-json:data/govstack-sources.json`.
 - **added / linked-json** — `json-link:data/govstack-mappings.json`.
@@ -51,6 +55,7 @@ review decision; additions do not.
 - **added / linked-json** — `json-link:data/govstack-sources.json`.
 - **added / linked-json** — `json-link:demo/govstack-document-management/evidence/document-access-report.json`.
 - **added / linked-json** — `json-link:demo/govstack-wallet/evidence/wallet-decision-report.json`.
+- **added / mcp-tool** — `tool:get_govstack_mapping`.
 - **added / fragment-reference** — `reference:adoption.html -> adoption.html#govstack-procurement-evidence`.
 - **added / fragment-reference** — `reference:adoption.html -> adoption.html#manual-accessibility-checks-not-run`.
 - **added / fragment-reference** — `reference:adoption.html -> building-blocks.html#GVM-DOC-001`.
@@ -308,6 +313,7 @@ review decision; additions do not.
 - **added / linked-resource** — `docs/profiles/wallet.md`.
 - **added / linked-resource** — `docs/upstream/govstack-mappings.md`.
 - **added / linked-resource** — `docs/upstream/govstack-provenance.md`.
+- **modified / linked-resource** — `.well-known/mcp.json`.
 - **modified / linked-resource** — `api/search-index.json`.
 - **modified / linked-resource** — `api/summary.json`.
 - **modified / linked-resource** — `data/catalogue.json`.
@@ -316,8 +322,11 @@ review decision; additions do not.
 - **modified / linked-resource** — `llms.txt`.
 - **modified / linked-resource** — `pagefind/pagefind-entry.json`.
 - **added / public-json-hash** — `data/govstack-mappings.json`.
+- **added / public-json-hash** — `data/govstack-monitor-baseline.json`.
+- **added / public-json-hash** — `data/govstack-monitor.json`.
 - **added / public-json-hash** — `data/govstack-procurement.json`.
 - **added / public-json-hash** — `data/govstack-sources.json`.
+- **modified / public-json-hash** — `.well-known/mcp.json`.
 - **modified / public-json-hash** — `api/gaps.json`.
 - **modified / public-json-hash** — `api/governance.json`.
 - **modified / public-json-hash** — `api/journeys.json`.
@@ -337,7 +346,10 @@ review decision; additions do not.
 - **modified / public-json-hash** — `data/blocks.json`.
 - **modified / public-json-hash** — `data/catalogue.json`.
 - **modified / public-json-hash** — `data/gaps.json`.
+- **added / mcp-tool-contract** — `get_govstack_mapping`.
+- **modified / contract** — `.well-known/mcp.json`.
 - **modified / contract** — `api/tools.json`.
+- **modified / contract** — `workers/occ-mcp/src/service.js`.
 - **modified / search-contract** — `search-index-metadata`. Before: {'counts': {'assessments': 7, 'blocks': 30, 'gaps': 33, 'governance': 62, 'governance-questions': 13, 'journeys': 16, 'migration-questions': 12, 'organizations' After: {'schema_version': '1.0', 'snapshot': '2026-12-22', 'counts': {'assessments': 7, 'blocks': 31, 'journeys': 16, 'research': 14, 'requirements': 67, 'gaps': 33, '
 - **added / page-link** — `adoption.html::adoption-entry::1: GovStack procurement evidence: Wallet and Document Management -> #govstack-procurement-evidence`. After: #govstack-procurement-evidence
 - **added / page-link** — `adoption.html::govstack-procurement-evidence::1: Patient-experience criteria -> docs/procurement/patient-criteria.md`. After: docs/procurement/patient-criteria.md

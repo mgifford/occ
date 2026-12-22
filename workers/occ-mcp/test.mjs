@@ -28,7 +28,7 @@ const init = await rpc({ jsonrpc: '2.0', id: 1, method: 'initialize', params: { 
 if (!init.json.result?.serverInfo?.name) throw new Error('initialize failed');
 const session = init.res.headers.get('Mcp-Session-Id');
 const tools = await rpc({ jsonrpc: '2.0', id: 2, method: 'tools/list' }, session);
-if (tools.json.result.tools.length !== 22) throw new Error('tools/list must return exactly 22 tools');
+if (tools.json.result.tools.length !== 23) throw new Error('tools/list must return exactly 23 tools');
 if (!tools.json.result.tools.every(t => t.annotations?.readOnlyHint === true && t.title)) throw new Error('tool annotations/titles missing');
 const card = JSON.parse(fs.readFileSync(path.join(ROOT, '.well-known/mcp.json'), 'utf8'));
 
@@ -75,6 +75,41 @@ const whoGoal = await rpc({ jsonrpc: '2.0', id: 24, method: 'tools/call', params
 if (whoGoal.json.result.structuredContent?.type !== 'goal') throw new Error('get_who_dpi_h goal failed');
 const whoDecision = await rpc({ jsonrpc: '2.0', id: 25, method: 'tools/call', params: { name: 'get_who_dpi_h', arguments: { id: 'OCC-WHO-ADJ-01' } } }, session);
 if (whoDecision.json.result.structuredContent?.type !== 'coverage-decision') throw new Error('get_who_dpi_h decision failed');
+
+const gmOcc = await rpc({ jsonrpc: '2.0', id: 30, method: 'tools/call', params: { name: 'get_govstack_mapping', arguments: { occ_requirement_id: 'OCC-GOVSTACK-WALLET-R001' } } }, session);
+if (gmOcc.json.result.structuredContent?.state !== 'reviewed' || gmOcc.json.result.structuredContent?.mappings?.length !== 8) throw new Error('get_govstack_mapping OCC lookup failed');
+if (!gmOcc.json.result.structuredContent.scoped_answer.includes('not authority to read the whole history')) throw new Error('GovStack scoped denial missing');
+if (!gmOcc.json.result.structuredContent.sources?.some(s => s.source_key === 'govstack-wallet-beta-preview-180a420b')) throw new Error('GovStack source id missing');
+if (!gmOcc.json.result.structuredContent.mappings?.some(m => m.source?.revision === '180a420b565cb785eb07bff69355031f704dc878')) throw new Error('GovStack revision missing');
+const gmDoc = await rpc({ jsonrpc: '2.0', id: 31, method: 'tools/call', params: { name: 'get_govstack_mapping', arguments: { upstream_working_label: 'DOC-4' } } }, session);
+if (gmDoc.json.result.structuredContent?.mappings?.[0]?.mapping_id !== 'GVM-DOC-001') throw new Error('get_govstack_mapping working-label lookup failed');
+const gmUnknown = await rpc({ jsonrpc: '2.0', id: 32, method: 'tools/call', params: { name: 'get_govstack_mapping', arguments: { occ_requirement_id: 'OCC-NO-SUCH-R999' } } }, session);
+if (gmUnknown.json.result.structuredContent?.state !== 'unknown' || gmUnknown.json.result.structuredContent?.mappings?.length !== 0) throw new Error('get_govstack_mapping must return explicit unknown');
+const gmBadArg = await rpc({ jsonrpc: '2.0', id: 33, method: 'tools/call', params: { name: 'get_govstack_mapping', arguments: { url: 'https://example.invalid/x' } } }, session);
+if (!gmBadArg.json.result.isError || !gmBadArg.json.result.content[0].text.includes('unknown argument')) throw new Error('get_govstack_mapping unknown argument not rejected');
+const gmUrl = await rpc({ jsonrpc: '2.0', id: 34, method: 'tools/call', params: { name: 'get_govstack_mapping', arguments: { occ_requirement_id: 'https://example.invalid/x' } } }, session);
+if (!gmUrl.json.result.isError || !gmUrl.json.result.content[0].text.includes('URL values are not accepted')) throw new Error('get_govstack_mapping URL argument not rejected');
+const gmCompare = await rpc({ jsonrpc: '2.0', id: 35, method: 'tools/call', params: { name: 'get_govstack_mapping', arguments: { source_key: 'govstack-wallet-beta-preview-180a420b', compare_source_key: 'govstack-wallet-beta-preview-180a420b' } } }, session);
+if (gmCompare.json.result.structuredContent?.comparison?.state !== 'same-reviewed-snapshot') throw new Error('get_govstack_mapping reviewed comparison failed');
+
+const govCases = JSON.parse(fs.readFileSync(path.join(ROOT, 'tests/mcp/govstack_mapping_eval.json'), 'utf8')).cases;
+for (let i = 0; i < govCases.length; i++) {
+  const c = govCases[i];
+  const r = await rpc({ jsonrpc: '2.0', id: 40 + i, method: 'tools/call', params: { name: c.tool, arguments: c.arguments } }, session);
+  if (c.expect_is_error) {
+    if (!r.json.result.isError || !r.json.result.content[0].text.includes(c.expect_error_contains)) throw new Error(`GovStack eval ${c.id} did not reject`);
+    continue;
+  }
+  const sc = r.json.result.structuredContent || {};
+  if (sc.state !== c.expect_state) throw new Error(`GovStack eval ${c.id} state ${sc.state}`);
+  if ((sc.mappings || []).some(m => (c.expect_mapping_ids || []).length && !c.expect_mapping_ids.includes(m.mapping_id))) throw new Error(`GovStack eval ${c.id} unexpected mapping`);
+  for (const id of c.expect_mapping_ids || []) if (!(sc.mappings || []).some(m => m.mapping_id === id)) throw new Error(`GovStack eval ${c.id} missing ${id}`);
+  for (const key of c.expect_any_source_key || []) if (!(sc.sources || []).some(s => s.source_key === key)) throw new Error(`GovStack eval ${c.id} missing source ${key}`);
+  for (const term of c.expect_scoped_answer_terms || []) if (!sc.scoped_answer?.includes(term)) throw new Error(`GovStack eval ${c.id} missing denial term`);
+  if (c.expect_module && sc.mappings?.[0]?.module !== c.expect_module) throw new Error(`GovStack eval ${c.id} wrong module`);
+  for (const term of c.must_not_contain || []) if (JSON.stringify(sc).toLowerCase().includes(term.toLowerCase())) throw new Error(`GovStack eval ${c.id} made a product claim`);
+}
+if (!JSON.stringify(gmOcc.json.result.structuredContent.evidence_scope_note).includes('Candidate monitor snapshots')) throw new Error('GovStack eval must not read unreviewed candidates');
 const agenda = await rpc({ jsonrpc: '2.0', id: 20, method: 'tools/call', params: { name: 'get_research', arguments: { id: 'OCC-RQ-P01' } } }, session);
 if (!agenda.json.result.structuredContent?.question) throw new Error('get_research agenda failed');
 const publication = await rpc({ jsonrpc: '2.0', id: 21, method: 'tools/call', params: { name: 'get_research', arguments: { id: 'OCC-WP-03' } } }, session);

@@ -23,6 +23,18 @@
     {
       "category": "api-file",
       "change": "added",
+      "key": "public-json:data/govstack-monitor-baseline.json",
+      "requires_review": false
+    },
+    {
+      "category": "api-file",
+      "change": "added",
+      "key": "public-json:data/govstack-monitor.json",
+      "requires_review": false
+    },
+    {
+      "category": "api-file",
+      "change": "added",
       "key": "public-json:data/govstack-procurement.json",
       "requires_review": false
     },
@@ -60,6 +72,12 @@
       "category": "linked-json",
       "change": "added",
       "key": "json-link:demo/govstack-wallet/evidence/wallet-decision-report.json",
+      "requires_review": false
+    },
+    {
+      "category": "mcp-tool",
+      "change": "added",
+      "key": "tool:get_govstack_mapping",
       "requires_review": false
     },
     {
@@ -2469,6 +2487,14 @@
       "requires_review": false
     },
     {
+      "after_sha256": "0f60ebf9db7fd1efea2ead28b363f49d41edc058185ce6ba303535e41b169996",
+      "before_sha256": "91def1a6a07b5db103794b9c67ca81bab86947f0474a5b88b7e23940ab707386",
+      "category": "linked-resource",
+      "change": "modified",
+      "key": ".well-known/mcp.json",
+      "requires_review": true
+    },
+    {
       "after_sha256": "901f90ad8dd8d88e312510d6a2f2626c94f4768a540764339f4df3083ed70379",
       "before_sha256": "133bdb6e5d4b1fe510b1ff5863229bac1128a87d7c075d4ee21927319e21b5f7",
       "category": "linked-resource",
@@ -2477,7 +2503,7 @@
       "requires_review": true
     },
     {
-      "after_sha256": "ab090d33c4c4bb28598fe2f8171f0cd1ae3df460e197eeadc598dda64a5534c6",
+      "after_sha256": "a934383f0a4062eef145cc1f0be86bd4b6a8e12cdc78ff0e7b282d9e90786d6f",
       "before_sha256": "564bc0dd6410613c81db64b10dca3fad2b9812c8685901fd268410273958df74",
       "category": "linked-resource",
       "change": "modified",
@@ -2509,7 +2535,7 @@
       "requires_review": true
     },
     {
-      "after_sha256": "d50b8dfcfc32b3b4ccd0f9a4478bfb7b961e63cf83afbed9e4e3065ee1e059b4",
+      "after_sha256": "004e41ebce451b785afa6475ed33b907c747b95b03adf252c8a3b7b40c551ee1",
       "before_sha256": "2955797f3c41cd83078390dd5e790b72a9a55fe83bae8f85c6c3ba09120fcdc3",
       "category": "linked-resource",
       "change": "modified",
@@ -2533,6 +2559,18 @@
     {
       "category": "public-json-hash",
       "change": "added",
+      "key": "data/govstack-monitor-baseline.json",
+      "requires_review": false
+    },
+    {
+      "category": "public-json-hash",
+      "change": "added",
+      "key": "data/govstack-monitor.json",
+      "requires_review": false
+    },
+    {
+      "category": "public-json-hash",
+      "change": "added",
       "key": "data/govstack-procurement.json",
       "requires_review": false
     },
@@ -2541,6 +2579,14 @@
       "change": "added",
       "key": "data/govstack-sources.json",
       "requires_review": false
+    },
+    {
+      "after_sha256": "0f60ebf9db7fd1efea2ead28b363f49d41edc058185ce6ba303535e41b169996",
+      "before_sha256": "91def1a6a07b5db103794b9c67ca81bab86947f0474a5b88b7e23940ab707386",
+      "category": "public-json-hash",
+      "change": "modified",
+      "key": ".well-known/mcp.json",
+      "requires_review": true
     },
     {
       "after_sha256": "faa313a4960d1c8b051816e3f60433659d677242894d586f5add7d377d8e7e87",
@@ -2567,7 +2613,7 @@
       "requires_review": true
     },
     {
-      "after_sha256": "749ac2b76255cc284e12f6bb5cb740699f6b171b30511f69f27076c78ab29869",
+      "after_sha256": "1b92f9e413a24637b5ad008a8042c72655a6fd5e89b2106cfb87ce3f4e8fd994",
       "before_sha256": "65bd4c530cd4b138a90065f6b2d3587ba24d48a0cea27a3a776fa9b1441927e2",
       "category": "public-json-hash",
       "change": "modified",
@@ -2631,7 +2677,7 @@
       "requires_review": true
     },
     {
-      "after_sha256": "ab090d33c4c4bb28598fe2f8171f0cd1ae3df460e197eeadc598dda64a5534c6",
+      "after_sha256": "a934383f0a4062eef145cc1f0be86bd4b6a8e12cdc78ff0e7b282d9e90786d6f",
       "before_sha256": "564bc0dd6410613c81db64b10dca3fad2b9812c8685901fd268410273958df74",
       "category": "public-json-hash",
       "change": "modified",
@@ -2647,7 +2693,7 @@
       "requires_review": true
     },
     {
-      "after_sha256": "69835c21f8a08a0d39096c2213a49a4a5e0250241f617d810538c8a09bccbe8e",
+      "after_sha256": "32c2bc1d8e5be9aa033ce593558d9c7d99c9eccece7022578a5aea20a753c35d",
       "before_sha256": "ffbb7c181df7921f50c0726f60e10220f3857e4b62ea07db3d6dfb34c7c144fa",
       "category": "public-json-hash",
       "change": "modified",
@@ -2695,11 +2741,33 @@
       "requires_review": true
     },
     {
-      "after_sha256": "69835c21f8a08a0d39096c2213a49a4a5e0250241f617d810538c8a09bccbe8e",
+      "category": "mcp-tool-contract",
+      "change": "added",
+      "key": "get_govstack_mapping",
+      "requires_review": false
+    },
+    {
+      "after_sha256": "0f60ebf9db7fd1efea2ead28b363f49d41edc058185ce6ba303535e41b169996",
+      "before_sha256": "91def1a6a07b5db103794b9c67ca81bab86947f0474a5b88b7e23940ab707386",
+      "category": "contract",
+      "change": "modified",
+      "key": ".well-known/mcp.json",
+      "requires_review": true
+    },
+    {
+      "after_sha256": "32c2bc1d8e5be9aa033ce593558d9c7d99c9eccece7022578a5aea20a753c35d",
       "before_sha256": "ffbb7c181df7921f50c0726f60e10220f3857e4b62ea07db3d6dfb34c7c144fa",
       "category": "contract",
       "change": "modified",
       "key": "api/tools.json",
+      "requires_review": true
+    },
+    {
+      "after_sha256": "9254074b883d26074fbeee49c2f3581e450a5a6e0b5227ae912cdd2bf2d335d2",
+      "before_sha256": "05f068fbfe0ce38b3411c152cee0c7db8438f32ae38a4f8f396bbe74078988c8",
+      "category": "contract",
+      "change": "modified",
+      "key": "workers/occ-mcp/src/service.js",
       "requires_review": true
     },
     {
@@ -3053,7 +3121,7 @@
   ],
   "generated_by": "tools/content_preservation.py",
   "kind": "content-preservation-comparison",
-  "observation_sha256": "3307860c5caafa156468a90cac06e49b6c3b1e827acfeb6ba10e041c8406c9f0",
+  "observation_sha256": "bac14bc21983e55832ed49d1daf15a6d39a991ba6883f3460737cd2467abddc0",
   "requires_review": [
     {
       "after": "building-blocks.html#govstack-document-management",
@@ -3159,6 +3227,14 @@
       "section": "gaps.html#open-gap-register"
     },
     {
+      "after_sha256": "0f60ebf9db7fd1efea2ead28b363f49d41edc058185ce6ba303535e41b169996",
+      "before_sha256": "91def1a6a07b5db103794b9c67ca81bab86947f0474a5b88b7e23940ab707386",
+      "category": "linked-resource",
+      "change": "modified",
+      "key": ".well-known/mcp.json",
+      "requires_review": true
+    },
+    {
       "after_sha256": "901f90ad8dd8d88e312510d6a2f2626c94f4768a540764339f4df3083ed70379",
       "before_sha256": "133bdb6e5d4b1fe510b1ff5863229bac1128a87d7c075d4ee21927319e21b5f7",
       "category": "linked-resource",
@@ -3167,7 +3243,7 @@
       "requires_review": true
     },
     {
-      "after_sha256": "ab090d33c4c4bb28598fe2f8171f0cd1ae3df460e197eeadc598dda64a5534c6",
+      "after_sha256": "a934383f0a4062eef145cc1f0be86bd4b6a8e12cdc78ff0e7b282d9e90786d6f",
       "before_sha256": "564bc0dd6410613c81db64b10dca3fad2b9812c8685901fd268410273958df74",
       "category": "linked-resource",
       "change": "modified",
@@ -3199,7 +3275,7 @@
       "requires_review": true
     },
     {
-      "after_sha256": "d50b8dfcfc32b3b4ccd0f9a4478bfb7b961e63cf83afbed9e4e3065ee1e059b4",
+      "after_sha256": "004e41ebce451b785afa6475ed33b907c747b95b03adf252c8a3b7b40c551ee1",
       "before_sha256": "2955797f3c41cd83078390dd5e790b72a9a55fe83bae8f85c6c3ba09120fcdc3",
       "category": "linked-resource",
       "change": "modified",
@@ -3212,6 +3288,14 @@
       "category": "linked-resource",
       "change": "modified",
       "key": "pagefind/pagefind-entry.json",
+      "requires_review": true
+    },
+    {
+      "after_sha256": "0f60ebf9db7fd1efea2ead28b363f49d41edc058185ce6ba303535e41b169996",
+      "before_sha256": "91def1a6a07b5db103794b9c67ca81bab86947f0474a5b88b7e23940ab707386",
+      "category": "public-json-hash",
+      "change": "modified",
+      "key": ".well-known/mcp.json",
       "requires_review": true
     },
     {
@@ -3239,7 +3323,7 @@
       "requires_review": true
     },
     {
-      "after_sha256": "749ac2b76255cc284e12f6bb5cb740699f6b171b30511f69f27076c78ab29869",
+      "after_sha256": "1b92f9e413a24637b5ad008a8042c72655a6fd5e89b2106cfb87ce3f4e8fd994",
       "before_sha256": "65bd4c530cd4b138a90065f6b2d3587ba24d48a0cea27a3a776fa9b1441927e2",
       "category": "public-json-hash",
       "change": "modified",
@@ -3303,7 +3387,7 @@
       "requires_review": true
     },
     {
-      "after_sha256": "ab090d33c4c4bb28598fe2f8171f0cd1ae3df460e197eeadc598dda64a5534c6",
+      "after_sha256": "a934383f0a4062eef145cc1f0be86bd4b6a8e12cdc78ff0e7b282d9e90786d6f",
       "before_sha256": "564bc0dd6410613c81db64b10dca3fad2b9812c8685901fd268410273958df74",
       "category": "public-json-hash",
       "change": "modified",
@@ -3319,7 +3403,7 @@
       "requires_review": true
     },
     {
-      "after_sha256": "69835c21f8a08a0d39096c2213a49a4a5e0250241f617d810538c8a09bccbe8e",
+      "after_sha256": "32c2bc1d8e5be9aa033ce593558d9c7d99c9eccece7022578a5aea20a753c35d",
       "before_sha256": "ffbb7c181df7921f50c0726f60e10220f3857e4b62ea07db3d6dfb34c7c144fa",
       "category": "public-json-hash",
       "change": "modified",
@@ -3367,11 +3451,27 @@
       "requires_review": true
     },
     {
-      "after_sha256": "69835c21f8a08a0d39096c2213a49a4a5e0250241f617d810538c8a09bccbe8e",
+      "after_sha256": "0f60ebf9db7fd1efea2ead28b363f49d41edc058185ce6ba303535e41b169996",
+      "before_sha256": "91def1a6a07b5db103794b9c67ca81bab86947f0474a5b88b7e23940ab707386",
+      "category": "contract",
+      "change": "modified",
+      "key": ".well-known/mcp.json",
+      "requires_review": true
+    },
+    {
+      "after_sha256": "32c2bc1d8e5be9aa033ce593558d9c7d99c9eccece7022578a5aea20a753c35d",
       "before_sha256": "ffbb7c181df7921f50c0726f60e10220f3857e4b62ea07db3d6dfb34c7c144fa",
       "category": "contract",
       "change": "modified",
       "key": "api/tools.json",
+      "requires_review": true
+    },
+    {
+      "after_sha256": "9254074b883d26074fbeee49c2f3581e450a5a6e0b5227ae912cdd2bf2d335d2",
+      "before_sha256": "05f068fbfe0ce38b3411c152cee0c7db8438f32ae38a4f8f396bbe74078988c8",
+      "category": "contract",
+      "change": "modified",
+      "key": "workers/occ-mcp/src/service.js",
       "requires_review": true
     },
     {
@@ -3431,16 +3531,16 @@
   ],
   "schema_version": "2.0",
   "summary": {
-    "added": 304,
+    "added": 310,
     "by_category": {
       "anchor": {
         "added": 27
       },
       "api-file": {
-        "added": 3
+        "added": 5
       },
       "contract": {
-        "modified": 1
+        "modified": 3
       },
       "fragment-reference": {
         "added": 37
@@ -3450,7 +3550,13 @@
       },
       "linked-resource": {
         "added": 11,
-        "modified": 7
+        "modified": 8
+      },
+      "mcp-tool": {
+        "added": 1
+      },
+      "mcp-tool-contract": {
+        "added": 1
       },
       "page-link": {
         "added": 42
@@ -3460,8 +3566,8 @@
         "modified": 4
       },
       "public-json-hash": {
-        "added": 3,
-        "modified": 19
+        "added": 5,
+        "modified": 20
       },
       "qualification": {
         "added": 4
@@ -3492,9 +3598,9 @@
         "added": 5
       }
     },
-    "modified": 36,
+    "modified": 40,
     "relocated": 0,
     "removed": 0,
-    "requires_review": 36
+    "requires_review": 40
   }
 }
