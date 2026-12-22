@@ -12,6 +12,7 @@ The catalogue is a set of canonical JSON records plus generated views. It is des
 | `data/who-dpi-h-goals.json` | Local G1–G7 goal dataset: paraphrase, source phrase, editorial assessment, components, scenario, proposed indicator, journeys, research questions and gaps. |
 | `data/who-dpi-h-review.json` | Proposed Appendix C review register: local IDs, locators, paraphrases, relationships, reviewer status and explicit unreviewed scope. |
 | `data/who-dpi-h-sources.json` | Dated source register: publisher, URL, edition, retrieval and verification dates, PDF digest and limits. |
+| `data/govstack-sources.json` | Dated source register for observed GovStack revisions: declared version, ref, full commit, displayed revision, content snapshot, URN, release date, maturity, licence, review status, limitations and recorded disagreements. One entry per specification, channel and revision. |
 | `data/who-dpi-h-adjudication.json` | First-batch proposed coverage decisions for unmapped Appendix C requirement rows: proposed outcome, proposed new requirement ID, rationale, proposed test and reviewer state. |
 | `data/assessments.json` | Versioned assessment records: seven local automated API-test results (EHRbase pass, CaboLabs partial, HAPI FHIR pass, FerroEHR pass, OpenCR partial, Snowstorm pass, X-Road partial) and no not-tested proposals. Results are scoped and not independent verification. |
 | `data/assessment-triage.json` | Planning route for every software record: requirement test, component test, document review or OCC requirements first. Not an assessment result. |
@@ -24,7 +25,7 @@ The catalogue is a set of canonical JSON records plus generated views. It is des
 | `data/catalogue.json` | **Generated** consolidated export. Do not edit. |
 | `data/legacy/catalogue-0.3.0.json` | Frozen input used by `tools/migrate_catalogue.py`. |
 
-Schemas: [`schemas/who-component.schema.json`](../schemas/who-component.schema.json), [`schemas/who-goals.schema.json`](../schemas/who-goals.schema.json), [`schemas/who-review.schema.json`](../schemas/who-review.schema.json), [`schemas/who-sources.schema.json`](../schemas/who-sources.schema.json), [`schemas/who-adjudication.schema.json`](../schemas/who-adjudication.schema.json), [`schemas/block.schema.json`](../schemas/block.schema.json), [`schemas/software.schema.json`](../schemas/software.schema.json), [`schemas/assessment.schema.json`](../schemas/assessment.schema.json), [`schemas/assessment-triage.schema.json`](../schemas/assessment-triage.schema.json), [`schemas/software-repositories.schema.json`](../schemas/software-repositories.schema.json), [`schemas/transition.schema.json`](../schemas/transition.schema.json), [`schemas/transition-plan.schema.json`](../schemas/transition-plan.schema.json), [`schemas/migration-evidence.schema.json`](../schemas/migration-evidence.schema.json), [`schemas/governance.schema.json`](../schemas/governance.schema.json), [`schemas/authorization-evidence.schema.json`](../schemas/authorization-evidence.schema.json), [`schemas/research-programme.schema.json`](../schemas/research-programme.schema.json).
+Schemas: [`schemas/who-component.schema.json`](../schemas/who-component.schema.json), [`schemas/who-goals.schema.json`](../schemas/who-goals.schema.json), [`schemas/who-review.schema.json`](../schemas/who-review.schema.json), [`schemas/who-sources.schema.json`](../schemas/who-sources.schema.json), [`schemas/who-adjudication.schema.json`](../schemas/who-adjudication.schema.json), [`schemas/govstack-sources.schema.json`](../schemas/govstack-sources.schema.json), [`schemas/block.schema.json`](../schemas/block.schema.json), [`schemas/software.schema.json`](../schemas/software.schema.json), [`schemas/assessment.schema.json`](../schemas/assessment.schema.json), [`schemas/assessment-triage.schema.json`](../schemas/assessment-triage.schema.json), [`schemas/software-repositories.schema.json`](../schemas/software-repositories.schema.json), [`schemas/transition.schema.json`](../schemas/transition.schema.json), [`schemas/transition-plan.schema.json`](../schemas/transition-plan.schema.json), [`schemas/migration-evidence.schema.json`](../schemas/migration-evidence.schema.json), [`schemas/governance.schema.json`](../schemas/governance.schema.json), [`schemas/authorization-evidence.schema.json`](../schemas/authorization-evidence.schema.json), [`schemas/research-programme.schema.json`](../schemas/research-programme.schema.json).
 
 ## Identifiers
 
@@ -85,6 +86,23 @@ match an `add-requirement` coverage decision in both directions. See
 The register's `functional_requirement_reviews` array records a first-pass row-level comparison for Lifelong Health Record (21 rows), Terminology Service (25 rows) and Logical Information Model Repository (17 rows). Each row has a local ID such as `OCC-WHO-AC-LHR-FR01`, source row number, official external references when present, business process, source status, locator, paraphrase, relationship, candidate OCC requirement IDs, rationale, uncovered parts, reviewer status and evidence. `unmapped` means no OCC requirement is currently proposed. Every row stays `not-reviewed` until a named reviewer records a decision. The rows are not a conformance score; uncovered coverage is tracked as gap G32.
 
 `data/who-dpi-h-sources.json` records the WHO/ITU PDF and the online folio separately. Do not assign the PDF's edition to the folio without evidence. Source observations are dated and retrieval is not verification of every claim. `tools/monitor_sources.py` includes these URLs in its optional availability/change-marker report.
+
+## GovStack source observations
+
+`data/govstack-sources.json` records one observation per specification, channel and revision: the
+local key, optional block link, title, publication status, declared version, URN, canonical and
+preview URLs, repository, ref, full commit, displayed revision, snapshot, reviewed-bytes digest,
+release date, maturity, licence, checked date, retrieval method, review status, limitations and any
+recorded disagreements. A beta preview is a `draft-preview`, not a release.
+
+`declared_version`, `upstream_urn`, `immutable_commit`, `release_date`, `maturity` and `licence` each
+use an observation object. `{"state":"present","value":"..."}` carries a sourced value. The states
+`missing`, `unknown` and `explicitly-absent` require a note explaining what was observed; they are
+not interchangeable. A published page may validly have an explicitly absent declared version, but a
+record marked `published` may not carry a draft version or a `beta-preview` channel.
+`tools/govstack_sources.py` checks duplicate keys, block links, URL shapes, revision and digest
+relationships, publication status and the observation states. The schema is
+`schemas/govstack-sources.schema.json`; validation is local and never fetches a source.
 
 ## WHO DPI-H coverage decisions
 

@@ -3,6 +3,7 @@
 import json, re, sys
 from pathlib import Path
 from who_dpi_h import validate_alignment, validate_adjudication
+from govstack_sources import validate_govstack_sources
 
 ROOT = Path(__file__).resolve().parents[1]
 BLOCK_CATEGORIES = {'shared-public-infrastructure', 'healthcare-specific-infrastructure', 'proposed-occ-capability'}
@@ -206,6 +207,7 @@ def validate():
     errors = []
     blocks = load('blocks.json'); software = load('software.json')
     who = load('who-dpi-h.json'); assessments = load('assessments.json'); gaps = load('gaps.json')
+    govstack_sources = load('govstack-sources.json')
     glossary = load('glossary.json')
     requirements = load('requirements.json')['items']
 
@@ -497,6 +499,11 @@ def validate():
             errors.append(f'gap {g["id"]}: migration extension without description')
         if mig and not mig.get('evidence_requirements'):
             errors.append(f'gap {g["id"]}: migration extension without evidence_requirements')
+        if 'residual_work' in g:
+            residual = g['residual_work']
+            if (not isinstance(residual, list) or not residual
+                    or not all(isinstance(x, str) and x.strip() for x in residual)):
+                errors.append(f'gap {g["id"]}: residual_work must be a non-empty list of strings')
 
     # G14 is the register's single view of every software record whose license is
     # still unknown. Derive the expected membership from the canonical software
@@ -764,6 +771,7 @@ def validate():
         who, who_goals, who_review, who_sources, blocks, requirements, journey_ids,
         programme_question_ids, {g.get('id') for g in gaps.get('items', [])}, exported)
     errors += validate_adjudication(who_adjudication, who_review, requirements, who, exported)
+    errors += validate_govstack_sources(govstack_sources, blocks, exported)
 
     if errors:
         print(f'Catalogue validation FAILED with {len(errors)} error(s):')

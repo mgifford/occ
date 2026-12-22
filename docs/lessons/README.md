@@ -6,6 +6,7 @@ This is the canonical home for durable lessons: what changed our practice, what 
 
 | Record | Scope |
 | --- | --- |
+| [govstack-draft-revision-register](govstack-draft-revision-register.md) | GovStack draft revisions: keep displayed revisions, full commits, snapshots and byte digests separate; state missingness explicitly; leave partial coverage in the gap; keep the reviewed baseline static. |
 | [content-design-phase-1](content-design-phase-1.md) | Content-design Phase 1A/1B and close-out: lead with purpose, measure links and destinations separately, protect examples and anchors, scope component counters to direct children, and leave the preservation gate for human review. |
 | [content-design-phase-1c](content-design-phase-1c.md) | Content-design Phase 1C navigation: progressive disclosure, responsive focus management, persistent Search, accessible button/current state, and explainable additive preservation changes. |
 | [content-design-phase-1d1](content-design-phase-1d1.md) | Adoption page-navigation pilot: derive complete contents from generated sections, preserve indexed shortcut text, report block-kind changes honestly, measure real arrival positions after scrolling, regenerate conflicts from merged source, and re-check PR state before further pushes. |

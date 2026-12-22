@@ -36,6 +36,8 @@ WHO_SOURCES_DOC = json.loads((ROOT/'data/who-dpi-h-sources.json').read_text())
 WHO_SOURCE_BY_ID = {x['id']: x for x in WHO_SOURCES_DOC['sources']}
 WHO_ADJUDICATION_DOC = json.loads((ROOT/'data/who-dpi-h-adjudication.json').read_text())
 WHO_ADJUDICATION = WHO_ADJUDICATION_DOC['decisions']
+GOVSTACK_SOURCES_DOC = json.loads((ROOT/'data/govstack-sources.json').read_text())
+GOVSTACK_SOURCES = GOVSTACK_SOURCES_DOC['sources']
 WHO_LAYERS = [('foundational-shared-data', 'Foundational shared data'), ('business-services', 'Business services')]
 REQUIREMENTS = json.loads((ROOT/'data/requirements.json').read_text())['items']
 ASSESSMENTS = json.loads((ROOT/'data/assessments.json').read_text())['items']
@@ -224,6 +226,7 @@ FOUNDATION = {
     'who_goals': json.loads((ROOT/'data/who-dpi-h-goals.json').read_text())['goals'],
     'who_review': json.loads((ROOT/'data/who-dpi-h-review.json').read_text()),
     'who_adjudication': json.loads((ROOT/'data/who-dpi-h-adjudication.json').read_text()),
+    'govstack_sources': GOVSTACK_SOURCES_DOC,
 }, indent=2, ensure_ascii=False) + '\n')
 
 build_repository_inventory()
@@ -1980,6 +1983,61 @@ filters = ('''<div class="filters" id="catalogue-filters" hidden><div class="fie
            '''<option value="proposed-occ-capability">Proposed OCC capabilities</option></select></div></div>'''
            f'<p class="small" id="catalogue-count" role="status">{len(BLOCKS)} building blocks: 14 GovStack '
            '''capabilities, 15 healthcare and OCC blocks and one shared architecture baseline.</p>''')
+
+def govstack_observed_value(observation):
+    if observation['state'] == 'present':
+        return observation['value']
+    return {
+        'missing': 'missing',
+        'unknown': 'unknown',
+        'explicitly-absent': 'explicitly absent',
+    }.get(observation['state'], observation['state'])
+
+govstack_source_rows = []
+govstack_discrepancies = []
+for source in GOVSTACK_SOURCES:
+    block_id = source.get('block_id')
+    if block_id and block_id in BLOCKS_BY_ID:
+        block_cell = link('building-blocks.html#' + block_id, BLOCKS_BY_ID[block_id]['name'])
+    else:
+        block_cell = '—'
+    status = ('Draft preview' if source['publication_status'] == 'draft-preview' else 'Published')
+    status += f" · {source['review_status']}"
+    govstack_source_rows.append(
+        f'<tr><th scope="row">{link(source["preview_url"], source["title"])} '
+        f'<span class="small">({link(source["canonical_url"], "published page")})</span></th>'
+        f'<td>{e(govstack_observed_value(source["declared_version"]))}</td>'
+        f'<td>{e(source["ref"])}</td>'
+        f'<td><code>{e(source["displayed_revision"])}</code></td>'
+        f'<td><code>{e(source["snapshot_id"])}</code></td>'
+        f'<td>{block_cell}</td>'
+        f'<td>{e(status)}<br><span class="small">{e(source["checked_at"])}</span></td></tr>')
+    for note in source.get('discrepancies', []):
+        govstack_discrepancies.append(f'<li><strong>{e(source["title"])}:</strong> {e(note)}</li>')
+
+govstack_source_section = section(
+    'GovStack beta preview provenance',
+    '<p>Three GovStack beta previews were rechecked on 2026-12-22. The table records what the preview '
+    'page itself displayed, its repository ref and snapshot, and which OCC block, if any, the source '
+    'can describe. These are <strong>draft previews, not released specifications</strong>; the published '
+    'pages named by each record were not compared and their versions remain unknown. '
+    + link('data/govstack-sources.json', 'Read the source register (JSON)')
+    + ' · ' + link('data/catalogue.json', 'Catalogue export (JSON)')
+    + ' · ' + link('docs/upstream/govstack-provenance.md', 'Provenance method and questions') + '.</p>'
+    + '<div class="tablewrap" tabindex="0" role="region" aria-label="GovStack beta preview provenance">'
+    + '<table><caption>GovStack beta previews observed 2026-12-22; declarations are not a release or '
+    + 'maturity claim</caption><thead><tr>'
+    + '<th scope="col">Specification (preview; published page)</th>'
+    + '<th scope="col">Declared version</th><th scope="col">Repository ref</th>'
+    + '<th scope="col">Displayed revision</th><th scope="col">Content snapshot</th>'
+    + '<th scope="col">OCC block</th><th scope="col">Status and checked date</th>'
+    + '</tr></thead><tbody>' + ''.join(govstack_source_rows) + '</tbody></table></div>'
+    + ('<h3>Recorded discrepancies</h3><ul class="candidates">' + ''.join(govstack_discrepancies) + '</ul>'
+       if govstack_discrepancies else ''),
+    'Draft observations stay separate from published references. Every value is either sourced or '
+    'recorded as missing, unknown or explicitly absent.',
+    cls='white', ident='govstack-beta-preview-provenance')
+
 page('building-blocks.html', 'Building blocks',
      'Explore the normalized catalogue of shared, healthcare-specific and proposed OCC capabilities.',
      head('Choose capabilities, not products',
@@ -2003,7 +2061,7 @@ page('building-blocks.html', 'Building blocks',
              'Every record states its origin, specification reference, healthcare application and the software identified so far. Missing software is recorded as a gap rather than filled with a plausible-looking example.') +
      section('Do not confuse compatibility with interchangeability',
              '<p>For a real replacement, compare exact versions, profile support, operations, migration and rollback. A terminology service may share some FHIR operations with another while using different code-system versions or content licences. An identity provider may support OIDC without implementing clinical authorization.</p><div class="actions">' +
-             btn('sandbox.html', 'Explore swap scenarios') + btn('software.html', 'Browse the software catalogue') + btn('gaps.html', 'View missing capabilities', True) + '</div>', cls='tinted') + section('WHO DPI-H components', who_table, 'All twelve components from the WHO/ITU DPI-H Draft V1.0 are mapped to candidate OCC blocks. These are investigation leads, not verified equivalence claims. Read the <a href="who-dpi-h.html">WHO DPI-H alignment</a> for goals, mapping notes and Appendix C review status.', cls='white'), True)
+             btn('sandbox.html', 'Explore swap scenarios') + btn('software.html', 'Browse the software catalogue') + btn('gaps.html', 'View missing capabilities', True) + '</div>', cls='tinted') + section('WHO DPI-H components', who_table, 'All twelve components from the WHO/ITU DPI-H Draft V1.0 are mapped to candidate OCC blocks. These are investigation leads, not verified equivalence claims. Read the <a href="who-dpi-h.html">WHO DPI-H alignment</a> for goals, mapping notes and Appendix C review status.', cls='white') + govstack_source_section, True)
 
 # Software catalogue
 LICENCE_ORDER = ['open-source', 'open-core', 'source-available', 'proprietary', 'unknown']
@@ -3438,7 +3496,11 @@ for g in GAPS['items']:
             '<ul class="candidates">' + ''.join(f'<li>{e(x)}</li>' for x in mig.get('evidence_requirements', [])) + '</ul>'
             '<h4>Limitations</h4><ul class="candidates">' + ''.join(f'<li>{e(x)}</li>' for x in mig.get('limitations', [])) + '</ul>'
             + ('<h4>Upstream projects</h4><p>' + ups + '</p>' if ups else '') + '</details>')
-    gap_cards.append(f'<article class="card gap-card" id="{g["id"]}"><span class="tag gap">{e(g["priority"])}</span><p class="small">{e(g["id"])} · Proposed investigation</p><h3>{e(g["name"])}</h3><p>{e(g["why"])}</p><dl><dt>Proposed deliverable</dt><dd>{e(g["deliverable"])}</dd><dt>Evidence of completion</dt><dd>{e(g["proof"])}</dd><dt>Related capabilities</dt><dd>{references}</dd></dl>{migration_html}</article>')
+    residual_html = ''
+    if g.get('residual_work'):
+        residual_html = ('<h4>Residual work</h4><ul class="candidates">'
+                         + ''.join(f'<li>{e(x)}</li>' for x in g['residual_work']) + '</ul>')
+    gap_cards.append(f'<article class="card gap-card" id="{g["id"]}"><span class="tag gap">{e(g["priority"])}</span><p class="small">{e(g["id"])} · Proposed investigation</p><h3>{e(g["name"])}</h3><p>{e(g["why"])}</p><dl><dt>Proposed deliverable</dt><dd>{e(g["deliverable"])}</dd><dt>Evidence of completion</dt><dd>{e(g["proof"])}</dd><dt>Related capabilities</dt><dd>{references}</dd></dl>{residual_html}{migration_html}</article>')
 rq_cards = []
 for rq in TRANSITIONS['research_questions']:
     gap_links = ' · '.join(link('gaps.html#' + gid, gid) for gid in rq.get('gap_ids', []))

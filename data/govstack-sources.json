@@ -1,0 +1,189 @@
+{
+  "schema_version": "1.0",
+  "status": "draft",
+  "checked_at": "2026-12-22",
+  "note": "Dated observations of three GovStack beta previews, rechecked 2026-12-22. A beta preview is not a released specification. The register is the reviewed baseline: normal builds and tests do not change it, and a later change check must write candidates separately and preserve this record when retrieval fails.",
+  "sources": [
+    {
+      "id": "govstack-framework-beta-preview-c125e243",
+      "specification": "specification-framework",
+      "title": "GovStack Specification Framework",
+      "block_id": null,
+      "channel": "beta-preview",
+      "publication_status": "draft-preview",
+      "declared_version": {
+        "state": "present",
+        "value": "1.0-draft.1",
+        "note": "Beta preview page footer and metadata.yml versions[0].version."
+      },
+      "upstream_urn": {
+        "state": "present",
+        "value": "govstack:spec",
+        "note": "Specification metadata table and metadata.yml."
+      },
+      "canonical_url": "https://specs.govstack.global/specification-framework",
+      "preview_url": "https://beta.specs.govstack.global/specification-framework/",
+      "repository": "https://github.com/GovStackWorkingGroup/specification-framework",
+      "ref": "development",
+      "immutable_commit": {
+        "state": "present",
+        "value": "c125e243fbe3b5eb28523f05681f5ff9b6bcbcb3",
+        "note": "GitHub tree link in the beta index."
+      },
+      "displayed_revision": "c125e243",
+      "snapshot_id": "78089ee02661",
+      "snapshot_sha256": "78089ee02661b65bc3d350948354bd3fbb26e3341530812e3dfa3f34990dfbed",
+      "reviewed_bytes": {
+        "sha256": "e30d6691c95dd21efec07d2a9d657bed6a63b17e26ae0a3f7b831622d450276c",
+        "method": "HTTP response body of preview_url retrieved 2026-12-22"
+      },
+      "release_date": {
+        "state": "explicitly-absent",
+        "note": "The beta preview specification metadata says 'Release date: Not assigned'; metadata.yml has an empty release_date for this version."
+      },
+      "maturity": {
+        "state": "unknown",
+        "note": "Neither the preview page metadata table nor metadata.yml at c125e243 states a maturity."
+      },
+      "licence": {
+        "state": "missing",
+        "note": "No LICENSE file is in the pinned commit tree, and no licence statement was found in the preview page or the repository README."
+      },
+      "checked_at": "2026-12-22",
+      "retrieval_method": "HTTP GET of the public beta preview page and its metadata link; GitHub files read at the pinned commit.",
+      "review_status": "unreviewed",
+      "limitations": [
+        "Observed in the GovStack beta preview only; the canonical published page named by canonical_url was not compared, so its version remains unknown.",
+        "The content snapshot and its full digest are upstream values from the page's visible snapshot text and title attribute; OCC has not recomputed the content snapshot from source files.",
+        "This is a dated source record, not a conformance, security, clinical, endorsement or maturity assessment.",
+        "The licence for this specification was not established from the reviewed repository files."
+      ],
+      "discrepancies": [
+        "The beta index shows 'development @ c125e24' (7 characters); the preview page footer shows 'c125e243' (8 characters). Both point to full commit c125e243fbe3b5eb28523f05681f5ff9b6bcbcb3. OCC records the page-footer value as displayed_revision and the full commit as immutable_commit."
+      ]
+    },
+    {
+      "id": "govstack-wallet-beta-preview-180a420b",
+      "specification": "wallet",
+      "title": "Wallet",
+      "block_id": "govstack-wallet",
+      "channel": "beta-preview",
+      "publication_status": "draft-preview",
+      "declared_version": {
+        "state": "present",
+        "value": "2.0-draft",
+        "note": "Beta preview page footer and metadata.yml versions[0].version."
+      },
+      "upstream_urn": {
+        "state": "present",
+        "value": "govstack:spec:bb:wallet",
+        "note": "Specification metadata table and metadata.yml."
+      },
+      "canonical_url": "https://specs.govstack.global/bb-wallet/",
+      "preview_url": "https://beta.specs.govstack.global/bb/wallet/",
+      "repository": "https://github.com/GovStackWorkingGroup/bb-wallet",
+      "ref": "feat/v2.0",
+      "immutable_commit": {
+        "state": "present",
+        "value": "180a420b565cb785eb07bff69355031f704dc878",
+        "note": "GitHub tree link in the beta index."
+      },
+      "displayed_revision": "180a420b",
+      "snapshot_id": "d449abdd1662",
+      "snapshot_sha256": "d449abdd16624ca9960120e489a4eeb8e1c9cda97c2ff67e2114c89fb23de45d",
+      "reviewed_bytes": {
+        "sha256": "30251301f933060c8655ffabcc7361a0eef97bb8b2d251ecd4ef87f0584b8e1d",
+        "method": "HTTP response body of preview_url retrieved 2026-12-22"
+      },
+      "release_date": {
+        "state": "explicitly-absent",
+        "note": "The beta preview specification metadata says 'Release date: Not assigned'; metadata.yml omits release_date for 2.0-draft."
+      },
+      "maturity": {
+        "state": "unknown",
+        "note": "Neither the preview page metadata table nor metadata.yml at 180a420b states a maturity."
+      },
+      "licence": {
+        "state": "present",
+        "value": "Apache-2.0",
+        "note": "The LICENSE file at the pinned commit is the Apache License, Version 2.0.",
+        "evidence_url": "https://github.com/GovStackWorkingGroup/bb-wallet/blob/180a420b565cb785eb07bff69355031f704dc878/LICENSE"
+      },
+      "checked_at": "2026-12-22",
+      "retrieval_method": "HTTP GET of the public beta preview page and its metadata link; GitHub files read at the pinned commit.",
+      "review_status": "unreviewed",
+      "limitations": [
+        "Observed in the GovStack beta preview only; the canonical published page named by canonical_url was not compared, so its version remains unknown.",
+        "The content snapshot and its full digest are upstream values from the page's visible snapshot text and title attribute; OCC has not recomputed the content snapshot from source files.",
+        "This is a dated source record, not a conformance, security, clinical, endorsement or maturity assessment.",
+        "The preview is the 2.0-draft branch, not a released Wallet version. Other Wallet versions listed in metadata.yml were not reviewed."
+      ],
+      "discrepancies": [
+        "The beta index shows 'feat/v2.0 @ 180a420' (7 characters); the preview page footer shows '180a420b' (8 characters). Both point to full commit 180a420b565cb785eb07bff69355031f704dc878. OCC records the page-footer value as displayed_revision and the full commit as immutable_commit."
+      ]
+    },
+    {
+      "id": "govstack-document-management-beta-preview-3785bbd1",
+      "specification": "document-management",
+      "title": "Document Management",
+      "block_id": null,
+      "channel": "beta-preview",
+      "publication_status": "draft-preview",
+      "declared_version": {
+        "state": "present",
+        "value": "0.6-draft",
+        "note": "Beta preview page footer and metadata.yml versions[0].version."
+      },
+      "upstream_urn": {
+        "state": "present",
+        "value": "govstack:spec:bb:dms",
+        "note": "Specification metadata table and metadata.yml."
+      },
+      "canonical_url": "https://specs.govstack.global/document-management/",
+      "preview_url": "https://beta.specs.govstack.global/bb/document-management/",
+      "repository": "https://github.com/GovStackWorkingGroup/bb-file-management",
+      "ref": "v0.6",
+      "immutable_commit": {
+        "state": "present",
+        "value": "3785bbd16cd5dbb4099058fdf29ea0db27bf8c52",
+        "note": "GitHub tree link in the beta index."
+      },
+      "displayed_revision": "3785bbd1",
+      "snapshot_id": "34097f5946e1",
+      "snapshot_sha256": "34097f5946e1a431983836cfd2f18b722b6970e88c09858ec50cd6eda230db4e",
+      "reviewed_bytes": {
+        "sha256": "301354464fc6a3d903af87155e03e2c59aec2e33f5f1096b16bbfdc1e026254c",
+        "method": "HTTP response body of preview_url retrieved 2026-12-22"
+      },
+      "release_date": {
+        "state": "explicitly-absent",
+        "note": "The beta preview specification metadata says 'Release date: Not assigned'; metadata.yml has an empty release_date for 0.6-draft."
+      },
+      "maturity": {
+        "state": "present",
+        "value": "1",
+        "note": "metadata.yml declares 'maturity: 1'; the beta preview's 'Deliberate deviations' section says 'metadata.yml declares maturity 1'. OCC records the stated value without interpreting its numeric scale."
+      },
+      "licence": {
+        "state": "present",
+        "value": "Apache-2.0",
+        "note": "The LICENSE file at the pinned commit is the Apache License, Version 2.0.",
+        "evidence_url": "https://github.com/GovStackWorkingGroup/bb-file-management/blob/3785bbd16cd5dbb4099058fdf29ea0db27bf8c52/LICENSE"
+      },
+      "checked_at": "2026-12-22",
+      "retrieval_method": "HTTP GET of the public beta preview page and its metadata link; GitHub files read at the pinned commit.",
+      "review_status": "unreviewed",
+      "limitations": [
+        "Observed in the GovStack beta preview only; the canonical published page named by canonical_url was not compared, so its version remains unknown.",
+        "The content snapshot and its full digest are upstream values from the page's visible snapshot text and title attribute; OCC has not recomputed the content snapshot from source files.",
+        "This is a dated source record, not a conformance, security, clinical, endorsement or maturity assessment.",
+        "The preview index summary, the preview page's metadata box and the page's introduction disagree about extensions and conformance modules; see discrepancies."
+      ],
+      "discrepancies": [
+        "The beta index shows 'v0.6 @ 3785bbd' (7 characters); the preview page footer shows '3785bbd1' (8 characters). Both point to full commit 3785bbd16cd5dbb4099058fdf29ea0db27bf8c52. OCC records the page-footer value as displayed_revision and the full commit as immutable_commit.",
+        "The beta index summary calls Document Management a 'Test draft, not yet migrated to a core and extensions'. The preview page metadata box says 'Extensions: None declared', while the page introduction and metadata.yml at 3785bbd declare three conformance modules: File Management (CORE), Working Document Collaboration (EXTENSION) and Records Management (EXTENSION). OCC records these statements without choosing between them.",
+        "The beta index uses the specification name 'Document Management' and the repository path bb-file-management; the preview URL path is /bb/document-management/. Both are recorded as observed."
+      ]
+    }
+  ]
+}
