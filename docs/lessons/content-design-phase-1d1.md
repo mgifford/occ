@@ -48,3 +48,15 @@ and [page-navigation test](../../tests/page_navigation_test.mjs).
    baseline approval, archived the previous baseline and accepted decision,
    cleared the active decision list and regenerated an empty comparison. A
    merge alone did not promote the baseline.
+9. **Resolve generated conflicts by regenerating from merged source.** When
+   main advanced through PR #189, the conflicts included generated inventory,
+   comparison and Pagefind files plus one narrative section. Merge the source
+   and rerun the build, search build and inventory instead of hand-unioning
+   counts, hashes or binary index files. Re-anchor the review to the new
+   baseline and re-approve the resulting exact observation.
+10. **Re-check the PR state before pushing after checks turn green.** A
+    maintainer can merge as soon as the checks turn green. A docs-only status
+    commit pushed to the old branch after PR #188 merged did not land in main;
+    its content was superseded by the post-merge close-out. If the PR is
+    already merged, start a fresh branch from main for follow-up work rather
+    than pushing to the merged branch.
