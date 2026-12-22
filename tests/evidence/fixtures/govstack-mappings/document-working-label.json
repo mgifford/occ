@@ -1,0 +1,38 @@
+{
+  "id": "GVM-DOC-905",
+  "check_key": "document-working-label-fixture",
+  "check_label": "Document working-label fixture",
+  "occ_requirement_id": "OCC-LHR-R002",
+  "occ_obligation": "normative",
+  "journey_stages": [
+    {
+      "journey_id": "cross-border-childhood-immunization",
+      "stage": 3
+    }
+  ],
+  "source_key": "govstack-document-management-beta-preview-3785bbd1",
+  "capability": "exchange",
+  "functionality": "issued-documents",
+  "module": "records-management",
+  "module_dependencies": [],
+  "upstream_requirement_id": null,
+  "upstream_working_label": "doc-4-issuance-status",
+  "provisional": true,
+  "upstream_locator": {
+    "file": "requirements/issued-documents.md",
+    "line": 38,
+    "detail": "Working label DOC-4, line 38; the YAML id is blank and the comment says the number is issued on acceptance."
+  },
+  "upstream_level": "RECOMMENDED",
+  "upstream_status": "DRAFT",
+  "conditions": [],
+  "relationship": "candidate-match",
+  "rationale": "Synthetic validator fixture only. It shows how a blank upstream id from Document Management is preserved as a provisional local working label. It is not part of the live mapping register, is not a semantic coverage claim and does not authorise a Doc Management mapping ahead of phase 3.",
+  "status": "proposed",
+  "reviewer_status": "not-reviewed",
+  "reviewer": null,
+  "reviewed_on": null,
+  "verification_method": "Synthetic fixture: check that a blank upstream id is accepted only when a working label, file locator and provisional flag are present.",
+  "test_outcome": "not-tested",
+  "evidence_refs": []
+}

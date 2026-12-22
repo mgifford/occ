@@ -38,6 +38,9 @@ WHO_ADJUDICATION_DOC = json.loads((ROOT/'data/who-dpi-h-adjudication.json').read
 WHO_ADJUDICATION = WHO_ADJUDICATION_DOC['decisions']
 GOVSTACK_SOURCES_DOC = json.loads((ROOT/'data/govstack-sources.json').read_text())
 GOVSTACK_SOURCES = GOVSTACK_SOURCES_DOC['sources']
+GOVSTACK_SOURCES_BY_ID = {s['id']: s for s in GOVSTACK_SOURCES}
+GOVSTACK_MAPPINGS_DOC = json.loads((ROOT/'data/govstack-mappings.json').read_text())
+GOVSTACK_MAPPINGS = GOVSTACK_MAPPINGS_DOC['items']
 WHO_LAYERS = [('foundational-shared-data', 'Foundational shared data'), ('business-services', 'Business services')]
 REQUIREMENTS = json.loads((ROOT/'data/requirements.json').read_text())['items']
 ASSESSMENTS = json.loads((ROOT/'data/assessments.json').read_text())['items']
@@ -227,6 +230,7 @@ FOUNDATION = {
     'who_review': json.loads((ROOT/'data/who-dpi-h-review.json').read_text()),
     'who_adjudication': json.loads((ROOT/'data/who-dpi-h-adjudication.json').read_text()),
     'govstack_sources': GOVSTACK_SOURCES_DOC,
+    'govstack_mappings': GOVSTACK_MAPPINGS_DOC,
 }, indent=2, ensure_ascii=False) + '\n')
 
 build_repository_inventory()
@@ -2038,6 +2042,95 @@ govstack_source_section = section(
     'recorded as missing, unknown or explicitly absent.',
     cls='white', ident='govstack-beta-preview-provenance')
 
+govstack_mapping_rows = []
+govstack_mapping_details = []
+govstack_mapping_counts = {
+    key: sum(1 for item in GOVSTACK_MAPPINGS if item['relationship'] == key)
+    for key in GOVSTACK_MAPPINGS_DOC['relationship_definitions']
+}
+for mapping in sorted(GOVSTACK_MAPPINGS, key=lambda item: item['id']):
+    source = GOVSTACK_SOURCES_BY_ID.get(mapping['source_key'])
+    locator = mapping.get('upstream_locator')
+    commit = govstack_observed_value(source['immutable_commit']) if source else ''
+    upstream_url = None
+    if source and locator and commit:
+        upstream_url = (source['repository'].rstrip('/') + '/blob/' + commit + '/'
+                        + locator['file'])
+        if locator.get('line'):
+            upstream_url += f"#L{locator['line']}"
+    if mapping.get('upstream_requirement_id'):
+        upstream_text = 'Wallet requirement ' + mapping['upstream_requirement_id']
+    elif mapping.get('upstream_working_label'):
+        upstream_text = mapping['upstream_working_label'] + ' (provisional working label)'
+    elif mapping['relationship'] == 'occ-addition':
+        upstream_text = 'No upstream requirement; OCC addition'
+    else:
+        upstream_text = 'No matching upstream requirement located'
+    upstream_html = link(upstream_url, upstream_text) if upstream_url else e(upstream_text)
+    level = mapping.get('upstream_level') or 'not assigned'
+    upstream_status = mapping.get('upstream_status') or 'not assigned'
+    condition_text = '; '.join(mapping.get('conditions') or []) or 'none'
+    evidence = mapping.get('evidence_refs') or []
+    evidence_html = (' · '.join(link(ref, ref) for ref in evidence) if evidence
+                     else 'none recorded; no test run')
+    reviewer = mapping.get('reviewer_status') or 'not-reviewed'
+    if mapping.get('reviewer'):
+        reviewer += ' — ' + mapping['reviewer']
+    govstack_mapping_rows.append(
+        f'<tr><td><a href="#{e(mapping["id"])}"><code>{e(mapping["id"])}</code></a></td>'
+        f'<td>{e(mapping["check_label"])}</td>'
+        f'<td>{link("requirements.html#" + mapping["occ_requirement_id"], mapping["occ_requirement_id"])}</td>'
+        f'<td>{upstream_html}</td>'
+        f'<td>{e(level)} / {e(upstream_status)}</td>'
+        f'<td>{e(mapping["relationship"])}</td>'
+        f'<td>{e(mapping["test_outcome"])}</td></tr>')
+    govstack_mapping_details.append(
+        f'<details class="mapping-detail" id="{e(mapping["id"])}">'
+        f'<summary><code>{e(mapping["id"])}</code> · {e(mapping["check_label"])} · '
+        f'{e(mapping["relationship"])}</summary>'
+        f'<p><strong>Rationale.</strong> {e(mapping["rationale"])}</p>'
+        f'<p><strong>Conditions.</strong> {e(condition_text)}</p>'
+        f'<p><strong>Verification method.</strong> {e(mapping["verification_method"])}</p>'
+        f'<p><strong>Upstream wording.</strong> {upstream_html}'
+        + (f' — {e(locator["file"])}'
+           + (f' line {locator["line"]}' if locator.get('line') else '')
+           + f' ({e(locator["detail"])})' if locator else '')
+        + f'. Declared level: {e(level)}; upstream status: {e(upstream_status)}.</p>'
+        f'<p><strong>Test outcome.</strong> {e(mapping["test_outcome"])}; evidence: {evidence_html}. '
+        f'<strong>Reviewer status.</strong> {e(reviewer)}.</p>'
+        f'<p class="small">Source: {link(source["preview_url"], source["title"])} '
+        f'({e(source["declared_version"]["value"])}, revision '
+        f'<code>{e(source["displayed_revision"])}</code>).</p></details>')
+
+govstack_mapping_section = section(
+    'GovStack Wallet requirement crosswalk',
+    '<p>Seven candidate mapping rows connect the proposed obligation '
+    + link('requirements.html#OCC-GOVSTACK-WALLET-R001', 'OCC-GOVSTACK-WALLET-R001')
+    + ' to the Wallet 2.0-draft preview at <code>180a420b</code>. They cover four independently '
+    'testable checks: minimum disclosure, status checking, offline freshness and record-access '
+    'denial. The rows are candidates for review, not evidence that any product implements the '
+    'outcome. Upstream level, OCC obligation and actual test outcome are separate fields; every '
+    'row is still <code>not-tested</code>. Existing WHO/ITU Appendix C traces are unchanged.</p>'
+    + '<p class="small"><strong>Relationship counts (rows, not products):</strong> '
+    + ' · '.join(f'{e(key)}: {value}' for key, value in govstack_mapping_counts.items()) + '.</p>'
+    + '<div class="tablewrap" tabindex="0" role="region" aria-label="GovStack Wallet requirement crosswalk">'
+    + '<table><caption>Candidate mapping rows for OCC-GOVSTACK-WALLET-R001 against the Wallet '
+    + '2.0-draft preview at 180a420b</caption><thead><tr>'
+    + '<th scope="col">Mapping</th><th scope="col">Check</th><th scope="col">OCC requirement</th>'
+    + '<th scope="col">Upstream requirement</th><th scope="col">Upstream level / status</th>'
+    + '<th scope="col">Relationship</th><th scope="col">Test outcome</th></tr></thead><tbody>'
+    + ''.join(govstack_mapping_rows) + '</tbody></table></div>'
+    + '<h3>Mapping rationale and checks</h3>' + ''.join(govstack_mapping_details)
+    + '<p class="small">'
+    + link('data/govstack-mappings.json', 'Read the mapping register (JSON)')
+    + ' · ' + link('data/govstack-sources.json', 'Source register (JSON)')
+    + ' · ' + link('docs/upstream/govstack-mappings.md', 'Mapping method and missing-value rules')
+    + '</p>',
+    'A candidate row is one edge between an OCC requirement and an upstream requirement or a '
+    'recorded gap. One requirement may have many rows; one upstream requirement may later link '
+    'to more than one OCC requirement.',
+    cls='white', ident='govstack-wallet-requirement-crosswalk')
+
 page('building-blocks.html', 'Building blocks',
      'Explore the normalized catalogue of shared, healthcare-specific and proposed OCC capabilities.',
      head('Choose capabilities, not products',
@@ -2061,7 +2154,7 @@ page('building-blocks.html', 'Building blocks',
              'Every record states its origin, specification reference, healthcare application and the software identified so far. Missing software is recorded as a gap rather than filled with a plausible-looking example.') +
      section('Do not confuse compatibility with interchangeability',
              '<p>For a real replacement, compare exact versions, profile support, operations, migration and rollback. A terminology service may share some FHIR operations with another while using different code-system versions or content licences. An identity provider may support OIDC without implementing clinical authorization.</p><div class="actions">' +
-             btn('sandbox.html', 'Explore swap scenarios') + btn('software.html', 'Browse the software catalogue') + btn('gaps.html', 'View missing capabilities', True) + '</div>', cls='tinted') + section('WHO DPI-H components', who_table, 'All twelve components from the WHO/ITU DPI-H Draft V1.0 are mapped to candidate OCC blocks. These are investigation leads, not verified equivalence claims. Read the <a href="who-dpi-h.html">WHO DPI-H alignment</a> for goals, mapping notes and Appendix C review status.', cls='white') + govstack_source_section, True)
+             btn('sandbox.html', 'Explore swap scenarios') + btn('software.html', 'Browse the software catalogue') + btn('gaps.html', 'View missing capabilities', True) + '</div>', cls='tinted') + section('WHO DPI-H components', who_table, 'All twelve components from the WHO/ITU DPI-H Draft V1.0 are mapped to candidate OCC blocks. These are investigation leads, not verified equivalence claims. Read the <a href="who-dpi-h.html">WHO DPI-H alignment</a> for goals, mapping notes and Appendix C review status.', cls='white') + govstack_source_section + govstack_mapping_section, True)
 
 # Software catalogue
 LICENCE_ORDER = ['open-source', 'open-core', 'source-available', 'proprietary', 'unknown']
