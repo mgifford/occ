@@ -1,0 +1,10 @@
+flowchart TD
+  accTitle: How shared maintenance could be funded
+  accDescr: Customers contract for services. Suppliers contribute to pooled maintenance. Independent implementers can use releases. Funding and decision rights need separate disclosure.
+  H["Health service"] -->|Contracts| S["Implementation supplier"]
+  S -->|Contributes| F["Custodian fund"]
+  F -->|Commissions| M["Shared maintenance"]
+  M --> R["Public release"]
+  R --> S
+  R --> I["Independent implementer"]
+  F --> T["Published accounts and conflicts"]
