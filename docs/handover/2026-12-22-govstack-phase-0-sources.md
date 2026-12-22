@@ -1,7 +1,7 @@
 # Handover: GovStack phase 0 — draft source register
 
 Date: 2026-12-22. Status: in review (unmerged). Branch: `govstack/phase-0-sources`, opened from
-`origin/main` at `d7b5d834`. PR: pending. Worktree: `/tmp/occ-govstack-phase0`.
+`origin/main` at `d7b5d834`. PR: [#195](https://github.com/mgifford/occ/pull/195). Worktree: `/tmp/occ-govstack-phase0`.
 
 ## What changed
 
