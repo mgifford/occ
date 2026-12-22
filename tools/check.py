@@ -88,6 +88,9 @@ skill_ids={s['id'] for s in skills}
 assert len(skill_ids)==len(skills), 'duplicate skill id'
 for s in skills:
     assert (ROOT/s['path']).exists(), s['path']
+from skills_manifest import load_manifest as _load_skill_manifest, validate_manifest as _validate_skill_manifest
+_skill_errors = _validate_skill_manifest(_load_skill_manifest())
+assert not _skill_errors, _skill_errors
 svg_assets = sorted((ROOT/'assets/illustrations').glob('*.svg')) + sorted((ROOT/'assets/diagrams').glob('*.svg'))
 for f in svg_assets:
     text = f.read_text()

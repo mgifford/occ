@@ -120,6 +120,11 @@ and sample records verified. Corpus map published at `docs/upstream/corpus-map.m
 conformance evidence, adoption planning) separated from upstream knowledge, with a manifest and
 untrusted-source boundary. Review and installation remain operator decisions.
 
+**P2-4 progress (2026-12-22):** the five existing skill IDs now have an explicit use/ownership/minimum
+input/reference/output/evidence-limit/reviewer contract, a shared `skills/shared/occ-concepts.md`
+reference, machine-checked shared dependencies and routing fixtures. The optional with/without
+guidance evaluation is documented but not run. No new skill or MCP execution surface was added.
+
 **P2-5 progress (2026-12-07):** Five schema-valid proposed test records cover EHRbase/openEHR, Snowstorm/FHIR terminology, HAPI FHIR exchange, OpenCR registry matching and X-Road information mediation. Each now has explicit acceptance evidence and limitations; all remain `proposed-test` and `not-tested`, with no assessor or result. Review findings and execution gaps are recorded in `docs/reviews/assessment-starter-review.md`. No assessment has been executed.
 
 ## Phase 3 — demonstration and conformance

@@ -51,6 +51,9 @@ certify or operate.
 - No task in this directory redefines OCC's architecture. openEHR remains the required clinical
   information foundation, FHIR the exchange layer, and SNOMED CT the terminology basis, as recorded in
   `docs/adr/` and `skills/occ-architecture/SKILL.md`.
+- OCC skills are plain repository files read by a person or agent, not MCP tools or resources.
+  The manifest and routing fixtures describe how to find a skill; no MCP call installs, retrieves or
+  executes a skill. No external skill becomes executable through this interface.
 
 ## Reproducing the checks
 

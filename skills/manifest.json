@@ -1,12 +1,342 @@
 {
-  "schema_version": "1.0",
+  "schema_version": "1.1",
   "status": "draft",
-  "reviewed": "2026-12-04",
+  "reviewed": "2026-12-22",
+  "path_base": "repository-root",
+  "read_first": [
+    "skills/README.md",
+    "skills/shared/occ-concepts.md"
+  ],
+  "required_sections": [
+    "Use when",
+    "Other skills own",
+    "Minimum inputs",
+    "Required references",
+    "Procedure",
+    "Expected output",
+    "Evidence limits",
+    "Reviewer must decide"
+  ],
+  "shared_files": [
+    {
+      "id": "occ-concepts",
+      "path": "skills/shared/occ-concepts.md",
+      "sha256": "7b6147a0c496c9586c9411840ba87cfe56db8edc2a88695ed60671fb5452a78c"
+    },
+    {
+      "id": "corpus-map",
+      "path": "docs/upstream/corpus-map.md",
+      "sha256": "cd2bab059c1ec848078db620a75df2304f8a0a2ee6147c6648a4a122eb1dc3d2"
+    },
+    {
+      "id": "data-format",
+      "path": "docs/data-format.md",
+      "sha256": "a2746ab5cc79bb09e0955a7617c65cd5063379d4ef78fd6e95572429e6898f69"
+    },
+    {
+      "id": "roadmap",
+      "path": "docs/roadmap.md",
+      "sha256": "21c05e2ae6b5247b9055505466389ad6ddd1460f4bfa9321ba8f969d6e51bf22"
+    }
+  ],
+  "redirects": {},
   "skills": [
-    {"id": "occ-architecture", "path": "skills/occ-architecture/SKILL.md", "purpose": "Apply OCC decisions and boundaries to new work.", "review": "draft"},
-    {"id": "govstack-alignment", "path": "skills/govstack-alignment/SKILL.md", "purpose": "Classify a capability as reuse, profile, extension, native, cross-cutting or research.", "review": "draft"},
-    {"id": "software-evaluation", "path": "skills/software-evaluation/SKILL.md", "purpose": "Verify and record a software implementation without overclaiming.", "review": "draft"},
-    {"id": "conformance-evidence", "path": "skills/conformance-evidence/SKILL.md", "purpose": "Map requirements to evidence tiers and record results.", "review": "draft"},
-    {"id": "adoption-planning", "path": "skills/adoption-planning/SKILL.md", "purpose": "Design an incremental pathway with validation and rollback.", "review": "draft"}
-  ]
+    {
+      "id": "occ-architecture",
+      "path": "skills/occ-architecture/SKILL.md",
+      "purpose": "Apply OCC decisions and boundaries to new work.",
+      "review": "draft",
+      "use_when": [
+        "orienting in OCC",
+        "proposing a block, software, page or requirement",
+        "answering where something belongs or why it is the clinical foundation",
+        "reviewing a change against accepted ADRs"
+      ],
+      "not_for": [
+        "GovStack classification, crosswalk or healthcare-profile authoring -> govstack-alignment",
+        "software record, licence or supplier capability -> software-evaluation",
+        "assessment, evidence tier or independent reproduction -> conformance-evidence",
+        "migration, validation and rollback -> adoption-planning"
+      ],
+      "minimum_inputs": [
+        "decision or question plus affected person or care task",
+        "candidate files, records or identifiers",
+        "current branch, commit and any unflushed work"
+      ],
+      "depends_on": [
+        "skills/shared/occ-concepts.md",
+        "docs/adr/0001-openehr-foundation.md",
+        "docs/adr/0002-fhir-boundary.md",
+        "docs/adr/0003-govstack-dependency.md",
+        "docs/adr/0004-block-classification.md",
+        "docs/data-format.md",
+        "docs/roadmap.md"
+      ],
+      "optional_references": [
+        "docs/adr/README.md",
+        "docs/upstream/corpus-map.md",
+        "docs/reviews/awaiting-review.md",
+        "skills/README.md"
+      ],
+      "expected_output": "A reviewable record or document change with stable IDs, sources, dates, scope, evidence status and unknowns.",
+      "evidence_limits": [
+        "ADR or capability is not test evidence",
+        "local run is not independent verification",
+        "summary is not a primary citation"
+      ],
+      "reviewer_decides": [
+        "new or changed architecture decision",
+        "conformance, clinical readiness, endorsement or maturity claim",
+        "conflict between sources or unsupported classification"
+      ],
+      "routing_signals": [
+        "why openehr",
+        "where does this belong",
+        "architecture decision",
+        "clinical foundation"
+      ],
+      "handoff_to": [
+        "govstack-alignment",
+        "software-evaluation",
+        "conformance-evidence",
+        "adoption-planning"
+      ]
+    },
+    {
+      "id": "govstack-alignment",
+      "path": "skills/govstack-alignment/SKILL.md",
+      "purpose": "Classify a capability as reuse, profile, extension, native, cross-cutting or research.",
+      "review": "draft",
+      "use_when": [
+        "classifying a capability against a GovStack block",
+        "mapping OCC requirements to GovStack wording",
+        "authoring a healthcare profile",
+        "checking the exact upstream revision behind a reference"
+      ],
+      "not_for": [
+        "software record, licence or supplier evidence -> software-evaluation",
+        "test, evidence tier or independent reproduction -> conformance-evidence",
+        "migration or rollback -> adoption-planning",
+        "repository-wide architecture or new ADR -> occ-architecture"
+      ],
+      "minimum_inputs": [
+        "capability or healthcare need in one neutral sentence",
+        "closest block, OCC requirement or journey stage if known",
+        "source record or revision, or an explicit unknown note"
+      ],
+      "depends_on": [
+        "skills/shared/occ-concepts.md",
+        "docs/upstream/corpus-map.md",
+        "docs/upstream/govstack-provenance.md",
+        "docs/upstream/govstack-mappings.md",
+        "data/govstack-sources.json",
+        "data/govstack-mappings.json",
+        "data/blocks.json",
+        "schemas/block.schema.json"
+      ],
+      "optional_references": [
+        "docs/profiles/wallet.md",
+        "docs/profiles/document-management.md",
+        "docs/adr/0004-block-classification.md",
+        "docs/adr/0010-requirements-provenance.md",
+        "data/requirements.json",
+        "data/journeys.json",
+        "data/gaps.json"
+      ],
+      "expected_output": "A block, mapping or profile note with source revision, classification or relationship, dates, scope, evidence status and gaps.",
+      "evidence_limits": [
+        "capability or module is not implementation proof",
+        "draft preview does not establish a release, maturity or endorsement",
+        "upstream level is not an OCC obligation or test outcome"
+      ],
+      "reviewer_decides": [
+        "new or changed block classification or upstream relationship",
+        "accepting a mapping",
+        "whether a gap is an OCC addition or upstream request",
+        "equivalence, maturity or readiness claim"
+      ],
+      "routing_signals": [
+        "classify document custody",
+        "classify",
+        "govstack alignment",
+        "healthcare profile"
+      ],
+      "handoff_to": [
+        "conformance-evidence",
+        "software-evaluation",
+        "adoption-planning"
+      ]
+    },
+    {
+      "id": "software-evaluation",
+      "path": "skills/software-evaluation/SKILL.md",
+      "purpose": "Verify and record a software implementation without overclaiming.",
+      "review": "draft",
+      "use_when": [
+        "adding or reviewing a software record",
+        "assessing a candidate supplier artefact or licence",
+        "checking whether a repository exists for a claimed capability"
+      ],
+      "not_for": [
+        "evidence tier, test result or independent verification -> conformance-evidence",
+        "capability classification or GovStack profile -> govstack-alignment",
+        "adoption pathway or rollback -> adoption-planning",
+        "architectural boundary or new block -> occ-architecture"
+      ],
+      "minimum_inputs": [
+        "artefact repository, release, container or package URL",
+        "claimed capability or block and edition or version",
+        "licence evidence and checked date",
+        "the decision the record must support"
+      ],
+      "depends_on": [
+        "skills/shared/occ-concepts.md",
+        "docs/upstream/corpus-map.md",
+        "docs/data-format.md",
+        "schemas/software.schema.json",
+        "data/software.json",
+        "docs/upstream/govstack-provenance.md"
+      ],
+      "optional_references": [
+        "schemas/assessment.schema.json",
+        "data/assessments.json",
+        "docs/adr/0003-govstack-dependency.md",
+        "docs/adr/0004-block-classification.md",
+        "docs/mcp/README.md"
+      ],
+      "expected_output": "A schema-valid software record or dated review note with version, licence, sources, capability mapping, evidence type, limits and questions.",
+      "evidence_limits": [
+        "open-source licence is not sustainability, accessibility, security or clinical fitness",
+        "documented support is not tested support",
+        "catalogue inclusion is not conformance"
+      ],
+      "reviewer_decides": [
+        "accepting a licence classification or mixed-licence decision",
+        "promoting evidence beyond documented capability",
+        "confirming supplier suitability or clinical, security or accessibility claim"
+      ],
+      "routing_signals": [
+        "assess a candidate supplier",
+        "candidate supplier",
+        "software record"
+      ],
+      "handoff_to": [
+        "conformance-evidence"
+      ]
+    },
+    {
+      "id": "conformance-evidence",
+      "path": "skills/conformance-evidence/SKILL.md",
+      "purpose": "Map requirements to evidence tiers and record results.",
+      "review": "draft",
+      "use_when": [
+        "planning or recording an assessment against an OCC requirement",
+        "choosing an evidence tier",
+        "explaining local, supplier and independent evidence"
+      ],
+      "not_for": [
+        "software record, licence or supplier capability -> software-evaluation",
+        "capability classification or GovStack profile -> govstack-alignment",
+        "migration, validation and rollback -> adoption-planning",
+        "architecture decision -> occ-architecture"
+      ],
+      "minimum_inputs": [
+        "requirement ID and scope",
+        "implementation, version, specification revision and fixtures",
+        "method and acceptance criteria fixed before the result",
+        "assessor relationship and independence"
+      ],
+      "depends_on": [
+        "skills/shared/occ-concepts.md",
+        "docs/data-format.md",
+        "schemas/assessment.schema.json",
+        "data/assessments.json"
+      ],
+      "optional_references": [
+        "docs/assurance/README.md",
+        "docs/assurance/assessment-programme.md",
+        "docs/upstream/corpus-map.md",
+        "docs/mcp/README.md",
+        "tests/knowledge/eval.json"
+      ],
+      "expected_output": "A schema-valid assessment record plus a plain-language claim, tier, outcome, independence and limits.",
+      "evidence_limits": [
+        "API connectivity is not semantic interoperability or clinical safety",
+        "clean automated scan is not conformance",
+        "local OCC run is not independent verification"
+      ],
+      "reviewer_decides": [
+        "accepting independent verification or conformance",
+        "changing evidence tier, applicability or scope after a result",
+        "closing failed or partial finding or declaring real-population non-applicability"
+      ],
+      "routing_signals": [
+        "independent run",
+        "conformance evidence",
+        "evidence tier",
+        "test result"
+      ],
+      "handoff_to": [
+        "adoption-planning"
+      ]
+    },
+    {
+      "id": "adoption-planning",
+      "path": "skills/adoption-planning/SKILL.md",
+      "purpose": "Design an incremental pathway with validation and rollback.",
+      "review": "draft",
+      "use_when": [
+        "planning a migration, pilot or incremental adoption",
+        "designing validation, fallback and rollback",
+        "preparing procurement implications and exit terms"
+      ],
+      "not_for": [
+        "capability classification or healthcare profile -> govstack-alignment",
+        "software record, licence or supplier -> software-evaluation",
+        "evidence or test result -> conformance-evidence",
+        "architecture decision -> occ-architecture"
+      ],
+      "minimum_inputs": [
+        "starting capability, system and care or public-health need",
+        "people, organisations, legal, identity, consent and accessibility constraints",
+        "existing systems, options to retain and decision owners",
+        "first increment and accountable owner"
+      ],
+      "depends_on": [
+        "skills/shared/occ-concepts.md",
+        "docs/adoption/change-plan-template.md",
+        "docs/roadmap.md",
+        "adoption.html",
+        "journeys.html"
+      ],
+      "optional_references": [
+        "docs/procurement/guidance.md",
+        "docs/profiles/wallet.md",
+        "docs/profiles/document-management.md",
+        "docs/adr/0007-authorization-separate-from-record-continuity.md",
+        "data/transitions.json",
+        "data/governance.json"
+      ],
+      "expected_output": "A pathway note with prerequisites, retained components, validation, rollback, decision rights, procurement implications and next-stage criteria.",
+      "evidence_limits": [
+        "migration is not inherently safe",
+        "a plan is not validation or procurement compliance",
+        "a local demo is not readiness"
+      ],
+      "reviewer_decides": [
+        "go/no-go for each stage and rollback authority",
+        "legal, clinical, privacy, accessibility and workforce trade-offs",
+        "any readiness, compliance, endorsement or national applicability claim"
+      ],
+      "routing_signals": [
+        "plan a migration",
+        "migration pathway",
+        "adoption plan",
+        "rollout plan"
+      ],
+      "handoff_to": []
+    }
+  ],
+  "routing_fixtures": "skills/routing-fixtures.json",
+  "evaluation_plan": "skills/evaluation.md"
 }
