@@ -1,7 +1,7 @@
 # Preservation comparison
 
 - Baseline: `occ-preservation-2026-12-21-phase-1d1-adoption-navigation`
-- Observation: `f49a265ee478483d8c86d4280d4c75a33725eb3fd14fa5a25885540c19ee0155`
+- Observation: `3307860c5caafa156468a90cac06e49b6c3b1e827acfeb6ba10e041c8406c9f0`
 - Baseline observation digest: `dfd87b8fd28ec628d74905cc3fdb64e697274339ddb8edc001de2a5443f7c652`
 
 This is a change report for review, not an automatic statement that the
@@ -10,43 +10,61 @@ review decision; additions do not.
 
 | Change | Count |
 | --- | ---: |
-| Added | 250 |
+| Added | 304 |
 | Removed | 0 |
-| Modified | 35 |
+| Modified | 36 |
 | Relocated | 0 |
-| Needs review | 35 |
+| Needs review | 36 |
 
 ## By category
 
 | Category | Added | Removed | Modified | Relocated |
 | --- | ---: | ---: | ---: | ---: |
-| anchor | 18 | 0 | 0 | 0 |
-| api-file | 2 | 0 | 0 | 0 |
+| anchor | 27 | 0 | 0 | 0 |
+| api-file | 3 | 0 | 0 | 0 |
 | contract | 0 | 0 | 1 | 0 |
-| fragment-reference | 23 | 0 | 0 | 0 |
-| linked-json | 2 | 0 | 0 | 0 |
-| linked-resource | 6 | 0 | 6 | 0 |
-| page-link | 36 | 0 | 0 | 0 |
-| prose | 131 | 0 | 4 | 0 |
-| public-json-hash | 2 | 0 | 19 | 0 |
+| fragment-reference | 37 | 0 | 0 | 0 |
+| linked-json | 5 | 0 | 0 | 0 |
+| linked-resource | 11 | 0 | 7 | 0 |
+| page-link | 42 | 0 | 0 | 0 |
+| prose | 143 | 0 | 4 | 0 |
+| public-json-hash | 3 | 0 | 19 | 0 |
 | qualification | 4 | 0 | 0 | 0 |
 | record-id | 1 | 0 | 0 | 0 |
 | record-url | 0 | 0 | 1 | 0 |
 | search-contract | 0 | 0 | 1 | 0 |
 | search-record | 1 | 0 | 0 | 0 |
-| section | 2 | 0 | 0 | 0 |
+| section | 3 | 0 | 0 | 0 |
 | source-reference | 2 | 0 | 0 | 0 |
 | structured-field | 17 | 0 | 3 | 0 |
-| table | 3 | 0 | 0 | 0 |
+| table | 5 | 0 | 0 | 0 |
 
 ## Changes
 
 - **added / record-id** — `record:blocks:govstack-document-management`.
 - **added / search-record** — `search:blocks:govstack-document-management`.
 - **added / api-file** — `public-json:data/govstack-mappings.json`.
+- **added / api-file** — `public-json:data/govstack-procurement.json`.
 - **added / api-file** — `public-json:data/govstack-sources.json`.
 - **added / linked-json** — `json-link:data/govstack-mappings.json`.
+- **added / linked-json** — `json-link:data/govstack-procurement.json`.
 - **added / linked-json** — `json-link:data/govstack-sources.json`.
+- **added / linked-json** — `json-link:demo/govstack-document-management/evidence/document-access-report.json`.
+- **added / linked-json** — `json-link:demo/govstack-wallet/evidence/wallet-decision-report.json`.
+- **added / fragment-reference** — `reference:adoption.html -> adoption.html#govstack-procurement-evidence`.
+- **added / fragment-reference** — `reference:adoption.html -> adoption.html#manual-accessibility-checks-not-run`.
+- **added / fragment-reference** — `reference:adoption.html -> building-blocks.html#GVM-DOC-001`.
+- **added / fragment-reference** — `reference:adoption.html -> building-blocks.html#GVM-DOC-002`.
+- **added / fragment-reference** — `reference:adoption.html -> building-blocks.html#GVM-DOC-004`.
+- **added / fragment-reference** — `reference:adoption.html -> building-blocks.html#GVM-WALLET-001`.
+- **added / fragment-reference** — `reference:adoption.html -> building-blocks.html#GVM-WALLET-002`.
+- **added / fragment-reference** — `reference:adoption.html -> building-blocks.html#GVM-WALLET-003`.
+- **added / fragment-reference** — `reference:adoption.html -> building-blocks.html#GVM-WALLET-005`.
+- **added / fragment-reference** — `reference:adoption.html -> glossary.html#qr`.
+- **added / fragment-reference** — `reference:adoption.html -> requirements.html#OCC-LHR-R002`.
+- **added / fragment-reference** — `reference:adoption.html -> requirements.html#OCC-LHR-R006`.
+- **added / fragment-reference** — `reference:adoption.html -> requirements.html#OCC-PATIENT-R010`.
+- **added / fragment-reference** — `reference:adoption.html -> requirements.html#OCC-PATIENT-SHARE-R001`.
 - **added / fragment-reference** — `reference:api/knowledge.json -> building-blocks.html#govstack-document-management`.
 - **added / fragment-reference** — `reference:building-blocks.html -> building-blocks.html#GVM-DOC-001`.
 - **added / fragment-reference** — `reference:building-blocks.html -> building-blocks.html#GVM-DOC-002`.
@@ -70,6 +88,15 @@ review decision; additions do not.
 - **added / fragment-reference** — `reference:building-blocks.html -> requirements.html#OCC-LHR-R002`.
 - **added / fragment-reference** — `reference:building-blocks.html -> requirements.html#OCC-PATIENT-R007`.
 - **added / fragment-reference** — `reference:building-blocks.html -> requirements.html#OCC-PATIENT-SHARE-R001`.
+- **added / anchor** — `adoption.html:OCC-PROC-CROSS-001`.
+- **added / anchor** — `adoption.html:OCC-PROC-CROSS-002`.
+- **added / anchor** — `adoption.html:OCC-PROC-DOC-001`.
+- **added / anchor** — `adoption.html:OCC-PROC-DOC-002`.
+- **added / anchor** — `adoption.html:OCC-PROC-WALLET-001`.
+- **added / anchor** — `adoption.html:OCC-PROC-WALLET-002`.
+- **added / anchor** — `adoption.html:OCC-PROC-WALLET-003`.
+- **added / anchor** — `adoption.html:govstack-procurement-evidence`.
+- **added / anchor** — `adoption.html:manual-accessibility-checks-not-run`.
 - **added / anchor** — `building-blocks.html:GVM-DOC-001`.
 - **added / anchor** — `building-blocks.html:GVM-DOC-002`.
 - **added / anchor** — `building-blocks.html:GVM-DOC-003`.
@@ -119,8 +146,10 @@ review decision; additions do not.
 - **modified / prose** — `gaps.html#open-gap-register::p#263`. Before: GovStack publishes an unversioned current page and named variant paths, but no machine-readable per-block version, publication date or maturity manifest was fou After: GovStack published pages still expose an unversioned current page and named variant paths; no machine-readable per-block version, publication date or maturity m Words: 32 → 88.
 - **modified / prose** — `gaps.html#open-gap-register::dd#265`. Before: A GovStack-published version manifest or explicit version statement per block. Until then, OCC pins the current page at a checked_at date and lists the publishe After: A GovStack-published version manifest or explicit version statement per block. Until then OCC keeps the reviewed source register at data/govstack-sources.json f Words: 28 → 38.
 - **modified / prose** — `gaps.html#open-gap-register::dd#267`. Before: Either each block records a verified version, date and maturity, or GovStack confirms that the unversioned current page is authoritative, with a review date. After: Each registered preview traces to a full commit, declared version, content snapshot and checked date; only supported values are filled in; the three records cov Words: 24 → 47.
+- **added / section** — `adoption.html#govstack-procurement-evidence`. After: GovStack procurement evidence: Wallet and Document Management
 - **added / section** — `building-blocks.html#govstack-beta-preview-provenance`. After: GovStack beta preview provenance
 - **added / section** — `building-blocks.html#govstack-wallet-requirement-crosswalk`. After: GovStack requirement crosswalk
+- **added / prose** — `adoption.html#adoption-entry::li::c453fd6296e5`. After: GovStack procurement evidence: Wallet and Document Management
 - **added / prose** — `building-blocks.html#capability-catalogue::p::482fe4a931fe`. After: Healthcare profile: read the profile
 - **added / prose** — `building-blocks.html#capability-catalogue::p::482fe4a931fe`. After: Healthcare profile: read the profile
 - **added / prose** — `building-blocks.html#capability-catalogue::p::4ffa55540990`. After: Shared public infrastructureUpstream specificationResearch
@@ -158,6 +187,17 @@ review decision; additions do not.
 - **added / prose** — `gaps.html#open-gap-register::li::5ca2b3284678`. After: Test the Wallet profile with an implementation of the core and relevant extensions, including issuer trust and status-list handling; no independent run exists.
 - **added / prose** — `gaps.html#open-gap-register::li::8b4a4b0a0780`. After: Run the manual accessibility and assisted-service scripts with disabled participants and record the results separately.
 - **added / prose** — `gaps.html#open-gap-register::li::58292ae6b805`. After: Resolve the open offline-freshness requirement gap, decision time limits with a clinical/legal reviewer, and obtain independent reproduction.
+- **added / prose** — `adoption.html#govstack-procurement-evidence::h2::c453fd6296e5`. After: GovStack procurement evidence: Wallet and Document Management
+- **added / prose** — `adoption.html#govstack-procurement-evidence::p::3605c67a00a8`. After: These rows extend the existing procurement guidance. They do not qualify a supplier, certify a draft extension or replace the existing evidence register.
+- **added / prose** — `adoption.html#govstack-procurement-evidence::p::2ef44b6590ed`. After: Draft procurement questions and evidence states for the Wallet and Document Management healthcare profiles. This is technical guidance, not legal advice, a vend
+- **added / prose** — `adoption.html#govstack-procurement-evidence::p::2baca4ec9e13`. After: No total score, ranking or blanket qualification. No total score, ranking or blanket qualification. Report the method, outcome, independence, failures and limit
+- **added / prose** — `adoption.html#govstack-procurement-evidence::p::c382270ba037`. After: Evidence method, outcome and independence are separate: method = synthetic, supplier-provided, local, independent-reproduction, none, manual-review; outcome = p
+- **added / prose** — `adoption.html#govstack-procurement-evidence::h3::91ecebe58b8a`. After: Manual accessibility checks — not run
+- **added / prose** — `adoption.html#govstack-procurement-evidence::p::13edf794617c`. After: WCAG 2.2 AA is the web baseline. Other standards are not cited as applicable until their edition and applicability are checked; leave uncertain legal or documen
+- **added / prose** — `adoption.html#govstack-procurement-evidence::p::98d8e916591c`. After: Read the manual scripts
+- **added / prose** — `adoption.html#govstack-procurement-evidence::p::2158c1aa3f00`. After: Fictional counterexample: Strong community health does not offset a failed privacy or access-control check. A fictional supplier with strong maintenance signals
+- **added / prose** — `adoption.html#govstack-procurement-evidence::p::f1f7e75c58cc`. After: Qualified suppliers: none. No supplier is qualified by this register.
+- **added / prose** — `adoption.html#govstack-procurement-evidence::p::e4945b52790e`. After: Procurement evidence register (JSON) · Portable Markdown export · Procurement guidance · Patient-experience criteria
 - **added / prose** — `building-blocks.html#govstack-beta-preview-provenance::h2::bc2077a6751e`. After: GovStack beta preview provenance
 - **added / prose** — `building-blocks.html#govstack-beta-preview-provenance::p::001f156a122b`. After: Draft observations stay separate from published references. Every value is either sourced or recorded as missing, unknown or explicitly absent.
 - **added / prose** — `building-blocks.html#govstack-beta-preview-provenance::p::d3b2c76e41f9`. After: Three GovStack beta previews were rechecked on 2026-12-22. The table records what the preview page itself displayed, its repository ref and snapshot, and which
@@ -252,11 +292,18 @@ review decision; additions do not.
 - **added / prose** — `building-blocks.html#govstack-wallet-requirement-crosswalk::p::cefaa70a42a8`. After: Verification method. Use a synthetic credential just inside and outside its validity dates. Assert that the expired credential is shown as expired and that a po
 - **added / prose** — `building-blocks.html#govstack-wallet-requirement-crosswalk::p::591153ae980c`. After: Upstream wording. show-expired-credential (provisional working label) — modules/core/functionalities/identifying-expired-credentials.md line 22 (requirements[1]
 - **added / prose** — `building-blocks.html#govstack-wallet-requirement-crosswalk::p::99d29bcc5c76`. After: Read the mapping register (JSON) · Source register (JSON) · Mapping method and missing-value rules
+- **added / table** — `adoption.html#govstack-procurement-evidence::table-1`. After: Procurement evidence rows for the Wallet and Document Management healthcare profiles; synthetic evidence is not supplier qualification
+- **added / table** — `adoption.html#govstack-procurement-evidence::table-2`. After: Manual accessibility task checks and candidate WCAG 2.2 AA criteria; none has been verified
 - **added / table** — `building-blocks.html#govstack-beta-preview-provenance::table-1`. After: GovStack beta previews observed 2026-12-22; declarations are not a release or maturity claim
 - **added / table** — `building-blocks.html#govstack-wallet-requirement-crosswalk::table-1`. After: Candidate mapping rows against the pinned Wallet and Document Management previews
 - **added / table** — `building-blocks.html#govstack-wallet-requirement-crosswalk::table-2`. After: Document Management working labels recorded as provisional, not issued ids
 - **added / linked-resource** — `data/govstack-mappings.json`.
+- **added / linked-resource** — `data/govstack-procurement.json`.
 - **added / linked-resource** — `data/govstack-sources.json`.
+- **added / linked-resource** — `demo/govstack-document-management/evidence/document-access-report.json`.
+- **added / linked-resource** — `demo/govstack-procurement/procurement-evidence.md`.
+- **added / linked-resource** — `demo/govstack-wallet/evidence/wallet-decision-report.json`.
+- **added / linked-resource** — `docs/procurement/govstack-accessibility-manual-scripts.md`.
 - **added / linked-resource** — `docs/profiles/document-management.md`.
 - **added / linked-resource** — `docs/profiles/wallet.md`.
 - **added / linked-resource** — `docs/upstream/govstack-mappings.md`.
@@ -265,9 +312,11 @@ review decision; additions do not.
 - **modified / linked-resource** — `api/summary.json`.
 - **modified / linked-resource** — `data/catalogue.json`.
 - **modified / linked-resource** — `data/gaps.json`.
+- **modified / linked-resource** — `docs/procurement/guidance.md`.
 - **modified / linked-resource** — `llms.txt`.
 - **modified / linked-resource** — `pagefind/pagefind-entry.json`.
 - **added / public-json-hash** — `data/govstack-mappings.json`.
+- **added / public-json-hash** — `data/govstack-procurement.json`.
 - **added / public-json-hash** — `data/govstack-sources.json`.
 - **modified / public-json-hash** — `api/gaps.json`.
 - **modified / public-json-hash** — `api/governance.json`.
@@ -290,6 +339,12 @@ review decision; additions do not.
 - **modified / public-json-hash** — `data/gaps.json`.
 - **modified / contract** — `api/tools.json`.
 - **modified / search-contract** — `search-index-metadata`. Before: {'counts': {'assessments': 7, 'blocks': 30, 'gaps': 33, 'governance': 62, 'governance-questions': 13, 'journeys': 16, 'migration-questions': 12, 'organizations' After: {'schema_version': '1.0', 'snapshot': '2026-12-22', 'counts': {'assessments': 7, 'blocks': 31, 'journeys': 16, 'research': 14, 'requirements': 67, 'gaps': 33, '
+- **added / page-link** — `adoption.html::adoption-entry::1: GovStack procurement evidence: Wallet and Document Management -> #govstack-procurement-evidence`. After: #govstack-procurement-evidence
+- **added / page-link** — `adoption.html::govstack-procurement-evidence::1: Patient-experience criteria -> docs/procurement/patient-criteria.md`. After: docs/procurement/patient-criteria.md
+- **added / page-link** — `adoption.html::govstack-procurement-evidence::1: Portable Markdown export -> demo/govstack-procurement/procurement-evidence.md`. After: demo/govstack-procurement/procurement-evidence.md
+- **added / page-link** — `adoption.html::govstack-procurement-evidence::1: Procurement evidence register (JSON) -> data/govstack-procurement.json`. After: data/govstack-procurement.json
+- **added / page-link** — `adoption.html::govstack-procurement-evidence::1: Procurement guidance -> docs/procurement/guidance.md`. After: docs/procurement/guidance.md
+- **added / page-link** — `adoption.html::govstack-procurement-evidence::1: Read the manual scripts -> docs/procurement/govstack-accessibility-manual-scripts.md`. After: docs/procurement/govstack-accessibility-manual-scripts.md
 - **added / page-link** — `building-blocks.html::capability-catalogue::1: GovStack -> https://beta.specs.govstack.global/bb/document-management/`. After: https://beta.specs.govstack.global/bb/document-management/
 - **added / page-link** — `building-blocks.html::capability-catalogue::1: Wallet -> building-blocks.html#govstack-wallet`. After: building-blocks.html#govstack-wallet
 - **added / page-link** — `building-blocks.html::capability-catalogue::1: read the profile -> docs/profiles/document-management.md`. After: docs/profiles/document-management.md

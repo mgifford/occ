@@ -1,0 +1,130 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://mgifford.github.io/occ/schemas/govstack-procurement.schema.json",
+  "title": "OCC GovStack healthcare-profile procurement evidence",
+  "description": "Structured buyer questions and evidence states for the Wallet and Document Management profiles. No total score, supplier qualification or conformance claim.",
+  "type": "object",
+  "required": ["schema_version", "status", "checked_at", "note", "aggregation_rule", "priority_rule", "community_health_rule", "qualified_suppliers", "no_supplier_qualified", "evidence_dimensions", "manual_check_criteria", "items", "manual_checks", "counterexample"],
+  "properties": {
+    "schema_version": {"type": "string"},
+    "status": {"enum": ["draft", "reviewed", "superseded"]},
+    "checked_at": {"type": "string", "format": "date"},
+    "note": {"type": "string", "minLength": 1},
+    "aggregation_rule": {"type": "string", "minLength": 1},
+    "priority_rule": {"type": "string", "minLength": 1},
+    "community_health_rule": {"type": "string", "minLength": 1},
+    "qualified_suppliers": {"type": "array", "maxItems": 0},
+    "no_supplier_qualified": {"const": true},
+    "evidence_dimensions": {
+      "type": "object",
+      "required": ["method", "outcome", "independence", "note"],
+      "properties": {
+        "method": {"type": "array", "items": {"enum": ["synthetic", "supplier-provided", "local", "independent-reproduction", "manual-review", "none"]}, "uniqueItems": true},
+        "outcome": {"type": "array", "items": {"enum": ["pending", "pass", "fail", "inconclusive", "justified-non-applicability"]}, "uniqueItems": true},
+        "independence": {"type": "array", "items": {"enum": ["occ-local", "supplier-self", "independent", "unknown"]}, "uniqueItems": true},
+        "note": {"type": "string", "minLength": 1}
+      },
+      "additionalProperties": false
+    },
+    "manual_check_criteria": {"type": "string", "minLength": 1},
+    "items": {
+      "type": "array",
+      "minItems": 1,
+      "items": {"$ref": "#/$defs/item"}
+    },
+    "manual_checks": {
+      "type": "array",
+      "minItems": 9,
+      "items": {
+        "type": "object",
+        "required": ["id", "title", "topic", "criteria", "task", "status", "script"],
+        "properties": {
+          "id": {"type": "string", "pattern": "^OCC-PROC-MC-[0-9]{3}$"},
+          "title": {"type": "string", "minLength": 1},
+          "topic": {"type": "string", "minLength": 1},
+          "criteria": {"type": "string", "minLength": 1},
+          "task": {"type": "string", "minLength": 1},
+          "status": {"const": "not-run"},
+          "script": {"type": "string", "minLength": 1}
+        },
+        "additionalProperties": false
+      }
+    },
+    "counterexample": {
+      "type": "object",
+      "required": ["id", "illustrative_only", "label", "community_health_signal", "privacy_or_access_control_outcome", "qualification", "explanation"],
+      "properties": {
+        "id": {"type": "string", "minLength": 1},
+        "illustrative_only": {"const": true},
+        "label": {"type": "string", "minLength": 1},
+        "community_health_signal": {"type": "string", "minLength": 1},
+        "privacy_or_access_control_outcome": {"const": "fail"},
+        "qualification": {"const": "not-qualified"},
+        "explanation": {"type": "string", "minLength": 1}
+      },
+      "additionalProperties": false
+    }
+  },
+  "additionalProperties": false,
+  "$defs": {
+    "item": {
+      "type": "object",
+      "required": ["id", "profile", "topic", "title", "requirement_ids", "patient_need", "upstream", "mapping_ids", "test_case_ids", "occ_addition", "applicability", "buyer_question", "supplier_deliverable", "acceptance_steps", "expected_result", "qualification", "evidence"],
+      "properties": {
+        "id": {"type": "string", "pattern": "^OCC-PROC-[A-Z0-9-]+-[0-9]{3}$"},
+        "profile": {"enum": ["wallet", "document-management", "cross-profile"]},
+        "topic": {"type": "string", "minLength": 1},
+        "title": {"type": "string", "minLength": 1},
+        "requirement_ids": {"type": "array", "minItems": 1, "items": {"type": "string"}},
+        "patient_need": {"type": "string", "minLength": 1},
+        "upstream": {
+          "type": "object",
+          "required": ["source_key", "edition", "module", "level"],
+          "properties": {
+            "source_key": {"type": ["string", "null"]},
+            "edition": {"type": ["string", "null"]},
+            "module": {"type": ["string", "null"]},
+            "level": {"type": ["string", "null"]}
+          },
+          "additionalProperties": false
+        },
+        "mapping_ids": {"type": "array", "items": {"type": "string"}},
+        "test_case_ids": {"type": "array", "items": {"type": "string"}},
+        "occ_addition": {"type": "string", "minLength": 1},
+        "applicability": {
+          "type": "object",
+          "required": ["state", "condition"],
+          "properties": {
+            "state": {"enum": ["applicable", "conditional", "not-applicable"]},
+            "condition": {"type": ["string", "null"]}
+          },
+          "additionalProperties": false
+        },
+        "buyer_question": {"type": "string", "minLength": 1},
+        "supplier_deliverable": {"type": "string", "minLength": 1},
+        "acceptance_steps": {"type": "array", "minItems": 1, "items": {"type": "string", "minLength": 1}},
+        "expected_result": {"type": "string", "minLength": 1},
+        "qualification": {"const": "not-qualified"},
+        "evidence": {
+          "type": "object",
+          "required": ["method", "outcome", "independence", "evidence_reference", "product_version_tested", "evaluated_on", "evaluator_relationship", "scope", "limitations", "next_review", "known_failures"],
+          "properties": {
+            "method": {"enum": ["synthetic", "supplier-provided", "local", "independent-reproduction", "manual-review", "none"]},
+            "outcome": {"enum": ["pending", "pass", "fail", "inconclusive", "justified-non-applicability"]},
+            "independence": {"enum": ["occ-local", "supplier-self", "independent", "unknown"]},
+            "evidence_reference": {"type": ["string", "null"]},
+            "product_version_tested": {"type": ["string", "null"]},
+            "evaluated_on": {"type": ["string", "null"], "format": "date"},
+            "evaluator_relationship": {"type": "string", "minLength": 1},
+            "scope": {"type": "string", "minLength": 1},
+            "limitations": {"type": "array", "minItems": 1, "items": {"type": "string", "minLength": 1}},
+            "next_review": {"type": ["string", "null"], "format": "date"},
+            "known_failures": {"type": "array", "items": {"type": "string"}}
+          },
+          "additionalProperties": false
+        }
+      },
+      "additionalProperties": false
+    }
+  }
+}

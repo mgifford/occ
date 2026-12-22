@@ -16683,5 +16683,506 @@
         "note": "Local working label only; not an issued upstream requirement id."
       }
     ]
+  },
+  "govstack_procurement": {
+    "schema_version": "1.0",
+    "status": "draft",
+    "checked_at": "2026-12-22",
+    "note": "Draft procurement questions and evidence states for the Wallet and Document Management healthcare profiles. This is technical guidance, not legal advice, a vendor qualification or a conformance result.",
+    "aggregation_rule": "No total score, ranking or blanket qualification. Report the method, outcome, independence, failures and limits separately.",
+    "priority_rule": "Procurement priority is a buyer decision and is not set in this register.",
+    "community_health_rule": "Community Health is a maintenance/governance signal, not a procurement qualification. It is kept separate from requirement evidence and cannot offset a privacy or access-control failure.",
+    "qualified_suppliers": [],
+    "no_supplier_qualified": true,
+    "evidence_dimensions": {
+      "method": [
+        "synthetic",
+        "supplier-provided",
+        "local",
+        "independent-reproduction",
+        "none",
+        "manual-review"
+      ],
+      "outcome": [
+        "pending",
+        "pass",
+        "fail",
+        "inconclusive",
+        "justified-non-applicability"
+      ],
+      "independence": [
+        "occ-local",
+        "supplier-self",
+        "independent",
+        "unknown"
+      ],
+      "note": "Method, outcome and independence are separate dimensions. A synthetic or local pass is not a supplier pass, independent verification or certification. A draft preview cannot be certified by this register."
+    },
+    "manual_check_criteria": "WCAG 2.2 AA is the web baseline. Other standards are not cited as applicable until their edition and applicability are checked; leave uncertain legal or document-standard mappings for review.",
+    "items": [
+      {
+        "id": "OCC-PROC-WALLET-001",
+        "profile": "wallet",
+        "topic": "minimum-disclosure",
+        "title": "Minimum disclosure of an immunization status",
+        "requirement_ids": [
+          "OCC-GOVSTACK-WALLET-R001"
+        ],
+        "patient_need": "A school needs to know whether the child meets a vaccination-status condition; it does not need the vaccination or clinical history.",
+        "upstream": {
+          "source_key": "govstack-wallet-beta-preview-180a420b",
+          "edition": "Wallet 2.0-draft beta preview (180a420b)",
+          "module": "Verifiable Credentials / Privacy-preserving Presentation",
+          "level": "RECOMMENDED"
+        },
+        "mapping_ids": [
+          "GVM-WALLET-001",
+          "GVM-WALLET-002"
+        ],
+        "test_case_ids": [
+          "WALLET-CASE-001",
+          "WALLET-CASE-002",
+          "WALLET-CASE-003"
+        ],
+        "occ_addition": "OCC makes minimum disclosure a normative obligation and requires an explicit denial when a request exceeds the permitted claim. The Wallet wording is RECOMMENDED and conditional on claiming extensions.",
+        "applicability": {
+          "state": "conditional",
+          "condition": "wallet claims the Verifiable Credentials extension plus Remote Presentation or Proximity Presentation"
+        },
+        "buyer_question": "Show that a verifier asking for more than vaccination status receives only the permitted claim and no extra field.",
+        "supplier_deliverable": "A reproducible synthetic request, the returned claim names, the consent screen and the denial/no-extra-disclosure result.",
+        "acceptance_steps": [
+          "Request only vaccination_status from a synthetic credential with several claims.",
+          "Attempt the same presentation for the full record and for unrelated insurance data.",
+          "Fail the check if any extra field is disclosed or the denied path returns content."
+        ],
+        "expected_result": "Only vaccination_status is disclosed; a deliberate extra field fails; the full-record and unrelated-data paths disclose nothing extra.",
+        "qualification": "not-qualified",
+        "evidence": {
+          "method": "synthetic",
+          "outcome": "pass",
+          "independence": "occ-local",
+          "evidence_reference": "demo/govstack-wallet/evidence/wallet-decision-report.json#WALLET-CASE-001",
+          "product_version_tested": null,
+          "evaluated_on": "2026-12-22",
+          "evaluator_relationship": "OCC-authored deterministic synthetic decision model; not the supplier and not independent verification",
+          "scope": "synthetic decision model only",
+          "limitations": [
+            "Synthetic fixture and local decision logic only; no wallet, DOM, clinical, cryptographic, accessibility or trust-network validation."
+          ],
+          "next_review": "2027-06-30",
+          "known_failures": []
+        }
+      },
+      {
+        "id": "OCC-PROC-WALLET-002",
+        "profile": "wallet",
+        "topic": "offline-freshness",
+        "title": "Offline freshness of a cached vaccination status",
+        "requirement_ids": [
+          "OCC-GOVSTACK-WALLET-R001"
+        ],
+        "patient_need": "A school or border verifier checks a cached vaccination-status claim while offline; a stale result must not become a positive verification.",
+        "upstream": {
+          "source_key": "govstack-wallet-beta-preview-180a420b",
+          "edition": "Wallet 2.0-draft beta preview (180a420b)",
+          "module": "Proximity Presentation context only; no requirement bounds status age",
+          "level": null
+        },
+        "mapping_ids": [
+          "GVM-WALLET-005",
+          "GVM-WALLET-003"
+        ],
+        "test_case_ids": [
+          "WALLET-CASE-006",
+          "WALLET-CASE-007",
+          "WALLET-CASE-008"
+        ],
+        "occ_addition": "OCC uses an explicitly illustrative freshness boundary; no Wallet requirement sets one. GVM-WALLET-005 is unresolved and gap G29 remains open.",
+        "applicability": {
+          "state": "conditional",
+          "condition": "a cached status is used offline and the implementer declares a time interval and boundary rule"
+        },
+        "buyer_question": "What is your declared freshness interval, is the boundary inclusive, and what do you do at and beyond it?",
+        "supplier_deliverable": "A test log at limit-1, the exact limit and limit+1 seconds, the comparison function and the fallback behaviour.",
+        "acceptance_steps": [
+          "Use a fixed synthetic clock and parameterized 3600-second illustrative interval.",
+          "Expect fresh at 3599 and 3600 seconds, stale at 3601 seconds.",
+          "Treat stale status as unknown, not negative eligibility, and offer the assisted route."
+        ],
+        "expected_result": "Just inside and exactly at the inclusive boundary are positive; one second outside is stale and becomes unknown.",
+        "qualification": "not-qualified",
+        "evidence": {
+          "method": "synthetic",
+          "outcome": "pass",
+          "independence": "occ-local",
+          "evidence_reference": "demo/govstack-wallet/evidence/wallet-decision-report.json#WALLET-CASE-008",
+          "product_version_tested": null,
+          "evaluated_on": "2026-12-22",
+          "evaluator_relationship": "OCC-authored deterministic synthetic decision model; not the supplier and not independent verification",
+          "scope": "synthetic boundary model only",
+          "limitations": [
+            "Synthetic fixture and local decision logic only; no wallet, DOM, clinical, cryptographic, accessibility or trust-network validation.",
+            "The 3600-second boundary is illustrative test data, not a clinical, legal or vendor policy."
+          ],
+          "next_review": "2027-06-30",
+          "known_failures": []
+        }
+      },
+      {
+        "id": "OCC-PROC-WALLET-003",
+        "profile": "wallet",
+        "topic": "expired-guardian-authority",
+        "title": "Expired guardian authority is re-evaluated",
+        "requirement_ids": [
+          "OCC-IDENTITY-R002",
+          "OCC-GOVSTACK-CONSENT-R003"
+        ],
+        "patient_need": "A former guardian or a young person at the age transition must not inherit access merely because an earlier relationship or credential existed.",
+        "upstream": {
+          "source_key": "govstack-wallet-beta-preview-180a420b",
+          "edition": "Wallet 2.0-draft beta preview (180a420b)",
+          "module": "Credential Wallet core / Holder Authentication (no authority-period requirement)",
+          "level": null
+        },
+        "mapping_ids": [],
+        "test_case_ids": [
+          "WALLET-CASE-011",
+          "WALLET-CASE-012",
+          "WALLET-CASE-013"
+        ],
+        "occ_addition": "OCC requires a time-bounded guardian authority period and a fresh authority decision at age transition. The Wallet requirements do not define guardianship; gap G27 is open.",
+        "applicability": {
+          "state": "conditional",
+          "condition": "a holder acts for a child and the guardian authority period has ended or an age transition occurred"
+        },
+        "buyer_question": "After the authority period ends, can the former guardian still present or read through the credential, or is a new decision required?",
+        "supplier_deliverable": "Authority-period record, denial evidence after the end date, and a separate new self-authority decision with its own scope.",
+        "acceptance_steps": [
+          "Set a guardian authority period that ends before the fixed synthetic time.",
+          "Attempt the presentation; expect denial and no inherited access.",
+          "Start a new decision for the young person and test its scope separately."
+        ],
+        "expected_result": "A former guardian is denied; a young person uses a new scoped authority decision; no permission is inherited.",
+        "qualification": "not-qualified",
+        "evidence": {
+          "method": "synthetic",
+          "outcome": "pass",
+          "independence": "occ-local",
+          "evidence_reference": "demo/govstack-wallet/evidence/wallet-decision-report.json#WALLET-CASE-012",
+          "product_version_tested": null,
+          "evaluated_on": "2026-12-22",
+          "evaluator_relationship": "OCC-authored deterministic synthetic decision model; not the supplier and not independent verification",
+          "scope": "synthetic decision model only",
+          "limitations": [
+            "Synthetic fixture and local decision logic only; no wallet, DOM, clinical, cryptographic, accessibility or trust-network validation."
+          ],
+          "next_review": "2027-06-30",
+          "known_failures": []
+        }
+      },
+      {
+        "id": "OCC-PROC-DOC-001",
+        "profile": "document-management",
+        "topic": "access-to-one-certificate",
+        "title": "Access to one certificate, not the clinical record",
+        "requirement_ids": [
+          "OCC-GOVSTACK-WALLET-R001",
+          "OCC-PATIENT-SHARE-R001"
+        ],
+        "patient_need": "A verifier may fetch one issued certificate version under a specific grant; it must not thereby read the longitudinal record or any other document.",
+        "upstream": {
+          "source_key": "govstack-document-management-beta-preview-3785bbd1",
+          "edition": "Document Management 0.6-draft test preview (3785bbd1)",
+          "module": "Records Management / Issued Document Access",
+          "level": "RECOMMENDED"
+        },
+        "mapping_ids": [
+          "GVM-DOC-001",
+          "GVM-DOC-002"
+        ],
+        "test_case_ids": [
+          "DOC-ACTION-001",
+          "DOC-ACTION-002",
+          "DOC-ACTION-003",
+          "DOC-ACTION-004",
+          "DOC-ACTION-005",
+          "DOC-ACTION-006",
+          "DOC-ACTION-007",
+          "DOC-ACTION-008",
+          "DOC-ACTION-009",
+          "DOC-ACTION-010"
+        ],
+        "occ_addition": "A successful claim check is not a document grant. OCC adds an exact document-version check, a requester-specific time-limited grant, status without content and separate clinical-record authorization. The draft DMS source is a test preview.",
+        "applicability": {
+          "state": "conditional",
+          "condition": "a wallet presentation extension is claimed and the DMS claims the Records Management extension with File Management core"
+        },
+        "buyer_question": "Can you show status without content, release exactly one permitted certificate version and deny every other route with no clinical payload?",
+        "supplier_deliverable": "A synthetic end-to-end trace from claim check through requester gateway to DMS, the grant record, the release log with requester/grant/UTC timestamp and denial evidence.",
+        "acceptance_steps": [
+          "Check status: return issuance_status only and no document content.",
+          "Fetch with a matching grant: release exactly the granted version.",
+          "Deny claim-only/no grant, wrong subject, wrong requester, different document, expired or withdrawn grant and a clinical-record read."
+        ],
+        "expected_result": "Status returns no content. One valid grant releases exactly one permitted version. All listed negative paths are denied; no clinical record is returned and no denied action is recorded as a release.",
+        "qualification": "not-qualified",
+        "evidence": {
+          "method": "synthetic",
+          "outcome": "pass",
+          "independence": "occ-local",
+          "evidence_reference": "demo/govstack-document-management/evidence/document-access-report.json#DOC-ACTION-001",
+          "product_version_tested": null,
+          "evaluated_on": "2026-12-22",
+          "evaluator_relationship": "OCC-authored deterministic synthetic decision model; not the supplier and not independent verification",
+          "scope": "synthetic decision model only",
+          "limitations": [
+            "Synthetic fixture and local decision logic only; no wallet, DOM, clinical, cryptographic, accessibility or trust-network validation.",
+            "Document Management validation is not claimed; the draft has no issued-document API operation."
+          ],
+          "next_review": "2027-06-30",
+          "known_failures": []
+        }
+      },
+      {
+        "id": "OCC-PROC-DOC-002",
+        "profile": "document-management",
+        "topic": "corrections",
+        "title": "Corrections create a new version and keep history",
+        "requirement_ids": [
+          "OCC-LHR-R002"
+        ],
+        "patient_need": "A corrected vaccination certificate must not silently replace the old version or allow it to be reused as current.",
+        "upstream": {
+          "source_key": "govstack-document-management-beta-preview-3785bbd1",
+          "edition": "Document Management 0.6-draft test preview (3785bbd1)",
+          "module": "Records Management / Issued Document Access",
+          "level": "RECOMMENDED"
+        },
+        "mapping_ids": [
+          "GVM-DOC-004"
+        ],
+        "test_case_ids": [
+          "DOC-ACTION-011",
+          "DOC-ACTION-012"
+        ],
+        "occ_addition": "OCC requires a correction to create a new version with prior history, a supersession event and no silent reuse. DOC-7 only names an event. Gaps G21 and G25 remain open.",
+        "applicability": {
+          "state": "conditional",
+          "condition": "an issued certificate is corrected and a verifier or previous provider holds the prior version"
+        },
+        "buyer_question": "When a certificate is corrected, what is the new version, what happens to the prior one and how is reuse blocked?",
+        "supplier_deliverable": "Version history, superseding reference, supersession event, and tests for the old and corrected version fetch paths.",
+        "acceptance_steps": [
+          "Correct version 1 into version 2 at a fixed time.",
+          "Require version 1 to be retained as superseded and version 2 to be current.",
+          "Deny reuse of version 1 as current; release version 2 only under its matching grant."
+        ],
+        "expected_result": "Version 2 is created; version 1 remains in history as superseded; reuse as current is denied; supersession event recorded.",
+        "qualification": "not-qualified",
+        "evidence": {
+          "method": "synthetic",
+          "outcome": "pass",
+          "independence": "occ-local",
+          "evidence_reference": "demo/govstack-document-management/evidence/document-access-report.json#DOC-ACTION-011",
+          "product_version_tested": null,
+          "evaluated_on": "2026-12-22",
+          "evaluator_relationship": "OCC-authored deterministic synthetic decision model; not the supplier and not independent verification",
+          "scope": "synthetic decision model only",
+          "limitations": [
+            "Synthetic fixture and local decision logic only; no wallet, DOM, clinical, cryptographic, accessibility or trust-network validation."
+          ],
+          "next_review": "2027-06-30",
+          "known_failures": []
+        }
+      },
+      {
+        "id": "OCC-PROC-CROSS-001",
+        "profile": "cross-profile",
+        "topic": "export",
+        "title": "Accessible portable export of the record",
+        "requirement_ids": [
+          "OCC-LHR-R006"
+        ],
+        "patient_need": "A family moving country needs a complete machine-readable copy of the child’s record, including versions and provenance, without re-entry or loss.",
+        "upstream": {
+          "source_key": null,
+          "edition": null,
+          "module": null,
+          "level": null
+        },
+        "mapping_ids": [],
+        "test_case_ids": [],
+        "occ_addition": "OCC requires an accessible route to view the record and request a portable machine-readable export that preserves content, versions and provenance. No located Wallet or Document Management requirement supplies this.",
+        "applicability": {
+          "state": "applicable",
+          "condition": null
+        },
+        "buyer_question": "Can you provide a complete machine-readable export through an accessible route, and can another implementation import it without losing versions or provenance?",
+        "supplier_deliverable": "An exported bundle, manifest, checksum, version/provenance proof, import report and a recorded accessible-route test.",
+        "acceptance_steps": [
+          "Export the synthetic record, all versions and provenance.",
+          "Import into a second implementation and compare content, versions and provenance.",
+          "Test the accessible request path and record any missing or transformed field."
+        ],
+        "expected_result": "A complete, documented export with versions and provenance can be imported; omissions are declared; an accessible route exists.",
+        "qualification": "not-qualified",
+        "evidence": {
+          "method": "none",
+          "outcome": "pending",
+          "independence": "unknown",
+          "evidence_reference": null,
+          "product_version_tested": null,
+          "evaluated_on": null,
+          "evaluator_relationship": "not evaluated",
+          "scope": "pending buyer-defined evidence",
+          "limitations": [
+            "No phase 2 or 3 test case exists. These acceptance steps are a proposed test, not an observed result."
+          ],
+          "next_review": "2027-06-30",
+          "known_failures": []
+        }
+      },
+      {
+        "id": "OCC-PROC-CROSS-002",
+        "profile": "cross-profile",
+        "topic": "replacement-of-supplier",
+        "title": "Replacing a supplier without losing record continuity",
+        "requirement_ids": [
+          "OCC-PATIENT-R010",
+          "OCC-LHR-R006"
+        ],
+        "patient_need": "A clinic must be able to replace a supplier while preserving the record, corrections, grants and outstanding care actions.",
+        "upstream": {
+          "source_key": null,
+          "edition": null,
+          "module": null,
+          "level": null
+        },
+        "mapping_ids": [],
+        "test_case_ids": [],
+        "occ_addition": "OCC requires replacement continuity with tested rollback and reconciliation, and a portable machine-readable export. This is an OCC addition beyond the two draft GovStack profiles.",
+        "applicability": {
+          "state": "applicable",
+          "condition": null
+        },
+        "buyer_question": "Show a second implementation importing the record and continuing outstanding actions, and demonstrate rollback and exit.",
+        "supplier_deliverable": "A tested export/import, reconciliation log, rollback record, outstanding-action transfer and named exit responsibilities.",
+        "acceptance_steps": [
+          "Move the synthetic record to a second implementation.",
+          "Compare content, versions, provenance and outstanding actions.",
+          "Run the rollback path and record what could not be re-created."
+        ],
+        "expected_result": "Record and outstanding actions survive a supplier change; rollback is tested; gaps and ownership are recorded.",
+        "qualification": "not-qualified",
+        "evidence": {
+          "method": "none",
+          "outcome": "pending",
+          "independence": "unknown",
+          "evidence_reference": null,
+          "product_version_tested": null,
+          "evaluated_on": null,
+          "evaluator_relationship": "not evaluated",
+          "scope": "pending buyer-defined evidence",
+          "limitations": [
+            "No phase 2 or 3 test case exists. These acceptance steps are a proposed test, not an observed result."
+          ],
+          "next_review": "2027-06-30",
+          "known_failures": []
+        }
+      }
+    ],
+    "manual_checks": [
+      {
+        "id": "OCC-PROC-MC-001",
+        "title": "Keyboard disclosure",
+        "topic": "keyboard-only",
+        "criteria": "2.1.1 Keyboard; 2.4.3 Focus Order; 2.4.7 Focus Visible",
+        "task": "Can the holder reach, read and operate the request and consent controls with a keyboard alone?",
+        "status": "not-run",
+        "script": "docs/procurement/govstack-accessibility-manual-scripts.md#occ-proc-mc-001"
+      },
+      {
+        "id": "OCC-PROC-MC-002",
+        "title": "Screen-reader disclosure",
+        "topic": "screen-reader",
+        "criteria": "1.3.1 Info and Relationships; 4.1.2 Name, Role, Value",
+        "task": "Does a screen reader announce the requester, purpose, claims, consent and outcome without relying on position or colour?",
+        "status": "not-run",
+        "script": "docs/procurement/govstack-accessibility-manual-scripts.md#occ-proc-mc-002"
+      },
+      {
+        "id": "OCC-PROC-MC-003",
+        "title": "Focus and error recovery",
+        "topic": "focus-error-recovery",
+        "criteria": "2.4.7 Focus Visible; 3.3.1 Error Identification; 3.3.3 Error Suggestion",
+        "task": "After an error, is focus placed usably, is the error identified in text and is recovery possible without a pointer?",
+        "status": "not-run",
+        "script": "docs/procurement/govstack-accessibility-manual-scripts.md#occ-proc-mc-003"
+      },
+      {
+        "id": "OCC-PROC-MC-004",
+        "title": "Accessible authentication",
+        "topic": "accessible-authentication",
+        "criteria": "2.2.2 Pause, Stop, Hide; 2.5.8 Target Size (Minimum); 3.3.8 Accessible Authentication (Minimum)",
+        "task": "Can the holder authenticate without a cognitive test or memory burden and with an accessible alternative?",
+        "status": "not-run",
+        "script": "docs/procurement/govstack-accessibility-manual-scripts.md#occ-proc-mc-004"
+      },
+      {
+        "id": "OCC-PROC-MC-005",
+        "title": "Plain language",
+        "topic": "plain-language",
+        "criteria": "3.1.5 Reading Level; 1.3.1 Info and Relationships",
+        "task": "Can the person explain who asks, why, what is shared and what happens if they decline in their own words?",
+        "status": "not-run",
+        "script": "docs/procurement/govstack-accessibility-manual-scripts.md#occ-proc-mc-005"
+      },
+      {
+        "id": "OCC-PROC-MC-006",
+        "title": "Translated instructions",
+        "topic": "translated-instructions",
+        "criteria": "3.1.1 Language of Page; 3.1.2 Language of Parts",
+        "task": "Does a language change update the instructions, labels, errors and document language without widening disclosure?",
+        "status": "not-run",
+        "script": "docs/procurement/govstack-accessibility-manual-scripts.md#occ-proc-mc-006"
+      },
+      {
+        "id": "OCC-PROC-MC-007",
+        "title": "Alternatives to QR and smartphones",
+        "topic": "no-qr-or-smartphone",
+        "criteria": "1.1.1 Non-text Content; 1.4.10 Reflow; 2.1.1 Keyboard",
+        "task": "Can a person without a QR scanner or smartphone complete the same task through an equivalent paper or assisted route?",
+        "status": "not-run",
+        "script": "docs/procurement/govstack-accessibility-manual-scripts.md#occ-proc-mc-007"
+      },
+      {
+        "id": "OCC-PROC-MC-008",
+        "title": "Accessible downloadable documents",
+        "topic": "accessible-download",
+        "criteria": "1.1.1 Non-text Content; 1.3.1 Info and Relationships; 3.1.1 Language of Page",
+        "task": "Can the holder obtain an accessible document with structure, headings, language and a readable export?",
+        "status": "not-run",
+        "script": "docs/procurement/govstack-accessibility-manual-scripts.md#occ-proc-mc-008"
+      },
+      {
+        "id": "OCC-PROC-MC-009",
+        "title": "Assisted route with equivalent privacy",
+        "topic": "assisted-equivalent-privacy",
+        "criteria": "1.1.1 Non-text Content; 2.4.4 Link Purpose (In Context); 3.2.2 On Input",
+        "task": "Can an assisted service complete the task with the same minimum-claim scope and an explicit fallback?",
+        "status": "not-run",
+        "script": "docs/procurement/govstack-accessibility-manual-scripts.md#occ-proc-mc-009"
+      }
+    ],
+    "counterexample": {
+      "id": "SYNTHETIC-COUNTEREXAMPLE-001",
+      "illustrative_only": true,
+      "label": "Strong community health does not offset a failed privacy or access-control check",
+      "community_health_signal": "strong (fictional illustration only)",
+      "privacy_or_access_control_outcome": "fail",
+      "qualification": "not-qualified",
+      "explanation": "A fictional supplier with strong maintenance signals still fails a privacy/access-control requirement. Community health is reported separately and does not produce a total score or a blanket qualification."
+    }
   }
 }

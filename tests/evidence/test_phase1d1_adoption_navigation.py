@@ -34,6 +34,7 @@ EXPECTED_SECTIONS = [
     ("modular-acquisition-packages", "Modular acquisition packages"),
     ("migration-procurement", "Migration procurement packages"),
     ("authorization-procurement", "Procurement requirements for patient-centred authorization"),
+    ("govstack-procurement-evidence", "GovStack procurement evidence: Wallet and Document Management"),
     ("an-incremental-implementation-playbook", "An incremental implementation playbook"),
     ("clinical-leadership-and-the-national-strategy", "Clinical leadership and the national strategy"),
     ("require-patient-experience-evidence", "Require patient experience evidence"),
@@ -117,11 +118,11 @@ class PhaseOneD1AdoptionNavigationTests(unittest.TestCase):
             heading = next(node for node in walk(section) if node.tag == "h2")
             actual_sections.append((section.attrs.get("id"), text(heading)))
         self.assertEqual(actual_sections, EXPECTED_SECTIONS)
-        self.assertEqual(len(actual_sections), 25)
+        self.assertEqual(len(actual_sections), 26)
         rows = links_in(self.all_list)
         self.assertEqual(rows, [(heading, f"#{section_id}") for section_id, heading in EXPECTED_SECTIONS])
-        self.assertEqual(len(rows), 25)
-        self.assertEqual(len({href for _, href in rows}), 25)
+        self.assertEqual(len(rows), 26)
+        self.assertEqual(len({href for _, href in rows}), 26)
 
     def test_every_contents_target_resolves_to_one_existing_element(self):
         ids = Counter(node.attrs.get("id") for node in walk(self.doc) if node.attrs.get("id"))

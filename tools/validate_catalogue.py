@@ -5,6 +5,7 @@ from pathlib import Path
 from who_dpi_h import validate_alignment, validate_adjudication
 from govstack_sources import validate_govstack_sources
 from govstack_mappings import validate_govstack_mappings
+from govstack_procurement import validate_govstack_procurement
 
 ROOT = Path(__file__).resolve().parents[1]
 BLOCK_CATEGORIES = {'shared-public-infrastructure', 'healthcare-specific-infrastructure', 'proposed-occ-capability'}
@@ -210,6 +211,7 @@ def validate():
     who = load('who-dpi-h.json'); assessments = load('assessments.json'); gaps = load('gaps.json')
     govstack_sources = load('govstack-sources.json')
     govstack_mappings = load('govstack-mappings.json')
+    govstack_procurement = load('govstack-procurement.json')
     glossary = load('glossary.json')
     requirements = load('requirements.json')['items']
 
@@ -779,6 +781,8 @@ def validate():
     errors += validate_govstack_mappings(
         govstack_mappings, govstack_sources, requirements,
         load('journeys.json').get('items', []), blocks, ROOT, exported)
+    errors += validate_govstack_procurement(
+        govstack_procurement, requirements, govstack_mappings, ROOT, exported)
 
     if errors:
         print(f'Catalogue validation FAILED with {len(errors)} error(s):')
