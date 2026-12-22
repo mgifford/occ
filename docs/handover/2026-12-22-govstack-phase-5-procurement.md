@@ -1,8 +1,7 @@
 # Handover: GovStack phase 5 — accessible procurement and verification evidence
 
 Date: 2026-12-22. Status: in review (unmerged). Branch: `govstack/phase-5-procurement`, stacked on
-`govstack/phase-4-skills` (PR #203), #202, #201, #200 and #195. PR: pending.
-Worktree: `/tmp/occ-govstack-phase5`.
+`govstack/phase-4-skills` (PR #203), #202, #201, #200 and #195. PR: [#204](https://github.com/mgifford/occ/pull/204). Worktree: `/tmp/occ-govstack-phase5`.
 
 ## What changed
 
