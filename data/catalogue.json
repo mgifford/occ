@@ -1674,7 +1674,8 @@
         "wallet-1.0.0",
         "wallet-1.0.0-rc",
         "wallet-development"
-      ]
+      ],
+      "profile_document": "docs/profiles/wallet.md"
     },
     {
       "id": "govstack-workflow",

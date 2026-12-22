@@ -7,15 +7,15 @@
   "date": "2026-12-22",
   "site": "https://mgifford.github.io/occ/",
   "knowledge_snapshot": "2026-12-22",
-  "data_fingerprint": "a50a5b3ced70",
+  "data_fingerprint": "11c552082754",
   "counts": {
     "html_pages": 32,
     "indexable_html_pages": 31,
     "top_level_html_pages": 18,
     "top_level_indexable_html_pages": 17,
     "journey_detail_pages": 14,
-    "top_level_main_content_words": 145722,
-    "all_sitemap_main_content_words": 154170,
+    "top_level_main_content_words": 145917,
+    "all_sitemap_main_content_words": 154365,
     "software_main_content_words": 50181,
     "knowledge_documents": 433,
     "knowledge_relationships": 5268,
@@ -585,8 +585,8 @@
         "GovStack Wallet requirement crosswalk"
       ],
       "headings_h2_count": 6,
-      "main_content_words": 7589,
-      "main_content_words_excluding_details": 6445,
+      "main_content_words": 7594,
+      "main_content_words_excluding_details": 6450,
       "details_content_words": 1144,
       "content_type": "directory",
       "audiences": [
@@ -825,8 +825,8 @@
         "Sequence work around evidence"
       ],
       "headings_h2_count": 6,
-      "main_content_words": 6292,
-      "main_content_words_excluding_details": 5553,
+      "main_content_words": 6482,
+      "main_content_words_excluding_details": 5743,
       "details_content_words": 739,
       "content_type": "directory",
       "audiences": [

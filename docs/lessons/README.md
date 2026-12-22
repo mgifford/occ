@@ -6,6 +6,7 @@ This is the canonical home for durable lessons: what changed our practice, what 
 
 | Record | Scope |
 | --- | --- |
+| [govstack-wallet-decision-simulation](govstack-wallet-decision-simulation.md) | Wallet decision simulation: keep synthetic claims separate from validation, compute from inputs not expectations, test both sides of an explicit freshness boundary, and treat unknown as an assisted route rather than exclusion. |
 | [govstack-mapping-register](govstack-mapping-register.md) | GovStack candidate crosswalks: keep WHO derived_from separate, keep level/obligation/test outcome distinct, preserve blank ids provisionally, validate concept vocabulary, and supersede by explicit two-way records. |
 | [govstack-draft-revision-register](govstack-draft-revision-register.md) | GovStack draft revisions: keep displayed revisions, full commits, snapshots and byte digests separate; state missingness explicitly; leave partial coverage in the gap; keep the reviewed baseline static. |
 | [content-design-phase-1](content-design-phase-1.md) | Content-design Phase 1A/1B and close-out: lead with purpose, measure links and destinations separately, protect examples and anchors, scope component counters to direct children, and leave the preservation gate for human review. |

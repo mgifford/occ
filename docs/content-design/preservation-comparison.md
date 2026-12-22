@@ -1,7 +1,7 @@
 # Preservation comparison
 
 - Baseline: `occ-preservation-2026-12-21-phase-1d1-adoption-navigation`
-- Observation: `aabc9ada0eb362e009bfef8f16c4239b96ca1091a9239d8157056835832d4456`
+- Observation: `561799e3e90519e0fb5e79cf60b5c0b4286277134959301aea21461e0e52a8fc`
 - Baseline observation digest: `dfd87b8fd28ec628d74905cc3fdb64e697274339ddb8edc001de2a5443f7c652`
 
 This is a change report for review, not an automatic statement that the
@@ -10,11 +10,11 @@ review decision; additions do not.
 
 | Change | Count |
 | --- | ---: |
-| Added | 130 |
+| Added | 141 |
 | Removed | 0 |
-| Modified | 32 |
+| Modified | 33 |
 | Relocated | 0 |
-| Needs review | 32 |
+| Needs review | 33 |
 
 ## By category
 
@@ -25,10 +25,10 @@ review decision; additions do not.
 | contract | 0 | 0 | 1 | 0 |
 | fragment-reference | 13 | 0 | 0 | 0 |
 | linked-json | 2 | 0 | 0 | 0 |
-| linked-resource | 4 | 0 | 6 | 0 |
-| page-link | 21 | 0 | 0 | 0 |
-| prose | 71 | 0 | 3 | 0 |
-| public-json-hash | 2 | 0 | 18 | 0 |
+| linked-resource | 5 | 0 | 6 | 0 |
+| page-link | 22 | 0 | 0 | 0 |
+| prose | 80 | 0 | 3 | 0 |
+| public-json-hash | 2 | 0 | 19 | 0 |
 | search-contract | 0 | 0 | 1 | 0 |
 | section | 2 | 0 | 0 | 0 |
 | structured-field | 0 | 0 | 3 | 0 |
@@ -72,6 +72,8 @@ review decision; additions do not.
 - **modified / prose** — `gaps.html#open-gap-register::dd#267`. Before: Either each block records a verified version, date and maturity, or GovStack confirms that the unversioned current page is authoritative, with a review date. After: Each registered preview traces to a full commit, declared version, content snapshot and checked date; only supported values are filled in; the three records cov Words: 24 → 47.
 - **added / section** — `building-blocks.html#govstack-beta-preview-provenance`. After: GovStack beta preview provenance
 - **added / section** — `building-blocks.html#govstack-wallet-requirement-crosswalk`. After: GovStack Wallet requirement crosswalk
+- **added / prose** — `building-blocks.html#capability-catalogue::p::482fe4a931fe`. After: Healthcare profile: read the profile
+- **added / prose** — `gaps.html#open-gap-register::h4::a2372d894547`. After: Residual work
 - **added / prose** — `gaps.html#open-gap-register::h4::a2372d894547`. After: Residual work
 - **added / prose** — `gaps.html#open-gap-register::li::874fc8450654`. After: Observe the published (non-preview) pages for Specification Framework, Wallet and Document Management. The preview records do not establish what the published p
 - **added / prose** — `gaps.html#open-gap-register::li::061993d956f9`. After: Establish the licence for Specification Framework; no licence file or statement was found at the pinned commit.
@@ -79,6 +81,13 @@ review decision; additions do not.
 - **added / prose** — `gaps.html#open-gap-register::li::abcf5f09c1a3`. After: Extend the register, when evidence justifies it, to the other 13 GovStack building blocks that still have only unversioned published-page references.
 - **added / prose** — `gaps.html#open-gap-register::li::b260c61d5192`. After: Add a reviewed change monitor that writes candidates separately and preserves this baseline when retrieval fails (#185).
 - **added / prose** — `gaps.html#open-gap-register::li::87f9e35caf61`. After: Resolve the Document Management disagreement between the beta index summary, the preview metadata box and the declared conformance_modules without choosing one
+- **added / prose** — `gaps.html#open-gap-register::h4::4664827f8e89`. After: Progress
+- **added / prose** — `gaps.html#open-gap-register::li::5d7728b445df`. After: 2026-12-22: demo/govstack-wallet adds a deterministic synthetic decision simulation for the childhood-immunization journey. 16 of 16 synthetic expectations matc
+- **added / prose** — `gaps.html#open-gap-register::li::e1150f530c9c`. After: The simulation covers a local decision model only. It uses synthetic inputs, a fixed clock and an illustrative freshness interval. It does not implement or test
+- **added / prose** — `gaps.html#open-gap-register::li::3f3c2a367c57`. After: The manual keyboard, screen-reader, plain-language, language-change and assisted-service scripts in docs/profiles/wallet-manual-checks.md have not been run. No
+- **added / prose** — `gaps.html#open-gap-register::li::5ca2b3284678`. After: Test the Wallet profile with an implementation of the core and relevant extensions, including issuer trust and status-list handling; no independent run exists.
+- **added / prose** — `gaps.html#open-gap-register::li::8b4a4b0a0780`. After: Run the manual accessibility and assisted-service scripts with disabled participants and record the results separately.
+- **added / prose** — `gaps.html#open-gap-register::li::58292ae6b805`. After: Resolve the open offline-freshness requirement gap, decision time limits with a clinical/legal reviewer, and obtain independent reproduction.
 - **added / prose** — `building-blocks.html#govstack-beta-preview-provenance::h2::bc2077a6751e`. After: GovStack beta preview provenance
 - **added / prose** — `building-blocks.html#govstack-beta-preview-provenance::p::001f156a122b`. After: Draft observations stay separate from published references. Every value is either sourced or recorded as missing, unknown or explicitly absent.
 - **added / prose** — `building-blocks.html#govstack-beta-preview-provenance::p::d3b2c76e41f9`. After: Three GovStack beta previews were rechecked on 2026-12-22. The table records what the preview page itself displayed, its repository ref and snapshot, and which
@@ -147,6 +156,7 @@ review decision; additions do not.
 - **added / table** — `building-blocks.html#govstack-wallet-requirement-crosswalk::table-1`. After: Candidate mapping rows for OCC-GOVSTACK-WALLET-R001 against the Wallet 2.0-draft preview at 180a420b
 - **added / linked-resource** — `data/govstack-mappings.json`.
 - **added / linked-resource** — `data/govstack-sources.json`.
+- **added / linked-resource** — `docs/profiles/wallet.md`.
 - **added / linked-resource** — `docs/upstream/govstack-mappings.md`.
 - **added / linked-resource** — `docs/upstream/govstack-provenance.md`.
 - **modified / linked-resource** — `api/search-index.json`.
@@ -173,10 +183,12 @@ review decision; additions do not.
 - **modified / public-json-hash** — `api/tools.json`.
 - **modified / public-json-hash** — `api/transitions.json`.
 - **modified / public-json-hash** — `api/who-dpi-h.json`.
+- **modified / public-json-hash** — `data/blocks.json`.
 - **modified / public-json-hash** — `data/catalogue.json`.
 - **modified / public-json-hash** — `data/gaps.json`.
 - **modified / contract** — `api/tools.json`.
 - **modified / search-contract** — `search-index-metadata`. Before: {'counts': {'assessments': 7, 'blocks': 30, 'gaps': 33, 'governance': 62, 'governance-questions': 13, 'journeys': 16, 'migration-questions': 12, 'organizations' After: {'schema_version': '1.0', 'snapshot': '2026-12-22', 'counts': {'assessments': 7, 'blocks': 30, 'journeys': 16, 'research': 14, 'requirements': 67, 'gaps': 33, '
+- **added / page-link** — `building-blocks.html::capability-catalogue::1: read the profile -> docs/profiles/wallet.md`. After: docs/profiles/wallet.md
 - **added / page-link** — `building-blocks.html::govstack-beta-preview-provenance::1: Catalogue export (JSON) -> data/catalogue.json`. After: data/catalogue.json
 - **added / page-link** — `building-blocks.html::govstack-beta-preview-provenance::1: Provenance method and questions -> docs/upstream/govstack-provenance.md`. After: docs/upstream/govstack-provenance.md
 - **added / page-link** — `building-blocks.html::govstack-beta-preview-provenance::1: Read the source register (JSON) -> data/govstack-sources.json`. After: data/govstack-sources.json

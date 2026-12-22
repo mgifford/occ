@@ -3593,7 +3593,11 @@ for g in GAPS['items']:
     if g.get('residual_work'):
         residual_html = ('<h4>Residual work</h4><ul class="candidates">'
                          + ''.join(f'<li>{e(x)}</li>' for x in g['residual_work']) + '</ul>')
-    gap_cards.append(f'<article class="card gap-card" id="{g["id"]}"><span class="tag gap">{e(g["priority"])}</span><p class="small">{e(g["id"])} · Proposed investigation</p><h3>{e(g["name"])}</h3><p>{e(g["why"])}</p><dl><dt>Proposed deliverable</dt><dd>{e(g["deliverable"])}</dd><dt>Evidence of completion</dt><dd>{e(g["proof"])}</dd><dt>Related capabilities</dt><dd>{references}</dd></dl>{residual_html}{migration_html}</article>')
+    progress_html = ''
+    if g.get('progress'):
+        progress_html = ('<h4>Progress</h4><ul class="candidates">'
+                         + ''.join(f'<li>{e(x)}</li>' for x in g['progress']) + '</ul>')
+    gap_cards.append(f'<article class="card gap-card" id="{g["id"]}"><span class="tag gap">{e(g["priority"])}</span><p class="small">{e(g["id"])} · Proposed investigation</p><h3>{e(g["name"])}</h3><p>{e(g["why"])}</p><dl><dt>Proposed deliverable</dt><dd>{e(g["deliverable"])}</dd><dt>Evidence of completion</dt><dd>{e(g["proof"])}</dd><dt>Related capabilities</dt><dd>{references}</dd></dl>{progress_html}{residual_html}{migration_html}</article>')
 rq_cards = []
 for rq in TRANSITIONS['research_questions']:
     gap_links = ' · '.join(link('gaps.html#' + gid, gid) for gid in rq.get('gap_ids', []))

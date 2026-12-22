@@ -134,7 +134,7 @@ untrusted-source boundary. Review and installation remain operator decisions.
 
 | ID | Task | Depends on | Acceptance evidence |
 | --- | --- | --- | --- |
-| P4-1 | Healthcare profiles for identity, consent, registries and information mediation | P1-1, P2-1 | Profile notes identify upstream requirement IDs, added healthcare constraints and security/privacy implications |
+| P4-1 | Healthcare profiles for identity, consent, registries, information mediation and Wallet | P1-1, P2-1 | Profile notes identify upstream requirement IDs, added healthcare constraints and security/privacy implications |
 | P4-2 | Assess additional exchange models (X-Road and alternatives) against real requirements | P4-1 | Written comparison tied to requirements, not catalogue popularity; no mandatory dependency |
 | P4-3 | Patient-controlled QR / SMART Health Link sharing | P2-1, P4-1 | Research note, share-token and no-smartphone requirements, journey and mapping assessment |
 | P4-4 | Evaluate OHS/AI Commons/Calibrate/Isaree as optional application and AI layers | P4-1, P4-3 | Synthetic OHS Player→FHIR façade→openEHR test with no parallel record; licence/security review; AI Commons/Calibrate evaluation; Isaree watchlist until code/licence; Indigenous governance input |
@@ -143,6 +143,13 @@ untrusted-source boundary. Review and installation remain operator decisions.
 **P4-1 progress (2026-12-04):** healthcare profile notes drafted for GovStack identity, consent, registries
 and information mediation, linked from the block records and mapped to OCC requirements. No profile has
 been tested with an implementation.
+
+**P4-1 progress (2026-12-22):** added the Wallet profile and its 16-case synthetic immunization
+decision simulation. It covers minimum disclosure, denial of full-record and unrelated-data
+requests, expiry/revocation, the inclusive freshness boundary, unknown-result fallbacks, guardian
+and age authority, and paper/assisted routes. It is a local decision model only: no wallet,
+cryptographic, clinical, accessibility or trust-network validation is claimed. Manual scripts are
+not run. See gap G31.
 
 **P4-2 progress (2026-12-04):** X-Road, OpenHIE/OpenHIM, direct FHIR, API gateway and broker options
 compared against exchange, identity and consent requirements. No option is mandatory and none was

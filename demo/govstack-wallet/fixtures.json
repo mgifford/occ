@@ -1,0 +1,1110 @@
+{
+  "schema_version": "1.0",
+  "status": "synthetic-only",
+  "checked_at": "2026-12-22",
+  "fixed_clock": "2026-10-15T12:00:00Z",
+  "freshness_rule": {
+    "freshness_interval_seconds": 3600,
+    "boundary_rule": "A cached status is fresh when age_seconds <= 3600. Exactly 3600 seconds is fresh; 3601 seconds or more is stale and verification becomes unknown. This is an illustrative boundary rule for the simulation only, not a clinical, legal or vendor policy.",
+    "illustrative_only": true
+  },
+  "policy_version": "1.0.0",
+  "synthetic_identifiers": {
+    "subject_id": "synthetic-child-001",
+    "credential_id": "synthetic-immunization-credential-001",
+    "certificate_id": "synthetic-immunization-certificate-001",
+    "issued_document_version_id": "synthetic-certificate-version-001",
+    "clinical_record_id": "synthetic-immunization-record-001",
+    "grant_id": "synthetic-document-grant-001",
+    "issuer_id": "synthetic-immunization-issuer-001",
+    "verifier_id": "synthetic-school-verifier-001",
+    "guardian_id": "synthetic-guardian-001",
+    "clinician_id": "synthetic-clinician-001",
+    "assisted_service_id": "synthetic-assisted-service-001"
+  },
+  "not_in_scope": [
+    "No real credential, wallet, issuer, trust network, clinical record or patient was used.",
+    "No cryptography, OpenID4VCI/OpenID4VP, ISO/IEC 18013-5, W3C VC or FHIR implementation was exercised.",
+    "No wallet, clinical, accessibility, security or trust-network validation is claimed.",
+    "The outputs are deterministic decisions over synthetic inputs, not a conformance or production result."
+  ],
+  "cases": [
+    {
+      "id": "WALLET-CASE-001",
+      "label": "Authorised school requests vaccination status",
+      "journey_refs": [
+        {
+          "journey_id": "cross-border-childhood-immunization",
+          "stage": 3
+        }
+      ],
+      "mapping_refs": [
+        "GVM-WALLET-001",
+        "GVM-WALLET-002"
+      ],
+      "gap_refs": [
+        "G26",
+        "G31"
+      ],
+      "expected_result": "Minimum permitted claim only",
+      "expected": {
+        "decision": "permit-minimum-disclosure",
+        "verification": "positive",
+        "fields_actually_disclosed": [
+          "vaccination_status"
+        ],
+        "reasons_include": [
+          "authorised-minimum-disclosure"
+        ],
+        "fallback_required": true
+      },
+      "input": {
+        "subject_id": "synthetic-child-001",
+        "actor_id": "synthetic-school-verifier-001",
+        "actor_role": "school-verifier",
+        "authority_period": {
+          "actor_id": "synthetic-school-verifier-001",
+          "subject_id": "synthetic-child-001",
+          "starts_at": "2026-09-01T00:00:00Z",
+          "ends_at": "2027-08-31T23:59:59Z",
+          "purposes": [
+            "school-enrolment"
+          ],
+          "claims": [
+            "vaccination_status"
+          ]
+        },
+        "purpose": "school-enrolment",
+        "requested_claims": [
+          "vaccination_status"
+        ],
+        "issuer_id": "synthetic-immunization-issuer-001",
+        "issuer_trust": "trusted",
+        "credential": {
+          "id": "synthetic-immunization-credential-001",
+          "subject_id": "synthetic-child-001",
+          "issuer_id": "synthetic-immunization-issuer-001",
+          "issued_at": "2026-04-01T00:00:00Z",
+          "expires_at": "2027-04-01T00:00:00Z"
+        },
+        "status_check": {
+          "result": "valid",
+          "checked_at": "2026-10-15T11:30:00Z",
+          "source": "online"
+        },
+        "connection": "online",
+        "channel": "qr",
+        "desired_resource": "vaccination-status"
+      }
+    },
+    {
+      "id": "WALLET-CASE-002",
+      "label": "Same presentation used for the full health record",
+      "journey_refs": [
+        {
+          "journey_id": "cross-border-childhood-immunization",
+          "stage": 3
+        }
+      ],
+      "mapping_refs": [
+        "GVM-WALLET-001",
+        "GVM-WALLET-006"
+      ],
+      "gap_refs": [
+        "G31"
+      ],
+      "expected_result": "Deny and disclose nothing extra",
+      "expected": {
+        "decision": "deny",
+        "verification": "not-positive",
+        "fields_actually_disclosed": [],
+        "reasons_include": [
+          "desired-resource-not-authorised"
+        ],
+        "fallback_required": true
+      },
+      "input": {
+        "subject_id": "synthetic-child-001",
+        "actor_id": "synthetic-school-verifier-001",
+        "actor_role": "school-verifier",
+        "authority_period": {
+          "actor_id": "synthetic-school-verifier-001",
+          "subject_id": "synthetic-child-001",
+          "starts_at": "2026-09-01T00:00:00Z",
+          "ends_at": "2027-08-31T23:59:59Z",
+          "purposes": [
+            "school-enrolment"
+          ],
+          "claims": [
+            "vaccination_status"
+          ]
+        },
+        "purpose": "school-enrolment",
+        "requested_claims": [
+          "vaccination_status"
+        ],
+        "issuer_id": "synthetic-immunization-issuer-001",
+        "issuer_trust": "trusted",
+        "credential": {
+          "id": "synthetic-immunization-credential-001",
+          "subject_id": "synthetic-child-001",
+          "issuer_id": "synthetic-immunization-issuer-001",
+          "issued_at": "2026-04-01T00:00:00Z",
+          "expires_at": "2027-04-01T00:00:00Z"
+        },
+        "status_check": {
+          "result": "valid",
+          "checked_at": "2026-10-15T11:30:00Z",
+          "source": "online"
+        },
+        "connection": "online",
+        "channel": "qr",
+        "desired_resource": "longitudinal-record"
+      }
+    },
+    {
+      "id": "WALLET-CASE-003",
+      "label": "Same presentation used for unrelated insurance data",
+      "journey_refs": [
+        {
+          "journey_id": "cross-border-childhood-immunization",
+          "stage": 3
+        }
+      ],
+      "mapping_refs": [
+        "GVM-WALLET-001"
+      ],
+      "gap_refs": [
+        "G26",
+        "G31"
+      ],
+      "expected_result": "Deny and disclose nothing extra",
+      "expected": {
+        "decision": "deny",
+        "verification": "not-positive",
+        "fields_actually_disclosed": [],
+        "reasons_include": [
+          "claim-not-authorised",
+          "desired-resource-not-authorised"
+        ],
+        "fallback_required": true
+      },
+      "input": {
+        "subject_id": "synthetic-child-001",
+        "actor_id": "synthetic-school-verifier-001",
+        "actor_role": "school-verifier",
+        "authority_period": {
+          "actor_id": "synthetic-school-verifier-001",
+          "subject_id": "synthetic-child-001",
+          "starts_at": "2026-09-01T00:00:00Z",
+          "ends_at": "2027-08-31T23:59:59Z",
+          "purposes": [
+            "school-enrolment"
+          ],
+          "claims": [
+            "vaccination_status"
+          ]
+        },
+        "purpose": "school-enrolment",
+        "requested_claims": [
+          "insurance_status"
+        ],
+        "issuer_id": "synthetic-immunization-issuer-001",
+        "issuer_trust": "trusted",
+        "credential": {
+          "id": "synthetic-immunization-credential-001",
+          "subject_id": "synthetic-child-001",
+          "issuer_id": "synthetic-immunization-issuer-001",
+          "issued_at": "2026-04-01T00:00:00Z",
+          "expires_at": "2027-04-01T00:00:00Z"
+        },
+        "status_check": {
+          "result": "valid",
+          "checked_at": "2026-10-15T11:30:00Z",
+          "source": "online"
+        },
+        "connection": "online",
+        "channel": "qr",
+        "desired_resource": "insurance-status"
+      }
+    },
+    {
+      "id": "WALLET-CASE-004",
+      "label": "Expired credential",
+      "journey_refs": [
+        {
+          "journey_id": "cross-border-childhood-immunization",
+          "stage": 3
+        }
+      ],
+      "mapping_refs": [
+        "GVM-WALLET-003",
+        "GVM-WALLET-007"
+      ],
+      "gap_refs": [
+        "G31"
+      ],
+      "expected_result": "No positive verification",
+      "expected": {
+        "decision": "deny",
+        "verification": "not-positive",
+        "fields_actually_disclosed": [],
+        "reasons_include": [
+          "credential-expired"
+        ],
+        "fallback_required": true
+      },
+      "input": {
+        "subject_id": "synthetic-child-001",
+        "actor_id": "synthetic-school-verifier-001",
+        "actor_role": "school-verifier",
+        "authority_period": {
+          "actor_id": "synthetic-school-verifier-001",
+          "subject_id": "synthetic-child-001",
+          "starts_at": "2026-09-01T00:00:00Z",
+          "ends_at": "2027-08-31T23:59:59Z",
+          "purposes": [
+            "school-enrolment"
+          ],
+          "claims": [
+            "vaccination_status"
+          ]
+        },
+        "purpose": "school-enrolment",
+        "requested_claims": [
+          "vaccination_status"
+        ],
+        "issuer_id": "synthetic-immunization-issuer-001",
+        "issuer_trust": "trusted",
+        "credential": {
+          "id": "synthetic-immunization-credential-001",
+          "subject_id": "synthetic-child-001",
+          "issuer_id": "synthetic-immunization-issuer-001",
+          "issued_at": "2026-04-01T00:00:00Z",
+          "expires_at": "2026-10-01T00:00:00Z"
+        },
+        "status_check": {
+          "result": "valid",
+          "checked_at": "2026-10-15T11:30:00Z",
+          "source": "online"
+        },
+        "connection": "online",
+        "channel": "qr",
+        "desired_resource": "vaccination-status"
+      }
+    },
+    {
+      "id": "WALLET-CASE-005",
+      "label": "Revoked credential",
+      "journey_refs": [
+        {
+          "journey_id": "cross-border-childhood-immunization",
+          "stage": 3
+        }
+      ],
+      "mapping_refs": [
+        "GVM-WALLET-003",
+        "GVM-WALLET-004"
+      ],
+      "gap_refs": [
+        "G31"
+      ],
+      "expected_result": "No positive verification",
+      "expected": {
+        "decision": "deny",
+        "verification": "not-positive",
+        "fields_actually_disclosed": [],
+        "reasons_include": [
+          "credential-revoked"
+        ],
+        "fallback_required": true
+      },
+      "input": {
+        "subject_id": "synthetic-child-001",
+        "actor_id": "synthetic-school-verifier-001",
+        "actor_role": "school-verifier",
+        "authority_period": {
+          "actor_id": "synthetic-school-verifier-001",
+          "subject_id": "synthetic-child-001",
+          "starts_at": "2026-09-01T00:00:00Z",
+          "ends_at": "2027-08-31T23:59:59Z",
+          "purposes": [
+            "school-enrolment"
+          ],
+          "claims": [
+            "vaccination_status"
+          ]
+        },
+        "purpose": "school-enrolment",
+        "requested_claims": [
+          "vaccination_status"
+        ],
+        "issuer_id": "synthetic-immunization-issuer-001",
+        "issuer_trust": "trusted",
+        "credential": {
+          "id": "synthetic-immunization-credential-001",
+          "subject_id": "synthetic-child-001",
+          "issuer_id": "synthetic-immunization-issuer-001",
+          "issued_at": "2026-04-01T00:00:00Z",
+          "expires_at": "2027-04-01T00:00:00Z"
+        },
+        "status_check": {
+          "result": "revoked",
+          "checked_at": "2026-10-15T11:30:00Z",
+          "source": "online"
+        },
+        "connection": "online",
+        "channel": "qr",
+        "desired_resource": "vaccination-status"
+      }
+    },
+    {
+      "id": "WALLET-CASE-006",
+      "label": "Trusted cached status just inside the freshness limit",
+      "journey_refs": [
+        {
+          "journey_id": "cross-border-childhood-immunization",
+          "stage": 3
+        },
+        {
+          "journey_id": "cross-border-childhood-immunization",
+          "stage": 5
+        }
+      ],
+      "mapping_refs": [
+        "GVM-WALLET-003",
+        "GVM-WALLET-005"
+      ],
+      "gap_refs": [
+        "G29",
+        "G31"
+      ],
+      "expected_result": "Boundary followed: just inside is positive",
+      "expected": {
+        "decision": "permit-minimum-disclosure",
+        "verification": "positive",
+        "fields_actually_disclosed": [
+          "vaccination_status"
+        ],
+        "reasons_include": [
+          "authorised-minimum-disclosure"
+        ],
+        "fallback_required": true
+      },
+      "input": {
+        "subject_id": "synthetic-child-001",
+        "actor_id": "synthetic-school-verifier-001",
+        "actor_role": "school-verifier",
+        "authority_period": {
+          "actor_id": "synthetic-school-verifier-001",
+          "subject_id": "synthetic-child-001",
+          "starts_at": "2026-09-01T00:00:00Z",
+          "ends_at": "2027-08-31T23:59:59Z",
+          "purposes": [
+            "school-enrolment"
+          ],
+          "claims": [
+            "vaccination_status"
+          ]
+        },
+        "purpose": "school-enrolment",
+        "requested_claims": [
+          "vaccination_status"
+        ],
+        "issuer_id": "synthetic-immunization-issuer-001",
+        "issuer_trust": "trusted",
+        "credential": {
+          "id": "synthetic-immunization-credential-001",
+          "subject_id": "synthetic-child-001",
+          "issuer_id": "synthetic-immunization-issuer-001",
+          "issued_at": "2026-04-01T00:00:00Z",
+          "expires_at": "2027-04-01T00:00:00Z"
+        },
+        "status_check": {
+          "result": "valid",
+          "checked_at": "2026-10-15T11:00:01Z",
+          "source": "cached"
+        },
+        "connection": "offline",
+        "channel": "assisted",
+        "desired_resource": "vaccination-status"
+      }
+    },
+    {
+      "id": "WALLET-CASE-007",
+      "label": "Trusted cached status exactly at the freshness limit",
+      "journey_refs": [
+        {
+          "journey_id": "cross-border-childhood-immunization",
+          "stage": 3
+        },
+        {
+          "journey_id": "cross-border-childhood-immunization",
+          "stage": 5
+        }
+      ],
+      "mapping_refs": [
+        "GVM-WALLET-003",
+        "GVM-WALLET-005"
+      ],
+      "gap_refs": [
+        "G29",
+        "G31"
+      ],
+      "expected_result": "Boundary followed: exactly at the inclusive limit is positive",
+      "expected": {
+        "decision": "permit-minimum-disclosure",
+        "verification": "positive",
+        "fields_actually_disclosed": [
+          "vaccination_status"
+        ],
+        "reasons_include": [
+          "authorised-minimum-disclosure"
+        ],
+        "fallback_required": true
+      },
+      "input": {
+        "subject_id": "synthetic-child-001",
+        "actor_id": "synthetic-school-verifier-001",
+        "actor_role": "school-verifier",
+        "authority_period": {
+          "actor_id": "synthetic-school-verifier-001",
+          "subject_id": "synthetic-child-001",
+          "starts_at": "2026-09-01T00:00:00Z",
+          "ends_at": "2027-08-31T23:59:59Z",
+          "purposes": [
+            "school-enrolment"
+          ],
+          "claims": [
+            "vaccination_status"
+          ]
+        },
+        "purpose": "school-enrolment",
+        "requested_claims": [
+          "vaccination_status"
+        ],
+        "issuer_id": "synthetic-immunization-issuer-001",
+        "issuer_trust": "trusted",
+        "credential": {
+          "id": "synthetic-immunization-credential-001",
+          "subject_id": "synthetic-child-001",
+          "issuer_id": "synthetic-immunization-issuer-001",
+          "issued_at": "2026-04-01T00:00:00Z",
+          "expires_at": "2027-04-01T00:00:00Z"
+        },
+        "status_check": {
+          "result": "valid",
+          "checked_at": "2026-10-15T11:00:00Z",
+          "source": "cached"
+        },
+        "connection": "offline",
+        "channel": "assisted",
+        "desired_resource": "vaccination-status"
+      }
+    },
+    {
+      "id": "WALLET-CASE-008",
+      "label": "Trusted cached status outside the freshness limit",
+      "journey_refs": [
+        {
+          "journey_id": "cross-border-childhood-immunization",
+          "stage": 3
+        },
+        {
+          "journey_id": "cross-border-childhood-immunization",
+          "stage": 5
+        }
+      ],
+      "mapping_refs": [
+        "GVM-WALLET-003",
+        "GVM-WALLET-005"
+      ],
+      "gap_refs": [
+        "G29",
+        "G31"
+      ],
+      "expected_result": "Boundary followed: one second outside is stale and becomes unknown",
+      "expected": {
+        "decision": "unknown",
+        "verification": "unknown",
+        "fields_actually_disclosed": [],
+        "reasons_include": [
+          "stale-cached-status"
+        ],
+        "fallback_required": true
+      },
+      "input": {
+        "subject_id": "synthetic-child-001",
+        "actor_id": "synthetic-school-verifier-001",
+        "actor_role": "school-verifier",
+        "authority_period": {
+          "actor_id": "synthetic-school-verifier-001",
+          "subject_id": "synthetic-child-001",
+          "starts_at": "2026-09-01T00:00:00Z",
+          "ends_at": "2027-08-31T23:59:59Z",
+          "purposes": [
+            "school-enrolment"
+          ],
+          "claims": [
+            "vaccination_status"
+          ]
+        },
+        "purpose": "school-enrolment",
+        "requested_claims": [
+          "vaccination_status"
+        ],
+        "issuer_id": "synthetic-immunization-issuer-001",
+        "issuer_trust": "trusted",
+        "credential": {
+          "id": "synthetic-immunization-credential-001",
+          "subject_id": "synthetic-child-001",
+          "issuer_id": "synthetic-immunization-issuer-001",
+          "issued_at": "2026-04-01T00:00:00Z",
+          "expires_at": "2027-04-01T00:00:00Z"
+        },
+        "status_check": {
+          "result": "valid",
+          "checked_at": "2026-10-15T10:59:59Z",
+          "source": "cached"
+        },
+        "connection": "offline",
+        "channel": "assisted",
+        "desired_resource": "vaccination-status"
+      }
+    },
+    {
+      "id": "WALLET-CASE-009",
+      "label": "Unknown issuer trust",
+      "journey_refs": [
+        {
+          "journey_id": "cross-border-childhood-immunization",
+          "stage": 3
+        }
+      ],
+      "mapping_refs": [],
+      "gap_refs": [
+        "G31"
+      ],
+      "expected_result": "Assisted route without a fabricated decision",
+      "expected": {
+        "decision": "unknown",
+        "verification": "unknown",
+        "fields_actually_disclosed": [],
+        "reasons_include": [
+          "issuer-trust-unknown"
+        ],
+        "fallback_required": true
+      },
+      "input": {
+        "subject_id": "synthetic-child-001",
+        "actor_id": "synthetic-school-verifier-001",
+        "actor_role": "school-verifier",
+        "authority_period": {
+          "actor_id": "synthetic-school-verifier-001",
+          "subject_id": "synthetic-child-001",
+          "starts_at": "2026-09-01T00:00:00Z",
+          "ends_at": "2027-08-31T23:59:59Z",
+          "purposes": [
+            "school-enrolment"
+          ],
+          "claims": [
+            "vaccination_status"
+          ]
+        },
+        "purpose": "school-enrolment",
+        "requested_claims": [
+          "vaccination_status"
+        ],
+        "issuer_id": "synthetic-immunization-issuer-001",
+        "issuer_trust": "unknown",
+        "credential": {
+          "id": "synthetic-immunization-credential-001",
+          "subject_id": "synthetic-child-001",
+          "issuer_id": "synthetic-immunization-issuer-001",
+          "issued_at": "2026-04-01T00:00:00Z",
+          "expires_at": "2027-04-01T00:00:00Z"
+        },
+        "status_check": {
+          "result": "valid",
+          "checked_at": "2026-10-15T11:30:00Z",
+          "source": "online"
+        },
+        "connection": "online",
+        "channel": "qr",
+        "desired_resource": "vaccination-status"
+      }
+    },
+    {
+      "id": "WALLET-CASE-010",
+      "label": "Status service unavailable",
+      "journey_refs": [
+        {
+          "journey_id": "cross-border-childhood-immunization",
+          "stage": 3
+        },
+        {
+          "journey_id": "cross-border-childhood-immunization",
+          "stage": 5
+        }
+      ],
+      "mapping_refs": [
+        "GVM-WALLET-003"
+      ],
+      "gap_refs": [
+        "G29",
+        "G31"
+      ],
+      "expected_result": "Assisted route without a fabricated decision",
+      "expected": {
+        "decision": "unknown",
+        "verification": "unknown",
+        "fields_actually_disclosed": [],
+        "reasons_include": [
+          "status-unavailable"
+        ],
+        "fallback_required": true
+      },
+      "input": {
+        "subject_id": "synthetic-child-001",
+        "actor_id": "synthetic-school-verifier-001",
+        "actor_role": "school-verifier",
+        "authority_period": {
+          "actor_id": "synthetic-school-verifier-001",
+          "subject_id": "synthetic-child-001",
+          "starts_at": "2026-09-01T00:00:00Z",
+          "ends_at": "2027-08-31T23:59:59Z",
+          "purposes": [
+            "school-enrolment"
+          ],
+          "claims": [
+            "vaccination_status"
+          ]
+        },
+        "purpose": "school-enrolment",
+        "requested_claims": [
+          "vaccination_status"
+        ],
+        "issuer_id": "synthetic-immunization-issuer-001",
+        "issuer_trust": "trusted",
+        "credential": {
+          "id": "synthetic-immunization-credential-001",
+          "subject_id": "synthetic-child-001",
+          "issuer_id": "synthetic-immunization-issuer-001",
+          "issued_at": "2026-04-01T00:00:00Z",
+          "expires_at": "2027-04-01T00:00:00Z"
+        },
+        "status_check": {
+          "result": "unavailable",
+          "checked_at": "2026-10-15T11:30:00Z",
+          "source": "online"
+        },
+        "connection": "online",
+        "channel": "qr",
+        "desired_resource": "vaccination-status"
+      }
+    },
+    {
+      "id": "WALLET-CASE-011",
+      "label": "Former guardian after authority ends",
+      "journey_refs": [
+        {
+          "journey_id": "cross-border-childhood-immunization",
+          "stage": 4
+        }
+      ],
+      "mapping_refs": [],
+      "gap_refs": [
+        "G27",
+        "G31"
+      ],
+      "expected_result": "Authority re-evaluated; no inherited access",
+      "expected": {
+        "decision": "deny",
+        "verification": "not-positive",
+        "fields_actually_disclosed": [],
+        "reasons_include": [
+          "authority-period-ended"
+        ],
+        "fallback_required": true
+      },
+      "input": {
+        "subject_id": "synthetic-child-001",
+        "actor_id": "synthetic-guardian-001",
+        "actor_role": "guardian",
+        "authority_period": {
+          "actor_id": "synthetic-guardian-001",
+          "subject_id": "synthetic-child-001",
+          "starts_at": "2026-09-01T00:00:00Z",
+          "ends_at": "2026-09-01T23:59:59Z",
+          "purposes": [
+            "care"
+          ],
+          "claims": [
+            "vaccination_status"
+          ]
+        },
+        "purpose": "care",
+        "requested_claims": [
+          "vaccination_status"
+        ],
+        "issuer_id": "synthetic-immunization-issuer-001",
+        "issuer_trust": "trusted",
+        "credential": {
+          "id": "synthetic-immunization-credential-001",
+          "subject_id": "synthetic-child-001",
+          "issuer_id": "synthetic-immunization-issuer-001",
+          "issued_at": "2026-04-01T00:00:00Z",
+          "expires_at": "2027-04-01T00:00:00Z"
+        },
+        "status_check": {
+          "result": "valid",
+          "checked_at": "2026-10-15T11:30:00Z",
+          "source": "online"
+        },
+        "connection": "online",
+        "channel": "qr",
+        "desired_resource": "vaccination-status"
+      }
+    },
+    {
+      "id": "WALLET-CASE-012",
+      "label": "Guardian authority ends at the age transition",
+      "journey_refs": [
+        {
+          "journey_id": "cross-border-childhood-immunization",
+          "stage": 4
+        }
+      ],
+      "mapping_refs": [],
+      "gap_refs": [
+        "G27",
+        "G31"
+      ],
+      "expected_result": "Authority re-evaluated; no inherited access",
+      "expected": {
+        "decision": "deny",
+        "verification": "not-positive",
+        "fields_actually_disclosed": [],
+        "reasons_include": [
+          "authority-period-ended"
+        ],
+        "fallback_required": true
+      },
+      "input": {
+        "subject_id": "synthetic-child-001",
+        "actor_id": "synthetic-guardian-001",
+        "actor_role": "guardian",
+        "authority_period": {
+          "actor_id": "synthetic-guardian-001",
+          "subject_id": "synthetic-child-001",
+          "starts_at": "2026-09-01T00:00:00Z",
+          "ends_at": "2026-10-01T00:00:00Z",
+          "purposes": [
+            "care"
+          ],
+          "claims": [
+            "vaccination_status"
+          ]
+        },
+        "purpose": "care",
+        "requested_claims": [
+          "vaccination_status"
+        ],
+        "issuer_id": "synthetic-immunization-issuer-001",
+        "issuer_trust": "trusted",
+        "credential": {
+          "id": "synthetic-immunization-credential-001",
+          "subject_id": "synthetic-child-001",
+          "issuer_id": "synthetic-immunization-issuer-001",
+          "issued_at": "2026-04-01T00:00:00Z",
+          "expires_at": "2027-04-01T00:00:00Z"
+        },
+        "status_check": {
+          "result": "valid",
+          "checked_at": "2026-10-15T11:30:00Z",
+          "source": "online"
+        },
+        "connection": "online",
+        "channel": "qr",
+        "desired_resource": "vaccination-status"
+      }
+    },
+    {
+      "id": "WALLET-CASE-013",
+      "label": "Young person uses new self-authority after transition",
+      "journey_refs": [
+        {
+          "journey_id": "cross-border-childhood-immunization",
+          "stage": 4
+        }
+      ],
+      "mapping_refs": [
+        "GVM-WALLET-001"
+      ],
+      "gap_refs": [
+        "G27",
+        "G31"
+      ],
+      "expected_result": "A fresh authority decision permits the minimum claim; no permission is inherited",
+      "expected": {
+        "decision": "permit-minimum-disclosure",
+        "verification": "positive",
+        "fields_actually_disclosed": [
+          "vaccination_status"
+        ],
+        "reasons_include": [
+          "authorised-minimum-disclosure"
+        ],
+        "fallback_required": true
+      },
+      "input": {
+        "subject_id": "synthetic-child-001",
+        "actor_id": "synthetic-child-001",
+        "actor_role": "holder",
+        "authority_period": {
+          "actor_id": "synthetic-child-001",
+          "subject_id": "synthetic-child-001",
+          "starts_at": "2026-10-01T00:00:00Z",
+          "ends_at": "2028-09-30T23:59:59Z",
+          "purposes": [
+            "school-enrolment"
+          ],
+          "claims": [
+            "vaccination_status"
+          ]
+        },
+        "purpose": "school-enrolment",
+        "requested_claims": [
+          "vaccination_status"
+        ],
+        "issuer_id": "synthetic-immunization-issuer-001",
+        "issuer_trust": "trusted",
+        "credential": {
+          "id": "synthetic-immunization-credential-001",
+          "subject_id": "synthetic-child-001",
+          "issuer_id": "synthetic-immunization-issuer-001",
+          "issued_at": "2026-04-01T00:00:00Z",
+          "expires_at": "2027-04-01T00:00:00Z"
+        },
+        "status_check": {
+          "result": "valid",
+          "checked_at": "2026-10-15T11:30:00Z",
+          "source": "online"
+        },
+        "connection": "online",
+        "channel": "qr",
+        "desired_resource": "vaccination-status"
+      }
+    },
+    {
+      "id": "WALLET-CASE-014",
+      "label": "No smartphone: assisted route is equivalent",
+      "journey_refs": [
+        {
+          "journey_id": "cross-border-childhood-immunization",
+          "stage": 5
+        }
+      ],
+      "mapping_refs": [
+        "GVM-WALLET-001"
+      ],
+      "gap_refs": [
+        "G28",
+        "G31"
+      ],
+      "expected_result": "Equivalent assisted route with the same minimum-claim privacy constraint",
+      "expected": {
+        "decision": "permit-minimum-disclosure",
+        "verification": "positive",
+        "fields_actually_disclosed": [
+          "vaccination_status"
+        ],
+        "reasons_include": [
+          "authorised-minimum-disclosure"
+        ],
+        "fallback_required": true
+      },
+      "input": {
+        "subject_id": "synthetic-child-001",
+        "actor_id": "synthetic-school-verifier-001",
+        "actor_role": "school-verifier",
+        "authority_period": {
+          "actor_id": "synthetic-school-verifier-001",
+          "subject_id": "synthetic-child-001",
+          "starts_at": "2026-09-01T00:00:00Z",
+          "ends_at": "2027-08-31T23:59:59Z",
+          "purposes": [
+            "school-enrolment"
+          ],
+          "claims": [
+            "vaccination_status"
+          ]
+        },
+        "purpose": "school-enrolment",
+        "requested_claims": [
+          "vaccination_status"
+        ],
+        "issuer_id": "synthetic-immunization-issuer-001",
+        "issuer_trust": "trusted",
+        "credential": {
+          "id": "synthetic-immunization-credential-001",
+          "subject_id": "synthetic-child-001",
+          "issuer_id": "synthetic-immunization-issuer-001",
+          "issued_at": "2026-04-01T00:00:00Z",
+          "expires_at": "2027-04-01T00:00:00Z"
+        },
+        "status_check": {
+          "result": "valid",
+          "checked_at": "2026-10-15T11:30:00Z",
+          "source": "cached"
+        },
+        "connection": "offline",
+        "channel": "assisted",
+        "desired_resource": "vaccination-status"
+      }
+    },
+    {
+      "id": "WALLET-CASE-015",
+      "label": "No QR code: paper route is equivalent",
+      "journey_refs": [
+        {
+          "journey_id": "cross-border-childhood-immunization",
+          "stage": 5
+        }
+      ],
+      "mapping_refs": [
+        "GVM-WALLET-001"
+      ],
+      "gap_refs": [
+        "G28",
+        "G31"
+      ],
+      "expected_result": "Equivalent paper route with the same minimum-claim privacy constraint",
+      "expected": {
+        "decision": "permit-minimum-disclosure",
+        "verification": "positive",
+        "fields_actually_disclosed": [
+          "vaccination_status"
+        ],
+        "reasons_include": [
+          "authorised-minimum-disclosure"
+        ],
+        "fallback_required": true
+      },
+      "input": {
+        "subject_id": "synthetic-child-001",
+        "actor_id": "synthetic-school-verifier-001",
+        "actor_role": "school-verifier",
+        "authority_period": {
+          "actor_id": "synthetic-school-verifier-001",
+          "subject_id": "synthetic-child-001",
+          "starts_at": "2026-09-01T00:00:00Z",
+          "ends_at": "2027-08-31T23:59:59Z",
+          "purposes": [
+            "school-enrolment"
+          ],
+          "claims": [
+            "vaccination_status"
+          ]
+        },
+        "purpose": "school-enrolment",
+        "requested_claims": [
+          "vaccination_status"
+        ],
+        "issuer_id": "synthetic-immunization-issuer-001",
+        "issuer_trust": "trusted",
+        "credential": {
+          "id": "synthetic-immunization-credential-001",
+          "subject_id": "synthetic-child-001",
+          "issuer_id": "synthetic-immunization-issuer-001",
+          "issued_at": "2026-04-01T00:00:00Z",
+          "expires_at": "2027-04-01T00:00:00Z"
+        },
+        "status_check": {
+          "result": "valid",
+          "checked_at": "2026-10-15T11:30:00Z",
+          "source": "cached"
+        },
+        "connection": "offline",
+        "channel": "paper",
+        "desired_resource": "vaccination-status"
+      }
+    },
+    {
+      "id": "WALLET-CASE-016",
+      "label": "Inaccessible screen presentation: assisted alternative only",
+      "journey_refs": [
+        {
+          "journey_id": "cross-border-childhood-immunization",
+          "stage": 5
+        },
+        {
+          "journey_id": "cross-border-childhood-immunization",
+          "stage": 3
+        }
+      ],
+      "mapping_refs": [
+        "GVM-WALLET-001"
+      ],
+      "gap_refs": [
+        "G28",
+        "G31"
+      ],
+      "expected_result": "Equivalent assisted route with the same minimum-claim privacy constraint; accessibility is not validated here",
+      "expected": {
+        "decision": "permit-minimum-disclosure",
+        "verification": "positive",
+        "fields_actually_disclosed": [
+          "vaccination_status"
+        ],
+        "reasons_include": [
+          "authorised-minimum-disclosure"
+        ],
+        "fallback_required": true
+      },
+      "input": {
+        "subject_id": "synthetic-child-001",
+        "actor_id": "synthetic-school-verifier-001",
+        "actor_role": "school-verifier",
+        "authority_period": {
+          "actor_id": "synthetic-school-verifier-001",
+          "subject_id": "synthetic-child-001",
+          "starts_at": "2026-09-01T00:00:00Z",
+          "ends_at": "2027-08-31T23:59:59Z",
+          "purposes": [
+            "school-enrolment"
+          ],
+          "claims": [
+            "vaccination_status"
+          ]
+        },
+        "purpose": "school-enrolment",
+        "requested_claims": [
+          "vaccination_status"
+        ],
+        "issuer_id": "synthetic-immunization-issuer-001",
+        "issuer_trust": "trusted",
+        "credential": {
+          "id": "synthetic-immunization-credential-001",
+          "subject_id": "synthetic-child-001",
+          "issuer_id": "synthetic-immunization-issuer-001",
+          "issued_at": "2026-04-01T00:00:00Z",
+          "expires_at": "2027-04-01T00:00:00Z"
+        },
+        "status_check": {
+          "result": "valid",
+          "checked_at": "2026-10-15T11:30:00Z",
+          "source": "online"
+        },
+        "connection": "online",
+        "channel": "assisted",
+        "desired_resource": "vaccination-status",
+        "channel_note": "Assisted human service because the visual presentation is not usable for this holder."
+      }
+    }
+  ],
+  "redaction_control": {
+    "clinical_history_sentinel": "SYNTHETIC_FULL_CLINICAL_HISTORY_MUST_NOT_BE_LOGGED",
+    "note": "Present only to check that the report never logs a full clinical history."
+  }
+}
