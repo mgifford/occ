@@ -2,7 +2,7 @@
 
 Date: 2026-12-22. Status: in review (unmerged). Branch: `govstack/phase-3-document-management`,
 stacked on `govstack/phase-2-wallet` (PR #201), `govstack/phase-1-mappings` (PR #200) and
-`govstack/phase-0-sources` (PR #195). PR: pending. Worktree: `/tmp/occ-govstack-phase3`.
+`govstack/phase-0-sources` (PR #195). PR: [#202](https://github.com/mgifford/occ/pull/202). Worktree: `/tmp/occ-govstack-phase3`.
 
 ## What changed
 
