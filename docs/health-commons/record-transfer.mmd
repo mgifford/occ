@@ -1,0 +1,11 @@
+flowchart TD
+  accTitle: How to test a patient-directed record transfer
+  accDescr: A patient authorises an export. A second provider verifies meaning and permissions before cutover. Failure keeps the source available. Retention is a separate decision.
+  P["Patient or authorised delegate"] --> A["Scope and time limit"]
+  A --> E["Export record, models and provenance"]
+  E --> B["Import at provider B"]
+  B --> V{"Meaning and permissions verified?"}
+  V -->|No| R["Keep source available and report loss"]
+  V -->|Yes| C["Confirm transfer with patient"]
+  C --> X["Check expiry of former access"]
+  C --> T["Document retention obligations"]
