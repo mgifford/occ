@@ -1,8 +1,7 @@
 # Handover: GovStack phase 6 — revision monitor and reviewed read-only MCP mapping
 
 Date: 2026-12-22. Status: in review (unmerged). Branch: `govstack/phase-6-monitor`, stacked on
-`govstack/phase-5-procurement` (PR #204), #203, #202, #201, #200 and #195. PR: pending.
-Worktree: `/tmp/occ-govstack-phase5`.
+`govstack/phase-5-procurement` (PR #204), #203, #202, #201, #200 and #195. PR: [#205](https://github.com/mgifford/occ/pull/205). Worktree: `/tmp/occ-govstack-phase5`.
 
 ## What changed
 
