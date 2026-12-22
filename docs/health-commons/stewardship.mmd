@@ -1,0 +1,12 @@
+flowchart TD
+  accTitle: Who sets priorities and delivers changes?
+  accDescr: Patients, clinicians and institutions can propose priorities. A custodian records decisions. Multiple teams deliver changes for independent review and local acceptance.
+  P["Patients and carers"] --> C["Public proposals"]
+  H["Clinicians and institutions"] --> C
+  C --> D["Custodian records decision and dissent"]
+  D --> A["Supplier A"]
+  D --> B["Community or supplier B"]
+  A --> R["Independent review"]
+  B --> R
+  R --> L["Local clinical and accessibility acceptance"]
+  L --> C
