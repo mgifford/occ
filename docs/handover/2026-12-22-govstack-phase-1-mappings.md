@@ -1,8 +1,7 @@
 # Handover: GovStack phase 1 — candidate Wallet requirement mappings
 
 Date: 2026-12-22. Status: in review (unmerged). Branch: `govstack/phase-1-mappings`, stacked on
-`govstack/phase-0-sources` (PR [#195](https://github.com/mgifford/occ/pull/195)). PR: pending.
-Worktree: `/tmp/occ-govstack-phase1`.
+`govstack/phase-0-sources` (PR [#195](https://github.com/mgifford/occ/pull/195)). PR: [#200](https://github.com/mgifford/occ/pull/200). Worktree: `/tmp/occ-govstack-phase1`.
 
 ## What changed
 
