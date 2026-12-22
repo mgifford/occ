@@ -1,7 +1,7 @@
 # Preservation comparison
 
 - Baseline: `occ-preservation-2026-12-21-phase-1d1-adoption-navigation`
-- Observation: `bac14bc21983e55832ed49d1daf15a6d39a991ba6883f3460737cd2467abddc0`
+- Observation: `97d4f3ff04ee35e89bca9f0c26070e0b2e902d40d477ae186415b83ffdaa677c`
 - Baseline observation digest: `dfd87b8fd28ec628d74905cc3fdb64e697274339ddb8edc001de2a5443f7c652`
 
 This is a change report for review, not an automatic statement that the

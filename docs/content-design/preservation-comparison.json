@@ -2503,7 +2503,7 @@
       "requires_review": true
     },
     {
-      "after_sha256": "a934383f0a4062eef145cc1f0be86bd4b6a8e12cdc78ff0e7b282d9e90786d6f",
+      "after_sha256": "967657332f8ebc1b0ca446b6bc87b5708477c98b74c8f36f354c451c0e418f3e",
       "before_sha256": "564bc0dd6410613c81db64b10dca3fad2b9812c8685901fd268410273958df74",
       "category": "linked-resource",
       "change": "modified",
@@ -2613,7 +2613,7 @@
       "requires_review": true
     },
     {
-      "after_sha256": "1b92f9e413a24637b5ad008a8042c72655a6fd5e89b2106cfb87ce3f4e8fd994",
+      "after_sha256": "d75026ab2225b66d09ef5cb5a155ac6c8c2c3c501c8000daf1bde944d6cc83a6",
       "before_sha256": "65bd4c530cd4b138a90065f6b2d3587ba24d48a0cea27a3a776fa9b1441927e2",
       "category": "public-json-hash",
       "change": "modified",
@@ -2677,7 +2677,7 @@
       "requires_review": true
     },
     {
-      "after_sha256": "a934383f0a4062eef145cc1f0be86bd4b6a8e12cdc78ff0e7b282d9e90786d6f",
+      "after_sha256": "967657332f8ebc1b0ca446b6bc87b5708477c98b74c8f36f354c451c0e418f3e",
       "before_sha256": "564bc0dd6410613c81db64b10dca3fad2b9812c8685901fd268410273958df74",
       "category": "public-json-hash",
       "change": "modified",
@@ -3121,7 +3121,7 @@
   ],
   "generated_by": "tools/content_preservation.py",
   "kind": "content-preservation-comparison",
-  "observation_sha256": "bac14bc21983e55832ed49d1daf15a6d39a991ba6883f3460737cd2467abddc0",
+  "observation_sha256": "97d4f3ff04ee35e89bca9f0c26070e0b2e902d40d477ae186415b83ffdaa677c",
   "requires_review": [
     {
       "after": "building-blocks.html#govstack-document-management",
@@ -3243,7 +3243,7 @@
       "requires_review": true
     },
     {
-      "after_sha256": "a934383f0a4062eef145cc1f0be86bd4b6a8e12cdc78ff0e7b282d9e90786d6f",
+      "after_sha256": "967657332f8ebc1b0ca446b6bc87b5708477c98b74c8f36f354c451c0e418f3e",
       "before_sha256": "564bc0dd6410613c81db64b10dca3fad2b9812c8685901fd268410273958df74",
       "category": "linked-resource",
       "change": "modified",
@@ -3323,7 +3323,7 @@
       "requires_review": true
     },
     {
-      "after_sha256": "1b92f9e413a24637b5ad008a8042c72655a6fd5e89b2106cfb87ce3f4e8fd994",
+      "after_sha256": "d75026ab2225b66d09ef5cb5a155ac6c8c2c3c501c8000daf1bde944d6cc83a6",
       "before_sha256": "65bd4c530cd4b138a90065f6b2d3587ba24d48a0cea27a3a776fa9b1441927e2",
       "category": "public-json-hash",
       "change": "modified",
@@ -3387,7 +3387,7 @@
       "requires_review": true
     },
     {
-      "after_sha256": "a934383f0a4062eef145cc1f0be86bd4b6a8e12cdc78ff0e7b282d9e90786d6f",
+      "after_sha256": "967657332f8ebc1b0ca446b6bc87b5708477c98b74c8f36f354c451c0e418f3e",
       "before_sha256": "564bc0dd6410613c81db64b10dca3fad2b9812c8685901fd268410273958df74",
       "category": "public-json-hash",
       "change": "modified",
