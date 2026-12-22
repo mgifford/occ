@@ -138,3 +138,4 @@ approval candidate.
 - [Change register](../content-design/phase-1d1-adoption-navigation/change-register.md)
 - [Review state](../content-design/phase-1d1-adoption-navigation/review-state.json)
 - [Durable lessons](../lessons/content-design-phase-1d1.md)
+- [Session wrap-up, 2026-12-22](2026-12-22-content-design-phase-1d1-session-wrap-up.md)
