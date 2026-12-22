@@ -42,7 +42,7 @@ class GovStackMappingTests(unittest.TestCase):
 
     def test_current_register_is_valid_and_covers_all_four_relationships(self):
         self.assertEqual(self.validate(), [])
-        self.assertEqual(len(self.document['items']), 7)
+        self.assertEqual(len(self.document['items']), 11)
         self.assertEqual({x['relationship'] for x in self.document['items']},
                          {'candidate-match', 'partial-coverage', 'occ-addition', 'unresolved'})
         self.assertTrue(all(x['status'] == 'proposed' for x in self.document['items']))
@@ -55,6 +55,8 @@ class GovStackMappingTests(unittest.TestCase):
         self.assertEqual(req['status'], 'proposed')
         self.assertNotIn('derived_from', req)
         for item in self.document['items']:
+            if item['source_key'] != SOURCE_KEY:
+                continue
             self.assertEqual(item['occ_requirement_id'], REQUIREMENT)
             self.assertEqual(item['occ_obligation'], req['type'])
         self.assertEqual(req, before)
@@ -199,6 +201,37 @@ class GovStackMappingTests(unittest.TestCase):
         self.assertTrue(fixture['provisional'])
         self.assertTrue(fixture['upstream_working_label'].startswith('doc-'))
         self.assertEqual(self.validate(document), [])
+
+    def test_document_management_rows_use_a_provisional_label_and_valid_vocabulary(self):
+        document = copy.deepcopy(self.document)
+        documents = [x for x in document['items'] if x['id'].startswith('GVM-DOC-')]
+        self.assertEqual(len(documents), 4)
+        for row in documents:
+            self.assertIsNone(row['upstream_requirement_id'])
+            self.assertTrue(row['provisional'])
+            self.assertRegex(row['upstream_working_label'], r'^DOC-[1-9]$')
+            self.assertEqual(row['module'], 'records-management')
+            self.assertEqual(row['module_dependencies'], ['file-management'])
+            self.assertIn(row['upstream_working_label'],
+                          {x['label'] for x in document['provisional_working_labels']})
+        wrong = copy.deepcopy(document)
+        next(x for x in wrong['items'] if x['id'] == 'GVM-DOC-001')['module_dependencies'] = []
+        errors = self.validate(wrong)
+        self.assertTrue(any('wrong module dependency' in e for e in errors), errors)
+
+    def test_provisional_working_labels_cover_all_nine_document_labels(self):
+        rows = self.document['provisional_working_labels']
+        self.assertEqual([x['label'] for x in rows], [f'DOC-{n}' for n in range(1, 10)])
+        self.assertTrue(all(x['upstream_status'] == 'DRAFT' for x in rows))
+        self.assertTrue(all(x['upstream_level'] == 'RECOMMENDED' for x in rows))
+        self.assertTrue(all(x['locator']['file'] == 'requirements/issued-documents.md' for x in rows))
+        self.assertEqual(
+            [x['label'] for x in rows if x['mapping_ids']],
+            ['DOC-4', 'DOC-5', 'DOC-6', 'DOC-7'])
+        wrong = copy.deepcopy(self.document)
+        next(x for x in wrong['items'] if x['id'] == 'GVM-DOC-001')['upstream_working_label'] = 'DOC-9'
+        errors = self.validate(wrong)
+        self.assertTrue(any('does not list this mapping' in e for e in errors), errors)
 
 
 if __name__ == '__main__':

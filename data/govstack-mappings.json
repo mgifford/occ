@@ -293,6 +293,316 @@
       "verification_method": "Use a synthetic credential just inside and outside its validity dates. Assert that the expired credential is shown as expired and that a positive verification is not returned after expiry.",
       "test_outcome": "not-tested",
       "evidence_refs": []
+    },
+    {
+      "source_key": "govstack-document-management-beta-preview-3785bbd1",
+      "provisional": true,
+      "status": "proposed",
+      "reviewer_status": "not-reviewed",
+      "reviewer": null,
+      "reviewed_on": null,
+      "test_outcome": "not-tested",
+      "evidence_refs": [],
+      "upstream_requirement_id": null,
+      "id": "GVM-DOC-001",
+      "check_key": "issued-document-status-without-content",
+      "check_label": "Issued-document status without content",
+      "occ_requirement_id": "OCC-GOVSTACK-WALLET-R001",
+      "occ_obligation": "normative",
+      "journey_stages": [
+        {
+          "journey_id": "cross-border-childhood-immunization",
+          "stage": 3
+        }
+      ],
+      "capability": "exchange",
+      "functionality": "issued-documents",
+      "module": "records-management",
+      "module_dependencies": [
+        "file-management"
+      ],
+      "upstream_working_label": "DOC-4",
+      "upstream_locator": {
+        "file": "requirements/issued-documents.md",
+        "line": 38,
+        "detail": "Working label DOC-4 in the YAML comment; id field blank; DRAFT RECOMMENDED at v0.6."
+      },
+      "upstream_level": "RECOMMENDED",
+      "upstream_status": "DRAFT",
+      "conditions": [
+        "Records Document; Service API"
+      ],
+      "relationship": "partial-coverage",
+      "rationale": "Draft DOC-4 requires the Document Management service to record and return an issuance status (valid, superseded or revoked) without returning the content. That supports the OCC boundary that a status or verification response is not record access. It is RECOMMENDED, carries no issued id and says nothing about credential trust, requester authority or freshness, so it is partial candidate coverage only.",
+      "verification_method": "As the authorised requester for the synthetic issued certificate, request its issuance status. Assert that the response returns the status and no document content."
+    },
+    {
+      "source_key": "govstack-document-management-beta-preview-3785bbd1",
+      "provisional": true,
+      "status": "proposed",
+      "reviewer_status": "not-reviewed",
+      "reviewer": null,
+      "reviewed_on": null,
+      "test_outcome": "not-tested",
+      "evidence_refs": [],
+      "upstream_requirement_id": null,
+      "id": "GVM-DOC-002",
+      "check_key": "requester-scoped-time-limited-grant",
+      "check_label": "Requester-scoped time-limited grant",
+      "occ_requirement_id": "OCC-PATIENT-SHARE-R001",
+      "occ_obligation": "normative",
+      "journey_stages": [
+        {
+          "journey_id": "cross-border-childhood-immunization",
+          "stage": 3
+        }
+      ],
+      "capability": "exchange",
+      "functionality": "issued-documents",
+      "module": "records-management",
+      "module_dependencies": [
+        "file-management"
+      ],
+      "upstream_working_label": "DOC-5",
+      "upstream_locator": {
+        "file": "requirements/issued-documents.md",
+        "line": 47,
+        "detail": "Working label DOC-5 in the YAML comment; id field blank; DRAFT RECOMMENDED at v0.6."
+      },
+      "upstream_level": "RECOMMENDED",
+      "upstream_status": "DRAFT",
+      "conditions": [
+        "Records Document; Service API",
+        "the grant is created by a requester gateway after checking the holder presentation"
+      ],
+      "relationship": "partial-coverage",
+      "rationale": "Draft DOC-5 releases only on a time-limited grant scoped to one issued document and requester. It partially covers the OCC time-limited, purpose-bound, revocable and audited share-token requirement, but the draft locates the holder check and grant creation in a requester gateway outside this specification and does not itself require revocation or audit.",
+      "verification_method": "Fetch one issued version with a grant for that document and requester; deny wrong requester, wrong document, expired and withdrawn grants without releasing content."
+    },
+    {
+      "source_key": "govstack-document-management-beta-preview-3785bbd1",
+      "provisional": true,
+      "status": "proposed",
+      "reviewer_status": "not-reviewed",
+      "reviewer": null,
+      "reviewed_on": null,
+      "test_outcome": "not-tested",
+      "evidence_refs": [],
+      "upstream_requirement_id": null,
+      "id": "GVM-DOC-003",
+      "check_key": "release-history",
+      "check_label": "Release history",
+      "occ_requirement_id": "OCC-PATIENT-R007",
+      "occ_obligation": "normative",
+      "journey_stages": [
+        {
+          "journey_id": "cross-border-childhood-immunization",
+          "stage": 3
+        }
+      ],
+      "capability": "exchange",
+      "functionality": "issued-documents",
+      "module": "records-management",
+      "module_dependencies": [
+        "file-management"
+      ],
+      "upstream_working_label": "DOC-6",
+      "upstream_locator": {
+        "file": "requirements/issued-documents.md",
+        "line": 58,
+        "detail": "Working label DOC-6 in the YAML comment; id field blank; DRAFT RECOMMENDED at v0.6."
+      },
+      "upstream_level": "RECOMMENDED",
+      "upstream_status": "DRAFT",
+      "conditions": [
+        "Records Document; Service API"
+      ],
+      "relationship": "partial-coverage",
+      "rationale": "Draft DOC-6 records each release with requester, grant reference and UTC timestamp, and lists those releases for the data subject. It partly covers the OCC right to see who accessed information. It does not by itself define an accessible interface, correction route or full audit trail.",
+      "verification_method": "After a permitted release, assert the release history records requester, grant reference and UTC timestamp for exactly that version, and cannot be changed by a denied request."
+    },
+    {
+      "source_key": "govstack-document-management-beta-preview-3785bbd1",
+      "provisional": true,
+      "status": "proposed",
+      "reviewer_status": "not-reviewed",
+      "reviewer": null,
+      "reviewed_on": null,
+      "test_outcome": "not-tested",
+      "evidence_refs": [],
+      "upstream_requirement_id": null,
+      "id": "GVM-DOC-004",
+      "check_key": "supersession-notification",
+      "check_label": "Supersession notifications",
+      "occ_requirement_id": "OCC-LHR-R002",
+      "occ_obligation": "normative",
+      "journey_stages": [
+        {
+          "journey_id": "cross-border-childhood-immunization",
+          "stage": 2
+        },
+        {
+          "journey_id": "cross-border-childhood-immunization",
+          "stage": 3
+        }
+      ],
+      "capability": "exchange",
+      "functionality": "issued-documents",
+      "module": "records-management",
+      "module_dependencies": [
+        "file-management"
+      ],
+      "upstream_working_label": "DOC-7",
+      "upstream_locator": {
+        "file": "requirements/issued-documents.md",
+        "line": 67,
+        "detail": "Working label DOC-7 in the YAML comment; id field blank; DRAFT RECOMMENDED at v0.6; interaction EVENT."
+      },
+      "upstream_level": "RECOMMENDED",
+      "upstream_status": "DRAFT",
+      "conditions": [
+        "interaction: EVENT",
+        "document issued, superseded or revoked"
+      ],
+      "relationship": "partial-coverage",
+      "rationale": "Draft DOC-7 publishes an event when a document is issued, superseded or revoked. It partly covers the OCC requirement that a correction creates a new version and the earlier version stays retrievable. It names the event but not the correction decision, retention or the full historical audit trail.",
+      "verification_method": "Correct a synthetic certificate: require a new version, mark the previous version superseded, retain its history, publish a supersession event and deny silent reuse of the old version as current."
+    }
+  ],
+  "provisional_working_labels": [
+    {
+      "label": "DOC-1",
+      "title": "Persistent identifier for an issued document",
+      "source_key": "govstack-document-management-beta-preview-3785bbd1",
+      "upstream_level": "RECOMMENDED",
+      "upstream_status": "DRAFT",
+      "locator": {
+        "file": "requirements/issued-documents.md",
+        "line": 9,
+        "detail": "Working label DOC-1 in the YAML comment; id field blank; the number is issued on acceptance."
+      },
+      "mapping_ids": [],
+      "note": "Local working label only; not an issued upstream requirement id."
+    },
+    {
+      "label": "DOC-2",
+      "title": "Data subjects of an issued document",
+      "source_key": "govstack-document-management-beta-preview-3785bbd1",
+      "upstream_level": "RECOMMENDED",
+      "upstream_status": "DRAFT",
+      "locator": {
+        "file": "requirements/issued-documents.md",
+        "line": 18,
+        "detail": "Working label DOC-2 in the YAML comment; id field blank; the number is issued on acceptance."
+      },
+      "mapping_ids": [],
+      "note": "Local working label only; not an issued upstream requirement id."
+    },
+    {
+      "label": "DOC-3",
+      "title": "Issued-document checksum and algorithm",
+      "source_key": "govstack-document-management-beta-preview-3785bbd1",
+      "upstream_level": "RECOMMENDED",
+      "upstream_status": "DRAFT",
+      "locator": {
+        "file": "requirements/issued-documents.md",
+        "line": 27,
+        "detail": "Working label DOC-3 in the YAML comment; id field blank; the number is issued on acceptance."
+      },
+      "mapping_ids": [],
+      "note": "Local working label only; not an issued upstream requirement id."
+    },
+    {
+      "label": "DOC-4",
+      "title": "Issuance status without content",
+      "source_key": "govstack-document-management-beta-preview-3785bbd1",
+      "upstream_level": "RECOMMENDED",
+      "upstream_status": "DRAFT",
+      "locator": {
+        "file": "requirements/issued-documents.md",
+        "line": 38,
+        "detail": "Working label DOC-4 in the YAML comment; id field blank; the number is issued on acceptance."
+      },
+      "mapping_ids": [
+        "GVM-DOC-001"
+      ],
+      "note": "Local working label only; not an issued upstream requirement id."
+    },
+    {
+      "label": "DOC-5",
+      "title": "Requester-scoped time-limited grant",
+      "source_key": "govstack-document-management-beta-preview-3785bbd1",
+      "upstream_level": "RECOMMENDED",
+      "upstream_status": "DRAFT",
+      "locator": {
+        "file": "requirements/issued-documents.md",
+        "line": 47,
+        "detail": "Working label DOC-5 in the YAML comment; id field blank; the number is issued on acceptance."
+      },
+      "mapping_ids": [
+        "GVM-DOC-002"
+      ],
+      "note": "Local working label only; not an issued upstream requirement id."
+    },
+    {
+      "label": "DOC-6",
+      "title": "Release history",
+      "source_key": "govstack-document-management-beta-preview-3785bbd1",
+      "upstream_level": "RECOMMENDED",
+      "upstream_status": "DRAFT",
+      "locator": {
+        "file": "requirements/issued-documents.md",
+        "line": 58,
+        "detail": "Working label DOC-6 in the YAML comment; id field blank; the number is issued on acceptance."
+      },
+      "mapping_ids": [
+        "GVM-DOC-003"
+      ],
+      "note": "Local working label only; not an issued upstream requirement id."
+    },
+    {
+      "label": "DOC-7",
+      "title": "Issue, supersession and revocation events",
+      "source_key": "govstack-document-management-beta-preview-3785bbd1",
+      "upstream_level": "RECOMMENDED",
+      "upstream_status": "DRAFT",
+      "locator": {
+        "file": "requirements/issued-documents.md",
+        "line": 67,
+        "detail": "Working label DOC-7 in the YAML comment; id field blank; the number is issued on acceptance."
+      },
+      "mapping_ids": [
+        "GVM-DOC-004"
+      ],
+      "note": "Local working label only; not an issued upstream requirement id."
+    },
+    {
+      "label": "DOC-8",
+      "title": "Downloadable copy with a machine-readable code",
+      "source_key": "govstack-document-management-beta-preview-3785bbd1",
+      "upstream_level": "RECOMMENDED",
+      "upstream_status": "DRAFT",
+      "locator": {
+        "file": "requirements/issued-documents.md",
+        "line": 78,
+        "detail": "Working label DOC-8 in the YAML comment; id field blank; the number is issued on acceptance."
+      },
+      "mapping_ids": [],
+      "note": "Local working label only; not an issued upstream requirement id."
+    },
+    {
+      "label": "DOC-9",
+      "title": "Private self-upload container for the data subject",
+      "source_key": "govstack-document-management-beta-preview-3785bbd1",
+      "upstream_level": "RECOMMENDED",
+      "upstream_status": "DRAFT",
+      "locator": {
+        "file": "requirements/issued-documents.md",
+        "line": 89,
+        "detail": "Working label DOC-9 in the YAML comment; id field blank; the number is issued on acceptance."
+      },
+      "mapping_ids": [],
+      "note": "Local working label only; not an issued upstream requirement id."
     }
   ]
 }

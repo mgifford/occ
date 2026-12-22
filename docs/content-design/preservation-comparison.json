@@ -3,6 +3,18 @@
   "baseline_observation_sha256": "dfd87b8fd28ec628d74905cc3fdb64e697274339ddb8edc001de2a5443f7c652",
   "changes": [
     {
+      "category": "record-id",
+      "change": "added",
+      "key": "record:blocks:govstack-document-management",
+      "requires_review": false
+    },
+    {
+      "category": "search-record",
+      "change": "added",
+      "key": "search:blocks:govstack-document-management",
+      "requires_review": false
+    },
+    {
       "category": "api-file",
       "change": "added",
       "key": "public-json:data/govstack-mappings.json",
@@ -24,6 +36,36 @@
       "category": "linked-json",
       "change": "added",
       "key": "json-link:data/govstack-sources.json",
+      "requires_review": false
+    },
+    {
+      "category": "fragment-reference",
+      "change": "added",
+      "key": "reference:api/knowledge.json -> building-blocks.html#govstack-document-management",
+      "requires_review": false
+    },
+    {
+      "category": "fragment-reference",
+      "change": "added",
+      "key": "reference:building-blocks.html -> building-blocks.html#GVM-DOC-001",
+      "requires_review": false
+    },
+    {
+      "category": "fragment-reference",
+      "change": "added",
+      "key": "reference:building-blocks.html -> building-blocks.html#GVM-DOC-002",
+      "requires_review": false
+    },
+    {
+      "category": "fragment-reference",
+      "change": "added",
+      "key": "reference:building-blocks.html -> building-blocks.html#GVM-DOC-003",
+      "requires_review": false
+    },
+    {
+      "category": "fragment-reference",
+      "change": "added",
+      "key": "reference:building-blocks.html -> building-blocks.html#GVM-DOC-004",
       "requires_review": false
     },
     {
@@ -77,6 +119,12 @@
     {
       "category": "fragment-reference",
       "change": "added",
+      "key": "reference:building-blocks.html -> building-blocks.html#govstack-document-management",
+      "requires_review": false
+    },
+    {
+      "category": "fragment-reference",
+      "change": "added",
       "key": "reference:building-blocks.html -> building-blocks.html#govstack-wallet-requirement-crosswalk",
       "requires_review": false
     },
@@ -84,6 +132,12 @@
       "category": "fragment-reference",
       "change": "added",
       "key": "reference:building-blocks.html -> building-blocks.html#mapping-rationale-and-checks",
+      "requires_review": false
+    },
+    {
+      "category": "fragment-reference",
+      "change": "added",
+      "key": "reference:building-blocks.html -> building-blocks.html#provisional-document-management-working-labels",
       "requires_review": false
     },
     {
@@ -102,6 +156,48 @@
       "category": "fragment-reference",
       "change": "added",
       "key": "reference:building-blocks.html -> requirements.html#OCC-GOVSTACK-WALLET-R001",
+      "requires_review": false
+    },
+    {
+      "category": "fragment-reference",
+      "change": "added",
+      "key": "reference:building-blocks.html -> requirements.html#OCC-LHR-R002",
+      "requires_review": false
+    },
+    {
+      "category": "fragment-reference",
+      "change": "added",
+      "key": "reference:building-blocks.html -> requirements.html#OCC-PATIENT-R007",
+      "requires_review": false
+    },
+    {
+      "category": "fragment-reference",
+      "change": "added",
+      "key": "reference:building-blocks.html -> requirements.html#OCC-PATIENT-SHARE-R001",
+      "requires_review": false
+    },
+    {
+      "category": "anchor",
+      "change": "added",
+      "key": "building-blocks.html:GVM-DOC-001",
+      "requires_review": false
+    },
+    {
+      "category": "anchor",
+      "change": "added",
+      "key": "building-blocks.html:GVM-DOC-002",
+      "requires_review": false
+    },
+    {
+      "category": "anchor",
+      "change": "added",
+      "key": "building-blocks.html:GVM-DOC-003",
+      "requires_review": false
+    },
+    {
+      "category": "anchor",
+      "change": "added",
+      "key": "building-blocks.html:GVM-DOC-004",
       "requires_review": false
     },
     {
@@ -149,7 +245,19 @@
     {
       "category": "anchor",
       "change": "added",
+      "key": "building-blocks.html:document-management",
+      "requires_review": false
+    },
+    {
+      "category": "anchor",
+      "change": "added",
       "key": "building-blocks.html:govstack-beta-preview-provenance",
+      "requires_review": false
+    },
+    {
+      "category": "anchor",
+      "change": "added",
+      "key": "building-blocks.html:govstack-document-management",
       "requires_review": false
     },
     {
@@ -167,7 +275,191 @@
     {
       "category": "anchor",
       "change": "added",
+      "key": "building-blocks.html:provisional-document-management-working-labels",
+      "requires_review": false
+    },
+    {
+      "category": "anchor",
+      "change": "added",
       "key": "building-blocks.html:recorded-discrepancies",
+      "requires_review": false
+    },
+    {
+      "after": "building-blocks.html#govstack-document-management",
+      "before": null,
+      "category": "record-url",
+      "change": "modified",
+      "key": "blocks:govstack-document-management",
+      "requires_review": true
+    },
+    {
+      "after": null,
+      "after_sha256": "2a12da17d27cd05ab0f3148816c1b4a702334202e82c5ad0dff734cb45db8017",
+      "after_words": 1,
+      "category": "structured-field",
+      "change": "added",
+      "key": "blocks:govstack-document-management:collection",
+      "record": "blocks:govstack-document-management",
+      "requires_review": false
+    },
+    {
+      "after": null,
+      "after_sha256": "66f62d1807d3821a3865f2573b69c74be033f1341240ac861fefc6d430bff5e0",
+      "after_words": 1,
+      "category": "structured-field",
+      "change": "added",
+      "key": "blocks:govstack-document-management:fields.classification",
+      "record": "blocks:govstack-document-management",
+      "requires_review": false
+    },
+    {
+      "after": null,
+      "after_sha256": "46884c684a6e8f56092149ddc545a5ffeadb1a034d88fe8312a1f32f4c5fbc5f",
+      "after_words": 45,
+      "category": "structured-field",
+      "change": "added",
+      "key": "blocks:govstack-document-management:fields.gaps",
+      "record": "blocks:govstack-document-management",
+      "requires_review": false
+    },
+    {
+      "after": null,
+      "after_sha256": "b37714eeb1bd734d23899bde6fcad978b243d7f35690d9afdc4a1f01cb8b4875",
+      "after_words": 3,
+      "category": "structured-field",
+      "change": "added",
+      "key": "blocks:govstack-document-management:fields.group",
+      "record": "blocks:govstack-document-management",
+      "requires_review": false
+    },
+    {
+      "after": null,
+      "after_sha256": "385b63f2b9d6a9e1abaebd8a7c9a6f47fa6cf27d5b529b3f562c9f8931975d6d",
+      "after_words": 70,
+      "category": "structured-field",
+      "change": "added",
+      "key": "blocks:govstack-document-management:fields.healthcare_application",
+      "record": "blocks:govstack-document-management",
+      "requires_review": false
+    },
+    {
+      "after": null,
+      "after_sha256": "c05d7bc707c06df97ed53d1027469e4d041e822ad7db873745861508db1061ef",
+      "after_words": 1,
+      "category": "structured-field",
+      "change": "added",
+      "key": "blocks:govstack-document-management:fields.id",
+      "record": "blocks:govstack-document-management",
+      "requires_review": false
+    },
+    {
+      "after": null,
+      "after_sha256": "78f17c168a8e4e839ff6cb1f8b4c02c1b62926e7cd17c8b65cba735ce493fec7",
+      "after_words": 30,
+      "category": "structured-field",
+      "change": "added",
+      "key": "blocks:govstack-document-management:fields.purpose",
+      "record": "blocks:govstack-document-management",
+      "requires_review": false
+    },
+    {
+      "after": null,
+      "after_sha256": "0c0a42cf569042eb46a42874d1ed101a3f55c8096221326e8682a9a3b20f1903",
+      "after_words": 2,
+      "category": "structured-field",
+      "change": "added",
+      "key": "blocks:govstack-document-management:fields.record_id",
+      "record": "blocks:govstack-document-management",
+      "requires_review": false
+    },
+    {
+      "after": null,
+      "after_sha256": "59e231e4cfd99fa15bbffe91770faf1289e4e7afb832ad8a308bdd1ab29ac252",
+      "after_words": 6,
+      "category": "structured-field",
+      "change": "added",
+      "key": "blocks:govstack-document-management:fields.role",
+      "record": "blocks:govstack-document-management",
+      "requires_review": false
+    },
+    {
+      "after": null,
+      "after_sha256": "ca927e9bb2e641e60f1ae3487acef27d416ed2a7cc00f750bb335f62638aa38b",
+      "after_words": 8,
+      "category": "structured-field",
+      "change": "added",
+      "key": "blocks:govstack-document-management:fields.sources",
+      "record": "blocks:govstack-document-management",
+      "requires_review": false
+    },
+    {
+      "after": null,
+      "after_sha256": "52cca8f1b2a1830a0757cdd93e9e503f41de527220e780cdf73a361de86eac69",
+      "after_words": 52,
+      "category": "structured-field",
+      "change": "added",
+      "key": "blocks:govstack-document-management:fields.specifications",
+      "record": "blocks:govstack-document-management",
+      "requires_review": false
+    },
+    {
+      "after": null,
+      "after_sha256": "0ad267859356bba172cfea38dea31edb9cf344bc56c17c472a4686b3ab4b1de9",
+      "after_words": 1,
+      "category": "structured-field",
+      "change": "added",
+      "key": "blocks:govstack-document-management:fields.status",
+      "record": "blocks:govstack-document-management",
+      "requires_review": false
+    },
+    {
+      "after": null,
+      "after_sha256": "0c0a42cf569042eb46a42874d1ed101a3f55c8096221326e8682a9a3b20f1903",
+      "after_words": 2,
+      "category": "structured-field",
+      "change": "added",
+      "key": "blocks:govstack-document-management:id",
+      "record": "blocks:govstack-document-management",
+      "requires_review": false
+    },
+    {
+      "after": null,
+      "after_sha256": "c05d7bc707c06df97ed53d1027469e4d041e822ad7db873745861508db1061ef",
+      "after_words": 1,
+      "category": "structured-field",
+      "change": "added",
+      "key": "blocks:govstack-document-management:key",
+      "record": "blocks:govstack-document-management",
+      "requires_review": false
+    },
+    {
+      "after": null,
+      "after_sha256": "0ad267859356bba172cfea38dea31edb9cf344bc56c17c472a4686b3ab4b1de9",
+      "after_words": 1,
+      "category": "structured-field",
+      "change": "added",
+      "key": "blocks:govstack-document-management:status",
+      "record": "blocks:govstack-document-management",
+      "requires_review": false
+    },
+    {
+      "after": null,
+      "after_sha256": "2fce15c14f20d9ca91899cd3ea176ad0dbda494423a914687f180924a14dc0b1",
+      "after_words": 2,
+      "category": "structured-field",
+      "change": "added",
+      "key": "blocks:govstack-document-management:title",
+      "record": "blocks:govstack-document-management",
+      "requires_review": false
+    },
+    {
+      "after": null,
+      "after_sha256": "6ec81b70cd3d76ff17dbacae4b22de966460d3ee5f9a87cf0bbbb0eee0bec3e8",
+      "after_words": 3,
+      "category": "structured-field",
+      "change": "added",
+      "key": "blocks:govstack-document-management:url",
+      "record": "blocks:govstack-document-management",
       "requires_review": false
     },
     {
@@ -208,6 +500,74 @@
       "key": "gaps:G13:fields.why",
       "record": "gaps:G13",
       "requires_review": true
+    },
+    {
+      "after": "Test draft v0.6 at 3785bbd1 is not a released specification. The preview index and metadata disagree about whether the conformance modules are declared; the API covers selected Fil",
+      "after_sha256": "46884c684a6e8f56092149ddc545a5ffeadb1a034d88fe8312a1f32f4c5fbc5f",
+      "after_words": 45,
+      "category": "qualification",
+      "change": "added",
+      "key": "blocks:govstack-document-management:fields.gaps",
+      "record": "blocks:govstack-document-management",
+      "requires_review": false
+    },
+    {
+      "after": "https://beta.specs.govstack.global/bb/document-management/ draft-preview-reference",
+      "after_sha256": "ca927e9bb2e641e60f1ae3487acef27d416ed2a7cc00f750bb335f62638aa38b",
+      "after_words": 8,
+      "category": "qualification",
+      "change": "added",
+      "key": "blocks:govstack-document-management:fields.sources",
+      "record": "blocks:govstack-document-management",
+      "requires_review": false
+    },
+    {
+      "after": "upstream-specification",
+      "after_sha256": "0ad267859356bba172cfea38dea31edb9cf344bc56c17c472a4686b3ab4b1de9",
+      "after_words": 1,
+      "category": "qualification",
+      "change": "added",
+      "key": "blocks:govstack-document-management:fields.status",
+      "record": "blocks:govstack-document-management",
+      "requires_review": false
+    },
+    {
+      "after": "upstream-specification",
+      "after_sha256": "0ad267859356bba172cfea38dea31edb9cf344bc56c17c472a4686b3ab4b1de9",
+      "after_words": 1,
+      "category": "qualification",
+      "change": "added",
+      "key": "blocks:govstack-document-management:status",
+      "record": "blocks:govstack-document-management",
+      "requires_review": false
+    },
+    {
+      "category": "source-reference",
+      "change": "added",
+      "key": "blocks:govstack-document-management:https://beta.specs.govstack.global/bb/document-management/",
+      "record": "blocks:govstack-document-management",
+      "requires_review": false
+    },
+    {
+      "category": "source-reference",
+      "change": "added",
+      "key": "blocks:govstack-document-management:https://beta.specs.govstack.global/bb/document-management/ draft-preview-reference",
+      "record": "blocks:govstack-document-management",
+      "requires_review": false
+    },
+    {
+      "after": "31 building blocks: 14 GovStack capabilities, 14 healthcare and OCC blocks, 2 research candidates and 1 shared architecture baseline.",
+      "after_sha256": "fa58651a1c779d89fc633dd70e6b0a285aac65dd9195294f13612e78698233ab",
+      "after_words": 19,
+      "before": "30 building blocks: 14 GovStack capabilities, 15 healthcare and OCC blocks and one shared architecture baseline.",
+      "before_sha256": "dcba91a8a32c6809788ffc7d41c50bd97e11c2b16ae4a08d491c36437a81ca18",
+      "before_words": 16,
+      "category": "prose",
+      "change": "modified",
+      "key": "building-blocks.html#capability-catalogue::p#3",
+      "kind": "p",
+      "requires_review": true,
+      "section": "building-blocks.html#capability-catalogue"
     },
     {
       "after": "GovStack published pages still expose an unversioned current page and named variant paths; no machine-readable per-block version, publication date or maturity manifest was found on",
@@ -259,7 +619,7 @@
       "requires_review": false
     },
     {
-      "after": "GovStack Wallet requirement crosswalk",
+      "after": "GovStack requirement crosswalk",
       "category": "section",
       "change": "added",
       "key": "building-blocks.html#govstack-wallet-requirement-crosswalk",
@@ -275,6 +635,237 @@
       "section": "building-blocks.html#capability-catalogue",
       "sha256": "482fe4a931fe6b3d7172d8bd96e349c6060f4bd9169d6ec5e27344e5d63073d7",
       "words": 5
+    },
+    {
+      "after": "Healthcare profile: read the profile",
+      "category": "prose",
+      "change": "added",
+      "key": "building-blocks.html#capability-catalogue::p::482fe4a931fe",
+      "kind": "p",
+      "requires_review": false,
+      "section": "building-blocks.html#capability-catalogue",
+      "sha256": "482fe4a931fe6b3d7172d8bd96e349c6060f4bd9169d6ec5e27344e5d63073d7",
+      "words": 5
+    },
+    {
+      "after": "Shared public infrastructureUpstream specificationResearch",
+      "category": "prose",
+      "change": "added",
+      "key": "building-blocks.html#capability-catalogue::p::4ffa55540990",
+      "kind": "p",
+      "requires_review": false,
+      "section": "building-blocks.html#capability-catalogue",
+      "sha256": "4ffa5554099012005c85b9d55eee6a7f93085a029defa192e78f84b10d780106",
+      "words": 4
+    },
+    {
+      "after": "Document Management",
+      "category": "prose",
+      "change": "added",
+      "key": "building-blocks.html#capability-catalogue::h3::2fce15c14f20",
+      "kind": "h3",
+      "requires_review": false,
+      "section": "building-blocks.html#capability-catalogue",
+      "sha256": "2fce15c14f20d9ca91899cd3ea176ad0dbda494423a914687f180924a14dc0b1",
+      "words": 2
+    },
+    {
+      "after": "Capability: Document Management building block — research candidate",
+      "category": "prose",
+      "change": "added",
+      "key": "building-blocks.html#capability-catalogue::p::c1f0caf69913",
+      "kind": "p",
+      "requires_review": false,
+      "section": "building-blocks.html#capability-catalogue",
+      "sha256": "c1f0caf69913accb5510797da54ee9b7645a6fc4623d277a217b032a1e510adc",
+      "words": 7
+    },
+    {
+      "after": "Keep documents under stable identifiers with version, access, retention and release controls. OCC is evaluating the draft test branch for a healthcare profile; it is not an accepte",
+      "category": "prose",
+      "change": "added",
+      "key": "building-blocks.html#capability-catalogue::p::78f17c168a8e",
+      "kind": "p",
+      "requires_review": false,
+      "section": "building-blocks.html#capability-catalogue",
+      "sha256": "78f17c168a8e4e839ff6cb1f8b4c02c1b62926e7cd17c8b65cba735ce493fec7",
+      "words": 30
+    },
+    {
+      "after": "Specification: GovStack · 0.6-draft · 1 declared in metadata.yml; draft test branch",
+      "category": "prose",
+      "change": "added",
+      "key": "building-blocks.html#capability-catalogue::p::f6169d8dd114",
+      "kind": "p",
+      "requires_review": false,
+      "section": "building-blocks.html#capability-catalogue",
+      "sha256": "f6169d8dd11470b80c08e1d47ad310df492894dd63fb14617c13570de13eed01",
+      "words": 12
+    },
+    {
+      "after": "Software identified",
+      "category": "prose",
+      "change": "added",
+      "key": "building-blocks.html#capability-catalogue::h4::811f76a758f2",
+      "kind": "h4",
+      "requires_review": false,
+      "section": "building-blocks.html#capability-catalogue",
+      "sha256": "811f76a758f26d00b69c4018e3b18af3a3f2384c12595948f5cffe99dd475eeb",
+      "words": 2
+    },
+    {
+      "after": "None in this draft. This records a gap; it does not claim that no implementation exists.",
+      "category": "prose",
+      "change": "added",
+      "key": "building-blocks.html#capability-catalogue::p::d1dfa7ab950c",
+      "kind": "p",
+      "requires_review": false,
+      "section": "building-blocks.html#capability-catalogue",
+      "sha256": "d1dfa7ab950c71c6c76c015c929d97081afa5d659bdf0b56ca02f87340385ed6",
+      "words": 16
+    },
+    {
+      "after": "Healthcare application",
+      "category": "prose",
+      "change": "added",
+      "key": "building-blocks.html#capability-catalogue::h4::c28b88fe6dd9",
+      "kind": "h4",
+      "requires_review": false,
+      "section": "building-blocks.html#capability-catalogue",
+      "sha256": "c28b88fe6dd929befb1fa6aab4c1ac2f746f4b06179f231278d7a7a590afb138",
+      "words": 2
+    },
+    {
+      "after": "Issue and verify health certificates or claims without giving a verifier the clinical record. Separate the clinical record, the issued document version, the credential and the gran",
+      "category": "prose",
+      "change": "added",
+      "key": "building-blocks.html#capability-catalogue::p::57ea7f13f4da",
+      "kind": "p",
+      "requires_review": false,
+      "section": "building-blocks.html#capability-catalogue",
+      "sha256": "57ea7f13f4dae431bc945ca782c929242c494daa7e06da74b5b7057a388f557e",
+      "words": 27
+    },
+    {
+      "after": "Status without content",
+      "category": "prose",
+      "change": "added",
+      "key": "building-blocks.html#capability-catalogue::li::d8cfb991d8f1",
+      "kind": "li",
+      "requires_review": false,
+      "section": "building-blocks.html#capability-catalogue",
+      "sha256": "d8cfb991d8f12a25075e1ae8d20f432e62ed5f6b0a29280a4c5a84b842b2fd72",
+      "words": 3
+    },
+    {
+      "after": "Requester-specific time-limited grants",
+      "category": "prose",
+      "change": "added",
+      "key": "building-blocks.html#capability-catalogue::li::f44eb47d0aaa",
+      "kind": "li",
+      "requires_review": false,
+      "section": "building-blocks.html#capability-catalogue",
+      "sha256": "f44eb47d0aaaba51d7a916e38bd04a0869db134a498777c97337935de204e8a0",
+      "words": 3
+    },
+    {
+      "after": "Release history with requester, grant reference and UTC timestamp",
+      "category": "prose",
+      "change": "added",
+      "key": "building-blocks.html#capability-catalogue::li::7544ad40f86a",
+      "kind": "li",
+      "requires_review": false,
+      "section": "building-blocks.html#capability-catalogue",
+      "sha256": "7544ad40f86a4da4944366bbe0566c049453744f1b3d3c03c2458719dedc03c4",
+      "words": 9
+    },
+    {
+      "after": "Correction and supersession history",
+      "category": "prose",
+      "change": "added",
+      "key": "building-blocks.html#capability-catalogue::li::970c83a6190d",
+      "kind": "li",
+      "requires_review": false,
+      "section": "building-blocks.html#capability-catalogue",
+      "sha256": "970c83a6190d91ee53eac6159b311ebc621944a3564fbe9c24c3ae4f3e0920e1",
+      "words": 4
+    },
+    {
+      "after": "Credential verification is not document or record access",
+      "category": "prose",
+      "change": "added",
+      "key": "building-blocks.html#capability-catalogue::li::4a04c8f6423b",
+      "kind": "li",
+      "requires_review": false,
+      "section": "building-blocks.html#capability-catalogue",
+      "sha256": "4a04c8f6423b1c6053ed81517193228b8e2d39066c0f77cff4d368c145399567",
+      "words": 8
+    },
+    {
+      "after": "No direct wallet-to-document-storage wiring",
+      "category": "prose",
+      "change": "added",
+      "key": "building-blocks.html#capability-catalogue::li::b5bb45929a72",
+      "kind": "li",
+      "requires_review": false,
+      "section": "building-blocks.html#capability-catalogue",
+      "sha256": "b5bb45929a723ce9b0299edb9d336f1ceec3de7a5814af5cac06e738f2b8968a",
+      "words": 4
+    },
+    {
+      "after": "Accessible release history and a non-QR alternative",
+      "category": "prose",
+      "change": "added",
+      "key": "building-blocks.html#capability-catalogue::li::4dde56af02e4",
+      "kind": "li",
+      "requires_review": false,
+      "section": "building-blocks.html#capability-catalogue",
+      "sha256": "4dde56af02e493197a5becd122da4f45bf18291cfb665ab4ad4f91b40798f768",
+      "words": 7
+    },
+    {
+      "after": "No clinical payload in logs",
+      "category": "prose",
+      "change": "added",
+      "key": "building-blocks.html#capability-catalogue::li::b7adca20d677",
+      "kind": "li",
+      "requires_review": false,
+      "section": "building-blocks.html#capability-catalogue",
+      "sha256": "b7adca20d67741510cef30590ecc5bf7cf278d7a76cfcb994efa6ffd830e0b3d",
+      "words": 5
+    },
+    {
+      "after": "Missing or uncertain",
+      "category": "prose",
+      "change": "added",
+      "key": "building-blocks.html#capability-catalogue::h4::e6d6ea146a73",
+      "kind": "h4",
+      "requires_review": false,
+      "section": "building-blocks.html#capability-catalogue",
+      "sha256": "e6d6ea146a73a67efe63e62a3160762074a0972b8913aa3b3357063230f85847",
+      "words": 3
+    },
+    {
+      "after": "Test draft v0.6 at 3785bbd1 is not a released specification. The preview index and metadata disagree about whether the conformance modules are declared; the API covers selected Fil",
+      "category": "prose",
+      "change": "added",
+      "key": "building-blocks.html#capability-catalogue::p::46884c684a6e",
+      "kind": "p",
+      "requires_review": false,
+      "section": "building-blocks.html#capability-catalogue",
+      "sha256": "46884c684a6e8f56092149ddc545a5ffeadb1a034d88fe8312a1f32f4c5fbc5f",
+      "words": 45
+    },
+    {
+      "after": "Related blocks: Lifelong health record · Health information exchange · Patient identity and client registry · Wallet · Consent",
+      "category": "prose",
+      "change": "added",
+      "key": "building-blocks.html#capability-catalogue::p::00e8a8092d85",
+      "kind": "p",
+      "requires_review": false,
+      "section": "building-blocks.html#capability-catalogue",
+      "sha256": "00e8a8092d85284563bc64aece3867dd12e6d1bd02bc8eb40d17a388a7e8c1e5",
+      "words": 15
     },
     {
       "after": "Residual work",
@@ -541,15 +1132,15 @@
       "words": 31
     },
     {
-      "after": "GovStack Wallet requirement crosswalk",
+      "after": "GovStack requirement crosswalk",
       "category": "prose",
       "change": "added",
-      "key": "building-blocks.html#govstack-wallet-requirement-crosswalk::h2::38864b641178",
+      "key": "building-blocks.html#govstack-wallet-requirement-crosswalk::h2::14cbe829cef3",
       "kind": "h2",
       "requires_review": false,
       "section": "building-blocks.html#govstack-wallet-requirement-crosswalk",
-      "sha256": "38864b641178a559e60806ef0312fd0bc8679c23d2c01fbd112c30e4f266ec8e",
-      "words": 4
+      "sha256": "14cbe829cef3868a85a8ab6d2b57ea217f0c94704f0dcaec4be15f80d0898899",
+      "words": 3
     },
     {
       "after": "A candidate row is one edge between an OCC requirement and an upstream requirement or a recorded gap. One requirement may have many rows; one upstream requirement may later link to",
@@ -563,26 +1154,48 @@
       "words": 36
     },
     {
-      "after": "Seven candidate mapping rows connect the proposed obligation OCC-GOVSTACK-WALLET-R001 to the Wallet 2.0-draft preview at 180a420b. They cover four independently testable checks: mi",
+      "after": "11 candidate mapping rows connect existing proposed OCC requirements to the Wallet 2.0-draft preview at 180a420b and the Document Management 0.6-draft test preview at 3785bbd1. The",
       "category": "prose",
       "change": "added",
-      "key": "building-blocks.html#govstack-wallet-requirement-crosswalk::p::4923424d3316",
+      "key": "building-blocks.html#govstack-wallet-requirement-crosswalk::p::38b3220ce541",
       "kind": "p",
       "requires_review": false,
       "section": "building-blocks.html#govstack-wallet-requirement-crosswalk",
-      "sha256": "4923424d33165aaa11dba80c92792d3a6367198ea690cdeda977f39028a97ad1",
-      "words": 70
+      "sha256": "38b3220ce5415ded6bd1c2b61dcd171e4347091ce8480d4c2af129781761b364",
+      "words": 99
     },
     {
-      "after": "Relationship counts (rows, not products): candidate-match: 2 · partial-coverage: 3 · occ-addition: 1 · unresolved: 1.",
+      "after": "Relationship counts (rows, not products): candidate-match: 2 · partial-coverage: 7 · occ-addition: 1 · unresolved: 1.",
       "category": "prose",
       "change": "added",
-      "key": "building-blocks.html#govstack-wallet-requirement-crosswalk::p::f9d373c241c3",
+      "key": "building-blocks.html#govstack-wallet-requirement-crosswalk::p::8e46fd9af127",
       "kind": "p",
       "requires_review": false,
       "section": "building-blocks.html#govstack-wallet-requirement-crosswalk",
-      "sha256": "f9d373c241c35e5777050b8e03ca7f777864a4dec11d2945f67eb245ddb1573f",
+      "sha256": "8e46fd9af1270c6dd02de9ce5d43b5e4a2f8979e4e58b36cd4d887918bc5cd59",
       "words": 13
+    },
+    {
+      "after": "Provisional Document Management working labels",
+      "category": "prose",
+      "change": "added",
+      "key": "building-blocks.html#govstack-wallet-requirement-crosswalk::h3::d4fb5c29ab27",
+      "kind": "h3",
+      "requires_review": false,
+      "section": "building-blocks.html#govstack-wallet-requirement-crosswalk",
+      "sha256": "d4fb5c29ab27c3649debd1e8e3ba79282ca2415bc365c0f6974efa516a17d8fc",
+      "words": 5
+    },
+    {
+      "after": "DOC-1 to DOC-9 are working labels from YAML comments at the pinned Document Management source, not issued upstream ids. The level and DRAFT status are from that source.",
+      "category": "prose",
+      "change": "added",
+      "key": "building-blocks.html#govstack-wallet-requirement-crosswalk::p::8a07b96520cd",
+      "kind": "p",
+      "requires_review": false,
+      "section": "building-blocks.html#govstack-wallet-requirement-crosswalk",
+      "sha256": "8a07b96520cd7c00e21e9af088d09ff1af7646015c1567d13ceb282003fb6273",
+      "words": 28
     },
     {
       "after": "Mapping rationale and checks",
@@ -594,6 +1207,391 @@
       "section": "building-blocks.html#govstack-wallet-requirement-crosswalk",
       "sha256": "c08cfb0924023e51cfd4f336f62d4753167f8987d837f8b69549cb67aa4f57ed",
       "words": 4
+    },
+    {
+      "after": "GVM-DOC-001 · Issued-document status without content · partial-coverage",
+      "category": "prose",
+      "change": "added",
+      "key": "building-blocks.html#govstack-wallet-requirement-crosswalk::summary::f8e3ac4eb9b3",
+      "kind": "summary",
+      "requires_review": false,
+      "section": "building-blocks.html#govstack-wallet-requirement-crosswalk",
+      "sha256": "f8e3ac4eb9b3e607b277887f85575b20dbdfd7562f9653fb118c526234520993",
+      "words": 6
+    },
+    {
+      "after": "Rationale. Draft DOC-4 requires the Document Management service to record and return an issuance status (valid, superseded or revoked) without returning the content. That supports ",
+      "category": "prose",
+      "change": "added",
+      "key": "building-blocks.html#govstack-wallet-requirement-crosswalk::p::cdee4f51f967",
+      "kind": "p",
+      "requires_review": false,
+      "section": "building-blocks.html#govstack-wallet-requirement-crosswalk",
+      "sha256": "cdee4f51f967803470d8807866ae3099c59772d92ebde9048e5ce7e428cf57c7",
+      "words": 62
+    },
+    {
+      "after": "Conditions. Records Document; Service API",
+      "category": "prose",
+      "change": "added",
+      "key": "building-blocks.html#govstack-wallet-requirement-crosswalk::p::b0b891b5fe6e",
+      "kind": "p",
+      "requires_review": false,
+      "section": "building-blocks.html#govstack-wallet-requirement-crosswalk",
+      "sha256": "b0b891b5fe6e0c56c80ad22935929c3e845287c4003576d6e0b841d3ebb83185",
+      "words": 5
+    },
+    {
+      "after": "Conditions. Records Document; Service API",
+      "category": "prose",
+      "change": "added",
+      "key": "building-blocks.html#govstack-wallet-requirement-crosswalk::p::b0b891b5fe6e",
+      "kind": "p",
+      "requires_review": false,
+      "section": "building-blocks.html#govstack-wallet-requirement-crosswalk",
+      "sha256": "b0b891b5fe6e0c56c80ad22935929c3e845287c4003576d6e0b841d3ebb83185",
+      "words": 5
+    },
+    {
+      "after": "Verification method. As the authorised requester for the synthetic issued certificate, request its issuance status. Assert that the response returns the status and no document cont",
+      "category": "prose",
+      "change": "added",
+      "key": "building-blocks.html#govstack-wallet-requirement-crosswalk::p::185fcaee8802",
+      "kind": "p",
+      "requires_review": false,
+      "section": "building-blocks.html#govstack-wallet-requirement-crosswalk",
+      "sha256": "185fcaee8802f0f16cb9d05d0719576944589825744b354dbd3d015b208929b0",
+      "words": 26
+    },
+    {
+      "after": "Upstream wording. DOC-4 (provisional working label) — requirements/issued-documents.md line 38 (Working label DOC-4 in the YAML comment; id field blank; DRAFT RECOMMENDED at v0.6.)",
+      "category": "prose",
+      "change": "added",
+      "key": "building-blocks.html#govstack-wallet-requirement-crosswalk::p::d443cec05477",
+      "kind": "p",
+      "requires_review": false,
+      "section": "building-blocks.html#govstack-wallet-requirement-crosswalk",
+      "sha256": "d443cec054772611a60022f760306c1849ce57245dd07b5401830942a88ab6e9",
+      "words": 32
+    },
+    {
+      "after": "Test outcome. not-tested; evidence: none recorded; no test run. Reviewer status. not-reviewed.",
+      "category": "prose",
+      "change": "added",
+      "key": "building-blocks.html#govstack-wallet-requirement-crosswalk::p::c334c7d2816a",
+      "kind": "p",
+      "requires_review": false,
+      "section": "building-blocks.html#govstack-wallet-requirement-crosswalk",
+      "sha256": "c334c7d2816a01d7c584f31bb6b2713bbc483a1a899e8db7c621f8cd0c208508",
+      "words": 12
+    },
+    {
+      "after": "Test outcome. not-tested; evidence: none recorded; no test run. Reviewer status. not-reviewed.",
+      "category": "prose",
+      "change": "added",
+      "key": "building-blocks.html#govstack-wallet-requirement-crosswalk::p::c334c7d2816a",
+      "kind": "p",
+      "requires_review": false,
+      "section": "building-blocks.html#govstack-wallet-requirement-crosswalk",
+      "sha256": "c334c7d2816a01d7c584f31bb6b2713bbc483a1a899e8db7c621f8cd0c208508",
+      "words": 12
+    },
+    {
+      "after": "Test outcome. not-tested; evidence: none recorded; no test run. Reviewer status. not-reviewed.",
+      "category": "prose",
+      "change": "added",
+      "key": "building-blocks.html#govstack-wallet-requirement-crosswalk::p::c334c7d2816a",
+      "kind": "p",
+      "requires_review": false,
+      "section": "building-blocks.html#govstack-wallet-requirement-crosswalk",
+      "sha256": "c334c7d2816a01d7c584f31bb6b2713bbc483a1a899e8db7c621f8cd0c208508",
+      "words": 12
+    },
+    {
+      "after": "Test outcome. not-tested; evidence: none recorded; no test run. Reviewer status. not-reviewed.",
+      "category": "prose",
+      "change": "added",
+      "key": "building-blocks.html#govstack-wallet-requirement-crosswalk::p::c334c7d2816a",
+      "kind": "p",
+      "requires_review": false,
+      "section": "building-blocks.html#govstack-wallet-requirement-crosswalk",
+      "sha256": "c334c7d2816a01d7c584f31bb6b2713bbc483a1a899e8db7c621f8cd0c208508",
+      "words": 12
+    },
+    {
+      "after": "Test outcome. not-tested; evidence: none recorded; no test run. Reviewer status. not-reviewed.",
+      "category": "prose",
+      "change": "added",
+      "key": "building-blocks.html#govstack-wallet-requirement-crosswalk::p::c334c7d2816a",
+      "kind": "p",
+      "requires_review": false,
+      "section": "building-blocks.html#govstack-wallet-requirement-crosswalk",
+      "sha256": "c334c7d2816a01d7c584f31bb6b2713bbc483a1a899e8db7c621f8cd0c208508",
+      "words": 12
+    },
+    {
+      "after": "Test outcome. not-tested; evidence: none recorded; no test run. Reviewer status. not-reviewed.",
+      "category": "prose",
+      "change": "added",
+      "key": "building-blocks.html#govstack-wallet-requirement-crosswalk::p::c334c7d2816a",
+      "kind": "p",
+      "requires_review": false,
+      "section": "building-blocks.html#govstack-wallet-requirement-crosswalk",
+      "sha256": "c334c7d2816a01d7c584f31bb6b2713bbc483a1a899e8db7c621f8cd0c208508",
+      "words": 12
+    },
+    {
+      "after": "Test outcome. not-tested; evidence: none recorded; no test run. Reviewer status. not-reviewed.",
+      "category": "prose",
+      "change": "added",
+      "key": "building-blocks.html#govstack-wallet-requirement-crosswalk::p::c334c7d2816a",
+      "kind": "p",
+      "requires_review": false,
+      "section": "building-blocks.html#govstack-wallet-requirement-crosswalk",
+      "sha256": "c334c7d2816a01d7c584f31bb6b2713bbc483a1a899e8db7c621f8cd0c208508",
+      "words": 12
+    },
+    {
+      "after": "Test outcome. not-tested; evidence: none recorded; no test run. Reviewer status. not-reviewed.",
+      "category": "prose",
+      "change": "added",
+      "key": "building-blocks.html#govstack-wallet-requirement-crosswalk::p::c334c7d2816a",
+      "kind": "p",
+      "requires_review": false,
+      "section": "building-blocks.html#govstack-wallet-requirement-crosswalk",
+      "sha256": "c334c7d2816a01d7c584f31bb6b2713bbc483a1a899e8db7c621f8cd0c208508",
+      "words": 12
+    },
+    {
+      "after": "Test outcome. not-tested; evidence: none recorded; no test run. Reviewer status. not-reviewed.",
+      "category": "prose",
+      "change": "added",
+      "key": "building-blocks.html#govstack-wallet-requirement-crosswalk::p::c334c7d2816a",
+      "kind": "p",
+      "requires_review": false,
+      "section": "building-blocks.html#govstack-wallet-requirement-crosswalk",
+      "sha256": "c334c7d2816a01d7c584f31bb6b2713bbc483a1a899e8db7c621f8cd0c208508",
+      "words": 12
+    },
+    {
+      "after": "Test outcome. not-tested; evidence: none recorded; no test run. Reviewer status. not-reviewed.",
+      "category": "prose",
+      "change": "added",
+      "key": "building-blocks.html#govstack-wallet-requirement-crosswalk::p::c334c7d2816a",
+      "kind": "p",
+      "requires_review": false,
+      "section": "building-blocks.html#govstack-wallet-requirement-crosswalk",
+      "sha256": "c334c7d2816a01d7c584f31bb6b2713bbc483a1a899e8db7c621f8cd0c208508",
+      "words": 12
+    },
+    {
+      "after": "Test outcome. not-tested; evidence: none recorded; no test run. Reviewer status. not-reviewed.",
+      "category": "prose",
+      "change": "added",
+      "key": "building-blocks.html#govstack-wallet-requirement-crosswalk::p::c334c7d2816a",
+      "kind": "p",
+      "requires_review": false,
+      "section": "building-blocks.html#govstack-wallet-requirement-crosswalk",
+      "sha256": "c334c7d2816a01d7c584f31bb6b2713bbc483a1a899e8db7c621f8cd0c208508",
+      "words": 12
+    },
+    {
+      "after": "Source: Document Management (0.6-draft, revision 3785bbd1).",
+      "category": "prose",
+      "change": "added",
+      "key": "building-blocks.html#govstack-wallet-requirement-crosswalk::p::b441c252f70c",
+      "kind": "p",
+      "requires_review": false,
+      "section": "building-blocks.html#govstack-wallet-requirement-crosswalk",
+      "sha256": "b441c252f70c1ece1f20839f9c68650e23d80b387ada70a92298a12eb617eefb",
+      "words": 7
+    },
+    {
+      "after": "Source: Document Management (0.6-draft, revision 3785bbd1).",
+      "category": "prose",
+      "change": "added",
+      "key": "building-blocks.html#govstack-wallet-requirement-crosswalk::p::b441c252f70c",
+      "kind": "p",
+      "requires_review": false,
+      "section": "building-blocks.html#govstack-wallet-requirement-crosswalk",
+      "sha256": "b441c252f70c1ece1f20839f9c68650e23d80b387ada70a92298a12eb617eefb",
+      "words": 7
+    },
+    {
+      "after": "Source: Document Management (0.6-draft, revision 3785bbd1).",
+      "category": "prose",
+      "change": "added",
+      "key": "building-blocks.html#govstack-wallet-requirement-crosswalk::p::b441c252f70c",
+      "kind": "p",
+      "requires_review": false,
+      "section": "building-blocks.html#govstack-wallet-requirement-crosswalk",
+      "sha256": "b441c252f70c1ece1f20839f9c68650e23d80b387ada70a92298a12eb617eefb",
+      "words": 7
+    },
+    {
+      "after": "Source: Document Management (0.6-draft, revision 3785bbd1).",
+      "category": "prose",
+      "change": "added",
+      "key": "building-blocks.html#govstack-wallet-requirement-crosswalk::p::b441c252f70c",
+      "kind": "p",
+      "requires_review": false,
+      "section": "building-blocks.html#govstack-wallet-requirement-crosswalk",
+      "sha256": "b441c252f70c1ece1f20839f9c68650e23d80b387ada70a92298a12eb617eefb",
+      "words": 7
+    },
+    {
+      "after": "GVM-DOC-002 · Requester-scoped time-limited grant · partial-coverage",
+      "category": "prose",
+      "change": "added",
+      "key": "building-blocks.html#govstack-wallet-requirement-crosswalk::summary::40c3d3228015",
+      "kind": "summary",
+      "requires_review": false,
+      "section": "building-blocks.html#govstack-wallet-requirement-crosswalk",
+      "sha256": "40c3d3228015f5ea61ced5b58e0a513f597670294e398eddb98c16a9f4468bbb",
+      "words": 5
+    },
+    {
+      "after": "Rationale. Draft DOC-5 releases only on a time-limited grant scoped to one issued document and requester. It partially covers the OCC time-limited, purpose-bound, revocable and aud",
+      "category": "prose",
+      "change": "added",
+      "key": "building-blocks.html#govstack-wallet-requirement-crosswalk::p::9a7b052ca11c",
+      "kind": "p",
+      "requires_review": false,
+      "section": "building-blocks.html#govstack-wallet-requirement-crosswalk",
+      "sha256": "9a7b052ca11c242ad72d6d103288d9251c9d7f7b9580833545b685005d91d222",
+      "words": 53
+    },
+    {
+      "after": "Conditions. Records Document; Service API; the grant is created by a requester gateway after checking the holder presentation",
+      "category": "prose",
+      "change": "added",
+      "key": "building-blocks.html#govstack-wallet-requirement-crosswalk::p::9b3a76ea8728",
+      "kind": "p",
+      "requires_review": false,
+      "section": "building-blocks.html#govstack-wallet-requirement-crosswalk",
+      "sha256": "9b3a76ea87288bb7fecfcf0d940df220a2f2b0b1f9eb94c604d745520464676a",
+      "words": 18
+    },
+    {
+      "after": "Verification method. Fetch one issued version with a grant for that document and requester; deny wrong requester, wrong document, expired and withdrawn grants without releasing con",
+      "category": "prose",
+      "change": "added",
+      "key": "building-blocks.html#govstack-wallet-requirement-crosswalk::p::56fcf4533fdd",
+      "kind": "p",
+      "requires_review": false,
+      "section": "building-blocks.html#govstack-wallet-requirement-crosswalk",
+      "sha256": "56fcf4533fddf4c62b135ca3a9f3af5c36d12cedfec1ba27ee623d032cfc033e",
+      "words": 26
+    },
+    {
+      "after": "Upstream wording. DOC-5 (provisional working label) — requirements/issued-documents.md line 47 (Working label DOC-5 in the YAML comment; id field blank; DRAFT RECOMMENDED at v0.6.)",
+      "category": "prose",
+      "change": "added",
+      "key": "building-blocks.html#govstack-wallet-requirement-crosswalk::p::6ad4c09e174b",
+      "kind": "p",
+      "requires_review": false,
+      "section": "building-blocks.html#govstack-wallet-requirement-crosswalk",
+      "sha256": "6ad4c09e174b5cd32e598c588b89bf8b6312701f580bfa55d0a4a4e69a18f8bb",
+      "words": 32
+    },
+    {
+      "after": "GVM-DOC-003 · Release history · partial-coverage",
+      "category": "prose",
+      "change": "added",
+      "key": "building-blocks.html#govstack-wallet-requirement-crosswalk::summary::be5d0fbf661c",
+      "kind": "summary",
+      "requires_review": false,
+      "section": "building-blocks.html#govstack-wallet-requirement-crosswalk",
+      "sha256": "be5d0fbf661c47945fdeb2d232c6754a15e64f0ec26d928945824b7fd95f5994",
+      "words": 4
+    },
+    {
+      "after": "Rationale. Draft DOC-6 records each release with requester, grant reference and UTC timestamp, and lists those releases for the data subject. It partly covers the OCC right to see ",
+      "category": "prose",
+      "change": "added",
+      "key": "building-blocks.html#govstack-wallet-requirement-crosswalk::p::27bd5aa29064",
+      "kind": "p",
+      "requires_review": false,
+      "section": "building-blocks.html#govstack-wallet-requirement-crosswalk",
+      "sha256": "27bd5aa290640b8e3ae73d897be58ea018ab773bdda6905bf58bc6a7882b57c8",
+      "words": 47
+    },
+    {
+      "after": "Verification method. After a permitted release, assert the release history records requester, grant reference and UTC timestamp for exactly that version, and cannot be changed by a",
+      "category": "prose",
+      "change": "added",
+      "key": "building-blocks.html#govstack-wallet-requirement-crosswalk::p::9be02b07c26a",
+      "kind": "p",
+      "requires_review": false,
+      "section": "building-blocks.html#govstack-wallet-requirement-crosswalk",
+      "sha256": "9be02b07c26a8f703d4126e8c7d9d17b81ec920134e93c733b4992a403bb2c53",
+      "words": 29
+    },
+    {
+      "after": "Upstream wording. DOC-6 (provisional working label) — requirements/issued-documents.md line 58 (Working label DOC-6 in the YAML comment; id field blank; DRAFT RECOMMENDED at v0.6.)",
+      "category": "prose",
+      "change": "added",
+      "key": "building-blocks.html#govstack-wallet-requirement-crosswalk::p::b1c6f69a7c63",
+      "kind": "p",
+      "requires_review": false,
+      "section": "building-blocks.html#govstack-wallet-requirement-crosswalk",
+      "sha256": "b1c6f69a7c6388de0099f0353381bd7f93cca45079aaffdc7dc9424e263f7bdf",
+      "words": 32
+    },
+    {
+      "after": "GVM-DOC-004 · Supersession notifications · partial-coverage",
+      "category": "prose",
+      "change": "added",
+      "key": "building-blocks.html#govstack-wallet-requirement-crosswalk::summary::665a6aff43e2",
+      "kind": "summary",
+      "requires_review": false,
+      "section": "building-blocks.html#govstack-wallet-requirement-crosswalk",
+      "sha256": "665a6aff43e2a945515c1ebc806900b0d51f6f1e98723eeea50ff06ab2330a78",
+      "words": 4
+    },
+    {
+      "after": "Rationale. Draft DOC-7 publishes an event when a document is issued, superseded or revoked. It partly covers the OCC requirement that a correction creates a new version and the ear",
+      "category": "prose",
+      "change": "added",
+      "key": "building-blocks.html#govstack-wallet-requirement-crosswalk::p::423c570f572e",
+      "kind": "p",
+      "requires_review": false,
+      "section": "building-blocks.html#govstack-wallet-requirement-crosswalk",
+      "sha256": "423c570f572ed1a98ddffb2bf4201a720f24025d5fe6275f1c1a8351743abe16",
+      "words": 49
+    },
+    {
+      "after": "Conditions. interaction: EVENT; document issued, superseded or revoked",
+      "category": "prose",
+      "change": "added",
+      "key": "building-blocks.html#govstack-wallet-requirement-crosswalk::p::1388490ffd6a",
+      "kind": "p",
+      "requires_review": false,
+      "section": "building-blocks.html#govstack-wallet-requirement-crosswalk",
+      "sha256": "1388490ffd6a9f39d90fedbdd2fd161d7837d25000252942077f738bda31c824",
+      "words": 8
+    },
+    {
+      "after": "Verification method. Correct a synthetic certificate: require a new version, mark the previous version superseded, retain its history, publish a supersession event and deny silent ",
+      "category": "prose",
+      "change": "added",
+      "key": "building-blocks.html#govstack-wallet-requirement-crosswalk::p::7f02292afc4a",
+      "kind": "p",
+      "requires_review": false,
+      "section": "building-blocks.html#govstack-wallet-requirement-crosswalk",
+      "sha256": "7f02292afc4af38701f4d73ec462c8d6b84d1f352c75d98f62b5e2a4dd8ac399",
+      "words": 32
+    },
+    {
+      "after": "Upstream wording. DOC-7 (provisional working label) — requirements/issued-documents.md line 67 (Working label DOC-7 in the YAML comment; id field blank; DRAFT RECOMMENDED at v0.6; ",
+      "category": "prose",
+      "change": "added",
+      "key": "building-blocks.html#govstack-wallet-requirement-crosswalk::p::bcbebd8f7bf1",
+      "kind": "p",
+      "requires_review": false,
+      "section": "building-blocks.html#govstack-wallet-requirement-crosswalk",
+      "sha256": "bcbebd8f7bf10bc2e0ba54ce24b2812468f7f3479aa428e7d7370697e4863387",
+      "words": 34
     },
     {
       "after": "GVM-WALLET-001 · Minimum disclosure · partial-coverage",
@@ -649,83 +1647,6 @@
       "section": "building-blocks.html#govstack-wallet-requirement-crosswalk",
       "sha256": "c5a6219d6462af0d0cc15e7aa975cc89902abd850c27a241ee6e53d21f558a81",
       "words": 30
-    },
-    {
-      "after": "Test outcome. not-tested; evidence: none recorded; no test run. Reviewer status. not-reviewed.",
-      "category": "prose",
-      "change": "added",
-      "key": "building-blocks.html#govstack-wallet-requirement-crosswalk::p::c334c7d2816a",
-      "kind": "p",
-      "requires_review": false,
-      "section": "building-blocks.html#govstack-wallet-requirement-crosswalk",
-      "sha256": "c334c7d2816a01d7c584f31bb6b2713bbc483a1a899e8db7c621f8cd0c208508",
-      "words": 12
-    },
-    {
-      "after": "Test outcome. not-tested; evidence: none recorded; no test run. Reviewer status. not-reviewed.",
-      "category": "prose",
-      "change": "added",
-      "key": "building-blocks.html#govstack-wallet-requirement-crosswalk::p::c334c7d2816a",
-      "kind": "p",
-      "requires_review": false,
-      "section": "building-blocks.html#govstack-wallet-requirement-crosswalk",
-      "sha256": "c334c7d2816a01d7c584f31bb6b2713bbc483a1a899e8db7c621f8cd0c208508",
-      "words": 12
-    },
-    {
-      "after": "Test outcome. not-tested; evidence: none recorded; no test run. Reviewer status. not-reviewed.",
-      "category": "prose",
-      "change": "added",
-      "key": "building-blocks.html#govstack-wallet-requirement-crosswalk::p::c334c7d2816a",
-      "kind": "p",
-      "requires_review": false,
-      "section": "building-blocks.html#govstack-wallet-requirement-crosswalk",
-      "sha256": "c334c7d2816a01d7c584f31bb6b2713bbc483a1a899e8db7c621f8cd0c208508",
-      "words": 12
-    },
-    {
-      "after": "Test outcome. not-tested; evidence: none recorded; no test run. Reviewer status. not-reviewed.",
-      "category": "prose",
-      "change": "added",
-      "key": "building-blocks.html#govstack-wallet-requirement-crosswalk::p::c334c7d2816a",
-      "kind": "p",
-      "requires_review": false,
-      "section": "building-blocks.html#govstack-wallet-requirement-crosswalk",
-      "sha256": "c334c7d2816a01d7c584f31bb6b2713bbc483a1a899e8db7c621f8cd0c208508",
-      "words": 12
-    },
-    {
-      "after": "Test outcome. not-tested; evidence: none recorded; no test run. Reviewer status. not-reviewed.",
-      "category": "prose",
-      "change": "added",
-      "key": "building-blocks.html#govstack-wallet-requirement-crosswalk::p::c334c7d2816a",
-      "kind": "p",
-      "requires_review": false,
-      "section": "building-blocks.html#govstack-wallet-requirement-crosswalk",
-      "sha256": "c334c7d2816a01d7c584f31bb6b2713bbc483a1a899e8db7c621f8cd0c208508",
-      "words": 12
-    },
-    {
-      "after": "Test outcome. not-tested; evidence: none recorded; no test run. Reviewer status. not-reviewed.",
-      "category": "prose",
-      "change": "added",
-      "key": "building-blocks.html#govstack-wallet-requirement-crosswalk::p::c334c7d2816a",
-      "kind": "p",
-      "requires_review": false,
-      "section": "building-blocks.html#govstack-wallet-requirement-crosswalk",
-      "sha256": "c334c7d2816a01d7c584f31bb6b2713bbc483a1a899e8db7c621f8cd0c208508",
-      "words": 12
-    },
-    {
-      "after": "Test outcome. not-tested; evidence: none recorded; no test run. Reviewer status. not-reviewed.",
-      "category": "prose",
-      "change": "added",
-      "key": "building-blocks.html#govstack-wallet-requirement-crosswalk::p::c334c7d2816a",
-      "kind": "p",
-      "requires_review": false,
-      "section": "building-blocks.html#govstack-wallet-requirement-crosswalk",
-      "sha256": "c334c7d2816a01d7c584f31bb6b2713bbc483a1a899e8db7c621f8cd0c208508",
-      "words": 12
     },
     {
       "after": "Source: Wallet (2.0-draft, revision 180a420b).",
@@ -1153,10 +2074,17 @@
       "requires_review": false
     },
     {
-      "after": "Candidate mapping rows for OCC-GOVSTACK-WALLET-R001 against the Wallet 2.0-draft preview at 180a420b",
+      "after": "Candidate mapping rows against the pinned Wallet and Document Management previews",
       "category": "table",
       "change": "added",
       "key": "building-blocks.html#govstack-wallet-requirement-crosswalk::table-1",
+      "requires_review": false
+    },
+    {
+      "after": "Document Management working labels recorded as provisional, not issued ids",
+      "category": "table",
+      "change": "added",
+      "key": "building-blocks.html#govstack-wallet-requirement-crosswalk::table-2",
       "requires_review": false
     },
     {
@@ -1169,6 +2097,12 @@
       "category": "linked-resource",
       "change": "added",
       "key": "data/govstack-sources.json",
+      "requires_review": false
+    },
+    {
+      "category": "linked-resource",
+      "change": "added",
+      "key": "docs/profiles/document-management.md",
       "requires_review": false
     },
     {
@@ -1190,7 +2124,7 @@
       "requires_review": false
     },
     {
-      "after_sha256": "b59e5d0829f2d7e8fffca895531443894322150b620e79f2319076d21455f45d",
+      "after_sha256": "901f90ad8dd8d88e312510d6a2f2626c94f4768a540764339f4df3083ed70379",
       "before_sha256": "133bdb6e5d4b1fe510b1ff5863229bac1128a87d7c075d4ee21927319e21b5f7",
       "category": "linked-resource",
       "change": "modified",
@@ -1198,7 +2132,7 @@
       "requires_review": true
     },
     {
-      "after_sha256": "5e1217b8dd2d4a51ea28299225280fcfaae85e180b4b99eafc8a4698943c9c5e",
+      "after_sha256": "7db11ea403126a3abc4d380593bc109e45aaee6a32b039f6b55246d9a12aec66",
       "before_sha256": "564bc0dd6410613c81db64b10dca3fad2b9812c8685901fd268410273958df74",
       "category": "linked-resource",
       "change": "modified",
@@ -1206,7 +2140,7 @@
       "requires_review": true
     },
     {
-      "after_sha256": "318a62595b0c8f02c01385da5f0d1195678d7efdd92d5c31ccc238f87b7ffdd5",
+      "after_sha256": "095fc5161ec15806d0db6df596eaf01b885518e6ceb059cf6e35f1df8e922493",
       "before_sha256": "56b7ebecc5e96a996b70ba8a23af91ead3e97a4482f052f7801459ce080afbef",
       "category": "linked-resource",
       "change": "modified",
@@ -1222,7 +2156,7 @@
       "requires_review": true
     },
     {
-      "after_sha256": "6cde2f7aca871c1454047eb571aa52437d944a28a36bde90911123af5cc3f4b4",
+      "after_sha256": "2e8306bc57da5fd9e98e0a092a753f89b0a526c1490ebb7f91a2143cec45a301",
       "before_sha256": "2955797f3c41cd83078390dd5e790b72a9a55fe83bae8f85c6c3ba09120fcdc3",
       "category": "linked-resource",
       "change": "modified",
@@ -1230,7 +2164,7 @@
       "requires_review": true
     },
     {
-      "after_sha256": "90e0143dc2a9880389aa330fb514669bd444c1f36c9eccd5a0d2a80770c9da86",
+      "after_sha256": "d4ee8324ba4e39ea3df4745b244cfa7b629655e637d301c1378d456b02a9e8fb",
       "before_sha256": "5d7554250d60f9e4613c6e54d1f166ce3a789cdd42338cf5ea724ea6c27ab7a4",
       "category": "linked-resource",
       "change": "modified",
@@ -1274,7 +2208,7 @@
       "requires_review": true
     },
     {
-      "after_sha256": "7f3192b7af1c71080693e5a5c5437e02f51df02b2ba8d3cdf6f71406d9987a65",
+      "after_sha256": "de3004a3a736ecea49e03f24449b2e8e3954f6d225e1938119d5f58d6ff30090",
       "before_sha256": "65bd4c530cd4b138a90065f6b2d3587ba24d48a0cea27a3a776fa9b1441927e2",
       "category": "public-json-hash",
       "change": "modified",
@@ -1290,7 +2224,7 @@
       "requires_review": true
     },
     {
-      "after_sha256": "85e0ccb465c36f6da05de3dc5ebf54295276cf7bc6398809fd7257eb921c1195",
+      "after_sha256": "45b31a2b8148921716239bda946efc379702fcfcc1a7de792ce97cab10417109",
       "before_sha256": "9a443d524db209e07ff6e7d8ce368b51c37b2f636c08bf3ffe705f89bb6c7a70",
       "category": "public-json-hash",
       "change": "modified",
@@ -1322,7 +2256,7 @@
       "requires_review": true
     },
     {
-      "after_sha256": "b59e5d0829f2d7e8fffca895531443894322150b620e79f2319076d21455f45d",
+      "after_sha256": "901f90ad8dd8d88e312510d6a2f2626c94f4768a540764339f4df3083ed70379",
       "before_sha256": "133bdb6e5d4b1fe510b1ff5863229bac1128a87d7c075d4ee21927319e21b5f7",
       "category": "public-json-hash",
       "change": "modified",
@@ -1338,7 +2272,7 @@
       "requires_review": true
     },
     {
-      "after_sha256": "5e1217b8dd2d4a51ea28299225280fcfaae85e180b4b99eafc8a4698943c9c5e",
+      "after_sha256": "7db11ea403126a3abc4d380593bc109e45aaee6a32b039f6b55246d9a12aec66",
       "before_sha256": "564bc0dd6410613c81db64b10dca3fad2b9812c8685901fd268410273958df74",
       "category": "public-json-hash",
       "change": "modified",
@@ -1378,7 +2312,7 @@
       "requires_review": true
     },
     {
-      "after_sha256": "8e6e5f90e5341fb433b56a5d21f960a415744ff85f1f9f2a0564bd8a35091760",
+      "after_sha256": "64795e89c7d6cc451b8bbf93ed07bd95d13eb3fe61f54870f1bfe5756713e2eb",
       "before_sha256": "eb9360dd8c927f60f768a9b92f4ae4b522ca4ce8f005f102ab4ecf66ba6af41f",
       "category": "public-json-hash",
       "change": "modified",
@@ -1386,7 +2320,7 @@
       "requires_review": true
     },
     {
-      "after_sha256": "318a62595b0c8f02c01385da5f0d1195678d7efdd92d5c31ccc238f87b7ffdd5",
+      "after_sha256": "095fc5161ec15806d0db6df596eaf01b885518e6ceb059cf6e35f1df8e922493",
       "before_sha256": "56b7ebecc5e96a996b70ba8a23af91ead3e97a4482f052f7801459ce080afbef",
       "category": "public-json-hash",
       "change": "modified",
@@ -1413,7 +2347,7 @@
       "after": {
         "counts": {
           "assessments": 7,
-          "blocks": 30,
+          "blocks": 31,
           "gaps": 33,
           "governance": 62,
           "governance-questions": 13,
@@ -1430,7 +2364,7 @@
           "transitions": 13,
           "who-alignment": 1
         },
-        "document_count": 433,
+        "document_count": 434,
         "schema_version": "1.0",
         "snapshot": "2026-12-22"
       },
@@ -1464,10 +2398,59 @@
       "requires_review": true
     },
     {
+      "after": "https://beta.specs.govstack.global/bb/document-management/",
+      "category": "page-link",
+      "change": "added",
+      "key": "building-blocks.html::capability-catalogue::1: GovStack -> https://beta.specs.govstack.global/bb/document-management/",
+      "requires_review": false
+    },
+    {
+      "after": "building-blocks.html#govstack-wallet",
+      "category": "page-link",
+      "change": "added",
+      "key": "building-blocks.html::capability-catalogue::1: Wallet -> building-blocks.html#govstack-wallet",
+      "requires_review": false
+    },
+    {
+      "after": "docs/profiles/document-management.md",
+      "category": "page-link",
+      "change": "added",
+      "key": "building-blocks.html::capability-catalogue::1: read the profile -> docs/profiles/document-management.md",
+      "requires_review": false
+    },
+    {
       "after": "docs/profiles/wallet.md",
       "category": "page-link",
       "change": "added",
       "key": "building-blocks.html::capability-catalogue::1: read the profile -> docs/profiles/wallet.md",
+      "requires_review": false
+    },
+    {
+      "after": "building-blocks.html#govstack-consent",
+      "category": "page-link",
+      "change": "added",
+      "key": "building-blocks.html::capability-catalogue::2: Consent -> building-blocks.html#govstack-consent",
+      "requires_review": false
+    },
+    {
+      "after": "building-blocks.html#registry",
+      "category": "page-link",
+      "change": "added",
+      "key": "building-blocks.html::capability-catalogue::3: Patient identity and client registry -> building-blocks.html#registry",
+      "requires_review": false
+    },
+    {
+      "after": "building-blocks.html#exchange",
+      "category": "page-link",
+      "change": "added",
+      "key": "building-blocks.html::capability-catalogue::4: Health information exchange -> building-blocks.html#exchange",
+      "requires_review": false
+    },
+    {
+      "after": "building-blocks.html#lhr",
+      "category": "page-link",
+      "change": "added",
+      "key": "building-blocks.html::capability-catalogue::5: Lifelong health record -> building-blocks.html#lhr",
       "requires_review": false
     },
     {
@@ -1499,6 +2482,41 @@
       "requires_review": false
     },
     {
+      "after": "https://github.com/GovStackWorkingGroup/bb-file-management/blob/3785bbd16cd5dbb4099058fdf29ea0db27bf8c52/requirements/issued-documents.md#L38",
+      "category": "page-link",
+      "change": "added",
+      "key": "building-blocks.html::govstack-wallet-requirement-crosswalk::1: DOC-4 (provisional working label) -> https://github.com/GovStackWorkingGroup/bb-file-management/blob/3785bbd16cd5dbb4099058fdf29ea0db27bf8c52/requirements/issued-documents.md#L38",
+      "requires_review": false
+    },
+    {
+      "after": "https://github.com/GovStackWorkingGroup/bb-file-management/blob/3785bbd16cd5dbb4099058fdf29ea0db27bf8c52/requirements/issued-documents.md#L47",
+      "category": "page-link",
+      "change": "added",
+      "key": "building-blocks.html::govstack-wallet-requirement-crosswalk::1: DOC-5 (provisional working label) -> https://github.com/GovStackWorkingGroup/bb-file-management/blob/3785bbd16cd5dbb4099058fdf29ea0db27bf8c52/requirements/issued-documents.md#L47",
+      "requires_review": false
+    },
+    {
+      "after": "https://github.com/GovStackWorkingGroup/bb-file-management/blob/3785bbd16cd5dbb4099058fdf29ea0db27bf8c52/requirements/issued-documents.md#L58",
+      "category": "page-link",
+      "change": "added",
+      "key": "building-blocks.html::govstack-wallet-requirement-crosswalk::1: DOC-6 (provisional working label) -> https://github.com/GovStackWorkingGroup/bb-file-management/blob/3785bbd16cd5dbb4099058fdf29ea0db27bf8c52/requirements/issued-documents.md#L58",
+      "requires_review": false
+    },
+    {
+      "after": "https://github.com/GovStackWorkingGroup/bb-file-management/blob/3785bbd16cd5dbb4099058fdf29ea0db27bf8c52/requirements/issued-documents.md#L67",
+      "category": "page-link",
+      "change": "added",
+      "key": "building-blocks.html::govstack-wallet-requirement-crosswalk::1: DOC-7 (provisional working label) -> https://github.com/GovStackWorkingGroup/bb-file-management/blob/3785bbd16cd5dbb4099058fdf29ea0db27bf8c52/requirements/issued-documents.md#L67",
+      "requires_review": false
+    },
+    {
+      "after": "https://beta.specs.govstack.global/bb/document-management/",
+      "category": "page-link",
+      "change": "added",
+      "key": "building-blocks.html::govstack-wallet-requirement-crosswalk::1: Document Management -> https://beta.specs.govstack.global/bb/document-management/",
+      "requires_review": false
+    },
+    {
       "after": "docs/upstream/govstack-mappings.md",
       "category": "page-link",
       "change": "added",
@@ -1510,13 +2528,6 @@
       "category": "page-link",
       "change": "added",
       "key": "building-blocks.html::govstack-wallet-requirement-crosswalk::1: No matching upstream requirement located -> https://github.com/GovStackWorkingGroup/bb-wallet/blob/180a420b565cb785eb07bff69355031f704dc878/modules/extensions/proximity-presentation/introduction.md#L13",
-      "requires_review": false
-    },
-    {
-      "after": "requirements.html#OCC-GOVSTACK-WALLET-R001",
-      "category": "page-link",
-      "change": "added",
-      "key": "building-blocks.html::govstack-wallet-requirement-crosswalk::1: OCC-GOVSTACK-WALLET-R001 -> requirements.html#OCC-GOVSTACK-WALLET-R001",
       "requires_review": false
     },
     {
@@ -1576,6 +2587,13 @@
       "requires_review": false
     },
     {
+      "after": "https://beta.specs.govstack.global/bb/document-management/",
+      "category": "page-link",
+      "change": "added",
+      "key": "building-blocks.html::govstack-wallet-requirement-crosswalk::2: Document Management -> https://beta.specs.govstack.global/bb/document-management/",
+      "requires_review": false
+    },
+    {
       "after": "https://beta.specs.govstack.global/bb/wallet/",
       "category": "page-link",
       "change": "added",
@@ -1583,10 +2601,24 @@
       "requires_review": false
     },
     {
+      "after": "https://beta.specs.govstack.global/bb/document-management/",
+      "category": "page-link",
+      "change": "added",
+      "key": "building-blocks.html::govstack-wallet-requirement-crosswalk::3: Document Management -> https://beta.specs.govstack.global/bb/document-management/",
+      "requires_review": false
+    },
+    {
       "after": "https://beta.specs.govstack.global/bb/wallet/",
       "category": "page-link",
       "change": "added",
       "key": "building-blocks.html::govstack-wallet-requirement-crosswalk::3: Wallet -> https://beta.specs.govstack.global/bb/wallet/",
+      "requires_review": false
+    },
+    {
+      "after": "https://beta.specs.govstack.global/bb/document-management/",
+      "category": "page-link",
+      "change": "added",
+      "key": "building-blocks.html::govstack-wallet-requirement-crosswalk::4: Document Management -> https://beta.specs.govstack.global/bb/document-management/",
       "requires_review": false
     },
     {
@@ -1620,8 +2652,16 @@
   ],
   "generated_by": "tools/content_preservation.py",
   "kind": "content-preservation-comparison",
-  "observation_sha256": "561799e3e90519e0fb5e79cf60b5c0b4286277134959301aea21461e0e52a8fc",
+  "observation_sha256": "f49a265ee478483d8c86d4280d4c75a33725eb3fd14fa5a25885540c19ee0155",
   "requires_review": [
+    {
+      "after": "building-blocks.html#govstack-document-management",
+      "before": null,
+      "category": "record-url",
+      "change": "modified",
+      "key": "blocks:govstack-document-management",
+      "requires_review": true
+    },
     {
       "after": null,
       "after_sha256": "183ddc7baa35ebff5cc2cdc7a8ebc15553795c0f46d88c3cedf736c42065cfc5",
@@ -1660,6 +2700,20 @@
       "key": "gaps:G13:fields.why",
       "record": "gaps:G13",
       "requires_review": true
+    },
+    {
+      "after": "31 building blocks: 14 GovStack capabilities, 14 healthcare and OCC blocks, 2 research candidates and 1 shared architecture baseline.",
+      "after_sha256": "fa58651a1c779d89fc633dd70e6b0a285aac65dd9195294f13612e78698233ab",
+      "after_words": 19,
+      "before": "30 building blocks: 14 GovStack capabilities, 15 healthcare and OCC blocks and one shared architecture baseline.",
+      "before_sha256": "dcba91a8a32c6809788ffc7d41c50bd97e11c2b16ae4a08d491c36437a81ca18",
+      "before_words": 16,
+      "category": "prose",
+      "change": "modified",
+      "key": "building-blocks.html#capability-catalogue::p#3",
+      "kind": "p",
+      "requires_review": true,
+      "section": "building-blocks.html#capability-catalogue"
     },
     {
       "after": "GovStack published pages still expose an unversioned current page and named variant paths; no machine-readable per-block version, publication date or maturity manifest was found on",
@@ -1704,7 +2758,7 @@
       "section": "gaps.html#open-gap-register"
     },
     {
-      "after_sha256": "b59e5d0829f2d7e8fffca895531443894322150b620e79f2319076d21455f45d",
+      "after_sha256": "901f90ad8dd8d88e312510d6a2f2626c94f4768a540764339f4df3083ed70379",
       "before_sha256": "133bdb6e5d4b1fe510b1ff5863229bac1128a87d7c075d4ee21927319e21b5f7",
       "category": "linked-resource",
       "change": "modified",
@@ -1712,7 +2766,7 @@
       "requires_review": true
     },
     {
-      "after_sha256": "5e1217b8dd2d4a51ea28299225280fcfaae85e180b4b99eafc8a4698943c9c5e",
+      "after_sha256": "7db11ea403126a3abc4d380593bc109e45aaee6a32b039f6b55246d9a12aec66",
       "before_sha256": "564bc0dd6410613c81db64b10dca3fad2b9812c8685901fd268410273958df74",
       "category": "linked-resource",
       "change": "modified",
@@ -1720,7 +2774,7 @@
       "requires_review": true
     },
     {
-      "after_sha256": "318a62595b0c8f02c01385da5f0d1195678d7efdd92d5c31ccc238f87b7ffdd5",
+      "after_sha256": "095fc5161ec15806d0db6df596eaf01b885518e6ceb059cf6e35f1df8e922493",
       "before_sha256": "56b7ebecc5e96a996b70ba8a23af91ead3e97a4482f052f7801459ce080afbef",
       "category": "linked-resource",
       "change": "modified",
@@ -1736,7 +2790,7 @@
       "requires_review": true
     },
     {
-      "after_sha256": "6cde2f7aca871c1454047eb571aa52437d944a28a36bde90911123af5cc3f4b4",
+      "after_sha256": "2e8306bc57da5fd9e98e0a092a753f89b0a526c1490ebb7f91a2143cec45a301",
       "before_sha256": "2955797f3c41cd83078390dd5e790b72a9a55fe83bae8f85c6c3ba09120fcdc3",
       "category": "linked-resource",
       "change": "modified",
@@ -1744,7 +2798,7 @@
       "requires_review": true
     },
     {
-      "after_sha256": "90e0143dc2a9880389aa330fb514669bd444c1f36c9eccd5a0d2a80770c9da86",
+      "after_sha256": "d4ee8324ba4e39ea3df4745b244cfa7b629655e637d301c1378d456b02a9e8fb",
       "before_sha256": "5d7554250d60f9e4613c6e54d1f166ce3a789cdd42338cf5ea724ea6c27ab7a4",
       "category": "linked-resource",
       "change": "modified",
@@ -1776,7 +2830,7 @@
       "requires_review": true
     },
     {
-      "after_sha256": "7f3192b7af1c71080693e5a5c5437e02f51df02b2ba8d3cdf6f71406d9987a65",
+      "after_sha256": "de3004a3a736ecea49e03f24449b2e8e3954f6d225e1938119d5f58d6ff30090",
       "before_sha256": "65bd4c530cd4b138a90065f6b2d3587ba24d48a0cea27a3a776fa9b1441927e2",
       "category": "public-json-hash",
       "change": "modified",
@@ -1792,7 +2846,7 @@
       "requires_review": true
     },
     {
-      "after_sha256": "85e0ccb465c36f6da05de3dc5ebf54295276cf7bc6398809fd7257eb921c1195",
+      "after_sha256": "45b31a2b8148921716239bda946efc379702fcfcc1a7de792ce97cab10417109",
       "before_sha256": "9a443d524db209e07ff6e7d8ce368b51c37b2f636c08bf3ffe705f89bb6c7a70",
       "category": "public-json-hash",
       "change": "modified",
@@ -1824,7 +2878,7 @@
       "requires_review": true
     },
     {
-      "after_sha256": "b59e5d0829f2d7e8fffca895531443894322150b620e79f2319076d21455f45d",
+      "after_sha256": "901f90ad8dd8d88e312510d6a2f2626c94f4768a540764339f4df3083ed70379",
       "before_sha256": "133bdb6e5d4b1fe510b1ff5863229bac1128a87d7c075d4ee21927319e21b5f7",
       "category": "public-json-hash",
       "change": "modified",
@@ -1840,7 +2894,7 @@
       "requires_review": true
     },
     {
-      "after_sha256": "5e1217b8dd2d4a51ea28299225280fcfaae85e180b4b99eafc8a4698943c9c5e",
+      "after_sha256": "7db11ea403126a3abc4d380593bc109e45aaee6a32b039f6b55246d9a12aec66",
       "before_sha256": "564bc0dd6410613c81db64b10dca3fad2b9812c8685901fd268410273958df74",
       "category": "public-json-hash",
       "change": "modified",
@@ -1880,7 +2934,7 @@
       "requires_review": true
     },
     {
-      "after_sha256": "8e6e5f90e5341fb433b56a5d21f960a415744ff85f1f9f2a0564bd8a35091760",
+      "after_sha256": "64795e89c7d6cc451b8bbf93ed07bd95d13eb3fe61f54870f1bfe5756713e2eb",
       "before_sha256": "eb9360dd8c927f60f768a9b92f4ae4b522ca4ce8f005f102ab4ecf66ba6af41f",
       "category": "public-json-hash",
       "change": "modified",
@@ -1888,7 +2942,7 @@
       "requires_review": true
     },
     {
-      "after_sha256": "318a62595b0c8f02c01385da5f0d1195678d7efdd92d5c31ccc238f87b7ffdd5",
+      "after_sha256": "095fc5161ec15806d0db6df596eaf01b885518e6ceb059cf6e35f1df8e922493",
       "before_sha256": "56b7ebecc5e96a996b70ba8a23af91ead3e97a4482f052f7801459ce080afbef",
       "category": "public-json-hash",
       "change": "modified",
@@ -1915,7 +2969,7 @@
       "after": {
         "counts": {
           "assessments": 7,
-          "blocks": 30,
+          "blocks": 31,
           "gaps": 33,
           "governance": 62,
           "governance-questions": 13,
@@ -1932,7 +2986,7 @@
           "transitions": 13,
           "who-alignment": 1
         },
-        "document_count": 433,
+        "document_count": 434,
         "schema_version": "1.0",
         "snapshot": "2026-12-22"
       },
@@ -1968,10 +3022,10 @@
   ],
   "schema_version": "2.0",
   "summary": {
-    "added": 141,
+    "added": 250,
     "by_category": {
       "anchor": {
-        "added": 11
+        "added": 18
       },
       "api-file": {
         "added": 2
@@ -1980,42 +3034,58 @@
         "modified": 1
       },
       "fragment-reference": {
-        "added": 13
+        "added": 23
       },
       "linked-json": {
         "added": 2
       },
       "linked-resource": {
-        "added": 5,
+        "added": 6,
         "modified": 6
       },
       "page-link": {
-        "added": 22
+        "added": 36
       },
       "prose": {
-        "added": 80,
-        "modified": 3
+        "added": 131,
+        "modified": 4
       },
       "public-json-hash": {
         "added": 2,
         "modified": 19
       },
+      "qualification": {
+        "added": 4
+      },
+      "record-id": {
+        "added": 1
+      },
+      "record-url": {
+        "modified": 1
+      },
       "search-contract": {
         "modified": 1
+      },
+      "search-record": {
+        "added": 1
       },
       "section": {
         "added": 2
       },
+      "source-reference": {
+        "added": 2
+      },
       "structured-field": {
+        "added": 17,
         "modified": 3
       },
       "table": {
-        "added": 2
+        "added": 3
       }
     },
-    "modified": 33,
+    "modified": 35,
     "relocated": 0,
     "removed": 0,
-    "requires_review": 33
+    "requires_review": 35
   }
 }

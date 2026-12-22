@@ -7,17 +7,17 @@
   "date": "2026-12-22",
   "site": "https://mgifford.github.io/occ/",
   "knowledge_snapshot": "2026-12-22",
-  "data_fingerprint": "11c552082754",
+  "data_fingerprint": "98889a0bedb7",
   "counts": {
     "html_pages": 32,
     "indexable_html_pages": 31,
     "top_level_html_pages": 18,
     "top_level_indexable_html_pages": 17,
     "journey_detail_pages": 14,
-    "top_level_main_content_words": 145917,
-    "all_sitemap_main_content_words": 154365,
+    "top_level_main_content_words": 146979,
+    "all_sitemap_main_content_words": 155427,
     "software_main_content_words": 50181,
-    "knowledge_documents": 433,
+    "knowledge_documents": 434,
     "knowledge_relationships": 5268,
     "collections": 16
   },
@@ -582,12 +582,12 @@
         "Do not confuse compatibility with interchangeability",
         "WHO DPI-H components",
         "GovStack beta preview provenance",
-        "GovStack Wallet requirement crosswalk"
+        "GovStack requirement crosswalk"
       ],
       "headings_h2_count": 6,
-      "main_content_words": 7594,
-      "main_content_words_excluding_details": 6450,
-      "details_content_words": 1144,
+      "main_content_words": 8656,
+      "main_content_words_excluding_details": 6927,
+      "details_content_words": 1729,
       "content_type": "directory",
       "audiences": [
         "technical-architects",
@@ -610,6 +610,10 @@
         "architecture.html"
       ],
       "anchors": [
+        "GVM-DOC-001",
+        "GVM-DOC-002",
+        "GVM-DOC-003",
+        "GVM-DOC-004",
         "GVM-WALLET-001",
         "GVM-WALLET-002",
         "GVM-WALLET-003",
@@ -631,6 +635,7 @@
         "consent",
         "digital-registries",
         "do-not-confuse-compatibility-with-interchangeability",
+        "document-management",
         "e-marketplace",
         "e-signature",
         "exchange",
@@ -642,6 +647,7 @@
         "govstack-beta-preview-provenance",
         "govstack-cloud-infrastructure",
         "govstack-consent",
+        "govstack-document-management",
         "govstack-emarketplace",
         "govstack-esignature",
         "govstack-gis",
@@ -676,6 +682,7 @@
         "population",
         "products",
         "products-suppliers-and-supply-chain",
+        "provisional-document-management-working-labels",
         "public-health-and-secondary-use",
         "recorded-discrepancies",
         "registration",
@@ -3466,11 +3473,11 @@
       "canonical_sources": [
         "data/blocks.json"
       ],
-      "count": 30,
+      "count": 31,
       "status_counts": {
         "occ-proposed": 14,
         "required-foundation": 1,
-        "upstream-specification": 15
+        "upstream-specification": 16
       },
       "records": [
         {
@@ -3593,6 +3600,24 @@
           ],
           "source_notes": [
             "https://specs.govstack.global/consent normative-reference"
+          ]
+        },
+        {
+          "id": "blocks:govstack-document-management",
+          "public_id": "govstack-document-management",
+          "title": "Document Management",
+          "type": "block",
+          "subtype": null,
+          "status": "upstream-specification",
+          "published_location": "building-blocks.html#govstack-document-management",
+          "canonical_sources": [
+            "data/blocks.json"
+          ],
+          "source_urls": [
+            "https://beta.specs.govstack.global/bb/document-management/"
+          ],
+          "source_notes": [
+            "https://beta.specs.govstack.global/bb/document-management/ draft-preview-reference"
           ]
         },
         {

@@ -126,7 +126,7 @@
       "id": "govstack-document-management-beta-preview-3785bbd1",
       "specification": "document-management",
       "title": "Document Management",
-      "block_id": null,
+      "block_id": "govstack-document-management",
       "channel": "beta-preview",
       "publication_status": "draft-preview",
       "declared_version": {

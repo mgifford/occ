@@ -10,8 +10,8 @@ WHO/ITU DPI-H Appendix C rows and is unchanged. A GovStack id belongs in this re
 [`tools/govstack_mappings.py`](../../tools/govstack_mappings.py) validation and offline tests keep
 that boundary.
 
-The pilot contains seven candidate rows for `OCC-GOVSTACK-WALLET-R001` and four independently
-testable checks:
+The register contains seven candidate rows for the Wallet requirement
+`OCC-GOVSTACK-WALLET-R001` and four independently testable checks:
 
 | Check | What it asks |
 | --- | --- |
@@ -20,13 +20,17 @@ testable checks:
 | Offline freshness | What happens to a cached status when it is stale or unavailable? |
 | Record-access denial | Does a successful credential check leave the longitudinal record closed? |
 
+It now also contains four first-priority Document Management rows for the existing requirements
+`OCC-GOVSTACK-WALLET-R001`, `OCC-PATIENT-SHARE-R001`, `OCC-PATIENT-R007` and `OCC-LHR-R002`.
+The Document Management rows are all partial candidate coverage.
+
 The parent requirement is not edited or replaced. These checks are mapping rows, not new OCC
-requirement ids and not seven independently verified products.
+requirement ids and not independently verified products.
 
 ## Reading a row
 
 Each mapping has a stable local `id`, its OCC requirement, journey stages, a `source_key` from
-[`data/govstack-sources.json`](../../data/govstack-sources.json), the Wallet concept locations
+[`data/govstack-sources.json`](../../data/govstack-sources.json), the pinned source's concept locations
 (`capability`, `functionality`, `module`, `module_dependencies`), the upstream wording and its
 locator, the relationship and rationale, reviewer state, a verification method and evidence
 references.
@@ -34,9 +38,9 @@ references.
 - `relationship` is exactly one of `candidate-match`, `partial-coverage`, `occ-addition` or
   `unresolved`. These definitions are in the register. A `candidate-match` is a lead for review,
   not proof of implementation. `partial-coverage` has a stated limit (level, condition or missing
-  part). `occ-addition` is an OCC outcome with no located Wallet requirement. `unresolved` is a
+  part). `occ-addition` is an OCC outcome with no located upstream requirement. `unresolved` is a
   genuine gap with a reason; it is reported separately from partial coverage.
-- `upstream_level` uses the Wallet wording (`REQUIRED`, `RECOMMENDED`, `OPTION`) and
+- `upstream_level` uses the source wording (`REQUIRED`, `RECOMMENDED`, `OPTION`) and
   `upstream_status` uses its publication state (`DRAFT`, `PUBLISHED`, `DEPRECATED`).
   `occ_obligation` is copied from the OCC requirement's `type`. `test_outcome` is separate and
   starts `not-tested`. A higher upstream level, a capability name or a module is never sufficient
@@ -66,6 +70,16 @@ references.
 - `reviewer_status: reviewed` needs a named `reviewer` and `reviewed_on` date. `evidence_refs`
   are repo-relative paths that must exist; a recorded `test_outcome` needs evidence. Empty
   evidence and `not-tested` are the honest default.
+
+### Document Management provisional working labels
+
+The Document Management `requirements/issued-documents.md` at source revision `3785bbd1` has nine
+blank `id` fields and working labels `DOC-1` through `DOC-9` in YAML comments. `DOC-1` to `DOC-9`
+are all recorded in top-level `provisional_working_labels`, with their level, draft status, file,
+line and source key. They are not issued upstream ids. The four live mapping rows use the
+`upstream_working_label` value `DOC-4`, `DOC-5`, `DOC-6` or `DOC-7` with `provisional: true`; the
+validator checks the label is registered and lists the mapping. The other five labels are recorded
+as not yet mapped.
 
 ## Adding and superseding a row
 

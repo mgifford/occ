@@ -365,7 +365,8 @@ def validate():
         for b in w.get('block_ids', []):
             if b not in block_ids: errors.append(f'who {w["id"]}: block missing {b}')
 
-    govstack = [b for b in blocks if b['id'].startswith('govstack-') and b['kind'] == 'building-block']
+    govstack = [b for b in blocks if b['id'].startswith('govstack-')
+                and b['kind'] == 'building-block' and b['classification'] != 'research']
     if len(govstack) != 14: errors.append(f'expected 14 GovStack building blocks, found {len(govstack)}')
 
     req_ids = set()

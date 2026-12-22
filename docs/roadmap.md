@@ -151,6 +151,14 @@ and age authority, and paper/assisted routes. It is a local decision model only:
 cryptographic, clinical, accessibility or trust-network validation is claimed. Manual scripts are
 not run. See gap G31.
 
+**P4-1 progress (2026-12-22):** added Document Management as a research candidate with one
+`classification: research` block record (not counted as a published GovStack block), a profile,
+provisional DOC-1 to DOC-9 labels from the v0.6 test branch and four candidate mappings. The
+18-action synthetic simulation covers status without content, exact-version release under a
+scoped grant, denial controls, correction/supersession history, previous-provider retention and
+revocation without recall. No wallet, document-service, clinical, accessibility or trust-network
+validation is claimed; the manual and document checks are not run.
+
 **P4-2 progress (2026-12-04):** X-Road, OpenHIE/OpenHIM, direct FHIR, API gateway and broker options
 compared against exchange, identity and consent requirements. No option is mandatory and none was
 deployed; operational cost and healthcare precedent remain open.

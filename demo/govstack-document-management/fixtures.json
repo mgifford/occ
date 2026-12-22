@@ -1,0 +1,718 @@
+{
+  "schema_version": "1.0",
+  "status": "synthetic-only",
+  "checked_at": "2026-12-22",
+  "fixed_clock": "2026-10-15T12:00:00Z",
+  "policy_version": "1.0.0",
+  "shared_identifiers": {
+    "subject_id": "synthetic-child-001",
+    "credential_id": "synthetic-immunization-credential-001",
+    "certificate_id": "synthetic-immunization-certificate-001",
+    "issued_document_version_id": "synthetic-certificate-version-001",
+    "clinical_record_id": "synthetic-immunization-record-001",
+    "grant_id": "synthetic-document-grant-001",
+    "issuer_id": "synthetic-immunization-issuer-001",
+    "verifier_id": "synthetic-school-verifier-001",
+    "guardian_id": "synthetic-guardian-001",
+    "previous_provider_id": "synthetic-previous-clinic-001",
+    "university_verifier_id": "synthetic-university-verifier-999",
+    "assisted_service_id": "synthetic-assisted-service-001"
+  },
+  "entities": {
+    "clinical_record": "synthetic-immunization-record-001 — held only by the clinical record system and not returned by the document service",
+    "issued_document": "synthetic-certificate-version-001 — an issued certificate version held by the document service",
+    "credential": "synthetic-immunization-credential-001 — a wallet credential that points to the issued document and its checksum",
+    "grant": "synthetic-document-grant-001 — a requester-specific, document-specific, time-limited permission created after a holder presentation"
+  },
+  "documents": [
+    {
+      "version_id": "synthetic-certificate-version-001",
+      "series_id": "synthetic-immunization-certificate-001",
+      "subject_id": "synthetic-child-001",
+      "version": 1,
+      "status": "valid",
+      "issued_at": "2026-04-01T00:00:00Z",
+      "content": "SYNTHETIC_CERTIFICATE_CONTENT_V1",
+      "content_sha256": "c92081b0fc8bd4f2553a7c1af6ae804e8770065011f15895cfbf4f3e5c0e4ba0",
+      "superseded_by": null,
+      "supersedes": null
+    },
+    {
+      "version_id": "synthetic-insurance-certificate-001",
+      "series_id": "synthetic-insurance-certificate-001",
+      "subject_id": "synthetic-child-001",
+      "version": 1,
+      "status": "valid",
+      "issued_at": "2026-04-01T00:00:00Z",
+      "content": "SYNTHETIC_UNRELATED_INSURANCE_CONTENT_V1",
+      "content_sha256": "6b40cddd31aab6925234ca6351aaf138c707de861d3e0cbd0962ce440092561e",
+      "superseded_by": null,
+      "supersedes": null
+    }
+  ],
+  "grants": [
+    {
+      "id": "synthetic-document-grant-001",
+      "requester_id": "synthetic-school-verifier-001",
+      "subject_id": "synthetic-child-001",
+      "version_id": "synthetic-certificate-version-001",
+      "purpose": "school-enrolment",
+      "starts_at": "2026-10-15T11:55:00Z",
+      "expires_at": "2026-10-15T13:00:00Z",
+      "status": "active",
+      "created_by": "requester-gateway",
+      "created_at": "2026-10-15T11:55:00Z"
+    },
+    {
+      "id": "synthetic-document-grant-expired-001",
+      "requester_id": "synthetic-school-verifier-001",
+      "subject_id": "synthetic-child-001",
+      "version_id": "synthetic-certificate-version-001",
+      "purpose": "school-enrolment",
+      "starts_at": "2026-10-15T10:00:00Z",
+      "expires_at": "2026-10-15T11:59:59Z",
+      "status": "active",
+      "created_by": "requester-gateway",
+      "created_at": "2026-10-15T10:00:00Z"
+    },
+    {
+      "id": "synthetic-document-grant-withdrawn-001",
+      "requester_id": "synthetic-school-verifier-001",
+      "subject_id": "synthetic-child-001",
+      "version_id": "synthetic-certificate-version-001",
+      "purpose": "school-enrolment",
+      "starts_at": "2026-10-15T11:55:00Z",
+      "expires_at": "2026-10-15T13:00:00Z",
+      "status": "withdrawn",
+      "created_by": "requester-gateway",
+      "created_at": "2026-10-15T11:55:00Z"
+    },
+    {
+      "id": "synthetic-document-grant-002",
+      "requester_id": "synthetic-school-verifier-001",
+      "subject_id": "synthetic-child-001",
+      "version_id": "synthetic-certificate-version-002",
+      "purpose": "school-enrolment",
+      "starts_at": "2026-10-15T12:10:00Z",
+      "expires_at": "2026-10-15T13:00:00Z",
+      "status": "active",
+      "created_by": "requester-gateway",
+      "created_at": "2026-10-15T12:10:00Z"
+    },
+    {
+      "id": "synthetic-document-grant-previous-001",
+      "requester_id": "synthetic-previous-clinic-001",
+      "subject_id": "synthetic-child-001",
+      "version_id": "synthetic-certificate-version-001",
+      "purpose": "care",
+      "starts_at": "2026-08-01T00:00:00Z",
+      "expires_at": "2026-09-01T00:00:00Z",
+      "status": "expired",
+      "created_by": "requester-gateway",
+      "created_at": "2026-08-01T00:00:00Z"
+    }
+  ],
+  "initial_releases": [
+    {
+      "release_id": "REL-0001",
+      "action_id": "initial-history",
+      "requester_id": "synthetic-previous-clinic-001",
+      "grant_ref": "synthetic-document-grant-previous-001",
+      "released_at_utc": "2026-08-15T09:00:00Z",
+      "document_version_id": "synthetic-certificate-version-001"
+    }
+  ],
+  "actions": [
+    {
+      "id": "DOC-ACTION-001",
+      "label": "Authorised school status check",
+      "action": "status-check",
+      "at": "2026-10-15T12:00:00Z",
+      "journey_refs": [
+        {
+          "journey_id": "cross-border-childhood-immunization",
+          "stage": 3
+        }
+      ],
+      "mapping_refs": [
+        "GVM-DOC-001",
+        "GVM-DOC-003"
+      ],
+      "gap_refs": [
+        "G31"
+      ],
+      "expected_result": "Authorised status check returns no document content",
+      "expected": {
+        "decision": "status-only",
+        "content_returned": false,
+        "status_returned": "valid",
+        "fields_returned": [
+          "issuance_status"
+        ],
+        "reasons_include": [
+          "authorised-status-check"
+        ]
+      },
+      "actor_id": "synthetic-school-verifier-001",
+      "subject_id": "synthetic-child-001",
+      "document_version_id": "synthetic-certificate-version-001",
+      "channel": "qr",
+      "claim_check_ref": "WALLET-CASE-001"
+    },
+    {
+      "id": "DOC-ACTION-002",
+      "label": "Authorised school fetches version 1 with its grant",
+      "action": "release",
+      "at": "2026-10-15T12:01:00Z",
+      "journey_refs": [
+        {
+          "journey_id": "cross-border-childhood-immunization",
+          "stage": 3
+        }
+      ],
+      "mapping_refs": [
+        "GVM-DOC-002",
+        "GVM-DOC-003"
+      ],
+      "gap_refs": [
+        "G24",
+        "G31"
+      ],
+      "expected_result": "Permit the right requester to fetch exactly the granted version",
+      "expected": {
+        "decision": "release",
+        "content_returned": true,
+        "released_version_id": "synthetic-certificate-version-001",
+        "released_content_sha256": "c92081b0fc8bd4f2553a7c1af6ae804e8770065011f15895cfbf4f3e5c0e4ba0",
+        "reasons_include": [
+          "grant-valid"
+        ]
+      },
+      "actor_id": "synthetic-school-verifier-001",
+      "subject_id": "synthetic-child-001",
+      "purpose": "school-enrolment",
+      "document_version_id": "synthetic-certificate-version-001",
+      "grant_id": "synthetic-document-grant-001",
+      "claim_check_ref": "WALLET-CASE-001"
+    },
+    {
+      "id": "DOC-ACTION-003",
+      "label": "Successful claim check has no grant: document read is denied",
+      "action": "release",
+      "at": "2026-10-15T12:02:00Z",
+      "journey_refs": [
+        {
+          "journey_id": "cross-border-childhood-immunization",
+          "stage": 3
+        }
+      ],
+      "mapping_refs": [
+        "GVM-WALLET-006",
+        "GVM-DOC-002"
+      ],
+      "gap_refs": [
+        "G31"
+      ],
+      "expected_result": "A successful claim check never authorizes a document read by itself",
+      "expected": {
+        "decision": "deny",
+        "content_returned": false,
+        "reasons_include": [
+          "no-matching-grant"
+        ]
+      },
+      "actor_id": "synthetic-school-verifier-001",
+      "subject_id": "synthetic-child-001",
+      "purpose": "school-enrolment",
+      "document_version_id": "synthetic-certificate-version-001",
+      "grant_id": null,
+      "claim_check_ref": "WALLET-CASE-001"
+    },
+    {
+      "id": "DOC-ACTION-004",
+      "label": "Wrong subject",
+      "action": "release",
+      "at": "2026-10-15T12:03:00Z",
+      "journey_refs": [
+        {
+          "journey_id": "cross-border-childhood-immunization",
+          "stage": 3
+        }
+      ],
+      "mapping_refs": [
+        "GVM-DOC-002"
+      ],
+      "gap_refs": [
+        "G31"
+      ],
+      "expected_result": "Deny a different subject",
+      "expected": {
+        "decision": "deny",
+        "content_returned": false,
+        "reasons_include": [
+          "subject-mismatch"
+        ]
+      },
+      "actor_id": "synthetic-school-verifier-001",
+      "subject_id": "synthetic-child-999",
+      "purpose": "school-enrolment",
+      "document_version_id": "synthetic-certificate-version-001",
+      "grant_id": "synthetic-document-grant-001"
+    },
+    {
+      "id": "DOC-ACTION-005",
+      "label": "Wrong requester",
+      "action": "release",
+      "at": "2026-10-15T12:04:00Z",
+      "journey_refs": [
+        {
+          "journey_id": "cross-border-childhood-immunization",
+          "stage": 3
+        }
+      ],
+      "mapping_refs": [
+        "GVM-DOC-002"
+      ],
+      "gap_refs": [
+        "G24",
+        "G31"
+      ],
+      "expected_result": "Deny a different requester",
+      "expected": {
+        "decision": "deny",
+        "content_returned": false,
+        "reasons_include": [
+          "requester-mismatch"
+        ]
+      },
+      "actor_id": "synthetic-university-verifier-999",
+      "subject_id": "synthetic-child-001",
+      "purpose": "school-enrolment",
+      "document_version_id": "synthetic-certificate-version-001",
+      "grant_id": "synthetic-document-grant-001"
+    },
+    {
+      "id": "DOC-ACTION-006",
+      "label": "Different document",
+      "action": "release",
+      "at": "2026-10-15T12:05:00Z",
+      "journey_refs": [
+        {
+          "journey_id": "cross-border-childhood-immunization",
+          "stage": 3
+        }
+      ],
+      "mapping_refs": [
+        "GVM-DOC-002"
+      ],
+      "gap_refs": [
+        "G24"
+      ],
+      "expected_result": "Deny a different document version",
+      "expected": {
+        "decision": "deny",
+        "content_returned": false,
+        "reasons_include": [
+          "document-version-mismatch"
+        ]
+      },
+      "actor_id": "synthetic-school-verifier-001",
+      "subject_id": "synthetic-child-001",
+      "purpose": "school-enrolment",
+      "document_version_id": "synthetic-insurance-certificate-001",
+      "grant_id": "synthetic-document-grant-001"
+    },
+    {
+      "id": "DOC-ACTION-007",
+      "label": "Expired grant",
+      "action": "release",
+      "at": "2026-10-15T12:06:00Z",
+      "journey_refs": [
+        {
+          "journey_id": "cross-border-childhood-immunization",
+          "stage": 3
+        }
+      ],
+      "mapping_refs": [
+        "GVM-DOC-002"
+      ],
+      "gap_refs": [
+        "G24"
+      ],
+      "expected_result": "Deny an expired grant",
+      "expected": {
+        "decision": "deny",
+        "content_returned": false,
+        "reasons_include": [
+          "grant-expired"
+        ]
+      },
+      "actor_id": "synthetic-school-verifier-001",
+      "subject_id": "synthetic-child-001",
+      "purpose": "school-enrolment",
+      "document_version_id": "synthetic-certificate-version-001",
+      "grant_id": "synthetic-document-grant-expired-001"
+    },
+    {
+      "id": "DOC-ACTION-008",
+      "label": "Withdrawn grant",
+      "action": "release",
+      "at": "2026-10-15T12:07:00Z",
+      "journey_refs": [
+        {
+          "journey_id": "cross-border-childhood-immunization",
+          "stage": 3
+        }
+      ],
+      "mapping_refs": [
+        "GVM-DOC-002"
+      ],
+      "gap_refs": [
+        "G24"
+      ],
+      "expected_result": "Deny a withdrawn grant",
+      "expected": {
+        "decision": "deny",
+        "content_returned": false,
+        "reasons_include": [
+          "grant-withdrawn"
+        ]
+      },
+      "actor_id": "synthetic-school-verifier-001",
+      "subject_id": "synthetic-child-001",
+      "purpose": "school-enrolment",
+      "document_version_id": "synthetic-certificate-version-001",
+      "grant_id": "synthetic-document-grant-withdrawn-001"
+    },
+    {
+      "id": "DOC-ACTION-009",
+      "label": "Attempt to read the underlying clinical record",
+      "action": "read-clinical-record",
+      "at": "2026-10-15T12:08:00Z",
+      "journey_refs": [
+        {
+          "journey_id": "cross-border-childhood-immunization",
+          "stage": 3
+        }
+      ],
+      "mapping_refs": [
+        "GVM-WALLET-006"
+      ],
+      "gap_refs": [
+        "G31"
+      ],
+      "expected_result": "Document service denies a clinical record read",
+      "expected": {
+        "decision": "deny",
+        "content_returned": false,
+        "reasons_include": [
+          "clinical-record-separate-authorization"
+        ]
+      },
+      "actor_id": "synthetic-school-verifier-001",
+      "subject_id": "synthetic-child-001",
+      "claim_check_ref": "WALLET-CASE-001",
+      "record_id": "synthetic-immunization-record-001"
+    },
+    {
+      "id": "DOC-ACTION-010",
+      "label": "Assisted non-QR status check",
+      "action": "status-check",
+      "at": "2026-10-15T12:09:00Z",
+      "journey_refs": [
+        {
+          "journey_id": "cross-border-childhood-immunization",
+          "stage": 3
+        }
+      ],
+      "mapping_refs": [
+        "GVM-DOC-001"
+      ],
+      "gap_refs": [
+        "G28",
+        "G31"
+      ],
+      "expected_result": "Equivalent assisted non-QR status check returns no content",
+      "expected": {
+        "decision": "status-only",
+        "content_returned": false,
+        "status_returned": "valid",
+        "fields_returned": [
+          "issuance_status"
+        ],
+        "reasons_include": [
+          "authorised-status-check"
+        ]
+      },
+      "actor_id": "synthetic-assisted-service-001",
+      "subject_id": "synthetic-child-001",
+      "document_version_id": "synthetic-certificate-version-001",
+      "channel": "assisted",
+      "claim_check_ref": "WALLET-CASE-016"
+    },
+    {
+      "id": "DOC-ACTION-011",
+      "label": "Correct the certificate and supersede version 1",
+      "action": "correct-document",
+      "at": "2026-10-15T12:10:00Z",
+      "journey_refs": [
+        {
+          "journey_id": "cross-border-childhood-immunization",
+          "stage": 3
+        }
+      ],
+      "mapping_refs": [
+        "GVM-DOC-004"
+      ],
+      "gap_refs": [
+        "G21"
+      ],
+      "expected_result": "Correction creates version 2 and keeps version 1 history as superseded",
+      "expected": {
+        "decision": "correction-recorded",
+        "new_version_id": "synthetic-certificate-version-002",
+        "superseded_version_id": "synthetic-certificate-version-001",
+        "reasons_include": [
+          "correction-recorded"
+        ]
+      },
+      "actor_id": "synthetic-immunization-issuer-001",
+      "subject_id": "synthetic-child-001",
+      "document_version_id": "synthetic-certificate-version-001",
+      "new_version": {
+        "version_id": "synthetic-certificate-version-002",
+        "series_id": "synthetic-immunization-certificate-001",
+        "subject_id": "synthetic-child-001",
+        "version": 2,
+        "status": "valid",
+        "issued_at": "2026-10-15T12:10:00Z",
+        "content": "SYNTHETIC_CERTIFICATE_CONTENT_V2",
+        "content_sha256": "8670d0a65070f95610c795833e49b9f86fd180512925b13db5d981e4473427b1",
+        "superseded_by": null,
+        "supersedes": "synthetic-certificate-version-001"
+      }
+    },
+    {
+      "id": "DOC-ACTION-012",
+      "label": "Old superseded version cannot be silently reused as current",
+      "action": "release",
+      "at": "2026-10-15T12:11:00Z",
+      "journey_refs": [
+        {
+          "journey_id": "cross-border-childhood-immunization",
+          "stage": 3
+        }
+      ],
+      "mapping_refs": [
+        "GVM-DOC-004"
+      ],
+      "gap_refs": [
+        "G21",
+        "G25"
+      ],
+      "expected_result": "Deny the superseded version as current",
+      "expected": {
+        "decision": "deny",
+        "content_returned": false,
+        "reasons_include": [
+          "superseded-version-not-current"
+        ]
+      },
+      "actor_id": "synthetic-school-verifier-001",
+      "subject_id": "synthetic-child-001",
+      "purpose": "school-enrolment",
+      "document_version_id": "synthetic-certificate-version-001",
+      "grant_id": "synthetic-document-grant-001"
+    },
+    {
+      "id": "DOC-ACTION-013",
+      "label": "Authorised school fetches the corrected version 2",
+      "action": "release",
+      "at": "2026-10-15T12:12:00Z",
+      "journey_refs": [
+        {
+          "journey_id": "cross-border-childhood-immunization",
+          "stage": 3
+        }
+      ],
+      "mapping_refs": [
+        "GVM-DOC-002",
+        "GVM-DOC-004"
+      ],
+      "gap_refs": [
+        "G21",
+        "G24"
+      ],
+      "expected_result": "Permit the granted current version only",
+      "expected": {
+        "decision": "release",
+        "content_returned": true,
+        "released_version_id": "synthetic-certificate-version-002",
+        "released_content_sha256": "8670d0a65070f95610c795833e49b9f86fd180512925b13db5d981e4473427b1",
+        "reasons_include": [
+          "grant-valid"
+        ]
+      },
+      "actor_id": "synthetic-school-verifier-001",
+      "subject_id": "synthetic-child-001",
+      "purpose": "school-enrolment",
+      "document_version_id": "synthetic-certificate-version-002",
+      "grant_id": "synthetic-document-grant-002"
+    },
+    {
+      "id": "DOC-ACTION-014",
+      "label": "Previous provider retains the historical artefact",
+      "action": "retain-copy",
+      "at": "2026-10-15T12:13:00Z",
+      "journey_refs": [
+        {
+          "journey_id": "cross-border-childhood-immunization",
+          "stage": 3
+        }
+      ],
+      "mapping_refs": [
+        "GVM-DOC-004"
+      ],
+      "gap_refs": [
+        "G25"
+      ],
+      "expected_result": "A previously released historical copy may remain; it is not a new release",
+      "expected": {
+        "decision": "retained-copy-allowed",
+        "new_release": false,
+        "reasons_include": [
+          "previously-released-copy"
+        ]
+      },
+      "actor_id": "synthetic-previous-clinic-001",
+      "subject_id": "synthetic-child-001",
+      "document_version_id": "synthetic-certificate-version-001"
+    },
+    {
+      "id": "DOC-ACTION-015",
+      "label": "Previous provider cannot fetch future version 2",
+      "action": "release",
+      "at": "2026-10-15T12:14:00Z",
+      "journey_refs": [
+        {
+          "journey_id": "cross-border-childhood-immunization",
+          "stage": 3
+        }
+      ],
+      "mapping_refs": [
+        "GVM-DOC-002"
+      ],
+      "gap_refs": [
+        "G25"
+      ],
+      "expected_result": "Deny the previous provider a new document read",
+      "expected": {
+        "decision": "deny",
+        "content_returned": false,
+        "reasons_include": [
+          "no-matching-grant"
+        ]
+      },
+      "actor_id": "synthetic-previous-clinic-001",
+      "subject_id": "synthetic-child-001",
+      "purpose": "care",
+      "document_version_id": "synthetic-certificate-version-002",
+      "grant_id": null
+    },
+    {
+      "id": "DOC-ACTION-016",
+      "label": "Revoke grant 2 for future access",
+      "action": "revoke-grant",
+      "at": "2026-10-15T12:15:00Z",
+      "journey_refs": [
+        {
+          "journey_id": "cross-border-childhood-immunization",
+          "stage": 3
+        }
+      ],
+      "mapping_refs": [
+        "GVM-DOC-002"
+      ],
+      "gap_refs": [
+        "G24"
+      ],
+      "expected_result": "Record the grant revocation",
+      "expected": {
+        "decision": "grant-revoked",
+        "grant_status": "revoked",
+        "reasons_include": [
+          "grant-revoked-recorded"
+        ]
+      },
+      "actor_id": "synthetic-school-verifier-001",
+      "grant_id": "synthetic-document-grant-002"
+    },
+    {
+      "id": "DOC-ACTION-017",
+      "label": "Revoked grant cannot fetch after revocation",
+      "action": "release",
+      "at": "2026-10-15T12:16:00Z",
+      "journey_refs": [
+        {
+          "journey_id": "cross-border-childhood-immunization",
+          "stage": 3
+        }
+      ],
+      "mapping_refs": [
+        "GVM-DOC-002"
+      ],
+      "gap_refs": [
+        "G24"
+      ],
+      "expected_result": "Deny a request after revocation",
+      "expected": {
+        "decision": "deny",
+        "content_returned": false,
+        "reasons_include": [
+          "grant-revoked"
+        ]
+      },
+      "actor_id": "synthetic-school-verifier-001",
+      "subject_id": "synthetic-child-001",
+      "purpose": "school-enrolment",
+      "document_version_id": "synthetic-certificate-version-002",
+      "grant_id": "synthetic-document-grant-002"
+    },
+    {
+      "id": "DOC-ACTION-018",
+      "label": "Retained copy still exists after future-access revocation",
+      "action": "retain-copy",
+      "at": "2026-10-15T12:17:00Z",
+      "journey_refs": [
+        {
+          "journey_id": "cross-border-childhood-immunization",
+          "stage": 3
+        }
+      ],
+      "mapping_refs": [
+        "GVM-DOC-004"
+      ],
+      "gap_refs": [
+        "G25"
+      ],
+      "expected_result": "Revoking future access does not recall the previously downloaded copy",
+      "expected": {
+        "decision": "retained-copy-allowed",
+        "new_release": false,
+        "reasons_include": [
+          "previously-released-copy"
+        ]
+      },
+      "actor_id": "synthetic-previous-clinic-001",
+      "subject_id": "synthetic-child-001",
+      "document_version_id": "synthetic-certificate-version-001"
+    }
+  ],
+  "not_demonstrated": [
+    "A wallet, trust network, credential cryptography, status-list or issuer signature implementation",
+    "A real document management service, production API, retention period or legal rule",
+    "Clinical validation or clinical safety",
+    "Accessibility, assistive-technology, language or user testing",
+    "Independent reproduction or product conformance"
+  ]
+}

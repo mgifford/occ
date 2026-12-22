@@ -58,6 +58,45 @@ WALLET_CAPABILITIES = {
     "holder-control", "privacy", "holder-rights", "online-authentication", "document-signing",
 }
 
+# From Document Management 0.6-draft, source revision 3785bbd1. The extension
+# dependencies are stated in the conformance-module text; metadata.yml has no
+# requires field.
+DOCUMENT_MODULE_REQUIRES = {
+    "file-management": [],
+    "working-document-collaboration": ["file-management"],
+    "records-management": ["file-management"],
+}
+DOCUMENT_FUNCTIONALITIES = {
+    "access-control": ("file-management", {"protection"}),
+    "archival-preservation": ("records-management", {"preservation"}),
+    "classification-and-retention": ("records-management", {"retention", "protection"}),
+    "collaboration-history": ("working-document-collaboration", {"accountability", "co-authoring"}),
+    "collaborative-editing": ("working-document-collaboration", {"co-authoring", "exchange"}),
+    "document-exchange": ("records-management", {"exchange"}),
+    "file-sharing": ("file-management", {"exchange", "protection"}),
+    "file-storage": ("file-management", {"capture"}),
+    "integration-and-events": ("file-management", {"integration"}),
+    "issued-documents": ("records-management", {"exchange"}),
+    "metadata-and-search": ("file-management", {"capture", "findability", "protection"}),
+    "records-audit-trail": ("records-management", {"accountability"}),
+    "records-capture": ("records-management", {"capture", "controlled-processing", "preservation"}),
+    "records-processes": ("records-management", {"controlled-processing"}),
+    "usage-reporting": ("file-management", {"accountability"}),
+}
+DOCUMENT_CAPABILITIES = {
+    "capture", "co-authoring", "controlled-processing", "exchange", "retention",
+    "preservation", "findability", "protection", "accountability", "integration",
+}
+
+
+def _vocabulary(source):
+    if source.get("specification") == "wallet":
+        return ("Wallet", WALLET_MODULE_REQUIRES, WALLET_FUNCTIONALITIES, WALLET_CAPABILITIES)
+    if source.get("specification") == "document-management":
+        return ("Document Management", DOCUMENT_MODULE_REQUIRES, DOCUMENT_FUNCTIONALITIES,
+                DOCUMENT_CAPABILITIES)
+    return None
+
 
 def _items(value):
     return value.get("items", value) if isinstance(value, dict) else value
@@ -104,7 +143,8 @@ def validate_govstack_mappings(document, sources_document, requirements, journey
     if not isinstance(document, dict):
         return ["GovStack mapping register must be a JSON object"]
     for field in ("schema_version", "status", "checked_at", "source_register", "note",
-                  "relationship_definitions", "limitations", "items"):
+                  "relationship_definitions", "limitations", "provisional_working_labels",
+                  "items"):
         if field not in document:
             errors.append(f"GovStack mapping register is missing {field}")
     if document.get("status") not in {"draft", "reviewed", "superseded"}:
@@ -128,6 +168,49 @@ def validate_govstack_mappings(document, sources_document, requirements, journey
     journey_stages = {}
     for j in _items(journeys) or []:
         journey_stages[j["id"]] = {s.get("stage") for s in j.get("stages", [])}
+    provisional_labels = document.get("provisional_working_labels")
+    label_rows = {}
+    if not isinstance(provisional_labels, list) or not provisional_labels:
+        errors.append("GovStack mapping register needs provisional_working_labels")
+    else:
+        for row in provisional_labels:
+            if not isinstance(row, dict):
+                errors.append("provisional_working_labels entries must be objects")
+                continue
+            label = row.get("label")
+            if not isinstance(label, str) or not re.match(r"^DOC-[1-9]$", label):
+                errors.append(f"provisional working label invalid: {label!r}")
+            if label in label_rows:
+                errors.append(f"duplicate provisional working label: {label}")
+            label_rows[label] = row
+            if not isinstance(row.get("title"), str) or not row["title"].strip():
+                errors.append(f"{label}: missing title")
+            if row.get("source_key") not in sources:
+                errors.append(f"{label}: source_key not in the source register")
+            if row.get("upstream_level") not in UPSTREAM_LEVELS:
+                errors.append(f"{label}: invalid upstream_level")
+            if row.get("upstream_status") not in UPSTREAM_STATUSES:
+                errors.append(f"{label}: invalid upstream_status")
+            if not _valid_locator(row.get("locator")):
+                errors.append(f"{label}: locator needs file, positive line and detail")
+            if not isinstance(row.get("mapping_ids"), list):
+                errors.append(f"{label}: mapping_ids must be a list")
+    for label, row in label_rows.items():
+        for mapping_id in row.get("mapping_ids") or []:
+            if mapping_id not in {item.get("id") for item in (document.get("items") or [])
+                                  if isinstance(item, dict)}:
+                errors.append(f"{label}: mapping_ids references unknown mapping {mapping_id!r}")
+    for item in document.get("items") or []:
+        if not isinstance(item, dict):
+            continue
+        label = item.get("upstream_working_label")
+        if label and re.match(r"^DOC-[1-9]$", label):
+            row = label_rows.get(label)
+            if row is None:
+                errors.append(f"{item.get('id')}: working label {label} is not in provisional_working_labels")
+            elif item.get("id") not in (row.get("mapping_ids") or []):
+                errors.append(f"{item.get('id')}: working label {label} does not list this mapping")
+
     items = document.get("items")
     if not isinstance(items, list) or not items:
         return errors + ["GovStack mapping register must contain at least one item"]
@@ -177,18 +260,20 @@ def validate_govstack_mappings(document, sources_document, requirements, journey
             if item.get("status") == "accepted" or item.get("reviewer_status") == "reviewed":
                 if source.get("publication_status") != "published":
                     errors.append(f"{label}: a draft preview cannot support an accepted or reviewed claim")
-            if source.get("specification") == "wallet":
-                if item.get("module") not in WALLET_MODULE_REQUIRES:
-                    errors.append(f"{label}: unknown Wallet module {item.get('module')!r}")
+            vocabulary = _vocabulary(source)
+            if vocabulary:
+                vocabulary_name, module_requires, functionalities, capabilities = vocabulary
+                if item.get("module") not in module_requires:
+                    errors.append(f"{label}: unknown {vocabulary_name} module {item.get('module')!r}")
                 else:
-                    expected_deps = WALLET_MODULE_REQUIRES[item["module"]]
+                    expected_deps = module_requires[item["module"]]
                     if sorted(item.get("module_dependencies") or []) != sorted(expected_deps):
                         errors.append(
                             f"{label}: wrong module dependency for {item['module']}: "
                             f"expected {expected_deps}")
-                function = WALLET_FUNCTIONALITIES.get(item.get("functionality"))
+                function = functionalities.get(item.get("functionality"))
                 if function is None:
-                    errors.append(f"{label}: unknown Wallet functionality {item.get('functionality')!r}")
+                    errors.append(f"{label}: unknown {vocabulary_name} functionality {item.get('functionality')!r}")
                 else:
                     function_module, realises = function
                     if item.get("module") != function_module:
@@ -199,8 +284,8 @@ def validate_govstack_mappings(document, sources_document, requirements, journey
                         errors.append(
                             f"{label}: capability {item.get('capability')!r} is not realised by "
                             f"{item.get('functionality')!r}")
-                if item.get("capability") not in WALLET_CAPABILITIES:
-                    errors.append(f"{label}: unknown Wallet capability {item.get('capability')!r}")
+                if item.get("capability") not in capabilities:
+                    errors.append(f"{label}: unknown {vocabulary_name} capability {item.get('capability')!r}")
 
         stages = item.get("journey_stages")
         if not isinstance(stages, list) or not stages:

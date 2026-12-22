@@ -1644,6 +1644,64 @@
     "profile_document": "docs/profiles/wallet.md"
   },
   {
+    "id": "govstack-document-management",
+    "name": "Document Management",
+    "category": "shared-public-infrastructure",
+    "origin": "govstack",
+    "status": "upstream-specification",
+    "kind": "building-block",
+    "group": "GovStack shared capability",
+    "role": "Document Management building block — research candidate",
+    "purpose": "Keep documents under stable identifiers with version, access, retention and release controls. OCC is evaluating the draft test branch for a healthcare profile; it is not an accepted OCC block.",
+    "capability_contract": null,
+    "acceptance_tests": [],
+    "known_gap": "Test draft v0.6 at 3785bbd1 is not a released specification. The preview index and metadata disagree about whether the conformance modules are declared; the API covers selected File Management core operations only and no issued-document operation is written. No healthcare or accessibility validation exists.",
+    "healthcare_application": {
+      "summary": "Issue and verify health certificates or claims without giving a verifier the clinical record. Separate the clinical record, the issued document version, the credential and the grant.",
+      "additional_requirements": [
+        "Status without content",
+        "Requester-specific time-limited grants",
+        "Release history with requester, grant reference and UTC timestamp",
+        "Correction and supersession history",
+        "Credential verification is not document or record access",
+        "No direct wallet-to-document-storage wiring",
+        "Accessible release history and a non-QR alternative",
+        "No clinical payload in logs"
+      ]
+    },
+    "specifications": [
+      {
+        "organization": "GovStack",
+        "url": "https://beta.specs.govstack.global/bb/document-management/",
+        "version": "0.6-draft",
+        "maturity": "1 declared in metadata.yml; draft test branch",
+        "checked_at": "2026-12-22",
+        "note": "Draft beta preview, source revision 3785bbd1, ref v0.6. Recorded in data/govstack-sources.json. Index summary and metadata disagree about extensions/conformance modules. Research record only; not counted as a published GovStack block."
+      }
+    ],
+    "related_blocks": [
+      "lhr",
+      "exchange",
+      "registry",
+      "govstack-wallet",
+      "govstack-consent"
+    ],
+    "who_components": [],
+    "sources": [
+      {
+        "url": "https://beta.specs.govstack.global/bb/document-management/",
+        "role": "draft-preview-reference"
+      }
+    ],
+    "software_ids": [],
+    "classification": "research",
+    "upstream_variants": [
+      "0.6-draft",
+      "0.5-draft"
+    ],
+    "profile_document": "docs/profiles/document-management.md"
+  },
+  {
     "id": "govstack-workflow",
     "name": "Workflow",
     "category": "shared-public-infrastructure",

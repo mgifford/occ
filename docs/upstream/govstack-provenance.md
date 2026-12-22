@@ -80,8 +80,10 @@ validation in [`tools/govstack_sources.py`](../../tools/govstack_sources.py). On
 specification, channel and revision. It records the canonical page, preview URL, repository, ref,
 full commit, displayed revision, snapshot, declared version, URN, release date, maturity, licence,
 checked date, retrieval method, reviewed-bytes digest, review status and limitations. The Wallet
-entry carries `block_id: govstack-wallet`; the framework and Document Management entries do not
-invent deployable blocks.
+entry carries `block_id: govstack-wallet`. The framework entry has no block. The Document
+Management entry links to the `govstack-document-management` research record added for the phase 3
+healthcare profile; that record is classification `research`, is not counted as a published
+GovStack block and claims no software implementation.
 
 The register distinguishes `present`, `missing`, `unknown` and `explicitly-absent` observations.
 For example, the page says release date is "Not assigned" (explicitly absent), the Wallet and

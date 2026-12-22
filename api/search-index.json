@@ -623,6 +623,27 @@
       "status": "upstream-specification"
     },
     {
+      "id": "blocks:govstack-document-management",
+      "key": "govstack-document-management",
+      "collection": "blocks",
+      "title": "Document Management",
+      "url": "building-blocks.html#govstack-document-management",
+      "fields": {
+        "purpose": "Keep documents under stable identifiers with version, access, retention and release controls. OCC is evaluating the draft test branch for a healthcare profile; it is not an accepted OCC block.",
+        "role": "Document Management building block — research candidate",
+        "classification": "research",
+        "group": "GovStack shared capability",
+        "gaps": "Test draft v0.6 at 3785bbd1 is not a released specification. The preview index and metadata disagree about whether the conformance modules are declared; the API covers selected File Management core operations only and no issued-document operation is written. No healthcare or accessibility validation exists.",
+        "sources": "https://beta.specs.govstack.global/bb/document-management/ draft-preview-reference",
+        "specifications": "GovStack https://beta.specs.govstack.global/bb/document-management/ 0.6-draft 1 declared in metadata.yml; draft test branch 2026-12-22 Draft beta preview, source revision 3785bbd1, ref v0.6. Recorded in data/govstack-sources.json. Index summary and metadata disagree about extensions/conformance modules. Research record only; not counted as a published GovStack block.",
+        "healthcare_application": "Issue and verify health certificates or claims without giving a verifier the clinical record. Separate the clinical record, the issued document version, the credential and the grant. Status without content Requester-specific time-limited grants Release history with requester, grant reference and UTC timestamp Correction and supersession history Credential verification is not document or record access No direct wallet-to-document-storage wiring Accessible release history and a non-QR alternative No clinical payload in logs",
+        "status": "upstream-specification",
+        "id": "govstack-document-management",
+        "record_id": "blocks:govstack-document-management"
+      },
+      "status": "upstream-specification"
+    },
+    {
       "id": "blocks:govstack-workflow",
       "key": "govstack-workflow",
       "collection": "blocks",
@@ -11013,7 +11034,7 @@
   },
   "counts": {
     "assessments": 7,
-    "blocks": 30,
+    "blocks": 31,
     "journeys": 16,
     "research": 14,
     "requirements": 67,
