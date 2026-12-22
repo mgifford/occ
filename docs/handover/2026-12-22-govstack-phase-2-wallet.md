@@ -1,8 +1,7 @@
 # Handover: GovStack phase 2 — Wallet healthcare profile and immunization simulation
 
 Date: 2026-12-22. Status: in review (unmerged). Branch: `govstack/phase-2-wallet`, stacked on
-`govstack/phase-1-mappings` (PR #200), itself stacked on PR #195. PR: pending.
-Worktree: `/tmp/occ-govstack-phase1` (branch `govstack/phase-2-wallet`).
+`govstack/phase-1-mappings` (PR #200), itself stacked on PR #195. PR: [#201](https://github.com/mgifford/occ/pull/201). Worktree: `/tmp/occ-govstack-phase1` (branch `govstack/phase-2-wallet`).
 
 ## What changed
 
