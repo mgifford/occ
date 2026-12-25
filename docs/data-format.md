@@ -13,6 +13,7 @@ The catalogue is a set of canonical JSON records plus generated views. It is des
 | `data/who-dpi-h-review.json` | Proposed Appendix C review register: local IDs, locators, paraphrases, relationships, reviewer status and explicit unreviewed scope. |
 | `data/who-dpi-h-sources.json` | Dated source register: publisher, URL, edition, retrieval and verification dates, PDF digest and limits. |
 | `data/govstack-sources.json` | Dated source register for observed GovStack revisions: declared version, ref, full commit, displayed revision, content snapshot, URN, release date, maturity, licence, review status, limitations and recorded disagreements. One entry per specification, channel and revision. |
+| `data/govstack-mappings.json` | Candidate crosswalk from proposed OCC requirements to pinned GovStack wording: check, journey stages, source key, concept locators, upstream id or provisional working label, level, status, conditions, relationship, rationale, reviewer state, verification method and evidence references. Not a second requirement register. |
 | `data/who-dpi-h-adjudication.json` | First-batch proposed coverage decisions for unmapped Appendix C requirement rows: proposed outcome, proposed new requirement ID, rationale, proposed test and reviewer state. |
 | `data/assessments.json` | Versioned assessment records: seven local automated API-test results (EHRbase pass, CaboLabs partial, HAPI FHIR pass, FerroEHR pass, OpenCR partial, Snowstorm pass, X-Road partial) and no not-tested proposals. Results are scoped and not independent verification. |
 | `data/assessment-triage.json` | Planning route for every software record: requirement test, component test, document review or OCC requirements first. Not an assessment result. |
@@ -25,7 +26,7 @@ The catalogue is a set of canonical JSON records plus generated views. It is des
 | `data/catalogue.json` | **Generated** consolidated export. Do not edit. |
 | `data/legacy/catalogue-0.3.0.json` | Frozen input used by `tools/migrate_catalogue.py`. |
 
-Schemas: [`schemas/who-component.schema.json`](../schemas/who-component.schema.json), [`schemas/who-goals.schema.json`](../schemas/who-goals.schema.json), [`schemas/who-review.schema.json`](../schemas/who-review.schema.json), [`schemas/who-sources.schema.json`](../schemas/who-sources.schema.json), [`schemas/who-adjudication.schema.json`](../schemas/who-adjudication.schema.json), [`schemas/govstack-sources.schema.json`](../schemas/govstack-sources.schema.json), [`schemas/block.schema.json`](../schemas/block.schema.json), [`schemas/software.schema.json`](../schemas/software.schema.json), [`schemas/assessment.schema.json`](../schemas/assessment.schema.json), [`schemas/assessment-triage.schema.json`](../schemas/assessment-triage.schema.json), [`schemas/software-repositories.schema.json`](../schemas/software-repositories.schema.json), [`schemas/transition.schema.json`](../schemas/transition.schema.json), [`schemas/transition-plan.schema.json`](../schemas/transition-plan.schema.json), [`schemas/migration-evidence.schema.json`](../schemas/migration-evidence.schema.json), [`schemas/governance.schema.json`](../schemas/governance.schema.json), [`schemas/authorization-evidence.schema.json`](../schemas/authorization-evidence.schema.json), [`schemas/research-programme.schema.json`](../schemas/research-programme.schema.json).
+Schemas: [`schemas/who-component.schema.json`](../schemas/who-component.schema.json), [`schemas/who-goals.schema.json`](../schemas/who-goals.schema.json), [`schemas/who-review.schema.json`](../schemas/who-review.schema.json), [`schemas/who-sources.schema.json`](../schemas/who-sources.schema.json), [`schemas/who-adjudication.schema.json`](../schemas/who-adjudication.schema.json), [`schemas/govstack-sources.schema.json`](../schemas/govstack-sources.schema.json), [`schemas/govstack-mappings.schema.json`](../schemas/govstack-mappings.schema.json), [`schemas/block.schema.json`](../schemas/block.schema.json), [`schemas/software.schema.json`](../schemas/software.schema.json), [`schemas/assessment.schema.json`](../schemas/assessment.schema.json), [`schemas/assessment-triage.schema.json`](../schemas/assessment-triage.schema.json), [`schemas/software-repositories.schema.json`](../schemas/software-repositories.schema.json), [`schemas/transition.schema.json`](../schemas/transition.schema.json), [`schemas/transition-plan.schema.json`](../schemas/transition-plan.schema.json), [`schemas/migration-evidence.schema.json`](../schemas/migration-evidence.schema.json), [`schemas/governance.schema.json`](../schemas/governance.schema.json), [`schemas/authorization-evidence.schema.json`](../schemas/authorization-evidence.schema.json), [`schemas/research-programme.schema.json`](../schemas/research-programme.schema.json).
 
 ## Identifiers
 
@@ -103,6 +104,31 @@ record marked `published` may not carry a draft version or a `beta-preview` chan
 `tools/govstack_sources.py` checks duplicate keys, block links, URL shapes, revision and digest
 relationships, publication status and the observation states. The schema is
 `schemas/govstack-sources.schema.json`; validation is local and never fetches a source.
+
+## GovStack candidate mappings
+
+`data/govstack-mappings.json` is a versioned, candidate crosswalk from OCC requirements to
+GovStack wording at a source key in the register above. It is deliberately separate from
+`data/requirements.json`: GovStack ids do not go into `derived_from`, which remains the WHO/ITU
+Appendix C trace, and the OCC requirement's `source.kind` and `why_occ_specific` fields are not
+rewritten.
+
+Each row has a stable local mapping id, check key and label, OCC requirement id, OCC obligation,
+applicable journey stages, source key, capability, functionality, module, module dependencies,
+upstream requirement id (or `null`), optional provisional working label, locator, upstream level
+and status, conditions, relationship, rationale, mapping status, reviewer state, verification
+method, test outcome and evidence references. Upstream level, OCC obligation and actual test
+outcome are three separate fields. The values and missing-value rules are documented in
+[`docs/upstream/govstack-mappings.md`](upstream/govstack-mappings.md).
+
+`tools/govstack_mappings.py` validates the register offline. It rejects duplicate ids, dangling
+source keys, unknown requirements, journey or stage ids, a functionality in the wrong module, a
+wrong module dependency, a capability the functionality does not realise, a missing provisional
+working label, an accepted or reviewed claim on a draft preview or a `DRAFT` upstream requirement,
+and evidence references that do not exist. `supersedes` / `superseded_by` must be two-way. A
+published page with an absent upstream id may still be represented; an `unresolved` row needs its
+rationale. The generated crosswalk is on `building-blocks.html` and the full register is in the
+`govstack_mappings` field of `data/catalogue.json`.
 
 ## WHO DPI-H coverage decisions
 

@@ -1,0 +1,298 @@
+{
+  "schema_version": "1.0",
+  "status": "draft",
+  "checked_at": "2026-12-22",
+  "source_register": "data/govstack-sources.json",
+  "note": "Candidate crosswalk between proposed OCC requirements and the GovStack Wallet 2.0-draft preview at 180a420b. A row is one candidate edge, not a test result or an endorsement. The level of an upstream requirement, the OCC obligation and the actual test outcome are separate fields.",
+  "relationship_definitions": {
+    "candidate-match": "The upstream wording appears to describe the same outcome as a testable part of the OCC requirement. Candidate only; no conformance or test result is implied.",
+    "partial-coverage": "The upstream requirement covers part of the OCC outcome, with a stated limit in level, condition or missing part.",
+    "occ-addition": "No located upstream Wallet requirement states this outcome; OCC adds it for the patient need.",
+    "unresolved": "No upstream requirement or gap position is established; the record gives the searched context and the reason it remains unresolved."
+  },
+  "limitations": [
+    "Capability, functionality and module are locators, not evidence that a product implements an outcome.",
+    "Upstream level is the Wallet requirement's own declared wording. OCC obligation is the proposed requirement type. test_outcome is separate and is not-tested for every row.",
+    "Rows are candidate edges. They are not a count of independently verified products and do not change any WHO/ITU Appendix C trace.",
+    "A blank upstream id is represented by a local upstream_working_label with provisional: true. That label is not an upstream identifier."
+  ],
+  "items": [
+    {
+      "id": "GVM-WALLET-001",
+      "check_key": "minimum-disclosure",
+      "check_label": "Minimum disclosure",
+      "occ_requirement_id": "OCC-GOVSTACK-WALLET-R001",
+      "occ_obligation": "normative",
+      "journey_stages": [
+        {
+          "journey_id": "cross-border-childhood-immunization",
+          "stage": 2
+        },
+        {
+          "journey_id": "cross-border-childhood-immunization",
+          "stage": 3
+        }
+      ],
+      "source_key": "govstack-wallet-beta-preview-180a420b",
+      "capability": "privacy",
+      "functionality": "privacy-preserving-presentation",
+      "module": "verifiable-credentials",
+      "module_dependencies": [],
+      "upstream_requirement_id": "16",
+      "upstream_working_label": null,
+      "provisional": false,
+      "upstream_locator": {
+        "file": "modules/extensions/verifiable-credentials/functionalities/privacy-preserving-presentation.md",
+        "line": 15,
+        "detail": "requirements[0] (id 16); 1.2.0 §6.5 bullet 6"
+      },
+      "upstream_level": "RECOMMENDED",
+      "upstream_status": "PUBLISHED",
+      "conditions": [
+        "applies_when: remote-presentation or proximity-presentation",
+        "the wallet claims the verifiable-credentials extension"
+      ],
+      "relationship": "partial-coverage",
+      "rationale": "The published Wallet requirement describes presenting a selected subset of claims. It is conditional on claiming the Verifiable Credentials extension with Remote Presentation or Proximity Presentation, and its level is RECOMMENDED while the OCC obligation is normative and unrestricted. The wording therefore covers part of the OCC outcome. No implementation is thereby shown to satisfy it.",
+      "status": "proposed",
+      "reviewer_status": "not-reviewed",
+      "reviewer": null,
+      "reviewed_on": null,
+      "verification_method": "From a synthetic credential with several claims, request only the immunisation-status claim. Assert that fields beyond that claim are not disclosed, that the holder sees the requested claims before consent, and that an extra disclosed field fails the check.",
+      "test_outcome": "not-tested",
+      "evidence_refs": []
+    },
+    {
+      "id": "GVM-WALLET-002",
+      "check_key": "minimum-disclosure",
+      "check_label": "Minimum disclosure",
+      "occ_requirement_id": "OCC-GOVSTACK-WALLET-R001",
+      "occ_obligation": "normative",
+      "journey_stages": [
+        {
+          "journey_id": "cross-border-childhood-immunization",
+          "stage": 3
+        }
+      ],
+      "source_key": "govstack-wallet-beta-preview-180a420b",
+      "capability": "credential-presentation",
+      "functionality": "presenting-a-credential",
+      "module": "core",
+      "module_dependencies": [],
+      "upstream_requirement_id": null,
+      "upstream_working_label": "show-credential-and-claims-before-presentation",
+      "provisional": true,
+      "upstream_locator": {
+        "file": "modules/core/functionalities/presenting-a-credential.md",
+        "line": 68,
+        "detail": "requirements[3] (blank id, DRAFT, REQUIRED)"
+      },
+      "upstream_level": "REQUIRED",
+      "upstream_status": "DRAFT",
+      "conditions": [],
+      "relationship": "candidate-match",
+      "rationale": "The draft core requirement makes the wallet show the holder which credential and which claims will be presented. Its upstream id is blank at this source revision, so the working label is local and provisional. It covers the transparency step before disclosure, not selective disclosure itself.",
+      "status": "proposed",
+      "reviewer_status": "not-reviewed",
+      "reviewer": null,
+      "reviewed_on": null,
+      "verification_method": "Before consent, show the holder the credential and claim list for a synthetic presentation. Fail if the list names extra claims, is missing a requested claim, or the disclosure proceeds without that step.",
+      "test_outcome": "not-tested",
+      "evidence_refs": []
+    },
+    {
+      "id": "GVM-WALLET-003",
+      "check_key": "status-checking",
+      "check_label": "Status checking",
+      "occ_requirement_id": "OCC-GOVSTACK-WALLET-R001",
+      "occ_obligation": "normative",
+      "journey_stages": [
+        {
+          "journey_id": "cross-border-childhood-immunization",
+          "stage": 3
+        }
+      ],
+      "source_key": "govstack-wallet-beta-preview-180a420b",
+      "capability": "credential-currency",
+      "functionality": "vc-lifecycle",
+      "module": "verifiable-credentials",
+      "module_dependencies": [],
+      "upstream_requirement_id": null,
+      "upstream_working_label": "check-status-of-credential-referencing-status-list",
+      "provisional": true,
+      "upstream_locator": {
+        "file": "modules/extensions/verifiable-credentials/functionalities/vc-lifecycle.md",
+        "line": 23,
+        "detail": "requirements[1] (blank id, DRAFT, REQUIRED)"
+      },
+      "upstream_level": "REQUIRED",
+      "upstream_status": "DRAFT",
+      "conditions": [
+        "only a verifiable credential that references a status list"
+      ],
+      "relationship": "candidate-match",
+      "rationale": "The draft extension requirement states a MUST to check the status of a verifiable credential that references a status list. It is a candidate match for status checking, not for offline freshness; it says nothing about the age of the checked status. Its upstream id is blank at this source revision.",
+      "status": "proposed",
+      "reviewer_status": "not-reviewed",
+      "reviewer": null,
+      "reviewed_on": null,
+      "verification_method": "Present a synthetic credential that references a status list with a stale or unavailable response. Assert that no positive verification is returned, that the status check is recorded, and that a revoked or suspended result blocks a positive outcome.",
+      "test_outcome": "not-tested",
+      "evidence_refs": []
+    },
+    {
+      "id": "GVM-WALLET-004",
+      "check_key": "status-checking",
+      "check_label": "Status checking",
+      "occ_requirement_id": "OCC-GOVSTACK-WALLET-R001",
+      "occ_obligation": "normative",
+      "journey_stages": [
+        {
+          "journey_id": "cross-border-childhood-immunization",
+          "stage": 3
+        }
+      ],
+      "source_key": "govstack-wallet-beta-preview-180a420b",
+      "capability": "credential-currency",
+      "functionality": "identifying-revoked-credentials",
+      "module": "core",
+      "module_dependencies": [],
+      "upstream_requirement_id": null,
+      "upstream_working_label": "show-revoked-or-suspended-credential",
+      "provisional": true,
+      "upstream_locator": {
+        "file": "modules/core/functionalities/identifying-revoked-credentials.md",
+        "line": 13,
+        "detail": "requirements[0] (blank id, DRAFT, REQUIRED)"
+      },
+      "upstream_level": "REQUIRED",
+      "upstream_status": "DRAFT",
+      "conditions": [
+        "for every credential whose type defines a status mechanism"
+      ],
+      "relationship": "partial-coverage",
+      "rationale": "The core draft requirement requires the wallet to show the holder which credentials are revoked or suspended. It covers the holder-visible part of credential status, but it does not require a verifier-side check or state how fresh a cached status is.",
+      "status": "proposed",
+      "reviewer_status": "not-reviewed",
+      "reviewer": null,
+      "reviewed_on": null,
+      "verification_method": "Give the synthetic wallet a revoked and a suspended credential. Assert that the holder can see the status and that the wallet does not offer a positive verification as though the credential were valid.",
+      "test_outcome": "not-tested",
+      "evidence_refs": []
+    },
+    {
+      "id": "GVM-WALLET-005",
+      "check_key": "offline-freshness",
+      "check_label": "Offline freshness",
+      "occ_requirement_id": "OCC-GOVSTACK-WALLET-R001",
+      "occ_obligation": "normative",
+      "journey_stages": [
+        {
+          "journey_id": "cross-border-childhood-immunization",
+          "stage": 5
+        }
+      ],
+      "source_key": "govstack-wallet-beta-preview-180a420b",
+      "capability": "credential-presentation",
+      "functionality": "proximity-presentation",
+      "module": "proximity-presentation",
+      "module_dependencies": [
+        "verifiable-credentials"
+      ],
+      "upstream_requirement_id": null,
+      "upstream_working_label": null,
+      "provisional": false,
+      "upstream_locator": {
+        "file": "modules/extensions/proximity-presentation/introduction.md",
+        "line": 13,
+        "detail": "context only: neither side may be online; no requirement gives a freshness bound"
+      },
+      "upstream_level": null,
+      "upstream_status": null,
+      "conditions": [
+        "context: proximity presentation may occur where neither side is online; no freshness bound is specified"
+      ],
+      "relationship": "unresolved",
+      "rationale": "Wallet 2.0-draft describes proximity presentation where neither side may be online, but no located requirement bounds the age of a cached status check or requires stale cached status to become unknown. This is a genuine unresolved gap for OCC-GOVSTACK-WALLET-R001, not a candidate match.",
+      "status": "proposed",
+      "reviewer_status": "not-reviewed",
+      "reviewer": null,
+      "reviewed_on": null,
+      "verification_method": "Freeze a synthetic clock just inside, exactly at and just outside a declared illustrative freshness interval. Assert that cached status becomes unknown at the boundary and never yields a positive verification when stale.",
+      "test_outcome": "not-tested",
+      "evidence_refs": []
+    },
+    {
+      "id": "GVM-WALLET-006",
+      "check_key": "record-access-denial",
+      "check_label": "Record-access denial",
+      "occ_requirement_id": "OCC-GOVSTACK-WALLET-R001",
+      "occ_obligation": "normative",
+      "journey_stages": [
+        {
+          "journey_id": "cross-border-childhood-immunization",
+          "stage": 3
+        }
+      ],
+      "source_key": "govstack-wallet-beta-preview-180a420b",
+      "capability": "privacy",
+      "functionality": "privacy-preserving-presentation",
+      "module": "verifiable-credentials",
+      "module_dependencies": [],
+      "upstream_requirement_id": null,
+      "upstream_working_label": null,
+      "provisional": false,
+      "upstream_locator": null,
+      "upstream_level": null,
+      "upstream_status": null,
+      "conditions": [],
+      "relationship": "occ-addition",
+      "rationale": "Wallet governs what a holder presents to a verifier, but no located Wallet requirement states that a credential check cannot authorize access to a separate longitudinal record. This is an OCC addition required by journey stage 3; it is grounded in the patient need, not presented as a Wallet requirement.",
+      "status": "proposed",
+      "reviewer_status": "not-reviewed",
+      "reviewer": null,
+      "reviewed_on": null,
+      "verification_method": "After a successful minimum-disclosure credential check, use the same actor to request the longitudinal record and expect a separate denial with no clinical payload. A credential check alone cannot satisfy this assertion.",
+      "test_outcome": "not-tested",
+      "evidence_refs": []
+    },
+    {
+      "id": "GVM-WALLET-007",
+      "check_key": "status-checking",
+      "check_label": "Status checking",
+      "occ_requirement_id": "OCC-GOVSTACK-WALLET-R001",
+      "occ_obligation": "normative",
+      "journey_stages": [
+        {
+          "journey_id": "cross-border-childhood-immunization",
+          "stage": 3
+        }
+      ],
+      "source_key": "govstack-wallet-beta-preview-180a420b",
+      "capability": "credential-currency",
+      "functionality": "identifying-expired-credentials",
+      "module": "core",
+      "module_dependencies": [],
+      "upstream_requirement_id": null,
+      "upstream_working_label": "show-expired-credential",
+      "provisional": true,
+      "upstream_locator": {
+        "file": "modules/core/functionalities/identifying-expired-credentials.md",
+        "line": 22,
+        "detail": "requirements[1] (blank id, DRAFT, REQUIRED)"
+      },
+      "upstream_level": "REQUIRED",
+      "upstream_status": "DRAFT",
+      "conditions": [],
+      "relationship": "partial-coverage",
+      "rationale": "The core draft requirement requires the wallet to show which credentials have expired, using the credential's own dates. That covers expiry visibility but not a verifier-side status check or offline freshness. It does not cover revocation.",
+      "status": "proposed",
+      "reviewer_status": "not-reviewed",
+      "reviewer": null,
+      "reviewed_on": null,
+      "verification_method": "Use a synthetic credential just inside and outside its validity dates. Assert that the expired credential is shown as expired and that a positive verification is not returned after expiry.",
+      "test_outcome": "not-tested",
+      "evidence_refs": []
+    }
+  ]
+}

@@ -5,7 +5,19 @@
     {
       "category": "api-file",
       "change": "added",
+      "key": "public-json:data/govstack-mappings.json",
+      "requires_review": false
+    },
+    {
+      "category": "api-file",
+      "change": "added",
       "key": "public-json:data/govstack-sources.json",
+      "requires_review": false
+    },
+    {
+      "category": "linked-json",
+      "change": "added",
+      "key": "json-link:data/govstack-mappings.json",
       "requires_review": false
     },
     {
@@ -17,7 +29,61 @@
     {
       "category": "fragment-reference",
       "change": "added",
+      "key": "reference:building-blocks.html -> building-blocks.html#GVM-WALLET-001",
+      "requires_review": false
+    },
+    {
+      "category": "fragment-reference",
+      "change": "added",
+      "key": "reference:building-blocks.html -> building-blocks.html#GVM-WALLET-002",
+      "requires_review": false
+    },
+    {
+      "category": "fragment-reference",
+      "change": "added",
+      "key": "reference:building-blocks.html -> building-blocks.html#GVM-WALLET-003",
+      "requires_review": false
+    },
+    {
+      "category": "fragment-reference",
+      "change": "added",
+      "key": "reference:building-blocks.html -> building-blocks.html#GVM-WALLET-004",
+      "requires_review": false
+    },
+    {
+      "category": "fragment-reference",
+      "change": "added",
+      "key": "reference:building-blocks.html -> building-blocks.html#GVM-WALLET-005",
+      "requires_review": false
+    },
+    {
+      "category": "fragment-reference",
+      "change": "added",
+      "key": "reference:building-blocks.html -> building-blocks.html#GVM-WALLET-006",
+      "requires_review": false
+    },
+    {
+      "category": "fragment-reference",
+      "change": "added",
+      "key": "reference:building-blocks.html -> building-blocks.html#GVM-WALLET-007",
+      "requires_review": false
+    },
+    {
+      "category": "fragment-reference",
+      "change": "added",
       "key": "reference:building-blocks.html -> building-blocks.html#govstack-beta-preview-provenance",
+      "requires_review": false
+    },
+    {
+      "category": "fragment-reference",
+      "change": "added",
+      "key": "reference:building-blocks.html -> building-blocks.html#govstack-wallet-requirement-crosswalk",
+      "requires_review": false
+    },
+    {
+      "category": "fragment-reference",
+      "change": "added",
+      "key": "reference:building-blocks.html -> building-blocks.html#mapping-rationale-and-checks",
       "requires_review": false
     },
     {
@@ -33,9 +99,69 @@
       "requires_review": false
     },
     {
+      "category": "fragment-reference",
+      "change": "added",
+      "key": "reference:building-blocks.html -> requirements.html#OCC-GOVSTACK-WALLET-R001",
+      "requires_review": false
+    },
+    {
+      "category": "anchor",
+      "change": "added",
+      "key": "building-blocks.html:GVM-WALLET-001",
+      "requires_review": false
+    },
+    {
+      "category": "anchor",
+      "change": "added",
+      "key": "building-blocks.html:GVM-WALLET-002",
+      "requires_review": false
+    },
+    {
+      "category": "anchor",
+      "change": "added",
+      "key": "building-blocks.html:GVM-WALLET-003",
+      "requires_review": false
+    },
+    {
+      "category": "anchor",
+      "change": "added",
+      "key": "building-blocks.html:GVM-WALLET-004",
+      "requires_review": false
+    },
+    {
+      "category": "anchor",
+      "change": "added",
+      "key": "building-blocks.html:GVM-WALLET-005",
+      "requires_review": false
+    },
+    {
+      "category": "anchor",
+      "change": "added",
+      "key": "building-blocks.html:GVM-WALLET-006",
+      "requires_review": false
+    },
+    {
+      "category": "anchor",
+      "change": "added",
+      "key": "building-blocks.html:GVM-WALLET-007",
+      "requires_review": false
+    },
+    {
       "category": "anchor",
       "change": "added",
       "key": "building-blocks.html:govstack-beta-preview-provenance",
+      "requires_review": false
+    },
+    {
+      "category": "anchor",
+      "change": "added",
+      "key": "building-blocks.html:govstack-wallet-requirement-crosswalk",
+      "requires_review": false
+    },
+    {
+      "category": "anchor",
+      "change": "added",
+      "key": "building-blocks.html:mapping-rationale-and-checks",
       "requires_review": false
     },
     {
@@ -130,6 +256,13 @@
       "category": "section",
       "change": "added",
       "key": "building-blocks.html#govstack-beta-preview-provenance",
+      "requires_review": false
+    },
+    {
+      "after": "GovStack Wallet requirement crosswalk",
+      "category": "section",
+      "change": "added",
+      "key": "building-blocks.html#govstack-wallet-requirement-crosswalk",
       "requires_review": false
     },
     {
@@ -309,6 +442,611 @@
       "words": 31
     },
     {
+      "after": "GovStack Wallet requirement crosswalk",
+      "category": "prose",
+      "change": "added",
+      "key": "building-blocks.html#govstack-wallet-requirement-crosswalk::h2::38864b641178",
+      "kind": "h2",
+      "requires_review": false,
+      "section": "building-blocks.html#govstack-wallet-requirement-crosswalk",
+      "sha256": "38864b641178a559e60806ef0312fd0bc8679c23d2c01fbd112c30e4f266ec8e",
+      "words": 4
+    },
+    {
+      "after": "A candidate row is one edge between an OCC requirement and an upstream requirement or a recorded gap. One requirement may have many rows; one upstream requirement may later link to",
+      "category": "prose",
+      "change": "added",
+      "key": "building-blocks.html#govstack-wallet-requirement-crosswalk::p::630ec771af7b",
+      "kind": "p",
+      "requires_review": false,
+      "section": "building-blocks.html#govstack-wallet-requirement-crosswalk",
+      "sha256": "630ec771af7bae8f6cf7aaff87a809d623f7de82847803afefb47dbc96ed3126",
+      "words": 36
+    },
+    {
+      "after": "Seven candidate mapping rows connect the proposed obligation OCC-GOVSTACK-WALLET-R001 to the Wallet 2.0-draft preview at 180a420b. They cover four independently testable checks: mi",
+      "category": "prose",
+      "change": "added",
+      "key": "building-blocks.html#govstack-wallet-requirement-crosswalk::p::4923424d3316",
+      "kind": "p",
+      "requires_review": false,
+      "section": "building-blocks.html#govstack-wallet-requirement-crosswalk",
+      "sha256": "4923424d33165aaa11dba80c92792d3a6367198ea690cdeda977f39028a97ad1",
+      "words": 70
+    },
+    {
+      "after": "Relationship counts (rows, not products): candidate-match: 2 · partial-coverage: 3 · occ-addition: 1 · unresolved: 1.",
+      "category": "prose",
+      "change": "added",
+      "key": "building-blocks.html#govstack-wallet-requirement-crosswalk::p::f9d373c241c3",
+      "kind": "p",
+      "requires_review": false,
+      "section": "building-blocks.html#govstack-wallet-requirement-crosswalk",
+      "sha256": "f9d373c241c35e5777050b8e03ca7f777864a4dec11d2945f67eb245ddb1573f",
+      "words": 13
+    },
+    {
+      "after": "Mapping rationale and checks",
+      "category": "prose",
+      "change": "added",
+      "key": "building-blocks.html#govstack-wallet-requirement-crosswalk::h3::c08cfb092402",
+      "kind": "h3",
+      "requires_review": false,
+      "section": "building-blocks.html#govstack-wallet-requirement-crosswalk",
+      "sha256": "c08cfb0924023e51cfd4f336f62d4753167f8987d837f8b69549cb67aa4f57ed",
+      "words": 4
+    },
+    {
+      "after": "GVM-WALLET-001 · Minimum disclosure · partial-coverage",
+      "category": "prose",
+      "change": "added",
+      "key": "building-blocks.html#govstack-wallet-requirement-crosswalk::summary::95a7ba04a222",
+      "kind": "summary",
+      "requires_review": false,
+      "section": "building-blocks.html#govstack-wallet-requirement-crosswalk",
+      "sha256": "95a7ba04a222e29c5c830f2ce7919613141ef7b89643eec9d166f6dafb24d202",
+      "words": 4
+    },
+    {
+      "after": "Rationale. The published Wallet requirement describes presenting a selected subset of claims. It is conditional on claiming the Verifiable Credentials extension with Remote Present",
+      "category": "prose",
+      "change": "added",
+      "key": "building-blocks.html#govstack-wallet-requirement-crosswalk::p::099990899d58",
+      "kind": "p",
+      "requires_review": false,
+      "section": "building-blocks.html#govstack-wallet-requirement-crosswalk",
+      "sha256": "099990899d58d1cda5c978d8949ae1af80fd4054cb98664645b5cd4f36267449",
+      "words": 57
+    },
+    {
+      "after": "Conditions. applies_when: remote-presentation or proximity-presentation; the wallet claims the verifiable-credentials extension",
+      "category": "prose",
+      "change": "added",
+      "key": "building-blocks.html#govstack-wallet-requirement-crosswalk::p::6cebc7025283",
+      "kind": "p",
+      "requires_review": false,
+      "section": "building-blocks.html#govstack-wallet-requirement-crosswalk",
+      "sha256": "6cebc7025283e974ab17a688bca33bff4cdf45f505fbbe9df4d2f9b0eb922e6f",
+      "words": 12
+    },
+    {
+      "after": "Verification method. From a synthetic credential with several claims, request only the immunisation-status claim. Assert that fields beyond that claim are not disclosed, that the h",
+      "category": "prose",
+      "change": "added",
+      "key": "building-blocks.html#govstack-wallet-requirement-crosswalk::p::29cddcdb58d3",
+      "kind": "p",
+      "requires_review": false,
+      "section": "building-blocks.html#govstack-wallet-requirement-crosswalk",
+      "sha256": "29cddcdb58d309fd9ad9939d675bf620ee5e18a714d230c585f0f6e0291a7db4",
+      "words": 41
+    },
+    {
+      "after": "Upstream wording. Wallet requirement 16 — modules/extensions/verifiable-credentials/functionalities/privacy-preserving-presentation.md line 15 (requirements[0] (id 16); 1.2.0 §6.5 ",
+      "category": "prose",
+      "change": "added",
+      "key": "building-blocks.html#govstack-wallet-requirement-crosswalk::p::c5a6219d6462",
+      "kind": "p",
+      "requires_review": false,
+      "section": "building-blocks.html#govstack-wallet-requirement-crosswalk",
+      "sha256": "c5a6219d6462af0d0cc15e7aa975cc89902abd850c27a241ee6e53d21f558a81",
+      "words": 30
+    },
+    {
+      "after": "Test outcome. not-tested; evidence: none recorded; no test run. Reviewer status. not-reviewed.",
+      "category": "prose",
+      "change": "added",
+      "key": "building-blocks.html#govstack-wallet-requirement-crosswalk::p::c334c7d2816a",
+      "kind": "p",
+      "requires_review": false,
+      "section": "building-blocks.html#govstack-wallet-requirement-crosswalk",
+      "sha256": "c334c7d2816a01d7c584f31bb6b2713bbc483a1a899e8db7c621f8cd0c208508",
+      "words": 12
+    },
+    {
+      "after": "Test outcome. not-tested; evidence: none recorded; no test run. Reviewer status. not-reviewed.",
+      "category": "prose",
+      "change": "added",
+      "key": "building-blocks.html#govstack-wallet-requirement-crosswalk::p::c334c7d2816a",
+      "kind": "p",
+      "requires_review": false,
+      "section": "building-blocks.html#govstack-wallet-requirement-crosswalk",
+      "sha256": "c334c7d2816a01d7c584f31bb6b2713bbc483a1a899e8db7c621f8cd0c208508",
+      "words": 12
+    },
+    {
+      "after": "Test outcome. not-tested; evidence: none recorded; no test run. Reviewer status. not-reviewed.",
+      "category": "prose",
+      "change": "added",
+      "key": "building-blocks.html#govstack-wallet-requirement-crosswalk::p::c334c7d2816a",
+      "kind": "p",
+      "requires_review": false,
+      "section": "building-blocks.html#govstack-wallet-requirement-crosswalk",
+      "sha256": "c334c7d2816a01d7c584f31bb6b2713bbc483a1a899e8db7c621f8cd0c208508",
+      "words": 12
+    },
+    {
+      "after": "Test outcome. not-tested; evidence: none recorded; no test run. Reviewer status. not-reviewed.",
+      "category": "prose",
+      "change": "added",
+      "key": "building-blocks.html#govstack-wallet-requirement-crosswalk::p::c334c7d2816a",
+      "kind": "p",
+      "requires_review": false,
+      "section": "building-blocks.html#govstack-wallet-requirement-crosswalk",
+      "sha256": "c334c7d2816a01d7c584f31bb6b2713bbc483a1a899e8db7c621f8cd0c208508",
+      "words": 12
+    },
+    {
+      "after": "Test outcome. not-tested; evidence: none recorded; no test run. Reviewer status. not-reviewed.",
+      "category": "prose",
+      "change": "added",
+      "key": "building-blocks.html#govstack-wallet-requirement-crosswalk::p::c334c7d2816a",
+      "kind": "p",
+      "requires_review": false,
+      "section": "building-blocks.html#govstack-wallet-requirement-crosswalk",
+      "sha256": "c334c7d2816a01d7c584f31bb6b2713bbc483a1a899e8db7c621f8cd0c208508",
+      "words": 12
+    },
+    {
+      "after": "Test outcome. not-tested; evidence: none recorded; no test run. Reviewer status. not-reviewed.",
+      "category": "prose",
+      "change": "added",
+      "key": "building-blocks.html#govstack-wallet-requirement-crosswalk::p::c334c7d2816a",
+      "kind": "p",
+      "requires_review": false,
+      "section": "building-blocks.html#govstack-wallet-requirement-crosswalk",
+      "sha256": "c334c7d2816a01d7c584f31bb6b2713bbc483a1a899e8db7c621f8cd0c208508",
+      "words": 12
+    },
+    {
+      "after": "Test outcome. not-tested; evidence: none recorded; no test run. Reviewer status. not-reviewed.",
+      "category": "prose",
+      "change": "added",
+      "key": "building-blocks.html#govstack-wallet-requirement-crosswalk::p::c334c7d2816a",
+      "kind": "p",
+      "requires_review": false,
+      "section": "building-blocks.html#govstack-wallet-requirement-crosswalk",
+      "sha256": "c334c7d2816a01d7c584f31bb6b2713bbc483a1a899e8db7c621f8cd0c208508",
+      "words": 12
+    },
+    {
+      "after": "Source: Wallet (2.0-draft, revision 180a420b).",
+      "category": "prose",
+      "change": "added",
+      "key": "building-blocks.html#govstack-wallet-requirement-crosswalk::p::2e60c835ae02",
+      "kind": "p",
+      "requires_review": false,
+      "section": "building-blocks.html#govstack-wallet-requirement-crosswalk",
+      "sha256": "2e60c835ae027a92b1a4096c43e290b4c06d9a9e1c323c4ecffa6bbf3fd29b4e",
+      "words": 6
+    },
+    {
+      "after": "Source: Wallet (2.0-draft, revision 180a420b).",
+      "category": "prose",
+      "change": "added",
+      "key": "building-blocks.html#govstack-wallet-requirement-crosswalk::p::2e60c835ae02",
+      "kind": "p",
+      "requires_review": false,
+      "section": "building-blocks.html#govstack-wallet-requirement-crosswalk",
+      "sha256": "2e60c835ae027a92b1a4096c43e290b4c06d9a9e1c323c4ecffa6bbf3fd29b4e",
+      "words": 6
+    },
+    {
+      "after": "Source: Wallet (2.0-draft, revision 180a420b).",
+      "category": "prose",
+      "change": "added",
+      "key": "building-blocks.html#govstack-wallet-requirement-crosswalk::p::2e60c835ae02",
+      "kind": "p",
+      "requires_review": false,
+      "section": "building-blocks.html#govstack-wallet-requirement-crosswalk",
+      "sha256": "2e60c835ae027a92b1a4096c43e290b4c06d9a9e1c323c4ecffa6bbf3fd29b4e",
+      "words": 6
+    },
+    {
+      "after": "Source: Wallet (2.0-draft, revision 180a420b).",
+      "category": "prose",
+      "change": "added",
+      "key": "building-blocks.html#govstack-wallet-requirement-crosswalk::p::2e60c835ae02",
+      "kind": "p",
+      "requires_review": false,
+      "section": "building-blocks.html#govstack-wallet-requirement-crosswalk",
+      "sha256": "2e60c835ae027a92b1a4096c43e290b4c06d9a9e1c323c4ecffa6bbf3fd29b4e",
+      "words": 6
+    },
+    {
+      "after": "Source: Wallet (2.0-draft, revision 180a420b).",
+      "category": "prose",
+      "change": "added",
+      "key": "building-blocks.html#govstack-wallet-requirement-crosswalk::p::2e60c835ae02",
+      "kind": "p",
+      "requires_review": false,
+      "section": "building-blocks.html#govstack-wallet-requirement-crosswalk",
+      "sha256": "2e60c835ae027a92b1a4096c43e290b4c06d9a9e1c323c4ecffa6bbf3fd29b4e",
+      "words": 6
+    },
+    {
+      "after": "Source: Wallet (2.0-draft, revision 180a420b).",
+      "category": "prose",
+      "change": "added",
+      "key": "building-blocks.html#govstack-wallet-requirement-crosswalk::p::2e60c835ae02",
+      "kind": "p",
+      "requires_review": false,
+      "section": "building-blocks.html#govstack-wallet-requirement-crosswalk",
+      "sha256": "2e60c835ae027a92b1a4096c43e290b4c06d9a9e1c323c4ecffa6bbf3fd29b4e",
+      "words": 6
+    },
+    {
+      "after": "Source: Wallet (2.0-draft, revision 180a420b).",
+      "category": "prose",
+      "change": "added",
+      "key": "building-blocks.html#govstack-wallet-requirement-crosswalk::p::2e60c835ae02",
+      "kind": "p",
+      "requires_review": false,
+      "section": "building-blocks.html#govstack-wallet-requirement-crosswalk",
+      "sha256": "2e60c835ae027a92b1a4096c43e290b4c06d9a9e1c323c4ecffa6bbf3fd29b4e",
+      "words": 6
+    },
+    {
+      "after": "GVM-WALLET-002 · Minimum disclosure · candidate-match",
+      "category": "prose",
+      "change": "added",
+      "key": "building-blocks.html#govstack-wallet-requirement-crosswalk::summary::d2c20ae40511",
+      "kind": "summary",
+      "requires_review": false,
+      "section": "building-blocks.html#govstack-wallet-requirement-crosswalk",
+      "sha256": "d2c20ae405119b7280655140ff2ae63d3be73ee590762104b7e1c891affcc891",
+      "words": 4
+    },
+    {
+      "after": "Rationale. The draft core requirement makes the wallet show the holder which credential and which claims will be presented. Its upstream id is blank at this source revision, so the",
+      "category": "prose",
+      "change": "added",
+      "key": "building-blocks.html#govstack-wallet-requirement-crosswalk::p::3da1f3484cf8",
+      "kind": "p",
+      "requires_review": false,
+      "section": "building-blocks.html#govstack-wallet-requirement-crosswalk",
+      "sha256": "3da1f3484cf83f70a7b9388abea20c5a9363c2761bcf50878b10078251583066",
+      "words": 47
+    },
+    {
+      "after": "Conditions. none",
+      "category": "prose",
+      "change": "added",
+      "key": "building-blocks.html#govstack-wallet-requirement-crosswalk::p::67396256f252",
+      "kind": "p",
+      "requires_review": false,
+      "section": "building-blocks.html#govstack-wallet-requirement-crosswalk",
+      "sha256": "67396256f2520ae93aff7f436cb46d95b779683ab95f19f7567fe14999c4ffa3",
+      "words": 2
+    },
+    {
+      "after": "Conditions. none",
+      "category": "prose",
+      "change": "added",
+      "key": "building-blocks.html#govstack-wallet-requirement-crosswalk::p::67396256f252",
+      "kind": "p",
+      "requires_review": false,
+      "section": "building-blocks.html#govstack-wallet-requirement-crosswalk",
+      "sha256": "67396256f2520ae93aff7f436cb46d95b779683ab95f19f7567fe14999c4ffa3",
+      "words": 2
+    },
+    {
+      "after": "Conditions. none",
+      "category": "prose",
+      "change": "added",
+      "key": "building-blocks.html#govstack-wallet-requirement-crosswalk::p::67396256f252",
+      "kind": "p",
+      "requires_review": false,
+      "section": "building-blocks.html#govstack-wallet-requirement-crosswalk",
+      "sha256": "67396256f2520ae93aff7f436cb46d95b779683ab95f19f7567fe14999c4ffa3",
+      "words": 2
+    },
+    {
+      "after": "Verification method. Before consent, show the holder the credential and claim list for a synthetic presentation. Fail if the list names extra claims, is missing a requested claim, ",
+      "category": "prose",
+      "change": "added",
+      "key": "building-blocks.html#govstack-wallet-requirement-crosswalk::p::69f86909a85b",
+      "kind": "p",
+      "requires_review": false,
+      "section": "building-blocks.html#govstack-wallet-requirement-crosswalk",
+      "sha256": "69f86909a85b7431a68a984471910668ec96f3a1057a00e3ebc45a55d0a52062",
+      "words": 35
+    },
+    {
+      "after": "Upstream wording. show-credential-and-claims-before-presentation (provisional working label) — modules/core/functionalities/presenting-a-credential.md line 68 (requirements[3] (bla",
+      "category": "prose",
+      "change": "added",
+      "key": "building-blocks.html#govstack-wallet-requirement-crosswalk::p::19e03c17b2e9",
+      "kind": "p",
+      "requires_review": false,
+      "section": "building-blocks.html#govstack-wallet-requirement-crosswalk",
+      "sha256": "19e03c17b2e9ef8b5651a8c3fb26aeb6c2b76029f1740dfdb110efd91de4474e",
+      "words": 25
+    },
+    {
+      "after": "GVM-WALLET-003 · Status checking · candidate-match",
+      "category": "prose",
+      "change": "added",
+      "key": "building-blocks.html#govstack-wallet-requirement-crosswalk::summary::30f60eefe489",
+      "kind": "summary",
+      "requires_review": false,
+      "section": "building-blocks.html#govstack-wallet-requirement-crosswalk",
+      "sha256": "30f60eefe48995b452994cc6f466ce8a7c4bd93c230be903e352121a6db5a62f",
+      "words": 4
+    },
+    {
+      "after": "Rationale. The draft extension requirement states a MUST to check the status of a verifiable credential that references a status list. It is a candidate match for status checking, ",
+      "category": "prose",
+      "change": "added",
+      "key": "building-blocks.html#govstack-wallet-requirement-crosswalk::p::7ee3c4a1f951",
+      "kind": "p",
+      "requires_review": false,
+      "section": "building-blocks.html#govstack-wallet-requirement-crosswalk",
+      "sha256": "7ee3c4a1f951ee52053e1a588baa5f94bd06291c4f984f71f1925404c10e37a5",
+      "words": 52
+    },
+    {
+      "after": "Conditions. only a verifiable credential that references a status list",
+      "category": "prose",
+      "change": "added",
+      "key": "building-blocks.html#govstack-wallet-requirement-crosswalk::p::c5c06a8a427c",
+      "kind": "p",
+      "requires_review": false,
+      "section": "building-blocks.html#govstack-wallet-requirement-crosswalk",
+      "sha256": "c5c06a8a427c392ae8689e976ad04d4a52a09ccfe0ee59dad4422f40be9ce8db",
+      "words": 10
+    },
+    {
+      "after": "Verification method. Present a synthetic credential that references a status list with a stale or unavailable response. Assert that no positive verification is returned, that the s",
+      "category": "prose",
+      "change": "added",
+      "key": "building-blocks.html#govstack-wallet-requirement-crosswalk::p::0ee1d67b0ca9",
+      "kind": "p",
+      "requires_review": false,
+      "section": "building-blocks.html#govstack-wallet-requirement-crosswalk",
+      "sha256": "0ee1d67b0ca95a7c89cabac83dbc3a173396cf55240c59b351ba11da5581c1e0",
+      "words": 41
+    },
+    {
+      "after": "Upstream wording. check-status-of-credential-referencing-status-list (provisional working label) — modules/extensions/verifiable-credentials/functionalities/vc-lifecycle.md line 23",
+      "category": "prose",
+      "change": "added",
+      "key": "building-blocks.html#govstack-wallet-requirement-crosswalk::p::9349e2b789c3",
+      "kind": "p",
+      "requires_review": false,
+      "section": "building-blocks.html#govstack-wallet-requirement-crosswalk",
+      "sha256": "9349e2b789c370d20ab2aedfc383a0e739bf28fb3cdf1501b8760f33c48d7439",
+      "words": 26
+    },
+    {
+      "after": "GVM-WALLET-004 · Status checking · partial-coverage",
+      "category": "prose",
+      "change": "added",
+      "key": "building-blocks.html#govstack-wallet-requirement-crosswalk::summary::141765c86aa6",
+      "kind": "summary",
+      "requires_review": false,
+      "section": "building-blocks.html#govstack-wallet-requirement-crosswalk",
+      "sha256": "141765c86aa64acfcabd0c8b64289454ab63d2429eb45474ede6e85aab5150b9",
+      "words": 4
+    },
+    {
+      "after": "Rationale. The core draft requirement requires the wallet to show the holder which credentials are revoked or suspended. It covers the holder-visible part of credential status, but",
+      "category": "prose",
+      "change": "added",
+      "key": "building-blocks.html#govstack-wallet-requirement-crosswalk::p::3558c3586ccc",
+      "kind": "p",
+      "requires_review": false,
+      "section": "building-blocks.html#govstack-wallet-requirement-crosswalk",
+      "sha256": "3558c3586cccba53891bc0acae95c6ca0a95abc9db8d372f040b4717f98d0df7",
+      "words": 42
+    },
+    {
+      "after": "Conditions. for every credential whose type defines a status mechanism",
+      "category": "prose",
+      "change": "added",
+      "key": "building-blocks.html#govstack-wallet-requirement-crosswalk::p::f27131a35f75",
+      "kind": "p",
+      "requires_review": false,
+      "section": "building-blocks.html#govstack-wallet-requirement-crosswalk",
+      "sha256": "f27131a35f75ab7bdaf16c2b76ae89143dd16f7ad3b7fb1ea700b6803470f90a",
+      "words": 10
+    },
+    {
+      "after": "Verification method. Give the synthetic wallet a revoked and a suspended credential. Assert that the holder can see the status and that the wallet does not offer a positive verific",
+      "category": "prose",
+      "change": "added",
+      "key": "building-blocks.html#govstack-wallet-requirement-crosswalk::p::ddbcbd77aaa4",
+      "kind": "p",
+      "requires_review": false,
+      "section": "building-blocks.html#govstack-wallet-requirement-crosswalk",
+      "sha256": "ddbcbd77aaa42327aff5aea93fc12d0c2bb3f4ca48f4e702228833b5ffb0f4b5",
+      "words": 36
+    },
+    {
+      "after": "Upstream wording. show-revoked-or-suspended-credential (provisional working label) — modules/core/functionalities/identifying-revoked-credentials.md line 13 (requirements[0] (blank",
+      "category": "prose",
+      "change": "added",
+      "key": "building-blocks.html#govstack-wallet-requirement-crosswalk::p::c6acd69d46b1",
+      "kind": "p",
+      "requires_review": false,
+      "section": "building-blocks.html#govstack-wallet-requirement-crosswalk",
+      "sha256": "c6acd69d46b1a4bcc1b330bc594d0fb45464bd97b443ba8264b0543b91efa55d",
+      "words": 25
+    },
+    {
+      "after": "GVM-WALLET-005 · Offline freshness · unresolved",
+      "category": "prose",
+      "change": "added",
+      "key": "building-blocks.html#govstack-wallet-requirement-crosswalk::summary::24bd8db63874",
+      "kind": "summary",
+      "requires_review": false,
+      "section": "building-blocks.html#govstack-wallet-requirement-crosswalk",
+      "sha256": "24bd8db6387423c5b565840b9a6dd4017d1241a487250fe36f1a6dd6907da74d",
+      "words": 4
+    },
+    {
+      "after": "Rationale. Wallet 2.0-draft describes proximity presentation where neither side may be online, but no located requirement bounds the age of a cached status check or requires stale ",
+      "category": "prose",
+      "change": "added",
+      "key": "building-blocks.html#govstack-wallet-requirement-crosswalk::p::0c64dc7a6967",
+      "kind": "p",
+      "requires_review": false,
+      "section": "building-blocks.html#govstack-wallet-requirement-crosswalk",
+      "sha256": "0c64dc7a696799191a01da562fac43385c76f96834123a1f2849621cb479f881",
+      "words": 45
+    },
+    {
+      "after": "Conditions. context: proximity presentation may occur where neither side is online; no freshness bound is specified",
+      "category": "prose",
+      "change": "added",
+      "key": "building-blocks.html#govstack-wallet-requirement-crosswalk::p::ccfe4f07e5e6",
+      "kind": "p",
+      "requires_review": false,
+      "section": "building-blocks.html#govstack-wallet-requirement-crosswalk",
+      "sha256": "ccfe4f07e5e6338fc546232528fe87a44e9a02ef4ea2e0c3bbcab5007c04192a",
+      "words": 16
+    },
+    {
+      "after": "Verification method. Freeze a synthetic clock just inside, exactly at and just outside a declared illustrative freshness interval. Assert that cached status becomes unknown at the ",
+      "category": "prose",
+      "change": "added",
+      "key": "building-blocks.html#govstack-wallet-requirement-crosswalk::p::01510a8686cf",
+      "kind": "p",
+      "requires_review": false,
+      "section": "building-blocks.html#govstack-wallet-requirement-crosswalk",
+      "sha256": "01510a8686cf4ebae23e9a4dba5c2f7d2add063aa7a7652432e7588b04668df2",
+      "words": 35
+    },
+    {
+      "after": "Upstream wording. No matching upstream requirement located — modules/extensions/proximity-presentation/introduction.md line 13 (context only: neither side may be online; no require",
+      "category": "prose",
+      "change": "added",
+      "key": "building-blocks.html#govstack-wallet-requirement-crosswalk::p::3206a0a0d7f3",
+      "kind": "p",
+      "requires_review": false,
+      "section": "building-blocks.html#govstack-wallet-requirement-crosswalk",
+      "sha256": "3206a0a0d7f331a74ca87f9b435b11e6bedf0c5f413080af9ea1b0a5bae5b1c0",
+      "words": 35
+    },
+    {
+      "after": "GVM-WALLET-006 · Record-access denial · occ-addition",
+      "category": "prose",
+      "change": "added",
+      "key": "building-blocks.html#govstack-wallet-requirement-crosswalk::summary::0ae97c960cc6",
+      "kind": "summary",
+      "requires_review": false,
+      "section": "building-blocks.html#govstack-wallet-requirement-crosswalk",
+      "sha256": "0ae97c960cc6ebcd248122289c90724609e8d37efa8df67473f87d138eb353d4",
+      "words": 4
+    },
+    {
+      "after": "Rationale. Wallet governs what a holder presents to a verifier, but no located Wallet requirement states that a credential check cannot authorize access to a separate longitudinal ",
+      "category": "prose",
+      "change": "added",
+      "key": "building-blocks.html#govstack-wallet-requirement-crosswalk::p::8abb9358899a",
+      "kind": "p",
+      "requires_review": false,
+      "section": "building-blocks.html#govstack-wallet-requirement-crosswalk",
+      "sha256": "8abb9358899aaef70de1d66badef770cb82159b5d3aae2081fa4dcc2d6a1d189",
+      "words": 51
+    },
+    {
+      "after": "Verification method. After a successful minimum-disclosure credential check, use the same actor to request the longitudinal record and expect a separate denial with no clinical pay",
+      "category": "prose",
+      "change": "added",
+      "key": "building-blocks.html#govstack-wallet-requirement-crosswalk::p::b2156ff8745a",
+      "kind": "p",
+      "requires_review": false,
+      "section": "building-blocks.html#govstack-wallet-requirement-crosswalk",
+      "sha256": "b2156ff8745a79d2cde063645b922b8b34cae89bf9d14938944790489569a3ad",
+      "words": 34
+    },
+    {
+      "after": "Upstream wording. No upstream requirement; OCC addition. Declared level: not assigned; upstream status: not assigned.",
+      "category": "prose",
+      "change": "added",
+      "key": "building-blocks.html#govstack-wallet-requirement-crosswalk::p::9809cc11a913",
+      "kind": "p",
+      "requires_review": false,
+      "section": "building-blocks.html#govstack-wallet-requirement-crosswalk",
+      "sha256": "9809cc11a91359c6d86c008fd7dd92af2be62ee1853569ce29519d1af59f8a51",
+      "words": 15
+    },
+    {
+      "after": "GVM-WALLET-007 · Status checking · partial-coverage",
+      "category": "prose",
+      "change": "added",
+      "key": "building-blocks.html#govstack-wallet-requirement-crosswalk::summary::050072279e36",
+      "kind": "summary",
+      "requires_review": false,
+      "section": "building-blocks.html#govstack-wallet-requirement-crosswalk",
+      "sha256": "050072279e3646c655b51dbfcd33571d97457463173dfb2e768311e74a1cd721",
+      "words": 4
+    },
+    {
+      "after": "Rationale. The core draft requirement requires the wallet to show which credentials have expired, using the credential's own dates. That covers expiry visibility but not a verifier",
+      "category": "prose",
+      "change": "added",
+      "key": "building-blocks.html#govstack-wallet-requirement-crosswalk::p::460ce6eb1ee5",
+      "kind": "p",
+      "requires_review": false,
+      "section": "building-blocks.html#govstack-wallet-requirement-crosswalk",
+      "sha256": "460ce6eb1ee562d75cf9925c88ece0a980ac94528b0d883cf4e2ae29ae4e4791",
+      "words": 37
+    },
+    {
+      "after": "Verification method. Use a synthetic credential just inside and outside its validity dates. Assert that the expired credential is shown as expired and that a positive verification ",
+      "category": "prose",
+      "change": "added",
+      "key": "building-blocks.html#govstack-wallet-requirement-crosswalk::p::cefaa70a42a8",
+      "kind": "p",
+      "requires_review": false,
+      "section": "building-blocks.html#govstack-wallet-requirement-crosswalk",
+      "sha256": "cefaa70a42a892b59fd5ad04a65d5274ed1cc9f8727d5de7d1d2cb8a7440b10a",
+      "words": 32
+    },
+    {
+      "after": "Upstream wording. show-expired-credential (provisional working label) — modules/core/functionalities/identifying-expired-credentials.md line 22 (requirements[1] (blank id, DRAFT, R",
+      "category": "prose",
+      "change": "added",
+      "key": "building-blocks.html#govstack-wallet-requirement-crosswalk::p::591153ae980c",
+      "kind": "p",
+      "requires_review": false,
+      "section": "building-blocks.html#govstack-wallet-requirement-crosswalk",
+      "sha256": "591153ae980c861f9f86ae376e5fab682995e9af98493d90b2ce9c3e7a55ef3d",
+      "words": 25
+    },
+    {
+      "after": "Read the mapping register (JSON) · Source register (JSON) · Mapping method and missing-value rules",
+      "category": "prose",
+      "change": "added",
+      "key": "building-blocks.html#govstack-wallet-requirement-crosswalk::p::99d29bcc5c76",
+      "kind": "p",
+      "requires_review": false,
+      "section": "building-blocks.html#govstack-wallet-requirement-crosswalk",
+      "sha256": "99d29bcc5c76d35aabaebfd3d99768e35811bf86326d9633417efb9038889411",
+      "words": 13
+    },
+    {
       "after": "GovStack beta previews observed 2026-12-22; declarations are not a release or maturity claim",
       "category": "table",
       "change": "added",
@@ -316,9 +1054,28 @@
       "requires_review": false
     },
     {
+      "after": "Candidate mapping rows for OCC-GOVSTACK-WALLET-R001 against the Wallet 2.0-draft preview at 180a420b",
+      "category": "table",
+      "change": "added",
+      "key": "building-blocks.html#govstack-wallet-requirement-crosswalk::table-1",
+      "requires_review": false
+    },
+    {
+      "category": "linked-resource",
+      "change": "added",
+      "key": "data/govstack-mappings.json",
+      "requires_review": false
+    },
+    {
       "category": "linked-resource",
       "change": "added",
       "key": "data/govstack-sources.json",
+      "requires_review": false
+    },
+    {
+      "category": "linked-resource",
+      "change": "added",
+      "key": "docs/upstream/govstack-mappings.md",
       "requires_review": false
     },
     {
@@ -336,7 +1093,7 @@
       "requires_review": true
     },
     {
-      "after_sha256": "f8f9e63ea29a45c6f9c390a46ba4cc3d7f4b4832c3d4790a23be107680e5a2d2",
+      "after_sha256": "b7f971453503fc14263b2a6f480877cd84d6cf5d0afd09706090ea510a271fca",
       "before_sha256": "564bc0dd6410613c81db64b10dca3fad2b9812c8685901fd268410273958df74",
       "category": "linked-resource",
       "change": "modified",
@@ -344,7 +1101,7 @@
       "requires_review": true
     },
     {
-      "after_sha256": "2b34d24ed8865630425ad5d7ad81918aed8141351b9c773991b404803fbe9e85",
+      "after_sha256": "2685dc3312c90804de484d7bd602d558294a86574d3fc5a4c96567561a75f6ac",
       "before_sha256": "56b7ebecc5e96a996b70ba8a23af91ead3e97a4482f052f7801459ce080afbef",
       "category": "linked-resource",
       "change": "modified",
@@ -360,7 +1117,7 @@
       "requires_review": true
     },
     {
-      "after_sha256": "b9dde81184d4e76a24766acdcd6617fb5b79fa6c994b71c06736362c539c48e9",
+      "after_sha256": "6cde2f7aca871c1454047eb571aa52437d944a28a36bde90911123af5cc3f4b4",
       "before_sha256": "2955797f3c41cd83078390dd5e790b72a9a55fe83bae8f85c6c3ba09120fcdc3",
       "category": "linked-resource",
       "change": "modified",
@@ -368,12 +1125,18 @@
       "requires_review": true
     },
     {
-      "after_sha256": "d6ab2a17e2af9ad4981e212f5da8f969ec26810b18cd313b858b28b6d3cfa42a",
+      "after_sha256": "560462cc289e5f92fc21dce3f6dd34094eb6a0af5ea600a6d61efe1dd0dbe22e",
       "before_sha256": "5d7554250d60f9e4613c6e54d1f166ce3a789cdd42338cf5ea724ea6c27ab7a4",
       "category": "linked-resource",
       "change": "modified",
       "key": "pagefind/pagefind-entry.json",
       "requires_review": true
+    },
+    {
+      "category": "public-json-hash",
+      "change": "added",
+      "key": "data/govstack-mappings.json",
+      "requires_review": false
     },
     {
       "category": "public-json-hash",
@@ -406,7 +1169,7 @@
       "requires_review": true
     },
     {
-      "after_sha256": "a6d703f458298c7dc9ef438d57eb1ba71f0c27b6d78cdf3e3c827b60b161801d",
+      "after_sha256": "668acbb304cba1841a6a772eeeaf6ab5d38aa34fc11ec436539bc9bacb04ae24",
       "before_sha256": "65bd4c530cd4b138a90065f6b2d3587ba24d48a0cea27a3a776fa9b1441927e2",
       "category": "public-json-hash",
       "change": "modified",
@@ -470,7 +1233,7 @@
       "requires_review": true
     },
     {
-      "after_sha256": "f8f9e63ea29a45c6f9c390a46ba4cc3d7f4b4832c3d4790a23be107680e5a2d2",
+      "after_sha256": "b7f971453503fc14263b2a6f480877cd84d6cf5d0afd09706090ea510a271fca",
       "before_sha256": "564bc0dd6410613c81db64b10dca3fad2b9812c8685901fd268410273958df74",
       "category": "public-json-hash",
       "change": "modified",
@@ -510,7 +1273,7 @@
       "requires_review": true
     },
     {
-      "after_sha256": "2b34d24ed8865630425ad5d7ad81918aed8141351b9c773991b404803fbe9e85",
+      "after_sha256": "2685dc3312c90804de484d7bd602d558294a86574d3fc5a4c96567561a75f6ac",
       "before_sha256": "56b7ebecc5e96a996b70ba8a23af91ead3e97a4482f052f7801459ce080afbef",
       "category": "public-json-hash",
       "change": "modified",
@@ -614,11 +1377,130 @@
       "change": "added",
       "key": "building-blocks.html::govstack-beta-preview-provenance::1: URL -> glossary.html#url",
       "requires_review": false
+    },
+    {
+      "after": "docs/upstream/govstack-mappings.md",
+      "category": "page-link",
+      "change": "added",
+      "key": "building-blocks.html::govstack-wallet-requirement-crosswalk::1: Mapping method and missing-value rules -> docs/upstream/govstack-mappings.md",
+      "requires_review": false
+    },
+    {
+      "after": "https://github.com/GovStackWorkingGroup/bb-wallet/blob/180a420b565cb785eb07bff69355031f704dc878/modules/extensions/proximity-presentation/introduction.md#L13",
+      "category": "page-link",
+      "change": "added",
+      "key": "building-blocks.html::govstack-wallet-requirement-crosswalk::1: No matching upstream requirement located -> https://github.com/GovStackWorkingGroup/bb-wallet/blob/180a420b565cb785eb07bff69355031f704dc878/modules/extensions/proximity-presentation/introduction.md#L13",
+      "requires_review": false
+    },
+    {
+      "after": "requirements.html#OCC-GOVSTACK-WALLET-R001",
+      "category": "page-link",
+      "change": "added",
+      "key": "building-blocks.html::govstack-wallet-requirement-crosswalk::1: OCC-GOVSTACK-WALLET-R001 -> requirements.html#OCC-GOVSTACK-WALLET-R001",
+      "requires_review": false
+    },
+    {
+      "after": "data/govstack-mappings.json",
+      "category": "page-link",
+      "change": "added",
+      "key": "building-blocks.html::govstack-wallet-requirement-crosswalk::1: Read the mapping register (JSON) -> data/govstack-mappings.json",
+      "requires_review": false
+    },
+    {
+      "after": "data/govstack-sources.json",
+      "category": "page-link",
+      "change": "added",
+      "key": "building-blocks.html::govstack-wallet-requirement-crosswalk::1: Source register (JSON) -> data/govstack-sources.json",
+      "requires_review": false
+    },
+    {
+      "after": "https://beta.specs.govstack.global/bb/wallet/",
+      "category": "page-link",
+      "change": "added",
+      "key": "building-blocks.html::govstack-wallet-requirement-crosswalk::1: Wallet -> https://beta.specs.govstack.global/bb/wallet/",
+      "requires_review": false
+    },
+    {
+      "after": "https://github.com/GovStackWorkingGroup/bb-wallet/blob/180a420b565cb785eb07bff69355031f704dc878/modules/extensions/verifiable-credentials/functionalities/privacy-preserving-presentation.md#L15",
+      "category": "page-link",
+      "change": "added",
+      "key": "building-blocks.html::govstack-wallet-requirement-crosswalk::1: Wallet requirement 16 -> https://github.com/GovStackWorkingGroup/bb-wallet/blob/180a420b565cb785eb07bff69355031f704dc878/modules/extensions/verifiable-credentials/functionalities/privacy-preserving-presentation.md#L15",
+      "requires_review": false
+    },
+    {
+      "after": "https://github.com/GovStackWorkingGroup/bb-wallet/blob/180a420b565cb785eb07bff69355031f704dc878/modules/extensions/verifiable-credentials/functionalities/vc-lifecycle.md#L23",
+      "category": "page-link",
+      "change": "added",
+      "key": "building-blocks.html::govstack-wallet-requirement-crosswalk::1: check-status-of-credential-referencing-status-list (provisional working label) -> https://github.com/GovStackWorkingGroup/bb-wallet/blob/180a420b565cb785eb07bff69355031f704dc878/modules/extensions/verifiable-credentials/functionalities/vc-lifecycle.md#L23",
+      "requires_review": false
+    },
+    {
+      "after": "https://github.com/GovStackWorkingGroup/bb-wallet/blob/180a420b565cb785eb07bff69355031f704dc878/modules/core/functionalities/presenting-a-credential.md#L68",
+      "category": "page-link",
+      "change": "added",
+      "key": "building-blocks.html::govstack-wallet-requirement-crosswalk::1: show-credential-and-claims-before-presentation (provisional working label) -> https://github.com/GovStackWorkingGroup/bb-wallet/blob/180a420b565cb785eb07bff69355031f704dc878/modules/core/functionalities/presenting-a-credential.md#L68",
+      "requires_review": false
+    },
+    {
+      "after": "https://github.com/GovStackWorkingGroup/bb-wallet/blob/180a420b565cb785eb07bff69355031f704dc878/modules/core/functionalities/identifying-expired-credentials.md#L22",
+      "category": "page-link",
+      "change": "added",
+      "key": "building-blocks.html::govstack-wallet-requirement-crosswalk::1: show-expired-credential (provisional working label) -> https://github.com/GovStackWorkingGroup/bb-wallet/blob/180a420b565cb785eb07bff69355031f704dc878/modules/core/functionalities/identifying-expired-credentials.md#L22",
+      "requires_review": false
+    },
+    {
+      "after": "https://github.com/GovStackWorkingGroup/bb-wallet/blob/180a420b565cb785eb07bff69355031f704dc878/modules/core/functionalities/identifying-revoked-credentials.md#L13",
+      "category": "page-link",
+      "change": "added",
+      "key": "building-blocks.html::govstack-wallet-requirement-crosswalk::1: show-revoked-or-suspended-credential (provisional working label) -> https://github.com/GovStackWorkingGroup/bb-wallet/blob/180a420b565cb785eb07bff69355031f704dc878/modules/core/functionalities/identifying-revoked-credentials.md#L13",
+      "requires_review": false
+    },
+    {
+      "after": "https://beta.specs.govstack.global/bb/wallet/",
+      "category": "page-link",
+      "change": "added",
+      "key": "building-blocks.html::govstack-wallet-requirement-crosswalk::2: Wallet -> https://beta.specs.govstack.global/bb/wallet/",
+      "requires_review": false
+    },
+    {
+      "after": "https://beta.specs.govstack.global/bb/wallet/",
+      "category": "page-link",
+      "change": "added",
+      "key": "building-blocks.html::govstack-wallet-requirement-crosswalk::3: Wallet -> https://beta.specs.govstack.global/bb/wallet/",
+      "requires_review": false
+    },
+    {
+      "after": "https://beta.specs.govstack.global/bb/wallet/",
+      "category": "page-link",
+      "change": "added",
+      "key": "building-blocks.html::govstack-wallet-requirement-crosswalk::4: Wallet -> https://beta.specs.govstack.global/bb/wallet/",
+      "requires_review": false
+    },
+    {
+      "after": "https://beta.specs.govstack.global/bb/wallet/",
+      "category": "page-link",
+      "change": "added",
+      "key": "building-blocks.html::govstack-wallet-requirement-crosswalk::5: Wallet -> https://beta.specs.govstack.global/bb/wallet/",
+      "requires_review": false
+    },
+    {
+      "after": "https://beta.specs.govstack.global/bb/wallet/",
+      "category": "page-link",
+      "change": "added",
+      "key": "building-blocks.html::govstack-wallet-requirement-crosswalk::6: Wallet -> https://beta.specs.govstack.global/bb/wallet/",
+      "requires_review": false
+    },
+    {
+      "after": "https://beta.specs.govstack.global/bb/wallet/",
+      "category": "page-link",
+      "change": "added",
+      "key": "building-blocks.html::govstack-wallet-requirement-crosswalk::7: Wallet -> https://beta.specs.govstack.global/bb/wallet/",
+      "requires_review": false
     }
   ],
   "generated_by": "tools/content_preservation.py",
   "kind": "content-preservation-comparison",
-  "observation_sha256": "392ce7b17cade4839b1b2f3086356363c678e981a711a2a16417019ed8bc1a44",
+  "observation_sha256": "aabc9ada0eb362e009bfef8f16c4239b96ca1091a9239d8157056835832d4456",
   "requires_review": [
     {
       "after": null,
@@ -710,7 +1592,7 @@
       "requires_review": true
     },
     {
-      "after_sha256": "f8f9e63ea29a45c6f9c390a46ba4cc3d7f4b4832c3d4790a23be107680e5a2d2",
+      "after_sha256": "b7f971453503fc14263b2a6f480877cd84d6cf5d0afd09706090ea510a271fca",
       "before_sha256": "564bc0dd6410613c81db64b10dca3fad2b9812c8685901fd268410273958df74",
       "category": "linked-resource",
       "change": "modified",
@@ -718,7 +1600,7 @@
       "requires_review": true
     },
     {
-      "after_sha256": "2b34d24ed8865630425ad5d7ad81918aed8141351b9c773991b404803fbe9e85",
+      "after_sha256": "2685dc3312c90804de484d7bd602d558294a86574d3fc5a4c96567561a75f6ac",
       "before_sha256": "56b7ebecc5e96a996b70ba8a23af91ead3e97a4482f052f7801459ce080afbef",
       "category": "linked-resource",
       "change": "modified",
@@ -734,7 +1616,7 @@
       "requires_review": true
     },
     {
-      "after_sha256": "b9dde81184d4e76a24766acdcd6617fb5b79fa6c994b71c06736362c539c48e9",
+      "after_sha256": "6cde2f7aca871c1454047eb571aa52437d944a28a36bde90911123af5cc3f4b4",
       "before_sha256": "2955797f3c41cd83078390dd5e790b72a9a55fe83bae8f85c6c3ba09120fcdc3",
       "category": "linked-resource",
       "change": "modified",
@@ -742,7 +1624,7 @@
       "requires_review": true
     },
     {
-      "after_sha256": "d6ab2a17e2af9ad4981e212f5da8f969ec26810b18cd313b858b28b6d3cfa42a",
+      "after_sha256": "560462cc289e5f92fc21dce3f6dd34094eb6a0af5ea600a6d61efe1dd0dbe22e",
       "before_sha256": "5d7554250d60f9e4613c6e54d1f166ce3a789cdd42338cf5ea724ea6c27ab7a4",
       "category": "linked-resource",
       "change": "modified",
@@ -774,7 +1656,7 @@
       "requires_review": true
     },
     {
-      "after_sha256": "a6d703f458298c7dc9ef438d57eb1ba71f0c27b6d78cdf3e3c827b60b161801d",
+      "after_sha256": "668acbb304cba1841a6a772eeeaf6ab5d38aa34fc11ec436539bc9bacb04ae24",
       "before_sha256": "65bd4c530cd4b138a90065f6b2d3587ba24d48a0cea27a3a776fa9b1441927e2",
       "category": "public-json-hash",
       "change": "modified",
@@ -838,7 +1720,7 @@
       "requires_review": true
     },
     {
-      "after_sha256": "f8f9e63ea29a45c6f9c390a46ba4cc3d7f4b4832c3d4790a23be107680e5a2d2",
+      "after_sha256": "b7f971453503fc14263b2a6f480877cd84d6cf5d0afd09706090ea510a271fca",
       "before_sha256": "564bc0dd6410613c81db64b10dca3fad2b9812c8685901fd268410273958df74",
       "category": "public-json-hash",
       "change": "modified",
@@ -878,7 +1760,7 @@
       "requires_review": true
     },
     {
-      "after_sha256": "2b34d24ed8865630425ad5d7ad81918aed8141351b9c773991b404803fbe9e85",
+      "after_sha256": "2685dc3312c90804de484d7bd602d558294a86574d3fc5a4c96567561a75f6ac",
       "before_sha256": "56b7ebecc5e96a996b70ba8a23af91ead3e97a4482f052f7801459ce080afbef",
       "category": "public-json-hash",
       "change": "modified",
@@ -958,49 +1840,49 @@
   ],
   "schema_version": "2.0",
   "summary": {
-    "added": 32,
+    "added": 130,
     "by_category": {
       "anchor": {
-        "added": 2
+        "added": 11
       },
       "api-file": {
-        "added": 1
+        "added": 2
       },
       "contract": {
         "modified": 1
       },
       "fragment-reference": {
-        "added": 3
+        "added": 13
       },
       "linked-json": {
-        "added": 1
+        "added": 2
       },
       "linked-resource": {
-        "added": 2,
+        "added": 4,
         "modified": 6
       },
       "page-link": {
-        "added": 4
+        "added": 21
       },
       "prose": {
-        "added": 16,
+        "added": 71,
         "modified": 3
       },
       "public-json-hash": {
-        "added": 1,
+        "added": 2,
         "modified": 18
       },
       "search-contract": {
         "modified": 1
       },
       "section": {
-        "added": 1
+        "added": 2
       },
       "structured-field": {
         "modified": 3
       },
       "table": {
-        "added": 1
+        "added": 2
       }
     },
     "modified": 32,
