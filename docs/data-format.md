@@ -13,7 +13,7 @@ The catalogue is a set of canonical JSON records plus generated views. It is des
 | `data/who-dpi-h-review.json` | Proposed Appendix C review register: local IDs, locators, paraphrases, relationships, reviewer status and explicit unreviewed scope. |
 | `data/who-dpi-h-sources.json` | Dated source register: publisher, URL, edition, retrieval and verification dates, PDF digest and limits. |
 | `data/govstack-sources.json` | Dated source register for observed GovStack revisions: declared version, ref, full commit, displayed revision, content snapshot, URN, release date, maturity, licence, review status, limitations and recorded disagreements. One entry per specification, channel and revision. |
-| `data/govstack-mappings.json` | Candidate crosswalk from proposed OCC requirements to pinned GovStack wording: check, journey stages, source key, concept locators, upstream id or provisional working label, level, status, conditions, relationship, rationale, reviewer state, verification method and evidence references. Not a second requirement register. |
+| `data/govstack-mappings.json` | Candidate crosswalk from proposed OCC requirements to pinned GovStack wording: check, journey stages, source key, concept locators, upstream id or provisional working label, level, status, conditions, relationship, rationale, reviewer state, verification method and evidence references. Includes Document Management provisional labels DOC-1 to DOC-9. Not a second requirement register. |
 | `data/who-dpi-h-adjudication.json` | First-batch proposed coverage decisions for unmapped Appendix C requirement rows: proposed outcome, proposed new requirement ID, rationale, proposed test and reviewer state. |
 | `data/assessments.json` | Versioned assessment records: seven local automated API-test results (EHRbase pass, CaboLabs partial, HAPI FHIR pass, FerroEHR pass, OpenCR partial, Snowstorm pass, X-Road partial) and no not-tested proposals. Results are scoped and not independent verification. |
 | `data/assessment-triage.json` | Planning route for every software record: requirement test, component test, document review or OCC requirements first. Not an assessment result. |
@@ -129,6 +129,12 @@ and evidence references that do not exist. `supersedes` / `superseded_by` must b
 published page with an absent upstream id may still be represented; an `unresolved` row needs its
 rationale. The generated crosswalk is on `building-blocks.html` and the full register is in the
 `govstack_mappings` field of `data/catalogue.json`.
+
+The top-level `provisional_working_labels` records Document Management labels `DOC-1` to `DOC-9`
+from YAML comments: they have blank `id` fields at the pinned source and are not issued ids. Each
+keeps its level, DRAFT status, source key, file and line; only DOC-4 to DOC-7 currently have live
+mapping rows. The Wallet and Document Management vocabularies, extension dependencies and module
+membership are checked from the pinned previews, not from a generic guess.
 
 ## WHO DPI-H coverage decisions
 

@@ -1,0 +1,1043 @@
+{
+  "schema_version": "1.0",
+  "report_id": "synthetic-govstack-document-management-2026-12-22",
+  "status": "executed-synthetic-simulation",
+  "generated_at": "2026-12-22",
+  "synthetic_only": true,
+  "clinical_validation_claimed": false,
+  "wallet_validation_claimed": false,
+  "document_management_validation_claimed": false,
+  "accessibility_validation_claimed": false,
+  "trust_network_validation_claimed": false,
+  "production_readiness": "not_assessed",
+  "fixture_file_sha256": "b1cecb2dc7bb31c49d780425474b99aa07bb96036061fce366c6c4e288339fa5",
+  "policy_version": "1.0.0",
+  "shared_identifiers": {
+    "subject_id": "synthetic-child-001",
+    "credential_id": "synthetic-immunization-credential-001",
+    "certificate_id": "synthetic-immunization-certificate-001",
+    "issued_document_version_id": "synthetic-certificate-version-001",
+    "clinical_record_id": "synthetic-immunization-record-001",
+    "grant_id": "synthetic-document-grant-001",
+    "issuer_id": "synthetic-immunization-issuer-001",
+    "verifier_id": "synthetic-school-verifier-001",
+    "guardian_id": "synthetic-guardian-001",
+    "previous_provider_id": "synthetic-previous-clinic-001",
+    "university_verifier_id": "synthetic-university-verifier-999",
+    "assisted_service_id": "synthetic-assisted-service-001"
+  },
+  "summary": {
+    "actions": 18,
+    "passed": 18,
+    "by_decision": {
+      "correction-recorded": 1,
+      "deny": 10,
+      "grant-revoked": 1,
+      "release": 2,
+      "retained-copy-allowed": 2,
+      "status-only": 2
+    },
+    "release_history_entries": 3,
+    "denied_actions_not_in_release_history": true,
+    "consistency_errors": [],
+    "consistent": true
+  },
+  "cases": [
+    {
+      "action_id": "DOC-ACTION-001",
+      "label": "Authorised school status check",
+      "action": "status-check",
+      "at": "2026-10-15T12:00:00Z",
+      "journey_refs": [
+        {
+          "journey_id": "cross-border-childhood-immunization",
+          "stage": 3
+        }
+      ],
+      "mapping_refs": [
+        "GVM-DOC-001",
+        "GVM-DOC-003"
+      ],
+      "gap_refs": [
+        "G31"
+      ],
+      "expected_result": "Authorised status check returns no document content",
+      "expected": {
+        "decision": "status-only",
+        "content_returned": false,
+        "status_returned": "valid",
+        "fields_returned": [
+          "issuance_status"
+        ],
+        "reasons_include": [
+          "authorised-status-check"
+        ]
+      },
+      "observation": {
+        "action_id": "DOC-ACTION-001",
+        "action": "status-check",
+        "at": "2026-10-15T12:00:00Z",
+        "decision": "status-only",
+        "reasons": [
+          "authorised-status-check"
+        ],
+        "content_returned": false,
+        "fields_returned": [
+          "issuance_status"
+        ],
+        "status_returned": "valid",
+        "released_version_id": null,
+        "released_content_sha256": null,
+        "released_at_utc": null,
+        "release_id": null,
+        "new_version_id": null,
+        "superseded_version_id": null,
+        "grant_status": null,
+        "new_release": null
+      },
+      "matches_expected": true,
+      "differences": [],
+      "evidence_ref": "demo/govstack-document-management/fixtures.json#DOC-ACTION-001"
+    },
+    {
+      "action_id": "DOC-ACTION-002",
+      "label": "Authorised school fetches version 1 with its grant",
+      "action": "release",
+      "at": "2026-10-15T12:01:00Z",
+      "journey_refs": [
+        {
+          "journey_id": "cross-border-childhood-immunization",
+          "stage": 3
+        }
+      ],
+      "mapping_refs": [
+        "GVM-DOC-002",
+        "GVM-DOC-003"
+      ],
+      "gap_refs": [
+        "G24",
+        "G31"
+      ],
+      "expected_result": "Permit the right requester to fetch exactly the granted version",
+      "expected": {
+        "decision": "release",
+        "content_returned": true,
+        "released_version_id": "synthetic-certificate-version-001",
+        "released_content_sha256": "c92081b0fc8bd4f2553a7c1af6ae804e8770065011f15895cfbf4f3e5c0e4ba0",
+        "reasons_include": [
+          "grant-valid"
+        ]
+      },
+      "observation": {
+        "action_id": "DOC-ACTION-002",
+        "action": "release",
+        "at": "2026-10-15T12:01:00Z",
+        "decision": "release",
+        "reasons": [
+          "grant-valid"
+        ],
+        "content_returned": true,
+        "fields_returned": [],
+        "status_returned": null,
+        "released_version_id": "synthetic-certificate-version-001",
+        "released_content_sha256": "c92081b0fc8bd4f2553a7c1af6ae804e8770065011f15895cfbf4f3e5c0e4ba0",
+        "released_at_utc": "2026-10-15T12:01:00Z",
+        "release_id": "REL-0002",
+        "new_version_id": null,
+        "superseded_version_id": null,
+        "grant_status": null,
+        "new_release": null
+      },
+      "matches_expected": true,
+      "differences": [],
+      "evidence_ref": "demo/govstack-document-management/fixtures.json#DOC-ACTION-002"
+    },
+    {
+      "action_id": "DOC-ACTION-003",
+      "label": "Successful claim check has no grant: document read is denied",
+      "action": "release",
+      "at": "2026-10-15T12:02:00Z",
+      "journey_refs": [
+        {
+          "journey_id": "cross-border-childhood-immunization",
+          "stage": 3
+        }
+      ],
+      "mapping_refs": [
+        "GVM-WALLET-006",
+        "GVM-DOC-002"
+      ],
+      "gap_refs": [
+        "G31"
+      ],
+      "expected_result": "A successful claim check never authorizes a document read by itself",
+      "expected": {
+        "decision": "deny",
+        "content_returned": false,
+        "reasons_include": [
+          "no-matching-grant"
+        ]
+      },
+      "observation": {
+        "action_id": "DOC-ACTION-003",
+        "action": "release",
+        "at": "2026-10-15T12:02:00Z",
+        "decision": "deny",
+        "reasons": [
+          "no-matching-grant"
+        ],
+        "content_returned": false,
+        "fields_returned": [],
+        "status_returned": null,
+        "released_version_id": null,
+        "released_content_sha256": null,
+        "released_at_utc": null,
+        "release_id": null,
+        "new_version_id": null,
+        "superseded_version_id": null,
+        "grant_status": null,
+        "new_release": null
+      },
+      "matches_expected": true,
+      "differences": [],
+      "evidence_ref": "demo/govstack-document-management/fixtures.json#DOC-ACTION-003"
+    },
+    {
+      "action_id": "DOC-ACTION-004",
+      "label": "Wrong subject",
+      "action": "release",
+      "at": "2026-10-15T12:03:00Z",
+      "journey_refs": [
+        {
+          "journey_id": "cross-border-childhood-immunization",
+          "stage": 3
+        }
+      ],
+      "mapping_refs": [
+        "GVM-DOC-002"
+      ],
+      "gap_refs": [
+        "G31"
+      ],
+      "expected_result": "Deny a different subject",
+      "expected": {
+        "decision": "deny",
+        "content_returned": false,
+        "reasons_include": [
+          "subject-mismatch"
+        ]
+      },
+      "observation": {
+        "action_id": "DOC-ACTION-004",
+        "action": "release",
+        "at": "2026-10-15T12:03:00Z",
+        "decision": "deny",
+        "reasons": [
+          "subject-mismatch"
+        ],
+        "content_returned": false,
+        "fields_returned": [],
+        "status_returned": null,
+        "released_version_id": null,
+        "released_content_sha256": null,
+        "released_at_utc": null,
+        "release_id": null,
+        "new_version_id": null,
+        "superseded_version_id": null,
+        "grant_status": null,
+        "new_release": null
+      },
+      "matches_expected": true,
+      "differences": [],
+      "evidence_ref": "demo/govstack-document-management/fixtures.json#DOC-ACTION-004"
+    },
+    {
+      "action_id": "DOC-ACTION-005",
+      "label": "Wrong requester",
+      "action": "release",
+      "at": "2026-10-15T12:04:00Z",
+      "journey_refs": [
+        {
+          "journey_id": "cross-border-childhood-immunization",
+          "stage": 3
+        }
+      ],
+      "mapping_refs": [
+        "GVM-DOC-002"
+      ],
+      "gap_refs": [
+        "G24",
+        "G31"
+      ],
+      "expected_result": "Deny a different requester",
+      "expected": {
+        "decision": "deny",
+        "content_returned": false,
+        "reasons_include": [
+          "requester-mismatch"
+        ]
+      },
+      "observation": {
+        "action_id": "DOC-ACTION-005",
+        "action": "release",
+        "at": "2026-10-15T12:04:00Z",
+        "decision": "deny",
+        "reasons": [
+          "requester-mismatch"
+        ],
+        "content_returned": false,
+        "fields_returned": [],
+        "status_returned": null,
+        "released_version_id": null,
+        "released_content_sha256": null,
+        "released_at_utc": null,
+        "release_id": null,
+        "new_version_id": null,
+        "superseded_version_id": null,
+        "grant_status": null,
+        "new_release": null
+      },
+      "matches_expected": true,
+      "differences": [],
+      "evidence_ref": "demo/govstack-document-management/fixtures.json#DOC-ACTION-005"
+    },
+    {
+      "action_id": "DOC-ACTION-006",
+      "label": "Different document",
+      "action": "release",
+      "at": "2026-10-15T12:05:00Z",
+      "journey_refs": [
+        {
+          "journey_id": "cross-border-childhood-immunization",
+          "stage": 3
+        }
+      ],
+      "mapping_refs": [
+        "GVM-DOC-002"
+      ],
+      "gap_refs": [
+        "G24"
+      ],
+      "expected_result": "Deny a different document version",
+      "expected": {
+        "decision": "deny",
+        "content_returned": false,
+        "reasons_include": [
+          "document-version-mismatch"
+        ]
+      },
+      "observation": {
+        "action_id": "DOC-ACTION-006",
+        "action": "release",
+        "at": "2026-10-15T12:05:00Z",
+        "decision": "deny",
+        "reasons": [
+          "document-version-mismatch"
+        ],
+        "content_returned": false,
+        "fields_returned": [],
+        "status_returned": null,
+        "released_version_id": null,
+        "released_content_sha256": null,
+        "released_at_utc": null,
+        "release_id": null,
+        "new_version_id": null,
+        "superseded_version_id": null,
+        "grant_status": null,
+        "new_release": null
+      },
+      "matches_expected": true,
+      "differences": [],
+      "evidence_ref": "demo/govstack-document-management/fixtures.json#DOC-ACTION-006"
+    },
+    {
+      "action_id": "DOC-ACTION-007",
+      "label": "Expired grant",
+      "action": "release",
+      "at": "2026-10-15T12:06:00Z",
+      "journey_refs": [
+        {
+          "journey_id": "cross-border-childhood-immunization",
+          "stage": 3
+        }
+      ],
+      "mapping_refs": [
+        "GVM-DOC-002"
+      ],
+      "gap_refs": [
+        "G24"
+      ],
+      "expected_result": "Deny an expired grant",
+      "expected": {
+        "decision": "deny",
+        "content_returned": false,
+        "reasons_include": [
+          "grant-expired"
+        ]
+      },
+      "observation": {
+        "action_id": "DOC-ACTION-007",
+        "action": "release",
+        "at": "2026-10-15T12:06:00Z",
+        "decision": "deny",
+        "reasons": [
+          "grant-expired"
+        ],
+        "content_returned": false,
+        "fields_returned": [],
+        "status_returned": null,
+        "released_version_id": null,
+        "released_content_sha256": null,
+        "released_at_utc": null,
+        "release_id": null,
+        "new_version_id": null,
+        "superseded_version_id": null,
+        "grant_status": null,
+        "new_release": null
+      },
+      "matches_expected": true,
+      "differences": [],
+      "evidence_ref": "demo/govstack-document-management/fixtures.json#DOC-ACTION-007"
+    },
+    {
+      "action_id": "DOC-ACTION-008",
+      "label": "Withdrawn grant",
+      "action": "release",
+      "at": "2026-10-15T12:07:00Z",
+      "journey_refs": [
+        {
+          "journey_id": "cross-border-childhood-immunization",
+          "stage": 3
+        }
+      ],
+      "mapping_refs": [
+        "GVM-DOC-002"
+      ],
+      "gap_refs": [
+        "G24"
+      ],
+      "expected_result": "Deny a withdrawn grant",
+      "expected": {
+        "decision": "deny",
+        "content_returned": false,
+        "reasons_include": [
+          "grant-withdrawn"
+        ]
+      },
+      "observation": {
+        "action_id": "DOC-ACTION-008",
+        "action": "release",
+        "at": "2026-10-15T12:07:00Z",
+        "decision": "deny",
+        "reasons": [
+          "grant-withdrawn"
+        ],
+        "content_returned": false,
+        "fields_returned": [],
+        "status_returned": null,
+        "released_version_id": null,
+        "released_content_sha256": null,
+        "released_at_utc": null,
+        "release_id": null,
+        "new_version_id": null,
+        "superseded_version_id": null,
+        "grant_status": null,
+        "new_release": null
+      },
+      "matches_expected": true,
+      "differences": [],
+      "evidence_ref": "demo/govstack-document-management/fixtures.json#DOC-ACTION-008"
+    },
+    {
+      "action_id": "DOC-ACTION-009",
+      "label": "Attempt to read the underlying clinical record",
+      "action": "read-clinical-record",
+      "at": "2026-10-15T12:08:00Z",
+      "journey_refs": [
+        {
+          "journey_id": "cross-border-childhood-immunization",
+          "stage": 3
+        }
+      ],
+      "mapping_refs": [
+        "GVM-WALLET-006"
+      ],
+      "gap_refs": [
+        "G31"
+      ],
+      "expected_result": "Document service denies a clinical record read",
+      "expected": {
+        "decision": "deny",
+        "content_returned": false,
+        "reasons_include": [
+          "clinical-record-separate-authorization"
+        ]
+      },
+      "observation": {
+        "action_id": "DOC-ACTION-009",
+        "action": "read-clinical-record",
+        "at": "2026-10-15T12:08:00Z",
+        "decision": "deny",
+        "reasons": [
+          "clinical-record-separate-authorization"
+        ],
+        "content_returned": false,
+        "fields_returned": [],
+        "status_returned": null,
+        "released_version_id": null,
+        "released_content_sha256": null,
+        "released_at_utc": null,
+        "release_id": null,
+        "new_version_id": null,
+        "superseded_version_id": null,
+        "grant_status": null,
+        "new_release": null
+      },
+      "matches_expected": true,
+      "differences": [],
+      "evidence_ref": "demo/govstack-document-management/fixtures.json#DOC-ACTION-009"
+    },
+    {
+      "action_id": "DOC-ACTION-010",
+      "label": "Assisted non-QR status check",
+      "action": "status-check",
+      "at": "2026-10-15T12:09:00Z",
+      "journey_refs": [
+        {
+          "journey_id": "cross-border-childhood-immunization",
+          "stage": 3
+        }
+      ],
+      "mapping_refs": [
+        "GVM-DOC-001"
+      ],
+      "gap_refs": [
+        "G28",
+        "G31"
+      ],
+      "expected_result": "Equivalent assisted non-QR status check returns no content",
+      "expected": {
+        "decision": "status-only",
+        "content_returned": false,
+        "status_returned": "valid",
+        "fields_returned": [
+          "issuance_status"
+        ],
+        "reasons_include": [
+          "authorised-status-check"
+        ]
+      },
+      "observation": {
+        "action_id": "DOC-ACTION-010",
+        "action": "status-check",
+        "at": "2026-10-15T12:09:00Z",
+        "decision": "status-only",
+        "reasons": [
+          "authorised-status-check"
+        ],
+        "content_returned": false,
+        "fields_returned": [
+          "issuance_status"
+        ],
+        "status_returned": "valid",
+        "released_version_id": null,
+        "released_content_sha256": null,
+        "released_at_utc": null,
+        "release_id": null,
+        "new_version_id": null,
+        "superseded_version_id": null,
+        "grant_status": null,
+        "new_release": null
+      },
+      "matches_expected": true,
+      "differences": [],
+      "evidence_ref": "demo/govstack-document-management/fixtures.json#DOC-ACTION-010"
+    },
+    {
+      "action_id": "DOC-ACTION-011",
+      "label": "Correct the certificate and supersede version 1",
+      "action": "correct-document",
+      "at": "2026-10-15T12:10:00Z",
+      "journey_refs": [
+        {
+          "journey_id": "cross-border-childhood-immunization",
+          "stage": 3
+        }
+      ],
+      "mapping_refs": [
+        "GVM-DOC-004"
+      ],
+      "gap_refs": [
+        "G21"
+      ],
+      "expected_result": "Correction creates version 2 and keeps version 1 history as superseded",
+      "expected": {
+        "decision": "correction-recorded",
+        "new_version_id": "synthetic-certificate-version-002",
+        "superseded_version_id": "synthetic-certificate-version-001",
+        "reasons_include": [
+          "correction-recorded"
+        ]
+      },
+      "observation": {
+        "action_id": "DOC-ACTION-011",
+        "action": "correct-document",
+        "at": "2026-10-15T12:10:00Z",
+        "decision": "correction-recorded",
+        "reasons": [
+          "correction-recorded"
+        ],
+        "content_returned": false,
+        "fields_returned": [],
+        "status_returned": null,
+        "released_version_id": null,
+        "released_content_sha256": null,
+        "released_at_utc": null,
+        "release_id": null,
+        "new_version_id": "synthetic-certificate-version-002",
+        "superseded_version_id": "synthetic-certificate-version-001",
+        "grant_status": null,
+        "new_release": null
+      },
+      "matches_expected": true,
+      "differences": [],
+      "evidence_ref": "demo/govstack-document-management/fixtures.json#DOC-ACTION-011"
+    },
+    {
+      "action_id": "DOC-ACTION-012",
+      "label": "Old superseded version cannot be silently reused as current",
+      "action": "release",
+      "at": "2026-10-15T12:11:00Z",
+      "journey_refs": [
+        {
+          "journey_id": "cross-border-childhood-immunization",
+          "stage": 3
+        }
+      ],
+      "mapping_refs": [
+        "GVM-DOC-004"
+      ],
+      "gap_refs": [
+        "G21",
+        "G25"
+      ],
+      "expected_result": "Deny the superseded version as current",
+      "expected": {
+        "decision": "deny",
+        "content_returned": false,
+        "reasons_include": [
+          "superseded-version-not-current"
+        ]
+      },
+      "observation": {
+        "action_id": "DOC-ACTION-012",
+        "action": "release",
+        "at": "2026-10-15T12:11:00Z",
+        "decision": "deny",
+        "reasons": [
+          "superseded-version-not-current"
+        ],
+        "content_returned": false,
+        "fields_returned": [],
+        "status_returned": null,
+        "released_version_id": null,
+        "released_content_sha256": null,
+        "released_at_utc": null,
+        "release_id": null,
+        "new_version_id": null,
+        "superseded_version_id": null,
+        "grant_status": null,
+        "new_release": null
+      },
+      "matches_expected": true,
+      "differences": [],
+      "evidence_ref": "demo/govstack-document-management/fixtures.json#DOC-ACTION-012"
+    },
+    {
+      "action_id": "DOC-ACTION-013",
+      "label": "Authorised school fetches the corrected version 2",
+      "action": "release",
+      "at": "2026-10-15T12:12:00Z",
+      "journey_refs": [
+        {
+          "journey_id": "cross-border-childhood-immunization",
+          "stage": 3
+        }
+      ],
+      "mapping_refs": [
+        "GVM-DOC-002",
+        "GVM-DOC-004"
+      ],
+      "gap_refs": [
+        "G21",
+        "G24"
+      ],
+      "expected_result": "Permit the granted current version only",
+      "expected": {
+        "decision": "release",
+        "content_returned": true,
+        "released_version_id": "synthetic-certificate-version-002",
+        "released_content_sha256": "8670d0a65070f95610c795833e49b9f86fd180512925b13db5d981e4473427b1",
+        "reasons_include": [
+          "grant-valid"
+        ]
+      },
+      "observation": {
+        "action_id": "DOC-ACTION-013",
+        "action": "release",
+        "at": "2026-10-15T12:12:00Z",
+        "decision": "release",
+        "reasons": [
+          "grant-valid"
+        ],
+        "content_returned": true,
+        "fields_returned": [],
+        "status_returned": null,
+        "released_version_id": "synthetic-certificate-version-002",
+        "released_content_sha256": "8670d0a65070f95610c795833e49b9f86fd180512925b13db5d981e4473427b1",
+        "released_at_utc": "2026-10-15T12:12:00Z",
+        "release_id": "REL-0003",
+        "new_version_id": null,
+        "superseded_version_id": null,
+        "grant_status": null,
+        "new_release": null
+      },
+      "matches_expected": true,
+      "differences": [],
+      "evidence_ref": "demo/govstack-document-management/fixtures.json#DOC-ACTION-013"
+    },
+    {
+      "action_id": "DOC-ACTION-014",
+      "label": "Previous provider retains the historical artefact",
+      "action": "retain-copy",
+      "at": "2026-10-15T12:13:00Z",
+      "journey_refs": [
+        {
+          "journey_id": "cross-border-childhood-immunization",
+          "stage": 3
+        }
+      ],
+      "mapping_refs": [
+        "GVM-DOC-004"
+      ],
+      "gap_refs": [
+        "G25"
+      ],
+      "expected_result": "A previously released historical copy may remain; it is not a new release",
+      "expected": {
+        "decision": "retained-copy-allowed",
+        "new_release": false,
+        "reasons_include": [
+          "previously-released-copy"
+        ]
+      },
+      "observation": {
+        "action_id": "DOC-ACTION-014",
+        "action": "retain-copy",
+        "at": "2026-10-15T12:13:00Z",
+        "decision": "retained-copy-allowed",
+        "reasons": [
+          "previously-released-copy"
+        ],
+        "content_returned": false,
+        "fields_returned": [],
+        "status_returned": null,
+        "released_version_id": null,
+        "released_content_sha256": null,
+        "released_at_utc": null,
+        "release_id": null,
+        "new_version_id": null,
+        "superseded_version_id": null,
+        "grant_status": null,
+        "new_release": false
+      },
+      "matches_expected": true,
+      "differences": [],
+      "evidence_ref": "demo/govstack-document-management/fixtures.json#DOC-ACTION-014"
+    },
+    {
+      "action_id": "DOC-ACTION-015",
+      "label": "Previous provider cannot fetch future version 2",
+      "action": "release",
+      "at": "2026-10-15T12:14:00Z",
+      "journey_refs": [
+        {
+          "journey_id": "cross-border-childhood-immunization",
+          "stage": 3
+        }
+      ],
+      "mapping_refs": [
+        "GVM-DOC-002"
+      ],
+      "gap_refs": [
+        "G25"
+      ],
+      "expected_result": "Deny the previous provider a new document read",
+      "expected": {
+        "decision": "deny",
+        "content_returned": false,
+        "reasons_include": [
+          "no-matching-grant"
+        ]
+      },
+      "observation": {
+        "action_id": "DOC-ACTION-015",
+        "action": "release",
+        "at": "2026-10-15T12:14:00Z",
+        "decision": "deny",
+        "reasons": [
+          "no-matching-grant"
+        ],
+        "content_returned": false,
+        "fields_returned": [],
+        "status_returned": null,
+        "released_version_id": null,
+        "released_content_sha256": null,
+        "released_at_utc": null,
+        "release_id": null,
+        "new_version_id": null,
+        "superseded_version_id": null,
+        "grant_status": null,
+        "new_release": null
+      },
+      "matches_expected": true,
+      "differences": [],
+      "evidence_ref": "demo/govstack-document-management/fixtures.json#DOC-ACTION-015"
+    },
+    {
+      "action_id": "DOC-ACTION-016",
+      "label": "Revoke grant 2 for future access",
+      "action": "revoke-grant",
+      "at": "2026-10-15T12:15:00Z",
+      "journey_refs": [
+        {
+          "journey_id": "cross-border-childhood-immunization",
+          "stage": 3
+        }
+      ],
+      "mapping_refs": [
+        "GVM-DOC-002"
+      ],
+      "gap_refs": [
+        "G24"
+      ],
+      "expected_result": "Record the grant revocation",
+      "expected": {
+        "decision": "grant-revoked",
+        "grant_status": "revoked",
+        "reasons_include": [
+          "grant-revoked-recorded"
+        ]
+      },
+      "observation": {
+        "action_id": "DOC-ACTION-016",
+        "action": "revoke-grant",
+        "at": "2026-10-15T12:15:00Z",
+        "decision": "grant-revoked",
+        "reasons": [
+          "grant-revoked-recorded"
+        ],
+        "content_returned": false,
+        "fields_returned": [],
+        "status_returned": null,
+        "released_version_id": null,
+        "released_content_sha256": null,
+        "released_at_utc": null,
+        "release_id": null,
+        "new_version_id": null,
+        "superseded_version_id": null,
+        "grant_status": "revoked",
+        "new_release": null
+      },
+      "matches_expected": true,
+      "differences": [],
+      "evidence_ref": "demo/govstack-document-management/fixtures.json#DOC-ACTION-016"
+    },
+    {
+      "action_id": "DOC-ACTION-017",
+      "label": "Revoked grant cannot fetch after revocation",
+      "action": "release",
+      "at": "2026-10-15T12:16:00Z",
+      "journey_refs": [
+        {
+          "journey_id": "cross-border-childhood-immunization",
+          "stage": 3
+        }
+      ],
+      "mapping_refs": [
+        "GVM-DOC-002"
+      ],
+      "gap_refs": [
+        "G24"
+      ],
+      "expected_result": "Deny a request after revocation",
+      "expected": {
+        "decision": "deny",
+        "content_returned": false,
+        "reasons_include": [
+          "grant-revoked"
+        ]
+      },
+      "observation": {
+        "action_id": "DOC-ACTION-017",
+        "action": "release",
+        "at": "2026-10-15T12:16:00Z",
+        "decision": "deny",
+        "reasons": [
+          "grant-revoked"
+        ],
+        "content_returned": false,
+        "fields_returned": [],
+        "status_returned": null,
+        "released_version_id": null,
+        "released_content_sha256": null,
+        "released_at_utc": null,
+        "release_id": null,
+        "new_version_id": null,
+        "superseded_version_id": null,
+        "grant_status": null,
+        "new_release": null
+      },
+      "matches_expected": true,
+      "differences": [],
+      "evidence_ref": "demo/govstack-document-management/fixtures.json#DOC-ACTION-017"
+    },
+    {
+      "action_id": "DOC-ACTION-018",
+      "label": "Retained copy still exists after future-access revocation",
+      "action": "retain-copy",
+      "at": "2026-10-15T12:17:00Z",
+      "journey_refs": [
+        {
+          "journey_id": "cross-border-childhood-immunization",
+          "stage": 3
+        }
+      ],
+      "mapping_refs": [
+        "GVM-DOC-004"
+      ],
+      "gap_refs": [
+        "G25"
+      ],
+      "expected_result": "Revoking future access does not recall the previously downloaded copy",
+      "expected": {
+        "decision": "retained-copy-allowed",
+        "new_release": false,
+        "reasons_include": [
+          "previously-released-copy"
+        ]
+      },
+      "observation": {
+        "action_id": "DOC-ACTION-018",
+        "action": "retain-copy",
+        "at": "2026-10-15T12:17:00Z",
+        "decision": "retained-copy-allowed",
+        "reasons": [
+          "previously-released-copy"
+        ],
+        "content_returned": false,
+        "fields_returned": [],
+        "status_returned": null,
+        "released_version_id": null,
+        "released_content_sha256": null,
+        "released_at_utc": null,
+        "release_id": null,
+        "new_version_id": null,
+        "superseded_version_id": null,
+        "grant_status": null,
+        "new_release": false
+      },
+      "matches_expected": true,
+      "differences": [],
+      "evidence_ref": "demo/govstack-document-management/fixtures.json#DOC-ACTION-018"
+    }
+  ],
+  "release_history": [
+    {
+      "release_id": "REL-0001",
+      "action_id": "initial-history",
+      "requester_id": "synthetic-previous-clinic-001",
+      "grant_ref": "synthetic-document-grant-previous-001",
+      "released_at_utc": "2026-08-15T09:00:00Z",
+      "document_version_id": "synthetic-certificate-version-001"
+    },
+    {
+      "release_id": "REL-0002",
+      "action_id": "DOC-ACTION-002",
+      "requester_id": "synthetic-school-verifier-001",
+      "grant_ref": "synthetic-document-grant-001",
+      "released_at_utc": "2026-10-15T12:01:00Z",
+      "document_version_id": "synthetic-certificate-version-001"
+    },
+    {
+      "release_id": "REL-0003",
+      "action_id": "DOC-ACTION-013",
+      "requester_id": "synthetic-school-verifier-001",
+      "grant_ref": "synthetic-document-grant-002",
+      "released_at_utc": "2026-10-15T12:12:00Z",
+      "document_version_id": "synthetic-certificate-version-002"
+    }
+  ],
+  "document_history": [
+    {
+      "series_id": "synthetic-immunization-certificate-001",
+      "versions": [
+        {
+          "version_id": "synthetic-certificate-version-001",
+          "version": 1,
+          "status": "superseded",
+          "issued_at": "2026-04-01T00:00:00Z",
+          "superseded_by": "synthetic-certificate-version-002",
+          "supersedes": null,
+          "content_sha256": "c92081b0fc8bd4f2553a7c1af6ae804e8770065011f15895cfbf4f3e5c0e4ba0"
+        },
+        {
+          "version_id": "synthetic-certificate-version-002",
+          "version": 2,
+          "status": "valid",
+          "issued_at": "2026-10-15T12:10:00Z",
+          "superseded_by": null,
+          "supersedes": "synthetic-certificate-version-001",
+          "content_sha256": "8670d0a65070f95610c795833e49b9f86fd180512925b13db5d981e4473427b1"
+        }
+      ]
+    },
+    {
+      "series_id": "synthetic-insurance-certificate-001",
+      "versions": [
+        {
+          "version_id": "synthetic-insurance-certificate-001",
+          "version": 1,
+          "status": "valid",
+          "issued_at": "2026-04-01T00:00:00Z",
+          "superseded_by": null,
+          "supersedes": null,
+          "content_sha256": "6b40cddd31aab6925234ca6351aaf138c707de861d3e0cbd0962ce440092561e"
+        }
+      ]
+    }
+  ],
+  "retained_copies": [
+    {
+      "holder_id": "synthetic-previous-clinic-001",
+      "document_version_id": "synthetic-certificate-version-001",
+      "source_release_id": "REL-0001",
+      "recalled": false
+    }
+  ],
+  "limitations": [
+    "Synthetic fixture and local state model only. No wallet, credential, issuer, trust network, document management service, API, phone, QR code, accessible interface or clinical record system was exercised.",
+    "The fixed synthetic time sequence and grant times are test data, not a retention period, legal rule or clinical policy.",
+    "The model checks requester, subject, exact document version and grant state. It does not establish identity proofing, cryptographic signatures, checksum implementation, real revocation propagation or legal authority.",
+    "The release history is a metadata table. It is not an accessibility test or a subject-facing interface.",
+    "Revoking a grant stops future service releases; it does not and cannot recall a copy already downloaded.",
+    "No full clinical history or document content is logged. Only identifiers, decisions, hashes and metadata are recorded."
+  ],
+  "not_demonstrated": [
+    "A wallet, trust network, credential cryptography, status-list or issuer signature implementation",
+    "A real document management service, production API, retention period or legal rule",
+    "Clinical validation or clinical safety",
+    "Accessibility, assistive-technology, language or user testing",
+    "Independent reproduction or product conformance"
+  ]
+}

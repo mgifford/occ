@@ -4,7 +4,7 @@
   "title": "OCC candidate crosswalk to GovStack requirements",
   "description": "One candidate mapping row per OCC requirement check and upstream requirement or explicit gap. Upstream level, OCC obligation and test outcome are separate fields.",
   "type": "object",
-  "required": ["schema_version", "status", "checked_at", "source_register", "note", "relationship_definitions", "limitations", "items"],
+  "required": ["schema_version", "status", "checked_at", "source_register", "note", "relationship_definitions", "limitations", "provisional_working_labels", "items"],
   "properties": {
     "schema_version": {"type": "string"},
     "status": {"enum": ["draft", "reviewed", "superseded"]},
@@ -26,6 +26,25 @@
       "type": "array",
       "minItems": 1,
       "items": {"type": "string", "minLength": 1}
+    },
+    "provisional_working_labels": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": ["label", "title", "source_key", "upstream_level", "upstream_status", "locator", "mapping_ids", "note"],
+        "properties": {
+          "label": {"type": "string", "pattern": "^DOC-[1-9]$"},
+          "title": {"type": "string", "minLength": 1},
+          "source_key": {"type": "string", "minLength": 1},
+          "upstream_level": {"enum": ["REQUIRED", "RECOMMENDED", "OPTION"]},
+          "upstream_status": {"enum": ["DRAFT", "PUBLISHED", "DEPRECATED"]},
+          "locator": {"$ref": "#/$defs/locator"},
+          "mapping_ids": {"type": "array", "items": {"type": "string"}},
+          "note": {"type": "string", "minLength": 1}
+        },
+        "additionalProperties": false
+      }
     },
     "items": {
       "type": "array",
@@ -106,7 +125,7 @@
           "items": {"type": "string", "minLength": 1}
         },
         "upstream_requirement_id": {"type": ["string", "null"], "minLength": 1},
-        "upstream_working_label": {"type": ["string", "null"], "pattern": "^[a-z0-9][a-z0-9-]*$"},
+        "upstream_working_label": {"type": ["string", "null"], "minLength": 1},
         "provisional": {"type": "boolean"},
         "upstream_locator": {
           "oneOf": [

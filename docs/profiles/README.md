@@ -1,6 +1,7 @@
 # Healthcare profiles
 
-Five GovStack building blocks and the terminology layer need healthcare-specific constraints before clinical use. These notes
+Five GovStack building blocks, the Wallet profile and the Document Management research candidate
+need healthcare-specific constraints before clinical use. These notes
 record what the upstream specification covers, what OCC adds, and what should be contributed upstream.
 
 | Profile | Upstream block | OCC requirements |
@@ -12,6 +13,8 @@ record what the upstream specification covers, what OCC adds, and what should be
 | [Terminology](terminology.md) | `terminology` (SNOMED CT, LOINC, UCUM, ICD) | `OCC-TERMINOLOGY-R001`, `OCC-TERMINOLOGY-R002`, `OCC-TERMINOLOGY-R003` |
 | [Wallet](wallet.md) | `govstack-wallet` | `OCC-GOVSTACK-WALLET-R001` |
 | [Wallet manual checks](wallet-manual-checks.md) | — | Manual scripts for disclosure and assisted access; not run |
+| [Document Management (research candidate)](document-management.md) | `govstack-document-management` (research) | No dedicated requirement; candidate rows reference existing requirements |
+| [Document Management combined walkthrough](document-management-combined-walkthrough.md) | — | Synthetic Wallet → document flow; not a wallet or document-service validation |
 
 ## Method
 
@@ -24,5 +27,6 @@ record what the upstream specification covers, what OCC adds, and what should be
 
 ## Status
 
-Draft, 2026-12-04. No profile has been tested with an implementation. A profile is a configuration
-and constraint set, not a new specification.
+Draft, 2026-12-04; Wallet and Document Management research profile added 2026-12-22. No profile
+has been tested with an implementation. A profile is a configuration and constraint set, not a
+new specification.

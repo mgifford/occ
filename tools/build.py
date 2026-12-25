@@ -212,7 +212,8 @@ FOUNDATION = {
     'foundation': FOUNDATION,
     'counts': {
         'blocks': len(BLOCKS),
-        'govstack_blocks': sum(1 for b in BLOCKS if b['id'].startswith('govstack-') and b['kind'] == 'building-block'),
+        'govstack_blocks': sum(1 for b in BLOCKS if b['id'].startswith('govstack-')
+                               and b['kind'] == 'building-block' and b['classification'] != 'research'),
         'who_components': len(WHO_COMPONENTS),
         'software': len(SOFTWARE),
         'assessments': len(json.loads((ROOT/'data/assessments.json').read_text()).get('items', [])),
@@ -1985,8 +1986,11 @@ filters = ('''<div class="filters" id="catalogue-filters" hidden><div class="fie
            '''<option value="shared-public-infrastructure">Shared public infrastructure</option>'''
            '''<option value="healthcare-specific-infrastructure">Healthcare-specific infrastructure</option>'''
            '''<option value="proposed-occ-capability">Proposed OCC capabilities</option></select></div></div>'''
-           f'<p class="small" id="catalogue-count" role="status">{len(BLOCKS)} building blocks: 14 GovStack '
-           '''capabilities, 15 healthcare and OCC blocks and one shared architecture baseline.</p>''')
+           f'<p class="small" id="catalogue-count" role="status">{len(BLOCKS)} building blocks: '
+           f'{sum(1 for b in BLOCKS if b["classification"] == "direct-reuse")} GovStack capabilities, '
+           f'{sum(1 for b in BLOCKS if b["classification"] in {"healthcare-profile", "healthcare-native", "extension"})} healthcare and OCC blocks, '
+           f'{sum(1 for b in BLOCKS if b["classification"] == "research")} research candidates and '
+           f'{sum(1 for b in BLOCKS if b["classification"] == "cross-cutting")} shared architecture baseline.</p>')
 
 def govstack_observed_value(observation):
     if observation['state'] == 'present':
@@ -2048,6 +2052,25 @@ govstack_mapping_counts = {
     key: sum(1 for item in GOVSTACK_MAPPINGS if item['relationship'] == key)
     for key in GOVSTACK_MAPPINGS_DOC['relationship_definitions']
 }
+govstack_working_label_rows = []
+for label in GOVSTACK_MAPPINGS_DOC.get('provisional_working_labels', []):
+    source = GOVSTACK_SOURCES_BY_ID.get(label['source_key'])
+    locator = label['locator']
+    label_commit = govstack_observed_value(source['immutable_commit']) if source else ''
+    label_url = None
+    if source and label_commit:
+        label_url = source['repository'].rstrip('/') + '/blob/' + label_commit + '/' + locator['file']
+        if locator.get('line'):
+            label_url += f"#L{locator['line']}"
+    mapping_links = ' · '.join(
+        link('#' + mapping_id, mapping_id) for mapping_id in label.get('mapping_ids', [])
+    ) or '—'
+    title = link(label_url, label['title']) if label_url else e(label['title'])
+    govstack_working_label_rows.append(
+        f'<tr><td><code>{e(label["label"])}</code></td><td>{title}</td>'
+        f'<td>{e(label["upstream_level"])} / {e(label["upstream_status"])}</td>'
+        f'<td>{e(locator["file"])} line {locator.get("line", "—")}</td>'
+        f'<td>{mapping_links}</td></tr>')
 for mapping in sorted(GOVSTACK_MAPPINGS, key=lambda item: item['id']):
     source = GOVSTACK_SOURCES_BY_ID.get(mapping['source_key'])
     locator = mapping.get('upstream_locator')
@@ -2103,23 +2126,35 @@ for mapping in sorted(GOVSTACK_MAPPINGS, key=lambda item: item['id']):
         f'<code>{e(source["displayed_revision"])}</code>).</p></details>')
 
 govstack_mapping_section = section(
-    'GovStack Wallet requirement crosswalk',
-    '<p>Seven candidate mapping rows connect the proposed obligation '
-    + link('requirements.html#OCC-GOVSTACK-WALLET-R001', 'OCC-GOVSTACK-WALLET-R001')
-    + ' to the Wallet 2.0-draft preview at <code>180a420b</code>. They cover four independently '
-    'testable checks: minimum disclosure, status checking, offline freshness and record-access '
-    'denial. The rows are candidates for review, not evidence that any product implements the '
-    'outcome. Upstream level, OCC obligation and actual test outcome are separate fields; every '
-    'row is still <code>not-tested</code>. Existing WHO/ITU Appendix C traces are unchanged.</p>'
+    'GovStack requirement crosswalk',
+    '<p>' + str(len(GOVSTACK_MAPPINGS)) + ' candidate mapping rows connect existing proposed OCC '
+    'requirements to the Wallet 2.0-draft preview at <code>180a420b</code> and the Document '
+    'Management 0.6-draft test preview at <code>3785bbd1</code>. The Wallet rows cover four '
+    'independently testable checks: minimum disclosure, status checking, offline freshness and '
+    'record-access denial. The Document Management research rows add status without content, '
+    'requester-scoped time-limited grants, release history and supersession notifications. The '
+    'rows are candidates for review, not evidence that any product implements the outcome. '
+    'Upstream level, OCC obligation and actual test outcome are separate fields; every row is '
+    'still <code>not-tested</code>. Existing WHO/ITU Appendix C traces are unchanged.</p>'
     + '<p class="small"><strong>Relationship counts (rows, not products):</strong> '
     + ' · '.join(f'{e(key)}: {value}' for key, value in govstack_mapping_counts.items()) + '.</p>'
-    + '<div class="tablewrap" tabindex="0" role="region" aria-label="GovStack Wallet requirement crosswalk">'
-    + '<table><caption>Candidate mapping rows for OCC-GOVSTACK-WALLET-R001 against the Wallet '
-    + '2.0-draft preview at 180a420b</caption><thead><tr>'
+    + '<div class="tablewrap" tabindex="0" role="region" aria-label="GovStack requirement crosswalk">'
+    + '<table><caption>Candidate mapping rows against the pinned Wallet and Document Management '
+    + 'previews</caption><thead><tr>'
     + '<th scope="col">Mapping</th><th scope="col">Check</th><th scope="col">OCC requirement</th>'
     + '<th scope="col">Upstream requirement</th><th scope="col">Upstream level / status</th>'
     + '<th scope="col">Relationship</th><th scope="col">Test outcome</th></tr></thead><tbody>'
     + ''.join(govstack_mapping_rows) + '</tbody></table></div>'
+    + '<h3>Provisional Document Management working labels</h3>'
+    + '<p class="small">DOC-1 to DOC-9 are working labels from YAML comments at the pinned '
+    + 'Document Management source, not issued upstream ids. The level and DRAFT status are from '
+    + 'that source.</p>'
+    + '<div class="tablewrap" tabindex="0" role="region" aria-label="Provisional Document Management working labels">'
+    + '<table><caption>Document Management working labels recorded as provisional, not issued ids</caption>'
+    + '<thead><tr><th scope="col">Working label</th><th scope="col">Subject</th>'
+    + '<th scope="col">Level / status</th><th scope="col">Source locator</th>'
+    + '<th scope="col">Mapping</th></tr></thead><tbody>'
+    + ''.join(govstack_working_label_rows) + '</tbody></table></div>'
     + '<h3>Mapping rationale and checks</h3>' + ''.join(govstack_mapping_details)
     + '<p class="small">'
     + link('data/govstack-mappings.json', 'Read the mapping register (JSON)')

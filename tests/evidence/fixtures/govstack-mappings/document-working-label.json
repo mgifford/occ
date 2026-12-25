@@ -14,7 +14,9 @@
   "capability": "exchange",
   "functionality": "issued-documents",
   "module": "records-management",
-  "module_dependencies": [],
+  "module_dependencies": [
+    "file-management"
+  ],
   "upstream_requirement_id": null,
   "upstream_working_label": "doc-4-issuance-status",
   "provisional": true,
