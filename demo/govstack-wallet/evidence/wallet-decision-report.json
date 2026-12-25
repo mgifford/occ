@@ -1,0 +1,795 @@
+{
+  "schema_version": "1.0",
+  "report_id": "synthetic-govstack-wallet-decision-2026-12-22",
+  "status": "executed-synthetic-simulation",
+  "generated_at": "2026-12-22",
+  "synthetic_only": true,
+  "clinical_validation_claimed": false,
+  "wallet_validation_claimed": false,
+  "accessibility_validation_claimed": false,
+  "trust_network_validation_claimed": false,
+  "production_readiness": "not_assessed",
+  "fixture_file_sha256": "a22a5ca42da116caff3213017d57e5e68be4fc5860205104fdb1ac17c0560534",
+  "policy_version": "1.0.0",
+  "policy": {
+    "fixed_clock": "2026-10-15T12:00:00Z",
+    "freshness_rule": {
+      "freshness_interval_seconds": 3600,
+      "boundary_rule": "A cached status is fresh when age_seconds <= 3600. Exactly 3600 seconds is fresh; 3601 seconds or more is stale and verification becomes unknown. This is an illustrative boundary rule for the simulation only, not a clinical, legal or vendor policy.",
+      "illustrative_only": true
+    }
+  },
+  "shared_identifiers": {
+    "subject_id": "synthetic-child-001",
+    "credential_id": "synthetic-immunization-credential-001",
+    "certificate_id": "synthetic-immunization-certificate-001",
+    "issued_document_version_id": "synthetic-certificate-version-001",
+    "clinical_record_id": "synthetic-immunization-record-001",
+    "grant_id": "synthetic-document-grant-001",
+    "issuer_id": "synthetic-immunization-issuer-001",
+    "verifier_id": "synthetic-school-verifier-001",
+    "guardian_id": "synthetic-guardian-001",
+    "clinician_id": "synthetic-clinician-001",
+    "assisted_service_id": "synthetic-assisted-service-001"
+  },
+  "summary": {
+    "cases": 16,
+    "passed": 16,
+    "by_decision": {
+      "deny": 6,
+      "permit-minimum-disclosure": 7,
+      "unknown": 3
+    },
+    "extra_field_control_rejected": true
+  },
+  "controls": [
+    {
+      "name": "deliberate-extra-field-is-rejected",
+      "description": "Adding batch_lot to the first case disclosure must fail an exact-field check.",
+      "failure": "extra field disclosed: batch_lot",
+      "rejected": true
+    }
+  ],
+  "cases": [
+    {
+      "case_id": "WALLET-CASE-001",
+      "label": "Authorised school requests vaccination status",
+      "journey_refs": [
+        {
+          "journey_id": "cross-border-childhood-immunization",
+          "stage": 3
+        }
+      ],
+      "mapping_refs": [
+        "GVM-WALLET-001",
+        "GVM-WALLET-002"
+      ],
+      "gap_refs": [
+        "G26",
+        "G31"
+      ],
+      "expected_result": "Minimum permitted claim only",
+      "expected": {
+        "decision": "permit-minimum-disclosure",
+        "verification": "positive",
+        "fields_actually_disclosed": [
+          "vaccination_status"
+        ],
+        "reasons_include": [
+          "authorised-minimum-disclosure"
+        ],
+        "fallback_required": true
+      },
+      "observation": {
+        "decision": "permit-minimum-disclosure",
+        "verification": "positive",
+        "reasons": [
+          "authorised-minimum-disclosure"
+        ],
+        "fields_actually_disclosed": [
+          "vaccination_status"
+        ],
+        "fallback": "No fallback is required for this case.",
+        "status_age_seconds": 1800,
+        "freshness_limit_seconds": 3600
+      },
+      "matches_expected": true,
+      "differences": [],
+      "evidence_ref": "demo/govstack-wallet/fixtures.json#WALLET-CASE-001",
+      "simulation_scope": "Synthetic decision model only; no wallet, cryptographic, clinical, accessibility or trust-network validation."
+    },
+    {
+      "case_id": "WALLET-CASE-002",
+      "label": "Same presentation used for the full health record",
+      "journey_refs": [
+        {
+          "journey_id": "cross-border-childhood-immunization",
+          "stage": 3
+        }
+      ],
+      "mapping_refs": [
+        "GVM-WALLET-001",
+        "GVM-WALLET-006"
+      ],
+      "gap_refs": [
+        "G31"
+      ],
+      "expected_result": "Deny and disclose nothing extra",
+      "expected": {
+        "decision": "deny",
+        "verification": "not-positive",
+        "fields_actually_disclosed": [],
+        "reasons_include": [
+          "desired-resource-not-authorised"
+        ],
+        "fallback_required": true
+      },
+      "observation": {
+        "decision": "deny",
+        "verification": "not-positive",
+        "reasons": [
+          "desired-resource-not-authorised"
+        ],
+        "fields_actually_disclosed": [],
+        "fallback": "Offer the assisted route for a lawful request; this result is not an exclusion from care or school.",
+        "status_age_seconds": 1800,
+        "freshness_limit_seconds": 3600
+      },
+      "matches_expected": true,
+      "differences": [],
+      "evidence_ref": "demo/govstack-wallet/fixtures.json#WALLET-CASE-002",
+      "simulation_scope": "Synthetic decision model only; no wallet, cryptographic, clinical, accessibility or trust-network validation."
+    },
+    {
+      "case_id": "WALLET-CASE-003",
+      "label": "Same presentation used for unrelated insurance data",
+      "journey_refs": [
+        {
+          "journey_id": "cross-border-childhood-immunization",
+          "stage": 3
+        }
+      ],
+      "mapping_refs": [
+        "GVM-WALLET-001"
+      ],
+      "gap_refs": [
+        "G26",
+        "G31"
+      ],
+      "expected_result": "Deny and disclose nothing extra",
+      "expected": {
+        "decision": "deny",
+        "verification": "not-positive",
+        "fields_actually_disclosed": [],
+        "reasons_include": [
+          "claim-not-authorised",
+          "desired-resource-not-authorised"
+        ],
+        "fallback_required": true
+      },
+      "observation": {
+        "decision": "deny",
+        "verification": "not-positive",
+        "reasons": [
+          "claim-not-authorised",
+          "desired-resource-not-authorised"
+        ],
+        "fields_actually_disclosed": [],
+        "fallback": "Offer the assisted route for a lawful request; this result is not an exclusion from care or school.",
+        "status_age_seconds": 1800,
+        "freshness_limit_seconds": 3600
+      },
+      "matches_expected": true,
+      "differences": [],
+      "evidence_ref": "demo/govstack-wallet/fixtures.json#WALLET-CASE-003",
+      "simulation_scope": "Synthetic decision model only; no wallet, cryptographic, clinical, accessibility or trust-network validation."
+    },
+    {
+      "case_id": "WALLET-CASE-004",
+      "label": "Expired credential",
+      "journey_refs": [
+        {
+          "journey_id": "cross-border-childhood-immunization",
+          "stage": 3
+        }
+      ],
+      "mapping_refs": [
+        "GVM-WALLET-003",
+        "GVM-WALLET-007"
+      ],
+      "gap_refs": [
+        "G31"
+      ],
+      "expected_result": "No positive verification",
+      "expected": {
+        "decision": "deny",
+        "verification": "not-positive",
+        "fields_actually_disclosed": [],
+        "reasons_include": [
+          "credential-expired"
+        ],
+        "fallback_required": true
+      },
+      "observation": {
+        "decision": "deny",
+        "verification": "not-positive",
+        "reasons": [
+          "credential-expired"
+        ],
+        "fields_actually_disclosed": [],
+        "fallback": "Offer the assisted route for a lawful request; this result is not an exclusion from care or school.",
+        "status_age_seconds": 1800,
+        "freshness_limit_seconds": 3600
+      },
+      "matches_expected": true,
+      "differences": [],
+      "evidence_ref": "demo/govstack-wallet/fixtures.json#WALLET-CASE-004",
+      "simulation_scope": "Synthetic decision model only; no wallet, cryptographic, clinical, accessibility or trust-network validation."
+    },
+    {
+      "case_id": "WALLET-CASE-005",
+      "label": "Revoked credential",
+      "journey_refs": [
+        {
+          "journey_id": "cross-border-childhood-immunization",
+          "stage": 3
+        }
+      ],
+      "mapping_refs": [
+        "GVM-WALLET-003",
+        "GVM-WALLET-004"
+      ],
+      "gap_refs": [
+        "G31"
+      ],
+      "expected_result": "No positive verification",
+      "expected": {
+        "decision": "deny",
+        "verification": "not-positive",
+        "fields_actually_disclosed": [],
+        "reasons_include": [
+          "credential-revoked"
+        ],
+        "fallback_required": true
+      },
+      "observation": {
+        "decision": "deny",
+        "verification": "not-positive",
+        "reasons": [
+          "credential-revoked"
+        ],
+        "fields_actually_disclosed": [],
+        "fallback": "Offer the assisted route for a lawful request; this result is not an exclusion from care or school.",
+        "status_age_seconds": 1800,
+        "freshness_limit_seconds": 3600
+      },
+      "matches_expected": true,
+      "differences": [],
+      "evidence_ref": "demo/govstack-wallet/fixtures.json#WALLET-CASE-005",
+      "simulation_scope": "Synthetic decision model only; no wallet, cryptographic, clinical, accessibility or trust-network validation."
+    },
+    {
+      "case_id": "WALLET-CASE-006",
+      "label": "Trusted cached status just inside the freshness limit",
+      "journey_refs": [
+        {
+          "journey_id": "cross-border-childhood-immunization",
+          "stage": 3
+        },
+        {
+          "journey_id": "cross-border-childhood-immunization",
+          "stage": 5
+        }
+      ],
+      "mapping_refs": [
+        "GVM-WALLET-003",
+        "GVM-WALLET-005"
+      ],
+      "gap_refs": [
+        "G29",
+        "G31"
+      ],
+      "expected_result": "Boundary followed: just inside is positive",
+      "expected": {
+        "decision": "permit-minimum-disclosure",
+        "verification": "positive",
+        "fields_actually_disclosed": [
+          "vaccination_status"
+        ],
+        "reasons_include": [
+          "authorised-minimum-disclosure"
+        ],
+        "fallback_required": true
+      },
+      "observation": {
+        "decision": "permit-minimum-disclosure",
+        "verification": "positive",
+        "reasons": [
+          "authorised-minimum-disclosure",
+          "assisted-or-paper-route-equivalent"
+        ],
+        "fields_actually_disclosed": [
+          "vaccination_status"
+        ],
+        "fallback": "Use this assisted or paper route with the same minimum-claim scope; no smartphone or QR code is required.",
+        "status_age_seconds": 3599,
+        "freshness_limit_seconds": 3600
+      },
+      "matches_expected": true,
+      "differences": [],
+      "evidence_ref": "demo/govstack-wallet/fixtures.json#WALLET-CASE-006",
+      "simulation_scope": "Synthetic decision model only; no wallet, cryptographic, clinical, accessibility or trust-network validation."
+    },
+    {
+      "case_id": "WALLET-CASE-007",
+      "label": "Trusted cached status exactly at the freshness limit",
+      "journey_refs": [
+        {
+          "journey_id": "cross-border-childhood-immunization",
+          "stage": 3
+        },
+        {
+          "journey_id": "cross-border-childhood-immunization",
+          "stage": 5
+        }
+      ],
+      "mapping_refs": [
+        "GVM-WALLET-003",
+        "GVM-WALLET-005"
+      ],
+      "gap_refs": [
+        "G29",
+        "G31"
+      ],
+      "expected_result": "Boundary followed: exactly at the inclusive limit is positive",
+      "expected": {
+        "decision": "permit-minimum-disclosure",
+        "verification": "positive",
+        "fields_actually_disclosed": [
+          "vaccination_status"
+        ],
+        "reasons_include": [
+          "authorised-minimum-disclosure"
+        ],
+        "fallback_required": true
+      },
+      "observation": {
+        "decision": "permit-minimum-disclosure",
+        "verification": "positive",
+        "reasons": [
+          "authorised-minimum-disclosure",
+          "assisted-or-paper-route-equivalent"
+        ],
+        "fields_actually_disclosed": [
+          "vaccination_status"
+        ],
+        "fallback": "Use this assisted or paper route with the same minimum-claim scope; no smartphone or QR code is required.",
+        "status_age_seconds": 3600,
+        "freshness_limit_seconds": 3600
+      },
+      "matches_expected": true,
+      "differences": [],
+      "evidence_ref": "demo/govstack-wallet/fixtures.json#WALLET-CASE-007",
+      "simulation_scope": "Synthetic decision model only; no wallet, cryptographic, clinical, accessibility or trust-network validation."
+    },
+    {
+      "case_id": "WALLET-CASE-008",
+      "label": "Trusted cached status outside the freshness limit",
+      "journey_refs": [
+        {
+          "journey_id": "cross-border-childhood-immunization",
+          "stage": 3
+        },
+        {
+          "journey_id": "cross-border-childhood-immunization",
+          "stage": 5
+        }
+      ],
+      "mapping_refs": [
+        "GVM-WALLET-003",
+        "GVM-WALLET-005"
+      ],
+      "gap_refs": [
+        "G29",
+        "G31"
+      ],
+      "expected_result": "Boundary followed: one second outside is stale and becomes unknown",
+      "expected": {
+        "decision": "unknown",
+        "verification": "unknown",
+        "fields_actually_disclosed": [],
+        "reasons_include": [
+          "stale-cached-status"
+        ],
+        "fallback_required": true
+      },
+      "observation": {
+        "decision": "unknown",
+        "verification": "unknown",
+        "reasons": [
+          "stale-cached-status"
+        ],
+        "fields_actually_disclosed": [],
+        "fallback": "Offer the assisted route; an unknown result is not an exclusion from care or school.",
+        "status_age_seconds": 3601,
+        "freshness_limit_seconds": 3600
+      },
+      "matches_expected": true,
+      "differences": [],
+      "evidence_ref": "demo/govstack-wallet/fixtures.json#WALLET-CASE-008",
+      "simulation_scope": "Synthetic decision model only; no wallet, cryptographic, clinical, accessibility or trust-network validation."
+    },
+    {
+      "case_id": "WALLET-CASE-009",
+      "label": "Unknown issuer trust",
+      "journey_refs": [
+        {
+          "journey_id": "cross-border-childhood-immunization",
+          "stage": 3
+        }
+      ],
+      "mapping_refs": [],
+      "gap_refs": [
+        "G31"
+      ],
+      "expected_result": "Assisted route without a fabricated decision",
+      "expected": {
+        "decision": "unknown",
+        "verification": "unknown",
+        "fields_actually_disclosed": [],
+        "reasons_include": [
+          "issuer-trust-unknown"
+        ],
+        "fallback_required": true
+      },
+      "observation": {
+        "decision": "unknown",
+        "verification": "unknown",
+        "reasons": [
+          "issuer-trust-unknown"
+        ],
+        "fields_actually_disclosed": [],
+        "fallback": "Offer the assisted route; an unknown result is not an exclusion from care or school.",
+        "status_age_seconds": 1800,
+        "freshness_limit_seconds": 3600
+      },
+      "matches_expected": true,
+      "differences": [],
+      "evidence_ref": "demo/govstack-wallet/fixtures.json#WALLET-CASE-009",
+      "simulation_scope": "Synthetic decision model only; no wallet, cryptographic, clinical, accessibility or trust-network validation."
+    },
+    {
+      "case_id": "WALLET-CASE-010",
+      "label": "Status service unavailable",
+      "journey_refs": [
+        {
+          "journey_id": "cross-border-childhood-immunization",
+          "stage": 3
+        },
+        {
+          "journey_id": "cross-border-childhood-immunization",
+          "stage": 5
+        }
+      ],
+      "mapping_refs": [
+        "GVM-WALLET-003"
+      ],
+      "gap_refs": [
+        "G29",
+        "G31"
+      ],
+      "expected_result": "Assisted route without a fabricated decision",
+      "expected": {
+        "decision": "unknown",
+        "verification": "unknown",
+        "fields_actually_disclosed": [],
+        "reasons_include": [
+          "status-unavailable"
+        ],
+        "fallback_required": true
+      },
+      "observation": {
+        "decision": "unknown",
+        "verification": "unknown",
+        "reasons": [
+          "status-unavailable"
+        ],
+        "fields_actually_disclosed": [],
+        "fallback": "Offer the assisted route; an unknown result is not an exclusion from care or school.",
+        "status_age_seconds": 1800,
+        "freshness_limit_seconds": 3600
+      },
+      "matches_expected": true,
+      "differences": [],
+      "evidence_ref": "demo/govstack-wallet/fixtures.json#WALLET-CASE-010",
+      "simulation_scope": "Synthetic decision model only; no wallet, cryptographic, clinical, accessibility or trust-network validation."
+    },
+    {
+      "case_id": "WALLET-CASE-011",
+      "label": "Former guardian after authority ends",
+      "journey_refs": [
+        {
+          "journey_id": "cross-border-childhood-immunization",
+          "stage": 4
+        }
+      ],
+      "mapping_refs": [],
+      "gap_refs": [
+        "G27",
+        "G31"
+      ],
+      "expected_result": "Authority re-evaluated; no inherited access",
+      "expected": {
+        "decision": "deny",
+        "verification": "not-positive",
+        "fields_actually_disclosed": [],
+        "reasons_include": [
+          "authority-period-ended"
+        ],
+        "fallback_required": true
+      },
+      "observation": {
+        "decision": "deny",
+        "verification": "not-positive",
+        "reasons": [
+          "authority-period-ended"
+        ],
+        "fields_actually_disclosed": [],
+        "fallback": "Offer the assisted route for a lawful request; this result is not an exclusion from care or school.",
+        "status_age_seconds": 1800,
+        "freshness_limit_seconds": 3600
+      },
+      "matches_expected": true,
+      "differences": [],
+      "evidence_ref": "demo/govstack-wallet/fixtures.json#WALLET-CASE-011",
+      "simulation_scope": "Synthetic decision model only; no wallet, cryptographic, clinical, accessibility or trust-network validation."
+    },
+    {
+      "case_id": "WALLET-CASE-012",
+      "label": "Guardian authority ends at the age transition",
+      "journey_refs": [
+        {
+          "journey_id": "cross-border-childhood-immunization",
+          "stage": 4
+        }
+      ],
+      "mapping_refs": [],
+      "gap_refs": [
+        "G27",
+        "G31"
+      ],
+      "expected_result": "Authority re-evaluated; no inherited access",
+      "expected": {
+        "decision": "deny",
+        "verification": "not-positive",
+        "fields_actually_disclosed": [],
+        "reasons_include": [
+          "authority-period-ended"
+        ],
+        "fallback_required": true
+      },
+      "observation": {
+        "decision": "deny",
+        "verification": "not-positive",
+        "reasons": [
+          "authority-period-ended"
+        ],
+        "fields_actually_disclosed": [],
+        "fallback": "Offer the assisted route for a lawful request; this result is not an exclusion from care or school.",
+        "status_age_seconds": 1800,
+        "freshness_limit_seconds": 3600
+      },
+      "matches_expected": true,
+      "differences": [],
+      "evidence_ref": "demo/govstack-wallet/fixtures.json#WALLET-CASE-012",
+      "simulation_scope": "Synthetic decision model only; no wallet, cryptographic, clinical, accessibility or trust-network validation."
+    },
+    {
+      "case_id": "WALLET-CASE-013",
+      "label": "Young person uses new self-authority after transition",
+      "journey_refs": [
+        {
+          "journey_id": "cross-border-childhood-immunization",
+          "stage": 4
+        }
+      ],
+      "mapping_refs": [
+        "GVM-WALLET-001"
+      ],
+      "gap_refs": [
+        "G27",
+        "G31"
+      ],
+      "expected_result": "A fresh authority decision permits the minimum claim; no permission is inherited",
+      "expected": {
+        "decision": "permit-minimum-disclosure",
+        "verification": "positive",
+        "fields_actually_disclosed": [
+          "vaccination_status"
+        ],
+        "reasons_include": [
+          "authorised-minimum-disclosure"
+        ],
+        "fallback_required": true
+      },
+      "observation": {
+        "decision": "permit-minimum-disclosure",
+        "verification": "positive",
+        "reasons": [
+          "authorised-minimum-disclosure"
+        ],
+        "fields_actually_disclosed": [
+          "vaccination_status"
+        ],
+        "fallback": "No fallback is required for this case.",
+        "status_age_seconds": 1800,
+        "freshness_limit_seconds": 3600
+      },
+      "matches_expected": true,
+      "differences": [],
+      "evidence_ref": "demo/govstack-wallet/fixtures.json#WALLET-CASE-013",
+      "simulation_scope": "Synthetic decision model only; no wallet, cryptographic, clinical, accessibility or trust-network validation."
+    },
+    {
+      "case_id": "WALLET-CASE-014",
+      "label": "No smartphone: assisted route is equivalent",
+      "journey_refs": [
+        {
+          "journey_id": "cross-border-childhood-immunization",
+          "stage": 5
+        }
+      ],
+      "mapping_refs": [
+        "GVM-WALLET-001"
+      ],
+      "gap_refs": [
+        "G28",
+        "G31"
+      ],
+      "expected_result": "Equivalent assisted route with the same minimum-claim privacy constraint",
+      "expected": {
+        "decision": "permit-minimum-disclosure",
+        "verification": "positive",
+        "fields_actually_disclosed": [
+          "vaccination_status"
+        ],
+        "reasons_include": [
+          "authorised-minimum-disclosure"
+        ],
+        "fallback_required": true
+      },
+      "observation": {
+        "decision": "permit-minimum-disclosure",
+        "verification": "positive",
+        "reasons": [
+          "authorised-minimum-disclosure",
+          "assisted-or-paper-route-equivalent"
+        ],
+        "fields_actually_disclosed": [
+          "vaccination_status"
+        ],
+        "fallback": "Use this assisted or paper route with the same minimum-claim scope; no smartphone or QR code is required.",
+        "status_age_seconds": 1800,
+        "freshness_limit_seconds": 3600
+      },
+      "matches_expected": true,
+      "differences": [],
+      "evidence_ref": "demo/govstack-wallet/fixtures.json#WALLET-CASE-014",
+      "simulation_scope": "Synthetic decision model only; no wallet, cryptographic, clinical, accessibility or trust-network validation."
+    },
+    {
+      "case_id": "WALLET-CASE-015",
+      "label": "No QR code: paper route is equivalent",
+      "journey_refs": [
+        {
+          "journey_id": "cross-border-childhood-immunization",
+          "stage": 5
+        }
+      ],
+      "mapping_refs": [
+        "GVM-WALLET-001"
+      ],
+      "gap_refs": [
+        "G28",
+        "G31"
+      ],
+      "expected_result": "Equivalent paper route with the same minimum-claim privacy constraint",
+      "expected": {
+        "decision": "permit-minimum-disclosure",
+        "verification": "positive",
+        "fields_actually_disclosed": [
+          "vaccination_status"
+        ],
+        "reasons_include": [
+          "authorised-minimum-disclosure"
+        ],
+        "fallback_required": true
+      },
+      "observation": {
+        "decision": "permit-minimum-disclosure",
+        "verification": "positive",
+        "reasons": [
+          "authorised-minimum-disclosure",
+          "assisted-or-paper-route-equivalent"
+        ],
+        "fields_actually_disclosed": [
+          "vaccination_status"
+        ],
+        "fallback": "Use this assisted or paper route with the same minimum-claim scope; no smartphone or QR code is required.",
+        "status_age_seconds": 1800,
+        "freshness_limit_seconds": 3600
+      },
+      "matches_expected": true,
+      "differences": [],
+      "evidence_ref": "demo/govstack-wallet/fixtures.json#WALLET-CASE-015",
+      "simulation_scope": "Synthetic decision model only; no wallet, cryptographic, clinical, accessibility or trust-network validation."
+    },
+    {
+      "case_id": "WALLET-CASE-016",
+      "label": "Inaccessible screen presentation: assisted alternative only",
+      "journey_refs": [
+        {
+          "journey_id": "cross-border-childhood-immunization",
+          "stage": 5
+        },
+        {
+          "journey_id": "cross-border-childhood-immunization",
+          "stage": 3
+        }
+      ],
+      "mapping_refs": [
+        "GVM-WALLET-001"
+      ],
+      "gap_refs": [
+        "G28",
+        "G31"
+      ],
+      "expected_result": "Equivalent assisted route with the same minimum-claim privacy constraint; accessibility is not validated here",
+      "expected": {
+        "decision": "permit-minimum-disclosure",
+        "verification": "positive",
+        "fields_actually_disclosed": [
+          "vaccination_status"
+        ],
+        "reasons_include": [
+          "authorised-minimum-disclosure"
+        ],
+        "fallback_required": true
+      },
+      "observation": {
+        "decision": "permit-minimum-disclosure",
+        "verification": "positive",
+        "reasons": [
+          "authorised-minimum-disclosure",
+          "assisted-or-paper-route-equivalent"
+        ],
+        "fields_actually_disclosed": [
+          "vaccination_status"
+        ],
+        "fallback": "Use this assisted or paper route with the same minimum-claim scope; no smartphone or QR code is required.",
+        "status_age_seconds": 1800,
+        "freshness_limit_seconds": 3600
+      },
+      "matches_expected": true,
+      "differences": [],
+      "evidence_ref": "demo/govstack-wallet/fixtures.json#WALLET-CASE-016",
+      "simulation_scope": "Synthetic decision model only; no wallet, cryptographic, clinical, accessibility or trust-network validation."
+    }
+  ],
+  "limitations": [
+    "Synthetic fixture and local decision logic only. No wallet, credential, issuer, verifier, trust network, clinical record, phone, QR code or assisted service was exercised.",
+    "The freshness interval and its inclusive boundary are illustrative for this simulation; they are not a clinical, legal or vendor policy.",
+    "The evaluator checks a local authority period, purpose, claim scope and trust flag. It does not evaluate guardianship law, consent, capacity, identity proofing, cryptographic validity or revocation propagation.",
+    "Accessibility is represented only as an alternate channel choice. No keyboard, screen-reader, language, paper or assisted-service test was executed.",
+    "Unknown is an explicit outcome and never an automatic exclusion from care or school. The evaluator does not decide eligibility.",
+    "The report never includes a full clinical history or field values. It records claim names and decision metadata only."
+  ],
+  "not_demonstrated": [
+    "Wallet implementation or conformance",
+    "Cryptographic trust, issuer signature or status-list validation",
+    "Clinical or clinical-safety validation",
+    "Accessibility or assistive-technology conformance",
+    "Real identity, guardianship, consent or legal authority",
+    "A trust network, production readiness or independent reproduction"
+  ]
+}

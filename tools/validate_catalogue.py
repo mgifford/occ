@@ -501,11 +501,12 @@ def validate():
             errors.append(f'gap {g["id"]}: migration extension without description')
         if mig and not mig.get('evidence_requirements'):
             errors.append(f'gap {g["id"]}: migration extension without evidence_requirements')
-        if 'residual_work' in g:
-            residual = g['residual_work']
-            if (not isinstance(residual, list) or not residual
-                    or not all(isinstance(x, str) and x.strip() for x in residual)):
-                errors.append(f'gap {g["id"]}: residual_work must be a non-empty list of strings')
+        for list_field in ('residual_work', 'progress'):
+            if list_field in g:
+                values = g[list_field]
+                if (not isinstance(values, list) or not values
+                        or not all(isinstance(x, str) and x.strip() for x in values)):
+                    errors.append(f'gap {g["id"]}: {list_field} must be a non-empty list of strings')
 
     # G14 is the register's single view of every software record whose license is
     # still unknown. Derive the expected membership from the canonical software

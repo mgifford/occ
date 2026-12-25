@@ -721,6 +721,16 @@
       ],
       "research_question_ids": [
         "immunization-credential-record-distinction"
+      ],
+      "progress": [
+        "2026-12-22: demo/govstack-wallet adds a deterministic synthetic decision simulation for the childhood-immunization journey. 16 of 16 synthetic expectations matched for minimum disclosure, denial of full-record and unrelated-data requests, expired/revoked credentials, the inclusive freshness boundary (3599 and 3600 seconds fresh; 3601 seconds stale and unknown), unknown issuer/status fallbacks, guardian and age authority, and paper/assisted channel equivalence.",
+        "The simulation covers a local decision model only. It uses synthetic inputs, a fixed clock and an illustrative freshness interval. It does not implement or test a wallet, cryptography, issuer signatures, trust networks, a status list, a real device, a clinical workflow or an accessible interface.",
+        "The manual keyboard, screen-reader, plain-language, language-change and assisted-service scripts in docs/profiles/wallet-manual-checks.md have not been run. No wallet, clinical, accessibility or trust-network validation is claimed."
+      ],
+      "residual_work": [
+        "Test the Wallet profile with an implementation of the core and relevant extensions, including issuer trust and status-list handling; no independent run exists.",
+        "Run the manual accessibility and assisted-service scripts with disabled participants and record the results separately.",
+        "Resolve the open offline-freshness requirement gap, decision time limits with a clinical/legal reviewer, and obtain independent reproduction."
       ]
     },
     {

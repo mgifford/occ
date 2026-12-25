@@ -266,6 +266,28 @@
       "requires_review": false
     },
     {
+      "after": "Healthcare profile: read the profile",
+      "category": "prose",
+      "change": "added",
+      "key": "building-blocks.html#capability-catalogue::p::482fe4a931fe",
+      "kind": "p",
+      "requires_review": false,
+      "section": "building-blocks.html#capability-catalogue",
+      "sha256": "482fe4a931fe6b3d7172d8bd96e349c6060f4bd9169d6ec5e27344e5d63073d7",
+      "words": 5
+    },
+    {
+      "after": "Residual work",
+      "category": "prose",
+      "change": "added",
+      "key": "gaps.html#open-gap-register::h4::a2372d894547",
+      "kind": "h4",
+      "requires_review": false,
+      "section": "gaps.html#open-gap-register",
+      "sha256": "a2372d8945477d4a7fc74af3d854b6027cf64e01846f9e86ab1d2738532abf20",
+      "words": 2
+    },
+    {
       "after": "Residual work",
       "category": "prose",
       "change": "added",
@@ -341,6 +363,83 @@
       "section": "gaps.html#open-gap-register",
       "sha256": "87f9e35caf61a2d766ca9283ca0d20afee8dcf5a9a1cc8ce826bdebc62a5e73b",
       "words": 23
+    },
+    {
+      "after": "Progress",
+      "category": "prose",
+      "change": "added",
+      "key": "gaps.html#open-gap-register::h4::4664827f8e89",
+      "kind": "h4",
+      "requires_review": false,
+      "section": "gaps.html#open-gap-register",
+      "sha256": "4664827f8e89019280ba99cd889f9ea31eaeecf6fc1bb7541c4a0e546685599f",
+      "words": 1
+    },
+    {
+      "after": "2026-12-22: demo/govstack-wallet adds a deterministic synthetic decision simulation for the childhood-immunization journey. 16 of 16 synthetic expectations matched for minimum disc",
+      "category": "prose",
+      "change": "added",
+      "key": "gaps.html#open-gap-register::li::5d7728b445df",
+      "kind": "li",
+      "requires_review": false,
+      "section": "gaps.html#open-gap-register",
+      "sha256": "5d7728b445dfc0c3f812410024462a89b3e9a482e312144714454aa69d38da93",
+      "words": 58
+    },
+    {
+      "after": "The simulation covers a local decision model only. It uses synthetic inputs, a fixed clock and an illustrative freshness interval. It does not implement or test a wallet, cryptogra",
+      "category": "prose",
+      "change": "added",
+      "key": "gaps.html#open-gap-register::li::e1150f530c9c",
+      "kind": "li",
+      "requires_review": false,
+      "section": "gaps.html#open-gap-register",
+      "sha256": "e1150f530c9c9a1573507ca2d2772645d995f2388d774c58ebae2eba05a2b8c0",
+      "words": 46
+    },
+    {
+      "after": "The manual keyboard, screen-reader, plain-language, language-change and assisted-service scripts in docs/profiles/wallet-manual-checks.md have not been run. No wallet, clinical, ac",
+      "category": "prose",
+      "change": "added",
+      "key": "gaps.html#open-gap-register::li::3f3c2a367c57",
+      "kind": "li",
+      "requires_review": false,
+      "section": "gaps.html#open-gap-register",
+      "sha256": "3f3c2a367c571e9e0cea2c87f79fd459ede46a8f65f1126904d21311805d6f64",
+      "words": 27
+    },
+    {
+      "after": "Test the Wallet profile with an implementation of the core and relevant extensions, including issuer trust and status-list handling; no independent run exists.",
+      "category": "prose",
+      "change": "added",
+      "key": "gaps.html#open-gap-register::li::5ca2b3284678",
+      "kind": "li",
+      "requires_review": false,
+      "section": "gaps.html#open-gap-register",
+      "sha256": "5ca2b32846781111806cf73be464ceebc3c6704e1dfc7dc6b7274962b2705e5e",
+      "words": 23
+    },
+    {
+      "after": "Run the manual accessibility and assisted-service scripts with disabled participants and record the results separately.",
+      "category": "prose",
+      "change": "added",
+      "key": "gaps.html#open-gap-register::li::8b4a4b0a0780",
+      "kind": "li",
+      "requires_review": false,
+      "section": "gaps.html#open-gap-register",
+      "sha256": "8b4a4b0a0780b164c5d31c5946622721e53b65d0893698534955cc9bb74069e5",
+      "words": 15
+    },
+    {
+      "after": "Resolve the open offline-freshness requirement gap, decision time limits with a clinical/legal reviewer, and obtain independent reproduction.",
+      "category": "prose",
+      "change": "added",
+      "key": "gaps.html#open-gap-register::li::58292ae6b805",
+      "kind": "li",
+      "requires_review": false,
+      "section": "gaps.html#open-gap-register",
+      "sha256": "58292ae6b805d5aeae74edbae7414cd4e8f23731e01d25059c5c3cda29563ccf",
+      "words": 18
     },
     {
       "after": "GovStack beta preview provenance",
@@ -1075,6 +1174,12 @@
     {
       "category": "linked-resource",
       "change": "added",
+      "key": "docs/profiles/wallet.md",
+      "requires_review": false
+    },
+    {
+      "category": "linked-resource",
+      "change": "added",
       "key": "docs/upstream/govstack-mappings.md",
       "requires_review": false
     },
@@ -1093,7 +1198,7 @@
       "requires_review": true
     },
     {
-      "after_sha256": "b7f971453503fc14263b2a6f480877cd84d6cf5d0afd09706090ea510a271fca",
+      "after_sha256": "5e1217b8dd2d4a51ea28299225280fcfaae85e180b4b99eafc8a4698943c9c5e",
       "before_sha256": "564bc0dd6410613c81db64b10dca3fad2b9812c8685901fd268410273958df74",
       "category": "linked-resource",
       "change": "modified",
@@ -1101,7 +1206,7 @@
       "requires_review": true
     },
     {
-      "after_sha256": "2685dc3312c90804de484d7bd602d558294a86574d3fc5a4c96567561a75f6ac",
+      "after_sha256": "318a62595b0c8f02c01385da5f0d1195678d7efdd92d5c31ccc238f87b7ffdd5",
       "before_sha256": "56b7ebecc5e96a996b70ba8a23af91ead3e97a4482f052f7801459ce080afbef",
       "category": "linked-resource",
       "change": "modified",
@@ -1109,7 +1214,7 @@
       "requires_review": true
     },
     {
-      "after_sha256": "c0c58016028986fcf74b42738935990156b64cbcba2349f042b14a455080281b",
+      "after_sha256": "7634351ded910f783cdcb403f8d499a52d4952c2d538808b9bef74e46178583d",
       "before_sha256": "7351f6cb06040b70a9b16eeef8526f69cbccfb3fce4db99c12906f9bf9ea5293",
       "category": "linked-resource",
       "change": "modified",
@@ -1125,7 +1230,7 @@
       "requires_review": true
     },
     {
-      "after_sha256": "560462cc289e5f92fc21dce3f6dd34094eb6a0af5ea600a6d61efe1dd0dbe22e",
+      "after_sha256": "90e0143dc2a9880389aa330fb514669bd444c1f36c9eccd5a0d2a80770c9da86",
       "before_sha256": "5d7554250d60f9e4613c6e54d1f166ce3a789cdd42338cf5ea724ea6c27ab7a4",
       "category": "linked-resource",
       "change": "modified",
@@ -1169,7 +1274,7 @@
       "requires_review": true
     },
     {
-      "after_sha256": "668acbb304cba1841a6a772eeeaf6ab5d38aa34fc11ec436539bc9bacb04ae24",
+      "after_sha256": "7f3192b7af1c71080693e5a5c5437e02f51df02b2ba8d3cdf6f71406d9987a65",
       "before_sha256": "65bd4c530cd4b138a90065f6b2d3587ba24d48a0cea27a3a776fa9b1441927e2",
       "category": "public-json-hash",
       "change": "modified",
@@ -1233,7 +1338,7 @@
       "requires_review": true
     },
     {
-      "after_sha256": "b7f971453503fc14263b2a6f480877cd84d6cf5d0afd09706090ea510a271fca",
+      "after_sha256": "5e1217b8dd2d4a51ea28299225280fcfaae85e180b4b99eafc8a4698943c9c5e",
       "before_sha256": "564bc0dd6410613c81db64b10dca3fad2b9812c8685901fd268410273958df74",
       "category": "public-json-hash",
       "change": "modified",
@@ -1273,7 +1378,15 @@
       "requires_review": true
     },
     {
-      "after_sha256": "2685dc3312c90804de484d7bd602d558294a86574d3fc5a4c96567561a75f6ac",
+      "after_sha256": "8e6e5f90e5341fb433b56a5d21f960a415744ff85f1f9f2a0564bd8a35091760",
+      "before_sha256": "eb9360dd8c927f60f768a9b92f4ae4b522ca4ce8f005f102ab4ecf66ba6af41f",
+      "category": "public-json-hash",
+      "change": "modified",
+      "key": "data/blocks.json",
+      "requires_review": true
+    },
+    {
+      "after_sha256": "318a62595b0c8f02c01385da5f0d1195678d7efdd92d5c31ccc238f87b7ffdd5",
       "before_sha256": "56b7ebecc5e96a996b70ba8a23af91ead3e97a4482f052f7801459ce080afbef",
       "category": "public-json-hash",
       "change": "modified",
@@ -1281,7 +1394,7 @@
       "requires_review": true
     },
     {
-      "after_sha256": "c0c58016028986fcf74b42738935990156b64cbcba2349f042b14a455080281b",
+      "after_sha256": "7634351ded910f783cdcb403f8d499a52d4952c2d538808b9bef74e46178583d",
       "before_sha256": "7351f6cb06040b70a9b16eeef8526f69cbccfb3fce4db99c12906f9bf9ea5293",
       "category": "public-json-hash",
       "change": "modified",
@@ -1349,6 +1462,13 @@
       "change": "modified",
       "key": "search-index-metadata",
       "requires_review": true
+    },
+    {
+      "after": "docs/profiles/wallet.md",
+      "category": "page-link",
+      "change": "added",
+      "key": "building-blocks.html::capability-catalogue::1: read the profile -> docs/profiles/wallet.md",
+      "requires_review": false
     },
     {
       "after": "data/catalogue.json",
@@ -1500,7 +1620,7 @@
   ],
   "generated_by": "tools/content_preservation.py",
   "kind": "content-preservation-comparison",
-  "observation_sha256": "aabc9ada0eb362e009bfef8f16c4239b96ca1091a9239d8157056835832d4456",
+  "observation_sha256": "561799e3e90519e0fb5e79cf60b5c0b4286277134959301aea21461e0e52a8fc",
   "requires_review": [
     {
       "after": null,
@@ -1592,7 +1712,7 @@
       "requires_review": true
     },
     {
-      "after_sha256": "b7f971453503fc14263b2a6f480877cd84d6cf5d0afd09706090ea510a271fca",
+      "after_sha256": "5e1217b8dd2d4a51ea28299225280fcfaae85e180b4b99eafc8a4698943c9c5e",
       "before_sha256": "564bc0dd6410613c81db64b10dca3fad2b9812c8685901fd268410273958df74",
       "category": "linked-resource",
       "change": "modified",
@@ -1600,7 +1720,7 @@
       "requires_review": true
     },
     {
-      "after_sha256": "2685dc3312c90804de484d7bd602d558294a86574d3fc5a4c96567561a75f6ac",
+      "after_sha256": "318a62595b0c8f02c01385da5f0d1195678d7efdd92d5c31ccc238f87b7ffdd5",
       "before_sha256": "56b7ebecc5e96a996b70ba8a23af91ead3e97a4482f052f7801459ce080afbef",
       "category": "linked-resource",
       "change": "modified",
@@ -1608,7 +1728,7 @@
       "requires_review": true
     },
     {
-      "after_sha256": "c0c58016028986fcf74b42738935990156b64cbcba2349f042b14a455080281b",
+      "after_sha256": "7634351ded910f783cdcb403f8d499a52d4952c2d538808b9bef74e46178583d",
       "before_sha256": "7351f6cb06040b70a9b16eeef8526f69cbccfb3fce4db99c12906f9bf9ea5293",
       "category": "linked-resource",
       "change": "modified",
@@ -1624,7 +1744,7 @@
       "requires_review": true
     },
     {
-      "after_sha256": "560462cc289e5f92fc21dce3f6dd34094eb6a0af5ea600a6d61efe1dd0dbe22e",
+      "after_sha256": "90e0143dc2a9880389aa330fb514669bd444c1f36c9eccd5a0d2a80770c9da86",
       "before_sha256": "5d7554250d60f9e4613c6e54d1f166ce3a789cdd42338cf5ea724ea6c27ab7a4",
       "category": "linked-resource",
       "change": "modified",
@@ -1656,7 +1776,7 @@
       "requires_review": true
     },
     {
-      "after_sha256": "668acbb304cba1841a6a772eeeaf6ab5d38aa34fc11ec436539bc9bacb04ae24",
+      "after_sha256": "7f3192b7af1c71080693e5a5c5437e02f51df02b2ba8d3cdf6f71406d9987a65",
       "before_sha256": "65bd4c530cd4b138a90065f6b2d3587ba24d48a0cea27a3a776fa9b1441927e2",
       "category": "public-json-hash",
       "change": "modified",
@@ -1720,7 +1840,7 @@
       "requires_review": true
     },
     {
-      "after_sha256": "b7f971453503fc14263b2a6f480877cd84d6cf5d0afd09706090ea510a271fca",
+      "after_sha256": "5e1217b8dd2d4a51ea28299225280fcfaae85e180b4b99eafc8a4698943c9c5e",
       "before_sha256": "564bc0dd6410613c81db64b10dca3fad2b9812c8685901fd268410273958df74",
       "category": "public-json-hash",
       "change": "modified",
@@ -1760,7 +1880,15 @@
       "requires_review": true
     },
     {
-      "after_sha256": "2685dc3312c90804de484d7bd602d558294a86574d3fc5a4c96567561a75f6ac",
+      "after_sha256": "8e6e5f90e5341fb433b56a5d21f960a415744ff85f1f9f2a0564bd8a35091760",
+      "before_sha256": "eb9360dd8c927f60f768a9b92f4ae4b522ca4ce8f005f102ab4ecf66ba6af41f",
+      "category": "public-json-hash",
+      "change": "modified",
+      "key": "data/blocks.json",
+      "requires_review": true
+    },
+    {
+      "after_sha256": "318a62595b0c8f02c01385da5f0d1195678d7efdd92d5c31ccc238f87b7ffdd5",
       "before_sha256": "56b7ebecc5e96a996b70ba8a23af91ead3e97a4482f052f7801459ce080afbef",
       "category": "public-json-hash",
       "change": "modified",
@@ -1768,7 +1896,7 @@
       "requires_review": true
     },
     {
-      "after_sha256": "c0c58016028986fcf74b42738935990156b64cbcba2349f042b14a455080281b",
+      "after_sha256": "7634351ded910f783cdcb403f8d499a52d4952c2d538808b9bef74e46178583d",
       "before_sha256": "7351f6cb06040b70a9b16eeef8526f69cbccfb3fce4db99c12906f9bf9ea5293",
       "category": "public-json-hash",
       "change": "modified",
@@ -1840,7 +1968,7 @@
   ],
   "schema_version": "2.0",
   "summary": {
-    "added": 130,
+    "added": 141,
     "by_category": {
       "anchor": {
         "added": 11
@@ -1858,19 +1986,19 @@
         "added": 2
       },
       "linked-resource": {
-        "added": 4,
+        "added": 5,
         "modified": 6
       },
       "page-link": {
-        "added": 21
+        "added": 22
       },
       "prose": {
-        "added": 71,
+        "added": 80,
         "modified": 3
       },
       "public-json-hash": {
         "added": 2,
-        "modified": 18
+        "modified": 19
       },
       "search-contract": {
         "modified": 1
@@ -1885,9 +2013,9 @@
         "added": 2
       }
     },
-    "modified": 32,
+    "modified": 33,
     "relocated": 0,
     "removed": 0,
-    "requires_review": 32
+    "requires_review": 33
   }
 }
