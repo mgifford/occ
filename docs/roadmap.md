@@ -174,6 +174,12 @@ Install and clinical flow are verified; backup, restore and upgrade are explicit
 **P5-1 progress (2026-12-04):** procurement guidance maps requirement IDs to evidence tiers, contract
 clauses, evaluation design and common failure modes. Draft; not legal advice.
 
+**P5-1 progress (2026-12-22):** added seven structured procurement evidence rows for the Wallet
+and Document Management profiles, generated from `data/govstack-procurement.json` into the
+adoption page and a portable Markdown export. Method, outcome and independence are separate.
+There is no total score, no supplier is qualified, and synthetic model passes are not supplier
+evidence. Nine accessibility manual checks are documented as not run.
+
 **P5-2 progress (2026-12-04):** governance process published in `GOVERNANCE.md` (roles, decision paths,
 review checklist, disagreement, versioning, conflicts). Issue-ready upstream proposals drafted in
 `docs/upstream/collaboration.md`; none submitted.

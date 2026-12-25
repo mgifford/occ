@@ -41,6 +41,8 @@ GOVSTACK_SOURCES = GOVSTACK_SOURCES_DOC['sources']
 GOVSTACK_SOURCES_BY_ID = {s['id']: s for s in GOVSTACK_SOURCES}
 GOVSTACK_MAPPINGS_DOC = json.loads((ROOT/'data/govstack-mappings.json').read_text())
 GOVSTACK_MAPPINGS = GOVSTACK_MAPPINGS_DOC['items']
+GOVSTACK_PROCUREMENT_DOC = json.loads((ROOT/'data/govstack-procurement.json').read_text())
+GOVSTACK_PROCUREMENT = GOVSTACK_PROCUREMENT_DOC['items']
 WHO_LAYERS = [('foundational-shared-data', 'Foundational shared data'), ('business-services', 'Business services')]
 REQUIREMENTS = json.loads((ROOT/'data/requirements.json').read_text())['items']
 ASSESSMENTS = json.loads((ROOT/'data/assessments.json').read_text())['items']
@@ -232,6 +234,7 @@ FOUNDATION = {
     'who_adjudication': json.loads((ROOT/'data/who-dpi-h-adjudication.json').read_text()),
     'govstack_sources': GOVSTACK_SOURCES_DOC,
     'govstack_mappings': GOVSTACK_MAPPINGS_DOC,
+    'govstack_procurement': GOVSTACK_PROCUREMENT_DOC,
 }, indent=2, ensure_ascii=False) + '\n')
 
 build_repository_inventory()
@@ -1009,6 +1012,88 @@ readiness_governance_html = section(
     '<p>' + link('docs/adoption/change-plan-template.md', 'Institutional readiness and change plan template') + ' · ' + link('data/governance.json', 'Readiness dimensions (JSON)') + '</p>',
     'Readiness is not a maturity score. Record what exists, what is missing and who owns the gap.',
     cls='white', ident='authorization-readiness')
+
+govstack_procurement_rows = []
+for item in GOVSTACK_PROCUREMENT:
+    evidence = item['evidence']
+    applicability = item['applicability']
+    upstream = item['upstream']
+    req_links = ' · '.join(link('requirements.html#' + rid, rid) for rid in item['requirement_ids'])
+    map_links = ' · '.join(link('building-blocks.html#' + mid, mid) for mid in item['mapping_ids']) or '—'
+    test_links = ' · '.join(f'<code>{e(tid)}</code>' for tid in item['test_case_ids']) or 'none (acceptance steps below)'
+    evidence_ref = (link(evidence['evidence_reference'], evidence['evidence_reference'])
+                    if evidence.get('evidence_reference') else 'none yet')
+    applicability_text = e(applicability['state']) + (
+        ' — ' + e(applicability['condition']) if applicability.get('condition') else '')
+    steps = '<ol>' + ''.join(f'<li>{e(step)}</li>' for step in item['acceptance_steps']) + '</ol>'
+    limitations = '<ul>' + ''.join(f'<li>{e(x)}</li>' for x in evidence['limitations']) + '</ul>'
+    govstack_procurement_rows.append(
+        f'<tr id="{e(item["id"])}"><th scope="row"><code>{e(item["id"])}</code><br>'
+        f'{e(item["title"])}<br><span class="small">{e(item["profile"])}</span></th>'
+        f'<td><p><strong>Requirement:</strong> {req_links}</p><p>{e(item["patient_need"])}</p>'
+        f'<p class="small">Mapping: {map_links}<br>Tests: {test_links}</p></td>'
+        f'<td><p><strong>Upstream edition:</strong> {e(upstream.get("edition") or "not established")}</p>'
+        f'<p><strong>Module:</strong> {e(upstream.get("module") or "not established")}</p>'
+        f'<p><strong>Level:</strong> {e(upstream.get("level") or "not established")}</p>'
+        f'<p><strong>OCC addition:</strong> {e(item["occ_addition"])}</p></td>'
+        f'<td><p><strong>Applicability:</strong> {applicability_text}</p>'
+        f'<p><strong>Buyer question:</strong> {e(item["buyer_question"])}</p></td>'
+        f'<td>{e(item["supplier_deliverable"])}</td>'
+        f'<td>{steps}<p><strong>Expected result:</strong> {e(item["expected_result"])}</p></td>'
+        f'<td><p><strong>Method:</strong> {e(evidence["method"])} · <strong>Outcome:</strong> '
+        f'{e(evidence["outcome"])} · <strong>Independence:</strong> {e(evidence["independence"])}</p>'
+        f'<p><strong>Reference:</strong> {evidence_ref}</p>'
+        f'<p><strong>Product/version:</strong> {e(evidence.get("product_version_tested") or "none — no supplier product tested")}</p>'
+        f'<p><strong>Date:</strong> {e(evidence.get("evaluated_on") or "not evaluated")} · '
+        f'<strong>Relationship:</strong> {e(evidence["evaluator_relationship"])}</p>'
+        f'<p><strong>Scope:</strong> {e(evidence["scope"])}</p></td>'
+        f'<td>{limitations}<p><strong>Known failures:</strong> '
+        f'{e(", ".join(evidence.get("known_failures") or []) or "none recorded")}</p>'
+        f'<p><strong>Next review:</strong> {e(evidence.get("next_review") or "not set")}</p>'
+        f'<p><strong>Qualification:</strong> {e(item["qualification"])}</p></td></tr>')
+govstack_procurement_manual_rows = ''.join(
+    f'<tr><th scope="row"><code>{e(x["id"])}</code></th><td>{e(x["task"])}</td>'
+    f'<td>{e(x["criteria"])}</td><td><span class="tag gap">{e(x["status"])}</span></td></tr>'
+    for x in GOVSTACK_PROCUREMENT_DOC['manual_checks'])
+govstack_procurement_html = section(
+    'GovStack procurement evidence: Wallet and Document Management',
+    '<div class="prose"><p>' + e(GOVSTACK_PROCUREMENT_DOC['note']) + '</p>'
+    '<p><strong>No total score, ranking or blanket qualification.</strong> '
+    + e(GOVSTACK_PROCUREMENT_DOC['aggregation_rule']) + ' ' + e(GOVSTACK_PROCUREMENT_DOC['priority_rule'])
+    + ' ' + e(GOVSTACK_PROCUREMENT_DOC['community_health_rule']) + '</p>'
+    '<p><strong>Evidence method, outcome and independence are separate:</strong> '
+    + e('method = ' + ', '.join(GOVSTACK_PROCUREMENT_DOC['evidence_dimensions']['method'])
+        + '; outcome = ' + ', '.join(GOVSTACK_PROCUREMENT_DOC['evidence_dimensions']['outcome'])
+        + '; independence = ' + ', '.join(GOVSTACK_PROCUREMENT_DOC['evidence_dimensions']['independence']))
+    + '. ' + e(GOVSTACK_PROCUREMENT_DOC['evidence_dimensions']['note']) + '</p></div>'
+    + '<div class="tablewrap" tabindex="0" role="region" aria-label="GovStack procurement evidence rows">'
+    + '<table><caption>Procurement evidence rows for the Wallet and Document Management healthcare '
+    + 'profiles; synthetic evidence is not supplier qualification</caption><thead><tr>'
+    + '<th scope="col">Row and profile</th><th scope="col">Requirement and patient need</th>'
+    + '<th scope="col">Upstream edition, module, level and OCC addition</th>'
+    + '<th scope="col">Applicability and buyer question</th><th scope="col">Supplier deliverable</th>'
+    + '<th scope="col">Acceptance steps and expected result</th>'
+    + '<th scope="col">Evidence state, reference and relationship</th>'
+    + '<th scope="col">Limitations, next review and qualification</th></tr></thead><tbody>'
+    + ''.join(govstack_procurement_rows) + '</tbody></table></div>'
+    + '<h3>Manual accessibility checks — not run</h3><p>' + e(GOVSTACK_PROCUREMENT_DOC['manual_check_criteria']) + '</p>'
+    + '<div class="tablewrap" tabindex="0" role="region" aria-label="Manual accessibility checks for the two profiles">'
+    + '<table><caption>Manual accessibility task checks and candidate WCAG 2.2 AA criteria; none has been verified</caption>'
+    + '<thead><tr><th scope="col">Check</th><th scope="col">Task</th>'
+    + '<th scope="col">Candidate criteria</th><th scope="col">Status</th></tr></thead><tbody>'
+    + govstack_procurement_manual_rows + '</tbody></table></div>'
+    + '<p>' + link('docs/procurement/govstack-accessibility-manual-scripts.md', 'Read the manual scripts') + '</p>'
+    + '<div class="callout warning"><p><strong>Fictional counterexample:</strong> '
+    + e(GOVSTACK_PROCUREMENT_DOC['counterexample']['label']) + '. '
+    + e(GOVSTACK_PROCUREMENT_DOC['counterexample']['explanation']) + '</p></div>'
+    + '<p><strong>Qualified suppliers:</strong> none. ' + ('No supplier is qualified by this register.' if GOVSTACK_PROCUREMENT_DOC['no_supplier_qualified'] else '') + '</p>'
+    + '<p>' + link('data/govstack-procurement.json', 'Procurement evidence register (JSON)')
+    + ' · ' + link('demo/govstack-procurement/procurement-evidence.md', 'Portable Markdown export')
+    + ' · ' + link('docs/procurement/guidance.md', 'Procurement guidance')
+    + ' · ' + link('docs/procurement/patient-criteria.md', 'Patient-experience criteria') + '</p>',
+    'These rows extend the existing procurement guidance. They do not qualify a supplier, certify a '
+    'draft extension or replace the existing evidence register.',
+    cls='tinted', ident='govstack-procurement-evidence')
 
 governance_rq_cards = []
 for rq in GOVERNANCE['research_questions']:
@@ -4020,6 +4105,7 @@ adoption_page_blocks = [
     adoption_modular_html,
     migration_procurement_html,
     procurement_governance_html,
+    govstack_procurement_html,
     adoption_playbook_html,
     adoption_leadership_html,
     adoption_experience_html,

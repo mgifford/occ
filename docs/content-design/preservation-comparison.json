@@ -23,6 +23,12 @@
     {
       "category": "api-file",
       "change": "added",
+      "key": "public-json:data/govstack-procurement.json",
+      "requires_review": false
+    },
+    {
+      "category": "api-file",
+      "change": "added",
       "key": "public-json:data/govstack-sources.json",
       "requires_review": false
     },
@@ -35,7 +41,109 @@
     {
       "category": "linked-json",
       "change": "added",
+      "key": "json-link:data/govstack-procurement.json",
+      "requires_review": false
+    },
+    {
+      "category": "linked-json",
+      "change": "added",
       "key": "json-link:data/govstack-sources.json",
+      "requires_review": false
+    },
+    {
+      "category": "linked-json",
+      "change": "added",
+      "key": "json-link:demo/govstack-document-management/evidence/document-access-report.json",
+      "requires_review": false
+    },
+    {
+      "category": "linked-json",
+      "change": "added",
+      "key": "json-link:demo/govstack-wallet/evidence/wallet-decision-report.json",
+      "requires_review": false
+    },
+    {
+      "category": "fragment-reference",
+      "change": "added",
+      "key": "reference:adoption.html -> adoption.html#govstack-procurement-evidence",
+      "requires_review": false
+    },
+    {
+      "category": "fragment-reference",
+      "change": "added",
+      "key": "reference:adoption.html -> adoption.html#manual-accessibility-checks-not-run",
+      "requires_review": false
+    },
+    {
+      "category": "fragment-reference",
+      "change": "added",
+      "key": "reference:adoption.html -> building-blocks.html#GVM-DOC-001",
+      "requires_review": false
+    },
+    {
+      "category": "fragment-reference",
+      "change": "added",
+      "key": "reference:adoption.html -> building-blocks.html#GVM-DOC-002",
+      "requires_review": false
+    },
+    {
+      "category": "fragment-reference",
+      "change": "added",
+      "key": "reference:adoption.html -> building-blocks.html#GVM-DOC-004",
+      "requires_review": false
+    },
+    {
+      "category": "fragment-reference",
+      "change": "added",
+      "key": "reference:adoption.html -> building-blocks.html#GVM-WALLET-001",
+      "requires_review": false
+    },
+    {
+      "category": "fragment-reference",
+      "change": "added",
+      "key": "reference:adoption.html -> building-blocks.html#GVM-WALLET-002",
+      "requires_review": false
+    },
+    {
+      "category": "fragment-reference",
+      "change": "added",
+      "key": "reference:adoption.html -> building-blocks.html#GVM-WALLET-003",
+      "requires_review": false
+    },
+    {
+      "category": "fragment-reference",
+      "change": "added",
+      "key": "reference:adoption.html -> building-blocks.html#GVM-WALLET-005",
+      "requires_review": false
+    },
+    {
+      "category": "fragment-reference",
+      "change": "added",
+      "key": "reference:adoption.html -> glossary.html#qr",
+      "requires_review": false
+    },
+    {
+      "category": "fragment-reference",
+      "change": "added",
+      "key": "reference:adoption.html -> requirements.html#OCC-LHR-R002",
+      "requires_review": false
+    },
+    {
+      "category": "fragment-reference",
+      "change": "added",
+      "key": "reference:adoption.html -> requirements.html#OCC-LHR-R006",
+      "requires_review": false
+    },
+    {
+      "category": "fragment-reference",
+      "change": "added",
+      "key": "reference:adoption.html -> requirements.html#OCC-PATIENT-R010",
+      "requires_review": false
+    },
+    {
+      "category": "fragment-reference",
+      "change": "added",
+      "key": "reference:adoption.html -> requirements.html#OCC-PATIENT-SHARE-R001",
       "requires_review": false
     },
     {
@@ -174,6 +282,60 @@
       "category": "fragment-reference",
       "change": "added",
       "key": "reference:building-blocks.html -> requirements.html#OCC-PATIENT-SHARE-R001",
+      "requires_review": false
+    },
+    {
+      "category": "anchor",
+      "change": "added",
+      "key": "adoption.html:OCC-PROC-CROSS-001",
+      "requires_review": false
+    },
+    {
+      "category": "anchor",
+      "change": "added",
+      "key": "adoption.html:OCC-PROC-CROSS-002",
+      "requires_review": false
+    },
+    {
+      "category": "anchor",
+      "change": "added",
+      "key": "adoption.html:OCC-PROC-DOC-001",
+      "requires_review": false
+    },
+    {
+      "category": "anchor",
+      "change": "added",
+      "key": "adoption.html:OCC-PROC-DOC-002",
+      "requires_review": false
+    },
+    {
+      "category": "anchor",
+      "change": "added",
+      "key": "adoption.html:OCC-PROC-WALLET-001",
+      "requires_review": false
+    },
+    {
+      "category": "anchor",
+      "change": "added",
+      "key": "adoption.html:OCC-PROC-WALLET-002",
+      "requires_review": false
+    },
+    {
+      "category": "anchor",
+      "change": "added",
+      "key": "adoption.html:OCC-PROC-WALLET-003",
+      "requires_review": false
+    },
+    {
+      "category": "anchor",
+      "change": "added",
+      "key": "adoption.html:govstack-procurement-evidence",
+      "requires_review": false
+    },
+    {
+      "category": "anchor",
+      "change": "added",
+      "key": "adoption.html:manual-accessibility-checks-not-run",
       "requires_review": false
     },
     {
@@ -612,6 +774,13 @@
       "section": "gaps.html#open-gap-register"
     },
     {
+      "after": "GovStack procurement evidence: Wallet and Document Management",
+      "category": "section",
+      "change": "added",
+      "key": "adoption.html#govstack-procurement-evidence",
+      "requires_review": false
+    },
+    {
       "after": "GovStack beta preview provenance",
       "category": "section",
       "change": "added",
@@ -624,6 +793,17 @@
       "change": "added",
       "key": "building-blocks.html#govstack-wallet-requirement-crosswalk",
       "requires_review": false
+    },
+    {
+      "after": "GovStack procurement evidence: Wallet and Document Management",
+      "category": "prose",
+      "change": "added",
+      "key": "adoption.html#adoption-entry::li::c453fd6296e5",
+      "kind": "li",
+      "requires_review": false,
+      "section": "adoption.html#adoption-entry",
+      "sha256": "c453fd6296e51a2f734598dee2f3cba6c9819961ad28995c171cc0fd0b6c9251",
+      "words": 7
     },
     {
       "after": "Healthcare profile: read the profile",
@@ -1031,6 +1211,127 @@
       "section": "gaps.html#open-gap-register",
       "sha256": "58292ae6b805d5aeae74edbae7414cd4e8f23731e01d25059c5c3cda29563ccf",
       "words": 18
+    },
+    {
+      "after": "GovStack procurement evidence: Wallet and Document Management",
+      "category": "prose",
+      "change": "added",
+      "key": "adoption.html#govstack-procurement-evidence::h2::c453fd6296e5",
+      "kind": "h2",
+      "requires_review": false,
+      "section": "adoption.html#govstack-procurement-evidence",
+      "sha256": "c453fd6296e51a2f734598dee2f3cba6c9819961ad28995c171cc0fd0b6c9251",
+      "words": 7
+    },
+    {
+      "after": "These rows extend the existing procurement guidance. They do not qualify a supplier, certify a draft extension or replace the existing evidence register.",
+      "category": "prose",
+      "change": "added",
+      "key": "adoption.html#govstack-procurement-evidence::p::3605c67a00a8",
+      "kind": "p",
+      "requires_review": false,
+      "section": "adoption.html#govstack-procurement-evidence",
+      "sha256": "3605c67a00a8b34d39020c9745fd5a8ae04aabce02d472955e0396ea32bd98c5",
+      "words": 23
+    },
+    {
+      "after": "Draft procurement questions and evidence states for the Wallet and Document Management healthcare profiles. This is technical guidance, not legal advice, a vendor qualification or ",
+      "category": "prose",
+      "change": "added",
+      "key": "adoption.html#govstack-procurement-evidence::p::2ef44b6590ed",
+      "kind": "p",
+      "requires_review": false,
+      "section": "adoption.html#govstack-procurement-evidence",
+      "sha256": "2ef44b6590ed5a8e1910cf546aca8d9a9764540ea7c9d23cb34f3109f21234de",
+      "words": 28
+    },
+    {
+      "after": "No total score, ranking or blanket qualification. No total score, ranking or blanket qualification. Report the method, outcome, independence, failures and limits separately. Procur",
+      "category": "prose",
+      "change": "added",
+      "key": "adoption.html#govstack-procurement-evidence::p::2baca4ec9e13",
+      "kind": "p",
+      "requires_review": false,
+      "section": "adoption.html#govstack-procurement-evidence",
+      "sha256": "2baca4ec9e1364a5d8b82a96369b3a2f1f22fee01fe1e56e92e97866117bcd4c",
+      "words": 62
+    },
+    {
+      "after": "Evidence method, outcome and independence are separate: method = synthetic, supplier-provided, local, independent-reproduction, none, manual-review; outcome = pending, pass, fail, ",
+      "category": "prose",
+      "change": "added",
+      "key": "adoption.html#govstack-procurement-evidence::p::c382270ba037",
+      "kind": "p",
+      "requires_review": false,
+      "section": "adoption.html#govstack-procurement-evidence",
+      "sha256": "c382270ba037dd629b280f09a221914ca0fc364d567235d6969d1b5f9b0d189b",
+      "words": 55
+    },
+    {
+      "after": "Manual accessibility checks — not run",
+      "category": "prose",
+      "change": "added",
+      "key": "adoption.html#govstack-procurement-evidence::h3::91ecebe58b8a",
+      "kind": "h3",
+      "requires_review": false,
+      "section": "adoption.html#govstack-procurement-evidence",
+      "sha256": "91ecebe58b8a91cfdf342714de610a94422feb7e0243903869fa0dc6932c4c4a",
+      "words": 5
+    },
+    {
+      "after": "WCAG 2.2 AA is the web baseline. Other standards are not cited as applicable until their edition and applicability are checked; leave uncertain legal or document-standard mappings ",
+      "category": "prose",
+      "change": "added",
+      "key": "adoption.html#govstack-procurement-evidence::p::13edf794617c",
+      "kind": "p",
+      "requires_review": false,
+      "section": "adoption.html#govstack-procurement-evidence",
+      "sha256": "13edf794617cbbecd8965d2f7f06e9e9411a6fbbd40f622d04cd1c806cf935c8",
+      "words": 30
+    },
+    {
+      "after": "Read the manual scripts",
+      "category": "prose",
+      "change": "added",
+      "key": "adoption.html#govstack-procurement-evidence::p::98d8e916591c",
+      "kind": "p",
+      "requires_review": false,
+      "section": "adoption.html#govstack-procurement-evidence",
+      "sha256": "98d8e916591caf8dcd41cab042800e24eb17efe56f6816c47f39b793df6542fb",
+      "words": 4
+    },
+    {
+      "after": "Fictional counterexample: Strong community health does not offset a failed privacy or access-control check. A fictional supplier with strong maintenance signals still fails a priva",
+      "category": "prose",
+      "change": "added",
+      "key": "adoption.html#govstack-procurement-evidence::p::2158c1aa3f00",
+      "kind": "p",
+      "requires_review": false,
+      "section": "adoption.html#govstack-procurement-evidence",
+      "sha256": "2158c1aa3f0023c4d3f16078b18c8bd27be5e365a0af67dafbf7b187c77bc5d7",
+      "words": 43
+    },
+    {
+      "after": "Qualified suppliers: none. No supplier is qualified by this register.",
+      "category": "prose",
+      "change": "added",
+      "key": "adoption.html#govstack-procurement-evidence::p::f1f7e75c58cc",
+      "kind": "p",
+      "requires_review": false,
+      "section": "adoption.html#govstack-procurement-evidence",
+      "sha256": "f1f7e75c58cc4e7dd6ceabd89a0561e1fdc22a6ea368dd6927f0d363c9313f46",
+      "words": 10
+    },
+    {
+      "after": "Procurement evidence register (JSON) · Portable Markdown export · Procurement guidance · Patient-experience criteria",
+      "category": "prose",
+      "change": "added",
+      "key": "adoption.html#govstack-procurement-evidence::p::e4945b52790e",
+      "kind": "p",
+      "requires_review": false,
+      "section": "adoption.html#govstack-procurement-evidence",
+      "sha256": "e4945b52790e5f68f2bbedf8b6ebc8b480aad5a396809d44e2563fc2be41da08",
+      "words": 11
     },
     {
       "after": "GovStack beta preview provenance",
@@ -2067,6 +2368,20 @@
       "words": 13
     },
     {
+      "after": "Procurement evidence rows for the Wallet and Document Management healthcare profiles; synthetic evidence is not supplier qualification",
+      "category": "table",
+      "change": "added",
+      "key": "adoption.html#govstack-procurement-evidence::table-1",
+      "requires_review": false
+    },
+    {
+      "after": "Manual accessibility task checks and candidate WCAG 2.2 AA criteria; none has been verified",
+      "category": "table",
+      "change": "added",
+      "key": "adoption.html#govstack-procurement-evidence::table-2",
+      "requires_review": false
+    },
+    {
       "after": "GovStack beta previews observed 2026-12-22; declarations are not a release or maturity claim",
       "category": "table",
       "change": "added",
@@ -2096,7 +2411,37 @@
     {
       "category": "linked-resource",
       "change": "added",
+      "key": "data/govstack-procurement.json",
+      "requires_review": false
+    },
+    {
+      "category": "linked-resource",
+      "change": "added",
       "key": "data/govstack-sources.json",
+      "requires_review": false
+    },
+    {
+      "category": "linked-resource",
+      "change": "added",
+      "key": "demo/govstack-document-management/evidence/document-access-report.json",
+      "requires_review": false
+    },
+    {
+      "category": "linked-resource",
+      "change": "added",
+      "key": "demo/govstack-procurement/procurement-evidence.md",
+      "requires_review": false
+    },
+    {
+      "category": "linked-resource",
+      "change": "added",
+      "key": "demo/govstack-wallet/evidence/wallet-decision-report.json",
+      "requires_review": false
+    },
+    {
+      "category": "linked-resource",
+      "change": "added",
+      "key": "docs/procurement/govstack-accessibility-manual-scripts.md",
       "requires_review": false
     },
     {
@@ -2132,7 +2477,7 @@
       "requires_review": true
     },
     {
-      "after_sha256": "7db11ea403126a3abc4d380593bc109e45aaee6a32b039f6b55246d9a12aec66",
+      "after_sha256": "ab090d33c4c4bb28598fe2f8171f0cd1ae3df460e197eeadc598dda64a5534c6",
       "before_sha256": "564bc0dd6410613c81db64b10dca3fad2b9812c8685901fd268410273958df74",
       "category": "linked-resource",
       "change": "modified",
@@ -2140,7 +2485,7 @@
       "requires_review": true
     },
     {
-      "after_sha256": "095fc5161ec15806d0db6df596eaf01b885518e6ceb059cf6e35f1df8e922493",
+      "after_sha256": "795efb6724f0a33f74e3d2d11886881edafd50fcc1e90bc889835fa220742c9b",
       "before_sha256": "56b7ebecc5e96a996b70ba8a23af91ead3e97a4482f052f7801459ce080afbef",
       "category": "linked-resource",
       "change": "modified",
@@ -2156,7 +2501,15 @@
       "requires_review": true
     },
     {
-      "after_sha256": "2e8306bc57da5fd9e98e0a092a753f89b0a526c1490ebb7f91a2143cec45a301",
+      "after_sha256": "208405ea55dd558c561aaebb66039c4f8882a36a7861a9b14f79ca773bdb78c8",
+      "before_sha256": "e88f4e6b1d373fe7deaec24ca0f0143927e0ec9faf57bf57c02f5e1645a8eeec",
+      "category": "linked-resource",
+      "change": "modified",
+      "key": "docs/procurement/guidance.md",
+      "requires_review": true
+    },
+    {
+      "after_sha256": "d50b8dfcfc32b3b4ccd0f9a4478bfb7b961e63cf83afbed9e4e3065ee1e059b4",
       "before_sha256": "2955797f3c41cd83078390dd5e790b72a9a55fe83bae8f85c6c3ba09120fcdc3",
       "category": "linked-resource",
       "change": "modified",
@@ -2164,7 +2517,7 @@
       "requires_review": true
     },
     {
-      "after_sha256": "d4ee8324ba4e39ea3df4745b244cfa7b629655e637d301c1378d456b02a9e8fb",
+      "after_sha256": "f0984e346e152ef9ce0d06b8377d85b13dad77501485ecef607ff3ff45086294",
       "before_sha256": "5d7554250d60f9e4613c6e54d1f166ce3a789cdd42338cf5ea724ea6c27ab7a4",
       "category": "linked-resource",
       "change": "modified",
@@ -2175,6 +2528,12 @@
       "category": "public-json-hash",
       "change": "added",
       "key": "data/govstack-mappings.json",
+      "requires_review": false
+    },
+    {
+      "category": "public-json-hash",
+      "change": "added",
+      "key": "data/govstack-procurement.json",
       "requires_review": false
     },
     {
@@ -2208,7 +2567,7 @@
       "requires_review": true
     },
     {
-      "after_sha256": "de3004a3a736ecea49e03f24449b2e8e3954f6d225e1938119d5f58d6ff30090",
+      "after_sha256": "749ac2b76255cc284e12f6bb5cb740699f6b171b30511f69f27076c78ab29869",
       "before_sha256": "65bd4c530cd4b138a90065f6b2d3587ba24d48a0cea27a3a776fa9b1441927e2",
       "category": "public-json-hash",
       "change": "modified",
@@ -2272,7 +2631,7 @@
       "requires_review": true
     },
     {
-      "after_sha256": "7db11ea403126a3abc4d380593bc109e45aaee6a32b039f6b55246d9a12aec66",
+      "after_sha256": "ab090d33c4c4bb28598fe2f8171f0cd1ae3df460e197eeadc598dda64a5534c6",
       "before_sha256": "564bc0dd6410613c81db64b10dca3fad2b9812c8685901fd268410273958df74",
       "category": "public-json-hash",
       "change": "modified",
@@ -2320,7 +2679,7 @@
       "requires_review": true
     },
     {
-      "after_sha256": "095fc5161ec15806d0db6df596eaf01b885518e6ceb059cf6e35f1df8e922493",
+      "after_sha256": "795efb6724f0a33f74e3d2d11886881edafd50fcc1e90bc889835fa220742c9b",
       "before_sha256": "56b7ebecc5e96a996b70ba8a23af91ead3e97a4482f052f7801459ce080afbef",
       "category": "public-json-hash",
       "change": "modified",
@@ -2396,6 +2755,48 @@
       "change": "modified",
       "key": "search-index-metadata",
       "requires_review": true
+    },
+    {
+      "after": "#govstack-procurement-evidence",
+      "category": "page-link",
+      "change": "added",
+      "key": "adoption.html::adoption-entry::1: GovStack procurement evidence: Wallet and Document Management -> #govstack-procurement-evidence",
+      "requires_review": false
+    },
+    {
+      "after": "docs/procurement/patient-criteria.md",
+      "category": "page-link",
+      "change": "added",
+      "key": "adoption.html::govstack-procurement-evidence::1: Patient-experience criteria -> docs/procurement/patient-criteria.md",
+      "requires_review": false
+    },
+    {
+      "after": "demo/govstack-procurement/procurement-evidence.md",
+      "category": "page-link",
+      "change": "added",
+      "key": "adoption.html::govstack-procurement-evidence::1: Portable Markdown export -> demo/govstack-procurement/procurement-evidence.md",
+      "requires_review": false
+    },
+    {
+      "after": "data/govstack-procurement.json",
+      "category": "page-link",
+      "change": "added",
+      "key": "adoption.html::govstack-procurement-evidence::1: Procurement evidence register (JSON) -> data/govstack-procurement.json",
+      "requires_review": false
+    },
+    {
+      "after": "docs/procurement/guidance.md",
+      "category": "page-link",
+      "change": "added",
+      "key": "adoption.html::govstack-procurement-evidence::1: Procurement guidance -> docs/procurement/guidance.md",
+      "requires_review": false
+    },
+    {
+      "after": "docs/procurement/govstack-accessibility-manual-scripts.md",
+      "category": "page-link",
+      "change": "added",
+      "key": "adoption.html::govstack-procurement-evidence::1: Read the manual scripts -> docs/procurement/govstack-accessibility-manual-scripts.md",
+      "requires_review": false
     },
     {
       "after": "https://beta.specs.govstack.global/bb/document-management/",
@@ -2652,7 +3053,7 @@
   ],
   "generated_by": "tools/content_preservation.py",
   "kind": "content-preservation-comparison",
-  "observation_sha256": "f49a265ee478483d8c86d4280d4c75a33725eb3fd14fa5a25885540c19ee0155",
+  "observation_sha256": "3307860c5caafa156468a90cac06e49b6c3b1e827acfeb6ba10e041c8406c9f0",
   "requires_review": [
     {
       "after": "building-blocks.html#govstack-document-management",
@@ -2766,7 +3167,7 @@
       "requires_review": true
     },
     {
-      "after_sha256": "7db11ea403126a3abc4d380593bc109e45aaee6a32b039f6b55246d9a12aec66",
+      "after_sha256": "ab090d33c4c4bb28598fe2f8171f0cd1ae3df460e197eeadc598dda64a5534c6",
       "before_sha256": "564bc0dd6410613c81db64b10dca3fad2b9812c8685901fd268410273958df74",
       "category": "linked-resource",
       "change": "modified",
@@ -2774,7 +3175,7 @@
       "requires_review": true
     },
     {
-      "after_sha256": "095fc5161ec15806d0db6df596eaf01b885518e6ceb059cf6e35f1df8e922493",
+      "after_sha256": "795efb6724f0a33f74e3d2d11886881edafd50fcc1e90bc889835fa220742c9b",
       "before_sha256": "56b7ebecc5e96a996b70ba8a23af91ead3e97a4482f052f7801459ce080afbef",
       "category": "linked-resource",
       "change": "modified",
@@ -2790,7 +3191,15 @@
       "requires_review": true
     },
     {
-      "after_sha256": "2e8306bc57da5fd9e98e0a092a753f89b0a526c1490ebb7f91a2143cec45a301",
+      "after_sha256": "208405ea55dd558c561aaebb66039c4f8882a36a7861a9b14f79ca773bdb78c8",
+      "before_sha256": "e88f4e6b1d373fe7deaec24ca0f0143927e0ec9faf57bf57c02f5e1645a8eeec",
+      "category": "linked-resource",
+      "change": "modified",
+      "key": "docs/procurement/guidance.md",
+      "requires_review": true
+    },
+    {
+      "after_sha256": "d50b8dfcfc32b3b4ccd0f9a4478bfb7b961e63cf83afbed9e4e3065ee1e059b4",
       "before_sha256": "2955797f3c41cd83078390dd5e790b72a9a55fe83bae8f85c6c3ba09120fcdc3",
       "category": "linked-resource",
       "change": "modified",
@@ -2798,7 +3207,7 @@
       "requires_review": true
     },
     {
-      "after_sha256": "d4ee8324ba4e39ea3df4745b244cfa7b629655e637d301c1378d456b02a9e8fb",
+      "after_sha256": "f0984e346e152ef9ce0d06b8377d85b13dad77501485ecef607ff3ff45086294",
       "before_sha256": "5d7554250d60f9e4613c6e54d1f166ce3a789cdd42338cf5ea724ea6c27ab7a4",
       "category": "linked-resource",
       "change": "modified",
@@ -2830,7 +3239,7 @@
       "requires_review": true
     },
     {
-      "after_sha256": "de3004a3a736ecea49e03f24449b2e8e3954f6d225e1938119d5f58d6ff30090",
+      "after_sha256": "749ac2b76255cc284e12f6bb5cb740699f6b171b30511f69f27076c78ab29869",
       "before_sha256": "65bd4c530cd4b138a90065f6b2d3587ba24d48a0cea27a3a776fa9b1441927e2",
       "category": "public-json-hash",
       "change": "modified",
@@ -2894,7 +3303,7 @@
       "requires_review": true
     },
     {
-      "after_sha256": "7db11ea403126a3abc4d380593bc109e45aaee6a32b039f6b55246d9a12aec66",
+      "after_sha256": "ab090d33c4c4bb28598fe2f8171f0cd1ae3df460e197eeadc598dda64a5534c6",
       "before_sha256": "564bc0dd6410613c81db64b10dca3fad2b9812c8685901fd268410273958df74",
       "category": "public-json-hash",
       "change": "modified",
@@ -2942,7 +3351,7 @@
       "requires_review": true
     },
     {
-      "after_sha256": "095fc5161ec15806d0db6df596eaf01b885518e6ceb059cf6e35f1df8e922493",
+      "after_sha256": "795efb6724f0a33f74e3d2d11886881edafd50fcc1e90bc889835fa220742c9b",
       "before_sha256": "56b7ebecc5e96a996b70ba8a23af91ead3e97a4482f052f7801459ce080afbef",
       "category": "public-json-hash",
       "change": "modified",
@@ -3022,36 +3431,36 @@
   ],
   "schema_version": "2.0",
   "summary": {
-    "added": 250,
+    "added": 304,
     "by_category": {
       "anchor": {
-        "added": 18
+        "added": 27
       },
       "api-file": {
-        "added": 2
+        "added": 3
       },
       "contract": {
         "modified": 1
       },
       "fragment-reference": {
-        "added": 23
+        "added": 37
       },
       "linked-json": {
-        "added": 2
+        "added": 5
       },
       "linked-resource": {
-        "added": 6,
-        "modified": 6
+        "added": 11,
+        "modified": 7
       },
       "page-link": {
-        "added": 36
+        "added": 42
       },
       "prose": {
-        "added": 131,
+        "added": 143,
         "modified": 4
       },
       "public-json-hash": {
-        "added": 2,
+        "added": 3,
         "modified": 19
       },
       "qualification": {
@@ -3070,7 +3479,7 @@
         "added": 1
       },
       "section": {
-        "added": 2
+        "added": 3
       },
       "source-reference": {
         "added": 2
@@ -3080,12 +3489,12 @@
         "modified": 3
       },
       "table": {
-        "added": 3
+        "added": 5
       }
     },
-    "modified": 35,
+    "modified": 36,
     "relocated": 0,
     "removed": 0,
-    "requires_review": 35
+    "requires_review": 36
   }
 }

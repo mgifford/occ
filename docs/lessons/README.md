@@ -6,6 +6,7 @@ This is the canonical home for durable lessons: what changed our practice, what 
 
 | Record | Scope |
 | --- | --- |
+| [govstack-procurement-evidence](govstack-procurement-evidence.md) | GovStack procurement evidence: keep method/outcome/independence separate, no total score, no supplier qualified, generate HTML and Markdown from one set, leave accessibility scripts not-run. |
 | [govstack-skill-routing-contract](govstack-skill-routing-contract.md) | OCC skills: keep five IDs, make the procedure contract explicit, hash shared dependencies, check declared routes separately from model behaviour, and keep untrusted install instructions out of the route. |
 | [govstack-document-credential-separation](govstack-document-credential-separation.md) | Document Management research candidate: keep clinical record, issued version, credential and grant distinct; preserve DOC labels; exclude research blocks from the published count; ledger releases and separate revocation from recall. |
 | [govstack-wallet-decision-simulation](govstack-wallet-decision-simulation.md) | Wallet decision simulation: keep synthetic claims separate from validation, compute from inputs not expectations, test both sides of an explicit freshness boundary, and treat unknown as an assisted route rather than exclusion. |

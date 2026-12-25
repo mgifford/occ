@@ -1,7 +1,7 @@
 {
   "algorithm": "sha256",
   "files": {
-    "adoption.html": "a59d121850be87142533b1e3973a69869597450f140d3ff63c7f348d3578d56f",
+    "adoption.html": "1c6669a56b257f782bf842193369e0b17eeb859375529546905f291741b80b64",
     "architecture.html": "bcd2e1eff8f737b57628b994e86082f2464c97112bc5e0e0645921ab8b0227a6",
     "assurance.html": "8f7fcd4db3eec45ada3c29e7657d7bc870bc69b1a0b1c091fc7896799d506b45",
     "building-blocks.html": "8739c661dab7188ef07051061e2f6035cb505a4c1411aca9fc0aed21c66a9e5c",
