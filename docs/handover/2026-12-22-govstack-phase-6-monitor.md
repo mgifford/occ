@@ -45,8 +45,11 @@ Date: 2026-12-22. Status: in review (unmerged). Branch: `govstack/phase-6-monito
 - `node workers/occ-mcp/test.mjs` — 23 tools; passed. `node tools/mcp_card.mjs --check` — passed.
   `node tests/mcp/parity_test.mjs` — 23 tools, 20 resources, 65 calls, 8 check groups, passed.
   `node tests/knowledge/search_test.mjs` and `eval_test.mjs` — passed.
-- Full evidence suite — 447 tests, 2 expected content-preservation failures (baseline not promoted;
-  stacked branch). All non-preservation tests passed.
+- Full evidence suite — 447 tests. Before the 2026-12-25 reviewer approval, 2 content-preservation
+  failures were pending. After Mike Gifford explicitly approved the
+  `occ-preservation-2026-12-25-govstack-series` baseline, both passed and the full suite passed.
+- The historical Phase 1D.1 review-state test now compares its archived promoted snapshot, not the
+  later active baseline; this preserves its meaning after the 2026-12-25 promotion.
 - `tools/skills_manifest.py --check` — shared file hashes refreshed for the changed
   `docs/data-format.md` and `docs/roadmap.md`.
 - A bounded live `--refresh --dry-run` ran against only the configured public URLs on 2026-12-22:
@@ -57,12 +60,16 @@ Date: 2026-12-22. Status: in review (unmerged). Branch: `govstack/phase-6-monito
 ## Outstanding
 
 - No monitor candidate has been adopted. Framework has a live candidate revision for human review.
+- Reviewer approved the preservation baseline on 2026-12-25: 310 additions, 40 modifications, 0 removals
+  and 0 relocations.
 - The scheduled workflow requires `OCC_GOVSTACK_MONITOR=enabled`; it is not enabled or dispatched
   here. No issue was created; no deployment or check_live was performed. The deployed Worker/MCP
   endpoint still needs a normal later deployment to serve `get_govstack_mapping` (stdio reads the
   local build immediately).
-- Source register G13 and all other gaps remain open. The two preservation failures await the
-  human baseline decision; no baseline was promoted. No real patient data or upstream contact.
+- Source register G13 and all other gaps remain open. On 2026-12-25 Mike Gifford explicitly
+  approved the post-GovStack-series preservation baseline (`occ-preservation-2026-12-25-govstack-series`);
+  the approval is [`baseline-approvals/2026-12-25-govstack-series.json`](../content-design/baseline-approvals/2026-12-25-govstack-series.json).
+  No real patient data or upstream contact occurred.
 - Re-run the workflow once after the stack is merged to observe the first live candidate report.
   Workflow uses PyYAML for explicit refresh; static build, tests and MCP do not need it.
 

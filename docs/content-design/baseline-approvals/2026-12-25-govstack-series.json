@@ -1,0 +1,10 @@
+{
+  "baseline_id": "occ-preservation-2026-12-25-govstack-series",
+  "previous_baseline_id": "occ-preservation-2026-12-21-phase-1d1-adoption-navigation",
+  "approved_by": "Mike Gifford",
+  "approved_on": "2026-12-25",
+  "decision": "approved",
+  "justification": "On 2026-12-25, while reviewing PR #205's linked evidence job 160188419733, Mike Gifford explicitly chose 'Approve baseline promotion' for this observation. The reviewed comparison covers the GovStack phase 0-5 merges and PR #205 monitor/MCP work: 310 added items, 40 modified items, 0 removed and 0 relocated. The content changes are intentional additions and qualification updates, not waived failures; source records, handovers and tests carry their limits. This promotion records the reviewed content state and does not approve unreviewed monitor candidates or claim conformance.",
+  "observation_sha256": "97d4f3ff04ee35e89bca9f0c26070e0b2e902d40d477ae186415b83ffdaa677c",
+  "comparison_sha256": "3d4f0adf50d2313e5652db11234773d2213ce9ceb7020472ba97308ef0ddb4db"
+}

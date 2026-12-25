@@ -230,9 +230,11 @@ class PhaseOneD1AdoptionNavigationTests(unittest.TestCase):
         self.assertTrue(review["review_decision_recorded"])
         self.assertTrue(review["baseline_promoted"])
         self.assertEqual(review["promoted_baseline_id"], "occ-preservation-2026-12-21-phase-1d1-adoption-navigation")
-        self.assertEqual(review["promoted_baseline_id"], json.loads(
-            (ROOT / "docs/content-design/preservation-baseline.json").read_text()
-        )["baseline_id"])
+        # The active baseline may later advance after another reviewed promotion. This
+        # historical review still points to the archived snapshot it actually promoted.
+        archived = json.loads((ROOT / "docs/content-design" / "preservation-baselines"
+                               / (review["promoted_baseline_id"] + ".json")).read_text())
+        self.assertEqual(review["promoted_baseline_id"], archived["baseline_id"])
         active = json.loads((ROOT / "docs/content-design/preservation-review-decisions.json").read_text())
         self.assertEqual(active["decisions"], [])
         self.assertEqual(review["review_decision"]["id"], accepted[0]["id"])
