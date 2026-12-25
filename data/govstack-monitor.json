@@ -1,0 +1,88 @@
+{
+  "schema_version": "1.0",
+  "status": "draft",
+  "checked_at": "2026-12-22",
+  "baseline": "data/govstack-monitor-baseline.json",
+  "source_register": "data/govstack-sources.json",
+  "managed_issue": {
+    "title": "GovStack revision review (managed)",
+    "label": "govstack-monitor",
+    "marker": "<!-- occ-govstack-monitor:start -->"
+  },
+  "enabled_variable": "OCC_GOVSTACK_MONITOR",
+  "fetch": {
+    "timeout_seconds": 20,
+    "max_bytes": 1000000,
+    "retries": 2,
+    "allowed_hosts": [
+      "raw.githubusercontent.com",
+      "api.github.com"
+    ]
+  },
+  "note": "The checker reads only these configured public source URLs. It never executes retrieved content. The baseline changes only through a reviewed PR; candidate observations never overwrite it.",
+  "watch": [
+    {
+      "source_key": "govstack-framework-beta-preview-c125e243",
+      "specification": "specification-framework",
+      "preview_url": "https://beta.specs.govstack.global/specification-framework/",
+      "metadata_url": "https://raw.githubusercontent.com/GovStackWorkingGroup/specification-framework/development/metadata.yml",
+      "revision_url": "https://api.github.com/repos/GovStackWorkingGroup/specification-framework/commits/development",
+      "requirement_urls": []
+    },
+    {
+      "source_key": "govstack-wallet-beta-preview-180a420b",
+      "specification": "wallet",
+      "preview_url": "https://beta.specs.govstack.global/bb/wallet/",
+      "metadata_url": "https://raw.githubusercontent.com/GovStackWorkingGroup/bb-wallet/feat/v2.0/metadata.yml",
+      "revision_url": "https://api.github.com/repos/GovStackWorkingGroup/bb-wallet/commits/feat/v2.0",
+      "requirement_urls": [
+        "https://raw.githubusercontent.com/GovStackWorkingGroup/bb-wallet/feat/v2.0/modules/core/functionalities/credential-acquisition.md",
+        "https://raw.githubusercontent.com/GovStackWorkingGroup/bb-wallet/feat/v2.0/modules/core/functionalities/holder-authentication.md",
+        "https://raw.githubusercontent.com/GovStackWorkingGroup/bb-wallet/feat/v2.0/modules/core/functionalities/identifying-expired-credentials.md",
+        "https://raw.githubusercontent.com/GovStackWorkingGroup/bb-wallet/feat/v2.0/modules/core/functionalities/identifying-revoked-credentials.md",
+        "https://raw.githubusercontent.com/GovStackWorkingGroup/bb-wallet/feat/v2.0/modules/core/functionalities/portability.md",
+        "https://raw.githubusercontent.com/GovStackWorkingGroup/bb-wallet/feat/v2.0/modules/core/functionalities/presenting-a-credential.md",
+        "https://raw.githubusercontent.com/GovStackWorkingGroup/bb-wallet/feat/v2.0/modules/core/functionalities/removing-a-credential.md",
+        "https://raw.githubusercontent.com/GovStackWorkingGroup/bb-wallet/feat/v2.0/modules/core/functionalities/secure-storage.md",
+        "https://raw.githubusercontent.com/GovStackWorkingGroup/bb-wallet/feat/v2.0/modules/core/functionalities/transaction-logs.md",
+        "https://raw.githubusercontent.com/GovStackWorkingGroup/bb-wallet/feat/v2.0/modules/core/functionalities/updating-credentials.md",
+        "https://raw.githubusercontent.com/GovStackWorkingGroup/bb-wallet/feat/v2.0/modules/core/functionalities/wallet-integrity.md",
+        "https://raw.githubusercontent.com/GovStackWorkingGroup/bb-wallet/feat/v2.0/modules/extensions/proximity-presentation/functionalities/proximity-presentation.md",
+        "https://raw.githubusercontent.com/GovStackWorkingGroup/bb-wallet/feat/v2.0/modules/extensions/remote-presentation/functionalities/remote-presentation.md",
+        "https://raw.githubusercontent.com/GovStackWorkingGroup/bb-wallet/feat/v2.0/modules/extensions/verifiable-credentials/functionalities/answering-a-verifier-request.md",
+        "https://raw.githubusercontent.com/GovStackWorkingGroup/bb-wallet/feat/v2.0/modules/extensions/verifiable-credentials/functionalities/complaint-submission.md",
+        "https://raw.githubusercontent.com/GovStackWorkingGroup/bb-wallet/feat/v2.0/modules/extensions/verifiable-credentials/functionalities/data-deletion-request.md",
+        "https://raw.githubusercontent.com/GovStackWorkingGroup/bb-wallet/feat/v2.0/modules/extensions/verifiable-credentials/functionalities/holder-binding.md",
+        "https://raw.githubusercontent.com/GovStackWorkingGroup/bb-wallet/feat/v2.0/modules/extensions/verifiable-credentials/functionalities/privacy-preserving-presentation.md",
+        "https://raw.githubusercontent.com/GovStackWorkingGroup/bb-wallet/feat/v2.0/modules/extensions/verifiable-credentials/functionalities/vc-acquisition.md",
+        "https://raw.githubusercontent.com/GovStackWorkingGroup/bb-wallet/feat/v2.0/modules/extensions/verifiable-credentials/functionalities/vc-lifecycle.md",
+        "https://raw.githubusercontent.com/GovStackWorkingGroup/bb-wallet/feat/v2.0/modules/core/functionalities/signing-with-the-wallet.md",
+        "https://raw.githubusercontent.com/GovStackWorkingGroup/bb-wallet/feat/v2.0/modules/core/functionalities/wallet-as-authenticator.md"
+      ]
+    },
+    {
+      "source_key": "govstack-document-management-beta-preview-3785bbd1",
+      "specification": "document-management",
+      "preview_url": "https://beta.specs.govstack.global/bb/document-management/",
+      "metadata_url": "https://raw.githubusercontent.com/GovStackWorkingGroup/bb-file-management/v0.6/metadata.yml",
+      "revision_url": "https://api.github.com/repos/GovStackWorkingGroup/bb-file-management/commits/v0.6",
+      "requirement_urls": [
+        "https://raw.githubusercontent.com/GovStackWorkingGroup/bb-file-management/v0.6/requirements/access-control.md",
+        "https://raw.githubusercontent.com/GovStackWorkingGroup/bb-file-management/v0.6/requirements/archival-preservation.md",
+        "https://raw.githubusercontent.com/GovStackWorkingGroup/bb-file-management/v0.6/requirements/classification-and-retention.md",
+        "https://raw.githubusercontent.com/GovStackWorkingGroup/bb-file-management/v0.6/requirements/collaboration-history.md",
+        "https://raw.githubusercontent.com/GovStackWorkingGroup/bb-file-management/v0.6/requirements/collaborative-editing.md",
+        "https://raw.githubusercontent.com/GovStackWorkingGroup/bb-file-management/v0.6/requirements/document-exchange.md",
+        "https://raw.githubusercontent.com/GovStackWorkingGroup/bb-file-management/v0.6/requirements/file-sharing.md",
+        "https://raw.githubusercontent.com/GovStackWorkingGroup/bb-file-management/v0.6/requirements/file-storage.md",
+        "https://raw.githubusercontent.com/GovStackWorkingGroup/bb-file-management/v0.6/requirements/integration-and-events.md",
+        "https://raw.githubusercontent.com/GovStackWorkingGroup/bb-file-management/v0.6/requirements/issued-documents.md",
+        "https://raw.githubusercontent.com/GovStackWorkingGroup/bb-file-management/v0.6/requirements/metadata-and-search.md",
+        "https://raw.githubusercontent.com/GovStackWorkingGroup/bb-file-management/v0.6/requirements/records-audit-trail.md",
+        "https://raw.githubusercontent.com/GovStackWorkingGroup/bb-file-management/v0.6/requirements/records-capture.md",
+        "https://raw.githubusercontent.com/GovStackWorkingGroup/bb-file-management/v0.6/requirements/records-processes.md",
+        "https://raw.githubusercontent.com/GovStackWorkingGroup/bb-file-management/v0.6/requirements/usage-reporting.md"
+      ]
+    }
+  ]
+}

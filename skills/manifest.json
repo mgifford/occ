@@ -31,12 +31,12 @@
     {
       "id": "data-format",
       "path": "docs/data-format.md",
-      "sha256": "a2746ab5cc79bb09e0955a7617c65cd5063379d4ef78fd6e95572429e6898f69"
+      "sha256": "1c269175777d9ba92977c7651af5bd504b1cafa710b74e3915563d5c443fef28"
     },
     {
       "id": "roadmap",
       "path": "docs/roadmap.md",
-      "sha256": "c17346d59d7019acbf83ca83491281f52812d8baee0e3d6be41111b9f5309f17"
+      "sha256": "8cd006338bf2fbff2b3663b26c8f61e5445693c3072f10a6f22b8aedc0e4ccf8"
     }
   ],
   "redirects": {},

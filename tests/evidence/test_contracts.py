@@ -50,10 +50,10 @@ class PublishedContractTests(unittest.TestCase):
     def test_worker_card_matches_advertised_tool_set(self):
         card = load(ROOT / '.well-known' / 'mcp.json')
         names = {tool['name'] for tool in card['tools']}
-        self.assertEqual(len(names), 22)
+        self.assertEqual(len(names), 23)
         for name in ('get_technical_profile', 'list_technologies',
                      'find_software_by_technology', 'compare_software',
-                     'get_collection_status', 'get_transition', 'get_governance', 'get_who_dpi_h'):
+                     'get_collection_status', 'get_transition', 'get_governance', 'get_who_dpi_h', 'get_govstack_mapping'):
             self.assertIn(name, names)
 
     def test_local_entrypoint_reuses_the_shared_contract(self):

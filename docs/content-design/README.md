@@ -23,7 +23,10 @@ On 2026-12-21 the OpenCR registry review promoted `occ-preservation-2026-12-21-o
 2026-12-21 the Snowstorm/X-Road review promoted `occ-preservation-2026-12-21-snowstorm-xroad`.
 On 2026-12-21 PR [#188](https://github.com/mgifford/occ/pull/188) merged as
 `18543da7` and the reviewed Phase 1D.1 observation was promoted as
-`occ-preservation-2026-12-21-phase-1d1-adoption-navigation`.
+`occ-preservation-2026-12-21-phase-1d1-adoption-navigation`. On 2026-12-25, after the
+GovStack phase 0–5 PRs merged and during PR #205 review, Mike Gifford approved the
+post-GovStack-series observation as the baseline
+`occ-preservation-2026-12-25-govstack-series`.
 
 This folder is the durable home for the Open Care Commons content-design workstream.
 It records what the public site contains now, what must be preserved, what users appear
@@ -88,8 +91,8 @@ The canonical content remains the existing data, source generator and templates:
 - `api/knowledge.json`, `api/search-index.json` and `api/related.json` are derived
   views. A derived view never becomes a second content database.
 - The [active preservation baseline](preservation-baseline.json)
-  (`occ-preservation-2026-12-21-phase-1d1-adoption-navigation`) is the approved comparison
-  target. Earlier snapshots, including the Phase 0 baseline, are retained under
+  (`occ-preservation-2026-12-25-govstack-series`) is the approved comparison
+  target. The prior `occ-preservation-2026-12-21-phase-1d1-adoption-navigation` is archived. Earlier snapshots, including the Phase 0 baseline, are retained under
   `preservation-baselines/`. Neither is an editable catalogue, and normal
   inventory regeneration does not rewrite them.
 - The close-out decision is archived at
@@ -104,6 +107,10 @@ The canonical content remains the existing data, source generator and templates:
   [`preservation-comparisons/phase-1d1-adoption-navigation-2026-12-21.decisions.json`](preservation-comparisons/phase-1d1-adoption-navigation-2026-12-21.decisions.json)
   and its baseline approval at
   [`baseline-approvals/2026-12-21-phase-1d1-adoption-navigation.json`](baseline-approvals/2026-12-21-phase-1d1-adoption-navigation.json).
+- The GovStack-series baseline approval is archived at
+  [`baseline-approvals/2026-12-25-govstack-series.json`](baseline-approvals/2026-12-25-govstack-series.json); its
+  [approval record](baseline-approvals/2026-12-25-govstack-series.json) approved 310 additions and 40
+  modifications with 0 removals and 0 relocations.
 - The [preservation observation](preservation-observation.json) and
   [comparison](preservation-comparison.json) are current derived views. Their hashes
   cover content, not Git commit identity.

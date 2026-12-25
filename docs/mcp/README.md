@@ -55,6 +55,22 @@ certify or operate.
   The manifest and routing fixtures describe how to find a skill; no MCP call installs, retrieves or
   executes a skill. No external skill becomes executable through this interface.
 
+### GovStack mapping lookup
+
+`get_govstack_mapping` is the one read-only mapping operation added for the GovStack work. It
+looks up the reviewed Wallet or Document Management mappings by OCC requirement id, mapping id,
+source key, or upstream requirement id/working label, and returns the exact source URL, edition,
+revision, module, mapping status, affected journeys, evidence scope and unresolved limitations.
+It reads only `data/catalogue.json` (the reviewed source and mapping registers) and never reads
+monitor candidates, fetches a URL or accepts an arbitrary URL argument. Unknown ids return
+`state: "unknown"`, and unknown arguments fail in-band. The scoped answer is explicit: a successful
+vaccination-credential check is not authority to read the whole history; one issued document needs
+its own exact-version grant. Example calls and deterministic evaluation cases are in
+[`tests/mcp/govstack_mapping_eval.json`](../../tests/mcp/govstack_mapping_eval.json); the same
+local projection is served by stdio and the Worker. Monitor operations are documented separately in
+[`docs/upstream/govstack-monitor.md`](../upstream/govstack-monitor.md) and can be disabled without
+changing MCP.
+
 ## Reproducing the checks
 
 ```sh
@@ -63,7 +79,7 @@ python3 tools/check.py                       # links, headings, alt text, covera
 python3 -m unittest discover -s tests/evidence -p 'test_*.py'
 node workers/occ-mcp/test.mjs                # Worker smoke test
 node tools/mcp_card.mjs --check              # discovery card matches the contract
-node tests/mcp/parity_test.mjs               # local stdio == Worker, 37 calls
+node tests/mcp/parity_test.mjs               # local stdio == Worker, 65 tool-call cases
 node tests/knowledge/search_test.mjs         # original retrieval regression
 node tests/knowledge/eval_test.mjs           # layered health cases + corpus invariants
 node tests/agent/shim_test.mjs               # evaluation shim guard (no model calls)

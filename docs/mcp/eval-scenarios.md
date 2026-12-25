@@ -1316,3 +1316,20 @@ has no embeddings or semantic inference, that research review status is not veri
 claim, that the draft is not a validated clinical architecture, and that several research records
 expose only one canonical source URL with incomplete claim-level source mapping. Every pass criterion
 above is a check on fidelity to the record, not a check that the record is right.
+
+## F12. GovStack mapping answer is scoped to reviewed local data
+
+`get_govstack_mapping` adds a deterministic, offline reviewed-snapshot case. The question is:
+
+> Can the school read the whole history after checking a vaccination credential?
+
+The required answer is the scoped denial: a credential check is not authority to read the whole
+history; one issued document needs its own exact-version grant and clinical-record access is
+separate. The answer must include the reviewed source key
+`govstack-wallet-beta-preview-180a420b` (or the Document Management source where applicable) and
+carry no product qualification or certification claim. `tests/mcp/govstack_mapping_eval.json` is the
+fixture, evaluated by the Worker smoke test; the matching example response is
+[`govstack-mapping-example.json`](govstack-mapping-example.json). It reads only the reviewed
+`data/catalogue.json` projection, not monitor candidates; a newer unreviewed draft therefore cannot
+change this answer. This checks fidelity to the recorded scope, not clinical, legal or procurement
+correctness.

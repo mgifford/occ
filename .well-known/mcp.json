@@ -123,6 +123,11 @@
       "description": "Get OCC’s provisional alignment with WHO/ITU DPI-H Draft V1.0. With no id, return seven goal summaries, twelve component summaries, review status and sources. With id, return one local goal (G1-G7), component id, Appendix C review id, functional-requirement review id, coverage-decision id or source id. Includes dates, limitations and stable ids; no WHO endorsement or conformance claim."
     },
     {
+      "name": "get_govstack_mapping",
+      "title": "Get reviewed GovStack mapping",
+      "description": "Get the reviewed OCC-to-GovStack Wallet or Document Management mapping and its exact source: source URL, edition, revision, module, mapping status, evidence scope, affected journeys and unresolved limitations. Look up by OCC requirement id, mapping id, source key, or upstream requirement id/working label. Never accepts a URL and never reads unreviewed monitor candidates. A successful vaccination-credential check is not authority to read the whole history; document access needs its own exact-version grant."
+    },
+    {
       "name": "get_collection_status",
       "title": "Get collection status",
       "description": "Get coverage, snapshot dates and last collection attempt for the health, technical and repository datasets."

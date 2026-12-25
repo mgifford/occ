@@ -38,7 +38,7 @@ git show bb1d8a4:workers/occ-mcp/src/index.js | grep -c "name: '"
 `workers/occ-mcp/src/service.js` is now the only definition of:
 
 - server identity (`occ-knowledge`, version `0.6.0`) and protocol version (`2025-06-18`);
-- the 22 tools: names, titles, descriptions, read-only annotations, input schemas and the `search`
+- the 23 tools: names, titles, descriptions, read-only annotations, input schemas and the `search`
   output schema;
 - the 20 `occ://` resources: URI, name, description, and the data path each reads;
 - research provenance fields (`retrieval`, `verified_at`, `review_status`, `review_note`, `reviewed_by`
@@ -64,6 +64,17 @@ The WHO DPI-H alignment extension adds `get_who_dpi_h` and `occ://who-dpi-h` ove
 with a stable id it returns one local goal, component, proposed Appendix C review entry or source.
 It preserves dates, limitations and reviewer status. It is an interpretation of WHO/ITU DPI-H
 Draft V1.0, not a WHO requirement or conformance claim.
+
+The GovStack extension adds one narrow `get_govstack_mapping` lookup over the reviewed
+`govstack_sources`, `govstack_mappings` and `govstack_procurement` fields in `data/catalogue.json`.
+It returns source URL, edition, revision, module, mapping status, mapping evidence scope, affected
+journeys and unresolved limitations. Lookups are by OCC requirement id, mapping id, source key, or
+upstream requirement id/working label; unknown arguments and URL values are rejected, and a
+missing match returns explicit `state: "unknown"`. `compare_source_key` compares two reviewed
+source snapshots only. It never reads `data/govstack-monitor-baseline.json`, candidate snapshots,
+the monitor workflow or an external URL. Both transports use this same projection, so the
+stdio and Worker answers remain identical. The scoped denial for a vaccination-credential check is
+returned explicitly: it is not authority to read the whole history and no product is qualified.
 
 Two transports load it and nothing else:
 
@@ -103,7 +114,7 @@ card omitted while claiming `resources: true`.
 same on-disk data, then deep-compares:
 
 - `initialize`, `tools/list`, `resources/list`, all 20 `resources/read`;
-- 44 tool calls including deliberate failures (unknown id, missing argument, wrong arity, unknown
+- 53 tool calls including deliberate failures (unknown id, missing argument, wrong arity, unknown
   tool), and a check that every successful result's `structuredContent` is an object, as MCP
   requires;
 - semantic guarantees that equality alone would miss: ranked search finds `software:open-policy-agent` or `software:openfga`
@@ -112,7 +123,7 @@ same on-disk data, then deep-compares:
 - the card against the served tools and resources;
 - batch equivalence.
 
-It passes: 22 tools, 20 resources, 56 calls, 8 check groups. `workers/occ-mcp/test.mjs` and
+It passes: 23 tools, 20 resources, 65 calls, 8 check groups. `workers/occ-mcp/test.mjs` and
 `tests/knowledge/search_test.mjs` still pass unchanged, and CI runs all three plus the card check and
 the layered evaluation set.
 
