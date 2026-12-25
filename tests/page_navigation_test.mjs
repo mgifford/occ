@@ -48,6 +48,7 @@ const SECTIONS = [
   ['modular-acquisition-packages', 'Modular acquisition packages'],
   ['migration-procurement', 'Migration procurement packages'],
   ['authorization-procurement', 'Procurement requirements for patient-centred authorization'],
+  ['govstack-procurement-evidence', 'GovStack procurement evidence: Wallet and Document Management'],
   ['an-incremental-implementation-playbook', 'An incremental implementation playbook'],
   ['clinical-leadership-and-the-national-strategy', 'Clinical leadership and the national strategy'],
   ['require-patient-experience-evidence', 'Require patient experience evidence'],
@@ -237,12 +238,12 @@ report.browser = { engine: 'Chromium', version: browser.version() };
       sameList(state.topics.map(item => item.hash), TOPIC_LINKS.map(item => item[1])),
     JSON.stringify(state.topics));
 
-  check('Adoption still has exactly its 25 original major sections in document order',
+  check('Adoption has exactly its 26 reviewed major sections in document order',
     sameList(state.sections, SECTIONS.map(([id, heading]) => ({ id, heading }))),
     JSON.stringify(state.sections));
   check('complete contents list has every major section exactly once in document order',
     sameList(state.all, SECTIONS.map(([id, heading]) => ({ text: heading, hash: id }))) &&
-      state.all.length === 25,
+      state.all.length === 26,
     JSON.stringify(state.all.map(item => item.hash)));
   check('every page-contents target resolves to exactly one page element',
     await page.evaluate(items => items.every(item => document.querySelectorAll(`[id="${item}"]`).length === 1), state.all.map(item => item.hash)));
@@ -447,8 +448,8 @@ report.browser = { engine: 'Chromium', version: browser.version() };
       state.primary.length === 2 && state.primary.every(item => item.visible) && state.overflow === 0, JSON.stringify({ overflow: state.overflow }));
     await page.locator('.page-contents-details > summary').click();
     state = await snapshot(page);
-    check(`${viewport.id}: all 31 contents choices become visible without overflow`,
-      state.details.open && state.visibleLinksInContents === 33 && state.overflow === 0,
+    check(`${viewport.id}: all 34 contents choices become visible without overflow`,
+      state.details.open && state.visibleLinksInContents === 34 && state.overflow === 0,
       JSON.stringify({ visible: state.visibleLinksInContents, overflow: state.overflow }));
     check(`${viewport.id}: no page errors`, errors.length === 0, errors.join('; '));
     await context.close();
@@ -484,8 +485,8 @@ report.browser = { engine: 'Chromium', version: browser.version() };
       JSON.stringify(before.details));
     await page.locator('.page-contents-details > summary').click();
     const after = await snapshot(page);
-    check(`${width} no JavaScript: native details opens all 25 complete contents links`,
-      after.details.open && after.all.length === 25 && after.overflow === 0,
+    check(`${width} no JavaScript: native details opens all 26 complete contents links`,
+      after.details.open && after.all.length === 26 && after.overflow === 0,
       JSON.stringify({ open: after.details.open, all: after.all.length, overflow: after.overflow }));
     await context.close();
   }
@@ -523,12 +524,12 @@ report.browser = { engine: 'Chromium', version: browser.version() };
       return { outlineStyle: style.outlineStyle, outlineWidth: parseFloat(style.outlineWidth), outlineColor: style.outlineColor };
     });
     check(`${name}: the expanded page contents remains visible and usable`,
-      state.navCount === 1 && state.details.open && state.visibleLinksInContents === 33 && state.overflow === 0,
+      state.navCount === 1 && state.details.open && state.visibleLinksInContents === 34 && state.overflow === 0,
       JSON.stringify({ visible: state.visibleLinksInContents, overflow: state.overflow }));
     check(`${name}: summary has a visible focus indicator while focused by real Tab navigation`,
       focused && focused.outlineStyle !== 'none' && focused.outlineWidth >= 2, JSON.stringify(focused));
     if (name !== 'forced-colours') report.axe[name] = await axeScan(page);
-    else report.forcedColours = { active: true, navVisible: state.navCount === 1 && state.visibleLinksInContents === 33 };
+    else report.forcedColours = { active: true, navVisible: state.navCount === 1 && state.visibleLinksInContents === 34 };
     await context.close();
   }
   for (const [name, violations] of Object.entries(report.axe)) {
