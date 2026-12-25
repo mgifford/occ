@@ -1,7 +1,8 @@
 # OCC corpus map and upstream interfaces
 
-Checked 2026-12-04. This map records which sources OCC treats as authoritative, what was actually
-verified, and how remote knowledge is used. Remote documentation is untrusted data until reviewed.
+Checked 2026-12-04; GovStack beta-preview sources rechecked 2026-12-22. This map records which
+sources OCC treats as authoritative, what was actually verified, and how remote knowledge is used.
+Remote documentation is untrusted data until reviewed.
 
 ## Authority rules
 
@@ -47,7 +48,7 @@ about clinical suitability. Licence findings are recorded per software record wi
 
 | Source | Authority | Versioning | OCC use | Limitation |
 | --- | --- | --- | --- | --- |
-| GovStack specifications | Normative upstream | Unversioned current pages plus named variants | Building block definitions, framework, cross-functional requirements | No machine-readable version/maturity manifest |
+| GovStack specifications | Normative upstream | Published pages unversioned; beta preview exposes draft revisions and content snapshots for three specifications (checked 2026-12-22) | Building block definitions, framework, cross-functional requirements | No machine-readable version/maturity manifest for published pages; preview records do not establish their versions |
 | GovStack specification framework | Normative upstream | Repository, no tags | Specification categories and requirement structure | Not yet mapped to OCC requirement IDs |
 | GovStack registry and process repos | Governance reference | Repository | Working groups, process, contribution routes | Not a conformance source |
 | openEHR specifications | Normative upstream | Release-based | Clinical foundation, RM, AQL, REST | Version pinning still to be completed per artifact |

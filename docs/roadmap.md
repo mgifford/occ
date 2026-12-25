@@ -85,6 +85,13 @@ Phases are numbered for stable references, but the work is organised around the 
 decision; no machine-readable version or maturity manifest exists upstream. See
 `docs/upstream/govstack-provenance.md`. Gap G13 remains open.
 
+**P1-1 progress (2026-12-22):** the GovStack beta preview exposes three draft snapshots with source
+revisions and content snapshots (Specification Framework 1.0-draft.1, Wallet 2.0-draft, Document
+Management 0.6-draft). They are recorded separately from published pages in
+`data/govstack-sources.json`, so a reviewer can trace each preview to its repository commit and
+distinguish it from a release. Release dates, the framework licence, most maturity values and the
+published-page versions remain unresolved; G13 lists the residual work and stays open.
+
 **P2-6 progress (2026-12-05):** 164 documents across journeys, research, blocks, requirements, gaps and software; controlled vocabulary; 982 typed explicit/inferred edges; static `/api` endpoints; MCP search and relationship tools; regression tests. Lexical only, not a clinical inference system.
 
 **P2-1 progress (2026-12-04):** requirement identifiers and the 20-section block template are in place,

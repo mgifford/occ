@@ -1,0 +1,119 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://mgifford.github.io/occ/schemas/govstack-sources.schema.json",
+  "title": "OCC source register for observed GovStack specification revisions",
+  "description": "One record per specification, publication channel and source revision. A beta preview is a draft, not a released specification. Values that are missing, unknown or explicitly absent upstream are recorded as observations rather than guessed.",
+  "type": "object",
+  "required": ["schema_version", "status", "checked_at", "note", "sources"],
+  "properties": {
+    "schema_version": {"type": "string"},
+    "status": {"enum": ["draft", "reviewed", "superseded"]},
+    "checked_at": {"type": "string", "format": "date"},
+    "note": {"type": "string", "minLength": 1},
+    "sources": {
+      "type": "array",
+      "minItems": 1,
+      "items": {"$ref": "#/$defs/source"}
+    }
+  },
+  "additionalProperties": false,
+  "$defs": {
+    "observation": {
+      "oneOf": [
+        {
+          "type": "object",
+          "required": ["state", "value"],
+          "properties": {
+            "state": {"const": "present"},
+            "value": {"type": "string", "minLength": 1},
+            "note": {"type": "string", "minLength": 1},
+            "evidence_url": {"type": "string", "format": "uri"}
+          },
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "required": ["state", "note"],
+          "properties": {
+            "state": {"enum": ["missing", "unknown", "explicitly-absent"]},
+            "note": {"type": "string", "minLength": 1}
+          },
+          "additionalProperties": false
+        }
+      ]
+    },
+    "source": {
+      "type": "object",
+      "required": [
+        "id",
+        "specification",
+        "title",
+        "block_id",
+        "channel",
+        "publication_status",
+        "declared_version",
+        "upstream_urn",
+        "canonical_url",
+        "preview_url",
+        "repository",
+        "ref",
+        "immutable_commit",
+        "displayed_revision",
+        "snapshot_id",
+        "snapshot_sha256",
+        "reviewed_bytes",
+        "release_date",
+        "maturity",
+        "licence",
+        "checked_at",
+        "retrieval_method",
+        "review_status",
+        "limitations",
+        "discrepancies"
+      ],
+      "properties": {
+        "id": {"type": "string", "pattern": "^[a-z0-9][a-z0-9-]*$"},
+        "specification": {"type": "string", "minLength": 1},
+        "title": {"type": "string", "minLength": 1},
+        "block_id": {"type": ["string", "null"]},
+        "channel": {"type": "string", "minLength": 1},
+        "publication_status": {"enum": ["draft-preview", "published"]},
+        "declared_version": {"$ref": "#/$defs/observation"},
+        "upstream_urn": {"$ref": "#/$defs/observation"},
+        "canonical_url": {"type": "string", "format": "uri"},
+        "preview_url": {"type": "string", "format": "uri"},
+        "repository": {"type": "string", "format": "uri"},
+        "ref": {"type": "string", "minLength": 1},
+        "immutable_commit": {"$ref": "#/$defs/observation"},
+        "displayed_revision": {"type": "string", "pattern": "^[0-9a-fA-F]{7,40}$"},
+        "snapshot_id": {"type": "string", "pattern": "^[0-9a-f]{12}$"},
+        "snapshot_sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+        "reviewed_bytes": {
+          "type": "object",
+          "required": ["sha256", "method"],
+          "properties": {
+            "sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+            "method": {"type": "string", "minLength": 1}
+          },
+          "additionalProperties": false
+        },
+        "release_date": {"$ref": "#/$defs/observation"},
+        "maturity": {"$ref": "#/$defs/observation"},
+        "licence": {"$ref": "#/$defs/observation"},
+        "checked_at": {"type": "string", "format": "date"},
+        "retrieval_method": {"type": "string", "minLength": 1},
+        "review_status": {"enum": ["unreviewed", "reviewed"]},
+        "limitations": {
+          "type": "array",
+          "minItems": 1,
+          "items": {"type": "string", "minLength": 1}
+        },
+        "discrepancies": {
+          "type": "array",
+          "items": {"type": "string", "minLength": 1}
+        }
+      },
+      "additionalProperties": false
+    }
+  }
+}

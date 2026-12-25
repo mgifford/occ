@@ -27,6 +27,7 @@ TARGETS = [
     ('schemas/who-review.schema.json', 'data/who-dpi-h-review.json', 'document'),
     ('schemas/who-sources.schema.json', 'data/who-dpi-h-sources.json', 'document'),
     ('schemas/who-adjudication.schema.json', 'data/who-dpi-h-adjudication.json', 'document'),
+    ('schemas/govstack-sources.schema.json', 'data/govstack-sources.json', 'document'),
     ('schemas/software.schema.json', 'data/software.json', 'items'),
     ('schemas/organization.schema.json', 'data/organizations.json', 'document'),
     ('schemas/assessment.schema.json', 'data/assessments.json', 'items'),
