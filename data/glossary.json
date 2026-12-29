@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0",
-  "updated": "2026-12-07",
+  "updated": "2026-12-29",
   "note": "First-use expansions are generated from the primary sense. The glossary lists other senses explicitly. A term is expanded once per page.",
   "entries": [
     {
@@ -16,7 +16,13 @@
           "context": "openEHR",
           "definition": "A declarative query language over openEHR archetypes and compositions."
         }
-      ]
+      ],
+      "official_source": {
+        "url": "https://specifications.openehr.org/releases/QUERY/latest/AQL.html",
+        "label": "openEHR AQL specification",
+        "checked_at": "2026-12-29",
+        "check_result": "reachable"
+      }
     },
     {
       "id": "adl",
@@ -31,7 +37,13 @@
           "context": "openEHR",
           "definition": "A language for authoring archetypes and templates, including ADL 1.4 and ADL 2."
         }
-      ]
+      ],
+      "official_source": {
+        "url": "https://specifications.openehr.org/releases/AM/latest/ADL2.html",
+        "label": "openEHR ADL specification",
+        "checked_at": "2026-12-29",
+        "check_result": "reachable"
+      }
     },
     {
       "id": "aom",
@@ -46,7 +58,13 @@
           "context": "openEHR",
           "definition": "The in-memory model produced by parsing ADL."
         }
-      ]
+      ],
+      "official_source": {
+        "url": "https://specifications.openehr.org/releases/AM/latest/AOM2.html",
+        "label": "openEHR AOM specification",
+        "checked_at": "2026-12-29",
+        "check_result": "reachable"
+      }
     },
     {
       "id": "aeo",
@@ -142,7 +160,12 @@
           "context": "W3C",
           "definition": "A W3C recommendation covering the authoring interface and the accessibility of content it produces."
         }
-      ]
+      ],
+      "official_source": {
+        "url": "https://www.w3.org/TR/ATAG20/",
+        "checked_at": "2026-12-29",
+        "check_result": "reachable"
+      }
     },
     {
       "id": "cdr",
@@ -192,7 +215,12 @@
           "context": "openEHR",
           "definition": "A collaboration platform for clinical model review and publication."
         }
-      ]
+      ],
+      "official_source": {
+        "url": "https://ckm.openehr.org/ckm/",
+        "checked_at": "2026-12-29",
+        "check_result": "reachable"
+      }
     },
     {
       "id": "cql",
@@ -207,7 +235,12 @@
           "context": "HL7",
           "definition": "A specification for computable clinical logic, often paired with FHIR."
         }
-      ]
+      ],
+      "official_source": {
+        "url": "https://cql.hl7.org/",
+        "checked_at": "2026-12-29",
+        "check_result": "reachable"
+      }
     },
     {
       "id": "dhis2",
@@ -222,7 +255,12 @@
           "context": "health information systems",
           "definition": "A health management information system used for routine aggregate data."
         }
-      ]
+      ],
+      "official_source": {
+        "url": "https://dhis2.org/",
+        "checked_at": "2026-12-29",
+        "check_result": "reachable"
+      }
     },
     {
       "id": "dpg",
@@ -283,7 +321,13 @@
           "context": "SNOMED CT",
           "definition": "A language for computable SNOMED CT constraints."
         }
-      ]
+      ],
+      "official_source": {
+        "url": "https://docs.snomed.org/snomed-ct-specifications/snomed-ct-expression-constraint-language",
+        "label": "SNOMED ECL specification",
+        "checked_at": "2026-12-29",
+        "check_result": "reachable"
+      }
     },
     {
       "id": "ehr",
@@ -314,7 +358,12 @@
           "context": "HL7",
           "definition": "A standard for healthcare data exchange and APIs."
         }
-      ]
+      ],
+      "official_source": {
+        "url": "https://hl7.org/fhir/",
+        "checked_at": "2026-12-29",
+        "check_result": "reachable"
+      }
     },
     {
       "id": "gps",
@@ -329,7 +378,12 @@
           "context": "SNOMED International",
           "definition": "A curated SNOMED CT subset; it is not the same as satellite navigation."
         }
-      ]
+      ],
+      "official_source": {
+        "url": "https://www.snomed.org/gps",
+        "checked_at": "2026-12-29",
+        "check_result": "reachable"
+      }
     },
     {
       "id": "hl7",
@@ -344,7 +398,12 @@
           "context": "standards organisation",
           "definition": "An international standards development organisation for health information exchange."
         }
-      ]
+      ],
+      "official_source": {
+        "url": "https://www.hl7.org/",
+        "checked_at": "2026-12-29",
+        "check_result": "reachable"
+      }
     },
     {
       "id": "hie",
@@ -389,7 +448,13 @@
           "context": "WHO",
           "definition": "A classification of diseases, injuries and causes of death."
         }
-      ]
+      ],
+      "official_source": {
+        "url": "https://www.who.int/standards/classifications/classification-of-diseases",
+        "label": "ICD at who.int",
+        "checked_at": "2026-12-29",
+        "check_result": "reachable"
+      }
     },
     {
       "id": "ig",
@@ -444,7 +509,13 @@
           "context": "security",
           "definition": "A network security control; not the meaning used in OCC clinical content."
         }
-      ]
+      ],
+      "official_source": {
+        "url": "https://hl7.org/fhir/uv/ips/",
+        "label": "HL7 IPS implementation guide",
+        "checked_at": "2026-12-29",
+        "check_result": "reachable"
+      }
     },
     {
       "id": "json",
@@ -504,7 +575,12 @@
           "context": "Regenstrief Institute",
           "definition": "A code system for observations and measurements."
         }
-      ]
+      ],
+      "official_source": {
+        "url": "https://loinc.org/",
+        "checked_at": "2026-12-29",
+        "check_result": "reachable"
+      }
     },
     {
       "id": "mcp",
@@ -524,7 +600,12 @@
           "context": "legacy computing",
           "definition": "A historical computing term; not the meaning used here."
         }
-      ]
+      ],
+      "official_source": {
+        "url": "https://modelcontextprotocol.io/",
+        "checked_at": "2026-12-29",
+        "check_result": "reachable"
+      }
     },
     {
       "id": "mpi",
@@ -569,7 +650,12 @@
           "context": "terminology",
           "definition": "A platform and community for concept dictionaries and terminology mappings."
         }
-      ]
+      ],
+      "official_source": {
+        "url": "https://openconceptlab.org/",
+        "checked_at": "2026-12-29",
+        "check_result": "reachable"
+      }
     },
     {
       "id": "oecd",
@@ -584,7 +670,12 @@
           "context": "governance",
           "definition": "An intergovernmental policy organisation."
         }
-      ]
+      ],
+      "official_source": {
+        "url": "https://www.oecd.org/",
+        "checked_at": "2026-12-29",
+        "check_result": "blocked"
+      }
     },
     {
       "id": "ohs",
@@ -604,7 +695,12 @@
           "context": "workplace safety",
           "definition": "A different use of the acronym; not the meaning used in OCC."
         }
-      ]
+      ],
+      "official_source": {
+        "url": "https://ohs.foundation/",
+        "checked_at": "2026-12-29",
+        "check_result": "reachable"
+      }
     },
     {
       "id": "oidc",
@@ -619,7 +715,13 @@
           "context": "identity",
           "definition": "A protocol for verifying identity and obtaining basic profile information."
         }
-      ]
+      ],
+      "official_source": {
+        "url": "https://openid.net/specs/openid-connect-core-1_0.html",
+        "label": "OpenID Connect Core specification",
+        "checked_at": "2026-12-29",
+        "check_result": "reachable"
+      }
     },
     {
       "id": "opt",
@@ -634,7 +736,13 @@
           "context": "openEHR",
           "definition": "A deployable clinical model derived from archetypes."
         }
-      ]
+      ],
+      "official_source": {
+        "url": "https://specifications.openehr.org/releases/AM/latest/OPT2.html",
+        "label": "openEHR OPT specification",
+        "checked_at": "2026-12-29",
+        "check_result": "reachable"
+      }
     },
     {
       "id": "phi",
@@ -709,7 +817,12 @@
           "context": "HL7 FHIR",
           "definition": "A specification for form-driven data capture."
         }
-      ]
+      ],
+      "official_source": {
+        "url": "https://hl7.org/fhir/uv/sdc/",
+        "checked_at": "2026-12-29",
+        "check_result": "reachable"
+      }
     },
     {
       "id": "seo",
@@ -739,7 +852,13 @@
           "context": "SMART",
           "definition": "A mechanism for patient-controlled sharing of health information by link or QR code."
         }
-      ]
+      ],
+      "official_source": {
+        "url": "https://docs.smarthealthit.org/smart-health-links/",
+        "label": "SMART Health Links specification",
+        "checked_at": "2026-12-29",
+        "check_result": "reachable"
+      }
     },
     {
       "id": "smart-guidelines",
@@ -754,7 +873,13 @@
           "context": "WHO",
           "definition": "A WHO guidance approach; individual guides have their own publication status and license."
         }
-      ]
+      ],
+      "official_source": {
+        "url": "https://www.who.int/teams/digital-health-and-innovation/smart-guidelines",
+        "label": "SMART Guidelines at who.int",
+        "checked_at": "2026-12-29",
+        "check_result": "reachable"
+      }
     },
     {
       "id": "smart",
@@ -772,7 +897,12 @@
           "context": "SMART",
           "definition": "An application platform approach used in health IT."
         }
-      ]
+      ],
+      "official_source": {
+        "url": "https://smarthealthit.org/",
+        "checked_at": "2026-12-29",
+        "check_result": "reachable"
+      }
     },
     {
       "id": "snomed",
@@ -787,7 +917,12 @@
           "context": "SNOMED International",
           "definition": "A comprehensive clinical terminology maintained by SNOMED International."
         }
-      ]
+      ],
+      "official_source": {
+        "url": "https://www.snomed.org/",
+        "checked_at": "2026-12-29",
+        "check_result": "reachable"
+      }
     },
     {
       "id": "spdx",
@@ -832,7 +967,12 @@
           "context": "terminology",
           "definition": "A syntax and code system for units."
         }
-      ]
+      ],
+      "official_source": {
+        "url": "https://ucum.org/",
+        "checked_at": "2026-12-29",
+        "check_result": "reachable"
+      }
     },
     {
       "id": "ui",
@@ -877,7 +1017,12 @@
           "context": "W3C",
           "definition": "A W3C recommendation for web accessibility."
         }
-      ]
+      ],
+      "official_source": {
+        "url": "https://www.w3.org/TR/WCAG22/",
+        "checked_at": "2026-12-29",
+        "check_result": "reachable"
+      }
     },
     {
       "id": "who",
@@ -892,7 +1037,12 @@
           "context": "health",
           "definition": "A UN health agency."
         }
-      ]
+      ],
+      "official_source": {
+        "url": "https://www.who.int/",
+        "checked_at": "2026-12-29",
+        "check_result": "reachable"
+      }
     },
     {
       "id": "xml",
@@ -922,7 +1072,12 @@
           "context": "governance",
           "definition": "A UN specialised agency for telecommunications."
         }
-      ]
+      ],
+      "official_source": {
+        "url": "https://www.itu.int/",
+        "checked_at": "2026-12-29",
+        "check_result": "reachable"
+      }
     },
     {
       "id": "odcs",
@@ -937,7 +1092,13 @@
           "context": "data governance",
           "definition": "A specification for machine-readable data contracts covering schema, quality rules, ownership and related metadata. OCC uses ODCS as a candidate contract format; OCC does not claim conformance unless tested."
         }
-      ]
+      ],
+      "official_source": {
+        "url": "https://bitol-io.github.io/open-data-contract-standard/latest/",
+        "label": "ODCS specification",
+        "checked_at": "2026-12-29",
+        "check_result": "reachable"
+      }
     },
     {
       "id": "its-sql",
@@ -967,7 +1128,12 @@
           "context": "governance",
           "definition": "A not-for-profit organization publishing proposals on shared governance, custodians and sustainable digital health commons. OCC describes its publications without claiming endorsement or affiliation."
         }
-      ]
+      ],
+      "official_source": {
+        "url": "https://dhcf.eu/",
+        "checked_at": "2026-12-29",
+        "check_result": "reachable"
+      }
     }
   ]
 }

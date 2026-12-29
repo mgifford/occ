@@ -41,6 +41,29 @@ KINDS = {'clinical-data-repository', 'fhir-server', 'terminology-service', 'iden
          'workflow-engine', 'ai-runtime', 'registry', 'analysis-tool', 'infrastructure',
          'clinical-modelling-asset', 'specification-resource', 'educational-reference'}
 ID = re.compile(r'^[a-z0-9][a-z0-9-]*$')
+GLOSSARY_SOURCE_FIELDS = {'url', 'label', 'checked_at', 'check_result'}
+
+
+def glossary_source_errors(entry):
+    """Check the optional official_source of one glossary entry."""
+    if 'official_source' not in entry:
+        return []
+    source, name = entry['official_source'], f'glossary {entry.get("id")}: official_source'
+    if not isinstance(source, dict):
+        return [f'{name} must be an object']
+    errors = []
+    if set(source) - GLOSSARY_SOURCE_FIELDS:
+        errors.append(f'{name} has unknown fields {sorted(set(source) - GLOSSARY_SOURCE_FIELDS)}')
+    if not re.fullmatch(r'https://[^\s/"<>]+/[^\s"<>]*', str(source.get('url', ''))):
+        errors.append(f'{name} needs an https url with a path')
+    if 'label' in source and not str(source['label']).strip():
+        errors.append(f'{name} label is empty')
+    if not re.fullmatch(r'\d{4}-\d{2}-\d{2}', str(source.get('checked_at', ''))):
+        errors.append(f'{name} needs a checked_at date')
+    if source.get('check_result') not in ('reachable', 'blocked'):
+        errors.append(f'{name} check_result must be reachable or blocked')
+    return errors
+
 URL = re.compile(r'^https?://')
 DOI = re.compile(r'^10\.[0-9]{4,9}/\S+$')
 DATE_OR_YEAR = re.compile(r'^(?:[0-9]{4}|[0-9]{4}-[0-9]{2}|[0-9]{4}-[0-9]{2}-[0-9]{2})$')
@@ -490,6 +513,7 @@ def validate():
             errors.append(f'glossary {entry.get("id")}: missing expansion or definition')
         if not entry.get('senses'):
             errors.append(f'glossary {entry.get("id")}: missing senses')
+        errors += glossary_source_errors(entry)
 
     for g in gaps.get('items', []):
         for b in g.get('blocks', []):

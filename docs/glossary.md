@@ -27,7 +27,20 @@ Each entry has:
 - `definition`: the OCC explanation;
 - `senses`: one or more meanings, each with a context and definition;
 - `category`: a navigation label;
-- `auto`: whether first-use processing may expand it.
+- `auto`: whether first-use processing may expand it;
+- `official_source` (optional): the official site or specification of a standard, terminology,
+  specification or organization.
+
+`official_source` has:
+
+- `url`: the `https` address;
+- `label` (optional): link text, for when the address alone does not name the destination clearly;
+- `checked_at`: the date the address was last checked;
+- `check_result`: `reachable`, or `blocked` when the site refuses automated checks and a person still
+  needs to open it. Neither value says the source supports a claim made on an OCC page.
+
+Do not add an official source to an ordinary concept (such as API or EHR) or to a term whose official
+source is unclear.
 
 Adding a term to `data/glossary.json` makes it available to the glossary page and the first-use
 processor. Do not use the glossary to imply product conformance or certification.

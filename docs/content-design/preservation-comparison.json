@@ -1,18 +1,3278 @@
 {
   "baseline_id": "occ-preservation-2026-12-25-govstack-series",
   "baseline_observation_sha256": "97d4f3ff04ee35e89bca9f0c26070e0b2e902d40d477ae186415b83ffdaa677c",
-  "changes": [],
+  "changes": [
+    {
+      "after": null,
+      "after_sha256": "6ef788f215cfb10bfc09047fa20e07171e49557482bbddb3b5998e8d02d347dc",
+      "after_words": 1,
+      "category": "structured-field",
+      "change": "added",
+      "key": "glossary:adl:official_source.check_result",
+      "record": "glossary:adl",
+      "requires_review": false
+    },
+    {
+      "after": null,
+      "after_sha256": "e650e36ee7d7d036d5240e5a1ec835a866955e871f598a2b88ac5c8e33e46564",
+      "after_words": 1,
+      "category": "structured-field",
+      "change": "added",
+      "key": "glossary:adl:official_source.checked_at",
+      "record": "glossary:adl",
+      "requires_review": false
+    },
+    {
+      "after": null,
+      "after_sha256": "fdfce1ea91ea0e5b9e1c872e553e8da254991d02c73255e102c09714b4cdda09",
+      "after_words": 3,
+      "category": "structured-field",
+      "change": "added",
+      "key": "glossary:adl:official_source.label",
+      "record": "glossary:adl",
+      "requires_review": false
+    },
+    {
+      "after": null,
+      "after_sha256": "b46c899fb8204cf9eb8ecd0d42a14bb7b4470aa26862472e0dba21abaf8ffe69",
+      "after_words": 9,
+      "category": "structured-field",
+      "change": "added",
+      "key": "glossary:adl:official_source.url",
+      "record": "glossary:adl",
+      "requires_review": false
+    },
+    {
+      "after": null,
+      "after_sha256": "6ef788f215cfb10bfc09047fa20e07171e49557482bbddb3b5998e8d02d347dc",
+      "after_words": 1,
+      "category": "structured-field",
+      "change": "added",
+      "key": "glossary:aom:official_source.check_result",
+      "record": "glossary:aom",
+      "requires_review": false
+    },
+    {
+      "after": null,
+      "after_sha256": "e650e36ee7d7d036d5240e5a1ec835a866955e871f598a2b88ac5c8e33e46564",
+      "after_words": 1,
+      "category": "structured-field",
+      "change": "added",
+      "key": "glossary:aom:official_source.checked_at",
+      "record": "glossary:aom",
+      "requires_review": false
+    },
+    {
+      "after": null,
+      "after_sha256": "c9c268f8299ca2d5b7b58bd537c7f56523c07b8a7604a812878eb140c1233126",
+      "after_words": 3,
+      "category": "structured-field",
+      "change": "added",
+      "key": "glossary:aom:official_source.label",
+      "record": "glossary:aom",
+      "requires_review": false
+    },
+    {
+      "after": null,
+      "after_sha256": "7cb26299a9e17cd6fb243899de033473573c20a2c2db63f37ad764bd8818bd8b",
+      "after_words": 9,
+      "category": "structured-field",
+      "change": "added",
+      "key": "glossary:aom:official_source.url",
+      "record": "glossary:aom",
+      "requires_review": false
+    },
+    {
+      "after": null,
+      "after_sha256": "6ef788f215cfb10bfc09047fa20e07171e49557482bbddb3b5998e8d02d347dc",
+      "after_words": 1,
+      "category": "structured-field",
+      "change": "added",
+      "key": "glossary:aql:official_source.check_result",
+      "record": "glossary:aql",
+      "requires_review": false
+    },
+    {
+      "after": null,
+      "after_sha256": "e650e36ee7d7d036d5240e5a1ec835a866955e871f598a2b88ac5c8e33e46564",
+      "after_words": 1,
+      "category": "structured-field",
+      "change": "added",
+      "key": "glossary:aql:official_source.checked_at",
+      "record": "glossary:aql",
+      "requires_review": false
+    },
+    {
+      "after": null,
+      "after_sha256": "241784eb27779fd43f06e6fe125e9bc0b1b10d113ee7e5baa53bb30d05058723",
+      "after_words": 3,
+      "category": "structured-field",
+      "change": "added",
+      "key": "glossary:aql:official_source.label",
+      "record": "glossary:aql",
+      "requires_review": false
+    },
+    {
+      "after": null,
+      "after_sha256": "649e9a58aa175183ddb4ec3a56ae7302e8a664cc2a5a9c9261887266b563ab07",
+      "after_words": 9,
+      "category": "structured-field",
+      "change": "added",
+      "key": "glossary:aql:official_source.url",
+      "record": "glossary:aql",
+      "requires_review": false
+    },
+    {
+      "after": null,
+      "after_sha256": "6ef788f215cfb10bfc09047fa20e07171e49557482bbddb3b5998e8d02d347dc",
+      "after_words": 1,
+      "category": "structured-field",
+      "change": "added",
+      "key": "glossary:atag:official_source.check_result",
+      "record": "glossary:atag",
+      "requires_review": false
+    },
+    {
+      "after": null,
+      "after_sha256": "e650e36ee7d7d036d5240e5a1ec835a866955e871f598a2b88ac5c8e33e46564",
+      "after_words": 1,
+      "category": "structured-field",
+      "change": "added",
+      "key": "glossary:atag:official_source.checked_at",
+      "record": "glossary:atag",
+      "requires_review": false
+    },
+    {
+      "after": null,
+      "after_sha256": "2a0e388a723d5968e538b32ca9570cb2aa4f08fac9e54675308b4e57a695d16b",
+      "after_words": 6,
+      "category": "structured-field",
+      "change": "added",
+      "key": "glossary:atag:official_source.url",
+      "record": "glossary:atag",
+      "requires_review": false
+    },
+    {
+      "after": null,
+      "after_sha256": "6ef788f215cfb10bfc09047fa20e07171e49557482bbddb3b5998e8d02d347dc",
+      "after_words": 1,
+      "category": "structured-field",
+      "change": "added",
+      "key": "glossary:ckm:official_source.check_result",
+      "record": "glossary:ckm",
+      "requires_review": false
+    },
+    {
+      "after": null,
+      "after_sha256": "e650e36ee7d7d036d5240e5a1ec835a866955e871f598a2b88ac5c8e33e46564",
+      "after_words": 1,
+      "category": "structured-field",
+      "change": "added",
+      "key": "glossary:ckm:official_source.checked_at",
+      "record": "glossary:ckm",
+      "requires_review": false
+    },
+    {
+      "after": null,
+      "after_sha256": "ad02c0c6c26f3dffbdb9dd95704272c34e5d4308bbbbaacf11c80e582a75af0e",
+      "after_words": 5,
+      "category": "structured-field",
+      "change": "added",
+      "key": "glossary:ckm:official_source.url",
+      "record": "glossary:ckm",
+      "requires_review": false
+    },
+    {
+      "after": null,
+      "after_sha256": "6ef788f215cfb10bfc09047fa20e07171e49557482bbddb3b5998e8d02d347dc",
+      "after_words": 1,
+      "category": "structured-field",
+      "change": "added",
+      "key": "glossary:cql:official_source.check_result",
+      "record": "glossary:cql",
+      "requires_review": false
+    },
+    {
+      "after": null,
+      "after_sha256": "e650e36ee7d7d036d5240e5a1ec835a866955e871f598a2b88ac5c8e33e46564",
+      "after_words": 1,
+      "category": "structured-field",
+      "change": "added",
+      "key": "glossary:cql:official_source.checked_at",
+      "record": "glossary:cql",
+      "requires_review": false
+    },
+    {
+      "after": null,
+      "after_sha256": "c8c55b89cd4bf0ba6a291ba0ec517434af7857f486738306582732db842cb700",
+      "after_words": 4,
+      "category": "structured-field",
+      "change": "added",
+      "key": "glossary:cql:official_source.url",
+      "record": "glossary:cql",
+      "requires_review": false
+    },
+    {
+      "after": null,
+      "after_sha256": "6ef788f215cfb10bfc09047fa20e07171e49557482bbddb3b5998e8d02d347dc",
+      "after_words": 1,
+      "category": "structured-field",
+      "change": "added",
+      "key": "glossary:dhcf:official_source.check_result",
+      "record": "glossary:dhcf",
+      "requires_review": false
+    },
+    {
+      "after": null,
+      "after_sha256": "e650e36ee7d7d036d5240e5a1ec835a866955e871f598a2b88ac5c8e33e46564",
+      "after_words": 1,
+      "category": "structured-field",
+      "change": "added",
+      "key": "glossary:dhcf:official_source.checked_at",
+      "record": "glossary:dhcf",
+      "requires_review": false
+    },
+    {
+      "after": null,
+      "after_sha256": "151ce29a9d6e1a5f60a23aec36322db296e8f127740dd4193a224427d8e91e5c",
+      "after_words": 3,
+      "category": "structured-field",
+      "change": "added",
+      "key": "glossary:dhcf:official_source.url",
+      "record": "glossary:dhcf",
+      "requires_review": false
+    },
+    {
+      "after": null,
+      "after_sha256": "6ef788f215cfb10bfc09047fa20e07171e49557482bbddb3b5998e8d02d347dc",
+      "after_words": 1,
+      "category": "structured-field",
+      "change": "added",
+      "key": "glossary:dhis2:official_source.check_result",
+      "record": "glossary:dhis2",
+      "requires_review": false
+    },
+    {
+      "after": null,
+      "after_sha256": "e650e36ee7d7d036d5240e5a1ec835a866955e871f598a2b88ac5c8e33e46564",
+      "after_words": 1,
+      "category": "structured-field",
+      "change": "added",
+      "key": "glossary:dhis2:official_source.checked_at",
+      "record": "glossary:dhis2",
+      "requires_review": false
+    },
+    {
+      "after": null,
+      "after_sha256": "c634e25fa4c0868677ac3b1d2cf2774bad128bb12213181d516b0fb7fd0383fb",
+      "after_words": 3,
+      "category": "structured-field",
+      "change": "added",
+      "key": "glossary:dhis2:official_source.url",
+      "record": "glossary:dhis2",
+      "requires_review": false
+    },
+    {
+      "after": null,
+      "after_sha256": "6ef788f215cfb10bfc09047fa20e07171e49557482bbddb3b5998e8d02d347dc",
+      "after_words": 1,
+      "category": "structured-field",
+      "change": "added",
+      "key": "glossary:ecl:official_source.check_result",
+      "record": "glossary:ecl",
+      "requires_review": false
+    },
+    {
+      "after": null,
+      "after_sha256": "e650e36ee7d7d036d5240e5a1ec835a866955e871f598a2b88ac5c8e33e46564",
+      "after_words": 1,
+      "category": "structured-field",
+      "change": "added",
+      "key": "glossary:ecl:official_source.checked_at",
+      "record": "glossary:ecl",
+      "requires_review": false
+    },
+    {
+      "after": null,
+      "after_sha256": "6f156b74f119fc0103ca0c6d118c347aa4a8b9442644adeed4ce416232aa5045",
+      "after_words": 3,
+      "category": "structured-field",
+      "change": "added",
+      "key": "glossary:ecl:official_source.label",
+      "record": "glossary:ecl",
+      "requires_review": false
+    },
+    {
+      "after": null,
+      "after_sha256": "58a5f205c95ad7b9b598df9336b043f69f32be182fe20a35218d967315f4806a",
+      "after_words": 6,
+      "category": "structured-field",
+      "change": "added",
+      "key": "glossary:ecl:official_source.url",
+      "record": "glossary:ecl",
+      "requires_review": false
+    },
+    {
+      "after": null,
+      "after_sha256": "6ef788f215cfb10bfc09047fa20e07171e49557482bbddb3b5998e8d02d347dc",
+      "after_words": 1,
+      "category": "structured-field",
+      "change": "added",
+      "key": "glossary:fhir:official_source.check_result",
+      "record": "glossary:fhir",
+      "requires_review": false
+    },
+    {
+      "after": null,
+      "after_sha256": "e650e36ee7d7d036d5240e5a1ec835a866955e871f598a2b88ac5c8e33e46564",
+      "after_words": 1,
+      "category": "structured-field",
+      "change": "added",
+      "key": "glossary:fhir:official_source.checked_at",
+      "record": "glossary:fhir",
+      "requires_review": false
+    },
+    {
+      "after": null,
+      "after_sha256": "3221f1bc663ff9ff407d7cb417a9b19705f394a5979a11a0a0db513f62454547",
+      "after_words": 4,
+      "category": "structured-field",
+      "change": "added",
+      "key": "glossary:fhir:official_source.url",
+      "record": "glossary:fhir",
+      "requires_review": false
+    },
+    {
+      "after": null,
+      "after_sha256": "6ef788f215cfb10bfc09047fa20e07171e49557482bbddb3b5998e8d02d347dc",
+      "after_words": 1,
+      "category": "structured-field",
+      "change": "added",
+      "key": "glossary:gps:official_source.check_result",
+      "record": "glossary:gps",
+      "requires_review": false
+    },
+    {
+      "after": null,
+      "after_sha256": "e650e36ee7d7d036d5240e5a1ec835a866955e871f598a2b88ac5c8e33e46564",
+      "after_words": 1,
+      "category": "structured-field",
+      "change": "added",
+      "key": "glossary:gps:official_source.checked_at",
+      "record": "glossary:gps",
+      "requires_review": false
+    },
+    {
+      "after": null,
+      "after_sha256": "20f756f8d98fcc72474f3be32826557c14d7a84f2af44b2ec721c5fff98395d6",
+      "after_words": 5,
+      "category": "structured-field",
+      "change": "added",
+      "key": "glossary:gps:official_source.url",
+      "record": "glossary:gps",
+      "requires_review": false
+    },
+    {
+      "after": null,
+      "after_sha256": "6ef788f215cfb10bfc09047fa20e07171e49557482bbddb3b5998e8d02d347dc",
+      "after_words": 1,
+      "category": "structured-field",
+      "change": "added",
+      "key": "glossary:hl7:official_source.check_result",
+      "record": "glossary:hl7",
+      "requires_review": false
+    },
+    {
+      "after": null,
+      "after_sha256": "e650e36ee7d7d036d5240e5a1ec835a866955e871f598a2b88ac5c8e33e46564",
+      "after_words": 1,
+      "category": "structured-field",
+      "change": "added",
+      "key": "glossary:hl7:official_source.checked_at",
+      "record": "glossary:hl7",
+      "requires_review": false
+    },
+    {
+      "after": null,
+      "after_sha256": "40f821c85ab8e93cb47b1962687edfdf1dab84847900894cb6017759858b3c0a",
+      "after_words": 4,
+      "category": "structured-field",
+      "change": "added",
+      "key": "glossary:hl7:official_source.url",
+      "record": "glossary:hl7",
+      "requires_review": false
+    },
+    {
+      "after": null,
+      "after_sha256": "6ef788f215cfb10bfc09047fa20e07171e49557482bbddb3b5998e8d02d347dc",
+      "after_words": 1,
+      "category": "structured-field",
+      "change": "added",
+      "key": "glossary:icd:official_source.check_result",
+      "record": "glossary:icd",
+      "requires_review": false
+    },
+    {
+      "after": null,
+      "after_sha256": "e650e36ee7d7d036d5240e5a1ec835a866955e871f598a2b88ac5c8e33e46564",
+      "after_words": 1,
+      "category": "structured-field",
+      "change": "added",
+      "key": "glossary:icd:official_source.checked_at",
+      "record": "glossary:icd",
+      "requires_review": false
+    },
+    {
+      "after": null,
+      "after_sha256": "f8d142096b3ace38abf25856a00d16427353274cbf8c80baaa453e4254f5c87d",
+      "after_words": 4,
+      "category": "structured-field",
+      "change": "added",
+      "key": "glossary:icd:official_source.label",
+      "record": "glossary:icd",
+      "requires_review": false
+    },
+    {
+      "after": null,
+      "after_sha256": "f373e25fe3bd1c0a0afa86a4bfb5b2ed4fa540f276da55c6ef431bbcae96dd3e",
+      "after_words": 7,
+      "category": "structured-field",
+      "change": "added",
+      "key": "glossary:icd:official_source.url",
+      "record": "glossary:icd",
+      "requires_review": false
+    },
+    {
+      "after": null,
+      "after_sha256": "6ef788f215cfb10bfc09047fa20e07171e49557482bbddb3b5998e8d02d347dc",
+      "after_words": 1,
+      "category": "structured-field",
+      "change": "added",
+      "key": "glossary:ips:official_source.check_result",
+      "record": "glossary:ips",
+      "requires_review": false
+    },
+    {
+      "after": null,
+      "after_sha256": "e650e36ee7d7d036d5240e5a1ec835a866955e871f598a2b88ac5c8e33e46564",
+      "after_words": 1,
+      "category": "structured-field",
+      "change": "added",
+      "key": "glossary:ips:official_source.checked_at",
+      "record": "glossary:ips",
+      "requires_review": false
+    },
+    {
+      "after": null,
+      "after_sha256": "1ea74cf68e4efbee6cb1207caa59580eeab5e333ab853f9ba9a4cd154d39ad22",
+      "after_words": 4,
+      "category": "structured-field",
+      "change": "added",
+      "key": "glossary:ips:official_source.label",
+      "record": "glossary:ips",
+      "requires_review": false
+    },
+    {
+      "after": null,
+      "after_sha256": "d77f8cf5bcad2244f3ae84419ce0bb5b83bd793287cf8db1259adc3b6934dc28",
+      "after_words": 6,
+      "category": "structured-field",
+      "change": "added",
+      "key": "glossary:ips:official_source.url",
+      "record": "glossary:ips",
+      "requires_review": false
+    },
+    {
+      "after": null,
+      "after_sha256": "6ef788f215cfb10bfc09047fa20e07171e49557482bbddb3b5998e8d02d347dc",
+      "after_words": 1,
+      "category": "structured-field",
+      "change": "added",
+      "key": "glossary:itu:official_source.check_result",
+      "record": "glossary:itu",
+      "requires_review": false
+    },
+    {
+      "after": null,
+      "after_sha256": "e650e36ee7d7d036d5240e5a1ec835a866955e871f598a2b88ac5c8e33e46564",
+      "after_words": 1,
+      "category": "structured-field",
+      "change": "added",
+      "key": "glossary:itu:official_source.checked_at",
+      "record": "glossary:itu",
+      "requires_review": false
+    },
+    {
+      "after": null,
+      "after_sha256": "ba24712cea67067858e32c06919f8948de8ce9f3f88a7602e32744d02645c70f",
+      "after_words": 4,
+      "category": "structured-field",
+      "change": "added",
+      "key": "glossary:itu:official_source.url",
+      "record": "glossary:itu",
+      "requires_review": false
+    },
+    {
+      "after": null,
+      "after_sha256": "6ef788f215cfb10bfc09047fa20e07171e49557482bbddb3b5998e8d02d347dc",
+      "after_words": 1,
+      "category": "structured-field",
+      "change": "added",
+      "key": "glossary:loinc:official_source.check_result",
+      "record": "glossary:loinc",
+      "requires_review": false
+    },
+    {
+      "after": null,
+      "after_sha256": "e650e36ee7d7d036d5240e5a1ec835a866955e871f598a2b88ac5c8e33e46564",
+      "after_words": 1,
+      "category": "structured-field",
+      "change": "added",
+      "key": "glossary:loinc:official_source.checked_at",
+      "record": "glossary:loinc",
+      "requires_review": false
+    },
+    {
+      "after": null,
+      "after_sha256": "9897c8c0b9fb9217c7d988613d681e2263cacc48badeafea3aa5c84628d19a27",
+      "after_words": 3,
+      "category": "structured-field",
+      "change": "added",
+      "key": "glossary:loinc:official_source.url",
+      "record": "glossary:loinc",
+      "requires_review": false
+    },
+    {
+      "after": null,
+      "after_sha256": "6ef788f215cfb10bfc09047fa20e07171e49557482bbddb3b5998e8d02d347dc",
+      "after_words": 1,
+      "category": "structured-field",
+      "change": "added",
+      "key": "glossary:mcp:official_source.check_result",
+      "record": "glossary:mcp",
+      "requires_review": false
+    },
+    {
+      "after": null,
+      "after_sha256": "e650e36ee7d7d036d5240e5a1ec835a866955e871f598a2b88ac5c8e33e46564",
+      "after_words": 1,
+      "category": "structured-field",
+      "change": "added",
+      "key": "glossary:mcp:official_source.checked_at",
+      "record": "glossary:mcp",
+      "requires_review": false
+    },
+    {
+      "after": null,
+      "after_sha256": "50a58b4f655899e01bae4aaabfcbe109f75f149d49df2d3a674c4e6d1c1d68a3",
+      "after_words": 3,
+      "category": "structured-field",
+      "change": "added",
+      "key": "glossary:mcp:official_source.url",
+      "record": "glossary:mcp",
+      "requires_review": false
+    },
+    {
+      "after": null,
+      "after_sha256": "6ef788f215cfb10bfc09047fa20e07171e49557482bbddb3b5998e8d02d347dc",
+      "after_words": 1,
+      "category": "structured-field",
+      "change": "added",
+      "key": "glossary:ocl:official_source.check_result",
+      "record": "glossary:ocl",
+      "requires_review": false
+    },
+    {
+      "after": null,
+      "after_sha256": "e650e36ee7d7d036d5240e5a1ec835a866955e871f598a2b88ac5c8e33e46564",
+      "after_words": 1,
+      "category": "structured-field",
+      "change": "added",
+      "key": "glossary:ocl:official_source.checked_at",
+      "record": "glossary:ocl",
+      "requires_review": false
+    },
+    {
+      "after": null,
+      "after_sha256": "9cab1deba61a6b3ec63b83a7250e9ad1f246b43efb04bfa4d1002ec8df24f25e",
+      "after_words": 3,
+      "category": "structured-field",
+      "change": "added",
+      "key": "glossary:ocl:official_source.url",
+      "record": "glossary:ocl",
+      "requires_review": false
+    },
+    {
+      "after": null,
+      "after_sha256": "6ef788f215cfb10bfc09047fa20e07171e49557482bbddb3b5998e8d02d347dc",
+      "after_words": 1,
+      "category": "structured-field",
+      "change": "added",
+      "key": "glossary:odcs:official_source.check_result",
+      "record": "glossary:odcs",
+      "requires_review": false
+    },
+    {
+      "after": null,
+      "after_sha256": "e650e36ee7d7d036d5240e5a1ec835a866955e871f598a2b88ac5c8e33e46564",
+      "after_words": 1,
+      "category": "structured-field",
+      "change": "added",
+      "key": "glossary:odcs:official_source.checked_at",
+      "record": "glossary:odcs",
+      "requires_review": false
+    },
+    {
+      "after": null,
+      "after_sha256": "f6704a1d1b902c1ffccf825de206eede0549fb52de8baa0b948097ab3b3a58b6",
+      "after_words": 2,
+      "category": "structured-field",
+      "change": "added",
+      "key": "glossary:odcs:official_source.label",
+      "record": "glossary:odcs",
+      "requires_review": false
+    },
+    {
+      "after": null,
+      "after_sha256": "8d7e212202a4164fc412bb2aee867b1e6ee8df7d1f0361d72eb17ae098f66021",
+      "after_words": 6,
+      "category": "structured-field",
+      "change": "added",
+      "key": "glossary:odcs:official_source.url",
+      "record": "glossary:odcs",
+      "requires_review": false
+    },
+    {
+      "after": null,
+      "after_sha256": "6973dddd3ef9cb6a2932702f31777faad9c9bf3124d147a84f31aadb6d139546",
+      "after_words": 1,
+      "category": "structured-field",
+      "change": "added",
+      "key": "glossary:oecd:official_source.check_result",
+      "record": "glossary:oecd",
+      "requires_review": false
+    },
+    {
+      "after": null,
+      "after_sha256": "e650e36ee7d7d036d5240e5a1ec835a866955e871f598a2b88ac5c8e33e46564",
+      "after_words": 1,
+      "category": "structured-field",
+      "change": "added",
+      "key": "glossary:oecd:official_source.checked_at",
+      "record": "glossary:oecd",
+      "requires_review": false
+    },
+    {
+      "after": null,
+      "after_sha256": "506e8d72e8d288597243c85ddc71ac7007ae9aae24b6963b9d9b266fd9043c3c",
+      "after_words": 4,
+      "category": "structured-field",
+      "change": "added",
+      "key": "glossary:oecd:official_source.url",
+      "record": "glossary:oecd",
+      "requires_review": false
+    },
+    {
+      "after": null,
+      "after_sha256": "6ef788f215cfb10bfc09047fa20e07171e49557482bbddb3b5998e8d02d347dc",
+      "after_words": 1,
+      "category": "structured-field",
+      "change": "added",
+      "key": "glossary:ohs:official_source.check_result",
+      "record": "glossary:ohs",
+      "requires_review": false
+    },
+    {
+      "after": null,
+      "after_sha256": "e650e36ee7d7d036d5240e5a1ec835a866955e871f598a2b88ac5c8e33e46564",
+      "after_words": 1,
+      "category": "structured-field",
+      "change": "added",
+      "key": "glossary:ohs:official_source.checked_at",
+      "record": "glossary:ohs",
+      "requires_review": false
+    },
+    {
+      "after": null,
+      "after_sha256": "6ad1ee943a603ce3bcea10d55223ab783d9a0489048d53c0c4190acffdef233c",
+      "after_words": 3,
+      "category": "structured-field",
+      "change": "added",
+      "key": "glossary:ohs:official_source.url",
+      "record": "glossary:ohs",
+      "requires_review": false
+    },
+    {
+      "after": null,
+      "after_sha256": "6ef788f215cfb10bfc09047fa20e07171e49557482bbddb3b5998e8d02d347dc",
+      "after_words": 1,
+      "category": "structured-field",
+      "change": "added",
+      "key": "glossary:oidc:official_source.check_result",
+      "record": "glossary:oidc",
+      "requires_review": false
+    },
+    {
+      "after": null,
+      "after_sha256": "e650e36ee7d7d036d5240e5a1ec835a866955e871f598a2b88ac5c8e33e46564",
+      "after_words": 1,
+      "category": "structured-field",
+      "change": "added",
+      "key": "glossary:oidc:official_source.checked_at",
+      "record": "glossary:oidc",
+      "requires_review": false
+    },
+    {
+      "after": null,
+      "after_sha256": "f132a5cb4752a51f7a414b4b3fe88ac4fa1ddbc3e9eeee57a5b940940b8c8ea4",
+      "after_words": 4,
+      "category": "structured-field",
+      "change": "added",
+      "key": "glossary:oidc:official_source.label",
+      "record": "glossary:oidc",
+      "requires_review": false
+    },
+    {
+      "after": null,
+      "after_sha256": "cfd2790a544c9e6d54679bfed9f01f2a78469349d934f59d5a4d1a8c65781df5",
+      "after_words": 7,
+      "category": "structured-field",
+      "change": "added",
+      "key": "glossary:oidc:official_source.url",
+      "record": "glossary:oidc",
+      "requires_review": false
+    },
+    {
+      "after": null,
+      "after_sha256": "6ef788f215cfb10bfc09047fa20e07171e49557482bbddb3b5998e8d02d347dc",
+      "after_words": 1,
+      "category": "structured-field",
+      "change": "added",
+      "key": "glossary:opt:official_source.check_result",
+      "record": "glossary:opt",
+      "requires_review": false
+    },
+    {
+      "after": null,
+      "after_sha256": "e650e36ee7d7d036d5240e5a1ec835a866955e871f598a2b88ac5c8e33e46564",
+      "after_words": 1,
+      "category": "structured-field",
+      "change": "added",
+      "key": "glossary:opt:official_source.checked_at",
+      "record": "glossary:opt",
+      "requires_review": false
+    },
+    {
+      "after": null,
+      "after_sha256": "0afc6d0601b8f69bad360cb15e957a3e5c4645dbc7176e40067120b573c5b569",
+      "after_words": 3,
+      "category": "structured-field",
+      "change": "added",
+      "key": "glossary:opt:official_source.label",
+      "record": "glossary:opt",
+      "requires_review": false
+    },
+    {
+      "after": null,
+      "after_sha256": "ce92be2303fdb2d72e5d9a91641590cb83cfbd3e50194b74c9dc6cd2b72e16ad",
+      "after_words": 9,
+      "category": "structured-field",
+      "change": "added",
+      "key": "glossary:opt:official_source.url",
+      "record": "glossary:opt",
+      "requires_review": false
+    },
+    {
+      "after": null,
+      "after_sha256": "6ef788f215cfb10bfc09047fa20e07171e49557482bbddb3b5998e8d02d347dc",
+      "after_words": 1,
+      "category": "structured-field",
+      "change": "added",
+      "key": "glossary:sdc:official_source.check_result",
+      "record": "glossary:sdc",
+      "requires_review": false
+    },
+    {
+      "after": null,
+      "after_sha256": "e650e36ee7d7d036d5240e5a1ec835a866955e871f598a2b88ac5c8e33e46564",
+      "after_words": 1,
+      "category": "structured-field",
+      "change": "added",
+      "key": "glossary:sdc:official_source.checked_at",
+      "record": "glossary:sdc",
+      "requires_review": false
+    },
+    {
+      "after": null,
+      "after_sha256": "1535c4d6240170847c5ec06e192ccddeb5efdaf5ce94924df65cddfb63a0be1d",
+      "after_words": 6,
+      "category": "structured-field",
+      "change": "added",
+      "key": "glossary:sdc:official_source.url",
+      "record": "glossary:sdc",
+      "requires_review": false
+    },
+    {
+      "after": null,
+      "after_sha256": "6ef788f215cfb10bfc09047fa20e07171e49557482bbddb3b5998e8d02d347dc",
+      "after_words": 1,
+      "category": "structured-field",
+      "change": "added",
+      "key": "glossary:shl:official_source.check_result",
+      "record": "glossary:shl",
+      "requires_review": false
+    },
+    {
+      "after": null,
+      "after_sha256": "e650e36ee7d7d036d5240e5a1ec835a866955e871f598a2b88ac5c8e33e46564",
+      "after_words": 1,
+      "category": "structured-field",
+      "change": "added",
+      "key": "glossary:shl:official_source.checked_at",
+      "record": "glossary:shl",
+      "requires_review": false
+    },
+    {
+      "after": null,
+      "after_sha256": "8515e67377a9d5c4e9a5d10960f2971e86ad2f118720778481876d43a19fd0c1",
+      "after_words": 4,
+      "category": "structured-field",
+      "change": "added",
+      "key": "glossary:shl:official_source.label",
+      "record": "glossary:shl",
+      "requires_review": false
+    },
+    {
+      "after": null,
+      "after_sha256": "f72eed057754b47d9e90add56bb77898d38414e70e343d1ebbea872c732f3972",
+      "after_words": 5,
+      "category": "structured-field",
+      "change": "added",
+      "key": "glossary:shl:official_source.url",
+      "record": "glossary:shl",
+      "requires_review": false
+    },
+    {
+      "after": null,
+      "after_sha256": "6ef788f215cfb10bfc09047fa20e07171e49557482bbddb3b5998e8d02d347dc",
+      "after_words": 1,
+      "category": "structured-field",
+      "change": "added",
+      "key": "glossary:smart:official_source.check_result",
+      "record": "glossary:smart",
+      "requires_review": false
+    },
+    {
+      "after": null,
+      "after_sha256": "e650e36ee7d7d036d5240e5a1ec835a866955e871f598a2b88ac5c8e33e46564",
+      "after_words": 1,
+      "category": "structured-field",
+      "change": "added",
+      "key": "glossary:smart:official_source.checked_at",
+      "record": "glossary:smart",
+      "requires_review": false
+    },
+    {
+      "after": null,
+      "after_sha256": "4e88fed769a5576f6a427668968982da2eff6b61c7f40b7fd5a309a58345201b",
+      "after_words": 3,
+      "category": "structured-field",
+      "change": "added",
+      "key": "glossary:smart:official_source.url",
+      "record": "glossary:smart",
+      "requires_review": false
+    },
+    {
+      "after": null,
+      "after_sha256": "6ef788f215cfb10bfc09047fa20e07171e49557482bbddb3b5998e8d02d347dc",
+      "after_words": 1,
+      "category": "structured-field",
+      "change": "added",
+      "key": "glossary:smart-guidelines:official_source.check_result",
+      "record": "glossary:smart-guidelines",
+      "requires_review": false
+    },
+    {
+      "after": null,
+      "after_sha256": "e650e36ee7d7d036d5240e5a1ec835a866955e871f598a2b88ac5c8e33e46564",
+      "after_words": 1,
+      "category": "structured-field",
+      "change": "added",
+      "key": "glossary:smart-guidelines:official_source.checked_at",
+      "record": "glossary:smart-guidelines",
+      "requires_review": false
+    },
+    {
+      "after": null,
+      "after_sha256": "524ee1f8d20be9a7d52d61c1e616472673dcb07830794b4f6f6999129ce4dad0",
+      "after_words": 5,
+      "category": "structured-field",
+      "change": "added",
+      "key": "glossary:smart-guidelines:official_source.label",
+      "record": "glossary:smart-guidelines",
+      "requires_review": false
+    },
+    {
+      "after": null,
+      "after_sha256": "82ab68a4e513391847e05b5730fa3b2f997dbd79d2ae4a94a60b95e3f3fb941d",
+      "after_words": 7,
+      "category": "structured-field",
+      "change": "added",
+      "key": "glossary:smart-guidelines:official_source.url",
+      "record": "glossary:smart-guidelines",
+      "requires_review": false
+    },
+    {
+      "after": null,
+      "after_sha256": "6ef788f215cfb10bfc09047fa20e07171e49557482bbddb3b5998e8d02d347dc",
+      "after_words": 1,
+      "category": "structured-field",
+      "change": "added",
+      "key": "glossary:snomed:official_source.check_result",
+      "record": "glossary:snomed",
+      "requires_review": false
+    },
+    {
+      "after": null,
+      "after_sha256": "e650e36ee7d7d036d5240e5a1ec835a866955e871f598a2b88ac5c8e33e46564",
+      "after_words": 1,
+      "category": "structured-field",
+      "change": "added",
+      "key": "glossary:snomed:official_source.checked_at",
+      "record": "glossary:snomed",
+      "requires_review": false
+    },
+    {
+      "after": null,
+      "after_sha256": "44ea54537bedefded5cb217c9f11bc451024e978f89d803cf56bdd6326cb3192",
+      "after_words": 4,
+      "category": "structured-field",
+      "change": "added",
+      "key": "glossary:snomed:official_source.url",
+      "record": "glossary:snomed",
+      "requires_review": false
+    },
+    {
+      "after": null,
+      "after_sha256": "6ef788f215cfb10bfc09047fa20e07171e49557482bbddb3b5998e8d02d347dc",
+      "after_words": 1,
+      "category": "structured-field",
+      "change": "added",
+      "key": "glossary:ucum:official_source.check_result",
+      "record": "glossary:ucum",
+      "requires_review": false
+    },
+    {
+      "after": null,
+      "after_sha256": "e650e36ee7d7d036d5240e5a1ec835a866955e871f598a2b88ac5c8e33e46564",
+      "after_words": 1,
+      "category": "structured-field",
+      "change": "added",
+      "key": "glossary:ucum:official_source.checked_at",
+      "record": "glossary:ucum",
+      "requires_review": false
+    },
+    {
+      "after": null,
+      "after_sha256": "21e55c1a897686a7b90f5dc5fa48f45c62879ae8f85d91f4ffe1c43cd663ec01",
+      "after_words": 3,
+      "category": "structured-field",
+      "change": "added",
+      "key": "glossary:ucum:official_source.url",
+      "record": "glossary:ucum",
+      "requires_review": false
+    },
+    {
+      "after": null,
+      "after_sha256": "6ef788f215cfb10bfc09047fa20e07171e49557482bbddb3b5998e8d02d347dc",
+      "after_words": 1,
+      "category": "structured-field",
+      "change": "added",
+      "key": "glossary:wcag:official_source.check_result",
+      "record": "glossary:wcag",
+      "requires_review": false
+    },
+    {
+      "after": null,
+      "after_sha256": "e650e36ee7d7d036d5240e5a1ec835a866955e871f598a2b88ac5c8e33e46564",
+      "after_words": 1,
+      "category": "structured-field",
+      "change": "added",
+      "key": "glossary:wcag:official_source.checked_at",
+      "record": "glossary:wcag",
+      "requires_review": false
+    },
+    {
+      "after": null,
+      "after_sha256": "a3b0aa493d7ca055d4bcff40f8efdf237aab23f128ccb950c3e1fceadf0dd56c",
+      "after_words": 6,
+      "category": "structured-field",
+      "change": "added",
+      "key": "glossary:wcag:official_source.url",
+      "record": "glossary:wcag",
+      "requires_review": false
+    },
+    {
+      "after": null,
+      "after_sha256": "6ef788f215cfb10bfc09047fa20e07171e49557482bbddb3b5998e8d02d347dc",
+      "after_words": 1,
+      "category": "structured-field",
+      "change": "added",
+      "key": "glossary:who:official_source.check_result",
+      "record": "glossary:who",
+      "requires_review": false
+    },
+    {
+      "after": null,
+      "after_sha256": "e650e36ee7d7d036d5240e5a1ec835a866955e871f598a2b88ac5c8e33e46564",
+      "after_words": 1,
+      "category": "structured-field",
+      "change": "added",
+      "key": "glossary:who:official_source.checked_at",
+      "record": "glossary:who",
+      "requires_review": false
+    },
+    {
+      "after": null,
+      "after_sha256": "7ebd5eb146705ea5b943340ab07b930b92656f08c7c7d7a9c4af4ac1dd43986b",
+      "after_words": 4,
+      "category": "structured-field",
+      "change": "added",
+      "key": "glossary:who:official_source.url",
+      "record": "glossary:who",
+      "requires_review": false
+    },
+    {
+      "after": "reachable",
+      "after_sha256": "6ef788f215cfb10bfc09047fa20e07171e49557482bbddb3b5998e8d02d347dc",
+      "after_words": 1,
+      "category": "qualification",
+      "change": "added",
+      "key": "glossary:adl:official_source.check_result",
+      "record": "glossary:adl",
+      "requires_review": false
+    },
+    {
+      "after": "2026-12-29",
+      "after_sha256": "e650e36ee7d7d036d5240e5a1ec835a866955e871f598a2b88ac5c8e33e46564",
+      "after_words": 1,
+      "category": "qualification",
+      "change": "added",
+      "key": "glossary:adl:official_source.checked_at",
+      "record": "glossary:adl",
+      "requires_review": false
+    },
+    {
+      "after": "openEHR ADL specification",
+      "after_sha256": "fdfce1ea91ea0e5b9e1c872e553e8da254991d02c73255e102c09714b4cdda09",
+      "after_words": 3,
+      "category": "qualification",
+      "change": "added",
+      "key": "glossary:adl:official_source.label",
+      "record": "glossary:adl",
+      "requires_review": false
+    },
+    {
+      "after": "https://specifications.openehr.org/releases/AM/latest/ADL2.html",
+      "after_sha256": "b46c899fb8204cf9eb8ecd0d42a14bb7b4470aa26862472e0dba21abaf8ffe69",
+      "after_words": 9,
+      "category": "qualification",
+      "change": "added",
+      "key": "glossary:adl:official_source.url",
+      "record": "glossary:adl",
+      "requires_review": false
+    },
+    {
+      "after": "reachable",
+      "after_sha256": "6ef788f215cfb10bfc09047fa20e07171e49557482bbddb3b5998e8d02d347dc",
+      "after_words": 1,
+      "category": "qualification",
+      "change": "added",
+      "key": "glossary:aom:official_source.check_result",
+      "record": "glossary:aom",
+      "requires_review": false
+    },
+    {
+      "after": "2026-12-29",
+      "after_sha256": "e650e36ee7d7d036d5240e5a1ec835a866955e871f598a2b88ac5c8e33e46564",
+      "after_words": 1,
+      "category": "qualification",
+      "change": "added",
+      "key": "glossary:aom:official_source.checked_at",
+      "record": "glossary:aom",
+      "requires_review": false
+    },
+    {
+      "after": "openEHR AOM specification",
+      "after_sha256": "c9c268f8299ca2d5b7b58bd537c7f56523c07b8a7604a812878eb140c1233126",
+      "after_words": 3,
+      "category": "qualification",
+      "change": "added",
+      "key": "glossary:aom:official_source.label",
+      "record": "glossary:aom",
+      "requires_review": false
+    },
+    {
+      "after": "https://specifications.openehr.org/releases/AM/latest/AOM2.html",
+      "after_sha256": "7cb26299a9e17cd6fb243899de033473573c20a2c2db63f37ad764bd8818bd8b",
+      "after_words": 9,
+      "category": "qualification",
+      "change": "added",
+      "key": "glossary:aom:official_source.url",
+      "record": "glossary:aom",
+      "requires_review": false
+    },
+    {
+      "after": "reachable",
+      "after_sha256": "6ef788f215cfb10bfc09047fa20e07171e49557482bbddb3b5998e8d02d347dc",
+      "after_words": 1,
+      "category": "qualification",
+      "change": "added",
+      "key": "glossary:aql:official_source.check_result",
+      "record": "glossary:aql",
+      "requires_review": false
+    },
+    {
+      "after": "2026-12-29",
+      "after_sha256": "e650e36ee7d7d036d5240e5a1ec835a866955e871f598a2b88ac5c8e33e46564",
+      "after_words": 1,
+      "category": "qualification",
+      "change": "added",
+      "key": "glossary:aql:official_source.checked_at",
+      "record": "glossary:aql",
+      "requires_review": false
+    },
+    {
+      "after": "openEHR AQL specification",
+      "after_sha256": "241784eb27779fd43f06e6fe125e9bc0b1b10d113ee7e5baa53bb30d05058723",
+      "after_words": 3,
+      "category": "qualification",
+      "change": "added",
+      "key": "glossary:aql:official_source.label",
+      "record": "glossary:aql",
+      "requires_review": false
+    },
+    {
+      "after": "https://specifications.openehr.org/releases/QUERY/latest/AQL.html",
+      "after_sha256": "649e9a58aa175183ddb4ec3a56ae7302e8a664cc2a5a9c9261887266b563ab07",
+      "after_words": 9,
+      "category": "qualification",
+      "change": "added",
+      "key": "glossary:aql:official_source.url",
+      "record": "glossary:aql",
+      "requires_review": false
+    },
+    {
+      "after": "reachable",
+      "after_sha256": "6ef788f215cfb10bfc09047fa20e07171e49557482bbddb3b5998e8d02d347dc",
+      "after_words": 1,
+      "category": "qualification",
+      "change": "added",
+      "key": "glossary:atag:official_source.check_result",
+      "record": "glossary:atag",
+      "requires_review": false
+    },
+    {
+      "after": "2026-12-29",
+      "after_sha256": "e650e36ee7d7d036d5240e5a1ec835a866955e871f598a2b88ac5c8e33e46564",
+      "after_words": 1,
+      "category": "qualification",
+      "change": "added",
+      "key": "glossary:atag:official_source.checked_at",
+      "record": "glossary:atag",
+      "requires_review": false
+    },
+    {
+      "after": "https://www.w3.org/TR/ATAG20/",
+      "after_sha256": "2a0e388a723d5968e538b32ca9570cb2aa4f08fac9e54675308b4e57a695d16b",
+      "after_words": 6,
+      "category": "qualification",
+      "change": "added",
+      "key": "glossary:atag:official_source.url",
+      "record": "glossary:atag",
+      "requires_review": false
+    },
+    {
+      "after": "reachable",
+      "after_sha256": "6ef788f215cfb10bfc09047fa20e07171e49557482bbddb3b5998e8d02d347dc",
+      "after_words": 1,
+      "category": "qualification",
+      "change": "added",
+      "key": "glossary:ckm:official_source.check_result",
+      "record": "glossary:ckm",
+      "requires_review": false
+    },
+    {
+      "after": "2026-12-29",
+      "after_sha256": "e650e36ee7d7d036d5240e5a1ec835a866955e871f598a2b88ac5c8e33e46564",
+      "after_words": 1,
+      "category": "qualification",
+      "change": "added",
+      "key": "glossary:ckm:official_source.checked_at",
+      "record": "glossary:ckm",
+      "requires_review": false
+    },
+    {
+      "after": "https://ckm.openehr.org/ckm/",
+      "after_sha256": "ad02c0c6c26f3dffbdb9dd95704272c34e5d4308bbbbaacf11c80e582a75af0e",
+      "after_words": 5,
+      "category": "qualification",
+      "change": "added",
+      "key": "glossary:ckm:official_source.url",
+      "record": "glossary:ckm",
+      "requires_review": false
+    },
+    {
+      "after": "reachable",
+      "after_sha256": "6ef788f215cfb10bfc09047fa20e07171e49557482bbddb3b5998e8d02d347dc",
+      "after_words": 1,
+      "category": "qualification",
+      "change": "added",
+      "key": "glossary:cql:official_source.check_result",
+      "record": "glossary:cql",
+      "requires_review": false
+    },
+    {
+      "after": "2026-12-29",
+      "after_sha256": "e650e36ee7d7d036d5240e5a1ec835a866955e871f598a2b88ac5c8e33e46564",
+      "after_words": 1,
+      "category": "qualification",
+      "change": "added",
+      "key": "glossary:cql:official_source.checked_at",
+      "record": "glossary:cql",
+      "requires_review": false
+    },
+    {
+      "after": "https://cql.hl7.org/",
+      "after_sha256": "c8c55b89cd4bf0ba6a291ba0ec517434af7857f486738306582732db842cb700",
+      "after_words": 4,
+      "category": "qualification",
+      "change": "added",
+      "key": "glossary:cql:official_source.url",
+      "record": "glossary:cql",
+      "requires_review": false
+    },
+    {
+      "after": "reachable",
+      "after_sha256": "6ef788f215cfb10bfc09047fa20e07171e49557482bbddb3b5998e8d02d347dc",
+      "after_words": 1,
+      "category": "qualification",
+      "change": "added",
+      "key": "glossary:dhcf:official_source.check_result",
+      "record": "glossary:dhcf",
+      "requires_review": false
+    },
+    {
+      "after": "2026-12-29",
+      "after_sha256": "e650e36ee7d7d036d5240e5a1ec835a866955e871f598a2b88ac5c8e33e46564",
+      "after_words": 1,
+      "category": "qualification",
+      "change": "added",
+      "key": "glossary:dhcf:official_source.checked_at",
+      "record": "glossary:dhcf",
+      "requires_review": false
+    },
+    {
+      "after": "https://dhcf.eu/",
+      "after_sha256": "151ce29a9d6e1a5f60a23aec36322db296e8f127740dd4193a224427d8e91e5c",
+      "after_words": 3,
+      "category": "qualification",
+      "change": "added",
+      "key": "glossary:dhcf:official_source.url",
+      "record": "glossary:dhcf",
+      "requires_review": false
+    },
+    {
+      "after": "reachable",
+      "after_sha256": "6ef788f215cfb10bfc09047fa20e07171e49557482bbddb3b5998e8d02d347dc",
+      "after_words": 1,
+      "category": "qualification",
+      "change": "added",
+      "key": "glossary:dhis2:official_source.check_result",
+      "record": "glossary:dhis2",
+      "requires_review": false
+    },
+    {
+      "after": "2026-12-29",
+      "after_sha256": "e650e36ee7d7d036d5240e5a1ec835a866955e871f598a2b88ac5c8e33e46564",
+      "after_words": 1,
+      "category": "qualification",
+      "change": "added",
+      "key": "glossary:dhis2:official_source.checked_at",
+      "record": "glossary:dhis2",
+      "requires_review": false
+    },
+    {
+      "after": "https://dhis2.org/",
+      "after_sha256": "c634e25fa4c0868677ac3b1d2cf2774bad128bb12213181d516b0fb7fd0383fb",
+      "after_words": 3,
+      "category": "qualification",
+      "change": "added",
+      "key": "glossary:dhis2:official_source.url",
+      "record": "glossary:dhis2",
+      "requires_review": false
+    },
+    {
+      "after": "reachable",
+      "after_sha256": "6ef788f215cfb10bfc09047fa20e07171e49557482bbddb3b5998e8d02d347dc",
+      "after_words": 1,
+      "category": "qualification",
+      "change": "added",
+      "key": "glossary:ecl:official_source.check_result",
+      "record": "glossary:ecl",
+      "requires_review": false
+    },
+    {
+      "after": "2026-12-29",
+      "after_sha256": "e650e36ee7d7d036d5240e5a1ec835a866955e871f598a2b88ac5c8e33e46564",
+      "after_words": 1,
+      "category": "qualification",
+      "change": "added",
+      "key": "glossary:ecl:official_source.checked_at",
+      "record": "glossary:ecl",
+      "requires_review": false
+    },
+    {
+      "after": "SNOMED ECL specification",
+      "after_sha256": "6f156b74f119fc0103ca0c6d118c347aa4a8b9442644adeed4ce416232aa5045",
+      "after_words": 3,
+      "category": "qualification",
+      "change": "added",
+      "key": "glossary:ecl:official_source.label",
+      "record": "glossary:ecl",
+      "requires_review": false
+    },
+    {
+      "after": "https://docs.snomed.org/snomed-ct-specifications/snomed-ct-expression-constraint-language",
+      "after_sha256": "58a5f205c95ad7b9b598df9336b043f69f32be182fe20a35218d967315f4806a",
+      "after_words": 6,
+      "category": "qualification",
+      "change": "added",
+      "key": "glossary:ecl:official_source.url",
+      "record": "glossary:ecl",
+      "requires_review": false
+    },
+    {
+      "after": "reachable",
+      "after_sha256": "6ef788f215cfb10bfc09047fa20e07171e49557482bbddb3b5998e8d02d347dc",
+      "after_words": 1,
+      "category": "qualification",
+      "change": "added",
+      "key": "glossary:fhir:official_source.check_result",
+      "record": "glossary:fhir",
+      "requires_review": false
+    },
+    {
+      "after": "2026-12-29",
+      "after_sha256": "e650e36ee7d7d036d5240e5a1ec835a866955e871f598a2b88ac5c8e33e46564",
+      "after_words": 1,
+      "category": "qualification",
+      "change": "added",
+      "key": "glossary:fhir:official_source.checked_at",
+      "record": "glossary:fhir",
+      "requires_review": false
+    },
+    {
+      "after": "https://hl7.org/fhir/",
+      "after_sha256": "3221f1bc663ff9ff407d7cb417a9b19705f394a5979a11a0a0db513f62454547",
+      "after_words": 4,
+      "category": "qualification",
+      "change": "added",
+      "key": "glossary:fhir:official_source.url",
+      "record": "glossary:fhir",
+      "requires_review": false
+    },
+    {
+      "after": "reachable",
+      "after_sha256": "6ef788f215cfb10bfc09047fa20e07171e49557482bbddb3b5998e8d02d347dc",
+      "after_words": 1,
+      "category": "qualification",
+      "change": "added",
+      "key": "glossary:gps:official_source.check_result",
+      "record": "glossary:gps",
+      "requires_review": false
+    },
+    {
+      "after": "2026-12-29",
+      "after_sha256": "e650e36ee7d7d036d5240e5a1ec835a866955e871f598a2b88ac5c8e33e46564",
+      "after_words": 1,
+      "category": "qualification",
+      "change": "added",
+      "key": "glossary:gps:official_source.checked_at",
+      "record": "glossary:gps",
+      "requires_review": false
+    },
+    {
+      "after": "https://www.snomed.org/gps",
+      "after_sha256": "20f756f8d98fcc72474f3be32826557c14d7a84f2af44b2ec721c5fff98395d6",
+      "after_words": 5,
+      "category": "qualification",
+      "change": "added",
+      "key": "glossary:gps:official_source.url",
+      "record": "glossary:gps",
+      "requires_review": false
+    },
+    {
+      "after": "reachable",
+      "after_sha256": "6ef788f215cfb10bfc09047fa20e07171e49557482bbddb3b5998e8d02d347dc",
+      "after_words": 1,
+      "category": "qualification",
+      "change": "added",
+      "key": "glossary:hl7:official_source.check_result",
+      "record": "glossary:hl7",
+      "requires_review": false
+    },
+    {
+      "after": "2026-12-29",
+      "after_sha256": "e650e36ee7d7d036d5240e5a1ec835a866955e871f598a2b88ac5c8e33e46564",
+      "after_words": 1,
+      "category": "qualification",
+      "change": "added",
+      "key": "glossary:hl7:official_source.checked_at",
+      "record": "glossary:hl7",
+      "requires_review": false
+    },
+    {
+      "after": "https://www.hl7.org/",
+      "after_sha256": "40f821c85ab8e93cb47b1962687edfdf1dab84847900894cb6017759858b3c0a",
+      "after_words": 4,
+      "category": "qualification",
+      "change": "added",
+      "key": "glossary:hl7:official_source.url",
+      "record": "glossary:hl7",
+      "requires_review": false
+    },
+    {
+      "after": "reachable",
+      "after_sha256": "6ef788f215cfb10bfc09047fa20e07171e49557482bbddb3b5998e8d02d347dc",
+      "after_words": 1,
+      "category": "qualification",
+      "change": "added",
+      "key": "glossary:icd:official_source.check_result",
+      "record": "glossary:icd",
+      "requires_review": false
+    },
+    {
+      "after": "2026-12-29",
+      "after_sha256": "e650e36ee7d7d036d5240e5a1ec835a866955e871f598a2b88ac5c8e33e46564",
+      "after_words": 1,
+      "category": "qualification",
+      "change": "added",
+      "key": "glossary:icd:official_source.checked_at",
+      "record": "glossary:icd",
+      "requires_review": false
+    },
+    {
+      "after": "ICD at who.int",
+      "after_sha256": "f8d142096b3ace38abf25856a00d16427353274cbf8c80baaa453e4254f5c87d",
+      "after_words": 4,
+      "category": "qualification",
+      "change": "added",
+      "key": "glossary:icd:official_source.label",
+      "record": "glossary:icd",
+      "requires_review": false
+    },
+    {
+      "after": "https://www.who.int/standards/classifications/classification-of-diseases",
+      "after_sha256": "f373e25fe3bd1c0a0afa86a4bfb5b2ed4fa540f276da55c6ef431bbcae96dd3e",
+      "after_words": 7,
+      "category": "qualification",
+      "change": "added",
+      "key": "glossary:icd:official_source.url",
+      "record": "glossary:icd",
+      "requires_review": false
+    },
+    {
+      "after": "reachable",
+      "after_sha256": "6ef788f215cfb10bfc09047fa20e07171e49557482bbddb3b5998e8d02d347dc",
+      "after_words": 1,
+      "category": "qualification",
+      "change": "added",
+      "key": "glossary:ips:official_source.check_result",
+      "record": "glossary:ips",
+      "requires_review": false
+    },
+    {
+      "after": "2026-12-29",
+      "after_sha256": "e650e36ee7d7d036d5240e5a1ec835a866955e871f598a2b88ac5c8e33e46564",
+      "after_words": 1,
+      "category": "qualification",
+      "change": "added",
+      "key": "glossary:ips:official_source.checked_at",
+      "record": "glossary:ips",
+      "requires_review": false
+    },
+    {
+      "after": "HL7 IPS implementation guide",
+      "after_sha256": "1ea74cf68e4efbee6cb1207caa59580eeab5e333ab853f9ba9a4cd154d39ad22",
+      "after_words": 4,
+      "category": "qualification",
+      "change": "added",
+      "key": "glossary:ips:official_source.label",
+      "record": "glossary:ips",
+      "requires_review": false
+    },
+    {
+      "after": "https://hl7.org/fhir/uv/ips/",
+      "after_sha256": "d77f8cf5bcad2244f3ae84419ce0bb5b83bd793287cf8db1259adc3b6934dc28",
+      "after_words": 6,
+      "category": "qualification",
+      "change": "added",
+      "key": "glossary:ips:official_source.url",
+      "record": "glossary:ips",
+      "requires_review": false
+    },
+    {
+      "after": "reachable",
+      "after_sha256": "6ef788f215cfb10bfc09047fa20e07171e49557482bbddb3b5998e8d02d347dc",
+      "after_words": 1,
+      "category": "qualification",
+      "change": "added",
+      "key": "glossary:itu:official_source.check_result",
+      "record": "glossary:itu",
+      "requires_review": false
+    },
+    {
+      "after": "2026-12-29",
+      "after_sha256": "e650e36ee7d7d036d5240e5a1ec835a866955e871f598a2b88ac5c8e33e46564",
+      "after_words": 1,
+      "category": "qualification",
+      "change": "added",
+      "key": "glossary:itu:official_source.checked_at",
+      "record": "glossary:itu",
+      "requires_review": false
+    },
+    {
+      "after": "https://www.itu.int/",
+      "after_sha256": "ba24712cea67067858e32c06919f8948de8ce9f3f88a7602e32744d02645c70f",
+      "after_words": 4,
+      "category": "qualification",
+      "change": "added",
+      "key": "glossary:itu:official_source.url",
+      "record": "glossary:itu",
+      "requires_review": false
+    },
+    {
+      "after": "reachable",
+      "after_sha256": "6ef788f215cfb10bfc09047fa20e07171e49557482bbddb3b5998e8d02d347dc",
+      "after_words": 1,
+      "category": "qualification",
+      "change": "added",
+      "key": "glossary:loinc:official_source.check_result",
+      "record": "glossary:loinc",
+      "requires_review": false
+    },
+    {
+      "after": "2026-12-29",
+      "after_sha256": "e650e36ee7d7d036d5240e5a1ec835a866955e871f598a2b88ac5c8e33e46564",
+      "after_words": 1,
+      "category": "qualification",
+      "change": "added",
+      "key": "glossary:loinc:official_source.checked_at",
+      "record": "glossary:loinc",
+      "requires_review": false
+    },
+    {
+      "after": "https://loinc.org/",
+      "after_sha256": "9897c8c0b9fb9217c7d988613d681e2263cacc48badeafea3aa5c84628d19a27",
+      "after_words": 3,
+      "category": "qualification",
+      "change": "added",
+      "key": "glossary:loinc:official_source.url",
+      "record": "glossary:loinc",
+      "requires_review": false
+    },
+    {
+      "after": "reachable",
+      "after_sha256": "6ef788f215cfb10bfc09047fa20e07171e49557482bbddb3b5998e8d02d347dc",
+      "after_words": 1,
+      "category": "qualification",
+      "change": "added",
+      "key": "glossary:mcp:official_source.check_result",
+      "record": "glossary:mcp",
+      "requires_review": false
+    },
+    {
+      "after": "2026-12-29",
+      "after_sha256": "e650e36ee7d7d036d5240e5a1ec835a866955e871f598a2b88ac5c8e33e46564",
+      "after_words": 1,
+      "category": "qualification",
+      "change": "added",
+      "key": "glossary:mcp:official_source.checked_at",
+      "record": "glossary:mcp",
+      "requires_review": false
+    },
+    {
+      "after": "https://modelcontextprotocol.io/",
+      "after_sha256": "50a58b4f655899e01bae4aaabfcbe109f75f149d49df2d3a674c4e6d1c1d68a3",
+      "after_words": 3,
+      "category": "qualification",
+      "change": "added",
+      "key": "glossary:mcp:official_source.url",
+      "record": "glossary:mcp",
+      "requires_review": false
+    },
+    {
+      "after": "reachable",
+      "after_sha256": "6ef788f215cfb10bfc09047fa20e07171e49557482bbddb3b5998e8d02d347dc",
+      "after_words": 1,
+      "category": "qualification",
+      "change": "added",
+      "key": "glossary:ocl:official_source.check_result",
+      "record": "glossary:ocl",
+      "requires_review": false
+    },
+    {
+      "after": "2026-12-29",
+      "after_sha256": "e650e36ee7d7d036d5240e5a1ec835a866955e871f598a2b88ac5c8e33e46564",
+      "after_words": 1,
+      "category": "qualification",
+      "change": "added",
+      "key": "glossary:ocl:official_source.checked_at",
+      "record": "glossary:ocl",
+      "requires_review": false
+    },
+    {
+      "after": "https://openconceptlab.org/",
+      "after_sha256": "9cab1deba61a6b3ec63b83a7250e9ad1f246b43efb04bfa4d1002ec8df24f25e",
+      "after_words": 3,
+      "category": "qualification",
+      "change": "added",
+      "key": "glossary:ocl:official_source.url",
+      "record": "glossary:ocl",
+      "requires_review": false
+    },
+    {
+      "after": "reachable",
+      "after_sha256": "6ef788f215cfb10bfc09047fa20e07171e49557482bbddb3b5998e8d02d347dc",
+      "after_words": 1,
+      "category": "qualification",
+      "change": "added",
+      "key": "glossary:odcs:official_source.check_result",
+      "record": "glossary:odcs",
+      "requires_review": false
+    },
+    {
+      "after": "2026-12-29",
+      "after_sha256": "e650e36ee7d7d036d5240e5a1ec835a866955e871f598a2b88ac5c8e33e46564",
+      "after_words": 1,
+      "category": "qualification",
+      "change": "added",
+      "key": "glossary:odcs:official_source.checked_at",
+      "record": "glossary:odcs",
+      "requires_review": false
+    },
+    {
+      "after": "ODCS specification",
+      "after_sha256": "f6704a1d1b902c1ffccf825de206eede0549fb52de8baa0b948097ab3b3a58b6",
+      "after_words": 2,
+      "category": "qualification",
+      "change": "added",
+      "key": "glossary:odcs:official_source.label",
+      "record": "glossary:odcs",
+      "requires_review": false
+    },
+    {
+      "after": "https://bitol-io.github.io/open-data-contract-standard/latest/",
+      "after_sha256": "8d7e212202a4164fc412bb2aee867b1e6ee8df7d1f0361d72eb17ae098f66021",
+      "after_words": 6,
+      "category": "qualification",
+      "change": "added",
+      "key": "glossary:odcs:official_source.url",
+      "record": "glossary:odcs",
+      "requires_review": false
+    },
+    {
+      "after": "blocked",
+      "after_sha256": "6973dddd3ef9cb6a2932702f31777faad9c9bf3124d147a84f31aadb6d139546",
+      "after_words": 1,
+      "category": "qualification",
+      "change": "added",
+      "key": "glossary:oecd:official_source.check_result",
+      "record": "glossary:oecd",
+      "requires_review": false
+    },
+    {
+      "after": "2026-12-29",
+      "after_sha256": "e650e36ee7d7d036d5240e5a1ec835a866955e871f598a2b88ac5c8e33e46564",
+      "after_words": 1,
+      "category": "qualification",
+      "change": "added",
+      "key": "glossary:oecd:official_source.checked_at",
+      "record": "glossary:oecd",
+      "requires_review": false
+    },
+    {
+      "after": "https://www.oecd.org/",
+      "after_sha256": "506e8d72e8d288597243c85ddc71ac7007ae9aae24b6963b9d9b266fd9043c3c",
+      "after_words": 4,
+      "category": "qualification",
+      "change": "added",
+      "key": "glossary:oecd:official_source.url",
+      "record": "glossary:oecd",
+      "requires_review": false
+    },
+    {
+      "after": "reachable",
+      "after_sha256": "6ef788f215cfb10bfc09047fa20e07171e49557482bbddb3b5998e8d02d347dc",
+      "after_words": 1,
+      "category": "qualification",
+      "change": "added",
+      "key": "glossary:ohs:official_source.check_result",
+      "record": "glossary:ohs",
+      "requires_review": false
+    },
+    {
+      "after": "2026-12-29",
+      "after_sha256": "e650e36ee7d7d036d5240e5a1ec835a866955e871f598a2b88ac5c8e33e46564",
+      "after_words": 1,
+      "category": "qualification",
+      "change": "added",
+      "key": "glossary:ohs:official_source.checked_at",
+      "record": "glossary:ohs",
+      "requires_review": false
+    },
+    {
+      "after": "https://ohs.foundation/",
+      "after_sha256": "6ad1ee943a603ce3bcea10d55223ab783d9a0489048d53c0c4190acffdef233c",
+      "after_words": 3,
+      "category": "qualification",
+      "change": "added",
+      "key": "glossary:ohs:official_source.url",
+      "record": "glossary:ohs",
+      "requires_review": false
+    },
+    {
+      "after": "reachable",
+      "after_sha256": "6ef788f215cfb10bfc09047fa20e07171e49557482bbddb3b5998e8d02d347dc",
+      "after_words": 1,
+      "category": "qualification",
+      "change": "added",
+      "key": "glossary:oidc:official_source.check_result",
+      "record": "glossary:oidc",
+      "requires_review": false
+    },
+    {
+      "after": "2026-12-29",
+      "after_sha256": "e650e36ee7d7d036d5240e5a1ec835a866955e871f598a2b88ac5c8e33e46564",
+      "after_words": 1,
+      "category": "qualification",
+      "change": "added",
+      "key": "glossary:oidc:official_source.checked_at",
+      "record": "glossary:oidc",
+      "requires_review": false
+    },
+    {
+      "after": "OpenID Connect Core specification",
+      "after_sha256": "f132a5cb4752a51f7a414b4b3fe88ac4fa1ddbc3e9eeee57a5b940940b8c8ea4",
+      "after_words": 4,
+      "category": "qualification",
+      "change": "added",
+      "key": "glossary:oidc:official_source.label",
+      "record": "glossary:oidc",
+      "requires_review": false
+    },
+    {
+      "after": "https://openid.net/specs/openid-connect-core-1_0.html",
+      "after_sha256": "cfd2790a544c9e6d54679bfed9f01f2a78469349d934f59d5a4d1a8c65781df5",
+      "after_words": 7,
+      "category": "qualification",
+      "change": "added",
+      "key": "glossary:oidc:official_source.url",
+      "record": "glossary:oidc",
+      "requires_review": false
+    },
+    {
+      "after": "reachable",
+      "after_sha256": "6ef788f215cfb10bfc09047fa20e07171e49557482bbddb3b5998e8d02d347dc",
+      "after_words": 1,
+      "category": "qualification",
+      "change": "added",
+      "key": "glossary:opt:official_source.check_result",
+      "record": "glossary:opt",
+      "requires_review": false
+    },
+    {
+      "after": "2026-12-29",
+      "after_sha256": "e650e36ee7d7d036d5240e5a1ec835a866955e871f598a2b88ac5c8e33e46564",
+      "after_words": 1,
+      "category": "qualification",
+      "change": "added",
+      "key": "glossary:opt:official_source.checked_at",
+      "record": "glossary:opt",
+      "requires_review": false
+    },
+    {
+      "after": "openEHR OPT specification",
+      "after_sha256": "0afc6d0601b8f69bad360cb15e957a3e5c4645dbc7176e40067120b573c5b569",
+      "after_words": 3,
+      "category": "qualification",
+      "change": "added",
+      "key": "glossary:opt:official_source.label",
+      "record": "glossary:opt",
+      "requires_review": false
+    },
+    {
+      "after": "https://specifications.openehr.org/releases/AM/latest/OPT2.html",
+      "after_sha256": "ce92be2303fdb2d72e5d9a91641590cb83cfbd3e50194b74c9dc6cd2b72e16ad",
+      "after_words": 9,
+      "category": "qualification",
+      "change": "added",
+      "key": "glossary:opt:official_source.url",
+      "record": "glossary:opt",
+      "requires_review": false
+    },
+    {
+      "after": "reachable",
+      "after_sha256": "6ef788f215cfb10bfc09047fa20e07171e49557482bbddb3b5998e8d02d347dc",
+      "after_words": 1,
+      "category": "qualification",
+      "change": "added",
+      "key": "glossary:sdc:official_source.check_result",
+      "record": "glossary:sdc",
+      "requires_review": false
+    },
+    {
+      "after": "2026-12-29",
+      "after_sha256": "e650e36ee7d7d036d5240e5a1ec835a866955e871f598a2b88ac5c8e33e46564",
+      "after_words": 1,
+      "category": "qualification",
+      "change": "added",
+      "key": "glossary:sdc:official_source.checked_at",
+      "record": "glossary:sdc",
+      "requires_review": false
+    },
+    {
+      "after": "https://hl7.org/fhir/uv/sdc/",
+      "after_sha256": "1535c4d6240170847c5ec06e192ccddeb5efdaf5ce94924df65cddfb63a0be1d",
+      "after_words": 6,
+      "category": "qualification",
+      "change": "added",
+      "key": "glossary:sdc:official_source.url",
+      "record": "glossary:sdc",
+      "requires_review": false
+    },
+    {
+      "after": "reachable",
+      "after_sha256": "6ef788f215cfb10bfc09047fa20e07171e49557482bbddb3b5998e8d02d347dc",
+      "after_words": 1,
+      "category": "qualification",
+      "change": "added",
+      "key": "glossary:shl:official_source.check_result",
+      "record": "glossary:shl",
+      "requires_review": false
+    },
+    {
+      "after": "2026-12-29",
+      "after_sha256": "e650e36ee7d7d036d5240e5a1ec835a866955e871f598a2b88ac5c8e33e46564",
+      "after_words": 1,
+      "category": "qualification",
+      "change": "added",
+      "key": "glossary:shl:official_source.checked_at",
+      "record": "glossary:shl",
+      "requires_review": false
+    },
+    {
+      "after": "SMART Health Links specification",
+      "after_sha256": "8515e67377a9d5c4e9a5d10960f2971e86ad2f118720778481876d43a19fd0c1",
+      "after_words": 4,
+      "category": "qualification",
+      "change": "added",
+      "key": "glossary:shl:official_source.label",
+      "record": "glossary:shl",
+      "requires_review": false
+    },
+    {
+      "after": "https://docs.smarthealthit.org/smart-health-links/",
+      "after_sha256": "f72eed057754b47d9e90add56bb77898d38414e70e343d1ebbea872c732f3972",
+      "after_words": 5,
+      "category": "qualification",
+      "change": "added",
+      "key": "glossary:shl:official_source.url",
+      "record": "glossary:shl",
+      "requires_review": false
+    },
+    {
+      "after": "reachable",
+      "after_sha256": "6ef788f215cfb10bfc09047fa20e07171e49557482bbddb3b5998e8d02d347dc",
+      "after_words": 1,
+      "category": "qualification",
+      "change": "added",
+      "key": "glossary:smart:official_source.check_result",
+      "record": "glossary:smart",
+      "requires_review": false
+    },
+    {
+      "after": "2026-12-29",
+      "after_sha256": "e650e36ee7d7d036d5240e5a1ec835a866955e871f598a2b88ac5c8e33e46564",
+      "after_words": 1,
+      "category": "qualification",
+      "change": "added",
+      "key": "glossary:smart:official_source.checked_at",
+      "record": "glossary:smart",
+      "requires_review": false
+    },
+    {
+      "after": "https://smarthealthit.org/",
+      "after_sha256": "4e88fed769a5576f6a427668968982da2eff6b61c7f40b7fd5a309a58345201b",
+      "after_words": 3,
+      "category": "qualification",
+      "change": "added",
+      "key": "glossary:smart:official_source.url",
+      "record": "glossary:smart",
+      "requires_review": false
+    },
+    {
+      "after": "reachable",
+      "after_sha256": "6ef788f215cfb10bfc09047fa20e07171e49557482bbddb3b5998e8d02d347dc",
+      "after_words": 1,
+      "category": "qualification",
+      "change": "added",
+      "key": "glossary:smart-guidelines:official_source.check_result",
+      "record": "glossary:smart-guidelines",
+      "requires_review": false
+    },
+    {
+      "after": "2026-12-29",
+      "after_sha256": "e650e36ee7d7d036d5240e5a1ec835a866955e871f598a2b88ac5c8e33e46564",
+      "after_words": 1,
+      "category": "qualification",
+      "change": "added",
+      "key": "glossary:smart-guidelines:official_source.checked_at",
+      "record": "glossary:smart-guidelines",
+      "requires_review": false
+    },
+    {
+      "after": "SMART Guidelines at who.int",
+      "after_sha256": "524ee1f8d20be9a7d52d61c1e616472673dcb07830794b4f6f6999129ce4dad0",
+      "after_words": 5,
+      "category": "qualification",
+      "change": "added",
+      "key": "glossary:smart-guidelines:official_source.label",
+      "record": "glossary:smart-guidelines",
+      "requires_review": false
+    },
+    {
+      "after": "https://www.who.int/teams/digital-health-and-innovation/smart-guidelines",
+      "after_sha256": "82ab68a4e513391847e05b5730fa3b2f997dbd79d2ae4a94a60b95e3f3fb941d",
+      "after_words": 7,
+      "category": "qualification",
+      "change": "added",
+      "key": "glossary:smart-guidelines:official_source.url",
+      "record": "glossary:smart-guidelines",
+      "requires_review": false
+    },
+    {
+      "after": "reachable",
+      "after_sha256": "6ef788f215cfb10bfc09047fa20e07171e49557482bbddb3b5998e8d02d347dc",
+      "after_words": 1,
+      "category": "qualification",
+      "change": "added",
+      "key": "glossary:snomed:official_source.check_result",
+      "record": "glossary:snomed",
+      "requires_review": false
+    },
+    {
+      "after": "2026-12-29",
+      "after_sha256": "e650e36ee7d7d036d5240e5a1ec835a866955e871f598a2b88ac5c8e33e46564",
+      "after_words": 1,
+      "category": "qualification",
+      "change": "added",
+      "key": "glossary:snomed:official_source.checked_at",
+      "record": "glossary:snomed",
+      "requires_review": false
+    },
+    {
+      "after": "https://www.snomed.org/",
+      "after_sha256": "44ea54537bedefded5cb217c9f11bc451024e978f89d803cf56bdd6326cb3192",
+      "after_words": 4,
+      "category": "qualification",
+      "change": "added",
+      "key": "glossary:snomed:official_source.url",
+      "record": "glossary:snomed",
+      "requires_review": false
+    },
+    {
+      "after": "reachable",
+      "after_sha256": "6ef788f215cfb10bfc09047fa20e07171e49557482bbddb3b5998e8d02d347dc",
+      "after_words": 1,
+      "category": "qualification",
+      "change": "added",
+      "key": "glossary:ucum:official_source.check_result",
+      "record": "glossary:ucum",
+      "requires_review": false
+    },
+    {
+      "after": "2026-12-29",
+      "after_sha256": "e650e36ee7d7d036d5240e5a1ec835a866955e871f598a2b88ac5c8e33e46564",
+      "after_words": 1,
+      "category": "qualification",
+      "change": "added",
+      "key": "glossary:ucum:official_source.checked_at",
+      "record": "glossary:ucum",
+      "requires_review": false
+    },
+    {
+      "after": "https://ucum.org/",
+      "after_sha256": "21e55c1a897686a7b90f5dc5fa48f45c62879ae8f85d91f4ffe1c43cd663ec01",
+      "after_words": 3,
+      "category": "qualification",
+      "change": "added",
+      "key": "glossary:ucum:official_source.url",
+      "record": "glossary:ucum",
+      "requires_review": false
+    },
+    {
+      "after": "reachable",
+      "after_sha256": "6ef788f215cfb10bfc09047fa20e07171e49557482bbddb3b5998e8d02d347dc",
+      "after_words": 1,
+      "category": "qualification",
+      "change": "added",
+      "key": "glossary:wcag:official_source.check_result",
+      "record": "glossary:wcag",
+      "requires_review": false
+    },
+    {
+      "after": "2026-12-29",
+      "after_sha256": "e650e36ee7d7d036d5240e5a1ec835a866955e871f598a2b88ac5c8e33e46564",
+      "after_words": 1,
+      "category": "qualification",
+      "change": "added",
+      "key": "glossary:wcag:official_source.checked_at",
+      "record": "glossary:wcag",
+      "requires_review": false
+    },
+    {
+      "after": "https://www.w3.org/TR/WCAG22/",
+      "after_sha256": "a3b0aa493d7ca055d4bcff40f8efdf237aab23f128ccb950c3e1fceadf0dd56c",
+      "after_words": 6,
+      "category": "qualification",
+      "change": "added",
+      "key": "glossary:wcag:official_source.url",
+      "record": "glossary:wcag",
+      "requires_review": false
+    },
+    {
+      "after": "reachable",
+      "after_sha256": "6ef788f215cfb10bfc09047fa20e07171e49557482bbddb3b5998e8d02d347dc",
+      "after_words": 1,
+      "category": "qualification",
+      "change": "added",
+      "key": "glossary:who:official_source.check_result",
+      "record": "glossary:who",
+      "requires_review": false
+    },
+    {
+      "after": "2026-12-29",
+      "after_sha256": "e650e36ee7d7d036d5240e5a1ec835a866955e871f598a2b88ac5c8e33e46564",
+      "after_words": 1,
+      "category": "qualification",
+      "change": "added",
+      "key": "glossary:who:official_source.checked_at",
+      "record": "glossary:who",
+      "requires_review": false
+    },
+    {
+      "after": "https://www.who.int/",
+      "after_sha256": "7ebd5eb146705ea5b943340ab07b930b92656f08c7c7d7a9c4af4ac1dd43986b",
+      "after_words": 4,
+      "category": "qualification",
+      "change": "added",
+      "key": "glossary:who:official_source.url",
+      "record": "glossary:who",
+      "requires_review": false
+    },
+    {
+      "category": "source-reference",
+      "change": "added",
+      "key": "glossary:adl:2026-12-29",
+      "record": "glossary:adl",
+      "requires_review": false
+    },
+    {
+      "category": "source-reference",
+      "change": "added",
+      "key": "glossary:adl:https://specifications.openehr.org/releases/AM/latest/ADL2.html",
+      "record": "glossary:adl",
+      "requires_review": false
+    },
+    {
+      "category": "source-reference",
+      "change": "added",
+      "key": "glossary:adl:openEHR ADL specification",
+      "record": "glossary:adl",
+      "requires_review": false
+    },
+    {
+      "category": "source-reference",
+      "change": "added",
+      "key": "glossary:adl:reachable",
+      "record": "glossary:adl",
+      "requires_review": false
+    },
+    {
+      "category": "source-reference",
+      "change": "added",
+      "key": "glossary:aom:2026-12-29",
+      "record": "glossary:aom",
+      "requires_review": false
+    },
+    {
+      "category": "source-reference",
+      "change": "added",
+      "key": "glossary:aom:https://specifications.openehr.org/releases/AM/latest/AOM2.html",
+      "record": "glossary:aom",
+      "requires_review": false
+    },
+    {
+      "category": "source-reference",
+      "change": "added",
+      "key": "glossary:aom:openEHR AOM specification",
+      "record": "glossary:aom",
+      "requires_review": false
+    },
+    {
+      "category": "source-reference",
+      "change": "added",
+      "key": "glossary:aom:reachable",
+      "record": "glossary:aom",
+      "requires_review": false
+    },
+    {
+      "category": "source-reference",
+      "change": "added",
+      "key": "glossary:aql:2026-12-29",
+      "record": "glossary:aql",
+      "requires_review": false
+    },
+    {
+      "category": "source-reference",
+      "change": "added",
+      "key": "glossary:aql:https://specifications.openehr.org/releases/QUERY/latest/AQL.html",
+      "record": "glossary:aql",
+      "requires_review": false
+    },
+    {
+      "category": "source-reference",
+      "change": "added",
+      "key": "glossary:aql:openEHR AQL specification",
+      "record": "glossary:aql",
+      "requires_review": false
+    },
+    {
+      "category": "source-reference",
+      "change": "added",
+      "key": "glossary:aql:reachable",
+      "record": "glossary:aql",
+      "requires_review": false
+    },
+    {
+      "category": "source-reference",
+      "change": "added",
+      "key": "glossary:atag:2026-12-29",
+      "record": "glossary:atag",
+      "requires_review": false
+    },
+    {
+      "category": "source-reference",
+      "change": "added",
+      "key": "glossary:atag:https://www.w3.org/TR/ATAG20/",
+      "record": "glossary:atag",
+      "requires_review": false
+    },
+    {
+      "category": "source-reference",
+      "change": "added",
+      "key": "glossary:atag:reachable",
+      "record": "glossary:atag",
+      "requires_review": false
+    },
+    {
+      "category": "source-reference",
+      "change": "added",
+      "key": "glossary:ckm:2026-12-29",
+      "record": "glossary:ckm",
+      "requires_review": false
+    },
+    {
+      "category": "source-reference",
+      "change": "added",
+      "key": "glossary:ckm:https://ckm.openehr.org/ckm/",
+      "record": "glossary:ckm",
+      "requires_review": false
+    },
+    {
+      "category": "source-reference",
+      "change": "added",
+      "key": "glossary:ckm:reachable",
+      "record": "glossary:ckm",
+      "requires_review": false
+    },
+    {
+      "category": "source-reference",
+      "change": "added",
+      "key": "glossary:cql:2026-12-29",
+      "record": "glossary:cql",
+      "requires_review": false
+    },
+    {
+      "category": "source-reference",
+      "change": "added",
+      "key": "glossary:cql:https://cql.hl7.org/",
+      "record": "glossary:cql",
+      "requires_review": false
+    },
+    {
+      "category": "source-reference",
+      "change": "added",
+      "key": "glossary:cql:reachable",
+      "record": "glossary:cql",
+      "requires_review": false
+    },
+    {
+      "category": "source-reference",
+      "change": "added",
+      "key": "glossary:dhcf:2026-12-29",
+      "record": "glossary:dhcf",
+      "requires_review": false
+    },
+    {
+      "category": "source-reference",
+      "change": "added",
+      "key": "glossary:dhcf:https://dhcf.eu/",
+      "record": "glossary:dhcf",
+      "requires_review": false
+    },
+    {
+      "category": "source-reference",
+      "change": "added",
+      "key": "glossary:dhcf:reachable",
+      "record": "glossary:dhcf",
+      "requires_review": false
+    },
+    {
+      "category": "source-reference",
+      "change": "added",
+      "key": "glossary:dhis2:2026-12-29",
+      "record": "glossary:dhis2",
+      "requires_review": false
+    },
+    {
+      "category": "source-reference",
+      "change": "added",
+      "key": "glossary:dhis2:https://dhis2.org/",
+      "record": "glossary:dhis2",
+      "requires_review": false
+    },
+    {
+      "category": "source-reference",
+      "change": "added",
+      "key": "glossary:dhis2:reachable",
+      "record": "glossary:dhis2",
+      "requires_review": false
+    },
+    {
+      "category": "source-reference",
+      "change": "added",
+      "key": "glossary:ecl:2026-12-29",
+      "record": "glossary:ecl",
+      "requires_review": false
+    },
+    {
+      "category": "source-reference",
+      "change": "added",
+      "key": "glossary:ecl:SNOMED ECL specification",
+      "record": "glossary:ecl",
+      "requires_review": false
+    },
+    {
+      "category": "source-reference",
+      "change": "added",
+      "key": "glossary:ecl:https://docs.snomed.org/snomed-ct-specifications/snomed-ct-expression-constraint-language",
+      "record": "glossary:ecl",
+      "requires_review": false
+    },
+    {
+      "category": "source-reference",
+      "change": "added",
+      "key": "glossary:ecl:reachable",
+      "record": "glossary:ecl",
+      "requires_review": false
+    },
+    {
+      "category": "source-reference",
+      "change": "added",
+      "key": "glossary:fhir:2026-12-29",
+      "record": "glossary:fhir",
+      "requires_review": false
+    },
+    {
+      "category": "source-reference",
+      "change": "added",
+      "key": "glossary:fhir:https://hl7.org/fhir/",
+      "record": "glossary:fhir",
+      "requires_review": false
+    },
+    {
+      "category": "source-reference",
+      "change": "added",
+      "key": "glossary:fhir:reachable",
+      "record": "glossary:fhir",
+      "requires_review": false
+    },
+    {
+      "category": "source-reference",
+      "change": "added",
+      "key": "glossary:gps:2026-12-29",
+      "record": "glossary:gps",
+      "requires_review": false
+    },
+    {
+      "category": "source-reference",
+      "change": "added",
+      "key": "glossary:gps:https://www.snomed.org/gps",
+      "record": "glossary:gps",
+      "requires_review": false
+    },
+    {
+      "category": "source-reference",
+      "change": "added",
+      "key": "glossary:gps:reachable",
+      "record": "glossary:gps",
+      "requires_review": false
+    },
+    {
+      "category": "source-reference",
+      "change": "added",
+      "key": "glossary:hl7:2026-12-29",
+      "record": "glossary:hl7",
+      "requires_review": false
+    },
+    {
+      "category": "source-reference",
+      "change": "added",
+      "key": "glossary:hl7:https://www.hl7.org/",
+      "record": "glossary:hl7",
+      "requires_review": false
+    },
+    {
+      "category": "source-reference",
+      "change": "added",
+      "key": "glossary:hl7:reachable",
+      "record": "glossary:hl7",
+      "requires_review": false
+    },
+    {
+      "category": "source-reference",
+      "change": "added",
+      "key": "glossary:icd:2026-12-29",
+      "record": "glossary:icd",
+      "requires_review": false
+    },
+    {
+      "category": "source-reference",
+      "change": "added",
+      "key": "glossary:icd:ICD at who.int",
+      "record": "glossary:icd",
+      "requires_review": false
+    },
+    {
+      "category": "source-reference",
+      "change": "added",
+      "key": "glossary:icd:https://www.who.int/standards/classifications/classification-of-diseases",
+      "record": "glossary:icd",
+      "requires_review": false
+    },
+    {
+      "category": "source-reference",
+      "change": "added",
+      "key": "glossary:icd:reachable",
+      "record": "glossary:icd",
+      "requires_review": false
+    },
+    {
+      "category": "source-reference",
+      "change": "added",
+      "key": "glossary:ips:2026-12-29",
+      "record": "glossary:ips",
+      "requires_review": false
+    },
+    {
+      "category": "source-reference",
+      "change": "added",
+      "key": "glossary:ips:HL7 IPS implementation guide",
+      "record": "glossary:ips",
+      "requires_review": false
+    },
+    {
+      "category": "source-reference",
+      "change": "added",
+      "key": "glossary:ips:https://hl7.org/fhir/uv/ips/",
+      "record": "glossary:ips",
+      "requires_review": false
+    },
+    {
+      "category": "source-reference",
+      "change": "added",
+      "key": "glossary:ips:reachable",
+      "record": "glossary:ips",
+      "requires_review": false
+    },
+    {
+      "category": "source-reference",
+      "change": "added",
+      "key": "glossary:itu:2026-12-29",
+      "record": "glossary:itu",
+      "requires_review": false
+    },
+    {
+      "category": "source-reference",
+      "change": "added",
+      "key": "glossary:itu:https://www.itu.int/",
+      "record": "glossary:itu",
+      "requires_review": false
+    },
+    {
+      "category": "source-reference",
+      "change": "added",
+      "key": "glossary:itu:reachable",
+      "record": "glossary:itu",
+      "requires_review": false
+    },
+    {
+      "category": "source-reference",
+      "change": "added",
+      "key": "glossary:loinc:2026-12-29",
+      "record": "glossary:loinc",
+      "requires_review": false
+    },
+    {
+      "category": "source-reference",
+      "change": "added",
+      "key": "glossary:loinc:https://loinc.org/",
+      "record": "glossary:loinc",
+      "requires_review": false
+    },
+    {
+      "category": "source-reference",
+      "change": "added",
+      "key": "glossary:loinc:reachable",
+      "record": "glossary:loinc",
+      "requires_review": false
+    },
+    {
+      "category": "source-reference",
+      "change": "added",
+      "key": "glossary:mcp:2026-12-29",
+      "record": "glossary:mcp",
+      "requires_review": false
+    },
+    {
+      "category": "source-reference",
+      "change": "added",
+      "key": "glossary:mcp:https://modelcontextprotocol.io/",
+      "record": "glossary:mcp",
+      "requires_review": false
+    },
+    {
+      "category": "source-reference",
+      "change": "added",
+      "key": "glossary:mcp:reachable",
+      "record": "glossary:mcp",
+      "requires_review": false
+    },
+    {
+      "category": "source-reference",
+      "change": "added",
+      "key": "glossary:ocl:2026-12-29",
+      "record": "glossary:ocl",
+      "requires_review": false
+    },
+    {
+      "category": "source-reference",
+      "change": "added",
+      "key": "glossary:ocl:https://openconceptlab.org/",
+      "record": "glossary:ocl",
+      "requires_review": false
+    },
+    {
+      "category": "source-reference",
+      "change": "added",
+      "key": "glossary:ocl:reachable",
+      "record": "glossary:ocl",
+      "requires_review": false
+    },
+    {
+      "category": "source-reference",
+      "change": "added",
+      "key": "glossary:odcs:2026-12-29",
+      "record": "glossary:odcs",
+      "requires_review": false
+    },
+    {
+      "category": "source-reference",
+      "change": "added",
+      "key": "glossary:odcs:ODCS specification",
+      "record": "glossary:odcs",
+      "requires_review": false
+    },
+    {
+      "category": "source-reference",
+      "change": "added",
+      "key": "glossary:odcs:https://bitol-io.github.io/open-data-contract-standard/latest/",
+      "record": "glossary:odcs",
+      "requires_review": false
+    },
+    {
+      "category": "source-reference",
+      "change": "added",
+      "key": "glossary:odcs:reachable",
+      "record": "glossary:odcs",
+      "requires_review": false
+    },
+    {
+      "category": "source-reference",
+      "change": "added",
+      "key": "glossary:oecd:2026-12-29",
+      "record": "glossary:oecd",
+      "requires_review": false
+    },
+    {
+      "category": "source-reference",
+      "change": "added",
+      "key": "glossary:oecd:blocked",
+      "record": "glossary:oecd",
+      "requires_review": false
+    },
+    {
+      "category": "source-reference",
+      "change": "added",
+      "key": "glossary:oecd:https://www.oecd.org/",
+      "record": "glossary:oecd",
+      "requires_review": false
+    },
+    {
+      "category": "source-reference",
+      "change": "added",
+      "key": "glossary:ohs:2026-12-29",
+      "record": "glossary:ohs",
+      "requires_review": false
+    },
+    {
+      "category": "source-reference",
+      "change": "added",
+      "key": "glossary:ohs:https://ohs.foundation/",
+      "record": "glossary:ohs",
+      "requires_review": false
+    },
+    {
+      "category": "source-reference",
+      "change": "added",
+      "key": "glossary:ohs:reachable",
+      "record": "glossary:ohs",
+      "requires_review": false
+    },
+    {
+      "category": "source-reference",
+      "change": "added",
+      "key": "glossary:oidc:2026-12-29",
+      "record": "glossary:oidc",
+      "requires_review": false
+    },
+    {
+      "category": "source-reference",
+      "change": "added",
+      "key": "glossary:oidc:OpenID Connect Core specification",
+      "record": "glossary:oidc",
+      "requires_review": false
+    },
+    {
+      "category": "source-reference",
+      "change": "added",
+      "key": "glossary:oidc:https://openid.net/specs/openid-connect-core-1_0.html",
+      "record": "glossary:oidc",
+      "requires_review": false
+    },
+    {
+      "category": "source-reference",
+      "change": "added",
+      "key": "glossary:oidc:reachable",
+      "record": "glossary:oidc",
+      "requires_review": false
+    },
+    {
+      "category": "source-reference",
+      "change": "added",
+      "key": "glossary:opt:2026-12-29",
+      "record": "glossary:opt",
+      "requires_review": false
+    },
+    {
+      "category": "source-reference",
+      "change": "added",
+      "key": "glossary:opt:https://specifications.openehr.org/releases/AM/latest/OPT2.html",
+      "record": "glossary:opt",
+      "requires_review": false
+    },
+    {
+      "category": "source-reference",
+      "change": "added",
+      "key": "glossary:opt:openEHR OPT specification",
+      "record": "glossary:opt",
+      "requires_review": false
+    },
+    {
+      "category": "source-reference",
+      "change": "added",
+      "key": "glossary:opt:reachable",
+      "record": "glossary:opt",
+      "requires_review": false
+    },
+    {
+      "category": "source-reference",
+      "change": "added",
+      "key": "glossary:sdc:2026-12-29",
+      "record": "glossary:sdc",
+      "requires_review": false
+    },
+    {
+      "category": "source-reference",
+      "change": "added",
+      "key": "glossary:sdc:https://hl7.org/fhir/uv/sdc/",
+      "record": "glossary:sdc",
+      "requires_review": false
+    },
+    {
+      "category": "source-reference",
+      "change": "added",
+      "key": "glossary:sdc:reachable",
+      "record": "glossary:sdc",
+      "requires_review": false
+    },
+    {
+      "category": "source-reference",
+      "change": "added",
+      "key": "glossary:shl:2026-12-29",
+      "record": "glossary:shl",
+      "requires_review": false
+    },
+    {
+      "category": "source-reference",
+      "change": "added",
+      "key": "glossary:shl:SMART Health Links specification",
+      "record": "glossary:shl",
+      "requires_review": false
+    },
+    {
+      "category": "source-reference",
+      "change": "added",
+      "key": "glossary:shl:https://docs.smarthealthit.org/smart-health-links/",
+      "record": "glossary:shl",
+      "requires_review": false
+    },
+    {
+      "category": "source-reference",
+      "change": "added",
+      "key": "glossary:shl:reachable",
+      "record": "glossary:shl",
+      "requires_review": false
+    },
+    {
+      "category": "source-reference",
+      "change": "added",
+      "key": "glossary:smart:2026-12-29",
+      "record": "glossary:smart",
+      "requires_review": false
+    },
+    {
+      "category": "source-reference",
+      "change": "added",
+      "key": "glossary:smart:https://smarthealthit.org/",
+      "record": "glossary:smart",
+      "requires_review": false
+    },
+    {
+      "category": "source-reference",
+      "change": "added",
+      "key": "glossary:smart:reachable",
+      "record": "glossary:smart",
+      "requires_review": false
+    },
+    {
+      "category": "source-reference",
+      "change": "added",
+      "key": "glossary:smart-guidelines:2026-12-29",
+      "record": "glossary:smart-guidelines",
+      "requires_review": false
+    },
+    {
+      "category": "source-reference",
+      "change": "added",
+      "key": "glossary:smart-guidelines:SMART Guidelines at who.int",
+      "record": "glossary:smart-guidelines",
+      "requires_review": false
+    },
+    {
+      "category": "source-reference",
+      "change": "added",
+      "key": "glossary:smart-guidelines:https://www.who.int/teams/digital-health-and-innovation/smart-guidelines",
+      "record": "glossary:smart-guidelines",
+      "requires_review": false
+    },
+    {
+      "category": "source-reference",
+      "change": "added",
+      "key": "glossary:smart-guidelines:reachable",
+      "record": "glossary:smart-guidelines",
+      "requires_review": false
+    },
+    {
+      "category": "source-reference",
+      "change": "added",
+      "key": "glossary:snomed:2026-12-29",
+      "record": "glossary:snomed",
+      "requires_review": false
+    },
+    {
+      "category": "source-reference",
+      "change": "added",
+      "key": "glossary:snomed:https://www.snomed.org/",
+      "record": "glossary:snomed",
+      "requires_review": false
+    },
+    {
+      "category": "source-reference",
+      "change": "added",
+      "key": "glossary:snomed:reachable",
+      "record": "glossary:snomed",
+      "requires_review": false
+    },
+    {
+      "category": "source-reference",
+      "change": "added",
+      "key": "glossary:ucum:2026-12-29",
+      "record": "glossary:ucum",
+      "requires_review": false
+    },
+    {
+      "category": "source-reference",
+      "change": "added",
+      "key": "glossary:ucum:https://ucum.org/",
+      "record": "glossary:ucum",
+      "requires_review": false
+    },
+    {
+      "category": "source-reference",
+      "change": "added",
+      "key": "glossary:ucum:reachable",
+      "record": "glossary:ucum",
+      "requires_review": false
+    },
+    {
+      "category": "source-reference",
+      "change": "added",
+      "key": "glossary:wcag:2026-12-29",
+      "record": "glossary:wcag",
+      "requires_review": false
+    },
+    {
+      "category": "source-reference",
+      "change": "added",
+      "key": "glossary:wcag:https://www.w3.org/TR/WCAG22/",
+      "record": "glossary:wcag",
+      "requires_review": false
+    },
+    {
+      "category": "source-reference",
+      "change": "added",
+      "key": "glossary:wcag:reachable",
+      "record": "glossary:wcag",
+      "requires_review": false
+    },
+    {
+      "category": "source-reference",
+      "change": "added",
+      "key": "glossary:who:2026-12-29",
+      "record": "glossary:who",
+      "requires_review": false
+    },
+    {
+      "category": "source-reference",
+      "change": "added",
+      "key": "glossary:who:https://www.who.int/",
+      "record": "glossary:who",
+      "requires_review": false
+    },
+    {
+      "category": "source-reference",
+      "change": "added",
+      "key": "glossary:who:reachable",
+      "record": "glossary:who",
+      "requires_review": false
+    },
+    {
+      "after_sha256": "3aed1cc5b5b447090efa24aad598ca1a89fcb1f0e3634b5a591c569811c7f367",
+      "before_sha256": "901f90ad8dd8d88e312510d6a2f2626c94f4768a540764339f4df3083ed70379",
+      "category": "linked-resource",
+      "change": "modified",
+      "key": "api/search-index.json",
+      "requires_review": true
+    },
+    {
+      "after_sha256": "f5f8821f23eb6c0740299e9a507b804d26196f8ec67e47edf534f777159f1b07",
+      "before_sha256": "967657332f8ebc1b0ca446b6bc87b5708477c98b74c8f36f354c451c0e418f3e",
+      "category": "linked-resource",
+      "change": "modified",
+      "key": "api/summary.json",
+      "requires_review": true
+    },
+    {
+      "after_sha256": "9de0d1045b55f91a72bc01e9e0389a31fdfb43cc631dbe3a46e48a0f55ec6715",
+      "before_sha256": "faa313a4960d1c8b051816e3f60433659d677242894d586f5add7d377d8e7e87",
+      "category": "public-json-hash",
+      "change": "modified",
+      "key": "api/gaps.json",
+      "requires_review": true
+    },
+    {
+      "after_sha256": "87ab9e24d1905f348892aaceaac8aaffcb291dd7fb7fbf99b31eedbc814b5348",
+      "before_sha256": "9868f4d0fb6af70084e866873e5ae482adb50a38e9f125baf71d8520d4ed5588",
+      "category": "public-json-hash",
+      "change": "modified",
+      "key": "api/governance.json",
+      "requires_review": true
+    },
+    {
+      "after_sha256": "169ed2a4829245dd9f5df02893c7786b695211dde8350bc141a61d8aae7c0068",
+      "before_sha256": "2f6c0110108843decfc8606dd73f66635cfda2da10bde753ab479f3d1f7b8bfa",
+      "category": "public-json-hash",
+      "change": "modified",
+      "key": "api/journeys.json",
+      "requires_review": true
+    },
+    {
+      "after_sha256": "7b6c3888df4307d69b6ee60d1480763c3f982654a745f5d98f5a4ded353d5ba9",
+      "before_sha256": "d75026ab2225b66d09ef5cb5a155ac6c8c2c3c501c8000daf1bde944d6cc83a6",
+      "category": "public-json-hash",
+      "change": "modified",
+      "key": "api/knowledge.json",
+      "requires_review": true
+    },
+    {
+      "after_sha256": "f21610fe0ed651ffbc9869e181c65b146068aa6d3c06ec21d6455f46c4607143",
+      "before_sha256": "11547af207f62d2c43aeb3f82c6f89fa859a03840fa5759dc7b4d253f9cf8cd6",
+      "category": "public-json-hash",
+      "change": "modified",
+      "key": "api/organizations.json",
+      "requires_review": true
+    },
+    {
+      "after_sha256": "27ecb702e86f9ac407f132ab583fdb14eaa6b997ebb3d75173443641751e5756",
+      "before_sha256": "45b31a2b8148921716239bda946efc379702fcfcc1a7de792ce97cab10417109",
+      "category": "public-json-hash",
+      "change": "modified",
+      "key": "api/related.json",
+      "requires_review": true
+    },
+    {
+      "after_sha256": "95e45c57cbf413988dd3a42c669de6216127e68f2359dbac194fa5e09642ba7c",
+      "before_sha256": "cbfa0abccda5fc6e819b1d05fccaeadd9f6ad2bd95d6aa9322cd8473ca958419",
+      "category": "public-json-hash",
+      "change": "modified",
+      "key": "api/requirements.json",
+      "requires_review": true
+    },
+    {
+      "after_sha256": "3ee1316d3902e0dfa9992100ebe7c5b8505ae8cc1ce9a1d40ae8c0fd402d306c",
+      "before_sha256": "dbfefc37d0a5b62d214d2b0a227d61a9e1be79f8ebcc8a6472a3e25d910b4832",
+      "category": "public-json-hash",
+      "change": "modified",
+      "key": "api/research-programme.json",
+      "requires_review": true
+    },
+    {
+      "after_sha256": "6dbb18eb933e042e10382447e42227b737d7ed96f27ee344b816011c9cc535f6",
+      "before_sha256": "8814e99f81ff420a9950c8931a7db08afa2388173a19a1337deb9dd03f1167bb",
+      "category": "public-json-hash",
+      "change": "modified",
+      "key": "api/research.json",
+      "requires_review": true
+    },
+    {
+      "after_sha256": "3aed1cc5b5b447090efa24aad598ca1a89fcb1f0e3634b5a591c569811c7f367",
+      "before_sha256": "901f90ad8dd8d88e312510d6a2f2626c94f4768a540764339f4df3083ed70379",
+      "category": "public-json-hash",
+      "change": "modified",
+      "key": "api/search-index.json",
+      "requires_review": true
+    },
+    {
+      "after_sha256": "ceb90fc43c8282b18de0266223acbfb340af371ec81198ce4c9f55a3b9a8e823",
+      "before_sha256": "2d97202fb7096236502c5ec537951c327555e8e93348819d182738c100c82b09",
+      "category": "public-json-hash",
+      "change": "modified",
+      "key": "api/software.json",
+      "requires_review": true
+    },
+    {
+      "after_sha256": "f5f8821f23eb6c0740299e9a507b804d26196f8ec67e47edf534f777159f1b07",
+      "before_sha256": "967657332f8ebc1b0ca446b6bc87b5708477c98b74c8f36f354c451c0e418f3e",
+      "category": "public-json-hash",
+      "change": "modified",
+      "key": "api/summary.json",
+      "requires_review": true
+    },
+    {
+      "after_sha256": "195985644a2ebbb403b978d162c5971f564b4b2539ceb627744768d80aaf7844",
+      "before_sha256": "70df77342ade0255a25c3da94924f32ed4544618a09b20b61f7d089948980a8c",
+      "category": "public-json-hash",
+      "change": "modified",
+      "key": "api/technologies.json",
+      "requires_review": true
+    },
+    {
+      "after_sha256": "6089559a56401c1774ebfe3b294c8faa2c76cb6fe5568d7fd45be21d369ca6b9",
+      "before_sha256": "32c2bc1d8e5be9aa033ce593558d9c7d99c9eccece7022578a5aea20a753c35d",
+      "category": "public-json-hash",
+      "change": "modified",
+      "key": "api/tools.json",
+      "requires_review": true
+    },
+    {
+      "after_sha256": "112504e22dfcdf5a1c2b3dc937ed3658d8780e0ad739ac571401aa0c8d649781",
+      "before_sha256": "f478d68b5d43400dec7f3f81ba73cb95c642c4b06dfa9b7a3db6a7f926172802",
+      "category": "public-json-hash",
+      "change": "modified",
+      "key": "api/transitions.json",
+      "requires_review": true
+    },
+    {
+      "after_sha256": "295e4e777c163579bae7f1e8e0e35b18d592b136cce1a671cd3b4261fcd69a9a",
+      "before_sha256": "9468ba46c6b21b81223de41a23f7e68773eef4ba275eff63507bdf91ea25d96c",
+      "category": "public-json-hash",
+      "change": "modified",
+      "key": "api/who-dpi-h.json",
+      "requires_review": true
+    },
+    {
+      "after_sha256": "ba03968172d357a4fff3c2d0c70afffe6cbf3c15d2f0ab0824a39360b3f454e6",
+      "before_sha256": "80a2f4acc8eca86f745bd40801a8c91fc169554f9938f953dfb0d33b6b5bdbfd",
+      "category": "public-json-hash",
+      "change": "modified",
+      "key": "data/glossary.json",
+      "requires_review": true
+    },
+    {
+      "after_sha256": "6089559a56401c1774ebfe3b294c8faa2c76cb6fe5568d7fd45be21d369ca6b9",
+      "before_sha256": "32c2bc1d8e5be9aa033ce593558d9c7d99c9eccece7022578a5aea20a753c35d",
+      "category": "contract",
+      "change": "modified",
+      "key": "api/tools.json",
+      "requires_review": true
+    },
+    {
+      "after": {
+        "counts": {
+          "assessments": 7,
+          "blocks": 31,
+          "gaps": 33,
+          "governance": 62,
+          "governance-questions": 13,
+          "journeys": 16,
+          "migration-questions": 12,
+          "organizations": 6,
+          "requirements": 67,
+          "research": 14,
+          "research-agenda": 22,
+          "research-methods": 3,
+          "research-publications": 6,
+          "research-references": 53,
+          "software": 82,
+          "transitions": 13,
+          "who-alignment": 1
+        },
+        "document_count": 434,
+        "schema_version": "1.0",
+        "snapshot": "2026-12-29"
+      },
+      "before": {
+        "counts": {
+          "assessments": 7,
+          "blocks": 31,
+          "gaps": 33,
+          "governance": 62,
+          "governance-questions": 13,
+          "journeys": 16,
+          "migration-questions": 12,
+          "organizations": 6,
+          "requirements": 67,
+          "research": 14,
+          "research-agenda": 22,
+          "research-methods": 3,
+          "research-publications": 6,
+          "research-references": 53,
+          "software": 82,
+          "transitions": 13,
+          "who-alignment": 1
+        },
+        "document_count": 434,
+        "schema_version": "1.0",
+        "snapshot": "2026-12-22"
+      },
+      "category": "search-contract",
+      "change": "modified",
+      "key": "search-index-metadata",
+      "requires_review": true
+    }
+  ],
   "generated_by": "tools/content_preservation.py",
   "kind": "content-preservation-comparison",
-  "observation_sha256": "97d4f3ff04ee35e89bca9f0c26070e0b2e902d40d477ae186415b83ffdaa677c",
-  "requires_review": [],
+  "observation_sha256": "b879f48732cfd11d37effa5a1c4031e331e12116e7b2f9dd6ff5dc447176e449",
+  "requires_review": [
+    {
+      "after_sha256": "3aed1cc5b5b447090efa24aad598ca1a89fcb1f0e3634b5a591c569811c7f367",
+      "before_sha256": "901f90ad8dd8d88e312510d6a2f2626c94f4768a540764339f4df3083ed70379",
+      "category": "linked-resource",
+      "change": "modified",
+      "key": "api/search-index.json",
+      "requires_review": true
+    },
+    {
+      "after_sha256": "f5f8821f23eb6c0740299e9a507b804d26196f8ec67e47edf534f777159f1b07",
+      "before_sha256": "967657332f8ebc1b0ca446b6bc87b5708477c98b74c8f36f354c451c0e418f3e",
+      "category": "linked-resource",
+      "change": "modified",
+      "key": "api/summary.json",
+      "requires_review": true
+    },
+    {
+      "after_sha256": "9de0d1045b55f91a72bc01e9e0389a31fdfb43cc631dbe3a46e48a0f55ec6715",
+      "before_sha256": "faa313a4960d1c8b051816e3f60433659d677242894d586f5add7d377d8e7e87",
+      "category": "public-json-hash",
+      "change": "modified",
+      "key": "api/gaps.json",
+      "requires_review": true
+    },
+    {
+      "after_sha256": "87ab9e24d1905f348892aaceaac8aaffcb291dd7fb7fbf99b31eedbc814b5348",
+      "before_sha256": "9868f4d0fb6af70084e866873e5ae482adb50a38e9f125baf71d8520d4ed5588",
+      "category": "public-json-hash",
+      "change": "modified",
+      "key": "api/governance.json",
+      "requires_review": true
+    },
+    {
+      "after_sha256": "169ed2a4829245dd9f5df02893c7786b695211dde8350bc141a61d8aae7c0068",
+      "before_sha256": "2f6c0110108843decfc8606dd73f66635cfda2da10bde753ab479f3d1f7b8bfa",
+      "category": "public-json-hash",
+      "change": "modified",
+      "key": "api/journeys.json",
+      "requires_review": true
+    },
+    {
+      "after_sha256": "7b6c3888df4307d69b6ee60d1480763c3f982654a745f5d98f5a4ded353d5ba9",
+      "before_sha256": "d75026ab2225b66d09ef5cb5a155ac6c8c2c3c501c8000daf1bde944d6cc83a6",
+      "category": "public-json-hash",
+      "change": "modified",
+      "key": "api/knowledge.json",
+      "requires_review": true
+    },
+    {
+      "after_sha256": "f21610fe0ed651ffbc9869e181c65b146068aa6d3c06ec21d6455f46c4607143",
+      "before_sha256": "11547af207f62d2c43aeb3f82c6f89fa859a03840fa5759dc7b4d253f9cf8cd6",
+      "category": "public-json-hash",
+      "change": "modified",
+      "key": "api/organizations.json",
+      "requires_review": true
+    },
+    {
+      "after_sha256": "27ecb702e86f9ac407f132ab583fdb14eaa6b997ebb3d75173443641751e5756",
+      "before_sha256": "45b31a2b8148921716239bda946efc379702fcfcc1a7de792ce97cab10417109",
+      "category": "public-json-hash",
+      "change": "modified",
+      "key": "api/related.json",
+      "requires_review": true
+    },
+    {
+      "after_sha256": "95e45c57cbf413988dd3a42c669de6216127e68f2359dbac194fa5e09642ba7c",
+      "before_sha256": "cbfa0abccda5fc6e819b1d05fccaeadd9f6ad2bd95d6aa9322cd8473ca958419",
+      "category": "public-json-hash",
+      "change": "modified",
+      "key": "api/requirements.json",
+      "requires_review": true
+    },
+    {
+      "after_sha256": "3ee1316d3902e0dfa9992100ebe7c5b8505ae8cc1ce9a1d40ae8c0fd402d306c",
+      "before_sha256": "dbfefc37d0a5b62d214d2b0a227d61a9e1be79f8ebcc8a6472a3e25d910b4832",
+      "category": "public-json-hash",
+      "change": "modified",
+      "key": "api/research-programme.json",
+      "requires_review": true
+    },
+    {
+      "after_sha256": "6dbb18eb933e042e10382447e42227b737d7ed96f27ee344b816011c9cc535f6",
+      "before_sha256": "8814e99f81ff420a9950c8931a7db08afa2388173a19a1337deb9dd03f1167bb",
+      "category": "public-json-hash",
+      "change": "modified",
+      "key": "api/research.json",
+      "requires_review": true
+    },
+    {
+      "after_sha256": "3aed1cc5b5b447090efa24aad598ca1a89fcb1f0e3634b5a591c569811c7f367",
+      "before_sha256": "901f90ad8dd8d88e312510d6a2f2626c94f4768a540764339f4df3083ed70379",
+      "category": "public-json-hash",
+      "change": "modified",
+      "key": "api/search-index.json",
+      "requires_review": true
+    },
+    {
+      "after_sha256": "ceb90fc43c8282b18de0266223acbfb340af371ec81198ce4c9f55a3b9a8e823",
+      "before_sha256": "2d97202fb7096236502c5ec537951c327555e8e93348819d182738c100c82b09",
+      "category": "public-json-hash",
+      "change": "modified",
+      "key": "api/software.json",
+      "requires_review": true
+    },
+    {
+      "after_sha256": "f5f8821f23eb6c0740299e9a507b804d26196f8ec67e47edf534f777159f1b07",
+      "before_sha256": "967657332f8ebc1b0ca446b6bc87b5708477c98b74c8f36f354c451c0e418f3e",
+      "category": "public-json-hash",
+      "change": "modified",
+      "key": "api/summary.json",
+      "requires_review": true
+    },
+    {
+      "after_sha256": "195985644a2ebbb403b978d162c5971f564b4b2539ceb627744768d80aaf7844",
+      "before_sha256": "70df77342ade0255a25c3da94924f32ed4544618a09b20b61f7d089948980a8c",
+      "category": "public-json-hash",
+      "change": "modified",
+      "key": "api/technologies.json",
+      "requires_review": true
+    },
+    {
+      "after_sha256": "6089559a56401c1774ebfe3b294c8faa2c76cb6fe5568d7fd45be21d369ca6b9",
+      "before_sha256": "32c2bc1d8e5be9aa033ce593558d9c7d99c9eccece7022578a5aea20a753c35d",
+      "category": "public-json-hash",
+      "change": "modified",
+      "key": "api/tools.json",
+      "requires_review": true
+    },
+    {
+      "after_sha256": "112504e22dfcdf5a1c2b3dc937ed3658d8780e0ad739ac571401aa0c8d649781",
+      "before_sha256": "f478d68b5d43400dec7f3f81ba73cb95c642c4b06dfa9b7a3db6a7f926172802",
+      "category": "public-json-hash",
+      "change": "modified",
+      "key": "api/transitions.json",
+      "requires_review": true
+    },
+    {
+      "after_sha256": "295e4e777c163579bae7f1e8e0e35b18d592b136cce1a671cd3b4261fcd69a9a",
+      "before_sha256": "9468ba46c6b21b81223de41a23f7e68773eef4ba275eff63507bdf91ea25d96c",
+      "category": "public-json-hash",
+      "change": "modified",
+      "key": "api/who-dpi-h.json",
+      "requires_review": true
+    },
+    {
+      "after_sha256": "ba03968172d357a4fff3c2d0c70afffe6cbf3c15d2f0ab0824a39360b3f454e6",
+      "before_sha256": "80a2f4acc8eca86f745bd40801a8c91fc169554f9938f953dfb0d33b6b5bdbfd",
+      "category": "public-json-hash",
+      "change": "modified",
+      "key": "data/glossary.json",
+      "requires_review": true
+    },
+    {
+      "after_sha256": "6089559a56401c1774ebfe3b294c8faa2c76cb6fe5568d7fd45be21d369ca6b9",
+      "before_sha256": "32c2bc1d8e5be9aa033ce593558d9c7d99c9eccece7022578a5aea20a753c35d",
+      "category": "contract",
+      "change": "modified",
+      "key": "api/tools.json",
+      "requires_review": true
+    },
+    {
+      "after": {
+        "counts": {
+          "assessments": 7,
+          "blocks": 31,
+          "gaps": 33,
+          "governance": 62,
+          "governance-questions": 13,
+          "journeys": 16,
+          "migration-questions": 12,
+          "organizations": 6,
+          "requirements": 67,
+          "research": 14,
+          "research-agenda": 22,
+          "research-methods": 3,
+          "research-publications": 6,
+          "research-references": 53,
+          "software": 82,
+          "transitions": 13,
+          "who-alignment": 1
+        },
+        "document_count": 434,
+        "schema_version": "1.0",
+        "snapshot": "2026-12-29"
+      },
+      "before": {
+        "counts": {
+          "assessments": 7,
+          "blocks": 31,
+          "gaps": 33,
+          "governance": 62,
+          "governance-questions": 13,
+          "journeys": 16,
+          "migration-questions": 12,
+          "organizations": 6,
+          "requirements": 67,
+          "research": 14,
+          "research-agenda": 22,
+          "research-methods": 3,
+          "research-publications": 6,
+          "research-references": 53,
+          "software": 82,
+          "transitions": 13,
+          "who-alignment": 1
+        },
+        "document_count": 434,
+        "schema_version": "1.0",
+        "snapshot": "2026-12-22"
+      },
+      "category": "search-contract",
+      "change": "modified",
+      "key": "search-index-metadata",
+      "requires_review": true
+    }
+  ],
   "schema_version": "2.0",
   "summary": {
-    "added": 0,
-    "by_category": {},
-    "modified": 0,
+    "added": 312,
+    "by_category": {
+      "contract": {
+        "modified": 1
+      },
+      "linked-resource": {
+        "modified": 2
+      },
+      "public-json-hash": {
+        "modified": 17
+      },
+      "qualification": {
+        "added": 104
+      },
+      "search-contract": {
+        "modified": 1
+      },
+      "source-reference": {
+        "added": 104
+      },
+      "structured-field": {
+        "added": 104
+      }
+    },
+    "modified": 21,
     "relocated": 0,
     "removed": 0,
-    "requires_review": 0
+    "requires_review": 21
   }
 }
