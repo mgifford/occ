@@ -25,7 +25,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout
-        uses: actions/checkout@v4
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
 
       # Safety guard: fail before building or deploying if the config would
       # target a Worker other than WORKER_NAME.
@@ -45,7 +45,7 @@ jobs:
           echo "Verified Worker name '$actual' in $WRANGLER_CONFIG"
 
       - name: Set up Node.js
-        uses: actions/setup-node@v4
+        uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
         with:
           # Wrangler 4.174.0 requires Node.js >=22.19.0. Use the current LTS and avoid Node 20.
           node-version: '24'
@@ -92,7 +92,7 @@ jobs:
       # Production deploy: every push to main, plus manual dispatch from the Actions tab.
       - name: Deploy Worker
         if: github.event_name == 'push' || github.event_name == 'workflow_dispatch'
-        uses: cloudflare/wrangler-action@v3
+        uses: cloudflare/wrangler-action@9acf94ace14e7dc412b076f2c5c20b8ce93c79cd # v3.15.0
         with:
           apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
@@ -105,7 +105,7 @@ jobs:
       # Fork pull requests do not receive repository secrets, so their preview is skipped.
       - name: Upload preview version
         if: github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name == github.repository
-        uses: cloudflare/wrangler-action@v3
+        uses: cloudflare/wrangler-action@9acf94ace14e7dc412b076f2c5c20b8ce93c79cd # v3.15.0
         with:
           apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
