@@ -628,6 +628,6 @@ body { overflow-wrap: anywhere; }
 
 /* External links: the visible text names the destination; the icon supplements it. */
 .ext-icon{inline-size:.75em;block-size:.75em;vertical-align:baseline;fill:none;stroke:currentColor;stroke-width:1.5}
-.ext-tail{white-space:nowrap}
+a .ext-tail{display:inline;margin:0;font:inherit;color:inherit;white-space:nowrap}
 .ext-sprite{position:absolute}
 .health-docs{overflow-wrap:normal}

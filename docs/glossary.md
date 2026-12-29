@@ -23,7 +23,9 @@ Each entry has:
 
 - `id`: stable glossary fragment;
 - `term`: the acronym or term;
-- `expansion`: the primary expansion used at first use;
+- `expansion`: the primary expansion used at first use; required unless `kind` is `name`;
+- `kind` (optional): `name` for a name that is not an acronym, such as openEHR. It has no `expansion`
+  and sets `auto` to `false`, so pages get its source link but no expansion or glossary link;
 - `definition`: the OCC explanation;
 - `senses`: one or more meanings, each with a context and definition;
 - `category`: a navigation label;

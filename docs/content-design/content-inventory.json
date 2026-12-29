@@ -7,16 +7,16 @@
   "date": "2026-12-29",
   "site": "https://mgifford.github.io/occ/",
   "knowledge_snapshot": "2026-12-29",
-  "data_fingerprint": "0a6f820b5c5d",
+  "data_fingerprint": "5d1631567faf",
   "counts": {
     "html_pages": 32,
     "indexable_html_pages": 31,
     "top_level_html_pages": 18,
     "top_level_indexable_html_pages": 17,
     "journey_detail_pages": 14,
-    "top_level_main_content_words": 151685,
-    "all_sitemap_main_content_words": 160225,
-    "software_main_content_words": 51977,
+    "top_level_main_content_words": 151927,
+    "all_sitemap_main_content_words": 160506,
+    "software_main_content_words": 51979,
     "knowledge_documents": 434,
     "knowledge_relationships": 5268,
     "collections": 16
@@ -114,9 +114,9 @@
         "Further procurement resources"
       ],
       "headings_h2_count": 26,
-      "main_content_words": 14840,
-      "main_content_words_excluding_details": 9692,
-      "details_content_words": 5148,
+      "main_content_words": 14845,
+      "main_content_words_excluding_details": 9695,
+      "details_content_words": 5150,
       "content_type": "implementation-guide",
       "audiences": [
         "clinic-and-hospital-leaders",
@@ -294,9 +294,9 @@
         "Authorization lifecycle events and revocation limits"
       ],
       "headings_h2_count": 18,
-      "main_content_words": 8682,
-      "main_content_words_excluding_details": 5401,
-      "details_content_words": 3281,
+      "main_content_words": 8690,
+      "main_content_words_excluding_details": 5404,
+      "details_content_words": 3286,
       "content_type": "reference",
       "audiences": [
         "technical-architects",
@@ -444,9 +444,9 @@
         "Evidence traceability for patient-centred authorization"
       ],
       "headings_h2_count": 11,
-      "main_content_words": 14541,
-      "main_content_words_excluding_details": 6516,
-      "details_content_words": 8025,
+      "main_content_words": 14555,
+      "main_content_words_excluding_details": 6522,
+      "details_content_words": 8033,
       "content_type": "reference",
       "audiences": [
         "researchers-and-maintainers",
@@ -595,8 +595,8 @@
         "GovStack requirement crosswalk"
       ],
       "headings_h2_count": 6,
-      "main_content_words": 8747,
-      "main_content_words_excluding_details": 7006,
+      "main_content_words": 8752,
+      "main_content_words_excluding_details": 7011,
       "details_content_words": 1741,
       "content_type": "directory",
       "audiences": [
@@ -730,9 +730,9 @@
         "Publication status"
       ],
       "headings_h2_count": 6,
-      "main_content_words": 877,
+      "main_content_words": 882,
       "main_content_words_excluding_details": 757,
-      "details_content_words": 120,
+      "details_content_words": 125,
       "content_type": "policy",
       "audiences": [
         "patients-and-caregivers",
@@ -785,8 +785,8 @@
         "Where they appear"
       ],
       "headings_h2_count": 6,
-      "main_content_words": 644,
-      "main_content_words_excluding_details": 644,
+      "main_content_words": 633,
+      "main_content_words_excluding_details": 633,
       "details_content_words": 0,
       "content_type": "reference",
       "audiences": [
@@ -842,8 +842,8 @@
         "Sequence work around evidence"
       ],
       "headings_h2_count": 6,
-      "main_content_words": 6513,
-      "main_content_words_excluding_details": 5767,
+      "main_content_words": 6518,
+      "main_content_words_excluding_details": 5772,
       "details_content_words": 746,
       "content_type": "directory",
       "audiences": [
@@ -1027,8 +1027,8 @@
         "How first-use definitions work"
       ],
       "headings_h2_count": 21,
-      "main_content_words": 2917,
-      "main_content_words_excluding_details": 2917,
+      "main_content_words": 3102,
+      "main_content_words_excluding_details": 3102,
       "details_content_words": 0,
       "content_type": "reference",
       "audiences": [
@@ -1095,6 +1095,8 @@
         "ehr-2",
         "fhir",
         "fhir-2",
+        "govstack",
+        "govstack-2",
         "gps",
         "gps-2",
         "hie",
@@ -1148,6 +1150,8 @@
         "mcp-2",
         "mpi",
         "mpi-2",
+        "oauth-2",
+        "oauth-2-0",
         "occ",
         "occ-2",
         "ocl",
@@ -1160,6 +1164,10 @@
         "ohs-2",
         "oidc",
         "oidc-2",
+        "openehr",
+        "openehr-2",
+        "openhie",
+        "openhie-2",
         "opt",
         "opt-2",
         "phi",
@@ -1231,8 +1239,8 @@
         "Help shape the next iteration"
       ],
       "headings_h2_count": 17,
-      "main_content_words": 2758,
-      "main_content_words_excluding_details": 2690,
+      "main_content_words": 2759,
+      "main_content_words_excluding_details": 2691,
       "details_content_words": 68,
       "content_type": "overview",
       "audiences": [
@@ -1365,8 +1373,8 @@
         "What these journeys do not show"
       ],
       "headings_h2_count": 27,
-      "main_content_words": 6450,
-      "main_content_words_excluding_details": 4812,
+      "main_content_words": 6459,
+      "main_content_words_excluding_details": 4821,
       "details_content_words": 1638,
       "content_type": "overview",
       "audiences": [
@@ -1466,8 +1474,8 @@
         "Illustration status"
       ],
       "headings_h2_count": 7,
-      "main_content_words": 574,
-      "main_content_words_excluding_details": 484,
+      "main_content_words": 577,
+      "main_content_words_excluding_details": 487,
       "details_content_words": 90,
       "content_type": "scenario",
       "audiences": [
@@ -1523,8 +1531,8 @@
         "Illustration status"
       ],
       "headings_h2_count": 7,
-      "main_content_words": 546,
-      "main_content_words_excluding_details": 465,
+      "main_content_words": 549,
+      "main_content_words_excluding_details": 468,
       "details_content_words": 81,
       "content_type": "scenario",
       "audiences": [
@@ -1580,8 +1588,8 @@
         "Illustration status"
       ],
       "headings_h2_count": 7,
-      "main_content_words": 677,
-      "main_content_words_excluding_details": 588,
+      "main_content_words": 680,
+      "main_content_words_excluding_details": 591,
       "details_content_words": 89,
       "content_type": "scenario",
       "audiences": [
@@ -1637,8 +1645,8 @@
         "Illustration status"
       ],
       "headings_h2_count": 7,
-      "main_content_words": 599,
-      "main_content_words_excluding_details": 513,
+      "main_content_words": 602,
+      "main_content_words_excluding_details": 516,
       "details_content_words": 86,
       "content_type": "scenario",
       "audiences": [
@@ -1694,8 +1702,8 @@
         "Illustration status"
       ],
       "headings_h2_count": 7,
-      "main_content_words": 624,
-      "main_content_words_excluding_details": 535,
+      "main_content_words": 627,
+      "main_content_words_excluding_details": 538,
       "details_content_words": 89,
       "content_type": "scenario",
       "audiences": [
@@ -1751,8 +1759,8 @@
         "Illustration status"
       ],
       "headings_h2_count": 7,
-      "main_content_words": 563,
-      "main_content_words_excluding_details": 479,
+      "main_content_words": 566,
+      "main_content_words_excluding_details": 482,
       "details_content_words": 84,
       "content_type": "scenario",
       "audiences": [
@@ -1808,8 +1816,8 @@
         "Illustration status"
       ],
       "headings_h2_count": 7,
-      "main_content_words": 633,
-      "main_content_words_excluding_details": 541,
+      "main_content_words": 636,
+      "main_content_words_excluding_details": 544,
       "details_content_words": 92,
       "content_type": "scenario",
       "audiences": [
@@ -1865,8 +1873,8 @@
         "Illustration status"
       ],
       "headings_h2_count": 7,
-      "main_content_words": 596,
-      "main_content_words_excluding_details": 507,
+      "main_content_words": 599,
+      "main_content_words_excluding_details": 510,
       "details_content_words": 89,
       "content_type": "scenario",
       "audiences": [
@@ -1922,8 +1930,8 @@
         "Illustration status"
       ],
       "headings_h2_count": 7,
-      "main_content_words": 699,
-      "main_content_words_excluding_details": 609,
+      "main_content_words": 702,
+      "main_content_words_excluding_details": 612,
       "details_content_words": 90,
       "content_type": "scenario",
       "audiences": [
@@ -1979,8 +1987,8 @@
         "Illustration status"
       ],
       "headings_h2_count": 7,
-      "main_content_words": 587,
-      "main_content_words_excluding_details": 512,
+      "main_content_words": 590,
+      "main_content_words_excluding_details": 515,
       "details_content_words": 75,
       "content_type": "scenario",
       "audiences": [
@@ -2093,8 +2101,8 @@
         "Illustration status"
       ],
       "headings_h2_count": 7,
-      "main_content_words": 653,
-      "main_content_words_excluding_details": 564,
+      "main_content_words": 656,
+      "main_content_words_excluding_details": 567,
       "details_content_words": 89,
       "content_type": "scenario",
       "audiences": [
@@ -2150,8 +2158,8 @@
         "Illustration status"
       ],
       "headings_h2_count": 7,
-      "main_content_words": 577,
-      "main_content_words_excluding_details": 492,
+      "main_content_words": 580,
+      "main_content_words_excluding_details": 495,
       "details_content_words": 85,
       "content_type": "scenario",
       "audiences": [
@@ -2207,8 +2215,8 @@
         "Illustration status"
       ],
       "headings_h2_count": 7,
-      "main_content_words": 614,
-      "main_content_words_excluding_details": 530,
+      "main_content_words": 617,
+      "main_content_words_excluding_details": 533,
       "details_content_words": 84,
       "content_type": "scenario",
       "audiences": [
@@ -2260,8 +2268,8 @@
         "How to contribute organization evidence"
       ],
       "headings_h2_count": 3,
-      "main_content_words": 2083,
-      "main_content_words_excluding_details": 2083,
+      "main_content_words": 2086,
+      "main_content_words_excluding_details": 2086,
       "details_content_words": 0,
       "content_type": "directory",
       "audiences": [
@@ -2502,9 +2510,9 @@
         "What this programme does not claim"
       ],
       "headings_h2_count": 8,
-      "main_content_words": 7588,
-      "main_content_words_excluding_details": 3920,
-      "details_content_words": 3668,
+      "main_content_words": 7596,
+      "main_content_words_excluding_details": 3925,
+      "details_content_words": 3671,
       "content_type": "reference",
       "audiences": [
         "researchers-and-maintainers",
@@ -2674,8 +2682,8 @@
         "What the sandbox should become"
       ],
       "headings_h2_count": 9,
-      "main_content_words": 5128,
-      "main_content_words_excluding_details": 2491,
+      "main_content_words": 5126,
+      "main_content_words_excluding_details": 2489,
       "details_content_words": 2637,
       "content_type": "experiment",
       "audiences": [
@@ -2855,8 +2863,8 @@
         "Submit or correct a record"
       ],
       "headings_h2_count": 5,
-      "main_content_words": 51977,
-      "main_content_words_excluding_details": 33278,
+      "main_content_words": 51979,
+      "main_content_words_excluding_details": 33280,
       "details_content_words": 18699,
       "content_type": "directory",
       "audiences": [
@@ -3284,8 +3292,8 @@
         "Source and status"
       ],
       "headings_h2_count": 15,
-      "main_content_words": 12439,
-      "main_content_words_excluding_details": 6953,
+      "main_content_words": 12444,
+      "main_content_words_excluding_details": 6958,
       "details_content_words": 5486,
       "content_type": "reference",
       "audiences": [

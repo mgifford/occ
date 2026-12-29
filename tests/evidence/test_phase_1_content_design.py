@@ -126,7 +126,9 @@ class PhaseOneContentDesignTests(unittest.TestCase):
         self.assertIn("Start small. Keep your options open.", self.adoption)
         self.assertIn("does not establish institutional readiness", self.adoption)
         self.assertIn("New to the terminology?", self.adoption)
-        self.assertIn("proposes openEHR as its clinical information foundation", self.adoption)
+        # The sentence must read the same apart from the generated source link after "openEHR".
+        text = re.sub(r' \[<a class="source-link".*?</a>\]', "", self.adoption)
+        self.assertIn("proposes openEHR as its clinical information foundation", text)
         self.assertIn('href="architecture.html#standards-and-their-responsibilities"', self.adoption)
         for href, text in [
             ("#starting-points", "Find a starting point"),

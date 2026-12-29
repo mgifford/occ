@@ -124,7 +124,7 @@ class ContentPreservationTests(unittest.TestCase):
 
     def test_smart_guidelines_and_smart_on_fhir_have_distinct_expansions(self):
         glossary = json.loads((ROOT / "data" / "glossary.json").read_text())
-        expansions = {entry["term"]: entry["expansion"] for entry in glossary["entries"]}
+        expansions = {entry["term"]: entry.get("expansion") for entry in glossary["entries"]}
         self.assertEqual(
             expansions["SMART Guidelines"],
             "Standards-based, Machine-readable, Adaptive, Requirements-based and Testable",

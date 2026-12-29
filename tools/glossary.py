@@ -116,7 +116,7 @@ def render_glossary(data):
             out.append(
                 f'<article class="glossary-entry" id="{entry["id"]}">'
                 f'<h3>{escape(entry["term"])}</h3>'
-                f'<p class="glossary-expansion">{escape(entry.get("expansion", ""))}</p>'
+                + (f'<p class="glossary-expansion">{escape(entry["expansion"])}</p>' if entry.get('expansion') else '') +
                 f'<p>{escape(entry.get("definition", ""))}</p>'
                 f'<dl class="glossary-senses"><dt>Senses</dt><dd><ul>{senses}</ul></dd></dl>'
                 + (f'<p class="glossary-source">Official source: {source_link(entry["official_source"])}</p>' if entry.get('official_source') else '') +

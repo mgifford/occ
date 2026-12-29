@@ -52,10 +52,10 @@ by hand, except in `404.html`, which the build does not generate.
   external link, because it hides that text alternative.
 - **Same tab:** do not set `target`.
 - **Source links:** the first suitable mention of a standard, terminology, specification or
-  organization on a page gets one link to its `official_source` in `data/glossary.json`. Later
+  organization, with or without an acronym, on a page gets one link to its `official_source` in `data/glossary.json`. Later
   mentions stay plain.
-- A source link is not added in headings, navigation, buttons, table headers, captions, code, SVG,
-  existing links or software records; inside a longer name such as "HL7 FHIR" or "WCAG 2.2"; or when
+- A source link is not added in headings, navigation, buttons, table headers, captions, diagram labels, code,
+  SVG, existing links or software records; inside a longer name such as "HL7 FHIR" or "WCAG 2.2"; or when
   the author already links to the same address earlier on the page or in the same paragraph or list
   item. Some pages therefore mention a standard without a source link.
 

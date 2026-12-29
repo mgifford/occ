@@ -6,7 +6,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / "tools"))
-from validate_catalogue import glossary_source_errors  # noqa: E402
+from validate_catalogue import glossary_kind_errors, glossary_source_errors  # noqa: E402
 
 GOOD = {"url": "https://loinc.org/", "checked_at": "2026-12-29", "check_result": "reachable"}
 
@@ -29,6 +29,15 @@ class GlossarySources(unittest.TestCase):
         for value in (None, "", "https://loinc.org/"):
             with self.subTest(value=value):
                 self.assertEqual(len(glossary_source_errors({"id": "x", "official_source": value})), 1)
+
+    def test_only_names_may_omit_the_expansion(self):
+        name = {"id": "x", "kind": "name", "auto": False}
+        self.assertEqual(glossary_kind_errors({"id": "x", "expansion": "Long form"}), [])
+        self.assertEqual(glossary_kind_errors(name), [])
+        for bad in ({"id": "x"}, {**name, "kind": "acronym"}, {**name, "auto": True},
+                    {**name, "expansion": "Long form"}):
+            with self.subTest(bad=bad):
+                self.assertEqual(len(glossary_kind_errors(bad)), 1)
 
     def test_each_source_url_belongs_to_one_entry(self):
         entries = json.loads((ROOT / "data/glossary.json").read_text(encoding="utf-8"))["entries"]
