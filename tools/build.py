@@ -4,6 +4,7 @@ from pathlib import Path
 import json
 from html import escape as e, unescape as unescape_html
 from glossary import define_first_use, render_glossary
+from links import SPRITE, add_source_links, host_name, mark_external
 import re
 from knowledge import build_knowledge, public_research
 from repository_inventory import build as build_repository_inventory
@@ -397,6 +398,7 @@ def software_related_html(software):
         for target, reasons in pairs)
     return f'<h4>Related software</h4><ul class="candidates">{items}</ul>'
 
+def hidden(text): return f'<span class="sr-only">{e(text)}</span>'
 def link(url, text): return f'<a href="{e(url,quote=True)}">{e(text)}</a>'
 def reltime(value):
     raw = str(value)[:10]
@@ -786,6 +788,8 @@ def navigation_html(file, base):
 def page(file,title,desc,body,js=False,extra_ld=None,indexable=True):
     base = '../' * file.count('/')
     body = define_first_use(body, base, GLOSSARY['entries'], skip=(file == 'glossary.html'))
+    if file != 'glossary.html':
+        body = add_source_links(body, GLOSSARY['entries'])
     body = add_h3_permalinks(body)
     body = re.sub(r'<div class="tablewrap">',
                   '<div class="tablewrap" tabindex="0" role="region" aria-label="Scrollable table">',
@@ -817,8 +821,10 @@ def page(file,title,desc,body,js=False,extra_ld=None,indexable=True):
         nav_context_attr += f' data-nav-parent="{nav_context["entry"]}"'
     footer=f'''<footer class="footer"><div class="wrap"><div class="grid"><div><h2>Open Care Commons</h2><p>Independent draft concept for person-centred, interoperable digital public infrastructure for health. Shared knowledge. Local authority. Continuing choice.</p><p>{link(ISSUES,'Discuss on GitHub')}</p></div><div><h3>Explore</h3><ul><li><a href="{base}building-blocks.html">Capability catalogue</a></li><li><a href="{base}search.html">Search the site</a></li><li><a href="{base}who-dpi-h.html">WHO DPI-H alignment</a></li><li><a href="{base}research.html">Research agenda</a></li><li><a href="{base}gaps.html">Open questions and gaps</a></li><li><a href="{base}requirements.html">Requirements register</a></li><li><a href="{base}adoption.html">Government implementation</a></li><li><a href="{base}community.html#sources">Research and references</a></li><li><a href="{base}glossary.html">Glossary and acronyms</a></li></ul></div><div><h3>Independent proposal</h3><p>An independent proposal. References to standards, software and organizations do not imply affiliation, endorsement or conformance.</p><p><a href="{base}data/catalogue.json">Catalogue JSON</a> · <a href="{base}data/gaps.json">Gap register JSON</a></p><p class="small">Code <a href="https://spdx.org/licenses/AGPL-3.0-only.html">AGPL-3.0</a> · Content <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a></p></div></div><p class="bottom">Draft v0.3 · 4 December 2026 · Candidate examples are not procurement recommendations or clinical advice.</p></div></footer>'''
     main_attr = ' data-pagefind-body' if indexable else ''
-    html=f'''<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="{e(desc,quote=True)}"><meta name="theme-color" content="#112f3b"><link rel="canonical" href="{e(canonical, quote=True)}">{og}<title>{e(full_title)}</title>{ld}<link rel="icon" href="https://mgifford.github.io/occ/brand/favicon.ico" sizes="any"><link rel="icon" href="https://mgifford.github.io/occ/brand/favicon-96.png" type="image/png" sizes="96x96"><link rel="icon" href="https://mgifford.github.io/occ/brand/favicon.svg" type="image/svg+xml" sizes="any"><link rel="apple-touch-icon" href="https://mgifford.github.io/occ/brand/apple-touch-icon.png" sizes="180x180"><link rel="license" href="https://creativecommons.org/licenses/by-sa/4.0/">{THEME_BOOT}<link rel="stylesheet" href="{base}assets/site.css"><script src="{base}assets/theme.js" defer></script><script src="{base}assets/navigation.js" defer></script>{ f'<script src="{base}assets/site.js" defer></script>' if js else ''}</head><body><a class="skip" href="#main-content">Skip to main content</a><div class="draftbar" role="region" aria-label="Draft notice"><div class="wrap"><span>DISCUSSION DRAFT · Not a product or certification</span>{link(ISSUES,'Feedback via GitHub issues')}</div></div><header class="masthead"><div class="wrap"><a class="brand" href="{base}index.html"><img src="{base}assets/mark.svg" width="40" height="40" alt=""><span>Open Care Commons<small>Care first. Choice always.</small></span></a><nav class="nav" aria-label="Main navigation"{nav_context_attr}>{nav}</nav>{THEME_SELECTOR}</div></header><main id="main-content" tabindex="-1"{main_attr}>{body}</main>{footer}</body></html>'''
+    html=f'''<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="{e(desc,quote=True)}"><meta name="theme-color" content="#112f3b"><link rel="canonical" href="{e(canonical, quote=True)}">{og}<title>{e(full_title)}</title>{ld}<link rel="icon" href="https://mgifford.github.io/occ/brand/favicon.ico" sizes="any"><link rel="icon" href="https://mgifford.github.io/occ/brand/favicon-96.png" type="image/png" sizes="96x96"><link rel="icon" href="https://mgifford.github.io/occ/brand/favicon.svg" type="image/svg+xml" sizes="any"><link rel="apple-touch-icon" href="https://mgifford.github.io/occ/brand/apple-touch-icon.png" sizes="180x180"><link rel="license" href="https://creativecommons.org/licenses/by-sa/4.0/">{THEME_BOOT}<link rel="stylesheet" href="{base}assets/site.css"><script src="{base}assets/theme.js" defer></script><script src="{base}assets/navigation.js" defer></script>{ f'<script src="{base}assets/site.js" defer></script>' if js else ''}</head><body>{SPRITE}<a class="skip" href="#main-content">Skip to main content</a><div class="draftbar" role="region" aria-label="Draft notice"><div class="wrap"><span>DISCUSSION DRAFT · Not a product or certification</span>{link(ISSUES,'Feedback via GitHub issues')}</div></div><header class="masthead"><div class="wrap"><a class="brand" href="{base}index.html"><img src="{base}assets/mark.svg" width="40" height="40" alt=""><span>Open Care Commons<small>Care first. Choice always.</small></span></a><nav class="nav" aria-label="Main navigation"{nav_context_attr}>{nav}</nav>{THEME_SELECTOR}</div></header><main id="main-content" tabindex="-1"{main_attr}>{body}</main>{footer}</body></html>'''
     (ROOT/file).parent.mkdir(parents=True, exist_ok=True)
+    head_html, sep, rest = html.partition('<body>')
+    html = head_html + sep + mark_external(rest)
     (ROOT/file).write_text(html+'\n')
 
 # Practical adoption entry points. These are illustrative, not evaluated deployments.
@@ -857,7 +863,7 @@ def governance_principle_card(p):
         f'<h3>{e(p["statement"])}</h3>'
         f'<p class="small"><strong>Implementation status:</strong> {e(p["implementation_status"])}</p>'
         '<details><summary>Evidence, limitations and related records</summary>'
-        '<h4>Evidence</h4>' + ul(ev) +
+        '<h4>Evidence</h4><ul class="candidates">' + ''.join(f'<li>{x}</li>' for x in ev) + '</ul>' +
         '<h4>Known limitations</h4>' + ul(p['limitations']) +
         f'<h4>Related OLN records</h4><p>{oln_links(p["related_oln"])}</p>'
         f'<h4>Related building blocks</h4><p>{blocks}</p>'
@@ -2704,10 +2710,10 @@ def software_card(s):
     health = HEALTH_BY_ID.get(s['id'])
     dpg = DPG_BY_ID.get(s['id'], {})
     if dpg.get('status') == 'registered':
-        dpg_html = (f'<p class="software-dpg"><a href="{dpg["dpg_url"]}">Registered DPG</a>'
+        dpg_html = (f'<p class="software-dpg"><a href="{dpg["dpg_url"]}">Registered DPG{hidden(" entry for " + s["name"])}</a>'
                     f' · checked {e(DPG["checked_at"])}</p>')
-        dpg_tag = (f'<a class="tag dpg" href="{e(dpg["dpg_url"])}" target="_blank" rel="noopener" '
-                   'aria-label="DPG: registered Digital Public Good; opens the registry entry in a new tab">DPG</a>')
+        dpg_tag = (f'<a class="tag dpg" href="{e(dpg["dpg_url"])}">'
+                   f'DPG{hidden(" registry entry for " + s["name"])}</a>')
     elif dpg.get('status') == 'not-found':
         dpg_html = ''
         dpg_tag = ''
@@ -2727,8 +2733,8 @@ def software_card(s):
             + (' · experimental: AI work changes quickly' if 'AIC' in ohs_flags else '')
             + f' · checked {e(OHS["checked_at"])}</p>')
         ohs_tag = (
-            f'<a class="tag ohs" href="{e(ohs["ohs_url"], quote=True)}" target="_blank" rel="noopener" '
-            'aria-label="OHS: Open Health Stack Foundation software; opens the foundation\'s project list in a new tab">OHS</a>')
+            f'<a class="tag ohs" href="{e(ohs["ohs_url"], quote=True)}">'
+            f'OHS{hidden(" project listing for " + s["name"])}</a>')
         if 'AIC' in ohs_flags:
             ohs_tag += ('<span class="tag aic"><abbr title="OHS AI Commons">AIC</abbr>'
                         '<span class="sr-only"> (AI Commons, the foundation\'s experimental AI pillar)</span></span>')
@@ -2974,8 +2980,14 @@ health_method = (
     'evidence of low use. Downloads are not installs. '
     + link('https://github.com/mgifford/occ/blob/main/docs/software/health-snapshot.md', 'Full method and limits')
     + ' · ' + link('data/software-health.json', 'Download snapshot (JSON)') + '</p>')
+def named_link(url, before, unseen, after='', host=True):
+    """Link that names its destination and also names its subject for people who hear links out of context."""
+    return f'<a href="{e(url, quote=True)}">{e(before)}{hidden(unseen)}{e(after + (host_name(url) if host else ""))}</a>'
+
+
 def health_row(h):
     sw = SOFTWARE_BY_ID[h['software_id']]
+    homepage = sw.get('homepage') or h['metrics'].get('homepage')
     dpg_status = DPG_BY_ID.get(h['software_id'], {}).get('status', 'unknown')
     return (
         f'<tr id="health-{e(h["software_id"])}" data-name="{e(sw["name"].lower())}" '
@@ -2991,10 +3003,10 @@ def health_row(h):
         f'<td>{h["metrics"].get("contributors") if h["metrics"].get("contributors") is not None else "—"}</td>'
         f'<td>{reltime(h["metrics"]["last_commit"]) if h["metrics"].get("last_commit") else "—"}</td>'
         f'<td>{e(h["metrics"].get("license")) if h["metrics"].get("license") else "—"}</td>'
-        f'<td>{link(h["metrics"]["code_of_conduct"], "Yes") if h["metrics"].get("code_of_conduct") else "—"}</td>'
-        f'<td>{"Yes" if h["metrics"].get("has_docs") else "—"}</td>'
-        f'<td>{link(DPG_BY_ID[h["software_id"]]["dpg_url"], "Yes") if dpg_status == "registered" else ("—" if dpg_status == "not-found" else "Unknown")}</td>'
-        f'<td>{link((SOFTWARE_BY_ID.get(h["software_id"], {}).get("homepage") or h["metrics"].get("homepage")), "Visit") if (SOFTWARE_BY_ID.get(h["software_id"], {}).get("homepage") or h["metrics"].get("homepage")) else "—"}</td></tr>')
+        f'<td>{named_link(h["metrics"]["code_of_conduct"], "Yes, ", sw["name"] + " code of conduct ", "on ") if h["metrics"].get("code_of_conduct") else "—"}</td>'
+        f'<td class="health-docs">{"Yes" if h["metrics"].get("has_docs") else "—"}</td>'
+        f'<td>{named_link(DPG_BY_ID[h["software_id"]]["dpg_url"], "Yes, ", sw["name"] + " is ", "in the DPG registry", host=False) if dpg_status == "registered" else ("—" if dpg_status == "not-found" else "Unknown")}</td>'
+        f'<td>{named_link(homepage, "Visit ", sw["name"] + " at ") if homepage else "—"}</td></tr>')
 
 health_rows = ''.join(health_row(h) for h in health_sorted)
 health_headers = (

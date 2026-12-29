@@ -39,6 +39,9 @@ Each entry has:
 - `check_result`: `reachable`, or `blocked` when the site refuses automated checks and a person still
   needs to open it. Neither value says the source supports a claim made on an OCC page.
 
+The build uses this field to link the first suitable mention on each page and each glossary entry to
+its source. The [style guide](style-guide.md#links) has the placement rules.
+
 Do not add an official source to an ordinary concept (such as API or EHR) or to a term whose official
 source is unclear.
 

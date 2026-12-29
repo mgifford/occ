@@ -424,7 +424,7 @@ html { scroll-padding-block-start: 1.5rem; }
 .glossary-senses dd { margin: 0; }
 .glossary-senses ul { margin: 0; }
 @media (max-width: 420px) { .glossary-senses { grid-template-columns: 1fr; } }
-.glossary-term { color: inherit; text-decoration: underline; text-underline-offset: .18em; }
+.glossary-term, .source-link { color: inherit; text-decoration: underline; text-underline-offset: .18em; }
 
 .repository-inventory { margin-block: .9rem 0; border: 1px solid var(--line); border-radius: 10px; padding: .6rem .85rem; background: var(--white); }
 .repository-inventory summary { cursor: pointer; font-weight: 700; min-height: 44px; display: flex; align-items: center; }
@@ -625,3 +625,9 @@ body { overflow-wrap: anywhere; }
   .related-guidance { border: 1px solid CanvasText; }
   .related-guidance { border-inline-start-width: 4px; }
 }
+
+/* External links: the visible text names the destination; the icon supplements it. */
+.ext-icon{inline-size:.75em;block-size:.75em;vertical-align:baseline;fill:none;stroke:currentColor;stroke-width:1.5}
+.ext-tail{white-space:nowrap}
+.ext-sprite{position:absolute}
+.health-docs{overflow-wrap:normal}
