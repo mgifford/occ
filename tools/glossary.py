@@ -97,6 +97,7 @@ def define_first_use(body, base, entries, skip=False):
 
 
 def render_glossary(data):
+    from links import source_link  # links imports this module's constants
     entries = sorted(data['entries'], key=lambda x: x['term'].lower())
     groups = {}
     for entry in entries:
@@ -118,6 +119,7 @@ def render_glossary(data):
                 f'<p class="glossary-expansion">{escape(entry.get("expansion", ""))}</p>'
                 f'<p>{escape(entry.get("definition", ""))}</p>'
                 f'<dl class="glossary-senses"><dt>Senses</dt><dd><ul>{senses}</ul></dd></dl>'
+                + (f'<p class="glossary-source">Official source: {source_link(entry["official_source"])}</p>' if entry.get('official_source') else '') +
                 f'<p class="small">Category: {escape(entry.get("category", "uncategorized"))}</p>'
                 '</article>')
         out.append('</div></section>')
