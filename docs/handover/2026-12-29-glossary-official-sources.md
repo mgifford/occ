@@ -12,6 +12,8 @@ Date: 2026-12-29. Status: in review. Branch: `claude/happy-maxwell-h6fxq0`. PR:
   external links.
 - The API files and the content-preservation observation were regenerated. The API changes are the
   snapshot date and the data fingerprint only.
+- The 52 knowledge evaluation cases were re-pinned to snapshot 2026-12-29. The snapshot date was their
+  only failure.
 
 ## Deliberate omissions
 
