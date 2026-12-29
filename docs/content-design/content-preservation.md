@@ -4,7 +4,7 @@ Phase 0.1 separates three things that the original manifest combined:
 
 | Artifact | Role | Normal regeneration |
 | --- | --- | --- |
-| [`preservation-baseline.json`](preservation-baseline.json) | The active approved snapshot (`occ-preservation-2026-12-25-govstack-series`), which supersedes the earlier archived baselines. | **Never rewritten** by the inventory command. |
+| [`preservation-baseline.json`](preservation-baseline.json) | The active approved snapshot (`occ-preservation-2026-12-29-glossary-official-sources`), which supersedes the earlier archived baselines. | **Never rewritten** by the inventory command. |
 | [`preservation-observation.json`](preservation-observation.json) | The content observed in the current checkout. | Rewritten by `tools/content_inventory.py`. |
 | [`preservation-comparison.json`](preservation-comparison.json) and [`.md`](preservation-comparison.md) | Added, removed, modified and relocated content, with review flags. | Rewritten from baseline and observation. |
 
@@ -13,6 +13,13 @@ post-GovStack-series observation as `occ-preservation-2026-12-25-govstack-series
 review. The comparison covered 310 additions, 40 modified items, 0 removals and 0 relocations.
 The explicit approval is
 [`baseline-approvals/2026-12-25-govstack-series.json`](baseline-approvals/2026-12-25-govstack-series.json).
+
+On 2026-12-29 Mike Gifford approved the glossary official-sources observation as
+`occ-preservation-2026-12-29-glossary-official-sources` for PR #209. The comparison covered 312
+additions, 21 modified items, 0 removals and 0 relocations. It is archived at
+[`preservation-comparisons/glossary-sources-2026-12-29.json`](preservation-comparisons/glossary-sources-2026-12-29.json);
+the explicit approval is
+[`baseline-approvals/2026-12-29-glossary-official-sources.json`](baseline-approvals/2026-12-29-glossary-official-sources.json).
 
 The original identifier-only manifest remains archived at
 [`preservation-baselines/phase-0-2026-12-19-manifest-v1.json`](preservation-baselines/phase-0-2026-12-19-manifest-v1.json).

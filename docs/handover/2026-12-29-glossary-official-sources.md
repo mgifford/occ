@@ -34,12 +34,12 @@ Date: 2026-12-29. Status: in review. Branch: `claude/happy-maxwell-h6fxq0`. PR:
 - Page titles were compared with the glossary entry. No title could be read for LOINC, OECD, HL7,
   IPS and SDC, so a person should open those five.
 - `python3 tools/check.py` passed.
-- The evidence tests pass except two content-preservation tests. They need a named reviewer to
-  approve the regenerated API files.
+- The evidence tests pass. Mike Gifford approved the content-preservation comparison on 2026-12-29,
+  and it was promoted as `occ-preservation-2026-12-29-glossary-official-sources`
+  ([approval](../content-design/baseline-approvals/2026-12-29-glossary-official-sources.json)).
 
 ## Outstanding
 
-- Approve the content-preservation comparison.
 - Open the five addresses listed above.
 - Supply the licence data requirements.
 
