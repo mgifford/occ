@@ -1,0 +1,10 @@
+{
+  "baseline_id": "occ-preservation-2026-12-29-link-behavior",
+  "previous_baseline_id": "occ-preservation-2026-12-29-glossary-official-sources",
+  "approved_by": "Mike Gifford",
+  "approved_on": "2026-12-29",
+  "decision": "approved",
+  "justification": "On 2026-12-29, after merging PR #210, Mike Gifford wrote 'I approve prompting the baseline' in reply to a request to promote the baseline for the merged #210 content: 418 added items, 172 modified, 91 removed and 0 relocated. The change adds official source links and marks external links. With those additions removed, page text matched the previous main on 30 of 32 pages; the other two are the repaired Architecture evidence links and the reworded Software links. 88 removals are table rows with a matching reworded row, and three are glossary links that moved when the Architecture links were repaired. This approval does not claim a screen reader test.",
+  "observation_sha256": "c56a1f3b5bf2861892c91402f8f65df0c0bf7484b99409bc429ac90962af41bd",
+  "comparison_sha256": "ff04b9e9f4b21afd62dddd27e9be82012112df7c43ae9860740679d602663710"
+}

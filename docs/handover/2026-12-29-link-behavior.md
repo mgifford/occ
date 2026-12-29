@@ -1,6 +1,7 @@
 # Handover: source links and external link marking
 
-Date: 2026-12-29. Status: in review. Follows
+Date: 2026-12-29. Status: merged in
+[#210](https://github.com/mgifford/occ/pull/210). Follows
 [#209](https://github.com/mgifford/occ/pull/209), which added the source data.
 
 ## What changed
@@ -34,11 +35,13 @@ Date: 2026-12-29. Status: in review. Follows
 - No icon was separated from its word at 320, 768 or 1280 px. Forced colors and print were checked
   by eye on one journey page.
 - HTML size: 3,009,176 bytes before, 3,291,147 after.
+- Mike Gifford approved the content-preservation comparison on 2026-12-29, after the merge. It was
+  promoted as `occ-preservation-2026-12-29-link-behavior`
+  ([approval](../content-design/baseline-approvals/2026-12-29-link-behavior.json)).
 - **Not tested: any screen reader.** Names were read from the browser's accessibility tree only.
 
 ## Outstanding
 
-- Approve the content-preservation comparison.
 - Test the icon and the "Visit" and "Yes" links with a screen reader.
 - Decide whether names without an acronym, such as openEHR and GovStack, get source links.
 
