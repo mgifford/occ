@@ -1,6 +1,7 @@
 # Handover: official sources in the glossary
 
-Date: 2026-12-29. Status: in review. Branch: `claude/happy-maxwell-h6fxq0`. PR: PRLINK.
+Date: 2026-12-29. Status: in review. Branch: `claude/happy-maxwell-h6fxq0`. PR:
+[#209](https://github.com/mgifford/occ/pull/209).
 
 ## What changed
 
