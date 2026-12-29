@@ -1,6 +1,7 @@
 # Handover: pin the actions in the deploy workflow
 
-Date: 2026-12-29. Status: unmerged. Branch: `claude/sleepy-planck-qg2001`. PR: none yet.
+Date: 2026-12-29. Status: in review. Branch: `claude/sleepy-planck-qg2001`. PR:
+[#208](https://github.com/mgifford/occ/pull/208).
 
 ## What changed
 
