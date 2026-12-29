@@ -26,7 +26,9 @@ On 2026-12-21 PR [#188](https://github.com/mgifford/occ/pull/188) merged as
 `occ-preservation-2026-12-21-phase-1d1-adoption-navigation`. On 2026-12-25, after the
 GovStack phase 0–5 PRs merged and during PR #205 review, Mike Gifford approved the
 post-GovStack-series observation as the baseline
-`occ-preservation-2026-12-25-govstack-series`.
+`occ-preservation-2026-12-25-govstack-series`. On 2026-12-29, during PR
+[#209](https://github.com/mgifford/occ/pull/209) review, Mike Gifford approved the glossary
+official-sources observation as `occ-preservation-2026-12-29-glossary-official-sources`.
 
 This folder is the durable home for the Open Care Commons content-design workstream.
 It records what the public site contains now, what must be preserved, what users appear
@@ -91,8 +93,8 @@ The canonical content remains the existing data, source generator and templates:
 - `api/knowledge.json`, `api/search-index.json` and `api/related.json` are derived
   views. A derived view never becomes a second content database.
 - The [active preservation baseline](preservation-baseline.json)
-  (`occ-preservation-2026-12-25-govstack-series`) is the approved comparison
-  target. The prior `occ-preservation-2026-12-21-phase-1d1-adoption-navigation` is archived. Earlier snapshots, including the Phase 0 baseline, are retained under
+  (`occ-preservation-2026-12-29-glossary-official-sources`) is the approved comparison
+  target. The prior `occ-preservation-2026-12-25-govstack-series` is archived. Earlier snapshots, including the Phase 0 baseline, are retained under
   `preservation-baselines/`. Neither is an editable catalogue, and normal
   inventory regeneration does not rewrite them.
 - The close-out decision is archived at
@@ -111,6 +113,8 @@ The canonical content remains the existing data, source generator and templates:
   [`baseline-approvals/2026-12-25-govstack-series.json`](baseline-approvals/2026-12-25-govstack-series.json); its
   [approval record](baseline-approvals/2026-12-25-govstack-series.json) approved 310 additions and 40
   modifications with 0 removals and 0 relocations.
+- The glossary official-sources baseline approval is archived at
+  [`baseline-approvals/2026-12-29-glossary-official-sources.json`](baseline-approvals/2026-12-29-glossary-official-sources.json).
 - The [preservation observation](preservation-observation.json) and
   [comparison](preservation-comparison.json) are current derived views. Their hashes
   cover content, not Git commit identity.

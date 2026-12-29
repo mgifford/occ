@@ -1,8 +1,8 @@
 # Preservation comparison
 
-- Baseline: `occ-preservation-2026-12-25-govstack-series`
-- Observation: `97d4f3ff04ee35e89bca9f0c26070e0b2e902d40d477ae186415b83ffdaa677c`
-- Baseline observation digest: `97d4f3ff04ee35e89bca9f0c26070e0b2e902d40d477ae186415b83ffdaa677c`
+- Baseline: `occ-preservation-2026-12-29-glossary-official-sources`
+- Observation: `b879f48732cfd11d37effa5a1c4031e331e12116e7b2f9dd6ff5dc447176e449`
+- Baseline observation digest: `b879f48732cfd11d37effa5a1c4031e331e12116e7b2f9dd6ff5dc447176e449`
 
 This is a change report for review, not an automatic statement that the
 change was approved. Removals, modifications and relocations need a

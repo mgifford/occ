@@ -1,10 +1,10 @@
 {
-  "baseline_id": "occ-preservation-2026-12-25-govstack-series",
-  "baseline_observation_sha256": "97d4f3ff04ee35e89bca9f0c26070e0b2e902d40d477ae186415b83ffdaa677c",
+  "baseline_id": "occ-preservation-2026-12-29-glossary-official-sources",
+  "baseline_observation_sha256": "b879f48732cfd11d37effa5a1c4031e331e12116e7b2f9dd6ff5dc447176e449",
   "changes": [],
   "generated_by": "tools/content_preservation.py",
   "kind": "content-preservation-comparison",
-  "observation_sha256": "97d4f3ff04ee35e89bca9f0c26070e0b2e902d40d477ae186415b83ffdaa677c",
+  "observation_sha256": "b879f48732cfd11d37effa5a1c4031e331e12116e7b2f9dd6ff5dc447176e449",
   "requires_review": [],
   "schema_version": "2.0",
   "summary": {
