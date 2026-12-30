@@ -1,6 +1,7 @@
 # Handover: approved baseline and one test run for each pull request
 
-Date: 2026-12-30. Status: in review. Follows [#212](https://github.com/mgifford/occ/pull/212).
+Date: 2026-12-30. Status: merged in
+[#213](https://github.com/mgifford/occ/pull/213). Follows [#212](https://github.com/mgifford/occ/pull/212).
 
 ## What changed
 
@@ -23,8 +24,9 @@ the workflow by hand from the Actions page.
 
 ## Outstanding
 
-- On `main`, three workflows still rebuild the site, and the Worker is redeployed on every merge even
-  when it has not changed. Neither was changed here.
+- On `main`, three workflows still rebuild the site.
+- Unneeded Worker deployments were stopped later: see the
+  [deployment and policy handover](2026-12-30-worker-deploys-and-policies.md).
 
 ## Lessons learned
 
