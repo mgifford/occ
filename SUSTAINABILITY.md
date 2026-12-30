@@ -20,7 +20,8 @@ Worker. It does not cover the software in the catalogue or the demonstration env
 - Pages are static files. Visitors download no web fonts, trackers, analytics or third-party files.
 - Search runs in the browser, from an index that is loaded only on the search page.
 - The Python build uses only the standard library.
-- The MCP Worker keeps data for five minutes before it fetches it again.
+- The MCP Worker keeps data for five minutes before it fetches it again, and limits the number and size
+  of requests.
 - The MCP smoke test runs once for each change to a pull request, not twice (since 2026-12-30).
 - The Worker is deployed only when its own code changes (since 2026-12-30).
 

@@ -37,6 +37,8 @@ jobs:
         run: python3 -m unittest discover -s tests/evidence -p 'test_*.py' -v
       - name: Test the read-only OCC MCP Worker
         run: node workers/occ-mcp/test.mjs
+      - name: Worker limits and upstream failure
+        run: node workers/occ-mcp/limits_test.mjs
       - name: Check the discovery card matches the tool contract
         run: node tools/mcp_card.mjs --check
       - name: Test local and remote MCP parity

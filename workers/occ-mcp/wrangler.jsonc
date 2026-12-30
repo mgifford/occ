@@ -3,5 +3,10 @@
   "name": "occ-mcp",
   "main": "src/index.js",
   "compatibility_date": "2026-12-05",
-  "observability": { "enabled": true }
+  "observability": { "enabled": true },
+  // Requests from one address, per minute, in each Cloudflare location. Counts are approximate.
+  // namespace_id must differ from every other limiter in the same Cloudflare account.
+  "ratelimits": [
+    { "name": "RATE_LIMITER", "namespace_id": "20712301", "simple": { "limit": 120, "period": 60 } }
+  ]
 }

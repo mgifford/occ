@@ -1,6 +1,7 @@
 # Handover: fewer Worker deployments, and two approved policy files
 
-Date: 2026-12-30. Status: in review. Follows [#213](https://github.com/mgifford/occ/pull/213).
+Date: 2026-12-30. Status: merged in
+[#214](https://github.com/mgifford/occ/pull/214). Follows [#213](https://github.com/mgifford/occ/pull/213).
 
 ## What changed
 
@@ -26,7 +27,8 @@ Date: 2026-12-30. Status: in review. Follows [#213](https://github.com/mgifford/
 
 ## Outstanding
 
-- Review the Worker's request figures in Cloudflare, and decide whether it needs limits.
+- Review the Worker's request figures in Cloudflare. Limits were added later: see the
+  [Worker limits handover](2026-12-30-worker-limits-and-health.md).
 - The known costs listed in `SUSTAINABILITY.md`.
 
 ## Lessons learned

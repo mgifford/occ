@@ -38,7 +38,7 @@ The MCP Worker (`workers/occ-mcp`, Cloudflare Worker name `occ-mcp`, config
 
 The workflow stops if the `name` in `workers/occ-mcp/wrangler.jsonc` is not `occ-mcp`. It uses Node.js
 24 in CI; Wrangler 4.174.0 requires Node.js 22.19 or newer, and Node 20 is end-of-life. The Worker has
-no bindings, runtime variables, secrets or custom domain. Pull requests from forks do not receive
+one binding, a request rate limiter, and no runtime variables, secrets or custom domain. Pull requests from forks do not receive
 repository secrets, so their preview upload is skipped.
 
 ### Required repository secrets
