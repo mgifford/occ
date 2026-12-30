@@ -16,6 +16,8 @@ LOINC = {"id": "loinc", "term": "LOINC", "expansion": "Logical Observation Ident
          "official_source": {"url": "https://loinc.org/"}}
 SMART = {"id": "smart", "term": "SMART", "expansion": "Sub", "do_not_expand_before": ["Guidelines"],
          "official_source": {"url": "https://smarthealthit.org/"}}
+NAME = {"id": "openehr", "term": "openEHR", "kind": "name", "auto": False,
+        "official_source": {"url": "https://openehr.org/"}}
 SOURCE = 'class="source-link"'
 
 
@@ -56,6 +58,22 @@ class Anchors(HTMLParser):
 
 
 class LinkRules(unittest.TestCase):
+    def test_a_name_gets_a_source_but_no_expansion_or_glossary_link(self):
+        out = render("<p>An openEHR record.</p><p>More openEHR.</p>", (NAME,))
+        self.assertTrue(out.startswith('<p>An openEHR [<a class="source-link" href="https://openehr.org/">'))
+        self.assertEqual(out.count(SOURCE), 1)
+        self.assertNotIn("glossary.html", out)
+
+    def test_diagram_labels_get_no_source_link(self):
+        out = render('<div class="diagram-block"><strong>openEHR</strong></div><p>Uses openEHR.</p>', (NAME,))
+        self.assertIn("<strong>openEHR</strong>", out)
+        self.assertEqual(out.count(SOURCE), 1)
+
+    def test_a_possessive_is_not_split(self):
+        for mark in ("\u2019", "'", "&#x27;"):
+            with self.subTest(mark=mark):
+                self.assertIn(f"openEHR{mark}s [<a", render(f"<p>Use openEHR{mark}s models.</p>", (NAME,)))
+
     def test_first_mention_keeps_glossary_link_and_adds_one_source(self):
         out = render("<p>LOINC codes.</p><p>LOINC again.</p>")
         self.assertIn('(<a class="glossary-term" href="glossary.html#loinc">LOINC</a>) [<a class="source-link"', out)

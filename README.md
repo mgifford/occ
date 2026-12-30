@@ -190,6 +190,8 @@ Every claimed candidate swap is unvalidated. A source-available repository may h
 
 ## Inclusion and sustainability
 
+See [ACCESSIBILITY.md](ACCESSIBILITY.md) for what has been tested, what has not, and how to report a barrier.
+
 The site uses semantic HTML, native controls, a skip link, visible keyboard focus, responsive layouts, forced-colors support and readable static fallbacks. It uses system fonts and no tracking or remote assets. Every deploy runs `tools/check.py` (internal links, headings, alt text, illustration and sitemap coverage). Automated axe-core scans run in Chromium through Playwright on every page in closed, expanded and dark states, with 320px reflow, skip-link, focus and disclosure checks. They still cannot confirm screen-reader behaviour, real high-contrast settings, target size or a WCAG 2.2 AA conformance evaluation; manual assistive-technology review remains outstanding. Do not claim accessibility certification based on automated tests.
 
 ## Attribution and independent projects

@@ -44,6 +44,21 @@ ID = re.compile(r'^[a-z0-9][a-z0-9-]*$')
 GLOSSARY_SOURCE_FIELDS = {'url', 'label', 'checked_at', 'check_result'}
 
 
+def glossary_kind_errors(entry):
+    """An acronym needs an expansion. A name, such as openEHR, has none and is never expanded."""
+    name = f'glossary {entry.get("id")}'
+    if 'kind' not in entry:
+        return [] if entry.get('expansion') else [f'{name}: missing expansion; use kind "name" if it is not an acronym']
+    if entry['kind'] != 'name':
+        return [f'{name}: kind must be "name" or absent']
+    errors = []
+    if entry.get('expansion'):
+        errors.append(f'{name}: a name must not have an expansion')
+    if entry.get('auto') is not False:
+        errors.append(f'{name}: a name must set auto to false')
+    return errors
+
+
 def glossary_source_errors(entry):
     """Check the optional official_source of one glossary entry."""
     if 'official_source' not in entry:
@@ -509,8 +524,9 @@ def validate():
         if not entry.get('term') or entry['term'] in seen_terms:
             errors.append(f'glossary term invalid or duplicate: {entry.get("term")!r}')
         seen_terms.add(entry.get('term'))
-        if not entry.get('expansion') or not entry.get('definition'):
-            errors.append(f'glossary {entry.get("id")}: missing expansion or definition')
+        if not entry.get('definition'):
+            errors.append(f'glossary {entry.get("id")}: missing definition')
+        errors += glossary_kind_errors(entry)
         if not entry.get('senses'):
             errors.append(f'glossary {entry.get("id")}: missing senses')
         errors += glossary_source_errors(entry)

@@ -13,7 +13,7 @@ SITE_HOST, SITE_PATH = 'mgifford.github.io', '/occ'
 # Elements that never receive a generated source link; the next body-text mention is used instead.
 SOURCE_SKIP_TAGS = SKIP_TAGS | {'h1', 'h2', 'h3', 'h4', 'h5', 'h6', 'nav', 'th', 'thead', 'caption',
                                 'figcaption', 'summary', 'label', 'legend', 'dt'}
-SOURCE_SKIP_CLASSES = SKIP_CLASSES | {'eyebrow', 'software-card'}
+SOURCE_SKIP_CLASSES = SKIP_CLASSES | {'eyebrow', 'software-card', 'diagram-block'}
 BLOCK_TAGS = {'p', 'li', 'dd', 'td', 'div', 'section', 'article', 'blockquote', 'figure', 'details', 'main'}
 HREF_RE = re.compile(r'\bhref=(["\'])(.*?)\1')
 CLASS_RE = re.compile(r'\bclass=(["\'])(.*?)\1')
@@ -106,6 +106,9 @@ def _scan(parts):
 # "HL7 FHIR", "HL7 v2", "WCAG 2.2", "WHO/ITU": the term is part of a longer name, so a link after it would split it.
 LONGER_NAME_RE = re.compile(r'(?:\s+|/)(?:[A-Z0-9]|v\d)')
 
+# "GovStack's specifications": the link follows the possessive instead of splitting it.
+POSSESSIVE_RE = re.compile(r"(?:['\u2019]|&(?:rsquo|apos|#39|#x27);)s(?![A-Za-z0-9])")
+
 
 def _mention(parts, texts, entry):
     """First eligible mention: (token index, offset to insert at, block)."""
@@ -125,6 +128,9 @@ def _mention(parts, texts, entry):
             end = m.end()
             if parts[i][end:end+1] == ')':
                 end += 1
+            possessive = POSSESSIVE_RE.match(parts[i], end)
+            if possessive:
+                end = possessive.end()
             if LONGER_NAME_RE.match(parts[i], end):
                 continue
             return i, end, block

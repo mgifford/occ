@@ -116,6 +116,9 @@ for (const name of PAGES) {
     await page.waitForTimeout(100);
     skipWorked = await page.evaluate(() => location.hash === '#main-content' && document.activeElement?.id === 'main-content');
   }
+  // The wrapper that keeps the external-link icon with its last word must stay part of the text line.
+  const brokenTails = await page.$$eval('.ext-tail', els => els.filter(el => getComputedStyle(el).display !== 'inline').length);
+  if (brokenTails) entry.errors.push(`external links: ${brokenTails} split across lines`);
   const focusIssues = [];
   for (let i = 0; i < 12; i += 1) {
     await page.keyboard.press('Tab');

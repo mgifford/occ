@@ -43,7 +43,9 @@ Date: 2026-12-29. Status: merged in
 ## Outstanding
 
 - Test the icon and the "Visit" and "Yes" links with a screen reader.
-- Decide whether names without an acronym, such as openEHR and GovStack, get source links.
+- Names without an acronym were decided later that day: see
+  [names and accessibility statement](2026-12-29-names-and-accessibility-statement.md), which also
+  fixes a layout fault from this change.
 
 ## Lessons learned
 

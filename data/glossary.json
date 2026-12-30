@@ -1134,6 +1134,87 @@
         "checked_at": "2026-12-29",
         "check_result": "reachable"
       }
+    },
+    {
+      "id": "openehr",
+      "term": "openEHR",
+      "kind": "name",
+      "category": "openEHR",
+      "auto": false,
+      "definition": "A non-profit organization, and the open specifications and shared clinical models it publishes for lifelong health records.",
+      "senses": [
+        {
+          "name": "openEHR",
+          "context": "health records",
+          "definition": "Open standards and clinical models for health records, and the organization that maintains them."
+        }
+      ],
+      "official_source": {
+        "url": "https://openehr.org/",
+        "checked_at": "2026-12-29",
+        "check_result": "reachable"
+      }
+    },
+    {
+      "id": "govstack",
+      "term": "GovStack",
+      "kind": "name",
+      "category": "digital public infrastructure",
+      "auto": false,
+      "definition": "An initiative that publishes reusable specifications, called building blocks, for digital government services.",
+      "senses": [
+        {
+          "name": "GovStack",
+          "context": "digital government",
+          "definition": "Specifications for reusable building blocks of digital government services, and the initiative that publishes them."
+        }
+      ],
+      "official_source": {
+        "url": "https://govstack.global/",
+        "checked_at": "2026-12-29",
+        "check_result": "reachable"
+      }
+    },
+    {
+      "id": "openhie",
+      "term": "OpenHIE",
+      "kind": "name",
+      "category": "interoperability",
+      "auto": false,
+      "definition": "A community that develops an open framework to help countries build health information exchanges.",
+      "senses": [
+        {
+          "name": "OpenHIE",
+          "context": "health information exchange",
+          "definition": "An open framework for health information exchange, and the community that develops it."
+        }
+      ],
+      "official_source": {
+        "url": "https://ohie.org/",
+        "checked_at": "2026-12-29",
+        "check_result": "reachable"
+      }
+    },
+    {
+      "id": "oauth-2",
+      "term": "OAuth 2.0",
+      "kind": "name",
+      "category": "security",
+      "auto": false,
+      "definition": "A framework that lets an application get limited access to a web service, with the owner's approval or on its own behalf.",
+      "senses": [
+        {
+          "name": "OAuth 2.0",
+          "context": "authorization",
+          "definition": "The authorization framework defined in RFC 6749."
+        }
+      ],
+      "official_source": {
+        "url": "https://www.rfc-editor.org/rfc/rfc6749.html",
+        "label": "OAuth 2.0 specification, RFC 6749",
+        "checked_at": "2026-12-29",
+        "check_result": "reachable"
+      }
     }
   ]
 }
