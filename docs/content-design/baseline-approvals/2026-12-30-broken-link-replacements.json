@@ -1,0 +1,10 @@
+{
+  "baseline_id": "occ-preservation-2026-12-30-broken-link-replacements",
+  "previous_baseline_id": "occ-preservation-2026-12-30-names-and-diagram-links",
+  "approved_by": "Mike Gifford",
+  "approved_on": "2026-12-30",
+  "decision": "approved",
+  "justification": "On 2026-12-30, after merging PR #216, Mike Gifford answered 'yes' when asked 'Do you approve promoting the content-preservation baseline for the merged #216 changes?'. The request gave the counts: 10 added, 25 modified and 7 removed; none were relocated. The change replaces broken Martin Fowler and GovStack Wallet links, records that no published GovStack Specification Framework page was found, and notes the versions the published pages showed. The removals are the two old Adoption links, their source records and one table row. The reviewed GovStack versions and mappings are unchanged.",
+  "observation_sha256": "886167f1681c9f658e31ad85fac3b482aebb06f94a18efa3cf7821a6a10c6db2",
+  "comparison_sha256": "8797d062564150b701a61c6c8168d118a0a15448eb67ec6cbcfde6730fd4bb5e"
+}
