@@ -7,15 +7,15 @@
   "date": "2026-12-29",
   "site": "https://mgifford.github.io/occ/",
   "knowledge_snapshot": "2026-12-29",
-  "data_fingerprint": "5d1631567faf",
+  "data_fingerprint": "4584389a5306",
   "counts": {
     "html_pages": 32,
     "indexable_html_pages": 31,
     "top_level_html_pages": 18,
     "top_level_indexable_html_pages": 17,
     "journey_detail_pages": 14,
-    "top_level_main_content_words": 151927,
-    "all_sitemap_main_content_words": 160506,
+    "top_level_main_content_words": 152067,
+    "all_sitemap_main_content_words": 160646,
     "software_main_content_words": 51979,
     "knowledge_documents": 434,
     "knowledge_relationships": 5268,
@@ -114,9 +114,9 @@
         "Further procurement resources"
       ],
       "headings_h2_count": 26,
-      "main_content_words": 14845,
+      "main_content_words": 14853,
       "main_content_words_excluding_details": 9695,
-      "details_content_words": 5150,
+      "details_content_words": 5158,
       "content_type": "implementation-guide",
       "audiences": [
         "clinic-and-hospital-leaders",
@@ -595,8 +595,8 @@
         "GovStack requirement crosswalk"
       ],
       "headings_h2_count": 6,
-      "main_content_words": 8752,
-      "main_content_words_excluding_details": 7011,
+      "main_content_words": 8884,
+      "main_content_words_excluding_details": 7143,
       "details_content_words": 1741,
       "content_type": "directory",
       "audiences": [
@@ -10674,10 +10674,10 @@
           ],
           "source_urls": [
             "https://bitol-io.github.io/open-data-contract-standard/",
-            "https://martinfowler.com/bliki/ExpandAndContract.html"
+            "https://martinfowler.com/bliki/ParallelChange.html"
           ],
           "source_notes": [
-            "ExpandAndContract (Martin Fowler) https://martinfowler.com/bliki/ExpandAndContract.html Open Data Contract Standard (ODCS) https://bitol-io.github.io/open-data-contract-standard/"
+            "Parallel Change, also known as expand and contract (Martin Fowler) https://martinfowler.com/bliki/ParallelChange.html Open Data Contract Standard (ODCS) https://bitol-io.github.io/open-data-contract-standard/"
           ]
         },
         {
@@ -10712,10 +10712,10 @@
           ],
           "source_urls": [
             "https://martinfowler.com/articles/patterns-legacy-displacement/",
-            "https://martinfowler.com/bliki/ParallelRun.html"
+            "https://martinfowler.com/bliki/DarkLaunching.html"
           ],
           "source_notes": [
-            "ParallelRun (Martin Fowler) https://martinfowler.com/bliki/ParallelRun.html Patterns of Legacy Displacement (Martin Fowler) https://martinfowler.com/articles/patterns-legacy-displacement/"
+            "Dark Launching (Martin Fowler) https://martinfowler.com/bliki/DarkLaunching.html Patterns of Legacy Displacement (Martin Fowler) https://martinfowler.com/articles/patterns-legacy-displacement/"
           ]
         },
         {

@@ -136,7 +136,10 @@ def validate_govstack_sources(document, blocks, catalogue=None):
             elif by_id and by_id.get(block_id, {}).get("origin") != "govstack":
                 errors.append(f"{label}: block_id {block_id!r} is not a GovStack block")
 
+        # canonical_url is null when no published page was found.
         for field in ("canonical_url", "preview_url", "repository"):
+            if field == "canonical_url" and field in item and item[field] is None:
+                continue
             if not URL.match(str(item.get(field, ""))):
                 errors.append(f"{label}: invalid {field}")
         for field in OBSERVATION_FIELDS:

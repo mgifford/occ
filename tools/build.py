@@ -2100,11 +2100,13 @@ for source in GOVSTACK_SOURCES:
         block_cell = link('building-blocks.html#' + block_id, BLOCKS_BY_ID[block_id]['name'])
     else:
         block_cell = '—'
+    published = (link(source['canonical_url'], 'published page') if source['canonical_url']
+                 else 'no published page found')
     status = ('Draft preview' if source['publication_status'] == 'draft-preview' else 'Published')
     status += f" · {source['review_status']}"
     govstack_source_rows.append(
         f'<tr><th scope="row">{link(source["preview_url"], source["title"])} '
-        f'<span class="small">({link(source["canonical_url"], "published page")})</span></th>'
+        f'<span class="small">({published})</span></th>'
         f'<td>{e(govstack_observed_value(source["declared_version"]))}</td>'
         f'<td>{e(source["ref"])}</td>'
         f'<td><code>{e(source["displayed_revision"])}</code></td>'
@@ -2118,8 +2120,9 @@ govstack_source_section = section(
     'GovStack beta preview provenance',
     '<p>Three GovStack beta previews were rechecked on 2026-12-22. The table records what the preview '
     'page itself displayed, its repository ref and snapshot, and which OCC block, if any, the source '
-    'can describe. These are <strong>draft previews, not released specifications</strong>; the published '
-    'pages named by each record were not compared and their versions remain unknown. '
+    'can describe. These are <strong>draft previews, not released specifications</strong>; the content '
+    'of the published pages was not compared with them. The published addresses and versions were '
+    'checked on 2026-12-30 and are listed under recorded discrepancies. '
     + link('data/govstack-sources.json', 'Read the source register (JSON)')
     + ' · ' + link('data/catalogue.json', 'Catalogue export (JSON)')
     + ' · ' + link('docs/upstream/govstack-provenance.md', 'Provenance method and questions') + '.</p>'

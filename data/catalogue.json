@@ -15910,7 +15910,7 @@
           "value": "govstack:spec",
           "note": "Specification metadata table and metadata.yml."
         },
-        "canonical_url": "https://specs.govstack.global/specification-framework",
+        "canonical_url": null,
         "preview_url": "https://beta.specs.govstack.global/specification-framework/",
         "repository": "https://github.com/GovStackWorkingGroup/specification-framework",
         "ref": "development",
@@ -15942,13 +15942,14 @@
         "retrieval_method": "HTTP GET of the public beta preview page and its metadata link; GitHub files read at the pinned commit.",
         "review_status": "unreviewed",
         "limitations": [
-          "Observed in the GovStack beta preview only; the canonical published page named by canonical_url was not compared, so its version remains unknown.",
+          "Observed in the GovStack beta preview only. No published page was found on 2026-12-30, so there is nothing to compare it with.",
           "The content snapshot and its full digest are upstream values from the page's visible snapshot text and title attribute; OCC has not recomputed the content snapshot from source files.",
           "This is a dated source record, not a conformance, security, clinical, endorsement or maturity assessment.",
           "The licence for this specification was not established from the reviewed repository files."
         ],
         "discrepancies": [
-          "The beta index shows 'development @ c125e24' (7 characters); the preview page footer shows 'c125e243' (8 characters). Both point to full commit c125e243fbe3b5eb28523f05681f5ff9b6bcbcb3. OCC records the page-footer value as displayed_revision and the full commit as immutable_commit."
+          "The beta index shows 'development @ c125e24' (7 characters); the preview page footer shows 'c125e243' (8 characters). Both point to full commit c125e243fbe3b5eb28523f05681f5ff9b6bcbcb3. OCC records the page-footer value as displayed_revision and the full commit as immutable_commit.",
+          "On 2026-12-30 the address previously recorded for the published page, https://specs.govstack.global/specification-framework, returned 404. OCC found no published framework page in the GovStack site navigation, sitemap or llms.txt index, so no published page is linked. The beta preview still loads."
         ]
       },
       {
@@ -15968,7 +15969,7 @@
           "value": "govstack:spec:bb:wallet",
           "note": "Specification metadata table and metadata.yml."
         },
-        "canonical_url": "https://specs.govstack.global/bb-wallet/",
+        "canonical_url": "https://specs.govstack.global/wallet",
         "preview_url": "https://beta.specs.govstack.global/bb/wallet/",
         "repository": "https://github.com/GovStackWorkingGroup/bb-wallet",
         "ref": "feat/v2.0",
@@ -16002,13 +16003,14 @@
         "retrieval_method": "HTTP GET of the public beta preview page and its metadata link; GitHub files read at the pinned commit.",
         "review_status": "unreviewed",
         "limitations": [
-          "Observed in the GovStack beta preview only; the canonical published page named by canonical_url was not compared, so its version remains unknown.",
+          "Observed in the GovStack beta preview only; the content of the published page named by canonical_url was not compared with it.",
           "The content snapshot and its full digest are upstream values from the page's visible snapshot text and title attribute; OCC has not recomputed the content snapshot from source files.",
           "This is a dated source record, not a conformance, security, clinical, endorsement or maturity assessment.",
           "The preview is the 2.0-draft branch, not a released Wallet version. Other Wallet versions listed in metadata.yml were not reviewed."
         ],
         "discrepancies": [
-          "The beta index shows 'feat/v2.0 @ 180a420' (7 characters); the preview page footer shows '180a420b' (8 characters). Both point to full commit 180a420b565cb785eb07bff69355031f704dc878. OCC records the page-footer value as displayed_revision and the full commit as immutable_commit."
+          "The beta index shows 'feat/v2.0 @ 180a420' (7 characters); the preview page footer shows '180a420b' (8 characters). Both point to full commit 180a420b565cb785eb07bff69355031f704dc878. OCC records the page-footer value as displayed_revision and the full commit as immutable_commit.",
+          "On 2026-12-30 the published page showed Wallet 1.2.0 at https://specs.govstack.global/wallet; the address recorded earlier, https://specs.govstack.global/bb-wallet/, returned 404. OCC reviewed the 2.0-draft preview, not 1.2.0."
         ]
       },
       {
@@ -16028,7 +16030,7 @@
           "value": "govstack:spec:bb:dms",
           "note": "Specification metadata table and metadata.yml."
         },
-        "canonical_url": "https://specs.govstack.global/document-management/",
+        "canonical_url": "https://specs.govstack.global/document-management",
         "preview_url": "https://beta.specs.govstack.global/bb/document-management/",
         "repository": "https://github.com/GovStackWorkingGroup/bb-file-management",
         "ref": "v0.6",
@@ -16063,7 +16065,7 @@
         "retrieval_method": "HTTP GET of the public beta preview page and its metadata link; GitHub files read at the pinned commit.",
         "review_status": "unreviewed",
         "limitations": [
-          "Observed in the GovStack beta preview only; the canonical published page named by canonical_url was not compared, so its version remains unknown.",
+          "Observed in the GovStack beta preview only; the content of the published page named by canonical_url was not compared with it.",
           "The content snapshot and its full digest are upstream values from the page's visible snapshot text and title attribute; OCC has not recomputed the content snapshot from source files.",
           "This is a dated source record, not a conformance, security, clinical, endorsement or maturity assessment.",
           "The preview index summary, the preview page's metadata box and the page's introduction disagree about extensions and conformance modules; see discrepancies."
@@ -16071,7 +16073,8 @@
         "discrepancies": [
           "The beta index shows 'v0.6 @ 3785bbd' (7 characters); the preview page footer shows '3785bbd1' (8 characters). Both point to full commit 3785bbd16cd5dbb4099058fdf29ea0db27bf8c52. OCC records the page-footer value as displayed_revision and the full commit as immutable_commit.",
           "The beta index summary calls Document Management a 'Test draft, not yet migrated to a core and extensions'. The preview page metadata box says 'Extensions: None declared', while the page introduction and metadata.yml at 3785bbd declare three conformance modules: File Management (CORE), Working Document Collaboration (EXTENSION) and Records Management (EXTENSION). OCC records these statements without choosing between them.",
-          "The beta index uses the specification name 'Document Management' and the repository path bb-file-management; the preview URL path is /bb/document-management/. Both are recorded as observed."
+          "The beta index uses the specification name 'Document Management' and the repository path bb-file-management; the preview URL path is /bb/document-management/. Both are recorded as observed.",
+          "On 2026-12-30 the published page showed Document Management 1.0-rc, a release candidate for public review. OCC reviewed the 0.6-draft preview, not 1.0-rc, and its mappings still describe 0.6-draft."
         ]
       }
     ]

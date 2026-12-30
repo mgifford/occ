@@ -16,7 +16,7 @@
       "edition_state": "present",
       "revision": "180a420b565cb785eb07bff69355031f704dc878",
       "displayed_revision": "180a420b",
-      "source_url": "https://specs.govstack.global/bb-wallet/",
+      "source_url": "https://specs.govstack.global/wallet",
       "preview_url": "https://beta.specs.govstack.global/bb/wallet/",
       "repository": "https://github.com/GovStackWorkingGroup/bb-wallet",
       "ref": "feat/v2.0",
@@ -39,13 +39,14 @@
         "evidence_url": "https://github.com/GovStackWorkingGroup/bb-wallet/blob/180a420b565cb785eb07bff69355031f704dc878/LICENSE"
       },
       "limitations": [
-        "Observed in the GovStack beta preview only; the canonical published page named by canonical_url was not compared, so its version remains unknown.",
+        "Observed in the GovStack beta preview only; the content of the published page named by canonical_url was not compared with it.",
         "The content snapshot and its full digest are upstream values from the page's visible snapshot text and title attribute; OCC has not recomputed the content snapshot from source files.",
         "This is a dated source record, not a conformance, security, clinical, endorsement or maturity assessment.",
         "The preview is the 2.0-draft branch, not a released Wallet version. Other Wallet versions listed in metadata.yml were not reviewed."
       ],
       "discrepancies": [
-        "The beta index shows 'feat/v2.0 @ 180a420' (7 characters); the preview page footer shows '180a420b' (8 characters). Both point to full commit 180a420b565cb785eb07bff69355031f704dc878. OCC records the page-footer value as displayed_revision and the full commit as immutable_commit."
+        "The beta index shows 'feat/v2.0 @ 180a420' (7 characters); the preview page footer shows '180a420b' (8 characters). Both point to full commit 180a420b565cb785eb07bff69355031f704dc878. OCC records the page-footer value as displayed_revision and the full commit as immutable_commit.",
+        "On 2026-12-30 the published page showed Wallet 1.2.0 at https://specs.govstack.global/wallet; the address recorded earlier, https://specs.govstack.global/bb-wallet/, returned 404. OCC reviewed the 2.0-draft preview, not 1.2.0."
       ]
     }
   ],
@@ -91,7 +92,7 @@
         "edition_state": "present",
         "revision": "180a420b565cb785eb07bff69355031f704dc878",
         "displayed_revision": "180a420b",
-        "source_url": "https://specs.govstack.global/bb-wallet/",
+        "source_url": "https://specs.govstack.global/wallet",
         "preview_url": "https://beta.specs.govstack.global/bb/wallet/",
         "repository": "https://github.com/GovStackWorkingGroup/bb-wallet",
         "ref": "feat/v2.0",
@@ -114,13 +115,14 @@
           "evidence_url": "https://github.com/GovStackWorkingGroup/bb-wallet/blob/180a420b565cb785eb07bff69355031f704dc878/LICENSE"
         },
         "limitations": [
-          "Observed in the GovStack beta preview only; the canonical published page named by canonical_url was not compared, so its version remains unknown.",
+          "Observed in the GovStack beta preview only; the content of the published page named by canonical_url was not compared with it.",
           "The content snapshot and its full digest are upstream values from the page's visible snapshot text and title attribute; OCC has not recomputed the content snapshot from source files.",
           "This is a dated source record, not a conformance, security, clinical, endorsement or maturity assessment.",
           "The preview is the 2.0-draft branch, not a released Wallet version. Other Wallet versions listed in metadata.yml were not reviewed."
         ],
         "discrepancies": [
-          "The beta index shows 'feat/v2.0 @ 180a420' (7 characters); the preview page footer shows '180a420b' (8 characters). Both point to full commit 180a420b565cb785eb07bff69355031f704dc878. OCC records the page-footer value as displayed_revision and the full commit as immutable_commit."
+          "The beta index shows 'feat/v2.0 @ 180a420' (7 characters); the preview page footer shows '180a420b' (8 characters). Both point to full commit 180a420b565cb785eb07bff69355031f704dc878. OCC records the page-footer value as displayed_revision and the full commit as immutable_commit.",
+          "On 2026-12-30 the published page showed Wallet 1.2.0 at https://specs.govstack.global/wallet; the address recorded earlier, https://specs.govstack.global/bb-wallet/, returned 404. OCC reviewed the 2.0-draft preview, not 1.2.0."
         ]
       },
       "affected_journeys": [

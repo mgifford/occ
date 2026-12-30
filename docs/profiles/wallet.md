@@ -1,10 +1,11 @@
 # Wallet healthcare profile
 
-Upstream: [`govstack-wallet`](https://specs.govstack.global/bb-wallet/) at the GovStack beta preview
+Upstream: [`govstack-wallet`](https://specs.govstack.global/wallet) at the GovStack beta preview
 `2.0-draft`, source revision `180a420b` (`feat/v2.0`). This is a **draft preview**, not a released
 specification. See the [source register](../../data/govstack-sources.json) record
 `govstack-wallet-beta-preview-180a420b` for the full commit, content snapshot, maturity unknown and
-limitations. The OCC requirement is
+limitations. On 2026-12-30 the published page linked above showed Wallet 1.2.0, which OCC has not
+reviewed. The OCC requirement is
 [`OCC-GOVSTACK-WALLET-R001`](../../data/requirements.json).
 
 ## Healthcare need

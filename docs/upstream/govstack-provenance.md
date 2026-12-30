@@ -104,8 +104,20 @@ Recorded disagreements are not resolved silently:
 - The Document Management preview URL is `/bb/document-management/` while its repository is
   `bb-file-management` and its canonical URL is `/document-management/`.
 
+### 2026-12-30 published page check
+
+Only the addresses and displayed versions were checked. The content was not compared or reviewed.
+
+| Specification | Published page | Version shown | Version OCC reviewed |
+| --- | --- | --- | --- |
+| Specification Framework | None found; the recorded address returns 404 | — | 1.0-draft.1 preview |
+| Wallet | <https://specs.govstack.global/wallet>; `/bb-wallet/` returns 404 | 1.2.0 | 2.0-draft preview |
+| Document Management | <https://specs.govstack.global/document-management> | 1.0-rc | 0.6-draft preview |
+
+The reviewed baseline and its mappings are unchanged.
+
 The following remain unknown and are residual work in gap G13: the version served by each published
-(non-preview) page, the other 13 GovStack building blocks' revisions, the framework's licence, and
+(non-preview) page other than Wallet and Document Management, the other 13 GovStack building blocks' revisions, the framework's licence, and
 most release dates and maturity statements. The register is a static baseline: builds and tests do
 not fetch or rewrite it, and a later change monitor must write candidates separately and preserve
 this reviewed record when retrieval fails.
