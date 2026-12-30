@@ -266,15 +266,15 @@
       "definition": "Operate old and new implementations on the same inputs for a bounded period and compare outputs before transferring clinical responsibility.",
       "references": [
         {
-          "title": "ParallelRun (Martin Fowler)",
-          "url": "https://martinfowler.com/bliki/ParallelRun.html"
+          "title": "Dark Launching (Martin Fowler)",
+          "url": "https://martinfowler.com/bliki/DarkLaunching.html"
         },
         {
           "title": "Patterns of Legacy Displacement (Martin Fowler)",
           "url": "https://martinfowler.com/articles/patterns-legacy-displacement/"
         }
       ],
-      "source_checked_at": "2026-12-15",
+      "source_checked_at": "2026-12-30",
       "starting_conditions": [
         "Both implementations can receive the same representative inputs",
         "Differences can be measured and reviewed",
@@ -451,15 +451,15 @@
       "definition": "Evolve schemas and APIs through backward-compatible expansion, migration of consumers, and only then removal of the old form.",
       "references": [
         {
-          "title": "ExpandAndContract (Martin Fowler)",
-          "url": "https://martinfowler.com/bliki/ExpandAndContract.html"
+          "title": "Parallel Change, also known as expand and contract (Martin Fowler)",
+          "url": "https://martinfowler.com/bliki/ParallelChange.html"
         },
         {
           "title": "Open Data Contract Standard (ODCS)",
           "url": "https://bitol-io.github.io/open-data-contract-standard/"
         }
       ],
-      "source_checked_at": "2026-12-15",
+      "source_checked_at": "2026-12-30",
       "starting_conditions": [
         "Consumers and producers can be changed in a controlled order",
         "Schema versions can be introduced alongside old versions",

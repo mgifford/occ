@@ -1,18 +1,732 @@
 {
   "baseline_id": "occ-preservation-2026-12-30-names-and-diagram-links",
   "baseline_observation_sha256": "49586ef9545dc4d6f9b670b0c4dd572792ca04233c71c9e29930b0e733c25157",
-  "changes": [],
+  "changes": [
+    {
+      "after": null,
+      "after_sha256": "161d1814c3881548f42aab4a75ba4e9135e7e6ef97dd74a1be6f54c8cfae2263",
+      "after_words": 26,
+      "before": null,
+      "before_sha256": "33cdf3baa7e0601e13db0bb87716f61dca7eb872cb8871cd7ca8c6598b468da7",
+      "before_words": 19,
+      "category": "structured-field",
+      "change": "modified",
+      "key": "transitions:expand_and_contract:fields.references",
+      "record": "transitions:expand_and_contract",
+      "requires_review": true
+    },
+    {
+      "after": null,
+      "after_sha256": "0a77508bca618e8a94547818abb58ca8893f0669f865a7a9dfc567fb51cc7486",
+      "after_words": 21,
+      "before": null,
+      "before_sha256": "84256d6d034457d7f4ff9c8cfbccc7ca6fe0bc2aefd5b8f0621adf48ddfdf798",
+      "before_words": 20,
+      "category": "structured-field",
+      "change": "modified",
+      "key": "transitions:parallel_run:fields.references",
+      "record": "transitions:parallel_run",
+      "requires_review": true
+    },
+    {
+      "after": "Parallel Change, also known as expand and contract (Martin Fowler) https://martinfowler.com/bliki/ParallelChange.html Open Data Contract Standard (ODCS) https://bitol-io.github.io/",
+      "after_sha256": "161d1814c3881548f42aab4a75ba4e9135e7e6ef97dd74a1be6f54c8cfae2263",
+      "after_words": 26,
+      "before": "ExpandAndContract (Martin Fowler) https://martinfowler.com/bliki/ExpandAndContract.html Open Data Contract Standard (ODCS) https://bitol-io.github.io/open-data-contract-standard/",
+      "before_sha256": "33cdf3baa7e0601e13db0bb87716f61dca7eb872cb8871cd7ca8c6598b468da7",
+      "before_words": 19,
+      "category": "qualification",
+      "change": "modified",
+      "key": "transitions:expand_and_contract:fields.references",
+      "record": "transitions:expand_and_contract",
+      "requires_review": true
+    },
+    {
+      "after": "Dark Launching (Martin Fowler) https://martinfowler.com/bliki/DarkLaunching.html Patterns of Legacy Displacement (Martin Fowler) https://martinfowler.com/articles/patterns-legacy-d",
+      "after_sha256": "0a77508bca618e8a94547818abb58ca8893f0669f865a7a9dfc567fb51cc7486",
+      "after_words": 21,
+      "before": "ParallelRun (Martin Fowler) https://martinfowler.com/bliki/ParallelRun.html Patterns of Legacy Displacement (Martin Fowler) https://martinfowler.com/articles/patterns-legacy-displa",
+      "before_sha256": "84256d6d034457d7f4ff9c8cfbccc7ca6fe0bc2aefd5b8f0621adf48ddfdf798",
+      "before_words": 20,
+      "category": "qualification",
+      "change": "modified",
+      "key": "transitions:parallel_run:fields.references",
+      "record": "transitions:parallel_run",
+      "requires_review": true
+    },
+    {
+      "category": "source-reference",
+      "change": "removed",
+      "key": "transitions:expand_and_contract:ExpandAndContract (Martin Fowler) https://martinfowler.com/bliki/ExpandAndContract.html Open Data Contract Standard (ODCS) https://bitol-io.github.io/open-data-contract-standard/",
+      "record": "transitions:expand_and_contract",
+      "requires_review": true
+    },
+    {
+      "category": "source-reference",
+      "change": "removed",
+      "key": "transitions:expand_and_contract:https://martinfowler.com/bliki/ExpandAndContract.html",
+      "record": "transitions:expand_and_contract",
+      "requires_review": true
+    },
+    {
+      "category": "source-reference",
+      "change": "added",
+      "key": "transitions:expand_and_contract:Parallel Change, also known as expand and contract (Martin Fowler) https://martinfowler.com/bliki/ParallelChange.html Open Data Contract Standard (ODCS) https://bitol-io.github.io/open-data-contract-standard/",
+      "record": "transitions:expand_and_contract",
+      "requires_review": false
+    },
+    {
+      "category": "source-reference",
+      "change": "added",
+      "key": "transitions:expand_and_contract:https://martinfowler.com/bliki/ParallelChange.html",
+      "record": "transitions:expand_and_contract",
+      "requires_review": false
+    },
+    {
+      "category": "source-reference",
+      "change": "removed",
+      "key": "transitions:parallel_run:ParallelRun (Martin Fowler) https://martinfowler.com/bliki/ParallelRun.html Patterns of Legacy Displacement (Martin Fowler) https://martinfowler.com/articles/patterns-legacy-displacement/",
+      "record": "transitions:parallel_run",
+      "requires_review": true
+    },
+    {
+      "category": "source-reference",
+      "change": "removed",
+      "key": "transitions:parallel_run:https://martinfowler.com/bliki/ParallelRun.html",
+      "record": "transitions:parallel_run",
+      "requires_review": true
+    },
+    {
+      "category": "source-reference",
+      "change": "added",
+      "key": "transitions:parallel_run:Dark Launching (Martin Fowler) https://martinfowler.com/bliki/DarkLaunching.html Patterns of Legacy Displacement (Martin Fowler) https://martinfowler.com/articles/patterns-legacy-displacement/",
+      "record": "transitions:parallel_run",
+      "requires_review": false
+    },
+    {
+      "category": "source-reference",
+      "change": "added",
+      "key": "transitions:parallel_run:https://martinfowler.com/bliki/DarkLaunching.html",
+      "record": "transitions:parallel_run",
+      "requires_review": false
+    },
+    {
+      "after": "Dark Launching (Martin Fowler) · Patterns of Legacy Displacement (Martin Fowler)",
+      "after_sha256": "2a88a66dc65356dd65e52091bb3132dba700af1fa93db6f2774d45e65008b9f0",
+      "after_words": 10,
+      "before": "ParallelRun (Martin Fowler) · Patterns of Legacy Displacement (Martin Fowler)",
+      "before_sha256": "83cc1bcec8ba73ab9e5a4cb2476b1b270a7c10f8d8aa2f19a1edfaab93ceb87c",
+      "before_words": 9,
+      "category": "prose",
+      "change": "modified",
+      "key": "adoption.html#pattern-library::p#153",
+      "kind": "p",
+      "requires_review": true,
+      "section": "adoption.html#pattern-library"
+    },
+    {
+      "after": "References checked 2026-12-30. OCC has not validated this pattern in a healthcare deployment; candidate software is not endorsed.",
+      "after_sha256": "3e14df4bb7956990426ca342c84d015406c2760a3f9684e33c9f18e1b0a45a52",
+      "after_words": 18,
+      "before": "References checked 2026-12-15. OCC has not validated this pattern in a healthcare deployment; candidate software is not endorsed.",
+      "before_sha256": "d25d1430044e1974e4b85d4e23d528764b6dd9b53efa8ded5e51ff4f97577bb7",
+      "before_words": 18,
+      "category": "prose",
+      "change": "modified",
+      "key": "adoption.html#pattern-library::p#154",
+      "kind": "p",
+      "requires_review": true,
+      "section": "adoption.html#pattern-library"
+    },
+    {
+      "after": "Parallel Change, also known as expand and contract (Martin Fowler) · Open Data Contract Standard (ODCS)",
+      "after_sha256": "6c02ce5d0fd4ee604ef7b44cf572d67e30a3e6decaf530bc6f6ff61677d68e1d",
+      "after_words": 15,
+      "before": "ExpandAndContract (Martin Fowler) · Open Data Contract Standard (ODCS)",
+      "before_sha256": "fa8e96fb7d54fa7876135636bf092d35d780d316b65e34ed867d4e43f298ead9",
+      "before_words": 8,
+      "category": "prose",
+      "change": "modified",
+      "key": "adoption.html#pattern-library::p#248",
+      "kind": "p",
+      "requires_review": true,
+      "section": "adoption.html#pattern-library"
+    },
+    {
+      "after": "References checked 2026-12-30. OCC has not validated this pattern in a healthcare deployment; candidate software is not endorsed.",
+      "after_sha256": "3e14df4bb7956990426ca342c84d015406c2760a3f9684e33c9f18e1b0a45a52",
+      "after_words": 18,
+      "before": "References checked 2026-12-15. OCC has not validated this pattern in a healthcare deployment; candidate software is not endorsed.",
+      "before_sha256": "d25d1430044e1974e4b85d4e23d528764b6dd9b53efa8ded5e51ff4f97577bb7",
+      "before_words": 18,
+      "category": "prose",
+      "change": "modified",
+      "key": "adoption.html#pattern-library::p#249",
+      "kind": "p",
+      "requires_review": true,
+      "section": "adoption.html#pattern-library"
+    },
+    {
+      "after": "Three GovStack beta previews were rechecked on 2026-12-22. The table records what the preview page itself displayed, its repository ref and snapshot, and which OCC block, if any, t",
+      "after_sha256": "149b198ba1fbfaa61aaf1bd6c5ce60e671f14615811d262c5a6668802ea67514",
+      "after_words": 77,
+      "before": "Three GovStack beta previews were rechecked on 2026-12-22. The table records what the preview page itself displayed, its repository ref and snapshot, and which OCC block, if any, t",
+      "before_sha256": "d3b2c76e41f9f7faf9397ec1dc22a4b35e2839299ee62383c9ed85e3becb4a2d",
+      "before_words": 66,
+      "category": "prose",
+      "change": "modified",
+      "key": "building-blocks.html#govstack-beta-preview-provenance::p#2",
+      "kind": "p",
+      "requires_review": true,
+      "section": "building-blocks.html#govstack-beta-preview-provenance"
+    },
+    {
+      "after": "GovStack Specification Framework: On 2026-12-30 the address previously recorded for the published page, https://specs.govstack.global/specification-framework, returned 404. OCC fou",
+      "category": "prose",
+      "change": "added",
+      "key": "building-blocks.html#govstack-beta-preview-provenance::li::fd3e63003497",
+      "kind": "li",
+      "requires_review": false,
+      "section": "building-blocks.html#govstack-beta-preview-provenance",
+      "sha256": "fd3e630034975f2b560f067e4d52151c7dcf9cf5a0106c67f8a82463cc1f1e10",
+      "words": 47
+    },
+    {
+      "after": "Wallet: On 2026-12-30 the published page showed Wallet 1.2.0 at https://specs.govstack.global/wallet; the address recorded earlier, https://specs.govstack.global/bb-wallet/, return",
+      "category": "prose",
+      "change": "added",
+      "key": "building-blocks.html#govstack-beta-preview-provenance::li::e3bb9b201670",
+      "kind": "li",
+      "requires_review": false,
+      "section": "building-blocks.html#govstack-beta-preview-provenance",
+      "sha256": "e3bb9b201670aaf553ed51b37fa9082dcbdaa4a5ea803ecee31551adee3023ee",
+      "words": 38
+    },
+    {
+      "after": "Document Management: On 2026-12-30 the published page showed Document Management 1.0-rc, a release candidate for public review. OCC reviewed the 0.6-draft preview, not 1.0-rc, and ",
+      "category": "prose",
+      "change": "added",
+      "key": "building-blocks.html#govstack-beta-preview-provenance::li::bc01b471266a",
+      "kind": "li",
+      "requires_review": false,
+      "section": "building-blocks.html#govstack-beta-preview-provenance",
+      "sha256": "bc01b471266a593251b27cd5fa245aa994d10ecbc9c6389fe299ad2c32c0368a",
+      "words": 34
+    },
+    {
+      "before": "GovStack Specification Framework (published page ) | 1.0-draft.1 | development | c125e243 | 78089ee02661 | — | Draft preview · unreviewed 2026-12-22",
+      "category": "table-row",
+      "change": "removed",
+      "key": "building-blocks.html#govstack-beta-preview-provenance::table-1::5b22e20de25e",
+      "requires_review": true,
+      "table": "building-blocks.html#govstack-beta-preview-provenance::table-1"
+    },
+    {
+      "after": "GovStack Specification Framework (no published page found) | 1.0-draft.1 | development | c125e243 | 78089ee02661 | — | Draft preview · unreviewed 2026-12-22",
+      "category": "table-row",
+      "change": "added",
+      "key": "building-blocks.html#govstack-beta-preview-provenance::table-1::9c9d9b3ba450",
+      "requires_review": false,
+      "table": "building-blocks.html#govstack-beta-preview-provenance::table-1"
+    },
+    {
+      "after_sha256": "5b667cec88863612e36a53b0c300aecf942585164426e61d6471abf08f16dbd9",
+      "before_sha256": "3aed1cc5b5b447090efa24aad598ca1a89fcb1f0e3634b5a591c569811c7f367",
+      "category": "linked-resource",
+      "change": "modified",
+      "key": "api/search-index.json",
+      "requires_review": true
+    },
+    {
+      "after_sha256": "a8f2840f0f878870c7e5d1fcacdee0f6febd4f570a6cf2246f9dc7abf7177668",
+      "before_sha256": "b023887547915d48672d3e29ac4b0d36aacb9b140a6a7774bfe5f01b927ca82e",
+      "category": "linked-resource",
+      "change": "modified",
+      "key": "api/summary.json",
+      "requires_review": true
+    },
+    {
+      "after_sha256": "69cd9e03202c67a946059bdaea371e2fd375a300ab673fd0096070430898b667",
+      "before_sha256": "795efb6724f0a33f74e3d2d11886881edafd50fcc1e90bc889835fa220742c9b",
+      "category": "linked-resource",
+      "change": "modified",
+      "key": "data/catalogue.json",
+      "requires_review": true
+    },
+    {
+      "after_sha256": "e5ace22adb38b21d41f1f4a8ac37b5cf7c752a65d158eff801f429f16b43fe71",
+      "before_sha256": "babca39819c7423b8ab91c37c162e73e674540c371dbeeef39826cb98eef91df",
+      "category": "linked-resource",
+      "change": "modified",
+      "key": "data/govstack-sources.json",
+      "requires_review": true
+    },
+    {
+      "after_sha256": "85a986abc33c359ab6a47734c2da4db00fb5a90e912c4c31482feca0f94701f6",
+      "before_sha256": "fac0f536c64bfaebcd08f6045ad55f56e66a8e4f2ef7f6aeff15bda1bd8a52e9",
+      "category": "linked-resource",
+      "change": "modified",
+      "key": "data/transitions.json",
+      "requires_review": true
+    },
+    {
+      "after_sha256": "20f5eb6fba796bf6d10cd65b9b5dd9f0de88701e2730b3b1b15595c1ceb11f63",
+      "before_sha256": "bb994443dba1e7becf9454e00727b86ffa5b1d09f7d1a15c2e890198f5ec8286",
+      "category": "linked-resource",
+      "change": "modified",
+      "key": "docs/profiles/wallet.md",
+      "requires_review": true
+    },
+    {
+      "after_sha256": "152d4e1787d0a816d634f2d47433689762e14e91fca2c60621e746a0ec939b4d",
+      "before_sha256": "81fb0ae856cb46ecdbbedafdb53aa28b2160459214a4cbd60c80f373c56c3e3e",
+      "category": "linked-resource",
+      "change": "modified",
+      "key": "docs/upstream/govstack-provenance.md",
+      "requires_review": true
+    },
+    {
+      "after_sha256": "03721d6bb75ca2b7cccc308cab6b524df38c28cd72602606334a1ee702af4078",
+      "before_sha256": "752c1cab4ef4097a553bcc1c122544f7e0cdb9d5bdff74533c3cefe52d1ba90c",
+      "category": "linked-resource",
+      "change": "modified",
+      "key": "pagefind/pagefind-entry.json",
+      "requires_review": true
+    },
+    {
+      "after_sha256": "879233a00c4a938c9359a589827663bd2ed83d928e961f7ddd681549ef678f3a",
+      "before_sha256": "a174b7b16f89d4f693ddf4809a3cc7ce2bd5d02730f7d44e2e78c1ef2ed98944",
+      "category": "public-json-hash",
+      "change": "modified",
+      "key": "api/knowledge.json",
+      "requires_review": true
+    },
+    {
+      "after_sha256": "ba7a782668155f23dee4042f483a1112db96efa3c5a3b0432b38ac5558f37516",
+      "before_sha256": "27ecb702e86f9ac407f132ab583fdb14eaa6b997ebb3d75173443641751e5756",
+      "category": "public-json-hash",
+      "change": "modified",
+      "key": "api/related.json",
+      "requires_review": true
+    },
+    {
+      "after_sha256": "5b667cec88863612e36a53b0c300aecf942585164426e61d6471abf08f16dbd9",
+      "before_sha256": "3aed1cc5b5b447090efa24aad598ca1a89fcb1f0e3634b5a591c569811c7f367",
+      "category": "public-json-hash",
+      "change": "modified",
+      "key": "api/search-index.json",
+      "requires_review": true
+    },
+    {
+      "after_sha256": "a8f2840f0f878870c7e5d1fcacdee0f6febd4f570a6cf2246f9dc7abf7177668",
+      "before_sha256": "b023887547915d48672d3e29ac4b0d36aacb9b140a6a7774bfe5f01b927ca82e",
+      "category": "public-json-hash",
+      "change": "modified",
+      "key": "api/summary.json",
+      "requires_review": true
+    },
+    {
+      "after_sha256": "73dd227ba5f73ef485da96ae73e46b8fec8354dcc6e9f5954bd39ab3bfd45261",
+      "before_sha256": "112504e22dfcdf5a1c2b3dc937ed3658d8780e0ad739ac571401aa0c8d649781",
+      "category": "public-json-hash",
+      "change": "modified",
+      "key": "api/transitions.json",
+      "requires_review": true
+    },
+    {
+      "after_sha256": "69cd9e03202c67a946059bdaea371e2fd375a300ab673fd0096070430898b667",
+      "before_sha256": "795efb6724f0a33f74e3d2d11886881edafd50fcc1e90bc889835fa220742c9b",
+      "category": "public-json-hash",
+      "change": "modified",
+      "key": "data/catalogue.json",
+      "requires_review": true
+    },
+    {
+      "after_sha256": "e5ace22adb38b21d41f1f4a8ac37b5cf7c752a65d158eff801f429f16b43fe71",
+      "before_sha256": "babca39819c7423b8ab91c37c162e73e674540c371dbeeef39826cb98eef91df",
+      "category": "public-json-hash",
+      "change": "modified",
+      "key": "data/govstack-sources.json",
+      "requires_review": true
+    },
+    {
+      "after_sha256": "85a986abc33c359ab6a47734c2da4db00fb5a90e912c4c31482feca0f94701f6",
+      "before_sha256": "fac0f536c64bfaebcd08f6045ad55f56e66a8e4f2ef7f6aeff15bda1bd8a52e9",
+      "category": "public-json-hash",
+      "change": "modified",
+      "key": "data/transitions.json",
+      "requires_review": true
+    },
+    {
+      "before": "https://martinfowler.com/bliki/ExpandAndContract.html",
+      "category": "page-link",
+      "change": "removed",
+      "key": "adoption.html::pattern-library::1: ExpandAndContract (Martin Fowler) -> https://martinfowler.com/bliki/ExpandAndContract.html",
+      "requires_review": true
+    },
+    {
+      "before": "https://martinfowler.com/bliki/ParallelRun.html",
+      "category": "page-link",
+      "change": "removed",
+      "key": "adoption.html::pattern-library::1: ParallelRun (Martin Fowler) -> https://martinfowler.com/bliki/ParallelRun.html",
+      "requires_review": true
+    },
+    {
+      "after": "https://martinfowler.com/bliki/DarkLaunching.html",
+      "category": "page-link",
+      "change": "added",
+      "key": "adoption.html::pattern-library::1: Dark Launching (Martin Fowler) -> https://martinfowler.com/bliki/DarkLaunching.html",
+      "requires_review": false
+    },
+    {
+      "after": "https://martinfowler.com/bliki/ParallelChange.html",
+      "category": "page-link",
+      "change": "added",
+      "key": "adoption.html::pattern-library::1: Parallel Change, also known as expand and contract (Martin Fowler) -> https://martinfowler.com/bliki/ParallelChange.html",
+      "requires_review": false
+    }
+  ],
   "generated_by": "tools/content_preservation.py",
   "kind": "content-preservation-comparison",
-  "observation_sha256": "49586ef9545dc4d6f9b670b0c4dd572792ca04233c71c9e29930b0e733c25157",
-  "requires_review": [],
+  "observation_sha256": "886167f1681c9f658e31ad85fac3b482aebb06f94a18efa3cf7821a6a10c6db2",
+  "requires_review": [
+    {
+      "after": null,
+      "after_sha256": "161d1814c3881548f42aab4a75ba4e9135e7e6ef97dd74a1be6f54c8cfae2263",
+      "after_words": 26,
+      "before": null,
+      "before_sha256": "33cdf3baa7e0601e13db0bb87716f61dca7eb872cb8871cd7ca8c6598b468da7",
+      "before_words": 19,
+      "category": "structured-field",
+      "change": "modified",
+      "key": "transitions:expand_and_contract:fields.references",
+      "record": "transitions:expand_and_contract",
+      "requires_review": true
+    },
+    {
+      "after": null,
+      "after_sha256": "0a77508bca618e8a94547818abb58ca8893f0669f865a7a9dfc567fb51cc7486",
+      "after_words": 21,
+      "before": null,
+      "before_sha256": "84256d6d034457d7f4ff9c8cfbccc7ca6fe0bc2aefd5b8f0621adf48ddfdf798",
+      "before_words": 20,
+      "category": "structured-field",
+      "change": "modified",
+      "key": "transitions:parallel_run:fields.references",
+      "record": "transitions:parallel_run",
+      "requires_review": true
+    },
+    {
+      "after": "Parallel Change, also known as expand and contract (Martin Fowler) https://martinfowler.com/bliki/ParallelChange.html Open Data Contract Standard (ODCS) https://bitol-io.github.io/",
+      "after_sha256": "161d1814c3881548f42aab4a75ba4e9135e7e6ef97dd74a1be6f54c8cfae2263",
+      "after_words": 26,
+      "before": "ExpandAndContract (Martin Fowler) https://martinfowler.com/bliki/ExpandAndContract.html Open Data Contract Standard (ODCS) https://bitol-io.github.io/open-data-contract-standard/",
+      "before_sha256": "33cdf3baa7e0601e13db0bb87716f61dca7eb872cb8871cd7ca8c6598b468da7",
+      "before_words": 19,
+      "category": "qualification",
+      "change": "modified",
+      "key": "transitions:expand_and_contract:fields.references",
+      "record": "transitions:expand_and_contract",
+      "requires_review": true
+    },
+    {
+      "after": "Dark Launching (Martin Fowler) https://martinfowler.com/bliki/DarkLaunching.html Patterns of Legacy Displacement (Martin Fowler) https://martinfowler.com/articles/patterns-legacy-d",
+      "after_sha256": "0a77508bca618e8a94547818abb58ca8893f0669f865a7a9dfc567fb51cc7486",
+      "after_words": 21,
+      "before": "ParallelRun (Martin Fowler) https://martinfowler.com/bliki/ParallelRun.html Patterns of Legacy Displacement (Martin Fowler) https://martinfowler.com/articles/patterns-legacy-displa",
+      "before_sha256": "84256d6d034457d7f4ff9c8cfbccc7ca6fe0bc2aefd5b8f0621adf48ddfdf798",
+      "before_words": 20,
+      "category": "qualification",
+      "change": "modified",
+      "key": "transitions:parallel_run:fields.references",
+      "record": "transitions:parallel_run",
+      "requires_review": true
+    },
+    {
+      "category": "source-reference",
+      "change": "removed",
+      "key": "transitions:expand_and_contract:ExpandAndContract (Martin Fowler) https://martinfowler.com/bliki/ExpandAndContract.html Open Data Contract Standard (ODCS) https://bitol-io.github.io/open-data-contract-standard/",
+      "record": "transitions:expand_and_contract",
+      "requires_review": true
+    },
+    {
+      "category": "source-reference",
+      "change": "removed",
+      "key": "transitions:expand_and_contract:https://martinfowler.com/bliki/ExpandAndContract.html",
+      "record": "transitions:expand_and_contract",
+      "requires_review": true
+    },
+    {
+      "category": "source-reference",
+      "change": "removed",
+      "key": "transitions:parallel_run:ParallelRun (Martin Fowler) https://martinfowler.com/bliki/ParallelRun.html Patterns of Legacy Displacement (Martin Fowler) https://martinfowler.com/articles/patterns-legacy-displacement/",
+      "record": "transitions:parallel_run",
+      "requires_review": true
+    },
+    {
+      "category": "source-reference",
+      "change": "removed",
+      "key": "transitions:parallel_run:https://martinfowler.com/bliki/ParallelRun.html",
+      "record": "transitions:parallel_run",
+      "requires_review": true
+    },
+    {
+      "after": "Dark Launching (Martin Fowler) · Patterns of Legacy Displacement (Martin Fowler)",
+      "after_sha256": "2a88a66dc65356dd65e52091bb3132dba700af1fa93db6f2774d45e65008b9f0",
+      "after_words": 10,
+      "before": "ParallelRun (Martin Fowler) · Patterns of Legacy Displacement (Martin Fowler)",
+      "before_sha256": "83cc1bcec8ba73ab9e5a4cb2476b1b270a7c10f8d8aa2f19a1edfaab93ceb87c",
+      "before_words": 9,
+      "category": "prose",
+      "change": "modified",
+      "key": "adoption.html#pattern-library::p#153",
+      "kind": "p",
+      "requires_review": true,
+      "section": "adoption.html#pattern-library"
+    },
+    {
+      "after": "References checked 2026-12-30. OCC has not validated this pattern in a healthcare deployment; candidate software is not endorsed.",
+      "after_sha256": "3e14df4bb7956990426ca342c84d015406c2760a3f9684e33c9f18e1b0a45a52",
+      "after_words": 18,
+      "before": "References checked 2026-12-15. OCC has not validated this pattern in a healthcare deployment; candidate software is not endorsed.",
+      "before_sha256": "d25d1430044e1974e4b85d4e23d528764b6dd9b53efa8ded5e51ff4f97577bb7",
+      "before_words": 18,
+      "category": "prose",
+      "change": "modified",
+      "key": "adoption.html#pattern-library::p#154",
+      "kind": "p",
+      "requires_review": true,
+      "section": "adoption.html#pattern-library"
+    },
+    {
+      "after": "Parallel Change, also known as expand and contract (Martin Fowler) · Open Data Contract Standard (ODCS)",
+      "after_sha256": "6c02ce5d0fd4ee604ef7b44cf572d67e30a3e6decaf530bc6f6ff61677d68e1d",
+      "after_words": 15,
+      "before": "ExpandAndContract (Martin Fowler) · Open Data Contract Standard (ODCS)",
+      "before_sha256": "fa8e96fb7d54fa7876135636bf092d35d780d316b65e34ed867d4e43f298ead9",
+      "before_words": 8,
+      "category": "prose",
+      "change": "modified",
+      "key": "adoption.html#pattern-library::p#248",
+      "kind": "p",
+      "requires_review": true,
+      "section": "adoption.html#pattern-library"
+    },
+    {
+      "after": "References checked 2026-12-30. OCC has not validated this pattern in a healthcare deployment; candidate software is not endorsed.",
+      "after_sha256": "3e14df4bb7956990426ca342c84d015406c2760a3f9684e33c9f18e1b0a45a52",
+      "after_words": 18,
+      "before": "References checked 2026-12-15. OCC has not validated this pattern in a healthcare deployment; candidate software is not endorsed.",
+      "before_sha256": "d25d1430044e1974e4b85d4e23d528764b6dd9b53efa8ded5e51ff4f97577bb7",
+      "before_words": 18,
+      "category": "prose",
+      "change": "modified",
+      "key": "adoption.html#pattern-library::p#249",
+      "kind": "p",
+      "requires_review": true,
+      "section": "adoption.html#pattern-library"
+    },
+    {
+      "after": "Three GovStack beta previews were rechecked on 2026-12-22. The table records what the preview page itself displayed, its repository ref and snapshot, and which OCC block, if any, t",
+      "after_sha256": "149b198ba1fbfaa61aaf1bd6c5ce60e671f14615811d262c5a6668802ea67514",
+      "after_words": 77,
+      "before": "Three GovStack beta previews were rechecked on 2026-12-22. The table records what the preview page itself displayed, its repository ref and snapshot, and which OCC block, if any, t",
+      "before_sha256": "d3b2c76e41f9f7faf9397ec1dc22a4b35e2839299ee62383c9ed85e3becb4a2d",
+      "before_words": 66,
+      "category": "prose",
+      "change": "modified",
+      "key": "building-blocks.html#govstack-beta-preview-provenance::p#2",
+      "kind": "p",
+      "requires_review": true,
+      "section": "building-blocks.html#govstack-beta-preview-provenance"
+    },
+    {
+      "before": "GovStack Specification Framework (published page ) | 1.0-draft.1 | development | c125e243 | 78089ee02661 | — | Draft preview · unreviewed 2026-12-22",
+      "category": "table-row",
+      "change": "removed",
+      "key": "building-blocks.html#govstack-beta-preview-provenance::table-1::5b22e20de25e",
+      "requires_review": true,
+      "table": "building-blocks.html#govstack-beta-preview-provenance::table-1"
+    },
+    {
+      "after_sha256": "5b667cec88863612e36a53b0c300aecf942585164426e61d6471abf08f16dbd9",
+      "before_sha256": "3aed1cc5b5b447090efa24aad598ca1a89fcb1f0e3634b5a591c569811c7f367",
+      "category": "linked-resource",
+      "change": "modified",
+      "key": "api/search-index.json",
+      "requires_review": true
+    },
+    {
+      "after_sha256": "a8f2840f0f878870c7e5d1fcacdee0f6febd4f570a6cf2246f9dc7abf7177668",
+      "before_sha256": "b023887547915d48672d3e29ac4b0d36aacb9b140a6a7774bfe5f01b927ca82e",
+      "category": "linked-resource",
+      "change": "modified",
+      "key": "api/summary.json",
+      "requires_review": true
+    },
+    {
+      "after_sha256": "69cd9e03202c67a946059bdaea371e2fd375a300ab673fd0096070430898b667",
+      "before_sha256": "795efb6724f0a33f74e3d2d11886881edafd50fcc1e90bc889835fa220742c9b",
+      "category": "linked-resource",
+      "change": "modified",
+      "key": "data/catalogue.json",
+      "requires_review": true
+    },
+    {
+      "after_sha256": "e5ace22adb38b21d41f1f4a8ac37b5cf7c752a65d158eff801f429f16b43fe71",
+      "before_sha256": "babca39819c7423b8ab91c37c162e73e674540c371dbeeef39826cb98eef91df",
+      "category": "linked-resource",
+      "change": "modified",
+      "key": "data/govstack-sources.json",
+      "requires_review": true
+    },
+    {
+      "after_sha256": "85a986abc33c359ab6a47734c2da4db00fb5a90e912c4c31482feca0f94701f6",
+      "before_sha256": "fac0f536c64bfaebcd08f6045ad55f56e66a8e4f2ef7f6aeff15bda1bd8a52e9",
+      "category": "linked-resource",
+      "change": "modified",
+      "key": "data/transitions.json",
+      "requires_review": true
+    },
+    {
+      "after_sha256": "20f5eb6fba796bf6d10cd65b9b5dd9f0de88701e2730b3b1b15595c1ceb11f63",
+      "before_sha256": "bb994443dba1e7becf9454e00727b86ffa5b1d09f7d1a15c2e890198f5ec8286",
+      "category": "linked-resource",
+      "change": "modified",
+      "key": "docs/profiles/wallet.md",
+      "requires_review": true
+    },
+    {
+      "after_sha256": "152d4e1787d0a816d634f2d47433689762e14e91fca2c60621e746a0ec939b4d",
+      "before_sha256": "81fb0ae856cb46ecdbbedafdb53aa28b2160459214a4cbd60c80f373c56c3e3e",
+      "category": "linked-resource",
+      "change": "modified",
+      "key": "docs/upstream/govstack-provenance.md",
+      "requires_review": true
+    },
+    {
+      "after_sha256": "03721d6bb75ca2b7cccc308cab6b524df38c28cd72602606334a1ee702af4078",
+      "before_sha256": "752c1cab4ef4097a553bcc1c122544f7e0cdb9d5bdff74533c3cefe52d1ba90c",
+      "category": "linked-resource",
+      "change": "modified",
+      "key": "pagefind/pagefind-entry.json",
+      "requires_review": true
+    },
+    {
+      "after_sha256": "879233a00c4a938c9359a589827663bd2ed83d928e961f7ddd681549ef678f3a",
+      "before_sha256": "a174b7b16f89d4f693ddf4809a3cc7ce2bd5d02730f7d44e2e78c1ef2ed98944",
+      "category": "public-json-hash",
+      "change": "modified",
+      "key": "api/knowledge.json",
+      "requires_review": true
+    },
+    {
+      "after_sha256": "ba7a782668155f23dee4042f483a1112db96efa3c5a3b0432b38ac5558f37516",
+      "before_sha256": "27ecb702e86f9ac407f132ab583fdb14eaa6b997ebb3d75173443641751e5756",
+      "category": "public-json-hash",
+      "change": "modified",
+      "key": "api/related.json",
+      "requires_review": true
+    },
+    {
+      "after_sha256": "5b667cec88863612e36a53b0c300aecf942585164426e61d6471abf08f16dbd9",
+      "before_sha256": "3aed1cc5b5b447090efa24aad598ca1a89fcb1f0e3634b5a591c569811c7f367",
+      "category": "public-json-hash",
+      "change": "modified",
+      "key": "api/search-index.json",
+      "requires_review": true
+    },
+    {
+      "after_sha256": "a8f2840f0f878870c7e5d1fcacdee0f6febd4f570a6cf2246f9dc7abf7177668",
+      "before_sha256": "b023887547915d48672d3e29ac4b0d36aacb9b140a6a7774bfe5f01b927ca82e",
+      "category": "public-json-hash",
+      "change": "modified",
+      "key": "api/summary.json",
+      "requires_review": true
+    },
+    {
+      "after_sha256": "73dd227ba5f73ef485da96ae73e46b8fec8354dcc6e9f5954bd39ab3bfd45261",
+      "before_sha256": "112504e22dfcdf5a1c2b3dc937ed3658d8780e0ad739ac571401aa0c8d649781",
+      "category": "public-json-hash",
+      "change": "modified",
+      "key": "api/transitions.json",
+      "requires_review": true
+    },
+    {
+      "after_sha256": "69cd9e03202c67a946059bdaea371e2fd375a300ab673fd0096070430898b667",
+      "before_sha256": "795efb6724f0a33f74e3d2d11886881edafd50fcc1e90bc889835fa220742c9b",
+      "category": "public-json-hash",
+      "change": "modified",
+      "key": "data/catalogue.json",
+      "requires_review": true
+    },
+    {
+      "after_sha256": "e5ace22adb38b21d41f1f4a8ac37b5cf7c752a65d158eff801f429f16b43fe71",
+      "before_sha256": "babca39819c7423b8ab91c37c162e73e674540c371dbeeef39826cb98eef91df",
+      "category": "public-json-hash",
+      "change": "modified",
+      "key": "data/govstack-sources.json",
+      "requires_review": true
+    },
+    {
+      "after_sha256": "85a986abc33c359ab6a47734c2da4db00fb5a90e912c4c31482feca0f94701f6",
+      "before_sha256": "fac0f536c64bfaebcd08f6045ad55f56e66a8e4f2ef7f6aeff15bda1bd8a52e9",
+      "category": "public-json-hash",
+      "change": "modified",
+      "key": "data/transitions.json",
+      "requires_review": true
+    },
+    {
+      "before": "https://martinfowler.com/bliki/ExpandAndContract.html",
+      "category": "page-link",
+      "change": "removed",
+      "key": "adoption.html::pattern-library::1: ExpandAndContract (Martin Fowler) -> https://martinfowler.com/bliki/ExpandAndContract.html",
+      "requires_review": true
+    },
+    {
+      "before": "https://martinfowler.com/bliki/ParallelRun.html",
+      "category": "page-link",
+      "change": "removed",
+      "key": "adoption.html::pattern-library::1: ParallelRun (Martin Fowler) -> https://martinfowler.com/bliki/ParallelRun.html",
+      "requires_review": true
+    }
+  ],
   "schema_version": "2.0",
   "summary": {
-    "added": 0,
-    "by_category": {},
-    "modified": 0,
+    "added": 10,
+    "by_category": {
+      "linked-resource": {
+        "modified": 8
+      },
+      "page-link": {
+        "added": 2,
+        "removed": 2
+      },
+      "prose": {
+        "added": 3,
+        "modified": 5
+      },
+      "public-json-hash": {
+        "modified": 8
+      },
+      "qualification": {
+        "modified": 2
+      },
+      "source-reference": {
+        "added": 4,
+        "removed": 4
+      },
+      "structured-field": {
+        "modified": 2
+      },
+      "table-row": {
+        "added": 1,
+        "removed": 1
+      }
+    },
+    "modified": 25,
     "relocated": 0,
-    "removed": 0,
-    "requires_review": 0
+    "removed": 7,
+    "requires_review": 32
   }
 }

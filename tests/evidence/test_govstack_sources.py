@@ -41,6 +41,17 @@ class GovStackSourceRegisterTests(unittest.TestCase):
         self.assertEqual(
             next(b for b in self.blocks if b['id'] == 'govstack-wallet')['origin'], 'govstack')
 
+    def test_a_missing_published_page_is_recorded_as_null(self):
+        framework = next(s for s in self.document['sources']
+                         if s['specification'] == 'specification-framework')
+        self.assertIsNone(framework['canonical_url'])
+        self.assertIn('no published page found', (ROOT / 'building-blocks.html').read_text())
+        for field, value in (('canonical_url', ''), ('preview_url', None)):
+            document = copy.deepcopy(self.document)
+            document['sources'][0][field] = value
+            errors = self.validate(document)
+            self.assertTrue(any(f'invalid {field}' in e for e in errors), errors)
+
     def test_short_snapshot_is_a_prefix_of_the_full_digest(self):
         for source in self.document['sources']:
             self.assertTrue(source['snapshot_sha256'].startswith(source['snapshot_id']))

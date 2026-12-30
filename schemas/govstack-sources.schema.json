@@ -80,7 +80,11 @@
         "publication_status": {"enum": ["draft-preview", "published"]},
         "declared_version": {"$ref": "#/$defs/observation"},
         "upstream_urn": {"$ref": "#/$defs/observation"},
-        "canonical_url": {"type": "string", "format": "uri"},
+        "canonical_url": {
+          "description": "The published page, or null when none was found.",
+          "type": ["string", "null"],
+          "format": "uri"
+        },
         "preview_url": {"type": "string", "format": "uri"},
         "repository": {"type": "string", "format": "uri"},
         "ref": {"type": "string", "minLength": 1},
