@@ -1,6 +1,7 @@
 # Handover: Worker limits and honest health reporting
 
-Date: 2026-12-30. Status: in review. Fixes [#207](https://github.com/mgifford/occ/issues/207).
+Date: 2026-12-30. Status: merged in
+[#215](https://github.com/mgifford/occ/pull/215). Fixes [#207](https://github.com/mgifford/occ/issues/207).
 
 ## What changed
 
@@ -36,10 +37,11 @@ fingerprints would have failed.
   requests were allowed and 139 got HTTP 429. The live check passed against the preview.
 - **Known limit:** 560 requests spread over at least nine addresses were all allowed. The limiter stops one busy
   client, not a distributed one.
+- After the merge, the live check passed against the deployed Worker. Over one connection, 169 of 260 requests
+  were allowed and 91 got HTTP 429, so the limit is looser than 120 in practice.
 
 ## Outstanding
 
-- After merging, run the Live deployment check workflow by hand.
 - Review the Worker's request figures in Cloudflare.
 
 ## Lessons learned

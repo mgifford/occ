@@ -1,6 +1,7 @@
 # Handover: broken link replacements
 
-Date: 2026-12-30. Status: in review. Addresses the broken links reported in
+Date: 2026-12-30. Status: merged in
+[#216](https://github.com/mgifford/occ/pull/216). Addresses the broken links reported in
 [#176](https://github.com/mgifford/occ/issues/176).
 
 ## What changed
@@ -24,9 +25,14 @@ Date: 2026-12-30. Status: in review. Addresses the broken links reported in
 - Dark Launching covers parallel running as one use of the technique. It is not a page about Parallel Run.
 - The published GovStack pages were not reviewed or compared with the previews.
 
+## Approval
+
+#216 merged before its content-preservation comparison was approved, so two tests failed on `main`. Mike
+Gifford approved it later on 2026-12-30, and it was promoted as `occ-preservation-2026-12-30-broken-link-replacements`
+([approval](../content-design/baseline-approvals/2026-12-30-broken-link-replacements.json)).
+
 ## Outstanding
 
-- Mike Gifford needs to approve the content-preservation baseline before this merges.
 - Decide whether to review Document Management 1.0-rc and Wallet 1.2.0.
 
 ## Lessons learned
