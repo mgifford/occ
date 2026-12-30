@@ -6,7 +6,8 @@ It exposes the published OCC JSON as tools and resources. No writes, accounts, p
 ## What it serves
 
 - `POST /mcp` — Streamable HTTP JSON-RPC (JSON or SSE response).
-- `GET /health` — `{ "status": "ok", ... }`.
+- `GET /health` — `{ "status": "ok", ... }`, or HTTP 503 with `"status": "degraded"` when the Worker
+  cannot read the published data.
 - Tools: `search`, `get_block`, `get_software`, `get_journey`, `list_journeys`, `get_gap`,
   `get_requirement`, `get_related`, `get_evidence`, `list_requirements`, `list_gaps`, `get_research`,
   `get_health`, `list_dpg`, `get_technical_profile`, `list_technologies`,
@@ -24,6 +25,7 @@ It exposes the published OCC JSON as tools and resources. No writes, accounts, p
 ```sh
 cd workers/occ-mcp
 node test.mjs          # no install needed; tests initialize, tools, search, resources, SSE, health
+node limits_test.mjs   # limits, and behaviour when the published data is unavailable
 npx wrangler dev       # http://localhost:8787/mcp
 ```
 
@@ -105,5 +107,20 @@ The Worker sends CORS headers so browser-based clients can call it.
 
 - Public data only; not a clinical service and not an endorsement.
 - A successful MCP call is not conformance, clinical validation or proof that the data is current.
-- The server fetches the public site; if that site is down, tools return an error.
-- Cloudflare rate limits and abuse protection apply; no separate auth is implemented.
+- The server fetches the public site. If that site is down and the data is not cached, tools return an
+  in-band error and the `/api/*` routes return HTTP 503 with a JSON error. Old data is never served in
+  place of an error.
+- There is no authentication. These limits apply:
+
+| Limit | Value | Response when exceeded |
+| --- | --- | --- |
+| Requests from one address | 120 a minute, except `/health` | HTTP 429 with `Retry-After` |
+| Request body | 64 KB | HTTP 413 |
+| Messages in one batch | 10 | HTTP 400 |
+| Wait for one published data file | 8 seconds | "data unavailable" error |
+
+The request limit uses Cloudflare's [rate limiting binding](https://developers.cloudflare.com/workers/runtime-apis/bindings/rate-limit/),
+set in `wrangler.jsonc`. Counts are approximate and separate in each Cloudflare location. The Worker has
+no accounts, so it counts by IP address. People who share an address share the limit, which is why it is
+generous. It stops one busy client, not one that spreads its requests over many addresses. The OCC code does not store or log the address. If the limiter is unavailable, requests are
+allowed.

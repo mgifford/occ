@@ -73,9 +73,14 @@ def check(base, worker):
     expect(bool(site_fingerprint), 'site api/summary.json has no data_fingerprint')
     expect(bool(manifest.get('snapshot')), 'site api/summary.json has no snapshot')
 
-    health, _ = json_request(worker + '/health')
+    try:
+        health, _ = json_request(worker + '/health')
+    except urllib.error.HTTPError as exc:
+        # The Worker answers 503 with status "degraded" when it cannot read the published data.
+        return [f'Worker /health returned HTTP {exc.code}: it is degraded or unavailable']
     knowledge = health.get('knowledge') or {}
     expect(health.get('status') == 'ok', 'Worker /health is not ok')
+    expect(bool(knowledge), 'Worker /health reports no knowledge')
     expect(knowledge.get('data_fingerprint') == site_fingerprint,
            f"Worker fingerprint {knowledge.get('data_fingerprint')!r} != site {site_fingerprint!r}")
     expect(knowledge.get('snapshot') == manifest.get('snapshot'),

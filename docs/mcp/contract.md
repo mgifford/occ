@@ -80,7 +80,8 @@ Two transports load it and nothing else:
 
 - `workers/occ-mcp/src/index.js` — Streamable HTTP for Cloudflare Workers, plus `/health`, `/api/search`,
   `/api/summary`, `/api/knowledge` and `/api/related`. It supplies `load`/`loadPath` over `fetch` with a
-  five-minute cache.
+  five-minute cache. It also applies [request limits](../../workers/occ-mcp/README.md#limits) that the
+  local transport does not have.
 - `tools/occ_mcp_host.mjs` — stdio for local use, reading the same generated JSON from disk.
   `tools/occ_mcp.py` is a launcher for it, so the documented command is unchanged.
 
