@@ -4,7 +4,7 @@ Phase 0.1 separates three things that the original manifest combined:
 
 | Artifact | Role | Normal regeneration |
 | --- | --- | --- |
-| [`preservation-baseline.json`](preservation-baseline.json) | The active approved snapshot (`occ-preservation-2026-12-29-link-behavior`), which supersedes the earlier archived baselines. | **Never rewritten** by the inventory command. |
+| [`preservation-baseline.json`](preservation-baseline.json) | The active approved snapshot (`occ-preservation-2026-12-30-names-and-diagram-links`), which supersedes the earlier archived baselines. | **Never rewritten** by the inventory command. |
 | [`preservation-observation.json`](preservation-observation.json) | The content observed in the current checkout. | Rewritten by `tools/content_inventory.py`. |
 | [`preservation-comparison.json`](preservation-comparison.json) and [`.md`](preservation-comparison.md) | Added, removed, modified and relocated content, with review flags. | Rewritten from baseline and observation. |
 
@@ -28,6 +28,13 @@ PR #210 merged on 2026-12-29 before its comparison was approved, so the preserva
 [`preservation-comparisons/link-behavior-2026-12-29.json`](preservation-comparisons/link-behavior-2026-12-29.json);
 the explicit approval is
 [`baseline-approvals/2026-12-29-link-behavior.json`](baseline-approvals/2026-12-29-link-behavior.json).
+
+PR #212 also merged before its comparison was approved. On 2026-12-30 Mike Gifford approved the
+observation as `occ-preservation-2026-12-30-names-and-diagram-links`: 159 additions, 56 modified
+items, 36 removals and 0 relocations. The comparison is archived at
+[`preservation-comparisons/names-and-diagram-links-2026-12-30.json`](preservation-comparisons/names-and-diagram-links-2026-12-30.json);
+the explicit approval is
+[`baseline-approvals/2026-12-30-names-and-diagram-links.json`](baseline-approvals/2026-12-30-names-and-diagram-links.json).
 
 The original identifier-only manifest remains archived at
 [`preservation-baselines/phase-0-2026-12-19-manifest-v1.json`](preservation-baselines/phase-0-2026-12-19-manifest-v1.json).

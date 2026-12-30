@@ -1,6 +1,7 @@
 # Handover: source links for names, and an accessibility statement
 
-Date: 2026-12-29. Status: in review. Follows [#210](https://github.com/mgifford/occ/pull/210) and
+Date: 2026-12-29. Status: merged in
+[#212](https://github.com/mgifford/occ/pull/212). Follows [#210](https://github.com/mgifford/occ/pull/210) and
 [#211](https://github.com/mgifford/occ/pull/211).
 
 ## What changed
@@ -29,11 +30,12 @@ EHRbase and Snowstorm were left out because they are software and have their own
 - The three CI browser suites pass, including a new check that external links do not split. That check
   was confirmed to fail with the old style.
 - The four new source addresses answered on 2026-12-29 with the expected page titles.
+- Mike Gifford approved the content-preservation comparison on 2026-12-30, after the merge. See the
+  [baseline and test trigger handover](2026-12-30-baseline-and-test-trigger.md).
 - **Not tested: any screen reader.**
 
 ## Outstanding
 
-- Approve the content-preservation comparison.
 - Review `ACCESSIBILITY.md`, and decide on a way to report barriers without a GitHub account.
 - Complete the manual checks in [issue #173](https://github.com/mgifford/occ/issues/173).
 - `SUSTAINABILITY.md` still has unfilled `TODO` markers and leftover prompt text.

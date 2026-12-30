@@ -1,0 +1,10 @@
+{
+  "baseline_id": "occ-preservation-2026-12-30-names-and-diagram-links",
+  "previous_baseline_id": "occ-preservation-2026-12-29-link-behavior",
+  "approved_by": "Mike Gifford",
+  "approved_on": "2026-12-30",
+  "decision": "approved",
+  "justification": "On 2026-12-30, after merging PR #212, Mike Gifford wrote 'Yes, I approve of promoting the content-preservation baseline' in reply to a request covering the merged #212 content: 159 added items, 56 modified, 36 removed and 0 relocated. The change adds glossary entries and source links for openEHR, GovStack, OpenHIE and OAuth 2.0, and removes source links from diagram labels. With generated links removed, page text matched the previous main on 31 of 32 pages; the Glossary differs by its four new entries. The removals are 27 pieces of diagram link text and 9 source links. This approval does not claim a screen reader test.",
+  "observation_sha256": "49586ef9545dc4d6f9b670b0c4dd572792ca04233c71c9e29930b0e733c25157",
+  "comparison_sha256": "add2cc3f47f828ee34a7f8047d27255a592caf8c193f9ac814b0a02cdd54e9b6"
+}

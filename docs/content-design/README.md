@@ -31,6 +31,8 @@ post-GovStack-series observation as the baseline
 official-sources observation as `occ-preservation-2026-12-29-glossary-official-sources`.
 After PR [#210](https://github.com/mgifford/occ/pull/210) merged that day, he approved the
 link-behavior observation as `occ-preservation-2026-12-29-link-behavior`.
+On 2026-12-30, after PR [#212](https://github.com/mgifford/occ/pull/212) merged, he approved the
+names and diagram links observation as `occ-preservation-2026-12-30-names-and-diagram-links`.
 
 This folder is the durable home for the Open Care Commons content-design workstream.
 It records what the public site contains now, what must be preserved, what users appear
@@ -95,8 +97,8 @@ The canonical content remains the existing data, source generator and templates:
 - `api/knowledge.json`, `api/search-index.json` and `api/related.json` are derived
   views. A derived view never becomes a second content database.
 - The [active preservation baseline](preservation-baseline.json)
-  (`occ-preservation-2026-12-29-link-behavior`) is the approved comparison
-  target. The prior `occ-preservation-2026-12-29-glossary-official-sources` is archived. Earlier snapshots, including the Phase 0 baseline, are retained under
+  (`occ-preservation-2026-12-30-names-and-diagram-links`) is the approved comparison
+  target. The prior `occ-preservation-2026-12-29-link-behavior` is archived. Earlier snapshots, including the Phase 0 baseline, are retained under
   `preservation-baselines/`. Neither is an editable catalogue, and normal
   inventory regeneration does not rewrite them.
 - The close-out decision is archived at
@@ -119,6 +121,8 @@ The canonical content remains the existing data, source generator and templates:
   [`baseline-approvals/2026-12-29-glossary-official-sources.json`](baseline-approvals/2026-12-29-glossary-official-sources.json).
 - The link-behavior baseline approval is archived at
   [`baseline-approvals/2026-12-29-link-behavior.json`](baseline-approvals/2026-12-29-link-behavior.json).
+- The names and diagram links baseline approval is archived at
+  [`baseline-approvals/2026-12-30-names-and-diagram-links.json`](baseline-approvals/2026-12-30-names-and-diagram-links.json).
 - The [preservation observation](preservation-observation.json) and
   [comparison](preservation-comparison.json) are current derived views. Their hashes
   cover content, not Git commit identity.
