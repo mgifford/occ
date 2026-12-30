@@ -32,7 +32,10 @@ fingerprints would have failed.
 - The existing Worker and parity tests pass, so tool results are unchanged.
 - The Worker was run in Cloudflare's local runtime with Wrangler 4.174.0. It loaded the live data, refused
   oversized bodies, allowed exactly 120 requests and answered the rest with HTTP 429.
-- **Not tested before deployment:** the limiter on Cloudflare's own network.
+- The pull request's preview Worker was tested on Cloudflare's network. Over one connection, 121 of 260
+  requests were allowed and 139 got HTTP 429. The live check passed against the preview.
+- **Known limit:** 560 requests spread over at least nine addresses were all allowed. The limiter stops one busy
+  client, not a distributed one.
 
 ## Outstanding
 

@@ -122,5 +122,5 @@ The Worker sends CORS headers so browser-based clients can call it.
 The request limit uses Cloudflare's [rate limiting binding](https://developers.cloudflare.com/workers/runtime-apis/bindings/rate-limit/),
 set in `wrangler.jsonc`. Counts are approximate and separate in each Cloudflare location. The Worker has
 no accounts, so it counts by IP address. People who share an address share the limit, which is why it is
-generous. The OCC code does not store or log the address. If the limiter is unavailable, requests are
+generous. It stops one busy client, not one that spreads its requests over many addresses. The OCC code does not store or log the address. If the limiter is unavailable, requests are
 allowed.
