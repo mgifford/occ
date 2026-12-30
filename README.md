@@ -27,8 +27,10 @@ Do not switch Pages to "Deploy from a branch" unless you also remove that workfl
 The MCP Worker (`workers/occ-mcp`, Cloudflare Worker name `occ-mcp`, config
 `workers/occ-mcp/wrangler.jsonc`) is deployed by `.github/workflows/deploy.yml`:
 
-- **Push to `main`:** deploys the Worker to production on every push.
-- **Pull requests targeting `main`:** builds the project and uploads a preview version with
+- **Push to `main`:** deploys the Worker to production, but only when its own code changes
+  (`workers/occ-mcp/`, `assets/knowledge-search.js` or the workflow). The Worker reads its data from
+  the live site, so changes to pages or data need no deployment.
+- **Pull requests targeting `main`** that change the same files: builds the project and uploads a preview version with
   `wrangler versions upload`; it does **not** deploy to production.
 - **Manual:** open the repository's **Actions** tab, choose **Deploy Worker**, select **Run workflow**,
   pick the `main` branch and run it. With the GitHub CLI:
@@ -190,7 +192,8 @@ Every claimed candidate swap is unvalidated. A source-available repository may h
 
 ## Inclusion and sustainability
 
-See [ACCESSIBILITY.md](ACCESSIBILITY.md) for what has been tested, what has not, and how to report a barrier.
+See [ACCESSIBILITY.md](ACCESSIBILITY.md) for what has been tested, what has not, and how to report a barrier, and
+[SUSTAINABILITY.md](SUSTAINABILITY.md) for resource use.
 
 The site uses semantic HTML, native controls, a skip link, visible keyboard focus, responsive layouts, forced-colors support and readable static fallbacks. It uses system fonts and no tracking or remote assets. Every deploy runs `tools/check.py` (internal links, headings, alt text, illustration and sitemap coverage). Automated axe-core scans run in Chromium through Playwright on every page in closed, expanded and dark states, with 320px reflow, skip-link, focus and disclosure checks. They still cannot confirm screen-reader behaviour, real high-contrast settings, target size or a WCAG 2.2 AA conformance evaluation; manual assistive-technology review remains outstanding. Do not claim accessibility certification based on automated tests.
 

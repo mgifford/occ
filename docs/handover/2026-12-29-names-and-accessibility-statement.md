@@ -36,9 +36,9 @@ EHRbase and Snowstorm were left out because they are software and have their own
 
 ## Outstanding
 
-- Review `ACCESSIBILITY.md`, and decide on a way to report barriers without a GitHub account.
 - Complete the manual checks in [issue #173](https://github.com/mgifford/occ/issues/173).
-- `SUSTAINABILITY.md` still has unfilled `TODO` markers and leftover prompt text.
+- The review of `ACCESSIBILITY.md` and the fix for `SUSTAINABILITY.md` are in the
+  [deployment and policy handover](2026-12-30-worker-deploys-and-policies.md).
 
 ## Lessons learned
 

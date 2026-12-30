@@ -3,7 +3,7 @@
 Open Care Commons (OCC) aims to be usable by everyone, including people who use assistive technology.
 This statement says what has been tested, what has not, and how to report a barrier.
 
-Status: draft for the maintainer's review, 2026-12-29.
+Approved by Mike Gifford, the maintainer, on 2026-12-30.
 
 ## Target and status
 
@@ -97,7 +97,7 @@ This list is incomplete because the manual testing above has not been done.
 
 Issues are public. Please leave out health information and other personal details.
 
-Reporting needs a GitHub account. There is no other reporting channel yet, and no promised response
+Reporting needs a GitHub account. There is no other reporting channel, and no promised response
 time.
 
 ## Keep this statement current

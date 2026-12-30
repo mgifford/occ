@@ -36,7 +36,8 @@ There are two supported ways to deploy. They are independent:
 1. **Local OAuth (no API token).** `wrangler login` opens a browser, stores the credential locally,
    and `wrangler deploy` uses it. This is the simplest option for a one-off deploy.
 2. **GitHub Actions (recommended, needs repository secrets).** `.github/workflows/deploy.yml` deploys
-   on every push to `main`, uploads preview versions for pull requests and can be run manually. The
+   pushes to `main` that change the Worker's code, uploads preview versions for pull requests that do,
+   and can be run manually. The
    workflow cannot read a local OAuth credential, so it needs a Cloudflare API token and account ID as
    repository secrets; see [Deploy the MCP Worker](../../README.md#deploy-the-mcp-worker).
 
@@ -56,8 +57,9 @@ the `ohs` field on `get_software`. A tool-count reply alone does not prove the W
 
 ### Deploy from GitHub Actions
 
-`.github/workflows/deploy.yml` runs on every push to `main`, on pull requests targeting `main`, and on
-manual dispatch. Push and manual runs deploy with `wrangler deploy`; pull requests only upload a preview
+`.github/workflows/deploy.yml` runs on pushes to `main` and pull requests targeting `main` that change
+the Worker's code, and on manual dispatch. Page and data changes need no deployment, because the Worker
+reads its data from the live site. Push and manual runs deploy with `wrangler deploy`; pull requests only upload a preview
 version with `wrangler versions upload` (never a production deploy). It needs two repository secrets
 under **Settings → Secrets and variables → Actions**:
 

@@ -1,10 +1,23 @@
 name: Deploy Worker
 
+# Runs only when the Worker's own code changes. The Worker fetches its data from the live site,
+# so a change to pages or data needs no deployment. tests/evidence/test_worker_deploy_paths.py
+# checks that every file the Worker imports is listed.
 on:
   push:
     branches: [main]
+    paths:
+      - 'workers/occ-mcp/**'
+      - '!workers/occ-mcp/README.md'
+      - 'assets/knowledge-search.js'
+      - '.github/workflows/deploy.yml'
   pull_request:
     branches: [main]
+    paths:
+      - 'workers/occ-mcp/**'
+      - '!workers/occ-mcp/README.md'
+      - 'assets/knowledge-search.js'
+      - '.github/workflows/deploy.yml'
   workflow_dispatch:
 
 permissions:
@@ -89,7 +102,7 @@ jobs:
           fi
           npm run --if-present build
 
-      # Production deploy: every push to main, plus manual dispatch from the Actions tab.
+      # Production deploy: pushes to main that change the Worker, plus manual dispatch from the Actions tab.
       - name: Deploy Worker
         if: github.event_name == 'push' || github.event_name == 'workflow_dispatch'
         uses: cloudflare/wrangler-action@9acf94ace14e7dc412b076f2c5c20b8ce93c79cd # v3.15.0
