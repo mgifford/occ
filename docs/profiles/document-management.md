@@ -12,6 +12,26 @@ released specification. The OCC block record is the research record
 [`govstack-document-management`](../../building-blocks.html#govstack-document-management) in
 `data/blocks.json`; it is classified `research` and is not counted as a published GovStack block.
 
+## Removed upstream in 1.0-rc
+
+GovStack removed the Issued Document Access section, which this profile is based on, after the 0.6
+draft. Checked on 2026-12-31 and not yet reviewed:
+
+- 150 requirements became 134. Sixteen were removed, none were added, no level changed and three
+  statements were reworded.
+- The [changelog](https://specs.govstack.global/document-management/versions/changelog) says DOC-1 to
+  DOC-8 are proposed again in a separate pull request. OCC has not checked its state. DOC-9 was
+  dropped as a niche use.
+- 1.0-rc has no requirement to record or return whether an issued document is valid, superseded or
+  revoked.
+- GovStack takes comments from 5 to 20 January 2027.
+
+The rest of this page describes the 0.6 draft and stays as a dated record. The closest 1.0-rc
+requirements are in `upstream_changes` in
+[`data/govstack-mappings.json`](../../data/govstack-mappings.json) and on the
+[Building blocks page](../../building-blocks.html#document-management-1-0-rc). They are candidates,
+not mappings.
+
 ## Healthcare need
 
 A school, federation or clinician may need to verify a certificate claim. A certificate is not the

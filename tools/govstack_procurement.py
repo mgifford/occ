@@ -13,6 +13,11 @@ import re
 import argparse
 from pathlib import Path
 
+try:
+    from govstack_mappings import upstream_changes_by_mapping
+except ImportError:
+    from tools.govstack_mappings import upstream_changes_by_mapping
+
 ROOT = Path(__file__).resolve().parents[1]
 DATE = re.compile(r'^[0-9]{4}-[0-9]{2}-[0-9]{2}$')
 METHODS = {'synthetic', 'supplier-provided', 'local', 'independent-reproduction', 'manual-review', 'none'}
@@ -209,7 +214,19 @@ def validate_govstack_procurement(document, requirements, mappings_document, roo
     return errors
 
 
-def render_markdown(document):
+def upstream_warning(item, changes):
+    """Warning text for a row whose mappings cite removed upstream wording, or None."""
+    for mapping_id in item['mapping_ids']:
+        if mapping_id in changes:
+            change, _ = changes[mapping_id]
+            return (f"GovStack removed the section this row cites in version {change['published_version']} "
+                    f"(checked {change['checked_at']}). Do not ask suppliers to show conformance to it. "
+                    "The buyer question and acceptance steps are OCC proposals and do not depend on it.")
+    return None
+
+
+def render_markdown(document, mappings_document):
+    changes = upstream_changes_by_mapping(mappings_document)
     lines = [
         '# GovStack procurement evidence — portable export', '',
         'Status: draft, checked ' + document['checked_at'] + '. Generated from '
@@ -237,6 +254,7 @@ def render_markdown(document):
             f"- **Requirement IDs:** {', '.join(item['requirement_ids'])}",
             f"- **Mapping IDs:** {', '.join(item['mapping_ids']) or 'none'}",
             f"- **Test case IDs:** {', '.join(item['test_case_ids']) or 'none — acceptance steps are a proposed test'}",
+            *([f'- **Warning:** {upstream_warning(item, changes)}'] if upstream_warning(item, changes) else []),
             f"- **Upstream edition:** {up.get('edition') or 'not established'}",
             f"- **Upstream module:** {up.get('module') or 'not established'}",
             f"- **Upstream level:** {up.get('level') or 'not established'}",
@@ -297,7 +315,7 @@ def main(argv=None):
     if args.write:
         out = ROOT / 'demo/govstack-procurement/procurement-evidence.md'
         out.parent.mkdir(parents=True, exist_ok=True)
-        out.write_text(render_markdown(document), encoding='utf-8')
+        out.write_text(render_markdown(document, mappings), encoding='utf-8')
         print('Wrote', out.relative_to(ROOT))
     else:
         print(f'GovStack procurement evidence valid: {len(document["items"])} rows, '

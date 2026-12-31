@@ -1,18 +1,424 @@
 {
   "baseline_id": "occ-preservation-2026-12-30-broken-link-replacements",
   "baseline_observation_sha256": "886167f1681c9f658e31ad85fac3b482aebb06f94a18efa3cf7821a6a10c6db2",
-  "changes": [],
+  "changes": [
+    {
+      "category": "fragment-reference",
+      "change": "added",
+      "key": "reference:adoption.html -> building-blocks.html#document-management-1-0-rc",
+      "requires_review": false
+    },
+    {
+      "category": "fragment-reference",
+      "change": "added",
+      "key": "reference:building-blocks.html -> building-blocks.html#document-management-1-0-rc",
+      "requires_review": false
+    },
+    {
+      "category": "anchor",
+      "change": "added",
+      "key": "building-blocks.html:document-management-1-0-rc",
+      "requires_review": false
+    },
+    {
+      "after": "What changed in Document Management 1.0-rc",
+      "category": "section",
+      "change": "added",
+      "key": "building-blocks.html#document-management-1-0-rc",
+      "requires_review": false
+    },
+    {
+      "after": "Removed upstream. Not in version 1.0-rc, checked 2026-12-31. No requirement to record that an issued document is valid, superseded or revoked, or to return that status without the ",
+      "category": "prose",
+      "change": "added",
+      "key": "building-blocks.html#govstack-wallet-requirement-crosswalk::p::310be8387d21",
+      "kind": "p",
+      "requires_review": false,
+      "section": "building-blocks.html#govstack-wallet-requirement-crosswalk",
+      "sha256": "310be8387d21bdf64692ff9e37fea55ad2fa2ce1e6dea614b6cdaef3de88f6b0",
+      "words": 30
+    },
+    {
+      "after": "Removed upstream. Not in version 1.0-rc, checked 2026-12-31. Permissions can name a user or service, but an expiry date is optional. Share links can expire and be revoked, but are ",
+      "category": "prose",
+      "change": "added",
+      "key": "building-blocks.html#govstack-wallet-requirement-crosswalk::p::ff51947648a7",
+      "kind": "p",
+      "requires_review": false,
+      "section": "building-blocks.html#govstack-wallet-requirement-crosswalk",
+      "sha256": "ff51947648a74c91b148a8e2024297c0ea533a035a2eea8f29fa50baca23c7bc",
+      "words": 40
+    },
+    {
+      "after": "Removed upstream. Not in version 1.0-rc, checked 2026-12-31. Views and downloads are logged with the actor and a UTC time, but there is no grant reference and no list of releases f",
+      "category": "prose",
+      "change": "added",
+      "key": "building-blocks.html#govstack-wallet-requirement-crosswalk::p::30c2354c7228",
+      "kind": "p",
+      "requires_review": false,
+      "section": "building-blocks.html#govstack-wallet-requirement-crosswalk",
+      "sha256": "30c2354c7228755f682a01587804966cbcd8404eda143c68782db19a7e12f5ee",
+      "words": 39
+    },
+    {
+      "after": "Removed upstream. Not in version 1.0-rc, checked 2026-12-31. Earlier versions are kept and amendments send a notice, but there is no notice that a document is superseded or revoked",
+      "category": "prose",
+      "change": "added",
+      "key": "building-blocks.html#govstack-wallet-requirement-crosswalk::p::d365213d03d8",
+      "kind": "p",
+      "requires_review": false,
+      "section": "building-blocks.html#govstack-wallet-requirement-crosswalk",
+      "sha256": "d365213d03d832253dc82e5eb4789113c337d3683da46ba615d56c81c1db162c",
+      "words": 30
+    },
+    {
+      "after": "What changed in Document Management 1.0-rc",
+      "category": "prose",
+      "change": "added",
+      "key": "building-blocks.html#document-management-1-0-rc::h2::eb89dea5b466",
+      "kind": "h2",
+      "requires_review": false,
+      "section": "building-blocks.html#document-management-1-0-rc",
+      "sha256": "eb89dea5b466020de3b1d4dc5d9dca7e8ec53b5783257a016edfced9799cc37b",
+      "words": 7
+    },
+    {
+      "after": "GovStack removed Issued Document Access (DOC-1 to DOC-9), the section these mappings describe, after the 0.6 draft. Release candidate 1.0-rc has no requirement for the validity sta",
+      "category": "prose",
+      "change": "added",
+      "key": "building-blocks.html#document-management-1-0-rc::p::c41ab91d4781",
+      "kind": "p",
+      "requires_review": false,
+      "section": "building-blocks.html#document-management-1-0-rc",
+      "sha256": "c41ab91d47816b20dd98c008f29908ee848c08d1713bddd4370ee852f0ee7fa9",
+      "words": 72
+    },
+    {
+      "after": "The mappings in the crosswalk stay as a dated record of the 0.6 draft. The closest requirements were found on 2026-12-31 and are unreviewed candidates, not new mappings. Those in r",
+      "category": "prose",
+      "change": "added",
+      "key": "building-blocks.html#document-management-1-0-rc::p::50404aca99c7",
+      "kind": "p",
+      "requires_review": false,
+      "section": "building-blocks.html#document-management-1-0-rc",
+      "sha256": "50404aca99c76c3eac7eb8c2196ba75a9b1aebd9cdbe4fef5597173394183d66",
+      "words": 44
+    },
+    {
+      "after": "Mappings whose source section was removed, and the closest requirements in 1.0-rc",
+      "category": "table",
+      "change": "added",
+      "key": "building-blocks.html#document-management-1-0-rc::table-1",
+      "requires_review": false
+    },
+    {
+      "before": "OCC-PROC-DOC-001 Access to one certificate, not the clinical record document-management | Requirement: OCC-GOVSTACK-WALLET-R001 · OCC-PATIENT-SHARE-R001A verifier may fetch one iss",
+      "category": "table-row",
+      "change": "removed",
+      "key": "adoption.html#govstack-procurement-evidence::table-1::89a7134884a6",
+      "requires_review": true,
+      "table": "adoption.html#govstack-procurement-evidence::table-1"
+    },
+    {
+      "before": "OCC-PROC-DOC-002 Corrections create a new version and keep history document-management | Requirement: OCC-LHR-R002A corrected vaccination certificate must not silently replace the ",
+      "category": "table-row",
+      "change": "removed",
+      "key": "adoption.html#govstack-procurement-evidence::table-1::7cffe10d7bab",
+      "requires_review": true,
+      "table": "adoption.html#govstack-procurement-evidence::table-1"
+    },
+    {
+      "after": "OCC-PROC-DOC-001 Access to one certificate, not the clinical record document-management | Requirement: OCC-GOVSTACK-WALLET-R001 · OCC-PATIENT-SHARE-R001A verifier may fetch one iss",
+      "category": "table-row",
+      "change": "added",
+      "key": "adoption.html#govstack-procurement-evidence::table-1::de677de7cbb2",
+      "requires_review": false,
+      "table": "adoption.html#govstack-procurement-evidence::table-1"
+    },
+    {
+      "after": "OCC-PROC-DOC-002 Corrections create a new version and keep history document-management | Requirement: OCC-LHR-R002A corrected vaccination certificate must not silently replace the ",
+      "category": "table-row",
+      "change": "added",
+      "key": "adoption.html#govstack-procurement-evidence::table-1::9db475c3226a",
+      "requires_review": false,
+      "table": "adoption.html#govstack-procurement-evidence::table-1"
+    },
+    {
+      "after_sha256": "b6c72b9fac607fa013ac0d9e3d04b8876a8d221fb6bdc79d2ef8e5ff3632c334",
+      "before_sha256": "a8f2840f0f878870c7e5d1fcacdee0f6febd4f570a6cf2246f9dc7abf7177668",
+      "category": "linked-resource",
+      "change": "modified",
+      "key": "api/summary.json",
+      "requires_review": true
+    },
+    {
+      "after_sha256": "ea65fcd9b8336c3397db519bc74de275bf979512c57cda9087aa89caf2e2a6d8",
+      "before_sha256": "67c42a53fa0a30aa6063d61982d229288032db8bee2f0d6ccbbc4c65a3304939",
+      "category": "linked-resource",
+      "change": "modified",
+      "key": "assets/site.css",
+      "requires_review": true
+    },
+    {
+      "after_sha256": "0bc1d4d39be2d912e79f0047c4b49e9434d6f72a858c38d216a61e4de7a6ee79",
+      "before_sha256": "69cd9e03202c67a946059bdaea371e2fd375a300ab673fd0096070430898b667",
+      "category": "linked-resource",
+      "change": "modified",
+      "key": "data/catalogue.json",
+      "requires_review": true
+    },
+    {
+      "after_sha256": "79335128b7059bb1a3257ff046cdf96fe665ec81a08dcaa4e6d6c57db1c5d145",
+      "before_sha256": "2fa25a2cd438c4ad935b80ee5760991149b6e2eeb20b9a0112851a5ae2d40c79",
+      "category": "linked-resource",
+      "change": "modified",
+      "key": "data/govstack-mappings.json",
+      "requires_review": true
+    },
+    {
+      "after_sha256": "d542ad2c31d9c1a9e2a454acc5b7e7b518462a1e17b32c881f762204b14d7e0b",
+      "before_sha256": "666c7b80665f2c42e45d2787b35bc1c6175744ac029ce6e6737d3212adaa4022",
+      "category": "linked-resource",
+      "change": "modified",
+      "key": "demo/govstack-procurement/procurement-evidence.md",
+      "requires_review": true
+    },
+    {
+      "after_sha256": "faac0842d645d5fc24423a75f4ab9db7898a10d7a1150371b73e5cdeaabe0da2",
+      "before_sha256": "ba77da5f9ab5b890b231941e3be5bf27024eff9a3d7748e16c4087137cf89625",
+      "category": "linked-resource",
+      "change": "modified",
+      "key": "docs/profiles/document-management.md",
+      "requires_review": true
+    },
+    {
+      "after_sha256": "4b02e0d58c0f0e624b5040adb727e48366939bc4e4deb7510e8a38d042410de3",
+      "before_sha256": "5ca2ac262c41c4bfb537aa3d2cb7f4f701d36c177b6273d0a6b15c8b2f5c009f",
+      "category": "linked-resource",
+      "change": "modified",
+      "key": "docs/upstream/govstack-mappings.md",
+      "requires_review": true
+    },
+    {
+      "after_sha256": "5fd6075229c5abc5f2b529d8d8b40acb562021c134b786eaf39a55ae51c79e89",
+      "before_sha256": "03721d6bb75ca2b7cccc308cab6b524df38c28cd72602606334a1ee702af4078",
+      "category": "linked-resource",
+      "change": "modified",
+      "key": "pagefind/pagefind-entry.json",
+      "requires_review": true
+    },
+    {
+      "after_sha256": "cf542f4735c48f28a53f301507a8697944d430544148a72f91dbe6cc766cd412",
+      "before_sha256": "879233a00c4a938c9359a589827663bd2ed83d928e961f7ddd681549ef678f3a",
+      "category": "public-json-hash",
+      "change": "modified",
+      "key": "api/knowledge.json",
+      "requires_review": true
+    },
+    {
+      "after_sha256": "b6c72b9fac607fa013ac0d9e3d04b8876a8d221fb6bdc79d2ef8e5ff3632c334",
+      "before_sha256": "a8f2840f0f878870c7e5d1fcacdee0f6febd4f570a6cf2246f9dc7abf7177668",
+      "category": "public-json-hash",
+      "change": "modified",
+      "key": "api/summary.json",
+      "requires_review": true
+    },
+    {
+      "after_sha256": "0bc1d4d39be2d912e79f0047c4b49e9434d6f72a858c38d216a61e4de7a6ee79",
+      "before_sha256": "69cd9e03202c67a946059bdaea371e2fd375a300ab673fd0096070430898b667",
+      "category": "public-json-hash",
+      "change": "modified",
+      "key": "data/catalogue.json",
+      "requires_review": true
+    },
+    {
+      "after_sha256": "79335128b7059bb1a3257ff046cdf96fe665ec81a08dcaa4e6d6c57db1c5d145",
+      "before_sha256": "2fa25a2cd438c4ad935b80ee5760991149b6e2eeb20b9a0112851a5ae2d40c79",
+      "category": "public-json-hash",
+      "change": "modified",
+      "key": "data/govstack-mappings.json",
+      "requires_review": true
+    },
+    {
+      "after_sha256": "fc0da1f2da154d4565f1cdd15ffb1b14c2dfb170d9a70dea97a2817b7e3f69f1",
+      "before_sha256": "9254074b883d26074fbeee49c2f3581e450a5a6e0b5227ae912cdd2bf2d335d2",
+      "category": "contract",
+      "change": "modified",
+      "key": "workers/occ-mcp/src/service.js",
+      "requires_review": true
+    },
+    {
+      "after": "https://specs.govstack.global/document-management/versions/changelog",
+      "category": "page-link",
+      "change": "added",
+      "key": "building-blocks.html::document-management-1-0-rc::1: Read the GovStack changelog -> https://specs.govstack.global/document-management/versions/changelog",
+      "requires_review": false
+    }
+  ],
   "generated_by": "tools/content_preservation.py",
   "kind": "content-preservation-comparison",
-  "observation_sha256": "886167f1681c9f658e31ad85fac3b482aebb06f94a18efa3cf7821a6a10c6db2",
-  "requires_review": [],
+  "observation_sha256": "40d465fd0a946e7f0266a3177840f791eb6970cfeaa119e4275a01c7f9d4d928",
+  "requires_review": [
+    {
+      "before": "OCC-PROC-DOC-001 Access to one certificate, not the clinical record document-management | Requirement: OCC-GOVSTACK-WALLET-R001 · OCC-PATIENT-SHARE-R001A verifier may fetch one iss",
+      "category": "table-row",
+      "change": "removed",
+      "key": "adoption.html#govstack-procurement-evidence::table-1::89a7134884a6",
+      "requires_review": true,
+      "table": "adoption.html#govstack-procurement-evidence::table-1"
+    },
+    {
+      "before": "OCC-PROC-DOC-002 Corrections create a new version and keep history document-management | Requirement: OCC-LHR-R002A corrected vaccination certificate must not silently replace the ",
+      "category": "table-row",
+      "change": "removed",
+      "key": "adoption.html#govstack-procurement-evidence::table-1::7cffe10d7bab",
+      "requires_review": true,
+      "table": "adoption.html#govstack-procurement-evidence::table-1"
+    },
+    {
+      "after_sha256": "b6c72b9fac607fa013ac0d9e3d04b8876a8d221fb6bdc79d2ef8e5ff3632c334",
+      "before_sha256": "a8f2840f0f878870c7e5d1fcacdee0f6febd4f570a6cf2246f9dc7abf7177668",
+      "category": "linked-resource",
+      "change": "modified",
+      "key": "api/summary.json",
+      "requires_review": true
+    },
+    {
+      "after_sha256": "ea65fcd9b8336c3397db519bc74de275bf979512c57cda9087aa89caf2e2a6d8",
+      "before_sha256": "67c42a53fa0a30aa6063d61982d229288032db8bee2f0d6ccbbc4c65a3304939",
+      "category": "linked-resource",
+      "change": "modified",
+      "key": "assets/site.css",
+      "requires_review": true
+    },
+    {
+      "after_sha256": "0bc1d4d39be2d912e79f0047c4b49e9434d6f72a858c38d216a61e4de7a6ee79",
+      "before_sha256": "69cd9e03202c67a946059bdaea371e2fd375a300ab673fd0096070430898b667",
+      "category": "linked-resource",
+      "change": "modified",
+      "key": "data/catalogue.json",
+      "requires_review": true
+    },
+    {
+      "after_sha256": "79335128b7059bb1a3257ff046cdf96fe665ec81a08dcaa4e6d6c57db1c5d145",
+      "before_sha256": "2fa25a2cd438c4ad935b80ee5760991149b6e2eeb20b9a0112851a5ae2d40c79",
+      "category": "linked-resource",
+      "change": "modified",
+      "key": "data/govstack-mappings.json",
+      "requires_review": true
+    },
+    {
+      "after_sha256": "d542ad2c31d9c1a9e2a454acc5b7e7b518462a1e17b32c881f762204b14d7e0b",
+      "before_sha256": "666c7b80665f2c42e45d2787b35bc1c6175744ac029ce6e6737d3212adaa4022",
+      "category": "linked-resource",
+      "change": "modified",
+      "key": "demo/govstack-procurement/procurement-evidence.md",
+      "requires_review": true
+    },
+    {
+      "after_sha256": "faac0842d645d5fc24423a75f4ab9db7898a10d7a1150371b73e5cdeaabe0da2",
+      "before_sha256": "ba77da5f9ab5b890b231941e3be5bf27024eff9a3d7748e16c4087137cf89625",
+      "category": "linked-resource",
+      "change": "modified",
+      "key": "docs/profiles/document-management.md",
+      "requires_review": true
+    },
+    {
+      "after_sha256": "4b02e0d58c0f0e624b5040adb727e48366939bc4e4deb7510e8a38d042410de3",
+      "before_sha256": "5ca2ac262c41c4bfb537aa3d2cb7f4f701d36c177b6273d0a6b15c8b2f5c009f",
+      "category": "linked-resource",
+      "change": "modified",
+      "key": "docs/upstream/govstack-mappings.md",
+      "requires_review": true
+    },
+    {
+      "after_sha256": "5fd6075229c5abc5f2b529d8d8b40acb562021c134b786eaf39a55ae51c79e89",
+      "before_sha256": "03721d6bb75ca2b7cccc308cab6b524df38c28cd72602606334a1ee702af4078",
+      "category": "linked-resource",
+      "change": "modified",
+      "key": "pagefind/pagefind-entry.json",
+      "requires_review": true
+    },
+    {
+      "after_sha256": "cf542f4735c48f28a53f301507a8697944d430544148a72f91dbe6cc766cd412",
+      "before_sha256": "879233a00c4a938c9359a589827663bd2ed83d928e961f7ddd681549ef678f3a",
+      "category": "public-json-hash",
+      "change": "modified",
+      "key": "api/knowledge.json",
+      "requires_review": true
+    },
+    {
+      "after_sha256": "b6c72b9fac607fa013ac0d9e3d04b8876a8d221fb6bdc79d2ef8e5ff3632c334",
+      "before_sha256": "a8f2840f0f878870c7e5d1fcacdee0f6febd4f570a6cf2246f9dc7abf7177668",
+      "category": "public-json-hash",
+      "change": "modified",
+      "key": "api/summary.json",
+      "requires_review": true
+    },
+    {
+      "after_sha256": "0bc1d4d39be2d912e79f0047c4b49e9434d6f72a858c38d216a61e4de7a6ee79",
+      "before_sha256": "69cd9e03202c67a946059bdaea371e2fd375a300ab673fd0096070430898b667",
+      "category": "public-json-hash",
+      "change": "modified",
+      "key": "data/catalogue.json",
+      "requires_review": true
+    },
+    {
+      "after_sha256": "79335128b7059bb1a3257ff046cdf96fe665ec81a08dcaa4e6d6c57db1c5d145",
+      "before_sha256": "2fa25a2cd438c4ad935b80ee5760991149b6e2eeb20b9a0112851a5ae2d40c79",
+      "category": "public-json-hash",
+      "change": "modified",
+      "key": "data/govstack-mappings.json",
+      "requires_review": true
+    },
+    {
+      "after_sha256": "fc0da1f2da154d4565f1cdd15ffb1b14c2dfb170d9a70dea97a2817b7e3f69f1",
+      "before_sha256": "9254074b883d26074fbeee49c2f3581e450a5a6e0b5227ae912cdd2bf2d335d2",
+      "category": "contract",
+      "change": "modified",
+      "key": "workers/occ-mcp/src/service.js",
+      "requires_review": true
+    }
+  ],
   "schema_version": "2.0",
   "summary": {
-    "added": 0,
-    "by_category": {},
-    "modified": 0,
+    "added": 15,
+    "by_category": {
+      "anchor": {
+        "added": 1
+      },
+      "contract": {
+        "modified": 1
+      },
+      "fragment-reference": {
+        "added": 2
+      },
+      "linked-resource": {
+        "modified": 8
+      },
+      "page-link": {
+        "added": 1
+      },
+      "prose": {
+        "added": 7
+      },
+      "public-json-hash": {
+        "modified": 4
+      },
+      "section": {
+        "added": 1
+      },
+      "table": {
+        "added": 1
+      },
+      "table-row": {
+        "added": 2,
+        "removed": 2
+      }
+    },
+    "modified": 13,
     "relocated": 0,
-    "removed": 0,
-    "requires_review": 0
+    "removed": 2,
+    "requires_review": 15
   }
 }

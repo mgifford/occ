@@ -30,6 +30,9 @@
 /* Reflow guards for grid and figure content at 320px */
 .layout-split>*{min-width:0;max-width:100%}
 .diagram,.diagram-grid,.diagram-block,.tablewrap{min-width:0;max-width:100%}
+/* Text-heavy tables scroll inside .tablewrap on narrow screens instead of breaking words. */
+.readable-table{min-width:38rem}
+.readable-table :is(th,td){overflow-wrap:normal;word-break:normal}
 
 /* Dark mode: phase 1, page chrome and components. SVG figures remain light
    paper insets until their self-theming phase. */

@@ -1,10 +1,10 @@
 {
   "algorithm": "sha256",
   "files": {
-    "adoption.html": "44d935a3119cb0b2dbd14fd9c380fecea550cf101d38864dd1ea046f1dc54ed6",
+    "adoption.html": "275d3e0b95618da4f67c76c162d4b827ad4e46cf9cc3a10cbf97b6bf0bd1528f",
     "architecture.html": "9ef097a36f1a73177bbe979e200d84b51faead5519e59d79fff328e8f9ef583d",
     "assurance.html": "b7cf18f232dd6e746261fe439576dedec8b9b53cd7be87d37c8844235256511e",
-    "building-blocks.html": "caf4b0ca3728a0566d916bbc18bd525b39bd0baa529a7cb393566e126fdfe320",
+    "building-blocks.html": "05e2da02c31cd68a388a65c5c2bdc806096491e4e987cfa25bb2f066b52441f8",
     "community.html": "bbe2633275f8dc602bc286a11b2f33452c16fb9c09056e54376077d06ce9e0ef",
     "compare.html": "a5a459bbfa981cbcd942a3b4490adb718020447b923df1deb57b3f2f4db4717b",
     "gaps.html": "8d6a4f110c237e6c740c6a360f823467fe9cc2e6195140242b8e88e52a7abc27",

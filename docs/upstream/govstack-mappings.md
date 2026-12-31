@@ -81,6 +81,17 @@ line and source key. They are not issued upstream ids. The four live mapping row
 validator checks the label is registered and lists the mapping. The other five labels are recorded
 as not yet mapped.
 
+## When upstream wording is removed
+
+Record it in the top-level `upstream_changes` list. Do not edit, renumber or delete the mapping. Each
+entry names the published version, the changelog and its digest, the date checked, what was removed,
+the closest published requirements and what they do not cover. The closest requirements are
+`not-reviewed` candidates. The generated pages, the procurement export and `get_govstack_mapping`
+(as `upstream_change`) show the entry next to the affected mapping.
+
+The first entry covers GVM-DOC-001 to GVM-DOC-004, whose source section is not in Document
+Management 1.0-rc.
+
 ## Adding and superseding a row
 
 1. Confirm the source key exists in the source register and that the upstream wording is read at

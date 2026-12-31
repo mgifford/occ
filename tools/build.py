@@ -8,6 +8,8 @@ from links import SPRITE, add_source_links, host_name, mark_external
 import re
 from knowledge import build_knowledge, public_research
 from repository_inventory import build as build_repository_inventory
+from govstack_mappings import upstream_changes_by_mapping
+from govstack_procurement import upstream_warning
 from transition_planner import build_plan as build_transition_plan
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -1019,6 +1021,7 @@ readiness_governance_html = section(
     'Readiness is not a maturity score. Record what exists, what is missing and who owns the gap.',
     cls='white', ident='authorization-readiness')
 
+govstack_changes = upstream_changes_by_mapping(GOVSTACK_MAPPINGS_DOC)
 govstack_procurement_rows = []
 for item in GOVSTACK_PROCUREMENT:
     evidence = item['evidence']
@@ -1033,12 +1036,15 @@ for item in GOVSTACK_PROCUREMENT:
         ' — ' + e(applicability['condition']) if applicability.get('condition') else '')
     steps = '<ol>' + ''.join(f'<li>{e(step)}</li>' for step in item['acceptance_steps']) + '</ol>'
     limitations = '<ul>' + ''.join(f'<li>{e(x)}</li>' for x in evidence['limitations']) + '</ul>'
+    warning = upstream_warning(item, govstack_changes)
+    warning_html = (f'<p><strong>Warning:</strong> {e(warning)} '
+                    + link('building-blocks.html#document-management-1-0-rc', 'What changed') + '.</p>') if warning else ''
     govstack_procurement_rows.append(
         f'<tr id="{e(item["id"])}"><th scope="row"><code>{e(item["id"])}</code><br>'
         f'{e(item["title"])}<br><span class="small">{e(item["profile"])}</span></th>'
         f'<td><p><strong>Requirement:</strong> {req_links}</p><p>{e(item["patient_need"])}</p>'
         f'<p class="small">Mapping: {map_links}<br>Tests: {test_links}</p></td>'
-        f'<td><p><strong>Upstream edition:</strong> {e(upstream.get("edition") or "not established")}</p>'
+        f'<td>{warning_html}<p><strong>Upstream edition:</strong> {e(upstream.get("edition") or "not established")}</p>'
         f'<p><strong>Module:</strong> {e(upstream.get("module") or "not established")}</p>'
         f'<p><strong>Level:</strong> {e(upstream.get("level") or "not established")}</p>'
         f'<p><strong>OCC addition:</strong> {e(item["occ_addition"])}</p></td>'
@@ -2201,10 +2207,15 @@ for mapping in sorted(GOVSTACK_MAPPINGS, key=lambda item: item['id']):
         f'<td>{e(level)} / {e(upstream_status)}</td>'
         f'<td>{e(mapping["relationship"])}</td>'
         f'<td>{e(mapping["test_outcome"])}</td></tr>')
+    change_note = ''
+    if mapping['id'] in govstack_changes:
+        change, row = govstack_changes[mapping['id']]
+        change_note = (f'<p><strong>Removed upstream.</strong> Not in version {e(change["published_version"])}, checked '
+                       f'{e(change["checked_at"])}. {e(row["not_covered"])}</p>')
     govstack_mapping_details.append(
         f'<details class="mapping-detail" id="{e(mapping["id"])}">'
         f'<summary><code>{e(mapping["id"])}</code> · {e(mapping["check_label"])} · '
-        f'{e(mapping["relationship"])}</summary>'
+        f'{e(mapping["relationship"])}</summary>{change_note}'
         f'<p><strong>Rationale.</strong> {e(mapping["rationale"])}</p>'
         f'<p><strong>Conditions.</strong> {e(condition_text)}</p>'
         f'<p><strong>Verification method.</strong> {e(mapping["verification_method"])}</p>'
@@ -2218,6 +2229,29 @@ for mapping in sorted(GOVSTACK_MAPPINGS, key=lambda item: item['id']):
         f'<p class="small">Source: {link(source["preview_url"], source["title"])} '
         f'({e(source["declared_version"]["value"])}, revision '
         f'<code>{e(source["displayed_revision"])}</code>).</p></details>')
+
+govstack_change_html = ''
+for change in GOVSTACK_MAPPINGS_DOC.get('upstream_changes', []):
+    rows = ''
+    for row in change['mappings']:
+        closest = '<br>'.join(
+            f'{link(x["url"], x["requirement_id"])} ({e(x["level"])}, {e(x["module"])})' for x in row['closest']) or 'None found'
+        check = next(m['check_label'] for m in GOVSTACK_MAPPINGS if m['id'] == row['mapping_id'])
+        rows += (f'<tr><th scope="row"><a href="#{e(row["mapping_id"])}"><code>{e(row["mapping_id"])}</code></a><br>{e(check)}</th>'
+                 f'<td>{closest}</td><td>{e(row["not_covered"])}</td></tr>')
+    title = f'Document Management {change["published_version"]}'
+    govstack_change_html += section(
+        f'What changed in {e(title)}',
+        f'<div class="callout warning"><p>{e(change["summary"])}</p></div>'
+        f'<p>The mappings in the crosswalk stay as a dated record of the 0.6 draft. The closest requirements were found on '
+        f'{e(change["checked_at"])} and are <strong>unreviewed candidates</strong>, not new mappings. Those in '
+        f'<code>records-management</code> apply only to software that claims that extension. '
+        + link(change['changelog_url'], 'Read the GovStack changelog') + '.</p>'
+        + f'<div class="tablewrap" tabindex="0" role="region" aria-label="{e(title)} changes">'
+        + f'<table class="readable-table"><caption>Mappings whose source section was removed, and the closest requirements in {e(change["published_version"])}</caption>'
+        + '<thead><tr><th scope="col">Mapping</th><th scope="col">Closest requirement</th>'
+        + '<th scope="col">What is not covered</th></tr></thead><tbody>' + rows + '</tbody></table></div>',
+        cls='white', ident='document-management-1-0-rc')
 
 govstack_mapping_section = section(
     'GovStack requirement crosswalk',
@@ -2283,7 +2317,7 @@ page('building-blocks.html', 'Building blocks',
              'Every record states its origin, specification reference, healthcare application and the software identified so far. Missing software is recorded as a gap rather than filled with a plausible-looking example.') +
      section('Do not confuse compatibility with interchangeability',
              '<p>For a real replacement, compare exact versions, profile support, operations, migration and rollback. A terminology service may share some FHIR operations with another while using different code-system versions or content licences. An identity provider may support OIDC without implementing clinical authorization.</p><div class="actions">' +
-             btn('sandbox.html', 'Explore swap scenarios') + btn('software.html', 'Browse the software catalogue') + btn('gaps.html', 'View missing capabilities', True) + '</div>', cls='tinted') + section('WHO DPI-H components', who_table, 'All twelve components from the WHO/ITU DPI-H Draft V1.0 are mapped to candidate OCC blocks. These are investigation leads, not verified equivalence claims. Read the <a href="who-dpi-h.html">WHO DPI-H alignment</a> for goals, mapping notes and Appendix C review status.', cls='white') + govstack_source_section + govstack_mapping_section, True)
+             btn('sandbox.html', 'Explore swap scenarios') + btn('software.html', 'Browse the software catalogue') + btn('gaps.html', 'View missing capabilities', True) + '</div>', cls='tinted') + section('WHO DPI-H components', who_table, 'All twelve components from the WHO/ITU DPI-H Draft V1.0 are mapped to candidate OCC blocks. These are investigation leads, not verified equivalence claims. Read the <a href="who-dpi-h.html">WHO DPI-H alignment</a> for goals, mapping notes and Appendix C review status.', cls='white') + govstack_source_section + govstack_change_html + govstack_mapping_section, True)
 
 # Software catalogue
 LICENCE_ORDER = ['open-source', 'open-core', 'source-available', 'proprietary', 'unknown']
