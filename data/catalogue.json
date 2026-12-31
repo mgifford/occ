@@ -16097,6 +16097,94 @@
       "Rows are candidate edges. They are not a count of independently verified products and do not change any WHO/ITU Appendix C trace.",
       "A blank upstream id is represented by a local upstream_working_label with provisional: true. That label is not an upstream identifier."
     ],
+    "upstream_changes": [
+      {
+        "source_key": "govstack-document-management-beta-preview-3785bbd1",
+        "published_version": "1.0-rc",
+        "published_url": "https://specs.govstack.global/document-management",
+        "changelog_url": "https://specs.govstack.global/document-management/versions/changelog",
+        "changelog_sha256": "a806086a4428ec8e036ee661735550f0273e0be6d34d5099096398f6851d566c",
+        "checked_at": "2026-12-31",
+        "retrieval_method": "HTTP GET of the Markdown version of each published page. Requirement statements and levels were compared with the YAML files at commit 3785bbd1, using the label table in the changelog.",
+        "reviewer_status": "not-reviewed",
+        "summary": "GovStack removed Issued Document Access (DOC-1 to DOC-9), the section these mappings describe, after the 0.6 draft. Release candidate 1.0-rc has no requirement for the validity status of an issued document. The changelog says DOC-1 to DOC-8 are proposed again in a separate pull request; OCC has not checked its state. Overall, 150 requirements became 134: 16 were removed, none were added, no level changed and 3 statements were reworded.",
+        "review_period": {
+          "from": "2027-01-05",
+          "to": "2027-01-20"
+        },
+        "mappings": [
+          {
+            "mapping_id": "GVM-DOC-001",
+            "state": "removed-upstream",
+            "closest": [],
+            "not_covered": "No requirement to record that an issued document is valid, superseded or revoked, or to return that status without the content."
+          },
+          {
+            "mapping_id": "GVM-DOC-002",
+            "state": "removed-upstream",
+            "closest": [
+              {
+                "requirement_id": "req-38",
+                "level": "REQUIRED",
+                "module": "file-management",
+                "url": "https://specs.govstack.global/document-management/file-management-core/access-control#req-38"
+              },
+              {
+                "requirement_id": "req-47",
+                "level": "RECOMMENDED",
+                "module": "file-management",
+                "url": "https://specs.govstack.global/document-management/file-management-core/file-sharing#req-47"
+              },
+              {
+                "requirement_id": "req-50",
+                "level": "RECOMMENDED",
+                "module": "file-management",
+                "url": "https://specs.govstack.global/document-management/file-management-core/file-sharing#req-50"
+              }
+            ],
+            "not_covered": "Permissions can name a user or service, but an expiry date is optional. Share links can expire and be revoked, but are not tied to one requester. Neither records a purpose."
+          },
+          {
+            "mapping_id": "GVM-DOC-003",
+            "state": "removed-upstream",
+            "closest": [
+              {
+                "requirement_id": "req-124",
+                "level": "REQUIRED",
+                "module": "records-management",
+                "url": "https://specs.govstack.global/document-management/records-management-extension/records-audit-trail#req-124"
+              },
+              {
+                "requirement_id": "req-125",
+                "level": "RECOMMENDED",
+                "module": "records-management",
+                "url": "https://specs.govstack.global/document-management/records-management-extension/records-audit-trail#req-125"
+              }
+            ],
+            "not_covered": "Views and downloads are logged with the actor and a UTC time, but there is no grant reference and no list of releases for the person the document is about."
+          },
+          {
+            "mapping_id": "GVM-DOC-004",
+            "state": "removed-upstream",
+            "closest": [
+              {
+                "requirement_id": "req-82",
+                "level": "REQUIRED",
+                "module": "records-management",
+                "url": "https://specs.govstack.global/document-management/records-management-extension/records-capture#req-82"
+              },
+              {
+                "requirement_id": "req-103",
+                "level": "RECOMMENDED",
+                "module": "records-management",
+                "url": "https://specs.govstack.global/document-management/records-management-extension/records-processes#req-103"
+              }
+            ],
+            "not_covered": "Earlier versions are kept and amendments send a notice, but there is no notice that a document is superseded or revoked."
+          }
+        ]
+      }
+    ],
     "items": [
       {
         "id": "GVM-WALLET-001",

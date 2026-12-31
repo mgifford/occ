@@ -107,6 +107,7 @@ A record is read as separate columns: method = synthetic, supplier-provided, loc
 - **Requirement IDs:** OCC-GOVSTACK-WALLET-R001, OCC-PATIENT-SHARE-R001
 - **Mapping IDs:** GVM-DOC-001, GVM-DOC-002
 - **Test case IDs:** DOC-ACTION-001, DOC-ACTION-002, DOC-ACTION-003, DOC-ACTION-004, DOC-ACTION-005, DOC-ACTION-006, DOC-ACTION-007, DOC-ACTION-008, DOC-ACTION-009, DOC-ACTION-010
+- **Warning:** GovStack removed the section this row cites in version 1.0-rc (checked 2026-12-31). Do not ask suppliers to show conformance to it. The buyer question and acceptance steps are OCC proposals and do not depend on it.
 - **Upstream edition:** Document Management 0.6-draft test preview (3785bbd1)
 - **Upstream module:** Records Management / Issued Document Access
 - **Upstream level:** RECOMMENDED
@@ -135,6 +136,7 @@ A record is read as separate columns: method = synthetic, supplier-provided, loc
 - **Requirement IDs:** OCC-LHR-R002
 - **Mapping IDs:** GVM-DOC-004
 - **Test case IDs:** DOC-ACTION-011, DOC-ACTION-012
+- **Warning:** GovStack removed the section this row cites in version 1.0-rc (checked 2026-12-31). Do not ask suppliers to show conformance to it. The buyer question and acceptance steps are OCC proposals and do not depend on it.
 - **Upstream edition:** Document Management 0.6-draft test preview (3785bbd1)
 - **Upstream module:** Records Management / Issued Document Access
 - **Upstream level:** RECOMMENDED

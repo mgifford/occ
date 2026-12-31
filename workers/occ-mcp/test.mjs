@@ -83,6 +83,7 @@ if (!gmOcc.json.result.structuredContent.sources?.some(s => s.source_key === 'go
 if (!gmOcc.json.result.structuredContent.mappings?.some(m => m.source?.revision === '180a420b565cb785eb07bff69355031f704dc878')) throw new Error('GovStack revision missing');
 const gmDoc = await rpc({ jsonrpc: '2.0', id: 31, method: 'tools/call', params: { name: 'get_govstack_mapping', arguments: { upstream_working_label: 'DOC-4' } } }, session);
 if (gmDoc.json.result.structuredContent?.mappings?.[0]?.mapping_id !== 'GVM-DOC-001') throw new Error('get_govstack_mapping working-label lookup failed');
+if (gmDoc.json.result.structuredContent.mappings[0].upstream_change?.state !== 'removed-upstream') throw new Error('get_govstack_mapping must report wording removed upstream');
 const gmUnknown = await rpc({ jsonrpc: '2.0', id: 32, method: 'tools/call', params: { name: 'get_govstack_mapping', arguments: { occ_requirement_id: 'OCC-NO-SUCH-R999' } } }, session);
 if (gmUnknown.json.result.structuredContent?.state !== 'unknown' || gmUnknown.json.result.structuredContent?.mappings?.length !== 0) throw new Error('get_govstack_mapping must return explicit unknown');
 const gmBadArg = await rpc({ jsonrpc: '2.0', id: 33, method: 'tools/call', params: { name: 'get_govstack_mapping', arguments: { url: 'https://example.invalid/x' } } }, session);

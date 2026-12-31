@@ -49,6 +49,22 @@ class GovStackMappingTests(unittest.TestCase):
         self.assertTrue(all(x['reviewer_status'] == 'not-reviewed' for x in self.document['items']))
         self.assertTrue(all(x['test_outcome'] == 'not-tested' for x in self.document['items']))
 
+    def test_wording_removed_upstream_is_flagged_everywhere_it_is_cited(self):
+        rows = [row for change in self.document['upstream_changes'] for row in change['mappings']]
+        affected = {row['mapping_id'] for row in rows}
+        self.assertEqual(affected, {x['id'] for x in self.document['items'] if x['id'].startswith('GVM-DOC-')})
+        blocks = (ROOT / 'building-blocks.html').read_text()
+        self.assertEqual(blocks.count('Removed upstream.</strong>'), len(affected))
+        for page in ('adoption.html', 'demo/govstack-procurement/procurement-evidence.md'):
+            text = (ROOT / page).read_text()
+            self.assertEqual(text.count('GovStack removed the section this row cites'), 2, page)
+
+    def test_an_upstream_change_must_name_a_mapping_of_its_source(self):
+        for bad in ('GVM-WALLET-001', 'GVM-DOC-999', 'GVM-DOC-002'):
+            document = copy.deepcopy(self.document)
+            document['upstream_changes'][0]['mappings'][0]['mapping_id'] = bad
+            self.assertTrue(any('upstream change' in e for e in self.validate(document)), bad)
+
     def test_pilot_rows_keep_the_existing_parent_active_and_proposed(self):
         req = next(r for r in self.requirements if r['id'] == REQUIREMENT)
         before = copy.deepcopy(req)

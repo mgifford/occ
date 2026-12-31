@@ -113,7 +113,7 @@ class GovStackProcurementTests(unittest.TestCase):
         self.assertIn('aggregation_rule', self.doc)
 
     def test_html_and_markdown_exports_agree_on_ids_and_outcomes(self):
-        self.assertEqual(self.markdown, procurement.render_markdown(self.doc))
+        self.assertEqual(self.markdown, procurement.render_markdown(self.doc, self.mappings))
         self.assertTrue(self.section.strip())
         for item in self.doc['items']:
             self.assertIn(item['id'], self.section)

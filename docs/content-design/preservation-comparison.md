@@ -1,8 +1,8 @@
 # Preservation comparison
 
-- Baseline: `occ-preservation-2026-12-30-broken-link-replacements`
-- Observation: `886167f1681c9f658e31ad85fac3b482aebb06f94a18efa3cf7821a6a10c6db2`
-- Baseline observation digest: `886167f1681c9f658e31ad85fac3b482aebb06f94a18efa3cf7821a6a10c6db2`
+- Baseline: `occ-preservation-2026-12-31-document-management-1-0-rc`
+- Observation: `40d465fd0a946e7f0266a3177840f791eb6970cfeaa119e4275a01c7f9d4d928`
+- Baseline observation digest: `40d465fd0a946e7f0266a3177840f791eb6970cfeaa119e4275a01c7f9d4d928`
 
 This is a change report for review, not an automatic statement that the
 change was approved. Removals, modifications and relocations need a

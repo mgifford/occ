@@ -1,10 +1,10 @@
 {
-  "baseline_id": "occ-preservation-2026-12-30-broken-link-replacements",
-  "baseline_observation_sha256": "886167f1681c9f658e31ad85fac3b482aebb06f94a18efa3cf7821a6a10c6db2",
+  "baseline_id": "occ-preservation-2026-12-31-document-management-1-0-rc",
+  "baseline_observation_sha256": "40d465fd0a946e7f0266a3177840f791eb6970cfeaa119e4275a01c7f9d4d928",
   "changes": [],
   "generated_by": "tools/content_preservation.py",
   "kind": "content-preservation-comparison",
-  "observation_sha256": "886167f1681c9f658e31ad85fac3b482aebb06f94a18efa3cf7821a6a10c6db2",
+  "observation_sha256": "40d465fd0a946e7f0266a3177840f791eb6970cfeaa119e4275a01c7f9d4d928",
   "requires_review": [],
   "schema_version": "2.0",
   "summary": {

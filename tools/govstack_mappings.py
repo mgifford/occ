@@ -216,6 +216,19 @@ def validate_govstack_mappings(document, sources_document, requirements, journey
         return errors + ["GovStack mapping register must contain at least one item"]
 
     ids = {item.get("id") for item in items if isinstance(item, dict)}
+    source_of = {item.get("id"): item.get("source_key") for item in items if isinstance(item, dict)}
+    changed = set()
+    for change in document.get("upstream_changes") or []:
+        key = change.get("source_key")
+        if key not in sources:
+            errors.append(f"upstream change: unknown source_key {key!r}")
+        for row in change.get("mappings") or []:
+            mapping_id = row.get("mapping_id")
+            if source_of.get(mapping_id) != key:
+                errors.append(f"upstream change: {mapping_id!r} is not a mapping of {key}")
+            if mapping_id in changed:
+                errors.append(f"upstream change: {mapping_id} is listed twice")
+            changed.add(mapping_id)
     seen_ids = set()
     for index, item in enumerate(items):
         if not isinstance(item, dict):
@@ -377,6 +390,13 @@ def validate_govstack_mappings(document, sources_document, requirements, journey
     if catalogue is not None and catalogue.get("govstack_mappings") != document:
         errors.append("data/catalogue.json govstack_mappings is stale; run tools/build.py")
     return errors
+
+
+def upstream_changes_by_mapping(document):
+    """Map each affected mapping ID to its (change, row) observation."""
+    return {row["mapping_id"]: (change, row)
+            for change in document.get("upstream_changes") or []
+            for row in change["mappings"]}
 
 
 def mapping_ids_for_requirement(document, requirement_id):

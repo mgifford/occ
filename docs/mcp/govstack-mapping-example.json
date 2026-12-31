@@ -157,6 +157,7 @@
         ],
         "note": "Synthetic evidence is labelled synthetic and is not a supplier pass or independent reproduction. No product is qualified here."
       },
+      "upstream_change": null,
       "unresolved_limitations": [
         "Observed in the GovStack beta preview only; the canonical published page named by canonical_url was not compared, so its version remains unknown.",
         "The content snapshot and its full digest are upstream values from the page's visible snapshot text and title attribute; OCC has not recomputed the content snapshot from source files.",

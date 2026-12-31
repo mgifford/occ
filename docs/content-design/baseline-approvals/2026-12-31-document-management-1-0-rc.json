@@ -1,0 +1,10 @@
+{
+  "baseline_id": "occ-preservation-2026-12-31-document-management-1-0-rc",
+  "previous_baseline_id": "occ-preservation-2026-12-30-broken-link-replacements",
+  "approved_by": "Mike Gifford",
+  "approved_on": "2026-12-31",
+  "decision": "approved",
+  "justification": "On 2026-12-31 Mike Gifford wrote 'Yes, I approve promoting the content-preservation baseline for 218.' The request gave the counts: 15 added, 13 modified and 2 removed; none were relocated. The change records that GovStack removed Issued Document Access in Document Management 1.0-rc, keeps the four pinned mappings, and warns on two procurement rows. The two removals are the earlier versions of those rows. This approval covers content preservation. It does not review the choice of closest 1.0-rc requirements, and it does not claim a screen reader test.",
+  "observation_sha256": "40d465fd0a946e7f0266a3177840f791eb6970cfeaa119e4275a01c7f9d4d928",
+  "comparison_sha256": "5ae44dd84512e6ab6208586087ec84f5efee4f4ba6e40f62ea3c491df221200b"
+}

@@ -139,6 +139,10 @@ keeps its level, DRAFT status, source key, file and line; only DOC-4 to DOC-7 cu
 mapping rows. The Wallet and Document Management vocabularies, extension dependencies and module
 membership are checked from the pinned previews, not from a generic guess.
 
+The optional top-level `upstream_changes` records that a published version no longer has the wording a
+mapping cites. It is a dated, unreviewed observation and does not change the mapping. See the
+[mapping method](upstream/govstack-mappings.md#when-upstream-wording-is-removed).
+
 The monitor is documented in [`docs/upstream/govstack-monitor.md`](upstream/govstack-monitor.md). Its candidates are not part of `data/catalogue.json` and are never read by the MCP service. `tools/govstack_monitor.py` validates snapshots before comparison; an explicit `--refresh` is the only network path.
 
 ## WHO DPI-H coverage decisions

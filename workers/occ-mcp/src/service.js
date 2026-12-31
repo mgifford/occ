@@ -593,7 +593,18 @@ export function createService({ load, loadPath, knowledge }) {
           reviewed_checked_at: mappingDoc.checked_at,
         };
       }
+      const changeFor = id => {
+        for (const change of mappingDoc.upstream_changes || []) {
+          const row = change.mappings.find(x => x.mapping_id === id);
+          if (row) {
+            const { mappings: _, ...observation } = change;
+            return { ...observation, ...row };
+          }
+        }
+        return null;
+      };
       const mappingViews = rows.map(m => {
+        const upstreamChange = changeFor(m.id);
         const source = sourceById[m.source_key] || null;
         const procRows = procurement.filter(p => (p.mapping_ids || []).includes(m.id));
         const affectedJourneys = (m.journey_stages || []).map(stage => ({
@@ -602,6 +613,7 @@ export function createService({ load, loadPath, knowledge }) {
         const unresolvedLimitations = [...new Set([
           ...(source?.limitations || []),
           ...procRows.flatMap(p => p.evidence?.limitations || []),
+          ...(upstreamChange ? [upstreamChange.summary] : []),
           `Mapping is ${m.status}; reviewer_status is ${m.reviewer_status}; test_outcome is ${m.test_outcome}.`,
         ])];
         return {
@@ -643,6 +655,7 @@ export function createService({ load, loadPath, knowledge }) {
             })),
             note: 'Synthetic evidence is labelled synthetic and is not a supplier pass or independent reproduction. No product is qualified here.',
           },
+          upstream_change: upstreamChange,
           unresolved_limitations: unresolvedLimitations,
         };
       });
