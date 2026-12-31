@@ -4,7 +4,7 @@ Phase 0.1 separates three things that the original manifest combined:
 
 | Artifact | Role | Normal regeneration |
 | --- | --- | --- |
-| [`preservation-baseline.json`](preservation-baseline.json) | The active approved snapshot (`occ-preservation-2026-12-30-broken-link-replacements`), which supersedes the earlier archived baselines. | **Never rewritten** by the inventory command. |
+| [`preservation-baseline.json`](preservation-baseline.json) | The active approved snapshot (`occ-preservation-2026-12-31-document-management-1-0-rc`), which supersedes the earlier archived baselines. | **Never rewritten** by the inventory command. |
 | [`preservation-observation.json`](preservation-observation.json) | The content observed in the current checkout. | Rewritten by `tools/content_inventory.py`. |
 | [`preservation-comparison.json`](preservation-comparison.json) and [`.md`](preservation-comparison.md) | Added, removed, modified and relocated content, with review flags. | Rewritten from baseline and observation. |
 
@@ -42,6 +42,13 @@ observation as `occ-preservation-2026-12-30-broken-link-replacements`: 10 additi
 [`preservation-comparisons/broken-link-replacements-2026-12-30.json`](preservation-comparisons/broken-link-replacements-2026-12-30.json);
 the explicit approval is
 [`baseline-approvals/2026-12-30-broken-link-replacements.json`](baseline-approvals/2026-12-30-broken-link-replacements.json).
+
+On 2026-12-31 Mike Gifford approved the PR #218 observation before merging, as
+`occ-preservation-2026-12-31-document-management-1-0-rc`: 15 additions, 13 modified items, 2 removals and
+0 relocations. The comparison is archived at
+[`preservation-comparisons/document-management-1-0-rc-2026-12-31.json`](preservation-comparisons/document-management-1-0-rc-2026-12-31.json);
+the explicit approval is
+[`baseline-approvals/2026-12-31-document-management-1-0-rc.json`](baseline-approvals/2026-12-31-document-management-1-0-rc.json).
 
 The original identifier-only manifest remains archived at
 [`preservation-baselines/phase-0-2026-12-19-manifest-v1.json`](preservation-baselines/phase-0-2026-12-19-manifest-v1.json).

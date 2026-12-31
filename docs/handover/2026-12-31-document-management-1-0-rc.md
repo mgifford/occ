@@ -34,9 +34,14 @@ in a separate pull request, and DOC-9 was dropped as a niche use.
 - **Not reviewed:** the choice of closest requirements. It needs a person who knows the domain.
 - **Not checked:** the separate GovStack pull request for DOC-1 to DOC-8.
 
+## Approval
+
+Mike Gifford approved the content-preservation comparison on 2026-12-31. It was promoted as
+`occ-preservation-2026-12-31-document-management-1-0-rc`
+([approval](../content-design/baseline-approvals/2026-12-31-document-management-1-0-rc.json)).
+
 ## Outstanding
 
-- Mike Gifford needs to approve the content-preservation baseline before this merges.
 - Mike Gifford plans to raise the removed section with GovStack. Comments are open from 5 to 20 January 2027.
 - Decide whether to map to 1.0 once it is published. Requirement numbers are not final until then.
 
