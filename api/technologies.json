@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0",
-  "snapshot": "2026-12-29",
+  "snapshot": "2027-01-01",
   "note": "Technology identifiers detected in measured Technical Profiles; absence is not proof of non-use.",
   "technologies": [
     {
@@ -27,7 +27,8 @@
       "software_ids": [
         "authentik",
         "localai",
-        "open-policy-agent"
+        "open-policy-agent",
+        "openfga"
       ]
     },
     {
@@ -44,6 +45,7 @@
         "cabolabs-ehrserver",
         "cql-engine",
         "ohs-player",
+        "open-integration-engine",
         "synthea"
       ]
     },
@@ -109,7 +111,9 @@
         "medplum",
         "msupply",
         "open-concept-lab",
+        "open-integration-engine",
         "open-policy-agent",
+        "openfga",
         "openfhir",
         "openhim",
         "openimis",
@@ -195,9 +199,11 @@
         "open-concept-lab",
         "open-data-contract-standard",
         "open-hospital",
+        "open-integration-engine",
         "open-policy-agent",
         "opencr",
         "openehr-on-sql",
+        "openfga",
         "openfhir",
         "openhim",
         "openimis",
@@ -244,7 +250,6 @@
         "runtime"
       ],
       "software_ids": [
-        "authentik",
         "open-concept-lab",
         "openimis"
       ]
@@ -455,6 +460,7 @@
       ],
       "software_ids": [
         "llama-cpp",
+        "localai",
         "vllm"
       ]
     },
@@ -472,17 +478,6 @@
         "openlmis",
         "snowstorm",
         "sovereign-cloud-stack"
-      ]
-    },
-    {
-      "id": "fluent",
-      "label": "Fluent",
-      "category": "language",
-      "roles": [
-        "runtime"
-      ],
-      "software_ids": [
-        "ferroterm"
       ]
     },
     {
@@ -534,6 +529,7 @@
         "igrant-io",
         "localai",
         "open-policy-agent",
+        "openfga",
         "sovereign-cloud-stack"
       ]
     },
@@ -637,6 +633,7 @@
         "ohs-player",
         "open-concept-lab",
         "open-hospital",
+        "open-integration-engine",
         "openfhir",
         "openmrs",
         "openrefine",
@@ -679,6 +676,8 @@
         "ohdsi-data-quality-dashboard",
         "ohs-player",
         "open-concept-lab",
+        "open-hospital",
+        "open-integration-engine",
         "opencr",
         "openehr-on-sql",
         "openehrtool-v2",
@@ -712,7 +711,6 @@
       ],
       "software_ids": [
         "cql-engine",
-        "localai",
         "ohs-player"
       ]
     },
@@ -737,7 +735,6 @@
       "software_ids": [
         "flatehr",
         "igrant-io",
-        "localai",
         "open-hospital",
         "sovereign-cloud-stack"
       ]
@@ -934,7 +931,8 @@
       "software_ids": [
         "apache-nifi",
         "baserow",
-        "open-concept-lab"
+        "open-concept-lab",
+        "open-hospital"
       ]
     },
     {
@@ -994,6 +992,9 @@
         "care-ohc",
         "community-health-toolkit",
         "cql-engine",
+        "ferrobridge",
+        "ferroehr",
+        "ferroterm",
         "inferno",
         "keycloak",
         "lhc-forms",
@@ -1025,17 +1026,6 @@
         "opencr",
         "openehrtool-v2",
         "x-road"
-      ]
-    },
-    {
-      "id": "wgsl",
-      "label": "WGSL",
-      "category": "language",
-      "roles": [
-        "runtime"
-      ],
-      "software_ids": [
-        "llama-cpp"
       ]
     },
     {
@@ -1123,12 +1113,8 @@
         "test"
       ],
       "software_ids": [
-        "authentik",
-        "llama-cpp",
         "openimis",
-        "prozorro-sale",
-        "snowstorm",
-        "vllm"
+        "prozorro-sale"
       ]
     }
   ]

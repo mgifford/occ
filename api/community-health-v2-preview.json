@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0",
-  "snapshot": "2026-12-29",
+  "snapshot": "2027-01-01",
   "methodology_version": "2.0-draft",
   "status": "preview-not-scored",
   "note": "Evidence dimensions only. No v2 composite score or ranking is published; legacy scores are unchanged.",
@@ -12,21 +12,21 @@
         "activity": {
           "commits_12m": null,
           "active_weeks_12m": 52,
-          "last_commit": "2026-12-19T15:57:20Z"
+          "last_commit": "2027-01-01T10:25:48Z"
         },
         "contributors": {
-          "lifetime_reported": 484,
-          "active_12m": 184,
-          "top_contributor_share": 0.38,
-          "concentration_hhi": 0.154
+          "lifetime_reported": 516,
+          "active_12m": 212,
+          "top_contributor_share": 0.351,
+          "concentration_hhi": 0.136
         },
         "responsiveness": {
           "issue_closure": null,
           "median_issue_response_hours": null,
           "issue_response_proportion": null,
-          "pr_review_proportion": 0.9,
-          "median_pr_review_hours": 50.27,
-          "pr_merge_proportion": 0.1
+          "pr_review_proportion": 0.6,
+          "median_pr_review_hours": 121.31,
+          "pr_merge_proportion": 0.2
         },
         "governance": {
           "code_of_conduct": "https://github.com/apache/fineract/blob/develop/CODE_OF_CONDUCT.md",
@@ -35,8 +35,8 @@
           "accessibility_file": false
         },
         "adoption_context": {
-          "stars": 2742,
-          "forks": 3132,
+          "stars": 2790,
+          "forks": 3220,
           "github_release_downloads": 0
         }
       },
@@ -59,21 +59,21 @@
         "activity": {
           "commits_12m": null,
           "active_weeks_12m": 52,
-          "last_commit": "2026-12-19T08:34:48Z"
+          "last_commit": "2027-01-01T13:54:30Z"
         },
         "contributors": {
-          "lifetime_reported": 1840,
-          "active_12m": 153,
-          "top_contributor_share": 0.055,
+          "lifetime_reported": 1848,
+          "active_12m": 157,
+          "top_contributor_share": 0.062,
           "concentration_hhi": 0.021
         },
         "responsiveness": {
           "issue_closure": null,
           "median_issue_response_hours": null,
           "issue_response_proportion": null,
-          "pr_review_proportion": 0.1,
-          "median_pr_review_hours": 798.45,
-          "pr_merge_proportion": 0.0
+          "pr_review_proportion": 0.7,
+          "median_pr_review_hours": 16.41,
+          "pr_merge_proportion": 0.1
         },
         "governance": {
           "code_of_conduct": "https://github.com/apache/.github/blob/main/.github/CODE_OF_CONDUCT.md",
@@ -82,8 +82,8 @@
           "accessibility_file": false
         },
         "adoption_context": {
-          "stars": 34511,
-          "forks": 15778,
+          "stars": 34610,
+          "forks": 15834,
           "github_release_downloads": 0
         }
       },
@@ -112,16 +112,16 @@
         "contributors": {
           "lifetime_reported": 33,
           "active_12m": 13,
-          "top_contributor_share": 0.393,
-          "concentration_hhi": 0.221
+          "top_contributor_share": 0.386,
+          "concentration_hhi": 0.217
         },
         "responsiveness": {
           "issue_closure": 0.3,
           "median_issue_response_hours": 12289.98,
           "issue_response_proportion": 0.2,
-          "pr_review_proportion": 0.7,
-          "median_pr_review_hours": 126.45,
-          "pr_merge_proportion": 0.6
+          "pr_review_proportion": 0.2,
+          "median_pr_review_hours": 311.82,
+          "pr_merge_proportion": 0.1
         },
         "governance": {
           "code_of_conduct": null,
@@ -131,7 +131,7 @@
         },
         "adoption_context": {
           "stars": 70,
-          "forks": 32,
+          "forks": 33,
           "github_release_downloads": 0
         }
       },
@@ -153,21 +153,21 @@
         "activity": {
           "commits_12m": null,
           "active_weeks_12m": 52,
-          "last_commit": "2026-12-19T14:54:38Z"
+          "last_commit": "2027-01-01T04:47:42Z"
         },
         "contributors": {
-          "lifetime_reported": 684,
-          "active_12m": 163,
-          "top_contributor_share": 0.348,
-          "concentration_hhi": 0.163
+          "lifetime_reported": 691,
+          "active_12m": 161,
+          "top_contributor_share": 0.352,
+          "concentration_hhi": 0.164
         },
         "responsiveness": {
-          "issue_closure": 0.125,
-          "median_issue_response_hours": 35.67,
-          "issue_response_proportion": 0.125,
-          "pr_review_proportion": 0.0,
-          "median_pr_review_hours": null,
-          "pr_merge_proportion": 0.1
+          "issue_closure": 0.0,
+          "median_issue_response_hours": 11.6,
+          "issue_response_proportion": 1.0,
+          "pr_review_proportion": 0.2,
+          "median_pr_review_hours": 266.58,
+          "pr_merge_proportion": 0.0
         },
         "governance": {
           "code_of_conduct": "https://github.com/goauthentik/authentik/blob/main/CODE_OF_CONDUCT.md",
@@ -176,9 +176,9 @@
           "accessibility_file": false
         },
         "adoption_context": {
-          "stars": 26708,
-          "forks": 2194,
-          "github_release_downloads": 7931
+          "stars": 26868,
+          "forks": 2226,
+          "github_release_downloads": 9804
         }
       },
       "technical_coverage": "partial",
@@ -197,8 +197,8 @@
       "dimensions": {
         "activity": {
           "commits_12m": null,
-          "active_weeks_12m": 51,
-          "last_commit": "2026-12-18T19:02:03Z"
+          "active_weeks_12m": 52,
+          "last_commit": "2026-12-30T14:32:52Z"
         },
         "contributors": {
           "lifetime_reported": 80,
@@ -207,12 +207,12 @@
           "concentration_hhi": 0.107
         },
         "responsiveness": {
-          "issue_closure": 0.375,
-          "median_issue_response_hours": 405.7,
-          "issue_response_proportion": 0.625,
-          "pr_review_proportion": 0.7,
-          "median_pr_review_hours": 30.21,
-          "pr_merge_proportion": 0.6
+          "issue_closure": 0.0,
+          "median_issue_response_hours": null,
+          "issue_response_proportion": 0.0,
+          "pr_review_proportion": 0.5,
+          "median_pr_review_hours": 31.65,
+          "pr_merge_proportion": 0.1
         },
         "governance": {
           "code_of_conduct": false,
@@ -221,17 +221,18 @@
           "accessibility_file": false
         },
         "adoption_context": {
-          "stars": 6579,
+          "stars": 6636,
           "forks": 815,
           "github_release_downloads": 0
         }
       },
       "technical_coverage": "partial",
       "coverage": {
-        "measured": 12,
+        "measured": 11,
         "total": 13,
         "state": "partial",
         "unmeasured": [
+          "median_response_hours",
           "accessibility_assessment"
         ]
       }
@@ -289,21 +290,21 @@
       "dimensions": {
         "activity": {
           "commits_12m": null,
-          "active_weeks_12m": 47,
-          "last_commit": "2026-12-01T10:25:17Z"
+          "active_weeks_12m": 46,
+          "last_commit": "2026-12-23T12:32:03Z"
         },
         "contributors": {
           "lifetime_reported": 151,
-          "active_12m": 56,
-          "top_contributor_share": 0.271,
-          "concentration_hhi": 0.122
+          "active_12m": 55,
+          "top_contributor_share": 0.302,
+          "concentration_hhi": 0.136
         },
         "responsiveness": {
           "issue_closure": 0.0,
-          "median_issue_response_hours": 337.24,
-          "issue_response_proportion": 0.6,
-          "pr_review_proportion": 0.2,
-          "median_pr_review_hours": 311.1,
+          "median_issue_response_hours": 16092.31,
+          "issue_response_proportion": 1.0,
+          "pr_review_proportion": 0.0,
+          "median_pr_review_hours": null,
           "pr_merge_proportion": 0.0
         },
         "governance": {
@@ -314,7 +315,7 @@
         },
         "adoption_context": {
           "stars": 571,
-          "forks": 448,
+          "forks": 457,
           "github_release_downloads": 0
         }
       },
@@ -334,22 +335,22 @@
       "dimensions": {
         "activity": {
           "commits_12m": null,
-          "active_weeks_12m": 37,
-          "last_commit": "2026-12-18T18:45:33Z"
+          "active_weeks_12m": 38,
+          "last_commit": "2026-12-23T03:27:45Z"
         },
         "contributors": {
           "lifetime_reported": 68,
           "active_12m": 18,
-          "top_contributor_share": 0.24,
-          "concentration_hhi": 0.16
+          "top_contributor_share": 0.243,
+          "concentration_hhi": 0.161
         },
         "responsiveness": {
-          "issue_closure": 0.286,
-          "median_issue_response_hours": 203.34,
-          "issue_response_proportion": 0.143,
-          "pr_review_proportion": 0.6,
-          "median_pr_review_hours": 22.95,
-          "pr_merge_proportion": 0.3
+          "issue_closure": 0.0,
+          "median_issue_response_hours": 705.05,
+          "issue_response_proportion": 0.1,
+          "pr_review_proportion": 0.5,
+          "median_pr_review_hours": 58.82,
+          "pr_merge_proportion": 0.0
         },
         "governance": {
           "code_of_conduct": "https://github.com/cqframework/clinical_quality_language/blob/main/CODE_OF_CONDUCT.md",
@@ -358,8 +359,8 @@
           "accessibility_file": false
         },
         "adoption_context": {
-          "stars": 342,
-          "forks": 157,
+          "stars": 345,
+          "forks": 161,
           "github_release_downloads": 0
         }
       },
@@ -379,7 +380,7 @@
       "dimensions": {
         "activity": {
           "commits_12m": null,
-          "active_weeks_12m": 13,
+          "active_weeks_12m": 10,
           "last_commit": "2026-12-14T15:41:51Z"
         },
         "contributors": {
@@ -392,8 +393,8 @@
           "issue_closure": 0.625,
           "median_issue_response_hours": 1.31,
           "issue_response_proportion": 0.75,
-          "pr_review_proportion": 0.6,
-          "median_pr_review_hours": 40.08,
+          "pr_review_proportion": 0.5,
+          "median_pr_review_hours": 78.26,
           "pr_merge_proportion": 0.6
         },
         "governance": {
@@ -404,7 +405,7 @@
         },
         "adoption_context": {
           "stars": 11,
-          "forks": 31,
+          "forks": 32,
           "github_release_downloads": 0
         }
       },
@@ -425,21 +426,21 @@
         "activity": {
           "commits_12m": null,
           "active_weeks_12m": 52,
-          "last_commit": "2026-12-18T08:58:18Z"
+          "last_commit": "2026-12-30T10:53:28Z"
         },
         "contributors": {
-          "lifetime_reported": 112,
-          "active_12m": 32,
-          "top_contributor_share": 0.227,
-          "concentration_hhi": 0.102
+          "lifetime_reported": 113,
+          "active_12m": 33,
+          "top_contributor_share": 0.223,
+          "concentration_hhi": 0.101
         },
         "responsiveness": {
           "issue_closure": null,
           "median_issue_response_hours": null,
           "issue_response_proportion": null,
-          "pr_review_proportion": 0.5,
-          "median_pr_review_hours": 7.6,
-          "pr_merge_proportion": 0.3
+          "pr_review_proportion": 0.0,
+          "median_pr_review_hours": null,
+          "pr_merge_proportion": 0.0
         },
         "governance": {
           "code_of_conduct": "https://github.com/dhis2/.github/blob/master/CODE_OF_CONDUCT.md",
@@ -448,8 +449,8 @@
           "accessibility_file": false
         },
         "adoption_context": {
-          "stars": 364,
-          "forks": 412,
+          "stars": 367,
+          "forks": 416,
           "github_release_downloads": 0
         }
       },
@@ -528,22 +529,22 @@
       "dimensions": {
         "activity": {
           "commits_12m": null,
-          "active_weeks_12m": 50,
-          "last_commit": "2026-12-18T12:04:43Z"
+          "active_weeks_12m": 51,
+          "last_commit": "2026-12-28T15:37:08Z"
         },
         "contributors": {
-          "lifetime_reported": 48,
-          "active_12m": 11,
-          "top_contributor_share": 0.406,
-          "concentration_hhi": 0.281
+          "lifetime_reported": 49,
+          "active_12m": 12,
+          "top_contributor_share": 0.383,
+          "concentration_hhi": 0.257
         },
         "responsiveness": {
-          "issue_closure": 0.25,
-          "median_issue_response_hours": 262.16,
+          "issue_closure": 0.5,
+          "median_issue_response_hours": 555.05,
           "issue_response_proportion": 0.75,
-          "pr_review_proportion": 0.8,
-          "median_pr_review_hours": 115.7,
-          "pr_merge_proportion": 0.8
+          "pr_review_proportion": 0.5,
+          "median_pr_review_hours": 134.78,
+          "pr_merge_proportion": 0.9
         },
         "governance": {
           "code_of_conduct": "https://github.com/ehrbase/ehrbase/blob/develop/CODE_OF_CONDUCT.md",
@@ -553,7 +554,7 @@
         },
         "adoption_context": {
           "stars": 394,
-          "forks": 156,
+          "forks": 158,
           "github_release_downloads": 0
         }
       },
@@ -573,22 +574,22 @@
       "dimensions": {
         "activity": {
           "commits_12m": null,
-          "active_weeks_12m": 25,
-          "last_commit": "2026-12-19T17:03:43Z"
+          "active_weeks_12m": 27,
+          "last_commit": "2027-01-01T11:34:54Z"
         },
         "contributors": {
           "lifetime_reported": 3,
           "active_12m": 4,
-          "top_contributor_share": 0.978,
-          "concentration_hhi": 0.957
+          "top_contributor_share": 0.977,
+          "concentration_hhi": 0.956
         },
         "responsiveness": {
-          "issue_closure": 0.1,
+          "issue_closure": 0.5,
           "median_issue_response_hours": null,
           "issue_response_proportion": 0.0,
           "pr_review_proportion": 0.0,
           "median_pr_review_hours": null,
-          "pr_merge_proportion": 0.8
+          "pr_merge_proportion": 0.7
         },
         "governance": {
           "code_of_conduct": "https://github.com/FerroHEALTH/FerroEHR/blob/main/CODE_OF_CONDUCT.md",
@@ -597,9 +598,9 @@
           "accessibility_file": false
         },
         "adoption_context": {
-          "stars": 69,
+          "stars": 70,
           "forks": 5,
-          "github_release_downloads": 667
+          "github_release_downloads": 695
         }
       },
       "technical_coverage": "partial",
@@ -668,22 +669,22 @@
       "dimensions": {
         "activity": {
           "commits_12m": null,
-          "active_weeks_12m": 48,
-          "last_commit": "2026-12-19T04:19:40Z"
+          "active_weeks_12m": 51,
+          "last_commit": "2027-01-01T01:32:06Z"
         },
         "contributors": {
           "lifetime_reported": 54,
           "active_12m": 25,
-          "top_contributor_share": 0.357,
-          "concentration_hhi": 0.19
+          "top_contributor_share": 0.361,
+          "concentration_hhi": 0.194
         },
         "responsiveness": {
-          "issue_closure": 0.4,
-          "median_issue_response_hours": 15.4,
-          "issue_response_proportion": 0.6,
-          "pr_review_proportion": 0.1,
-          "median_pr_review_hours": 394.21,
-          "pr_merge_proportion": 0.4
+          "issue_closure": 0.25,
+          "median_issue_response_hours": 17.48,
+          "issue_response_proportion": 0.5,
+          "pr_review_proportion": 0.3,
+          "median_pr_review_hours": 926.78,
+          "pr_merge_proportion": 0.2
         },
         "governance": {
           "code_of_conduct": false,
@@ -692,9 +693,9 @@
           "accessibility_file": true
         },
         "adoption_context": {
-          "stars": 109,
+          "stars": 110,
           "forks": 86,
-          "github_release_downloads": 24038
+          "github_release_downloads": 26724
         }
       },
       "technical_coverage": "partial",
@@ -713,22 +714,22 @@
       "dimensions": {
         "activity": {
           "commits_12m": null,
-          "active_weeks_12m": 41,
-          "last_commit": "2026-12-14T18:09:29Z"
+          "active_weeks_12m": 44,
+          "last_commit": "2026-12-29T14:13:17Z"
         },
         "contributors": {
-          "lifetime_reported": 399,
-          "active_12m": 18,
-          "top_contributor_share": 0.422,
-          "concentration_hhi": 0.294
+          "lifetime_reported": 400,
+          "active_12m": 19,
+          "top_contributor_share": 0.43,
+          "concentration_hhi": 0.295
         },
         "responsiveness": {
-          "issue_closure": 0.143,
-          "median_issue_response_hours": 6.17,
-          "issue_response_proportion": 0.429,
-          "pr_review_proportion": 0.0,
-          "median_pr_review_hours": null,
-          "pr_merge_proportion": 0.0
+          "issue_closure": 0.0,
+          "median_issue_response_hours": 15.35,
+          "issue_response_proportion": 0.5,
+          "pr_review_proportion": 0.1,
+          "median_pr_review_hours": 16.46,
+          "pr_merge_proportion": 0.3
         },
         "governance": {
           "code_of_conduct": false,
@@ -737,9 +738,9 @@
           "accessibility_file": false
         },
         "adoption_context": {
-          "stars": 9724,
-          "forks": 2932,
-          "github_release_downloads": 121975
+          "stars": 9733,
+          "forks": 2937,
+          "github_release_downloads": 122715
         }
       },
       "technical_coverage": "partial",
@@ -758,22 +759,22 @@
       "dimensions": {
         "activity": {
           "commits_12m": null,
-          "active_weeks_12m": 51,
-          "last_commit": "2026-12-17T07:32:49Z"
+          "active_weeks_12m": 52,
+          "last_commit": "2026-12-28T11:11:47Z"
         },
         "contributors": {
-          "lifetime_reported": 568,
-          "active_12m": 59,
-          "top_contributor_share": 0.151,
+          "lifetime_reported": 569,
+          "active_12m": 60,
+          "top_contributor_share": 0.149,
           "concentration_hhi": 0.091
         },
         "responsiveness": {
           "issue_closure": null,
           "median_issue_response_hours": null,
           "issue_response_proportion": null,
-          "pr_review_proportion": 0.3,
-          "median_pr_review_hours": 3.02,
-          "pr_merge_proportion": 0.2
+          "pr_review_proportion": 0.1,
+          "median_pr_review_hours": 179.15,
+          "pr_merge_proportion": 0.8
         },
         "governance": {
           "code_of_conduct": "https://github.com/geoserver/geoserver/blob/main/CODE_OF_CONDUCT.md",
@@ -782,8 +783,8 @@
           "accessibility_file": false
         },
         "adoption_context": {
-          "stars": 4515,
-          "forks": 2351,
+          "stars": 4520,
+          "forks": 2352,
           "github_release_downloads": 0
         }
       },
@@ -851,22 +852,22 @@
       "dimensions": {
         "activity": {
           "commits_12m": null,
-          "active_weeks_12m": 51,
-          "last_commit": "2026-12-18T22:51:33Z"
+          "active_weeks_12m": 52,
+          "last_commit": "2026-12-30T04:11:38Z"
         },
         "contributors": {
           "lifetime_reported": 351,
           "active_12m": 60,
-          "top_contributor_share": 0.237,
-          "concentration_hhi": 0.09
+          "top_contributor_share": 0.238,
+          "concentration_hhi": 0.091
         },
         "responsiveness": {
-          "issue_closure": 0.111,
-          "median_issue_response_hours": 495.02,
-          "issue_response_proportion": 0.222,
-          "pr_review_proportion": 0.4,
-          "median_pr_review_hours": 23.47,
-          "pr_merge_proportion": 0.2
+          "issue_closure": 0.1,
+          "median_issue_response_hours": null,
+          "issue_response_proportion": 0.0,
+          "pr_review_proportion": 0.1,
+          "median_pr_review_hours": 4.55,
+          "pr_merge_proportion": 0.1
         },
         "governance": {
           "code_of_conduct": false,
@@ -875,17 +876,18 @@
           "accessibility_file": false
         },
         "adoption_context": {
-          "stars": 2470,
-          "forks": 1530,
-          "github_release_downloads": 6453
+          "stars": 2472,
+          "forks": 1527,
+          "github_release_downloads": 7794
         }
       },
       "technical_coverage": "partial",
       "coverage": {
-        "measured": 12,
+        "measured": 11,
         "total": 13,
         "state": "partial",
         "unmeasured": [
+          "median_response_hours",
           "accessibility_assessment"
         ]
       }
@@ -896,7 +898,7 @@
       "dimensions": {
         "activity": {
           "commits_12m": null,
-          "active_weeks_12m": 13,
+          "active_weeks_12m": 11,
           "last_commit": "2026-12-09T19:31:43Z"
         },
         "contributors": {
@@ -943,7 +945,7 @@
       "dimensions": {
         "activity": {
           "commits_12m": null,
-          "active_weeks_12m": 10,
+          "active_weeks_12m": 11,
           "last_commit": "2026-12-17T17:01:15Z"
         },
         "contributors": {
@@ -990,14 +992,14 @@
       "dimensions": {
         "activity": {
           "commits_12m": null,
-          "active_weeks_12m": 49,
-          "last_commit": "2026-12-02T01:04:27Z"
+          "active_weeks_12m": 50,
+          "last_commit": "2026-12-17T07:34:39Z"
         },
         "contributors": {
           "lifetime_reported": 35,
           "active_12m": 14,
-          "top_contributor_share": 0.187,
-          "concentration_hhi": 0.109
+          "top_contributor_share": 0.199,
+          "concentration_hhi": 0.111
         },
         "responsiveness": {
           "issue_closure": 0.0,
@@ -1015,7 +1017,7 @@
         },
         "adoption_context": {
           "stars": 619,
-          "forks": 230,
+          "forks": 228,
           "github_release_downloads": 0
         }
       },
@@ -1037,21 +1039,21 @@
         "activity": {
           "commits_12m": null,
           "active_weeks_12m": 52,
-          "last_commit": "2026-12-19T12:11:51Z"
+          "last_commit": "2026-12-31T16:43:28Z"
         },
         "contributors": {
-          "lifetime_reported": 2041,
-          "active_12m": 186,
-          "top_contributor_share": 0.124,
+          "lifetime_reported": 2052,
+          "active_12m": 187,
+          "top_contributor_share": 0.122,
           "concentration_hhi": 0.034
         },
         "responsiveness": {
-          "issue_closure": 0.1,
-          "median_issue_response_hours": 1589.41,
-          "issue_response_proportion": 0.3,
-          "pr_review_proportion": 0.2,
-          "median_pr_review_hours": 14.28,
-          "pr_merge_proportion": 0.1
+          "issue_closure": 0.111,
+          "median_issue_response_hours": 39.89,
+          "issue_response_proportion": 0.889,
+          "pr_review_proportion": 0.1,
+          "median_pr_review_hours": 20.7,
+          "pr_merge_proportion": 0.0
         },
         "governance": {
           "code_of_conduct": "https://github.com/keycloak/.github/blob/main/CODE_OF_CONDUCT.md",
@@ -1060,9 +1062,9 @@
           "accessibility_file": false
         },
         "adoption_context": {
-          "stars": 38457,
-          "forks": 9378,
-          "github_release_downloads": 470742
+          "stars": 38838,
+          "forks": 9472,
+          "github_release_downloads": 594594
         }
       },
       "technical_coverage": "partial",
@@ -1082,21 +1084,21 @@
         "activity": {
           "commits_12m": null,
           "active_weeks_12m": 49,
-          "last_commit": "2026-12-14T18:37:11Z"
+          "last_commit": "2026-12-21T20:31:01Z"
         },
         "contributors": {
           "lifetime_reported": 26,
           "active_12m": 12,
-          "top_contributor_share": 0.69,
-          "concentration_hhi": 0.529
+          "top_contributor_share": 0.713,
+          "concentration_hhi": 0.553
         },
         "responsiveness": {
           "issue_closure": 0.4,
-          "median_issue_response_hours": 122.59,
-          "issue_response_proportion": 1.0,
+          "median_issue_response_hours": 114.8,
+          "issue_response_proportion": 0.9,
           "pr_review_proportion": 0.0,
           "median_pr_review_hours": null,
-          "pr_merge_proportion": 0.8
+          "pr_merge_proportion": 0.6
         },
         "governance": {
           "code_of_conduct": false,
@@ -1106,7 +1108,7 @@
         },
         "adoption_context": {
           "stars": 128,
-          "forks": 73,
+          "forks": 75,
           "github_release_downloads": 0
         }
       },
@@ -1127,20 +1129,20 @@
         "activity": {
           "commits_12m": null,
           "active_weeks_12m": 52,
-          "last_commit": "2026-12-19T19:28:01Z"
+          "last_commit": "2027-01-01T12:37:50Z"
         },
         "contributors": {
-          "lifetime_reported": 2490,
+          "lifetime_reported": 2582,
           "active_12m": 291,
-          "top_contributor_share": 0.125,
-          "concentration_hhi": 0.04
+          "top_contributor_share": 0.122,
+          "concentration_hhi": 0.039
         },
         "responsiveness": {
           "issue_closure": 0.0,
-          "median_issue_response_hours": null,
-          "issue_response_proportion": 0.0,
+          "median_issue_response_hours": 6.7,
+          "issue_response_proportion": 0.667,
           "pr_review_proportion": 0.6,
-          "median_pr_review_hours": 19.28,
+          "median_pr_review_hours": 39.55,
           "pr_merge_proportion": 0.1
         },
         "governance": {
@@ -1150,18 +1152,17 @@
           "accessibility_file": false
         },
         "adoption_context": {
-          "stars": 139873,
-          "forks": 27443,
-          "github_release_downloads": 30065
+          "stars": 141517,
+          "forks": 28259,
+          "github_release_downloads": 104670
         }
       },
       "technical_coverage": "partial",
       "coverage": {
-        "measured": 11,
+        "measured": 12,
         "total": 13,
         "state": "partial",
         "unmeasured": [
-          "median_response_hours",
           "accessibility_assessment"
         ]
       }
@@ -1173,21 +1174,21 @@
         "activity": {
           "commits_12m": null,
           "active_weeks_12m": 52,
-          "last_commit": "2026-12-19T18:07:25Z"
+          "last_commit": "2027-01-01T14:00:32Z"
         },
         "contributors": {
-          "lifetime_reported": 338,
-          "active_12m": 188,
-          "top_contributor_share": 0.737,
-          "concentration_hhi": 0.554
+          "lifetime_reported": 355,
+          "active_12m": 204,
+          "top_contributor_share": 0.731,
+          "concentration_hhi": 0.544
         },
         "responsiveness": {
           "issue_closure": 0.0,
-          "median_issue_response_hours": 33.3,
-          "issue_response_proportion": 0.111,
+          "median_issue_response_hours": 45.17,
+          "issue_response_proportion": 1.0,
           "pr_review_proportion": 0.0,
           "median_pr_review_hours": null,
-          "pr_merge_proportion": 0.1
+          "pr_merge_proportion": 0.3
         },
         "governance": {
           "code_of_conduct": false,
@@ -1196,9 +1197,9 @@
           "accessibility_file": false
         },
         "adoption_context": {
-          "stars": 50970,
-          "forks": 4714,
-          "github_release_downloads": 488724
+          "stars": 51261,
+          "forks": 4769,
+          "github_release_downloads": 842080
         }
       },
       "technical_coverage": "partial",
@@ -1265,21 +1266,21 @@
         "activity": {
           "commits_12m": null,
           "active_weeks_12m": 52,
-          "last_commit": "2026-12-18T23:20:14Z"
+          "last_commit": "2027-01-01T00:09:14Z"
         },
         "contributors": {
-          "lifetime_reported": 207,
-          "active_12m": 53,
-          "top_contributor_share": 0.148,
-          "concentration_hhi": 0.075
+          "lifetime_reported": 217,
+          "active_12m": 55,
+          "top_contributor_share": 0.156,
+          "concentration_hhi": 0.076
         },
         "responsiveness": {
-          "issue_closure": 0.25,
-          "median_issue_response_hours": null,
-          "issue_response_proportion": 0.0,
-          "pr_review_proportion": 0.5,
-          "median_pr_review_hours": 96.6,
-          "pr_merge_proportion": 0.0
+          "issue_closure": 0.167,
+          "median_issue_response_hours": 26.92,
+          "issue_response_proportion": 0.333,
+          "pr_review_proportion": 0.7,
+          "median_pr_review_hours": 16.49,
+          "pr_merge_proportion": 0.3
         },
         "governance": {
           "code_of_conduct": false,
@@ -1288,18 +1289,17 @@
           "accessibility_file": false
         },
         "adoption_context": {
-          "stars": 2879,
-          "forks": 1063,
-          "github_release_downloads": 1443
+          "stars": 2904,
+          "forks": 1087,
+          "github_release_downloads": 1424
         }
       },
       "technical_coverage": "partial",
       "coverage": {
-        "measured": 11,
+        "measured": 12,
         "total": 13,
         "state": "partial",
         "unmeasured": [
-          "median_response_hours",
           "accessibility_assessment"
         ]
       }
@@ -1320,9 +1320,9 @@
           "concentration_hhi": 0.453
         },
         "responsiveness": {
-          "issue_closure": 0.167,
+          "issue_closure": 0.143,
           "median_issue_response_hours": 862.81,
-          "issue_response_proportion": 0.333,
+          "issue_response_proportion": 0.286,
           "pr_review_proportion": 0.125,
           "median_pr_review_hours": 30.98,
           "pr_merge_proportion": 0.75
@@ -1356,18 +1356,18 @@
         "activity": {
           "commits_12m": null,
           "active_weeks_12m": 52,
-          "last_commit": "2026-12-18T06:23:29Z"
+          "last_commit": "2026-12-31T08:31:59Z"
         },
         "contributors": {
-          "lifetime_reported": 66,
-          "active_12m": 36,
-          "top_contributor_share": 0.283,
+          "lifetime_reported": 67,
+          "active_12m": 35,
+          "top_contributor_share": 0.287,
           "concentration_hhi": 0.142
         },
         "responsiveness": {
-          "issue_closure": 0.8,
-          "median_issue_response_hours": 233.72,
-          "issue_response_proportion": 0.9,
+          "issue_closure": 0.7,
+          "median_issue_response_hours": 153.03,
+          "issue_response_proportion": 0.8,
           "pr_review_proportion": 0.6,
           "median_pr_review_hours": 34.41,
           "pr_merge_proportion": 0.4
@@ -1379,9 +1379,9 @@
           "accessibility_file": false
         },
         "adoption_context": {
-          "stars": 45,
-          "forks": 37,
-          "github_release_downloads": 269
+          "stars": 46,
+          "forks": 39,
+          "github_release_downloads": 211
         }
       },
       "technical_coverage": "partial",
@@ -1481,8 +1481,8 @@
           "accessibility_file": false
         },
         "adoption_context": {
-          "stars": 2,
-          "forks": 2,
+          "stars": 3,
+          "forks": 3,
           "github_release_downloads": 0
         }
       },
@@ -1502,21 +1502,21 @@
       "dimensions": {
         "activity": {
           "commits_12m": null,
-          "active_weeks_12m": 48,
-          "last_commit": "2026-12-19T10:58:02Z"
+          "active_weeks_12m": 50,
+          "last_commit": "2026-12-31T10:56:56Z"
         },
         "contributors": {
           "lifetime_reported": 18,
           "active_12m": 7,
-          "top_contributor_share": 0.484,
-          "concentration_hhi": 0.319
+          "top_contributor_share": 0.329,
+          "concentration_hhi": 0.289
         },
         "responsiveness": {
           "issue_closure": null,
           "median_issue_response_hours": null,
           "issue_response_proportion": null,
-          "pr_review_proportion": 0.5,
-          "median_pr_review_hours": 24.68,
+          "pr_review_proportion": 0.8,
+          "median_pr_review_hours": 11.92,
           "pr_merge_proportion": 0.3
         },
         "governance": {
@@ -1549,22 +1549,22 @@
       "dimensions": {
         "activity": {
           "commits_12m": null,
-          "active_weeks_12m": 52,
-          "last_commit": "2026-12-17T20:39:41Z"
+          "active_weeks_12m": 51,
+          "last_commit": "2026-12-23T17:57:46Z"
         },
         "contributors": {
-          "lifetime_reported": 664,
+          "lifetime_reported": 671,
           "active_12m": 27,
           "top_contributor_share": 0.298,
           "concentration_hhi": 0.181
         },
         "responsiveness": {
-          "issue_closure": 0.1,
-          "median_issue_response_hours": 45.0,
+          "issue_closure": 0.2,
+          "median_issue_response_hours": 336.25,
           "issue_response_proportion": 0.6,
-          "pr_review_proportion": 0.5,
-          "median_pr_review_hours": 49.27,
-          "pr_merge_proportion": 0.1
+          "pr_review_proportion": 0.0,
+          "median_pr_review_hours": null,
+          "pr_merge_proportion": 0.0
         },
         "governance": {
           "code_of_conduct": "https://github.com/open-policy-agent/opa/blob/main/CODE_OF_CONDUCT.md",
@@ -1573,9 +1573,9 @@
           "accessibility_file": false
         },
         "adoption_context": {
-          "stars": 12605,
-          "forks": 1827,
-          "github_release_downloads": 1464441
+          "stars": 12671,
+          "forks": 1814,
+          "github_release_downloads": 2054321
         }
       },
       "technical_coverage": "partial",
@@ -1641,7 +1641,7 @@
       "dimensions": {
         "activity": {
           "commits_12m": null,
-          "active_weeks_12m": 46,
+          "active_weeks_12m": 48,
           "last_commit": "2026-12-15T12:56:02Z"
         },
         "contributors": {
@@ -1665,7 +1665,7 @@
           "accessibility_file": false
         },
         "adoption_context": {
-          "stars": 60,
+          "stars": 59,
           "forks": 62,
           "github_release_downloads": 0
         }
@@ -1688,22 +1688,22 @@
       "dimensions": {
         "activity": {
           "commits_12m": null,
-          "active_weeks_12m": 30,
-          "last_commit": "2026-12-08T19:37:52Z"
+          "active_weeks_12m": 32,
+          "last_commit": "2026-12-29T10:54:32Z"
         },
         "contributors": {
-          "lifetime_reported": 4,
-          "active_12m": 4,
-          "top_contributor_share": 0.861,
-          "concentration_hhi": 0.749
+          "lifetime_reported": 5,
+          "active_12m": 5,
+          "top_contributor_share": 0.843,
+          "concentration_hhi": 0.718
         },
         "responsiveness": {
-          "issue_closure": 0.0,
-          "median_issue_response_hours": null,
-          "issue_response_proportion": 0.0,
-          "pr_review_proportion": 0.5,
-          "median_pr_review_hours": 1.67,
-          "pr_merge_proportion": 0.5
+          "issue_closure": 0.6,
+          "median_issue_response_hours": 22.01,
+          "issue_response_proportion": 0.4,
+          "pr_review_proportion": 0.6,
+          "median_pr_review_hours": 2.49,
+          "pr_merge_proportion": 0.7
         },
         "governance": {
           "code_of_conduct": false,
@@ -1714,16 +1714,15 @@
         "adoption_context": {
           "stars": 33,
           "forks": 2,
-          "github_release_downloads": 5
+          "github_release_downloads": 6
         }
       },
       "technical_coverage": "partial",
       "coverage": {
-        "measured": 11,
+        "measured": 12,
         "total": 13,
         "state": "partial",
         "unmeasured": [
-          "median_response_hours",
           "accessibility_assessment"
         ]
       }
@@ -1734,7 +1733,7 @@
       "dimensions": {
         "activity": {
           "commits_12m": null,
-          "active_weeks_12m": 31,
+          "active_weeks_12m": 33,
           "last_commit": "2026-12-18T12:42:46Z"
         },
         "contributors": {
@@ -1759,7 +1758,7 @@
         },
         "adoption_context": {
           "stars": 13,
-          "forks": 85,
+          "forks": 86,
           "github_release_downloads": 0
         }
       },
@@ -1781,14 +1780,14 @@
       "dimensions": {
         "activity": {
           "commits_12m": null,
-          "active_weeks_12m": 13,
-          "last_commit": "2026-12-11T11:32:06Z"
+          "active_weeks_12m": 14,
+          "last_commit": "2026-12-21T12:31:59Z"
         },
         "contributors": {
-          "lifetime_reported": 71,
-          "active_12m": 5,
-          "top_contributor_share": 0.5,
-          "concentration_hhi": 0.355
+          "lifetime_reported": 72,
+          "active_12m": 6,
+          "top_contributor_share": 0.476,
+          "concentration_hhi": 0.324
         },
         "responsiveness": {
           "issue_closure": null,
@@ -1796,7 +1795,7 @@
           "issue_response_proportion": null,
           "pr_review_proportion": 0.6,
           "median_pr_review_hours": 158.93,
-          "pr_merge_proportion": 0.6
+          "pr_merge_proportion": 0.7
         },
         "governance": {
           "code_of_conduct": false,
@@ -1805,7 +1804,7 @@
           "accessibility_file": false
         },
         "adoption_context": {
-          "stars": 74,
+          "stars": 75,
           "forks": 67,
           "github_release_downloads": 0
         }
@@ -1828,7 +1827,7 @@
       "dimensions": {
         "activity": {
           "commits_12m": null,
-          "active_weeks_12m": 2,
+          "active_weeks_12m": 3,
           "last_commit": "2026-02-06T03:20:22Z"
         },
         "contributors": {
@@ -1922,22 +1921,22 @@
       "dimensions": {
         "activity": {
           "commits_12m": null,
-          "active_weeks_12m": 52,
-          "last_commit": "2026-12-19T13:36:51Z"
+          "active_weeks_12m": 51,
+          "last_commit": "2026-12-24T07:41:48Z"
         },
         "contributors": {
           "lifetime_reported": 851,
-          "active_12m": 104,
-          "top_contributor_share": 0.335,
-          "concentration_hhi": 0.135
+          "active_12m": 100,
+          "top_contributor_share": 0.339,
+          "concentration_hhi": 0.138
         },
         "responsiveness": {
-          "issue_closure": 0.3,
-          "median_issue_response_hours": 48.75,
-          "issue_response_proportion": 0.6,
-          "pr_review_proportion": 0.6,
-          "median_pr_review_hours": 8.38,
-          "pr_merge_proportion": 0.4
+          "issue_closure": 0.25,
+          "median_issue_response_hours": 11.73,
+          "issue_response_proportion": 0.625,
+          "pr_review_proportion": 0.7,
+          "median_pr_review_hours": 45.52,
+          "pr_merge_proportion": 0.1
         },
         "governance": {
           "code_of_conduct": "https://github.com/qgis/.github/blob/master/CODE_OF_CONDUCT.md",
@@ -1946,9 +1945,9 @@
           "accessibility_file": false
         },
         "adoption_context": {
-          "stars": 15023,
-          "forks": 3619,
-          "github_release_downloads": 3411
+          "stars": 15078,
+          "forks": 3629,
+          "github_release_downloads": 3750
         }
       },
       "technical_coverage": "partial",
@@ -1967,7 +1966,7 @@
       "dimensions": {
         "activity": {
           "commits_12m": null,
-          "active_weeks_12m": 37,
+          "active_weeks_12m": 38,
           "last_commit": "2026-12-10T10:30:03Z"
         },
         "contributors": {
@@ -1991,9 +1990,9 @@
           "accessibility_file": false
         },
         "adoption_context": {
-          "stars": 405,
-          "forks": 127,
-          "github_release_downloads": 1070
+          "stars": 411,
+          "forks": 128,
+          "github_release_downloads": 1126
         }
       },
       "technical_coverage": "partial",
@@ -2018,15 +2017,15 @@
         "contributors": {
           "lifetime_reported": 140,
           "active_12m": 11,
-          "top_contributor_share": 0.288,
+          "top_contributor_share": 0.286,
           "concentration_hhi": 0.193
         },
         "responsiveness": {
           "issue_closure": 0.0,
-          "median_issue_response_hours": 26.94,
-          "issue_response_proportion": 0.5,
-          "pr_review_proportion": 0.3,
-          "median_pr_review_hours": 0.31,
+          "median_issue_response_hours": 43.88,
+          "issue_response_proportion": 0.6,
+          "pr_review_proportion": 0.2,
+          "median_pr_review_hours": 13.94,
           "pr_merge_proportion": 0.4
         },
         "governance": {
@@ -2037,8 +2036,8 @@
         },
         "adoption_context": {
           "stars": 335,
-          "forks": 164,
-          "github_release_downloads": 488
+          "forks": 162,
+          "github_release_downloads": 508
         }
       },
       "technical_coverage": "partial",
@@ -2057,7 +2056,7 @@
       "dimensions": {
         "activity": {
           "commits_12m": null,
-          "active_weeks_12m": 41,
+          "active_weeks_12m": 46,
           "last_commit": "2026-12-18T14:00:34Z"
         },
         "contributors": {
@@ -2067,12 +2066,12 @@
           "concentration_hhi": 0.274
         },
         "responsiveness": {
-          "issue_closure": 0.333,
+          "issue_closure": 0.2,
           "median_issue_response_hours": 8.43,
-          "issue_response_proportion": 0.333,
-          "pr_review_proportion": 0.7,
-          "median_pr_review_hours": 100.01,
-          "pr_merge_proportion": 0.5
+          "issue_response_proportion": 0.4,
+          "pr_review_proportion": 0.6,
+          "median_pr_review_hours": 67.16,
+          "pr_merge_proportion": 0.4
         },
         "governance": {
           "code_of_conduct": "https://github.com/SovereignCloudStack/.github/blob/main/CODE_OF_CONDUCT.md",
@@ -2103,20 +2102,20 @@
         "activity": {
           "commits_12m": null,
           "active_weeks_12m": 52,
-          "last_commit": "2026-12-19T18:24:05Z"
+          "last_commit": "2027-01-01T10:00:14Z"
         },
         "contributors": {
-          "lifetime_reported": 4481,
-          "active_12m": 431,
-          "top_contributor_share": 0.143,
-          "concentration_hhi": 0.038
+          "lifetime_reported": 4637,
+          "active_12m": 435,
+          "top_contributor_share": 0.145,
+          "concentration_hhi": 0.041
         },
         "responsiveness": {
           "issue_closure": 0.0,
-          "median_issue_response_hours": 108.9,
-          "issue_response_proportion": 0.667,
-          "pr_review_proportion": 0.3,
-          "median_pr_review_hours": 162.13,
+          "median_issue_response_hours": 1.28,
+          "issue_response_proportion": 1.0,
+          "pr_review_proportion": 0.4,
+          "median_pr_review_hours": 364.65,
           "pr_merge_proportion": 0.0
         },
         "governance": {
@@ -2126,9 +2125,9 @@
           "accessibility_file": false
         },
         "adoption_context": {
-          "stars": 99154,
-          "forks": 26472,
-          "github_release_downloads": 1132978
+          "stars": 100006,
+          "forks": 27129,
+          "github_release_downloads": 1336227
         }
       },
       "technical_coverage": "partial",
@@ -2148,21 +2147,21 @@
         "activity": {
           "commits_12m": null,
           "active_weeks_12m": 52,
-          "last_commit": "2026-12-18T15:22:45Z"
+          "last_commit": "2026-12-31T09:50:53Z"
         },
         "contributors": {
           "lifetime_reported": 108,
           "active_12m": 18,
-          "top_contributor_share": 0.387,
-          "concentration_hhi": 0.22
+          "top_contributor_share": 0.385,
+          "concentration_hhi": 0.217
         },
         "responsiveness": {
           "issue_closure": null,
           "median_issue_response_hours": null,
           "issue_response_proportion": null,
-          "pr_review_proportion": 0.2,
-          "median_pr_review_hours": 11.56,
-          "pr_merge_proportion": 0.2
+          "pr_review_proportion": 0.3,
+          "median_pr_review_hours": 23.97,
+          "pr_merge_proportion": 0.4
         },
         "governance": {
           "code_of_conduct": "https://github.com/nordic-institute/X-Road/blob/develop/CODE_OF_CONDUCT.md",
@@ -2171,8 +2170,8 @@
           "accessibility_file": false
         },
         "adoption_context": {
-          "stars": 886,
-          "forks": 280,
+          "stars": 889,
+          "forks": 282,
           "github_release_downloads": 0
         }
       },
@@ -2453,7 +2452,7 @@
           "accessibility_file": false
         },
         "adoption_context": {
-          "stars": 0,
+          "stars": 1,
           "forks": 0,
           "github_release_downloads": 0
         }
@@ -2664,7 +2663,7 @@
       "dimensions": {
         "activity": {
           "commits_12m": null,
-          "active_weeks_12m": 4,
+          "active_weeks_12m": 5,
           "last_commit": "2026-09-14T09:08:48Z"
         },
         "contributors": {
@@ -2736,7 +2735,7 @@
         "adoption_context": {
           "stars": 232,
           "forks": 103,
-          "github_release_downloads": 9449
+          "github_release_downloads": 9508
         }
       },
       "technical_coverage": "partial",
@@ -2780,8 +2779,8 @@
         },
         "adoption_context": {
           "stars": 122,
-          "forks": 36,
-          "github_release_downloads": 9692
+          "forks": 35,
+          "github_release_downloads": 9720
         }
       },
       "technical_coverage": "partial",
@@ -2810,12 +2809,12 @@
           "concentration_hhi": 0.185
         },
         "responsiveness": {
-          "issue_closure": 0.2,
-          "median_issue_response_hours": 456.48,
-          "issue_response_proportion": 0.7,
-          "pr_review_proportion": 0.5,
-          "median_pr_review_hours": 267.68,
-          "pr_merge_proportion": 0.4
+          "issue_closure": 0.0,
+          "median_issue_response_hours": 394.96,
+          "issue_response_proportion": 0.833,
+          "pr_review_proportion": 0.4,
+          "median_pr_review_hours": 165.8,
+          "pr_merge_proportion": 0.2
         },
         "governance": {
           "code_of_conduct": false,
@@ -2824,8 +2823,8 @@
           "accessibility_file": false
         },
         "adoption_context": {
-          "stars": 200,
-          "forks": 131,
+          "stars": 202,
+          "forks": 134,
           "github_release_downloads": 0
         }
       },
@@ -2846,21 +2845,21 @@
         "activity": {
           "commits_12m": null,
           "active_weeks_12m": 52,
-          "last_commit": "2026-12-18T19:58:24Z"
+          "last_commit": "2026-12-29T14:22:11Z"
         },
         "contributors": {
-          "lifetime_reported": 771,
-          "active_12m": 75,
-          "top_contributor_share": 0.268,
-          "concentration_hhi": 0.125
+          "lifetime_reported": 777,
+          "active_12m": 80,
+          "top_contributor_share": 0.258,
+          "concentration_hhi": 0.117
         },
         "responsiveness": {
           "issue_closure": null,
           "median_issue_response_hours": null,
           "issue_response_proportion": null,
-          "pr_review_proportion": 0.7,
-          "median_pr_review_hours": 5.8,
-          "pr_merge_proportion": 0.3
+          "pr_review_proportion": 0.1,
+          "median_pr_review_hours": 0.73,
+          "pr_merge_proportion": 0.0
         },
         "governance": {
           "code_of_conduct": "https://github.com/apache/.github/blob/main/.github/CODE_OF_CONDUCT.md",
@@ -2869,8 +2868,8 @@
           "accessibility_file": false
         },
         "adoption_context": {
-          "stars": 6375,
-          "forks": 3019,
+          "stars": 6387,
+          "forks": 3034,
           "github_release_downloads": 0
         }
       },
@@ -2893,20 +2892,20 @@
         "activity": {
           "commits_12m": null,
           "active_weeks_12m": 52,
-          "last_commit": "2026-12-18T12:45:10Z"
+          "last_commit": "2026-12-31T11:43:29Z"
         },
         "contributors": {
-          "lifetime_reported": 962,
-          "active_12m": 166,
-          "top_contributor_share": 0.209,
-          "concentration_hhi": 0.07
+          "lifetime_reported": 966,
+          "active_12m": 168,
+          "top_contributor_share": 0.211,
+          "concentration_hhi": 0.071
         },
         "responsiveness": {
           "issue_closure": null,
           "median_issue_response_hours": null,
           "issue_response_proportion": null,
-          "pr_review_proportion": 0.6,
-          "median_pr_review_hours": 36.1,
+          "pr_review_proportion": 0.3,
+          "median_pr_review_hours": 34.75,
           "pr_merge_proportion": 0.0
         },
         "governance": {
@@ -2916,8 +2915,8 @@
           "accessibility_file": false
         },
         "adoption_context": {
-          "stars": 13440,
-          "forks": 3162,
+          "stars": 13468,
+          "forks": 3189,
           "github_release_downloads": 0
         }
       },
@@ -2939,22 +2938,22 @@
       "dimensions": {
         "activity": {
           "commits_12m": null,
-          "active_weeks_12m": 52,
-          "last_commit": "2026-12-18T19:32:48Z"
+          "active_weeks_12m": 51,
+          "last_commit": "2026-12-26T11:06:15Z"
         },
         "contributors": {
           "lifetime_reported": 431,
           "active_12m": 16,
-          "top_contributor_share": 0.576,
-          "concentration_hhi": 0.391
+          "top_contributor_share": 0.584,
+          "concentration_hhi": 0.4
         },
         "responsiveness": {
           "issue_closure": 0.0,
-          "median_issue_response_hours": 1538.79,
-          "issue_response_proportion": 0.5,
-          "pr_review_proportion": 0.2,
-          "median_pr_review_hours": 0.55,
-          "pr_merge_proportion": 0.2
+          "median_issue_response_hours": 146.59,
+          "issue_response_proportion": 0.667,
+          "pr_review_proportion": 0.0,
+          "median_pr_review_hours": null,
+          "pr_merge_proportion": 0.0
         },
         "governance": {
           "code_of_conduct": "https://github.com/OpenRefine/OpenRefine/blob/master/CODE_OF_CONDUCT.md",
@@ -2963,9 +2962,9 @@
           "accessibility_file": false
         },
         "adoption_context": {
-          "stars": 12241,
-          "forks": 2243,
-          "github_release_downloads": 480643
+          "stars": 12286,
+          "forks": 2264,
+          "github_release_downloads": 492080
         }
       },
       "technical_coverage": "partial",
@@ -2985,20 +2984,20 @@
         "activity": {
           "commits_12m": null,
           "active_weeks_12m": 52,
-          "last_commit": "2026-12-19T18:34:10Z"
+          "last_commit": "2026-12-31T08:21:25Z"
         },
         "contributors": {
-          "lifetime_reported": 241,
-          "active_12m": 53,
-          "top_contributor_share": 0.332,
-          "concentration_hhi": 0.135
+          "lifetime_reported": 242,
+          "active_12m": 52,
+          "top_contributor_share": 0.341,
+          "concentration_hhi": 0.141
         },
         "responsiveness": {
           "issue_closure": 0.0,
-          "median_issue_response_hours": 0.96,
-          "issue_response_proportion": 0.5,
-          "pr_review_proportion": 0.1,
-          "median_pr_review_hours": 314.83,
+          "median_issue_response_hours": 36.9,
+          "issue_response_proportion": 0.571,
+          "pr_review_proportion": 0.2,
+          "median_pr_review_hours": 11.68,
           "pr_merge_proportion": 0.2
         },
         "governance": {
@@ -3008,8 +3007,8 @@
           "accessibility_file": false
         },
         "adoption_context": {
-          "stars": 6229,
-          "forks": 708,
+          "stars": 6265,
+          "forks": 733,
           "github_release_downloads": 0
         }
       },
@@ -3029,21 +3028,21 @@
       "dimensions": {
         "activity": {
           "commits_12m": null,
-          "active_weeks_12m": 46,
-          "last_commit": "2026-12-16T13:11:13Z"
+          "active_weeks_12m": 48,
+          "last_commit": "2026-12-24T09:12:21Z"
         },
         "contributors": {
           "lifetime_reported": 15,
           "active_12m": 21,
-          "top_contributor_share": 0.318,
-          "concentration_hhi": 0.197
+          "top_contributor_share": 0.317,
+          "concentration_hhi": 0.196
         },
         "responsiveness": {
           "issue_closure": 0.0,
-          "median_issue_response_hours": 112.58,
-          "issue_response_proportion": 1.0,
-          "pr_review_proportion": 0.8,
-          "median_pr_review_hours": 60.64,
+          "median_issue_response_hours": null,
+          "issue_response_proportion": 0.0,
+          "pr_review_proportion": 0.0,
+          "median_pr_review_hours": null,
           "pr_merge_proportion": 0.0
         },
         "governance": {
@@ -3053,17 +3052,18 @@
           "accessibility_file": false
         },
         "adoption_context": {
-          "stars": 2474,
-          "forks": 306,
+          "stars": 2480,
+          "forks": 309,
           "github_release_downloads": 0
         }
       },
       "technical_coverage": "partial",
       "coverage": {
-        "measured": 12,
+        "measured": 11,
         "total": 13,
         "state": "partial",
         "unmeasured": [
+          "median_response_hours",
           "accessibility_assessment"
         ]
       }
@@ -3074,22 +3074,22 @@
       "dimensions": {
         "activity": {
           "commits_12m": null,
-          "active_weeks_12m": 34,
-          "last_commit": "2026-12-09T14:29:15Z"
+          "active_weeks_12m": 35,
+          "last_commit": "2026-12-28T16:21:04Z"
         },
         "contributors": {
-          "lifetime_reported": 51,
-          "active_12m": 28,
-          "top_contributor_share": 0.323,
-          "concentration_hhi": 0.155
+          "lifetime_reported": 53,
+          "active_12m": 29,
+          "top_contributor_share": 0.319,
+          "concentration_hhi": 0.151
         },
         "responsiveness": {
-          "issue_closure": 0.5,
-          "median_issue_response_hours": 234.27,
-          "issue_response_proportion": 0.4,
+          "issue_closure": 0.125,
+          "median_issue_response_hours": 394.39,
+          "issue_response_proportion": 0.25,
           "pr_review_proportion": 0.5,
-          "median_pr_review_hours": 236.61,
-          "pr_merge_proportion": 0.6
+          "median_pr_review_hours": 94.97,
+          "pr_merge_proportion": 0.5
         },
         "governance": {
           "code_of_conduct": "https://github.com/bitol-io/.github/blob/main/CODE_OF_CONDUCT.md",
@@ -3098,7 +3098,7 @@
           "accessibility_file": false
         },
         "adoption_context": {
-          "stars": 1284,
+          "stars": 1299,
           "forks": 112,
           "github_release_downloads": 0
         }
@@ -3120,21 +3120,21 @@
         "activity": {
           "commits_12m": null,
           "active_weeks_12m": 48,
-          "last_commit": "2026-12-19T11:35:31Z"
+          "last_commit": "2026-12-30T17:26:45Z"
         },
         "contributors": {
-          "lifetime_reported": 187,
-          "active_12m": 57,
-          "top_contributor_share": 0.272,
-          "concentration_hhi": 0.159
+          "lifetime_reported": 188,
+          "active_12m": 55,
+          "top_contributor_share": 0.276,
+          "concentration_hhi": 0.161
         },
         "responsiveness": {
           "issue_closure": 0.0,
-          "median_issue_response_hours": 276.58,
-          "issue_response_proportion": 0.667,
-          "pr_review_proportion": 0.1,
-          "median_pr_review_hours": 104.87,
-          "pr_merge_proportion": 0.5
+          "median_issue_response_hours": 8.65,
+          "issue_response_proportion": 0.111,
+          "pr_review_proportion": 0.0,
+          "median_pr_review_hours": null,
+          "pr_merge_proportion": 0.3
         },
         "governance": {
           "code_of_conduct": false,
@@ -3143,9 +3143,9 @@
           "accessibility_file": false
         },
         "adoption_context": {
-          "stars": 1140,
-          "forks": 327,
-          "github_release_downloads": 162
+          "stars": 1149,
+          "forks": 333,
+          "github_release_downloads": 168
         }
       },
       "technical_coverage": "partial",
@@ -3209,22 +3209,22 @@
       "dimensions": {
         "activity": {
           "commits_12m": null,
-          "active_weeks_12m": 23,
-          "last_commit": "2026-12-18T21:22:01Z"
+          "active_weeks_12m": 25,
+          "last_commit": "2026-12-28T16:48:38Z"
         },
         "contributors": {
           "lifetime_reported": 125,
           "active_12m": 22,
-          "top_contributor_share": 0.138,
+          "top_contributor_share": 0.133,
           "concentration_hhi": 0.072
         },
         "responsiveness": {
-          "issue_closure": 0.5,
-          "median_issue_response_hours": 1239.89,
-          "issue_response_proportion": 0.75,
-          "pr_review_proportion": 0.9,
-          "median_pr_review_hours": 471.49,
-          "pr_merge_proportion": 0.8
+          "issue_closure": 1.0,
+          "median_issue_response_hours": 10421.26,
+          "issue_response_proportion": 0.667,
+          "pr_review_proportion": 0.8,
+          "median_pr_review_hours": 279.2,
+          "pr_merge_proportion": 0.5
         },
         "governance": {
           "code_of_conduct": "https://github.com/synthetichealth/synthea/blob/master/CODE_OF_CONDUCT.md",
@@ -3233,9 +3233,9 @@
           "accessibility_file": false
         },
         "adoption_context": {
-          "stars": 3529,
-          "forks": 992,
-          "github_release_downloads": 38195
+          "stars": 3548,
+          "forks": 996,
+          "github_release_downloads": 42073
         }
       },
       "technical_coverage": "partial",
@@ -3254,7 +3254,7 @@
       "dimensions": {
         "activity": {
           "commits_12m": null,
-          "active_weeks_12m": 29,
+          "active_weeks_12m": 31,
           "last_commit": "2026-12-14T18:38:20Z"
         },
         "contributors": {
@@ -3268,8 +3268,8 @@
           "median_issue_response_hours": null,
           "issue_response_proportion": 0.0,
           "pr_review_proportion": 0.6,
-          "median_pr_review_hours": 32.49,
-          "pr_merge_proportion": 0.6
+          "median_pr_review_hours": 39.57,
+          "pr_merge_proportion": 0.4
         },
         "governance": {
           "code_of_conduct": false,
@@ -3278,7 +3278,7 @@
           "accessibility_file": false
         },
         "adoption_context": {
-          "stars": 38,
+          "stars": 39,
           "forks": 17,
           "github_release_downloads": 0
         }
@@ -3300,7 +3300,7 @@
       "dimensions": {
         "activity": {
           "commits_12m": null,
-          "active_weeks_12m": 5,
+          "active_weeks_12m": 6,
           "last_commit": "2026-12-11T09:22:36Z"
         },
         "contributors": {
@@ -3347,7 +3347,7 @@
       "dimensions": {
         "activity": {
           "commits_12m": null,
-          "active_weeks_12m": 5,
+          "active_weeks_12m": 4,
           "last_commit": "2026-12-11T10:21:48Z"
         },
         "contributors": {
@@ -3357,12 +3357,12 @@
           "concentration_hhi": 0.841
         },
         "responsiveness": {
-          "issue_closure": 0.8,
-          "median_issue_response_hours": 2259.14,
+          "issue_closure": 0.75,
+          "median_issue_response_hours": 18701.53,
           "issue_response_proportion": 0.5,
-          "pr_review_proportion": 0.2,
-          "median_pr_review_hours": 10257.66,
-          "pr_merge_proportion": 0.7
+          "pr_review_proportion": 0.0,
+          "median_pr_review_hours": null,
+          "pr_merge_proportion": 0.5
         },
         "governance": {
           "code_of_conduct": false,
@@ -3372,7 +3372,7 @@
         },
         "adoption_context": {
           "stars": 285,
-          "forks": 101,
+          "forks": 103,
           "github_release_downloads": 0
         }
       },
@@ -3439,22 +3439,22 @@
       "dimensions": {
         "activity": {
           "commits_12m": null,
-          "active_weeks_12m": 16,
-          "last_commit": "2026-12-19T18:30:15Z"
+          "active_weeks_12m": 18,
+          "last_commit": "2026-12-31T17:58:24Z"
         },
         "contributors": {
           "lifetime_reported": 2,
           "active_12m": 3,
-          "top_contributor_share": 0.951,
-          "concentration_hhi": 0.907
+          "top_contributor_share": 0.957,
+          "concentration_hhi": 0.918
         },
         "responsiveness": {
-          "issue_closure": 0.8,
+          "issue_closure": 0.0,
           "median_issue_response_hours": null,
           "issue_response_proportion": 0.0,
           "pr_review_proportion": 0.0,
           "median_pr_review_hours": null,
-          "pr_merge_proportion": 0.9
+          "pr_merge_proportion": 0.4
         },
         "governance": {
           "code_of_conduct": "https://github.com/FerroHEALTH/FerroBRIDGE/blob/main/CODE_OF_CONDUCT.md",
@@ -3463,9 +3463,9 @@
           "accessibility_file": false
         },
         "adoption_context": {
-          "stars": 1,
+          "stars": 2,
           "forks": 0,
-          "github_release_downloads": 564
+          "github_release_downloads": 714
         }
       },
       "technical_coverage": "partial",
@@ -3485,22 +3485,22 @@
       "dimensions": {
         "activity": {
           "commits_12m": null,
-          "active_weeks_12m": 16,
-          "last_commit": "2026-12-19T14:32:46Z"
+          "active_weeks_12m": 17,
+          "last_commit": "2026-12-30T21:53:11Z"
         },
         "contributors": {
           "lifetime_reported": 3,
           "active_12m": 4,
-          "top_contributor_share": 0.926,
-          "concentration_hhi": 0.862
+          "top_contributor_share": 0.925,
+          "concentration_hhi": 0.861
         },
         "responsiveness": {
-          "issue_closure": 1.0,
+          "issue_closure": 0.5,
           "median_issue_response_hours": null,
           "issue_response_proportion": 0.0,
           "pr_review_proportion": 0.0,
           "median_pr_review_hours": null,
-          "pr_merge_proportion": 0.9
+          "pr_merge_proportion": 0.3
         },
         "governance": {
           "code_of_conduct": "https://github.com/FerroHEALTH/FerroTERM/blob/main/CODE_OF_CONDUCT.md",
@@ -3509,9 +3509,9 @@
           "accessibility_file": false
         },
         "adoption_context": {
-          "stars": 4,
+          "stars": 5,
           "forks": 1,
-          "github_release_downloads": 615
+          "github_release_downloads": 587
         }
       },
       "technical_coverage": "partial",
@@ -3537,15 +3537,15 @@
         "contributors": {
           "lifetime_reported": 122,
           "active_12m": 48,
-          "top_contributor_share": 0.155,
+          "top_contributor_share": 0.156,
           "concentration_hhi": 0.099
         },
         "responsiveness": {
-          "issue_closure": 0.5,
+          "issue_closure": 0.0,
           "median_issue_response_hours": null,
           "issue_response_proportion": 0.0,
           "pr_review_proportion": 0.1,
-          "median_pr_review_hours": 133.04,
+          "median_pr_review_hours": 60.85,
           "pr_merge_proportion": 0.0
         },
         "governance": {
@@ -3555,12 +3555,12 @@
           "accessibility_file": false
         },
         "adoption_context": {
-          "stars": 6296,
-          "forks": 610,
-          "github_release_downloads": 490797
+          "stars": 6356,
+          "forks": 627,
+          "github_release_downloads": 560454
         }
       },
-      "technical_coverage": "not-measured",
+      "technical_coverage": "partial",
       "coverage": {
         "measured": 11,
         "total": 13,
@@ -3577,20 +3577,20 @@
       "dimensions": {
         "activity": {
           "commits_12m": null,
-          "active_weeks_12m": 39,
+          "active_weeks_12m": 38,
           "last_commit": "2026-12-15T08:06:57Z"
         },
         "contributors": {
           "lifetime_reported": 80,
-          "active_12m": 23,
-          "top_contributor_share": 0.317,
-          "concentration_hhi": 0.2
+          "active_12m": 22,
+          "top_contributor_share": 0.304,
+          "concentration_hhi": 0.196
         },
         "responsiveness": {
           "issue_closure": 0.0,
-          "median_issue_response_hours": 52.57,
-          "issue_response_proportion": 0.8,
-          "pr_review_proportion": 0.9,
+          "median_issue_response_hours": 127.64,
+          "issue_response_proportion": 0.4,
+          "pr_review_proportion": 0.7,
           "median_pr_review_hours": 37.98,
           "pr_merge_proportion": 0.0
         },
@@ -3601,12 +3601,12 @@
           "accessibility_file": false
         },
         "adoption_context": {
-          "stars": 257,
-          "forks": 98,
-          "github_release_downloads": 29692
+          "stars": 262,
+          "forks": 100,
+          "github_release_downloads": 32763
         }
       },
-      "technical_coverage": "not-measured",
+      "technical_coverage": "partial",
       "coverage": {
         "measured": 12,
         "total": 13,
@@ -3623,21 +3623,21 @@
         "activity": {
           "commits_12m": null,
           "active_weeks_12m": 45,
-          "last_commit": "2026-12-18T14:09:11Z"
+          "last_commit": "2026-12-30T12:09:23Z"
         },
         "contributors": {
-          "lifetime_reported": 135,
-          "active_12m": 30,
-          "top_contributor_share": 0.472,
-          "concentration_hhi": 0.273
+          "lifetime_reported": 141,
+          "active_12m": 35,
+          "top_contributor_share": 0.469,
+          "concentration_hhi": 0.269
         },
         "responsiveness": {
           "issue_closure": null,
           "median_issue_response_hours": null,
           "issue_response_proportion": null,
-          "pr_review_proportion": 0.3,
-          "median_pr_review_hours": 1.19,
-          "pr_merge_proportion": 0.4
+          "pr_review_proportion": 0.1,
+          "median_pr_review_hours": 42.22,
+          "pr_merge_proportion": 0.0
         },
         "governance": {
           "code_of_conduct": "https://github.com/ohcnetwork/care/blob/develop/CODE_OF_CONDUCT.md",
@@ -3646,8 +3646,8 @@
           "accessibility_file": false
         },
         "adoption_context": {
-          "stars": 434,
-          "forks": 651,
+          "stars": 445,
+          "forks": 683,
           "github_release_downloads": 0
         }
       },
@@ -3670,7 +3670,7 @@
       "dimensions": {
         "activity": {
           "commits_12m": null,
-          "active_weeks_12m": 8,
+          "active_weeks_12m": 9,
           "last_commit": "2026-10-14T19:56:50Z"
         },
         "contributors": {
@@ -3694,9 +3694,9 @@
           "accessibility_file": false
         },
         "adoption_context": {
-          "stars": 644,
+          "stars": 645,
           "forks": 147,
-          "github_release_downloads": 43177
+          "github_release_downloads": 43551
         }
       },
       "technical_coverage": "partial",
@@ -3719,21 +3719,21 @@
         "activity": {
           "commits_12m": null,
           "active_weeks_12m": 51,
-          "last_commit": "2026-12-19T00:27:39Z"
+          "last_commit": "2026-12-21T22:20:39Z"
         },
         "contributors": {
           "lifetime_reported": 517,
-          "active_12m": 47,
-          "top_contributor_share": 0.381,
+          "active_12m": 48,
+          "top_contributor_share": 0.38,
           "concentration_hhi": 0.196
         },
         "responsiveness": {
           "issue_closure": null,
           "median_issue_response_hours": null,
           "issue_response_proportion": null,
-          "pr_review_proportion": 0.8,
-          "median_pr_review_hours": 23.72,
-          "pr_merge_proportion": 0.1
+          "pr_review_proportion": 0.7,
+          "median_pr_review_hours": 38.08,
+          "pr_merge_proportion": 0.0
         },
         "governance": {
           "code_of_conduct": false,
@@ -3742,8 +3742,8 @@
           "accessibility_file": false
         },
         "adoption_context": {
-          "stars": 2029,
-          "forks": 4549,
+          "stars": 2041,
+          "forks": 4579,
           "github_release_downloads": 0
         }
       },

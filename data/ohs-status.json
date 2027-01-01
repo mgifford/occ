@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0",
-  "checked_at": "2026-12-15",
+  "checked_at": "2027-01-01",
   "source": "https://ohs.foundation/projects",
   "github_org": "https://github.com/ohs-foundation",
   "note": "Matched by repository URL (moved repositories followed) or an ohs.foundation website. OHS is affiliation with the foundation, not an assessment; AIC marks its AI Commons pillar. Not found does not prove the project has no OHS components.",
@@ -436,6 +436,36 @@
       "software_id": "ferroterm",
       "status": "not-found",
       "matched_by": null
+    },
+    {
+      "software_id": "openfga",
+      "status": "not-found",
+      "matched_by": null
+    },
+    {
+      "software_id": "open-integration-engine",
+      "status": "not-found",
+      "matched_by": null
+    },
+    {
+      "software_id": "care-ohc",
+      "status": "not-found",
+      "matched_by": null
+    },
+    {
+      "software_id": "open-hospital",
+      "status": "not-found",
+      "matched_by": null
+    },
+    {
+      "software_id": "openmrs",
+      "status": "not-found",
+      "matched_by": null
+    },
+    {
+      "software_id": "opicalc-hms",
+      "status": "not-found",
+      "matched_by": null
     }
   ],
   "foundation_tools": [
@@ -629,6 +659,16 @@
       "pillars": [
         "fhir-foundations"
       ],
+      "flags": [
+        "OHS"
+      ]
+    },
+    {
+      "repository": "ohs-foundation/codelabs",
+      "url": "https://github.com/ohs-foundation/codelabs",
+      "topics": [],
+      "archived": false,
+      "pillars": [],
       "flags": [
         "OHS"
       ]

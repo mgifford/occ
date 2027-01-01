@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0",
-  "snapshot": "2026-12-29",
+  "snapshot": "2027-01-01",
   "nodes": [
     {
       "id": "blocks:ai",
@@ -2339,6 +2339,16 @@
       "key": "openlmis",
       "title": "Registered DPG: OpenLMIS",
       "url": "https://www.digitalpublicgoods.net/r/openlmis",
+      "fields": {
+        "text": "registered Digital Public Good"
+      }
+    },
+    {
+      "id": "dpg:openmrs",
+      "collection": "dpg",
+      "key": "openmrs",
+      "title": "Registered DPG: OpenMRS",
+      "url": "https://www.digitalpublicgoods.net/r/openmrs",
       "fields": {
         "text": "registered Digital Public Good"
       }
@@ -5275,16 +5285,6 @@
       }
     },
     {
-      "id": "language:fluent",
-      "collection": "languages",
-      "key": "fluent",
-      "title": "Fluent",
-      "url": "software.html#software-catalogue",
-      "fields": {
-        "text": "Fluent"
-      }
-    },
-    {
       "id": "language:freemarker",
       "collection": "languages",
       "key": "freemarker",
@@ -5602,16 +5602,6 @@
       "url": "software.html#software-catalogue",
       "fields": {
         "text": "Vue"
-      }
-    },
-    {
-      "id": "language:wgsl",
-      "collection": "languages",
-      "key": "wgsl",
-      "title": "WGSL",
-      "url": "software.html#software-catalogue",
-      "fields": {
-        "text": "WGSL"
       }
     },
     {
@@ -12288,7 +12278,7 @@
       "health": {
         "score": 70,
         "band": "moderate",
-        "checked_at": "2026-12-19",
+        "checked_at": "2027-01-01",
         "reason": null
       }
     },
@@ -12315,7 +12305,7 @@
       "health": {
         "score": 80,
         "band": "strong",
-        "checked_at": "2026-12-19",
+        "checked_at": "2027-01-01",
         "reason": null
       }
     },
@@ -12342,7 +12332,7 @@
       "health": {
         "score": 70,
         "band": "moderate",
-        "checked_at": "2026-12-19",
+        "checked_at": "2027-01-01",
         "reason": null
       }
     },
@@ -12370,7 +12360,7 @@
       "health": {
         "score": 56,
         "band": "moderate",
-        "checked_at": "2026-12-19",
+        "checked_at": "2027-01-01",
         "reason": null
       }
     },
@@ -12389,7 +12379,6 @@
         "sources": "https://goauthentik.io/ candidate-source https://github.com/goauthentik/authentik upstream-repository",
         "status": "pending",
         "languages": "CSS Go JavaScript Python Rust TypeScript",
-        "frameworks": "Django",
         "blocks": "Authentication and authorization",
         "id": "authentik",
         "record_id": "software:authentik"
@@ -12398,7 +12387,7 @@
       "health": {
         "score": 75,
         "band": "strong",
-        "checked_at": "2026-12-19",
+        "checked_at": "2027-01-01",
         "reason": null
       }
     },
@@ -12425,7 +12414,7 @@
       "health": {
         "score": 75,
         "band": "strong",
-        "checked_at": "2026-12-19",
+        "checked_at": "2027-01-01",
         "reason": null
       }
     },
@@ -12454,7 +12443,7 @@
       "health": {
         "score": 34,
         "band": "limited",
-        "checked_at": "2026-12-19",
+        "checked_at": "2027-01-01",
         "reason": null
       }
     },
@@ -12487,7 +12476,7 @@
       "health": {
         "score": 78,
         "band": "strong",
-        "checked_at": "2026-12-19",
+        "checked_at": "2027-01-01",
         "reason": null
       }
     },
@@ -12515,7 +12504,7 @@
       "health": {
         "score": 70,
         "band": "moderate",
-        "checked_at": "2026-12-19",
+        "checked_at": "2027-01-01",
         "reason": null
       }
     },
@@ -12542,7 +12531,7 @@
       "health": {
         "score": 63,
         "band": "moderate",
-        "checked_at": "2026-12-19",
+        "checked_at": "2027-01-01",
         "reason": null
       }
     },
@@ -12570,7 +12559,7 @@
       "health": {
         "score": 78,
         "band": "strong",
-        "checked_at": "2026-12-19",
+        "checked_at": "2027-01-01",
         "reason": null
       }
     },
@@ -12596,7 +12585,7 @@
       "health": {
         "score": 54,
         "band": "moderate",
-        "checked_at": "2026-12-19",
+        "checked_at": "2027-01-01",
         "reason": null
       }
     },
@@ -12624,7 +12613,7 @@
       "health": {
         "score": 65,
         "band": "moderate",
-        "checked_at": "2026-12-19",
+        "checked_at": "2027-01-01",
         "reason": null
       }
     },
@@ -12652,7 +12641,7 @@
       "health": {
         "score": 68,
         "band": "moderate",
-        "checked_at": "2026-12-19",
+        "checked_at": "2027-01-01",
         "reason": null
       }
     },
@@ -12679,7 +12668,7 @@
       "health": {
         "score": null,
         "band": "unknown",
-        "checked_at": "2026-12-19",
+        "checked_at": "2027-01-01",
         "reason": "no-public-repository"
       }
     },
@@ -12707,7 +12696,7 @@
       "health": {
         "score": 60,
         "band": "moderate",
-        "checked_at": "2026-12-19",
+        "checked_at": "2027-01-01",
         "reason": null
       }
     },
@@ -12738,7 +12727,7 @@
       "health": {
         "score": 68,
         "band": "moderate",
-        "checked_at": "2026-12-19",
+        "checked_at": "2027-01-01",
         "reason": null
       }
     },
@@ -12759,7 +12748,7 @@
         "capabilities": "openEHR to FHIR mapping: Projects openEHR records to HL7 FHIR R4 through FHIRconnect mappings, with $tofhir and $toopenehr operations. openEHR to OMOP CDM mapping: Projects openEHR records to the OMOP Common Data Model 5.4 through OMOCL mappings. HL7 Version 2 inbound messages: Accepts HL7 v2 messages over MLLP and maps them through HL7 v2-to-FHIR ConceptMaps. FHIR facade and change feed: Exposes a stateless FHIR R4 facade and a change feed/outbox for changed openEHR records.",
         "status": "pending",
         "organizations": "FerroHEALTH Cadasto B.V. FerroHEALTH: originator, maintainer Cadasto B.V.: copyright-holder",
-        "languages": "Rust Shell",
+        "languages": "Rust Shell TypeScript",
         "maturity": "organizational experimentation provisional",
         "lifecycle": "active",
         "blocks": "Semantic mapping Health information exchange",
@@ -12770,7 +12759,7 @@
       "health": {
         "score": 58,
         "band": "moderate",
-        "checked_at": "2026-12-19",
+        "checked_at": "2027-01-01",
         "reason": null
       }
     },
@@ -12792,7 +12781,7 @@
         "status": "pending",
         "aliases": "FerroEHR",
         "organizations": "FerroHEALTH Cadasto B.V. FerroHEALTH: originator, maintainer Cadasto B.V.: copyright-holder",
-        "languages": "Rust",
+        "languages": "Rust TypeScript",
         "maturity": "organizational experimentation provisional",
         "lifecycle": "active",
         "blocks": "Lifelong health record",
@@ -12803,7 +12792,7 @@
       "health": {
         "score": 69,
         "band": "moderate",
-        "checked_at": "2026-12-19",
+        "checked_at": "2027-01-01",
         "reason": null
       }
     },
@@ -12824,7 +12813,7 @@
         "capabilities": "FHIR terminology operations: Serves $lookup, $validate-code, $subsumes, $expand, $translate and $closure over multiple FHIR versions. Code system loaders: Loads SNOMED CT, LOINC, UCUM, ICD-10/11, ICF, ATC, ICPC-2, RxNorm, OMOP and national systems from operator-supplied content into a memory-mapped index. Single binary with memory-mapped index: No JVM, database or search engine is required for serving; a single binary and index are documented, with an optional database for stored value sets and history.",
         "status": "pending",
         "organizations": "FerroHEALTH Cadasto B.V. FerroHEALTH: originator, maintainer Cadasto B.V.: copyright-holder",
-        "languages": "Fluent HTML Rust Shell",
+        "languages": "HTML Rust Shell TypeScript",
         "maturity": "organizational experimentation provisional",
         "lifecycle": "active",
         "blocks": "Terminology services",
@@ -12833,9 +12822,9 @@
       },
       "status": "pending",
       "health": {
-        "score": 66,
+        "score": 67,
         "band": "moderate",
-        "checked_at": "2026-12-19",
+        "checked_at": "2027-01-01",
         "reason": null
       }
     },
@@ -12891,7 +12880,7 @@
       "health": {
         "score": 81,
         "band": "strong",
-        "checked_at": "2026-12-19",
+        "checked_at": "2027-01-01",
         "reason": null
       }
     },
@@ -12923,7 +12912,7 @@
       "health": {
         "score": 29,
         "band": "limited",
-        "checked_at": "2026-12-19",
+        "checked_at": "2027-01-01",
         "reason": null
       }
     },
@@ -12950,7 +12939,7 @@
       "health": {
         "score": 65,
         "band": "moderate",
-        "checked_at": "2026-12-19",
+        "checked_at": "2027-01-01",
         "reason": null
       }
     },
@@ -12977,7 +12966,7 @@
       "health": {
         "score": 70,
         "band": "moderate",
-        "checked_at": "2026-12-19",
+        "checked_at": "2027-01-01",
         "reason": null
       }
     },
@@ -13003,7 +12992,7 @@
       "health": {
         "score": 30,
         "band": "limited",
-        "checked_at": "2026-12-19",
+        "checked_at": "2027-01-01",
         "reason": null
       }
     },
@@ -13032,7 +13021,7 @@
       "health": {
         "score": 55,
         "band": "moderate",
-        "checked_at": "2026-12-19",
+        "checked_at": "2027-01-01",
         "reason": null
       }
     },
@@ -13064,7 +13053,7 @@
       "health": {
         "score": 73,
         "band": "moderate",
-        "checked_at": "2026-12-19",
+        "checked_at": "2027-01-01",
         "reason": null
       }
     },
@@ -13092,7 +13081,7 @@
       "health": {
         "score": 35,
         "band": "limited",
-        "checked_at": "2026-12-19",
+        "checked_at": "2027-01-01",
         "reason": null
       }
     },
@@ -13119,7 +13108,7 @@
       "health": {
         "score": 44,
         "band": "limited",
-        "checked_at": "2026-12-19",
+        "checked_at": "2027-01-01",
         "reason": null
       }
     },
@@ -13147,7 +13136,7 @@
       "health": {
         "score": 54,
         "band": "moderate",
-        "checked_at": "2026-12-19",
+        "checked_at": "2027-01-01",
         "reason": null
       }
     },
@@ -13174,7 +13163,7 @@
       "health": {
         "score": 50,
         "band": "moderate",
-        "checked_at": "2026-12-19",
+        "checked_at": "2027-01-01",
         "reason": null
       }
     },
@@ -13201,7 +13190,7 @@
       "health": {
         "score": 85,
         "band": "strong",
-        "checked_at": "2026-12-19",
+        "checked_at": "2027-01-01",
         "reason": null
       }
     },
@@ -13229,7 +13218,7 @@
       "health": {
         "score": 61,
         "band": "moderate",
-        "checked_at": "2026-12-19",
+        "checked_at": "2027-01-01",
         "reason": null
       }
     },
@@ -13246,7 +13235,7 @@
         "repositories": "https://github.com/ggml-org/llama.cpp primary-source",
         "sources": "https://github.com/ggml-org/llama.cpp candidate-source",
         "status": "pending",
-        "languages": "C++ CMake Cuda GLSL HTML Jinja Metal Python Shell Svelte TypeScript WGSL",
+        "languages": "C++ CMake Cuda GLSL HTML Jinja Metal Python Shell Svelte TypeScript",
         "blocks": "Optional AI and knowledge access",
         "id": "llama-cpp",
         "record_id": "software:llama-cpp"
@@ -13255,7 +13244,7 @@
       "health": {
         "score": 80,
         "band": "strong",
-        "checked_at": "2026-12-19",
+        "checked_at": "2027-01-01",
         "reason": null
       }
     },
@@ -13273,7 +13262,7 @@
         "sources": "https://localai.io/ candidate-source https://github.com/mudler/LocalAI upstream-repository",
         "capabilities": "OpenAI-compatible API: Exposes chat and related routes in OpenAI, Anthropic and Open Responses formats so existing clients can use a different base URL. Local model execution: Runs text, image, speech, video and embedding models on a CPU or on NVIDIA, AMD, Intel and Vulkan-capable GPUs. Agents and MCP tools: Saved agents can use tools over MCP, add-ons and local files, with a web interface for chats, files and model management. Distributed workers: Supports worker nodes and P2P federation, with P2P model sharding for llama.cpp models.",
         "status": "pending",
-        "languages": "C++ CSS Go JavaScript Kotlin Makefile Python Shell TypeScript",
+        "languages": "C++ CSS Cuda Go JavaScript Python Shell TypeScript",
         "blocks": "Optional AI and knowledge access",
         "id": "localai",
         "record_id": "software:localai"
@@ -13282,7 +13271,7 @@
       "health": {
         "score": 80,
         "band": "strong",
-        "checked_at": "2026-12-19",
+        "checked_at": "2027-01-01",
         "reason": null
       }
     },
@@ -13366,7 +13355,7 @@
       "health": {
         "score": 25,
         "band": "limited",
-        "checked_at": "2026-12-19",
+        "checked_at": "2027-01-01",
         "reason": null
       }
     },
@@ -13394,7 +13383,7 @@
       "health": {
         "score": 17,
         "band": "weak",
-        "checked_at": "2026-12-19",
+        "checked_at": "2027-01-01",
         "reason": null
       }
     },
@@ -13507,7 +13496,7 @@
       "health": {
         "score": 18,
         "band": "weak",
-        "checked_at": "2026-12-19",
+        "checked_at": "2027-01-01",
         "reason": null
       }
     },
@@ -13537,7 +13526,7 @@
       "health": {
         "score": 18,
         "band": "weak",
-        "checked_at": "2026-12-19",
+        "checked_at": "2027-01-01",
         "reason": null
       }
     },
@@ -13623,7 +13612,7 @@
       "health": {
         "score": 70,
         "band": "moderate",
-        "checked_at": "2026-12-19",
+        "checked_at": "2027-01-01",
         "reason": null
       }
     },
@@ -13649,7 +13638,7 @@
       "health": {
         "score": 38,
         "band": "limited",
-        "checked_at": "2026-12-19",
+        "checked_at": "2027-01-01",
         "reason": null
       }
     },
@@ -13676,7 +13665,7 @@
       "health": {
         "score": 72,
         "band": "moderate",
-        "checked_at": "2026-12-19",
+        "checked_at": "2027-01-01",
         "reason": null
       }
     },
@@ -13703,7 +13692,7 @@
       "health": {
         "score": 58,
         "band": "moderate",
-        "checked_at": "2026-12-19",
+        "checked_at": "2027-01-01",
         "reason": null
       }
     },
@@ -13731,7 +13720,7 @@
       "health": {
         "score": 37,
         "band": "limited",
-        "checked_at": "2026-12-19",
+        "checked_at": "2027-01-01",
         "reason": null
       }
     },
@@ -13757,9 +13746,9 @@
       },
       "status": "pending",
       "health": {
-        "score": 63,
+        "score": 55,
         "band": "moderate",
-        "checked_at": "2026-12-19",
+        "checked_at": "2027-01-01",
         "reason": null
       }
     },
@@ -13785,7 +13774,7 @@
       "health": {
         "score": null,
         "band": "unknown",
-        "checked_at": "2026-12-19",
+        "checked_at": "2027-01-01",
         "reason": "no-public-repository"
       }
     },
@@ -13814,7 +13803,7 @@
       "health": {
         "score": 30,
         "band": "limited",
-        "checked_at": "2026-12-19",
+        "checked_at": "2027-01-01",
         "reason": null
       }
     },
@@ -13844,7 +13833,7 @@
       "health": {
         "score": 69,
         "band": "moderate",
-        "checked_at": "2026-12-19",
+        "checked_at": "2027-01-01",
         "reason": null
       }
     },
@@ -13872,7 +13861,7 @@
       "health": {
         "score": 80,
         "band": "strong",
-        "checked_at": "2026-12-19",
+        "checked_at": "2027-01-01",
         "reason": null
       }
     },
@@ -13892,7 +13881,7 @@
         "capabilities": "Patient registration and visits: Registers patients and records internal and external visits, with digital and photographic documentation. Hospitalisation management: Manages patient admissions and hospital stays in the facility record. Pharmacy and warehouse management: Tracks supplies, pharmaceutical stock and material costs. Laboratory results: Records and reports laboratory results for patients. Vaccination and birth records: Records vaccination dates and birth records for reporting. Standalone offline and client/server operation: Runs as a portable desktop application in single-user mode or in a client/server network without requiring an internet connection. Multilingual interface: Describes English, Arabic, French, German, Italian, Spanish and Swahili language support.",
         "status": "pending",
         "organizations": "Informatici Senza Frontiere Informatici Senza Frontiere: originator, maintainer",
-        "languages": "Batchfile Java Makefile PowerShell Shell TypeScript",
+        "languages": "Batchfile Java JavaScript Makefile PowerShell SCSS Shell TypeScript",
         "frameworks": "React Spring Boot",
         "lifecycle": "active",
         "blocks": "Configurable clinical workspaces",
@@ -13903,7 +13892,7 @@
       "health": {
         "score": 57,
         "band": "moderate",
-        "checked_at": "2026-12-19",
+        "checked_at": "2027-01-01",
         "reason": null
       }
     },
@@ -13922,6 +13911,7 @@
         "sources": "https://openintegrationengine.org/ candidate-source https://github.com/OpenIntegrationEngine/engine upstream-repository https://openintegrationengine.org/downloads/ release-evidence",
         "capabilities": "Message routing and transformation: Routes and transforms health messages through configurable channels. Role-based administration access: Role-based access control for administration interfaces, with denied operations enforced server-side. Channel and code-template history: Maintains history for channels and code templates through project tooling.",
         "status": "pending",
+        "languages": "Java JavaScript",
         "maturity": "not assessed not-assessed",
         "lifecycle": "active",
         "blocks": "Health information exchange Messaging",
@@ -13930,9 +13920,9 @@
       },
       "status": "pending",
       "health": {
-        "score": 76,
+        "score": 78,
         "band": "strong",
-        "checked_at": "2026-12-19",
+        "checked_at": "2027-01-01",
         "reason": null
       }
     },
@@ -13959,7 +13949,7 @@
       "health": {
         "score": 85,
         "band": "strong",
-        "checked_at": "2026-12-19",
+        "checked_at": "2027-01-01",
         "reason": null
       }
     },
@@ -13987,7 +13977,7 @@
       "health": {
         "score": 38,
         "band": "limited",
-        "checked_at": "2026-12-19",
+        "checked_at": "2027-01-01",
         "reason": null
       }
     },
@@ -14013,7 +14003,7 @@
       "health": {
         "score": 46,
         "band": "limited",
-        "checked_at": "2026-12-19",
+        "checked_at": "2027-01-01",
         "reason": null
       }
     },
@@ -14047,7 +14037,7 @@
       "health": {
         "score": 35,
         "band": "limited",
-        "checked_at": "2026-12-19",
+        "checked_at": "2027-01-01",
         "reason": null
       }
     },
@@ -14080,7 +14070,7 @@
       "health": {
         "score": 27,
         "band": "limited",
-        "checked_at": "2026-12-19",
+        "checked_at": "2027-01-01",
         "reason": null
       }
     },
@@ -14099,6 +14089,7 @@
         "sources": "https://openfga.dev/ candidate-source https://github.com/openfga/openfga upstream-repository https://github.com/cncf/toc/pull/1276 governance-evidence",
         "capabilities": "Relationship-based authorization: Evaluates authorization from object-relationship tuples and a configured authorization model. Authorization model: Central authorization model with relation and permission definitions; not a clinical policy decision or consent record. Authorization decision API: Provides check, expand and list-objects style authorization queries.",
         "status": "pending",
+        "languages": "Go",
         "maturity": "not assessed not-assessed",
         "lifecycle": "active",
         "blocks": "Authentication and authorization",
@@ -14109,7 +14100,7 @@
       "health": {
         "score": 85,
         "band": "strong",
-        "checked_at": "2026-12-19",
+        "checked_at": "2027-01-01",
         "reason": null
       }
     },
@@ -14140,7 +14131,7 @@
       "health": {
         "score": 60,
         "band": "moderate",
-        "checked_at": "2026-12-19",
+        "checked_at": "2027-01-01",
         "reason": null
       }
     },
@@ -14168,7 +14159,7 @@
       "health": {
         "score": 38,
         "band": "limited",
-        "checked_at": "2026-12-19",
+        "checked_at": "2027-01-01",
         "reason": null
       }
     },
@@ -14196,7 +14187,7 @@
       "health": {
         "score": 44,
         "band": "limited",
-        "checked_at": "2026-12-19",
+        "checked_at": "2027-01-01",
         "reason": null
       }
     },
@@ -14223,7 +14214,7 @@
       "health": {
         "score": 56,
         "band": "moderate",
-        "checked_at": "2026-12-19",
+        "checked_at": "2027-01-01",
         "reason": null
       }
     },
@@ -14251,7 +14242,7 @@
       "health": {
         "score": 75,
         "band": "strong",
-        "checked_at": "2026-12-19",
+        "checked_at": "2027-01-01",
         "reason": null
       }
     },
@@ -14279,7 +14270,7 @@
       "health": {
         "score": 75,
         "band": "strong",
-        "checked_at": "2026-12-19",
+        "checked_at": "2027-01-01",
         "reason": null
       }
     },
@@ -14306,7 +14297,7 @@
       "health": {
         "score": 56,
         "band": "moderate",
-        "checked_at": "2026-12-19",
+        "checked_at": "2027-01-01",
         "reason": null
       }
     },
@@ -14332,7 +14323,7 @@
       "health": {
         "score": null,
         "band": "unknown",
-        "checked_at": "2026-12-20",
+        "checked_at": "2027-01-01",
         "reason": "no-public-repository"
       }
     },
@@ -14359,7 +14350,7 @@
       "health": {
         "score": 35,
         "band": "limited",
-        "checked_at": "2026-12-19",
+        "checked_at": "2027-01-01",
         "reason": null
       }
     },
@@ -14386,7 +14377,7 @@
       "health": {
         "score": 60,
         "band": "moderate",
-        "checked_at": "2026-12-19",
+        "checked_at": "2027-01-01",
         "reason": null
       }
     },
@@ -14416,7 +14407,7 @@
       "health": {
         "score": 78,
         "band": "strong",
-        "checked_at": "2026-12-19",
+        "checked_at": "2027-01-01",
         "reason": null
       }
     },
@@ -14443,7 +14434,7 @@
       "health": {
         "score": 60,
         "band": "moderate",
-        "checked_at": "2026-12-19",
+        "checked_at": "2027-01-01",
         "reason": null
       }
     },
@@ -14469,7 +14460,7 @@
       "health": {
         "score": 66,
         "band": "moderate",
-        "checked_at": "2026-12-19",
+        "checked_at": "2027-01-01",
         "reason": null
       }
     },
@@ -14496,7 +14487,7 @@
       "health": {
         "score": 51,
         "band": "moderate",
-        "checked_at": "2026-12-19",
+        "checked_at": "2027-01-01",
         "reason": null
       }
     },
@@ -14524,7 +14515,7 @@
       "health": {
         "score": 60,
         "band": "moderate",
-        "checked_at": "2026-12-19",
+        "checked_at": "2027-01-01",
         "reason": null
       }
     },
@@ -14551,7 +14542,7 @@
       "health": {
         "score": 85,
         "band": "strong",
-        "checked_at": "2026-12-19",
+        "checked_at": "2027-01-01",
         "reason": null
       }
     },
@@ -14578,7 +14569,7 @@
       "health": {
         "score": 70,
         "band": "moderate",
-        "checked_at": "2026-12-19",
+        "checked_at": "2027-01-01",
         "reason": null
       }
     },
@@ -19141,6 +19132,12 @@
       "basis": "explicit"
     },
     {
+      "from": "dpg:openmrs",
+      "to": "software:openmrs",
+      "type": "dpg.of_software",
+      "basis": "explicit"
+    },
+    {
       "from": "dpg:openspp",
       "to": "software:openspp",
       "type": "dpg.of_software",
@@ -19167,12 +19164,6 @@
     {
       "from": "framework:angular",
       "to": "software:lhc-forms",
-      "type": "framework.used_by_software",
-      "basis": "explicit"
-    },
-    {
-      "from": "framework:django",
-      "to": "software:authentik",
       "type": "framework.used_by_software",
       "basis": "explicit"
     },
@@ -26511,6 +26502,12 @@
     },
     {
       "from": "language:cuda",
+      "to": "software:localai",
+      "type": "language.used_by_software",
+      "basis": "explicit"
+    },
+    {
+      "from": "language:cuda",
       "to": "software:vllm",
       "type": "language.used_by_software",
       "basis": "explicit"
@@ -26548,12 +26545,6 @@
     {
       "from": "language:dockerfile",
       "to": "software:sovereign-cloud-stack",
-      "type": "language.used_by_software",
-      "basis": "explicit"
-    },
-    {
-      "from": "language:fluent",
-      "to": "software:ferroterm",
       "type": "language.used_by_software",
       "basis": "explicit"
     },
@@ -26620,6 +26611,12 @@
     {
       "from": "language:go",
       "to": "software:open-policy-agent",
+      "type": "language.used_by_software",
+      "basis": "explicit"
+    },
+    {
+      "from": "language:go",
+      "to": "software:openfga",
       "type": "language.used_by_software",
       "basis": "explicit"
     },
@@ -26943,6 +26940,12 @@
     },
     {
       "from": "language:java",
+      "to": "software:open-integration-engine",
+      "type": "language.used_by_software",
+      "basis": "explicit"
+    },
+    {
+      "from": "language:java",
       "to": "software:openfhir",
       "type": "language.used_by_software",
       "basis": "explicit"
@@ -27135,6 +27138,18 @@
     },
     {
       "from": "language:javascript",
+      "to": "software:open-hospital",
+      "type": "language.used_by_software",
+      "basis": "explicit"
+    },
+    {
+      "from": "language:javascript",
+      "to": "software:open-integration-engine",
+      "type": "language.used_by_software",
+      "basis": "explicit"
+    },
+    {
+      "from": "language:javascript",
       "to": "software:opencr",
       "type": "language.used_by_software",
       "basis": "explicit"
@@ -27213,12 +27228,6 @@
     },
     {
       "from": "language:kotlin",
-      "to": "software:localai",
-      "type": "language.used_by_software",
-      "basis": "explicit"
-    },
-    {
-      "from": "language:kotlin",
       "to": "software:ohs-player",
       "type": "language.used_by_software",
       "basis": "explicit"
@@ -27238,12 +27247,6 @@
     {
       "from": "language:makefile",
       "to": "software:igrant-io",
-      "type": "language.used_by_software",
-      "basis": "explicit"
-    },
-    {
-      "from": "language:makefile",
-      "to": "software:localai",
       "type": "language.used_by_software",
       "basis": "explicit"
     },
@@ -27590,6 +27593,12 @@
       "basis": "explicit"
     },
     {
+      "from": "language:scss",
+      "to": "software:open-hospital",
+      "type": "language.used_by_software",
+      "basis": "explicit"
+    },
+    {
       "from": "language:shell",
       "to": "software:community-health-toolkit",
       "type": "language.used_by_software",
@@ -27759,6 +27768,24 @@
     },
     {
       "from": "language:typescript",
+      "to": "software:ferrobridge",
+      "type": "language.used_by_software",
+      "basis": "explicit"
+    },
+    {
+      "from": "language:typescript",
+      "to": "software:ferroehr",
+      "type": "language.used_by_software",
+      "basis": "explicit"
+    },
+    {
+      "from": "language:typescript",
+      "to": "software:ferroterm",
+      "type": "language.used_by_software",
+      "basis": "explicit"
+    },
+    {
+      "from": "language:typescript",
       "to": "software:inferno",
       "type": "language.used_by_software",
       "basis": "explicit"
@@ -27880,12 +27907,6 @@
     {
       "from": "language:vue",
       "to": "software:x-road",
-      "type": "language.used_by_software",
-      "basis": "explicit"
-    },
-    {
-      "from": "language:wgsl",
-      "to": "software:llama-cpp",
       "type": "language.used_by_software",
       "basis": "explicit"
     },
@@ -37440,12 +37461,6 @@
     },
     {
       "from": "software:authentik",
-      "to": "framework:django",
-      "type": "software.uses_framework",
-      "basis": "explicit"
-    },
-    {
-      "from": "software:authentik",
       "to": "language:css",
       "type": "software.uses_language",
       "basis": "explicit"
@@ -39260,6 +39275,12 @@
       "basis": "explicit"
     },
     {
+      "from": "software:ferrobridge",
+      "to": "language:typescript",
+      "type": "software.uses_language",
+      "basis": "explicit"
+    },
+    {
       "from": "software:ferroehr",
       "to": "software:ehrbase",
       "type": "software.candidate_alternative_to",
@@ -39560,6 +39581,12 @@
       "basis": "explicit"
     },
     {
+      "from": "software:ferroehr",
+      "to": "language:typescript",
+      "type": "software.uses_language",
+      "basis": "explicit"
+    },
+    {
       "from": "software:ferroterm",
       "to": "gaps:G05",
       "type": "software.candidate_for_gap",
@@ -39700,12 +39727,6 @@
     },
     {
       "from": "software:ferroterm",
-      "to": "language:fluent",
-      "type": "software.uses_language",
-      "basis": "explicit"
-    },
-    {
-      "from": "software:ferroterm",
       "to": "language:html",
       "type": "software.uses_language",
       "basis": "explicit"
@@ -39719,6 +39740,12 @@
     {
       "from": "software:ferroterm",
       "to": "language:shell",
+      "type": "software.uses_language",
+      "basis": "explicit"
+    },
+    {
+      "from": "software:ferroterm",
+      "to": "language:typescript",
       "type": "software.uses_language",
       "basis": "explicit"
     },
@@ -41343,12 +41370,6 @@
       "basis": "explicit"
     },
     {
-      "from": "software:llama-cpp",
-      "to": "language:wgsl",
-      "type": "software.uses_language",
-      "basis": "explicit"
-    },
-    {
       "from": "software:localai",
       "to": "gaps:G07",
       "type": "software.candidate_for_gap",
@@ -41412,6 +41433,12 @@
     },
     {
       "from": "software:localai",
+      "to": "language:cuda",
+      "type": "software.uses_language",
+      "basis": "explicit"
+    },
+    {
+      "from": "software:localai",
       "to": "language:go",
       "type": "software.uses_language",
       "basis": "explicit"
@@ -41419,18 +41446,6 @@
     {
       "from": "software:localai",
       "to": "language:javascript",
-      "type": "software.uses_language",
-      "basis": "explicit"
-    },
-    {
-      "from": "software:localai",
-      "to": "language:kotlin",
-      "type": "software.uses_language",
-      "basis": "explicit"
-    },
-    {
-      "from": "software:localai",
-      "to": "language:makefile",
       "type": "software.uses_language",
       "basis": "explicit"
     },
@@ -44294,6 +44309,12 @@
     },
     {
       "from": "software:open-hospital",
+      "to": "language:javascript",
+      "type": "software.uses_language",
+      "basis": "explicit"
+    },
+    {
+      "from": "software:open-hospital",
       "to": "language:makefile",
       "type": "software.uses_language",
       "basis": "explicit"
@@ -44301,6 +44322,12 @@
     {
       "from": "software:open-hospital",
       "to": "language:powershell",
+      "type": "software.uses_language",
+      "basis": "explicit"
+    },
+    {
+      "from": "software:open-hospital",
+      "to": "language:scss",
       "type": "software.uses_language",
       "basis": "explicit"
     },
@@ -44480,6 +44507,18 @@
       "from": "software:open-integration-engine",
       "to": "blocks:govstack-messaging",
       "type": "software.implements_block",
+      "basis": "explicit"
+    },
+    {
+      "from": "software:open-integration-engine",
+      "to": "language:java",
+      "type": "software.uses_language",
+      "basis": "explicit"
+    },
+    {
+      "from": "software:open-integration-engine",
+      "to": "language:javascript",
+      "type": "software.uses_language",
       "basis": "explicit"
     },
     {
@@ -45322,6 +45361,12 @@
       "basis": "explicit"
     },
     {
+      "from": "software:openfga",
+      "to": "language:go",
+      "type": "software.uses_language",
+      "basis": "explicit"
+    },
+    {
       "from": "software:openfhir",
       "to": "gaps:G03",
       "type": "software.candidate_for_gap",
@@ -45896,6 +45941,12 @@
       "type": "software.candidate_for_gap",
       "basis": "inferred",
       "source_field": "shared block"
+    },
+    {
+      "from": "software:openmrs",
+      "to": "dpg:openmrs",
+      "type": "software.has_dpg",
+      "basis": "explicit"
     },
     {
       "from": "software:openmrs",

@@ -1,7 +1,7 @@
 # Preservation comparison
 
 - Baseline: `occ-preservation-2026-12-31-document-management-1-0-rc`
-- Observation: `40d465fd0a946e7f0266a3177840f791eb6970cfeaa119e4275a01c7f9d4d928`
+- Observation: `35ea4ddc694a3e099a331db89b4478ad17c4b027a7cbff8ea86fa08d659c8fdd`
 - Baseline observation digest: `40d465fd0a946e7f0266a3177840f791eb6970cfeaa119e4275a01c7f9d4d928`
 
 This is a change report for review, not an automatic statement that the
@@ -10,16 +10,1146 @@ review decision; additions do not.
 
 | Change | Count |
 | --- | ---: |
-| Added | 0 |
-| Removed | 0 |
-| Modified | 0 |
-| Relocated | 0 |
-| Needs review | 0 |
+| Added | 189 |
+| Removed | 176 |
+| Modified | 722 |
+| Relocated | 31 |
+| Needs review | 929 |
 
 ## By category
 
 | Category | Added | Removed | Modified | Relocated |
 | --- | ---: | ---: | ---: | ---: |
+| contract | 0 | 0 | 1 | 0 |
+| linked-resource | 0 | 0 | 5 | 0 |
+| page-link | 18 | 11 | 0 | 0 |
+| prose | 46 | 47 | 689 | 31 |
+| public-json-hash | 0 | 0 | 16 | 0 |
+| relationship | 20 | 10 | 0 | 0 |
+| search-contract | 0 | 0 | 1 | 0 |
+| structured-field | 2 | 1 | 6 | 0 |
+| table | 2 | 0 | 0 | 0 |
+| table-caption | 0 | 0 | 4 | 0 |
+| table-row | 101 | 107 | 0 | 0 |
 
-No content changes detected.
+## Changes
+
+- **removed / relationship** — `edge:framework:django|framework.used_by_software|software:authentik`.
+- **removed / relationship** — `edge:language:fluent|language.used_by_software|software:ferroterm`.
+- **removed / relationship** — `edge:language:kotlin|language.used_by_software|software:localai`.
+- **removed / relationship** — `edge:language:makefile|language.used_by_software|software:localai`.
+- **removed / relationship** — `edge:language:wgsl|language.used_by_software|software:llama-cpp`.
+- **removed / relationship** — `edge:software:authentik|software.uses_framework|framework:django`.
+- **removed / relationship** — `edge:software:ferroterm|software.uses_language|language:fluent`.
+- **removed / relationship** — `edge:software:llama-cpp|software.uses_language|language:wgsl`.
+- **removed / relationship** — `edge:software:localai|software.uses_language|language:kotlin`.
+- **removed / relationship** — `edge:software:localai|software.uses_language|language:makefile`.
+- **added / relationship** — `edge:dpg:openmrs|dpg.of_software|software:openmrs`.
+- **added / relationship** — `edge:language:cuda|language.used_by_software|software:localai`.
+- **added / relationship** — `edge:language:go|language.used_by_software|software:openfga`.
+- **added / relationship** — `edge:language:javascript|language.used_by_software|software:open-hospital`.
+- **added / relationship** — `edge:language:javascript|language.used_by_software|software:open-integration-engine`.
+- **added / relationship** — `edge:language:java|language.used_by_software|software:open-integration-engine`.
+- **added / relationship** — `edge:language:scss|language.used_by_software|software:open-hospital`.
+- **added / relationship** — `edge:language:typescript|language.used_by_software|software:ferrobridge`.
+- **added / relationship** — `edge:language:typescript|language.used_by_software|software:ferroehr`.
+- **added / relationship** — `edge:language:typescript|language.used_by_software|software:ferroterm`.
+- **added / relationship** — `edge:software:ferrobridge|software.uses_language|language:typescript`.
+- **added / relationship** — `edge:software:ferroehr|software.uses_language|language:typescript`.
+- **added / relationship** — `edge:software:ferroterm|software.uses_language|language:typescript`.
+- **added / relationship** — `edge:software:localai|software.uses_language|language:cuda`.
+- **added / relationship** — `edge:software:open-hospital|software.uses_language|language:javascript`.
+- **added / relationship** — `edge:software:open-hospital|software.uses_language|language:scss`.
+- **added / relationship** — `edge:software:open-integration-engine|software.uses_language|language:java`.
+- **added / relationship** — `edge:software:open-integration-engine|software.uses_language|language:javascript`.
+- **added / relationship** — `edge:software:openfga|software.uses_language|language:go`.
+- **added / relationship** — `edge:software:openmrs|software.has_dpg|dpg:openmrs`.
+- **removed / structured-field** — `software:authentik:fields.frameworks`. Words: 1 → None.
+- **modified / structured-field** — `software:ferrobridge:fields.languages`. Words: 2 → 3.
+- **modified / structured-field** — `software:ferroehr:fields.languages`. Words: 1 → 2.
+- **modified / structured-field** — `software:ferroterm:fields.languages`. Words: 4 → 4.
+- **modified / structured-field** — `software:llama-cpp:fields.languages`. Words: 12 → 11.
+- **modified / structured-field** — `software:localai:fields.languages`. Words: 9 → 8.
+- **modified / structured-field** — `software:open-hospital:fields.languages`. Words: 6 → 8.
+- **added / structured-field** — `software:open-integration-engine:fields.languages`. Words: None → 2.
+- **added / structured-field** — `software:openfga:fields.languages`. Words: None → 1.
+- **modified / prose** — `organizations.html#organizations-in-the-catalogue::p#65`. Before: Languages in Technical Profiles: Fluent, HTML, Rust, Shell After: Languages in Technical Profiles: HTML, Rust, Shell, TypeScript Words: 8 → 8.
+- **modified / prose** — `organizations.html#organizations-in-the-catalogue::p#86`. Before: Languages in Technical Profiles: Fluent, HTML, Rust, Shell After: Languages in Technical Profiles: HTML, Rust, Shell, TypeScript Words: 8 → 8.
+- **modified / prose** — `organizations.html#organizations-in-the-catalogue::p#124`. Before: Languages in Technical Profiles: Batchfile, Java, Makefile, PowerShell, Shell, TypeScript After: Languages in Technical Profiles: Batchfile, Java, JavaScript, Makefile, PowerShell, SCSS, Shell, TypeScript Words: 10 → 12.
+- **modified / prose** — `software.html#open-software-catalogue::p#22`. Before: Languages: Gherkin 34.5%, HTML 2.0%, Java 63.2% After: Languages: Gherkin 34.1%, HTML 1.9%, Java 63.7% Words: 10 → 10.
+- **modified / prose** — `software.html#open-software-catalogue::p#40`. Before: Registered DPG · checked 2026-12-15 After: Registered DPG · checked 2027-01-01 Words: 4 → 4.
+- **modified / prose** — `software.html#open-software-catalogue::dd#48`. Before: 484 After: 516 Words: 1 → 1.
+- **modified / prose** — `software.html#open-software-catalogue::dd#50`. Before: 184 After: 212 Words: 1 → 1.
+- **modified / prose** — `software.html#open-software-catalogue::dd#52`. Before: 38% After: 35% Words: 1 → 1.
+- **modified / prose** — `software.html#open-software-catalogue::dd#54`. Before: 2026-12-19 After: 2027-01-01 Words: 1 → 1.
+- **modified / prose** — `software.html#open-software-catalogue::dd#56`. Before: 3,965 After: 4,451 Words: 2 → 2.
+- **modified / prose** — `software.html#open-software-catalogue::dd#60`. Before: 90% After: 60% Words: 1 → 1.
+- **modified / prose** — `software.html#open-software-catalogue::dd#62`. Before: 50.27 hours After: 121.31 hours Words: 3 → 3.
+- **modified / prose** — `software.html#open-software-catalogue::dd#64`. Before: 10% After: 20% Words: 1 → 1.
+- **modified / prose** — `software.html#open-software-catalogue::dd#68`. Before: 2,742 After: 2,790 Words: 2 → 2.
+- **modified / prose** — `software.html#open-software-catalogue::dd#70`. Before: 3,132 After: 3,220 Words: 2 → 2.
+- **modified / prose** — `software.html#open-software-catalogue::dd#84`. Before: 2026-12-19 After: 2027-01-01 Words: 1 → 1.
+- **modified / prose** — `software.html#open-software-catalogue::p#85`. Before: Source: GitHub repository metadata; retrieved 2026-12-19. Repository signals, not an audit. An accessibility file is not a conformance assessment. After: Source: GitHub repository metadata; retrieved 2027-01-01. Repository signals, not an audit. An accessibility file is not a conformance assessment. Words: 19 → 19.
+- **modified / prose** — `software.html#open-software-catalogue::p#104`. Before: Languages: Java 90.4%, Python 1.9%, Scala 7.5% After: Languages: Java 90.5%, Python 1.8%, Scala 7.4% Words: 10 → 10.
+- **modified / prose** — `software.html#open-software-catalogue::dd#129`. Before: 1,840 After: 1,848 Words: 2 → 2.
+- **modified / prose** — `software.html#open-software-catalogue::dd#131`. Before: 153 After: 157 Words: 1 → 1.
+- **modified / prose** — `software.html#open-software-catalogue::dd#135`. Before: 2026-12-19 After: 2027-01-01 Words: 1 → 1.
+- **modified / prose** — `software.html#open-software-catalogue::dd#137`. Before: 2,235 After: 2,331 Words: 2 → 2.
+- **modified / prose** — `software.html#open-software-catalogue::dd#149`. Before: 34,511 After: 34,610 Words: 2 → 2.
+- **modified / prose** — `software.html#open-software-catalogue::dd#151`. Before: 15,778 After: 15,834 Words: 2 → 2.
+- **modified / prose** — `software.html#open-software-catalogue::dd#169`. Before: 2026-12-19 After: 2027-01-01 Words: 1 → 1.
+- **modified / prose** — `software.html#open-software-catalogue::p#170`. Before: Source: GitHub repository metadata; retrieved 2026-12-19. Repository signals, not an audit. An accessibility file is not a conformance assessment. After: Source: GitHub repository metadata; retrieved 2027-01-01. Repository signals, not an audit. An accessibility file is not a conformance assessment. Words: 19 → 19.
+- **modified / prose** — `software.html#open-software-catalogue::dd#224`. Before: 76 After: 75 Words: 1 → 1.
+- **modified / prose** — `software.html#open-software-catalogue::dd#236`. Before: 70% After: 20% Words: 1 → 1.
+- **modified / prose** — `software.html#open-software-catalogue::dd#238`. Before: 126.45 hours After: 311.82 hours Words: 3 → 3.
+- **modified / prose** — `software.html#open-software-catalogue::dd#240`. Before: 60% After: 10% Words: 1 → 1.
+- **modified / prose** — `software.html#open-software-catalogue::dd#246`. Before: 32 After: 33 Words: 1 → 1.
+- **modified / prose** — `software.html#open-software-catalogue::dd#260`. Before: 2026-12-19 After: 2027-01-01 Words: 1 → 1.
+- **modified / prose** — `software.html#open-software-catalogue::p#261`. Before: Source: GitHub repository metadata; retrieved 2026-12-19. Repository signals, not an audit. An accessibility file is not a conformance assessment. After: Source: GitHub repository metadata; retrieved 2027-01-01. Repository signals, not an audit. An accessibility file is not a conformance assessment. Words: 19 → 19.
+- **modified / prose** — `software.html#open-software-catalogue::p#272`. Before: Languages: CSS 2.2%, Go 1.4%, JavaScript 1.3%, Python 55.7%, Rust 3.7%, TypeScript 35.1% After: Languages: CSS 2.4%, Go 1.4%, JavaScript 1.3%, Python 55.4%, Rust 3.6%, TypeScript 35.3% Words: 19 → 19.
+- **modified / prose** — `software.html#open-software-catalogue::p#274`. Before: Frameworks and integrations: Django, pytest After: Frameworks and integrations: Not detected Words: 5 → 5.
+- **modified / prose** — `software.html#open-software-catalogue::li#286`. Before: OpenFGA — supports the same building block After: OpenFGA — supports the same building block; uses a shared language Words: 6 → 10.
+- **modified / prose** — `software.html#open-software-catalogue::dd#299`. Before: 684 After: 691 Words: 1 → 1.
+- **modified / prose** — `software.html#open-software-catalogue::dd#301`. Before: 163 After: 161 Words: 1 → 1.
+- **modified / prose** — `software.html#open-software-catalogue::dd#305`. Before: 2026-12-19 After: 2027-01-01 Words: 1 → 1.
+- **modified / prose** — `software.html#open-software-catalogue::dd#307`. Before: 5,682 After: 5,789 Words: 2 → 2.
+- **modified / prose** — `software.html#open-software-catalogue::dd#311`. Before: 12% After: 0% Words: 1 → 1.
+- **modified / prose** — `software.html#open-software-catalogue::dd#313`. Before: 35.67 hours After: 11.6 hours Words: 3 → 3.
+- **modified / prose** — `software.html#open-software-catalogue::dd#315`. Before: 12% After: 100% Words: 1 → 1.
+- **modified / prose** — `software.html#open-software-catalogue::dd#317`. Before: 8 issues, 7 unanswered After: 3 issues, 0 unanswered Words: 4 → 4.
+- **modified / prose** — `software.html#open-software-catalogue::dd#325`. Before: 26,708 After: 26,868 Words: 2 → 2.
+- **modified / prose** — `software.html#open-software-catalogue::dd#327`. Before: 2,194 After: 2,226 Words: 2 → 2.
+- **modified / prose** — `software.html#open-software-catalogue::dd#339`. Before: 7,931 After: 9,804 Words: 2 → 2.
+- **modified / prose** — `software.html#open-software-catalogue::dd#341`. Before: 2026-12-19 After: 2027-01-01 Words: 1 → 1.
+- **modified / prose** — `software.html#open-software-catalogue::p#342`. Before: Source: GitHub repository metadata; retrieved 2026-12-19. Repository signals, not an audit. An accessibility file is not a conformance assessment. After: Source: GitHub repository metadata; retrieved 2027-01-01. Repository signals, not an audit. An accessibility file is not a conformance assessment. Words: 19 → 19.
+- **modified / prose** — `software.html#open-software-catalogue::p#353`. Before: Languages: HTML 0.7%, JavaScript 18.0%, Python 68.2%, SCSS 1.3%, TypeScript 1.5%, Vue 9.7% After: Languages: HTML 0.7%, JavaScript 18.2%, Python 68.1%, SCSS 1.3%, TypeScript 1.5%, Vue 9.7% Words: 19 → 19.
+- **modified / prose** — `software.html#open-software-catalogue::p#378`. Before: Evidence coverage: 12 of 13 signals measured. Not measured: accessibility assessment. After: Evidence coverage: 11 of 13 signals measured. Not measured: issue response time, accessibility assessment. Words: 11 → 14.
+- **modified / prose** — `software.html#open-software-catalogue::dd#386`. Before: 2026-12-18 After: 2026-12-30 Words: 1 → 1.
+- **modified / prose** — `software.html#open-software-catalogue::dd#388`. Before: 1,550 After: 1,603 Words: 2 → 2.
+- **modified / prose** — `software.html#open-software-catalogue::dd#390`. Before: 51 After: 52 Words: 1 → 1.
+- **modified / prose** — `software.html#open-software-catalogue::dd#392`. Before: 38% After: 0% Words: 1 → 1.
+- **modified / prose** — `software.html#open-software-catalogue::dd#396`. Before: 62% After: 0% Words: 1 → 1.
+- **modified / prose** — `software.html#open-software-catalogue::dd#398`. Before: 8 issues, 3 unanswered After: 3 issues, 3 unanswered Words: 4 → 4.
+- **modified / prose** — `software.html#open-software-catalogue::dd#400`. Before: 70% After: 50% Words: 1 → 1.
+- **modified / prose** — `software.html#open-software-catalogue::dd#402`. Before: 30.21 hours After: 31.65 hours Words: 3 → 3.
+- **modified / prose** — `software.html#open-software-catalogue::dd#404`. Before: 60% After: 10% Words: 1 → 1.
+- **modified / prose** — `software.html#open-software-catalogue::dd#408`. Before: 6,579 After: 6,636 Words: 2 → 2.
+- **modified / prose** — `software.html#open-software-catalogue::dd#424`. Before: 2026-12-19 After: 2027-01-01 Words: 1 → 1.
+- **modified / prose** — `software.html#open-software-catalogue::p#425`. Before: Source: GitHub repository metadata; retrieved 2026-12-19. Repository signals, not an audit. An accessibility file is not a conformance assessment. After: Source: GitHub repository metadata; retrieved 2027-01-01. Repository signals, not an audit. An accessibility file is not a conformance assessment. Words: 19 → 19.
+- **modified / prose** — `software.html#open-software-catalogue::dd#500`. Before: 2026-12-19 After: 2027-01-01 Words: 1 → 1.
+- **modified / prose** — `software.html#open-software-catalogue::p#501`. Before: Source: GitHub repository metadata; retrieved 2026-12-19. Repository signals, not an audit. An accessibility file is not a conformance assessment. After: Source: GitHub repository metadata; retrieved 2027-01-01. Repository signals, not an audit. An accessibility file is not a conformance assessment. Words: 19 → 19.
+- **modified / prose** — `software.html#open-software-catalogue::p#541`. Before: Registered DPG · checked 2026-12-15 After: Registered DPG · checked 2027-01-01 Words: 4 → 4.
+- **modified / prose** — `software.html#open-software-catalogue::dd#551`. Before: 56 After: 55 Words: 1 → 1.
+- **modified / prose** — `software.html#open-software-catalogue::dd#553`. Before: 27% After: 30% Words: 1 → 1.
+- **modified / prose** — `software.html#open-software-catalogue::dd#555`. Before: 2026-12-01 After: 2026-12-23 Words: 1 → 1.
+- **modified / prose** — `software.html#open-software-catalogue::dd#557`. Before: 378 After: 406 Words: 1 → 1.
+- **modified / prose** — `software.html#open-software-catalogue::dd#559`. Before: 47 After: 46 Words: 1 → 1.
+- **modified / prose** — `software.html#open-software-catalogue::dd#563`. Before: 337.24 hours After: 16092.3 hours Words: 3 → 3.
+- **modified / prose** — `software.html#open-software-catalogue::dd#565`. Before: 60% After: 100% Words: 1 → 1.
+- **modified / prose** — `software.html#open-software-catalogue::dd#567`. Before: 5 issues, 2 unanswered After: 8 issues, 0 unanswered Words: 4 → 4.
+- **modified / prose** — `software.html#open-software-catalogue::dd#569`. Before: 20% After: 0% Words: 1 → 1.
+- **modified / prose** — `software.html#open-software-catalogue::dd#579`. Before: 448 After: 457 Words: 1 → 1.
+- **modified / prose** — `software.html#open-software-catalogue::dd#593`. Before: 2026-12-19 After: 2027-01-01 Words: 1 → 1.
+- **modified / prose** — `software.html#open-software-catalogue::p#594`. Before: Source: GitHub repository metadata; retrieved 2026-12-19. Repository signals, not an audit. An accessibility file is not a conformance assessment. After: Source: GitHub repository metadata; retrieved 2027-01-01. Repository signals, not an audit. An accessibility file is not a conformance assessment. Words: 19 → 19.
+- **modified / prose** — `software.html#open-software-catalogue::p#605`. Before: Languages: C# 0.9%, CQL 44.1%, HTML 0.8%, Kotlin 52.7%, TypeScript 1.1% After: Languages: C# 0.9%, CQL 42.1%, HTML 0.7%, Kotlin 55.0%, TypeScript 1.0% Words: 16 → 16.
+- **modified / prose** — `software.html#open-software-catalogue::dd#638`. Before: 2026-12-18 After: 2026-12-23 Words: 1 → 1.
+- **modified / prose** — `software.html#open-software-catalogue::dd#640`. Before: 164 After: 171 Words: 1 → 1.
+- **modified / prose** — `software.html#open-software-catalogue::dd#642`. Before: 37 After: 38 Words: 1 → 1.
+- **modified / prose** — `software.html#open-software-catalogue::dd#644`. Before: 29% After: 0% Words: 1 → 1.
+- **modified / prose** — `software.html#open-software-catalogue::dd#646`. Before: 203.34 hours After: 705.05 hours Words: 3 → 3.
+- **modified / prose** — `software.html#open-software-catalogue::dd#648`. Before: 14% After: 10% Words: 1 → 1.
+- **modified / prose** — `software.html#open-software-catalogue::dd#650`. Before: 7 issues, 6 unanswered After: 10 issues, 9 unanswered Words: 4 → 4.
+- **modified / prose** — `software.html#open-software-catalogue::dd#652`. Before: 60% After: 50% Words: 1 → 1.
+- **modified / prose** — `software.html#open-software-catalogue::dd#654`. Before: 22.95 hours After: 58.82 hours Words: 3 → 3.
+- **modified / prose** — `software.html#open-software-catalogue::dd#656`. Before: 30% After: 0% Words: 1 → 1.
+- **modified / prose** — `software.html#open-software-catalogue::dd#660`. Before: 342 After: 345 Words: 1 → 1.
+- **modified / prose** — `software.html#open-software-catalogue::dd#662`. Before: 157 After: 161 Words: 1 → 1.
+- **modified / prose** — `software.html#open-software-catalogue::dd#676`. Before: 2026-12-19 After: 2027-01-01 Words: 1 → 1.
+- **modified / prose** — `software.html#open-software-catalogue::p#677`. Before: Source: GitHub repository metadata; retrieved 2026-12-19. Repository signals, not an audit. An accessibility file is not a conformance assessment. After: Source: GitHub repository metadata; retrieved 2027-01-01. Repository signals, not an audit. An accessibility file is not a conformance assessment. Words: 19 → 19.
+- **modified / prose** — `software.html#open-software-catalogue::dd#720`. Before: 13 After: 10 Words: 1 → 1.
+- **modified / prose** — `software.html#open-software-catalogue::dd#730`. Before: 60% After: 50% Words: 1 → 1.
+- **modified / prose** — `software.html#open-software-catalogue::dd#732`. Before: 40.08 hours After: 78.26 hours Words: 3 → 3.
+- **modified / prose** — `software.html#open-software-catalogue::dd#740`. Before: 31 After: 32 Words: 1 → 1.
+- **modified / prose** — `software.html#open-software-catalogue::dd#754`. Before: 2026-12-19 After: 2027-01-01 Words: 1 → 1.
+- **modified / prose** — `software.html#open-software-catalogue::p#755`. Before: Source: GitHub repository metadata; retrieved 2026-12-19. Repository signals, not an audit. An accessibility file is not a conformance assessment. After: Source: GitHub repository metadata; retrieved 2027-01-01. Repository signals, not an audit. An accessibility file is not a conformance assessment. Words: 19 → 19.
+- **modified / prose** — `software.html#open-software-catalogue::p#795`. Before: Registered DPG · checked 2026-12-15 After: Registered DPG · checked 2027-01-01 Words: 4 → 4.
+- **modified / prose** — `software.html#open-software-catalogue::dd#803`. Before: 112 After: 113 Words: 1 → 1.
+- **modified / prose** — `software.html#open-software-catalogue::dd#805`. Before: 32 After: 33 Words: 1 → 1.
+- **modified / prose** — `software.html#open-software-catalogue::dd#807`. Before: 23% After: 22% Words: 1 → 1.
+- **modified / prose** — `software.html#open-software-catalogue::dd#809`. Before: 2026-12-18 After: 2026-12-30 Words: 1 → 1.
+- **modified / prose** — `software.html#open-software-catalogue::dd#811`. Before: 1,362 After: 1,375 Words: 2 → 2.
+- **modified / prose** — `software.html#open-software-catalogue::dd#815`. Before: 50% After: 0% Words: 1 → 1.
+- **modified / prose** — `software.html#open-software-catalogue::dd#819`. Before: 30% After: 0% Words: 1 → 1.
+- **modified / prose** — `software.html#open-software-catalogue::dd#823`. Before: 364 After: 367 Words: 1 → 1.
+- **modified / prose** — `software.html#open-software-catalogue::dd#825`. Before: 412 After: 416 Words: 1 → 1.
+- **modified / prose** — `software.html#open-software-catalogue::dd#839`. Before: 2026-12-19 After: 2027-01-01 Words: 1 → 1.
+- **modified / prose** — `software.html#open-software-catalogue::p#840`. Before: Source: GitHub repository metadata; retrieved 2026-12-19. Repository signals, not an audit. An accessibility file is not a conformance assessment. After: Source: GitHub repository metadata; retrieved 2027-01-01. Repository signals, not an audit. An accessibility file is not a conformance assessment. Words: 19 → 19.
+- **modified / prose** — `software.html#open-software-catalogue::p#895`. Before: Languages: Java 98.8%, PLpgSQL 1.1% After: Languages: Java 98.9%, PLpgSQL 1.0% Words: 7 → 7.
+- **modified / prose** — `software.html#open-software-catalogue::dd#924`. Before: 48 After: 49 Words: 1 → 1.
+- **modified / prose** — `software.html#open-software-catalogue::dd#926`. Before: 11 After: 12 Words: 1 → 1.
+- **modified / prose** — `software.html#open-software-catalogue::dd#928`. Before: 41% After: 38% Words: 1 → 1.
+- **modified / prose** — `software.html#open-software-catalogue::dd#930`. Before: 2026-12-18 After: 2026-12-28 Words: 1 → 1.
+- **modified / prose** — `software.html#open-software-catalogue::dd#932`. Before: 550 After: 575 Words: 1 → 1.
+- **modified / prose** — `software.html#open-software-catalogue::dd#934`. Before: 50 After: 51 Words: 1 → 1.
+- **modified / prose** — `software.html#open-software-catalogue::dd#936`. Before: 25% After: 50% Words: 1 → 1.
+- **modified / prose** — `software.html#open-software-catalogue::dd#938`. Before: 262.16 hours After: 555.05 hours Words: 3 → 3.
+- **modified / prose** — `software.html#open-software-catalogue::dd#944`. Before: 80% After: 50% Words: 1 → 1.
+- **modified / prose** — `software.html#open-software-catalogue::dd#946`. Before: 115.7 hours After: 134.78 hours Words: 3 → 3.
+- **modified / prose** — `software.html#open-software-catalogue::dd#948`. Before: 80% After: 90% Words: 1 → 1.
+- **modified / prose** — `software.html#open-software-catalogue::dd#954`. Before: 156 After: 158 Words: 1 → 1.
+- **modified / prose** — `software.html#open-software-catalogue::dd#968`. Before: 2026-12-19 After: 2027-01-01 Words: 1 → 1.
+- **modified / prose** — `software.html#open-software-catalogue::p#969`. Before: Source: GitHub repository metadata; retrieved 2026-12-19. Repository signals, not an audit. An accessibility file is not a conformance assessment. After: Source: GitHub repository metadata; retrieved 2027-01-01. Repository signals, not an audit. An accessibility file is not a conformance assessment. Words: 19 → 19.
+- **modified / prose** — `software.html#open-software-catalogue::p#1000`. Before: Languages: Rust 99.7% After: Languages: Rust 96.0%, TypeScript 4.0% Words: 4 → 7.
+- **modified / prose** — `software.html#open-software-catalogue::dd#1056`. Before: 2026-12-19 After: 2027-01-01 Words: 1 → 1.
+- **modified / prose** — `software.html#open-software-catalogue::dd#1058`. Before: 5,175 After: 5,507 Words: 2 → 2.
+- **modified / prose** — `software.html#open-software-catalogue::dd#1060`. Before: 25 After: 27 Words: 1 → 1.
+- **modified / prose** — `software.html#open-software-catalogue::dd#1062`. Before: 10% After: 50% Words: 1 → 1.
+- **modified / prose** — `software.html#open-software-catalogue::dd#1070`. Before: 80% After: 70% Words: 1 → 1.
+- **modified / prose** — `software.html#open-software-catalogue::dd#1074`. Before: 69 After: 70 Words: 1 → 1.
+- **modified / prose** — `software.html#open-software-catalogue::dd#1088`. Before: 667 After: 695 Words: 1 → 1.
+- **modified / prose** — `software.html#open-software-catalogue::dd#1090`. Before: 2026-12-19 After: 2027-01-01 Words: 1 → 1.
+- **modified / prose** — `software.html#open-software-catalogue::p#1091`. Before: Source: GitHub repository metadata; retrieved 2026-12-19. Repository signals, not an audit. An accessibility file is not a conformance assessment. After: Source: GitHub repository metadata; retrieved 2027-01-01. Repository signals, not an audit. An accessibility file is not a conformance assessment. Words: 19 → 19.
+- **modified / prose** — `software.html#open-software-catalogue::p#1102`. Before: Languages: Java 98.8%, JavaScript 0.8% After: Languages: Java 98.7%, JavaScript 0.7% Words: 7 → 7.
+- **modified / prose** — `software.html#open-software-catalogue::dd#1135`. Before: 2026-12-19 After: 2027-01-01 Words: 1 → 1.
+- **modified / prose** — `software.html#open-software-catalogue::dd#1137`. Before: 883 After: 939 Words: 1 → 1.
+- **modified / prose** — `software.html#open-software-catalogue::dd#1139`. Before: 48 After: 51 Words: 1 → 1.
+- **modified / prose** — `software.html#open-software-catalogue::dd#1141`. Before: 40% After: 25% Words: 1 → 1.
+- **modified / prose** — `software.html#open-software-catalogue::dd#1143`. Before: 15.4 hours After: 17.48 hours Words: 3 → 3.
+- **modified / prose** — `software.html#open-software-catalogue::dd#1145`. Before: 60% After: 50% Words: 1 → 1.
+- **modified / prose** — `software.html#open-software-catalogue::dd#1147`. Before: 10 issues, 4 unanswered After: 4 issues, 2 unanswered Words: 4 → 4.
+- **modified / prose** — `software.html#open-software-catalogue::dd#1149`. Before: 10% After: 30% Words: 1 → 1.
+- **modified / prose** — `software.html#open-software-catalogue::dd#1151`. Before: 394.21 hours After: 926.78 hours Words: 3 → 3.
+- **modified / prose** — `software.html#open-software-catalogue::dd#1153`. Before: 40% After: 20% Words: 1 → 1.
+- **modified / prose** — `software.html#open-software-catalogue::dd#1157`. Before: 109 After: 110 Words: 1 → 1.
+- **modified / prose** — `software.html#open-software-catalogue::dd#1171`. Before: 24,038 After: 26,724 Words: 2 → 2.
+- **modified / prose** — `software.html#open-software-catalogue::dd#1173`. Before: 2026-12-19 After: 2027-01-01 Words: 1 → 1.
+- **modified / prose** — `software.html#open-software-catalogue::p#1174`. Before: Source: GitHub repository metadata; retrieved 2026-12-19. Repository signals, not an audit. An accessibility file is not a conformance assessment. After: Source: GitHub repository metadata; retrieved 2027-01-01. Repository signals, not an audit. An accessibility file is not a conformance assessment. Words: 19 → 19.
+- **modified / prose** — `software.html#open-software-catalogue::dd#1210`. Before: 399 After: 400 Words: 1 → 1.
+- **modified / prose** — `software.html#open-software-catalogue::dd#1212`. Before: 18 After: 19 Words: 1 → 1.
+- **modified / prose** — `software.html#open-software-catalogue::dd#1214`. Before: 42% After: 43% Words: 1 → 1.
+- **modified / prose** — `software.html#open-software-catalogue::dd#1216`. Before: 2026-12-14 After: 2026-12-29 Words: 1 → 1.
+- **modified / prose** — `software.html#open-software-catalogue::dd#1218`. Before: 168 After: 172 Words: 1 → 1.
+- **modified / prose** — `software.html#open-software-catalogue::dd#1220`. Before: 41 After: 44 Words: 1 → 1.
+- **modified / prose** — `software.html#open-software-catalogue::dd#1222`. Before: 14% After: 0% Words: 1 → 1.
+- **modified / prose** — `software.html#open-software-catalogue::dd#1224`. Before: 6.17 hours After: 15.35 hours Words: 3 → 3.
+- **modified / prose** — `software.html#open-software-catalogue::dd#1226`. Before: 43% After: 50% Words: 1 → 1.
+- **modified / prose** — `software.html#open-software-catalogue::dd#1228`. Before: 7 issues, 4 unanswered After: 2 issues, 1 unanswered Words: 4 → 4.
+- **modified / prose** — `software.html#open-software-catalogue::dd#1230`. Before: 0% After: 10% Words: 1 → 1.
+- **modified / prose** — `software.html#open-software-catalogue::dd#1232`. Before: 0% After: 30% Words: 1 → 1.
+- **modified / prose** — `software.html#open-software-catalogue::dd#1236`. Before: 9,724 After: 9,733 Words: 2 → 2.
+- **modified / prose** — `software.html#open-software-catalogue::dd#1238`. Before: 2,932 After: 2,937 Words: 2 → 2.
+- **modified / prose** — `software.html#open-software-catalogue::dd#1250`. Before: 121,975 After: 122,715 Words: 2 → 2.
+- **modified / prose** — `software.html#open-software-catalogue::dd#1252`. Before: 2026-12-19 After: 2027-01-01 Words: 1 → 1.
+- **modified / prose** — `software.html#open-software-catalogue::p#1253`. Before: Source: GitHub repository metadata; retrieved 2026-12-19. Repository signals, not an audit. An accessibility file is not a conformance assessment. After: Source: GitHub repository metadata; retrieved 2027-01-01. Repository signals, not an audit. An accessibility file is not a conformance assessment. Words: 19 → 19.
+- **modified / prose** — `software.html#open-software-catalogue::p#1270`. Before: Languages: CSS 0.7%, HTML 1.8%, Java 91.8%, JavaScript 2.4%, Scheme 2.3% After: Languages: CSS 0.7%, HTML 1.7%, Java 91.5%, JavaScript 2.3%, Scheme 2.3% Words: 16 → 16.
+- **modified / prose** — `software.html#open-software-catalogue::dd#1295`. Before: 568 After: 569 Words: 1 → 1.
+- **modified / prose** — `software.html#open-software-catalogue::dd#1297`. Before: 59 After: 60 Words: 1 → 1.
+- **modified / prose** — `software.html#open-software-catalogue::dd#1301`. Before: 2026-12-17 After: 2026-12-28 Words: 1 → 1.
+- **modified / prose** — `software.html#open-software-catalogue::dd#1303`. Before: 1,430 After: 1,450 Words: 2 → 2.
+- **modified / prose** — `software.html#open-software-catalogue::dd#1305`. Before: 51 After: 52 Words: 1 → 1.
+- **modified / prose** — `software.html#open-software-catalogue::dd#1307`. Before: 30% After: 10% Words: 1 → 1.
+- **modified / prose** — `software.html#open-software-catalogue::dd#1309`. Before: 3.02 hours After: 179.15 hours Words: 3 → 3.
+- **modified / prose** — `software.html#open-software-catalogue::dd#1311`. Before: 20% After: 80% Words: 1 → 1.
+- **modified / prose** — `software.html#open-software-catalogue::dd#1315`. Before: 4,515 After: 4,520 Words: 2 → 2.
+- **modified / prose** — `software.html#open-software-catalogue::dd#1317`. Before: 2,351 After: 2,352 Words: 2 → 2.
+- **modified / prose** — `software.html#open-software-catalogue::dd#1331`. Before: 2026-12-19 After: 2027-01-01 Words: 1 → 1.
+- **modified / prose** — `software.html#open-software-catalogue::p#1332`. Before: Source: GitHub repository metadata; retrieved 2026-12-19. Repository signals, not an audit. An accessibility file is not a conformance assessment. After: Source: GitHub repository metadata; retrieved 2027-01-01. Repository signals, not an audit. An accessibility file is not a conformance assessment. Words: 19 → 19.
+- **modified / prose** — `software.html#open-software-catalogue::p#1362`. Before: Registered DPG · checked 2026-12-15 After: Registered DPG · checked 2027-01-01 Words: 4 → 4.
+- **modified / prose** — `software.html#open-software-catalogue::dd#1408`. Before: 2026-12-19 After: 2027-01-01 Words: 1 → 1.
+- **modified / prose** — `software.html#open-software-catalogue::p#1409`. Before: Source: GitHub repository metadata; retrieved 2026-12-19. Repository signals, not an audit. An accessibility file is not a conformance assessment. After: Source: GitHub repository metadata; retrieved 2027-01-01. Repository signals, not an audit. An accessibility file is not a conformance assessment. Words: 19 → 19.
+- **modified / prose** — `software.html#open-software-catalogue::p#1454`. Before: Evidence coverage: 12 of 13 signals measured. Not measured: accessibility assessment. After: Evidence coverage: 11 of 13 signals measured. Not measured: issue response time, accessibility assessment. Words: 11 → 14.
+- **modified / prose** — `software.html#open-software-catalogue::dd#1462`. Before: 2026-12-18 After: 2026-12-30 Words: 1 → 1.
+- **modified / prose** — `software.html#open-software-catalogue::dd#1464`. Before: 731 After: 733 Words: 1 → 1.
+- **modified / prose** — `software.html#open-software-catalogue::dd#1466`. Before: 51 After: 52 Words: 1 → 1.
+- **modified / prose** — `software.html#open-software-catalogue::dd#1468`. Before: 11% After: 10% Words: 1 → 1.
+- **modified / prose** — `software.html#open-software-catalogue::dd#1472`. Before: 22% After: 0% Words: 1 → 1.
+- **modified / prose** — `software.html#open-software-catalogue::dd#1474`. Before: 9 issues, 7 unanswered After: 10 issues, 10 unanswered Words: 4 → 4.
+- **modified / prose** — `software.html#open-software-catalogue::dd#1476`. Before: 40% After: 10% Words: 1 → 1.
+- **modified / prose** — `software.html#open-software-catalogue::dd#1478`. Before: 23.47 hours After: 4.55 hours Words: 3 → 3.
+- **modified / prose** — `software.html#open-software-catalogue::dd#1480`. Before: 20% After: 10% Words: 1 → 1.
+- **modified / prose** — `software.html#open-software-catalogue::dd#1484`. Before: 2,470 After: 2,472 Words: 2 → 2.
+- **modified / prose** — `software.html#open-software-catalogue::dd#1486`. Before: 1,530 After: 1,527 Words: 2 → 2.
+- **modified / prose** — `software.html#open-software-catalogue::dd#1498`. Before: 6,453 After: 7,794 Words: 2 → 2.
+- **modified / prose** — `software.html#open-software-catalogue::dd#1500`. Before: 2026-12-19 After: 2027-01-01 Words: 1 → 1.
+- **modified / prose** — `software.html#open-software-catalogue::p#1501`. Before: Source: GitHub repository metadata; retrieved 2026-12-19. Repository signals, not an audit. An accessibility file is not a conformance assessment. After: Source: GitHub repository metadata; retrieved 2027-01-01. Repository signals, not an audit. An accessibility file is not a conformance assessment. Words: 19 → 19.
+- **modified / prose** — `software.html#open-software-catalogue::dd#1561`. Before: 13 After: 11 Words: 1 → 1.
+- **modified / prose** — `software.html#open-software-catalogue::dd#1585`. Before: 2026-12-19 After: 2027-01-01 Words: 1 → 1.
+- **modified / prose** — `software.html#open-software-catalogue::p#1586`. Before: Source: GitHub repository metadata; retrieved 2026-12-19. Repository signals, not an audit. An accessibility file is not a conformance assessment. After: Source: GitHub repository metadata; retrieved 2027-01-01. Repository signals, not an audit. An accessibility file is not a conformance assessment. Words: 19 → 19.
+- **modified / prose** — `software.html#open-software-catalogue::p#1606`. Before: Languages: GLSL 1.5%, HTML 95.2%, JavaScript 2.4%, Vue 0.7% After: Languages: GLSL 1.5%, HTML 95.1%, JavaScript 2.5%, Vue 0.7% Words: 13 → 13.
+- **modified / prose** — `software.html#open-software-catalogue::p#1624`. Before: Registered DPG · checked 2026-12-15 After: Registered DPG · checked 2027-01-01 Words: 4 → 4.
+- **modified / prose** — `software.html#open-software-catalogue::dd#1642`. Before: 10 After: 11 Words: 1 → 1.
+- **modified / prose** — `software.html#open-software-catalogue::dd#1666`. Before: 2026-12-19 After: 2027-01-01 Words: 1 → 1.
+- **modified / prose** — `software.html#open-software-catalogue::p#1667`. Before: Source: GitHub repository metadata; retrieved 2026-12-19. Repository signals, not an audit. An accessibility file is not a conformance assessment. After: Source: GitHub repository metadata; retrieved 2027-01-01. Repository signals, not an audit. An accessibility file is not a conformance assessment. Words: 19 → 19.
+- **modified / prose** — `software.html#open-software-catalogue::p#1678`. Before: Languages: CSS 6.2%, Java 18.6%, JavaScript 74.4% After: Languages: CSS 6.1%, Java 19.8%, JavaScript 73.4% Words: 10 → 10.
+- **modified / prose** — `software.html#open-software-catalogue::dd#1709`. Before: 19% After: 20% Words: 1 → 1.
+- **modified / prose** — `software.html#open-software-catalogue::dd#1711`. Before: 2026-12-02 After: 2026-12-17 Words: 1 → 1.
+- **modified / prose** — `software.html#open-software-catalogue::dd#1713`. Before: 611 After: 651 Words: 1 → 1.
+- **modified / prose** — `software.html#open-software-catalogue::dd#1715`. Before: 49 After: 50 Words: 1 → 1.
+- **modified / prose** — `software.html#open-software-catalogue::dd#1731`. Before: 230 After: 228 Words: 1 → 1.
+- **modified / prose** — `software.html#open-software-catalogue::dd#1745`. Before: 2026-12-19 After: 2027-01-01 Words: 1 → 1.
+- **modified / prose** — `software.html#open-software-catalogue::p#1746`. Before: Source: GitHub repository metadata; retrieved 2026-12-19. Repository signals, not an audit. An accessibility file is not a conformance assessment. After: Source: GitHub repository metadata; retrieved 2027-01-01. Repository signals, not an audit. An accessibility file is not a conformance assessment. Words: 19 → 19.
+- **modified / prose** — `software.html#open-software-catalogue::p#1765`. Before: Languages: Java 92.3%, TypeScript 7.0% After: Languages: Java 92.4%, TypeScript 6.9% Words: 7 → 7.
+- **modified / prose** — `software.html#open-software-catalogue::dd#1790`. Before: 2,041 After: 2,052 Words: 2 → 2.
+- **modified / prose** — `software.html#open-software-catalogue::dd#1792`. Before: 186 After: 187 Words: 1 → 1.
+- **modified / prose** — `software.html#open-software-catalogue::dd#1796`. Before: 2026-12-19 After: 2026-12-31 Words: 1 → 1.
+- **modified / prose** — `software.html#open-software-catalogue::dd#1798`. Before: 3,329 After: 3,359 Words: 2 → 2.
+- **modified / prose** — `software.html#open-software-catalogue::dd#1812`. Before: 14.28 hours After: 20.7 hours Words: 3 → 3.
+- **modified / prose** — `software.html#open-software-catalogue::dd#1814`. Before: 10% After: 0% Words: 1 → 1.
+- **modified / prose** — `software.html#open-software-catalogue::dd#1818`. Before: 38,457 After: 38,838 Words: 2 → 2.
+- **modified / prose** — `software.html#open-software-catalogue::dd#1820`. Before: 9,378 After: 9,472 Words: 2 → 2.
+- **modified / prose** — `software.html#open-software-catalogue::dd#1832`. Before: 470,742 After: 594,594 Words: 2 → 2.
+- **modified / prose** — `software.html#open-software-catalogue::dd#1834`. Before: 2026-12-19 After: 2027-01-01 Words: 1 → 1.
+- **modified / prose** — `software.html#open-software-catalogue::p#1835`. Before: Source: GitHub repository metadata; retrieved 2026-12-19. Repository signals, not an audit. An accessibility file is not a conformance assessment. After: Source: GitHub repository metadata; retrieved 2027-01-01. Repository signals, not an audit. An accessibility file is not a conformance assessment. Words: 19 → 19.
+- **modified / prose** — `software.html#open-software-catalogue::p#1846`. Before: Languages: CSS 2.0%, HTML 4.3%, JavaScript 37.1%, TypeScript 56.6% After: Languages: CSS 1.9%, HTML 4.2%, JavaScript 36.9%, TypeScript 57.0% Words: 13 → 13.
+- **modified / prose** — `software.html#open-software-catalogue::dd#1879`. Before: 69% After: 71% Words: 1 → 1.
+- **modified / prose** — `software.html#open-software-catalogue::dd#1881`. Before: 2026-12-14 After: 2026-12-21 Words: 1 → 1.
+- **modified / prose** — `software.html#open-software-catalogue::dd#1883`. Before: 638 After: 683 Words: 1 → 1.
+- **modified / prose** — `software.html#open-software-catalogue::dd#1889`. Before: 122.59 hours After: 114.8 hours Words: 3 → 3.
+- **modified / prose** — `software.html#open-software-catalogue::dd#1891`. Before: 100% After: 90% Words: 1 → 1.
+- **modified / prose** — `software.html#open-software-catalogue::dd#1893`. Before: 10 issues, 0 unanswered After: 10 issues, 1 unanswered Words: 4 → 4.
+- **modified / prose** — `software.html#open-software-catalogue::dd#1897`. Before: 80% After: 60% Words: 1 → 1.
+- **modified / prose** — `software.html#open-software-catalogue::dd#1903`. Before: 73 After: 75 Words: 1 → 1.
+- **modified / prose** — `software.html#open-software-catalogue::dd#1917`. Before: 2026-12-19 After: 2027-01-01 Words: 1 → 1.
+- **modified / prose** — `software.html#open-software-catalogue::p#1918`. Before: Source: GitHub repository metadata; retrieved 2026-12-19. Repository signals, not an audit. An accessibility file is not a conformance assessment. After: Source: GitHub repository metadata; retrieved 2027-01-01. Repository signals, not an audit. An accessibility file is not a conformance assessment. Words: 19 → 19.
+- **modified / prose** — `software.html#open-software-catalogue::p#1929`. Before: Languages: C++ 53.4%, CMake 0.6%, Cuda 4.8%, GLSL 0.6%, HTML 1.4%, Jinja 1.5%, Metal 1.4%, Python 7.3%, Shell 0.6%, Svelte 3.4%, TypeScript 6.3%, WGSL 0.5% After: Languages: C++ 54.1%, CMake 0.6%, Cuda 5.5%, GLSL 0.6%, HTML 1.3%, Jinja 1.4%, Metal 1.3%, Python 7.2%, Shell 0.5%, Svelte 3.2%, TypeScript 5.9% Words: 37 → 34.
+- **modified / prose** — `software.html#open-software-catalogue::p#1931`. Before: Frameworks and integrations: pytest After: Frameworks and integrations: Not detected Words: 4 → 5.
+- **modified / prose** — `software.html#open-software-catalogue::p#1952`. Before: Evidence coverage: 11 of 13 signals measured. Not measured: issue response time, accessibility assessment. After: Evidence coverage: 12 of 13 signals measured. Not measured: accessibility assessment. Words: 14 → 11.
+- **modified / prose** — `software.html#open-software-catalogue::dd#1954`. Before: 2,490 After: 2,582 Words: 2 → 2.
+- **modified / prose** — `software.html#open-software-catalogue::dd#1960`. Before: 2026-12-19 After: 2027-01-01 Words: 1 → 1.
+- **modified / prose** — `software.html#open-software-catalogue::dd#1962`. Before: 6,010 After: 6,267 Words: 2 → 2.
+- **modified / prose** — `software.html#open-software-catalogue::dd#1968`. Before: 0% After: 67% Words: 1 → 1.
+- **modified / prose** — `software.html#open-software-catalogue::dd#1970`. Before: 2 issues, 2 unanswered After: 6 issues, 2 unanswered Words: 4 → 4.
+- **modified / prose** — `software.html#open-software-catalogue::dd#1974`. Before: 19.28 hours After: 39.55 hours Words: 3 → 3.
+- **modified / prose** — `software.html#open-software-catalogue::dd#1980`. Before: 139,873 After: 141,517 Words: 2 → 2.
+- **modified / prose** — `software.html#open-software-catalogue::dd#1982`. Before: 27,443 After: 28,259 Words: 2 → 2.
+- **modified / prose** — `software.html#open-software-catalogue::dd#1994`. Before: 30,065 After: 104,670 Words: 2 → 2.
+- **modified / prose** — `software.html#open-software-catalogue::dd#1996`. Before: 2026-12-19 After: 2027-01-01 Words: 1 → 1.
+- **modified / prose** — `software.html#open-software-catalogue::p#1997`. Before: Source: GitHub repository metadata; retrieved 2026-12-19. Repository signals, not an audit. An accessibility file is not a conformance assessment. After: Source: GitHub repository metadata; retrieved 2027-01-01. Repository signals, not an audit. An accessibility file is not a conformance assessment. Words: 19 → 19.
+- **modified / prose** — `software.html#open-software-catalogue::p#2016`. Before: Languages: C++ 2.3%, CSS 2.0%, Go 71.7%, JavaScript 16.8%, Kotlin 0.5%, Makefile 0.5%, Python 1.8%, Shell 1.2%, TypeScript 2.6% After: Languages: C++ 3.1%, CSS 1.9%, Cuda 0.5%, Go 71.6%, JavaScript 16.7%, Python 1.4%, Shell 1.2%, TypeScript 2.3% Words: 28 → 25.
+- **modified / prose** — `software.html#open-software-catalogue::dd#2041`. Before: 338 After: 355 Words: 1 → 1.
+- **modified / prose** — `software.html#open-software-catalogue::dd#2043`. Before: 188 After: 204 Words: 1 → 1.
+- **modified / prose** — `software.html#open-software-catalogue::dd#2045`. Before: 74% After: 73% Words: 1 → 1.
+- **modified / prose** — `software.html#open-software-catalogue::dd#2047`. Before: 2026-12-19 After: 2027-01-01 Words: 1 → 1.
+- **modified / prose** — `software.html#open-software-catalogue::dd#2049`. Before: 7,507 After: 8,106 Words: 2 → 2.
+- **modified / prose** — `software.html#open-software-catalogue::dd#2055`. Before: 33.3 hours After: 45.17 hours Words: 3 → 3.
+- **modified / prose** — `software.html#open-software-catalogue::dd#2057`. Before: 11% After: 100% Words: 1 → 1.
+- **modified / prose** — `software.html#open-software-catalogue::dd#2059`. Before: 9 issues, 8 unanswered After: 2 issues, 0 unanswered Words: 4 → 4.
+- **modified / prose** — `software.html#open-software-catalogue::dd#2063`. Before: 10% After: 30% Words: 1 → 1.
+- **modified / prose** — `software.html#open-software-catalogue::dd#2067`. Before: 50,970 After: 51,261 Words: 2 → 2.
+- **modified / prose** — `software.html#open-software-catalogue::dd#2069`. Before: 4,714 After: 4,769 Words: 2 → 2.
+- **modified / prose** — `software.html#open-software-catalogue::dd#2081`. Before: 488,724 After: 842,080 Words: 2 → 2.
+- **modified / prose** — `software.html#open-software-catalogue::dd#2083`. Before: 2026-12-19 After: 2027-01-01 Words: 1 → 1.
+- **modified / prose** — `software.html#open-software-catalogue::p#2084`. Before: Source: GitHub repository metadata; retrieved 2026-12-19. Repository signals, not an audit. An accessibility file is not a conformance assessment. After: Source: GitHub repository metadata; retrieved 2027-01-01. Repository signals, not an audit. An accessibility file is not a conformance assessment. Words: 19 → 19.
+- **modified / prose** — `software.html#open-software-catalogue::p#2217`. Before: Evidence coverage: 11 of 13 signals measured. Not measured: issue response time, accessibility assessment. After: Evidence coverage: 12 of 13 signals measured. Not measured: accessibility assessment. Words: 14 → 11.
+- **modified / prose** — `software.html#open-software-catalogue::dd#2219`. Before: 207 After: 217 Words: 1 → 1.
+- **modified / prose** — `software.html#open-software-catalogue::dd#2221`. Before: 53 After: 55 Words: 1 → 1.
+- **modified / prose** — `software.html#open-software-catalogue::dd#2223`. Before: 15% After: 16% Words: 1 → 1.
+- **modified / prose** — `software.html#open-software-catalogue::dd#2225`. Before: 2026-12-18 After: 2027-01-01 Words: 1 → 1.
+- **modified / prose** — `software.html#open-software-catalogue::dd#2227`. Before: 2,297 After: 2,390 Words: 2 → 2.
+- **modified / prose** — `software.html#open-software-catalogue::dd#2231`. Before: 25% After: 17% Words: 1 → 1.
+- **modified / prose** — `software.html#open-software-catalogue::dd#2233`. Before: 0% After: 33% Words: 1 → 1.
+- **modified / prose** — `software.html#open-software-catalogue::dd#2235`. Before: 4 issues, 4 unanswered After: 6 issues, 4 unanswered Words: 4 → 4.
+- **modified / prose** — `software.html#open-software-catalogue::dd#2237`. Before: 50% After: 70% Words: 1 → 1.
+- **modified / prose** — `software.html#open-software-catalogue::dd#2239`. Before: 96.6 hours After: 16.49 hours Words: 3 → 3.
+- **modified / prose** — `software.html#open-software-catalogue::dd#2241`. Before: 0% After: 30% Words: 1 → 1.
+- **modified / prose** — `software.html#open-software-catalogue::dd#2245`. Before: 2,879 After: 2,904 Words: 2 → 2.
+- **modified / prose** — `software.html#open-software-catalogue::dd#2247`. Before: 1,063 After: 1,087 Words: 2 → 2.
+- **modified / prose** — `software.html#open-software-catalogue::dd#2259`. Before: 1,443 After: 1,424 Words: 2 → 2.
+- **modified / prose** — `software.html#open-software-catalogue::dd#2261`. Before: 2026-12-19 After: 2027-01-01 Words: 1 → 1.
+- **modified / prose** — `software.html#open-software-catalogue::p#2262`. Before: Source: GitHub repository metadata; retrieved 2026-12-19. Repository signals, not an audit. An accessibility file is not a conformance assessment. After: Source: GitHub repository metadata; retrieved 2027-01-01. Repository signals, not an audit. An accessibility file is not a conformance assessment. Words: 19 → 19.
+- **modified / prose** — `software.html#open-software-catalogue::p#2286`. Before: Registered DPG · checked 2026-12-15 After: Registered DPG · checked 2027-01-01 Words: 4 → 4.
+- **modified / prose** — `software.html#open-software-catalogue::dd#2306`. Before: 17% After: 14% Words: 1 → 1.
+- **modified / prose** — `software.html#open-software-catalogue::dd#2310`. Before: 33% After: 29% Words: 1 → 1.
+- **modified / prose** — `software.html#open-software-catalogue::dd#2312`. Before: 6 issues, 4 unanswered After: 7 issues, 5 unanswered Words: 4 → 4.
+- **modified / prose** — `software.html#open-software-catalogue::dd#2338`. Before: 2026-12-19 After: 2027-01-01 Words: 1 → 1.
+- **modified / prose** — `software.html#open-software-catalogue::p#2339`. Before: Source: GitHub repository metadata; retrieved 2026-12-19. Repository signals, not an audit. An accessibility file is not a conformance assessment. After: Source: GitHub repository metadata; retrieved 2027-01-01. Repository signals, not an audit. An accessibility file is not a conformance assessment. Words: 19 → 19.
+- **modified / prose** — `software.html#open-software-catalogue::p#2350`. Before: Languages: CSS 1.9%, HTML 3.3%, JavaScript 1.9%, PLpgSQL 0.9%, Rust 42.5%, TypeScript 48.9% After: Languages: CSS 1.8%, HTML 3.0%, JavaScript 1.9%, PLpgSQL 0.8%, Rust 43.0%, TypeScript 48.9% Words: 19 → 19.
+- **modified / prose** — `software.html#open-software-catalogue::dd#2377`. Before: 66 After: 67 Words: 1 → 1.
+- **modified / prose** — `software.html#open-software-catalogue::dd#2379`. Before: 36 After: 35 Words: 1 → 1.
+- **modified / prose** — `software.html#open-software-catalogue::dd#2381`. Before: 28% After: 29% Words: 1 → 1.
+- **modified / prose** — `software.html#open-software-catalogue::dd#2383`. Before: 2026-12-18 After: 2026-12-31 Words: 1 → 1.
+- **modified / prose** — `software.html#open-software-catalogue::dd#2385`. Before: 12,729 After: 12,754 Words: 2 → 2.
+- **modified / prose** — `software.html#open-software-catalogue::dd#2395`. Before: 10 issues, 1 unanswered After: 10 issues, 2 unanswered Words: 4 → 4.
+- **modified / prose** — `software.html#open-software-catalogue::dd#2405`. Before: 45 After: 46 Words: 1 → 1.
+- **modified / prose** — `software.html#open-software-catalogue::dd#2407`. Before: 37 After: 39 Words: 1 → 1.
+- **modified / prose** — `software.html#open-software-catalogue::dd#2419`. Before: 269 After: 211 Words: 1 → 1.
+- **modified / prose** — `software.html#open-software-catalogue::dd#2421`. Before: 2026-12-19 After: 2027-01-01 Words: 1 → 1.
+- **modified / prose** — `software.html#open-software-catalogue::p#2422`. Before: Source: GitHub repository metadata; retrieved 2026-12-19. Repository signals, not an audit. An accessibility file is not a conformance assessment. After: Source: GitHub repository metadata; retrieved 2027-01-01. Repository signals, not an audit. An accessibility file is not a conformance assessment. Words: 19 → 19.
+- **modified / prose** — `software.html#open-software-catalogue::p#2451`. Before: Open Health Stack · FHIR Foundations · checked 2026-12-15 After: Open Health Stack · FHIR Foundations · checked 2027-01-01 Words: 7 → 7.
+- **modified / prose** — `software.html#open-software-catalogue::p#2497`. Before: Open Health Stack · OHS Player · checked 2026-12-15 After: Open Health Stack · OHS Player · checked 2027-01-01 Words: 7 → 7.
+- **modified / prose** — `software.html#open-software-catalogue::dd#2533`. Before: 2 After: 3 Words: 1 → 1.
+- **modified / prose** — `software.html#open-software-catalogue::dd#2535`. Before: 2 After: 3 Words: 1 → 1.
+- **modified / prose** — `software.html#open-software-catalogue::dd#2549`. Before: 2026-12-19 After: 2027-01-01 Words: 1 → 1.
+- **modified / prose** — `software.html#open-software-catalogue::p#2550`. Before: Source: GitHub repository metadata; retrieved 2026-12-19. Repository signals, not an audit. An accessibility file is not a conformance assessment. After: Source: GitHub repository metadata; retrieved 2027-01-01. Repository signals, not an audit. An accessibility file is not a conformance assessment. Words: 19 → 19.
+- **modified / prose** — `software.html#open-software-catalogue::p#2569`. Before: Languages: Python 99.5% After: Languages: Python 99.6% Words: 4 → 4.
+- **modified / prose** — `software.html#open-software-catalogue::dd#2608`. Before: 48% After: 33% Words: 1 → 1.
+- **modified / prose** — `software.html#open-software-catalogue::dd#2610`. Before: 2026-12-19 After: 2026-12-31 Words: 1 → 1.
+- **modified / prose** — `software.html#open-software-catalogue::dd#2612`. Before: 861 After: 2,200 Words: 1 → 2.
+- **modified / prose** — `software.html#open-software-catalogue::dd#2614`. Before: 48 After: 50 Words: 1 → 1.
+- **modified / prose** — `software.html#open-software-catalogue::dd#2616`. Before: 50% After: 80% Words: 1 → 1.
+- **modified / prose** — `software.html#open-software-catalogue::dd#2618`. Before: 24.68 hours After: 11.92 hours Words: 3 → 3.
+- **modified / prose** — `software.html#open-software-catalogue::dd#2640`. Before: 2026-12-19 After: 2027-01-01 Words: 1 → 1.
+- **modified / prose** — `software.html#open-software-catalogue::p#2641`. Before: Source: GitHub repository metadata; retrieved 2026-12-19. Repository signals, not an audit. An accessibility file is not a conformance assessment. After: Source: GitHub repository metadata; retrieved 2027-01-01. Repository signals, not an audit. An accessibility file is not a conformance assessment. Words: 19 → 19.
+- **modified / prose** — `software.html#open-software-catalogue::p#2660`. Before: Languages: C++ 4.8%, Go 86.8%, Open Policy Agent 1.5% After: Languages: C++ 4.7%, Go 87.2%, Open Policy Agent 1.4% Words: 12 → 12.
+- **modified / prose** — `software.html#open-software-catalogue::dd#2685`. Before: 664 After: 671 Words: 1 → 1.
+- **modified / prose** — `software.html#open-software-catalogue::dd#2691`. Before: 2026-12-17 After: 2026-12-23 Words: 1 → 1.
+- **modified / prose** — `software.html#open-software-catalogue::dd#2693`. Before: 1,306 After: 1,319 Words: 2 → 2.
+- **modified / prose** — `software.html#open-software-catalogue::dd#2695`. Before: 52 After: 51 Words: 1 → 1.
+- **modified / prose** — `software.html#open-software-catalogue::dd#2697`. Before: 10% After: 20% Words: 1 → 1.
+- **modified / prose** — `software.html#open-software-catalogue::dd#2699`. Before: 45 hours After: 336.25 hours Words: 2 → 3.
+- **modified / prose** — `software.html#open-software-catalogue::dd#2703`. Before: 10 issues, 4 unanswered After: 5 issues, 2 unanswered Words: 4 → 4.
+- **modified / prose** — `software.html#open-software-catalogue::dd#2705`. Before: 50% After: 0% Words: 1 → 1.
+- **modified / prose** — `software.html#open-software-catalogue::dd#2709`. Before: 10% After: 0% Words: 1 → 1.
+- **modified / prose** — `software.html#open-software-catalogue::dd#2713`. Before: 12,605 After: 12,671 Words: 2 → 2.
+- **modified / prose** — `software.html#open-software-catalogue::dd#2715`. Before: 1,827 After: 1,814 Words: 2 → 2.
+- **modified / prose** — `software.html#open-software-catalogue::dd#2727`. Before: 1,464,441 After: 2,054,321 Words: 3 → 3.
+- **modified / prose** — `software.html#open-software-catalogue::dd#2729`. Before: 2026-12-19 After: 2027-01-01 Words: 1 → 1.
+- **modified / prose** — `software.html#open-software-catalogue::p#2730`. Before: Source: GitHub repository metadata; retrieved 2026-12-19. Repository signals, not an audit. An accessibility file is not a conformance assessment. After: Source: GitHub repository metadata; retrieved 2027-01-01. Repository signals, not an audit. An accessibility file is not a conformance assessment. Words: 19 → 19.
+- **modified / prose** — `software.html#open-software-catalogue::dd#2812`. Before: 2026-12-19 After: 2027-01-01 Words: 1 → 1.
+- **modified / prose** — `software.html#open-software-catalogue::p#2813`. Before: Source: GitHub repository metadata; retrieved 2026-12-19. Repository signals, not an audit. An accessibility file is not a conformance assessment. After: Source: GitHub repository metadata; retrieved 2027-01-01. Repository signals, not an audit. An accessibility file is not a conformance assessment. Words: 19 → 19.
+- **modified / prose** — `software.html#open-software-catalogue::dd#2854`. Before: 46 After: 48 Words: 1 → 1.
+- **modified / prose** — `software.html#open-software-catalogue::dd#2862`. Before: 60 After: 59 Words: 1 → 1.
+- **modified / prose** — `software.html#open-software-catalogue::dd#2878`. Before: 2026-12-19 After: 2027-01-01 Words: 1 → 1.
+- **modified / prose** — `software.html#open-software-catalogue::p#2879`. Before: Source: GitHub repository metadata; retrieved 2026-12-19. Repository signals, not an audit. An accessibility file is not a conformance assessment. After: Source: GitHub repository metadata; retrieved 2027-01-01. Repository signals, not an audit. An accessibility file is not a conformance assessment. Words: 19 → 19.
+- **modified / prose** — `software.html#open-software-catalogue::p#2898`. Before: Languages: HTML 0.6%, Java 98.2%, Shell 1.2% After: Languages: HTML 0.5%, Java 98.4%, Shell 1.1% Words: 10 → 10.
+- **modified / prose** — `software.html#open-software-catalogue::p#2940`. Before: Evidence coverage: 11 of 13 signals measured. Not measured: issue response time, accessibility assessment. After: Evidence coverage: 12 of 13 signals measured. Not measured: accessibility assessment. Words: 14 → 11.
+- **modified / prose** — `software.html#open-software-catalogue::dd#2942`. Before: 4 After: 5 Words: 1 → 1.
+- **modified / prose** — `software.html#open-software-catalogue::dd#2944`. Before: 4 After: 5 Words: 1 → 1.
+- **modified / prose** — `software.html#open-software-catalogue::dd#2946`. Before: 86% After: 84% Words: 1 → 1.
+- **modified / prose** — `software.html#open-software-catalogue::dd#2948`. Before: 2026-12-08 After: 2026-12-29 Words: 1 → 1.
+- **modified / prose** — `software.html#open-software-catalogue::dd#2950`. Before: 408 After: 489 Words: 1 → 1.
+- **modified / prose** — `software.html#open-software-catalogue::dd#2952`. Before: 30 After: 32 Words: 1 → 1.
+- **modified / prose** — `software.html#open-software-catalogue::dd#2954`. Before: 0% After: 60% Words: 1 → 1.
+- **modified / prose** — `software.html#open-software-catalogue::dd#2956`. Before: 0% After: 40% Words: 1 → 1.
+- **modified / prose** — `software.html#open-software-catalogue::dd#2958`. Before: 1 issues, 1 unanswered After: 5 issues, 3 unanswered Words: 4 → 4.
+- **modified / prose** — `software.html#open-software-catalogue::dd#2960`. Before: 50% After: 60% Words: 1 → 1.
+- **modified / prose** — `software.html#open-software-catalogue::dd#2962`. Before: 1.67 hours After: 2.49 hours Words: 3 → 3.
+- **modified / prose** — `software.html#open-software-catalogue::dd#2964`. Before: 50% After: 70% Words: 1 → 1.
+- **modified / prose** — `software.html#open-software-catalogue::dd#2982`. Before: 5 After: 6 Words: 1 → 1.
+- **modified / prose** — `software.html#open-software-catalogue::dd#2984`. Before: 2026-12-19 After: 2027-01-01 Words: 1 → 1.
+- **modified / prose** — `software.html#open-software-catalogue::p#2985`. Before: Source: GitHub repository metadata; retrieved 2026-12-19. Repository signals, not an audit. An accessibility file is not a conformance assessment. After: Source: GitHub repository metadata; retrieved 2027-01-01. Repository signals, not an audit. An accessibility file is not a conformance assessment. Words: 19 → 19.
+- **modified / prose** — `software.html#open-software-catalogue::p#3005`. Before: Languages: Dockerfile 1.2%, PLpgSQL 2.6%, Python 90.3%, Shell 5.7% After: Languages: Dockerfile 1.1%, PLpgSQL 2.4%, Python 91.1%, Shell 5.3% Words: 13 → 13.
+- **modified / prose** — `software.html#open-software-catalogue::p#3023`. Before: Registered DPG · checked 2026-12-15 After: Registered DPG · checked 2027-01-01 Words: 4 → 4.
+- **modified / prose** — `software.html#open-software-catalogue::dd#3041`. Before: 31 After: 33 Words: 1 → 1.
+- **modified / prose** — `software.html#open-software-catalogue::dd#3053`. Before: 85 After: 86 Words: 1 → 1.
+- **modified / prose** — `software.html#open-software-catalogue::dd#3067`. Before: 2026-12-19 After: 2027-01-01 Words: 1 → 1.
+- **modified / prose** — `software.html#open-software-catalogue::p#3068`. Before: Source: GitHub repository metadata; retrieved 2026-12-19. Repository signals, not an audit. An accessibility file is not a conformance assessment. After: Source: GitHub repository metadata; retrieved 2027-01-01. Repository signals, not an audit. An accessibility file is not a conformance assessment. Words: 19 → 19.
+- **modified / prose** — `software.html#open-software-catalogue::p#3106`. Before: Registered DPG · checked 2026-12-15 After: Registered DPG · checked 2027-01-01 Words: 4 → 4.
+- **modified / prose** — `software.html#open-software-catalogue::dd#3114`. Before: 71 After: 72 Words: 1 → 1.
+- **modified / prose** — `software.html#open-software-catalogue::dd#3116`. Before: 5 After: 6 Words: 1 → 1.
+- **modified / prose** — `software.html#open-software-catalogue::dd#3118`. Before: 50% After: 48% Words: 1 → 1.
+- **modified / prose** — `software.html#open-software-catalogue::dd#3120`. Before: 2026-12-11 After: 2026-12-21 Words: 1 → 1.
+- **modified / prose** — `software.html#open-software-catalogue::dd#3122`. Before: 24 After: 25 Words: 1 → 1.
+- **modified / prose** — `software.html#open-software-catalogue::dd#3124`. Before: 13 After: 14 Words: 1 → 1.
+- **modified / prose** — `software.html#open-software-catalogue::dd#3130`. Before: 60% After: 70% Words: 1 → 1.
+- **modified / prose** — `software.html#open-software-catalogue::dd#3134`. Before: 74 After: 75 Words: 1 → 1.
+- **modified / prose** — `software.html#open-software-catalogue::dd#3150`. Before: 2026-12-19 After: 2027-01-01 Words: 1 → 1.
+- **modified / prose** — `software.html#open-software-catalogue::p#3151`. Before: Source: GitHub repository metadata; retrieved 2026-12-19. Repository signals, not an audit. An accessibility file is not a conformance assessment. After: Source: GitHub repository metadata; retrieved 2027-01-01. Repository signals, not an audit. An accessibility file is not a conformance assessment. Words: 19 → 19.
+- **modified / prose** — `software.html#open-software-catalogue::p#3181`. Before: Registered DPG · checked 2026-12-15 After: Registered DPG · checked 2027-01-01 Words: 4 → 4.
+- **modified / prose** — `software.html#open-software-catalogue::dd#3199`. Before: 2 After: 3 Words: 1 → 1.
+- **modified / prose** — `software.html#open-software-catalogue::dd#3229`. Before: 2026-12-19 After: 2027-01-01 Words: 1 → 1.
+- **modified / prose** — `software.html#open-software-catalogue::p#3230`. Before: Source: GitHub repository metadata; retrieved 2026-12-19. Repository signals, not an audit. An accessibility file is not a conformance assessment. After: Source: GitHub repository metadata; retrieved 2027-01-01. Repository signals, not an audit. An accessibility file is not a conformance assessment. Words: 19 → 19.
+- **modified / prose** — `software.html#open-software-catalogue::dd#3296`. Before: 2026-12-19 After: 2027-01-01 Words: 1 → 1.
+- **modified / prose** — `software.html#open-software-catalogue::p#3297`. Before: Source: GitHub repository metadata; retrieved 2026-12-19. Repository signals, not an audit. An accessibility file is not a conformance assessment. After: Source: GitHub repository metadata; retrieved 2027-01-01. Repository signals, not an audit. An accessibility file is not a conformance assessment. Words: 19 → 19.
+- **modified / prose** — `software.html#open-software-catalogue::dd#3343`. Before: 104 After: 100 Words: 1 → 1.
+- **modified / prose** — `software.html#open-software-catalogue::dd#3347`. Before: 2026-12-19 After: 2026-12-24 Words: 1 → 1.
+- **modified / prose** — `software.html#open-software-catalogue::dd#3349`. Before: 6,497 After: 6,447 Words: 2 → 2.
+- **modified / prose** — `software.html#open-software-catalogue::dd#3351`. Before: 52 After: 51 Words: 1 → 1.
+- **modified / prose** — `software.html#open-software-catalogue::dd#3353`. Before: 30% After: 25% Words: 1 → 1.
+- **modified / prose** — `software.html#open-software-catalogue::dd#3355`. Before: 48.75 hours After: 11.73 hours Words: 3 → 3.
+- **modified / prose** — `software.html#open-software-catalogue::dd#3357`. Before: 60% After: 62% Words: 1 → 1.
+- **modified / prose** — `software.html#open-software-catalogue::dd#3359`. Before: 10 issues, 4 unanswered After: 8 issues, 3 unanswered Words: 4 → 4.
+- **modified / prose** — `software.html#open-software-catalogue::dd#3361`. Before: 60% After: 70% Words: 1 → 1.
+- **modified / prose** — `software.html#open-software-catalogue::dd#3363`. Before: 8.38 hours After: 45.52 hours Words: 3 → 3.
+- **modified / prose** — `software.html#open-software-catalogue::dd#3365`. Before: 40% After: 10% Words: 1 → 1.
+- **modified / prose** — `software.html#open-software-catalogue::dd#3369`. Before: 15,023 After: 15,078 Words: 2 → 2.
+- **modified / prose** — `software.html#open-software-catalogue::dd#3371`. Before: 3,619 After: 3,629 Words: 2 → 2.
+- **modified / prose** — `software.html#open-software-catalogue::dd#3383`. Before: 3,411 After: 3,750 Words: 2 → 2.
+- **modified / prose** — `software.html#open-software-catalogue::dd#3385`. Before: 2026-12-19 After: 2027-01-01 Words: 1 → 1.
+- **modified / prose** — `software.html#open-software-catalogue::p#3386`. Before: Source: GitHub repository metadata; retrieved 2026-12-19. Repository signals, not an audit. An accessibility file is not a conformance assessment. After: Source: GitHub repository metadata; retrieved 2027-01-01. Repository signals, not an audit. An accessibility file is not a conformance assessment. Words: 19 → 19.
+- **modified / prose** — `software.html#open-software-catalogue::p#3406`. Before: Languages: HTML 1.5%, Java 97.5%, JavaScript 0.9% After: Languages: HTML 1.4%, Java 97.6%, JavaScript 0.9% Words: 10 → 10.
+- **modified / prose** — `software.html#open-software-catalogue::p#3408`. Before: Frameworks and integrations: Spring Boot, HAPI FHIR, pytest After: Frameworks and integrations: Spring Boot, HAPI FHIR Words: 8 → 7.
+- **modified / prose** — `software.html#open-software-catalogue::dd#3450`. Before: 37 After: 38 Words: 1 → 1.
+- **modified / prose** — `software.html#open-software-catalogue::dd#3466`. Before: 405 After: 411 Words: 1 → 1.
+- **modified / prose** — `software.html#open-software-catalogue::dd#3468`. Before: 127 After: 128 Words: 1 → 1.
+- **modified / prose** — `software.html#open-software-catalogue::dd#3480`. Before: 1,070 After: 1,126 Words: 2 → 2.
+- **modified / prose** — `software.html#open-software-catalogue::dd#3482`. Before: 2026-12-19 After: 2027-01-01 Words: 1 → 1.
+- **modified / prose** — `software.html#open-software-catalogue::p#3483`. Before: Source: GitHub repository metadata; retrieved 2026-12-19. Repository signals, not an audit. An accessibility file is not a conformance assessment. After: Source: GitHub repository metadata; retrieved 2027-01-01. Repository signals, not an audit. An accessibility file is not a conformance assessment. Words: 19 → 19.
+- **modified / prose** — `software.html#open-software-catalogue::p#3495`. Before: Languages: Gherkin 2.6%, Java 96.0%, JavaScript 0.6% After: Languages: Gherkin 2.6%, Java 96.1%, JavaScript 0.5% Words: 10 → 10.
+- **modified / prose** — `software.html#open-software-catalogue::p#3513`. Before: Registered DPG · checked 2026-12-15 After: Registered DPG · checked 2027-01-01 Words: 4 → 4.
+- **modified / prose** — `software.html#open-software-catalogue::dd#3529`. Before: 1,481 After: 1,476 Words: 2 → 2.
+- **modified / prose** — `software.html#open-software-catalogue::dd#3535`. Before: 26.94 hours After: 43.88 hours Words: 3 → 3.
+- **modified / prose** — `software.html#open-software-catalogue::dd#3537`. Before: 50% After: 60% Words: 1 → 1.
+- **modified / prose** — `software.html#open-software-catalogue::dd#3539`. Before: 10 issues, 5 unanswered After: 10 issues, 4 unanswered Words: 4 → 4.
+- **modified / prose** — `software.html#open-software-catalogue::dd#3541`. Before: 30% After: 20% Words: 1 → 1.
+- **modified / prose** — `software.html#open-software-catalogue::dd#3543`. Before: 0.31 hours After: 13.94 hours Words: 3 → 3.
+- **modified / prose** — `software.html#open-software-catalogue::dd#3551`. Before: 164 After: 162 Words: 1 → 1.
+- **modified / prose** — `software.html#open-software-catalogue::dd#3563`. Before: 488 After: 508 Words: 1 → 1.
+- **modified / prose** — `software.html#open-software-catalogue::dd#3565`. Before: 2026-12-19 After: 2027-01-01 Words: 1 → 1.
+- **modified / prose** — `software.html#open-software-catalogue::p#3566`. Before: Source: GitHub repository metadata; retrieved 2026-12-19. Repository signals, not an audit. An accessibility file is not a conformance assessment. After: Source: GitHub repository metadata; retrieved 2027-01-01. Repository signals, not an audit. An accessibility file is not a conformance assessment. Words: 19 → 19.
+- **modified / prose** — `software.html#open-software-catalogue::p#3577`. Before: Languages: Dockerfile 0.5%, Go 6.7%, Jinja 4.9%, Makefile 0.7%, Python 86.4% After: Languages: Dockerfile 0.5%, Go 6.7%, Jinja 5.0%, Makefile 0.7%, Python 86.4% Words: 16 → 16.
+- **modified / prose** — `software.html#open-software-catalogue::dd#3616`. Before: 41 After: 46 Words: 1 → 1.
+- **modified / prose** — `software.html#open-software-catalogue::dd#3618`. Before: 33% After: 20% Words: 1 → 1.
+- **modified / prose** — `software.html#open-software-catalogue::dd#3622`. Before: 33% After: 40% Words: 1 → 1.
+- **modified / prose** — `software.html#open-software-catalogue::dd#3624`. Before: 6 issues, 4 unanswered After: 5 issues, 3 unanswered Words: 4 → 4.
+- **modified / prose** — `software.html#open-software-catalogue::dd#3626`. Before: 70% After: 60% Words: 1 → 1.
+- **modified / prose** — `software.html#open-software-catalogue::dd#3628`. Before: 100.01 hours After: 67.16 hours Words: 3 → 3.
+- **modified / prose** — `software.html#open-software-catalogue::dd#3630`. Before: 50% After: 40% Words: 1 → 1.
+- **modified / prose** — `software.html#open-software-catalogue::dd#3650`. Before: 2026-12-19 After: 2027-01-01 Words: 1 → 1.
+- **modified / prose** — `software.html#open-software-catalogue::p#3651`. Before: Source: GitHub repository metadata; retrieved 2026-12-19. Repository signals, not an audit. An accessibility file is not a conformance assessment. After: Source: GitHub repository metadata; retrieved 2027-01-01. Repository signals, not an audit. An accessibility file is not a conformance assessment. Words: 19 → 19.
+- **modified / prose** — `software.html#open-software-catalogue::p#3670`. Before: Languages: C++ 2.5%, Cuda 3.7%, Python 85.5%, Rust 7.3%, Shell 0.6% After: Languages: C++ 2.5%, Cuda 3.7%, Python 85.6%, Rust 7.2%, Shell 0.5% Words: 16 → 16.
+- **modified / prose** — `software.html#open-software-catalogue::p#3672`. Before: Frameworks and integrations: pytest After: Frameworks and integrations: Not detected Words: 4 → 5.
+- **modified / prose** — `software.html#open-software-catalogue::dd#3695`. Before: 4,481 After: 4,637 Words: 2 → 2.
+- **modified / prose** — `software.html#open-software-catalogue::dd#3697`. Before: 431 After: 435 Words: 1 → 1.
+- **modified / prose** — `software.html#open-software-catalogue::dd#3701`. Before: 2026-12-19 After: 2027-01-01 Words: 1 → 1.
+- **modified / prose** — `software.html#open-software-catalogue::dd#3703`. Before: 15,613 After: 16,301 Words: 2 → 2.
+- **modified / prose** — `software.html#open-software-catalogue::dd#3709`. Before: 108.9 hours After: 1.28 hours Words: 3 → 3.
+- **modified / prose** — `software.html#open-software-catalogue::dd#3711`. Before: 67% After: 100% Words: 1 → 1.
+- **modified / prose** — `software.html#open-software-catalogue::dd#3713`. Before: 3 issues, 1 unanswered After: 3 issues, 0 unanswered Words: 4 → 4.
+- **modified / prose** — `software.html#open-software-catalogue::dd#3715`. Before: 30% After: 40% Words: 1 → 1.
+- **modified / prose** — `software.html#open-software-catalogue::dd#3717`. Before: 162.13 hours After: 364.65 hours Words: 3 → 3.
+- **modified / prose** — `software.html#open-software-catalogue::dd#3723`. Before: 99,154 After: 100,006 Words: 2 → 2.
+- **modified / prose** — `software.html#open-software-catalogue::dd#3725`. Before: 26,472 After: 27,129 Words: 2 → 2.
+- **modified / prose** — `software.html#open-software-catalogue::dd#3737`. Before: 1,132,978 After: 1,336,227 Words: 3 → 3.
+- **modified / prose** — `software.html#open-software-catalogue::dd#3739`. Before: 2026-12-19 After: 2027-01-01 Words: 1 → 1.
+- **modified / prose** — `software.html#open-software-catalogue::p#3740`. Before: Source: GitHub repository metadata; retrieved 2026-12-19. Repository signals, not an audit. An accessibility file is not a conformance assessment. After: Source: GitHub repository metadata; retrieved 2027-01-01. Repository signals, not an audit. An accessibility file is not a conformance assessment. Words: 19 → 19.
+- **modified / prose** — `software.html#open-software-catalogue::p#3761`. Before: Languages: Java 84.4%, Python 1.1%, Shell 3.6%, TypeScript 4.7%, Vue 5.5% After: Languages: Java 84.0%, Python 1.1%, Shell 4.2%, TypeScript 4.6%, Vue 5.4% Words: 16 → 16.
+- **modified / prose** — `software.html#open-software-catalogue::p#3779`. Before: Registered DPG · checked 2026-12-15 After: Registered DPG · checked 2027-01-01 Words: 4 → 4.
+- **modified / prose** — `software.html#open-software-catalogue::dd#3791`. Before: 39% After: 38% Words: 1 → 1.
+- **modified / prose** — `software.html#open-software-catalogue::dd#3793`. Before: 2026-12-18 After: 2026-12-31 Words: 1 → 1.
+- **modified / prose** — `software.html#open-software-catalogue::dd#3795`. Before: 2,801 After: 2,814 Words: 2 → 2.
+- **modified / prose** — `software.html#open-software-catalogue::dd#3799`. Before: 20% After: 30% Words: 1 → 1.
+- **modified / prose** — `software.html#open-software-catalogue::dd#3801`. Before: 11.56 hours After: 23.97 hours Words: 3 → 3.
+- **modified / prose** — `software.html#open-software-catalogue::dd#3803`. Before: 20% After: 40% Words: 1 → 1.
+- **modified / prose** — `software.html#open-software-catalogue::dd#3807`. Before: 886 After: 889 Words: 1 → 1.
+- **modified / prose** — `software.html#open-software-catalogue::dd#3809`. Before: 280 After: 282 Words: 1 → 1.
+- **modified / prose** — `software.html#open-software-catalogue::dd#3823`. Before: 2026-12-19 After: 2027-01-01 Words: 1 → 1.
+- **modified / prose** — `software.html#open-software-catalogue::p#3824`. Before: Source: GitHub repository metadata; retrieved 2026-12-19. Repository signals, not an audit. An accessibility file is not a conformance assessment. After: Source: GitHub repository metadata; retrieved 2027-01-01. Repository signals, not an audit. An accessibility file is not a conformance assessment. Words: 19 → 19.
+- **modified / prose** — `software.html#open-software-catalogue::dd#3941`. Before: 2026-12-19 After: 2027-01-01 Words: 1 → 1.
+- **modified / prose** — `software.html#open-software-catalogue::p#3942`. Before: Source: GitHub repository metadata; retrieved 2026-12-19. Repository signals, not an audit. An accessibility file is not a conformance assessment. After: Source: GitHub repository metadata; retrieved 2027-01-01. Repository signals, not an audit. An accessibility file is not a conformance assessment. Words: 19 → 19.
+- **modified / prose** — `software.html#open-software-catalogue::dd#4280`. Before: 2026-12-19 After: 2027-01-01 Words: 1 → 1.
+- **modified / prose** — `software.html#open-software-catalogue::p#4281`. Before: Source: GitHub repository metadata; retrieved 2026-12-19. Repository signals, not an audit. An accessibility file is not a conformance assessment. After: Source: GitHub repository metadata; retrieved 2027-01-01. Repository signals, not an audit. An accessibility file is not a conformance assessment. Words: 19 → 19.
+- **modified / prose** — `software.html#open-software-catalogue::dd#4350`. Before: 0 After: 1 Words: 1 → 1.
+- **modified / prose** — `software.html#open-software-catalogue::dd#4366`. Before: 2026-12-19 After: 2027-01-01 Words: 1 → 1.
+- **modified / prose** — `software.html#open-software-catalogue::p#4367`. Before: Source: GitHub repository metadata; retrieved 2026-12-19. Repository signals, not an audit. An accessibility file is not a conformance assessment. After: Source: GitHub repository metadata; retrieved 2027-01-01. Repository signals, not an audit. An accessibility file is not a conformance assessment. Words: 19 → 19.
+- **modified / prose** — `software.html#open-software-catalogue::dd#4448`. Before: 2026-12-19 After: 2027-01-01 Words: 1 → 1.
+- **modified / prose** — `software.html#open-software-catalogue::p#4449`. Before: Source: GitHub repository metadata; retrieved 2026-12-19. Repository signals, not an audit. An accessibility file is not a conformance assessment. After: Source: GitHub repository metadata; retrieved 2027-01-01. Repository signals, not an audit. An accessibility file is not a conformance assessment. Words: 19 → 19.
+- **modified / prose** — `software.html#open-software-catalogue::dd#4762`. Before: 4 After: 5 Words: 1 → 1.
+- **modified / prose** — `software.html#open-software-catalogue::dd#4786`. Before: 2026-12-19 After: 2027-01-01 Words: 1 → 1.
+- **modified / prose** — `software.html#open-software-catalogue::p#4787`. Before: Source: GitHub repository metadata; retrieved 2026-12-19. Repository signals, not an audit. An accessibility file is not a conformance assessment. After: Source: GitHub repository metadata; retrieved 2027-01-01. Repository signals, not an audit. An accessibility file is not a conformance assessment. Words: 19 → 19.
+- **modified / prose** — `software.html#open-software-catalogue::p#4839`. Before: Score 63 After: Score 55 Words: 2 → 2.
+- **modified / prose** — `software.html#open-software-catalogue::dd#4885`. Before: 9,449 After: 9,508 Words: 2 → 2.
+- **modified / prose** — `software.html#open-software-catalogue::dd#4887`. Before: 2026-12-19 After: 2027-01-01 Words: 1 → 1.
+- **modified / prose** — `software.html#open-software-catalogue::p#4888`. Before: Source: GitHub repository metadata; retrieved 2026-12-19. Repository signals, not an audit. An accessibility file is not a conformance assessment. After: Source: GitHub repository metadata; retrieved 2027-01-01. Repository signals, not an audit. An accessibility file is not a conformance assessment. Words: 19 → 19.
+- **modified / prose** — `software.html#open-software-catalogue::dd#4965`. Before: 36 After: 35 Words: 1 → 1.
+- **modified / prose** — `software.html#open-software-catalogue::dd#4977`. Before: 9,692 After: 9,720 Words: 2 → 2.
+- **modified / prose** — `software.html#open-software-catalogue::dd#4979`. Before: 2026-12-19 After: 2027-01-01 Words: 1 → 1.
+- **modified / prose** — `software.html#open-software-catalogue::p#4980`. Before: Source: GitHub repository metadata; retrieved 2026-12-19. Repository signals, not an audit. An accessibility file is not a conformance assessment. After: Source: GitHub repository metadata; retrieved 2027-01-01. Repository signals, not an audit. An accessibility file is not a conformance assessment. Words: 19 → 19.
+- **modified / prose** — `software.html#open-software-catalogue::dd#5044`. Before: 78 After: 51 Words: 1 → 1.
+- **modified / prose** — `software.html#open-software-catalogue::dd#5064`. Before: 200 After: 202 Words: 1 → 1.
+- **modified / prose** — `software.html#open-software-catalogue::dd#5066`. Before: 131 After: 134 Words: 1 → 1.
+- **modified / prose** — `software.html#open-software-catalogue::dd#5080`. Before: 2026-12-19 After: 2027-01-01 Words: 1 → 1.
+- **modified / prose** — `software.html#open-software-catalogue::p#5081`. Before: Source: GitHub repository metadata; retrieved 2026-12-19. Repository signals, not an audit. An accessibility file is not a conformance assessment. After: Source: GitHub repository metadata; retrieved 2027-01-01. Repository signals, not an audit. An accessibility file is not a conformance assessment. Words: 19 → 19.
+- **modified / prose** — `software.html#open-software-catalogue::li#5127`. Before: openEHR Sync Service — supports the same building block; uses a shared language After: Open Integration Engine — supports the same building block; uses a shared language Words: 12 → 12.
+- **modified / prose** — `software.html#open-software-catalogue::dd#5136`. Before: 771 After: 777 Words: 1 → 1.
+- **modified / prose** — `software.html#open-software-catalogue::dd#5138`. Before: 75 After: 80 Words: 1 → 1.
+- **modified / prose** — `software.html#open-software-catalogue::dd#5140`. Before: 27% After: 26% Words: 1 → 1.
+- **modified / prose** — `software.html#open-software-catalogue::dd#5142`. Before: 2026-12-18 After: 2026-12-29 Words: 1 → 1.
+- **modified / prose** — `software.html#open-software-catalogue::dd#5144`. Before: 1,046 After: 1,036 Words: 2 → 2.
+- **modified / prose** — `software.html#open-software-catalogue::dd#5148`. Before: 70% After: 10% Words: 1 → 1.
+- **modified / prose** — `software.html#open-software-catalogue::dd#5150`. Before: 5.8 hours After: 0.73 hours Words: 3 → 3.
+- **modified / prose** — `software.html#open-software-catalogue::dd#5152`. Before: 30% After: 0% Words: 1 → 1.
+- **modified / prose** — `software.html#open-software-catalogue::dd#5156`. Before: 6,375 After: 6,387 Words: 2 → 2.
+- **modified / prose** — `software.html#open-software-catalogue::dd#5158`. Before: 3,019 After: 3,034 Words: 2 → 2.
+- **modified / prose** — `software.html#open-software-catalogue::dd#5172`. Before: 2026-12-19 After: 2027-01-01 Words: 1 → 1.
+- **modified / prose** — `software.html#open-software-catalogue::p#5173`. Before: Source: GitHub repository metadata; retrieved 2026-12-19. Repository signals, not an audit. An accessibility file is not a conformance assessment. After: Source: GitHub repository metadata; retrieved 2027-01-01. Repository signals, not an audit. An accessibility file is not a conformance assessment. Words: 19 → 19.
+- **modified / prose** — `software.html#open-software-catalogue::dd#5229`. Before: 962 After: 966 Words: 1 → 1.
+- **modified / prose** — `software.html#open-software-catalogue::dd#5231`. Before: 166 After: 168 Words: 1 → 1.
+- **modified / prose** — `software.html#open-software-catalogue::dd#5235`. Before: 2026-12-18 After: 2026-12-31 Words: 1 → 1.
+- **modified / prose** — `software.html#open-software-catalogue::dd#5237`. Before: 3,163 After: 3,187 Words: 2 → 2.
+- **modified / prose** — `software.html#open-software-catalogue::dd#5241`. Before: 60% After: 30% Words: 1 → 1.
+- **modified / prose** — `software.html#open-software-catalogue::dd#5243`. Before: 36.1 hours After: 34.75 hours Words: 3 → 3.
+- **modified / prose** — `software.html#open-software-catalogue::dd#5249`. Before: 13,440 After: 13,468 Words: 2 → 2.
+- **modified / prose** — `software.html#open-software-catalogue::dd#5251`. Before: 3,162 After: 3,189 Words: 2 → 2.
+- **modified / prose** — `software.html#open-software-catalogue::dd#5265`. Before: 2026-12-19 After: 2027-01-01 Words: 1 → 1.
+- **modified / prose** — `software.html#open-software-catalogue::p#5266`. Before: Source: GitHub repository metadata; retrieved 2026-12-19. Repository signals, not an audit. An accessibility file is not a conformance assessment. After: Source: GitHub repository metadata; retrieved 2027-01-01. Repository signals, not an audit. An accessibility file is not a conformance assessment. Words: 19 → 19.
+- **modified / prose** — `software.html#open-software-catalogue::dd#5328`. Before: 2026-12-18 After: 2026-12-26 Words: 1 → 1.
+- **modified / prose** — `software.html#open-software-catalogue::dd#5330`. Before: 358 After: 362 Words: 1 → 1.
+- **modified / prose** — `software.html#open-software-catalogue::dd#5332`. Before: 52 After: 51 Words: 1 → 1.
+- **modified / prose** — `software.html#open-software-catalogue::dd#5336`. Before: 1538.79 hours After: 146.59 hours Words: 3 → 3.
+- **modified / prose** — `software.html#open-software-catalogue::dd#5338`. Before: 50% After: 67% Words: 1 → 1.
+- **modified / prose** — `software.html#open-software-catalogue::dd#5340`. Before: 6 issues, 3 unanswered After: 6 issues, 2 unanswered Words: 4 → 4.
+- **modified / prose** — `software.html#open-software-catalogue::dd#5342`. Before: 20% After: 0% Words: 1 → 1.
+- **modified / prose** — `software.html#open-software-catalogue::dd#5346`. Before: 20% After: 0% Words: 1 → 1.
+- **modified / prose** — `software.html#open-software-catalogue::dd#5350`. Before: 12,241 After: 12,286 Words: 2 → 2.
+- **modified / prose** — `software.html#open-software-catalogue::dd#5352`. Before: 2,243 After: 2,264 Words: 2 → 2.
+- **modified / prose** — `software.html#open-software-catalogue::dd#5364`. Before: 480,643 After: 492,080 Words: 2 → 2.
+- **modified / prose** — `software.html#open-software-catalogue::dd#5366`. Before: 2026-12-19 After: 2027-01-01 Words: 1 → 1.
+- **modified / prose** — `software.html#open-software-catalogue::p#5367`. Before: Source: GitHub repository metadata; retrieved 2026-12-19. Repository signals, not an audit. An accessibility file is not a conformance assessment. After: Source: GitHub repository metadata; retrieved 2027-01-01. Repository signals, not an audit. An accessibility file is not a conformance assessment. Words: 19 → 19.
+- **modified / prose** — `software.html#open-software-catalogue::p#5378`. Before: Languages: Python 99.7% After: Languages: Python 99.8% Words: 4 → 4.
+- **modified / prose** — `software.html#open-software-catalogue::dd#5422`. Before: 241 After: 242 Words: 1 → 1.
+- **modified / prose** — `software.html#open-software-catalogue::dd#5424`. Before: 53 After: 52 Words: 1 → 1.
+- **modified / prose** — `software.html#open-software-catalogue::dd#5426`. Before: 33% After: 34% Words: 1 → 1.
+- **modified / prose** — `software.html#open-software-catalogue::dd#5428`. Before: 2026-12-19 After: 2026-12-31 Words: 1 → 1.
+- **modified / prose** — `software.html#open-software-catalogue::dd#5430`. Before: 574 After: 590 Words: 1 → 1.
+- **modified / prose** — `software.html#open-software-catalogue::dd#5436`. Before: 0.96 hours After: 36.9 hours Words: 3 → 3.
+- **modified / prose** — `software.html#open-software-catalogue::dd#5438`. Before: 50% After: 57% Words: 1 → 1.
+- **modified / prose** — `software.html#open-software-catalogue::dd#5440`. Before: 4 issues, 2 unanswered After: 7 issues, 3 unanswered Words: 4 → 4.
+- **modified / prose** — `software.html#open-software-catalogue::dd#5442`. Before: 10% After: 20% Words: 1 → 1.
+- **modified / prose** — `software.html#open-software-catalogue::dd#5444`. Before: 314.83 hours After: 11.68 hours Words: 3 → 3.
+- **modified / prose** — `software.html#open-software-catalogue::dd#5450`. Before: 6,229 After: 6,265 Words: 2 → 2.
+- **modified / prose** — `software.html#open-software-catalogue::dd#5452`. Before: 708 After: 733 Words: 1 → 1.
+- **modified / prose** — `software.html#open-software-catalogue::dd#5466`. Before: 2026-12-19 After: 2027-01-01 Words: 1 → 1.
+- **modified / prose** — `software.html#open-software-catalogue::p#5467`. Before: Source: GitHub repository metadata; retrieved 2026-12-19. Repository signals, not an audit. An accessibility file is not a conformance assessment. After: Source: GitHub repository metadata; retrieved 2027-01-01. Repository signals, not an audit. An accessibility file is not a conformance assessment. Words: 19 → 19.
+- **modified / prose** — `software.html#open-software-catalogue::p#5521`. Before: Evidence coverage: 12 of 13 signals measured. Not measured: accessibility assessment. After: Evidence coverage: 11 of 13 signals measured. Not measured: issue response time, accessibility assessment. Words: 11 → 14.
+- **modified / prose** — `software.html#open-software-catalogue::dd#5529`. Before: 2026-12-16 After: 2026-12-24 Words: 1 → 1.
+- **modified / prose** — `software.html#open-software-catalogue::dd#5531`. Before: 383 After: 385 Words: 1 → 1.
+- **modified / prose** — `software.html#open-software-catalogue::dd#5533`. Before: 46 After: 48 Words: 1 → 1.
+- **modified / prose** — `software.html#open-software-catalogue::dd#5539`. Before: 100% After: 0% Words: 1 → 1.
+- **modified / prose** — `software.html#open-software-catalogue::dd#5541`. Before: 4 issues, 0 unanswered After: 9 issues, 9 unanswered Words: 4 → 4.
+- **modified / prose** — `software.html#open-software-catalogue::dd#5543`. Before: 80% After: 0% Words: 1 → 1.
+- **modified / prose** — `software.html#open-software-catalogue::dd#5551`. Before: 2,474 After: 2,480 Words: 2 → 2.
+- **modified / prose** — `software.html#open-software-catalogue::dd#5553`. Before: 306 After: 309 Words: 1 → 1.
+- **modified / prose** — `software.html#open-software-catalogue::dd#5567`. Before: 2026-12-19 After: 2027-01-01 Words: 1 → 1.
+- **modified / prose** — `software.html#open-software-catalogue::p#5568`. Before: Source: GitHub repository metadata; retrieved 2026-12-19. Repository signals, not an audit. An accessibility file is not a conformance assessment. After: Source: GitHub repository metadata; retrieved 2027-01-01. Repository signals, not an audit. An accessibility file is not a conformance assessment. Words: 19 → 19.
+- **modified / prose** — `software.html#open-software-catalogue::dd#5624`. Before: 51 After: 53 Words: 1 → 1.
+- **modified / prose** — `software.html#open-software-catalogue::dd#5626`. Before: 28 After: 29 Words: 1 → 1.
+- **modified / prose** — `software.html#open-software-catalogue::dd#5630`. Before: 2026-12-09 After: 2026-12-28 Words: 1 → 1.
+- **modified / prose** — `software.html#open-software-catalogue::dd#5632`. Before: 180 After: 185 Words: 1 → 1.
+- **modified / prose** — `software.html#open-software-catalogue::dd#5634`. Before: 34 After: 35 Words: 1 → 1.
+- **modified / prose** — `software.html#open-software-catalogue::dd#5636`. Before: 50% After: 12% Words: 1 → 1.
+- **modified / prose** — `software.html#open-software-catalogue::dd#5638`. Before: 234.27 hours After: 394.39 hours Words: 3 → 3.
+- **modified / prose** — `software.html#open-software-catalogue::dd#5640`. Before: 40% After: 25% Words: 1 → 1.
+- **modified / prose** — `software.html#open-software-catalogue::dd#5642`. Before: 10 issues, 6 unanswered After: 8 issues, 6 unanswered Words: 4 → 4.
+- **modified / prose** — `software.html#open-software-catalogue::dd#5646`. Before: 236.61 hours After: 94.97 hours Words: 3 → 3.
+- **modified / prose** — `software.html#open-software-catalogue::dd#5648`. Before: 60% After: 50% Words: 1 → 1.
+- **modified / prose** — `software.html#open-software-catalogue::dd#5652`. Before: 1,284 After: 1,299 Words: 2 → 2.
+- **modified / prose** — `software.html#open-software-catalogue::dd#5668`. Before: 2026-12-19 After: 2027-01-01 Words: 1 → 1.
+- **modified / prose** — `software.html#open-software-catalogue::p#5669`. Before: Source: GitHub repository metadata; retrieved 2026-12-19. Repository signals, not an audit. An accessibility file is not a conformance assessment. After: Source: GitHub repository metadata; retrieved 2027-01-01. Repository signals, not an audit. An accessibility file is not a conformance assessment. Words: 19 → 19.
+- **modified / prose** — `software.html#open-software-catalogue::p#5680`. Before: Languages: HTML 1.6%, JavaScript 64.2%, Python 33.9% After: Languages: HTML 1.6%, JavaScript 62.9%, Python 35.2% Words: 10 → 10.
+- **modified / prose** — `software.html#open-software-catalogue::dd#5724`. Before: 187 After: 188 Words: 1 → 1.
+- **modified / prose** — `software.html#open-software-catalogue::dd#5726`. Before: 57 After: 55 Words: 1 → 1.
+- **modified / prose** — `software.html#open-software-catalogue::dd#5728`. Before: 27% After: 28% Words: 1 → 1.
+- **modified / prose** — `software.html#open-software-catalogue::dd#5730`. Before: 2026-12-19 After: 2026-12-30 Words: 1 → 1.
+- **modified / prose** — `software.html#open-software-catalogue::dd#5732`. Before: 923 After: 950 Words: 1 → 1.
+- **modified / prose** — `software.html#open-software-catalogue::dd#5738`. Before: 276.58 hours After: 8.65 hours Words: 3 → 3.
+- **modified / prose** — `software.html#open-software-catalogue::dd#5740`. Before: 67% After: 11% Words: 1 → 1.
+- **modified / prose** — `software.html#open-software-catalogue::dd#5742`. Before: 3 issues, 1 unanswered After: 9 issues, 8 unanswered Words: 4 → 4.
+- **modified / prose** — `software.html#open-software-catalogue::dd#5744`. Before: 10% After: 0% Words: 1 → 1.
+- **modified / prose** — `software.html#open-software-catalogue::dd#5748`. Before: 50% After: 30% Words: 1 → 1.
+- **modified / prose** — `software.html#open-software-catalogue::dd#5752`. Before: 1,140 After: 1,149 Words: 2 → 2.
+- **modified / prose** — `software.html#open-software-catalogue::dd#5754`. Before: 327 After: 333 Words: 1 → 1.
+- **modified / prose** — `software.html#open-software-catalogue::dd#5766`. Before: 162 After: 168 Words: 1 → 1.
+- **modified / prose** — `software.html#open-software-catalogue::dd#5768`. Before: 2026-12-19 After: 2027-01-01 Words: 1 → 1.
+- **modified / prose** — `software.html#open-software-catalogue::p#5769`. Before: Source: GitHub repository metadata; retrieved 2026-12-19. Repository signals, not an audit. An accessibility file is not a conformance assessment. After: Source: GitHub repository metadata; retrieved 2027-01-01. Repository signals, not an audit. An accessibility file is not a conformance assessment. Words: 19 → 19.
+- **modified / prose** — `software.html#open-software-catalogue::dd#5870`. Before: 2026-12-19 After: 2027-01-01 Words: 1 → 1.
+- **modified / prose** — `software.html#open-software-catalogue::p#5871`. Before: Source: GitHub repository metadata; retrieved 2026-12-19. Repository signals, not an audit. An accessibility file is not a conformance assessment. After: Source: GitHub repository metadata; retrieved 2027-01-01. Repository signals, not an audit. An accessibility file is not a conformance assessment. Words: 19 → 19.
+- **modified / prose** — `software.html#open-software-catalogue::p#5883`. Before: Languages: FreeMarker 1.5%, Java 97.9%, JavaScript 0.5% After: Languages: FreeMarker 1.5%, Java 98.0%, JavaScript 0.5% Words: 10 → 10.
+- **modified / prose** — `software.html#open-software-catalogue::li#5920`. Before: SMART on FHIR example — supports the same building block; uses a shared language After: Registered DPG · checked 2027-01-01 Words: 13 → 4.
+- **modified / prose** — `software.html#open-software-catalogue::dd#5933`. Before: 14% After: 13% Words: 1 → 1.
+- **modified / prose** — `software.html#open-software-catalogue::dd#5935`. Before: 2026-12-18 After: 2026-12-28 Words: 1 → 1.
+- **modified / prose** — `software.html#open-software-catalogue::dd#5937`. Before: 72 After: 74 Words: 1 → 1.
+- **modified / prose** — `software.html#open-software-catalogue::dd#5939`. Before: 23 After: 25 Words: 1 → 1.
+- **modified / prose** — `software.html#open-software-catalogue::dd#5957`. Before: 3,529 After: 3,548 Words: 2 → 2.
+- **modified / prose** — `software.html#open-software-catalogue::dd#5959`. Before: 992 After: 996 Words: 1 → 1.
+- **modified / prose** — `software.html#open-software-catalogue::dd#5971`. Before: 38,195 After: 42,073 Words: 2 → 2.
+- **modified / prose** — `software.html#open-software-catalogue::dd#5973`. Before: 2026-12-19 After: 2027-01-01 Words: 1 → 1.
+- **modified / prose** — `software.html#open-software-catalogue::p#5974`. Before: Source: GitHub repository metadata; retrieved 2026-12-19. Repository signals, not an audit. An accessibility file is not a conformance assessment. After: Source: GitHub repository metadata; retrieved 2027-01-01. Repository signals, not an audit. An accessibility file is not a conformance assessment. Words: 19 → 19.
+- **modified / prose** — `software.html#open-software-catalogue::dd#6039`. Before: 29 After: 31 Words: 1 → 1.
+- **modified / prose** — `software.html#open-software-catalogue::dd#6049`. Before: 32.49 hours After: 39.57 hours Words: 3 → 3.
+- **modified / prose** — `software.html#open-software-catalogue::dd#6051`. Before: 60% After: 40% Words: 1 → 1.
+- **modified / prose** — `software.html#open-software-catalogue::dd#6055`. Before: 38 After: 39 Words: 1 → 1.
+- **modified / prose** — `software.html#open-software-catalogue::dd#6071`. Before: 2026-12-19 After: 2027-01-01 Words: 1 → 1.
+- **modified / prose** — `software.html#open-software-catalogue::p#6072`. Before: Source: GitHub repository metadata; retrieved 2026-12-19. Repository signals, not an audit. An accessibility file is not a conformance assessment. After: Source: GitHub repository metadata; retrieved 2027-01-01. Repository signals, not an audit. An accessibility file is not a conformance assessment. Words: 19 → 19.
+- **modified / prose** — `software.html#open-software-catalogue::dd#6146`. Before: 5 After: 6 Words: 1 → 1.
+- **modified / prose** — `software.html#open-software-catalogue::dd#6164`. Before: 2026-12-19 After: 2027-01-01 Words: 1 → 1.
+- **modified / prose** — `software.html#open-software-catalogue::p#6165`. Before: Source: GitHub repository metadata; retrieved 2026-12-19. Repository signals, not an audit. An accessibility file is not a conformance assessment. After: Source: GitHub repository metadata; retrieved 2027-01-01. Repository signals, not an audit. An accessibility file is not a conformance assessment. Words: 19 → 19.
+- **modified / prose** — `software.html#open-software-catalogue::dd#6238`. Before: 33 After: 32 Words: 1 → 1.
+- **modified / prose** — `software.html#open-software-catalogue::dd#6240`. Before: 5 After: 4 Words: 1 → 1.
+- **modified / prose** — `software.html#open-software-catalogue::dd#6242`. Before: 80% After: 75% Words: 1 → 1.
+- **modified / prose** — `software.html#open-software-catalogue::dd#6244`. Before: 2259.14 hours After: 18701.5 hours Words: 3 → 3.
+- **modified / prose** — `software.html#open-software-catalogue::dd#6248`. Before: 10 issues, 5 unanswered After: 8 issues, 4 unanswered Words: 4 → 4.
+- **modified / prose** — `software.html#open-software-catalogue::dd#6250`. Before: 20% After: 0% Words: 1 → 1.
+- **modified / prose** — `software.html#open-software-catalogue::dd#6254`. Before: 70% After: 50% Words: 1 → 1.
+- **modified / prose** — `software.html#open-software-catalogue::dd#6260`. Before: 101 After: 103 Words: 1 → 1.
+- **modified / prose** — `software.html#open-software-catalogue::dd#6274`. Before: 2026-12-19 After: 2027-01-01 Words: 1 → 1.
+- **modified / prose** — `software.html#open-software-catalogue::p#6275`. Before: Source: GitHub repository metadata; retrieved 2026-12-19. Repository signals, not an audit. An accessibility file is not a conformance assessment. After: Source: GitHub repository metadata; retrieved 2027-01-01. Repository signals, not an audit. An accessibility file is not a conformance assessment. Words: 19 → 19.
+- **modified / prose** — `software.html#open-software-catalogue::dd#6366`. Before: 2026-12-19 After: 2027-01-01 Words: 1 → 1.
+- **modified / prose** — `software.html#open-software-catalogue::p#6367`. Before: Source: GitHub repository metadata; retrieved 2026-12-19. Repository signals, not an audit. An accessibility file is not a conformance assessment. After: Source: GitHub repository metadata; retrieved 2027-01-01. Repository signals, not an audit. An accessibility file is not a conformance assessment. Words: 19 → 19.
+- **modified / prose** — `software.html#open-software-catalogue::p#6387`. Before: Languages: Rust 94.5%, Shell 5.0% After: Languages: Rust 94.2%, Shell 3.7%, TypeScript 2.0% Words: 7 → 10.
+- **modified / prose** — `software.html#open-software-catalogue::dd#6439`. Before: 95% After: 96% Words: 1 → 1.
+- **modified / prose** — `software.html#open-software-catalogue::dd#6441`. Before: 2026-12-19 After: 2026-12-31 Words: 1 → 1.
+- **modified / prose** — `software.html#open-software-catalogue::dd#6443`. Before: 1,383 After: 1,607 Words: 2 → 2.
+- **modified / prose** — `software.html#open-software-catalogue::dd#6445`. Before: 16 After: 18 Words: 1 → 1.
+- **modified / prose** — `software.html#open-software-catalogue::dd#6447`. Before: 80% After: 0% Words: 1 → 1.
+- **modified / prose** — `software.html#open-software-catalogue::dd#6455`. Before: 90% After: 40% Words: 1 → 1.
+- **modified / prose** — `software.html#open-software-catalogue::dd#6459`. Before: 1 After: 2 Words: 1 → 1.
+- **modified / prose** — `software.html#open-software-catalogue::dd#6473`. Before: 564 After: 714 Words: 1 → 1.
+- **modified / prose** — `software.html#open-software-catalogue::dd#6475`. Before: 2026-12-19 After: 2027-01-01 Words: 1 → 1.
+- **modified / prose** — `software.html#open-software-catalogue::p#6476`. Before: Source: GitHub repository metadata; retrieved 2026-12-19. Repository signals, not an audit. An accessibility file is not a conformance assessment. After: Source: GitHub repository metadata; retrieved 2027-01-01. Repository signals, not an audit. An accessibility file is not a conformance assessment. Words: 19 → 19.
+- **modified / prose** — `software.html#open-software-catalogue::p#6494`. Before: Languages: Fluent 0.5%, HTML 1.1%, Rust 90.0%, Shell 8.0% After: Languages: HTML 1.0%, Rust 84.8%, Shell 7.4%, TypeScript 6.4% Words: 13 → 13.
+- **modified / prose** — `software.html#open-software-catalogue::li#6528`. Before: CARE (Open Healthcare Network) — shares a standard After: CARE (Open Healthcare Network) — shares a standard; uses a shared language Words: 7 → 11.
+- **modified / prose** — `software.html#open-software-catalogue::p#6534`. Before: Score 66 After: Score 67 Words: 2 → 2.
+- **modified / prose** — `software.html#open-software-catalogue::dd#6542`. Before: 93% After: 92% Words: 1 → 1.
+- **modified / prose** — `software.html#open-software-catalogue::dd#6544`. Before: 2026-12-19 After: 2026-12-30 Words: 1 → 1.
+- **modified / prose** — `software.html#open-software-catalogue::dd#6546`. Before: 1,008 After: 1,094 Words: 2 → 2.
+- **modified / prose** — `software.html#open-software-catalogue::dd#6548`. Before: 16 After: 17 Words: 1 → 1.
+- **modified / prose** — `software.html#open-software-catalogue::dd#6550`. Before: 100% After: 50% Words: 1 → 1.
+- **modified / prose** — `software.html#open-software-catalogue::dd#6554`. Before: 10 issues, 10 unanswered After: 6 issues, 6 unanswered Words: 4 → 4.
+- **modified / prose** — `software.html#open-software-catalogue::dd#6558`. Before: 90% After: 30% Words: 1 → 1.
+- **modified / prose** — `software.html#open-software-catalogue::dd#6562`. Before: 4 After: 5 Words: 1 → 1.
+- **modified / prose** — `software.html#open-software-catalogue::dd#6576`. Before: 615 After: 587 Words: 1 → 1.
+- **modified / prose** — `software.html#open-software-catalogue::dd#6578`. Before: 2026-12-19 After: 2027-01-01 Words: 1 → 1.
+- **modified / prose** — `software.html#open-software-catalogue::p#6579`. Before: Source: GitHub repository metadata; retrieved 2026-12-19. Repository signals, not an audit. An accessibility file is not a conformance assessment. After: Source: GitHub repository metadata; retrieved 2027-01-01. Repository signals, not an audit. An accessibility file is not a conformance assessment. Words: 19 → 19.
+- **modified / prose** — `software.html#open-software-catalogue::li#6610`. Before: Authentik — supports the same building block After: Authentik — supports the same building block; uses a shared language Words: 6 → 10.
+- **modified / prose** — `software.html#open-software-catalogue::li#6612`. Before: Open Policy Agent — supports the same building block After: iGrant.io — uses a shared language Words: 8 → 6.
+- **modified / prose** — `software.html#open-software-catalogue::p#6613`. Before: DPG status: unknown After: LocalAI — uses a shared language Words: 3 → 5.
+- **modified / prose** — `software.html#open-software-catalogue::dd#6629`. Before: 294 After: 291 Words: 1 → 1.
+- **modified / prose** — `software.html#open-software-catalogue::dd#6633`. Before: 50% After: 0% Words: 1 → 1.
+- **modified / prose** — `software.html#open-software-catalogue::dd#6637`. Before: 2 issues, 2 unanswered After: 1 issues, 1 unanswered Words: 4 → 4.
+- **modified / prose** — `software.html#open-software-catalogue::dd#6641`. Before: 133.04 hours After: 60.85 hours Words: 3 → 3.
+- **modified / prose** — `software.html#open-software-catalogue::dd#6647`. Before: 6,296 After: 6,356 Words: 2 → 2.
+- **modified / prose** — `software.html#open-software-catalogue::dd#6649`. Before: 610 After: 627 Words: 1 → 1.
+- **modified / prose** — `software.html#open-software-catalogue::dd#6661`. Before: 490,797 After: 560,454 Words: 2 → 2.
+- **modified / prose** — `software.html#open-software-catalogue::dd#6663`. Before: 2026-12-19 After: 2027-01-01 Words: 1 → 1.
+- **modified / prose** — `software.html#open-software-catalogue::p#6664`. Before: Source: GitHub repository metadata; retrieved 2026-12-19. Repository signals, not an audit. An accessibility file is not a conformance assessment. After: Source: GitHub repository metadata; retrieved 2027-01-01. Repository signals, not an audit. An accessibility file is not a conformance assessment. Words: 19 → 19.
+- **modified / prose** — `software.html#open-software-catalogue::li#6697`. Before: Apache NiFi — supports the same building block After: Apache NiFi — supports the same building block; uses a shared language Words: 7 → 11.
+- **modified / prose** — `software.html#open-software-catalogue::li#6698`. Before: Debezium — supports the same building block After: Debezium — supports the same building block; uses a shared language Words: 6 → 10.
+- **modified / prose** — `software.html#open-software-catalogue::li#6699`. Before: Epic Integration Course — supports the same building block After: Epic Integration Course — supports the same building block; uses a shared language Words: 8 → 12.
+- **modified / prose** — `software.html#open-software-catalogue::li#6700`. Before: FerroBRIDGE — supports the same building block After: HAPI FHIR — supports the same building block; uses a shared language Words: 6 → 11.
+- **modified / prose** — `software.html#open-software-catalogue::li#6701`. Before: FHIR Benchmarking — supports the same building block After: Medplum — supports the same building block; uses a shared language Words: 7 → 10.
+- **modified / prose** — `software.html#open-software-catalogue::li#6702`. Before: FHIR Facade Python example — supports the same building block After: openEHR Sync Service — supports the same building block; uses a shared language Words: 9 → 12.
+- **modified / prose** — `software.html#open-software-catalogue::li#6703`. Before: HAPI FHIR — supports the same building block After: OpenHIM — supports the same building block; uses a shared language Words: 7 → 10.
+- **modified / prose** — `software.html#open-software-catalogue::li#6704`. Before: hl7apy — supports the same building block After: SMART on FHIR example — supports the same building block; uses a shared language Words: 6 → 13.
+- **modified / prose** — `software.html#open-software-catalogue::p#6709`. Before: Score 76 After: Score 78 Words: 2 → 2.
+- **modified / prose** — `software.html#open-software-catalogue::dd#6715`. Before: 23 After: 22 Words: 1 → 1.
+- **modified / prose** — `software.html#open-software-catalogue::dd#6717`. Before: 32% After: 30% Words: 1 → 1.
+- **modified / prose** — `software.html#open-software-catalogue::dd#6721`. Before: 239 After: 234 Words: 1 → 1.
+- **modified / prose** — `software.html#open-software-catalogue::dd#6723`. Before: 39 After: 38 Words: 1 → 1.
+- **modified / prose** — `software.html#open-software-catalogue::dd#6727`. Before: 52.57 hours After: 127.64 hours Words: 3 → 3.
+- **modified / prose** — `software.html#open-software-catalogue::dd#6729`. Before: 80% After: 40% Words: 1 → 1.
+- **modified / prose** — `software.html#open-software-catalogue::dd#6731`. Before: 10 issues, 2 unanswered After: 5 issues, 3 unanswered Words: 4 → 4.
+- **modified / prose** — `software.html#open-software-catalogue::dd#6733`. Before: 90% After: 70% Words: 1 → 1.
+- **modified / prose** — `software.html#open-software-catalogue::dd#6741`. Before: 257 After: 262 Words: 1 → 1.
+- **modified / prose** — `software.html#open-software-catalogue::dd#6743`. Before: 98 After: 100 Words: 1 → 1.
+- **modified / prose** — `software.html#open-software-catalogue::dd#6755`. Before: 29,692 After: 32,763 Words: 2 → 2.
+- **modified / prose** — `software.html#open-software-catalogue::dd#6757`. Before: 2026-12-19 After: 2027-01-01 Words: 1 → 1.
+- **modified / prose** — `software.html#open-software-catalogue::p#6758`. Before: Source: GitHub repository metadata; retrieved 2026-12-19. Repository signals, not an audit. An accessibility file is not a conformance assessment. After: Source: GitHub repository metadata; retrieved 2027-01-01. Repository signals, not an audit. An accessibility file is not a conformance assessment. Words: 19 → 19.
+- **modified / prose** — `software.html#open-software-catalogue::dd#6822`. Before: 135 After: 141 Words: 1 → 1.
+- **modified / prose** — `software.html#open-software-catalogue::dd#6824`. Before: 30 After: 35 Words: 1 → 1.
+- **modified / prose** — `software.html#open-software-catalogue::dd#6828`. Before: 2026-12-18 After: 2026-12-30 Words: 1 → 1.
+- **modified / prose** — `software.html#open-software-catalogue::dd#6830`. Before: 454 After: 455 Words: 1 → 1.
+- **modified / prose** — `software.html#open-software-catalogue::dd#6834`. Before: 30% After: 10% Words: 1 → 1.
+- **modified / prose** — `software.html#open-software-catalogue::dd#6836`. Before: 1.19 hours After: 42.22 hours Words: 3 → 3.
+- **modified / prose** — `software.html#open-software-catalogue::dd#6838`. Before: 40% After: 0% Words: 1 → 1.
+- **modified / prose** — `software.html#open-software-catalogue::dd#6842`. Before: 434 After: 445 Words: 1 → 1.
+- **modified / prose** — `software.html#open-software-catalogue::dd#6844`. Before: 651 After: 683 Words: 1 → 1.
+- **modified / prose** — `software.html#open-software-catalogue::dd#6862`. Before: 2026-12-19 After: 2027-01-01 Words: 1 → 1.
+- **modified / prose** — `software.html#open-software-catalogue::p#6863`. Before: Source: GitHub repository metadata; retrieved 2026-12-19. Repository signals, not an audit. An accessibility file is not a conformance assessment. After: Source: GitHub repository metadata; retrieved 2027-01-01. Repository signals, not an audit. An accessibility file is not a conformance assessment. Words: 19 → 19.
+- **modified / prose** — `software.html#open-software-catalogue::dd#6931`. Before: 8 After: 9 Words: 1 → 1.
+- **modified / prose** — `software.html#open-software-catalogue::dd#6941`. Before: 644 After: 645 Words: 1 → 1.
+- **modified / prose** — `software.html#open-software-catalogue::dd#6955`. Before: 43,177 After: 43,551 Words: 2 → 2.
+- **modified / prose** — `software.html#open-software-catalogue::dd#6961`. Before: 2026-12-19 After: 2027-01-01 Words: 1 → 1.
+- **modified / prose** — `software.html#open-software-catalogue::p#6962`. Before: Source: GitHub repository metadata; retrieved 2026-12-19. Repository signals, not an audit. An accessibility file is not a conformance assessment. After: Source: GitHub repository metadata; retrieved 2027-01-01. Repository signals, not an audit. An accessibility file is not a conformance assessment. Words: 19 → 19.
+- **modified / prose** — `software.html#open-software-catalogue::p#6995`. Before: DPG status: unknown After: Registered DPG · checked 2027-01-01 Words: 3 → 4.
+- **modified / prose** — `software.html#open-software-catalogue::dd#7005`. Before: 47 After: 48 Words: 1 → 1.
+- **modified / prose** — `software.html#open-software-catalogue::dd#7009`. Before: 2026-12-19 After: 2026-12-21 Words: 1 → 1.
+- **modified / prose** — `software.html#open-software-catalogue::dd#7011`. Before: 588 After: 587 Words: 1 → 1.
+- **modified / prose** — `software.html#open-software-catalogue::dd#7015`. Before: 80% After: 70% Words: 1 → 1.
+- **modified / prose** — `software.html#open-software-catalogue::dd#7017`. Before: 23.72 hours After: 38.08 hours Words: 3 → 3.
+- **modified / prose** — `software.html#open-software-catalogue::dd#7019`. Before: 10% After: 0% Words: 1 → 1.
+- **modified / prose** — `software.html#open-software-catalogue::dd#7023`. Before: 2,029 After: 2,041 Words: 2 → 2.
+- **modified / prose** — `software.html#open-software-catalogue::dd#7025`. Before: 4,549 After: 4,579 Words: 2 → 2.
+- **modified / prose** — `software.html#open-software-catalogue::dd#7039`. Before: 2026-12-19 After: 2027-01-01 Words: 1 → 1.
+- **modified / prose** — `software.html#open-software-catalogue::p#7040`. Before: Source: GitHub repository metadata; retrieved 2026-12-19. Repository signals, not an audit. An accessibility file is not a conformance assessment. After: Source: GitHub repository metadata; retrieved 2027-01-01. Repository signals, not an audit. An accessibility file is not a conformance assessment. Words: 19 → 19.
+- **relocated / prose** — `software.html#open-software-catalogue::dt::c71497785a38`. Before: Median first review Relocated: software.html#open-software-catalogue → software.html#open-software-catalogue.
+- **removed / prose** — `software.html#open-software-catalogue::dd::bce350728f0b`. Before: 798.45 hours
+- **relocated / prose** — `software.html#open-software-catalogue::dt::20595c7eedfd`. Before: PR merge (sample) Relocated: software.html#open-software-catalogue → software.html#open-software-catalogue.
+- **relocated / prose** — `software.html#open-software-catalogue::dd::d9a847a1a79a`. Before: 0% Relocated: software.html#open-software-catalogue → software.html#open-software-catalogue.
+- **relocated / prose** — `software.html#open-software-catalogue::dt::20595c7eedfd`. Before: PR merge (sample) Relocated: software.html#open-software-catalogue → software.html#open-software-catalogue.
+- **removed / prose** — `software.html#open-software-catalogue::dd::3ccce1f4da94`. Before: 10%
+- **relocated / prose** — `software.html#open-software-catalogue::dt::84cbf9bb51f9`. Before: Median first response Relocated: software.html#open-software-catalogue → software.html#open-software-catalogue.
+- **removed / prose** — `software.html#open-software-catalogue::dd::71c9c78a4938`. Before: 405.7 hours
+- **relocated / prose** — `software.html#open-software-catalogue::dt::c71497785a38`. Before: Median first review Relocated: software.html#open-software-catalogue → software.html#open-software-catalogue.
+- **removed / prose** — `software.html#open-software-catalogue::dd::c5f1473cff1a`. Before: 311.1 hours
+- **relocated / prose** — `software.html#open-software-catalogue::dt::c71497785a38`. Before: Median first review Relocated: software.html#open-software-catalogue → software.html#open-software-catalogue.
+- **removed / prose** — `software.html#open-software-catalogue::dd::6550ea476199`. Before: 7.6 hours
+- **removed / prose** — `software.html#open-software-catalogue::li::4c2cf85ad128`. Before: mSupply — uses a shared language
+- **removed / prose** — `software.html#open-software-catalogue::li::71f03d7bdb0f`. Before: FHIR Benchmarking — supports the same building block
+- **relocated / prose** — `software.html#open-software-catalogue::dt::84cbf9bb51f9`. Before: Median first response Relocated: software.html#open-software-catalogue → software.html#open-software-catalogue.
+- **removed / prose** — `software.html#open-software-catalogue::dd::ff534e662197`. Before: 495.02 hours
+- **relocated / prose** — `software.html#open-software-catalogue::dt::84cbf9bb51f9`. Before: Median first response Relocated: software.html#open-software-catalogue → software.html#open-software-catalogue.
+- **removed / prose** — `software.html#open-software-catalogue::dd::49317c5b9fe0`. Before: 1589.41 hours
+- **relocated / prose** — `software.html#open-software-catalogue::dt::f93d06b7eaf1`. Before: Issue response proportion Relocated: software.html#open-software-catalogue → software.html#open-software-catalogue.
+- **removed / prose** — `software.html#open-software-catalogue::dd::aa57740dea17`. Before: 30%
+- **relocated / prose** — `software.html#open-software-catalogue::dt::cc094251c952`. Before: Issue sample Relocated: software.html#open-software-catalogue → software.html#open-software-catalogue.
+- **removed / prose** — `software.html#open-software-catalogue::dd::3ca41f8c94ba`. Before: 10 issues, 7 unanswered
+- **relocated / prose** — `software.html#open-software-catalogue::dt::fe933a32eebf`. Before: PR review (sample) Relocated: software.html#open-software-catalogue → software.html#open-software-catalogue.
+- **relocated / prose** — `software.html#open-software-catalogue::dd::dc934fe30a94`. Before: 20% Relocated: software.html#open-software-catalogue → software.html#open-software-catalogue.
+- **removed / prose** — `software.html#open-software-catalogue::li::e6de2fcbfd36`. Before: SMART on FHIR example — supports the same building block; uses a shared language
+- **removed / prose** — `software.html#open-software-catalogue::li::b917ab77a1e1`. Before: Synthea — supports the same building block; uses a shared language
+- **relocated / prose** — `software.html#open-software-catalogue::dt::84cbf9bb51f9`. Before: Median first response Relocated: software.html#open-software-catalogue → software.html#open-software-catalogue.
+- **removed / prose** — `software.html#open-software-catalogue::dd::62833dc07845`. Before: 233.72 hours
+- **relocated / prose** — `software.html#open-software-catalogue::dt::f93d06b7eaf1`. Before: Issue response proportion Relocated: software.html#open-software-catalogue → software.html#open-software-catalogue.
+- **removed / prose** — `software.html#open-software-catalogue::dd::883caeb7ca11`. Before: 90%
+- **removed / prose** — `software.html#open-software-catalogue::li::3f17aeccf25d`. Before: OpenFGA — supports the same building block
+- **relocated / prose** — `software.html#open-software-catalogue::dt::c71497785a38`. Before: Median first review Relocated: software.html#open-software-catalogue → software.html#open-software-catalogue.
+- **removed / prose** — `software.html#open-software-catalogue::dd::c9e61ccbf661`. Before: 49.27 hours
+- **relocated / prose** — `software.html#open-software-catalogue::dt::84cbf9bb51f9`. Before: Median first response Relocated: software.html#open-software-catalogue → software.html#open-software-catalogue.
+- **removed / prose** — `software.html#open-software-catalogue::dd::a60e1fc6f700`. Before: 456.48 hours
+- **relocated / prose** — `software.html#open-software-catalogue::dt::f93d06b7eaf1`. Before: Issue response proportion Relocated: software.html#open-software-catalogue → software.html#open-software-catalogue.
+- **relocated / prose** — `software.html#open-software-catalogue::dd::af0a163978e0`. Before: 70% Relocated: software.html#open-software-catalogue → software.html#open-software-catalogue.
+- **relocated / prose** — `software.html#open-software-catalogue::dt::cc094251c952`. Before: Issue sample Relocated: software.html#open-software-catalogue → software.html#open-software-catalogue.
+- **removed / prose** — `software.html#open-software-catalogue::dd::40975eb7d251`. Before: 10 issues, 3 unanswered
+- **relocated / prose** — `software.html#open-software-catalogue::dt::fe933a32eebf`. Before: PR review (sample) Relocated: software.html#open-software-catalogue → software.html#open-software-catalogue.
+- **removed / prose** — `software.html#open-software-catalogue::dd::28fdae8deae3`. Before: 50%
+- **relocated / prose** — `software.html#open-software-catalogue::dt::c71497785a38`. Before: Median first review Relocated: software.html#open-software-catalogue → software.html#open-software-catalogue.
+- **removed / prose** — `software.html#open-software-catalogue::dd::3ae4e3e9f388`. Before: 267.68 hours
+- **relocated / prose** — `software.html#open-software-catalogue::dt::20595c7eedfd`. Before: PR merge (sample) Relocated: software.html#open-software-catalogue → software.html#open-software-catalogue.
+- **relocated / prose** — `software.html#open-software-catalogue::dd::b322f5a716eb`. Before: 40% Relocated: software.html#open-software-catalogue → software.html#open-software-catalogue.
+- **removed / prose** — `software.html#open-software-catalogue::li::a8fcae5d97a3`. Before: OpenHIM — supports the same building block; uses a shared language
+- **removed / prose** — `software.html#open-software-catalogue::li::6190cdb47e47`. Before: FHIR Facade Python example — supports the same building block
+- **removed / prose** — `software.html#open-software-catalogue::dt::c71497785a38`. Before: Median first review
+- **removed / prose** — `software.html#open-software-catalogue::dd::11284c321489`. Before: 0.55 hours
+- **relocated / prose** — `software.html#open-software-catalogue::dt::84cbf9bb51f9`. Before: Median first response Relocated: software.html#open-software-catalogue → software.html#open-software-catalogue.
+- **removed / prose** — `software.html#open-software-catalogue::dd::35d76513dc6b`. Before: 112.58 hours
+- **removed / prose** — `software.html#open-software-catalogue::dt::c71497785a38`. Before: Median first review
+- **removed / prose** — `software.html#open-software-catalogue::dd::efed8fec4429`. Before: 60.64 hours
+- **removed / prose** — `software.html#open-software-catalogue::dt::c71497785a38`. Before: Median first review
+- **removed / prose** — `software.html#open-software-catalogue::dd::bb23b2168f96`. Before: 104.87 hours
+- **removed / prose** — `software.html#open-software-catalogue::li::b20677a43776`. Before: X-Road — supports the same building block; uses a shared language
+- **removed / prose** — `software.html#open-software-catalogue::p::cbce365d01f1`. Before: Registered DPG · checked 2026-12-15
+- **relocated / prose** — `software.html#open-software-catalogue::dt::84cbf9bb51f9`. Before: Median first response Relocated: software.html#open-software-catalogue → software.html#open-software-catalogue.
+- **removed / prose** — `software.html#open-software-catalogue::dd::fd6baab5d982`. Before: 1239.89 hours
+- **relocated / prose** — `software.html#open-software-catalogue::dt::f93d06b7eaf1`. Before: Issue response proportion Relocated: software.html#open-software-catalogue → software.html#open-software-catalogue.
+- **removed / prose** — `software.html#open-software-catalogue::dd::10963ac2db22`. Before: 75%
+- **relocated / prose** — `software.html#open-software-catalogue::dt::cc094251c952`. Before: Issue sample Relocated: software.html#open-software-catalogue → software.html#open-software-catalogue.
+- **removed / prose** — `software.html#open-software-catalogue::dd::272092f0bbe9`. Before: 4 issues, 1 unanswered
+- **relocated / prose** — `software.html#open-software-catalogue::dt::fe933a32eebf`. Before: PR review (sample) Relocated: software.html#open-software-catalogue → software.html#open-software-catalogue.
+- **removed / prose** — `software.html#open-software-catalogue::dd::883caeb7ca11`. Before: 90%
+- **removed / prose** — `software.html#open-software-catalogue::dt::c71497785a38`. Before: Median first review
+- **removed / prose** — `software.html#open-software-catalogue::dd::ef6dd17b6867`. Before: 471.49 hours
+- **relocated / prose** — `software.html#open-software-catalogue::dt::20595c7eedfd`. Before: PR merge (sample) Relocated: software.html#open-software-catalogue → software.html#open-software-catalogue.
+- **relocated / prose** — `software.html#open-software-catalogue::dd::f39dda09980e`. Before: 80% Relocated: software.html#open-software-catalogue → software.html#open-software-catalogue.
+- **removed / prose** — `software.html#open-software-catalogue::li::120edc64a740`. Before: FerroBRIDGE — supports the same building block
+- **removed / prose** — `software.html#open-software-catalogue::dt::c71497785a38`. Before: Median first review
+- **removed / prose** — `software.html#open-software-catalogue::dd::675cf232c1e6`. Before: 10257.7 hours
+- **removed / prose** — `software.html#open-software-catalogue::li::9882e955580f`. Before: Open Concept Lab — supports the same building block; uses a shared language
+- **removed / prose** — `software.html#open-software-catalogue::li::e20142816ad7`. Before: Open Data Contract Standard (ODCS) — supports the same building block; uses a shared language
+- **removed / prose** — `software.html#open-software-catalogue::p::ec5f3618c653`. Before: DPG status: unknown
+- **removed / prose** — `software.html#open-software-catalogue::p::ec5f3618c653`. Before: DPG status: unknown
+- **removed / prose** — `software.html#open-software-catalogue::p::ec5f3618c653`. Before: DPG status: unknown
+- **removed / prose** — `software.html#open-software-catalogue::p::ec5f3618c653`. Before: DPG status: unknown
+- **added / prose** — `software.html#open-software-catalogue::dd::af0a163978e0`. After: 70%
+- **added / prose** — `software.html#open-software-catalogue::dd::c0029853aeff`. After: 16.41 hours
+- **added / prose** — `software.html#open-software-catalogue::dd::89b66cad0296`. After: 266.58 hours
+- **added / prose** — `software.html#open-software-catalogue::li::76ec6179bda0`. After: Apache NiFi — uses a shared language
+- **added / prose** — `software.html#open-software-catalogue::dd::f348d24ab366`. After: 16.46 hours
+- **added / prose** — `software.html#open-software-catalogue::li::baf558f5111c`. After: Open Integration Engine — supports the same building block; uses a shared language
+- **added / prose** — `software.html#open-software-catalogue::li::baf558f5111c`. After: Open Integration Engine — supports the same building block; uses a shared language
+- **added / prose** — `software.html#open-software-catalogue::li::baf558f5111c`. After: Open Integration Engine — supports the same building block; uses a shared language
+- **added / prose** — `software.html#open-software-catalogue::li::baf558f5111c`. After: Open Integration Engine — supports the same building block; uses a shared language
+- **added / prose** — `software.html#open-software-catalogue::li::baf558f5111c`. After: Open Integration Engine — supports the same building block; uses a shared language
+- **added / prose** — `software.html#open-software-catalogue::dd::7f147472fcae`. After: 11%
+- **added / prose** — `software.html#open-software-catalogue::dd::84a06283f337`. After: 39.89 hours
+- **added / prose** — `software.html#open-software-catalogue::dd::c35140f0d16e`. After: 89%
+- **added / prose** — `software.html#open-software-catalogue::dd::97f65b5dcaa0`. After: 9 issues, 1 unanswered
+- **added / prose** — `software.html#open-software-catalogue::dd::47d30a119f88`. After: 6.7 hours
+- **added / prose** — `software.html#open-software-catalogue::li::c042ac4ff073`. After: FerroBRIDGE — supports the same building block; uses a shared language
+- **added / prose** — `software.html#open-software-catalogue::li::c042ac4ff073`. After: FerroBRIDGE — supports the same building block; uses a shared language
+- **added / prose** — `software.html#open-software-catalogue::li::c042ac4ff073`. After: FerroBRIDGE — supports the same building block; uses a shared language
+- **added / prose** — `software.html#open-software-catalogue::dd::d5ce25df8e31`. After: 26.92 hours
+- **added / prose** — `software.html#open-software-catalogue::dd::9789637b5507`. After: 153.03 hours
+- **added / prose** — `software.html#open-software-catalogue::li::30f72c11851a`. After: OpenFGA — supports the same building block; uses a shared language
+- **added / prose** — `software.html#open-software-catalogue::dd::459436e02bc0`. After: 22.01 hours
+- **added / prose** — `software.html#open-software-catalogue::dd::91684d0be926`. After: 394.96 hours
+- **added / prose** — `software.html#open-software-catalogue::dd::29bdb54f41e3`. After: 83%
+- **added / prose** — `software.html#open-software-catalogue::dd::71a5d162fcc6`. After: 6 issues, 1 unanswered
+- **added / prose** — `software.html#open-software-catalogue::dd::6a13a8faffad`. After: 165.8 hours
+- **added / prose** — `software.html#open-software-catalogue::dd::32e48995f98c`. After: 100%
+- **added / prose** — `software.html#open-software-catalogue::dd::e5be8f5edc5f`. After: 10421.3 hours
+- **added / prose** — `software.html#open-software-catalogue::dd::147ee7a2086d`. After: 67%
+- **added / prose** — `software.html#open-software-catalogue::dd::8d402b21f4b4`. After: 3 issues, 1 unanswered
+- **added / prose** — `software.html#open-software-catalogue::dd::aff795fccec3`. After: 279.2 hours
+- **added / prose** — `software.html#open-software-catalogue::li::5123feb06851`. After: Apache NiFi — supports the same building block; uses a shared language
+- **added / prose** — `software.html#open-software-catalogue::li::c22ec2b8618d`. After: Epic Integration Course — supports the same building block; uses a shared language
+- **added / prose** — `software.html#open-software-catalogue::summary::155318b886e7`. After: Technical profile
+- **added / prose** — `software.html#open-software-catalogue::summary::155318b886e7`. After: Technical profile
+- **added / prose** — `software.html#open-software-catalogue::p::ef286693799b`. After: Languages: Go 99.8%
+- **added / prose** — `software.html#open-software-catalogue::p::1723c2c8d920`. After: Build and deployment: Go modules, Docker, GitHub Actions
+- **added / prose** — `software.html#open-software-catalogue::p::de53db9d373a`. After: Frameworks and integrations: Not detected
+- **added / prose** — `software.html#open-software-catalogue::p::de53db9d373a`. After: Frameworks and integrations: Not detected
+- **added / prose** — `software.html#open-software-catalogue::p::da630fe6fcfa`. After: Bounded manifest and language scan; not a runtime, security, conformance or clinical assessment. Coverage: partial. Technical profile JSON.
+- **added / prose** — `software.html#open-software-catalogue::p::da630fe6fcfa`. After: Bounded manifest and language scan; not a runtime, security, conformance or clinical assessment. Coverage: partial. Technical profile JSON.
+- **added / prose** — `software.html#open-software-catalogue::li::0a11738c64c0`. After: Open Policy Agent — supports the same building block; uses a shared language
+- **added / prose** — `software.html#open-software-catalogue::li::cd003141380d`. After: Sovereign Cloud Stack — uses a shared language
+- **added / prose** — `software.html#open-software-catalogue::p::3041fc4ef2d9`. After: Languages: Java 98.0%, JavaScript 1.5%
+- **added / prose** — `software.html#open-software-catalogue::p::5f185449f20e`. After: Build and deployment: Gradle, Docker, GitHub Actions
+- **added / prose** — `software.html#open-software-catalogue::p::a8137307ce7b`. After: DPG
+- **added / table** — `software.html#open-software-catalogue::table-81`. After: Technical assertions and provenance
+- **added / table** — `software.html#open-software-catalogue::table-82`. After: Technical assertions and provenance
+- **modified / table-caption** — `software.html#community-health-labels::health-table`. Before: Health snapshot generated 2026-12-19. Checked projects are sorted by snapshot score. Use the column buttons to change the sort order. On small screens, contribu After: Health snapshot generated 2027-01-01. Checked projects are sorted by snapshot score. Use the column buttons to change the sort order. On small screens, contribu
+- **removed / table-row** — `software.html#community-health-labels::health-table::a2c67071753a`. Before: Keycloak | 85/100 | 2041 | 2026-12-19 | Apache-2.0 | Yes, on github.com | Yes | — | Visit keycloak.org
+- **removed / table-row** — `software.html#community-health-labels::health-table::7aa300e5dd63`. Before: Open Policy Agent | 85/100 | 664 | 2026-12-17 | Apache-2.0 | Yes, on github.com | Yes | — | Visit openpolicyagent.org
+- **removed / table-row** — `software.html#community-health-labels::health-table::65cfac468a63`. Before: vLLM | 85/100 | 4481 | 2026-12-19 | Apache-2.0 | Yes, on github.com | Yes | — | Visit github.com
+- **removed / table-row** — `software.html#community-health-labels::health-table::06a0eeadd529`. Before: OpenFGA | 85/100 | 122 | 2026-12-16 | Apache-2.0 | Yes, on github.com | Yes | Unknown | Visit openfga.dev
+- **removed / table-row** — `software.html#community-health-labels::health-table::8cf8ce78cd69`. Before: FHIR IG Publisher | 81/100 | 54 | 2026-12-19 | Apache-2.0 | — | — | — | Visit github.com
+- **removed / table-row** — `software.html#community-health-labels::health-table::5e3ff2310ba0`. Before: Apache Kafka | 80/100 | 1840 | 2026-12-19 | Apache-2.0 | Yes, on github.com | Yes | — | Visit github.com
+- **removed / table-row** — `software.html#community-health-labels::health-table::ec609fcc5d13`. Before: llama.cpp | 80/100 | 2490 | 2026-12-19 | MIT | — | Yes | — | Visit github.com
+- **removed / table-row** — `software.html#community-health-labels::health-table::ec3e80fd033b`. Before: LocalAI | 80/100 | 338 | 2026-12-19 | MIT | — | Yes | — | Visit localai.io
+- **removed / table-row** — `software.html#community-health-labels::health-table::bd97fdeb107d`. Before: Open Data Contract Standard (ODCS) | 80/100 | 51 | 2026-12-09 | Apache-2.0 | Yes, on github.com | Yes | — | Visit bitol-io.github.io
+- **removed / table-row** — `software.html#community-health-labels::health-table::7db48a4037cf`. Before: Data Contract CLI | 78/100 | 187 | 2026-12-19 | MIT | — | Yes | — | Visit cli.datacontract.com
+- **removed / table-row** — `software.html#community-health-labels::health-table::6bbc9ea72cf5`. Before: CARE (Open Healthcare Network) | 78/100 | 135 | 2026-12-18 | MIT | Yes, on github.com | Yes | Unknown | Visit ohc.network
+- **removed / table-row** — `software.html#community-health-labels::health-table::1c3c1d0d0839`. Before: Open Integration Engine | 76/100 | 80 | 2026-12-15 | MPL-2.0 | — | Yes | Unknown | Visit openintegrationengine.org
+- **removed / table-row** — `software.html#community-health-labels::health-table::31c5ee1a662c`. Before: Authentik | 75/100 | 684 | 2026-12-19 | — | Yes, on github.com | — | — | Visit goauthentik.io
+- **removed / table-row** — `software.html#community-health-labels::health-table::bb4d811f860e`. Before: Baserow | 75/100 | 80 | 2026-12-18 | — | — | Yes | — | Visit github.com
+- **removed / table-row** — `software.html#community-health-labels::health-table::a9e9689ddfe7`. Before: OpenRefine | 75/100 | 431 | 2026-12-18 | BSD-3-Clause | Yes, on github.com | — | — | Visit openrefine.org
+- **removed / table-row** — `software.html#community-health-labels::health-table::4c8ddd6e6248`. Before: OpenMRS | 75/100 | 517 | 2026-12-19 | MPL-2.0 | — | Yes | Unknown | Visit openmrs.org
+- **removed / table-row** — `software.html#community-health-labels::health-table::1a1c5186ad41`. Before: mSupply | 72/100 | 66 | 2026-12-18 | — | — | Yes | — | Visit msupply.foundation
+- **removed / table-row** — `software.html#community-health-labels::health-table::47a338565059`. Before: Apache Fineract | 70/100 | 484 | 2026-12-19 | Apache-2.0 | Yes, on github.com | — | Yes, in the DPG registry | Visit github.com
+- **removed / table-row** — `software.html#community-health-labels::health-table::e81eac5a0cea`. Before: Community Health Toolkit | 70/100 | 151 | 2026-12-01 | AGPL-3.0 | Yes, on github.com | — | Yes, in the DPG registry | Visit communityhealthtoolkit.org
+- **removed / table-row** — `software.html#community-health-labels::health-table::73dfe883ccea`. Before: GeoServer | 70/100 | 568 | 2026-12-17 | GPL-2.0 | Yes, on github.com | — | — | Visit github.com
+- **removed / table-row** — `software.html#community-health-labels::health-table::2a2e601cfc7e`. Before: Medplum | 70/100 | 207 | 2026-12-18 | Apache-2.0 | — | — | — | Visit github.com
+- **removed / table-row** — `software.html#community-health-labels::health-table::4f5fc4f65231`. Before: X-Road | 70/100 | 108 | 2026-12-18 | MIT | Yes, on github.com | — | Yes, in the DPG registry | Visit github.com
+- **removed / table-row** — `software.html#community-health-labels::health-table::2013b08d9bc5`. Before: Apache NiFi | 70/100 | 771 | 2026-12-18 | Apache-2.0 | Yes, on github.com | — | — | Visit nifi.apache.org
+- **removed / table-row** — `software.html#community-health-labels::health-table::60a17b3fdba3`. Before: FerroEHR | 69/100 | 3 | 2026-12-19 | BUSL-1.1 | Yes, on github.com | Yes | — | Visit ferroehr.eu
+- **removed / table-row** — `software.html#community-health-labels::health-table::4507d4253616`. Before: Open Concept Lab | 69/100 | 18 | 2026-12-19 | MPL-2.0 | — | Yes | — | Visit openconceptlab.org
+- **removed / table-row** — `software.html#community-health-labels::health-table::a93511f9326c`. Before: DHIS2 | 68/100 | 112 | 2026-12-18 | BSD-3-Clause | Yes, on github.com | — | Yes, in the DPG registry | Visit dhis2.org
+- **removed / table-row** — `software.html#community-health-labels::health-table::7da76adf90d8`. Before: EHRbase | 68/100 | 48 | 2026-12-18 | Apache-2.0 | Yes, on github.com | — | — | Visit github.com
+- **removed / table-row** — `software.html#community-health-labels::health-table::306da25ee667`. Before: FerroTERM | 66/100 | 3 | 2026-12-19 | BUSL-1.1 | Yes, on github.com | Yes | — | Visit ferroterm.eu
+- **removed / table-row** — `software.html#community-health-labels::health-table::936c69ee8c67`. Before: Flowable | 65/100 | 399 | 2026-12-14 | Apache-2.0 | — | Yes | — | Visit flowable.com
+- **removed / table-row** — `software.html#community-health-labels::health-table::ca61f7da586f`. Before: Debezium | 65/100 | 962 | 2026-12-18 | Apache-2.0 | Yes, on github.com | Yes | — | Visit debezium.io
+- **removed / table-row** — `software.html#community-health-labels::health-table::0f5184af15a6`. Before: CQL engine | 63/100 | 68 | 2026-12-18 | Apache-2.0 | Yes, on github.com | Yes | — | Visit github.com
+- **removed / table-row** — `software.html#community-health-labels::health-table::256a6f83d3ae`. Before: OHDSI WhiteRabbit | 63/100 | 29 | 2026-09-28 | Apache-2.0 | — | Yes | — | Visit ohdsi.github.io
+- **removed / table-row** — `software.html#community-health-labels::health-table::b2e6cb192fdd`. Before: LHC Forms | 61/100 | 26 | 2026-12-14 | — | — | — | — | Visit github.com
+- **removed / table-row** — `software.html#community-health-labels::health-table::162709ec754a`. Before: openFHIR | 60/100 | 4 | 2026-12-08 | Apache-2.0 | — | Yes | — | Visit open-fhir.com
+- **removed / table-row** — `software.html#community-health-labels::health-table::013cde366ff8`. Before: QGIS | 60/100 | 851 | 2026-12-19 | GPL-2.0 | Yes, on github.com | — | — | Visit github.com
+- **removed / table-row** — `software.html#community-health-labels::health-table::9beed350c5df`. Before: dlt (data load tool) | 60/100 | 241 | 2026-12-19 | Apache-2.0 | — | Yes | — | Visit dlthub.com
+- **removed / table-row** — `software.html#community-health-labels::health-table::a62eb9d2da15`. Before: Soda Core | 60/100 | 15 | 2026-12-16 | — | — | Yes | — | Visit go.soda.io
+- **removed / table-row** — `software.html#community-health-labels::health-table::c30e0548da0f`. Before: Synthea | 60/100 | 125 | 2026-12-18 | Apache-2.0 | Yes, on github.com | — | Yes, in the DPG registry | Visit synthetichealth.github.io
+- **removed / table-row** — `software.html#community-health-labels::health-table::058362df70c8`. Before: FerroBRIDGE | 58/100 | 2 | 2026-12-19 | BUSL-1.1 | Yes, on github.com | Yes | — | Visit ferrobridge.eu
+- **removed / table-row** — `software.html#community-health-labels::health-table::93c6818224c4`. Before: Open Hospital | 57/100 | 9 | 2026-10-14 | GPL-3.0 | — | Yes | Unknown | Visit open-hospital.org
+- **removed / table-row** — `software.html#community-health-labels::health-table::76c1fd7d6bb6`. Before: OpenLMIS | 56/100 | 71 | 2026-12-11 | AGPL-3.0 | — | Yes | Yes, in the DPG registry | Visit openlmis.org
+- **removed / table-row** — `software.html#community-health-labels::health-table::641ac36feab9`. Before: HAPI FHIR | 55/100 | 351 | 2026-12-18 | Apache-2.0 | — | — | — | Visit hapifhir.io
+- **removed / table-row** — `software.html#community-health-labels::health-table::8c66f244ca93`. Before: Joget | 50/100 | 35 | 2026-12-02 | — | — | — | — | Visit github.com
+- **removed / table-row** — `software.html#community-health-labels::health-table::06ba519ceaba`. Before: OpiCalc HMS | No public repo | — | — | — | — | — | Unknown | Visit opicalc.com
+- **added / table-row** — `software.html#community-health-labels::health-table::27e750ac524a`. After: Keycloak | 85/100 | 2052 | 2026-12-31 | Apache-2.0 | Yes, on github.com | Yes | — | Visit keycloak.org
+- **added / table-row** — `software.html#community-health-labels::health-table::503ccc06dcd2`. After: Open Policy Agent | 85/100 | 671 | 2026-12-23 | Apache-2.0 | Yes, on github.com | Yes | — | Visit openpolicyagent.org
+- **added / table-row** — `software.html#community-health-labels::health-table::bdec6f41fc31`. After: vLLM | 85/100 | 4637 | 2027-01-01 | Apache-2.0 | Yes, on github.com | Yes | — | Visit github.com
+- **added / table-row** — `software.html#community-health-labels::health-table::6e4aa96ed0c7`. After: OpenFGA | 85/100 | 122 | 2026-12-16 | Apache-2.0 | Yes, on github.com | Yes | — | Visit openfga.dev
+- **added / table-row** — `software.html#community-health-labels::health-table::55677fcec195`. After: FHIR IG Publisher | 81/100 | 54 | 2027-01-01 | Apache-2.0 | — | — | — | Visit github.com
+- **added / table-row** — `software.html#community-health-labels::health-table::5cea9fedf15b`. After: Apache Kafka | 80/100 | 1848 | 2027-01-01 | Apache-2.0 | Yes, on github.com | Yes | — | Visit github.com
+- **added / table-row** — `software.html#community-health-labels::health-table::407426efb95e`. After: llama.cpp | 80/100 | 2582 | 2027-01-01 | MIT | — | Yes | — | Visit github.com
+- **added / table-row** — `software.html#community-health-labels::health-table::b8ab110b9cd2`. After: LocalAI | 80/100 | 355 | 2027-01-01 | MIT | — | Yes | — | Visit localai.io
+- **added / table-row** — `software.html#community-health-labels::health-table::8d29dbfc06fb`. After: Open Data Contract Standard (ODCS) | 80/100 | 53 | 2026-12-28 | Apache-2.0 | Yes, on github.com | Yes | — | Visit bitol-io.github.io
+- **added / table-row** — `software.html#community-health-labels::health-table::e95b3e476ce8`. After: Data Contract CLI | 78/100 | 188 | 2026-12-30 | MIT | — | Yes | — | Visit cli.datacontract.com
+- **added / table-row** — `software.html#community-health-labels::health-table::b74bb59b4d45`. After: Open Integration Engine | 78/100 | 80 | 2026-12-15 | MPL-2.0 | — | Yes | — | Visit openintegrationengine.org
+- **added / table-row** — `software.html#community-health-labels::health-table::bfaf92c85335`. After: CARE (Open Healthcare Network) | 78/100 | 141 | 2026-12-30 | MIT | Yes, on github.com | Yes | — | Visit ohc.network
+- **added / table-row** — `software.html#community-health-labels::health-table::c2e845fb88b8`. After: Authentik | 75/100 | 691 | 2027-01-01 | — | Yes, on github.com | — | — | Visit goauthentik.io
+- **added / table-row** — `software.html#community-health-labels::health-table::c31791a2c7be`. After: Baserow | 75/100 | 80 | 2026-12-30 | — | — | Yes | — | Visit github.com
+- **added / table-row** — `software.html#community-health-labels::health-table::47416c534f16`. After: OpenRefine | 75/100 | 431 | 2026-12-26 | BSD-3-Clause | Yes, on github.com | — | — | Visit openrefine.org
+- **added / table-row** — `software.html#community-health-labels::health-table::1f93c614e8ed`. After: OpenMRS | 75/100 | 517 | 2026-12-21 | MPL-2.0 | — | Yes | Yes, in the DPG registry | Visit openmrs.org
+- **added / table-row** — `software.html#community-health-labels::health-table::871f42fd1658`. After: mSupply | 72/100 | 67 | 2026-12-31 | — | — | Yes | — | Visit msupply.foundation
+- **added / table-row** — `software.html#community-health-labels::health-table::541b391c3ab6`. After: Apache Fineract | 70/100 | 516 | 2027-01-01 | Apache-2.0 | Yes, on github.com | — | Yes, in the DPG registry | Visit github.com
+- **added / table-row** — `software.html#community-health-labels::health-table::ec661874e2bc`. After: Community Health Toolkit | 70/100 | 151 | 2026-12-23 | AGPL-3.0 | Yes, on github.com | — | Yes, in the DPG registry | Visit communityhealthtoolkit.org
+- **added / table-row** — `software.html#community-health-labels::health-table::f8f32b4bad15`. After: GeoServer | 70/100 | 569 | 2026-12-28 | GPL-2.0 | Yes, on github.com | — | — | Visit github.com
+- **added / table-row** — `software.html#community-health-labels::health-table::0387e4df622e`. After: Medplum | 70/100 | 217 | 2027-01-01 | Apache-2.0 | — | — | — | Visit github.com
+- **added / table-row** — `software.html#community-health-labels::health-table::bfa5e825ab3f`. After: X-Road | 70/100 | 108 | 2026-12-31 | MIT | Yes, on github.com | — | Yes, in the DPG registry | Visit github.com
+- **added / table-row** — `software.html#community-health-labels::health-table::b904a9b84309`. After: Apache NiFi | 70/100 | 777 | 2026-12-29 | Apache-2.0 | Yes, on github.com | — | — | Visit nifi.apache.org
+- **added / table-row** — `software.html#community-health-labels::health-table::fbb2f70b04cc`. After: FerroEHR | 69/100 | 3 | 2027-01-01 | BUSL-1.1 | Yes, on github.com | Yes | — | Visit ferroehr.eu
+- **added / table-row** — `software.html#community-health-labels::health-table::e50f99d3e420`. After: Open Concept Lab | 69/100 | 18 | 2026-12-31 | MPL-2.0 | — | Yes | — | Visit openconceptlab.org
+- **added / table-row** — `software.html#community-health-labels::health-table::5160e3f16a72`. After: DHIS2 | 68/100 | 113 | 2026-12-30 | BSD-3-Clause | Yes, on github.com | — | Yes, in the DPG registry | Visit dhis2.org
+- **added / table-row** — `software.html#community-health-labels::health-table::5e34bd204384`. After: EHRbase | 68/100 | 49 | 2026-12-28 | Apache-2.0 | Yes, on github.com | — | — | Visit github.com
+- **added / table-row** — `software.html#community-health-labels::health-table::276c91c0978b`. After: FerroTERM | 67/100 | 3 | 2026-12-30 | BUSL-1.1 | Yes, on github.com | Yes | — | Visit ferroterm.eu
+- **added / table-row** — `software.html#community-health-labels::health-table::96f88b003b81`. After: Flowable | 65/100 | 400 | 2026-12-29 | Apache-2.0 | — | Yes | — | Visit flowable.com
+- **added / table-row** — `software.html#community-health-labels::health-table::7a555041506e`. After: Debezium | 65/100 | 966 | 2026-12-31 | Apache-2.0 | Yes, on github.com | Yes | — | Visit debezium.io
+- **added / table-row** — `software.html#community-health-labels::health-table::9475405c999d`. After: CQL engine | 63/100 | 68 | 2026-12-23 | Apache-2.0 | Yes, on github.com | Yes | — | Visit github.com
+- **added / table-row** — `software.html#community-health-labels::health-table::2de632219376`. After: LHC Forms | 61/100 | 26 | 2026-12-21 | — | — | — | — | Visit github.com
+- **added / table-row** — `software.html#community-health-labels::health-table::6bfdb4843abe`. After: openFHIR | 60/100 | 5 | 2026-12-29 | Apache-2.0 | — | Yes | — | Visit open-fhir.com
+- **added / table-row** — `software.html#community-health-labels::health-table::601b88aa626f`. After: QGIS | 60/100 | 851 | 2026-12-24 | GPL-2.0 | Yes, on github.com | — | — | Visit github.com
+- **added / table-row** — `software.html#community-health-labels::health-table::3026c32196e0`. After: dlt (data load tool) | 60/100 | 242 | 2026-12-31 | Apache-2.0 | — | Yes | — | Visit dlthub.com
+- **added / table-row** — `software.html#community-health-labels::health-table::602dabde6b58`. After: Soda Core | 60/100 | 15 | 2026-12-24 | — | — | Yes | — | Visit go.soda.io
+- **added / table-row** — `software.html#community-health-labels::health-table::bf310c7f9c84`. After: Synthea | 60/100 | 125 | 2026-12-28 | Apache-2.0 | Yes, on github.com | — | Yes, in the DPG registry | Visit synthetichealth.github.io
+- **added / table-row** — `software.html#community-health-labels::health-table::cc34c63caf56`. After: FerroBRIDGE | 58/100 | 2 | 2026-12-31 | BUSL-1.1 | Yes, on github.com | Yes | — | Visit ferrobridge.eu
+- **added / table-row** — `software.html#community-health-labels::health-table::7498981ff7e2`. After: Open Hospital | 57/100 | 9 | 2026-10-14 | GPL-3.0 | — | Yes | — | Visit open-hospital.org
+- **added / table-row** — `software.html#community-health-labels::health-table::6a79a0bc628b`. After: OpenLMIS | 56/100 | 72 | 2026-12-21 | AGPL-3.0 | — | Yes | Yes, in the DPG registry | Visit openlmis.org
+- **added / table-row** — `software.html#community-health-labels::health-table::8866687f1a5d`. After: HAPI FHIR | 55/100 | 351 | 2026-12-30 | Apache-2.0 | — | — | — | Visit hapifhir.io
+- **added / table-row** — `software.html#community-health-labels::health-table::fd5f002767e1`. After: OHDSI WhiteRabbit | 55/100 | 29 | 2026-09-28 | Apache-2.0 | — | Yes | — | Visit ohdsi.github.io
+- **added / table-row** — `software.html#community-health-labels::health-table::cb1b83617b4e`. After: Joget | 50/100 | 35 | 2026-12-17 | — | — | — | — | Visit github.com
+- **added / table-row** — `software.html#community-health-labels::health-table::345182d8e57f`. After: OpiCalc HMS | No public repo | — | — | — | — | — | — | Visit opicalc.com
+- **added / table-row** — `software.html#open-software-catalogue::table-12::fd49026a6801`. After: TypeScript | language | GET /languages | https://api.github.com/repos/FerroHEALTH/FerroEHR/languages
+- **removed / table-row** — `software.html#open-software-catalogue::table-23::e66369fc0f59`. Before: WGSL | language | GET /languages | https://api.github.com/repos/ggml-org/llama.cpp/languages
+- **removed / table-row** — `software.html#open-software-catalogue::table-23::b85c7da5d702`. Before: pytest | testing | manifest dependency: pytest | https://github.com/ggml-org/llama.cpp
+- **removed / table-row** — `software.html#open-software-catalogue::table-24::ed3fd4d0e8d8`. Before: Kotlin | language | GET /languages | https://api.github.com/repos/mudler/LocalAI/languages
+- **removed / table-row** — `software.html#open-software-catalogue::table-24::8d9b6fbc2a48`. Before: Makefile | language | GET /languages | https://api.github.com/repos/mudler/LocalAI/languages
+- **added / table-row** — `software.html#open-software-catalogue::table-24::20b695f47540`. After: Cuda | language | GET /languages | https://api.github.com/repos/mudler/LocalAI/languages
+- **removed / table-row** — `software.html#open-software-catalogue::table-31::12fe7c023ca6`. Before: Shell | language | GET /languages | https://api.github.com/repos/OpenConceptLab/oclweb2/languages
+- **removed / table-row** — `software.html#open-software-catalogue::table-4::64ea4d115e96`. Before: Django | framework | manifest dependency: django | https://github.com/goauthentik/authentik
+- **removed / table-row** — `software.html#open-software-catalogue::table-4::1b381963c243`. Before: pytest | testing | manifest dependency: pytest | https://github.com/goauthentik/authentik
+- **removed / table-row** — `software.html#open-software-catalogue::table-41::1b96d93e5d55`. Before: pytest | testing | manifest dependency: pytest | https://github.com/IHTSDO/snowstorm-mcp-server
+- **removed / table-row** — `software.html#open-software-catalogue::table-45::301b666ba220`. Before: pytest | testing | manifest dependency: pytest | https://github.com/vllm-project/vllm
+- **added / table-row** — `software.html#open-software-catalogue::table-73::646b8ab6e837`. After: TypeScript | language | GET /languages | https://api.github.com/repos/FerroHEALTH/FerroBRIDGE/languages
+- **removed / table-row** — `software.html#open-software-catalogue::table-74::cf5c670f1b52`. Before: Fluent | language | GET /languages | https://api.github.com/repos/FerroHEALTH/FerroTERM/languages
+- **added / table-row** — `software.html#open-software-catalogue::table-74::c33caf1d212d`. After: TypeScript | language | GET /languages | https://api.github.com/repos/FerroHEALTH/FerroTERM/languages
+- **removed / table-row** — `software.html#open-software-catalogue::table-75::8d543a62ce67`. Before: Docker | deployment | manifest:Dockerfile | https://api.github.com/repos/ohcnetwork/care_fe/contents/Dockerfile
+- **removed / table-row** — `software.html#open-software-catalogue::table-75::9baa68e58a88`. Before: GitHub Actions | deployment | contents:.github/workflows | https://api.github.com/repos/ohcnetwork/care/contents/.github/workflows
+- **removed / table-row** — `software.html#open-software-catalogue::table-75::b7e7f0bf923a`. Before: GitHub Actions | deployment | contents:.github/workflows | https://api.github.com/repos/ohcnetwork/care_fe/contents/.github/workflows
+- **removed / table-row** — `software.html#open-software-catalogue::table-75::97cfb511db9d`. Before: React | framework | manifest dependency: react | https://github.com/ohcnetwork/care_fe
+- **removed / table-row** — `software.html#open-software-catalogue::table-75::a2986106bf50`. Before: Python | language | GET /languages | https://api.github.com/repos/ohcnetwork/care/languages
+- **removed / table-row** — `software.html#open-software-catalogue::table-75::eea163cd6143`. Before: TypeScript | language | manifest dependency: typescript | https://github.com/ohcnetwork/care_fe
+- **removed / table-row** — `software.html#open-software-catalogue::table-75::ab739ad1bedd`. Before: TypeScript | language | GET /languages | https://api.github.com/repos/ohcnetwork/care_fe/languages
+- **removed / table-row** — `software.html#open-software-catalogue::table-75::12929c0dc616`. Before: npm | package-ecosystem | manifest:package.json | https://api.github.com/repos/ohcnetwork/care_fe/contents/package.json
+- **removed / table-row** — `software.html#open-software-catalogue::table-75::5ee45aac4f1d`. Before: Python package | package-ecosystem | manifest:pyproject.toml | https://api.github.com/repos/ohcnetwork/care/contents/pyproject.toml
+- **added / table-row** — `software.html#open-software-catalogue::table-75::fb9914d316cd`. After: Go modules | build | manifest:go.mod | https://api.github.com/repos/openfga/openfga/contents/go.mod
+- **added / table-row** — `software.html#open-software-catalogue::table-75::3ce70c636aed`. After: Docker | deployment | manifest:Dockerfile | https://api.github.com/repos/openfga/openfga/contents/Dockerfile
+- **added / table-row** — `software.html#open-software-catalogue::table-75::658836df4120`. After: GitHub Actions | deployment | contents:.github/workflows | https://api.github.com/repos/openfga/openfga/contents/.github/workflows
+- **added / table-row** — `software.html#open-software-catalogue::table-75::4276b69a6b39`. After: Go | language | GET /languages | https://api.github.com/repos/openfga/openfga/languages
+- **modified / table-caption** — `software.html#open-software-catalogue::table-76`. Before: CARE (Open Healthcare Network): repositories and components After: Technical assertions and provenance
+- **removed / table-row** — `software.html#open-software-catalogue::table-76::037c9f508448`. Before: Role or component | Repository | Assessment
+- **removed / table-row** — `software.html#open-software-catalogue::table-76::ff6a63df9cc5`. Before: Backend · primary | github.com/ohcnetwork/care | Not assessed
+- **removed / table-row** — `software.html#open-software-catalogue::table-76::b0a4302b2f50`. Before: Frontend | github.com/ohcnetwork/care_fe | Not assessed
+- **added / table-row** — `software.html#open-software-catalogue::table-76::1c4138f182ff`. After: Technology | Category | Detection | Source
+- **added / table-row** — `software.html#open-software-catalogue::table-76::f6c712fecc94`. After: Gradle | build | manifest:gradle.properties | https://api.github.com/repos/OpenIntegrationEngine/engine/contents/gradle.properties
+- **added / table-row** — `software.html#open-software-catalogue::table-76::a676ad0d4fb3`. After: Docker | deployment | manifest:Dockerfile | https://api.github.com/repos/OpenIntegrationEngine/engine/contents/Dockerfile
+- **added / table-row** — `software.html#open-software-catalogue::table-76::c883f9370a5e`. After: GitHub Actions | deployment | contents:.github/workflows | https://api.github.com/repos/OpenIntegrationEngine/engine/contents/.github/workflows
+- **added / table-row** — `software.html#open-software-catalogue::table-76::2ef6cb131d5d`. After: Java | language | GET /languages | https://api.github.com/repos/OpenIntegrationEngine/engine/languages
+- **added / table-row** — `software.html#open-software-catalogue::table-76::c7dbcb7240d8`. After: JavaScript | language | GET /languages | https://api.github.com/repos/OpenIntegrationEngine/engine/languages
+- **removed / table-row** — `software.html#open-software-catalogue::table-77::892ecfb3326c`. Before: Maven | build | manifest:pom.xml | https://api.github.com/repos/informatici/openhospital-core/contents/pom.xml
+- **removed / table-row** — `software.html#open-software-catalogue::table-77::462028c0874e`. Before: Maven | build | manifest:pom.xml | https://api.github.com/repos/informatici/openhospital-gui/contents/pom.xml
+- **removed / table-row** — `software.html#open-software-catalogue::table-77::738c26f4da77`. Before: Maven | build | manifest:pom.xml | https://api.github.com/repos/informatici/openhospital-api/contents/pom.xml
+- **removed / table-row** — `software.html#open-software-catalogue::table-77::0f31df5a1908`. Before: Docker Compose | deployment | manifest:docker-compose.yml | https://api.github.com/repos/informatici/openhospital-core/contents/docker-compose.yml
+- **removed / table-row** — `software.html#open-software-catalogue::table-77::d9212055b9db`. Before: Docker Compose | deployment | manifest:docker-compose.yml | https://api.github.com/repos/informatici/openhospital-api/contents/docker-compose.yml
+- **removed / table-row** — `software.html#open-software-catalogue::table-77::037abeaeeb30`. Before: GitHub Actions | deployment | contents:.github/workflows | https://api.github.com/repos/informatici/openhospital/contents/.github/workflows
+- **removed / table-row** — `software.html#open-software-catalogue::table-77::e546732b6206`. Before: GitHub Actions | deployment | contents:.github/workflows | https://api.github.com/repos/informatici/openhospital-core/contents/.github/workflows
+- **removed / table-row** — `software.html#open-software-catalogue::table-77::2188eeea72f7`. Before: GitHub Actions | deployment | contents:.github/workflows | https://api.github.com/repos/informatici/openhospital-gui/contents/.github/workflows
+- **removed / table-row** — `software.html#open-software-catalogue::table-77::ba719c9456df`. Before: GitHub Actions | deployment | contents:.github/workflows | https://api.github.com/repos/informatici/openhospital-api/contents/.github/workflows
+- **removed / table-row** — `software.html#open-software-catalogue::table-77::5421b5f015fe`. Before: GitHub Actions | deployment | contents:.github/workflows | https://api.github.com/repos/informatici/openhospital-ui/contents/.github/workflows
+- **removed / table-row** — `software.html#open-software-catalogue::table-77::e1b44f17fa2b`. Before: React | framework | manifest dependency: react | https://github.com/informatici/openhospital-ui
+- **removed / table-row** — `software.html#open-software-catalogue::table-77::548661d68ead`. Before: Spring Boot | framework | manifest dependency: spring-boot | https://github.com/informatici/openhospital-core
+- **removed / table-row** — `software.html#open-software-catalogue::table-77::e8c4f6dc75aa`. Before: Spring Boot | framework | manifest dependency: spring-boot | https://github.com/informatici/openhospital-api
+- **removed / table-row** — `software.html#open-software-catalogue::table-77::5c6604293614`. Before: Batchfile | language | GET /languages | https://api.github.com/repos/informatici/openhospital-gui/languages
+- **removed / table-row** — `software.html#open-software-catalogue::table-77::583920b73937`. Before: Java | language | GET /languages | https://api.github.com/repos/informatici/openhospital-core/languages
+- **removed / table-row** — `software.html#open-software-catalogue::table-77::1ced9e8a6512`. Before: Java | language | GET /languages | https://api.github.com/repos/informatici/openhospital-gui/languages
+- **removed / table-row** — `software.html#open-software-catalogue::table-77::cc78030451cb`. Before: Java | language | GET /languages | https://api.github.com/repos/informatici/openhospital-api/languages
+- **removed / table-row** — `software.html#open-software-catalogue::table-77::4d9025ee562e`. Before: Makefile | language | GET /languages | https://api.github.com/repos/informatici/openhospital/languages
+- **removed / table-row** — `software.html#open-software-catalogue::table-77::e7d70f4db80f`. Before: PowerShell | language | GET /languages | https://api.github.com/repos/informatici/openhospital-gui/languages
+- **removed / table-row** — `software.html#open-software-catalogue::table-77::4c1470c45ad2`. Before: Shell | language | GET /languages | https://api.github.com/repos/informatici/openhospital-gui/languages
+- **removed / table-row** — `software.html#open-software-catalogue::table-77::0ce98e1e7032`. Before: TypeScript | language | manifest dependency: typescript | https://github.com/informatici/openhospital-ui
+- **removed / table-row** — `software.html#open-software-catalogue::table-77::142f66d7a1b4`. Before: npm | package-ecosystem | manifest:package.json | https://api.github.com/repos/informatici/openhospital-ui/contents/package.json
+- **added / table-row** — `software.html#open-software-catalogue::table-77::8d543a62ce67`. After: Docker | deployment | manifest:Dockerfile | https://api.github.com/repos/ohcnetwork/care_fe/contents/Dockerfile
+- **added / table-row** — `software.html#open-software-catalogue::table-77::9baa68e58a88`. After: GitHub Actions | deployment | contents:.github/workflows | https://api.github.com/repos/ohcnetwork/care/contents/.github/workflows
+- **added / table-row** — `software.html#open-software-catalogue::table-77::b7e7f0bf923a`. After: GitHub Actions | deployment | contents:.github/workflows | https://api.github.com/repos/ohcnetwork/care_fe/contents/.github/workflows
+- **added / table-row** — `software.html#open-software-catalogue::table-77::97cfb511db9d`. After: React | framework | manifest dependency: react | https://github.com/ohcnetwork/care_fe
+- **added / table-row** — `software.html#open-software-catalogue::table-77::a2986106bf50`. After: Python | language | GET /languages | https://api.github.com/repos/ohcnetwork/care/languages
+- **added / table-row** — `software.html#open-software-catalogue::table-77::eea163cd6143`. After: TypeScript | language | manifest dependency: typescript | https://github.com/ohcnetwork/care_fe
+- **added / table-row** — `software.html#open-software-catalogue::table-77::ab739ad1bedd`. After: TypeScript | language | GET /languages | https://api.github.com/repos/ohcnetwork/care_fe/languages
+- **added / table-row** — `software.html#open-software-catalogue::table-77::12929c0dc616`. After: npm | package-ecosystem | manifest:package.json | https://api.github.com/repos/ohcnetwork/care_fe/contents/package.json
+- **added / table-row** — `software.html#open-software-catalogue::table-77::5ee45aac4f1d`. After: Python package | package-ecosystem | manifest:pyproject.toml | https://api.github.com/repos/ohcnetwork/care/contents/pyproject.toml
+- **modified / table-caption** — `software.html#open-software-catalogue::table-78`. Before: Open Hospital: repositories and components After: CARE (Open Healthcare Network): repositories and components
+- **removed / table-row** — `software.html#open-software-catalogue::table-78::2688da68fbf7`. Before: Core source · primary | github.com/informatici/openhospital | Not assessed
+- **removed / table-row** — `software.html#open-software-catalogue::table-78::72fa2eeade1c`. Before: Core source | github.com/informatici/openhospital-core | Not assessed
+- **removed / table-row** — `software.html#open-software-catalogue::table-78::6374376b6c9d`. Before: Frontend | github.com/informatici/openhospital-gui | Not assessed
+- **removed / table-row** — `software.html#open-software-catalogue::table-78::cc026ccc0388`. Before: Backend | github.com/informatici/openhospital-api | Not assessed
+- **removed / table-row** — `software.html#open-software-catalogue::table-78::455fba372625`. Before: Frontend | github.com/informatici/openhospital-ui | Not assessed
+- **removed / table-row** — `software.html#open-software-catalogue::table-78::f761c6fe7905`. Before: Documentation | github.com/informatici/openhospital-doc | Not assessed
+- **added / table-row** — `software.html#open-software-catalogue::table-78::ff6a63df9cc5`. After: Backend · primary | github.com/ohcnetwork/care | Not assessed
+- **added / table-row** — `software.html#open-software-catalogue::table-78::b0a4302b2f50`. After: Frontend | github.com/ohcnetwork/care_fe | Not assessed
+- **removed / table-row** — `software.html#open-software-catalogue::table-79::295a669f9eef`. Before: Maven | build | manifest:pom.xml | https://api.github.com/repos/openmrs/openmrs-core/contents/pom.xml
+- **removed / table-row** — `software.html#open-software-catalogue::table-79::51b415791c35`. Before: Docker | deployment | manifest:Dockerfile | https://api.github.com/repos/openmrs/openmrs-core/contents/Dockerfile
+- **removed / table-row** — `software.html#open-software-catalogue::table-79::0776d808dd40`. Before: Docker Compose | deployment | manifest:docker-compose.yml | https://api.github.com/repos/openmrs/openmrs-core/contents/docker-compose.yml
+- **removed / table-row** — `software.html#open-software-catalogue::table-79::772afadfc4b4`. Before: GitHub Actions | deployment | contents:.github/workflows | https://api.github.com/repos/openmrs/openmrs-core/contents/.github/workflows
+- **removed / table-row** — `software.html#open-software-catalogue::table-79::e5329ad639c8`. Before: Java | language | GET /languages | https://api.github.com/repos/openmrs/openmrs-core/languages
+- **added / table-row** — `software.html#open-software-catalogue::table-79::892ecfb3326c`. After: Maven | build | manifest:pom.xml | https://api.github.com/repos/informatici/openhospital-core/contents/pom.xml
+- **added / table-row** — `software.html#open-software-catalogue::table-79::462028c0874e`. After: Maven | build | manifest:pom.xml | https://api.github.com/repos/informatici/openhospital-gui/contents/pom.xml
+- **added / table-row** — `software.html#open-software-catalogue::table-79::738c26f4da77`. After: Maven | build | manifest:pom.xml | https://api.github.com/repos/informatici/openhospital-api/contents/pom.xml
+- **added / table-row** — `software.html#open-software-catalogue::table-79::0f31df5a1908`. After: Docker Compose | deployment | manifest:docker-compose.yml | https://api.github.com/repos/informatici/openhospital-core/contents/docker-compose.yml
+- **added / table-row** — `software.html#open-software-catalogue::table-79::d9212055b9db`. After: Docker Compose | deployment | manifest:docker-compose.yml | https://api.github.com/repos/informatici/openhospital-api/contents/docker-compose.yml
+- **added / table-row** — `software.html#open-software-catalogue::table-79::037abeaeeb30`. After: GitHub Actions | deployment | contents:.github/workflows | https://api.github.com/repos/informatici/openhospital/contents/.github/workflows
+- **added / table-row** — `software.html#open-software-catalogue::table-79::e546732b6206`. After: GitHub Actions | deployment | contents:.github/workflows | https://api.github.com/repos/informatici/openhospital-core/contents/.github/workflows
+- **added / table-row** — `software.html#open-software-catalogue::table-79::2188eeea72f7`. After: GitHub Actions | deployment | contents:.github/workflows | https://api.github.com/repos/informatici/openhospital-gui/contents/.github/workflows
+- **added / table-row** — `software.html#open-software-catalogue::table-79::ba719c9456df`. After: GitHub Actions | deployment | contents:.github/workflows | https://api.github.com/repos/informatici/openhospital-api/contents/.github/workflows
+- **added / table-row** — `software.html#open-software-catalogue::table-79::5421b5f015fe`. After: GitHub Actions | deployment | contents:.github/workflows | https://api.github.com/repos/informatici/openhospital-ui/contents/.github/workflows
+- **added / table-row** — `software.html#open-software-catalogue::table-79::e1b44f17fa2b`. After: React | framework | manifest dependency: react | https://github.com/informatici/openhospital-ui
+- **added / table-row** — `software.html#open-software-catalogue::table-79::548661d68ead`. After: Spring Boot | framework | manifest dependency: spring-boot | https://github.com/informatici/openhospital-core
+- **added / table-row** — `software.html#open-software-catalogue::table-79::e8c4f6dc75aa`. After: Spring Boot | framework | manifest dependency: spring-boot | https://github.com/informatici/openhospital-api
+- **added / table-row** — `software.html#open-software-catalogue::table-79::5c6604293614`. After: Batchfile | language | GET /languages | https://api.github.com/repos/informatici/openhospital-gui/languages
+- **added / table-row** — `software.html#open-software-catalogue::table-79::583920b73937`. After: Java | language | GET /languages | https://api.github.com/repos/informatici/openhospital-core/languages
+- **added / table-row** — `software.html#open-software-catalogue::table-79::1ced9e8a6512`. After: Java | language | GET /languages | https://api.github.com/repos/informatici/openhospital-gui/languages
+- **added / table-row** — `software.html#open-software-catalogue::table-79::cc78030451cb`. After: Java | language | GET /languages | https://api.github.com/repos/informatici/openhospital-api/languages
+- **added / table-row** — `software.html#open-software-catalogue::table-79::6c1488853068`. After: JavaScript | language | GET /languages | https://api.github.com/repos/informatici/openhospital-ui/languages
+- **added / table-row** — `software.html#open-software-catalogue::table-79::4d9025ee562e`. After: Makefile | language | GET /languages | https://api.github.com/repos/informatici/openhospital/languages
+- **added / table-row** — `software.html#open-software-catalogue::table-79::e7d70f4db80f`. After: PowerShell | language | GET /languages | https://api.github.com/repos/informatici/openhospital-gui/languages
+- **added / table-row** — `software.html#open-software-catalogue::table-79::2a68d12235a5`. After: SCSS | language | GET /languages | https://api.github.com/repos/informatici/openhospital-ui/languages
+- **added / table-row** — `software.html#open-software-catalogue::table-79::4c1470c45ad2`. After: Shell | language | GET /languages | https://api.github.com/repos/informatici/openhospital-gui/languages
+- **added / table-row** — `software.html#open-software-catalogue::table-79::0ce98e1e7032`. After: TypeScript | language | manifest dependency: typescript | https://github.com/informatici/openhospital-ui
+- **added / table-row** — `software.html#open-software-catalogue::table-79::afa69dafef79`. After: TypeScript | language | GET /languages | https://api.github.com/repos/informatici/openhospital-ui/languages
+- **added / table-row** — `software.html#open-software-catalogue::table-79::142f66d7a1b4`. After: npm | package-ecosystem | manifest:package.json | https://api.github.com/repos/informatici/openhospital-ui/contents/package.json
+- **modified / table-caption** — `software.html#open-software-catalogue::table-80`. Before: Technical assertions and provenance After: Open Hospital: repositories and components
+- **removed / table-row** — `software.html#open-software-catalogue::table-80::1c4138f182ff`. Before: Technology | Category | Detection | Source
+- **removed / table-row** — `software.html#open-software-catalogue::table-80::a09b0c9ecc2f`. Before: Maven | build | manifest:pom.xml | https://api.github.com/repos/ehrbase/fhir-bridge/contents/pom.xml
+- **removed / table-row** — `software.html#open-software-catalogue::table-80::3e6d908a20d6`. Before: PostgreSQL client | database | manifest dependency: postgresql | https://github.com/ehrbase/fhir-bridge
+- **removed / table-row** — `software.html#open-software-catalogue::table-80::2edb36c8e73a`. Before: Spring Boot | framework | manifest dependency: spring-boot | https://github.com/ehrbase/fhir-bridge
+- **removed / table-row** — `software.html#open-software-catalogue::table-80::05dfb145589d`. Before: HAPI FHIR | integration | manifest dependency: hapi-fhir | https://github.com/ehrbase/fhir-bridge
+- **removed / table-row** — `software.html#open-software-catalogue::table-80::1bedd0742aad`. Before: HTML | language | GET /languages | https://api.github.com/repos/ehrbase/fhir-bridge/languages
+- **removed / table-row** — `software.html#open-software-catalogue::table-80::dd419cbd0990`. Before: Java | language | GET /languages | https://api.github.com/repos/ehrbase/fhir-bridge/languages
+- **removed / table-row** — `software.html#open-software-catalogue::table-80::f7aefcb9defa`. Before: RobotFramework | language | GET /languages | https://api.github.com/repos/ehrbase/fhir-bridge/languages
+- **added / table-row** — `software.html#open-software-catalogue::table-80::037c9f508448`. After: Role or component | Repository | Assessment
+- **added / table-row** — `software.html#open-software-catalogue::table-80::2688da68fbf7`. After: Core source · primary | github.com/informatici/openhospital | Not assessed
+- **added / table-row** — `software.html#open-software-catalogue::table-80::72fa2eeade1c`. After: Core source | github.com/informatici/openhospital-core | Not assessed
+- **added / table-row** — `software.html#open-software-catalogue::table-80::6374376b6c9d`. After: Frontend | github.com/informatici/openhospital-gui | Not assessed
+- **added / table-row** — `software.html#open-software-catalogue::table-80::cc026ccc0388`. After: Backend | github.com/informatici/openhospital-api | Not assessed
+- **added / table-row** — `software.html#open-software-catalogue::table-80::455fba372625`. After: Frontend | github.com/informatici/openhospital-ui | Not assessed
+- **added / table-row** — `software.html#open-software-catalogue::table-80::f761c6fe7905`. After: Documentation | github.com/informatici/openhospital-doc | Not assessed
+- **modified / linked-resource** — `api/search-index.json`.
+- **modified / linked-resource** — `api/summary.json`.
+- **modified / linked-resource** — `data/software-health.json`.
+- **modified / linked-resource** — `data/software-technical.json`.
+- **modified / linked-resource** — `pagefind/pagefind-entry.json`.
+- **modified / public-json-hash** — `api/gaps.json`.
+- **modified / public-json-hash** — `api/governance.json`.
+- **modified / public-json-hash** — `api/journeys.json`.
+- **modified / public-json-hash** — `api/knowledge.json`.
+- **modified / public-json-hash** — `api/organizations.json`.
+- **modified / public-json-hash** — `api/related.json`.
+- **modified / public-json-hash** — `api/requirements.json`.
+- **modified / public-json-hash** — `api/research-programme.json`.
+- **modified / public-json-hash** — `api/research.json`.
+- **modified / public-json-hash** — `api/search-index.json`.
+- **modified / public-json-hash** — `api/software.json`.
+- **modified / public-json-hash** — `api/summary.json`.
+- **modified / public-json-hash** — `api/technologies.json`.
+- **modified / public-json-hash** — `api/tools.json`.
+- **modified / public-json-hash** — `api/transitions.json`.
+- **modified / public-json-hash** — `api/who-dpi-h.json`.
+- **modified / contract** — `api/tools.json`.
+- **modified / search-contract** — `search-index-metadata`. Before: {'counts': {'assessments': 7, 'blocks': 31, 'gaps': 33, 'governance': 62, 'governance-questions': 13, 'journeys': 16, 'migration-questions': 12, 'organizations' After: {'schema_version': '1.0', 'snapshot': '2027-01-01', 'counts': {'assessments': 7, 'blocks': 31, 'journeys': 16, 'research': 14, 'requirements': 67, 'gaps': 33, '
+- **removed / page-link** — `software.html::open-software-catalogue::13: Open Concept Lab -> software.html#open-concept-lab`. Before: software.html#open-concept-lab
+- **removed / page-link** — `software.html::open-software-catalogue::16: SMART on FHIR example -> software.html#medblocks-smart-on-fhir`. Before: software.html#medblocks-smart-on-fhir
+- **removed / page-link** — `software.html::open-software-catalogue::19: FHIR Facade Python example -> software.html#medblocks-fhir-facade-python`. Before: software.html#medblocks-fhir-facade-python
+- **removed / page-link** — `software.html::open-software-catalogue::20: FHIR Facade Python example -> software.html#medblocks-fhir-facade-python`. Before: software.html#medblocks-fhir-facade-python
+- **removed / page-link** — `software.html::open-software-catalogue::21: FHIR Benchmarking -> software.html#medblocks-fhir-benchmarking`. Before: software.html#medblocks-fhir-benchmarking
+- **removed / page-link** — `software.html::open-software-catalogue::22: FHIR Benchmarking -> software.html#medblocks-fhir-benchmarking`. Before: software.html#medblocks-fhir-benchmarking
+- **removed / page-link** — `software.html::open-software-catalogue::2: X-Road -> software.html#x-road`. Before: software.html#x-road
+- **removed / page-link** — `software.html::open-software-catalogue::2: mSupply -> software.html#msupply`. Before: software.html#msupply
+- **removed / page-link** — `software.html::open-software-catalogue::3: Open Data Contract Standard (ODCS) -> software.html#open-data-contract-standard`. Before: software.html#open-data-contract-standard
+- **removed / page-link** — `software.html::open-software-catalogue::4: Synthea -> software.html#synthea`. Before: software.html#synthea
+- **removed / page-link** — `software.html::open-software-catalogue::4: hl7apy -> software.html#hl7apy`. Before: software.html#hl7apy
+- **added / page-link** — `software.html::open-software-catalogue::14: FerroBRIDGE -> software.html#ferrobridge`. After: software.html#ferrobridge
+- **added / page-link** — `software.html::open-software-catalogue::1: DPG -> https://www.digitalpublicgoods.net/r/openmrs`. After: https://www.digitalpublicgoods.net/r/openmrs
+- **added / page-link** — `software.html::open-software-catalogue::1: Open Integration Engine -> software.html#open-integration-engine`. After: software.html#open-integration-engine
+- **added / page-link** — `software.html::open-software-catalogue::1: Registered DPG -> https://www.digitalpublicgoods.net/r/openmrs`. After: https://www.digitalpublicgoods.net/r/openmrs
+- **added / page-link** — `software.html::open-software-catalogue::1: Sovereign Cloud Stack -> software.html#sovereign-cloud-stack`. After: software.html#sovereign-cloud-stack
+- **added / page-link** — `software.html::open-software-catalogue::21: Epic Integration Course -> software.html#medblocks-epic-integration-course`. After: software.html#medblocks-epic-integration-course
+- **added / page-link** — `software.html::open-software-catalogue::2: Open Integration Engine -> software.html#open-integration-engine`. After: software.html#open-integration-engine
+- **added / page-link** — `software.html::open-software-catalogue::2: iGrant.io -> software.html#igrant-io`. After: software.html#igrant-io
+- **added / page-link** — `software.html::open-software-catalogue::33: Apache NiFi -> software.html#apache-nifi`. After: software.html#apache-nifi
+- **added / page-link** — `software.html::open-software-catalogue::34: Apache NiFi -> software.html#apache-nifi`. After: software.html#apache-nifi
+- **added / page-link** — `software.html::open-software-catalogue::3: Open Integration Engine -> software.html#open-integration-engine`. After: software.html#open-integration-engine
+- **added / page-link** — `software.html::open-software-catalogue::4: LocalAI -> software.html#localai`. After: software.html#localai
+- **added / page-link** — `software.html::open-software-catalogue::4: Open Integration Engine -> software.html#open-integration-engine`. After: software.html#open-integration-engine
+- **added / page-link** — `software.html::open-software-catalogue::5: Open Integration Engine -> software.html#open-integration-engine`. After: software.html#open-integration-engine
+- **added / page-link** — `software.html::open-software-catalogue::6: Open Integration Engine -> software.html#open-integration-engine`. After: software.html#open-integration-engine
+- **added / page-link** — `software.html::open-software-catalogue::75: Technical profile JSON -> data/software-technical.json`. After: data/software-technical.json
+- **added / page-link** — `software.html::open-software-catalogue::76: Technical profile JSON -> data/software-technical.json`. After: data/software-technical.json
+- **added / page-link** — `software.html::open-software-catalogue::8: Medplum -> software.html#medplum`. After: software.html#medplum
 
